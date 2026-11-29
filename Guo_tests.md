@@ -2124,3 +2124,47 @@ Open `http://localhost:5173/` (or the port Vite prints). Stop the server with `C
 7. **Fire Warden's size:** with the Fire Warden, pick up the quarry hammer (or the axe, the hiking staff, the Hookstaff), stand still, then walk: he keeps the same size; he no longer grows while standing with the hammer and shrinks when he walks. His plain walk matches his idle size too.
 8. **Garran's Hookstaff:** in the Garran fight, take his Hookstaff from him in the first phase (Hookstaff Control). Through the phase change and the rest of the fight he never shows a second Hookstaff: he changes phase with empty hands, and his parry uses his forearms. There is only one Hookstaff in the fight, and he never picks it up again.
 9. **Stage 3 food by walking over it:** in Stage 3, take some damage (or spend Defense or the Attack meter), then walk over a bowl of broth, trail rice or seed cake without pressing J: the hero eats it on the spot, keeps walking, and the eat sound plays. At full Health, Defense and meter the food stays on the ground for later, exactly like the Stage 1 and 2 food.
+
+## Wind's size (before M29)
+
+Wind Sentinel was drawn about 14 % larger than the other three heroes (her idle figure 346 px from foot to hair,
+against 296 to 307 px for Mountain, Fire and River), taller even than the Bruiser. She is now drawn at 0.86 of her
+former size in every pose, walk, weapon sheet and the Stage 3 outfit. Her dash and jump were already drawn at the
+other heroes' size and keep it, as do the mounted (horse and bike) sheets. Only the drawing changes: her hit boxes,
+reach and speed are unchanged.
+
+### Commands (Windows, PowerShell)
+
+Before the merge:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-3aa37y
+git pull origin claude/project-thread-3aa37y
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` (or the port Vite prints). Stop the server with `Ctrl+C`.
+
+### Test steps
+
+1. **Wind beside another hero:** start a two-player game (or co-op) with Wind Sentinel and River Scout, and stand them side by side. Wind is about River's height, not a head taller.
+2. **Wind beside Fire and Mountain:** repeat with the Fire Warden and the Mountain Guardian. Wind is no taller than either of them.
+3. **Against strong enemies:** in a Stage 1 or Stage 2 fight with a Bruiser or an Enforcer, Wind is clearly smaller than them.
+4. **One size in every move:** with Wind, stand, walk, run (double tap), dash, jump, guard, and use a few attacks and specials: she keeps one size and does not grow or shrink between moves, including going into and out of the dash and the jump.
+5. **Weapons:** pick up a staff, the hammer or the axe and walk and attack with it: same size as without the weapon, and the weapon stays in her hands.
+6. **Stage 3 outfit:** in a Stage 3 room (for example `?stage=3&beat=7&difficulty=easy`), Wind in the Stage 3 outfit is the same size as the other heroes there.
+7. **Mounted:** in a pursuit on the bike or horse, Wind and her mount are the same size as the other heroes' (unchanged from before).
