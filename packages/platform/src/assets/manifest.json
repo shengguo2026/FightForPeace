@@ -6606,7 +6606,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.0
+        "scale": 0.82
       },
       "provenance": {
         "source": "enemies/mara/ENM-MARA-BRAKE.png",
@@ -6710,7 +6710,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.0
+        "scale": 0.78
       },
       "provenance": {
         "source": "enemies/mara/ENM-MARA-CLINCH.png",
@@ -6762,7 +6762,7 @@
             "foot": 355
           }
         ],
-        "scale": 1.0
+        "scale": 0.88
       },
       "provenance": {
         "source": "enemies/mara/ENM-MARA-DEFENSE.png",
@@ -6814,7 +6814,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.0
+        "scale": 0.86
       },
       "provenance": {
         "source": "enemies/mara/ENM-MARA-HIT.png",
@@ -6866,7 +6866,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.0
+        "scale": 0.88
       },
       "provenance": {
         "source": "enemies/mara/ENM-MARA-HOOK-A.png",
@@ -6918,7 +6918,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.0
+        "scale": 0.86
       },
       "provenance": {
         "source": "enemies/mara/ENM-MARA-HOOK-B.png",
@@ -6970,7 +6970,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.0
+        "scale": 0.8
       },
       "provenance": {
         "source": "enemies/mara/ENM-MARA-HOOK-JAM.png",
@@ -7074,7 +7074,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.0
+        "scale": 0.82
       },
       "provenance": {
         "source": "enemies/mara/ENM-MARA-STRIKES.png",

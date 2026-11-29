@@ -71,6 +71,12 @@ ENEMY_SCALE = 0.88
 # Mara Venn is the Storm boss: at 0.88 her idle stood 281 px, below the heroes (288-304 px)
 # (Guo, 2026-11-29). At 1.0 she stands about 319 px, like Marek (Stage 2), under Garran.
 KIT_SCALE = {"mara": 1.0}
+# Mara's action sheets were packed with a larger figure than her idle and walk sheets
+# (Guo, 2026-11-29: she grew at each phase change). Matched to the idle by head and boot.
+SHEET_SCALE = {
+    "mara": {"hook-a": 0.88, "hook-b": 0.86, "hook-jam": 0.8, "brake": 0.82, "clinch": 0.78,
+             "strikes": 0.82, "defense": 0.88, "hit": 0.86},
+}
 
 HEROES = {
     "mountain": ("heroes/mountain", "HERO-MTN"),
@@ -176,7 +182,7 @@ def main() -> None:
                     continue
                 key = suffix.lower()
                 entry = import_art.convert(p, f"{kit}-{key}")
-                entry["sheet"]["scale"] = KIT_SCALE.get(kit, ENEMY_SCALE)
+                entry["sheet"]["scale"] = SHEET_SCALE.get(kit, {}).get(key, KIT_SCALE.get(kit, ENEMY_SCALE))
                 assets[f"enemy.{kit}.sheet.{key}"] = prov(entry, f"{folder}/{p.name}")
     if want("heroes"):
         for hero, (folder, prefix) in HEROES.items():

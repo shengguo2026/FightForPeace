@@ -277,4 +277,23 @@ describe('M30 media', () => {
       expect(mara, hero).toBeGreaterThanOrEqual(drawn(`hero.${hero}.sheet.idle`));
     expect(mara).toBeLessThan(drawn('enemy.garran.sheet.idle-walk'));
   });
+
+  // Guo, 2026-11-29: Mara grew at each phase change. Her action sheets were packed with a
+  // larger figure than her idle and walk; each is drawn down to the idle's size.
+  test("Mara's phase stances are drawn at her idle size", () => {
+    const scale = (k: string) => reg.sheet(`enemy.mara.sheet.${k}`)!.sheet.scale ?? 1;
+    expect(scale('idle-walk')).toBe(1);
+    expect(scale('walk')).toBe(1);
+    for (const k of [
+      'hook-a',
+      'hook-b',
+      'hook-jam',
+      'brake',
+      'clinch',
+      'strikes',
+      'defense',
+      'hit',
+    ])
+      expect(scale(k), k).toBeLessThan(0.9);
+  });
 });
