@@ -115,6 +115,11 @@ AREAS = {
     "storehouse": "STOREHOUSE",
 }
 LAYERS = ["FAR", "MID", "FLOOR", "FG"]
+# The middle layer stands on the floor's top edge by its lowest opaque pixel. The turnout's
+# rock outcrop (right) reaches far below the wall and log stack (left), which then floated
+# in the sky (Guo, 2026-11-29): the wall's base stands on the edge, the outcrop runs on
+# behind the floor.
+MID_BOTTOM = {"turnout": 733}
 
 CLIPS = {"w01": "W01-storm-reaches-qinglan-v2.mp4", "w02": "W02-clinic-van-trapped-v2.mp4"}
 # Still sequences: code -> (start picture, end picture).
@@ -216,6 +221,8 @@ def main() -> None:
                     missing.append(stem)
                     continue
                 entry = import_art.convert_layer(p, f"bg-sq-{area}-{layer.lower()}", False)
+                if layer == "MID" and area in MID_BOTTOM:
+                    entry["layer"]["bottom"] = MID_BOTTOM[area]
                 assets[f"bg.storm.{area}.{layer.lower()}"] = prov(entry, f"{folder}/{p.name}")
     story = base / "story/storm"
     if want("clips"):
