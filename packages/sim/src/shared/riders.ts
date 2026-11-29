@@ -5,11 +5,11 @@
  * and fights on foot with its kit. The mount leaves the scene and is never harmed.
  */
 import { fx } from '../math/fixed';
-import { BODY_HALF_W } from '../movement/profile';
+import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
 import { type Fighter, MoveState, type World } from '../world/types';
 import type { ActionDef, MountProfileDef } from '../combat/types';
 import { enter } from '../combat/reactions';
-import { hazardStrike } from '../combat/environment';
+import { hazardStrike, solidAt } from '../combat/environment';
 import { profileOf } from '../enemies/data';
 import { PassPhase, SharedEvent, extOf, sharedLog } from './state';
 
@@ -97,9 +97,13 @@ export function stepRider(world: World, f: Fighter): boolean {
   f.facing = r.dir > 0 ? 1 : -1;
   f.state = MoveState.Walk;
   const end = r.dir > 0 ? world.bounds.maxX - EDGE : world.bounds.minX + EDGE;
-  f.x += r.dir * m.speed;
-  if ((r.dir > 0 && f.x >= end) || (r.dir < 0 && f.x <= end)) {
-    f.x = end;
+  // M29: solid scenery in the lane (a fence, a scaffold post) ends the pass in front of it,
+  // as the arena edge does; the rider used to walk into it and stand there for good.
+  const ahead = { x: f.x + r.dir * m.speed, z: f.z, hw: BODY_HALF_W, hd: BODY_HALF_D };
+  const blocked = solidAt(world, ahead) !== null;
+  if (!blocked) f.x += r.dir * m.speed;
+  if (blocked || (r.dir > 0 && f.x >= end) || (r.dir < 0 && f.x <= end)) {
+    if (!blocked) f.x = end;
     r.dir = -r.dir;
     r.phase = PassPhase.Rest;
     r.frame = 0;

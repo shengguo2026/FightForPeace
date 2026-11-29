@@ -204,7 +204,15 @@ export function replay(g: Game, frames: number): number {
   for (let f = 0; f < frames; f += 1) step(w, g.used.get(f)!);
   return hashWorld(w);
 }
-/** The world options of a session start (as the game builds them). */
-export function worldOptions(start: StartInfo) {
-  return { stage: start.stage, difficulty: start.difficulty, heroes: [...start.heroes] };
+/**
+ * The world options of a session start (as the game builds them). M29: a test start may
+ * name a later beat (`beat`), so recovery is tested in a rescue, evidence or boss beat.
+ */
+export function worldOptions(start: StartInfo & { beat?: number }) {
+  return {
+    stage: start.stage,
+    difficulty: start.difficulty,
+    heroes: [...start.heroes],
+    ...(start.beat !== undefined ? { beat: start.beat } : {}),
+  };
 }

@@ -1127,6 +1127,8 @@ function encodeEncounter(w: ByteWriter, world: World): void {
     w.u8(b.intercept);
     // M27: only once a redirected load has struck the boss (earlier worlds hash as before).
     if (b.redirects !== undefined) w.u32(b.redirects);
+    // M29: only while a Stagger window is closing (earlier worlds hash as before).
+    if (b.closingFor !== undefined) w.u32(b.closingFor);
   }
   w.u32(e.devices.length);
   for (const d of e.devices) {

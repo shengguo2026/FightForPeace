@@ -220,8 +220,13 @@ export function stepBoss(world: World): void {
     // budget put the boss into protected recovery; never in the middle of a live combo.
     if (f.protectedRecovery) b.closing = true;
     if (!b.closing && (b.stagger > 1 || !f.ctx.open)) b.stagger -= 1;
+    // M29: a closing window waits for the boss to be actionable, but no longer than one
+    // more window. Two heroes hitting him from both sides kept him in hitstun for good
+    // (Garran pinned at the terrace edge, his queued transition never starting).
+    if (b.closing) b.closingFor = (b.closingFor ?? 0) + 1;
+    const overdue = (b.closingFor ?? 0) > prof.stagger.duration;
     const actionable = f.state === MoveState.Idle || f.state === MoveState.Walk;
-    if (b.stagger === 0 || (actionable && b.closing)) {
+    if (b.stagger === 0 || overdue || (actionable && b.closing)) {
       endStagger(world, f);
     } else if (actionable) {
       // A dropped combo: the boss is still dazed for the rest of the window.
@@ -253,6 +258,7 @@ function endStagger(world: World, f: Fighter): void {
   const prof = profileOf(f)!.boss!;
   b.stagger = 0;
   b.closing = false;
+  delete b.closingFor;
   b.resolve = b.resolveMax;
   // Protected re-entry.
   toActionable(f);

@@ -7,7 +7,8 @@
 # a Combat Lab candidate.
 #
 # Population (§11.3): Medium about 30 ordinary enemies over the twelve encounters, Easy
-# about 22, Hard and above more objective pressure; Ridge Stalkers from Extreme, Pack
+# about 22, Hard and above more objective pressure (M29: Medium 28, Easy 23; M28 had 35
+# and 27, and a solo Medium run without help did not reach Garran); Ridge Stalkers from Extreme, Pack
 # Captains at Ultimate; co-op adds about a third (`coop: true`).
 # Weapons (§10.1): two Hiking Staffs, one Wood Axe, two Quarry Hammers, one revolver with
 # five rounds; Easy adds a staff and a hammer, Extreme and Ultimate drop the second staff.
@@ -42,7 +43,7 @@ arenas:
         next: 0
       - enemies:
           - { kit: bruiser, x: 2500, z: 820, minDifficulty: hard }
-          - { kit: ambusher, x: 2600, z: 720 }
+          - { kit: ambusher, x: 2600, z: 720, minDifficulty: medium }
           - { kit: stalker, x: 2650, z: 900, minDifficulty: extreme }
 
   - id: s3-rope-trail
@@ -59,7 +60,7 @@ arenas:
       - enemies:
           - { kit: trapper, x: 2100, z: 780 }
           - { kit: ambusher, x: 2300, z: 900 }
-          - { kit: ambusher, x: 2500, z: 720, minDifficulty: medium }
+          - { kit: ambusher, x: 2500, z: 720, minDifficulty: hard }
           - { kit: captain, x: 2700, z: 820, minDifficulty: ultimate }
           - { kit: trapper, x: 300, z: 860, coop: true }
 
@@ -83,7 +84,7 @@ arenas:
           - { kit: ambusher, x: 300, z: 820, coop: true }
         next: 0
       - enemies:
-          - { kit: ambusher, x: 2500, z: 720, minDifficulty: medium }
+          - { kit: ambusher, x: 2500, z: 720, minDifficulty: hard }
           - { kit: trapper, x: 2600, z: 900, minDifficulty: hard }
           - { kit: stalker, x: 2700, z: 800, minDifficulty: extreme }
 
@@ -208,7 +209,7 @@ arenas:
       - enemies:
           - { kit: trapper, x: 2200, z: 780 }
           - { kit: ambusher, x: 2400, z: 900 }
-          - { kit: bruiser, x: 2600, z: 760, minDifficulty: medium }
+          - { kit: bruiser, x: 2600, z: 760, minDifficulty: hard }
           - { kit: ambusher, x: 300, z: 820, coop: true }
         next: 0
       - enemies:
@@ -235,13 +236,13 @@ arenas:
     waves:
       - enemies:
           - { kit: ambusher, x: 2100, z: 760 }
-          - { kit: ambusher, x: 2400, z: 900 }
+          - { kit: ambusher, x: 2400, z: 900, minDifficulty: medium }
           - { kit: bruiser, x: 2600, z: 820 }
           - { kit: ambusher, x: 300, z: 860, coop: true }
         next: 0
       - enemies:
           - { kit: trapper, x: 2900, z: 760, minDifficulty: hard }
-          - { kit: bruiser, x: 3000, z: 900, minDifficulty: medium }
+          - { kit: bruiser, x: 3000, z: 900, minDifficulty: hard }
           - { kit: stalker, x: 3100, z: 820, minDifficulty: extreme }
 
   # Branch: the Herbalist Shelter. The missing gathering equipment (the beat's record) and
@@ -281,7 +282,7 @@ arenas:
     waves:
       - enemies:
           - { kit: bruiser, x: 2100, z: 760 }
-          - { kit: bruiser, x: 2300, z: 920 }
+          - { kit: bruiser, x: 2300, z: 920, minDifficulty: hard }
           - { kit: trapper, x: 2600, z: 820, minDifficulty: hard }
           - { kit: captain, x: 2900, z: 800, minDifficulty: ultimate }
           - { kit: bruiser, x: 300, z: 860, coop: true }
@@ -355,7 +356,7 @@ arenas:
         next: 0
       - enemies:
           - { kit: raider, x: 3100, z: 820, minDifficulty: hard }
-          - { kit: ambusher, x: 2800, z: 900, minDifficulty: medium }
+          - { kit: ambusher, x: 2800, z: 900, minDifficulty: hard }
           - { kit: captain, x: 3000, z: 700, minDifficulty: ultimate }
 
   # The bandit revolver lies by the lantern row with exactly five rounds.
@@ -374,7 +375,7 @@ arenas:
     waves:
       - enemies:
           - { kit: bruiser, x: 2100, z: 780 }
-          - { kit: ambusher, x: 2300, z: 900 }
+          - { kit: ambusher, x: 2300, z: 900, minDifficulty: medium }
           - { kit: trapper, x: 2500, z: 720, minDifficulty: hard }
           - { kit: stalker, x: 2600, z: 820, minDifficulty: extreme }
           - { kit: bruiser, x: 300, z: 860, coop: true }
@@ -411,7 +412,7 @@ arenas:
       - enemies:
           - { kit: trapper, x: 2100, z: 760 }
           - { kit: bruiser, x: 2300, z: 900 }
-          - { kit: ambusher, x: 2600, z: 700, minDifficulty: medium }
+          - { kit: ambusher, x: 2600, z: 700, minDifficulty: hard }
           - { kit: ambusher, x: 300, z: 820, coop: true }
         next: 0
       - enemies:
@@ -437,7 +438,10 @@ arenas:
       breakables:
         - { x: 1300, z: 650, hw: 70, hd: 30, h: 280, thresholds: [80, 160, 240], tags: [scaffold] }
       surfaces:
-        - { x: 2780, z: 660, hw: 30, hd: 50, h: 240 }
+        # M29: flush with the right edge. At x 2780 it left a pocket behind it: Garran,
+        # knocked in there, walked into the post on his way to the winch for good, and the
+        # heroes could not reach him (the sweeps stood at the terrace).
+        - { x: 2850, z: 660, hw: 30, hd: 50, h: 240 }
       movers:
         - {
             from: [700, 720],

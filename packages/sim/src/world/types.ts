@@ -476,6 +476,8 @@ export interface BossState {
   intercept: number;
   /** M27: redirected loads that struck the boss (absent until the first one). */
   redirects?: number;
+  /** M29: frames the Stagger window has been closing (absent while it is not). */
+  closingFor?: number;
 }
 
 /** M19: how Marek lost the support gun. Numbers are encoded; never renumber. */

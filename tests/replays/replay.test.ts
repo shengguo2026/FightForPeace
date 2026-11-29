@@ -39,6 +39,7 @@ import pursuitMountainWindJson from './pursuit-mountain-wind.json';
 import greenhouseRiverWindJson from './greenhouse-river-wind.json';
 import marekRiverFireJson from './marek-river-fire.json';
 import stage2JourneyJson from './stage2-journey.json';
+import stage3JourneyJson from './stage3-journey.json';
 import { PAIRS, SCRIPTS } from './scripts';
 
 /** The founders (roster entries 0 and 1); the twins have their own M16 replays. */
@@ -71,7 +72,21 @@ const LOGS: [string, ReplayLog][] = [
   ['greenhouse-river-wind', greenhouseRiverWindJson as ReplayLog],
   ['marek-river-fire', marekRiverFireJson as ReplayLog],
   ['stage2-journey', stage2JourneyJson as ReplayLog],
+  ['stage3-journey', stage3JourneyJson as ReplayLog],
 ];
+
+test('the Stage 3 journey replay keeps the research record and both basin rescues', () => {
+  const log = stage3JourneyJson as ReplayLog;
+  const world = createWorld(log.seed, log.options);
+  for (const f of log.frames) step(world, f);
+  const run = world.run!;
+  expect(run.beat).toBe(8);
+  expect(run.checkpoint?.beat).toBe(8);
+  expect(run.journey!.cases).toHaveLength(1);
+  expect(run.journey!.rescues.map((r) => r.beat)).toEqual([7, 7]);
+  expect(run.journey!.story).toEqual([6]);
+  expect(run.checkpoint!.journey!.rescues).toHaveLength(2);
+});
 
 test('the Stage 2 journey replay rides the intercept into the Dispatch Yard', () => {
   const log = stage2JourneyJson as ReplayLog;
