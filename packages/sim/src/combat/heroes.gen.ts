@@ -46560,7 +46560,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "ambusher",
             "x": 2600,
             "z": 720,
-            "minDifficulty": 0,
+            "minDifficulty": 1,
             "coop": false
           },
           {
@@ -46664,7 +46664,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "ambusher",
             "x": 2500,
             "z": 720,
-            "minDifficulty": 1,
+            "minDifficulty": 2,
             "coop": false
           },
           {
@@ -46770,7 +46770,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "ambusher",
             "x": 2500,
             "z": 720,
-            "minDifficulty": 1,
+            "minDifficulty": 2,
             "coop": false
           },
           {
@@ -47214,7 +47214,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "bruiser",
             "x": 2600,
             "z": 760,
-            "minDifficulty": 1,
+            "minDifficulty": 2,
             "coop": false
           },
           {
@@ -47379,7 +47379,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "ambusher",
             "x": 2400,
             "z": 900,
-            "minDifficulty": 0,
+            "minDifficulty": 1,
             "coop": false
           },
           {
@@ -47412,7 +47412,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "bruiser",
             "x": 3000,
             "z": 900,
-            "minDifficulty": 1,
+            "minDifficulty": 2,
             "coop": false
           },
           {
@@ -47641,7 +47641,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "bruiser",
             "x": 2300,
             "z": 920,
-            "minDifficulty": 0,
+            "minDifficulty": 2,
             "coop": false
           },
           {
@@ -47952,7 +47952,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "ambusher",
             "x": 2800,
             "z": 900,
-            "minDifficulty": 1,
+            "minDifficulty": 2,
             "coop": false
           },
           {
@@ -48056,7 +48056,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "ambusher",
             "x": 2300,
             "z": 900,
-            "minDifficulty": 0,
+            "minDifficulty": 1,
             "coop": false
           },
           {
@@ -48168,7 +48168,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "kit": "ambusher",
             "x": 2600,
             "z": 700,
-            "minDifficulty": 1,
+            "minDifficulty": 2,
             "coop": false
           },
           {

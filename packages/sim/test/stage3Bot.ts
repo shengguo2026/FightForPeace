@@ -1,5 +1,5 @@
 import { ActionBit } from '../src/input/bits';
-import { MoveState, type FrameInput, type World } from '../src/world/types';
+import { ItemState, MoveState, type FrameInput, type World } from '../src/world/types';
 import { heroOf } from '../src/world/world';
 import { nonCombatant } from '../src/combat/damage';
 import { fx } from '../src/math/fixed';
@@ -7,6 +7,7 @@ import { CaseState, HoldKind, UnitPhase, objectiveDefs } from '../src/objectives
 import { objectiveHint } from '../src/objectives/units';
 import { stageBotInput } from './stageBot';
 import { beatOf } from '../src/stage/run';
+import { WEAPONS } from '../src/combat/armory';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 
@@ -27,7 +28,10 @@ function toward(w: World, slot: number, x: number, z: number): FrameInput {
  * (clues, evidence, the exit). `seal: false` leaves the case collected but unsealed.
  */
 /** Per world and slot: the last x, frames without progress and an active sidestep. */
-const STUCK = new WeakMap<World, { x: number; still: number; side: number; until: number }[]>();
+const STUCK = new WeakMap<
+  World,
+  { x: number; z: number; still: number; side: number; until: number }[]
+>();
 
 /**
  * The arena bot walks straight at its target; a breakable between them stops it (and the
@@ -39,11 +43,16 @@ function unstick(w: World, slot: number, input: FrameInput): FrameInput {
   if (!h) return input;
   let all = STUCK.get(w);
   if (!all) STUCK.set(w, (all = []));
-  const s = (all[slot] ??= { x: h.x, still: 0, side: 0, until: 0 });
+  const s = (all[slot] ??= { x: h.x, z: h.z, still: 0, side: 0, until: 0 });
   if (w.frame < s.until) return { ...input, moveX: 0, moveZ: s.side as FrameInput['moveZ'] };
   const trying = input.moveX !== 0 || input.moveZ !== 0;
-  s.still = trying && Math.abs(h.x - s.x) < fx(2) ? s.still + 1 : 0;
+  // M29: walking only in depth is moving too (it used to count as stuck, and the sidestep
+  // turned the bot away from a rider waiting low in the arena, forever).
+  const still =
+    input.moveX !== 0 ? Math.abs(h.x - s.x) < fx(2) : trying && Math.abs(h.z - s.z) < fx(1);
+  s.still = still ? s.still + 1 : 0;
   s.x = h.x;
+  s.z = h.z;
   if (s.still >= 30) {
     s.still = 0;
     s.side = h.z < fx(810) ? 1 : -1;
@@ -110,6 +119,14 @@ function stage3Inner(
   if (open >= 0) {
     const d = defs.cases[open]!;
     return toward(w, slot, fx(d.x), fx(d.z + 20));
+  }
+  // M29: hurt after a fight, the bot walks over the beat's food as a player would (food
+  // is eaten by walking over it in a stage run); it used to pass rice lying off its lane.
+  if (h.health * 10 < h.maxHealth * 7) {
+    const food = w.items.find(
+      (i) => i.state === ItemState.Ground && (WEAPONS[i.def]?.provision?.health ?? 0) > 0,
+    );
+    if (food) return toward(w, slot, food.x, food.z);
   }
   return stageBotInput(w, slot, style);
 }

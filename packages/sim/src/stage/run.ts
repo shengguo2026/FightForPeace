@@ -390,11 +390,13 @@ function enterArena(world: World, beat: BeatDef): void {
         u.z = fx(last.z);
       }
     }
+    // M29: every case the run recorded comes back as it was left (sealed, or collected,
+    // disturbed or recovered when the heroes walked on); a continue never resets it.
     for (const c of j.cases) {
-      if (c.beat !== run.beat || c.state !== CaseState.Sealed) continue;
+      if (c.beat !== run.beat) continue;
       const k = o.cases[c.case];
       if (!k) continue;
-      k.state = CaseState.Sealed;
+      k.state = c.state;
       k.disturbed = c.disturbed;
     }
   }
@@ -419,7 +421,13 @@ function recordObjectives(world: World, leaving: boolean): void {
   });
   o.cases.forEach((c, i) => {
     if (c.state !== CaseState.Sealed && !(leaving && c.state !== CaseState.Present)) return;
-    if (j.cases.some((x) => x.beat === run.beat && x.case === i)) return;
+    // M29: a case left unsealed and finished on a replay of the beat updates its record.
+    const had = j.cases.find((x) => x.beat === run.beat && x.case === i);
+    if (had) {
+      had.state = c.state;
+      had.disturbed = c.disturbed;
+      return;
+    }
     j.cases.push({ beat: run.beat, case: i, state: c.state, disturbed: c.disturbed });
   });
 }
@@ -586,19 +594,19 @@ function restoreCheckpoint(world: World): void {
   const frames = run.stats.frames;
   run.stats = { ...cp.stats, frames, downs: run.stats.downs, revives: run.stats.revives };
   Object.assign(run, records(cp));
-  // M28: the checkpoint's journey, keeping every rescue and sealed case since (a continue
-  // never erases a rescue, a condition or evidence, nor lets them happen twice).
+  // M28: the checkpoint's journey, keeping every rescue and case record since (a continue
+  // never erases a rescue, a condition or evidence, nor lets them happen twice). M29: every
+  // case record (not only sealed ones: the record left disturbed stays disturbed) and
+  // Tomas's story moments (the cabin sighting is not shown twice).
   const now = run.journey;
   if (now) {
     const back = cp.journey ? copyJourney(cp.journey) : newJourney();
     for (const r of now.rescues)
       if (!back.rescues.some((x) => x.beat === r.beat && x.unit === r.unit))
         back.rescues.push({ ...r });
-    const sealed = now.cases.filter((c) => c.state === CaseState.Sealed);
-    back.cases = back.cases.filter(
-      (c) => !sealed.some((x) => x.beat === c.beat && x.case === c.case),
-    );
-    for (const c of sealed) back.cases.push({ ...c });
+    back.cases = now.cases.map((c) => ({ ...c }));
+    for (const b of now.story) if (!back.story.includes(b)) back.story.push(b);
+    for (const b of now.storyClear) if (!back.storyClear.includes(b)) back.storyClear.push(b);
     run.journey = back;
   }
   run.capture = null;

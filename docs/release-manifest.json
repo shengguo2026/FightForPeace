@@ -1,9 +1,9 @@
 {
-  "game": "0.28.0",
-  "rulesVersion": "m28",
+  "game": "0.29.0",
+  "rulesVersion": "m29",
   "stateFormat": 19,
   "netProtocol": 2,
-  "rulesHash": 3256075573,
+  "rulesHash": 2899144404,
   "contentHash": 3673914021,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
@@ -32,10 +32,14 @@
     "specials-grabs": 3229184213,
     "stage-rescue": 1936984782,
     "stage2-journey": 2742343020,
+    "stage3-journey": 2481113996,
     "walk-square": 111278467,
     "weapons-environment": 4043799673
   },
-  "acceptance": "docs/review/09-stage2-acceptance.md",
+  "acceptance": [
+    "docs/review/09-stage2-acceptance.md",
+    "docs/review/12-stage3-acceptance.md"
+  ],
   "provenanceFrom": "docs/art/stage2/approved-variants.md",
   "provenance": {
     "bg.stage2.annex.far": "environments/stage2/ENV-ANNEX-FAR.png",

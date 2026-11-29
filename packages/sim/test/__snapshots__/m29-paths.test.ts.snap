@@ -1,0 +1,210 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy, fire 1`] = `
+{
+  "continues": 3,
+  "habit": 0,
+  "lastRunMinutes": 9,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 9,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy, mountain + river 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 10,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 10,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy, mountain 1`] = `
+{
+  "continues": 5,
+  "habit": 0,
+  "lastRunMinutes": 12,
+  "overall": "C",
+  "restarts": 1,
+  "totalMinutes": 26,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy, river + fire 1`] = `
+{
+  "continues": 1,
+  "habit": 0,
+  "lastRunMinutes": 8,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 8,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy, river 1`] = `
+{
+  "continues": 3,
+  "habit": 0,
+  "lastRunMinutes": 11,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 11,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy, wind + fire 1`] = `
+{
+  "continues": 1,
+  "habit": 0,
+  "lastRunMinutes": 8,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 8,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy, wind 1`] = `
+{
+  "continues": 4,
+  "habit": 0,
+  "lastRunMinutes": 11,
+  "overall": "C",
+  "restarts": 2,
+  "totalMinutes": 40,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard, mountain + river 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 18,
+  "overall": "C",
+  "restarts": 2,
+  "totalMinutes": 38,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard, river + fire 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 10,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 10,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard, wind + fire 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 19,
+  "overall": "C",
+  "restarts": 2,
+  "totalMinutes": 38,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, fire 1`] = `
+{
+  "continues": 3,
+  "habit": 0,
+  "lastRunMinutes": 10,
+  "overall": "C",
+  "restarts": 16,
+  "totalMinutes": 148,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, mountain + fire 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 10,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 10,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, mountain + river 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 9,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 9,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, mountain + wind 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 10,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 10,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, mountain 1`] = `
+{
+  "continues": 3,
+  "habit": 0,
+  "lastRunMinutes": 9,
+  "overall": "C",
+  "restarts": 4,
+  "totalMinutes": 47,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, river + fire 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 9,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 9,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, river + wind 1`] = `
+{
+  "continues": 2,
+  "habit": 0,
+  "lastRunMinutes": 9,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 9,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, river 1`] = `
+{
+  "continues": 3,
+  "habit": 1,
+  "lastRunMinutes": 8,
+  "overall": "C",
+  "restarts": 7,
+  "totalMinutes": 76,
+}
+`;
+
+exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, wind + fire 1`] = `
+{
+  "continues": 1,
+  "habit": 0,
+  "lastRunMinutes": 8,
+  "overall": "C",
+  "restarts": 0,
+  "totalMinutes": 8,
+}
+`;

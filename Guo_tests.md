@@ -2124,3 +2124,62 @@ Open `http://localhost:5173/` (or the port Vite prints). Stop the server with `C
 7. **Fire Warden's size:** with the Fire Warden, pick up the quarry hammer (or the axe, the hiking staff, the Hookstaff), stand still, then walk: he keeps the same size; he no longer grows while standing with the hammer and shrinks when he walks. His plain walk matches his idle size too.
 8. **Garran's Hookstaff:** in the Garran fight, take his Hookstaff from him in the first phase (Hookstaff Control). Through the phase change and the rest of the fight he never shows a second Hookstaff: he changes phase with empty hands, and his parry uses his forearms. There is only one Hookstaff in the fight, and he never picks it up again.
 9. **Stage 3 food by walking over it:** in Stage 3, take some damage (or spend Defense or the Attack meter), then walk over a bowl of broth, trail rice or seed cake without pressing J: the hero eats it on the spot, keeps walking, and the eat sound plays. At full Health, Defense and meter the food stays on the ground for later, exactly like the Stage 1 and 2 food.
+
+## M29 · Stage 3 hardening and acceptance (0.29.0)
+
+What's new: the automated Stage 3 acceptance (the whole stage cleared by the bot without cheats, every beat at every difficulty for every hero and pair, checkpoints, rescues, the research record and the invoice across continues, Wi-Fi for all six pairs, German and Chinese screens, performance) and the fixes it found. The record with all numbers is `docs/review/12-stage3-acceptance.md`.
+
+What changed in play:
+
+- **Fewer enemies on Easy and Medium in Stage 3.** Medium had 35 ordinary enemies and Easy 27; the spec asks for about 30 and 22. Seven Medium enemies now start on Hard (Rope across the Trail, Drying Racks, Two Voices, Loose Scaffold, Hammer Line, the Outer Fence's second wave, Ren Xia's Enclosure) and four Easy enemies start on Medium. Now Medium 28, Easy 23. Hard and above are unchanged.
+- **Mounted raiders no longer freeze against scenery.** A rider whose lane crossed the Outer Fence's timber or the Watch Path's post rode into it and stood there for good, so the room never cleared. The ride now ends in front of it.
+- **Garran can't be held forever.** Two heroes hitting him from both sides at the end of his Stagger window could keep him in hitstun for good. The window now ends at the latest one window length later. Solo fights feel the same.
+- **A continue keeps the research record and Tomas's moments.** A record left disturbed or not yet sealed, and the cabin sighting, used to be gone after a continue.
+
+### Get and start the build
+
+To test the branch before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin claude/project-thread-6x1ylm
+git checkout claude/project-thread-6x1ylm
+git pull origin claude/project-thread-6x1ylm
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`.
+
+For the Wi-Fi steps, build the zip on this PC and copy it to the second PC:
+
+```powershell
+pnpm release
+explorer release
+```
+
+### Test steps
+
+Open `http://localhost:5173/` with your profile that has Stage 3 open.
+
+1. **Version and zip:** the corner of the village shows 0.29.0. Unzip `release\FightForPeace-0.29.0.zip`: its `manifest.json` has `"game": "0.29.0"` and lists `12-stage3-acceptance.md`.
+2. **A human run on Easy:** play Stage 3 on Easy from the switchback ride to the invoice without cheats. Note how long it took, how many continues you used and whether anything felt stuck or unfair.
+3. **Wi-Fi with three pairs (two PCs):** start the zip on both PCs (`start.bat`); host on one, join on the other. Play Stage 3 on Medium as Mountain + River, then Wind + Fire, then River + Wind, each at least past the switchback ride and into Qinglan Hamlet. In *Two Voices in the Mist*, while freeing Gao Wen and Tao Min, **pull the network cable or switch Wi-Fi off** on the host for about 10 seconds and back on: the guest takes over, then the host rejoins with the code shown; nothing is duplicated (no second captive, no extra enemy, the rescue counts once).
+4. **Wind Sentinel alone on Medium:** play Stage 3 on Medium with Wind only. The bot reaches Garran but never finishes with Wind alone (known issue K1). Say whether it is too hard for you, and how often you had to start again.
+5. **Continue keeps the record:** on Medium, collect the research record in *Mist over the Beds* and free Gao Wen and Tao Min, then lose all Health in *Loose Scaffold*. After **Continue** you are back at the Loose Scaffold checkpoint, and the pause menu or results still count the record and both rescues. Lose all continues once: the stage starts again at the switchback ride with an empty record.
+6. **Fewer enemies:** on Medium, *Rope across the Trail*, *Two Voices* and *Loose Scaffold* (`?stage=3&beat=3&difficulty=medium`, `beat=8`, `beat=9`) have one bandit fewer than before. Say if Medium now feels too light.
+7. **Gamepad and German keyboard:** with a real controller, start Stage 3 solo, press **A** once, then **Start** → **Elder's Secrets**, choose **Steady Ride** with the D-pad and A, go down to **I understand** and **Done**. Ride the switchback: the horse never crashes, and the results show Cheat-Assisted without a grade. Then switch to Deutsch with the QWERTZ layout: the riding move list names the right keys (Y and Z swapped).
+8. **Hard and Ultimate look:** play the Watch Path (`?stage=3&beat=6&difficulty=hard`, then `difficulty=ultimate`), the Outer Fence (`beat=14`) and Garran (`beat=17`). On Hard there is no Ridge Stalker or Pack Captain on the Watch Path; on Ultimate both are there and their attacks can be read before they hit. A mounted raider on the Outer Fence stops at the fence instead of standing in it. In co-op (join Player 2 with Numpad 4), hit Garran from both sides during his Stagger: he always gets up again.
+9. **Chinese and German screens:** in 简体中文 and Deutsch, open the Museum, the Store wardrobe, the stage select (Stage 3) and What's New, then play the switchback ride and the terrace to the results. No text runs out of its box and nothing shows in English.
+10. **Low-end laptop:** start the zip on the oldest laptop you have and play the Outer Fence on Ultimate in co-op (`?stage=3&beat=14&difficulty=ultimate`). The game stays at normal speed; **Settings → System check** shows the measured frame time.

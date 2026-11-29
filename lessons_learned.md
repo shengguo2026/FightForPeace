@@ -438,3 +438,24 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 
 - **What happened:** the English stage, beat, arena, corridor, achievement, Store and Academy names come from the data files and are complete at once; their Chinese and German live in the milestone's strings file and are easy to forget. The catalogue test (`tests/lint/catalogues.test.ts`) lists every missing key.
 - **Rule:** run the catalogue test right after the data is in, and take every agreed name from the spec's name tables (Stage 3 §22.3–§22.5) exactly.
+
+## O · Found while hardening Stage 3 (M29)
+
+### O1 · A sweep over every beat, difficulty and line-up finds traps a single run never meets
+
+- **What happened:** the progression sweep (17 beats × 5 difficulties × 10 line-ups) stopped twice for good. A mounted raider whose lane crossed solid scenery (the Outer Fence's timber, the Watch Path's post) rode into it and stood there, so the arena never cleared. And two heroes hitting Garran from both sides during a closing Stagger window kept him in hitstun forever: the window waited for him to get up, and he never could.
+- **Fix:** a rider's pass ends in front of solid scenery as it does at the arena edge (`shared/riders.ts`); a closing Stagger window waits at most one more window length (`enemies/boss.ts`), so solo fights and the golden replays keep their timing.
+- **Rule:** any "wait until X" in the simulation gets an upper bound, and each stage keeps a sweep from every beat in co-op as well as solo.
+
+### O2 · A continue must keep everything the record already shows
+
+- **What happened:** after a continue, a research record left disturbed or unsealed, and Tomas's cabin moment, were gone: the checkpoint restore kept only sealed cases and the story flags of the checkpoint itself, so the beat played them again as new.
+- **Fix:** a continue keeps every case record and story moment of the run; a case comes back in the state it was left, and a later seal updates the record (`stage/run.ts`).
+- **Rule:** a checkpoint test continues once in each segment and compares rescues, cases and story with the moment before the defeat, not only with the checkpoint.
+
+### O3 · Count the population against the spec before tuning anything else
+
+- **What happened:** no solo bot could finish Stage 3 on Medium. The arenas had 35 ordinary enemies on Medium and 27 on Easy, where the spec asks for about 30 and 22; with Health carried between seventeen beats, the extra fights added up.
+- **Fix:** seven Medium extras start on Hard and four Easy enemies on Medium (Medium 28, Easy 23). The bot also walks to food when its Health is low, as a player would.
+- **Rule:** the balance pass starts with a count of enemies per difficulty against the spec's numbers; only then tune enemy values.
+

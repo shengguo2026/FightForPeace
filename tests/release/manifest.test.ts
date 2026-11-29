@@ -45,7 +45,7 @@ function build() {
     contentHash: contentHash(),
     cheatRegistryHash: cheatRegistryHash(),
     goldenReplays: golden,
-    acceptance: 'docs/review/09-stage2-acceptance.md',
+    acceptance: ['docs/review/09-stage2-acceptance.md', 'docs/review/12-stage3-acceptance.md'],
     provenanceFrom: 'docs/art/stage2/approved-variants.md',
     provenance,
   };

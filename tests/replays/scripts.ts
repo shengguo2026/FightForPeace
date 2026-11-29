@@ -20,6 +20,7 @@ import {
 } from '@ffp/sim';
 import { botInput } from '../../packages/sim/test/arenaBot';
 import { stageBotInput } from '../../packages/sim/test/stageBot';
+import { stage3BotInput } from '../../packages/sim/test/stage3Bot';
 import { GreenhouseBot, runBots } from '../../packages/sim/test/greenhouseBot';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
@@ -925,6 +926,40 @@ export const stage2Script: ReplayScript = {
   frames: stage2Journey(),
 };
 
+/**
+ * M29: Stage 3 in the Moonbell Basin with Mountain Guardian and River Shield (Stage 3 bots,
+ * Easy): Mist over the Beds (the research record case collected and sealed, Tomas on the
+ * radio) and Two Voices in the Mist (Gao Wen and Tao Min freed and walked to shelter), then
+ * the fade into the Echo Quarry (Checkpoint 3).
+ */
+const stage3Options: WorldOptions = {
+  stage: 'stage3',
+  beat: 6,
+  heroes: ['mountain', 'river'],
+  difficulty: 'easy',
+};
+function stage3Journey(): FrameInput[][] {
+  const w = createWorld(29, stage3Options);
+  const frames: FrameInput[][] = [];
+  for (let i = 0; i < 9000 && w.run!.beat < 8; i += 1) {
+    const f = [stage3BotInput(w, 0), stage3BotInput(w, 1)];
+    frames.push(f);
+    step(w, f);
+  }
+  for (let i = 0; i < 120; i += 1) {
+    const f = [stage3BotInput(w, 0), stage3BotInput(w, 1)];
+    frames.push(f);
+    step(w, f);
+  }
+  return frames;
+}
+export const stage3Script: ReplayScript = {
+  name: 'stage3-journey',
+  seed: 29,
+  options: stage3Options,
+  frames: stage3Journey(),
+};
+
 export const SCRIPTS = [
   walkSquare,
   dashJump,
@@ -944,6 +979,7 @@ export const SCRIPTS = [
   greenhouseScript,
   marekScript,
   stage2Script,
+  stage3Script,
 ];
 
 export type { ReplayLog };
