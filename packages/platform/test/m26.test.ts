@@ -118,7 +118,8 @@ test('story gates: locked before, Not installed after for planned content, open 
   expect(missionState(s2, storm)).toBe('locked');
   // Stage 3 is beyond the built stages: its completion record opens the gate.
   const s3 = withStages('stage1', 'stage2', 'stage3');
-  expect(missionState(s3, storm)).toBe('notInstalled');
+  // M30: Storm over Qinglan is in this build.
+  expect(missionState(s3, storm)).toBe('open');
   expect(missionState(s3, pkg('curated.no-escape-at-reedwater'))).toBe('notInstalled');
   expect(missionState(s3, pkg('curated.medicine-road'))).toBe('locked');
   expect(missionState(s3, pkg('curated.lab-sealed-case'))).toBe('open');
@@ -157,7 +158,8 @@ test('hero eligibility: fixed participants, a pool, any unique hero', () => {
   const p = withStages('stage1', 'stage2', 'stage3');
   expect(launchBlock(p, pkg('curated.lab-sealed-case'), 2)).toBe('players');
   expect(launchBlock(p, pkg('curated.lab-sealed-case'), 1)).toBeNull();
-  expect(launchBlock(p, pkg('curated.storm-over-qinglan'), 1)).toBe('notInstalled');
+  expect(launchBlock(p, pkg('curated.no-escape-at-reedwater'), 1)).toBe('notInstalled');
+  expect(launchBlock(p, pkg('curated.storm-over-qinglan'), 1)).toBeNull();
 });
 
 test("a Chronicle's first clear authenticates it and opens its Remix; Remix records stay apart", () => {

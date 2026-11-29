@@ -30,6 +30,7 @@ export * from './media/events';
 export * from './media/stage1';
 export * from './media/stage2';
 export * from './media/stage3';
+export * from './media/storm';
 export * from './media/codedSfx';
 export * from './media/stage3Sounds';
 export * from './media/voice';

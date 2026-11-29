@@ -92,15 +92,16 @@ describe('M27 art', () => {
         const f = heroOf(w, 0)!;
         claim(w, f, spawnItem(w, weaponIndex(weapon), f.x, f.z));
         f.state = MoveState.Idle;
-        expect(drawable(f)).toBe(`hero.${h.id}.sheet.${sheet}`);
+        // M30: the base outfit draws the base twins of the Stage 3 sheets (outfit matrix).
+        expect(drawable(f)).toBe(`hero.${h.id}.base.sheet.${sheet}`);
         f.state = MoveState.Walk;
-        expect(drawable(f, 10)).toBe(`hero.${h.id}.sheet.${sheet}-walk`);
+        expect(drawable(f, 10)).toBe(`hero.${h.id}.base.sheet.${sheet}-walk`);
         expect(pick.heldProp(f)).toBeNull();
         kitOf(f)!.actions.forEach((a, i) => {
           if (!a.pose.startsWith('weapon.')) return;
           startAction(f, i);
           f.stateFrame = 1;
-          expect(drawable(f), a.id).toBe(`hero.${h.id}.sheet.${sheet}`);
+          expect(drawable(f), a.id).toBe(`hero.${h.id}.base.sheet.${sheet}`);
         });
       }
     }

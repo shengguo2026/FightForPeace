@@ -64,6 +64,8 @@ const requests = new WeakMap<World, PickupRequest[]>();
 export function pickupEligible(world: World, f: Fighter, item: Item): boolean {
   if (item.state !== ItemState.Ground) return false;
   if (item.fuseAt !== undefined) return false;
+  // M30: boss-only equipment on the ground is evidence (Mara's hook), never a pickup.
+  if (WEAPONS[item.def]?.bossOnly) return false;
   return item.reserveFor === 0 || item.reserveFor === f.id || world.frame >= item.reserveUntil;
 }
 

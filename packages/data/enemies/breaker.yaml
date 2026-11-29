@@ -1,0 +1,73 @@
+# Timber Breaker (Storm spec §11.1, §11.3): slow heavy pressure with a wooden maul and long
+# recoveries. The second role with objective authority: its warned objective strike (the maul
+# held high, then brought down on timber, the anchor or a stabilization) is a hostile channel
+# (`kits: [breaker]`), readable and interruptible. M30 candidates.
+id: breaker
+name: Timber Breaker
+bodyWidth: 76
+actions:
+  - id: maul-swing
+    name: Maul Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 5, recovery: 30, blockstun: 16 }
+    hitbox: { x: 20, w: 140, y: 100, h: 150, depth: 38 }
+    damage: 58
+    reaction: { kind: knockback, hitstun: 24, push: 10 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable, impact]
+
+  - id: maul-drop
+    name: Maul Drop
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 26, active: 4, recovery: 36, blockstun: 16 }
+    hitbox: { x: 20, w: 130, y: 0, h: 220, depth: 40 }
+    damage: 66
+    reaction: { kind: knockdown, hitstun: 28, push: 4, lift: 4 }
+    costs: { stun: 16, scale: 14, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: maul-charge
+    name: Shoulder Charge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: [3, 8, 3], recovery: 32, blockstun: 16 }
+    hitbox: { x: 20, w: 120, y: 80, h: 190, depth: 40 }
+    damage: 56
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 14, scale: 12, guard: 16 }
+    meter: 0
+    tags: [counterable, impact]
+    moves:
+      - { from: 10, to: 30, forward: 6 }
+
+profile:
+  role: pressure
+  health: 520
+  walk: { x: 2, z: 1.5 }
+  perception: 4
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 28 }
+  morale: { breakAt: 15, shaken: 30 }
+  weapons: opportunistic
+  firearms: false
+  attacks:
+    - { action: maul-swing, threat: 22, cooldown: 180 }
+    - { action: maul-drop, threat: 26, cooldown: 280, minDifficulty: medium }
+    - { action: maul-charge, threat: 28, cooldown: 320, minDifficulty: hard }
+
+variants:
+  - id: breaker-elite
+    name: Timber Breaker Foreman
+    minDifficulty: hard
+    health: 580
+    defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 28 }
+  - id: breaker-master
+    name: Timber Breaker Splitter
+    minDifficulty: ultimate
+    health: 600
+    defense:
+      { tier: specialist, guard: { every: 2, of: 1 }, breaker: true, guardHold: 28, cooldown: 300 }

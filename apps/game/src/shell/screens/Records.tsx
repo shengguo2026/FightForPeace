@@ -3,6 +3,7 @@ import {
   STORY_STAGE1,
   achievementProgress,
   masteryLevel,
+  profileRewards,
   stageOfContent,
   stageOpen,
 } from '@ffp/platform';
@@ -78,6 +79,23 @@ export function RecordsScreen({ shell }: { shell: Shell }) {
                 })}
               </div>
             ))}
+            {profileRewards(p).length > 0 ? (
+              <>
+                <h2>{t('m30.rewardsTitle')}</h2>
+                {profileRewards(p).map((r) => (
+                  <div class="ffp-hint" data-testid="record-reward" data-reward={r.id}>
+                    {r.kind === 'emblem' ? (
+                      <img
+                        src={ART('badge-rescue-knot')}
+                        alt=""
+                        style={{ width: '40px', height: '40px', verticalAlign: 'middle' }}
+                      />
+                    ) : null}{' '}
+                    <b>{t(`reward.${r.id}` as TextId)}</b> · {t(`m30.reward.${r.kind}` as TextId)}
+                  </div>
+                ))}
+              </>
+            ) : null}
             <h2>{t('records.achievements')}</h2>
             {ACHIEVEMENTS.filter((a) => {
               // M21: a later stage's achievements show once that stage is open (no spoilers).

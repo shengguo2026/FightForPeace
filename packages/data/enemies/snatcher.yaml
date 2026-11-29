@@ -1,0 +1,73 @@
+# Relief Snatcher (Storm spec §11.1, §11.3): a fast carrier and route pressure in a grey poncho.
+# One of the two roles with objective authority: it works the warned hostile channels
+# (`kits: [snatcher]`): a crouched reach for a marked relief crate or the clinic case, readable
+# and interruptible. In combat it darts in with a palm shove and dodges away. M30 candidates.
+id: snatcher
+name: Relief Snatcher
+bodyWidth: 62
+actions:
+  - id: palm-shove
+    name: Quick Palm Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 16, blockstun: 10 }
+    hitbox: { x: 20, w: 105, y: 120, h: 120, depth: 32 }
+    damage: 28
+    reaction: { kind: knockback, hitstun: 16, push: 8 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: slide-in
+    name: Mud Slide
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 5, recovery: 22, blockstun: 12 }
+    hitbox: { x: 15, w: 130, y: 0, h: 70, depth: 32 }
+    damage: 32
+    reaction: { kind: knockdown, hitstun: 22, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 3, to: 18, forward: 6 }
+
+  - id: side-dodge
+    name: Side Dodge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 2, active: 1, recovery: 20 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: []
+    note: 'A retreat with no invulnerability.'
+    moves:
+      - { from: 1, to: 14, forward: -6 }
+
+profile:
+  role: flanker
+  health: 210
+  walk: { x: 5.5, z: 3.5 }
+  perception: 3
+  ring: 380
+  defense: { tier: basic, evade: { every: 3, of: 1, action: side-dodge } }
+  morale: { breakAt: 25, shaken: 45 }
+  weapons: never
+  firearms: false
+  attacks:
+    - { action: palm-shove, threat: 10, cooldown: 90 }
+    - { action: slide-in, threat: 16, cooldown: 200, minDifficulty: medium }
+
+variants:
+  - id: snatcher-elite
+    name: Relief Snatcher Runner
+    minDifficulty: hard
+    health: 240
+  - id: snatcher-master
+    name: Relief Snatcher Fox
+    minDifficulty: ultimate
+    health: 250
+    defense: { tier: basic, evade: { every: 2, of: 1, action: side-dodge } }

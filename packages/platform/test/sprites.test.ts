@@ -57,7 +57,7 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 /** M22: Stage 2 mounted hero sheets and the bikes are 2x2 grids (wide 576 px mounted cells). */
 // M27: the Stage 3 horse sheets and the Mounted Raider's bandit horse too.
 const TWO_BY_TWO =
-  /^(hero\.\w+\.sheet\.(mount|horse)-|prop\.s2-bike-|enemy\.rider3?\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
+  /^(hero\.\w+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|enemy\.rider3?\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {
@@ -437,4 +437,53 @@ test('every enemy kit and variant has approved sheets', () => {
     })
     .map((k) => k.id);
   expect(missing).toEqual([]);
+});
+
+test('Mara never shows the Recovery Hook once it is gone', () => {
+  // Guo, 2026-11-29: in the last phase Mara briefly raised the hook again. The HIT cells
+  // 0-2 and DEFENSE 0-3 draw the whole hook; only Recovery Hook Control holding it may.
+  const mara = (state: number, item: number, phase: number) => {
+    const f = heroOf(createWorld(1, { heroes: ['mountain'] }), 0)!;
+    f.team = 'enemy';
+    f.hero = ENEMIES.findIndex((e) => e.id === 'mara');
+    f.wkit = -1;
+    f.item = item;
+    f.state = state as MoveState;
+    f.stun = 10;
+    const boss = { id: f.id, phase, look: 0, shift: 0, shiftFrames: 1, stagger: 0 };
+    return pick.fighter(f, 0, boss as never)!;
+  };
+  const hook = (p: { sheet: string; cell: number }) =>
+    (p.sheet.endsWith('.hit') && p.cell <= 2) ||
+    (p.sheet.endsWith('.defense') && p.cell <= 3) ||
+    p.sheet.endsWith('.hook-a') ||
+    p.sheet.endsWith('.hook-b');
+  const states = [MoveState.Guard, MoveState.Blockstun, MoveState.Hitstun, MoveState.Launched];
+  for (const st of states) {
+    expect(hook(mara(st, 1, 0)), `armed ${st}`).toBe(true);
+    for (const [item, phase] of [
+      [0, 0],
+      [1, 1],
+      [0, 1],
+      [1, 2],
+      [0, 2],
+    ] as const)
+      expect(hook(mara(st, item, phase)), `state ${st} item ${item} phase ${phase}`).toBe(false);
+  }
+});
+
+test('Mara steps on her handle walk once the hook is gone', () => {
+  // Guo, 2026-11-29: after the jam her legs never moved (one stance cell while walking).
+  for (const phase of [1, 2]) {
+    const f = heroOf(createWorld(1, { heroes: ['mountain'] }), 0)!;
+    f.team = 'enemy';
+    f.hero = ENEMIES.findIndex((e) => e.id === 'mara');
+    f.wkit = -1;
+    f.item = 0;
+    f.state = MoveState.Walk;
+    const boss = { id: f.id, phase, look: 0, shift: 0, shiftFrames: 1, stagger: 0 };
+    const picks = [0, 9, 18, 27, 36, 45].map((t) => pick.fighter(f, t, boss as never)!);
+    expect(picks[0]!.sheet, `phase ${phase}`).toBe('enemy.mara.sheet.walk-handle');
+    expect(new Set(picks.map((p) => p.cell)).size, `phase ${phase}`).toBeGreaterThan(2);
+  }
 });

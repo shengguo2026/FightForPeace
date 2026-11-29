@@ -232,7 +232,12 @@ export function MissionScreen({ shell }: { shell: Shell }) {
   };
   const legacy = hasLegacy(p, m);
   return (
-    <Screen bg={ART('menu-bg')} dim align="start" testId="mission-card">
+    <Screen
+      bg={ART(m.stage === 'storm' ? 'keyart-sq-card' : 'menu-bg')}
+      dim
+      align="start"
+      testId="mission-card"
+    >
       <Panel style={{ ...FRAME[m.family], width: '760px', maxHeight: '88vh', overflow: 'auto' }}>
         <div class="ffp-hint">{familyName(m.family)}</div>
         <h1 class="ffp-title" data-testid="card-title">

@@ -114,6 +114,8 @@ function stage3Inner(
       c.state === CaseState.Present ||
       c.state === CaseState.Disturbed ||
       (style.seal !== false &&
+        // M30: an optional case (a group's recovery) is done once collected.
+        !defs.cases[o.cases.indexOf(c)]?.optional &&
         (c.state === CaseState.Collected || c.state === CaseState.Recovered)),
   );
   if (open >= 0) {

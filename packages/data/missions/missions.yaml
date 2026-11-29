@@ -98,8 +98,8 @@ packages:
     players: [1, 2]
     heroes: { pool: [mountain, river, wind, fire] }
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M30
+    status: available
+    launch: { stage: storm }
   - id: curated.no-escape-at-reedwater
     version: 1
     family: curated

@@ -8,6 +8,10 @@ import {
   STAGE3_AMBIENCE,
   STAGE3_BEAT_MUSIC,
   STAGE3_ROOM_AREA,
+  MARA_CUE,
+  STORM_AMBIENCE,
+  STORM_BEAT_MUSIC,
+  STORM_ROOM_AREA,
 } from '@ffp/platform';
 import {
   ARENAS,
@@ -108,6 +112,35 @@ function stage3Music(c: MusicContext, beatId: string): { cue: string; state: str
   return danger && m.danger ? m.danger : m.combat;
 }
 
+/** M30: the Storm over Qinglan area of the arena the world is in (null: none). */
+export function stormArea(world: World): string | null {
+  const id = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
+  return id ? (STORM_ROOM_AREA[id] ?? null) : null;
+}
+
+/**
+ * M30: Hands through the Rain. At the turnout Mara's cue follows her phase (Recovery Hook,
+ * Pry-Bar Clinch, Brake Release) and her capture; elsewhere each beat has an explore and a
+ * combat cue, and Guide Them Home while a hostile action is under way. The results play
+ * Shelter Lights.
+ */
+function stormMusic(c: MusicContext, beatId: string): { cue: string; state: string } | null {
+  const w = c.world;
+  const run = w.run!;
+  if (c.results) return { cue: 'mus.storm.shelter-lights', state: 'ending' };
+  const boss = w.encounter?.boss;
+  if (beatId === 'mara') {
+    if (!boss || boss.capture > 0 || run.phase === RunPhase.Complete)
+      return boss ? { cue: MARA_CUE, state: 'capture' } : null;
+    return { cue: MARA_CUE, state: ['hook', 'clinch', 'brake'][boss.phase] ?? 'brake' };
+  }
+  const m = STORM_BEAT_MUSIC[beatId];
+  if (!m) return null;
+  if (run.phase !== RunPhase.Locked) return m.explore;
+  const danger = w.objectives?.channels.some((x) => x.phase === ChannelPhase.Working) ?? false;
+  return danger && m.danger ? m.danger : m.combat;
+}
+
 /**
  * M13: which cue and state of the Stage 1 score plays now. Menus play the title state;
  * cinematics play their own (or nothing, when the clips carry their own sound); in the
@@ -128,6 +161,7 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   const beat = STAGES[run.stage]?.beats[run.beat];
   if (STAGES[run.stage]?.id === 'stage2') return beat ? stage2Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage3') return beat ? stage3Music(c, beat.id) : null;
+  if (STAGES[run.stage]?.id === 'storm') return beat ? stormMusic(c, beat.id) : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;
@@ -148,6 +182,8 @@ export function ambienceFor(c: MusicContext): string | null {
   if (screen !== 'game' && screen !== 'lab') return null;
   const area = stage2Area(c.world);
   if (area) return STAGE2_AMBIENCE[area] ?? null;
+  const sq = stormArea(c.world);
+  if (sq) return STORM_AMBIENCE[sq] ?? null;
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

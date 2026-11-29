@@ -1,9 +1,12 @@
 Fight For Peace @VERSION@ - portable build
 ==========================================
 
-Stage 1 "The Broken Water Pact", the village menu and the Combat Lab (milestone M12),
-played in your browser from this folder. Menus and subtitles in English, Simplified
-Chinese and German. The version is shown in the lower right corner of the game.
+Release 1 (0.30.0): Stage 1 "The Broken Water Pact", Stage 2 "Prosperity under Siege",
+Stage 3 "Shadows over the Herb Mountain" and the Curated Mission "Storm over Qinglan" (on
+the Mission Hub once Stage 3 is complete), with the village menu, the Museum, the Academy
+and the Combat Lab, played in your browser from this folder. Menus and subtitles in
+English, Simplified Chinese and German. The version is shown in the lower right corner of
+the game.
 
 Start
 -----

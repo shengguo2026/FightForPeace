@@ -11,6 +11,8 @@ import {
   STAGE2_MUSIC,
   STAGE3_CHAPTERS,
   STAGE3_MUSIC,
+  STORM_CHAPTERS,
+  STORM_MUSIC,
   dossierView,
   museumState,
   openDossierPage,
@@ -30,7 +32,7 @@ import { ART, Button, Panel, Screen } from '../ui';
 export const museumListen = signal<{ cue: string; state: string } | null>(null);
 
 /** Music entries reuse the score's localized cue titles (the cue's `title`). */
-const SCORE = [...STAGE1_MUSIC, ...STAGE2_MUSIC, ...STAGE3_MUSIC];
+const SCORE = [...STAGE1_MUSIC, ...STAGE2_MUSIC, ...STAGE3_MUSIC, ...STORM_MUSIC];
 
 /** The localized name of a Museum entry. */
 export function entryName(e: MuseumEntryDef): string {
@@ -46,6 +48,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   'cine.stage1.ending': STAGE1_ENDING,
   ...Object.fromEntries(STAGE2_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE3_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(STORM_CHAPTERS.map((c) => [c.id, c])),
 };
 
 /** The ending as the best outcome (the Museum shows the whole story). */
@@ -56,6 +59,7 @@ const BEST = {
   cluesTotal: 1,
   preservation: 0,
   rescueCritical: 0,
+  rescueStrained: 0,
 };
 
 /**

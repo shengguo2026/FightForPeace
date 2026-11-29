@@ -726,6 +726,8 @@ export const WeaponSchema = T.Object(
     // --- M24 shared systems -------------------------------------------------------------
     /** Scenery tags its strikes open at once (pry bar, tire iron). */
     opens: T.Optional(T.Array(T.String({ pattern: '^[a-z][a-z0-9-]*$' }), { maxItems: 8 })),
+    /** M30: boss-only equipment (Mara's recovery hook): loose, it is evidence, never a pickup. */
+    bossOnly: T.Optional(T.Boolean()),
     /** Moving-hazard tags its strikes may redirect during their warning (hook pole). */
     redirects: T.Optional(T.Array(T.String({ pattern: '^[a-z][a-z0-9-]*$' }), { maxItems: 8 })),
     /** Heavy weapon: what the holder cannot do and its walk speed (percent). */
@@ -1238,6 +1240,13 @@ const AreaId = T.Union([
   T.Literal('terrace'),
   T.Literal('signalhut'),
   T.Literal('shelter'),
+  // M30: Storm over Qinglan areas (environments/storm), drawn as bg.storm.<area>.<layer>.
+  T.Literal('staging'),
+  T.Literal('runoff'),
+  T.Literal('stormbridge'),
+  T.Literal('tunnel'),
+  T.Literal('turnout'),
+  T.Literal('storehouse'),
 ]);
 const Backdrop = T.Union([T.Literal('layers'), T.Literal('plate')]);
 const Spot = T.Object({ x: T.Integer(), z: T.Integer() }, { additionalProperties: false });
@@ -1620,7 +1629,13 @@ export const MissionsSchema = T.Object(
           difficulties: T.Array(MissionDifficulty, { minItems: 1, maxItems: 5 }),
           status: T.Union([T.Literal('available'), T.Literal('planned')]),
           milestone: T.Optional(T.String({ pattern: '^M[0-9]+$' })),
-          launch: T.Optional(T.Object({ arena: KitId }, { additionalProperties: false })),
+          /** An arena (a one-room mission) or, from M30, a stage file (a journey mission). */
+          launch: T.Optional(
+            T.Union([
+              T.Object({ arena: KitId }, { additionalProperties: false }),
+              T.Object({ stage: KitId }, { additionalProperties: false }),
+            ]),
+          ),
           lab: T.Optional(T.Boolean()),
         },
         { additionalProperties: false },
@@ -1654,6 +1669,7 @@ export function loadMissions(
   heroIds: readonly string[],
   arenaIds: readonly string[],
   file = 'missions.yaml',
+  stageIds: readonly string[] = [],
 ): unknown {
   const d = validate(MissionsSchema, source, file) as Static<typeof MissionsSchema>;
   const problems: string[] = [];
@@ -1692,7 +1708,10 @@ export function loadMissions(
     if (new Set(m.difficulties).size !== m.difficulties.length) at('difficulties repeat');
     if (m.status === 'available') {
       if (!m.launch) at('an available package names the arena it launches');
-      else if (!arenaIds.includes(m.launch.arena)) at(`launches unknown arena "${m.launch.arena}"`);
+      else if ('arena' in m.launch && !arenaIds.includes(m.launch.arena))
+        at(`launches unknown arena "${m.launch.arena}"`);
+      else if ('stage' in m.launch && !stageIds.includes(m.launch.stage))
+        at(`launches unknown stage "${m.launch.stage}"`);
       if (typeof m.heroes === 'object') {
         const list = 'pool' in m.heroes ? m.heroes.pool : m.heroes.fixed;
         for (const h of list) if (!heroIds.includes(h)) at(`unknown hero "${h}"`);
@@ -1737,7 +1756,8 @@ export function loadMissions(
       difficulties: [...m.difficulties],
       status: m.status,
       milestone: m.milestone ?? null,
-      arena: m.launch?.arena ?? null,
+      arena: m.launch && 'arena' in m.launch ? m.launch.arena : null,
+      stage: m.launch && 'stage' in m.launch ? m.launch.stage : null,
       lab: m.lab ?? false,
     })),
     storyChoices: d.storyChoices.map((c) => ({
@@ -1772,6 +1792,8 @@ const ArenaObjectives = T.Object(
               ),
               { minItems: 1, maxItems: 8 },
             ),
+            /** M30: frames other hostile actions against it wait after one completes. */
+            grace: T.Optional(T.Integer({ minimum: 0, maximum: 3600 })),
           },
           { additionalProperties: false },
         ),
@@ -1789,6 +1811,10 @@ const ArenaObjectives = T.Object(
             collect: HoldFrames,
             seal: HoldFrames,
             recover: HoldFrames,
+            /** M30: the unit whose condition this optional case lifts once (a recovery). */
+            recovers: T.Optional(ObjId),
+            /** M30: optional (one hold, never sealed; the exit does not wait for it). */
+            optional: T.Optional(T.Boolean()),
           },
           { additionalProperties: false },
         ),
@@ -1929,6 +1955,7 @@ function convertObjectives(o: Static<typeof ArenaObjectives>, kits: readonly str
       cheer: u.cheer ?? 40,
       speed: u.speed,
       route: u.route.map((p) => ({ x: p.x, z: p.z, wait: p.wait ?? false })),
+      grace: u.grace ?? 0,
     })),
     cases: cases.map((c) => ({ ...c })),
     channels: (o.channels ?? []).map((c) => {
@@ -2079,6 +2106,9 @@ export const StageSchema = T.Object(
                 T.Literal('capture'),
                 T.Literal('combat'),
                 T.Literal('branches'),
+                // M30 (Storm §17): route and relief protection, active-time efficiency.
+                T.Literal('route'),
+                T.Literal('efficiency'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -2836,6 +2866,7 @@ export function compileWeapon(w: WeaponYaml): unknown {
     },
     opens: w.opens ?? [],
     redirects: w.redirects ?? [],
+    bossOnly: w.bossOnly ?? false,
     restrict: {
       jump: w.restrict?.jump ?? false,
       grab: w.restrict?.grab ?? false,
@@ -3085,6 +3116,11 @@ const MuseumUnlock = T.Union([
   T.Literal('complete'),
   T.Literal('open'),
   T.Object({ branch: KitId }, { additionalProperties: false }),
+  // M30: unlocked by a Curated Mission's clear (and, with `branch`, its completed branch).
+  T.Object(
+    { mission: T.String({ pattern: '^[a-z]+\\.[a-z0-9.-]+$' }), branch: T.Optional(KitId) },
+    { additionalProperties: false },
+  ),
 ]);
 const RUN_STATS = [
   'bestHits',
@@ -3225,6 +3261,9 @@ const ProgressionYaml = T.Object(
                   'rescues',
                   'steady',
                   'dossier',
+                  // M30 Storm over Qinglan rules (spec §18).
+                  'recoveries',
+                  'brake',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),
@@ -3402,8 +3441,14 @@ const ProgressionYaml = T.Object(
 type ProgressionYaml = Static<typeof ProgressionYaml>;
 
 /** M21: an unlock rule as data: { kind, branch } (branch only for branch rules). */
-function unlockOf(u: Static<typeof MuseumUnlock>): { kind: string; branch: string | null } {
-  return typeof u === 'string' ? { kind: u, branch: null } : { kind: 'branch', branch: u.branch };
+function unlockOf(u: Static<typeof MuseumUnlock>): {
+  kind: string;
+  branch: string | null;
+  mission?: string;
+} {
+  if (typeof u === 'string') return { kind: u, branch: null };
+  if ('mission' in u) return { kind: 'mission', branch: u.branch ?? null, mission: u.mission };
+  return { kind: 'branch', branch: u.branch };
 }
 
 /** Validates progression.yaml against the heroes it names. */
@@ -4639,6 +4684,15 @@ export const FROZEN_WEAPONS = [
   'trail-rice.yaml',
   'vegetable-broth.yaml',
   'wood-axe.yaml',
+  // M30 Storm over Qinglan weapons and food (frozen in their order: later files append).
+  'citrus-water.yaml',
+  'mara-hook.yaml',
+  'rescue-hook-pole.yaml',
+  'rescue-meal.yaml',
+  'rice-porridge.yaml',
+  'sesame-bar.yaml',
+  'utility-hook.yaml',
+  'wooden-cudgel.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -4674,6 +4728,14 @@ export const FROZEN_ENEMIES = [
   'raider.yaml',
   'stalker.yaml',
   'trapper.yaml',
+  // M30 Storm over Qinglan looters and Mara Venn.
+  'brawler.yaml',
+  'breaker.yaml',
+  'caller.yaml',
+  'hooklooter.yaml',
+  'mara.yaml',
+  'rainfeinter.yaml',
+  'snatcher.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */
@@ -4925,6 +4987,18 @@ export function generate(
       ),
     );
   for (const f of late) {
+    // M30: a later stage file's encounters (encounters/<same name>) load right before it,
+    // after every arena already listed (Stage 3's own file loaded above, before its stage).
+    const enc = encounters && basename(f) !== 'stage3.yaml' ? join(encounters, basename(f)) : null;
+    if (enc && existsSync(enc))
+      arenas.push(
+        ...loadArenas(
+          readFileSync(enc, 'utf8'),
+          kitIds,
+          basename(f),
+          weaponYaml.map((w) => w.id),
+        ),
+      );
     const ids = (arenas as { id: string }[]).map((a) => a.id);
     const out = loadStage(
       readFileSync(f, 'utf8'),
@@ -5056,6 +5130,7 @@ export function generate(
         heroIds,
         (arenas as { id: string }[]).map((a) => a.id),
         basename(missionsFile),
+        (stages as { id: string }[]).map((s) => s.id),
       )
     : { timeline: [], packages: [], storyChoices: [] };
   return `// GENERATED by packages/data/src/generate.ts from packages/data/heroes/*.yaml,

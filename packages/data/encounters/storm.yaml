@@ -1,0 +1,464 @@
+# M30 · Curated Mission *Storm over Qinglan*: the journey's encounters (Storm spec §6–§16,
+# plan decisions 2–8). Each arena is one arena beat of stages/storm.yaml. Loaded right before
+# that stage file, after every earlier arena (arena indices only ever append, lesson G1).
+# Pixels and frames at 60 Hz; every number is a Combat Lab candidate.
+#
+# Rescue groups (decision 3): each group is shown by its lead as one protected unit on the
+# M25 `rescue` ladder: Dr. Lu Ya (the Runoff clinic), Bao Shun (the bridge households) and the
+# schoolteacher (the tunnel shelter). Only the Relief Snatcher and the Timber Breaker work
+# hostile channels (`kits:`); channel starts are staggered so solo play meets one at a time.
+# A unit's `grace` pushes its other channels back after one completes (decision 4).
+#
+# Each group has one optional contextual recovery (decision 5): a `relief` case with
+# `recovers:` (a single hold, never required by the exit). The bridge anchor is the one
+# mandatory case (`anchor` outcomes, decision 6); the Timber Breaker's warned strike threatens
+# it and fastening it again stabilizes it.
+#
+# Pickups (decision 7): the Rescue Hook Pole in the yard (it alone redirects the warned debris
+# and timber, and halves every objective hold while held); the Wooden Cudgel and the Short
+# Utility Hook lie where the Pass Brawlers and Hook Looters first appear (the enemies carry
+# them in the art; the sim places them as pickups, M30 approximation).
+#
+# Population: Medium about 24 ordinary enemies over nine arenas, Easy about 18; co-op adds
+# about a third (`coop: true`). Elite brawlers from Hard.
+arenas:
+  # --- Relief Staging Yard ------------------------------------------------------------------
+  - id: sq-yard
+    name: 'Relief Staging Yard'
+    area: staging
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: rescue-hook-pole, x: 700, z: 800 }
+        - { weapon: rice-porridge, x: 1100, z: 930 }
+        - { weapon: citrus-water, x: 1150, z: 720, maxDifficulty: easy }
+      breakables:
+        - { x: 1700, z: 650, hw: 60, hd: 30, h: 160, thresholds: [60, 120, 180], tags: [crate] }
+    waves:
+      - enemies:
+          - { kit: snatcher, x: 2100, z: 760 }
+          - { kit: snatcher, x: 2300, z: 900, minDifficulty: medium }
+          - { kit: snatcher, x: 300, z: 820, coop: true }
+        next: 0
+      - enemies:
+          - { kit: brawler, x: 2500, z: 820 }
+          - { kit: rainfeinter, x: 2600, z: 720, minDifficulty: hard }
+
+  # --- Runoff Road --------------------------------------------------------------------------
+  # Rolling debris down the runoff: the Hook Pole redirects it in its warning.
+  - id: sq-runoff
+    name: 'Runoff Road'
+    area: runoff
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: wooden-cudgel, x: 1500, z: 900 }
+        - { weapon: sesame-bar, x: 1100, z: 930 }
+      movers:
+        - {
+            from: [2700, 680],
+            to: [200, 680],
+            size: [50, 50, 60],
+            start: 300,
+            rest: 420,
+            warn: 90,
+            active: 110,
+            damage: 50,
+            redirect: debris,
+            tags: [debris],
+          }
+    waves:
+      - enemies:
+          - { kit: brawler, x: 2100, z: 780 }
+          - { kit: snatcher, x: 2300, z: 900 }
+          - { kit: brawler, x: 300, z: 860, coop: true }
+        next: 0
+      - enemies:
+          - { kit: brawler-elite, x: 2500, z: 820, minDifficulty: hard }
+          - { kit: rainfeinter, x: 2600, z: 720, minDifficulty: medium }
+
+  # Dr. Lu Ya and the clinic patients. The emergency medical case is her group's recovery.
+  - id: sq-clinic
+    name: 'The Flooded Clinic'
+    area: runoff
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: rice-porridge, x: 1000, z: 920 }
+    objectives:
+      units:
+        - id: lu-ya
+          ladder: rescue
+          x: 2450
+          z: 760
+          zone: [300, 170]
+          free: 60
+          cheer: 40
+          speed: 4
+          grace: 300
+          route:
+            - { x: 1900, z: 960, wait: true }
+            - { x: 120, z: 960 }
+      cases:
+        - {
+            id: clinic-case,
+            outcome: relief,
+            x: 1700,
+            z: 720,
+            collect: 90,
+            seal: 60,
+            recover: 60,
+            recovers: lu-ya,
+            optional: true,
+          }
+      channels:
+        - {
+            target: lu-ya,
+            kind: shove,
+            x: 2300,
+            z: 700,
+            tell: 180,
+            start: 360,
+            cooldown: 420,
+            kits: [snatcher],
+          }
+        - {
+            target: lu-ya,
+            kind: door,
+            x: 2600,
+            z: 860,
+            tell: 240,
+            start: 900,
+            cooldown: 480,
+            kits: [breaker],
+          }
+    waves:
+      - enemies:
+          - { kit: snatcher, x: 2100, z: 760 }
+          - { kit: brawler, x: 2300, z: 900 }
+          - { kit: breaker, x: 2650, z: 820, minDifficulty: medium }
+          - { kit: snatcher, x: 300, z: 820, coop: true }
+
+  # Branch: Signal Through the Rain. The relay mast at the signal hut (the beat's clue: hold
+  # Interact on the relay); the Caller's whistle brings help until he is stopped.
+  - id: sq-signal
+    name: 'Signal Through the Rain'
+    area: signalhut
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: citrus-water, x: 900, z: 920 }
+    waves:
+      - enemies:
+          - { kit: caller, x: 2300, z: 820 }
+          - { kit: snatcher, x: 2100, z: 760 }
+          - { kit: rainfeinter, x: 2500, z: 900, minDifficulty: hard }
+          - { kit: snatcher, x: 300, z: 860, coop: true }
+
+  # --- Storm Cable Bridge -------------------------------------------------------------------
+  - id: sq-bridge-entrance
+    name: 'Bridge Entrance'
+    area: stormbridge
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: utility-hook, x: 1400, z: 760 }
+        - { weapon: sesame-bar, x: 1000, z: 930 }
+      movers:
+        - {
+            from: [2700, 900],
+            to: [200, 900],
+            size: [50, 50, 60],
+            start: 360,
+            rest: 480,
+            warn: 90,
+            active: 110,
+            damage: 50,
+            redirect: debris,
+            tags: [debris],
+          }
+    waves:
+      - enemies:
+          - { kit: hooklooter, x: 2100, z: 760 }
+          - { kit: brawler, x: 2300, z: 900 }
+          - { kit: hooklooter, x: 300, z: 820, coop: true }
+        next: 0
+      - enemies:
+          - { kit: rainfeinter, x: 2500, z: 820, minDifficulty: medium }
+          - { kit: brawler-elite, x: 2600, z: 720, minDifficulty: hard }
+
+  # Bao Shun's households at the anchor end. The bridge anchor must be fastened to move on;
+  # the secondary safety anchor is the group's recovery.
+  - id: sq-anchor
+    name: 'The Bridge Anchor'
+    area: stormbridge
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: rice-porridge, x: 1100, z: 930 }
+    objectives:
+      units:
+        - id: bao-shun
+          ladder: rescue
+          x: 2500
+          z: 880
+          zone: [300, 170]
+          free: 60
+          cheer: 40
+          speed: 4
+          grace: 300
+          route:
+            - { x: 1900, z: 960, wait: true }
+            - { x: 120, z: 960 }
+      cases:
+        - {
+            id: bridge-anchor,
+            outcome: anchor,
+            x: 1900,
+            z: 700,
+            collect: 90,
+            seal: 90,
+            recover: 90,
+          }
+        - {
+            id: safety-anchor,
+            outcome: relief,
+            x: 1500,
+            z: 700,
+            collect: 90,
+            seal: 60,
+            recover: 60,
+            recovers: bao-shun,
+            optional: true,
+          }
+      channels:
+        - {
+            target: bridge-anchor,
+            kind: anchor,
+            x: 2050,
+            z: 680,
+            tell: 240,
+            start: 480,
+            cooldown: 480,
+            kits: [breaker],
+          }
+        - {
+            target: bao-shun,
+            kind: shove,
+            x: 2650,
+            z: 920,
+            tell: 180,
+            start: 900,
+            cooldown: 420,
+            kits: [snatcher],
+          }
+    waves:
+      - enemies:
+          - { kit: breaker, x: 2200, z: 720 }
+          - { kit: snatcher, x: 2400, z: 900 }
+          - { kit: hooklooter, x: 2600, z: 800, minDifficulty: medium }
+          - { kit: breaker, x: 300, z: 860, coop: true }
+
+  # --- Service Tunnel Approach --------------------------------------------------------------
+  # Loose timber rolls from the props: the Hook Pole redirects it.
+  - id: sq-lower-tunnel
+    name: 'Lower Tunnel'
+    area: tunnel
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: citrus-water, x: 1100, z: 930 }
+      breakables:
+        - { x: 1700, z: 650, hw: 50, hd: 30, h: 200, thresholds: [60, 120, 180], tags: [timber] }
+      movers:
+        - {
+            from: [2700, 760],
+            to: [200, 760],
+            size: [70, 40, 70],
+            start: 300,
+            rest: 480,
+            warn: 90,
+            active: 100,
+            damage: 60,
+            redirect: timber,
+            tags: [timber],
+          }
+    waves:
+      - enemies:
+          - { kit: rainfeinter, x: 2100, z: 780 }
+          - { kit: hooklooter, x: 2300, z: 900 }
+          - { kit: rainfeinter, x: 300, z: 820, coop: true }
+        next: 0
+      - enemies:
+          - { kit: brawler, x: 2500, z: 820 }
+          - { kit: breaker, x: 2650, z: 720, minDifficulty: hard }
+
+  # The schoolteacher and the children at the tunnel shelter. Reinforcing the shelter door is
+  # the group's recovery.
+  - id: sq-stabilize
+    name: 'Tunnel Shelter'
+    area: tunnel
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: rice-porridge, x: 1000, z: 920 }
+    objectives:
+      units:
+        - id: teacher
+          ladder: rescue
+          x: 2450
+          z: 780
+          zone: [300, 170]
+          free: 60
+          cheer: 40
+          speed: 3
+          grace: 300
+          route:
+            - { x: 1900, z: 960, wait: true }
+            - { x: 120, z: 960 }
+      cases:
+        - {
+            id: shelter-brace,
+            outcome: relief,
+            x: 1600,
+            z: 720,
+            collect: 90,
+            seal: 60,
+            recover: 60,
+            recovers: teacher,
+            optional: true,
+          }
+      channels:
+        - {
+            target: teacher,
+            kind: prop,
+            x: 2300,
+            z: 700,
+            tell: 240,
+            start: 420,
+            cooldown: 480,
+            kits: [breaker],
+          }
+        - {
+            target: teacher,
+            kind: shove,
+            x: 2600,
+            z: 880,
+            tell: 180,
+            start: 960,
+            cooldown: 420,
+            kits: [snatcher],
+          }
+    waves:
+      - enemies:
+          - { kit: breaker, x: 2100, z: 760 }
+          - { kit: snatcher, x: 2300, z: 900 }
+          - { kit: brawler, x: 2600, z: 820, minDifficulty: medium }
+          - { kit: snatcher, x: 300, z: 820, coop: true }
+
+  # Branch: Every Crate Accounted For. The storehouse ledger (the beat's clue); the rescue
+  # meal is stored here at every difficulty.
+  - id: sq-storehouse
+    name: 'Every Crate Accounted For'
+    area: storehouse
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: rescue-meal, x: 2500, z: 900 }
+      breakables:
+        - { x: 1800, z: 975, hw: 60, hd: 30, h: 160, thresholds: [60, 120, 180], tags: [crate] }
+    waves:
+      - enemies:
+          - { kit: hooklooter, x: 2000, z: 760 }
+          - { kit: brawler, x: 2300, z: 880, minDifficulty: medium }
+          - { kit: rainfeinter, x: 2500, z: 720, minDifficulty: hard }
+          - { kit: hooklooter, x: 300, z: 820, coop: true }
+
+  # --- Relief Turnout -----------------------------------------------------------------------
+  - id: sq-wagon
+    name: 'Wagon Defence'
+    area: turnout
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: sesame-bar, x: 1000, z: 930 }
+        - { weapon: rice-porridge, x: 1050, z: 720, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 1500,
+            z: 650,
+            hw: 90,
+            hd: 30,
+            h: 160,
+            thresholds: [90, 180, 270],
+            tags: [wagon],
+            property: protected,
+          }
+      movers:
+        - {
+            from: [2700, 900],
+            to: [200, 900],
+            size: [50, 50, 60],
+            start: 420,
+            rest: 540,
+            warn: 90,
+            active: 110,
+            damage: 50,
+            redirect: debris,
+            tags: [debris],
+          }
+    waves:
+      - enemies:
+          - { kit: brawler, x: 2100, z: 760 }
+          - { kit: hooklooter, x: 2300, z: 900 }
+          - { kit: caller, x: 2600, z: 820, minDifficulty: medium }
+          - { kit: brawler, x: 300, z: 860, coop: true }
+        next: 0
+      - enemies:
+          - { kit: rainfeinter, x: 2500, z: 820 }
+          - { kit: brawler-elite, x: 2700, z: 720, minDifficulty: hard }
+
+  # Mara Venn. At Brake Release her one completed crank rolls the wagon's loose barrels down
+  # the warned slope once (a hero's hit during the crank interrupts it; the Hook Pole
+  # redirects the barrels in their warning).
+  - id: sq-mara
+    name: 'Mara at the Turnout'
+    area: turnout
+    width: 2880
+    heroX: 500
+    devices:
+      - { kind: winch, x: 2500, z: 680, count: 1 }
+    scenery:
+      items:
+        - { weapon: rescue-hook-pole, x: 700, z: 760, maxDifficulty: medium }
+        - { weapon: rice-porridge, x: 400, z: 900 }
+        - { weapon: citrus-water, x: 450, z: 700, maxDifficulty: hard }
+      surfaces:
+        - { x: 2850, z: 660, hw: 30, hd: 50, h: 240 }
+      movers:
+        - {
+            from: [2300, 800],
+            to: [600, 800],
+            size: [60, 60, 80],
+            rest: 0,
+            warn: 90,
+            active: 80,
+            damage: 70,
+            redirect: timber,
+            cycles: 1,
+            tags: [timber, wagon],
+            trigger: winch,
+          }
+    waves:
+      - enemies:
+          - { kit: mara, x: 1900, z: 820 }

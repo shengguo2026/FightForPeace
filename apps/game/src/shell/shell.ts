@@ -10,6 +10,8 @@ import {
   archiveRun,
   missionHeroes,
   missionPackage,
+  missionOfStage,
+  completeMissionStage,
   recordMissionRun,
   replayTarget,
   type RunArchiveEntry,
@@ -43,6 +45,7 @@ import {
   setCheats,
   type StageResults,
   type WorldOptions,
+  type MissionPackageDef,
   Result,
   objectiveGrade,
 } from '@ffp/sim';
@@ -58,14 +61,14 @@ import {
 } from '@ffp/platform';
 import type { GameSession } from '../game';
 import type { LabState } from '../ui/labState';
-import { setLocale, stageName, t } from '../text/i18n';
+import { setLocale, stageName, t, type TextId } from '../text/i18n';
 import { presentation } from './presentation';
 import { audio } from '../media/audio';
 import { can } from '../system/probe';
 import { Academy } from '../academy/runner';
 import { NetPlay } from '../net/netplay';
 import { setFacingMode } from '@ffp/sim';
-import type { StartInfo, StoryState } from '@ffp/platform';
+import type { StartInfo, StoryState, RunMode, RunCanon } from '@ffp/platform';
 import { applyHubLab, type HubLabPreset } from './hubLab';
 
 /**
@@ -617,7 +620,15 @@ export class Shell {
     );
     if (this.partner.value) this.update((p) => (p.lastHeroes = [heroes[1]!]), 1);
     this.ready.value = heroes.map(() => false);
-    // M26: a mission goes straight to readiness (its card was its briefing).
+    // M26: a mission goes straight to readiness (its card was its briefing). M30: a
+    // mission played as a stage file (Storm over Qinglan) opens with its chapter and
+    // briefing like a story stage.
+    const sm = this.stageMission();
+    if (sm && this.missionPick.value) {
+      this.stagePick.value = { stage: sm.stage!, difficulty: this.missionPick.value.difficulty };
+      this.go('intro');
+      return;
+    }
     if (this.missionPick.value) {
       this.go('ready');
       return;
@@ -744,9 +755,16 @@ export class Shell {
     });
   }
 
+  /** M30: the picked mission when it launches a stage file (Storm over Qinglan), else null. */
+  stageMission(): MissionPackageDef | null {
+    const pick = this.missionPick.value;
+    const m = pick ? missionPackage(pick.id) : undefined;
+    return m?.stage ? m : null;
+  }
+
   /** Starts the picked stage (from beat 0, or the checkpoint for Continue). */
   startStage(from?: CheckpointRecord): void {
-    if (!from && this.missionPick.value) {
+    if (!from && this.missionPick.value && !this.stageMission()) {
       this.startMission();
       return;
     }
@@ -1133,6 +1151,15 @@ export class Shell {
             (GREENHOUSE?.grades ?? []).findIndex((g) => g.id === results.preservation?.grade),
           ),
         };
+      // M30: Storm over Qinglan's After the Storm (story state: how many groups ended
+      // Strained or Critical, for the A-SECURE or A-STRAINED insert).
+      if (!this.net.active && stage.id === 'storm')
+        this.chapters.value = {
+          stage: 'storm',
+          rescueStrained: (results.journey?.rescues ?? []).filter(
+            (r) => !r.branch && r.stateId !== 'secure',
+          ).length,
+        };
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).
       if (!this.net.active && stage.id === 'stage3')
@@ -1149,11 +1176,13 @@ export class Shell {
       // a later beat, a Cheat-Assisted, Continued or Open Loadout run never masquerades as
       // a competitive score).
       const practice = !runCompletesStage(results.startBeat, this.fromCheckpoint);
+      // M30: a Curated Mission played as a stage file is archived as that package.
+      const pkg = missionOfStage(stage.id);
       const archived = {
         contentId: contentIdOf(stage.id),
-        packageVersion: 1,
-        mode: 'story' as const,
-        canon: 'canonical' as const,
+        packageVersion: pkg?.version ?? 1,
+        mode: (pkg ? pkg.family : 'story') as RunMode,
+        canon: (pkg ? pkg.canon : 'canonical') as RunCanon,
         outcome: 'cleared' as const,
         grade: results.overall,
         points: results.points,
@@ -1193,6 +1222,18 @@ export class Shell {
       // narrative): it opens the next stage and its Museum, Dossier and research entries.
       const complete = (x: Profile) => {
         if (!runCompletesStage(results.startBeat, this.fromCheckpoint)) return;
+        // M30: a mission's clear opens its Museum record and grants its emblem and title
+        // (never the campaign's stage completion).
+        if (pkg) {
+          const c = completeMissionStage(x, pkg, results);
+          if (x.id === p.id)
+            this.completion.value = {
+              first: c.first,
+              opened: [],
+              unlocked: [...c.unlocked, ...c.rewards],
+            };
+          return;
+        }
         const c = completeStage(x, stage.id, results);
         if (x.id === p.id) this.completion.value = c;
       };
@@ -1252,6 +1293,10 @@ export class Shell {
     if (museum > 0) out.push(t('m21.museumNew', { n: museum }));
     const dossier = c.unlocked.filter((id) => DOSSIER.some((d) => d.id === id)).length;
     if (dossier > 0) out.push(t('m21.dossierNew'));
+    // M30: a mission's emblem (first A) and title (first S).
+    for (const id of c.unlocked)
+      if (/^(emblem|title)\./.test(id))
+        out.push(t('m30.rewardEarned', { name: t(`reward.${id}` as TextId) }));
     return out;
   }
 

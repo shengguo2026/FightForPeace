@@ -147,6 +147,29 @@ const WEAPON_POSES: Record<
   'bandit-shot': { sheet: 'revolver', cells: [1, 2, 3] },
   'bandit-whip': { sheet: 'revolver', cells: [3, 4, 4] },
   'bandit-throw': { sheet: 'revolver', cells: [5, 5, 5] },
+  // M30 Storm over Qinglan. Rescue Hook Pole (hookpole: 0 pick-up, 1 ready, 2 hook pull,
+  // 3 sweep, 4 high block, 5 throw; hook-rescue: 0 hooking a case, 1 fastening a line,
+  // 2 redirecting debris, 3 bracing, 4 cranking, 5 pointing the way).
+  'hookpole-sweep': { sheet: 'hookpole', cells: [1, 3, 3] },
+  'hookpole-poke': { sheet: 'hookpole', cells: [1, 2, 2] },
+  'hookpole-pull': { sheet: 'hookpole', cells: [2, 2, 1] },
+  'hookpole-reach': { sheet: 'hook-rescue', cells: [1, 1, 1] },
+  'hookpole-brace': { sheet: 'hook-rescue', cells: [3, 3, 3] },
+  'hookpole-low': { sheet: 'hook-rescue', cells: [2, 2, 2] },
+  'hookpole-air': { sheet: 'hookpole', cells: [4, 3, 3] },
+  'hookpole-ground': { sheet: 'hookpole', cells: [4, 3, 3] },
+  'hookpole-dash': { sheet: 'hookpole', cells: [1, 2, 2] },
+  'hookpole-throw': { sheet: 'hookpole', cells: [5, 5, 5] },
+  // Wooden Cudgel (cudgel: 0 pick-up, 1 ready, 2 overhead, 3 side swing, 4 jab, 5 throw).
+  'cudgel-strike': { sheet: 'cudgel', cells: [1, 2, 2] },
+  'cudgel-swing': { sheet: 'cudgel', cells: [1, 3, 3] },
+  'cudgel-jab': { sheet: 'cudgel', cells: [1, 4, 4] },
+  'cudgel-throw': { sheet: 'cudgel', cells: [5, 5, 5] },
+  // Short Utility Hook (utilhook: 0 pick-up, 1 ready, 2 reach, 3 pull, 4 down swing, 5 throw).
+  'utilhook-swing': { sheet: 'utilhook', cells: [1, 4, 4] },
+  'utilhook-reach': { sheet: 'utilhook', cells: [1, 2, 2] },
+  'utilhook-pull': { sheet: 'utilhook', cells: [2, 3, 3] },
+  'utilhook-throw': { sheet: 'utilhook', cells: [5, 5, 5] },
 };
 
 /**
@@ -166,6 +189,11 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
   'wood-axe': { sheet: 'axe', cell: 1, walk: 'axe-walk' },
   'quarry-hammer': { sheet: 'hammer', cell: 1, walk: 'hammer-walk' },
   'bandit-revolver': { sheet: 'revolver', cell: 3, walk: 'revolver-walk' },
+  // M30 Storm weapons (the cudgel and the utility hook have no walk sheet: the stance
+  // holds while walking).
+  'rescue-hook-pole': { sheet: 'hookpole', cell: 1, walk: 'hookpole-walk' },
+  'wooden-cudgel': { sheet: 'cudgel', cell: 1, walk: 'cudgel-walk' },
+  'utility-hook': { sheet: 'utilhook', cell: 1, walk: 'utilhook-walk' },
 };
 
 /** M22: how a Stage 2 weapon is carried when no pose art shows it (see heldProp). */
@@ -483,6 +511,57 @@ const ENEMY_POSES: Record<
     'ridge-parry': { sheet: 'defense', cells: [1, 2, 2] },
     'winch-crank': { sheet: 'winch', cells: [0, 0, 0] },
   },
+  // --- M30 Storm over Qinglan roles (variants use their base kit's art) ---
+  brawler: {
+    'cudgel-overhead': { sheet: 'attack', cells: [0, 1, 1] },
+    'cudgel-side': { sheet: 'attack', cells: [0, 2, 2] },
+    'rain-shove': { sheet: 'attack', cells: [3, 5, 5] },
+    'shin-kick': { sheet: 'attack', cells: [3, 4, 4] },
+  },
+  snatcher: {
+    'palm-shove': { sheet: 'carry', cells: [0, 5, 5] },
+    'slide-in': { sheet: 'idle-run', cells: [2, 4, 4] },
+    'side-dodge': { sheet: 'idle-run', cells: [5, 5, 5] },
+  },
+  hooklooter: {
+    'hook-reach': { sheet: 'attack', cells: [0, 1, 2] },
+    'hook-swing': { sheet: 'attack', cells: [0, 3, 3] },
+    'hook-backstep': { sheet: 'attack', cells: [5, 5, 5] },
+  },
+  breaker: {
+    'maul-swing': { sheet: 'attack', cells: [3, 4, 4] },
+    'maul-drop': { sheet: 'attack', cells: [0, 1, 2] },
+    'maul-charge': { sheet: 'attack', cells: [5, 5, 5] },
+  },
+  rainfeinter: {
+    'late-batons': { sheet: 'feint', cells: [1, 2, 2] },
+    'rain-sweep': { sheet: 'feint', cells: [0, 4, 4] },
+    'spin-away': { sheet: 'feint', cells: [3, 3, 5] },
+  },
+  caller: {
+    'stick-jab': { sheet: 'whistle', cells: [3, 3, 5] },
+    'stick-swing': { sheet: 'whistle', cells: [4, 4, 5] },
+    'whistle-call': { sheet: 'whistle', cells: [0, 1, 1] },
+    'signal-break': { sheet: 'whistle', cells: [2, 2, 2] },
+  },
+  mara: {
+    'marahook-sweep': { sheet: 'hook-a', cells: [0, 1, 1] },
+    'marahook-thrust': { sheet: 'hook-a', cells: [4, 2, 2] },
+    'marahook-pull': { sheet: 'hook-b', cells: [0, 1, 1] },
+    'marahook-low': { sheet: 'hook-a', cells: [0, 3, 3] },
+    'marahook-descent': { sheet: 'hook-a', cells: [5, 5, 5] },
+    'marahook-throw': { sheet: 'hook-b', cells: [3, 4, 5] },
+    'clinch-entry': { sheet: 'clinch', cells: [0, 1, 1] },
+    'hip-throw': { sheet: 'clinch', cells: [1, 2, 3] },
+    'collar-tie-in': { sheet: 'clinch', cells: [0, 4, 5] },
+    'handle-jab': { sheet: 'strikes', cells: [0, 0, 0] },
+    'rising-handle': { sheet: 'strikes', cells: [1, 1, 1] },
+    'cover-vault': { sheet: 'strikes', cells: [4, 5, 5] },
+    'elbow-drop': { sheet: 'strikes', cells: [2, 2, 2] },
+    'handle-counter': { sheet: 'strikes', cells: [3, 3, 3] },
+    'crew-signal': { sheet: 'idle-walk', cells: [5, 5, 5] },
+    'winch-crank': { sheet: 'brake', cells: [0, 1, 2] },
+  },
   commander: {
     'palm-strike': { sheet: 'attack-a', cells: [0, 1, 5] },
     roundhouse: { sheet: 'attack-a', cells: [0, 2, 5] },
@@ -527,7 +606,27 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   captain: { sheet: 'idle-walk', idle: [0], walk: [2, 3] },
   garran: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
   rider3: { sheet: 'foot', idle: [0], walk: [0] },
+  // M30 Storm roles (own walk or run sheets where delivered).
+  brawler: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
+  snatcher: { sheet: 'idle-run', idle: [0, 1], walk: [2, 3] },
+  hooklooter: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
+  breaker: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
+  rainfeinter: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
+  caller: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
+  mara: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
 };
+/**
+ * M30: the Storm roles' HIT sheets (0 light, 1 heavy, 2 knocked down, 3 get-up,
+ * 4 surrender, 5 restrained); Mara's has 2 launched, 3 down, 4 get-up and 5 dizzy.
+ */
+const STORM_HIT = new Set([
+  'brawler',
+  'snatcher',
+  'hooklooter',
+  'breaker',
+  'rainfeinter',
+  'caller',
+]);
 /**
  * M27: the Stage 3 roles have a HIT sheet instead of REACT and EXIT (0 light, 1 heavy,
  * 2 launched, 3 down, 4 get-up, 5 surrender or flee) and a six-pose flee run. The Mounted
@@ -596,7 +695,7 @@ function loop(meta: SheetMeta | undefined, frame: number, fps: number, cells?: n
   return list[Math.floor((frame * fps) / 60) % list.length]!;
 }
 
-/** The heroes' outfit: their Stage 1 and 2 clothes, or the Stage 3 outfit. */
+/** The heroes' outfit: their Stage 1 and 2 clothes (base), or the Stage 3 outfit. */
 export type HeroOutfit = 'base' | 's3';
 
 /** Stage 3 armed walks, drawn in the Stage 3 outfit (no S3 twin needed). */
@@ -621,17 +720,23 @@ export class SpritePicker {
   fighter(f: Fighter, frame: number, boss?: BossView): SpriteFrame | null {
     if (f.team !== 'hero') return this.enemy(f, frame, boss);
     const pick = this.hero(f, frame);
-    return pick && this.outfit !== 'base'
-      ? { ...pick, sheet: this.dress(pick.sheet) ?? pick.sheet }
-      : pick;
+    return pick ? { ...pick, sheet: this.dress(pick.sheet) ?? pick.sheet } : pick;
   }
 
-  /** The id drawn for `id` in the current outfit, or undefined when it has no art in it. */
+  /**
+   * The id drawn for `id` in the current outfit, or undefined when it has no art in it. M30
+   * (the outfit matrix): in the base outfit a Stage 3 sheet with a base redraw
+   * (`hero.<id>.base.<key>`) is swapped for it.
+   */
   private dress(id: string): string | undefined {
-    if (this.outfit === 'base' || !id.startsWith('hero.')) return id;
+    if (!id.startsWith('hero.')) return id;
     const dot = id.indexOf('.', 5);
     const rest = id.slice(dot + 1);
-    if (rest.startsWith('s3.')) return id;
+    if (rest.startsWith('s3.') || rest.startsWith('base.')) return id;
+    if (this.outfit === 'base') {
+      const twin = `${id.slice(0, dot)}.base.${rest}`;
+      return this.assets.sheet(twin) ? twin : id;
+    }
     const twin = `${id.slice(0, dot)}.s3.${rest}`;
     if (this.assets.sheet(twin)) return twin;
     if (/^sheet\.[a-z-]+-walk$/.test(rest) && !S3_NATIVE_WALKS.has(rest.slice(6))) return undefined;
@@ -814,6 +919,11 @@ export class SpritePicker {
     // M27: the Stage 3 HIT sheet stands in for REACT (same cells 0-4).
     const hitSheet = !this.has(`${base}.react`) && this.has(`${base}.hit`);
     const react = p2 && this.has(`${base}.react-p2`) ? 'react-p2' : hitSheet ? 'hit' : 'react';
+    // Guo 2026-11-29: Mara holds the Recovery Hook only in Recovery Hook Control; after the
+    // jam she fights with the short handle (DEFENSE 4) and her hand (5). The HIT cells 0-2
+    // and DEFENSE 0-3 show the whole hook, so a disarmed Mara flinches with her arms thrown out
+    // (BRAKE 3) or, hit hard, holds her head (HIT 5).
+    const maraHook = art === 'mara' && f.item !== 0 && !(isBoss && boss.phase >= 1);
     const exitSheet = p2 && this.has(`${base}.exit-p2`) ? 'exit-p2' : 'exit';
     const exit = EXIT_CELLS[art] ?? EXIT_DEFAULT;
     const look = isBoss ? (boss.look ?? 1) : 1;
@@ -827,7 +937,13 @@ export class SpritePicker {
             : // M27: Garran without the Hookstaff stands in his forearm guard.
               art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
               ? { sheet: 'defense', idle: [4], walk: [4, 5] }
-              : (IDLE_SHEETS[art] ?? { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] });
+              : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
+                // stance (Brake Release); with the hook she uses her idle and walk.
+                art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
+                ? { sheet: 'brake', idle: [4], walk: [4] }
+                : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
+                  ? { sheet: 'hook-jam', idle: [5], walk: [5] }
+                  : (IDLE_SHEETS[art] ?? { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] });
     // M27: the Mounted Raider on its bandit horse (2 x 2 mounted sheets: ride = gallop,
     // steer into depth, hard halt, circling; attack = wind-up, strike, riding past low,
     // pointing) until its Stability runs out and it dismounts.
@@ -865,6 +981,26 @@ export class SpritePicker {
     }
     if (isBoss && boss.stagger > 0 && art === 'garran' && f.state !== MoveState.Launched)
       if (f.state !== MoveState.Down) return s('hit', 5);
+    // M30 Mara Venn: the hook jams and the collar gives way (Recovery Hook Control to
+    // Pry-Bar Clinch), then she turns to the brake lever (Brake Release); her capture
+    // (CAPTURE: 0 Resolve break, 1 hands raised, 2 restrained standing, 3 medical check,
+    // 4 blanket, 5 led away; the forced capture starts down) and the dizzy stagger.
+    if (art === 'mara' && isBoss) {
+      if (boss.shift > 0) {
+        const n = Math.min(5, Math.floor(((boss.shiftFrames - boss.shift) * 6) / boss.shiftFrames));
+        return boss.phase === 0
+          ? s('hook-jam', n)
+          : (s('brake', n < 3 ? 0 : 4) ?? s(idle.sheet, 0));
+      }
+      if ((boss.capture ?? 0) > 0 && f.state === MoveState.Surrender) {
+        const age = boss.captureAge ?? f.stateFrame;
+        if (boss.capture === 1)
+          return s('capture', age < 30 ? 0 : age < 90 ? 1 : age < 180 ? 2 : 3);
+        return age < 40 ? s('hit', 3) : s('capture', age < 120 ? 2 : age < 240 ? 3 : 4);
+      }
+      if (boss.stagger > 0 && f.state !== MoveState.Launched && f.state !== MoveState.Down)
+        return s('hit', 5);
+    }
     if (isBoss && boss.shift > 0) {
       // Phase transition: the PHASE sheet plays through once over the shift.
       const meta = this.has(`${base}.phase`);
@@ -901,26 +1037,30 @@ export class SpritePicker {
           // Marauder, Marek's Scorched Claim and Predator Unbound, and the Stage 2 approach
           // walks (EW01-EW08) whose IDLE-WALK walk poses never swap the legs. Kits without
           // one (Stage 1) keep the walk poses of their idle sheet.
+          // M30: Mara after the jam (short handle) walks on WALK-HANDLE (Guo 2026-11-29).
           const own =
-            idle.sheet === 'disarm'
-              ? 'disarmed-walk'
-              : idle.sheet === 'scorched'
-                ? 'scorched-walk'
-                : idle.sheet === 'unbound-idle-walk'
-                  ? 'unbound-walk'
-                  : idle.sheet === 'on-foot' || idle.sheet === 'idle-walk'
-                    ? 'walk'
-                    : idle.sheet === 'foot'
-                      ? 'foot-walk'
-                      : idle.sheet === 'idle-run' && this.has(`${base}.run`)
-                        ? 'run'
-                        : null;
+            art === 'mara' && (idle.sheet === 'hook-jam' || idle.sheet === 'brake')
+              ? 'walk-handle'
+              : idle.sheet === 'disarm'
+                ? 'disarmed-walk'
+                : idle.sheet === 'scorched'
+                  ? 'scorched-walk'
+                  : idle.sheet === 'unbound-idle-walk'
+                    ? 'unbound-walk'
+                    : idle.sheet === 'on-foot' || idle.sheet === 'idle-walk'
+                      ? 'walk'
+                      : idle.sheet === 'foot'
+                        ? 'foot-walk'
+                        : idle.sheet === 'idle-run' && this.has(`${base}.run`)
+                          ? 'run'
+                          : null;
           const ownMeta = own ? this.has(`${base}.${own}`) : undefined;
           if (own && ownMeta) return s(own, loop(ownMeta, frame, 9));
         }
         return s(idle.sheet, loop(undefined, frame, 8, idle.walk));
       case MoveState.Guard:
         if (art === 'garran') return s('defense', f.item !== 0 ? 0 : 4);
+        if (art === 'mara') return s('defense', maraHook ? 0 : f.item !== 0 ? 4 : 5);
         return (
           s('guard', 0) ??
           s('armor', 0) ??
@@ -951,6 +1091,7 @@ export class SpritePicker {
       }
       case MoveState.Blockstun:
         if (art === 'garran') return s('defense', f.item !== 0 ? 1 : 5);
+        if (art === 'mara') return s('defense', maraHook ? 1 : 5);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.hit);
         return s('guard', 1) ?? s('armor', 1) ?? s(react, 0);
       case MoveState.GuardCrush:
@@ -960,21 +1101,25 @@ export class SpritePicker {
       case MoveState.Recoil:
       case MoveState.Grabbed:
       case MoveState.Restrained:
+        if (art === 'mara' && !maraHook) return f.stun > 20 ? s('hit', 5) : s('brake', 3);
         if (art === 'rider') return s('on-foot', 4);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.hit);
         return s(react, f.stun > 20 ? 1 : 0);
       case MoveState.Launched:
         if (art === 'rider3') return s('foot', RIDER3_FOOT.down);
+        if (art === 'mara' && !maraHook) return s('brake', 3);
         return s(react, 2) ?? s('on-foot', 5);
       case MoveState.Down:
       case MoveState.Defeated:
         if (art === 'rider') return s('on-foot', 5);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.down);
+        if (STORM_HIT.has(art)) return s('hit', 2);
         return s(react, 3);
       case MoveState.GetUp:
       case MoveState.Recover:
         if (art === 'rider') return s('on-foot', 0);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.getUp);
+        if (STORM_HIT.has(art)) return s('hit', 3);
         // The HIT sheet's last cell is the surrender or flee pose: the get-up is cell 4.
         if (react === 'hit') return s(react, 4);
         return s(react, f.stateFrame < f.stun / 2 ? 4 : 5);
@@ -987,6 +1132,7 @@ export class SpritePicker {
       }
       case MoveState.Surrender:
         if (art === 'rider3') return s('foot', RIDER3_FOOT.surrender);
+        if (STORM_HIT.has(art)) return s('hit', f.stateFrame < 90 ? 4 : 5);
         if (react === 'hit') return s('hit', HIT_SURRENDER.has(art) ? 5 : 3);
         return s(exitSheet, f.stateFrame < 40 ? exit.surrender : exit.kneel) ?? s(react, 3);
       case MoveState.PhaseShift:

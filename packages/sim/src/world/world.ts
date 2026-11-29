@@ -1013,7 +1013,9 @@ function encodeRun(w: ByteWriter, world: World): void {
 function encodeJourney(w: ByteWriter, j: RunJourney): void {
   w.u8(0x28);
   w.u32(j.rescues.length);
-  for (const r of j.rescues) for (const v of [r.beat, r.unit, r.count]) w.i32(v);
+  // M30: a recovery rides in the count's high bits (0 on Stage 3: its hashes are unchanged).
+  for (const r of j.rescues)
+    for (const v of [r.beat, r.unit, r.count | (r.recovered << 16)]) w.i32(v);
   w.u32(j.cases.length);
   for (const c of j.cases) {
     w.i32(c.beat);
@@ -1026,7 +1028,8 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
   w.u32(j.storyClear.length);
   for (const b of j.storyClear) w.u32(b);
   w.u32(j.breaks);
-  w.u32(j.redirects);
+  // M30: the brake outcome rides in the high bits (0 on Stage 3).
+  w.u32(j.redirects | ((j.brake ?? 0) << 16));
 }
 
 function encodeRecords(

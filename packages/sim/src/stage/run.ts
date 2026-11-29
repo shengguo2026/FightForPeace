@@ -184,6 +184,7 @@ function copyJourney(j: RunJourney): RunJourney {
     storyClear: [...j.storyClear],
     breaks: j.breaks,
     redirects: j.redirects,
+    ...(j.brake !== undefined ? { brake: j.brake } : {}),
   };
 }
 
@@ -416,7 +417,7 @@ function recordObjectives(world: World, leaving: boolean): void {
   o.units.forEach((u, i) => {
     if (!u.locked && !(leaving && u.phase !== UnitPhase.Captive)) return;
     if (j.rescues.some((r) => r.beat === run.beat && r.unit === i)) return;
-    j.rescues.push({ beat: run.beat, unit: i, count: u.count });
+    j.rescues.push({ beat: run.beat, unit: i, count: u.count, recovered: recoveryDone(world, i) });
     event(world, RunEvent.Rescued, i);
   });
   o.cases.forEach((c, i) => {
@@ -430,6 +431,20 @@ function recordObjectives(world: World, leaving: boolean): void {
     }
     j.cases.push({ beat: run.beat, case: i, state: c.state, disturbed: c.disturbed });
   });
+}
+
+/**
+ * M30: has unit `i`'s contextual recovery (an optional case with `recovers: <unit id>`) been
+ * done in this arena (1) or not (0)? Read when the unit reaches shelter, which locks it.
+ */
+function recoveryDone(world: World, i: number): number {
+  const o = world.objectives;
+  const defs = objectiveDefs(world);
+  const id = defs?.units[i]?.id;
+  if (!o || !defs || !id) return 0;
+  return defs.cases.some((d, k) => d.recovers === id && o.cases[k]?.state !== CaseState.Present)
+    ? 1
+    : 0;
 }
 
 /** Depth band of an on-foot beat (a corridor sets its own road band). */
@@ -744,7 +759,10 @@ export function exitOpen(world: World): boolean {
   const o = world.objectives;
   if (o && isArenaBeat(beat)) {
     if (o.units.some((u) => u.phase === UnitPhase.Captive)) return false;
-    if (o.cases.some((c) => c.state === CaseState.Present)) return false;
+    // M30: an optional case (a group's recovery) never holds the exit.
+    const defs = objectiveDefs(world);
+    if (o.cases.some((c, i) => c.state === CaseState.Present && !defs?.cases[i]?.optional))
+      return false;
   }
   return true;
 }
@@ -787,6 +805,10 @@ function clearLock(world: World, beat: BeatDef): void {
   // M28: Garran's winch redirects, and the beat's story moment once it is cleared.
   const j = run.journey;
   if (j && boss) j.redirects = boss.redirects ?? 0;
+  // M30: a one-shot brake (triggered loads with a fixed cycle count): held or released.
+  const brake = world.shared?.movers.filter((m) => m.trigger && m.cycles > 0) ?? [];
+  if (j && boss && brake.length > 0)
+    j.brake = brake.some((m) => m.done > 0 || (m.released ?? 0) > 0 || m.phase !== 0) ? 2 : 1;
   if (j && beat.storyClear && !j.storyClear.includes(run.beat)) {
     j.storyClear.push(run.beat);
     event(world, RunEvent.Story, 1);
@@ -1121,6 +1143,8 @@ export interface JourneyResult {
   breaks: number;
   /** Winch loads redirected into Garran. */
   redirects: number;
+  /** M30: Mara's brake: held, released, or none (no brake in the stage). */
+  brake?: 'held' | 'released' | 'none';
 }
 
 export interface PreservationResult {
@@ -1214,7 +1238,44 @@ function measure(
       const done = run.branches.filter((b) => b === BranchOutcome.Completed).length;
       return { pct: ratio(done, all), value: `${done}/${all}` };
     }
+    // --- M30 (Storm §17) ---
+    case 'route': {
+      const pct = routeShare(run, def);
+      return { pct, value: `${pct}%` };
+    }
+    case 'efficiency': {
+      // Active time against the par, each completed branch adding its allowance, minus
+      // 20 points per continue.
+      const done = run.branches.filter((b) => b === BranchOutcome.Completed).length;
+      const secs = Math.max(0, Math.trunc(s.frames / 60) - done * BRANCH_ALLOWANCE);
+      const par = def.timePar;
+      const time = secs <= par[0]! ? 100 : secs <= par[1]! ? 75 : secs <= par[2]! ? 50 : 25;
+      const pct = Math.max(0, time - 20 * run.continuesUsed);
+      return { pct, value: clock(s.frames) };
+    }
   }
+}
+
+/** M30: seconds of active-time allowance a completed branch adds (Storm efficiency). */
+export const BRANCH_ALLOWANCE = 240;
+
+/**
+ * M30 (Storm §17): route and relief protection. The anchor's outcome 40, the wagon brake held
+ * 20 (released 0), each recovery bonus of a group that stayed Secure 10 (at most 30), the
+ * relay branch 10. A stage without a brake counts it as held.
+ */
+export function routeShare(run: StageRun, def: StageDef): number {
+  const anchor = Math.trunc((journeyRecord(run, def).share * 40) / 100);
+  const brake = (run.journey?.brake ?? 1) === 2 ? 0 : 20;
+  const bonus = journeyRescues(run, def).filter(
+    (r) => !r.branch && r.recovered && r.state === 0,
+  ).length;
+  const relay = def.beats.some(
+    (b, i) => b.branch?.id === 'signal' && run.branches[i] === BranchOutcome.Completed,
+  )
+    ? 10
+    : 0;
+  return Math.min(100, anchor + brake + Math.min(30, bonus * 10) + relay);
 }
 
 /** M28: the protected units of an arena beat (rescue ladder), as authored. */
@@ -1234,6 +1295,8 @@ export interface RescueResult {
   share: number;
   /** Rescued in an optional branch (Wei Shan): not one of the stage's rescue groups. */
   branch: boolean;
+  /** M30: the group's contextual recovery was done before it reached shelter. */
+  recovered?: boolean;
 }
 
 /** M28: every person the run took to safety, in the order they were rescued. */
@@ -1249,8 +1312,22 @@ export function journeyRescues(run: StageRun, def: StageDef): RescueResult[] {
     states.forEach((x, i) => {
       if (r.count >= x.at) state = i;
     });
+    // M30: a done recovery lifts the condition by one band (Secure stays Secure and earns
+    // the route-safety bonus instead).
+    const recovered = (r.recovered ?? 0) > 0;
+    if (recovered && state > 0) state -= 1;
     const st = states[state]!;
-    return [{ id: u.id, beat: r.beat, state, stateId: st.id, share: st.share, branch: !!b.branch }];
+    return [
+      {
+        id: u.id,
+        beat: r.beat,
+        state,
+        stateId: st.id,
+        share: st.share,
+        branch: !!b.branch,
+        recovered,
+      },
+    ];
   });
 }
 
@@ -1263,6 +1340,7 @@ export function journeyRecord(run: StageRun, def: StageDef): { outcome: string; 
     if (!isArenaBeat(b)) continue;
     const cases = ARENAS[b.arena]?.objectives?.cases ?? [];
     cases.forEach((d, ci) => {
+      if (d.optional) return; // M30: a recovery never decides the record.
       const rec = run.journey?.cases.find((c) => c.beat === bi && c.case === ci);
       const o = rec ? caseOutcome({ state: rec.state, disturbed: rec.disturbed }) : 'missing';
       const i = order.indexOf(o);
@@ -1441,6 +1519,7 @@ export function stageResults(world: World): StageResults | null {
           storyClear: run.journey.storyClear.map((b) => def.beats[b]!.storyClear),
           breaks: run.journey.breaks,
           redirects: run.journey.redirects,
+          brake: (['none', 'held', 'released'] as const)[run.journey.brake ?? 0] ?? 'none',
         }
       : null,
   };

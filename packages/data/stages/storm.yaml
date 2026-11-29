@@ -1,0 +1,204 @@
+# M30 · Curated Mission *Storm over Qinglan* (Storm spec §5–§21, plan decisions 1–9). A
+# stage file on the M28 journey engine, launched from its Mission Hub card
+# (missions.yaml `launch: { stage: storm }`); it is not in the campaign. Five segments,
+# eleven beats, two optional branches chosen by the exit lane (upper half: the branch).
+#
+#   Relief Staging Yard      1 the yard (the Rescue Hook Pole; mission-start fallback)
+#   Runoff Road              2 the runoff, 3 the flooded clinic (Dr. Lu Ya; CP1 after it),
+#                            optional Signal Through the Rain (the relay)
+#   Storm Cable Bridge       4 the entrance, 5 the anchor (Bao Shun; CP2 after it)
+#   Service Tunnel Approach  6 the lower tunnel, 7 the tunnel shelter (the schoolteacher; CP3
+#                            after it), optional Every Crate Accounted For (the storehouse)
+#   Relief Turnout           8 wagon defence, 9 Mara Venn (CP4 immediately before her)
+#
+# Arena beats run an arena of encounters/storm.yaml; `width` equals the arena's. Every
+# number is a Combat Lab candidate.
+id: storm
+name: 'Storm over Qinglan'
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds (a first clear 25–35 minutes; spec §5). The efficiency measure
+# compares it with the par; each completed branch adds 240 s of allowance.
+timePar: [1200, 1680, 2100]
+# Spec §17 on the shared grade module (M25): Rescue condition 45 (per group Secure full,
+# Strained half, Critical none, after its recovery), Route and relief protection 20, Combat
+# mastery 25 (continues and downs), Resource and active-time efficiency 10. Any group
+# Strained caps the rank at A, any Critical at B; a Cheat-Assisted run receives no grade.
+grade:
+  categories:
+    - { id: rescue, measure: rescues, weight: 45 }
+    - { id: route, measure: route, weight: 20 }
+    - { id: combat, measure: combat, weight: 25 }
+    - { id: efficiency, measure: efficiency, weight: 10 }
+  ranks: { S: 90, A: 75, B: 60 }
+  conditionCaps:
+    - { ladder: rescue, state: strained, rank: A }
+    - { ladder: rescue, state: critical, rank: B }
+  cheat: none
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 1500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+# *After the Storm* (spec §19): Mara's capture, each group by its condition, the anchor,
+# each completed branch, then the turnout handover. Text: epilogue.storm.<card>.
+epilogue:
+  - { id: capture, by: capture }
+  - { id: rescue, by: rescues }
+  - { id: anchor, by: record }
+  - { id: branch, by: branches }
+  - { id: handover }
+beats:
+  # --- Relief Staging Yard ------------------------------------------------------------------
+  - id: yard
+    name: 'Relief Staging Yard'
+    area: staging
+    width: 2880
+    segment: 1
+    arena: sq-yard
+    objective: 'Take the Rescue Hook Pole and clear the staging yard'
+
+  # --- Runoff Road --------------------------------------------------------------------------
+  - id: runoff
+    name: 'Runoff Road'
+    area: runoff
+    width: 2880
+    segment: 2
+    arena: sq-runoff
+    objective: 'Push up the runoff road under the rolling debris'
+
+  - id: clinic
+    name: 'The Flooded Clinic'
+    area: runoff
+    width: 2880
+    segment: 2
+    arena: sq-clinic
+    objective: "Bring Dr. Lu Ya's patients to shelter"
+    next: [signal, bridge-entrance]
+
+  - id: signal
+    name: 'Signal Through the Rain'
+    area: signalhut
+    width: 2880
+    segment: 2
+    checkpoint: true
+    arena: sq-signal
+    objective: 'Restore the relay and stop the whistle'
+    clue:
+      x: 1400
+      z: 720
+      text: 'The relay is working again: the clinic, the bridge and the turnout can hear each other through the storm.'
+    branch:
+      id: signal
+      name: 'Signal Through the Rain'
+      artifact: storm-relay-log
+      artifactName: 'Storm Relay Log'
+      clue: true
+    next: [bridge-entrance]
+
+  # --- Storm Cable Bridge -------------------------------------------------------------------
+  - id: bridge-entrance
+    name: 'Bridge Entrance'
+    area: stormbridge
+    width: 2880
+    segment: 3
+    checkpoint: true
+    arena: sq-bridge-entrance
+    objective: 'Cross to the bridge anchor'
+
+  - id: anchor
+    name: 'The Bridge Anchor'
+    area: stormbridge
+    width: 2880
+    segment: 3
+    arena: sq-anchor
+    storyClear: anchor
+    objective: "Fasten the anchor and bring Bao Shun's households across"
+
+  # --- Service Tunnel Approach --------------------------------------------------------------
+  - id: lower-tunnel
+    name: 'Lower Tunnel'
+    area: tunnel
+    width: 2880
+    segment: 4
+    checkpoint: true
+    arena: sq-lower-tunnel
+    objective: 'Clear the lower tunnel under the loose timber'
+
+  - id: stabilize
+    name: 'Tunnel Shelter'
+    area: tunnel
+    width: 2880
+    segment: 4
+    arena: sq-stabilize
+    objective: 'Bring the schoolteacher and the children to shelter'
+    next: [storehouse, wagon]
+
+  - id: storehouse
+    name: 'Every Crate Accounted For'
+    area: storehouse
+    width: 2880
+    segment: 4
+    checkpoint: true
+    arena: sq-storehouse
+    objective: 'Recover the storehouse ledger'
+    clue:
+      x: 1500
+      z: 720
+      text: 'The storehouse ledger, every crate accounted for: the relief supplies Mara meant to sell are listed by wagon.'
+    branch:
+      id: storehouse
+      name: 'Every Crate Accounted For'
+      artifact: storehouse-ledger
+      artifactName: 'Storehouse Ledger'
+      clue: true
+    next: [wagon]
+
+  # --- Relief Turnout -----------------------------------------------------------------------
+  - id: wagon
+    name: 'Wagon Defence'
+    area: turnout
+    width: 2880
+    segment: 5
+    checkpoint: true
+    arena: sq-wagon
+    story: turnout
+    objective: 'Defend the relief wagon at the turnout'
+
+  - id: mara
+    name: 'Mara at the Turnout'
+    area: turnout
+    width: 2880
+    heroX: 500
+    segment: 5
+    checkpoint: true
+    arena: sq-mara
+    objective: 'Capture Mara Venn alive'
+    # Appears when Mara is captured; examining it ends the mission.
+    evidence:
+      x: 2300
+      z: 760
+      text: "Mara's recovery manifest: the relief wagons she marked for resale, and the names of the people who were meant to receive them."

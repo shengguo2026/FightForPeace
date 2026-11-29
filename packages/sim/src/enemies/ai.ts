@@ -890,6 +890,15 @@ function completeObjective(world: World, f: Fighter): void {
   dev.progress = 0;
   // M27: the device releases the next load it triggers (Garran's winch cargo and cover).
   releaseTriggered(world, dev.kind);
+  // M30: a device whose triggered loads all run a fixed number of cycles (Mara's brake: one
+  // wagon, one cycle) is spent once none is left to release; the boss stops working it.
+  const loads = world.shared?.movers.filter((m) => m.trigger === dev.kind) ?? [];
+  if (
+    loads.length > 0 &&
+    loads.every((m) => m.cycles > 0 && m.done + (m.released ?? 0) >= m.cycles)
+  ) {
+    dev.active = false;
+  }
   const h = world.environment.hazards[dev.hazard];
   if (h) {
     h.phase = 1; // HazardPhase.Warn: the surge is telegraphed before it is active.
