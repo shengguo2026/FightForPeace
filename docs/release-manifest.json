@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 2,
   "rulesHash": 2625683224,
-  "contentHash": 151775979,
+  "contentHash": 591917585,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-recipes": 2092680865,
@@ -249,6 +249,7 @@
     "enemy.mara.sheet.idle-walk": "enemies/mara/ENM-MARA-IDLE-WALK.png",
     "enemy.mara.sheet.strikes": "enemies/mara/ENM-MARA-STRIKES.png",
     "enemy.mara.sheet.walk": "enemies/mara/ENM-MARA-WALK.png",
+    "enemy.mara.sheet.walk-handle": "enemies/mara/ENM-MARA-WALK-HANDLE.png",
     "enemy.marauder.sheet.disarmed-walk": "enemies/marauder/ENM-MARAUDER-DISARMED-WALK.png",
     "enemy.marauder.sheet.flee": "enemies/marauder/ENM-MARAUDER-FLEE.png",
     "enemy.marauder.sheet.walk": "enemies/marauder/ENM-MARAUDER-WALK.png",

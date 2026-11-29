@@ -57,7 +57,7 @@ ENEMIES: dict[str, tuple[str, str, list[str]]] = {
     "mara": (
         "enemies/mara",
         "ENM-MARA",
-        ["IDLE-WALK", "WALK", "HOOK-A", "HOOK-B", "HOOK-JAM", "CLINCH", "STRIKES", "BRAKE", "DEFENSE", "HIT", "CAPTURE"],
+        ["IDLE-WALK", "WALK", "WALK-HANDLE", "HOOK-A", "HOOK-B", "HOOK-JAM", "CLINCH", "STRIKES", "BRAKE", "DEFENSE", "HIT", "CAPTURE"],
     ),
     "brawler": ("enemies/brawler", "ENM-BRAWLER", ["IDLE-WALK", "ATTACK", "HIT", "WALK"]),
     "snatcher": ("enemies/snatcher", "ENM-SNATCHER", ["IDLE-RUN", "CARRY", "HIT", "RUN"]),

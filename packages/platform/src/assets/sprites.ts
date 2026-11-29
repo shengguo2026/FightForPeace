@@ -1037,20 +1037,23 @@ export class SpritePicker {
           // Marauder, Marek's Scorched Claim and Predator Unbound, and the Stage 2 approach
           // walks (EW01-EW08) whose IDLE-WALK walk poses never swap the legs. Kits without
           // one (Stage 1) keep the walk poses of their idle sheet.
+          // M30: Mara after the jam (short handle) walks on WALK-HANDLE (Guo 2026-11-29).
           const own =
-            idle.sheet === 'disarm'
-              ? 'disarmed-walk'
-              : idle.sheet === 'scorched'
-                ? 'scorched-walk'
-                : idle.sheet === 'unbound-idle-walk'
-                  ? 'unbound-walk'
-                  : idle.sheet === 'on-foot' || idle.sheet === 'idle-walk'
-                    ? 'walk'
-                    : idle.sheet === 'foot'
-                      ? 'foot-walk'
-                      : idle.sheet === 'idle-run' && this.has(`${base}.run`)
-                        ? 'run'
-                        : null;
+            art === 'mara' && (idle.sheet === 'hook-jam' || idle.sheet === 'brake')
+              ? 'walk-handle'
+              : idle.sheet === 'disarm'
+                ? 'disarmed-walk'
+                : idle.sheet === 'scorched'
+                  ? 'scorched-walk'
+                  : idle.sheet === 'unbound-idle-walk'
+                    ? 'unbound-walk'
+                    : idle.sheet === 'on-foot' || idle.sheet === 'idle-walk'
+                      ? 'walk'
+                      : idle.sheet === 'foot'
+                        ? 'foot-walk'
+                        : idle.sheet === 'idle-run' && this.has(`${base}.run`)
+                          ? 'run'
+                          : null;
           const ownMeta = own ? this.has(`${base}.${own}`) : undefined;
           if (own && ownMeta) return s(own, loop(ownMeta, frame, 9));
         }

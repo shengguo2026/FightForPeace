@@ -471,3 +471,19 @@ test('Mara never shows the Recovery Hook once it is gone', () => {
       expect(hook(mara(st, item, phase)), `state ${st} item ${item} phase ${phase}`).toBe(false);
   }
 });
+
+test('Mara steps on her handle walk once the hook is gone', () => {
+  // Guo, 2026-11-29: after the jam her legs never moved (one stance cell while walking).
+  for (const phase of [1, 2]) {
+    const f = heroOf(createWorld(1, { heroes: ['mountain'] }), 0)!;
+    f.team = 'enemy';
+    f.hero = ENEMIES.findIndex((e) => e.id === 'mara');
+    f.wkit = -1;
+    f.item = 0;
+    f.state = MoveState.Walk;
+    const boss = { id: f.id, phase, look: 0, shift: 0, shiftFrames: 1, stagger: 0 };
+    const picks = [0, 9, 18, 27, 36, 45].map((t) => pick.fighter(f, t, boss as never)!);
+    expect(picks[0]!.sheet, `phase ${phase}`).toBe('enemy.mara.sheet.walk-handle');
+    expect(new Set(picks.map((p) => p.cell)).size, `phase ${phase}`).toBeGreaterThan(2);
+  }
+});
