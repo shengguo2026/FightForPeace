@@ -2184,6 +2184,7 @@ What changed in play:
 - **Mounted raiders no longer freeze against scenery.** A rider whose lane crossed the Outer Fence's timber or the Watch Path's post rode into it and stood there for good, so the room never cleared. The ride now ends in front of it.
 - **Garran can't be held forever.** Two heroes hitting him from both sides at the end of his Stagger window could keep him in hitstun for good. The window now ends at the latest one window length later. Solo fights feel the same.
 - **The terrace post stands at the right edge.** It used to leave a narrow pocket behind it; Garran knocked in there walked into the post on his way to the winch and could not be reached.
+- **The Mounted Raider on Hard and above has its art.** From Hard the raider is the *Outrider* variant, which pointed at the wrong art and showed only a brown box with *Lane pass*; it now rides the horse like the Medium raider (Guo's playtest, 2026-11-29).
 - **A continue keeps the research record and Tomas's moments.** A record left disturbed or not yet sealed, and the cabin sighting, used to be gone after a continue.
 
 ### Get and start the build

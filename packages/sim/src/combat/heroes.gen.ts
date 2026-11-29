@@ -27775,7 +27775,7 @@ export const ENEMY_DATA: readonly HeroDef[] = [
       }
     ],
     "recipes": [],
-    "art": "raider"
+    "art": "rider3"
   },
   {
     "id": "stalker",

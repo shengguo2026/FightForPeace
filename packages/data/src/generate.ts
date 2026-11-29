@@ -4725,7 +4725,7 @@ export function expandVariants(kits: readonly HeroYaml[]): HeroYaml[] {
     const { variants, ...base } = k;
     out.push(base);
     for (const v of variants ?? []) {
-      VARIANT_BASE.set(v.id, k.id);
+      VARIANT_BASE.set(v.id, k.art ?? k.id);
       out.push({ ...base, id: v.id, name: v.name, profile: variantProfile(k.profile!, v) });
     }
   }

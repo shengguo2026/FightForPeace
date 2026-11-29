@@ -423,3 +423,18 @@ test('a weapon throw never draws the weapon in hand once it has let go (Guo, 202
     }
   }
 });
+
+// M29 playtest: the Hard+ Mounted Raider Outrider drew as a brown box with no horse or
+// rider, because its generated kit pointed at its base kit's id ('raider') instead of the
+// base kit's art ('rider3'). Every enemy kit, variants included, has sheets to draw with.
+test('every enemy kit and variant has approved sheets', () => {
+  const sheets = new Set(reg.sheets().map((s) => s.id.split('.sheet.')[0]));
+  // The M24 Combat Lab test kits draw as placeholders on purpose; they never appear in play.
+  const missing = ENEMIES.filter((k) => !k.id.startsWith('m24-'))
+    .filter((k) => {
+      const art = k.id === 'recruit' ? 'trainer' : (k.art ?? k.id);
+      return !sheets.has(`enemy.${art}`);
+    })
+    .map((k) => k.id);
+  expect(missing).toEqual([]);
+});
