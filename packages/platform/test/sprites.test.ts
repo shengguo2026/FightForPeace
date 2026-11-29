@@ -438,3 +438,36 @@ test('every enemy kit and variant has approved sheets', () => {
     .map((k) => k.id);
   expect(missing).toEqual([]);
 });
+
+test('Mara never shows the Recovery Hook once it is gone', () => {
+  // Guo, 2026-11-29: in the last phase Mara briefly raised the hook again. The HIT cells
+  // 0-2 and DEFENSE 0-3 draw the whole hook; only Recovery Hook Control holding it may.
+  const mara = (state: number, item: number, phase: number) => {
+    const f = heroOf(createWorld(1, { heroes: ['mountain'] }), 0)!;
+    f.team = 'enemy';
+    f.hero = ENEMIES.findIndex((e) => e.id === 'mara');
+    f.wkit = -1;
+    f.item = item;
+    f.state = state as MoveState;
+    f.stun = 10;
+    const boss = { id: f.id, phase, look: 0, shift: 0, shiftFrames: 1, stagger: 0 };
+    return pick.fighter(f, 0, boss as never)!;
+  };
+  const hook = (p: { sheet: string; cell: number }) =>
+    (p.sheet.endsWith('.hit') && p.cell <= 2) ||
+    (p.sheet.endsWith('.defense') && p.cell <= 3) ||
+    p.sheet.endsWith('.hook-a') ||
+    p.sheet.endsWith('.hook-b');
+  const states = [MoveState.Guard, MoveState.Blockstun, MoveState.Hitstun, MoveState.Launched];
+  for (const st of states) {
+    expect(hook(mara(st, 1, 0)), `armed ${st}`).toBe(true);
+    for (const [item, phase] of [
+      [0, 0],
+      [1, 1],
+      [0, 1],
+      [1, 2],
+      [0, 2],
+    ] as const)
+      expect(hook(mara(st, item, phase)), `state ${st} item ${item} phase ${phase}`).toBe(false);
+  }
+});

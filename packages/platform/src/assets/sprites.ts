@@ -919,6 +919,11 @@ export class SpritePicker {
     // M27: the Stage 3 HIT sheet stands in for REACT (same cells 0-4).
     const hitSheet = !this.has(`${base}.react`) && this.has(`${base}.hit`);
     const react = p2 && this.has(`${base}.react-p2`) ? 'react-p2' : hitSheet ? 'hit' : 'react';
+    // Guo 2026-11-29: Mara holds the Recovery Hook only in Recovery Hook Control; after the
+    // jam she fights with the short handle (DEFENSE 4) and her hand (5). The HIT cells 0-2
+    // and DEFENSE 0-3 show the whole hook, so a disarmed Mara flinches with her arms thrown out
+    // (BRAKE 3) or, hit hard, holds her head (HIT 5).
+    const maraHook = art === 'mara' && f.item !== 0 && !(isBoss && boss.phase >= 1);
     const exitSheet = p2 && this.has(`${base}.exit-p2`) ? 'exit-p2' : 'exit';
     const exit = EXIT_CELLS[art] ?? EXIT_DEFAULT;
     const look = isBoss ? (boss.look ?? 1) : 1;
@@ -1052,7 +1057,7 @@ export class SpritePicker {
         return s(idle.sheet, loop(undefined, frame, 8, idle.walk));
       case MoveState.Guard:
         if (art === 'garran') return s('defense', f.item !== 0 ? 0 : 4);
-        if (art === 'mara') return s('defense', f.item !== 0 ? 0 : 4);
+        if (art === 'mara') return s('defense', maraHook ? 0 : f.item !== 0 ? 4 : 5);
         return (
           s('guard', 0) ??
           s('armor', 0) ??
@@ -1083,7 +1088,7 @@ export class SpritePicker {
       }
       case MoveState.Blockstun:
         if (art === 'garran') return s('defense', f.item !== 0 ? 1 : 5);
-        if (art === 'mara') return s('defense', f.item !== 0 ? 1 : 5);
+        if (art === 'mara') return s('defense', maraHook ? 1 : 5);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.hit);
         return s('guard', 1) ?? s('armor', 1) ?? s(react, 0);
       case MoveState.GuardCrush:
@@ -1093,11 +1098,13 @@ export class SpritePicker {
       case MoveState.Recoil:
       case MoveState.Grabbed:
       case MoveState.Restrained:
+        if (art === 'mara' && !maraHook) return f.stun > 20 ? s('hit', 5) : s('brake', 3);
         if (art === 'rider') return s('on-foot', 4);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.hit);
         return s(react, f.stun > 20 ? 1 : 0);
       case MoveState.Launched:
         if (art === 'rider3') return s('foot', RIDER3_FOOT.down);
+        if (art === 'mara' && !maraHook) return s('brake', 3);
         return s(react, 2) ?? s('on-foot', 5);
       case MoveState.Down:
       case MoveState.Defeated:
