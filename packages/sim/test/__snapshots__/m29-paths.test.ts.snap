@@ -15,10 +15,10 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy,
 {
   "continues": 2,
   "habit": 0,
-  "lastRunMinutes": 10,
+  "lastRunMinutes": 9,
   "overall": "C",
   "restarts": 0,
-  "totalMinutes": 10,
+  "totalMinutes": 9,
 }
 `;
 

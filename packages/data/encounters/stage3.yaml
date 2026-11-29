@@ -438,7 +438,10 @@ arenas:
       breakables:
         - { x: 1300, z: 650, hw: 70, hd: 30, h: 280, thresholds: [80, 160, 240], tags: [scaffold] }
       surfaces:
-        - { x: 2780, z: 660, hw: 30, hd: 50, h: 240 }
+        # M29: flush with the right edge. At x 2780 it left a pocket behind it: Garran,
+        # knocked in there, walked into the post on his way to the winch for good, and the
+        # heroes could not reach him (the sweeps stood at the terrace).
+        - { x: 2850, z: 660, hw: 30, hd: 50, h: 240 }
       movers:
         - {
             from: [700, 720],

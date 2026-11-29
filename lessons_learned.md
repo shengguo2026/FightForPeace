@@ -444,8 +444,8 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 ### O1 · A sweep over every beat, difficulty and line-up finds traps a single run never meets
 
 - **What happened:** the progression sweep (17 beats × 5 difficulties × 10 line-ups) stopped twice for good. A mounted raider whose lane crossed solid scenery (the Outer Fence's timber, the Watch Path's post) rode into it and stood there, so the arena never cleared. And two heroes hitting Garran from both sides during a closing Stagger window kept him in hitstun forever: the window waited for him to get up, and he never could.
-- **Fix:** a rider's pass ends in front of solid scenery as it does at the arena edge (`shared/riders.ts`); a closing Stagger window waits at most one more window length (`enemies/boss.ts`), so solo fights and the golden replays keep their timing.
-- **Rule:** any "wait until X" in the simulation gets an upper bound, and each stage keeps a sweep from every beat in co-op as well as solo.
+- **Fix:** a rider's pass ends in front of solid scenery as it does at the arena edge (`shared/riders.ts`); a closing Stagger window waits at most one more window length (`enemies/boss.ts`), so solo fights and the golden replays keep their timing. With that fixed, the sweep reached a third trap: the terrace post stood 70 units from the right edge, Garran knocked behind it walked into it on his way to the winch for good, and no hero fitted in to reach him. The post now stands flush with the edge.
+- **Rule:** any "wait until X" in the simulation gets an upper bound; scenery stands either flush with an edge or with room for a hero behind it (N1 again), and each stage keeps a sweep from every beat in co-op as well as solo.
 
 ### O2 · A continue must keep everything the record already shows
 

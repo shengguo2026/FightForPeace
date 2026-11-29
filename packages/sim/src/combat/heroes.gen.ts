@@ -48348,7 +48348,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "surfaces": [
         {
-          "x": 2780,
+          "x": 2850,
           "z": 660,
           "hw": 30,
           "hd": 50,
