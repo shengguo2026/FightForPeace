@@ -7,6 +7,7 @@ export * from './input/layout';
 export * from './input/prompts';
 export * from './assets/registry';
 export * from './assets/sprites';
+export * from './assets/heroSize';
 export * from './render/quality';
 export * from './i18n/i18n';
 export * from './save/schema';

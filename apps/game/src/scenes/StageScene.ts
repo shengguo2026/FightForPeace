@@ -59,6 +59,7 @@ import {
   type MountPick,
   type QualityLevel,
   SpritePicker,
+  heroDrawScale,
   workerFlip,
 } from '@ffp/platform';
 import type { RenderSnapshot } from '../game';
@@ -572,7 +573,7 @@ export class StageScene extends Phaser.Scene {
       if (this.drawSprite(f, pos, snap.frame) !== null) {
         keep.add(f.id);
         const sp = this.sprites.get(f.id);
-        sp?.setScale(0.62);
+        sp?.setScale(0.62 * heroDrawScale(sp.texture.key));
         sp?.setDepth(2);
       }
     }
@@ -781,8 +782,9 @@ export class StageScene extends Phaser.Scene {
     sp.setTexture(pick.sheet, pick.cell);
     sp.setFlipX(pick.drawnLeft ? f.facing === 1 : f.facing === -1);
     sp.setOrigin(0.5, meta.ground / meta.cell);
-    // Sheets drawn at another figure size are corrected so the hero keeps one size.
-    const scale = meta.scale ?? 1;
+    // Sheets drawn at another figure size are corrected so the hero keeps one size, and a
+    // hero drawn larger than the others is brought to their size (Wind, 2026-11-29).
+    const scale = (meta.scale ?? 1) * heroDrawScale(pick.sheet);
     sp.setScale(scale);
     sp.setPosition(p.x, p.z - p.y);
     sp.setDepth(this.depthAt(p.z));
