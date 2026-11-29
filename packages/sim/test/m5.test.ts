@@ -232,6 +232,43 @@ describe('Ultimates (Review Focus 4)', () => {
     until(w, () => running(w) === 'rivergate-oath', 20);
     expect(ids(dummyOf(w))).toContain('gatepost-hammer');
   });
+
+  test('H while walking: an empty directional slot fires the signature Ultimate', () => {
+    const dirs: Partial<FrameInput>[] = [{ moveX: 1 }, { moveX: -1 }, { moveZ: -1 }, { moveZ: 1 }];
+    for (const held of dirs) {
+      const w = arena();
+      hero(w).meter = METER.max;
+      run(w, [{ ...idle, ...held }, press('Ultimate', held)]);
+      expect(running(w)).toBe('rivergate-oath');
+      expect(hero(w).verdictReject).toBe(Reject.None);
+      expect(hero(w).meter).toBe(0);
+    }
+  });
+
+  test('an equipped directional Ultimate still wins over the fallback', () => {
+    const w = arena('river', {
+      loadouts: [[{ kind: 'ultimate', dir: Dir.Forward, action: 'floodline-passage' }]],
+    });
+    hero(w).meter = METER.max;
+    run(w, [press('Ultimate', { moveZ: -1 })]);
+    expect(running(w)).not.toBe('floodline-passage');
+    expect(hero(w).state).toBe(MoveState.Attack);
+    const w2 = arena('river', {
+      loadouts: [[{ kind: 'ultimate', dir: Dir.Forward, action: 'floodline-passage' }]],
+    });
+    hero(w2).meter = METER.max;
+    run(w2, [press('Ultimate', { moveX: 1 })]);
+    expect(running(w2)).toBe('floodline-passage');
+  });
+
+  test('a gatepost hit cancels into the Ultimate with a direction still held', () => {
+    const w = arena('mountain', { infiniteMeter: true }, 80);
+    for (let i = 0; i < 90 && running(w) !== 'gatepost-hammer'; i += 1)
+      run(w, [i % 3 === 0 ? press('Attack') : idle]);
+    until(w, () => running(w) === 'gatepost-hammer' && hero(w).contactAt >= 0, 30);
+    run(w, [press('Ultimate', { moveX: 1 })]);
+    until(w, () => running(w) === 'rivergate-oath', 20);
+  });
 });
 
 /** Grabs the dummy with neutral Interact and waits until the hold starts. */

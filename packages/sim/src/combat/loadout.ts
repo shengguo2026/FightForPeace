@@ -4,7 +4,8 @@ import { Dir, type HeroDef } from './types';
 /**
  * Five-slot Special and Ultimate loadouts (spec §9). Slots are indexed by Dir (Neutral,
  * Forward, Backward, Up, Down); Special slots are 0–4 and Ultimate slots 5–9 of the
- * loadout array. Neutral slots hold the fixed signatures; empty slots (-1) never fall back.
+ * loadout array. Neutral slots hold the fixed signatures; an empty Special slot (-1) never falls back, an
+ * empty directional Ultimate slot falls back to the neutral signature (`ultimateDir`).
  */
 export const SLOTS = 5;
 export type LoadoutKind = 'special' | 'ultimate';
@@ -32,6 +33,15 @@ export function defaultLoadout(kit: HeroDef | undefined): number[] {
 export function loadoutAction(f: Fighter, kind: LoadoutKind, dir: number): number {
   if (dir < 0 || dir >= SLOTS) return -1;
   return f.loadout[base(kind) + dir] ?? -1;
+}
+
+/**
+ * The slot an Ultimate press with this direction uses: its own slot when a move is
+ * equipped there, otherwise the neutral signature Ultimate. Directional slots start empty,
+ * so holding a direction (walking toward an enemy) must not swallow a full-meter `H`.
+ */
+export function ultimateDir(f: Fighter, dir: number): number {
+  return loadoutAction(f, 'ultimate', dir) >= 0 ? dir : Dir.Neutral;
 }
 
 /** Why an equip request was refused. */
