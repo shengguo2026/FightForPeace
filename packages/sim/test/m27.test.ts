@@ -76,11 +76,13 @@ describe('M27 registry order and data', () => {
     // Arena rooms are appended after the M25 rooms.
     const arenas = ARENAS.map((a) => a.id);
     // M28 appends Stage 3's arenas after the M27 rooms.
-    const m27 = arenas.filter((a) => !/^(s3-|stage3\.)/.test(a));
+    const m27 = arenas.filter((a) => !/^(s3-|stage3\.|sq-|storm\.)/.test(a));
     expect(m27.slice(-14)[0]).toBe('lab-m27-ambusher');
     expect(m27.at(-1)).toBe('lab-m27-garran');
     expect(
-      arenas.slice(arenas.indexOf('lab-m27-garran') + 1).every((a) => /^(s3-|stage3\.)/.test(a)),
+      arenas
+        .slice(arenas.indexOf('lab-m27-garran') + 1)
+        .every((a) => /^(s3-|stage3\.|sq-|storm\.)/.test(a)),
     ).toBe(true);
   });
 

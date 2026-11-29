@@ -102,6 +102,7 @@ function complete(world: World, i: number): void {
     const u = o.units[d.target]!;
     if (!u.locked) u.count += 1;
     objectiveLog(world, ObjEvent.ChannelDone, i, u.count);
+    graceAfter(world, i);
     return;
   }
   const k = o.cases[d.target]!;
@@ -110,6 +111,30 @@ function complete(world: World, i: number): void {
     k.disturbed = true;
     objectiveLog(world, ObjEvent.Disturbed, d.target, i);
   }
+}
+
+/**
+ * M30 grace (Storm spec §8.2): after a hostile action against a unit completes, every other
+ * channel against that unit waits `grace` frames (a working one stops without counting), so
+ * one event removes at most one band and the next threat starts with a fresh warning.
+ */
+function graceAfter(world: World, done: number): void {
+  const o = world.objectives!;
+  const defs = objectiveDefs(world)!;
+  const d = defs.channels[done]!;
+  const grace = defs.units[d.target]?.grace ?? 0;
+  if (grace <= 0) return;
+  o.channels.forEach((c, i) => {
+    const e = defs.channels[i]!;
+    if (i === done || !e.unit || e.target !== d.target) return;
+    if (c.phase === ChannelPhase.Done || c.phase === ChannelPhase.Closed) return;
+    if (c.phase === ChannelPhase.Approach || c.phase === ChannelPhase.Working) {
+      c.phase = ChannelPhase.Idle;
+      c.progress = 0;
+      release(c);
+    }
+    c.readyAt = Math.max(c.readyAt, world.frame + grace);
+  });
 }
 
 /**

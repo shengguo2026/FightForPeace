@@ -809,10 +809,16 @@ describe('M26 missions.yaml', () => {
   const source = readFileSync(join(__dirname, '../missions/missions.yaml'), 'utf8');
   const heroes = ['mountain', 'river', 'wind', 'fire'];
   const arenas = ['lab-m25-objectives'];
-  const ok = () => loadMissions(source, ['stage1', 'stage2'], heroes, arenas);
+  // M30: Storm over Qinglan launches its stage file.
+  const stages = ['stage1', 'stage2', 'stage3', 'storm'];
+  const ok = () =>
+    loadMissions(source, ['stage1', 'stage2'], heroes, arenas, 'missions.yaml', stages);
 
   test('the catalogue validates against the campaign, roster and arenas', () => {
     expect(ok).not.toThrow();
+    expect(() => loadMissions(source, ['stage1', 'stage2'], heroes, arenas)).toThrow(
+      /launches unknown stage "storm"/,
+    );
   });
 
   test('the timeline starts with the campaign stages in order', () => {

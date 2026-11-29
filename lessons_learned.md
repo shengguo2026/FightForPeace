@@ -459,3 +459,23 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **Fix:** seven Medium extras start on Hard and four Easy enemies on Medium (Medium 28, Easy 23). The bot also walks to food when its Health is low, as a player would.
 - **Rule:** the balance pass starts with a count of enemies per difficulty against the spec's numbers; only then tune enemy values.
 
+
+## P · Found while building Storm over Qinglan (M30)
+
+### P1 · A test bot must know every objective variant the data adds
+
+- **What happened:** the first bot runs of *Storm over Qinglan* stopped for good in the Flooded Clinic. The group's recovery case is optional and done once collected, but the Stage 3 bot still walked to it to seal it, stood beside it holding nothing and never left the beat.
+- **Fix:** the bot skips an optional case once it is collected (`packages/sim/test/stage3Bot.ts`); with that, every line-up cleared the mission.
+- **Rule:** when data gains a new kind of objective (optional, branch-only, timed), the bots and the sweeps learn it in the same change, and a bot that stops moving outside a fight is a failure to investigate, never a slow run.
+
+### P2 · New run facts go into spare bits of existing fields
+
+- **What happened:** the mission needed two new facts per run (a group's recovery, Mara's brake). New encoded fields would have changed every golden replay's hash.
+- **Fix:** both ride in the high bits of fields that already exist (`recovered << 16`, `brake << 16`), which are zero in every earlier stage, so every golden replay kept its hash and only the rules-version stamp changed.
+- **Rule:** before adding an encoded field, look for a field whose high bits are always zero in the existing content; record the packing next to the encoder.
+
+### P3 · A Curated Mission on the stage engine is still a mission everywhere else
+
+- **What happened:** launching the mission as a stage file would have archived its runs as a story stage, opened no Museum record and paid its achievements to no content id.
+- **Fix:** one lookup (`missionOfStage`) decides it: the archive uses the package's id, family and canon, the clear goes through `completeMissionStage` (Museum record, emblem, title, idempotent), and `contentIdOf` and `stageOfContent` map the stage file to its package and to the stage it follows.
+- **Rule:** when a new kind of content reuses an engine, list every place the engine's content is named (archive, records, achievements, Museum, rewards, spoiler gates) and route each one explicitly.

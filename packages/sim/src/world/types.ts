@@ -1155,6 +1155,8 @@ export interface RunRescue {
   unit: number;
   /** Completed hostile actions (the condition on the unit's ladder). */
   count: number;
+  /** M30: the group's contextual recovery was done before shelter (1) or not (0). */
+  recovered: number;
 }
 
 /** M28: an evidence case of an arena beat as the run recorded it (CaseState). */
@@ -1180,6 +1182,8 @@ export interface RunJourney {
   breaks: number;
   /** Winch loads redirected into the boss. */
   redirects: number;
+  /** M30: the boss's one-shot brake (Mara): 0 none, 1 held, 2 released. */
+  brake?: number;
 }
 
 /** M20: a weapon a hero carries from one beat into the next (exact Integrity and rounds). */

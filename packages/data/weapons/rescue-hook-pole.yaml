@@ -1,0 +1,151 @@
+# Rescue Hook Pole (Storm spec §13.1): a pale ash pole a little taller than a hero with a blunt
+# galvanised rescue hook. Picked up with J at the Relief Staging Yard; the shared long-weapon
+# lifecycle (integrity, disarm, drop, throw, TRUSTYTOOLS). Identity: controlled pull, wide but
+# non-dominant coverage and the redirect of tagged rolling debris and timber during their
+# warning (`redirects`). While it is held, every objective hold takes half as long (the
+# Hook-Opportunity, M30 decision 7); the same holds work empty-handed at the fixed fittings,
+# so progress never depends on it. Lower raw damage than the dedicated damage weapons.
+# M30 candidates.
+id: rescue-hook-pole
+name: Rescue Hook Pole
+class: temporaryMelee
+hands: 2
+integrity: { max: 120, worn: 75, critical: 30, hit: 5, guard: 3, clash: 8, throw: 20, deflect: 4 }
+gripResistance: 40
+pickup: 8
+throw:
+  speed: 14
+  lift: 1
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+redirects: [debris, timber]
+actions:
+  - id: hookpole-sweep
+    name: Wide Sweep
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 10, active: 5, recovery: 18 }
+    hitbox: { x: 10, w: 200, y: 40, h: 150, depth: 40 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, starter: 15 }
+    meter: 3
+    clash: light
+    breakPower: 20
+    links:
+      - { to: hookpole-poke, category: chain, on: [hit, guard] }
+
+  - id: hookpole-poke
+    name: Foot-Cap Poke
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 14 }
+    hitbox: { x: 20, w: 190, y: 140, h: 70, depth: 30 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 18, push: 6 }
+    costs: { stun: 10, scale: 10 }
+    meter: 3
+    clash: light
+
+  - id: hookpole-pull
+    name: Controlled Pull
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 11, active: 4, recovery: 16 }
+    hitbox: { x: 50, w: 200, y: 60, h: 140, depth: 36 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 24 }
+    costs: { stun: 12, scale: 10 }
+    meter: 4
+    clash: light
+    disarmPower: 40
+    pull: 9
+    note: The blunt hook draws the target in for spacing; never a blade.
+
+  - id: hookpole-reach
+    name: Long Reach
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 11, active: 4, recovery: 18 }
+    hitbox: { x: 20, w: 215, y: 120, h: 90, depth: 30 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 12 }
+    meter: 4
+    clash: light
+    moves:
+      - { from: 1, to: 10, forward: 3 }
+
+  - id: hookpole-brace
+    name: High Brace
+    category: standing
+    input: { context: neutral, dir: up }
+    frames: { startup: 9, active: 5, recovery: 18 }
+    hitbox: { x: 10, w: 150, y: 150, h: 180, depth: 38 }
+    damage: 34
+    reaction: { kind: launch, hitstun: 28, push: 1.5, lift: 13 }
+    costs: { stun: 14, scale: 12, juggle: 30 }
+    meter: 4
+    clash: light
+
+  - id: hookpole-low
+    name: Low Hook
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 9, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 185, y: 0, h: 80, depth: 40 }
+    damage: 32
+    reaction: { kind: knockdown, hitstun: 28, push: 3, lift: 4 }
+    costs: { stun: 16, scale: 12 }
+    meter: 4
+    breakPower: 20
+    tags: [opensGroundWindow]
+
+  - id: hookpole-air
+    name: Falling Hook
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 6, active: 4, recovery: 9, landing: true }
+    hitbox: { x: 10, w: 170, y: -10, h: 150, depth: 36 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 3, airPop: 7 }
+    costs: { stun: 10, scale: 10, juggle: 10 }
+    meter: 3
+    clash: light
+
+  - id: hookpole-ground
+    name: Pinning Hook
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 16 }
+    hitbox: { x: 10, w: 180, y: 0, h: 70, depth: 36 }
+    damage: 34
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: hookpole-dash
+    name: Running Hook
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 16 }
+    hitbox: { x: 15, w: 185, y: 100, h: 110, depth: 36 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    clash: light
+    moves:
+      - { from: 1, to: 8, forward: 6 }
+
+  - id: hookpole-throw
+    name: Rescue Hook Pole Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 10, active: 1, recovery: 14 }
+    hitbox: { x: 0, w: 120, y: 120, h: 40, depth: 30 }
+    damage: 42
+    reaction: { kind: knockdown, hitstun: 28, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    breakPower: 30

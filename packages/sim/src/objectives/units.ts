@@ -7,6 +7,7 @@
  * to collect it, again to seal it (sealed cases lock), or to recover it once disturbed.
  */
 import { fx } from '../math/fixed';
+import { WEAPONS } from '../combat/armory';
 import { ActionBit } from '../input/bits';
 import { type Fighter, type FrameInput, MoveState, type World } from '../world/types';
 import { hostileInZone } from './channels';
@@ -19,6 +20,9 @@ import {
   objectiveDefs,
   objectiveLog,
 } from './state';
+
+/** M30: weapons whose hold is the Hook-Opportunity (half the frames). */
+export const HOOK_TOOLS: ReadonlySet<string> = new Set(['rescue-hook-pole']);
 
 /** A hero this close (each axis) to a unit or case can hold Interact on it. */
 export const OBJECTIVE_REACH_X = fx(90);
@@ -43,16 +47,23 @@ function holdTargets(world: World, f: Fighter): HoldTarget[] {
     if (dx <= OBJECTIVE_REACH_X && dz <= OBJECTIVE_REACH_Z)
       out.push({ kind, target, need, x, d: dx + dz });
   };
+  // M30 Hook-Opportunity (Storm spec §9): with the Rescue Hook Pole in hand every hold
+  // takes half as long; empty-handed the same holds work at the fixed fittings.
+  const held = f.item !== 0 ? world.items.find((i) => i.id === f.item) : undefined;
+  const pole = !!held && HOOK_TOOLS.has(WEAPONS[held.def]?.id ?? '');
+  const hook = (need: number) => (pole ? Math.max(1, Math.ceil(need / 2)) : need);
   o.units.forEach((u, i) => {
-    if (u.phase === UnitPhase.Captive) add(HoldKind.Free, i, defs.units[i]!.free, u.x, u.z);
+    if (u.phase === UnitPhase.Captive) add(HoldKind.Free, i, hook(defs.units[i]!.free), u.x, u.z);
   });
   o.cases.forEach((c, i) => {
     const d = defs.cases[i]!;
     const [x, z] = [fx(d.x), fx(d.z)];
-    if (c.state === CaseState.Present) add(HoldKind.Collect, i, d.collect, x, z);
+    if (c.state === CaseState.Present) add(HoldKind.Collect, i, hook(d.collect), x, z);
+    // M30: an optional case (a group's recovery) is one hold and done once collected.
+    else if (d.optional) return;
     else if (c.state === CaseState.Collected || c.state === CaseState.Recovered)
-      add(HoldKind.Seal, i, d.seal, x, z);
-    else if (c.state === CaseState.Disturbed) add(HoldKind.Recover, i, d.recover, x, z);
+      add(HoldKind.Seal, i, hook(d.seal), x, z);
+    else if (c.state === CaseState.Disturbed) add(HoldKind.Recover, i, hook(d.recover), x, z);
   });
   out.sort((a, b) => a.d - b.d);
   return out;

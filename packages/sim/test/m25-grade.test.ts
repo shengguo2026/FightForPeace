@@ -100,7 +100,9 @@ function lcg(seed: number) {
 describe('M25: Stage 1 and Stage 2 grades on the shared module', () => {
   test('both stages keep their M24 grade data; no condition caps, Cheat-Assisted runs graded', () => {
     // M28: Stage 3 grades no Cheat-Assisted run (spec §22.2).
-    for (const s of STAGES.filter((x) => x.id !== 'stage3')) expect(s.grade.cheat).toBe('grade');
+    // M30: neither does Storm over Qinglan (spec §17).
+    for (const s of STAGES.filter((x) => x.id !== 'stage3' && x.id !== 'storm'))
+      expect(s.grade.cheat).toBe('grade');
   });
 
   test.each(['stage1', 'stage2'])('%s: synthetic records grade exactly as in M24', (stage) => {

@@ -54,12 +54,17 @@ test('the Hub shows locked entries with clues, Not installed and open entries', 
   expect(errors).toEqual([]);
 });
 
-test('Stage 3 opens Curated cases as Not installed; a locked card shows only its clue', async ({
+test('Stage 3 opens Storm over Qinglan and planned cases as Not installed; a locked card shows only its clue', async ({
   page,
 }) => {
   const errors = await hub(page, 'stage3');
   await page.getByTestId('hub-family-curated').click();
+  // M30: Storm over Qinglan is in this build; the later cases are not yet.
   await expect(page.getByTestId('hub-entry-curated.storm-over-qinglan')).toHaveAttribute(
+    'data-state',
+    'open',
+  );
+  await expect(page.getByTestId('hub-entry-curated.no-escape-at-reedwater')).toHaveAttribute(
     'data-state',
     'notInstalled',
   );

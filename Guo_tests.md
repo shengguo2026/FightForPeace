@@ -2234,3 +2234,52 @@ Open `http://localhost:5173/` with your profile that has Stage 3 open.
 8. **Hard and Ultimate look:** play the Watch Path (`?stage=3&beat=6&difficulty=hard`, then `difficulty=ultimate`), the Outer Fence (`beat=14`) and Garran (`beat=17`). On Hard there is no Ridge Stalker or Pack Captain on the Watch Path; on Ultimate both are there and their attacks can be read before they hit. A mounted raider on the Outer Fence stops at the fence instead of standing in it. In co-op (join Player 2 with Numpad 4), hit Garran from both sides during his Stagger: he always gets up again.
 9. **Chinese and German screens:** in 简体中文 and Deutsch, open the Museum, the Store wardrobe, the stage select (Stage 3) and What's New, then play the switchback ride and the terrace to the results. No text runs out of its box and nothing shows in English.
 10. **Low-end laptop:** start the zip on the oldest laptop you have and play the Outer Fence on Ultimate in co-op (`?stage=3&beat=14&difficulty=ultimate`). The game stays at normal speed; **Settings → System check** shows the measured frame time.
+
+## M30 · Storm over Qinglan and Release 1 (0.30.0)
+
+What's new: the first Curated Mission, *Storm over Qinglan*, on the Mission Hub once Stage 3 is complete. A storm hits Qinglan: bring Dr. Lu Ya's clinic team, Bao Shun's bridge crew and the schoolteacher with the children to shelter, keep the bridge anchor and the relief wagon safe, and capture Mara Venn, the Storm Jackal, alive. Eleven beats in five segments, two optional branches (*Signal Through the Rain* on the upper lane after the clinic, *Every Crate Accounted For* on the upper lane after the tunnel shelter), the Rescue Hook Pole (Interact holds take half as long with it in hand), the *Storm Warning* and *After the Storm* chapters, the *Hands through the Rain* score with its stingers, the Qinglan Community Rescue Archive in the Museum, the Qinglan Rescue Knot emblem (first A) and the Storm Responder title (first S) in Records, eight achievements. Also: every hero sheet now has its twin in the other outfit (Stage 3 weapons and horses in the base clothes, Stage 2 bikes in the Stage 3 clothes). 0.30.0 is Release 1.
+
+### Get and start the build
+
+To test the branch before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin claude/project-thread-dneonk
+git checkout claude/project-thread-dneonk
+git pull origin claude/project-thread-dneonk
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. For the release zip:
+
+```powershell
+pnpm release
+explorer release
+```
+
+### Test steps
+
+Open `http://localhost:5173/` with your profile that has Stage 3 complete.
+
+1. **Version and zip:** the corner of the village shows 0.30.0. Unzip `release\FightForPeace-0.30.0.zip`: its `manifest.json` has `"game": "0.30.0"` and `"release": "Release 1: Stages 1-3 and Storm over Qinglan"`, and `README.txt` names Release 1.
+2. **Hub card:** **Play → Missions → Curated → Storm over Qinglan**. The card shows the storm key art, *Side Story*, and Play solo / co-op. With a fresh profile that has not finished Stage 3 the card is locked.
+3. **Opening and briefing:** play solo on Easy. *Storm Warning* plays (three scenes, subtitles, skippable), then the elder's five briefing lines over the operation map, then readiness. **Esc** on readiness goes back to the briefing.
+4. **A full run on Easy:** play to Mara without cheats. In the clinic, pick up the Rescue Hook Pole in the yard first and notice that freeing and collecting are faster with it. Near a group, a looter's marked action (shove, door, anchor, prop) shows a warning: hit him before it finishes. Take the upper lane after the clinic and after the tunnel shelter for the two branches. At the turnout, Mara's picture-in-picture plays; in her last phase she runs for the wagon brake once: stop her. Note the time, continues and anything that felt unfair.
+5. **Results and After the Storm:** the results show *Curated Mission complete · Storm over Qinglan* with four grades (Rescue condition, Route and relief protection, Combat mastery, Resources and active time), the anchor, brake and recoveries lines, then the epilogue cards and *After the Storm*. If any group ended Strained or Critical the rank is at most A or B, and *After the Storm* shows the strained insert.
+6. **Rewards:** after an A or S, **Records** shows *Emblems and titles* with the Qinglan Rescue Knot (and Storm Responder after an S). **Museum → Picture / Cinema / Music / Collection** shows the Storm pictures, both chapters, the five cues and the Qinglan Community Rescue Archive; the Storm Relay Log and the Storehouse Ledger only after their branch was completed. A Cheat-Assisted clear opens the Museum but gives no emblem or title.
+7. **Co-op:** play with two heroes (Player 2 joins with Numpad 4). One holds Interact on a group while the other fights; *Guardians in the Downpour* is earned on the clear.
+8. **Direct beats:** `?stage=storm&difficulty=medium&beat=6` (the bridge anchor) and `beat=11` (Mara) open those beats directly; the heroes wear the Stage 3 outfit there.
+9. **Chinese and German:** in 简体中文 and Deutsch, open the Storm card, the briefing, play the clinic beat and look at the results and the Museum entries. No text runs out of its box and nothing shows in English.

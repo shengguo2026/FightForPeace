@@ -38,6 +38,8 @@ function build() {
   };
   return {
     game: version,
+    // M30: the first release (0.30.0): Stages 1–3 and the Curated Mission Storm over Qinglan.
+    release: 'Release 1: Stages 1-3 and Storm over Qinglan',
     rulesVersion: RULES_VERSION,
     stateFormat: STATE_FORMAT,
     netProtocol: NET_PROTOCOL,

@@ -1,0 +1,68 @@
+# Wooden Cudgel (Storm spec §13.2): the existing short-blunt profile, a short thick club of dark
+# hardwood about as long as a forearm. Pass Brawlers carry it and drop it when disarmed or
+# beaten; any hero may pick it up. One-handed, so a hero carries it with the ordinary walk.
+# M30 candidates.
+id: wooden-cudgel
+name: Wooden Cudgel
+class: temporaryMelee
+hands: 1
+integrity: { max: 70, worn: 45, critical: 18, hit: 6, guard: 3, clash: 10, throw: 20, deflect: 4 }
+gripResistance: 30
+pickup: 6
+hazardDestructible: true
+throw:
+  speed: 15
+  lift: 3
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+actions:
+  - id: cudgel-strike
+    name: Overhead Cudgel
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 14 }
+    hitbox: { x: 20, w: 120, y: 140, h: 100, depth: 34 }
+    damage: 44
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 15 }
+    meter: 3
+    clash: light
+    breakPower: 25
+    links:
+      - { to: cudgel-swing, category: chain, on: [hit, guard] }
+
+  - id: cudgel-swing
+    name: Side Cudgel
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 16 }
+    hitbox: { x: 15, w: 125, y: 100, h: 110, depth: 36 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 12, scale: 12 }
+    meter: 4
+    clash: light
+    tags: [impact]
+
+  - id: cudgel-jab
+    name: Cudgel Jab
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 7, active: 3, recovery: 12 }
+    hitbox: { x: 20, w: 115, y: 150, h: 70, depth: 30 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 16, push: 4 }
+    costs: { stun: 10, scale: 10 }
+    meter: 3
+    clash: light
+
+  - id: cudgel-throw
+    name: Wooden Cudgel Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 9, active: 1, recovery: 13 }
+    hitbox: { x: 0, w: 60, y: 120, h: 50, depth: 30 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 26, push: 5, lift: 4 }
+    costs: { stun: 12, scale: 12 }
+    meter: 3
+    breakPower: 25

@@ -53,6 +53,8 @@ import {
   RENDER_SCALE,
   STAGE2_ROOM_AREA,
   STAGE3_ROOM_AREA,
+  STORM_ROOM_AREA,
+  stormBackdrop,
   enemyMountCell,
   heroMountCell,
   raiderHorseCell,
@@ -72,7 +74,7 @@ import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { onlineArt } from './onlineArt';
 import { PresentationTracker, Stage3SoundTracker } from '@ffp/platform';
-import { playEventSounds } from '../media/sounds';
+import { playEventSounds, playStormStingers } from '../media/sounds';
 import { audio } from '../media/audio';
 import { callout, dt, heroName, locale, t as tr, type TextId } from '../text/i18n';
 import { presentation } from '../shell/presentation';
@@ -480,6 +482,9 @@ export class StageScene extends Phaser.Scene {
     });
     this.effects.play(events, time, this.opts.quality?.() ?? 'high');
     playEventSounds(events);
+    // M30: the Storm over Qinglan stingers (people sheltered, checkpoint, branch, anchor,
+    // capture).
+    if (snap.run && STAGES[snap.run.stage]?.id === 'storm') playStormStingers(events);
     // M27: the Stage 3 recipes (weapons, bandits, Garran, quarry scenery, food, riders).
     const boss = snap.encounter?.boss;
     for (const snd of this.stage3Sounds.update({
@@ -1670,6 +1675,8 @@ function stage2AreaOf(
           : undefined;
   if (!id) return null;
   if (STAGE2_ROOM_AREA[id]) return `stage2.${STAGE2_ROOM_AREA[id]}`;
+  // M30: a Storm over Qinglan arena (its own areas, the Stage 3 signal hut for the relay).
+  if (STORM_ROOM_AREA[id]) return stormBackdrop(STORM_ROOM_AREA[id]);
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 
@@ -1681,5 +1688,8 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
   }
   // M28: and every Stage 3 arena (the s3- encounters of the stage).
   const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';
-  return encounter !== null && (id.startsWith('lab-m27') || id.startsWith('s3-'));
+  // M30: and every Storm over Qinglan arena (its hero sheets are drawn in that outfit).
+  return (
+    encounter !== null && (id.startsWith('lab-m27') || id.startsWith('s3-') || id.startsWith('sq-'))
+  );
 }

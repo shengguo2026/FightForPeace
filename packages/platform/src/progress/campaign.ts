@@ -1,5 +1,6 @@
 import {
   BranchOutcome,
+  MISSIONS,
   PROGRESSION,
   type CampaignStageDef,
   type DossierEntryDef,
@@ -39,12 +40,22 @@ export function campaignStage(stage: string): CampaignStageDef | undefined {
 
 /** The story content ID of a stage file id (`stage2` → `story.stage2.prosperity-under-siege`). */
 export function contentIdOf(stage: string): string {
-  return campaignStage(stage)?.content ?? `story.${stage}`;
+  // M30: a stage file a Curated Mission launches (Storm over Qinglan) is that package.
+  return (
+    campaignStage(stage)?.content ??
+    MISSIONS.packages.find((m) => m.stage === stage)?.id ??
+    `story.${stage}`
+  );
 }
 
 /** The stage id of a story content ID (null: not a campaign stage). */
 export function stageOfContent(content: string): string | null {
-  return CAMPAIGN.find((c) => c.content === content)?.id ?? null;
+  // M30: a Curated Mission's content belongs to the stage it follows (no spoilers before).
+  return (
+    CAMPAIGN.find((c) => c.content === content)?.id ??
+    MISSIONS.packages.find((m) => m.id === content && m.stage)?.after ??
+    null
+  );
 }
 
 /** Was the stage completed at least once on this profile? */

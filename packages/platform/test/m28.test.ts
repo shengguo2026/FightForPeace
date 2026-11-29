@@ -220,7 +220,8 @@ describe('M28 Store, Museum and media', () => {
   });
 
   test('the Museum adds the folio, three artifacts, pictures, chapters and the score', () => {
-    const s3 = MUSEUM.filter((m) => m.stage === 'stage3');
+    // M30: Storm over Qinglan's record (opened by the mission) shares the Stage 3 pages.
+    const s3 = MUSEUM.filter((m) => m.stage === 'stage3' && m.unlock.kind !== 'mission');
     expect(s3.filter((m) => m.section === 'collection').map((m) => m.asset)).toEqual([
       'silvermist-ecology-folio',
       'qinglan-rescue-bell',
@@ -357,9 +358,11 @@ describe('M28 playtest fixes', () => {
         const f = heroOf(w, 0)!;
         claim(w, f, spawnItem(w, weaponIndex('quarry-hookstaff'), f.x, f.z));
         f.state = MoveState.Idle;
-        expect(pick.fighter(f, 0)).toEqual({ sheet: `hero.${h.id}.sheet.hookstaff`, cell: 0 });
+        // M30: in the base outfit, the base twin of the Stage 3 sheet (the outfit matrix).
+        const ns = outfit === 'base' ? 'base.' : '';
+        expect(pick.fighter(f, 0)).toEqual({ sheet: `hero.${h.id}.${ns}sheet.hookstaff`, cell: 0 });
         f.state = MoveState.Walk;
-        expect(pick.fighter(f, 10)!.sheet).toBe(`hero.${h.id}.sheet.hookstaff-walk`);
+        expect(pick.fighter(f, 10)!.sheet).toBe(`hero.${h.id}.${ns}sheet.hookstaff-walk`);
         expect(pick.heldProp(f)).toBeNull();
         // Every hookstaff attack uses the hookstaff sheet, never the hiking staff's.
         let attacks = 0;
@@ -368,7 +371,7 @@ describe('M28 playtest fixes', () => {
           attacks += 1;
           startAction(f, i);
           f.stateFrame = 1;
-          expect(pick.fighter(f, 0)!.sheet, a.id).toBe(`hero.${h.id}.sheet.hookstaff`);
+          expect(pick.fighter(f, 0)!.sheet, a.id).toBe(`hero.${h.id}.${ns}sheet.hookstaff`);
         });
         expect(attacks).toBeGreaterThan(0);
       }

@@ -19,3 +19,9 @@ ladders:
 outcomes:
   # Stage 3 §22.2 research record: Documented full, Recovered two thirds, Disturbed one third.
   - { id: record, documented: 100, recovered: 66, disturbed: 33, missing: 0 }
+  # M30 (Storm over Qinglan §14): the bridge anchor. Secure (never threatened, fastened),
+  # Stabilized (threatened, then fastened again), Threatened (left threatened), Missing.
+  - { id: anchor, documented: 100, recovered: 70, disturbed: 30, missing: 0 }
+  # M30: a rescue group's contextual recovery (clinic emergency case, secondary anchor,
+  # shelter reinforcement). Optional: it never decides the research record.
+  - { id: relief, documented: 100, recovered: 100, disturbed: 100, missing: 0 }

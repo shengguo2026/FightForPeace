@@ -1,5 +1,5 @@
-import { type PresentationEvent, type SfxCategory } from '@ffp/platform';
-import { RunEvent } from '@ffp/sim';
+import { STORM_STINGERS, type PresentationEvent, type SfxCategory } from '@ffp/platform';
+import { BranchOutcome, RunEvent } from '@ffp/sim';
 import { audio } from './audio';
 
 const RUN_SOUNDS: Partial<Record<number, string>> = {
@@ -65,5 +65,36 @@ export function playEventSounds(events: readonly PresentationEvent[]): void {
   for (const e of events) {
     const s = soundOf(e);
     if (s) audio.sfx(s.id, s.category, s.own === undefined ? {} : { own: s.own });
+  }
+}
+
+/**
+ * M30: the Storm over Qinglan event stinger of a run event (review 13 roles): a group
+ * sheltered, a checkpoint, an optional task done, the anchor secured (the anchor beat's
+ * clear moment), Mara captured (her evidence ready). Null: none.
+ */
+export function stormStinger(e: PresentationEvent): string | null {
+  if (e.kind !== 'run') return null;
+  switch (e.event) {
+    case RunEvent.Rescued:
+      return STORM_STINGERS.sheltered;
+    case RunEvent.Checkpoint:
+      return STORM_STINGERS.checkpoint;
+    case RunEvent.BranchEnd:
+      return e.detail === BranchOutcome.Completed ? STORM_STINGERS.branch : null;
+    case RunEvent.Story:
+      return e.detail === 1 ? STORM_STINGERS.anchor : null;
+    case RunEvent.EvidenceReady:
+      return STORM_STINGERS.capture;
+    default:
+      return null;
+  }
+}
+
+/** M30: plays the Storm stingers of the events (UI bus, over the score). */
+export function playStormStingers(events: readonly PresentationEvent[]): void {
+  for (const e of events) {
+    const id = stormStinger(e);
+    if (id) audio.sfx(id, 'ui');
   }
 }

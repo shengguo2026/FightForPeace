@@ -1,0 +1,85 @@
+# Pass Brawler (Storm spec §11.1): close-range ordinary pressure in patched rain gear and
+# improvised work clothes, a Wooden Cudgel in hand (a Wooden Cudgel lies near every group of
+# brawlers as the pickup it drops). No objective authority. M30 candidates.
+id: brawler
+name: Pass Brawler
+bodyWidth: 66
+actions:
+  - id: cudgel-overhead
+    name: Overhead Cudgel
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 115, y: 130, h: 130, depth: 34 }
+    damage: 42
+    reaction: { kind: stagger, hitstun: 18, push: 4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cudgel-side
+    name: Side Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 120, y: 100, h: 140, depth: 34 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 20, push: 7 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rain-shove
+    name: Shoulder Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 105, y: 100, h: 150, depth: 34 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 10, scale: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 2, to: 12, forward: 3 }
+
+  - id: shin-kick
+    name: Shin Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 32 }
+    damage: 34
+    reaction: { kind: knockdown, hitstun: 22, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 280
+  walk: { x: 3, z: 2 }
+  perception: 4
+  ring: 300
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 22, shaken: 40 }
+  weapons: opportunistic
+  firearms: false
+  attacks:
+    - { action: cudgel-overhead, threat: 14, cooldown: 100 }
+    - { action: rain-shove, threat: 12, cooldown: 120 }
+    - { action: cudgel-side, threat: 16, cooldown: 160, minDifficulty: medium }
+    - { action: shin-kick, threat: 18, cooldown: 240, minDifficulty: hard }
+
+variants:
+  - id: brawler-elite
+    name: Pass Brawler Veteran
+    minDifficulty: hard
+    health: 320
+    defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 22 }
+  - id: brawler-master
+    name: Pass Brawler Bruiser
+    minDifficulty: ultimate
+    health: 340
+    defense:
+      { tier: specialist, guard: { every: 3, of: 1 }, breaker: true, guardHold: 24, cooldown: 300 }

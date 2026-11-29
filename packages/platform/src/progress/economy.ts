@@ -269,6 +269,8 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
   if (r.startBeat > 0) return false;
   switch (rule.kind) {
     case 'clear':
+      // M30: a co-op clear (Guardians in the Downpour).
+      if (rule.coop && report.mode !== 'coop') return false;
       if (rule.rank && rankIndex(r.overall) < rankIndex(rule.rank)) return false;
       // A higher difficulty also completes a lower one.
       if (rule.difficulty && r.difficulty < DIFF_IDS.indexOf(rule.difficulty)) return false;
@@ -319,9 +321,19 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
     // --- M28 Stage 3 rules (spec §22.3) ---
     case 'rescues': {
       // Every rescue group of the main route Secure in this run (branch rescues aside).
+      if (rule.difficulty && r.difficulty < DIFF_IDS.indexOf(rule.difficulty)) return false;
       const spine = (r.journey?.rescues ?? []).filter((x) => !x.branch);
       return spine.length >= rule.count && spine.every((x) => x.stateId === 'secure');
     }
+    // --- M30 Storm over Qinglan rules (spec §18) ---
+    case 'recoveries':
+      // Every group's contextual recovery done before it reached shelter.
+      return (
+        (r.journey?.rescues ?? []).filter((x) => !x.branch && x.recovered).length >= rule.count
+      );
+    case 'brake':
+      // Mara's brake never released (the wagon holds).
+      return r.journey?.brake === 'held';
     case 'steady':
       if (rule.difficulty && r.difficulty < DIFF_IDS.indexOf(rule.difficulty)) return false;
       return !!r.journey && r.journey.breaks === 0;

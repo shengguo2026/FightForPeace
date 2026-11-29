@@ -28,6 +28,11 @@ const S3_POSES: Record<string, { safe: [number, number, number] }> = {
   'an-bo': { safe: [2, 3, 3] },
   'ren-xia': { safe: [2, 3, 4] },
   'wei-shan': { safe: [4, 4, 4] },
+  // M30 Storm over Qinglan group leads (NPC-SQ sheets: 0 waiting, 1 freed, 2 Secure,
+  // 3 Strained, 4 Critical, 5 sheltered).
+  'lu-ya': { safe: [2, 3, 4] },
+  'bao-shun': { safe: [2, 3, 4] },
+  teacher: { safe: [2, 3, 4] },
 };
 
 /** Objective events with a caption line (ObjEvent numbers). */
@@ -218,8 +223,19 @@ export class ObjectivesView {
       }
       label(d.x, d.z - 104, say(`m25.case.${d.id}`), '#ffffff', 18);
       label(d.x, d.z - 82, say(`m25.case.state.${c.state}`), disturbed ? '#ffb3a3' : '#dddddd', 16);
+      // M30: the bridge anchor names its own outcomes (Secure, Stabilized, Threatened).
       if (c.state !== CaseState.Present && !disturbed)
-        label(d.x, d.z - 60, say(`objective.case.${caseOutcome(c)}`), '#cfe0ff', 16);
+        label(
+          d.x,
+          d.z - 60,
+          say(
+            d.outcome === 'anchor'
+              ? `m30.anchor.${caseOutcome(c)}`
+              : `objective.case.${caseOutcome(c)}`,
+          ),
+          '#cfe0ff',
+          16,
+        );
     });
 
     defs.channels.forEach((d, i) => {

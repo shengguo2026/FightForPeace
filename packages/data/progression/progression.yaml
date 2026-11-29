@@ -466,6 +466,51 @@ achievements:
     narrative: true
     rule: { kind: dossier, content: story.stage3.herb-mountain, entry: page.damaged-invoice }
 
+  # --- M30 · the eight Storm over Qinglan achievements (Storm spec §18, story record §13) --
+  # Credit rewards are candidates. Only the clear is narrative; the co-op one (Guardians in
+  # the Downpour) is never required for S, the Museum or a solo reward.
+  - id: ach.storm.after-the-storm
+    group: story
+    name: After the Storm
+    credits: 150
+    narrative: true
+    rule: { kind: clear, content: curated.storm-over-qinglan }
+  - id: ach.storm.signal-through-the-rain
+    group: discovery
+    name: Signal Through the Rain
+    credits: 150
+    rule: { kind: branch, content: curated.storm-over-qinglan, branch: signal }
+  - id: ach.storm.every-crate-accounted-for
+    group: discovery
+    name: Every Crate Accounted For
+    credits: 150
+    rule: { kind: branch, content: curated.storm-over-qinglan, branch: storehouse }
+  - id: ach.storm.qinglan-stands-together
+    group: discovery
+    name: Qinglan Stands Together
+    credits: 250
+    rule: { kind: branches, content: curated.storm-over-qinglan, count: 2 }
+  - id: ach.storm.everyone-sheltered
+    group: stageMastery
+    name: Everyone Sheltered
+    credits: 300
+    rule: { kind: rescues, content: curated.storm-over-qinglan, count: 3 }
+  - id: ach.storm.hook-brace-rescue
+    group: combatTechnique
+    name: Hook, Brace, Rescue
+    credits: 250
+    rule: { kind: recoveries, content: curated.storm-over-qinglan, count: 3 }
+  - id: ach.storm.the-wagon-holds
+    group: combatTechnique
+    name: The Wagon Holds
+    credits: 200
+    rule: { kind: brake, content: curated.storm-over-qinglan }
+  - id: ach.storm.guardians-in-the-downpour
+    group: coop
+    name: Guardians in the Downpour
+    credits: 200
+    rule: { kind: clear, content: curated.storm-over-qinglan, coop: true }
+
 # One representative Academy route (spec §14.2): every lesson runs Demonstration, Guided
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,
 # recipe (the hero's recipe id), guard, exact, counter, special, ultimate. `frames` is a
@@ -1059,6 +1104,141 @@ museum:
       stage: stage3,
       asset: broken-hookstaff,
       unlock: complete,
+    }
+  # M30: Storm over Qinglan's Museum record (Storm spec §18), on the Stage 3 pages and
+  # opened by the mission's clear (the artifacts by its completed branches).
+  - {
+      id: picture.sq-w01,
+      section: picture,
+      stage: stage3,
+      asset: 'sq-w01',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: picture.sq-w02,
+      section: picture,
+      stage: stage3,
+      asset: 'sq-w02',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: picture.sq-w03,
+      section: picture,
+      stage: stage3,
+      asset: 'sq-w03',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: picture.sq-a01,
+      section: picture,
+      stage: stage3,
+      asset: 'sq-a01',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: picture.sq-a02,
+      section: picture,
+      stage: stage3,
+      asset: 'sq-a02',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: picture.sq-a03,
+      section: picture,
+      stage: stage3,
+      asset: 'sq-a03',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: picture.sq-brief,
+      section: picture,
+      stage: stage3,
+      asset: 'sq-brief',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: picture.sq-mara-entrance,
+      section: picture,
+      stage: stage3,
+      asset: 'sq-mara-entrance',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: picture.keyart-sq-card,
+      section: picture,
+      stage: stage3,
+      asset: 'keyart-sq-card',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: cinema.storm.warning,
+      section: cinema,
+      stage: stage3,
+      asset: 'cine.storm.warning',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: cinema.storm.after,
+      section: cinema,
+      stage: stage3,
+      asset: 'cine.storm.after',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: music.storm.rain-over-qinglan,
+      section: music,
+      stage: stage3,
+      asset: 'mus.storm.rain-over-qinglan:intro',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: music.storm.road-beneath-the-runoff,
+      section: music,
+      stage: stage3,
+      asset: 'mus.storm.road-beneath-the-runoff:explore',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: music.storm.guide-them-home,
+      section: music,
+      stage: stage3,
+      asset: 'mus.storm.guide-them-home:danger',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: music.storm.the-storm-jackal,
+      section: music,
+      stage: stage3,
+      asset: 'mus.storm.the-storm-jackal:hook',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: music.storm.shelter-lights,
+      section: music,
+      stage: stage3,
+      asset: 'mus.storm.shelter-lights:ending',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: collection.qinglan-community-rescue-archive,
+      section: collection,
+      stage: stage3,
+      asset: 'qinglan-community-rescue-archive',
+      unlock: { mission: curated.storm-over-qinglan },
+    }
+  - {
+      id: collection.storm-relay-log,
+      section: collection,
+      stage: stage3,
+      asset: 'storm-relay-log',
+      unlock: { mission: curated.storm-over-qinglan, branch: signal },
+    }
+  - {
+      id: collection.storehouse-ledger,
+      section: collection,
+      stage: stage3,
+      asset: 'storehouse-ledger',
+      unlock: { mission: curated.storm-over-qinglan, branch: storehouse },
     }
 
 # Sponsor Dossier (Investigation): confirmed facts and the current theory (the newest

@@ -10,7 +10,8 @@ import {
 } from '@ffp/sim';
 import type { Profile, RunArchiveEntry, RunCanon, RunLabel, RunMode } from '../save/schema';
 import { recordClear } from '../save/schema';
-import { CAMPAIGN, stageCompleted } from './campaign';
+import { CAMPAIGN, MUSEUM, completedBranches, stageCompleted } from './campaign';
+import type { StageResults } from '@ffp/sim';
 
 /**
  * M26 Mission Hub (expanded game modes spec §5, §7, §9.2): content packages with stable IDs,
@@ -338,4 +339,83 @@ export function personalPaths(p: Profile): { def: StoryChoiceDef; option: string
   return STORY_CHOICES.filter((c) => p.storyChoices[c.id] !== undefined)
     .sort((a, b) => STORY_TIMELINE.indexOf(a.stage) - STORY_TIMELINE.indexOf(b.stage))
     .map((def) => ({ def, option: p.storyChoices[def.id]! }));
+}
+
+// --- M30: a Curated Mission played as a stage file (Storm over Qinglan) -----------------
+
+/** M30: the package a stage file launches (null: the stage is not a mission's). */
+export function missionOfStage(stage: string): MissionPackageDef | null {
+  return MISSION_PACKAGES.find((m) => m.stage === stage) ?? null;
+}
+
+/** M30: the one-time profile rewards of a Curated Mission (spec §18): emblem and title. */
+export const MISSION_REWARDS: Readonly<
+  Record<string, readonly { id: string; rank: 'A' | 'S'; kind: 'emblem' | 'title' }[]>
+> = {
+  'curated.storm-over-qinglan': [
+    { id: 'emblem.qinglan-rescue-knot', rank: 'A', kind: 'emblem' },
+    { id: 'title.storm-responder', rank: 'S', kind: 'title' },
+  ],
+};
+
+/** The profile rewards a mission granted (the order they were earned). */
+export function missionRewards(p: Profile, id: string): string[] {
+  return [...(p.progress.progress[`rewards:${id}`] ?? [])];
+}
+
+/** Every emblem and title the profile holds (Records). */
+export function profileRewards(p: Profile): { id: string; kind: 'emblem' | 'title' }[] {
+  return Object.entries(MISSION_REWARDS).flatMap(([id, list]) => {
+    const got = missionRewards(p, id);
+    return list.filter((r) => got.includes(r.id)).map((r) => ({ id: r.id, kind: r.kind }));
+  });
+}
+
+export interface MissionCompletion {
+  /** The package's first clear on this profile (Cheat-Assisted included). */
+  first: boolean;
+  /** Museum entries the clear unlocked (the archive, each completed branch's page). */
+  unlocked: string[];
+  /** Emblem and title ids granted now (first A, first S; never Cheat-Assisted). */
+  rewards: string[];
+}
+
+/**
+ * M30: a full run of a stage-file mission finished (spec §18). Its Museum record opens on
+ * any clear (narrative access, Cheat-Assisted included), each completed branch expands it,
+ * and the first eligible A and S grant the emblem and the title once. Idempotent: a repeat
+ * grants nothing it already granted.
+ */
+export function completeMissionStage(
+  p: Profile,
+  m: MissionPackageDef,
+  results: StageResults,
+  now = Date.now(),
+): MissionCompletion {
+  const key = `clears:${m.id}`;
+  const first = (p.progress.progress[key] ?? []).length === 0;
+  if (first) p.progress.progress[key] = ['1'];
+  const branches = completedBranches(results);
+  const unlocked: string[] = [];
+  for (const e of MUSEUM) {
+    const u = e.unlock;
+    if (u.kind !== 'mission' || u.mission !== m.id || p.museum.unlocked[e.id] !== undefined)
+      continue;
+    if (u.branch && !branches.includes(u.branch)) continue;
+    p.museum.unlocked[e.id] = now;
+    unlocked.push(e.id);
+  }
+  const rewards: string[] = [];
+  if (!results.cheatAssisted) {
+    const rank = results.overall;
+    const got = p.progress.progress[`rewards:${m.id}`] ?? [];
+    for (const r of MISSION_REWARDS[m.id] ?? []) {
+      const ok = rank === 'S' || (r.rank === 'A' && rank === 'A');
+      if (!ok || got.includes(r.id)) continue;
+      got.push(r.id);
+      rewards.push(r.id);
+    }
+    if (got.length > 0) p.progress.progress[`rewards:${m.id}`] = got;
+  }
+  return { first, unlocked, rewards };
 }

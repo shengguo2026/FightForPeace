@@ -1,0 +1,66 @@
+# Short Utility Hook (Storm spec §13.2): the existing short control-tool profile, a wooden handle
+# about as long as a forearm with a blunt rounded iron hook, like a small boat hook. Hook
+# Looters carry it and drop it when disarmed or beaten. One-handed; the hooking pull can draw
+# a weapon out of a hand. M30 candidates.
+id: utility-hook
+name: Short Utility Hook
+class: temporaryMelee
+hands: 1
+integrity: { max: 70, worn: 45, critical: 18, hit: 5, guard: 3, clash: 8, throw: 20, deflect: 4 }
+gripResistance: 30
+pickup: 6
+throw:
+  speed: 14
+  lift: 3
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+actions:
+  - id: utilhook-swing
+    name: Hook Swing
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 14 }
+    hitbox: { x: 20, w: 125, y: 120, h: 100, depth: 34 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 15 }
+    meter: 3
+    clash: light
+    links:
+      - { to: utilhook-reach, category: chain, on: [hit, guard] }
+
+  - id: utilhook-reach
+    name: Hooking Reach
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 16 }
+    hitbox: { x: 20, w: 140, y: 130, h: 90, depth: 32 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 6 }
+    costs: { stun: 10, scale: 10 }
+    meter: 3
+    clash: light
+
+  - id: utilhook-pull
+    name: Hooking Pull
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 10, active: 4, recovery: 16 }
+    hitbox: { x: 40, w: 140, y: 80, h: 120, depth: 34 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 22 }
+    costs: { stun: 10, scale: 10 }
+    meter: 3
+    clash: light
+    disarmPower: 45
+    pull: 6
+
+  - id: utilhook-throw
+    name: Short Utility Hook Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 9, active: 1, recovery: 13 }
+    hitbox: { x: 0, w: 60, y: 120, h: 50, depth: 30 }
+    damage: 34
+    reaction: { kind: knockdown, hitstun: 24, push: 5, lift: 4 }
+    costs: { stun: 10, scale: 10 }
+    meter: 3

@@ -73,6 +73,8 @@ import {
   resolvePrompt,
   S3_PREPARED_ROUTE,
   STAGE3_STORY_SHOTS,
+  STORM_STORY_SHOTS,
+  SQ_MOMENTS,
 } from '@ffp/platform';
 import type { GameSession } from '../game';
 import {
@@ -841,18 +843,26 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'stage3'
-        ? t('m28.resultsTitle')
-        : stage2
-          ? t('m20.resultsTitle')
-          : t('run.resultsTitle'),
+      r.stage === 'storm'
+        ? t('m30.resultsTitle')
+        : r.stage === 'stage3'
+          ? t('m28.resultsTitle')
+          : stage2
+            ? t('m20.resultsTitle')
+            : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
     startBeat: r.startBeat,
     grades: r.grades.map((g) => ({
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
-      label: r.stage === 'stage3' ? dt(`m28.grade.${g.id}`, g.id) : dt(`grade.${g.id}`, g.id),
+      // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
+      label:
+        r.stage === 'storm'
+          ? dt(`m30.grade.${g.id}`, g.id)
+          : r.stage === 'stage3'
+            ? dt(`m28.grade.${g.id}`, g.id)
+            : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
@@ -872,11 +882,13 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'stage3'
-        ? t('m28.sponsorHook')
-        : stage2
-          ? t('m20.sponsorHook')
-          : t('run.sponsorHook'),
+      r.stage === 'storm'
+        ? t('m30.sponsorHook')
+        : r.stage === 'stage3'
+          ? t('m28.sponsorHook')
+          : stage2
+            ? t('m20.sponsorHook')
+            : t('run.sponsorHook'),
     ],
     sections: stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
@@ -905,10 +917,12 @@ function storyPip(world: World): { shot: string; ms: number } | null {
   if (!s) PIP.set(world, (s = { seen: flags.length, shot: '', at: 0 }));
   if (flags.length > s.seen) {
     s.seen = flags.length;
-    s.shot = STAGE3_STORY_SHOTS[flags.at(-1)!] ?? '';
+    s.shot = STAGE3_STORY_SHOTS[flags.at(-1)!] ?? STORM_STORY_SHOTS[flags.at(-1)!] ?? '';
     s.at = world.frame;
   }
-  const shot = S3_PREPARED_ROUTE.shots.find((x) => !('motif' in x) && x.id === s.shot);
+  const shot = [...S3_PREPARED_ROUTE.shots, ...SQ_MOMENTS.shots].find(
+    (x) => !('motif' in x) && x.id === s.shot,
+  );
   const ms = Math.round(((world.frame - s.at) * 1000) / 60);
   if (!shot || 'motif' in shot || ms >= shot.ms) return null;
   return { shot: s.shot, ms };
@@ -929,8 +943,22 @@ function stage3Lines(r: StageResults): string[] {
   return out;
 }
 
+/** M30 results lines: the bridge anchor, the wagon brake, the recoveries, Mara. */
+function stormLines(r: StageResults): string[] {
+  const j = r.journey;
+  if (!j) return [];
+  const out: string[] = [];
+  out.push(t('m30.anchorLine', { state: t(`m30.anchor.${j.record}` as TextId) }));
+  out.push(t(`m30.brake.${j.brake ?? 'none'}` as TextId));
+  out.push(t('m30.recoveries', { n: j.rescues.filter((x) => x.recovered).length }));
+  const c = r.capture;
+  if (c) out.push(t(`m28.capture.${c.route}` as TextId));
+  return out;
+}
+
 /** M20 results lines: Preservation, Civil-Protection Response and Marek's capture. */
 function stage2Lines(r: StageResults): string[] {
+  if (r.journey && r.stage === 'storm') return stormLines(r);
   if (r.journey) return stage3Lines(r);
   const out: string[] = [];
   const p = r.preservation;
@@ -972,7 +1000,8 @@ function stage2Sections(r: StageResults): { title: string; lines: string[] }[] {
       lines: r.journey.rescues.map(
         (x) =>
           `${t(`m25.unit.${x.id}` as TextId)}: ${t(`objective.ladder.rescue.${x.stateId}` as TextId)}` +
-          (x.branch ? ` · ${t('m28.branchRescue')}` : ''),
+          (x.branch ? ` · ${t('m28.branchRescue')}` : '') +
+          (x.recovered ? ` · ${t('m30.recovered')}` : ''),
       ),
     });
   if (r.branches.length > 0)

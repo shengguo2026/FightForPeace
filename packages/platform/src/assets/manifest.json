@@ -1400,6 +1400,342 @@
         "tool": "Codex image generation"
       }
     },
+    "bg.storm.runoff.far": {
+      "url": "art/bg-sq-runoff-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-RUNOFF-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.runoff.fg": {
+      "url": "art/bg-sq-runoff-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 806,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-RUNOFF-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.runoff.floor": {
+      "url": "art/bg-sq-runoff-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-RUNOFF-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.runoff.mid": {
+      "url": "art/bg-sq-runoff-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 737,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-RUNOFF-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.staging.far": {
+      "url": "art/bg-sq-staging-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-STAGING-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.staging.fg": {
+      "url": "art/bg-sq-staging-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 807,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-STAGING-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.staging.floor": {
+      "url": "art/bg-sq-staging-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-STAGING-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.staging.mid": {
+      "url": "art/bg-sq-staging-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 24,
+        "bottom": 713,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-STAGING-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.storehouse.far": {
+      "url": "art/bg-sq-storehouse-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-STOREHOUSE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.storehouse.fg": {
+      "url": "art/bg-sq-storehouse-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 821,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-STOREHOUSE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.storehouse.floor": {
+      "url": "art/bg-sq-storehouse-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-STOREHOUSE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.storehouse.mid": {
+      "url": "art/bg-sq-storehouse-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 865,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-STOREHOUSE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.stormbridge.far": {
+      "url": "art/bg-sq-stormbridge-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-BRIDGE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.stormbridge.fg": {
+      "url": "art/bg-sq-stormbridge-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 820,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-BRIDGE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.stormbridge.floor": {
+      "url": "art/bg-sq-stormbridge-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-BRIDGE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.stormbridge.mid": {
+      "url": "art/bg-sq-stormbridge-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 89,
+        "bottom": 875,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-BRIDGE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.tunnel.far": {
+      "url": "art/bg-sq-tunnel-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-TUNNEL-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.tunnel.fg": {
+      "url": "art/bg-sq-tunnel-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 820,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-TUNNEL-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.tunnel.floor": {
+      "url": "art/bg-sq-tunnel-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-TUNNEL-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.tunnel.mid": {
+      "url": "art/bg-sq-tunnel-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 744,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-TUNNEL-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.turnout.far": {
+      "url": "art/bg-sq-turnout-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-TURNOUT-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.turnout.fg": {
+      "url": "art/bg-sq-turnout-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 820,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-TURNOUT-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.turnout.floor": {
+      "url": "art/bg-sq-turnout-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-TURNOUT-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.storm.turnout.mid": {
+      "url": "art/bg-sq-turnout-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 174,
+        "bottom": 969,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/storm/ENV-TURNOUT-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
     "cine.stage1.end.01": {
       "url": "media/cine/s1-end-01.webm",
       "video": {
@@ -2070,6 +2406,36 @@
         "edits": "audio track removed; 960 px H.264 CRF 30"
       }
     },
+    "cine.storm.w01": {
+      "url": "media/cine/sq-w01.mp4",
+      "video": {
+        "mp4": "media/cine/sq-w01.mp4",
+        "ms": 7917,
+        "w": 960,
+        "h": 540,
+        "audio": false
+      },
+      "provenance": {
+        "source": "story/storm/W01-storm-reaches-qinglan-v2.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "audio track removed; 960 px H.264 CRF 30"
+      }
+    },
+    "cine.storm.w02": {
+      "url": "media/cine/sq-w02.mp4",
+      "video": {
+        "mp4": "media/cine/sq-w02.mp4",
+        "ms": 7917,
+        "w": 960,
+        "h": 540,
+        "audio": false
+      },
+      "provenance": {
+        "source": "story/storm/W02-clinic-van-trapped-v2.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "audio track removed; 960 px H.264 CRF 30"
+      }
+    },
     "enemy.ambusher.sheet.attack": {
       "url": "art/ambusher-attack.webp",
       "sheet": {
@@ -2330,6 +2696,422 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.brawler.sheet.attack": {
+      "url": "art/brawler-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 73,
+            "y0": 1,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 29,
+            "y0": 70,
+            "x1": 354,
+            "foot": 354
+          },
+          {
+            "x0": 43,
+            "y0": 50,
+            "x1": 341,
+            "foot": 354
+          },
+          {
+            "x0": 68,
+            "y0": 58,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 40,
+            "y0": 29,
+            "x1": 344,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 45,
+            "x1": 322,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/brawler/ENM-BRAWLER-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.brawler.sheet.hit": {
+      "url": "art/brawler-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 74,
+            "y0": 16,
+            "x1": 310,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 31,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 7,
+            "y0": 216,
+            "x1": 377,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 57,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 54,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 56,
+            "y0": 94,
+            "x1": 327,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/brawler/ENM-BRAWLER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.brawler.sheet.idle-walk": {
+      "url": "art/brawler-idle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 19,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 14,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 23,
+            "x1": 298,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 26,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 52,
+            "y0": 26,
+            "x1": 332,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 34,
+            "x1": 325,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/brawler/ENM-BRAWLER-IDLE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.brawler.sheet.walk": {
+      "url": "art/brawler-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 23,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 26,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 20,
+            "x1": 292,
+            "foot": 353
+          },
+          {
+            "x0": 70,
+            "y0": 26,
+            "x1": 303,
+            "foot": 356
+          },
+          {
+            "x0": 83,
+            "y0": 29,
+            "x1": 272,
+            "foot": 355
+          },
+          {
+            "x0": 86,
+            "y0": 20,
+            "x1": 306,
+            "foot": 355
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/brawler/ENM-BRAWLER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breaker.sheet.attack": {
+      "url": "art/breaker-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 2,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 73,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 43,
+            "x1": 310,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 10,
+            "x1": 321,
+            "foot": 354
+          },
+          {
+            "x0": 24,
+            "y0": 12,
+            "x1": 360,
+            "foot": 354
+          },
+          {
+            "x0": 68,
+            "y0": 7,
+            "x1": 315,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/breaker/ENM-BREAKER-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breaker.sheet.hit": {
+      "url": "art/breaker-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 65,
+            "y0": 8,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 23,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 13,
+            "y0": 223,
+            "x1": 371,
+            "foot": 354
+          },
+          {
+            "x0": 30,
+            "y0": 72,
+            "x1": 354,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 46,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 84,
+            "x1": 300,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/breaker/ENM-BREAKER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breaker.sheet.idle-walk": {
+      "url": "art/breaker-idle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 9,
+            "x1": 277,
+            "foot": 355
+          },
+          {
+            "x0": 87,
+            "y0": 9,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 281,
+            "foot": 355
+          },
+          {
+            "x0": 85,
+            "y0": 9,
+            "x1": 295,
+            "foot": 355
+          },
+          {
+            "x0": 88,
+            "y0": 7,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 55,
+            "y0": 10,
+            "x1": 343,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/breaker/ENM-BREAKER-IDLE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breaker.sheet.walk": {
+      "url": "art/breaker-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 95,
+            "y0": 18,
+            "x1": 306,
+            "foot": 358
+          },
+          {
+            "x0": 106,
+            "y0": 27,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 12,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 16,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 28,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 9,
+            "x1": 292,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/breaker/ENM-BREAKER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.bruiser.sheet.attack": {
       "url": "art/bruiser-attack.webp",
       "sheet": {
@@ -2587,6 +3369,162 @@
       },
       "provenance": {
         "source": "enemies/bruiser/ENM-BRUISER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.caller.sheet.hit": {
+      "url": "art/caller-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 86,
+            "y0": 28,
+            "x1": 298,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 45,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 29,
+            "y0": 242,
+            "x1": 354,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 81,
+            "x1": 321,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 75,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 110,
+            "x1": 291,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/caller/ENM-CALLER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.caller.sheet.idle-walk": {
+      "url": "art/caller-idle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 127,
+            "y0": 7,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 6,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 12,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 7,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 4,
+            "x1": 366,
+            "foot": 354
+          },
+          {
+            "x0": 67,
+            "y0": 11,
+            "x1": 248,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/caller/ENM-CALLER-IDLE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.caller.sheet.whistle": {
+      "url": "art/caller-whistle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 127,
+            "y0": 40,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 41,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 47,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 25,
+            "y0": 42,
+            "x1": 359,
+            "foot": 354
+          },
+          {
+            "x0": 52,
+            "y0": 42,
+            "x1": 331,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 43,
+            "x1": 288,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/caller/ENM-CALLER-WHISTLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -5180,6 +6118,214 @@
         ]
       }
     },
+    "enemy.hooklooter.sheet.attack": {
+      "url": "art/hooklooter-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 38,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 45,
+            "y0": 45,
+            "x1": 339,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 46,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 41,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 54,
+            "y0": 77,
+            "x1": 329,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 30,
+            "x1": 309,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/hooklooter/ENM-HOOKLOOTER-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.hooklooter.sheet.hit": {
+      "url": "art/hooklooter-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 95,
+            "y0": 14,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 31,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 5,
+            "y0": 217,
+            "x1": 378,
+            "foot": 354
+          },
+          {
+            "x0": 70,
+            "y0": 63,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 54,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 45,
+            "y0": 93,
+            "x1": 339,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/hooklooter/ENM-HOOKLOOTER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.hooklooter.sheet.idle-walk": {
+      "url": "art/hooklooter-idle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 136,
+            "y0": 9,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 9,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 10,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 12,
+            "x1": 297,
+            "foot": 355
+          },
+          {
+            "x0": 80,
+            "y0": 18,
+            "x1": 290,
+            "foot": 355
+          },
+          {
+            "x0": 59,
+            "y0": 17,
+            "x1": 286,
+            "foot": 355
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/hooklooter/ENM-HOOKLOOTER-IDLE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.hooklooter.sheet.walk": {
+      "url": "art/hooklooter-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 91,
+            "y0": 13,
+            "x1": 300,
+            "foot": 355
+          },
+          {
+            "x0": 104,
+            "y0": 19,
+            "x1": 276,
+            "foot": 355
+          },
+          {
+            "x0": 122,
+            "y0": 11,
+            "x1": 256,
+            "foot": 355
+          },
+          {
+            "x0": 80,
+            "y0": 14,
+            "x1": 311,
+            "foot": 357
+          },
+          {
+            "x0": 90,
+            "y0": 22,
+            "x1": 285,
+            "foot": 355
+          },
+          {
+            "x0": 103,
+            "y0": 11,
+            "x1": 276,
+            "foot": 355
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/hooklooter/ENM-HOOKLOOTER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.lookout.sheet.attack": {
       "url": "art/lookout-attack.webp",
       "sheet": {
@@ -5413,6 +6559,578 @@
             "foot": 355
           }
         ]
+      }
+    },
+    "enemy.mara.sheet.brake": {
+      "url": "art/mara-brake.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 43,
+            "x1": 304,
+            "foot": 356
+          },
+          {
+            "x0": 98,
+            "y0": 49,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 53,
+            "x1": 308,
+            "foot": 354
+          },
+          {
+            "x0": 70,
+            "y0": 45,
+            "x1": 321,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 52,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 46,
+            "x1": 297,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-BRAKE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.capture": {
+      "url": "art/mara-capture.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 95,
+            "y0": 164,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 92,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 51,
+            "x1": 227,
+            "foot": 355
+          },
+          {
+            "x0": 133,
+            "y0": 70,
+            "x1": 285,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 70,
+            "x1": 284,
+            "foot": 355
+          },
+          {
+            "x0": 106,
+            "y0": 42,
+            "x1": 276,
+            "foot": 353
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-CAPTURE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.clinch": {
+      "url": "art/mara-clinch.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 26,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 10,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 24,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 22,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 40,
+            "y0": 29,
+            "x1": 343,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 22,
+            "x1": 291,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-CLINCH.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.defense": {
+      "url": "art/mara-defense.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 48,
+            "x1": 325,
+            "foot": 355
+          },
+          {
+            "x0": 118,
+            "y0": 36,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 73,
+            "y0": 64,
+            "x1": 312,
+            "foot": 355
+          },
+          {
+            "x0": 64,
+            "y0": 74,
+            "x1": 368,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 46,
+            "x1": 282,
+            "foot": 355
+          },
+          {
+            "x0": 82,
+            "y0": 70,
+            "x1": 269,
+            "foot": 355
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-DEFENSE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.hit": {
+      "url": "art/mara-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 121,
+            "y0": 19,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 61,
+            "y0": 27,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 31,
+            "y0": 21,
+            "x1": 318,
+            "foot": 291
+          },
+          {
+            "x0": 55,
+            "y0": 239,
+            "x1": 362,
+            "foot": 355
+          },
+          {
+            "x0": 89,
+            "y0": 143,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 55,
+            "x1": 271,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.hook-a": {
+      "url": "art/mara-hook-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 64,
+            "y0": 34,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 38,
+            "y0": 54,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 56,
+            "y0": 54,
+            "x1": 328,
+            "foot": 354
+          },
+          {
+            "x0": 38,
+            "y0": 74,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 18,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 68,
+            "y0": 1,
+            "x1": 316,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-HOOK-A.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.hook-b": {
+      "url": "art/mara-hook-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 26,
+            "y0": 43,
+            "x1": 358,
+            "foot": 354
+          },
+          {
+            "x0": 30,
+            "y0": 40,
+            "x1": 353,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 12,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 36,
+            "y0": 50,
+            "x1": 348,
+            "foot": 354
+          },
+          {
+            "x0": 25,
+            "y0": 58,
+            "x1": 358,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 22,
+            "x1": 321,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-HOOK-B.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.hook-jam": {
+      "url": "art/mara-hook-jam.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 40,
+            "y0": 30,
+            "x1": 344,
+            "foot": 354
+          },
+          {
+            "x0": 55,
+            "y0": 29,
+            "x1": 328,
+            "foot": 354
+          },
+          {
+            "x0": 41,
+            "y0": 34,
+            "x1": 343,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 13,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 9,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 19,
+            "x1": 300,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-HOOK-JAM.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.idle-walk": {
+      "url": "art/mara-idle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 128,
+            "y0": 35,
+            "x1": 256,
+            "foot": 354
+          },
+          {
+            "x0": 65,
+            "y0": 35,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 51,
+            "y0": 54,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 50,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 27,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 27,
+            "x1": 287,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-IDLE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.strikes": {
+      "url": "art/mara-strikes.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 40,
+            "y0": 17,
+            "x1": 343,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 1,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 19,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 17,
+            "x1": 308,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 96,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 30,
+            "y0": 121,
+            "x1": 353,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-STRIKES.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.mara.sheet.walk": {
+      "url": "art/mara-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 52,
+            "y0": 49,
+            "x1": 332,
+            "foot": 354
+          },
+          {
+            "x0": 51,
+            "y0": 53,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 39,
+            "x1": 334,
+            "foot": 354
+          },
+          {
+            "x0": 47,
+            "y0": 43,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 47,
+            "y0": 49,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 47,
+            "y0": 37,
+            "x1": 337,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/mara/ENM-MARA-WALK.png",
+        "tool": "Codex image generation"
       }
     },
     "enemy.marauder.sheet.aim": {
@@ -6948,6 +8666,162 @@
             "foot": 355
           }
         ]
+      }
+    },
+    "enemy.rainfeinter.sheet.feint": {
+      "url": "art/rainfeinter-feint.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 95,
+            "y0": 26,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 67,
+            "y0": 28,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 41,
+            "y0": 45,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 17,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 38,
+            "y0": 52,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 28,
+            "x1": 312,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/feinter/ENM-FEINTER-FEINT.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.rainfeinter.sheet.hit": {
+      "url": "art/rainfeinter-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 91,
+            "y0": 23,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 36,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 1,
+            "y0": 222,
+            "x1": 383,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 76,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 65,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 74,
+            "y0": 114,
+            "x1": 310,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/feinter/ENM-FEINTER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.rainfeinter.sheet.idle-walk": {
+      "url": "art/rainfeinter-idle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 116,
+            "y0": 8,
+            "x1": 264,
+            "foot": 355
+          },
+          {
+            "x0": 91,
+            "y0": 17,
+            "x1": 257,
+            "foot": 355
+          },
+          {
+            "x0": 89,
+            "y0": 11,
+            "x1": 275,
+            "foot": 353
+          },
+          {
+            "x0": 94,
+            "y0": 17,
+            "x1": 300,
+            "foot": 357
+          },
+          {
+            "x0": 61,
+            "y0": 29,
+            "x1": 259,
+            "foot": 355
+          },
+          {
+            "x0": 67,
+            "y0": 25,
+            "x1": 296,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/feinter/ENM-FEINTER-IDLE-WALK.png",
+        "tool": "Codex image generation"
       }
     },
     "enemy.reaver.sheet.attack": {
@@ -9133,6 +11007,214 @@
         "edits": "75 %"
       }
     },
+    "enemy.snatcher.sheet.carry": {
+      "url": "art/snatcher-carry.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 106,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 60,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 52,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 45,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 30,
+            "y0": 40,
+            "x1": 354,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 41,
+            "x1": 300,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/snatcher/ENM-SNATCHER-CARRY.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.snatcher.sheet.hit": {
+      "url": "art/snatcher-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 115,
+            "y0": 29,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 47,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 24,
+            "y0": 216,
+            "x1": 360,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 93,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 72,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 122,
+            "x1": 307,
+            "foot": 354
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/snatcher/ENM-SNATCHER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.snatcher.sheet.idle-run": {
+      "url": "art/snatcher-idle-run.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 94,
+            "y0": 60,
+            "x1": 293,
+            "foot": 355
+          },
+          {
+            "x0": 96,
+            "y0": 11,
+            "x1": 269,
+            "foot": 355
+          },
+          {
+            "x0": 37,
+            "y0": 37,
+            "x1": 316,
+            "foot": 355
+          },
+          {
+            "x0": 64,
+            "y0": 33,
+            "x1": 336,
+            "foot": 358
+          },
+          {
+            "x0": 32,
+            "y0": 68,
+            "x1": 352,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 33,
+            "x1": 322,
+            "foot": 330
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/snatcher/ENM-SNATCHER-IDLE-RUN.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.snatcher.sheet.run": {
+      "url": "art/snatcher-run.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 63,
+            "y0": 60,
+            "x1": 308,
+            "foot": 357
+          },
+          {
+            "x0": 87,
+            "y0": 28,
+            "x1": 275,
+            "foot": 355
+          },
+          {
+            "x0": 47,
+            "y0": 29,
+            "x1": 335,
+            "foot": 321
+          },
+          {
+            "x0": 53,
+            "y0": 54,
+            "x1": 318,
+            "foot": 355
+          },
+          {
+            "x0": 87,
+            "y0": 30,
+            "x1": 284,
+            "foot": 355
+          },
+          {
+            "x0": 42,
+            "y0": 30,
+            "x1": 337,
+            "foot": 308
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/snatcher/ENM-SNATCHER-RUN.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.stalker.sheet.feint": {
       "url": "art/stalker-feint.webp",
       "sheet": {
@@ -9892,6 +11974,709 @@
       "provenance": {
         "source": "enemies/trapper/ENM-TRAPPER-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.axe": {
+      "url": "art/fire-base-axe.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 322,
+        "cells": [
+          {
+            "x0": 104,
+            "y0": 123,
+            "x1": 287,
+            "foot": 322
+          },
+          {
+            "x0": 64,
+            "y0": 63,
+            "x1": 249,
+            "foot": 322
+          },
+          {
+            "x0": 45,
+            "y0": 70,
+            "x1": 299,
+            "foot": 322
+          },
+          {
+            "x0": 94,
+            "y0": 58,
+            "x1": 271,
+            "foot": 320
+          },
+          {
+            "x0": 44,
+            "y0": 66,
+            "x1": 230,
+            "foot": 320
+          },
+          {
+            "x0": 37,
+            "y0": 72,
+            "x1": 328,
+            "foot": 320
+          }
+        ],
+        "scale": 1.238
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-AXE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.axe-walk": {
+      "url": "art/fire-base-axe-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 340,
+        "cells": [
+          {
+            "x0": 80,
+            "y0": 54,
+            "x1": 293,
+            "foot": 340
+          },
+          {
+            "x0": 107,
+            "y0": 54,
+            "x1": 260,
+            "foot": 340
+          },
+          {
+            "x0": 107,
+            "y0": 45,
+            "x1": 258,
+            "foot": 340
+          },
+          {
+            "x0": 78,
+            "y0": 54,
+            "x1": 296,
+            "foot": 339
+          },
+          {
+            "x0": 109,
+            "y0": 53,
+            "x1": 263,
+            "foot": 339
+          },
+          {
+            "x0": 103,
+            "y0": 43,
+            "x1": 261,
+            "foot": 339
+          }
+        ],
+        "scale": 1.12
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-AXE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.hammer": {
+      "url": "art/fire-base-hammer.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 343,
+        "cells": [
+          {
+            "x0": 86,
+            "y0": 131,
+            "x1": 302,
+            "foot": 346
+          },
+          {
+            "x0": 71,
+            "y0": 75,
+            "x1": 281,
+            "foot": 343
+          },
+          {
+            "x0": 58,
+            "y0": 44,
+            "x1": 266,
+            "foot": 343
+          },
+          {
+            "x0": 73,
+            "y0": 72,
+            "x1": 252,
+            "foot": 336
+          },
+          {
+            "x0": 28,
+            "y0": 68,
+            "x1": 320,
+            "foot": 336
+          },
+          {
+            "x0": 25,
+            "y0": 58,
+            "x1": 328,
+            "foot": 336
+          }
+        ],
+        "scale": 1.082
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HAMMER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.hammer-walk": {
+      "url": "art/fire-base-hammer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 72,
+            "y0": 35,
+            "x1": 324,
+            "foot": 353
+          },
+          {
+            "x0": 92,
+            "y0": 33,
+            "x1": 303,
+            "foot": 353
+          },
+          {
+            "x0": 88,
+            "y0": 23,
+            "x1": 295,
+            "foot": 353
+          },
+          {
+            "x0": 67,
+            "y0": 35,
+            "x1": 325,
+            "foot": 352
+          },
+          {
+            "x0": 88,
+            "y0": 35,
+            "x1": 306,
+            "foot": 353
+          },
+          {
+            "x0": 75,
+            "y0": 24,
+            "x1": 302,
+            "foot": 353
+          }
+        ],
+        "scale": 1.025
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HAMMER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.hike": {
+      "url": "art/fire-base-hike.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 338,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 144,
+            "x1": 296,
+            "foot": 347
+          },
+          {
+            "x0": 53,
+            "y0": 63,
+            "x1": 259,
+            "foot": 338
+          },
+          {
+            "x0": 40,
+            "y0": 81,
+            "x1": 327,
+            "foot": 338
+          },
+          {
+            "x0": 60,
+            "y0": 88,
+            "x1": 319,
+            "foot": 328
+          },
+          {
+            "x0": 64,
+            "y0": 41,
+            "x1": 244,
+            "foot": 328
+          },
+          {
+            "x0": 31,
+            "y0": 46,
+            "x1": 310,
+            "foot": 329
+          }
+        ],
+        "scale": 1.098
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-STAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.hike-walk": {
+      "url": "art/fire-base-hike-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 346,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 51,
+            "x1": 304,
+            "foot": 346
+          },
+          {
+            "x0": 113,
+            "y0": 52,
+            "x1": 291,
+            "foot": 346
+          },
+          {
+            "x0": 110,
+            "y0": 52,
+            "x1": 281,
+            "foot": 347
+          },
+          {
+            "x0": 86,
+            "y0": 50,
+            "x1": 302,
+            "foot": 345
+          },
+          {
+            "x0": 113,
+            "y0": 50,
+            "x1": 288,
+            "foot": 346
+          },
+          {
+            "x0": 111,
+            "y0": 49,
+            "x1": 280,
+            "foot": 346
+          }
+        ],
+        "scale": 1.05
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-STAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.hookstaff": {
+      "url": "art/fire-base-hookstaff.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 57,
+            "y0": 47,
+            "x1": 384,
+            "foot": 358
+          },
+          {
+            "x0": 0,
+            "y0": 86,
+            "x1": 342,
+            "foot": 353
+          },
+          {
+            "x0": 5,
+            "y0": 52,
+            "x1": 362,
+            "foot": 354
+          },
+          {
+            "x0": 24,
+            "y0": 56,
+            "x1": 322,
+            "foot": 348
+          },
+          {
+            "x0": 19,
+            "y0": 16,
+            "x1": 384,
+            "foot": 349
+          },
+          {
+            "x0": 0,
+            "y0": 36,
+            "x1": 371,
+            "foot": 347
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HOOKSTAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.hookstaff-walk": {
+      "url": "art/fire-base-hookstaff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 364,
+        "cells": [
+          {
+            "x0": 63,
+            "y0": 40,
+            "x1": 307,
+            "foot": 363
+          },
+          {
+            "x0": 67,
+            "y0": 48,
+            "x1": 311,
+            "foot": 364
+          },
+          {
+            "x0": 60,
+            "y0": 33,
+            "x1": 303,
+            "foot": 364
+          },
+          {
+            "x0": 60,
+            "y0": 36,
+            "x1": 309,
+            "foot": 362
+          },
+          {
+            "x0": 69,
+            "y0": 44,
+            "x1": 313,
+            "foot": 364
+          },
+          {
+            "x0": 61,
+            "y0": 27,
+            "x1": 306,
+            "foot": 363
+          }
+        ],
+        "scale": 0.924
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HOOKSTAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.horse-attack": {
+      "url": "art/fire-base-horse-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 346,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 31,
+            "x1": 471,
+            "foot": 346
+          },
+          {
+            "x0": 99,
+            "y0": 43,
+            "x1": 471,
+            "foot": 346
+          },
+          {
+            "x0": 99,
+            "y0": 28,
+            "x1": 471,
+            "foot": 346
+          },
+          {
+            "x0": 99,
+            "y0": 29,
+            "x1": 471,
+            "foot": 346
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HORSE-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.base.sheet.horse-defense": {
+      "url": "art/fire-base-horse-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 338,
+        "cells": [
+          {
+            "x0": 120,
+            "y0": 51,
+            "x1": 444,
+            "foot": 335
+          },
+          {
+            "x0": 100,
+            "y0": 43,
+            "x1": 456,
+            "foot": 361
+          },
+          {
+            "x0": 140,
+            "y0": 50,
+            "x1": 444,
+            "foot": 338
+          },
+          {
+            "x0": 100,
+            "y0": 22,
+            "x1": 436,
+            "foot": 338
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HORSE-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.base.sheet.horse-gallop": {
+      "url": "art/fire-base-horse-gallop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 364,
+        "cells": [
+          {
+            "x0": 97,
+            "y0": 29,
+            "x1": 470,
+            "foot": 364
+          },
+          {
+            "x0": 37,
+            "y0": 30,
+            "x1": 465,
+            "foot": 366
+          },
+          {
+            "x0": 45,
+            "y0": 25,
+            "x1": 522,
+            "foot": 342
+          },
+          {
+            "x0": 60,
+            "y0": 25,
+            "x1": 479,
+            "foot": 356
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HORSE-GALLOP.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.base.sheet.horse-ride": {
+      "url": "art/fire-base-horse-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 349,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 31,
+            "x1": 459,
+            "foot": 349
+          },
+          {
+            "x0": 80,
+            "y0": 33,
+            "x1": 430,
+            "foot": 349
+          },
+          {
+            "x0": 163,
+            "y0": 27,
+            "x1": 396,
+            "foot": 345
+          },
+          {
+            "x0": 102,
+            "y0": 26,
+            "x1": 432,
+            "foot": 346
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HORSE-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.base.sheet.horse-special": {
+      "url": "art/fire-base-horse-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 351,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 34,
+            "x1": 470,
+            "foot": 352
+          },
+          {
+            "x0": 75,
+            "y0": 45,
+            "x1": 493,
+            "foot": 351
+          },
+          {
+            "x0": 92,
+            "y0": 29,
+            "x1": 477,
+            "foot": 344
+          },
+          {
+            "x0": 83,
+            "y0": 25,
+            "x1": 463,
+            "foot": 347
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HORSE-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.base.sheet.horse-stability": {
+      "url": "art/fire-base-horse-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 359,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 23,
+            "x1": 467,
+            "foot": 359
+          },
+          {
+            "x0": 124,
+            "y0": 23,
+            "x1": 433,
+            "foot": 359
+          },
+          {
+            "x0": 63,
+            "y0": 40,
+            "x1": 473,
+            "foot": 352
+          },
+          {
+            "x0": 112,
+            "y0": 23,
+            "x1": 484,
+            "foot": 353
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HORSE-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.base.sheet.horse-ultimate": {
+      "url": "art/fire-base-horse-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 346,
+        "cells": [
+          {
+            "x0": 129,
+            "y0": 27,
+            "x1": 432,
+            "foot": 353
+          },
+          {
+            "x0": 42,
+            "y0": 39,
+            "x1": 470,
+            "foot": 342
+          },
+          {
+            "x0": 78,
+            "y0": 29,
+            "x1": 473,
+            "foot": 342
+          },
+          {
+            "x0": 101,
+            "y0": 23,
+            "x1": 445,
+            "foot": 346
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-HORSE-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "hero.fire.pose.aerial.ember-knee": {
@@ -12273,6 +15058,252 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.s3.sheet.mount-attack": {
+      "url": "art/fire-s3-mount-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 374,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 15,
+            "x1": 520,
+            "foot": 375
+          },
+          {
+            "x0": 68,
+            "y0": 15,
+            "x1": 505,
+            "foot": 374
+          },
+          {
+            "x0": 73,
+            "y0": 12,
+            "x1": 515,
+            "foot": 364
+          },
+          {
+            "x0": 70,
+            "y0": 13,
+            "x1": 518,
+            "foot": 364
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-S3-MOUNT-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.s3.sheet.mount-defense": {
+      "url": "art/fire-s3-mount-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 106,
+            "y0": 27,
+            "x1": 475,
+            "foot": 360
+          },
+          {
+            "x0": 74,
+            "y0": 29,
+            "x1": 491,
+            "foot": 359
+          },
+          {
+            "x0": 72,
+            "y0": 52,
+            "x1": 512,
+            "foot": 359
+          },
+          {
+            "x0": 88,
+            "y0": 70,
+            "x1": 484,
+            "foot": 360
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-S3-MOUNT-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.s3.sheet.mount-ride": {
+      "url": "art/fire-s3-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 374,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 14,
+            "x1": 525,
+            "foot": 374
+          },
+          {
+            "x0": 117,
+            "y0": 15,
+            "x1": 440,
+            "foot": 374
+          },
+          {
+            "x0": 118,
+            "y0": 7,
+            "x1": 428,
+            "foot": 378
+          },
+          {
+            "x0": 54,
+            "y0": 13,
+            "x1": 510,
+            "foot": 371
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-S3-MOUNT-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.s3.sheet.mount-special": {
+      "url": "art/fire-s3-mount-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 25,
+            "x1": 531,
+            "foot": 369
+          },
+          {
+            "x0": 70,
+            "y0": 13,
+            "x1": 506,
+            "foot": 369
+          },
+          {
+            "x0": 70,
+            "y0": 12,
+            "x1": 515,
+            "foot": 368
+          },
+          {
+            "x0": 70,
+            "y0": 12,
+            "x1": 521,
+            "foot": 368
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-S3-MOUNT-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.s3.sheet.mount-stability": {
+      "url": "art/fire-s3-mount-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 364,
+        "cells": [
+          {
+            "x0": 115,
+            "y0": 29,
+            "x1": 445,
+            "foot": 364
+          },
+          {
+            "x0": 103,
+            "y0": 29,
+            "x1": 430,
+            "foot": 365
+          },
+          {
+            "x0": 90,
+            "y0": 25,
+            "x1": 488,
+            "foot": 363
+          },
+          {
+            "x0": 79,
+            "y0": 28,
+            "x1": 492,
+            "foot": 363
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-S3-MOUNT-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.s3.sheet.mount-ultimate": {
+      "url": "art/fire-s3-mount-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 52,
+            "y0": 32,
+            "x1": 528,
+            "foot": 362
+          },
+          {
+            "x0": 71,
+            "y0": 28,
+            "x1": 502,
+            "foot": 362
+          },
+          {
+            "x0": 58,
+            "y0": 24,
+            "x1": 517,
+            "foot": 363
+          },
+          {
+            "x0": 81,
+            "y0": 22,
+            "x1": 493,
+            "foot": 364
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-S3-MOUNT-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
     "hero.fire.s3.sheet.revolver": {
       "url": "art/fire-s3-revolver.webp",
       "sheet": {
@@ -12833,6 +15864,58 @@
             "foot": 342
           }
         ]
+      }
+    },
+    "hero.fire.sheet.cudgel": {
+      "url": "art/fire-cudgel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 52,
+            "y0": 106,
+            "x1": 332,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 31,
+            "x1": 313,
+            "foot": 354
+          },
+          {
+            "x0": 64,
+            "y0": 1,
+            "x1": 319,
+            "foot": 354
+          },
+          {
+            "x0": 37,
+            "y0": 26,
+            "x1": 347,
+            "foot": 354
+          },
+          {
+            "x0": 10,
+            "y0": 28,
+            "x1": 373,
+            "foot": 354
+          },
+          {
+            "x0": 18,
+            "y0": 28,
+            "x1": 366,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-CUDGEL.png",
+        "tool": "Codex image generation"
       }
     },
     "hero.fire.sheet.dash": {
@@ -13421,6 +16504,163 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-STAFF-WALK-v2.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.fire.sheet.hook-rescue": {
+      "url": "art/fire-hook-rescue.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 13,
+            "y0": 54,
+            "x1": 370,
+            "foot": 354
+          },
+          {
+            "x0": 55,
+            "y0": 21,
+            "x1": 329,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 17,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 15,
+            "y0": 27,
+            "x1": 368,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 42,
+            "x1": 307,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 19,
+            "x1": 315,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-HOOK-RESCUE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.sheet.hookpole": {
+      "url": "art/fire-hookpole.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 46,
+            "y0": 104,
+            "x1": 337,
+            "foot": 354
+          },
+          {
+            "x0": 64,
+            "y0": 34,
+            "x1": 319,
+            "foot": 354
+          },
+          {
+            "x0": 36,
+            "y0": 49,
+            "x1": 347,
+            "foot": 354
+          },
+          {
+            "x0": 30,
+            "y0": 49,
+            "x1": 354,
+            "foot": 354
+          },
+          {
+            "x0": 40,
+            "y0": 30,
+            "x1": 343,
+            "foot": 354
+          },
+          {
+            "x0": 27,
+            "y0": 47,
+            "x1": 356,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-HOOKPOLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.sheet.hookpole-walk": {
+      "url": "art/fire-hookpole-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 64,
+            "y0": 32,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 64,
+            "y0": 27,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 34,
+            "x1": 323,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 14,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 9,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 11,
+            "x1": 325,
+            "foot": 354
+          }
+        ],
+        "scale": 0.86
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-HOOKPOLE-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }
@@ -14744,6 +17984,58 @@
         ]
       }
     },
+    "hero.fire.sheet.utilhook": {
+      "url": "art/fire-utilhook.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 42,
+            "y0": 103,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 28,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 33,
+            "y0": 38,
+            "x1": 350,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 41,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 41,
+            "y0": 55,
+            "x1": 343,
+            "foot": 354
+          },
+          {
+            "x0": 21,
+            "y0": 47,
+            "x1": 363,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-UTILHOOK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.fire.sheet.walk": {
       "url": "art/fire-walk.webp",
       "sheet": {
@@ -14790,6 +18082,709 @@
           }
         ],
         "scale": 0.915
+      }
+    },
+    "hero.mountain.base.sheet.axe": {
+      "url": "art/mountain-base-axe.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 107,
+            "x1": 335,
+            "foot": 364
+          },
+          {
+            "x0": 34,
+            "y0": 36,
+            "x1": 265,
+            "foot": 363
+          },
+          {
+            "x0": 8,
+            "y0": 36,
+            "x1": 338,
+            "foot": 363
+          },
+          {
+            "x0": 60,
+            "y0": 30,
+            "x1": 313,
+            "foot": 360
+          },
+          {
+            "x0": 10,
+            "y0": 36,
+            "x1": 267,
+            "foot": 360
+          },
+          {
+            "x0": 2,
+            "y0": 37,
+            "x1": 376,
+            "foot": 360
+          }
+        ],
+        "scale": 0.914
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-AXE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.axe-walk": {
+      "url": "art/mountain-base-axe-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 53,
+            "y0": 21,
+            "x1": 324,
+            "foot": 370
+          },
+          {
+            "x0": 77,
+            "y0": 22,
+            "x1": 304,
+            "foot": 371
+          },
+          {
+            "x0": 105,
+            "y0": 14,
+            "x1": 303,
+            "foot": 369
+          },
+          {
+            "x0": 53,
+            "y0": 18,
+            "x1": 328,
+            "foot": 366
+          },
+          {
+            "x0": 81,
+            "y0": 22,
+            "x1": 307,
+            "foot": 368
+          },
+          {
+            "x0": 103,
+            "y0": 13,
+            "x1": 305,
+            "foot": 366
+          }
+        ],
+        "scale": 0.858
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-AXE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.hammer": {
+      "url": "art/mountain-base-hammer.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 56,
+            "y0": 109,
+            "x1": 308,
+            "foot": 357
+          },
+          {
+            "x0": 52,
+            "y0": 46,
+            "x1": 304,
+            "foot": 355
+          },
+          {
+            "x0": 59,
+            "y0": 19,
+            "x1": 310,
+            "foot": 354
+          },
+          {
+            "x0": 54,
+            "y0": 78,
+            "x1": 294,
+            "foot": 346
+          },
+          {
+            "x0": 31,
+            "y0": 56,
+            "x1": 339,
+            "foot": 342
+          },
+          {
+            "x0": 26,
+            "y0": 61,
+            "x1": 348,
+            "foot": 342
+          }
+        ],
+        "scale": 1.032
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HAMMER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.hammer-walk": {
+      "url": "art/mountain-base-hammer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 58,
+            "y0": 17,
+            "x1": 321,
+            "foot": 372
+          },
+          {
+            "x0": 82,
+            "y0": 26,
+            "x1": 321,
+            "foot": 372
+          },
+          {
+            "x0": 99,
+            "y0": 11,
+            "x1": 320,
+            "foot": 370
+          },
+          {
+            "x0": 58,
+            "y0": 15,
+            "x1": 331,
+            "foot": 373
+          },
+          {
+            "x0": 90,
+            "y0": 24,
+            "x1": 332,
+            "foot": 371
+          },
+          {
+            "x0": 104,
+            "y0": 7,
+            "x1": 329,
+            "foot": 370
+          }
+        ],
+        "scale": 0.825
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HAMMER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.hike": {
+      "url": "art/mountain-base-hike.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 348,
+        "cells": [
+          {
+            "x0": 60,
+            "y0": 96,
+            "x1": 327,
+            "foot": 346
+          },
+          {
+            "x0": 23,
+            "y0": 49,
+            "x1": 280,
+            "foot": 348
+          },
+          {
+            "x0": 2,
+            "y0": 62,
+            "x1": 380,
+            "foot": 348
+          },
+          {
+            "x0": 20,
+            "y0": 73,
+            "x1": 327,
+            "foot": 348
+          },
+          {
+            "x0": 12,
+            "y0": 24,
+            "x1": 274,
+            "foot": 348
+          },
+          {
+            "x0": 4,
+            "y0": 59,
+            "x1": 376,
+            "foot": 347
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-STAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.hike-walk": {
+      "url": "art/mountain-base-hike-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 49,
+            "y0": 26,
+            "x1": 312,
+            "foot": 372
+          },
+          {
+            "x0": 83,
+            "y0": 30,
+            "x1": 299,
+            "foot": 372
+          },
+          {
+            "x0": 98,
+            "y0": 11,
+            "x1": 300,
+            "foot": 371
+          },
+          {
+            "x0": 46,
+            "y0": 20,
+            "x1": 321,
+            "foot": 366
+          },
+          {
+            "x0": 77,
+            "y0": 23,
+            "x1": 300,
+            "foot": 367
+          },
+          {
+            "x0": 98,
+            "y0": 9,
+            "x1": 302,
+            "foot": 366
+          }
+        ],
+        "scale": 0.868
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-STAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.hookstaff": {
+      "url": "art/mountain-base-hookstaff.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 62,
+            "y0": 44,
+            "x1": 314,
+            "foot": 362
+          },
+          {
+            "x0": 10,
+            "y0": 66,
+            "x1": 358,
+            "foot": 362
+          },
+          {
+            "x0": 15,
+            "y0": 49,
+            "x1": 354,
+            "foot": 362
+          },
+          {
+            "x0": 34,
+            "y0": 54,
+            "x1": 339,
+            "foot": 358
+          },
+          {
+            "x0": 16,
+            "y0": 18,
+            "x1": 384,
+            "foot": 357
+          },
+          {
+            "x0": 0,
+            "y0": 62,
+            "x1": 368,
+            "foot": 356
+          }
+        ],
+        "scale": 0.943
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HOOKSTAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.hookstaff-walk": {
+      "url": "art/mountain-base-hookstaff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 55,
+            "y0": 24,
+            "x1": 326,
+            "foot": 369
+          },
+          {
+            "x0": 50,
+            "y0": 25,
+            "x1": 302,
+            "foot": 369
+          },
+          {
+            "x0": 30,
+            "y0": 13,
+            "x1": 278,
+            "foot": 369
+          },
+          {
+            "x0": 49,
+            "y0": 25,
+            "x1": 326,
+            "foot": 369
+          },
+          {
+            "x0": 51,
+            "y0": 25,
+            "x1": 302,
+            "foot": 369
+          },
+          {
+            "x0": 30,
+            "y0": 13,
+            "x1": 278,
+            "foot": 369
+          }
+        ],
+        "scale": 0.872
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HOOKSTAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.horse-attack": {
+      "url": "art/mountain-base-horse-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 116,
+            "y0": 11,
+            "x1": 479,
+            "foot": 369
+          },
+          {
+            "x0": 100,
+            "y0": 11,
+            "x1": 467,
+            "foot": 369
+          },
+          {
+            "x0": 116,
+            "y0": 6,
+            "x1": 479,
+            "foot": 368
+          },
+          {
+            "x0": 100,
+            "y0": 7,
+            "x1": 472,
+            "foot": 368
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HORSE-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.base.sheet.horse-defense": {
+      "url": "art/mountain-base-horse-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 367,
+        "cells": [
+          {
+            "x0": 83,
+            "y0": 20,
+            "x1": 472,
+            "foot": 363
+          },
+          {
+            "x0": 55,
+            "y0": 9,
+            "x1": 487,
+            "foot": 384
+          },
+          {
+            "x0": 110,
+            "y0": 29,
+            "x1": 470,
+            "foot": 367
+          },
+          {
+            "x0": 74,
+            "y0": 0,
+            "x1": 482,
+            "foot": 363
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HORSE-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.base.sheet.horse-gallop": {
+      "url": "art/mountain-base-horse-gallop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 12,
+            "x1": 473,
+            "foot": 363
+          },
+          {
+            "x0": 62,
+            "y0": 13,
+            "x1": 479,
+            "foot": 361
+          },
+          {
+            "x0": 42,
+            "y0": 13,
+            "x1": 509,
+            "foot": 363
+          },
+          {
+            "x0": 63,
+            "y0": 15,
+            "x1": 490,
+            "foot": 364
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HORSE-GALLOP.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.base.sheet.horse-ride": {
+      "url": "art/mountain-base-horse-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 365,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 13,
+            "x1": 486,
+            "foot": 364
+          },
+          {
+            "x0": 75,
+            "y0": 14,
+            "x1": 474,
+            "foot": 365
+          },
+          {
+            "x0": 144,
+            "y0": 10,
+            "x1": 429,
+            "foot": 366
+          },
+          {
+            "x0": 83,
+            "y0": 5,
+            "x1": 457,
+            "foot": 363
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HORSE-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.base.sheet.horse-special": {
+      "url": "art/mountain-base-horse-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 106,
+            "y0": 8,
+            "x1": 478,
+            "foot": 372
+          },
+          {
+            "x0": 97,
+            "y0": 9,
+            "x1": 454,
+            "foot": 372
+          },
+          {
+            "x0": 106,
+            "y0": 8,
+            "x1": 478,
+            "foot": 371
+          },
+          {
+            "x0": 96,
+            "y0": 8,
+            "x1": 478,
+            "foot": 371
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HORSE-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.base.sheet.horse-stability": {
+      "url": "art/mountain-base-horse-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 361,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 14,
+            "x1": 484,
+            "foot": 363
+          },
+          {
+            "x0": 69,
+            "y0": 16,
+            "x1": 458,
+            "foot": 361
+          },
+          {
+            "x0": 54,
+            "y0": 38,
+            "x1": 498,
+            "foot": 360
+          },
+          {
+            "x0": 65,
+            "y0": 8,
+            "x1": 480,
+            "foot": 357
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HORSE-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.base.sheet.horse-ultimate": {
+      "url": "art/mountain-base-horse-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 127,
+            "y0": 12,
+            "x1": 455,
+            "foot": 365
+          },
+          {
+            "x0": 53,
+            "y0": 29,
+            "x1": 492,
+            "foot": 363
+          },
+          {
+            "x0": 97,
+            "y0": 2,
+            "x1": 477,
+            "foot": 360
+          },
+          {
+            "x0": 96,
+            "y0": 2,
+            "x1": 477,
+            "foot": 360
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-HORSE-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "hero.mountain.pose.aerial.cornerstone-sweep": {
@@ -17017,6 +21012,252 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.s3.sheet.mount-attack": {
+      "url": "art/mountain-s3-mount-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 379,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 10,
+            "x1": 527,
+            "foot": 379
+          },
+          {
+            "x0": 68,
+            "y0": 12,
+            "x1": 514,
+            "foot": 379
+          },
+          {
+            "x0": 73,
+            "y0": 11,
+            "x1": 527,
+            "foot": 372
+          },
+          {
+            "x0": 80,
+            "y0": 6,
+            "x1": 488,
+            "foot": 372
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-S3-MOUNT-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.s3.sheet.mount-defense": {
+      "url": "art/mountain-s3-mount-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 373,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 7,
+            "x1": 525,
+            "foot": 384
+          },
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 519,
+            "foot": 367
+          },
+          {
+            "x0": 82,
+            "y0": 0,
+            "x1": 516,
+            "foot": 373
+          },
+          {
+            "x0": 71,
+            "y0": 55,
+            "x1": 507,
+            "foot": 372
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-S3-MOUNT-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.s3.sheet.mount-ride": {
+      "url": "art/mountain-s3-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 376,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 7,
+            "x1": 518,
+            "foot": 376
+          },
+          {
+            "x0": 121,
+            "y0": 11,
+            "x1": 433,
+            "foot": 376
+          },
+          {
+            "x0": 120,
+            "y0": 7,
+            "x1": 444,
+            "foot": 381
+          },
+          {
+            "x0": 61,
+            "y0": 7,
+            "x1": 503,
+            "foot": 368
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-S3-MOUNT-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.s3.sheet.mount-special": {
+      "url": "art/mountain-s3-mount-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 378,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 6,
+            "x1": 519,
+            "foot": 378
+          },
+          {
+            "x0": 83,
+            "y0": 8,
+            "x1": 525,
+            "foot": 377
+          },
+          {
+            "x0": 76,
+            "y0": 7,
+            "x1": 521,
+            "foot": 377
+          },
+          {
+            "x0": 75,
+            "y0": 10,
+            "x1": 526,
+            "foot": 378
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-S3-MOUNT-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.s3.sheet.mount-stability": {
+      "url": "art/mountain-s3-mount-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 117,
+            "y0": 20,
+            "x1": 479,
+            "foot": 373
+          },
+          {
+            "x0": 78,
+            "y0": 29,
+            "x1": 494,
+            "foot": 372
+          },
+          {
+            "x0": 95,
+            "y0": 13,
+            "x1": 515,
+            "foot": 372
+          },
+          {
+            "x0": 74,
+            "y0": 14,
+            "x1": 484,
+            "foot": 371
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-S3-MOUNT-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.s3.sheet.mount-ultimate": {
+      "url": "art/mountain-s3-mount-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 379,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 8,
+            "x1": 521,
+            "foot": 379
+          },
+          {
+            "x0": 63,
+            "y0": 10,
+            "x1": 507,
+            "foot": 379
+          },
+          {
+            "x0": 75,
+            "y0": 14,
+            "x1": 520,
+            "foot": 375
+          },
+          {
+            "x0": 63,
+            "y0": 1,
+            "x1": 506,
+            "foot": 375
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-S3-MOUNT-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
     "hero.mountain.s3.sheet.revolver": {
       "url": "art/mountain-s3-revolver.webp",
       "sheet": {
@@ -17574,6 +21815,58 @@
           null
         ],
         "scale": 0.88
+      }
+    },
+    "hero.mountain.sheet.cudgel": {
+      "url": "art/mountain-cudgel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 49,
+            "y0": 97,
+            "x1": 334,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 40,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 70,
+            "y0": 0,
+            "x1": 313,
+            "foot": 357
+          },
+          {
+            "x0": 21,
+            "y0": 23,
+            "x1": 363,
+            "foot": 354
+          },
+          {
+            "x0": 8,
+            "y0": 22,
+            "x1": 375,
+            "foot": 354
+          },
+          {
+            "x0": 43,
+            "y0": 24,
+            "x1": 340,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-CUDGEL.png",
+        "tool": "Codex image generation"
       }
     },
     "hero.mountain.sheet.dash": {
@@ -18164,6 +22457,163 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-STAFF-WALK-v2.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.mountain.sheet.hook-rescue": {
+      "url": "art/mountain-hook-rescue.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 27,
+            "y0": 50,
+            "x1": 357,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 10,
+            "x1": 322,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 60,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 29,
+            "y0": 23,
+            "x1": 355,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 38,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 53,
+            "y0": 24,
+            "x1": 331,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-HOOK-RESCUE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.sheet.hookpole": {
+      "url": "art/mountain-hookpole.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 43,
+            "y0": 103,
+            "x1": 340,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 53,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 41,
+            "y0": 67,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 45,
+            "y0": 50,
+            "x1": 339,
+            "foot": 354
+          },
+          {
+            "x0": 43,
+            "y0": 39,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 14,
+            "y0": 53,
+            "x1": 369,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-HOOKPOLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.sheet.hookpole-walk": {
+      "url": "art/mountain-hookpole-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 79,
+            "y0": 66,
+            "x1": 310,
+            "foot": 356
+          },
+          {
+            "x0": 101,
+            "y0": 66,
+            "x1": 290,
+            "foot": 355
+          },
+          {
+            "x0": 80,
+            "y0": 62,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 77,
+            "y0": 63,
+            "x1": 310,
+            "foot": 355
+          },
+          {
+            "x0": 94,
+            "y0": 64,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 60,
+            "x1": 270,
+            "foot": 353
+          }
+        ],
+        "scale": 0.86
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-HOOKPOLE-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }
@@ -19437,6 +23887,58 @@
         "scale": 0.95
       }
     },
+    "hero.mountain.sheet.utilhook": {
+      "url": "art/mountain-utilhook.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 88,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 55,
+            "x1": 313,
+            "foot": 354
+          },
+          {
+            "x0": 24,
+            "y0": 48,
+            "x1": 360,
+            "foot": 354
+          },
+          {
+            "x0": 65,
+            "y0": 40,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 1,
+            "x1": 321,
+            "foot": 354
+          },
+          {
+            "x0": 9,
+            "y0": 40,
+            "x1": 375,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-UTILHOOK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.sheet.walk": {
       "url": "art/mountain-walk.webp",
       "sheet": {
@@ -19483,6 +23985,709 @@
           }
         ],
         "scale": 0.95
+      }
+    },
+    "hero.river.base.sheet.axe": {
+      "url": "art/river-base-axe.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 97,
+            "x1": 308,
+            "foot": 359
+          },
+          {
+            "x0": 67,
+            "y0": 29,
+            "x1": 276,
+            "foot": 357
+          },
+          {
+            "x0": 47,
+            "y0": 49,
+            "x1": 317,
+            "foot": 357
+          },
+          {
+            "x0": 79,
+            "y0": 30,
+            "x1": 287,
+            "foot": 357
+          },
+          {
+            "x0": 51,
+            "y0": 36,
+            "x1": 266,
+            "foot": 356
+          },
+          {
+            "x0": 21,
+            "y0": 40,
+            "x1": 351,
+            "foot": 356
+          }
+        ],
+        "scale": 0.853
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-AXE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.axe-walk": {
+      "url": "art/river-base-axe-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 374,
+        "cells": [
+          {
+            "x0": 49,
+            "y0": 22,
+            "x1": 299,
+            "foot": 374
+          },
+          {
+            "x0": 88,
+            "y0": 24,
+            "x1": 295,
+            "foot": 374
+          },
+          {
+            "x0": 81,
+            "y0": 7,
+            "x1": 296,
+            "foot": 374
+          },
+          {
+            "x0": 49,
+            "y0": 17,
+            "x1": 315,
+            "foot": 373
+          },
+          {
+            "x0": 88,
+            "y0": 23,
+            "x1": 302,
+            "foot": 373
+          },
+          {
+            "x0": 67,
+            "y0": 5,
+            "x1": 305,
+            "foot": 373
+          }
+        ],
+        "scale": 0.825
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-AXE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.hammer": {
+      "url": "art/river-base-hammer.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 373,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 120,
+            "x1": 321,
+            "foot": 377
+          },
+          {
+            "x0": 68,
+            "y0": 74,
+            "x1": 308,
+            "foot": 373
+          },
+          {
+            "x0": 69,
+            "y0": 16,
+            "x1": 297,
+            "foot": 373
+          },
+          {
+            "x0": 58,
+            "y0": 72,
+            "x1": 280,
+            "foot": 367
+          },
+          {
+            "x0": 13,
+            "y0": 59,
+            "x1": 346,
+            "foot": 360
+          },
+          {
+            "x0": 2,
+            "y0": 55,
+            "x1": 371,
+            "foot": 360
+          }
+        ],
+        "scale": 0.973
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HAMMER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.hammer-walk": {
+      "url": "art/river-base-hammer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 71,
+            "y0": 33,
+            "x1": 325,
+            "foot": 369
+          },
+          {
+            "x0": 98,
+            "y0": 30,
+            "x1": 313,
+            "foot": 369
+          },
+          {
+            "x0": 78,
+            "y0": 15,
+            "x1": 309,
+            "foot": 368
+          },
+          {
+            "x0": 70,
+            "y0": 33,
+            "x1": 330,
+            "foot": 369
+          },
+          {
+            "x0": 84,
+            "y0": 32,
+            "x1": 319,
+            "foot": 369
+          },
+          {
+            "x0": 78,
+            "y0": 15,
+            "x1": 313,
+            "foot": 369
+          }
+        ],
+        "scale": 0.857
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HAMMER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.hike": {
+      "url": "art/river-base-hike.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 83,
+            "y0": 122,
+            "x1": 336,
+            "foot": 367
+          },
+          {
+            "x0": 69,
+            "y0": 26,
+            "x1": 294,
+            "foot": 355
+          },
+          {
+            "x0": 28,
+            "y0": 61,
+            "x1": 340,
+            "foot": 337
+          },
+          {
+            "x0": 59,
+            "y0": 79,
+            "x1": 357,
+            "foot": 353
+          },
+          {
+            "x0": 51,
+            "y0": 41,
+            "x1": 293,
+            "foot": 353
+          },
+          {
+            "x0": 11,
+            "y0": 60,
+            "x1": 348,
+            "foot": 339
+          }
+        ],
+        "scale": 0.903
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-STAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.hike-walk": {
+      "url": "art/river-base-hike-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 21,
+            "x1": 317,
+            "foot": 370
+          },
+          {
+            "x0": 100,
+            "y0": 29,
+            "x1": 304,
+            "foot": 371
+          },
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 294,
+            "foot": 369
+          },
+          {
+            "x0": 78,
+            "y0": 22,
+            "x1": 321,
+            "foot": 368
+          },
+          {
+            "x0": 85,
+            "y0": 29,
+            "x1": 305,
+            "foot": 371
+          },
+          {
+            "x0": 73,
+            "y0": 10,
+            "x1": 295,
+            "foot": 371
+          }
+        ],
+        "scale": 0.85
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-STAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.hookstaff": {
+      "url": "art/river-base-hookstaff.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 359,
+        "cells": [
+          {
+            "x0": 45,
+            "y0": 29,
+            "x1": 319,
+            "foot": 360
+          },
+          {
+            "x0": 0,
+            "y0": 80,
+            "x1": 384,
+            "foot": 359
+          },
+          {
+            "x0": 0,
+            "y0": 45,
+            "x1": 357,
+            "foot": 359
+          },
+          {
+            "x0": 31,
+            "y0": 44,
+            "x1": 352,
+            "foot": 351
+          },
+          {
+            "x0": 18,
+            "y0": 23,
+            "x1": 384,
+            "foot": 351
+          },
+          {
+            "x0": 0,
+            "y0": 45,
+            "x1": 369,
+            "foot": 348
+          }
+        ],
+        "scale": 0.874
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HOOKSTAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.hookstaff-walk": {
+      "url": "art/river-base-hookstaff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 56,
+            "y0": 23,
+            "x1": 315,
+            "foot": 366
+          },
+          {
+            "x0": 56,
+            "y0": 24,
+            "x1": 306,
+            "foot": 367
+          },
+          {
+            "x0": 30,
+            "y0": 13,
+            "x1": 281,
+            "foot": 367
+          },
+          {
+            "x0": 65,
+            "y0": 16,
+            "x1": 326,
+            "foot": 361
+          },
+          {
+            "x0": 55,
+            "y0": 16,
+            "x1": 307,
+            "foot": 362
+          },
+          {
+            "x0": 31,
+            "y0": 7,
+            "x1": 284,
+            "foot": 362
+          }
+        ],
+        "scale": 0.851
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HOOKSTAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.horse-attack": {
+      "url": "art/river-base-horse-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 364,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 10,
+            "x1": 488,
+            "foot": 364
+          },
+          {
+            "x0": 71,
+            "y0": 16,
+            "x1": 486,
+            "foot": 364
+          },
+          {
+            "x0": 82,
+            "y0": 8,
+            "x1": 490,
+            "foot": 365
+          },
+          {
+            "x0": 63,
+            "y0": 11,
+            "x1": 489,
+            "foot": 364
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HORSE-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.base.sheet.horse-defense": {
+      "url": "art/river-base-horse-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 364,
+        "cells": [
+          {
+            "x0": 103,
+            "y0": 31,
+            "x1": 469,
+            "foot": 363
+          },
+          {
+            "x0": 43,
+            "y0": 8,
+            "x1": 469,
+            "foot": 326
+          },
+          {
+            "x0": 95,
+            "y0": 37,
+            "x1": 451,
+            "foot": 367
+          },
+          {
+            "x0": 48,
+            "y0": 0,
+            "x1": 444,
+            "foot": 364
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HORSE-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.base.sheet.horse-gallop": {
+      "url": "art/river-base-horse-gallop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 10,
+            "x1": 470,
+            "foot": 347
+          },
+          {
+            "x0": 52,
+            "y0": 10,
+            "x1": 473,
+            "foot": 360
+          },
+          {
+            "x0": 44,
+            "y0": 12,
+            "x1": 505,
+            "foot": 359
+          },
+          {
+            "x0": 59,
+            "y0": 11,
+            "x1": 470,
+            "foot": 361
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HORSE-GALLOP.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.base.sheet.horse-ride": {
+      "url": "art/river-base-horse-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 13,
+            "x1": 453,
+            "foot": 362
+          },
+          {
+            "x0": 51,
+            "y0": 10,
+            "x1": 460,
+            "foot": 363
+          },
+          {
+            "x0": 126,
+            "y0": 6,
+            "x1": 409,
+            "foot": 366
+          },
+          {
+            "x0": 66,
+            "y0": 6,
+            "x1": 437,
+            "foot": 361
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HORSE-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.base.sheet.horse-special": {
+      "url": "art/river-base-horse-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 65,
+            "y0": 10,
+            "x1": 475,
+            "foot": 372
+          },
+          {
+            "x0": 7,
+            "y0": 27,
+            "x1": 500,
+            "foot": 367
+          },
+          {
+            "x0": 68,
+            "y0": 8,
+            "x1": 495,
+            "foot": 371
+          },
+          {
+            "x0": 42,
+            "y0": 6,
+            "x1": 482,
+            "foot": 371
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HORSE-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.base.sheet.horse-stability": {
+      "url": "art/river-base-horse-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 79,
+            "y0": 14,
+            "x1": 467,
+            "foot": 360
+          },
+          {
+            "x0": 86,
+            "y0": 9,
+            "x1": 452,
+            "foot": 362
+          },
+          {
+            "x0": 22,
+            "y0": 25,
+            "x1": 504,
+            "foot": 358
+          },
+          {
+            "x0": 48,
+            "y0": 5,
+            "x1": 487,
+            "foot": 357
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HORSE-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.base.sheet.horse-ultimate": {
+      "url": "art/river-base-horse-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 367,
+        "cells": [
+          {
+            "x0": 128,
+            "y0": 9,
+            "x1": 457,
+            "foot": 370
+          },
+          {
+            "x0": 17,
+            "y0": 18,
+            "x1": 474,
+            "foot": 357
+          },
+          {
+            "x0": 47,
+            "y0": 7,
+            "x1": 515,
+            "foot": 365
+          },
+          {
+            "x0": 70,
+            "y0": 3,
+            "x1": 451,
+            "foot": 367
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-HORSE-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "hero.river.pose.aerial.bank-switch-arc": {
@@ -21861,6 +27066,252 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.river.s3.sheet.mount-attack": {
+      "url": "art/river-s3-mount-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 377,
+        "cells": [
+          {
+            "x0": 94,
+            "y0": 14,
+            "x1": 516,
+            "foot": 377
+          },
+          {
+            "x0": 77,
+            "y0": 22,
+            "x1": 498,
+            "foot": 377
+          },
+          {
+            "x0": 80,
+            "y0": 10,
+            "x1": 518,
+            "foot": 366
+          },
+          {
+            "x0": 72,
+            "y0": 8,
+            "x1": 494,
+            "foot": 368
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-S3-MOUNT-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.s3.sheet.mount-defense": {
+      "url": "art/river-s3-mount-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 359,
+        "cells": [
+          {
+            "x0": 124,
+            "y0": 11,
+            "x1": 483,
+            "foot": 359
+          },
+          {
+            "x0": 85,
+            "y0": 23,
+            "x1": 469,
+            "foot": 366
+          },
+          {
+            "x0": 108,
+            "y0": 47,
+            "x1": 490,
+            "foot": 340
+          },
+          {
+            "x0": 105,
+            "y0": 25,
+            "x1": 437,
+            "foot": 348
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-S3-MOUNT-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.s3.sheet.mount-ride": {
+      "url": "art/river-s3-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 85,
+            "y0": 12,
+            "x1": 499,
+            "foot": 369
+          },
+          {
+            "x0": 100,
+            "y0": 16,
+            "x1": 395,
+            "foot": 367
+          },
+          {
+            "x0": 133,
+            "y0": 9,
+            "x1": 416,
+            "foot": 372
+          },
+          {
+            "x0": 63,
+            "y0": 14,
+            "x1": 493,
+            "foot": 364
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-S3-MOUNT-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.s3.sheet.mount-special": {
+      "url": "art/river-s3-mount-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 370,
+        "cells": [
+          {
+            "x0": 59,
+            "y0": 23,
+            "x1": 525,
+            "foot": 368
+          },
+          {
+            "x0": 119,
+            "y0": 7,
+            "x1": 420,
+            "foot": 370
+          },
+          {
+            "x0": 50,
+            "y0": 11,
+            "x1": 538,
+            "foot": 368
+          },
+          {
+            "x0": 48,
+            "y0": 13,
+            "x1": 519,
+            "foot": 370
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-S3-MOUNT-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.s3.sheet.mount-stability": {
+      "url": "art/river-s3-mount-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 374,
+        "cells": [
+          {
+            "x0": 110,
+            "y0": 9,
+            "x1": 492,
+            "foot": 374
+          },
+          {
+            "x0": 94,
+            "y0": 16,
+            "x1": 478,
+            "foot": 374
+          },
+          {
+            "x0": 115,
+            "y0": 13,
+            "x1": 516,
+            "foot": 373
+          },
+          {
+            "x0": 75,
+            "y0": 14,
+            "x1": 473,
+            "foot": 370
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-S3-MOUNT-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.s3.sheet.mount-ultimate": {
+      "url": "art/river-s3-mount-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 52,
+            "y0": 31,
+            "x1": 534,
+            "foot": 371
+          },
+          {
+            "x0": 52,
+            "y0": 21,
+            "x1": 534,
+            "foot": 371
+          },
+          {
+            "x0": 97,
+            "y0": 40,
+            "x1": 489,
+            "foot": 349
+          },
+          {
+            "x0": 91,
+            "y0": 39,
+            "x1": 481,
+            "foot": 349
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-S3-MOUNT-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
     "hero.river.s3.sheet.revolver": {
       "url": "art/river-s3-revolver.webp",
       "sheet": {
@@ -22418,6 +27869,58 @@
           null
         ],
         "scale": 0.85
+      }
+    },
+    "hero.river.sheet.cudgel": {
+      "url": "art/river-cudgel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 112,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 50,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 30,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 34,
+            "y0": 60,
+            "x1": 351,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 50,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 15,
+            "y0": 61,
+            "x1": 369,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-CUDGEL.png",
+        "tool": "Codex image generation"
       }
     },
     "hero.river.sheet.dash": {
@@ -23009,6 +28512,163 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-STAFF-WALK-v2.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.river.sheet.hook-rescue": {
+      "url": "art/river-hook-rescue.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 36,
+            "y0": 63,
+            "x1": 348,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 50,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 46,
+            "y0": 60,
+            "x1": 338,
+            "foot": 354
+          },
+          {
+            "x0": 55,
+            "y0": 21,
+            "x1": 329,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 43,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 28,
+            "x1": 301,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-HOOK-RESCUE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.sheet.hookpole": {
+      "url": "art/river-hookpole.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 68,
+            "y0": 115,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 50,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 24,
+            "y0": 52,
+            "x1": 360,
+            "foot": 354
+          },
+          {
+            "x0": 18,
+            "y0": 60,
+            "x1": 365,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 16,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 10,
+            "y0": 61,
+            "x1": 374,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-HOOKPOLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.sheet.hookpole-walk": {
+      "url": "art/river-hookpole-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 66,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 82,
+            "y0": 61,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 66,
+            "x1": 308,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 68,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 82,
+            "y0": 59,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 67,
+            "x1": 304,
+            "foot": 354
+          }
+        ],
+        "scale": 0.86
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-HOOKPOLE-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }
@@ -24279,6 +29939,58 @@
         ]
       }
     },
+    "hero.river.sheet.utilhook": {
+      "url": "art/river-utilhook.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 67,
+            "y0": 116,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 51,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 51,
+            "y0": 52,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 60,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 47,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 22,
+            "y0": 61,
+            "x1": 362,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-UTILHOOK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.river.sheet.walk": {
       "url": "art/river-walk.webp",
       "sheet": {
@@ -24325,6 +30037,709 @@
           }
         ],
         "scale": 0.88
+      }
+    },
+    "hero.wind.base.sheet.axe": {
+      "url": "art/wind-base-axe.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 102,
+            "x1": 301,
+            "foot": 370
+          },
+          {
+            "x0": 41,
+            "y0": 21,
+            "x1": 280,
+            "foot": 364
+          },
+          {
+            "x0": 20,
+            "y0": 22,
+            "x1": 328,
+            "foot": 363
+          },
+          {
+            "x0": 59,
+            "y0": 13,
+            "x1": 312,
+            "foot": 361
+          },
+          {
+            "x0": 29,
+            "y0": 19,
+            "x1": 287,
+            "foot": 360
+          },
+          {
+            "x0": 2,
+            "y0": 21,
+            "x1": 377,
+            "foot": 361
+          }
+        ],
+        "scale": 0.944
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-AXE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.axe-walk": {
+      "url": "art/wind-base-axe-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 49,
+            "y0": 18,
+            "x1": 322,
+            "foot": 372
+          },
+          {
+            "x0": 94,
+            "y0": 18,
+            "x1": 293,
+            "foot": 372
+          },
+          {
+            "x0": 95,
+            "y0": 10,
+            "x1": 296,
+            "foot": 371
+          },
+          {
+            "x0": 49,
+            "y0": 19,
+            "x1": 313,
+            "foot": 369
+          },
+          {
+            "x0": 79,
+            "y0": 22,
+            "x1": 293,
+            "foot": 370
+          },
+          {
+            "x0": 83,
+            "y0": 12,
+            "x1": 295,
+            "foot": 369
+          }
+        ],
+        "scale": 0.982
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-AXE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.hammer": {
+      "url": "art/wind-base-hammer.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 377,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 90,
+            "x1": 325,
+            "foot": 380
+          },
+          {
+            "x0": 44,
+            "y0": 41,
+            "x1": 299,
+            "foot": 377
+          },
+          {
+            "x0": 32,
+            "y0": 10,
+            "x1": 304,
+            "foot": 377
+          },
+          {
+            "x0": 52,
+            "y0": 60,
+            "x1": 301,
+            "foot": 362
+          },
+          {
+            "x0": 9,
+            "y0": 33,
+            "x1": 340,
+            "foot": 361
+          },
+          {
+            "x0": 5,
+            "y0": 38,
+            "x1": 380,
+            "foot": 361
+          }
+        ],
+        "scale": 0.988
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HAMMER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.hammer-walk": {
+      "url": "art/wind-base-hammer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 368,
+        "cells": [
+          {
+            "x0": 60,
+            "y0": 13,
+            "x1": 321,
+            "foot": 367
+          },
+          {
+            "x0": 89,
+            "y0": 18,
+            "x1": 317,
+            "foot": 367
+          },
+          {
+            "x0": 113,
+            "y0": 7,
+            "x1": 317,
+            "foot": 367
+          },
+          {
+            "x0": 54,
+            "y0": 16,
+            "x1": 321,
+            "foot": 368
+          },
+          {
+            "x0": 76,
+            "y0": 22,
+            "x1": 317,
+            "foot": 368
+          },
+          {
+            "x0": 79,
+            "y0": 8,
+            "x1": 319,
+            "foot": 368
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HAMMER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.hike": {
+      "url": "art/wind-base-hike.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 68,
+            "y0": 99,
+            "x1": 334,
+            "foot": 366
+          },
+          {
+            "x0": 49,
+            "y0": 30,
+            "x1": 342,
+            "foot": 357
+          },
+          {
+            "x0": 9,
+            "y0": 33,
+            "x1": 375,
+            "foot": 357
+          },
+          {
+            "x0": 37,
+            "y0": 74,
+            "x1": 353,
+            "foot": 354
+          },
+          {
+            "x0": 41,
+            "y0": 22,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 3,
+            "y0": 42,
+            "x1": 378,
+            "foot": 354
+          }
+        ],
+        "scale": 0.984
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-STAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.hike-walk": {
+      "url": "art/wind-base-hike-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 61,
+            "y0": 18,
+            "x1": 313,
+            "foot": 372
+          },
+          {
+            "x0": 81,
+            "y0": 22,
+            "x1": 301,
+            "foot": 372
+          },
+          {
+            "x0": 95,
+            "y0": 12,
+            "x1": 296,
+            "foot": 372
+          },
+          {
+            "x0": 61,
+            "y0": 17,
+            "x1": 327,
+            "foot": 368
+          },
+          {
+            "x0": 81,
+            "y0": 19,
+            "x1": 311,
+            "foot": 368
+          },
+          {
+            "x0": 86,
+            "y0": 10,
+            "x1": 304,
+            "foot": 368
+          }
+        ],
+        "scale": 0.988
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-STAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.hookstaff": {
+      "url": "art/wind-base-hookstaff.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 364,
+        "cells": [
+          {
+            "x0": 47,
+            "y0": 37,
+            "x1": 384,
+            "foot": 368
+          },
+          {
+            "x0": 0,
+            "y0": 70,
+            "x1": 384,
+            "foot": 364
+          },
+          {
+            "x0": 0,
+            "y0": 44,
+            "x1": 331,
+            "foot": 364
+          },
+          {
+            "x0": 31,
+            "y0": 39,
+            "x1": 356,
+            "foot": 354
+          },
+          {
+            "x0": 3,
+            "y0": 12,
+            "x1": 384,
+            "foot": 353
+          },
+          {
+            "x0": 0,
+            "y0": 34,
+            "x1": 379,
+            "foot": 352
+          }
+        ],
+        "scale": 1.0
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HOOKSTAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.hookstaff-walk": {
+      "url": "art/wind-base-hookstaff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 374,
+        "cells": [
+          {
+            "x0": 61,
+            "y0": 19,
+            "x1": 325,
+            "foot": 374
+          },
+          {
+            "x0": 68,
+            "y0": 24,
+            "x1": 317,
+            "foot": 376
+          },
+          {
+            "x0": 80,
+            "y0": 11,
+            "x1": 314,
+            "foot": 374
+          },
+          {
+            "x0": 64,
+            "y0": 22,
+            "x1": 325,
+            "foot": 374
+          },
+          {
+            "x0": 84,
+            "y0": 28,
+            "x1": 319,
+            "foot": 375
+          },
+          {
+            "x0": 80,
+            "y0": 14,
+            "x1": 316,
+            "foot": 374
+          }
+        ],
+        "scale": 0.991
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HOOKSTAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.horse-attack": {
+      "url": "art/wind-base-horse-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 374,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 9,
+            "x1": 478,
+            "foot": 374
+          },
+          {
+            "x0": 99,
+            "y0": 9,
+            "x1": 478,
+            "foot": 374
+          },
+          {
+            "x0": 99,
+            "y0": 5,
+            "x1": 478,
+            "foot": 374
+          },
+          {
+            "x0": 99,
+            "y0": 5,
+            "x1": 478,
+            "foot": 374
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HORSE-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.base.sheet.horse-defense": {
+      "url": "art/wind-base-horse-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 24,
+            "x1": 467,
+            "foot": 355
+          },
+          {
+            "x0": 66,
+            "y0": 12,
+            "x1": 471,
+            "foot": 320
+          },
+          {
+            "x0": 130,
+            "y0": 23,
+            "x1": 441,
+            "foot": 366
+          },
+          {
+            "x0": 82,
+            "y0": 4,
+            "x1": 439,
+            "foot": 360
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HORSE-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.base.sheet.horse-gallop": {
+      "url": "art/wind-base-horse-gallop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 11,
+            "x1": 479,
+            "foot": 361
+          },
+          {
+            "x0": 49,
+            "y0": 13,
+            "x1": 490,
+            "foot": 354
+          },
+          {
+            "x0": 41,
+            "y0": 12,
+            "x1": 519,
+            "foot": 349
+          },
+          {
+            "x0": 72,
+            "y0": 12,
+            "x1": 483,
+            "foot": 350
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HORSE-GALLOP.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.base.sheet.horse-ride": {
+      "url": "art/wind-base-horse-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 367,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 12,
+            "x1": 485,
+            "foot": 367
+          },
+          {
+            "x0": 46,
+            "y0": 12,
+            "x1": 464,
+            "foot": 366
+          },
+          {
+            "x0": 141,
+            "y0": 9,
+            "x1": 424,
+            "foot": 371
+          },
+          {
+            "x0": 65,
+            "y0": 9,
+            "x1": 437,
+            "foot": 362
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HORSE-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.base.sheet.horse-special": {
+      "url": "art/wind-base-horse-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 13,
+            "x1": 489,
+            "foot": 366
+          },
+          {
+            "x0": 93,
+            "y0": 13,
+            "x1": 479,
+            "foot": 367
+          },
+          {
+            "x0": 105,
+            "y0": 6,
+            "x1": 495,
+            "foot": 361
+          },
+          {
+            "x0": 87,
+            "y0": 5,
+            "x1": 466,
+            "foot": 361
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HORSE-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.base.sheet.horse-stability": {
+      "url": "art/wind-base-horse-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 359,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 17,
+            "x1": 482,
+            "foot": 359
+          },
+          {
+            "x0": 118,
+            "y0": 11,
+            "x1": 428,
+            "foot": 360
+          },
+          {
+            "x0": 58,
+            "y0": 31,
+            "x1": 493,
+            "foot": 350
+          },
+          {
+            "x0": 90,
+            "y0": 4,
+            "x1": 479,
+            "foot": 352
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HORSE-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.base.sheet.horse-ultimate": {
+      "url": "art/wind-base-horse-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 115,
+            "y0": 10,
+            "x1": 443,
+            "foot": 374
+          },
+          {
+            "x0": 7,
+            "y0": 23,
+            "x1": 501,
+            "foot": 347
+          },
+          {
+            "x0": 32,
+            "y0": 7,
+            "x1": 505,
+            "foot": 355
+          },
+          {
+            "x0": 80,
+            "y0": 0,
+            "x1": 442,
+            "foot": 357
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-HORSE-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "hero.wind.pose.aerial.crosswind-heel": {
@@ -26784,6 +33199,252 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.wind.s3.sheet.mount-attack": {
+      "url": "art/wind-s3-mount-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 16,
+            "x1": 497,
+            "foot": 364
+          },
+          {
+            "x0": 82,
+            "y0": 17,
+            "x1": 497,
+            "foot": 364
+          },
+          {
+            "x0": 74,
+            "y0": 19,
+            "x1": 499,
+            "foot": 366
+          },
+          {
+            "x0": 101,
+            "y0": 15,
+            "x1": 478,
+            "foot": 368
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-S3-MOUNT-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.s3.sheet.mount-defense": {
+      "url": "art/wind-s3-mount-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 2,
+            "x1": 504,
+            "foot": 383
+          },
+          {
+            "x0": 91,
+            "y0": 10,
+            "x1": 487,
+            "foot": 372
+          },
+          {
+            "x0": 75,
+            "y0": 18,
+            "x1": 518,
+            "foot": 368
+          },
+          {
+            "x0": 80,
+            "y0": 25,
+            "x1": 463,
+            "foot": 368
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-S3-MOUNT-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.s3.sheet.mount-ride": {
+      "url": "art/wind-s3-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 16,
+            "x1": 519,
+            "foot": 372
+          },
+          {
+            "x0": 149,
+            "y0": 16,
+            "x1": 414,
+            "foot": 370
+          },
+          {
+            "x0": 131,
+            "y0": 8,
+            "x1": 437,
+            "foot": 375
+          },
+          {
+            "x0": 69,
+            "y0": 10,
+            "x1": 503,
+            "foot": 372
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-S3-MOUNT-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.s3.sheet.mount-special": {
+      "url": "art/wind-s3-mount-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 376,
+        "cells": [
+          {
+            "x0": 65,
+            "y0": 30,
+            "x1": 530,
+            "foot": 369
+          },
+          {
+            "x0": 124,
+            "y0": 19,
+            "x1": 490,
+            "foot": 372
+          },
+          {
+            "x0": 62,
+            "y0": 11,
+            "x1": 495,
+            "foot": 376
+          },
+          {
+            "x0": 61,
+            "y0": 16,
+            "x1": 529,
+            "foot": 376
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-S3-MOUNT-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.s3.sheet.mount-stability": {
+      "url": "art/wind-s3-mount-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 375,
+        "cells": [
+          {
+            "x0": 103,
+            "y0": 16,
+            "x1": 471,
+            "foot": 376
+          },
+          {
+            "x0": 78,
+            "y0": 17,
+            "x1": 479,
+            "foot": 375
+          },
+          {
+            "x0": 112,
+            "y0": 10,
+            "x1": 523,
+            "foot": 370
+          },
+          {
+            "x0": 75,
+            "y0": 16,
+            "x1": 478,
+            "foot": 367
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-S3-MOUNT-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.s3.sheet.mount-ultimate": {
+      "url": "art/wind-s3-mount-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 62,
+            "y0": 30,
+            "x1": 524,
+            "foot": 363
+          },
+          {
+            "x0": 70,
+            "y0": 26,
+            "x1": 502,
+            "foot": 363
+          },
+          {
+            "x0": 63,
+            "y0": 14,
+            "x1": 504,
+            "foot": 372
+          },
+          {
+            "x0": 65,
+            "y0": 14,
+            "x1": 516,
+            "foot": 373
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-S3-MOUNT-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
     "hero.wind.s3.sheet.revolver": {
       "url": "art/wind-s3-revolver.webp",
       "sheet": {
@@ -27394,6 +34055,58 @@
         ]
       }
     },
+    "hero.wind.sheet.cudgel": {
+      "url": "art/wind-cudgel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 81,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 24,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 56,
+            "y0": 1,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 25,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 9,
+            "y0": 27,
+            "x1": 375,
+            "foot": 354
+          },
+          {
+            "x0": 30,
+            "y0": 25,
+            "x1": 354,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-CUDGEL.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.wind.sheet.dash": {
       "url": "art/wind-dash.webp",
       "sheet": {
@@ -27978,6 +34691,163 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-STAFF-WALK-v2.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.wind.sheet.hook-rescue": {
+      "url": "art/wind-hook-rescue.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 26,
+            "y0": 53,
+            "x1": 358,
+            "foot": 354
+          },
+          {
+            "x0": 65,
+            "y0": 18,
+            "x1": 319,
+            "foot": 354
+          },
+          {
+            "x0": 39,
+            "y0": 59,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 32,
+            "y0": 37,
+            "x1": 352,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 45,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 47,
+            "y0": 47,
+            "x1": 337,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-HOOK-RESCUE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.sheet.hookpole": {
+      "url": "art/wind-hookpole.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 24,
+            "y0": 109,
+            "x1": 360,
+            "foot": 354
+          },
+          {
+            "x0": 65,
+            "y0": 31,
+            "x1": 319,
+            "foot": 354
+          },
+          {
+            "x0": 33,
+            "y0": 50,
+            "x1": 351,
+            "foot": 354
+          },
+          {
+            "x0": 8,
+            "y0": 57,
+            "x1": 375,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 18,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 24,
+            "y0": 54,
+            "x1": 360,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-HOOKPOLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.sheet.hookpole-walk": {
+      "url": "art/wind-hookpole-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 71,
+            "y0": 46,
+            "x1": 313,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 38,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 70,
+            "y0": 46,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 41,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 40,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 42,
+            "x1": 318,
+            "foot": 354
+          }
+        ],
+        "scale": 0.86
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-HOOKPOLE-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }
@@ -29299,6 +36169,58 @@
         ]
       }
     },
+    "hero.wind.sheet.utilhook": {
+      "url": "art/wind-utilhook.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 42,
+            "y0": 96,
+            "x1": 341,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 32,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 18,
+            "y0": 46,
+            "x1": 366,
+            "foot": 354
+          },
+          {
+            "x0": 56,
+            "y0": 31,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 60,
+            "x1": 335,
+            "foot": 354
+          },
+          {
+            "x0": 12,
+            "y0": 31,
+            "x1": 372,
+            "foot": 354
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-UTILHOOK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.wind.sheet.walk": {
       "url": "art/wind-walk.webp",
       "sheet": {
@@ -29817,6 +36739,193 @@
         "source": "music/stage3/02_The Empty Gathering Trail.mp3",
         "tool": "Google Flow Music (Lyria)",
         "edits": "24 bars from 13.41 s, the bar before blended into the last bar; -0.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.guide-them-home.danger": {
+      "url": "media/music/sq-guide-them-home-danger.mp3",
+      "audio": {
+        "ms": 109691
+      },
+      "provenance": {
+        "source": "music/storm/03_Guide Them Home.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.074 s, the bar before blended into the last bar; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.rain-over-qinglan.brief": {
+      "url": "media/music/sq-rain-over-qinglan-brief.mp3",
+      "audio": {
+        "ms": 48007
+      },
+      "provenance": {
+        "source": "music/storm/01_Rain over Qinglan.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 8.301 s, the bar before blended into the last bar; +0.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.rain-over-qinglan.intro": {
+      "url": "media/music/sq-rain-over-qinglan-intro.mp3",
+      "audio": {
+        "ms": 117099
+      },
+      "provenance": {
+        "source": "music/storm/01_Rain over Qinglan.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +0.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.road-beneath-the-runoff.combat": {
+      "url": "media/music/sq-road-beneath-the-runoff-combat.mp3",
+      "audio": {
+        "ms": 63994
+      },
+      "provenance": {
+        "source": "music/storm/02_Road beneath the Runoff.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 40.496 s, the bar before blended into the last bar; +0.4 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.road-beneath-the-runoff.explore": {
+      "url": "media/music/sq-road-beneath-the-runoff-explore.mp3",
+      "audio": {
+        "ms": 31997
+      },
+      "provenance": {
+        "source": "music/storm/02_Road beneath the Runoff.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 12.492 s, the bar before blended into the last bar; +0.4 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.shelter-lights.coda": {
+      "url": "media/music/sq-shelter-lights-coda.mp3",
+      "audio": {
+        "ms": 178389
+      },
+      "provenance": {
+        "source": "music/storm/05_Shelter Lights.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.shelter-lights.ending": {
+      "url": "media/music/sq-shelter-lights-ending.mp3",
+      "audio": {
+        "ms": 49238
+      },
+      "provenance": {
+        "source": "music/storm/05_Shelter Lights.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 24.648 s, the bar before blended into the last bar; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.sting.anchor": {
+      "url": "media/music/sq-sting-anchor.mp3",
+      "audio": {
+        "ms": 4232
+      },
+      "provenance": {
+        "source": "music/storm/06-C1_Storm stinger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "cut and levelled at approval (Guo 2026-11-25); MP3 160 kbps"
+      }
+    },
+    "mus.storm.sting.branch": {
+      "url": "media/music/sq-sting-branch.mp3",
+      "audio": {
+        "ms": 5042
+      },
+      "provenance": {
+        "source": "music/storm/06-C5_Storm stinger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "cut and levelled at approval (Guo 2026-11-25); MP3 160 kbps"
+      }
+    },
+    "mus.storm.sting.capture": {
+      "url": "media/music/sq-sting-capture.mp3",
+      "audio": {
+        "ms": 4545
+      },
+      "provenance": {
+        "source": "music/storm/06-C4_Storm stinger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "cut and levelled at approval (Guo 2026-11-25); MP3 160 kbps"
+      }
+    },
+    "mus.storm.sting.checkpoint": {
+      "url": "media/music/sq-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 5146
+      },
+      "provenance": {
+        "source": "music/storm/06-C3_Storm stinger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "cut and levelled at approval (Guo 2026-11-25); MP3 160 kbps"
+      }
+    },
+    "mus.storm.sting.difficult": {
+      "url": "media/music/sq-sting-difficult.mp3",
+      "audio": {
+        "ms": 8229
+      },
+      "provenance": {
+        "source": "music/storm/05_Shelter Lights.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the last chord, from the onset at 170.19 s to the end, faded; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.sting.sheltered": {
+      "url": "media/music/sq-sting-sheltered.mp3",
+      "audio": {
+        "ms": 4545
+      },
+      "provenance": {
+        "source": "music/storm/06-C2_Storm stinger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "cut and levelled at approval (Guo 2026-11-25); MP3 160 kbps"
+      }
+    },
+    "mus.storm.the-storm-jackal.brake": {
+      "url": "media/music/sq-the-storm-jackal-brake.mp3",
+      "audio": {
+        "ms": 46138
+      },
+      "provenance": {
+        "source": "music/storm/04C_The Storm Jackal_Brake Release.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 8.173 s, the bar before blended into the last bar; +2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.the-storm-jackal.capture": {
+      "url": "media/music/sq-the-storm-jackal-capture.mp3",
+      "audio": {
+        "ms": 23635
+      },
+      "provenance": {
+        "source": "music/storm/04C_The Storm Jackal_Brake Release.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 80.237 s, faded out; +2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.the-storm-jackal.clinch": {
+      "url": "media/music/sq-the-storm-jackal-clinch.mp3",
+      "audio": {
+        "ms": 64006
+      },
+      "provenance": {
+        "source": "music/storm/04B_The Storm Jackal_Pry-Bar Clinch.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.376 s, the bar before blended into the last bar; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.storm.the-storm-jackal.hook": {
+      "url": "media/music/sq-the-storm-jackal-hook.mp3",
+      "audio": {
+        "ms": 71100
+      },
+      "provenance": {
+        "source": "music/storm/04A_The Storm Jackal_Recovery Hook.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.26 s, the bar before blended into the last bar; +1.7 dB to -16 LUFS; MP3 160 kbps"
       }
     },
     "npc.s2-clinician.sheet": {
@@ -30343,6 +37452,112 @@
         "edits": "75 %"
       }
     },
+    "npc.s3-bao-shun.sheet": {
+      "url": "art/npc-sq-bao-shun.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 49,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 44,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 44,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 101,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 31,
+            "y0": 126,
+            "x1": 352,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 76,
+            "x1": 289,
+            "foot": 354
+          }
+        ],
+        "scale": 0.85
+      },
+      "provenance": {
+        "source": "npcs/NPC-SQ-WORKERS.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "npc.s3-bao-shun.walk": {
+      "url": "art/npc-sq-bao-shun-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 72,
+            "y0": 22,
+            "x1": 278,
+            "foot": 355
+          },
+          {
+            "x0": 97,
+            "y0": 22,
+            "x1": 264,
+            "foot": 355
+          },
+          {
+            "x0": 87,
+            "y0": 22,
+            "x1": 283,
+            "foot": 355
+          },
+          {
+            "x0": 69,
+            "y0": 28,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 28,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 28,
+            "x1": 291,
+            "foot": 354
+          }
+        ],
+        "scale": 0.84
+      },
+      "provenance": {
+        "source": "npcs/NPC-SQ-WORKERS-WALK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
     "npc.s3-gao-wen.sheet": {
       "url": "art/npc-s3-gao-wen.webp",
       "sheet": {
@@ -30445,6 +37660,112 @@
       },
       "provenance": {
         "source": "npcs/NPC-S3-GAOWEN-WALK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "npc.s3-lu-ya.sheet": {
+      "url": "art/npc-sq-lu-ya.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 129,
+            "y0": 35,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 36,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 35,
+            "x1": 256,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 117,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 50,
+            "y0": 147,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 77,
+            "x1": 278,
+            "foot": 354
+          }
+        ],
+        "scale": 0.85
+      },
+      "provenance": {
+        "source": "npcs/NPC-SQ-CLINIC.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "npc.s3-lu-ya.walk": {
+      "url": "art/npc-sq-lu-ya-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 11,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 11,
+            "x1": 257,
+            "foot": 355
+          },
+          {
+            "x0": 103,
+            "y0": 11,
+            "x1": 254,
+            "foot": 355
+          },
+          {
+            "x0": 95,
+            "y0": 15,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 15,
+            "x1": 278,
+            "foot": 355
+          },
+          {
+            "x0": 116,
+            "y0": 16,
+            "x1": 296,
+            "foot": 355
+          }
+        ],
+        "scale": 0.84
+      },
+      "provenance": {
+        "source": "npcs/NPC-SQ-CLINIC-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }
@@ -30763,6 +38084,112 @@
       },
       "provenance": {
         "source": "npcs/NPC-S3-TAOMIN-WALK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "npc.s3-teacher.sheet": {
+      "url": "art/npc-sq-teacher.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 97,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 37,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 37,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 118,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 52,
+            "y0": 150,
+            "x1": 332,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 109,
+            "x1": 284,
+            "foot": 354
+          }
+        ],
+        "scale": 0.85
+      },
+      "provenance": {
+        "source": "npcs/NPC-SQ-RESIDENTS.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "npc.s3-teacher.walk": {
+      "url": "art/npc-sq-teacher-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 2,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 4,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 2,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 5,
+            "x1": 310,
+            "foot": 355
+          },
+          {
+            "x0": 96,
+            "y0": 6,
+            "x1": 272,
+            "foot": 355
+          },
+          {
+            "x0": 101,
+            "y0": 5,
+            "x1": 299,
+            "foot": 354
+          }
+        ],
+        "scale": 0.84
+      },
+      "provenance": {
+        "source": "npcs/NPC-SQ-RESIDENTS-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }
@@ -32506,6 +39933,474 @@
         ]
       }
     },
+    "prop.sq-branch": {
+      "url": "art/prop-sq-branch.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 7,
+            "x1": 293,
+            "foot": 376
+          },
+          {
+            "x0": 114,
+            "y0": 7,
+            "x1": 254,
+            "foot": 376
+          },
+          {
+            "x0": 45,
+            "y0": 95,
+            "x1": 337,
+            "foot": 314
+          },
+          {
+            "x0": 27,
+            "y0": 94,
+            "x1": 356,
+            "foot": 319
+          },
+          {
+            "x0": 27,
+            "y0": 66,
+            "x1": 344,
+            "foot": 340
+          },
+          {
+            "x0": 4,
+            "y0": 24,
+            "x1": 375,
+            "foot": 369
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-SQ-BRANCH.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.sq-food": {
+      "url": "art/prop-sq-food.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 45,
+            "y0": 29,
+            "x1": 353,
+            "foot": 357
+          },
+          {
+            "x0": 117,
+            "y0": 33,
+            "x1": 267,
+            "foot": 357
+          },
+          {
+            "x0": 29,
+            "y0": 81,
+            "x1": 360,
+            "foot": 327
+          },
+          {
+            "x0": 30,
+            "y0": 33,
+            "x1": 353,
+            "foot": 360
+          },
+          {
+            "x0": 15,
+            "y0": 60,
+            "x1": 368,
+            "foot": 340
+          },
+          {
+            "x0": 32,
+            "y0": 43,
+            "x1": 351,
+            "foot": 347
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-SQ-FOOD.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.sq-marks": {
+      "url": "art/prop-sq-marks.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 74,
+            "y0": 80,
+            "x1": 309,
+            "foot": 319
+          },
+          {
+            "x0": 26,
+            "y0": 75,
+            "x1": 359,
+            "foot": 332
+          },
+          {
+            "x0": 151,
+            "y0": 11,
+            "x1": 242,
+            "foot": 370
+          },
+          {
+            "x0": 149,
+            "y0": 10,
+            "x1": 252,
+            "foot": 370
+          },
+          {
+            "x0": 86,
+            "y0": 10,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 11,
+            "y0": 77,
+            "x1": 366,
+            "foot": 345
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-SQ-MARKS_v2.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.sq-objectives": {
+      "url": "art/prop-sq-objectives.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 337,
+        "cells": [
+          {
+            "x0": 58,
+            "y0": 75,
+            "x1": 332,
+            "foot": 334
+          },
+          {
+            "x0": 19,
+            "y0": 105,
+            "x1": 361,
+            "foot": 314
+          },
+          {
+            "x0": 15,
+            "y0": 43,
+            "x1": 343,
+            "foot": 347
+          },
+          {
+            "x0": 30,
+            "y0": 33,
+            "x1": 350,
+            "foot": 353
+          },
+          {
+            "x0": 23,
+            "y0": 33,
+            "x1": 334,
+            "foot": 337
+          },
+          {
+            "x0": 20,
+            "y0": 48,
+            "x1": 355,
+            "foot": 333
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-SQ-OBJECTIVES.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.sq-storm": {
+      "url": "art/prop-sq-storm.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 309,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 77,
+            "x1": 325,
+            "foot": 328
+          },
+          {
+            "x0": 45,
+            "y0": 117,
+            "x1": 328,
+            "foot": 309
+          },
+          {
+            "x0": 6,
+            "y0": 117,
+            "x1": 363,
+            "foot": 302
+          },
+          {
+            "x0": 57,
+            "y0": 141,
+            "x1": 343,
+            "foot": 242
+          },
+          {
+            "x0": 54,
+            "y0": 10,
+            "x1": 299,
+            "foot": 338
+          },
+          {
+            "x0": 13,
+            "y0": 103,
+            "x1": 341,
+            "foot": 289
+          }
+        ]
+      },
+      "provenance": {
+        "source": "vfx/VFX-SQ-STORM.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.sq-timber": {
+      "url": "art/prop-sq-timber.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 295,
+        "cells": [
+          {
+            "x0": 22,
+            "y0": 124,
+            "x1": 362,
+            "foot": 295
+          },
+          {
+            "x0": 18,
+            "y0": 125,
+            "x1": 360,
+            "foot": 294
+          },
+          {
+            "x0": 7,
+            "y0": 143,
+            "x1": 363,
+            "foot": 289
+          },
+          {
+            "x0": 80,
+            "y0": 139,
+            "x1": 312,
+            "foot": 276
+          },
+          {
+            "x0": 47,
+            "y0": 57,
+            "x1": 322,
+            "foot": 318
+          },
+          {
+            "x0": 8,
+            "y0": 63,
+            "x1": 361,
+            "foot": 320
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-SQ-TIMBER.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.sq-wagon": {
+      "url": "art/prop-sq-wagon.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 361,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 11,
+            "x1": 384,
+            "foot": 360
+          },
+          {
+            "x0": 0,
+            "y0": 16,
+            "x1": 384,
+            "foot": 361
+          },
+          {
+            "x0": 0,
+            "y0": 13,
+            "x1": 337,
+            "foot": 361
+          },
+          {
+            "x0": 62,
+            "y0": 12,
+            "x1": 384,
+            "foot": 361
+          },
+          {
+            "x0": 0,
+            "y0": 18,
+            "x1": 384,
+            "foot": 361
+          },
+          {
+            "x0": 0,
+            "y0": 22,
+            "x1": 353,
+            "foot": 366
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-SQ-WAGON.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.sq-warnings": {
+      "url": "art/prop-sq-warnings.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 334,
+        "cells": [
+          {
+            "x0": 46,
+            "y0": 70,
+            "x1": 343,
+            "foot": 324
+          },
+          {
+            "x0": 42,
+            "y0": 67,
+            "x1": 342,
+            "foot": 334
+          },
+          {
+            "x0": 22,
+            "y0": 129,
+            "x1": 360,
+            "foot": 290
+          },
+          {
+            "x0": 64,
+            "y0": 24,
+            "x1": 323,
+            "foot": 357
+          },
+          {
+            "x0": 17,
+            "y0": 72,
+            "x1": 365,
+            "foot": 315
+          },
+          {
+            "x0": 37,
+            "y0": 42,
+            "x1": 357,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "vfx/VFX-SQ-WARNINGS.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.sq-weapons": {
+      "url": "art/prop-sq-weapons.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 359,
+        "cells": [
+          {
+            "x0": 71,
+            "y0": 24,
+            "x1": 346,
+            "foot": 373
+          },
+          {
+            "x0": 64,
+            "y0": 24,
+            "x1": 338,
+            "foot": 372
+          },
+          {
+            "x0": 93,
+            "y0": 65,
+            "x1": 319,
+            "foot": 321
+          },
+          {
+            "x0": 108,
+            "y0": 83,
+            "x1": 313,
+            "foot": 309
+          },
+          {
+            "x0": 54,
+            "y0": 16,
+            "x1": 364,
+            "foot": 359
+          },
+          {
+            "x0": 114,
+            "y0": 15,
+            "x1": 292,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-SQ-WEAPONS.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
     "prop.workstaff": {
       "url": "art/prop-workstaff.webp",
       "sheet": {
@@ -33145,6 +41040,118 @@
       "url": "art/shell/s3-title-loop.webp",
       "provenance": {
         "source": "story/stage3/F01-silvermist-title-loop-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.a-secure": {
+      "url": "art/shell/sq-a-secure.webp",
+      "provenance": {
+        "source": "story/storm/A-SECURE-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.a-strained": {
+      "url": "art/shell/sq-a-strained.webp",
+      "provenance": {
+        "source": "story/storm/A-STRAINED-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.a01": {
+      "url": "art/shell/sq-a01.webp",
+      "provenance": {
+        "source": "story/storm/A01-shelter-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.a01-end": {
+      "url": "art/shell/sq-a01-end.webp",
+      "provenance": {
+        "source": "story/storm/A01-shelter-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.a02": {
+      "url": "art/shell/sq-a02.webp",
+      "provenance": {
+        "source": "story/storm/A02-medical-check-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.a02-end": {
+      "url": "art/shell/sq-a02-end.webp",
+      "provenance": {
+        "source": "story/storm/A02-medical-check-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.a03": {
+      "url": "art/shell/sq-a03.webp",
+      "provenance": {
+        "source": "story/storm/A03-bridge-repair-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.a03-end": {
+      "url": "art/shell/sq-a03-end.webp",
+      "provenance": {
+        "source": "story/storm/A03-bridge-repair-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.brief": {
+      "url": "art/shell/sq-brief.webp",
+      "provenance": {
+        "source": "story/storm/SQ-BRIEF-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.mara-entrance": {
+      "url": "art/shell/sq-mara-entrance.webp",
+      "provenance": {
+        "source": "story/storm/SQ-MARA-ENTRANCE-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.w01": {
+      "url": "art/shell/sq-w01.webp",
+      "provenance": {
+        "source": "story/storm/W01-storm-reaches-qinglan-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.w01-end": {
+      "url": "art/shell/sq-w01-end.webp",
+      "provenance": {
+        "source": "story/storm/W01-storm-reaches-qinglan-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.w02": {
+      "url": "art/shell/sq-w02.webp",
+      "provenance": {
+        "source": "story/storm/W02-clinic-van-trapped-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.w02-end": {
+      "url": "art/shell/sq-w02-end.webp",
+      "provenance": {
+        "source": "story/storm/W02-clinic-van-trapped-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.w03": {
+      "url": "art/shell/sq-w03.webp",
+      "provenance": {
+        "source": "story/storm/W03-distress-call-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.storm.w03-end": {
+      "url": "art/shell/sq-w03-end.webp",
+      "provenance": {
+        "source": "story/storm/W03-distress-call-end-v1.png",
         "tool": "Codex image generation"
       }
     },

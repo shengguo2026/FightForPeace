@@ -376,8 +376,12 @@ export class ArenaView {
     const diff = DIFFICULTIES[run.difficulty]!;
     const bk = `stage.${def.id}.beat.${beat.id}`;
     const beatName = dt(`${bk}.name`, beat.name);
+    // M30: a stage file that is not a campaign stage (Storm over Qinglan) shows its name.
+    const head = /^stage\d+$/.test(def.id)
+      ? `${S('stage')} ${run.stage + 1}`
+      : dt(`stage.${def.id}.name`, def.name);
     this.title.setText(
-      `${S('stage')} ${run.stage + 1} · ${S('beat')} ${run.beat + 1}/${def.beats.length}: ${beatName} · ${difficultyName(diff.id)} · ${S('continues')} ${run.continues}`,
+      `${head} · ${S('beat')} ${run.beat + 1}/${def.beats.length}: ${beatName} · ${difficultyName(diff.id)} · ${S('continues')} ${run.continues}`,
     );
     const workers = run.workers.length
       ? ` · ${S('workers')} ${run.workers.filter((w) => w.state !== 0).length}/${run.workers.length}`

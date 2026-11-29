@@ -17,6 +17,12 @@ guessed: the original's scale times the median ratio of the figure heights cell 
 the hero keeps one size when the outfit changes. Sheets flagged at approval for a refit
 (feet over the row line) are refitted like their originals.
 
+M30 (campaign decision 6, the outfit matrix): the 2 x 2 bike sheets' S3 twins are imported the
+same way (measured cells, no scale, like their originals), and `--base` imports the other
+direction: the base-outfit twins `<PREFIX>-BASE-<SUFFIX>.png` of the Stage 3 weapon and horse
+sheets (drawn in the Stage 3 outfit) as `hero.<id>.base.<rest of the key>`, which the sprite
+picker draws when a hero wears the base outfit (SpritePicker.setOutfit('base')).
+
 Other manifest entries are kept. Requires Pillow.
 """
 
@@ -70,6 +76,8 @@ def main() -> None:
     if len(args) != 1:
         raise SystemExit(__doc__)
     new_only = "--new" in sys.argv[1:]
+    # M30: `--base` imports the base-outfit twins of the Stage 3 sheets instead.
+    tag, ns = ("BASE", "base") if "--base" in sys.argv[1:] else ("S3", "s3")
     base = Path(args[0]).resolve()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assets = manifest["assets"]
@@ -77,29 +85,42 @@ def main() -> None:
     done: list[str] = []
     for hero, prefix in HEROES.items():
         for key, entry in sorted(assets.items()):
-            if not key.startswith(f"hero.{hero}.") or key.startswith(f"hero.{hero}.s3."):
+            if not key.startswith(f"hero.{hero}.") or re.match(rf"hero\.{hero}\.(s3|base)\.", key):
                 continue
-            src = (entry.get("provenance") or {}).get("source", "") or stage1_source(hero, prefix, key)
+            src = (entry.get("provenance") or {}).get("source", "")
+            # Stage 1 sheets record no provenance; they are drawn in the base outfit already.
+            if not src and ns == "base":
+                continue
+            src = src or stage1_source(hero, prefix, key)
             sheet = entry.get("sheet")
             m = re.fullmatch(rf"heroes/{hero}/{prefix}-(.+?)(?:_v\d+)?\.png", src)
-            if not m or not sheet or sheet["cols"] != 3 or sheet["rows"] != 2:
+            grid = (sheet or {}).get("cols"), (sheet or {}).get("rows")
+            if not m or grid not in ((3, 2), (2, 2)):
                 continue
             suffix = m.group(1)
-            if suffix.startswith("S3-"):
+            if ns == "base":
+                # A Stage 3 redraw saved beside its Stage 2 namesake (`STAFF-WALK-v2`): its
+                # base twin carries the plain name.
+                suffix = re.sub(r"-v\d+$", "", suffix)
+            if suffix.startswith(("S3-", "BASE-")):
                 continue
-            twin_src = base / f"heroes/{hero}" / f"{prefix}-S3-{suffix}.png"
+            twin_src = base / f"heroes/{hero}" / f"{prefix}-{tag}-{suffix}.png"
             if not twin_src.exists():
                 continue
             rest = key[len(f"hero.{hero}.") :]
-            if new_only and f"hero.{hero}.s3.{rest}" in assets:
+            if new_only and f"hero.{hero}.{ns}.{rest}" in assets:
                 continue
-            name = f"{hero}-s3-{rest.split('.')[-1]}"
-            twin = import_art.convert(twin_src, name)
-            twin["sheet"]["scale"] = measured_scale(sheet, twin["sheet"])
-            assets[f"hero.{hero}.s3.{rest}"] = import_stage2.provenance(
-                twin, f"heroes/{hero}/{twin_src.name}"
+            name = f"{hero}-{ns}-{rest.split('.')[-1]}"
+            if grid == (2, 2):
+                # The mounted 2 x 2 grids (bikes, horses): 75 %, no scale, like the originals.
+                twin = import_stage2.grid_sheet(twin_src, name, 2, 2, False)
+            else:
+                twin = import_art.convert(twin_src, name)
+                twin["sheet"]["scale"] = measured_scale(sheet, twin["sheet"])
+            assets[f"hero.{hero}.{ns}.{rest}"] = import_stage2.provenance(
+                twin, f"heroes/{hero}/{twin_src.name}", edits="75 %" if grid == (2, 2) else None
             )
-            done.append(f"{hero}.s3.{rest} {twin['sheet']['scale']}")
+            done.append(f"{hero}.{ns}.{rest} {twin['sheet'].get('scale', '-')}")
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")

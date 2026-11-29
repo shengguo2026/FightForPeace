@@ -19,6 +19,9 @@ import {
   STAGE3_BRIEF_STILLS,
   STAGE3_ENDING,
   STAGE3_INTRO,
+  STORM_BRIEF_STILLS,
+  STORM_ENDING,
+  STORM_INTRO,
   type StoryState,
   campaignList,
 } from '@ffp/platform';
@@ -438,11 +441,11 @@ export function IntroScreen({ shell }: { shell: Shell }) {
   void locale.value;
   const s = shell.active.value?.settings;
   const intro = shell.stagePick.value.stage;
-  if (intro === 'stage2' || intro === 'stage3')
+  if (intro === 'stage2' || intro === 'stage3' || intro === 'storm')
     return (
       <Chapters
         shell={shell}
-        defs={intro === 'stage3' ? STAGE3_INTRO : STAGE2_INTRO}
+        defs={intro === 'storm' ? STORM_INTRO : intro === 'stage3' ? STAGE3_INTRO : STAGE2_INTRO}
         testId="intro"
         onDone={() => shell.go('briefing')}
       />
@@ -471,10 +474,16 @@ export function EndingScreen({ shell }: { shell: Shell }) {
   if (!state) return null;
   return (
     <div class="ffp-shell" style={{ pointerEvents: 'auto', zIndex: 40 }}>
-      {state.stage === 'stage2' || state.stage === 'stage3' ? (
+      {state.stage === 'stage2' || state.stage === 'stage3' || state.stage === 'storm' ? (
         <Chapters
           shell={shell}
-          defs={state.stage === 'stage3' ? STAGE3_ENDING : STAGE2_ENDING}
+          defs={
+            state.stage === 'storm'
+              ? STORM_ENDING
+              : state.stage === 'stage3'
+                ? STAGE3_ENDING
+                : STAGE2_ENDING
+          }
           state={state}
           testId="ending"
           onDone={() => (shell.ending.value = null)}
@@ -498,6 +507,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
 const BRIEF = [1, 2, 3, 4, 5] as const;
 /** The briefing lines of a stage (M21: Stage 2 has its own). */
 function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
+  if (stage === 'storm') return `m30.brief.${n}`;
   if (stage === 'stage3') return `m28.brief.${n}`;
   return stage === 'stage2' ? `m21.brief.stage2.${n}` : `brief.${n}`;
 }
@@ -566,8 +576,11 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   const stage = shell.stagePick.value.stage;
   // M22: the Stage 2 briefing over its own stills (the room, then the perimeter at night).
   const at = Math.min(line, BRIEF.length - 1);
-  const bg =
-    stage === 'stage3'
+  // M30: Storm over Qinglan's briefing over the operation map (the elder briefs it).
+  const storm = stage === 'storm';
+  const bg = storm
+    ? STORM_BRIEF_STILLS[at]!
+    : stage === 'stage3'
       ? STAGE3_BRIEF_STILLS[at]!
       : stage === 'stage2'
         ? STAGE2_BRIEF_STILLS[at]!
@@ -618,11 +631,13 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
             <h3>{t('play.objective')}</h3>
             <p data-testid="briefing-objective">
               {t(
-                stage === 'stage3'
-                  ? 'm28.brief.objective'
-                  : stage === 'stage2'
-                    ? 'm21.brief.stage2.objective'
-                    : 'brief.objective',
+                storm
+                  ? 'm30.brief.objective'
+                  : stage === 'stage3'
+                    ? 'm28.brief.objective'
+                    : stage === 'stage2'
+                      ? 'm21.brief.stage2.objective'
+                      : 'brief.objective',
               )}
             </p>
             <h3>{t('play.loadout')}</h3>
@@ -672,7 +687,9 @@ export function ReadyScreen({ shell }: { shell: Shell }) {
     shell.ready.value = r;
   };
   // M26: a mission has no briefing screen (its card was the briefing).
-  const back = () => shell.go(shell.missionPick.value ? 'heroes' : 'briefing');
+  // M30: a mission played as a stage file (Storm over Qinglan) has its briefing again.
+  const back = () =>
+    shell.go(shell.missionPick.value && !shell.stageMission() ? 'heroes' : 'briefing');
   useNav(back, (e) => {
     const slot = Math.max(0, slotFor(shell, e));
     if (e.confirm) mark(slot);

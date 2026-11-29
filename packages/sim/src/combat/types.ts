@@ -313,6 +313,8 @@ export interface WeaponDef {
   opens: readonly string[];
   /** Moving-hazard tags its strikes may redirect during the warning (hook pole). */
   redirects: readonly string[];
+  /** M30: boss-only equipment: loose, it is evidence and never a pickup. */
+  bossOnly: boolean;
   /** Heavy weapon: what the holder cannot do, and its walk speed in percent (100 = normal). */
   restrict: { jump: boolean; grab: boolean; mount: boolean; carry: boolean; speed: number };
   /** Heat-limited bursts: heat per shot, the lock threshold, cooling per frame. */
@@ -701,6 +703,11 @@ export interface UnitDef {
   cheer: number;
   speed: number;
   route: readonly { x: number; z: number; wait: boolean }[];
+  /**
+   * M30 grace (Storm spec §8.2): frames every other hostile action against the unit is
+   * pushed back after one completes (0: none), so one event removes at most one band.
+   */
+  grace: number;
 }
 
 export interface CaseDef {
@@ -711,6 +718,13 @@ export interface CaseDef {
   collect: number;
   seal: number;
   recover: number;
+  /**
+   * M30 contextual recovery (Storm spec §8.3): the unit id whose condition this case lifts by
+   * one band once collected before the unit reaches shelter.
+   */
+  recovers?: string;
+  /** M30: optional (one hold, never sealed; the exit does not wait for it). */
+  optional?: boolean;
 }
 
 /** A hostile channel against a unit (`unit`) or a case, by index in the arena's list. */
@@ -878,7 +892,9 @@ export interface GradeCategoryDef {
     | 'record'
     | 'capture'
     | 'combat'
-    | 'branches';
+    | 'branches'
+    | 'route'
+    | 'efficiency';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -1034,7 +1050,9 @@ export interface AchievementDef {
       | 'branches'
       | 'rescues'
       | 'steady'
-      | 'dossier';
+      | 'dossier'
+      | 'recoveries'
+      | 'brake';
     content: string | null;
     rank: string | null;
     difficulty: string | null;
@@ -1167,8 +1185,10 @@ export interface ProgressionDef {
 
 /** M21 unlock rule: always, start, complete, open, or branch (with its id). */
 export interface UnlockDef {
-  kind: 'always' | 'start' | 'complete' | 'open' | 'branch' | string;
+  kind: 'always' | 'start' | 'complete' | 'open' | 'branch' | 'mission' | string;
   branch: string | null;
+  /** M30: the Curated Mission package whose clear unlocks it (kind `mission`). */
+  mission?: string;
 }
 
 export interface CampaignStageDef {
@@ -1568,6 +1588,8 @@ export interface MissionPackageDef {
   milestone: string | null;
   /** The arena an available package launches. */
   arena: string | null;
+  /** M30: the stage file a journey mission launches (Storm over Qinglan), or null. */
+  stage: string | null;
   /** A test package shown only in the M26 Lab profiles. */
   lab: boolean;
 }
