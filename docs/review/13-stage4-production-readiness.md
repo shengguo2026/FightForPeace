@@ -80,4 +80,4 @@ Encounter names for S4-8:
 
 ## 5 · Decision
 
-Pending. On acceptance the proposals are folded into the Stage 4 specification as version 1.1 (new §24 *Production decisions*), the roadmap row M31 is split as in S4-16, and the M31a plan is written at the start of the milestone.
+Guo chose S4-2 (reuse the existing bike sheets) on 2026-11-29. The other proposals are pending. On acceptance the proposals are folded into the Stage 4 specification as version 1.1 (new §24 *Production decisions*), the roadmap row M31 is split as in S4-16, and the M31a plan is written at the start of the milestone.
