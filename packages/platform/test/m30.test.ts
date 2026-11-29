@@ -293,7 +293,11 @@ describe('M30 media', () => {
       'strikes',
       'defense',
       'hit',
-    ])
-      expect(scale(k), k).toBeLessThan(0.9);
+    ]) {
+      expect(scale(k), k).toBeLessThan(1);
+      expect(scale(k), k).toBeGreaterThan(0.75);
+    }
+    // Guo, 2026-11-29: her guard (DEFENSE) looked smaller than her stances at 0.88.
+    expect(scale('defense')).toBeGreaterThan(scale('brake'));
   });
 });

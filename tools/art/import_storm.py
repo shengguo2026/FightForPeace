@@ -72,10 +72,19 @@ ENEMY_SCALE = 0.88
 # (Guo, 2026-11-29). At 1.0 she stands about 319 px, like Marek (Stage 2), under Garran.
 KIT_SCALE = {"mara": 1.0}
 # Mara's action sheets were packed with a larger figure than her idle and walk sheets
-# (Guo, 2026-11-29: she grew at each phase change). Matched to the idle by head and boot.
+# (Guo, 2026-11-29: she grew at each phase change). Matched to the walk by boot length (a
+# pose-independent size) and checked by head size; HOOK-JAM by its cell 5 (her stance).
 SHEET_SCALE = {
-    "mara": {"hook-a": 0.88, "hook-b": 0.86, "hook-jam": 0.8, "brake": 0.82, "clinch": 0.78,
-             "strikes": 0.82, "defense": 0.88, "hit": 0.86},
+    "mara": {
+        "hook-a": 0.95,
+        "hook-b": 0.92,
+        "hook-jam": 0.8,
+        "brake": 0.85,
+        "clinch": 0.82,
+        "strikes": 0.84,
+        "defense": 0.98,
+        "hit": 0.94,
+    },
 }
 
 HEROES = {
