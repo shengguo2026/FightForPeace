@@ -43,7 +43,7 @@ import {
   greenhouseInteract,
   stepGreenhouseChannel,
 } from '../preservation/greenhouse';
-import { loadoutAction } from '../combat/loadout';
+import { loadoutAction, ultimateDir } from '../combat/loadout';
 import { type ActionDef, Dir, Reject } from '../combat/types';
 import type { MovementProfile } from './profile';
 
@@ -830,7 +830,8 @@ function startAttack(
 
 /**
  * Special or Ultimate plus a direction: the move in that loadout slot (spec §9). An empty
- * slot never falls back to another move; an Ultimate needs and spends the full bar, only
+ * Special slot never falls back to another move; an empty directional Ultimate slot falls
+ * back to the neutral signature Ultimate. An Ultimate needs and spends the full bar, only
  * once it is accepted. Assisted Facing never turns a directional Special or Ultimate.
  */
 function startLoadoutMove(
@@ -840,7 +841,8 @@ function startLoadoutMove(
   kind: 'special' | 'ultimate',
 ): void {
   const to = kind === 'special' ? VerdictTo.Special : VerdictTo.Ultimate;
-  const index = loadoutAction(f, kind, resolveDir(f, input));
+  const dir = resolveDir(f, input);
+  const index = loadoutAction(f, kind, kind === 'ultimate' ? ultimateDir(f, dir) : dir);
   const verdict = (reject: number) => {
     f.verdictTo = to;
     f.verdictReject = reject;

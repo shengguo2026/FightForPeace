@@ -2,7 +2,7 @@ import { ActionBit, DirBit } from '../input/bits';
 import type { MovementProfile } from '../movement/profile';
 import { type Fighter, type FrameInput, MoveState, Protect, type World } from '../world/types';
 import { activeSpan, dirMatches, findAction, kitOf } from './roster';
-import { loadoutAction } from './loadout';
+import { loadoutAction, ultimateDir } from './loadout';
 import { METER } from './meter';
 import {
   type ActionDef,
@@ -158,6 +158,8 @@ export function pressDuringAction(
 ): PressOutcome {
   const frame = world.frame;
   const n = f.stateFrame + 1;
+  // An Ultimate press toward an empty directional slot means the signature Ultimate.
+  if (press.kind === 'ultimate') press = { ...press, dir: ultimateDir(f, press.dir) };
   // A jump chase takes the jump in whatever direction is held (the launcher's Up included).
   const index = a.links.findIndex(
     (l) =>
