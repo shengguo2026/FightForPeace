@@ -2133,6 +2133,10 @@ former size in every pose, walk, weapon sheet and the Stage 3 outfit. Her dash a
 other heroes' size and keep it, as do the mounted (horse and bike) sheets. Only the drawing changes: her hit boxes,
 reach and speed are unchanged.
 
+The Quarry Hookstaff sheets of all four heroes are re-imported with wider cells: their sweep, thrust and throw poses
+were drawn wider than a square cell, so the stance cell showed a boot of the next pose in front of the hero (Guo saw
+it with Wind against Garran), and the widest poses were cut at the side.
+
 ### Commands (Windows, PowerShell)
 
 Before the merge:
@@ -2168,3 +2172,4 @@ Open `http://localhost:5173/` (or the port Vite prints). Stop the server with `C
 5. **Weapons:** pick up a staff, the hammer or the axe and walk and attack with it: same size as without the weapon, and the weapon stays in her hands.
 6. **Stage 3 outfit:** in a Stage 3 room (for example `?stage=3&beat=7&difficulty=easy`), Wind in the Stage 3 outfit is the same size as the other heroes there.
 7. **Mounted:** in a pursuit on the bike or horse, Wind and her mount are the same size as the other heroes' (unchanged from before).
+8. **No stray boot with the Hookstaff:** fight Garran (`?stage=3&beat=16&difficulty=easy`), take his Quarry Hookstaff and pick it up with **J**. Stand still with it, then use the sweep, thrust, hook pull, overhead guard and throw. No boot, leg or staff end of another pose shows beside or in front of Wind, and no pose is cut off at the side. Repeat with River Scout, Fire Warden and Mountain Guardian: their Hookstaff sheets had the same fault and were fixed the same way.

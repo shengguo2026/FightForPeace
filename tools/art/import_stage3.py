@@ -95,6 +95,9 @@ WEAPONS = {"hike": ("STAFF", "STAFF-WALK-v2"), "axe": ("AXE", "AXE-WALK"), "hamm
 # 3 hook pull, 4 overhead guard, 5 throw release. The -BASE- twins wait for a mode that
 # dresses the heroes in their Stage 1 and 2 clothes in a Stage 3 room.
 HOOKSTAFF = {"hookstaff": ("HOOKSTAFF", "HOOKSTAFF-WALK")}
+# Weapon sheets whose poses reach past the cell borders: imported with wider cells
+# (import_art.widen; Guo 2026-11-29, a stray boot beside Wind with the Hookstaff).
+WIDE = {"hookstaff"}
 # Draw scales recorded at approval (APPROVED_VARIANTS.md #187-#198 and #350-#361).
 # The hookstaff scales put the head at the idle size (fit_head_scale.py, 2026-11-25).
 WEAPON_SCALE = {"mountain-axe": 0.92, "river-axe": 0.93, "mountain-hookstaff": 0.943, "river-hookstaff": 0.877}
@@ -111,8 +114,8 @@ HORSE_SHEETS = ["RIDE", "GALLOP", "ATTACK", "DEFENSE", "SPECIAL", "ULTIMATE", "S
 PROPS = ["WEAPONS", "FOOD", "SCAFFOLD", "QUARRY"]
 
 
-def sheet3(src: Path, name: str, scale: float | None) -> dict:
-    entry = import_art.convert(src, name)
+def sheet3(src: Path, name: str, scale: float | None, wide: bool = False) -> dict:
+    entry = import_art.convert(src, name, wide)
     if scale:
         entry["sheet"]["scale"] = scale
     return entry
@@ -158,7 +161,8 @@ def main() -> None:
                     missing.append(f"{prefix}-{suffix}")
                 else:
                     assets[f"hero.{hero}.sheet.{key}"] = prov(
-                        sheet3(p, f"{hero}-{key}", WEAPON_SCALE.get(f"{hero}-{key}")), f"{folder}/{p.name}"
+                        sheet3(p, f"{hero}-{key}", WEAPON_SCALE.get(f"{hero}-{key}"), key in WIDE),
+                        f"{folder}/{p.name}",
                     )
                 w = base / folder / f"{prefix}-{walk}.png"
                 if not w.exists():

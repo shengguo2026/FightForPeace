@@ -202,12 +202,12 @@ def action_ids(hero: str) -> list[tuple[str, str]]:
     return [(c, i) for c, i in out]
 
 
-def cell_info(img: Image.Image) -> list[dict | None]:
+def cell_info(img: Image.Image, w: int = CELL) -> list[dict | None]:
     cells = []
     alpha = img.getchannel("A").point(lambda v: 255 if v >= ALPHA_MIN else 0)
     for r in range(ROWS):
         for c in range(COLS):
-            box = alpha.crop((c * CELL, r * CELL, (c + 1) * CELL, (r + 1) * CELL)).getbbox()
+            box = alpha.crop((c * w, r * CELL, (c + 1) * w, (r + 1) * CELL)).getbbox()
             if box is None:
                 cells.append(None)
                 continue
@@ -333,22 +333,67 @@ SHEET_SCALE = {
 }
 
 
-def convert(src: Path, name: str) -> dict:
+WIDEN_MARGIN = 6
+
+
+def widen(img: Image.Image) -> tuple[Image.Image, int]:
+    """Gives each pose of a sheet whose poses reach past the cell borders a wider cell (2026-11-29).
+
+    Long weapons (the Quarry Hookstaff's sweep, thrust and throw) were drawn wider than a
+    cell, so a grid cut showed a stray boot or staff end of the next pose beside the hero
+    (Guo, Wind against Garran) and cut the pose itself. Every pose piece (connected
+    component) goes to the cell holding its centre and keeps its place against that cell's
+    centre; the cells grow on both sides, the same for all, until every pose fits. Nothing is
+    scaled, so the figure keeps its size and its foot point. Needs opencv-python-headless.
+    """
+    import cv2  # noqa: PLC0415 (only this step needs it)
+    import numpy as np  # noqa: PLC0415
+
+    im = np.array(img)
+    solid = (im[:, :, 3] >= ALPHA_MIN).astype(np.uint8)
+    n, lab, _, cen = cv2.connectedComponentsWithStats(cv2.dilate(solid, np.ones((5, 5), np.uint8)))
+    owner = np.array([-1] + [int(cen[i][1] // CELL) * COLS + int(cen[i][0] // CELL) for i in range(1, n)])
+    cell_of = owner[lab]
+    ink = im[:, :, 3] > 0
+    pad = 0
+    for c in range(COLS * ROWS):
+        ys, xs = np.nonzero((cell_of == c) & ink)
+        if len(xs) == 0:
+            continue
+        if ys.min() < (c // COLS) * CELL or ys.max() >= (c // COLS + 1) * CELL:
+            raise SystemExit(f"pose {c} crosses a row line: widen() moves poses sideways only")
+        left = xs.min() - (c % COLS) * CELL
+        pad = max(pad, int(-left), int(xs.max() + 1 - (c % COLS + 1) * CELL))
+    pad = -(-(pad + WIDEN_MARGIN) // 8) * 8 if pad > 0 else 0
+    w = CELL + 2 * pad
+    out = np.zeros((ROWS * CELL, COLS * w, 4), np.uint8)
+    for c in range(COLS * ROWS):
+        ys, xs = np.nonzero((cell_of == c) & ink)
+        out[ys, xs + (c % COLS) * (w - CELL) + pad] = im[ys, xs]
+    return Image.fromarray(out), w
+
+
+def convert(src: Path, name: str, wide: bool = False) -> dict:
     img = Image.open(src).convert("RGBA")
     if img.size != (1536, 1024):
         raise SystemExit(f"{src}: expected a 1536x1024 sheet, got {img.size}")
     if name in REFIT:
         img = refit(img, REFIT[name])
     img = img.resize((COLS * CELL, ROWS * CELL), Image.Resampling.LANCZOS)
+    w = CELL
+    if wide:
+        img, w = widen(img)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / f"{name}.webp"
     img.save(out, "WEBP", quality=WEBP_QUALITY, alpha_quality=90, method=6)
-    cells = cell_info(img)
+    cells = cell_info(img, w)
     feet = sorted(c["foot"] for c in cells if c)
     # The sheet's ground line: the median foot. Standing cells sit on it; jumps and
     # launches keep the lift they were drawn with.
     ground = feet[len(feet) // 2] if feet else CELL
     sheet = {"cols": COLS, "rows": ROWS, "cell": CELL, "ground": ground, "cells": cells}
+    if w != CELL:
+        sheet["w"] = w
     if name in SHEET_SCALE:
         sheet["scale"] = SHEET_SCALE[name]
     return {"url": f"art/{name}.webp", "sheet": sheet}
