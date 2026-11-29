@@ -1727,8 +1727,8 @@
       "layer": {
         "w": 1536,
         "h": 1024,
-        "top": 174,
-        "bottom": 733,
+        "top": 256,
+        "bottom": 813,
         "tiled": false
       },
       "provenance": {

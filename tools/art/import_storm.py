@@ -115,12 +115,10 @@ AREAS = {
     "storehouse": "STOREHOUSE",
 }
 LAYERS = ["FAR", "MID", "FLOOR", "FG"]
-# The middle layer stands on the floor's top edge by its lowest opaque pixel. The turnout's
-# rock outcrop (right) reaches far below the wall and log stack (left), which then floated
-# in the sky (Guo, 2026-11-29): the wall's base stands on the edge, the outcrop runs on
-# behind the floor. The storehouse (redrawn, #117 v2) stands on the terrace base; its
-# plinth and porch steps run on behind the floor.
-MID_BOTTOM = {"turnout": 733, "storehouse": 665}
+# The middle layer stands on the floor's top edge by its lowest opaque pixel. The storehouse
+# (redrawn, #117 v2) stands on the terrace base; its plinth and porch steps run on behind
+# the floor. The turnout (redrawn, #112 v2) stands on one ground line and needs no override.
+MID_BOTTOM = {"storehouse": 665}
 
 CLIPS = {"w01": "W01-storm-reaches-qinglan-v2.mp4", "w02": "W02-clinic-van-trapped-v2.mp4"}
 # Still sequences: code -> (start picture, end picture).
