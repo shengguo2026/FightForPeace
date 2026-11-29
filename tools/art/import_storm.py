@@ -68,6 +68,9 @@ ENEMIES: dict[str, tuple[str, str, list[str]]] = {
 }
 # The Storm sheets stand about 400-410 px like the Stage 3 roles drawn at 0.85-0.9.
 ENEMY_SCALE = 0.88
+# Mara Venn is the Storm boss: at 0.88 her idle stood 281 px, below the heroes (288-304 px)
+# (Guo, 2026-11-29). At 1.0 she stands about 319 px, like Marek (Stage 2), under Garran.
+KIT_SCALE = {"mara": 1.0}
 
 HEROES = {
     "mountain": ("heroes/mountain", "HERO-MTN"),
@@ -169,7 +172,7 @@ def main() -> None:
                     continue
                 key = suffix.lower()
                 entry = import_art.convert(p, f"{kit}-{key}")
-                entry["sheet"]["scale"] = ENEMY_SCALE
+                entry["sheet"]["scale"] = KIT_SCALE.get(kit, ENEMY_SCALE)
                 assets[f"enemy.{kit}.sheet.{key}"] = prov(entry, f"{folder}/{p.name}")
     if want("heroes"):
         for hero, (folder, prefix) in HEROES.items():

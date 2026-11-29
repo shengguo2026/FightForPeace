@@ -1073,7 +1073,12 @@ export class StageScene extends Phaser.Scene {
           ? (['prop.s3-quarry', 5] as const)
           : m.tags.includes('cover')
             ? (['prop.s3-scaffold', 4] as const)
-            : null;
+            : // M30 Storm: rolling debris (muddy rock, twigs) and loose timber logs.
+              m.tags.includes('debris')
+              ? (['prop.sq-timber', 4] as const)
+              : m.tags.includes('timber')
+                ? (['prop.sq-timber', 0] as const)
+                : null;
       if (!art || !this.art.has(art[0])) continue;
       const meta = this.assets.sheet(art[0])?.sheet;
       const c = meta?.cells[art[1]];

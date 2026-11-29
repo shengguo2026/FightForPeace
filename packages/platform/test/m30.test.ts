@@ -20,6 +20,7 @@ import {
   stormMediaIds,
   type Profile,
   type RunReport,
+  heroDrawScale,
 } from '../src/index';
 import { AssetRegistry } from '../src/assets/registry';
 
@@ -260,5 +261,20 @@ describe('M30 media', () => {
     for (const hero of ['mountain', 'river', 'wind', 'fire'])
       for (const k of ['axe', 'hammer', 'hookstaff', 'horse-ride', 'horse-attack', 'horse-gallop'])
         expect(reg.sheet(`hero.${hero}.base.sheet.${k}`), `${hero} ${k}`).toBeTruthy();
+  });
+
+  // Guo, 2026-11-29: Mara looked smaller than the heroes. The boss stands at least as tall
+  // as every hero's idle figure (drawn height = figure px x sheet scale x hero factor).
+  test('Mara Venn is drawn no smaller than the heroes', () => {
+    const drawn = (key: string) => {
+      const s = reg.sheet(key)!.sheet;
+      const figs = s.cells.filter((c) => c).map((c) => c!.foot - c!.y0);
+      figs.sort((a, b) => a - b);
+      return figs[Math.floor(figs.length / 2)]! * (s.scale ?? 1) * heroDrawScale(key);
+    };
+    const mara = drawn('enemy.mara.sheet.idle-walk');
+    for (const hero of ['mountain', 'river', 'wind', 'fire'])
+      expect(mara, hero).toBeGreaterThanOrEqual(drawn(`hero.${hero}.sheet.idle`));
+    expect(mara).toBeLessThan(drawn('enemy.garran.sheet.idle-walk'));
   });
 });

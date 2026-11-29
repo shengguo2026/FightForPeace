@@ -13,6 +13,8 @@ import { ENEMIES } from '@ffp/sim';
 export const M30_EN = {
   'speaker.gaowen': 'Gao Wen',
   'speaker.luya': 'Dr. Lu Ya',
+  'm30.debris': 'Rolling debris',
+  'm30.timber': 'Loose timber',
 
   'm22.chapter.warning': 'Storm Warning',
   'm22.chapter.after': 'After the Storm',
@@ -171,6 +173,8 @@ export const M30_EN = {
 const ZH: Catalog = {
   'speaker.gaowen': '高文',
   'speaker.luya': '陆雅医生',
+  'm30.debris': '滚落碎石',
+  'm30.timber': '松脱木料',
 
   'm22.chapter.warning': '风暴预警',
   'm22.chapter.after': '风雨之后',
@@ -401,6 +405,8 @@ const ZH: Catalog = {
 const DE: Catalog = {
   'speaker.gaowen': 'Gao Wen',
   'speaker.luya': 'Dr. Lu Ya',
+  'm30.debris': 'Rollendes Geröll',
+  'm30.timber': 'Loses Bauholz',
 
   'm22.chapter.warning': 'Sturmwarnung',
   'm22.chapter.after': 'Nach dem Sturm',

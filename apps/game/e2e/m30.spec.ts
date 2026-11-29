@@ -123,6 +123,8 @@ test.describe('Storm over Qinglan in German and Chinese', () => {
 
       await storm(page, 11, lang);
       await page.waitForFunction(() => window.__ffp!.run()?.beatId === 'mara');
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `test-results/m30-${lang}-mara.png` });
       for (let i = 0; i < 60; i += 1) {
         await page.evaluate(() => window.__ffp!.clearEnemies());
         if (await page.evaluate(() => window.__ffp!.run()!.evidence === 1)) break;

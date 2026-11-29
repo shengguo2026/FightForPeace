@@ -96,9 +96,12 @@ export class SharedView {
         const [x, z] = [px(m.x), px(m.z)];
         const active = m.phase === MoverPhase.Active;
         // M27: the quarry movers have prop art (drawn by the stage); outline them only.
+        // M30: the Storm debris and timber movers draw from the timber sheet.
         const drawn =
-          ['cart', 'cargo', 'cover'].some((k) => m.tags.includes(k)) &&
-          this.scene.textures.exists('prop.s3-quarry');
+          (['cart', 'cargo', 'cover'].some((k) => m.tags.includes(k)) &&
+            this.scene.textures.exists('prop.s3-quarry')) ||
+          (['debris', 'timber'].some((k) => m.tags.includes(k)) &&
+            this.scene.textures.exists('prop.sq-timber'));
         if (!drawn) {
           g.fillStyle(
             active ? (m.redirectedBy ? 0x6fd18a : 0xff3b30) : 0x8a7a66,
@@ -110,7 +113,8 @@ export class SharedView {
         g.strokeRect(x - hw!, z - h!, hw! * 2, h!);
         // M27: the quarry movers are named (mine cart, winch cargo, sliding cover).
         const tag = ['cart', 'cargo', 'cover'].find((k) => m.tags?.includes(k));
-        label(x, z - h! - 14, tag ? `m27.${tag}` : 'm24.mover');
+        const storm = ['debris', 'timber'].find((k) => m.tags?.includes(k));
+        label(x, z - h! - 14, tag ? `m27.${tag}` : storm ? `m30.${storm}` : 'm24.mover');
       }
       for (const p of shared.platforms) {
         const [x, z, hw, hd] = [p.x, p.z, p.hw, p.hd].map(px) as number[];
