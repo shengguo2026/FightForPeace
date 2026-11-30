@@ -110,13 +110,15 @@ Motorbike, relay, winch, crane cargo, barriers, restraint, ferry horn, ropes, wa
 
 **Palette:** Acoustic strings, wood and bronze percussion, low drums, human breath texture, and the warning bell as a recurring pitched tone. Playable historical scenes contain no modern electronic rhythm.
 
-1. **The Reserve at First Light** — village work and the reserve before the assault.
-2. **False Wheels at the Gate** — deceptive convoy arrival.
-3. **Bell of Warning** — Qiao Lan's discovery and the alarm.
-4. **Storehouses in Flame** — sabotage, damage, and defense escalation.
-5. **Stone and Current** — young Sheng Guo and Liang Zhen's shared heroic family.
-6. **Rovan the Road-Cutter** — mounted and close-combat boss states.
-7. **Names Preserved in the Archive** — return to the present, evidence, acknowledgment, and Museum transition.
+1. **Records under Lamplight** — present-day evidence opening.
+2. **Before the Bell** — the village before dawn and the historical investigation.
+3. **False Colours at the Gate** — the exposed false convoy.
+4. **The Bell Carries** — Qiao Lan's warning, the relay ride and the reserve defense.
+5. **Timber and Duty** — the supply wagon, Liang Zhen's stand and Sheng Guo's rescue.
+6. **Cut the Road No More** — Rovan Kest's mounted, weapon and last-stand states.
+7. **What Judgment Left Behind** — investigation, exile and the present-day return.
+
+These are the spec §17.2 names (review 14, S5-4, decided 2026-11-30); they are made from five generations (`music_prompts_stage5.md` in the Pictures repository).
 
 ## Stage 6 — The Price of Leverage
 
