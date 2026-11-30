@@ -81,4 +81,4 @@ Museum names: *The Trade Ledger* 商贸账册 *Das Handelsbuch*; *Qiao Lan's Mal
 
 ## 5 · Decision
 
-Guo chose S5-1 (nobody is injured in Remix), S5-2 (Stage 5 only, for now) and S5-3 (reuse the staff, axe and hookstaff sheets; new saber) on 2026-11-30. *Open: S5-4 and the rest.*
+Guo chose S5-1 (nobody is injured in Remix), S5-2 (Stage 5 only, for now) S5-3 (reuse the staff, axe and hookstaff sheets; new saber) and S5-4 (spec cue names, five generations; the music direction is corrected) on 2026-11-30. *Open: the rest (S5-5 to S5-16).*
