@@ -81,4 +81,4 @@ Museum names: *The Trade Ledger* 商贸账册 *Das Handelsbuch*; *Qiao Lan's Mal
 
 ## 5 · Decision
 
-Guo chose S5-1 (nobody is injured in Remix), S5-2 (Stage 5 only, for now) S5-3 (reuse the staff, axe and hookstaff sheets; new saber) and S5-4 (spec cue names, five generations; the music direction is corrected) on 2026-11-30. *Open: the rest (S5-5 to S5-16).*
+Guo chose S5-1 (nobody is injured in Remix), S5-2 (Stage 5 only, for now) S5-3 (reuse the staff, axe and hookstaff sheets; new saber) and S5-4 (spec cue names, five generations; the music direction is corrected) on 2026-11-30. Guo accepted S5-5 to S5-16 as written on the same day. At the start of M32 the decisions are folded into the Stage 5 specification as version 1.1 (new §24 *Production decisions*), the roadmap row M32 is split as in S5-16, and the M32a plan is written at the start of the milestone.
