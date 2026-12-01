@@ -140,6 +140,13 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'vegetable-broth': 0.3,
   'seed-cake': 0.28,
   'camp-meal': 0.32,
+  // M31a: the Stage 4 tools and the Roadside Provision Set.
+  'road-baton': 0.4,
+  'tire-iron': 0.45,
+  'noodle-box': 0.28,
+  'electrolyte-drink': 0.26,
+  'nut-bar': 0.26,
+  'convoy-lunchbox': 0.3,
 };
 
 export const VIEW_WIDTH = 1920;
@@ -531,6 +538,8 @@ export class StageScene extends Phaser.Scene {
     const scale = 0.62;
     // M27: corridors ridden on the mountain horse draw the Stage 3 horse sheets.
     const horse = mountOf(CORRIDORS[p.corridor]!).id === 'mountain-horse';
+    // M31a: the Council bike is the Stage 2 hero bike ridden in the Stage 3 outfit.
+    const s3bike = mountOf(CORRIDORS[p.corridor]!).id === 'council-bike';
     for (const f of snap.current) {
       if (f.team !== 'hero') continue;
       const r = p.riders.find((x) => x.slot === f.slot);
@@ -555,6 +564,10 @@ export class StageScene extends Phaser.Scene {
         },
         horse,
       );
+      if (pick && s3bike) {
+        const twin = pick.sheet.replace('.sheet.', '.s3.sheet.');
+        if (this.assets.sheet(twin)) pick.sheet = twin;
+      }
       if (
         pick &&
         this.mountSprite(
@@ -1078,7 +1091,10 @@ export class StageScene extends Phaser.Scene {
               ? (['prop.sq-timber', 4] as const)
               : m.tags.includes('timber')
                 ? (['prop.sq-timber', 0] as const)
-                : null;
+                : // M31a: the Stage 4 handcart (PROP-S4-ROADSIDE 2).
+                  m.tags.includes('handcart')
+                  ? (['prop.s4-roadside', 2] as const)
+                  : null;
       if (!art || !this.art.has(art[0])) continue;
       const meta = this.assets.sheet(art[0])?.sheet;
       const c = meta?.cells[art[1]];
@@ -1132,7 +1148,15 @@ export class StageScene extends Phaser.Scene {
             : ['prop.s3-quarry', 2]
           : b.tags?.includes('stone')
             ? ['prop.s3-quarry', 1]
-            : ['prop.sluiceboards', b.state];
+            : // M31a Stage 4 roadside (PROP-S4-ROADSIDE: 0 safety barrier, 1 the same
+              // knocked flat, 3 cargo crate, 4 dented guardrail).
+              b.tags?.includes('barrier')
+              ? ['prop.s4-roadside', b.state === BreakState.Broken ? 1 : 0]
+              : b.tags?.includes('crate')
+                ? ['prop.s4-roadside', 3]
+                : b.tags?.includes('guardrail')
+                  ? ['prop.s4-roadside', 4]
+                  : ['prop.sluiceboards', b.state];
       if (!place(b.id, sheet, cell, x!, z! + hd!, height) || collision) {
         g.fillStyle(0x8b5a2b, collision ? 0.35 : 1);
         g.fillRect(x! - hw!, z! - height, hw! * 2, height);
@@ -1685,16 +1709,24 @@ function stage2AreaOf(
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 
-/** M27: whether the heroes wear the Stage 3 outfit (the M27 Lab rooms, horse corridors). */
+/** M27: whether the heroes wear the Stage 3 outfit (the M27 and M31 Lab rooms, horse and Council bike corridors). */
 export function stage3Outfit(encounter: Encounter | null, corridor?: number): boolean {
   if (corridor !== undefined) {
     const c = CORRIDORS[corridor];
-    return c !== undefined && mountOf(c).id === 'mountain-horse';
+    // M31a: and the Council bike (Stage 4 is played in the Stage 3 outfit, spec §24.1).
+    return (
+      c !== undefined && (mountOf(c).id === 'mountain-horse' || mountOf(c).id === 'council-bike')
+    );
   }
   // M28: and every Stage 3 arena (the s3- encounters of the stage).
   const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';
   // M30: and every Storm over Qinglan arena (its hero sheets are drawn in that outfit).
   return (
-    encounter !== null && (id.startsWith('lab-m27') || id.startsWith('s3-') || id.startsWith('sq-'))
+    encounter !== null &&
+    (id.startsWith('lab-m27') ||
+      id.startsWith('s3-') ||
+      id.startsWith('sq-') ||
+      // M31a: the Stage 4 Lab rooms (Stage 4 is played in the Stage 3 outfit).
+      id.startsWith('lab-m31'))
   );
 }

@@ -1,0 +1,97 @@
+# Soren Beck (Stage 4 spec §9.1, §16.3): Kael's companion, a Resolve-limited rival. Defensive
+# savate: long-range precision kicks, evasive footwork and protected disengagement. His
+# Resolve (the M24 E7 floor on his Health bar) can be brought down to the floor but never
+# past it; once there, he withdraws to protect the travelers (the authored traveler-danger
+# moment, M31b) and the encounter lets him go. He cannot be defeated, restrained, looted or
+# farmed: no boss state, no capture, no weapon. Sheets: IDLE, KICKS (0 chassé, 1 fouetté,
+# 2 low revers, 3 jumping front kick, 4 spinning back kick, 5 retract), EVADE, HIT (5 the
+# floor), WITHDRAW, WALK. M31 candidates.
+id: soren
+name: Soren Beck
+bodyWidth: 66
+actions:
+  - id: chasse-kick
+    name: Chassé
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 175, y: 120, h: 90, depth: 32 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: fouette-kick
+    name: Fouetté
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 3, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 170, y: 170, h: 90, depth: 32 }
+    damage: 46
+    reaction: { kind: stagger, hitstun: 20, push: 5 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: revers-low
+    name: Low Revers
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 15, w: 170, y: 0, h: 80, depth: 30 }
+    damage: 36
+    reaction: { kind: knockdown, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: spin-back-kick
+    name: Spinning Back Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 4, recovery: 26, blockstun: 16 }
+    hitbox: { x: 20, w: 175, y: 100, h: 100, depth: 34 }
+    damage: 54
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 14, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable, wallBounce]
+
+  - id: long-backstep
+    name: Long Backstep
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 2, active: 1, recovery: 18 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: []
+    moves:
+      - { from: 1, to: 14, forward: -6 }
+
+profile:
+  role: elite
+  health: 480
+  walk: { x: 3.5, z: 2.5 }
+  perception: 3
+  ring: 340
+  defense:
+    {
+      tier: specialist,
+      guard: { every: 3, of: 1 },
+      exact: true,
+      guardHold: 22,
+      cooldown: 260,
+      evade: { every: 3, of: 1, action: long-backstep },
+    }
+  weapons: never
+  firearms: false
+  rival: { floor: 35, withdraw: 90 }
+  attacks:
+    - { action: chasse-kick, threat: 16, cooldown: 100 }
+    - { action: fouette-kick, threat: 18, cooldown: 130 }
+    - { action: revers-low, threat: 14, cooldown: 140 }
+    - { action: spin-back-kick, threat: 24, cooldown: 240, minDifficulty: medium }

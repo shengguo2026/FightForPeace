@@ -537,6 +537,8 @@ describe('mounted system (M17)', () => {
       // M28: the Stage 3 horse corridors.
       's3-switchback-ride',
       's3-ridge-pursuit',
+      // M31a: the Council bike's Broken-Road test track.
+      'broken-road-track',
     ]);
   });
 

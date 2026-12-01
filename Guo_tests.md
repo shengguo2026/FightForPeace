@@ -2283,3 +2283,58 @@ Open `http://localhost:5173/` with your profile that has Stage 3 complete.
 7. **Co-op:** play with two heroes (Player 2 joins with Numpad 4). One holds Interact on a group while the other fights; *Guardians in the Downpour* is earned on the clear.
 8. **Direct beats:** `?stage=storm&difficulty=medium&beat=6` (the bridge anchor) and `beat=11` (Mara) open those beats directly; the heroes wear the Stage 3 outfit there.
 9. **Chinese and German:** in 简体中文 and Deutsch, open the Storm card, the briefing, play the clinic beat and look at the results and the Museum entries. No text runs out of its box and nothing shows in English.
+
+## M31a · Stage 4 systems in the Combat Lab (0.31.0)
+
+What's new: the first of the three Stage 4 milestones (M31a systems, M31b journey, M31c media and hardening; review 13 item S4-16). Everything Stage 4 needs is playable in the **Combat Lab** with the approved Stage 4 art: Kael's road crew (Road Blocker, Baton Interceptor, Bike Pursuer, Restraint Controller, Convoy Breaker, Counter Grappler, each with a stronger variant), the rivals **Soren Beck** and **Chen Yue** (they stop at their Resolve floor and withdraw), **Kael Rell** in three phases with a capture, the **Folding Road Baton** and the **Tire Iron**, the Roadside Provision Set, the **chain of custody** (sealed originals, the archivist and the travelers, the convoy recorder) and the **Council bike** on the Broken-Road Test Track. No Stage 4 journey yet (M31b). Also: the builder review `docs/review/15-stage4-builder-review.md`, spec 1.1 §24 (the decisions of 2026-11-29) and the plan `docs/superpowers/plans/2026-12-01-m31a-stage4-systems.md`.
+
+### Get and start the build
+
+To test the branch before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin claude/project-thread-9x0fi6
+git checkout claude/project-thread-9x0fi6
+git pull origin claude/project-thread-9x0fi6
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`.
+
+### Test steps
+
+Every room opens from the Lab: `http://localhost:5173/?lab`, press **F1**, pick the room in the **Arena** list (all start with "M31") and press **Restart**. The M31 rooms offer all five difficulties. **F1** hides the panels again. Keys: move **W A S D**, attack **T**, jump **Y** (Z on QWERTZ), guard **G**, pick up / grab / throw / interact **J** (hold it to free, collect, seal or recover), Special **U**. Player 2 joins with **Num 4** (Interact **Num 3**). In every M31 room and on the track the heroes wear the Stage 3 outfit.
+
+1. **Version:** the corner shows 0.31.0.
+2. **Road Blocker** (*M31 Trial: Road Blocker*): broad forearm sweeps, a two-handed shove, a low shoulder charge and a slow overhead hammer-fist with a clear wind-up; after it he stands open. On **Hard** the Foreman appears.
+3. **Baton Interceptor** (*M31 Trial: Baton Interceptor*): quick baton checks, a backhand, a low strike, a hop-in thrust and a crossed-baton counter if you attack into her guard; each string ends overextended.
+4. **Bike Pursuer** (*M31 Trial: Bike Pursuer*): it warns its lane (amber band) and rides through on its tan bike. Hits lower only its **Stability**; at zero it lays the bike down gently, steps clear and fights on foot (jab, cross, front kick).
+5. **Restraint Controller** (*M31 Trial: Restraint Controller*): the strap whirls overhead before the throw; hit it during the whirl to stop it. Caught: press **G** when *ESCAPE* shows, or let Player 2 free you with **Num 3**; the hold always ends by itself.
+6. **Convoy Breaker** (*M31 Trial: Convoy Breaker*, **Extreme** or higher): heavy, telegraphed Tire Iron swings. On **Ultimate** the Lead appears.
+7. **Counter Grappler** (*M31 Trial: Counter Grappler*, **Ultimate**): it parries, catches kicks, arm-drags and lifts; every grab lets you escape with **G**.
+8. **Soren** (*M31 Lab: Soren's Line*): long savate kicks and a long backstep. Bring his Health down: at about a third it stops falling, the label reads *Resolve held: withdrawing*, he stands guard-down, then plays his withdrawal and leaves. He is never knocked out or captured.
+9. **Chen Yue** (*M31 Lab: Chen Yue's Hold*): grips, a hip throw, a foot sweep, a redirect and an arm-wrap hold (escape with **G**). Same Resolve floor and withdrawal as Soren.
+10. **Tools and food** (*M31 Lab: Roadside Impact Network*): pick up the **Folding Road Baton** (fast checks, a low strike, a jumping strike, a throw) and the **Tire Iron** (slow heavy overhead, wide swing; one hit opens an orange-and-white **barrier**). Walking with a tool shows the plain walk with the tool in hand. Drop each tool (they show worn pictures when damaged). The handcart warns its run first: hit it during the warning and it turns against the crew. Take some damage and eat the Noodle Box (Health) and the Nut Bar (Attack Bar) with **W + J**; the Electrolyte Drink (Defense) lies in the Interceptor trial and the Crew room, the Convoy Lunchbox (a little of each, shared in co-op) in *Chain of Custody* and *The Weight He Carries*.
+11. **Chain of Custody** (*M31 Lab: Chain of Custody*, **Medium**): the **Sealed originals** start *Secure* by the convoy. The Convoy Breaker raises her Tire Iron at the van door ("Prying at the van door", a warning bar): hit her before the bar fills. If she finishes, the originals turn **Disturbed** (tilted case): hold **J** to recover (*Recovered*) and **J** again to seal. She can breach at most twice in the whole room. **Wen Shuyi** (archivist) and **Pei Lan with the travelers** stand *Protected*; each can be disrupted at most once (*Disrupted once*, then their remaining hostile spots close). Hold **J** beside them: *Evacuating*, they walk to the hand-off point and on to safety: *Cleared*. The **Convoy recorder** lies on the road: collect and seal it (*Intact*); if the Interceptor kicks it first it is *Damaged*; never collected it reads *Lost*. The grade panel shows Evidence (out of 62) and Protected people (out of 38).
+12. **Changling Road Crew** (*M31 Lab: Changling Road Crew*): try Medium, Extreme and Ultimate: more roles appear with the difficulty.
+13. **Kael, three phases** (*M31 Lab: Kael, Measured Pursuit*, *Chain Control*, *Burdened Resolve*): boxing, low kicks, a teep and a jumping knee; then clinch, double-leg, body lock, hip throw and joint control (every hold lets you escape with **G**, Player 2 can interrupt it); then tight defence, exact blocks and one Combo Breaker, his jacket tied round his waist. The boss bar names the phase.
+14. **The Weight He Carries** (*M31 Lab: The Weight He Carries*): the whole fight. A Resolve break at or below 30 % Health is the clean surrender (he kneels, raises his open hands, stands, is restrained, a blanket); Health 0 with Resolve left is the forced capture. Try it in co-op too.
+15. **Broken-Road Test Track** (Arena list: *Broken-Road Test Track (mounted pursuit, greybox)*): each hero rides the bike in the Stage 3 outfit. Hit barriers until **Stability** runs out: you get off safely and finish on foot. Try it with Player 2 too.
+16. **Sounds:** baton and tire-iron swings and hits, the strap twirl and bind, the Breaker's wind-up and Kael's clinch, throw and trip use the Stage 3 sounds for now (the Stage 4 sound palette comes with M31c).
+17. **Languages:** in Deutsch and 简体中文 the enemy, tool, food, room and state names are translated; Kael's phases read 步步紧逼 / 连锁控制 / 负重之志 and *Gemessene Verfolgung / Kettenkontrolle / Belastete Entschlossenheit*; the states read 安全 / 受扰 / 已追回, 受保护 / 疏散中 / 已撤离, 完好 / 受损 / 遗失.
+18. **Earlier stages unchanged:** play a Stage 3 room (`?stage=3&difficulty=medium&beat=2`) and an M27 Lab room: nothing should feel different from 0.30.0.
+
+Write down anything that looks too big or too small (each Stage 4 kit was fitted once from its idle to its role's height), any pose that looks wrong, and any sound that is wrong or too loud.

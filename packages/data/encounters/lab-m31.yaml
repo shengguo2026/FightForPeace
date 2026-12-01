@@ -1,0 +1,364 @@
+# M31a Stage 4 systems: arena scenarios for every Stage 4 role, Soren Beck and Chen Yue as
+# Resolve-limited rivals, every phase of Kael Rell, the roadside impact network and the
+# chain-of-custody room (plan docs/superpowers/plans/2026-12-01-m31a-stage4-systems.md).
+# Appended after every earlier arena (arena indices are encoded; never insert before). The
+# Stage 4 environments arrive with M31c, so the rooms stand on earlier backdrops. Trial
+# rooms ignore the roles' difficulty gates (like the M27 trials); mixed rooms follow them.
+# Pixels and frames at 60 Hz; Combat Lab candidates.
+#
+# Scenery tags: `barrier` (roadside barrier; the Tire Iron opens it at once), `crate`
+# (roadside crates), `guardrail` (a dented rail section), `handcart` (a handcart on a
+# warned run: any strike in the warning turns it against the crew).
+arenas:
+  # --- One trial room per role ---------------------------------------------------------
+  - id: lab-m31-blocker
+    name: 'M31 Trial: Road Blocker'
+    area: fields
+    width: 2880
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 700, z: 800 }
+        - { weapon: noodle-box, x: 600, z: 920 }
+      breakables:
+        - { x: 1700, z: 760, hw: 60, hd: 24, h: 150, thresholds: [50, 100, 150], tags: [barrier] }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2200, z: 760 }
+          - { kit: blocker, x: 2400, z: 900 }
+          - { kit: blocker, x: 200, z: 820, coop: true }
+
+  - id: lab-m31-interceptor
+    name: 'M31 Trial: Baton Interceptor'
+    area: courtyard
+    width: 2880
+    scenery:
+      items:
+        - { weapon: road-baton, x: 700, z: 800 }
+        - { weapon: electrolyte-drink, x: 600, z: 920 }
+    waves:
+      - enemies:
+          - { kit: interceptor, x: 2200, z: 780 }
+          - { kit: interceptor, x: 2400, z: 900 }
+          - { kit: interceptor, x: 300, z: 860, coop: true }
+
+  - id: lab-m31-pursuer
+    name: 'M31 Trial: Bike Pursuer'
+    area: fields
+    width: 2880
+    scenery:
+      items:
+        - { weapon: road-baton, x: 700, z: 800 }
+    waves:
+      - enemies:
+          - { kit: pursuer, x: 2500, z: 820 }
+          - { kit: pursuer, x: 300, z: 720, coop: true }
+
+  - id: lab-m31-restrainer
+    name: 'M31 Trial: Restraint Controller'
+    area: canal
+    width: 2880
+    scenery:
+      items:
+        - { weapon: road-baton, x: 700, z: 800 }
+    waves:
+      - enemies:
+          - { kit: restrainer, x: 2100, z: 780 }
+          - { kit: blocker, x: 2400, z: 900 }
+          - { kit: restrainer, x: 300, z: 860, coop: true }
+
+  - id: lab-m31-cbreaker
+    name: 'M31 Trial: Convoy Breaker'
+    area: mill
+    width: 2880
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 700, z: 800 }
+        - { weapon: nut-bar, x: 600, z: 920 }
+    waves:
+      - enemies:
+          - { kit: cbreaker, x: 2200, z: 800 }
+          - { kit: cbreaker, x: 2400, z: 900, coop: true }
+
+  - id: lab-m31-grappler
+    name: 'M31 Trial: Counter Grappler'
+    area: courtyard
+    width: 2880
+    scenery:
+      items:
+        - { weapon: electrolyte-drink, x: 600, z: 920 }
+    waves:
+      - enemies:
+          - { kit: grappler, x: 2100, z: 800 }
+          - { kit: grappler, x: 2400, z: 900, coop: true }
+
+  # --- Rivals (Stage 4 §9; names §24.4) ------------------------------------------------
+  - id: lab-m31-soren
+    name: "M31 Lab: Soren's Line"
+    area: fields
+    width: 2880
+    scenery:
+      items:
+        - { weapon: road-baton, x: 700, z: 760 }
+        - { weapon: noodle-box, x: 600, z: 920 }
+    waves:
+      - enemies:
+          - { kit: soren, x: 2100, z: 800 }
+          - { kit: blocker, x: 2400, z: 900, coop: true }
+
+  - id: lab-m31-chen
+    name: "M31 Lab: Chen Yue's Hold"
+    area: courtyard
+    width: 2880
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 700, z: 760 }
+        - { weapon: electrolyte-drink, x: 600, z: 920 }
+    waves:
+      - enemies:
+          - { kit: chenyue, x: 2100, z: 800 }
+          - { kit: restrainer, x: 2400, z: 900, coop: true }
+
+  # --- Systems rooms ----------------------------------------------------------------------
+  # The roadside impact network (Stage 4 §13.2): barriers the Tire Iron opens at once,
+  # crates, a guardrail section and a warned handcart run.
+  - id: lab-m31-roadside
+    name: 'M31 Lab: Roadside Impact Network'
+    area: fields
+    width: 3360
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 700, z: 760 }
+        - { weapon: road-baton, x: 760, z: 920 }
+        - { weapon: noodle-box, x: 1100, z: 940 }
+        - { weapon: nut-bar, x: 1150, z: 700 }
+      breakables:
+        - { x: 1600, z: 700, hw: 60, hd: 24, h: 150, thresholds: [50, 100, 150], tags: [barrier] }
+        - { x: 1600, z: 900, hw: 60, hd: 24, h: 150, thresholds: [50, 100, 150], tags: [barrier] }
+        - { x: 2200, z: 940, hw: 40, hd: 30, h: 80, thresholds: [30, 60, 90], tags: [crate] }
+        - { x: 2600, z: 680, hw: 70, hd: 20, h: 110, thresholds: [60, 120, 180], tags: [guardrail] }
+      movers:
+        - {
+            from: [300, 800],
+            to: [3100, 800],
+            size: [60, 40, 90],
+            start: 300,
+            rest: 360,
+            warn: 80,
+            active: 100,
+            damage: 50,
+            redirect: any,
+            tags: [handcart],
+          }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2100, z: 760 }
+          - { kit: interceptor, x: 2400, z: 900 }
+          - { kit: blocker, x: 300, z: 860, coop: true }
+        next: 0
+      - enemies:
+          - { kit: restrainer, x: 2900, z: 760, minDifficulty: medium }
+          - { kit: blocker, x: 3000, z: 900 }
+
+  # The chain of custody (Stage 4 §7): the sealed originals start Secure in the convoy and
+  # face exactly two fixed breaches (the Convoy Breaker's marked pry at the van door); the
+  # archivist and the travelers wait Protected until a hero signals them to move
+  # (Evacuating), then walk to the secure anchor (Cleared), each facing one marked
+  # disruption at most; the convoy recorder lies on the road (Intact, Damaged, Lost).
+  - id: lab-m31-chain
+    name: 'M31 Lab: Chain of Custody'
+    area: courtyard
+    width: 2880
+    heroX: 900
+    scenery:
+      items:
+        - { weapon: road-baton, x: 1000, z: 760 }
+        - { weapon: convoy-lunchbox, x: 800, z: 940 }
+    objectives:
+      units:
+        - id: archivist
+          ladder: testimony
+          x: 520
+          z: 760
+          zone: [260, 150]
+          free: 45
+          cheer: 30
+          speed: 4
+          grace: 3600
+          route:
+            - { x: 320, z: 880, wait: true }
+            - { x: 120, z: 880 }
+        - id: travelers
+          ladder: testimony
+          x: 700
+          z: 940
+          zone: [260, 150]
+          free: 45
+          cheer: 30
+          speed: 3
+          grace: 3600
+          route:
+            - { x: 360, z: 960, wait: true }
+            - { x: 140, z: 960 }
+      cases:
+        - {
+            id: originals,
+            outcome: originals,
+            start: collected,
+            x: 1500,
+            z: 760,
+            collect: 60,
+            seal: 90,
+            recover: 60,
+          }
+        - { id: recorder, outcome: recorder, x: 2300, z: 940, collect: 60, seal: 60, recover: 60 }
+      channels:
+        # The two fixed breaches: the Convoy Breaker's marked pry at the van door.
+        - {
+            target: originals,
+            kind: pry,
+            x: 1640,
+            z: 720,
+            tell: 240,
+            start: 300,
+            cooldown: 300,
+            kits: [cbreaker],
+          }
+        - {
+            target: originals,
+            kind: pry,
+            x: 1380,
+            z: 800,
+            tell: 240,
+            start: 1200,
+            cooldown: 300,
+            kits: [cbreaker],
+          }
+        # One marked disruption opportunity per protected group.
+        - {
+            target: archivist,
+            kind: barrier,
+            x: 640,
+            z: 700,
+            tell: 200,
+            start: 480,
+            cooldown: 300,
+            kits: [blocker],
+          }
+        - {
+            target: travelers,
+            kind: cart,
+            x: 600,
+            z: 980,
+            tell: 200,
+            start: 720,
+            cooldown: 300,
+            kits: [blocker, interceptor],
+          }
+        # The recorder is kicked across the road before anyone secures it.
+        - {
+            target: recorder,
+            kind: kick,
+            x: 2420,
+            z: 900,
+            tell: 200,
+            start: 900,
+            cooldown: 300,
+            kits: [interceptor],
+          }
+    grade:
+      categories:
+        - { id: evidence, measure: cases, weight: 62 }
+        - { id: people, measure: units, weight: 38 }
+      ranks: { S: 90, A: 75, B: 60 }
+      cheat: none
+    waves:
+      - enemies:
+          - { kit: cbreaker, x: 2200, z: 760 }
+          - { kit: blocker, x: 2400, z: 900 }
+          - { kit: interceptor, x: 2500, z: 760 }
+        next: 0
+      - enemies:
+          - { kit: blocker, x: 2400, z: 820 }
+          - { kit: restrainer, x: 2500, z: 720, minDifficulty: medium }
+        next: 0
+      - enemies:
+          - { kit: cbreaker, x: 2500, z: 800 }
+          - { kit: interceptor, x: 2600, z: 900 }
+
+  # Every road-crew role the difficulty allows (Stage 4 §10).
+  - id: lab-m31-crew
+    name: 'M31 Lab: Changling Road Crew'
+    area: fields
+    width: 3360
+    scenery:
+      items:
+        - { weapon: road-baton, x: 700, z: 760 }
+        - { weapon: tire-iron, x: 760, z: 920 }
+        - { weapon: noodle-box, x: 1100, z: 940 }
+        - { weapon: electrolyte-drink, x: 1150, z: 700 }
+        - { weapon: nut-bar, x: 1200, z: 820 }
+      breakables:
+        - { x: 1700, z: 700, hw: 60, hd: 24, h: 150, thresholds: [50, 100, 150], tags: [barrier] }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2100, z: 760 }
+          - { kit: interceptor, x: 2300, z: 900 }
+          - { kit: restrainer, x: 2500, z: 820, minDifficulty: medium }
+          - { kit: cbreaker, x: 2700, z: 740, minDifficulty: extreme }
+          - { kit: grappler, x: 3000, z: 820, minDifficulty: ultimate }
+          - { kit: blocker, x: 300, z: 860, coop: true }
+        next: 0
+      - enemies:
+          - { kit: pursuer, x: 3100, z: 820, minDifficulty: medium }
+          - { kit: interceptor, x: 2800, z: 900 }
+          - { kit: cbreaker, x: 2900, z: 700, minDifficulty: extreme }
+
+  # --- Kael Rell (Stage 4 §11; boss name §24.4) -------------------------------------------
+  - id: lab-m31-kael-pursuit
+    name: 'M31 Lab: Kael, Measured Pursuit'
+    area: courtyard
+    width: 2880
+    heroX: 600
+    scenery:
+      items:
+        - { weapon: noodle-box, x: 500, z: 900 }
+    waves:
+      - enemies:
+          - { kit: kael, x: 2000, z: 820 }
+
+  - id: lab-m31-kael-chain
+    name: 'M31 Lab: Kael, Chain Control'
+    area: courtyard
+    width: 2880
+    heroX: 600
+    scenery:
+      items:
+        - { weapon: noodle-box, x: 500, z: 900 }
+    waves:
+      - enemies:
+          - { kit: kael, x: 1800, z: 820, phase: 1 }
+
+  - id: lab-m31-kael-resolve
+    name: 'M31 Lab: Kael, Burdened Resolve'
+    area: courtyard
+    width: 2880
+    heroX: 600
+    scenery:
+      items:
+        - { weapon: electrolyte-drink, x: 500, z: 900 }
+    waves:
+      - enemies:
+          - { kit: kael, x: 1800, z: 820, phase: 2 }
+
+  - id: lab-m31-kael
+    name: 'M31 Lab: The Weight He Carries'
+    area: courtyard
+    width: 2880
+    heroX: 500
+    scenery:
+      items:
+        - { weapon: convoy-lunchbox, x: 400, z: 900 }
+        - { weapon: convoy-lunchbox, x: 450, z: 700 }
+    waves:
+      - enemies:
+          - { kit: kael, x: 1900, z: 820 }

@@ -479,3 +479,24 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **What happened:** launching the mission as a stage file would have archived its runs as a story stage, opened no Museum record and paid its achievements to no content id.
 - **Fix:** one lookup (`missionOfStage`) decides it: the archive uses the package's id, family and canon, the clear goes through `completeMissionStage` (Museum record, emblem, title, idempotent), and `contentIdOf` and `stageOfContent` map the stage file to its package and to the stage it follows.
 - **Rule:** when a new kind of content reuses an engine, list every place the engine's content is named (archive, records, achievements, Museum, rewards, spoiler gates) and route each one explicitly.
+
+
+## Q · Found while building the Stage 4 systems (M31a)
+
+### Q1 · An enemy test that idles in a live room is testing the wave, not the rule
+
+- **What happened:** the first chain-of-custody tests failed in ways that had nothing to do with the rule under test: the next wave spawned beside the hero and knocked him out while the test waited for a protected group to reach safety, and a hold check failed because a wave enemy hit the hero mid-hold.
+- **Fix:** the tests clear the room first (arrive, remove the enemies, mark the encounter won) and then drive the objective alone; the channels are tested with a single named enemy placed by the test.
+- **Rule:** a test of one objective rule removes every other actor first; whole-room behaviour belongs in the scene sweep (`m31-scenes.test.ts`), which runs every room solo and co-op.
+
+### Q2 · Presentation tags must not reuse another stage's tag
+
+- **What happened:** the Stage 4 handcart run was first tagged `cart`, the Stage 3 mine-cart tag, so the quarry mine-cart picture and rumble would have been drawn on the Changling road.
+- **Fix:** the Stage 4 mover is tagged `handcart` (tags are presentation only; the simulation never reads them).
+- **Rule:** a new stage's scenery gets its own tags; check `drawScenery`, `drawMoverArt` and the sound tracker for every tag before reusing one.
+
+### Q3 · A claim in a review is checked against the code before it is written down
+
+- **What happened:** the builder review first stated that score and Credits never count a rival's withdrawal. The stage score table has a `fled` value, and a withdrawing rival is a fleeing fighter, so a Stage 4 stage run would have paid for it.
+- **Fix:** the review now makes it an M31b condition (exclude a rival's withdrawal from the score, with a test).
+- **Rule:** every "cannot" in a review names the code or test that makes it true; where none exists, it is a condition for a later milestone, not a pass.

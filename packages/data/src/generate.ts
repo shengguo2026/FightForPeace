@@ -1815,6 +1815,12 @@ const ArenaObjectives = T.Object(
             recovers: T.Optional(ObjId),
             /** M30: optional (one hold, never sealed; the exit does not wait for it). */
             optional: T.Optional(T.Boolean()),
+            /**
+             * M31 (Stage 4 §7.1): 'collected' starts the case already in the heroes' care
+             * (the sealed originals in the convoy, Secure): it is never Missing, a breach
+             * Disturbs it and the anchor's seal commits it. Default 'present'.
+             */
+            start: T.Optional(T.Union([T.Literal('present'), T.Literal('collected')])),
           },
           { additionalProperties: false },
         ),
@@ -4658,6 +4664,11 @@ const WEAPONS_DIR = fileURLToPath(new URL('../weapons/', import.meta.url));
  */
 /** M28: stage files whose arenas load before the greenhouse and Lab arenas (frozen). */
 export const FROZEN_STAGES = ['stage1.yaml', 'stage2.yaml'] as const;
+/**
+ * M31: stage files loaded after the M27 Lab rooms and before the M31 Lab rooms (frozen);
+ * stage files added since (Stage 4 onwards) load after the M31 rooms.
+ */
+export const FROZEN_LATE_STAGES = ['stage3.yaml', 'storm.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -4693,6 +4704,13 @@ export const FROZEN_WEAPONS = [
   'sesame-bar.yaml',
   'utility-hook.yaml',
   'wooden-cudgel.yaml',
+  // M31 Stage 4 tools and provisions (frozen in their order: later files append).
+  'convoy-lunchbox.yaml',
+  'electrolyte-drink.yaml',
+  'noodle-box.yaml',
+  'nut-bar.yaml',
+  'road-baton.yaml',
+  'tire-iron.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -4736,6 +4754,16 @@ export const FROZEN_ENEMIES = [
   'mara.yaml',
   'rainfeinter.yaml',
   'snatcher.yaml',
+  // M31 Stage 4 road crew, Soren Beck, Chen Yue and Kael Rell.
+  'blocker.yaml',
+  'cbreaker.yaml',
+  'chenyue.yaml',
+  'grappler.yaml',
+  'interceptor.yaml',
+  'kael.yaml',
+  'pursuer.yaml',
+  'restrainer.yaml',
+  'soren.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */
@@ -4986,7 +5014,9 @@ export function generate(
         weaponYaml.map((w) => w.id),
       ),
     );
-  for (const f of late) {
+  const lateFrozen = late.filter((f) => FROZEN_LATE_STAGES.includes(basename(f) as never));
+  const lateNew = late.filter((f) => !FROZEN_LATE_STAGES.includes(basename(f) as never));
+  const loadLate = (f: string) => {
     // M30: a later stage file's encounters (encounters/<same name>) load right before it,
     // after every arena already listed (Stage 3's own file loaded above, before its stage).
     const enc = encounters && basename(f) !== 'stage3.yaml' ? join(encounters, basename(f)) : null;
@@ -5010,7 +5040,20 @@ export function generate(
     );
     stages.push(out.stage);
     arenas.push(...out.arenas);
-  }
+  };
+  for (const f of lateFrozen) loadLate(f);
+  // M31 Stage 4 systems rooms come after Storm over Qinglan (append only, lesson G1).
+  const lab31 = encounters ? join(encounters, 'lab-m31.yaml') : null;
+  if (lab31 && existsSync(lab31))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab31, 'utf8'),
+        kitIds,
+        'lab-m31.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
+  for (const f of lateNew) loadLate(f);
   // M25: ladders and evidence outcomes shared by stages; arenas name known ones.
   const objectives = (
     objectivesFile

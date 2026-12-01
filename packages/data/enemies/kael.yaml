@@ -1,0 +1,286 @@
+# Kael Rell, the Independent Road Fighter (Stage 4 spec §11, §16.2, §24): the Stage 4 boss,
+# about 26. A three-phase empty-hand graph on the shared boss, anti-infinite, Defense,
+# Resolve, scaling, recovery and co-op rescue rules. No weapon, no armour, no reinforcements.
+#
+# Measured Pursuit: pressure boxing (jab, cross, lead hook to the body, uppercut), a body
+# counter, low kicks, a teep, a short jumping knee and a disciplined lane-cutting advance.
+# Spacing and defensive conversion, never unreactable cross-lane pressure.
+#
+# Chain Control (65 %): clinch entries and takedowns (double-leg, clinch, body lock,
+# outside trip, hip throw) and short joint control: every one a grab with the universal Grab
+# Escape window and the partner interrupt, none indefinite or off-screen, one hold at a time
+# (a grab takes a single hero). A failed entry leaves him visibly off balance.
+#
+# Burdened Resolve (30 %): after his companions leave. Tighter defense, Exact Blocks, Counter
+# conversions and one Defense-consuming Combo Breaker; no armour, rage immunity, refill or
+# evidence-based statistics, and no voluntary defeat.
+#
+# Custody: only the legal defeat starts it: a Resolve break at or below `surrender` % Health
+# or the final blow inside a Stagger window (the clean surrender), or Health 0 while Resolve
+# remains (the forced capture). Both end in restraint, medical assessment and live custody.
+# Sheets: IDLE, PURSUIT-A, PURSUIT-B, CHAIN-A, CHAIN-B, DEFENSE, RESOLVE, HIT, CAPTURE, WALK.
+# M31 candidates.
+id: kael
+name: Kael Rell
+bodyWidth: 72
+actions:
+  # --- Measured Pursuit ---
+  - id: kael-jab
+    name: Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 14, blockstun: 12 }
+    hitbox: { x: 20, w: 115, y: 170, h: 70, depth: 32 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 2 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: kael-cross
+    name: Straight Cross
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 125, y: 160, h: 80, depth: 32 }
+    damage: 42
+    reaction: { kind: stagger, hitstun: 18, push: 5 }
+    costs: { stun: 12, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: body-hook
+    name: Lead Hook to the Body
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 110, depth: 34 }
+    damage: 44
+    reaction: { kind: stagger, hitstun: 20, push: 4 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: kael-uppercut
+    name: Short Uppercut
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 22, blockstun: 14 }
+    hitbox: { x: 15, w: 105, y: 150, h: 130, depth: 34 }
+    damage: 46
+    reaction: { kind: launch, hitstun: 28, push: 2, lift: 12 }
+    costs: { stun: 14, scale: 12, juggle: 30, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 15, w: 140, y: 0, h: 80, depth: 32 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: teep
+    name: Teep
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 150, y: 90, h: 100, depth: 32 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 22, push: 11 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 0
+    tags: [counterable, wallBounce]
+
+  - id: jumping-knee
+    name: Jumping Knee
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 26, blockstun: 16 }
+    hitbox: { x: 20, w: 115, y: 120, h: 140, depth: 34 }
+    damage: 52
+    reaction: { kind: knockback, hitstun: 24, push: 10 }
+    costs: { stun: 14, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 8, to: 22, forward: 5 }
+
+  - id: lane-cut
+    name: Lane-Cutting Step
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: [3, 6, 3], recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 120, depth: 40 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 20, push: 8 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 4, to: 20, forward: 5 }
+
+  - id: catch-and-hook
+    name: Catch and Hook
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 4, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 110, y: 100, h: 150, depth: 36 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: []
+
+  # --- Chain Control ---
+  - id: double-leg
+    name: Double-Leg Entry
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 3, recovery: 32 }
+    hitbox: { x: 20, w: 115, y: 0, h: 160, depth: 40 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 28, push: 4, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 38, escapeFrom: 12, escapeWindow: 12 }
+    moves:
+      - { from: 1, to: 16, forward: 2 }
+
+  - id: clinch-knees
+    name: Clinch
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 3, recovery: 30 }
+    hitbox: { x: 20, w: 105, y: 140, h: 140, depth: 40 }
+    damage: 48
+    reaction: { kind: stagger, hitstun: 24, push: 6 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 40, escapeFrom: 12, escapeWindow: 12 }
+
+  - id: body-lock-trip
+    name: Body Lock and Trip
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 3, recovery: 32 }
+    hitbox: { x: 20, w: 110, y: 80, h: 170, depth: 40 }
+    damage: 56
+    reaction: { kind: knockdown, hitstun: 30, push: 8, lift: 5 }
+    costs: { stun: 14, scale: 14, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, terminalKnockdown]
+    grab: { hold: 42, escapeFrom: 14, escapeWindow: 12 }
+
+  - id: kael-hip-throw
+    name: Hip Throw
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 3, recovery: 34 }
+    hitbox: { x: 20, w: 110, y: 100, h: 170, depth: 40 }
+    damage: 62
+    reaction: { kind: knockdown, hitstun: 30, push: 10, lift: 6 }
+    costs: { stun: 16, scale: 14, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, pivot, terminalKnockdown]
+    grab: { hold: 44, escapeFrom: 14, escapeWindow: 12 }
+
+  - id: joint-control
+    name: Standing Joint Control
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 24, active: 3, recovery: 30 }
+    hitbox: { x: 20, w: 105, y: 120, h: 140, depth: 40 }
+    damage: 20
+    reaction: { kind: stagger, hitstun: 20 }
+    costs: { stun: 10, scale: 10, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, restraint]
+    grab: { hold: 44, escapeFrom: 16, escapeWindow: 12, restraint: 100 }
+    note: 'Short and bounded: escapable, partner-releasable and timed out.'
+
+  - id: ground-control
+    name: Ground Transition
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 28, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 0, h: 90, depth: 38 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 26, push: 3, lift: 3 }
+    costs: { stun: 14, scale: 12, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    note: 'Controlled, never on a hero in protected recovery.'
+
+profile:
+  role: boss
+  health: 2600
+  walk: { x: 3, z: 2.2 }
+  perception: 0
+  ring: 300
+  defense:
+    tier: boss
+    guard: { every: 3, of: 1 }
+    exact: true
+    guardHold: 22
+    cooldown: 200
+  weapons: never
+  firearms: false
+  attacks: []
+  boss:
+    flinchCap: 3
+    budgets: { stun: 70, juggle: 70 }
+    stagger: { telegraph: 30, duration: 300, reentry: 40 }
+    transition: { grace: 180, carryCap: 120, shift: 100 }
+    share: 40
+    surrender: 30
+    capture: true
+    phases:
+      - name: Measured Pursuit
+        from: 100
+        resolve: 260
+        look: 1
+        counter: true
+        attacks:
+          - { action: kael-jab, threat: 12, cooldown: 70 }
+          - { action: kael-cross, threat: 16, cooldown: 100 }
+          - { action: body-hook, threat: 18, cooldown: 120 }
+          - { action: low-kick, threat: 14, cooldown: 140 }
+          - { action: teep, threat: 16, cooldown: 180 }
+          - { action: lane-cut, threat: 18, cooldown: 220 }
+          - { action: kael-uppercut, threat: 20, cooldown: 240, minDifficulty: medium }
+          - { action: jumping-knee, threat: 24, cooldown: 280, minDifficulty: hard }
+      - name: Chain Control
+        from: 65
+        resolve: 300
+        look: 2
+        counter: true
+        attacks:
+          - { action: kael-jab, threat: 12, cooldown: 90 }
+          - { action: body-hook, threat: 18, cooldown: 140 }
+          - { action: clinch-knees, threat: 26, cooldown: 240 }
+          - { action: double-leg, threat: 28, cooldown: 260 }
+          - { action: joint-control, threat: 26, cooldown: 340 }
+          - { action: body-lock-trip, threat: 28, cooldown: 300, minDifficulty: medium }
+          - { action: kael-hip-throw, threat: 30, cooldown: 320, minDifficulty: medium }
+          - { action: ground-control, threat: 22, cooldown: 300, minDifficulty: hard }
+      - name: Burdened Resolve
+        from: 30
+        resolve: 280
+        look: 3
+        counter: true
+        breaker: true
+        attacks:
+          - { action: kael-jab, threat: 12, cooldown: 80 }
+          - { action: kael-cross, threat: 16, cooldown: 110 }
+          - { action: body-hook, threat: 18, cooldown: 130 }
+          - { action: low-kick, threat: 14, cooldown: 150 }
+          - { action: clinch-knees, threat: 26, cooldown: 280 }
+          - { action: kael-hip-throw, threat: 30, cooldown: 360, minDifficulty: medium }

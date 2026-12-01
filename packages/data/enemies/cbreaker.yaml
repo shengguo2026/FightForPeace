@@ -1,0 +1,68 @@
+# Convoy Breaker (Stage 4 spec §10): the Extreme specialist with designated evidence and
+# support pressure. She carries a Tire Iron as part of her kit (never dropped as loot). In
+# rooms with the sealed originals she is the one who works the marked objective action (a
+# raised Tire Iron at the van door, then the pry: an M25 hostile channel with a tell, broken
+# by any hit). Heavy, telegraphed swings otherwise. Sheets: IDLE, ATTACK (0 overhead
+# wind-up, 1 horizontal swing, 2 objective wind-up, 3 pry, 4 interrupted, 5 recovery), HIT,
+# WALK. M31 candidates.
+id: cbreaker
+name: Convoy Breaker
+bodyWidth: 70
+actions:
+  - id: iron-overhead
+    name: Overhead Iron
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 4, recovery: 26, blockstun: 16 }
+    hitbox: { x: 20, w: 140, y: 120, h: 150, depth: 36 }
+    damage: 56
+    reaction: { kind: knockdown, hitstun: 26, push: 5, lift: 3 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 18 }
+    meter: 0
+    tags: [counterable]
+
+  - id: iron-swing
+    name: Iron Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 150, y: 110, h: 130, depth: 36 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 12, guard: 16 }
+    meter: 0
+    tags: [counterable, impact]
+
+  - id: iron-low
+    name: Low Iron
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 15, w: 145, y: 0, h: 80, depth: 34 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 26, push: 3, lift: 3 }
+    costs: { stun: 12, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: elite
+  health: 380
+  walk: { x: 3, z: 2.2 }
+  perception: 3
+  ring: 300
+  defense:
+    { tier: specialist, guard: { every: 3, of: 1 }, exact: true, guardHold: 22, cooldown: 280 }
+  morale: { breakAt: 15, shaken: 30 }
+  weapons: never
+  firearms: false
+  attacks:
+    - { action: iron-swing, threat: 18, cooldown: 110 }
+    - { action: iron-overhead, threat: 24, cooldown: 200 }
+    - { action: iron-low, threat: 18, cooldown: 180 }
+
+variants:
+  - id: cbreaker-master
+    name: Convoy Breaker Lead
+    minDifficulty: ultimate
+    health: 400

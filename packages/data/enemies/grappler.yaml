@@ -1,0 +1,97 @@
+# Counter Grappler (Stage 4 spec §10): the Ultimate specialist. Advanced defense (Exact Block,
+# counters, a Defense-consuming Combo Breaker) and short ground conversions below Kael's
+# complexity: a kick catch, an arm-drag, a controlled lift and a brief arm control, every
+# grab with the universal Grab Escape window and the partner interrupt. Sheets: IDLE,
+# COUNTER (0 kick catch, 1 trip, 2 arm-drag, 3 lift, 4 arm control, 5 release and stand),
+# HIT, WALK. M31 candidates.
+id: grappler
+name: Counter Grappler
+bodyWidth: 70
+actions:
+  - id: kick-catch
+    name: Kick Catch
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 4, active: 4, recovery: 20 }
+    hitbox: { x: 15, w: 120, y: 60, h: 180, depth: 36 }
+    damage: 44
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: [terminalKnockdown]
+
+  - id: arm-drag
+    name: Arm-Drag
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 3, recovery: 28 }
+    hitbox: { x: 20, w: 110, y: 100, h: 160, depth: 40 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 3 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 36, escapeFrom: 12, escapeWindow: 12 }
+
+  - id: waist-lift
+    name: Controlled Lift
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 3, recovery: 32 }
+    hitbox: { x: 20, w: 110, y: 80, h: 180, depth: 40 }
+    damage: 56
+    reaction: { kind: knockdown, hitstun: 30, push: 8, lift: 6 }
+    costs: { stun: 14, scale: 14, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, terminalKnockdown]
+    grab: { hold: 42, escapeFrom: 14, escapeWindow: 12 }
+
+  - id: palm-check
+    name: Palm Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 110, y: 120, h: 120, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: arm-control
+    name: Brief Arm Control
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 26, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 0, h: 90, depth: 38 }
+    damage: 36
+    reaction: { kind: knockdown, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 12, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+    note: 'The short ground conversion: a low line, never on a hero in protected recovery.'
+
+profile:
+  role: elite
+  health: 400
+  walk: { x: 3, z: 2.2 }
+  perception: 2
+  ring: 280
+  defense:
+    {
+      tier: specialist,
+      guard: { every: 2, of: 1 },
+      exact: true,
+      counter: true,
+      breaker: true,
+      guardHold: 22,
+      cooldown: 260,
+    }
+  morale: { breakAt: 15, shaken: 30 }
+  weapons: never
+  firearms: false
+  attacks:
+    - { action: palm-check, threat: 14, cooldown: 90 }
+    - { action: arm-drag, threat: 26, cooldown: 240 }
+    - { action: waist-lift, threat: 30, cooldown: 320 }
+    - { action: arm-control, threat: 20, cooldown: 260 }

@@ -86,6 +86,27 @@ export const ACTION_START: Readonly<Record<string, string>> = {
   'ridge-trip': 'sfx.garran.trip',
   'shoulder-rush': 'sfx.garran.roar',
   'winch-crank': 'sfx.winch.crank',
+  // M31a Stage 4 (the Stage 3 recipes until the Stage 4 palette, M31c): the Folding Road
+  // Baton and the Tire Iron, the road crew's tells and Kael's chain entries.
+  'baton-flick': 'sfx.staff.swing',
+  'baton-jab': 'sfx.staff.swing',
+  'baton-air': 'sfx.staff.swing',
+  'baton-ground': 'sfx.staff.swing',
+  'tire-overhead': 'sfx.hammer.swing',
+  'tire-swing': 'sfx.hammer.swing',
+  'tire-drive': 'sfx.hammer.swing',
+  'tire-low': 'sfx.hammer.swing',
+  'tire-air': 'sfx.hammer.swing',
+  'tire-ground': 'sfx.hammer.swing',
+  'shoulder-charge': 'sfx.bruiser.windup',
+  'strap-throw': 'sfx.rope.twirl',
+  'wrist-wrap': 'sfx.rope.taut',
+  'strap-lash': 'sfx.rope.throw',
+  'iron-overhead': 'sfx.bruiser.windup',
+  'iron-swing': 'sfx.hammer.swing',
+  'double-leg': 'sfx.garran.clinch',
+  'kael-hip-throw': 'sfx.garran.cast',
+  'body-lock-trip': 'sfx.garran.trip',
 };
 
 /** Sounds when an action reaches its active frames (the strike lands or is thrown). */
@@ -95,6 +116,7 @@ export const ACTION_ACTIVE: Readonly<Record<string, string>> = {
   'rope-throw': 'sfx.rope.throw',
   'boulder-heave': 'sfx.bruiser.slam',
   'hammer-fist': 'sfx.bruiser.slam',
+  'tire-ground': 'sfx.hammer.ground',
 };
 
 /** Sounds when a weapon's strike connects (by the action id's family). */
@@ -103,6 +125,9 @@ const HIT_FAMILY: Readonly<Record<string, string>> = {
   axe: 'sfx.axe.hit',
   hammer: 'sfx.hammer.hit',
   hookstaff: 'sfx.hookstaff.clash',
+  // M31a Stage 4 tools.
+  baton: 'sfx.staff.hit',
+  tire: 'sfx.hammer.hit',
 };
 
 const FOOD: Readonly<Record<string, string>> = {
@@ -110,6 +135,11 @@ const FOOD: Readonly<Record<string, string>> = {
   'vegetable-broth': 'sfx.food.broth',
   'seed-cake': 'sfx.food.seedcake',
   'camp-meal': 'sfx.food.campmeal',
+  // M31a: the Roadside Provision Set (the Stage 3 food sounds until M31c).
+  'noodle-box': 'sfx.food.broth',
+  'electrolyte-drink': 'sfx.food.broth',
+  'nut-bar': 'sfx.food.seedcake',
+  'convoy-lunchbox': 'sfx.food.campmeal',
 };
 const STAGE3_WEAPONS = new Set([
   'hiking-staff',
@@ -117,6 +147,8 @@ const STAGE3_WEAPONS = new Set([
   'quarry-hammer',
   'bandit-revolver',
   'quarry-hookstaff',
+  'road-baton',
+  'tire-iron',
 ]);
 /** Breaking a Stage 3 weapon. */
 const WEAPON_BREAK: Readonly<Record<string, string>> = {
@@ -218,7 +250,9 @@ export class Stage3SoundTracker {
       // The Rope Trapper's bind and the hero getting free.
       if (f.team === 'hero' && f.state !== prev.state) {
         const by = s.fighters.find((x) => x.id === f.grabbedBy);
-        const rope = by && kitOf(by)?.id.startsWith('trapper');
+        // M31a: and the Restraint Controller's strap.
+        const kid = (by && kitOf(by)?.id) ?? '';
+        const rope = kid.startsWith('trapper') || kid.startsWith('restrainer');
         if (rope && (f.state === MoveState.Grabbed || f.state === MoveState.Restrained))
           play(`${s.frame}:${f.id}:bind`, 'sfx.rope.bind');
         if (

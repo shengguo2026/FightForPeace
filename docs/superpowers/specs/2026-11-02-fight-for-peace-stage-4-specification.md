@@ -1,7 +1,7 @@
 # Fight for Peace Stage 4 Product Content and Technical Specification
 
-**Version:** 1.0 approved  
-**Date:** 2026-11-02  
+**Version:** 1.1 approved (production decisions of 2026-11-29 added in §24)  
+**Date:** 2026-11-02, updated 2026-12-01  
 **Stage title:** *The Weight of Inheritance* / *传承之重* / *Die Last des Erbes*  
 **Campaign continuity source:** `story_line.md`  
 **Decision ledger:** `Features_Decisions.md`  
@@ -495,3 +495,79 @@ Builder review must confirm:
 6. Every essential warning and story fact remains available without color, audio, motion, generated speech, or generated video.
 7. Cheats, Assisted rules, Continued Runs, rewards, wardrobe reveals, and records cannot leak eligibility.
 8. Deferred values remain data-defined and pass their promotion gates before content lock.
+
+## 24. Production decisions of 2026-11-29
+
+Review 13 (`docs/review/13-stage4-production-readiness.md`) proposed sixteen production decisions; Guo chose S4-2 (reuse the existing bike sheets) and accepted all others on 2026-11-29. They are folded in here at the start of M31 and control where they are more specific than §1–§23. None changes the story, route, evidence safety, rival exits, Kael's legal defeat or the Stage 5 transition.
+
+### 24.1 Outfits and art
+
+- **Playable outfit (S4-1).** Stage 4 is played in the Stage 3 outfit, the latest playable one; the base outfit stays selectable. There is no Stage 4 default evolution. The eight §16.1 outfits are Store previews marked *Coming soon* (campaign decision 6).
+- **Bikes (S4-2).** The heroes ride the existing Stage 2 hero bike and `MOUNT-*` sheets (both outfits exist through the outfit matrix), presented as a Council utility bike by a small decal. Only the enemy Bike Pursuer is new art.
+- **Tool sheets (S4-3, S4-13).** One combat sheet per tool per hero (standing, low, aerial and ground actions, throw/discard) in the Stage 3 outfit, with base twins through `tools/outfit_matrix.py` (16 sheets). Tools are carried with the existing armed-walk pose; there is no separate tool walk sheet.
+- **Crew look (S4-10).** Indigo, charcoal, dust-tan and rust work clothes, scarves and gloves; no emblem or mark. The sponsor stays hidden.
+- **Kael's outfits (S4-14).** Stage 4 draws only the boss Kael with his four conditions; his playable outfits and kit pictures belong to his recruitment milestone (M38).
+
+### 24.2 People
+
+| Role | Name | Age | Notes |
+|---|---|---|---|
+| Neutral archivist and examiner (S4-5) | **Wen Shuyi** (温书仪) | 46 | One person: §5.3's examiner is §7.2's archivist, who travels with the convoy and authenticates the seals. One model sheet, one voice. |
+| Trade-road travelers' leader | **Pei Lan** (裴兰) | 52 | Leads the traveler group. |
+| Waystation keeper | **He Dalin** (何大林) | 58 | Leads the main waystation group. |
+| Service-annex worker | **Ma Jun** (马骏) | 41 | Leads the optional annex group. |
+| Courier | unnamed | | |
+| Kael Rell (S4-11) | | about 26 | Backstory: 9 and 14. |
+| Soren Beck | | about 27 | |
+| Chen Yue | | about 25 | |
+| Tomas Rell (backstory) | | 28 and 37 | |
+| Xu Lian (backstory) | | 26 and 35 | |
+
+The four seals are shape and colour, never text: ochre square, teal circle, plum diamond, slate triangle.
+
+### 24.3 Stable IDs (S4-7)
+
+Story `story.stage4.weight_of_inheritance`; branches `branch.stage4.no_one_left` and `branch.stage4.record_survives`; Museum `museum.stage4.road_guardian_token` and `museum.stage4.truth_under_seal`; dossier `dossier.stage4.broker_trail`.
+
+### 24.4 Encounter, phase, state and Museum names (S4-8, S4-9)
+
+Encounters (Soren's and Chen's appearances are phases of the counted encounters, so the count stays ten):
+
+| Act | English | 中文 | Deutsch |
+|---|---|---|---|
+| 1 | Seals at the Gate | 封签之门 | Siegel am Tor |
+| 1 | Release of the Convoy | 车队放行 | Freigabe des Geleits |
+| 2 | Barrier across Changling | 长岭路障 | Sperre über Changling |
+| 2 | Travelers on the Shoulder | 路肩行人 | Reisende am Straßenrand |
+| 2 | Soren's Line (phase of an act 2 encounter) | 索伦的防线 | Sorens Linie |
+| 3 | Shutters Down | 卷帘落下 | Die Rollläden fallen |
+| 3 | The Evacuation Corridor | 疏散通道 | Der Evakuierungskorridor |
+| 3 | Chen Yue's Hold (phase of an act 3 encounter) | 陈悦的擒锁 | Chen Yues Griff |
+| 4 | Riders on the Broken Road | 断路追骑 | Reiter auf der zerbrochenen Straße |
+| 4 | Where the Road Gives Way | 路基塌处 | Wo die Straße nachgibt |
+| 5 | Dividers and Document Carts | 隔栏与文件车 | Absperrungen und Aktenwagen |
+| 5 | The Last Barrier | 最后的闸栏 | Die letzte Schranke |
+| Boss | The Weight He Carries | 他背负的重量 | Die Last, die er trägt |
+
+Kael's phases: *Measured Pursuit* 步步紧逼 *Gemessene Verfolgung*; *Chain Control* 连锁控制 *Kettenkontrolle*; *Burdened Resolve* 负重之志 *Belastete Entschlossenheit*.
+
+| State | 中文 | Deutsch |
+|---|---|---|
+| Secure / Disturbed / Recovered | 安全 / 受扰 / 已追回 | Gesichert / Gestört / Zurückgewonnen |
+| Protected / Evacuating / Cleared | 受保护 / 疏散中 / 已撤离 | Geschützt / In Evakuierung / In Sicherheit |
+| Intact / Damaged / Lost | 完好 / 受损 / 遗失 | Intakt / Beschädigt / Verloren |
+
+Museum: *Road-Guardian Training Token* 护路训练牌 *Trainingsmarke der Wegwächter*; *The Four Seals* 四枚封签 *Die vier Siegel*.
+
+### 24.5 Presentation and music
+
+- **Cinematics (S4-4).** Every scene with people is a still sequence (30 story pictures, start/end pairs where a clip could later be added). Two Flow clips: **F01**, the people-free title loop (needed), and **E06**, the record before dawn (people-free, optional). Every clip has its still fallback.
+- **Backstory.** Courtship, marriage, parenthood, separation and custody, and the son's isolation are three still flashbacks in warm, faded colour; no violence is shown.
+- **Music (S4-12).** Five generated cues replace §17.2's seven: *Records in Transit*, *Wheels under Pressure*, *Three Who Stand Together*, *Kael · Inherited Weight* (one long cue cut into his three phases and the capture) and *Truth under Seal* (ending in *A Road Chosen Freely*); *Doubt at the Waystation* is a low passage of *Records in Transit*. Stingers are cut from these. A new **Wayfarer motif** (a searching four-note road figure) is completed only at the end. Delivered as M01–M04, M05A and M05B (Pictures `APPROVED_VARIANTS.md`).
+- **Sponsor.** The broker trail stays a dossier entry; the sponsor is never named or shown.
+
+### 24.6 Delivery
+
+- **Builder review (S4-15).** Done at the start of M31: `docs/review/15-stage4-builder-review.md` answers §23.
+- **Milestone split (S4-16).** Roadmap M31 is built in three parts: **M31a** systems (evidence state, protected actors, tools, pursuit, rivals and Kael in the Combat Lab), **M31b** journey (five acts, encounters, branches, *Truth Under Seal*, results) and **M31c** media, localization and hardening (art, music, stills, Guide, Museum, acceptance).
+

@@ -55,9 +55,10 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 });
 
 /** M22: Stage 2 mounted hero sheets and the bikes are 2x2 grids (wide 576 px mounted cells). */
-// M27: the Stage 3 horse sheets and the Mounted Raider's bandit horse too.
+// M27: the Stage 3 horse sheets and the Mounted Raider's bandit horse too; M31a: the Bike
+// Pursuer's mounted sheets and the convoy van states.
 const TWO_BY_TWO =
-  /^(hero\.\w+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|enemy\.rider3?\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
+  /^(hero\.\w+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|enemy\.(rider3?|pursuer)\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {

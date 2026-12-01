@@ -1,0 +1,104 @@
+# Folding Road Baton (Stage 4 spec §13.1): a black telescoping baton with a rubber grip, a rust
+# wrist strap and a blunt round tip. A stage pickup, never pre-stage equipment or a Store
+# weapon. Fast interrupt and guard pressure; its own standing, aerial, low and ground actions.
+# One-handed, so a hero carries it with the ordinary walk. Sheet cells (HERO-*-BATON): 0 pick
+# up and flick open, 1 ready, 2 standing strike, 3 airborne down strike, 4 low strike (also
+# the tap on a downed opponent's guard), 5 throw. M31 Combat Lab candidates.
+id: road-baton
+name: Folding Road Baton
+class: temporaryMelee
+hands: 1
+integrity: { max: 80, worn: 50, critical: 20, hit: 5, guard: 3, clash: 9, throw: 20, deflect: 4 }
+gripResistance: 30
+pickup: 6
+hazardDestructible: true
+throw:
+  speed: 16
+  lift: 3
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+actions:
+  - id: baton-flick
+    name: Baton Flick
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 6, active: 3, recovery: 12 }
+    hitbox: { x: 20, w: 125, y: 140, h: 90, depth: 32 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 15, guard: 14 }
+    meter: 3
+    clash: light
+    disarmPower: 30
+    links:
+      - { to: baton-check, category: chain, on: [hit, guard] }
+
+  - id: baton-check
+    name: Guard Check
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 15 }
+    hitbox: { x: 15, w: 130, y: 110, h: 110, depth: 34 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 20, push: 7 }
+    costs: { stun: 12, scale: 12, guard: 20 }
+    meter: 4
+    clash: light
+
+  - id: baton-jab
+    name: Interrupting Jab
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 5, active: 3, recovery: 12 }
+    hitbox: { x: 20, w: 135, y: 150, h: 70, depth: 30 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 4 }
+    costs: { stun: 10, scale: 10, guard: 12 }
+    meter: 3
+    clash: light
+
+  - id: baton-low
+    name: Shin Tap
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 8, active: 3, recovery: 15 }
+    hitbox: { x: 15, w: 130, y: 0, h: 80, depth: 34 }
+    damage: 34
+    reaction: { kind: knockdown, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 14, scale: 10 }
+    meter: 4
+    tags: [opensGroundWindow]
+
+  - id: baton-air
+    name: Falling Baton
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 6, active: 4, recovery: 10, landing: true }
+    hitbox: { x: 10, w: 130, y: -10, h: 150, depth: 34 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 18, push: 4, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 12 }
+    meter: 3
+    clash: light
+
+  - id: baton-ground
+    name: Guard Tap
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 16 }
+    hitbox: { x: 10, w: 140, y: 0, h: 70, depth: 34 }
+    damage: 36
+    reaction: { kind: knockdown, hitstun: 26 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: baton-throw
+    name: Folding Road Baton Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 8, active: 1, recovery: 13 }
+    hitbox: { x: 0, w: 70, y: 120, h: 50, depth: 30 }
+    damage: 36
+    reaction: { kind: knockdown, hitstun: 26, push: 5, lift: 4 }
+    costs: { stun: 12, scale: 12 }
+    meter: 3

@@ -1,0 +1,83 @@
+# Restraint Controller (Stage 4 spec §10): temporary, warned holds with legal self-escape and
+# partner rescue. The strap loop whirls overhead for the whole long startup (the tell); any
+# hit before the throw ends it. A caught hero has the universal Grab Escape window, a partner
+# frees them with Interact (restraint release), and the hold always times out (a solo hero
+# is never stuck). Sheets: IDLE, STRAP (0 wind-up, 1 throw, 2 pull taut, 3 wrist wrap,
+# 4 hold broken, 5 coil and step back), HIT, WALK. M31 candidates.
+id: restrainer
+name: Restraint Controller
+bodyWidth: 66
+actions:
+  - id: strap-throw
+    name: Strap Loop
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 3, recovery: 30 }
+    hitbox: { x: 40, w: 220, y: 80, h: 180, depth: 40 }
+    damage: 18
+    reaction: { kind: stagger, hitstun: 20 }
+    costs: { stun: 10, scale: 10, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, restraint]
+    grab: { hold: 46, escapeFrom: 18, escapeWindow: 12, restraint: 130 }
+
+  - id: wrist-wrap
+    name: Wrist Wrap
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 3, recovery: 28 }
+    hitbox: { x: 20, w: 110, y: 100, h: 150, depth: 40 }
+    damage: 30
+    reaction: { kind: knockdown, hitstun: 26, push: 4, lift: 3 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 40, escapeFrom: 14, escapeWindow: 12 }
+
+  - id: strap-lash
+    name: Strap Lash
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 150, y: 100, h: 120, depth: 32 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: coil-back
+    name: Coil and Step Back
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 2, active: 1, recovery: 20 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: []
+    moves:
+      - { from: 1, to: 12, forward: -5 }
+
+profile:
+  role: grappler
+  health: 260
+  walk: { x: 3, z: 2 }
+  perception: 4
+  ring: 360
+  defense: { tier: basic, evade: { every: 4, of: 1, action: coil-back } }
+  morale: { breakAt: 22, shaken: 40 }
+  weapons: never
+  firearms: false
+  attacks:
+    - { action: strap-lash, threat: 12, cooldown: 90 }
+    - { action: strap-throw, threat: 30, cooldown: 300 }
+    - { action: wrist-wrap, threat: 24, cooldown: 280, minDifficulty: medium }
+
+variants:
+  - id: restrainer-elite
+    name: Restraint Controller Veteran
+    minDifficulty: hard
+    health: 290
+    defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 20 }
