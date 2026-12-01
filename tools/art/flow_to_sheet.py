@@ -31,7 +31,24 @@ for r in range(2):
     for c in range(3):
         box = (int(c * cw), int(r * ch), int((c + 1) * cw), int((r + 1) * ch))
         cell = fig.crop(box)
-        al = np.asarray(cell)[..., 3] > 0
+        arr = np.array(cell)
+        al = arr[..., 3] > 0
+        # keep only the tallest band of rows (drops a neighbour's hair or boot tip that
+        # crossed the cell line)
+        rows = al.any(axis=1)
+        bands, start = [], None
+        for i, v in enumerate(list(rows) + [False]):
+            if v and start is None:
+                start = i
+            if not v and start is not None:
+                bands.append((start, i))
+                start = None
+        if bands:
+            b0, b1 = max(bands, key=lambda b: b[1] - b[0])
+            arr[:b0, :, 3] = 0
+            arr[b1:, :, 3] = 0
+            cell = Image.fromarray(arr, 'RGBA')
+            al = arr[..., 3] > 0
         ys = np.where(al.any(axis=1))[0]
         foot = ys.max()
         # keep each figure's position relative to its source cell centre; feet on 472
