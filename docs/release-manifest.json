@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 2,
   "rulesHash": 1643004024,
-  "contentHash": 4082674097,
+  "contentHash": 1794525345,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-recipes": 2092680865,
@@ -465,6 +465,7 @@
     "hero.mountain.base.sheet.horse-stability": "heroes/mountain/HERO-MTN-BASE-HORSE-STABILITY.png",
     "hero.mountain.base.sheet.horse-ultimate": "heroes/mountain/HERO-MTN-BASE-HORSE-ULTIMATE.png",
     "hero.mountain.base.sheet.tireiron": "heroes/mountain/HERO-MTN-BASE-TIREIRON.png",
+    "hero.mountain.base.sheet.tireiron-walk": "heroes/mountain/HERO-MTN-BASE-TIREIRON-WALK.png",
     "hero.mountain.s3.pose.aerial.cornerstone-sweep": "heroes/mountain/HERO-MTN-S3-CORNERSTONE-SWEEP.png",
     "hero.mountain.s3.pose.aerial.rafter-palm": "heroes/mountain/HERO-MTN-S3-RAFTER-PALM.png",
     "hero.mountain.s3.pose.aerial.stonefall-knee": "heroes/mountain/HERO-MTN-S3-STONEFALL-KNEE.png",

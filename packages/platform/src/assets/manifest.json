@@ -21822,6 +21822,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.base.sheet.tireiron-walk": {
+      "url": "art/mountain-base-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 107,
+            "x1": 293,
+            "foot": 355
+          },
+          {
+            "x0": 100,
+            "y0": 108,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 108,
+            "y0": 101,
+            "x1": 255,
+            "foot": 355
+          },
+          {
+            "x0": 82,
+            "y0": 103,
+            "x1": 294,
+            "foot": 355
+          },
+          {
+            "x0": 95,
+            "y0": 108,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 98,
+            "x1": 267,
+            "foot": 355
+          }
+        ],
+        "scale": 1.191
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.pose.aerial.cornerstone-sweep": {
       "url": "art/mountain-cornerstone-sweep.webp",
       "sheet": {
