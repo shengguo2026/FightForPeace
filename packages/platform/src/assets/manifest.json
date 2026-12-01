@@ -18542,6 +18542,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.sheet.baton-walk": {
+      "url": "art/fire-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 81,
+            "x1": 309,
+            "foot": 355
+          },
+          {
+            "x0": 120,
+            "y0": 83,
+            "x1": 279,
+            "foot": 355
+          },
+          {
+            "x0": 127,
+            "y0": 82,
+            "x1": 259,
+            "foot": 355
+          },
+          {
+            "x0": 100,
+            "y0": 93,
+            "x1": 302,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 93,
+            "x1": 271,
+            "foot": 355
+          },
+          {
+            "x0": 147,
+            "y0": 93,
+            "x1": 295,
+            "foot": 355
+          }
+        ],
+        "scale": 1.183
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.fire.sheet.breaker-pickup": {
       "url": "art/fire-breaker-pickup.webp",
       "sheet": {

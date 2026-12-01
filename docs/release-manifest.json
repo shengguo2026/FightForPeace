@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 2,
   "rulesHash": 1643004024,
-  "contentHash": 1176320837,
+  "contentHash": 911572219,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-recipes": 2092680865,
@@ -412,6 +412,7 @@
     "hero.fire.sheet.axe": "heroes/fire/HERO-FIR-AXE.png",
     "hero.fire.sheet.axe-walk": "heroes/fire/HERO-FIR-AXE-WALK.png",
     "hero.fire.sheet.baton": "heroes/fire/HERO-FIR-BATON.png",
+    "hero.fire.sheet.baton-walk": "heroes/fire/HERO-FIR-BATON-WALK.png",
     "hero.fire.sheet.cudgel": "heroes/fire/HERO-FIR-CUDGEL.png",
     "hero.fire.sheet.hammer": "heroes/fire/HERO-FIR-HAMMER.png",
     "hero.fire.sheet.hammer-walk": "heroes/fire/HERO-FIR-HAMMER-WALK.png",
