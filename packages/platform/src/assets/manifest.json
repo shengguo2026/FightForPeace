@@ -33906,6 +33906,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.wind.base.sheet.baton-walk": {
+      "url": "art/wind-base-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 77,
+            "x1": 299,
+            "foot": 355
+          },
+          {
+            "x0": 123,
+            "y0": 83,
+            "x1": 273,
+            "foot": 355
+          },
+          {
+            "x0": 130,
+            "y0": 79,
+            "x1": 259,
+            "foot": 355
+          },
+          {
+            "x0": 100,
+            "y0": 91,
+            "x1": 302,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 91,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 140,
+            "y0": 91,
+            "x1": 279,
+            "foot": 355
+          }
+        ],
+        "scale": 1.197
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.wind.base.sheet.hammer": {
       "url": "art/wind-base-hammer.webp",
       "sheet": {
