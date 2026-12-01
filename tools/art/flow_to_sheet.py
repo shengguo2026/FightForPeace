@@ -23,6 +23,26 @@ while q:
         ny, nx = y+dy, x+dx
         if 0 <= ny < H and 0 <= nx < W and bgish[ny, nx] and not bg[ny, nx]:
             bg[ny, nx] = True; q.append((ny, nx))
+# enclosed gaps (between an arm and the body): pure white pockets of some size
+pure = (a.min(axis=2) >= 246) & ~bg
+seen = np.zeros((H, W), bool)
+for y0, x0 in zip(*np.nonzero(pure)):
+    if seen[y0, x0]:
+        continue
+    comp = [(y0, x0)]
+    seen[y0, x0] = True
+    k = 0
+    while k < len(comp):
+        y, x = comp[k]
+        k += 1
+        for dy, dx in ((1,0),(-1,0),(0,1),(0,-1)):
+            ny, nx = y+dy, x+dx
+            if 0 <= ny < H and 0 <= nx < W and pure[ny, nx] and not seen[ny, nx]:
+                seen[ny, nx] = True
+                comp.append((ny, nx))
+    if len(comp) >= 120:
+        ys, xs = zip(*comp)
+        bg[list(ys), list(xs)] = True
 rgba = np.dstack([a, np.where(bg, 0, 255)]).astype(np.uint8)
 fig = Image.fromarray(rgba, 'RGBA')
 out = Image.new('RGBA', (1536, 1024), (0, 0, 0, 0))
