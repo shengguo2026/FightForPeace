@@ -80,6 +80,23 @@ describe('M31a Stage 4 art', () => {
     }
   });
 
+  test('no Stage 4 kit vanishes in any state (Guo 2026-12-01: the Combo Breaker)', () => {
+    const kits = ENEMIES.filter((k) => S4.some((b) => k.id === b || k.id.startsWith(`${b}-`)));
+    for (const k of kits)
+      for (const st of Object.values(MoveState))
+        for (const action of [-1, 0, 1])
+          for (const t of [0, 20]) {
+            const f = enemy(k.id, st);
+            f.action = action;
+            f.stateFrame = t;
+            drawable(f);
+          }
+    expect(pick.fighter(enemy('grappler', MoveState.Breaker), 0)).toMatchObject({
+      sheet: 'enemy.grappler.sheet.idle',
+      cell: 4,
+    });
+  });
+
   test('every action of every Stage 4 kit is drawn with its own pose in every phase', () => {
     for (const id of S4) {
       const k = ENEMIES.find((e) => e.id === id)!;
@@ -183,6 +200,17 @@ describe('M31a Stage 4 art', () => {
       expect(pick.fighter(hero, 0)!.sheet).toBe(sheet.replace('.sheet.', '.base.sheet.'));
       pick.setOutfit('s3');
     }
+    pick.setOutfit('base');
+  });
+
+  test('a delivered tool walk sheet replaces the tool drawn in hand (Guo 2026-12-01)', () => {
+    const w = createWorld(1, { heroes: ['mountain'] });
+    const hero = heroOf(w, 0)!;
+    pick.setOutfit('s3');
+    hero.wkit = WEAPONS.findIndex((x) => x.id === 'road-baton');
+    hero.state = MoveState.Walk;
+    expect(pick.fighter(hero, 0)!.sheet).toBe('hero.mountain.sheet.baton-walk');
+    expect(pick.heldProp(hero)).toBeNull();
     pick.setOutfit('base');
   });
 

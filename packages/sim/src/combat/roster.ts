@@ -13,6 +13,14 @@ export const ENEMY_ROUTE_BASE = 32;
 /** Armed kits (M6): hero kit code 1024 + kit × 16 + weapon, enemy kit code 2048 + …. */
 export const ARMED_HERO_BASE = 1024;
 export const ARMED_ENEMY_BASE = 2048;
+/**
+ * Guo 2026-12-01 (M31a playtest): weapon 16 and later (Stage 3 onwards) no longer fit the
+ * four weapon bits above, so their codes decoded as another kit's weapon and a thrown Tire
+ * Iron or Wood Axe never hit. They use a wide code: base + kit × 256 + weapon. Codes of
+ * weapons 0-15 are unchanged (every earlier replay keeps its hash).
+ */
+export const ARMED_WIDE_HERO_BASE = 1 << 16;
+export const ARMED_WIDE_ENEMY_BASE = 1 << 20;
 
 /** The fighter's own kit: its hero definition, or its enemy kit. */
 export function baseKit(f: { team: string; hero: number }): HeroDef | undefined {
@@ -32,6 +40,11 @@ export function kitOf(f: { team: string; hero: number; wkit?: number }): HeroDef
 
 /** Route-log code of an action that connected: kit code × 64 + action index. */
 export function routeCode(team: string, kit: number, action: number, wkit = -1): number {
+  if (wkit >= 16)
+    return (
+      ((team === 'hero' ? ARMED_WIDE_HERO_BASE : ARMED_WIDE_ENEMY_BASE) + kit * 256 + wkit) * 64 +
+      action
+    );
   if (wkit >= 0)
     return ((team === 'hero' ? ARMED_HERO_BASE : ARMED_ENEMY_BASE) + kit * 16 + wkit) * 64 + action;
   return (team === 'hero' ? kit : ENEMY_ROUTE_BASE + kit) * 64 + action;
@@ -49,6 +62,11 @@ export function routeCodeOf(
 export function routeAction(code: number): ActionDef | undefined {
   const k = Math.trunc(code / 64);
   const i = code % 64;
+  if (k >= ARMED_WIDE_HERO_BASE) {
+    const enemy = k >= ARMED_WIDE_ENEMY_BASE;
+    const rel = k - (enemy ? ARMED_WIDE_ENEMY_BASE : ARMED_WIDE_HERO_BASE);
+    return kitOf({ team: enemy ? 'enemy' : 'hero', hero: rel >> 8, wkit: rel & 255 })?.actions[i];
+  }
   if (k >= ARMED_HERO_BASE) {
     const enemy = k >= ARMED_ENEMY_BASE;
     const rel = k - (enemy ? ARMED_ENEMY_BASE : ARMED_HERO_BASE);

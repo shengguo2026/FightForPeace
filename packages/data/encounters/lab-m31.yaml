@@ -15,6 +15,7 @@ arenas:
     name: 'M31 Trial: Road Blocker'
     area: fields
     width: 2880
+    food: stage
     scenery:
       items:
         - { weapon: tire-iron, x: 700, z: 800 }
@@ -31,6 +32,7 @@ arenas:
     name: 'M31 Trial: Baton Interceptor'
     area: courtyard
     width: 2880
+    food: stage
     scenery:
       items:
         - { weapon: road-baton, x: 700, z: 800 }
@@ -45,6 +47,7 @@ arenas:
     name: 'M31 Trial: Bike Pursuer'
     area: fields
     width: 2880
+    food: stage
     scenery:
       items:
         - { weapon: road-baton, x: 700, z: 800 }
@@ -57,6 +60,7 @@ arenas:
     name: 'M31 Trial: Restraint Controller'
     area: canal
     width: 2880
+    food: stage
     scenery:
       items:
         - { weapon: road-baton, x: 700, z: 800 }
@@ -70,6 +74,7 @@ arenas:
     name: 'M31 Trial: Convoy Breaker'
     area: mill
     width: 2880
+    food: stage
     scenery:
       items:
         - { weapon: tire-iron, x: 700, z: 800 }
@@ -83,6 +88,7 @@ arenas:
     name: 'M31 Trial: Counter Grappler'
     area: courtyard
     width: 2880
+    food: stage
     scenery:
       items:
         - { weapon: electrolyte-drink, x: 600, z: 920 }
@@ -96,6 +102,7 @@ arenas:
     name: "M31 Lab: Soren's Line"
     area: fields
     width: 2880
+    food: stage
     scenery:
       items:
         - { weapon: road-baton, x: 700, z: 760 }
@@ -109,6 +116,7 @@ arenas:
     name: "M31 Lab: Chen Yue's Hold"
     area: courtyard
     width: 2880
+    food: stage
     scenery:
       items:
         - { weapon: tire-iron, x: 700, z: 760 }
@@ -125,6 +133,7 @@ arenas:
     name: 'M31 Lab: Roadside Impact Network'
     area: fields
     width: 3360
+    food: stage
     scenery:
       items:
         - { weapon: tire-iron, x: 700, z: 760 }
@@ -168,6 +177,7 @@ arenas:
     name: 'M31 Lab: Chain of Custody'
     area: courtyard
     width: 2880
+    food: stage
     heroX: 900
     scenery:
       items:
@@ -290,6 +300,7 @@ arenas:
     name: 'M31 Lab: Changling Road Crew'
     area: fields
     width: 3360
+    food: stage
     scenery:
       items:
         - { weapon: road-baton, x: 700, z: 760 }
@@ -318,6 +329,7 @@ arenas:
     name: 'M31 Lab: Kael, Measured Pursuit'
     area: courtyard
     width: 2880
+    food: stage
     heroX: 600
     scenery:
       items:
@@ -330,6 +342,7 @@ arenas:
     name: 'M31 Lab: Kael, Chain Control'
     area: courtyard
     width: 2880
+    food: stage
     heroX: 600
     scenery:
       items:
@@ -342,6 +355,7 @@ arenas:
     name: 'M31 Lab: Kael, Burdened Resolve'
     area: courtyard
     width: 2880
+    food: stage
     heroX: 600
     scenery:
       items:
@@ -354,6 +368,7 @@ arenas:
     name: 'M31 Lab: The Weight He Carries'
     area: courtyard
     width: 2880
+    food: stage
     heroX: 500
     scenery:
       items:

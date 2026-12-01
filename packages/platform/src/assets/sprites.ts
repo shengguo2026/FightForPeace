@@ -230,10 +230,40 @@ export type HeldProp = SpriteFrame & {
   dy: number;
   mirror?: boolean;
   walk?: { dx: number; dy: number; angle?: number };
+  /** The grip point on the prop picture (0..1 of its cell); default its centre. */
+  ox?: number;
+  oy?: number;
+  /**
+   * Per cell of the walk sheet: the hand point and tilt (Guo 2026-12-01: a tool or a meal
+   * carried while walking swings with the back hand instead of floating at the hip).
+   */
+  walkCells?: { dx: number; dy: number; angle: number }[];
 };
 
 /** M28: carried food is held close against the body, at the hands of each pose. */
 const FOOD_GRIP = { scale: 0.26, angle: 0, dx: 34, dy: 170, walk: { dx: 26, dy: 125 } } as const;
+
+/**
+ * Guo 2026-12-01 (M31a playtest): the hand points of the hero sheets, in body pixels from
+ * the feet (both outfits share the poses). FRONT_HAND is the lead fist of the idle guard;
+ * the walk cycle swings the back hand from behind (cells 0 and 3) to the hip (2 and 5).
+ */
+const FRONT_HAND: Record<string, { dx: number; dy: number }> = {
+  mountain: { dx: 84, dy: 176 },
+  river: { dx: 64, dy: 222 },
+  wind: { dx: 80, dy: 256 },
+  fire: { dx: 66, dy: 228 },
+};
+const BACK_HAND_Y: Record<string, number> = { mountain: 150, river: 165, wind: 167, fire: 172 };
+const WALK_BACK_HAND_X = [-85, -68, -40, -88, -70, -42];
+const WALK_SWING = [0.3, 0.15, -0.1, 0.3, 0.15, -0.1];
+
+/** The back-hand carry of a walk cycle for one hero, the prop tilted by `angle` at rest. */
+function backHandWalk(hero: string, angle: number, facing = 1): HeldProp['walkCells'] {
+  const y = BACK_HAND_Y[hero];
+  if (y === undefined) return undefined;
+  return WALK_BACK_HAND_X.map((dx, i) => ({ dx, dy: y, angle: angle + facing * WALK_SWING[i]! }));
+}
 
 /** M28: Stage 3 food carried in hand (prop.s3-food cells), drawn over the plain poses. */
 const S3_FOOD_HELD: Record<string, HeldProp> = {
@@ -253,8 +283,27 @@ const S4_FOOD_HELD: Record<string, HeldProp> = {
 
 const S2_HELD: Record<string, HeldProp> = {
   // M31a: the Stage 4 tools while walking (prop.s4-weapons: 0 baton, 2 tire iron).
-  'road-baton': { sheet: 'prop.s4-weapons', cell: 0, scale: 0.4, angle: 0.5, dx: 34, dy: 130 },
-  'tire-iron': { sheet: 'prop.s4-weapons', cell: 2, scale: 0.45, angle: 0.5, dx: 34, dy: 130 },
+  // Gripped at the handle (ox, oy) and hanging from the back hand (backHandWalk).
+  'road-baton': {
+    sheet: 'prop.s4-weapons',
+    cell: 0,
+    scale: 0.4,
+    angle: 1.3,
+    dx: -80,
+    dy: 150,
+    ox: 0.26,
+    oy: 0.4,
+  },
+  'tire-iron': {
+    sheet: 'prop.s4-weapons',
+    cell: 2,
+    scale: 0.45,
+    angle: -1.8,
+    dx: -80,
+    dy: 150,
+    ox: 0.73,
+    oy: 0.4,
+  },
   'service-lance': { sheet: 'prop.s2-lance', cell: 2, scale: 0.8, angle: 0.1, dx: 30, dy: 200 },
   'six-round-sidearm': {
     sheet: 'prop.s2-firearms',
@@ -822,7 +871,15 @@ function loop(meta: SheetMeta | undefined, frame: number, fps: number, cells?: n
 export type HeroOutfit = 'base' | 's3';
 
 /** Stage 3 armed walks, drawn in the Stage 3 outfit (no S3 twin needed). */
-const S3_NATIVE_WALKS = new Set(['hike-walk', 'axe-walk', 'hammer-walk', 'hookstaff-walk']);
+const S3_NATIVE_WALKS = new Set([
+  'hike-walk',
+  'axe-walk',
+  'hammer-walk',
+  'hookstaff-walk',
+  // Guo 2026-12-01: the Stage 4 tool walks (Google Flow, flow_prompts_stage4_tool_walks.md).
+  'baton-walk',
+  'tireiron-walk',
+]);
 
 export class SpritePicker {
   constructor(private readonly assets: AssetRegistry) {}
@@ -1257,10 +1314,28 @@ export class SpritePicker {
         // M19 visible counter stances (Iron Measure, Jackal's Measure) before an action runs.
         if (f.state === MoveState.Counter && art === 'kael') return s('resolve', 0);
         if (f.state === MoveState.Counter)
-          return s('stance', 0) ?? s('unbound-b', 0) ?? s('attack', 0);
+          return (
+            s('stance', 0) ??
+            s('unbound-b', 0) ??
+            s('attack', 0) ??
+            // M31a kits without a stance sheet: the guard of their idle or defense sheet.
+            s('defense', 0) ??
+            s(idle.sheet, idle.idle[0]!)
+          );
         if (a && WEAPON_POSES[a.id]) return s('attack-c', [2, 3, 5][p]!) ?? s('attack', p);
-        return s('attack', (a && RUSH.has(a.id) ? 3 : 0) + p);
+        return s('attack', (a && RUSH.has(a.id) ? 3 : 0) + p) ?? s(idle.sheet, idle.idle[0]!);
       }
+      // Guo 2026-12-01 (M31a playtest): the Counter Grappler vanished for a moment when a
+      // combo set off its Combo Breaker (no pose for that state). The shove of its IDLE
+      // sheet, Kael's step-out from DEFENSE; any other kit falls back to its idle.
+      case MoveState.Breaker:
+        if (art === 'grappler') return s('idle', 4);
+        if (art === 'kael') return s('defense', 3);
+        return s('idle-walk', 0) ?? s(idle.sheet, idle.idle[0]!);
+      case MoveState.CounterMiss:
+        if (art === 'grappler') return s('idle', 2);
+        if (art === 'kael') return s('defense', 2);
+        return s('idle-walk', 0) ?? s(idle.sheet, idle.idle[0]!);
       case MoveState.Blockstun:
         if (art === 'garran') return s('defense', f.item !== 0 ? 1 : 5);
         if (art === 'kael') return s('defense', 1);
@@ -1319,9 +1394,9 @@ export class SpritePicker {
         if (react === 'hit') return s('hit', HIT_SURRENDER.has(art) ? 5 : 3);
         return s(exitSheet, f.stateFrame < 40 ? exit.surrender : exit.kneel) ?? s(react, 3);
       case MoveState.PhaseShift:
-        return s('phase', 0) ?? s('idle-walk', 0);
+        return s('phase', 0) ?? s('idle-walk', 0) ?? s(idle.sheet, idle.idle[0]!);
       default:
-        return s('idle-walk', 0);
+        return s('idle-walk', 0) ?? s(idle.sheet, idle.idle[0]!);
     }
   }
 
@@ -1342,7 +1417,13 @@ export class SpritePicker {
       return { sheet: 'prop.handwheel', cell: 1, scale: 0.3, angle: 0, dx: 55, dy: 185 };
     // M28: Stage 3 food is held in front of the chest on the plain poses.
     const food = S3_FOOD_HELD[weapon.id] ?? S4_FOOD_HELD[weapon.id];
-    if (food && this.has(food.sheet)) return food;
+    if (food && this.has(food.sheet)) {
+      // Guo 2026-12-01: held in the lead fist (not floating at the chest), and swung in the
+      // back hand while walking.
+      const hand = FRONT_HAND[hero.id];
+      if (!hand) return food;
+      return { ...food, ...hand, oy: 0.7, walkCells: backHandWalk(hero.id, 0, -1) };
+    }
     if (PROP_ONLY.has(weapon.id)) {
       const held = S2_HELD[weapon.id];
       if (held && this.has(held.sheet)) return held;
@@ -1353,7 +1434,10 @@ export class SpritePicker {
     const walking = f.state === MoveState.Walk && !this.has(`${base}.${stance?.walk}`);
     if (stance && (walking || !this.has(`${base}.${stance.sheet}`))) {
       const held = S2_HELD[weapon.id];
-      if (held && this.has(held.sheet)) return held;
+      if (held && this.has(held.sheet))
+        return held.ox === undefined
+          ? held
+          : { ...held, walkCells: backHandWalk(hero.id, held.angle, Math.sign(held.angle)) };
     }
     return null;
   }

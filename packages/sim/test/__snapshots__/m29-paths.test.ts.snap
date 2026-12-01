@@ -81,10 +81,10 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard,
 {
   "continues": 2,
   "habit": 0,
-  "lastRunMinutes": 18,
+  "lastRunMinutes": 10,
   "overall": "C",
   "restarts": 2,
-  "totalMinutes": 38,
+  "totalMinutes": 30,
 }
 `;
 
@@ -94,8 +94,8 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard,
   "habit": 0,
   "lastRunMinutes": 10,
   "overall": "C",
-  "restarts": 0,
-  "totalMinutes": 10,
+  "restarts": 4,
+  "totalMinutes": 48,
 }
 `;
 
@@ -103,21 +103,21 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard,
 {
   "continues": 2,
   "habit": 0,
-  "lastRunMinutes": 19,
+  "lastRunMinutes": 10,
   "overall": "C",
-  "restarts": 2,
-  "totalMinutes": 38,
+  "restarts": 1,
+  "totalMinutes": 19,
 }
 `;
 
 exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, fire 1`] = `
 {
   "continues": 3,
-  "habit": 0,
-  "lastRunMinutes": 10,
+  "habit": 2,
+  "lastRunMinutes": 9,
   "overall": "C",
-  "restarts": 16,
-  "totalMinutes": 148,
+  "restarts": 8,
+  "totalMinutes": 76,
 }
 `;
 

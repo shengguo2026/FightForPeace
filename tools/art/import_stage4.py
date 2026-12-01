@@ -83,6 +83,32 @@ NPCS = {
     "annex": ("NPC-S4-ANNEX.png", "NPC-S4-ANNEX-WALK.png"),
 }
 NPC_HEIGHT = 290
+# Guo 2026-12-01 (M31a playtest): sheets drawn in another shade of the same outfit, matched
+# to the colours of the kit's idle (Soren's WALK came out in a lighter, washed-out denim and
+# his outfit changed between walking and fighting). Sheet -> reference sheet.
+COLOUR_MATCH = {"soren-walk": "soren-idle"}
+
+
+def colour_match(name: str, ref: str) -> None:
+    """Moves the cloth (bluish) pixels of `name` to the mean and spread of `ref`'s."""
+    import numpy as np
+    from PIL import Image
+
+    out = import_art.OUT_DIR / f"{name}.webp"
+    a = np.array(Image.open(out).convert("RGBA")).astype(float)
+    r = np.array(Image.open(import_art.OUT_DIR / f"{ref}.webp").convert("RGBA")).astype(float)
+
+    def cloth(x):
+        return (x[..., 3] > 0) & (x[..., 2] > x[..., 0] + 10)
+
+    ma, mr = cloth(a), cloth(r)
+    src, dst = a[..., :3][ma], r[..., :3][mr]
+    rgb = a[..., :3]
+    rgb[ma] = np.clip((src - src.mean(0)) / src.std(0) * dst.std(0) * 1.15 + dst.mean(0), 0, 255)
+    a[..., :3] = rgb
+    Image.fromarray(a.astype(np.uint8)).save(
+        out, "WEBP", quality=import_art.WEBP_QUALITY, alpha_quality=90, method=6
+    )
 PROPS3 = ["WEAPONS", "FOOD", "EVIDENCE", "ROADSIDE", "WAYSTATION", "FACILITY", "MARKS"]
 PROPS2 = ["CONVOY"]
 
@@ -120,6 +146,8 @@ def main() -> None:
                     continue
                 key = suffix.lower()
                 entry = import_art.convert(p, f"{kit}-{key}")
+                if f"{kit}-{key}" in COLOUR_MATCH:
+                    colour_match(f"{kit}-{key}", COLOUR_MATCH[f"{kit}-{key}"])
                 if scale is None:
                     scale = fit(entry, 0, target)
                     print(f"{kit}: scale {scale}")
@@ -149,6 +177,19 @@ def main() -> None:
                     entry["sheet"]["scale"] = fit(entry, 1, stand)
                     print(f"{hero} {twin}.{key}: scale {entry['sheet']['scale']}")
                     assets[f"hero.{hero}.{twin}.{key}"] = prov(entry, f"{folder}/{p.name}")
+                # Guo 2026-12-01: optional tool walk cycles (HERO-*-BATON-WALK and the BASE
+                # twin), fitted from contact cell 0 to the hero's walk; without one the plain
+                # walk is drawn with the tool in the back hand.
+                walk = assets.get(f"hero.{hero}.s3.sheet.walk") or assets[f"hero.{hero}.sheet.walk"]
+                stride = height(walk, 0) * walk["sheet"].get("scale", 1)
+                for twin, stem in (("sheet", f"{prefix}-{suffix}-WALK"), ("base.sheet", f"{prefix}-BASE-{suffix}-WALK")):
+                    p = import_art.source(base, folder, stem)
+                    if p is None:
+                        continue
+                    name = f"{hero}-{key}-walk" if twin == "sheet" else f"{hero}-base-{key}-walk"
+                    entry = import_art.convert(p, name)
+                    entry["sheet"]["scale"] = fit(entry, 0, stride)
+                    assets[f"hero.{hero}.{twin}.{key}-walk"] = prov(entry, f"{folder}/{p.name}")
     if want("npcs"):
         for key, (pose, walk) in NPCS.items():
             entry = import_stage2.grid_sheet(base / "npcs" / pose, f"npc-s4-{key}", 3, 2, False)

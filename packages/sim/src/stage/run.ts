@@ -549,6 +549,13 @@ function placeHero(world: World, h: Fighter, beat: BeatDef): void {
     h.state = MoveState.Idle;
     h.stateFrame = 0;
     h.stun = 0;
+    // 2026-12-01: a hero launched into its protected air recovery as the beat changed
+    // stood up in the next beat still protected, so no enemy would ever attack it (found
+    // when Mara stood idle for minutes). The new beat starts every hero actionable.
+    h.protectedRecovery = false;
+    h.airRecover = false;
+    h.groundWindow = 0;
+    h.bounce = 0;
   }
   h.item = 0;
   h.wkit = -1;

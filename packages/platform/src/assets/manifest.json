@@ -14699,6 +14699,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.base.sheet.baton-walk": {
+      "url": "art/fire-base-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 90,
+            "x1": 252,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 91,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 141,
+            "y0": 85,
+            "x1": 251,
+            "foot": 355
+          },
+          {
+            "x0": 81,
+            "y0": 103,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 125,
+            "y0": 99,
+            "x1": 272,
+            "foot": 355
+          },
+          {
+            "x0": 134,
+            "y0": 96,
+            "x1": 249,
+            "foot": 355
+          }
+        ],
+        "scale": 1.223
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.fire.base.sheet.hammer": {
       "url": "art/fire-base-hammer.webp",
       "sheet": {
@@ -15347,6 +15399,58 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BASE-TIREIRON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.base.sheet.tireiron-walk": {
+      "url": "art/fire-base-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 90,
+            "x1": 252,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 91,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 139,
+            "y0": 85,
+            "x1": 254,
+            "foot": 355
+          },
+          {
+            "x0": 78,
+            "y0": 103,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 121,
+            "y0": 99,
+            "x1": 272,
+            "foot": 355
+          },
+          {
+            "x0": 131,
+            "y0": 96,
+            "x1": 254,
+            "foot": 355
+          }
+        ],
+        "scale": 1.223
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-TIREIRON-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -18542,6 +18646,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.sheet.baton-walk": {
+      "url": "art/fire-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 81,
+            "x1": 309,
+            "foot": 355
+          },
+          {
+            "x0": 120,
+            "y0": 83,
+            "x1": 279,
+            "foot": 355
+          },
+          {
+            "x0": 127,
+            "y0": 82,
+            "x1": 259,
+            "foot": 355
+          },
+          {
+            "x0": 100,
+            "y0": 93,
+            "x1": 302,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 93,
+            "x1": 271,
+            "foot": 355
+          },
+          {
+            "x0": 147,
+            "y0": 93,
+            "x1": 295,
+            "foot": 355
+          }
+        ],
+        "scale": 1.183
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.fire.sheet.breaker-pickup": {
       "url": "art/fire-breaker-pickup.webp",
       "sheet": {
@@ -20759,6 +20915,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.sheet.tireiron-walk": {
+      "url": "art/fire-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 81,
+            "x1": 309,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 83,
+            "x1": 279,
+            "foot": 355
+          },
+          {
+            "x0": 123,
+            "y0": 83,
+            "x1": 267,
+            "foot": 355
+          },
+          {
+            "x0": 97,
+            "y0": 93,
+            "x1": 302,
+            "foot": 355
+          },
+          {
+            "x0": 110,
+            "y0": 93,
+            "x1": 271,
+            "foot": 355
+          },
+          {
+            "x0": 121,
+            "y0": 93,
+            "x1": 267,
+            "foot": 355
+          }
+        ],
+        "scale": 1.183
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.fire.sheet.utilhook": {
       "url": "art/fire-utilhook.webp",
       "sheet": {
@@ -21012,6 +21220,58 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BASE-BATON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.baton-walk": {
+      "url": "art/mountain-base-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 123,
+            "y0": 107,
+            "x1": 293,
+            "foot": 355
+          },
+          {
+            "x0": 123,
+            "y0": 108,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 130,
+            "y0": 101,
+            "x1": 252,
+            "foot": 355
+          },
+          {
+            "x0": 103,
+            "y0": 103,
+            "x1": 295,
+            "foot": 355
+          },
+          {
+            "x0": 117,
+            "y0": 108,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 135,
+            "y0": 98,
+            "x1": 256,
+            "foot": 355
+          }
+        ],
+        "scale": 1.191
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-BATON-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -21663,6 +21923,58 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BASE-TIREIRON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.base.sheet.tireiron-walk": {
+      "url": "art/mountain-base-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 107,
+            "x1": 293,
+            "foot": 355
+          },
+          {
+            "x0": 100,
+            "y0": 108,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 108,
+            "y0": 101,
+            "x1": 255,
+            "foot": 355
+          },
+          {
+            "x0": 82,
+            "y0": 103,
+            "x1": 294,
+            "foot": 355
+          },
+          {
+            "x0": 95,
+            "y0": 108,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 98,
+            "x1": 267,
+            "foot": 355
+          }
+        ],
+        "scale": 1.191
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-TIREIRON-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -24705,6 +25017,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.sheet.baton-walk": {
+      "url": "art/mountain-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 117,
+            "y0": 105,
+            "x1": 292,
+            "foot": 355
+          },
+          {
+            "x0": 116,
+            "y0": 111,
+            "x1": 290,
+            "foot": 355
+          },
+          {
+            "x0": 125,
+            "y0": 101,
+            "x1": 252,
+            "foot": 355
+          },
+          {
+            "x0": 99,
+            "y0": 103,
+            "x1": 295,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 107,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 129,
+            "y0": 97,
+            "x1": 256,
+            "foot": 355
+          }
+        ],
+        "scale": 1.182
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.sheet.breaker-pickup": {
       "url": "art/mountain-breaker-pickup.webp",
       "sheet": {
@@ -26870,6 +27234,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.sheet.tireiron-walk": {
+      "url": "art/mountain-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 105,
+            "x1": 292,
+            "foot": 355
+          },
+          {
+            "x0": 99,
+            "y0": 111,
+            "x1": 290,
+            "foot": 355
+          },
+          {
+            "x0": 108,
+            "y0": 101,
+            "x1": 255,
+            "foot": 355
+          },
+          {
+            "x0": 82,
+            "y0": 103,
+            "x1": 295,
+            "foot": 355
+          },
+          {
+            "x0": 95,
+            "y0": 106,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 97,
+            "x1": 268,
+            "foot": 355
+          }
+        ],
+        "scale": 1.182
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.sheet.utilhook": {
       "url": "art/mountain-utilhook.webp",
       "sheet": {
@@ -27123,6 +27539,58 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-BASE-BATON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.baton-walk": {
+      "url": "art/river-base-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 113,
+            "y0": 78,
+            "x1": 302,
+            "foot": 355
+          },
+          {
+            "x0": 117,
+            "y0": 77,
+            "x1": 262,
+            "foot": 355
+          },
+          {
+            "x0": 129,
+            "y0": 66,
+            "x1": 265,
+            "foot": 355
+          },
+          {
+            "x0": 105,
+            "y0": 83,
+            "x1": 285,
+            "foot": 355
+          },
+          {
+            "x0": 115,
+            "y0": 84,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 122,
+            "y0": 80,
+            "x1": 255,
+            "foot": 355
+          }
+        ],
+        "scale": 1.138
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-BATON-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -27774,6 +28242,58 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-BASE-TIREIRON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.base.sheet.tireiron-walk": {
+      "url": "art/river-base-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 113,
+            "y0": 78,
+            "x1": 302,
+            "foot": 355
+          },
+          {
+            "x0": 112,
+            "y0": 77,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 122,
+            "y0": 66,
+            "x1": 265,
+            "foot": 355
+          },
+          {
+            "x0": 104,
+            "y0": 84,
+            "x1": 285,
+            "foot": 355
+          },
+          {
+            "x0": 108,
+            "y0": 84,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 81,
+            "x1": 261,
+            "foot": 355
+          }
+        ],
+        "scale": 1.138
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-TIREIRON-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -30967,6 +31487,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.river.sheet.baton-walk": {
+      "url": "art/river-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 76,
+            "x1": 300,
+            "foot": 355
+          },
+          {
+            "x0": 115,
+            "y0": 75,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 129,
+            "y0": 66,
+            "x1": 265,
+            "foot": 355
+          },
+          {
+            "x0": 106,
+            "y0": 84,
+            "x1": 282,
+            "foot": 355
+          },
+          {
+            "x0": 115,
+            "y0": 85,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 122,
+            "y0": 80,
+            "x1": 255,
+            "foot": 355
+          }
+        ],
+        "scale": 1.13
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.river.sheet.breaker-pickup": {
       "url": "art/river-breaker-pickup.webp",
       "sheet": {
@@ -33130,6 +33702,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.river.sheet.tireiron-walk": {
+      "url": "art/river-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 76,
+            "x1": 300,
+            "foot": 355
+          },
+          {
+            "x0": 112,
+            "y0": 75,
+            "x1": 262,
+            "foot": 355
+          },
+          {
+            "x0": 122,
+            "y0": 66,
+            "x1": 265,
+            "foot": 355
+          },
+          {
+            "x0": 105,
+            "y0": 84,
+            "x1": 282,
+            "foot": 355
+          },
+          {
+            "x0": 108,
+            "y0": 85,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 80,
+            "x1": 261,
+            "foot": 355
+          }
+        ],
+        "scale": 1.13
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.river.sheet.utilhook": {
       "url": "art/river-utilhook.webp",
       "sheet": {
@@ -33383,6 +34007,58 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-BASE-BATON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.baton-walk": {
+      "url": "art/wind-base-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 77,
+            "x1": 299,
+            "foot": 355
+          },
+          {
+            "x0": 123,
+            "y0": 83,
+            "x1": 273,
+            "foot": 355
+          },
+          {
+            "x0": 130,
+            "y0": 79,
+            "x1": 259,
+            "foot": 355
+          },
+          {
+            "x0": 100,
+            "y0": 91,
+            "x1": 302,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 91,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 140,
+            "y0": 91,
+            "x1": 279,
+            "foot": 355
+          }
+        ],
+        "scale": 1.197
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-BATON-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -34034,6 +34710,58 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-BASE-TIREIRON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.base.sheet.tireiron-walk": {
+      "url": "art/wind-base-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 100,
+            "y0": 77,
+            "x1": 299,
+            "foot": 355
+          },
+          {
+            "x0": 118,
+            "y0": 83,
+            "x1": 273,
+            "foot": 355
+          },
+          {
+            "x0": 125,
+            "y0": 79,
+            "x1": 264,
+            "foot": 355
+          },
+          {
+            "x0": 97,
+            "y0": 90,
+            "x1": 303,
+            "foot": 355
+          },
+          {
+            "x0": 109,
+            "y0": 91,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 121,
+            "y0": 91,
+            "x1": 266,
+            "foot": 355
+          }
+        ],
+        "scale": 1.197
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-TIREIRON-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -37355,6 +38083,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.wind.sheet.baton-walk": {
+      "url": "art/wind-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 78,
+            "x1": 313,
+            "foot": 355
+          },
+          {
+            "x0": 122,
+            "y0": 78,
+            "x1": 274,
+            "foot": 355
+          },
+          {
+            "x0": 128,
+            "y0": 78,
+            "x1": 265,
+            "foot": 355
+          },
+          {
+            "x0": 99,
+            "y0": 90,
+            "x1": 303,
+            "foot": 355
+          },
+          {
+            "x0": 113,
+            "y0": 92,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 149,
+            "y0": 91,
+            "x1": 313,
+            "foot": 355
+          }
+        ],
+        "scale": 1.202
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.wind.sheet.breaker-pickup": {
       "url": "art/wind-breaker-pickup.webp",
       "sheet": {
@@ -39565,6 +40345,58 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-TIREIRON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.sheet.tireiron-walk": {
+      "url": "art/wind-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 104,
+            "y0": 78,
+            "x1": 313,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 78,
+            "x1": 274,
+            "foot": 355
+          },
+          {
+            "x0": 121,
+            "y0": 78,
+            "x1": 264,
+            "foot": 355
+          },
+          {
+            "x0": 97,
+            "y0": 90,
+            "x1": 303,
+            "foot": 355
+          },
+          {
+            "x0": 109,
+            "y0": 92,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 121,
+            "y0": 91,
+            "x1": 266,
+            "foot": 355
+          }
+        ],
+        "scale": 1.202
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-TIREIRON-WALK.png",
         "tool": "Codex image generation"
       }
     },

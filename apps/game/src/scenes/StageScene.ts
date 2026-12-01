@@ -769,15 +769,19 @@ export class StageScene extends Phaser.Scene {
     this.heldKeep.add(f.id);
     const sp = this.sprite(this.heldSprites, f.id, hold.sheet);
     sp.setTexture(hold.sheet, hold.cell);
-    sp.setOrigin(0.5, 0.5);
+    // The grip point mirrors with the picture when it is drawn flipped.
+    const flip = (f.facing === -1) !== (hold.mirror ?? false);
+    sp.setOrigin(flip ? 1 - (hold.ox ?? 0.5) : (hold.ox ?? 0.5), hold.oy ?? 0.5);
     sp.setScale(hold.scale * body.scaleX);
     // M28: while walking the hands hang lower, so the prop follows them (its walk grip).
+    // Guo 2026-12-01: where the walk cycle's hand points are known, it follows the hand.
     const walking = f.state === MoveState.Walk;
-    const grip = walking && hold.walk ? hold.walk : hold;
+    const swing = walking ? hold.walkCells?.[Number(body.frame.name) % 6] : undefined;
+    const grip = swing ?? (walking && hold.walk ? hold.walk : hold);
     sp.setRotation(f.facing * (grip.angle ?? hold.angle));
-    sp.setFlipX((f.facing === -1) !== (hold.mirror ?? false));
+    sp.setFlipX(flip);
     // Small bob while walking so the carried prop moves with the stride.
-    const bob = walking ? Math.abs(((frame % 20) - 10) / 10) * 6 : 0;
+    const bob = walking && !swing ? Math.abs(((frame % 20) - 10) / 10) * 6 : 0;
     sp.setPosition(p.x + f.facing * grip.dx * body.scaleX, p.z - p.y - grip.dy * body.scaleX + bob);
     sp.setAlpha(body.alpha);
     sp.setDepth(body.depth + 0.0001);
