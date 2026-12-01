@@ -4,9 +4,10 @@ import { Cheat } from '../src/cheats/cheats';
 import { type FrameInput, MoveState, Special, type Fighter, type World } from '../src/world/types';
 import { createWorld, hashWorld, heroOf, step } from '../src/world/world';
 import { ARENAS, PROFILES } from '../src/enemies/data';
-import { ENEMIES, kitOf } from '../src/combat/roster';
+import { ENEMIES, kitOf, routeAction, routeCode } from '../src/combat/roster';
 import { WEAPONS } from '../src/combat/armory';
-import { claim } from '../src/combat/held';
+import { claim, spawnItem } from '../src/combat/held';
+import { enterBeat } from '../src/stage/run';
 import { dealDamage } from '../src/combat/damage';
 import { startStagger } from '../src/enemies/boss';
 import { snapshotWorld, restoreWorld } from '../src/net/snapshot';
@@ -526,5 +527,63 @@ describe('Chain of custody (Stage 4 §7)', () => {
       step(copy, [botInput(copy)]);
     }
     expect(hashWorld(copy)).toBe(hashWorld(a));
+  });
+});
+
+describe('M31a playtest fixes (Guo 2026-12-01)', () => {
+  test('every weapon action route code names its own action (weapons 16 and later)', () => {
+    for (const team of ['hero', 'enemy'] as const)
+      for (const kit of [0, 3, ENEMIES.length - 1])
+        WEAPONS.forEach((wdef, wkit) => {
+          const owner = { team, hero: kit, wkit };
+          kitOf(owner)?.actions.forEach((a, i) => {
+            expect(routeAction(routeCode(team, kit, i, wkit)), `${team} ${kit} ${wdef.id}`).toBe(a);
+          });
+        });
+    // Codes of the first sixteen weapons never changed (replay hashes).
+    expect(routeCode('hero', 1, 2, 15)).toBe((1024 + 16 + 15) * 64 + 2);
+  });
+
+  test('a thrown Folding Road Baton and Tire Iron hit the crew', () => {
+    for (const id of ['road-baton', 'tire-iron']) {
+      const w = lab('lab-m31-blocker');
+      arrive(w);
+      idle(w, 30);
+      const h = heroOf(w, 0)!;
+      const e = w.bodies.find((b) => b.team === 'enemy')!;
+      claim(
+        w,
+        h,
+        spawnItem(
+          w,
+          WEAPONS.findIndex((x) => x.id === id),
+          0,
+          0,
+        ),
+      );
+      h.x = e.x - fx(300);
+      h.z = e.z;
+      h.facing = 1;
+      const hp = e.health;
+      step(w, [PRESS]);
+      for (let i = 0; i < 60 && e.health === hp; i += 1) {
+        e.x = h.x + fx(300);
+        e.z = h.z;
+        step(w, [IDLE]);
+      }
+      expect(e.health, id).toBeLessThan(hp);
+    }
+  });
+
+  test('a hero still in protected air recovery starts the next beat actionable', () => {
+    const w = createWorld(7, { stage: 'storm', difficulty: 'medium', heroes: ['mountain'] });
+    const h = heroOf(w, 0)!;
+    h.state = MoveState.Launched;
+    h.protectedRecovery = true;
+    h.airRecover = true;
+    enterBeat(w, 1);
+    expect(h.state).toBe(MoveState.Idle);
+    expect(h.protectedRecovery).toBe(false);
+    expect(h.airRecover).toBe(false);
   });
 });

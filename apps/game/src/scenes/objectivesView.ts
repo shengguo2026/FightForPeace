@@ -300,7 +300,15 @@ export class ObjectivesView {
           g.fillRect(d.x + ox, d.z + oz, 22, 10);
       }
       label(d.x, d.z - 104, say(`m25.case.${d.id}`), '#ffffff', 18);
-      label(d.x, d.z - 82, say(`m25.case.state.${c.state}`), disturbed ? '#ffb3a3' : '#dddddd', 16);
+      // Guo 2026-12-01: a disturbed Stage 4 case read "Disturbed" twice (state and outcome);
+      // its state line names what to do instead (hold Interact to recover, then seal).
+      label(
+        d.x,
+        d.z - 82,
+        say(s4 && c.state === CaseState.Disturbed ? 'm25.hold.4' : `m25.case.state.${c.state}`),
+        disturbed ? '#ffb3a3' : '#dddddd',
+        16,
+      );
       // M30: the bridge anchor names its own outcomes (Secure, Stabilized, Threatened);
       // M31a: the sealed originals (Secure, Disturbed, Recovered) and the convoy recorder
       // (Intact, Damaged, Lost) name theirs too, in every state.

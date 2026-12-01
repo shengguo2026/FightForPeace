@@ -500,3 +500,15 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **What happened:** the builder review first stated that score and Credits never count a rival's withdrawal. The stage score table has a `fled` value, and a withdrawing rival is a fleeing fighter, so a Stage 4 stage run would have paid for it.
 - **Fix:** the review now makes it an M31b condition (exclude a rival's withdrawal from the score, with a test).
 - **Rule:** every "cannot" in a review names the code or test that makes it true; where none exists, it is a condition for a later milestone, not a pass.
+
+### Q4 · A packed code needs a test at the edge of every field
+
+- **What happened:** route codes packed the weapon into four bits (kit × 16 + weapon). Since Stage 3 there are more than sixteen weapons, so weapon 16 onwards decoded as another kit's weapon: thrown tools flew through enemies and food did damage (Guo's M31a playtest). The Stage 3 and Storm balance tables had been recorded with the broken throws.
+- **Fix:** weapons from 16 on use a wide code (base + kit × 256 + weapon); codes of weapons 0 to 15 are unchanged, so every golden replay keeps its hash. A test decodes the code of every action of every weapon for heroes and enemies.
+- **Rule:** any packed number gets a round-trip test over the whole registry, so a registry that grows past a field fails a test instead of a playtest.
+
+### Q5 · A state change outside the reaction code must clear the reaction flags
+
+- **What happened:** with throws fixed, the Storm bot stalled at Mara: the hero had been launched into its protected air recovery just as the beat changed, and the beat start set it Idle without clearing `protectedRecovery`, so no enemy would ever attack it. Similarly, the Counter Grappler's Combo Breaker had no pose and vanished.
+- **Fix:** `placeHero` clears the protection flags; every enemy state falls back to the kit's idle pose, and a test draws every Stage 4 kit in every state.
+- **Rule:** code that sets a fighter's state directly resets every flag the reaction code would have cleared; a sprite test covers every state, not only the expected ones.

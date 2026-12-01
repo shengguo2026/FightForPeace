@@ -2338,3 +2338,42 @@ Every room opens from the Lab: `http://localhost:5173/?lab`, press **F1**, pick 
 18. **Earlier stages unchanged:** play a Stage 3 room (`?stage=3&difficulty=medium&beat=2`) and an M27 Lab room: nothing should feel different from 0.30.0.
 
 Write down anything that looks too big or too small (each Stage 4 kit was fitted once from its idle to its role's height), any pose that looks wrong, and any sound that is wrong or too loud.
+
+## M31a playtest fixes (0.31.0, Guo's findings of 2026-12-01)
+
+What's fixed:
+
+- **Tools while walking:** the Folding Road Baton and the Tire Iron now hang from the back hand and swing with it through the walk cycle (before they floated at the hip). Carried food sits in the lead fist when standing and swings in the back hand while walking (before it floated in front of the chest). This applies to the Stage 3 and Storm food too.
+- **Thrown weapons hit again:** every weapon from Stage 3 onwards (Wood Axe, Quarry Hammer, Hookstaff, cudgel, Folding Road Baton, Tire Iron, …) was thrown with the wrong weapon's numbers, so the throw passed through enemies, while food did damage it should not do. Throws now hit; food is handed over and never hurts.
+- **Counter Grappler no longer vanishes:** its Combo Breaker had no pose; it now shoves with open palms. Kael's Combo Breaker steps out of the exchange. Every Stage 4 kit now has a pose in every state.
+- **Soren's walk:** his WALK sheet was drawn in a lighter, washed-out denim; it is colour-matched to his other sheets, so the outfit no longer changes between walking and fighting.
+- **Handcart:** the red "Moving hazard" box is gone; the handcart picture is drawn with an outline and the label *Handcart*.
+- **Chain of Custody:** a disturbed case no longer reads "Disturbed" twice; its second line says *Hold Interact: recover*.
+- **A protected hero in the next beat:** a hero still recovering in the air when a beat changed started the next beat untouchable, so enemies stood and waited (found by the test bot at Mara). Every beat now starts with the heroes actionable.
+- The Chinese and German provision names now match the spec (驿站面餐盒, 护送餐盒, *Gerösteter Nussriegel*, *Proviantbox des Geleits*).
+
+### Get and start the build
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+(Before the merge, use `claude/project-thread-9x0fi6` instead of `main` in the checkout and pull lines.)
+
+### Test steps
+
+Open `http://localhost:5173/?lab`, press **F1**, pick the room in the **Arena** list and press **Restart**.
+
+1. **Tools in hand** (*M31 Lab: Roadside Impact Network*): pick up the Folding Road Baton with **J** and walk left and right: the baton hangs from the back hand and swings with the arm. Drop it (**S + J**) and do the same with the Tire Iron.
+2. **Food in hand** (same room): pick up the Noodle Box with **J**. Standing, it sits in the front fist; walking, it swings in the back hand. Eat it with **W + J**. (Stage 3, Storm and Stage 4 food is picked up with J and eaten with W + J; only the Stage 1 and 2 run food is eaten by walking over it.)
+3. **Throws hit** (*M31 Trial: Bike Pursuer* and *M31 Trial: Road Blocker*): pick up a tool, stand a few steps away and throw it with **J**: it hits and knocks the enemy down. Throw the Noodle Box at an enemy: it does no damage. In a Stage 3 room (`?stage=3&difficulty=medium&beat=2`), a thrown Wood Axe or Quarry Hammer hits too.
+4. **Counter Grappler** (*M31 Trial: Counter Grappler*, **Ultimate**): hit it with long combos until it uses its Combo Breaker: it shoves with both palms and never disappears.
+5. **Soren** (*M31 Lab: Soren's Line*): watch him walk, then kick: same dark navy track jacket and jeans in both.
+6. **Handcart** (*M31 Lab: Roadside Impact Network*): the handcart is drawn as a cart with the label *Handcart*; no red box.
+7. **Chain of Custody** (*Medium*): let the Convoy Breaker finish a breach: the case reads *Hold Interact: recover* above *Disturbed*. Hold **J** to recover, then **J** again to seal. Also collect and seal the **Convoy recorder** on the road (hold **J**). Both groups *Cleared* without a disruption give 38/38; recovered and sealed originals plus a sealed recorder give about 54/62 (only originals that were never disturbed give the full 62).
+8. **Storm and Stage 3 unchanged otherwise:** play the Storm to Mara (`?stage=storm&difficulty=medium&beat=10`): she fights as before.

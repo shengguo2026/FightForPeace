@@ -101,7 +101,9 @@ export class SharedView {
           (['cart', 'cargo', 'cover'].some((k) => m.tags.includes(k)) &&
             this.scene.textures.exists('prop.s3-quarry')) ||
           (['debris', 'timber'].some((k) => m.tags.includes(k)) &&
-            this.scene.textures.exists('prop.sq-timber'));
+            this.scene.textures.exists('prop.sq-timber')) ||
+          // Guo 2026-12-01: the Stage 4 handcart draws from the roadside sheet.
+          (m.tags.includes('handcart') && this.scene.textures.exists('prop.s4-roadside'));
         if (!drawn) {
           g.fillStyle(
             active ? (m.redirectedBy ? 0x6fd18a : 0xff3b30) : 0x8a7a66,
@@ -114,7 +116,8 @@ export class SharedView {
         // M27: the quarry movers are named (mine cart, winch cargo, sliding cover).
         const tag = ['cart', 'cargo', 'cover'].find((k) => m.tags?.includes(k));
         const storm = ['debris', 'timber'].find((k) => m.tags?.includes(k));
-        label(x, z - h! - 14, tag ? `m27.${tag}` : storm ? `m30.${storm}` : 'm24.mover');
+        const road = m.tags?.includes('handcart') ? 'm31.handcart' : null;
+        label(x, z - h! - 14, tag ? `m27.${tag}` : storm ? `m30.${storm}` : (road ?? 'm24.mover'));
       }
       for (const p of shared.platforms) {
         const [x, z, hw, hd] = [p.x, p.z, p.hw, p.hd].map(px) as number[];
