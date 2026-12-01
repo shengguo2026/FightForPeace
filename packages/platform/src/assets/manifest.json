@@ -34609,6 +34609,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.wind.base.sheet.tireiron-walk": {
+      "url": "art/wind-base-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 100,
+            "y0": 77,
+            "x1": 299,
+            "foot": 355
+          },
+          {
+            "x0": 118,
+            "y0": 83,
+            "x1": 273,
+            "foot": 355
+          },
+          {
+            "x0": 125,
+            "y0": 79,
+            "x1": 264,
+            "foot": 355
+          },
+          {
+            "x0": 97,
+            "y0": 90,
+            "x1": 303,
+            "foot": 355
+          },
+          {
+            "x0": 109,
+            "y0": 91,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 121,
+            "y0": 91,
+            "x1": 266,
+            "foot": 355
+          }
+        ],
+        "scale": 1.197
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.wind.pose.aerial.crosswind-heel": {
       "url": "art/wind-crosswind-heel.webp",
       "sheet": {

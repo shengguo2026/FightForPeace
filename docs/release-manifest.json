@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 2,
   "rulesHash": 1643004024,
-  "contentHash": 3491952328,
+  "contentHash": 8351635,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-recipes": 2092680865,
@@ -675,6 +675,7 @@
     "hero.wind.base.sheet.horse-stability": "heroes/wind/HERO-WND-BASE-HORSE-STABILITY.png",
     "hero.wind.base.sheet.horse-ultimate": "heroes/wind/HERO-WND-BASE-HORSE-ULTIMATE.png",
     "hero.wind.base.sheet.tireiron": "heroes/wind/HERO-WND-BASE-TIREIRON.png",
+    "hero.wind.base.sheet.tireiron-walk": "heroes/wind/HERO-WND-BASE-TIREIRON-WALK.png",
     "hero.wind.s3.pose.aerial.crosswind-heel": "heroes/wind/HERO-WND-S3-CROSSWIND-HEEL.png",
     "hero.wind.s3.pose.aerial.featherline-check": "heroes/wind/HERO-WND-S3-FEATHERLINE-CHECK.png",
     "hero.wind.s3.pose.aerial.tailwind-chase": "heroes/wind/HERO-WND-S3-TAILWIND-CHASE.png",
