@@ -27438,6 +27438,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.river.base.sheet.baton-walk": {
+      "url": "art/river-base-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 113,
+            "y0": 78,
+            "x1": 302,
+            "foot": 355
+          },
+          {
+            "x0": 117,
+            "y0": 77,
+            "x1": 262,
+            "foot": 355
+          },
+          {
+            "x0": 129,
+            "y0": 66,
+            "x1": 265,
+            "foot": 355
+          },
+          {
+            "x0": 105,
+            "y0": 83,
+            "x1": 285,
+            "foot": 355
+          },
+          {
+            "x0": 115,
+            "y0": 84,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 122,
+            "y0": 80,
+            "x1": 255,
+            "foot": 355
+          }
+        ],
+        "scale": 1.138
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.river.base.sheet.hammer": {
       "url": "art/river-base-hammer.webp",
       "sheet": {
