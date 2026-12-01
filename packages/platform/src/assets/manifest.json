@@ -15402,6 +15402,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.base.sheet.tireiron-walk": {
+      "url": "art/fire-base-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 90,
+            "x1": 252,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 91,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 139,
+            "y0": 85,
+            "x1": 254,
+            "foot": 355
+          },
+          {
+            "x0": 78,
+            "y0": 103,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 121,
+            "y0": 99,
+            "x1": 272,
+            "foot": 355
+          },
+          {
+            "x0": 131,
+            "y0": 96,
+            "x1": 254,
+            "foot": 355
+          }
+        ],
+        "scale": 1.223
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.fire.pose.aerial.ember-knee": {
       "url": "art/fire-ember-knee.webp",
       "sheet": {

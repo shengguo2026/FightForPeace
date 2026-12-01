@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 2,
   "rulesHash": 1643004024,
-  "contentHash": 4041811503,
+  "contentHash": 4229123012,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-recipes": 2092680865,
@@ -361,6 +361,7 @@
     "hero.fire.base.sheet.horse-stability": "heroes/fire/HERO-FIR-BASE-HORSE-STABILITY.png",
     "hero.fire.base.sheet.horse-ultimate": "heroes/fire/HERO-FIR-BASE-HORSE-ULTIMATE.png",
     "hero.fire.base.sheet.tireiron": "heroes/fire/HERO-FIR-BASE-TIREIRON.png",
+    "hero.fire.base.sheet.tireiron-walk": "heroes/fire/HERO-FIR-BASE-TIREIRON-WALK.png",
     "hero.fire.s3.pose.aerial.ember-knee": "heroes/fire/HERO-FIR-S3-EMBER-KNEE.png",
     "hero.fire.s3.pose.aerial.falling-brand": "heroes/fire/HERO-FIR-S3-FALLING-BRAND.png",
     "hero.fire.s3.pose.aerial.flare-shift": "heroes/fire/HERO-FIR-S3-FLARE-SHIFT.png",
