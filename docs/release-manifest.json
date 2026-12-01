@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 2,
   "rulesHash": 1643004024,
-  "contentHash": 4192617430,
+  "contentHash": 1176320837,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-recipes": 2092680865,
@@ -754,6 +754,7 @@
     "hero.wind.sheet.revolver-walk": "heroes/wind/HERO-WND-REVOLVER-WALK.png",
     "hero.wind.sheet.run": "heroes/wind/HERO-WND-RUN_v2.png",
     "hero.wind.sheet.tireiron": "heroes/wind/HERO-WND-TIREIRON.png",
+    "hero.wind.sheet.tireiron-walk": "heroes/wind/HERO-WND-TIREIRON-WALK.png",
     "hero.wind.sheet.utilhook": "heroes/wind/HERO-WND-UTILHOOK.png",
     "mus.stage1.river-returned.victory": "audio/MUS-STINGER-VICTORY_cut19s.mp3",
     "mus.stage2.alarm-through-the-channels.combat": "music/stage2/04_Alarm Through the Channels.mp3",
