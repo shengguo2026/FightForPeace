@@ -142,6 +142,26 @@ function stormMusic(c: MusicContext, beatId: string): { cue: string; state: stri
 }
 
 /**
+ * M31b: Stage 4 plays the Stage 3 cues until its own score (M31c): the trail by day, the
+ * quarry in a fight, the camp while a hostile action is under way, the ride on the broken
+ * road, the enclosure for Kael and the paths through the mist for the results.
+ */
+function stage4Music(c: MusicContext, beatId: string): { cue: string; state: string } | null {
+  const w = c.world;
+  const run = w.run!;
+  if (c.results) return { cue: 'mus.stage3.paths-through-the-mist', state: 'victory' };
+  const m =
+    STAGE3_BEAT_MUSIC[
+      w.pursuit !== null ? 'ridge-ride' : beatId === 'kael' ? 'ren-enclosure' : 'mist-beds'
+    ];
+  if (!m) return null;
+  const fighting = run.phase === RunPhase.Locked || w.pursuit !== null;
+  if (!fighting) return m.explore;
+  const danger = w.objectives?.channels.some((x) => x.phase === ChannelPhase.Working) ?? false;
+  return danger && m.danger ? m.danger : m.combat;
+}
+
+/**
  * M13: which cue and state of the Stage 1 score plays now. Menus play the title state;
  * cinematics play their own (or nothing, when the clips carry their own sound); in the
  * stage each beat has its cue, a camera lock switches to its combat state, the boss's
@@ -162,6 +182,7 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'stage2') return beat ? stage2Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage3') return beat ? stage3Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'storm') return beat ? stormMusic(c, beat.id) : null;
+  if (STAGES[run.stage]?.id === 'stage4') return beat ? stage4Music(c, beat.id) : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;

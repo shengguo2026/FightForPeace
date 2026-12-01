@@ -271,7 +271,7 @@ export class GameSession {
     beat = 0,
     extra: Pick<
       WorldOptions,
-      'loadouts' | 'cheats' | 'heroes' | 'steeringAssist' | 'intercept'
+      'loadouts' | 'cheats' | 'heroes' | 'steeringAssist' | 'intercept' | 'aids'
     > = {},
     seed = this.seed,
   ): void {
@@ -512,7 +512,7 @@ export class GameSession {
     difficulty: string,
     beat: number,
     heroes: readonly string[],
-    extra: Pick<WorldOptions, 'loadouts' | 'cheats'> = {},
+    extra: Pick<WorldOptions, 'loadouts' | 'cheats' | 'aids'> = {},
     seed = this.seed,
   ): void {
     // One hero per player, never the same one twice: a solo start gives the seat a partner

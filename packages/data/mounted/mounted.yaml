@@ -785,3 +785,43 @@ corridors:
       - { at: 8400, min: hard, riders: [{ from: ahead, lane: 2 }] }
       - { at: 10400, min: medium, riders: [{ from: behind, lane: 0 }, { from: ahead, lane: 2 }] }
       - { at: 10400, min: extreme, riders: [{ from: behind, lane: 2 }] }
+
+  # --- M31b · the Stage 4 journey's Broken-Road ride (Stage 4 spec §6, §12) -------------------
+  # Appended after the test track (corridor indices are encoded; lesson G1). One Council
+  # utility bike per active hero after the convoy, over the cracked mountain road; Bike
+  # Pursuers press as Road Riders (drawn with the Pursuer's mounted sheets). At zero Stability a
+  # rider is set down safely and finishes on foot; every hero regroups on foot at the end.
+  - id: s4-broken-road
+    name: The Broken Road
+    goal: Ride the broken road after the convoy
+    mount: council-bike
+    start: 300
+    finish: 10600
+    length: 11400
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 2600, top: 640, bottom: 980 }
+      - { at: 3200, top: 700, bottom: 940 }
+      - { at: 5000, top: 700, bottom: 940 }
+      - { at: 5600, top: 640, bottom: 900 }
+      - { at: 7400, top: 640, bottom: 900 }
+      - { at: 8000, top: 660, bottom: 980 }
+      - { at: 11400, top: 660, bottom: 980 }
+    obstacles:
+      - { at: 1800, z: 810, kind: barrier }
+      - { at: 2900, z: 720, kind: barrier }
+      - { at: 2900, z: 900, kind: barrier }
+      - { at: 4200, z: 820, kind: ramp }
+      - { at: 6200, z: 690, kind: gate }
+      - { at: 6200, z: 860, kind: gate }
+      - { at: 8800, z: 900, kind: ramp }
+      - { at: 9600, z: 760, kind: barrier }
+    equipment: []
+    checkpoints: [4600, 8200]
+    waves:
+      - { at: 2200, min: easy, riders: [{ from: behind, lane: 2 }] }
+      - { at: 4800, min: easy, riders: [{ from: ahead, lane: 0 }] }
+      - { at: 4800, min: medium, riders: [{ from: behind, lane: 2 }] }
+      - { at: 7600, min: easy, riders: [{ from: behind, lane: 1 }] }
+      - { at: 7600, min: hard, riders: [{ from: ahead, lane: 2 }] }
+      - { at: 9400, min: extreme, riders: [{ from: behind, lane: 0 }] }

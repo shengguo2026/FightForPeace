@@ -91,13 +91,23 @@ export function rankIndex(rank: string): number {
   return Math.max(0, RANKS.indexOf(rank as (typeof RANKS)[number]));
 }
 
-/** Record category: Standard or Open loadout, solo or co-op, difficulty. */
+/**
+ * Record category: Standard or Open loadout, solo or co-op, difficulty. M31b: a run with any
+ * Assisted aid keeps its records apart, in `assisted.*` (Stage 4 spec §15, §18.2).
+ */
 export function recordCategory(
   standard: boolean,
   mode: 'solo' | 'coop',
   difficulty: string,
+  assisted = false,
 ): string {
-  return `${standard ? 'standard' : 'open'}.${mode}.${difficulty}`;
+  return `${assisted ? 'assisted' : standard ? 'standard' : 'open'}.${mode}.${difficulty}`;
+}
+
+/** M31b: an achievement the run's Assisted aids make unavailable (spec §15). */
+export function aidBlocked(a: AchievementDef, report: RunReport | null): boolean {
+  const aids = report?.results.aids ?? [];
+  return (a.aids ?? []).some((x) => aids.includes(x));
 }
 
 /**
@@ -109,7 +119,7 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
   const pr = p.progress;
   const r = report.results;
   const diff = DIFF_IDS[r.difficulty] ?? 'medium';
-  const category = recordCategory(r.standard, report.mode, diff);
+  const category = recordCategory(r.standard, report.mode, diff, (r.aids ?? []).length > 0);
   const out: Settlement = {
     practice: r.startBeat > 0,
     cheatAssisted: r.cheatAssisted,
@@ -175,6 +185,7 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
   for (const a of ACHIEVEMENTS) {
     if (pr.achievements[a.id] !== undefined) continue;
     if (suppressed && !a.narrative) continue;
+    if (aidBlocked(a, report)) continue;
     if (!achievementMet(p, a, report)) continue;
     pr.achievements[a.id] = now;
     out.achievements.push(a.id);
@@ -337,6 +348,13 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
     case 'steady':
       if (rule.difficulty && r.difficulty < DIFF_IDS.indexOf(rule.difficulty)) return false;
       return !!r.journey && r.journey.breaks === 0;
+    // --- M31b Stage 4 rules (spec §15) ---
+    case 'chain':
+      // Unbroken Chain: no breach of the originals in the whole run.
+      return !!r.journey?.custody && r.journey.custody.breaches === 0;
+    case 'testimony':
+      // Safe Testimony: no protected group disrupted, branches included.
+      return !!r.journey?.custody && r.journey.custody.disruptions === 0;
     default:
       return false;
   }

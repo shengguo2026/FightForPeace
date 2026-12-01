@@ -123,10 +123,13 @@ describe('M31 registry order and data', () => {
     const arenas = ARENAS.map((a) => a.id);
     expect(arenas.filter((a) => a.startsWith('lab-m31-'))).toEqual(ROOMS);
     const first = arenas.indexOf(ROOMS[0]!);
-    expect(arenas.slice(first)).toEqual(ROOMS);
+    // M31b appends the Stage 4 journey's arenas (s4- and stage4.) after them.
+    expect(arenas.slice(first, first + ROOMS.length)).toEqual(ROOMS);
+    expect(arenas.slice(first + ROOMS.length).every((a) => /^(s4-|stage4\.)/.test(a))).toBe(true);
     expect(arenas.slice(0, first).at(-1)).toMatch(/^(sq-|storm\.)/);
-    // The Broken-Road Test Track is the last corridor.
-    expect(CORRIDORS.at(-1)!.id).toBe('broken-road-track');
+    // The Broken-Road Test Track comes right before the Stage 4 journey's corridor.
+    expect(CORRIDORS.at(-2)!.id).toBe('broken-road-track');
+    expect(CORRIDORS.at(-1)!.id).toBe('s4-broken-road');
   });
 
   test('roles, rivals, Kael and the Council bike', () => {

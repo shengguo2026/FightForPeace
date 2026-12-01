@@ -1184,7 +1184,18 @@ export interface RunJourney {
   redirects: number;
   /** M30: the boss's one-shot brake (Mara): 0 none, 1 held, 2 released. */
   brake?: number;
+  /** M31b: beats in which a Resolve-limited rival withdrew (Stage 4 only). */
+  withdrawals?: number[];
 }
+
+/**
+ * M31b (Stage 4 §18.2): simulation-changing Assisted aids. Bits are encoded; never
+ * renumber. Protection: hostile-action tells last half as long again. Road: the pursuit's
+ * steering assistance. Grapple: the Grab Escape window lasts twice as long.
+ */
+export const Aid = { Protection: 1, Road: 2, Grapple: 4 } as const;
+/** Aid ids by bit, in order (achievement data names them). */
+export const AID_IDS = ['protection', 'road', 'grapple'] as const;
 
 /** M20: a weapon a hero carries from one beat into the next (exact Integrity and rounds). */
 export interface RunCarry {
@@ -1314,6 +1325,11 @@ export interface StageRun {
   carry: (RunCarry | null)[];
   /** M20: steering assistance for the run's corridor beats (a player setting). */
   assist: boolean;
+  /**
+   * M31b (Stage 4 §18.2): the Assisted aids of the run (Aid bits; absent or 0: none). They
+   * ride in the high bits of the encoded `assist` byte (lesson P2).
+   */
+  aids?: number;
   /** M20: the phase the beat continues in once the fade ends (Walk, or a room's Locked). */
   resume: number;
   /** M28: the journey record (stages with arena beats only). */

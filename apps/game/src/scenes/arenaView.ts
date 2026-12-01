@@ -378,7 +378,7 @@ export class ArenaView {
     const beatName = dt(`${bk}.name`, beat.name);
     // M30: a stage file that is not a campaign stage (Storm over Qinglan) shows its name.
     const head = /^stage\d+$/.test(def.id)
-      ? `${S('stage')} ${run.stage + 1}`
+      ? `${S('stage')} ${def.id.slice(5)}`
       : dt(`stage.${def.id}.name`, def.name);
     this.title.setText(
       `${head} · ${S('beat')} ${run.beat + 1}/${def.beats.length}: ${beatName} · ${difficultyName(diff.id)} · ${S('continues')} ${run.continues}`,

@@ -1730,7 +1730,9 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
     (id.startsWith('lab-m27') ||
       id.startsWith('s3-') ||
       id.startsWith('sq-') ||
-      // M31a: the Stage 4 Lab rooms (Stage 4 is played in the Stage 3 outfit).
-      id.startsWith('lab-m31'))
+      // M31a: the Stage 4 Lab rooms (Stage 4 is played in the Stage 3 outfit). M31b: and
+      // every arena of the Stage 4 journey.
+      id.startsWith('lab-m31') ||
+      id.startsWith('s4-'))
   );
 }

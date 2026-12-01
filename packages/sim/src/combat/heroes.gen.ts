@@ -66937,6 +66937,1896 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     },
     "objectives": null,
     "grade": null
+  },
+  {
+    "id": "s4-seals-gate",
+    "name": "Seals at the Gate",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "road-baton",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 920
+        },
+        {
+          "weapon": "noodle-box",
+          "x": 1150,
+          "z": 940,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 680,
+          "hw": 60,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2400,
+          "z": 940,
+          "hw": 40,
+          "hd": 30,
+          "h": 80,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "originals",
+          "outcome": "originals",
+          "start": "collected",
+          "commit": true,
+          "x": 1400,
+          "z": 760,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": []
+    },
+    "grade": null
+  },
+  {
+    "id": "s4-convoy-release",
+    "name": "Release of the Convoy",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 2450,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "interceptor",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "electrolyte-drink",
+          "x": 1100,
+          "z": 930
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 2700,
+          "z0": 680,
+          "x1": 200,
+          "z1": 680,
+          "hw": 60,
+          "hd": 40,
+          "h": 90,
+          "start": 420,
+          "rest": 480,
+          "warn": 90,
+          "active": 110,
+          "damage": 50,
+          "redirect": "any",
+          "cycles": 0,
+          "tags": [
+            "handcart"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [
+        {
+          "id": "archivist",
+          "ladder": "testimony",
+          "x": 1700,
+          "z": 780,
+          "hw": 280,
+          "hd": 160,
+          "free": 45,
+          "cheer": 30,
+          "speed": 4,
+          "route": [
+            {
+              "x": 1200,
+              "z": 900,
+              "wait": true
+            },
+            {
+              "x": 520,
+              "z": 900,
+              "wait": false
+            }
+          ],
+          "grace": 3600
+        }
+      ],
+      "cases": [],
+      "channels": [
+        {
+          "unit": true,
+          "target": 0,
+          "kind": "barrier",
+          "x": 1840,
+          "z": 700,
+          "tell": 220,
+          "start": 540,
+          "cooldown": 360,
+          "kits": [
+            "blocker"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s4-changling-barrier",
+    "name": "Barrier across Changling",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2100,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 2350,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "restrainer",
+            "x": 2550,
+            "z": 900,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "pursuer",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "grappler",
+            "x": 2700,
+            "z": 720,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 800,
+          "z": 760
+        },
+        {
+          "weapon": "noodle-box",
+          "x": 1100,
+          "z": 940,
+          "max": 1
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 700,
+          "hw": 60,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1500,
+          "z": 920,
+          "hw": 60,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2300,
+          "z": 660,
+          "hw": 70,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "guardrail"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2500,
+          "z": 960,
+          "hw": 40,
+          "hd": 30,
+          "h": 80,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "s4-travelers-shoulder",
+    "name": "Travelers on the Shoulder",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "interceptor",
+            "x": 2200,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 2450,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 300,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "soren",
+            "x": 2500,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cbreaker",
+            "x": 2700,
+            "z": 700,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "road-baton",
+          "x": 700,
+          "z": 920
+        },
+        {
+          "weapon": "electrolyte-drink",
+          "x": 1000,
+          "z": 700,
+          "max": 2
+        },
+        {
+          "weapon": "noodle-box",
+          "x": 1050,
+          "z": 940,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [
+        {
+          "id": "travelers",
+          "ladder": "testimony",
+          "x": 1900,
+          "z": 940,
+          "hw": 280,
+          "hd": 150,
+          "free": 45,
+          "cheer": 30,
+          "speed": 3,
+          "route": [
+            {
+              "x": 1300,
+              "z": 960,
+              "wait": true
+            },
+            {
+              "x": 560,
+              "z": 960,
+              "wait": false
+            }
+          ],
+          "grace": 3600
+        }
+      ],
+      "cases": [
+        {
+          "id": "originals",
+          "outcome": "originals",
+          "start": "collected",
+          "commit": true,
+          "x": 1450,
+          "z": 740,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": [
+        {
+          "unit": true,
+          "target": 0,
+          "kind": "cart",
+          "x": 2050,
+          "z": 980,
+          "tell": 220,
+          "start": 480,
+          "cooldown": 360,
+          "kits": [
+            "interceptor"
+          ]
+        },
+        {
+          "unit": false,
+          "target": 0,
+          "kind": "pry",
+          "x": 1580,
+          "z": 700,
+          "tell": 240,
+          "start": 1200,
+          "cooldown": 300,
+          "kits": [
+            "cbreaker"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s4-shutters-down",
+    "name": "Shutters Down",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2200,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "restrainer",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "interceptor",
+            "x": 2600,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 2700,
+            "z": 680,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "nut-bar",
+          "x": 1100,
+          "z": 940
+        },
+        {
+          "weapon": "noodle-box",
+          "x": 1150,
+          "z": 700
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1700,
+          "z": 680,
+          "hw": 60,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2100,
+          "z": 940,
+          "hw": 40,
+          "hd": 30,
+          "h": 90,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2500,
+          "z": 700,
+          "hw": 40,
+          "hd": 30,
+          "h": 90,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "s4-annex",
+    "name": "No One Left at the Waystation",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2300,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "electrolyte-drink",
+          "x": 900,
+          "z": 930
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [
+        {
+          "id": "annex",
+          "ladder": "testimony",
+          "x": 1900,
+          "z": 760,
+          "hw": 280,
+          "hd": 160,
+          "free": 45,
+          "cheer": 30,
+          "speed": 4,
+          "route": [
+            {
+              "x": 1300,
+              "z": 900,
+              "wait": true
+            },
+            {
+              "x": 520,
+              "z": 900,
+              "wait": false
+            }
+          ],
+          "grace": 3600
+        }
+      ],
+      "cases": [],
+      "channels": [
+        {
+          "unit": true,
+          "target": 0,
+          "kind": "door",
+          "x": 2050,
+          "z": 700,
+          "tell": 220,
+          "start": 420,
+          "cooldown": 360,
+          "kits": [
+            "blocker"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s4-evacuation-corridor",
+    "name": "The Evacuation Corridor",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "interceptor",
+            "x": 2200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 2400,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "restrainer",
+            "x": 300,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "chenyue",
+            "x": 2500,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "restrainer",
+            "x": 2650,
+            "z": 900,
+            "minDifficulty": 1,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "noodle-box",
+          "x": 1100,
+          "z": 940
+        },
+        {
+          "weapon": "nut-bar",
+          "x": 1150,
+          "z": 700,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2450,
+          "z": 700,
+          "hw": 40,
+          "hd": 30,
+          "h": 90,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [
+        {
+          "id": "waystation",
+          "ladder": "testimony",
+          "x": 1850,
+          "z": 900,
+          "hw": 300,
+          "hd": 160,
+          "free": 45,
+          "cheer": 30,
+          "speed": 3,
+          "route": [
+            {
+              "x": 1250,
+              "z": 940,
+              "wait": true
+            },
+            {
+              "x": 520,
+              "z": 940,
+              "wait": false
+            }
+          ],
+          "grace": 3600
+        }
+      ],
+      "cases": [],
+      "channels": [
+        {
+          "unit": true,
+          "target": 0,
+          "kind": "strap",
+          "x": 2000,
+          "z": 980,
+          "tell": 220,
+          "start": 540,
+          "cooldown": 360,
+          "kits": [
+            "restrainer",
+            "blocker"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s4-broken-road-riders",
+    "name": "Riders on the Broken Road",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "pursuer",
+            "x": 2400,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "pursuer",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "pursuer",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2600,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "pursuer",
+            "x": 2700,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "road-baton",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "electrolyte-drink",
+          "x": 1000,
+          "z": 940,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "s4-record-survives",
+    "name": "The Record Survives",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "interceptor",
+            "x": 2300,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "nut-bar",
+          "x": 900,
+          "z": 930
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "recorder",
+          "outcome": "recorder",
+          "commit": true,
+          "x": 1900,
+          "z": 920,
+          "collect": 60,
+          "seal": 60,
+          "recover": 60
+        }
+      ],
+      "channels": [
+        {
+          "unit": false,
+          "target": 0,
+          "kind": "kick",
+          "x": 2020,
+          "z": 880,
+          "tell": 220,
+          "start": 360,
+          "cooldown": 300,
+          "kits": [
+            "interceptor"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s4-road-gives-way",
+    "name": "Where the Road Gives Way",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "pursuer",
+            "x": 2400,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 2550,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 1,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "restrainer",
+            "x": 2650,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grappler",
+            "x": 2700,
+            "z": 700,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [
+        {
+          "x": 1500,
+          "z": 700,
+          "hw": 80,
+          "hd": 40,
+          "h": 120,
+          "rest": 420,
+          "warn": 90,
+          "active": 40,
+          "damage": 40
+        },
+        {
+          "x": 2100,
+          "z": 940,
+          "hw": 80,
+          "hd": 40,
+          "h": 120,
+          "rest": 480,
+          "warn": 90,
+          "active": 40,
+          "damage": 40
+        }
+      ],
+      "movers": [
+        {
+          "x0": 2700,
+          "z0": 820,
+          "x1": 300,
+          "z1": 820,
+          "hw": 70,
+          "hd": 50,
+          "h": 80,
+          "start": 600,
+          "rest": 540,
+          "warn": 100,
+          "active": 110,
+          "damage": 45,
+          "redirect": "any",
+          "cycles": 0,
+          "tags": [
+            "cargo"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "s4-dividers-carts",
+    "name": "Dividers and Document Carts",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 2450,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 300,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "restrainer",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "interceptor",
+            "x": 2650,
+            "z": 700,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "cbreaker",
+            "x": 2700,
+            "z": 900,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "electrolyte-drink",
+          "x": 1000,
+          "z": 940,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 680,
+          "hw": 60,
+          "hd": 24,
+          "h": 140,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 2700,
+          "z0": 960,
+          "x1": 300,
+          "z1": 960,
+          "hw": 60,
+          "hd": 40,
+          "h": 90,
+          "start": 480,
+          "rest": 540,
+          "warn": 90,
+          "active": 110,
+          "damage": 45,
+          "redirect": "any",
+          "cycles": 0,
+          "tags": [
+            "handcart"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "originals",
+          "outcome": "originals",
+          "start": "collected",
+          "commit": true,
+          "x": 1400,
+          "z": 780,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": [
+        {
+          "unit": false,
+          "target": 0,
+          "kind": "pry",
+          "x": 1530,
+          "z": 720,
+          "tell": 240,
+          "start": 900,
+          "cooldown": 300,
+          "kits": [
+            "cbreaker"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s4-last-barrier",
+    "name": "The Last Barrier",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "blocker",
+            "x": 2100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "restrainer",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 1,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "interceptor",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "blocker",
+            "x": 2650,
+            "z": 700,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "nut-bar",
+          "x": 1050,
+          "z": 700,
+          "max": 3
+        },
+        {
+          "weapon": "nut-bar",
+          "x": 1000,
+          "z": 940,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2500,
+          "z": 700,
+          "hw": 60,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2500,
+          "z": 920,
+          "hw": 60,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "s4-kael",
+    "name": "The Weight He Carries",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "kael",
+            "x": 1900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "convoy-lunchbox",
+          "x": 420,
+          "z": 900
+        },
+        {
+          "weapon": "convoy-lunchbox",
+          "x": 470,
+          "z": 700,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.seals-gate",
+    "name": "Seals at the Gate",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.convoy-release",
+    "name": "Release of the Convoy",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.changling-barrier",
+    "name": "Barrier across Changling",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.travelers-shoulder",
+    "name": "Travelers on the Shoulder",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.shutters-down",
+    "name": "Shutters Down",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.annex",
+    "name": "No One Left at the Waystation",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.evacuation-corridor",
+    "name": "The Evacuation Corridor",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.broken-road-ride",
+    "name": "The Broken Road",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 1920,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.broken-road-riders",
+    "name": "Riders on the Broken Road",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.record-survives",
+    "name": "The Record Survives",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.road-gives-way",
+    "name": "Where the Road Gives Way",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.dividers-carts",
+    "name": "Dividers and Document Carts",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.last-barrier",
+    "name": "The Last Barrier",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage4.kael",
+    "name": "The Weight He Carries",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -67179,7 +69069,8 @@ export const STAGE_DATA: readonly StageDef[] = [
         }
       ],
       "cheat": "grade",
-      "conditionCaps": []
+      "conditionCaps": [],
+      "custodyCaps": []
     },
     "score": {
       "surrendered": 150,
@@ -67245,6 +69136,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 0,
         "branch": null,
         "next": [
@@ -67287,6 +69179,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 0,
         "branch": null,
         "next": [
@@ -67353,6 +69246,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 0,
         "branch": null,
         "next": [
@@ -67395,6 +69289,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 0,
         "branch": null,
         "next": [
@@ -67435,6 +69330,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 0,
         "branch": null,
         "next": [
@@ -67477,6 +69373,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 0,
         "branch": null,
         "next": [
@@ -67519,6 +69416,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 0,
         "branch": null,
         "next": [
@@ -67558,6 +69456,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 0,
         "branch": null,
         "next": []
@@ -67632,7 +69531,8 @@ export const STAGE_DATA: readonly StageDef[] = [
       ],
       "caps": [],
       "cheat": "grade",
-      "conditionCaps": []
+      "conditionCaps": [],
+      "custodyCaps": []
     },
     "score": {
       "surrendered": 150,
@@ -67680,6 +69580,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 1,
         "branch": null,
         "next": [
@@ -67709,6 +69610,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": null,
         "next": [
@@ -67738,6 +69640,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": null,
         "next": [
@@ -67774,6 +69677,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": {
           "id": "aeration",
@@ -67815,6 +69719,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": null,
         "next": [
@@ -67844,6 +69749,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 3,
         "branch": null,
         "next": [
@@ -67874,6 +69780,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 3,
         "branch": {
           "id": "seed",
@@ -67916,6 +69823,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 3,
         "branch": null,
         "next": [
@@ -67956,6 +69864,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 3,
         "branch": {
           "id": "medicinal",
@@ -67995,6 +69904,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 3,
         "branch": null,
         "next": [
@@ -68024,6 +69934,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": [
@@ -68053,6 +69964,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": [
@@ -68082,6 +69994,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": [
@@ -68115,6 +70028,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": []
@@ -68238,7 +70152,8 @@ export const STAGE_DATA: readonly StageDef[] = [
           "state": "critical",
           "rank": "A"
         }
-      ]
+      ],
+      "custodyCaps": []
     },
     "score": {
       "surrendered": 150,
@@ -68286,6 +70201,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 1,
         "branch": null,
         "next": [
@@ -68319,6 +70235,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 84,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 1,
         "branch": null,
         "next": [
@@ -68348,6 +70265,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 85,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 1,
         "branch": null,
         "next": [
@@ -68377,6 +70295,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 86,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": null,
         "next": [
@@ -68411,6 +70330,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 87,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": {
           "id": "signal-hut",
@@ -68450,6 +70370,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 88,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": null,
         "next": [
@@ -68479,6 +70400,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 89,
         "story": "radio",
         "storyClear": "",
+        "withdraw": "",
         "segment": 3,
         "branch": null,
         "next": [
@@ -68508,6 +70430,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 90,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 3,
         "branch": null,
         "next": [
@@ -68537,6 +70460,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 91,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": [
@@ -68571,6 +70495,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 92,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": {
           "id": "herbalist-shelter",
@@ -68610,6 +70535,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 93,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": [
@@ -68639,6 +70565,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 94,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": [
@@ -68668,6 +70595,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": -1,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 5,
         "branch": null,
         "next": [
@@ -68697,6 +70625,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 95,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 5,
         "branch": null,
         "next": [
@@ -68726,6 +70655,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 96,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 5,
         "branch": null,
         "next": [
@@ -68755,6 +70685,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 97,
         "story": "cabin",
         "storyClear": "escape",
+        "withdraw": "",
         "segment": 5,
         "branch": null,
         "next": [
@@ -68788,6 +70719,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 98,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 6,
         "branch": null,
         "next": []
@@ -68898,7 +70830,8 @@ export const STAGE_DATA: readonly StageDef[] = [
           "state": "critical",
           "rank": "B"
         }
-      ]
+      ],
+      "custodyCaps": []
     },
     "score": {
       "surrendered": 150,
@@ -68946,6 +70879,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 116,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 1,
         "branch": null,
         "next": [
@@ -68975,6 +70909,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 117,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": null,
         "next": [
@@ -69004,6 +70939,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 118,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": null,
         "next": [
@@ -69038,6 +70974,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 119,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 2,
         "branch": {
           "id": "signal",
@@ -69077,6 +71014,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 120,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 3,
         "branch": null,
         "next": [
@@ -69106,6 +71044,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 121,
         "story": "",
         "storyClear": "anchor",
+        "withdraw": "",
         "segment": 3,
         "branch": null,
         "next": [
@@ -69135,6 +71074,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 122,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": [
@@ -69164,6 +71104,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 123,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": null,
         "next": [
@@ -69198,6 +71139,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 124,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 4,
         "branch": {
           "id": "storehouse",
@@ -69237,6 +71179,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 125,
         "story": "turnout",
         "storyClear": "",
+        "withdraw": "",
         "segment": 5,
         "branch": null,
         "next": [
@@ -69270,6 +71213,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "arena": 126,
         "story": "",
         "storyClear": "",
+        "withdraw": "",
         "segment": 5,
         "branch": null,
         "next": []
@@ -69294,6 +71238,604 @@ export const STAGE_DATA: readonly StageDef[] = [
       },
       {
         "id": "handover",
+        "by": ""
+      }
+    ]
+  },
+  {
+    "id": "stage4",
+    "name": "The Weight of Inheritance",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [],
+    "guests": [],
+    "timePar": [
+      1500,
+      2100,
+      2700
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "custody",
+          "measure": "custody",
+          "weight": 40,
+          "allowance": 3
+        },
+        {
+          "id": "people",
+          "measure": "people",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "control",
+          "measure": "control",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "efficiency",
+          "measure": "efficiency",
+          "weight": 10,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": [
+        {
+          "id": "breach-and-disruption",
+          "rank": "A"
+        },
+        {
+          "id": "second-breach",
+          "rank": "A"
+        },
+        {
+          "id": "protected-damage",
+          "rank": "B"
+        }
+      ]
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 1500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [
+      {
+        "id": "seals-gate",
+        "name": "Seals at the Gate",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Seal the originals in the convoy van and clear the gate",
+        "base": 166,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 153,
+        "story": "transfer",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "convoy-release",
+        "name": "Release of the Convoy",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Signal Wen Shuyi to the van and release the convoy",
+        "base": 167,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 154,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          2
+        ]
+      },
+      {
+        "id": "changling-barrier",
+        "name": "Barrier across Changling",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Open the barrier across the Changling road",
+        "base": 168,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 155,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          3
+        ]
+      },
+      {
+        "id": "travelers-shoulder",
+        "name": "Travelers on the Shoulder",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Bring Pei Lan's travelers to the convoy and hold Soren's line",
+        "base": 169,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 156,
+        "story": "soren",
+        "storyClear": "",
+        "withdraw": "soren-withdraws",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          4
+        ]
+      },
+      {
+        "id": "shutters-down",
+        "name": "Shutters Down",
+        "area": "mill",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Clear the waystation yard",
+        "base": 170,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 157,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": "annex",
+        "name": "No One Left at the Waystation",
+        "area": "mill",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Bring Ma Jun's annex group out of the service annex",
+        "base": 171,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 158,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": {
+          "id": "no-one-left",
+          "name": "No One Left at the Waystation",
+          "artifact": "road-guardian-token",
+          "artifactName": "Road-Guardian Training Token",
+          "workers": false,
+          "clue": false,
+          "units": true,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          6
+        ]
+      },
+      {
+        "id": "evacuation-corridor",
+        "name": "The Evacuation Corridor",
+        "area": "mill",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Lead He Dalin's group out and break Chen Yue's hold",
+        "base": 172,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 159,
+        "story": "chen",
+        "storyClear": "",
+        "withdraw": "chen-withdraws",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          7
+        ]
+      },
+      {
+        "id": "broken-road-ride",
+        "name": "The Broken Road",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 1920,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Ride the broken road after the convoy",
+        "base": 173,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "s4-broken-road",
+        "room": "",
+        "arena": -1,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          8
+        ]
+      },
+      {
+        "id": "broken-road-riders",
+        "name": "Riders on the Broken Road",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Bring the Bike Pursuers off their bikes",
+        "base": 174,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 160,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          9,
+          10
+        ]
+      },
+      {
+        "id": "record-survives",
+        "name": "The Record Survives",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Recover the convoy recorder",
+        "base": 175,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 161,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": {
+          "id": "record-survives",
+          "name": "The Record Survives",
+          "artifact": "convoy-recorder",
+          "artifactName": "Convoy Recorder",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          10
+        ]
+      },
+      {
+        "id": "road-gives-way",
+        "name": "Where the Road Gives Way",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Cross where the road gives way",
+        "base": 176,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 162,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          11
+        ]
+      },
+      {
+        "id": "dividers-carts",
+        "name": "Dividers and Document Carts",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Keep the originals sealed on the facility approach",
+        "base": 177,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 163,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          12
+        ]
+      },
+      {
+        "id": "last-barrier",
+        "name": "The Last Barrier",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Break through the last barrier",
+        "base": 178,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 164,
+        "story": "",
+        "storyClear": "final-withdrawal",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          13
+        ]
+      },
+      {
+        "id": "kael",
+        "name": "The Weight He Carries",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Defeat Kael Rell and take him into custody alive",
+        "base": 179,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 2300,
+          "z": 760,
+          "text": "The four seals, ochre, teal, plum and slate, unbroken. Wen Shuyi lays the authenticated records side by side for Kael to see."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 165,
+        "story": "kael",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": []
+      }
+    ],
+    "epilogue": [
+      {
+        "id": "capture",
+        "by": "capture"
+      },
+      {
+        "id": "originals",
+        "by": "custody"
+      },
+      {
+        "id": "people",
+        "by": "people"
+      },
+      {
+        "id": "branch",
+        "by": "branches"
+      },
+      {
+        "id": "recorder",
+        "by": "recorder"
+      },
+      {
+        "id": "escort",
+        "by": ""
+      },
+      {
+        "id": "seals",
+        "by": ""
+      },
+      {
+        "id": "distinction",
+        "by": ""
+      },
+      {
+        "id": "xu-lian",
+        "by": ""
+      },
+      {
+        "id": "decision",
+        "by": ""
+      },
+      {
+        "id": "stage5",
         "by": ""
       }
     ]
@@ -69831,6 +72373,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "The River Flows Again",
       "credits": 150,
       "narrative": true,
+      "aids": [],
       "rule": {
         "kind": "clear",
         "content": "story.stage1.broken-water-pact",
@@ -69858,6 +72401,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Pact Restored",
       "credits": 300,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "clear",
         "content": "story.stage1.broken-water-pact",
@@ -69885,6 +72429,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Steady Under Pressure",
       "credits": 250,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "clear",
         "content": "story.stage1.broken-water-pact",
@@ -69912,6 +72457,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Two Guardians",
       "credits": 200,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "heroes",
         "content": "story.stage1.broken-water-pact",
@@ -69939,6 +72485,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Flowing Chain",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "stat",
         "content": "story.stage1.broken-water-pact",
@@ -69966,6 +72513,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Nothing Hidden",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "stat",
         "content": "story.stage1.broken-water-pact",
@@ -69993,6 +72541,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "A Hand Up",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "stat",
         "content": "story.stage1.broken-water-pact",
@@ -70020,6 +72569,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "First Lesson",
       "credits": 100,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "academy",
         "content": null,
@@ -70047,6 +72597,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Peace in the Glasshouse",
       "credits": 150,
       "narrative": true,
+      "aids": [],
       "rule": {
         "kind": "clear",
         "content": "story.stage2.prosperity-under-siege",
@@ -70074,6 +72625,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Every System Breathing",
       "credits": 300,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "preservation",
         "content": "story.stage2.prosperity-under-siege",
@@ -70101,6 +72653,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "First to the Alarm",
       "credits": 250,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "response",
         "content": "story.stage2.prosperity-under-siege",
@@ -70128,6 +72681,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Guardians in Accord",
       "credits": 200,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "stats",
         "content": "story.stage2.prosperity-under-siege",
@@ -70166,6 +72720,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Breach Denied",
       "credits": 200,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "stats",
         "content": "story.stage2.prosperity-under-siege",
@@ -70209,6 +72764,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Seize the Moment",
       "credits": 200,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "capture",
         "content": "story.stage2.prosperity-under-siege",
@@ -70236,6 +72792,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Strength Without Vengeance",
       "credits": 250,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "capture",
         "content": "story.stage2.prosperity-under-siege",
@@ -70263,6 +72820,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Silence the Signal",
       "credits": 300,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "stats",
         "content": "story.stage2.prosperity-under-siege",
@@ -70301,6 +72859,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Breath Beneath the Water",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branch",
         "content": "story.stage2.prosperity-under-siege",
@@ -70328,6 +72887,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Seeds for Tomorrow",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branch",
         "content": "story.stage2.prosperity-under-siege",
@@ -70355,6 +72915,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Knowledge Has Many Roots",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branch",
         "content": "story.stage2.prosperity-under-siege",
@@ -70382,6 +72943,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Guardian of Every Wing",
       "credits": 300,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branches",
         "content": "story.stage2.prosperity-under-siege",
@@ -70409,6 +72971,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Mist Lifts",
       "credits": 150,
       "narrative": true,
+      "aids": [],
       "rule": {
         "kind": "clear",
         "content": "story.stage3.herb-mountain",
@@ -70436,6 +72999,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Every Voice Home",
       "credits": 300,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "rescues",
         "content": "story.stage3.herb-mountain",
@@ -70463,6 +73027,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Signal Restored",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branch",
         "content": "story.stage3.herb-mountain",
@@ -70490,6 +73055,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Shelter Remembered",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branch",
         "content": "story.stage3.herb-mountain",
@@ -70517,6 +73083,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Both Paths Walked",
       "credits": 250,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branches",
         "content": "story.stage3.herb-mountain",
@@ -70544,6 +73111,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Steady on the Switchback",
       "credits": 250,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "steady",
         "content": "story.stage3.herb-mountain",
@@ -70571,6 +73139,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Hook Unhooked",
       "credits": 200,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "capture",
         "content": "story.stage3.herb-mountain",
@@ -70598,6 +73167,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Paper Trail",
       "credits": 150,
       "narrative": true,
+      "aids": [],
       "rule": {
         "kind": "dossier",
         "content": "story.stage3.herb-mountain",
@@ -70625,6 +73195,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "After the Storm",
       "credits": 150,
       "narrative": true,
+      "aids": [],
       "rule": {
         "kind": "clear",
         "content": "curated.storm-over-qinglan",
@@ -70652,6 +73223,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Signal Through the Rain",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branch",
         "content": "curated.storm-over-qinglan",
@@ -70679,6 +73251,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Every Crate Accounted For",
       "credits": 150,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branch",
         "content": "curated.storm-over-qinglan",
@@ -70706,6 +73279,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Qinglan Stands Together",
       "credits": 250,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "branches",
         "content": "curated.storm-over-qinglan",
@@ -70733,6 +73307,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Everyone Sheltered",
       "credits": 300,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "rescues",
         "content": "curated.storm-over-qinglan",
@@ -70760,6 +73335,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Hook, Brace, Rescue",
       "credits": 250,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "recoveries",
         "content": "curated.storm-over-qinglan",
@@ -70787,6 +73363,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "The Wagon Holds",
       "credits": 200,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "brake",
         "content": "curated.storm-over-qinglan",
@@ -70814,9 +73391,242 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Guardians in the Downpour",
       "credits": 200,
       "narrative": false,
+      "aids": [],
       "rule": {
         "kind": "clear",
         "content": "curated.storm-over-qinglan",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": true,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage4.weight-of-inheritance",
+      "group": "story",
+      "name": "The Weight of Inheritance",
+      "credits": 150,
+      "narrative": true,
+      "aids": [],
+      "rule": {
+        "kind": "clear",
+        "content": "story.stage4.weight-of-inheritance",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage4.no-one-left",
+      "group": "discovery",
+      "name": "No One Left at the Waystation",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage4.weight-of-inheritance",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "no-one-left",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage4.record-survives",
+      "group": "discovery",
+      "name": "The Record Survives",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage4.weight-of-inheritance",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "record-survives",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage4.people-and-proof",
+      "group": "discovery",
+      "name": "People and Proof Preserved",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branches",
+        "content": "story.stage4.weight-of-inheritance",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage4.unbroken-chain",
+      "group": "stageMastery",
+      "name": "Unbroken Chain",
+      "credits": 300,
+      "narrative": false,
+      "aids": [
+        "protection"
+      ],
+      "rule": {
+        "kind": "chain",
+        "content": "story.stage4.weight-of-inheritance",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage4.safe-testimony",
+      "group": "stageMastery",
+      "name": "Safe Testimony",
+      "credits": 250,
+      "narrative": false,
+      "aids": [
+        "protection"
+      ],
+      "rule": {
+        "kind": "testimony",
+        "content": "story.stage4.weight-of-inheritance",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage4.broken-road",
+      "group": "combatTechnique",
+      "name": "Broken Road, Unbroken Ride",
+      "credits": 200,
+      "narrative": false,
+      "aids": [
+        "road"
+      ],
+      "rule": {
+        "kind": "steady",
+        "content": "story.stage4.weight-of-inheritance",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage4.together-on-the-road",
+      "group": "coop",
+      "name": "Together on the Road",
+      "credits": 200,
+      "narrative": false,
+      "aids": [
+        "grapple"
+      ],
+      "rule": {
+        "kind": "clear",
+        "content": "story.stage4.weight-of-inheritance",
         "rank": null,
         "difficulty": null,
         "count": 1,
@@ -71575,6 +74385,28 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "highland-weapons",
         "bandits",
         "garran"
+      ],
+      "titleScreen": {
+        "clip": "cine.stage3.title-loop",
+        "still": "story.stage3.title-loop",
+        "menuBg": "menu-bg-s3",
+        "music": {
+          "cue": "mus.stage3.paths-through-the-mist",
+          "state": "ending"
+        }
+      }
+    },
+    {
+      "id": "stage4",
+      "content": "story.stage4.weight-of-inheritance",
+      "opens": "stage3",
+      "whatsNew": [
+        "chain",
+        "people",
+        "tools",
+        "bikes",
+        "rivals",
+        "kael"
       ],
       "titleScreen": {
         "clip": "cine.stage3.title-loop",
@@ -74962,6 +77794,189 @@ export const MOUNTED_DATA: MountedDef | null = {
             {
               "from": 0,
               "lane": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-broken-road",
+      "name": "The Broken Road",
+      "goal": "Ride the broken road after the convoy",
+      "mount": 3,
+      "start": 76800,
+      "finish": 2713600,
+      "length": 2918400,
+      "road": [
+        {
+          "at": 0,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 665600,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 819200,
+          "top": 179200,
+          "bottom": 240640
+        },
+        {
+          "at": 1280000,
+          "top": 179200,
+          "bottom": 240640
+        },
+        {
+          "at": 1433600,
+          "top": 163840,
+          "bottom": 230400
+        },
+        {
+          "at": 1894400,
+          "top": 163840,
+          "bottom": 230400
+        },
+        {
+          "at": 2048000,
+          "top": 168960,
+          "bottom": 250880
+        },
+        {
+          "at": 2918400,
+          "top": 168960,
+          "bottom": 250880
+        }
+      ],
+      "obstacles": [
+        {
+          "at": 460800,
+          "z": 207360,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 742400,
+          "z": 184320,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 742400,
+          "z": 230400,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 1075200,
+          "z": 209920,
+          "kind": 2,
+          "hw": 20480,
+          "hd": 14080
+        },
+        {
+          "at": 1587200,
+          "z": 176640,
+          "kind": 1,
+          "hw": 10240,
+          "hd": 10240
+        },
+        {
+          "at": 1587200,
+          "z": 220160,
+          "kind": 1,
+          "hw": 10240,
+          "hd": 10240
+        },
+        {
+          "at": 2252800,
+          "z": 230400,
+          "kind": 2,
+          "hw": 20480,
+          "hd": 14080
+        },
+        {
+          "at": 2457600,
+          "z": 194560,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        }
+      ],
+      "equipment": [],
+      "checkpoints": [
+        1177600,
+        2099200
+      ],
+      "boss": null,
+      "waves": [
+        {
+          "at": 563200,
+          "min": 0,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "at": 1228800,
+          "min": 0,
+          "target": -1,
+          "riders": [
+            {
+              "from": 1,
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "at": 1228800,
+          "min": 1,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "at": 1945600,
+          "min": 0,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "at": 1945600,
+          "min": 2,
+          "target": -1,
+          "riders": [
+            {
+              "from": 1,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "at": 2406400,
+          "min": 3,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 0
             }
           ]
         }

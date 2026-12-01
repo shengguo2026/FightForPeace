@@ -12,6 +12,7 @@ import {
   missionPackage,
   missionOfStage,
   completeMissionStage,
+  grantRankRewards,
   recordMissionRun,
   replayTarget,
   type RunArchiveEntry,
@@ -182,6 +183,11 @@ export class Shell {
   readonly mode = signal<'solo' | 'coop'>('solo');
   readonly lobby = signal<LobbyPlayer[]>([]);
   readonly stagePick = signal({ stage: 'stage1', difficulty: 'medium' });
+  /**
+   * M31b (Stage 4 §18.2): the Assisted aids chosen on the stage screen for a local Stage 4
+   * run (Aid bits). Any aid makes the run Assisted; Wi-Fi runs start without them.
+   */
+  readonly stageAids = signal(0);
   readonly heroPicks = signal<HeroPick[]>([]);
   readonly ready = signal<boolean[]>([]);
   /** Set when the running stage was started by Continue (results say so). */
@@ -798,14 +804,24 @@ export class Shell {
       if (this.partner.value && !this.partner.value.guest)
         this.update((p) => void noteStageStart(p, stage), 1);
     }
-    this.session.startStage(
-      from?.stage ?? pick.stage,
-      from?.difficulty ?? pick.difficulty,
-      from?.beat ?? 0,
-      heroes,
-      { loadouts: this.loadoutsFor(heroes), cheats },
-    );
+    const stageId = from?.stage ?? pick.stage;
+    const aids = from ? (from.aids ?? 0) : this.aidsFor(stageId);
+    this.session.startStage(stageId, from?.difficulty ?? pick.difficulty, from?.beat ?? 0, heroes, {
+      loadouts: this.loadoutsFor(heroes),
+      cheats,
+      ...(aids ? { aids } : {}),
+    });
     this.go('game');
+  }
+
+  /** M31b: the aids a new run of `stage` starts with (Stage 4, local play only). */
+  aidsFor(stage: string): number {
+    return stage === 'stage4' && !this.net.active ? this.stageAids.value : 0;
+  }
+
+  /** M31b: turns one Assisted aid on or off for the next Stage 4 run. */
+  toggleAid(bit: number): void {
+    this.stageAids.value ^= bit;
   }
 
   /**
@@ -1124,6 +1140,7 @@ export class Shell {
               savedAt: Date.now(),
               cheats: this.worldCheats(),
               loadout: heroes.map((h, slot) => equippedTechniques(this.profileOf(slot), h)),
+              ...(run.aids ? { aids: run.aids } : {}),
             }),
         );
       }
@@ -1235,6 +1252,9 @@ export class Shell {
           return;
         }
         const c = completeStage(x, stage.id, results);
+        // M31b: a story stage's emblem and title (Stage 4: Verified Passage, Keeper of the
+        // Chain), granted once by the first eligible A and S.
+        c.unlocked.push(...grantRankRewards(x, contentIdOf(stage.id), results));
         if (x.id === p.id) this.completion.value = c;
       };
       this.update((x) => {
