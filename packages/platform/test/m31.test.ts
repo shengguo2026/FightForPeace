@@ -203,6 +203,17 @@ describe('M31a Stage 4 art', () => {
     pick.setOutfit('base');
   });
 
+  test('a delivered tool walk sheet replaces the tool drawn in hand (Guo 2026-12-01)', () => {
+    const w = createWorld(1, { heroes: ['mountain'] });
+    const hero = heroOf(w, 0)!;
+    pick.setOutfit('s3');
+    hero.wkit = WEAPONS.findIndex((x) => x.id === 'road-baton');
+    hero.state = MoveState.Walk;
+    expect(pick.fighter(hero, 0)!.sheet).toBe('hero.mountain.sheet.baton-walk');
+    expect(pick.heldProp(hero)).toBeNull();
+    pick.setOutfit('base');
+  });
+
   test('the protected people, evidence, roadside and convoy pictures are in the manifest', () => {
     for (const id of ['archivist', 'travelers', 'waystation', 'annex']) {
       expect(reg.sheet(`npc.s4-${id}.sheet`), id).toBeDefined();

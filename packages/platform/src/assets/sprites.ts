@@ -871,7 +871,15 @@ function loop(meta: SheetMeta | undefined, frame: number, fps: number, cells?: n
 export type HeroOutfit = 'base' | 's3';
 
 /** Stage 3 armed walks, drawn in the Stage 3 outfit (no S3 twin needed). */
-const S3_NATIVE_WALKS = new Set(['hike-walk', 'axe-walk', 'hammer-walk', 'hookstaff-walk']);
+const S3_NATIVE_WALKS = new Set([
+  'hike-walk',
+  'axe-walk',
+  'hammer-walk',
+  'hookstaff-walk',
+  // Guo 2026-12-01: the Stage 4 tool walks (Google Flow, flow_prompts_stage4_tool_walks.md).
+  'baton-walk',
+  'tireiron-walk',
+]);
 
 export class SpritePicker {
   constructor(private readonly assets: AssetRegistry) {}

@@ -24705,6 +24705,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.sheet.baton-walk": {
+      "url": "art/mountain-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 117,
+            "y0": 105,
+            "x1": 292,
+            "foot": 355
+          },
+          {
+            "x0": 116,
+            "y0": 111,
+            "x1": 290,
+            "foot": 355
+          },
+          {
+            "x0": 125,
+            "y0": 101,
+            "x1": 252,
+            "foot": 355
+          },
+          {
+            "x0": 99,
+            "y0": 103,
+            "x1": 295,
+            "foot": 355
+          },
+          {
+            "x0": 111,
+            "y0": 107,
+            "x1": 291,
+            "foot": 355
+          },
+          {
+            "x0": 129,
+            "y0": 97,
+            "x1": 256,
+            "foot": 355
+          }
+        ],
+        "scale": 1.182
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.sheet.breaker-pickup": {
       "url": "art/mountain-breaker-pickup.webp",
       "sheet": {
