@@ -1,0 +1,202 @@
+import {
+  ENEMIES,
+  type Fighter,
+  ItemState,
+  MoveState,
+  PassPhase,
+  WEAPONS,
+  createWorld,
+  heroOf,
+  spawnItem,
+  totalFrames,
+  weaponIndex,
+} from '@ffp/sim';
+import { AssetRegistry } from '../src/assets/registry';
+import { SpritePicker } from '../src/assets/sprites';
+import { ACTION_START } from '../src/media/stage3Sounds';
+import { STAGE3_SFX } from '../src/media/codedSfx';
+
+/**
+ * M31a Stage 4 systems art: the road crew, Soren Beck, Chen Yue and Kael Rell draw every
+ * state and every action phase from their approved sheets; the Bike Pursuer rides its
+ * mounted sheets; the Folding Road Baton and the Tire Iron are drawn in both outfits; the
+ * people, the evidence and the provisions have their pictures.
+ */
+const reg = new AssetRegistry();
+const pick = new SpritePicker(reg);
+const S4 = [
+  'blocker',
+  'interceptor',
+  'pursuer',
+  'restrainer',
+  'cbreaker',
+  'grappler',
+  'soren',
+  'chenyue',
+  'kael',
+];
+
+function enemy(id: string, state: number): Fighter {
+  const w = createWorld(1, { heroes: ['mountain'] });
+  const f = heroOf(w, 0)!;
+  f.team = 'enemy';
+  f.hero = ENEMIES.findIndex((e) => e.id === id);
+  f.wkit = -1;
+  f.item = 0;
+  f.state = state as MoveState;
+  return f;
+}
+
+function drawable(f: Fighter, frame = 0): string {
+  const s = pick.fighter(f, frame);
+  expect(s, `state ${f.state} action ${f.action}`).not.toBeNull();
+  const meta = reg.sheet(s!.sheet)?.sheet;
+  expect(meta, s!.sheet).toBeDefined();
+  expect(meta!.cells[s!.cell], `${s!.sheet} cell ${s!.cell}`).toBeTruthy();
+  return s!.sheet;
+}
+
+describe('M31a Stage 4 art', () => {
+  test('every Stage 4 kit and variant draws from its own sheets in every state', () => {
+    const kits = ENEMIES.filter((k) => S4.some((b) => k.id === b || k.id.startsWith(`${b}-`)));
+    expect(kits.length).toBeGreaterThanOrEqual(S4.length + 5);
+    for (const k of kits) {
+      const art = k.art ?? k.id;
+      for (const st of [
+        MoveState.Idle,
+        MoveState.Walk,
+        MoveState.Guard,
+        MoveState.Hitstun,
+        MoveState.Launched,
+        MoveState.Down,
+        MoveState.GetUp,
+        MoveState.Blockstun,
+        MoveState.Flee,
+        MoveState.Surrender,
+      ]) {
+        const sheet = drawable(enemy(k.id, st));
+        expect(sheet.startsWith(`enemy.${art}.`), `${k.id} state ${st}: ${sheet}`).toBe(true);
+      }
+    }
+  });
+
+  test('every action of every Stage 4 kit is drawn with its own pose in every phase', () => {
+    for (const id of S4) {
+      const k = ENEMIES.find((e) => e.id === id)!;
+      k.actions.forEach((a, i) => {
+        const f = enemy(id, MoveState.Attack);
+        f.action = i;
+        for (const t of [0, Math.floor(totalFrames(a) / 2), totalFrames(a) - 1]) {
+          f.stateFrame = t;
+          const sheet = drawable(f);
+          expect(sheet, `${id} ${a.id}`).not.toMatch(/idle-walk$/);
+        }
+      });
+    }
+  });
+
+  test('walking uses the separate WALK sheet; Kael rests in Burdened Resolve', () => {
+    for (const id of S4.filter((k) => k !== 'pursuer'))
+      expect(pick.fighter(enemy(id, MoveState.Walk), 0)!.sheet).toBe(`enemy.${id}.sheet.walk`);
+    const kael = enemy('kael', MoveState.Idle);
+    const boss = {
+      id: kael.id,
+      phase: 2,
+      look: 3,
+      shift: 0,
+      shiftFrames: 60,
+      stagger: 0,
+      capture: 0,
+    };
+    expect(pick.fighter(kael, 0, boss as never)!.sheet).toBe('enemy.kael.sheet.resolve');
+  });
+
+  test("Kael's capture plays the CAPTURE sheet; a rival at the floor stands on HIT 5", () => {
+    const kael = enemy('kael', MoveState.Surrender);
+    const boss = { id: kael.id, phase: 2, shift: 0, shiftFrames: 60, stagger: 0 };
+    const cells = [0, 60, 120, 200, 300].map((age) =>
+      pick.fighter(kael, 0, { ...boss, capture: 1, captureAge: age } as never)!,
+    );
+    expect(cells.every((c) => c.sheet === 'enemy.kael.sheet.capture')).toBe(true);
+    expect(new Set(cells.map((c) => c.cell)).size).toBe(5);
+    for (const id of ['soren', 'chenyue']) {
+      const f = enemy(id, MoveState.Idle);
+      f.ext = { ...(f.ext ?? {}), floorAt: 10 } as Fighter['ext'];
+      expect(pick.fighter(f, 0)).toEqual({
+        sheet: `enemy.${id}.sheet.hit`,
+        cell: 5,
+        drawnLeft: false,
+      });
+      const w = enemy(id, MoveState.Flee);
+      w.stateFrame = 200;
+      expect(pick.fighter(w, 0)!.sheet).toBe(`enemy.${id}.sheet.withdraw`);
+    }
+  });
+
+  test('the Bike Pursuer rides its mounted sheets until it dismounts', () => {
+    const f = enemy('pursuer', MoveState.Idle);
+    const rider = (phase: number) =>
+      ({ ...(f.ext ?? {}), rider: { phase } }) as unknown as Fighter['ext'];
+    f.ext = rider(PassPhase.Warn);
+    expect(pick.fighter(f, 0)).toMatchObject({
+      sheet: 'enemy.pursuer.sheet.mount-attack',
+      cell: 0,
+    });
+    f.ext = rider(PassPhase.Pass);
+    expect(pick.fighter(f, 0)!.sheet).toBe('enemy.pursuer.sheet.mount-ride');
+    f.ext = rider(PassPhase.Dismounted);
+    expect(pick.fighter(f, 0)!.sheet).toBe('enemy.pursuer.sheet.foot');
+  });
+
+  test('the tools are drawn in both outfits; loose tools and provisions have pictures', () => {
+    for (const h of ['mountain', 'river', 'wind', 'fire'])
+      for (const k of ['baton', 'tireiron']) {
+        expect(reg.sheet(`hero.${h}.sheet.${k}`), `${h} ${k}`).toBeDefined();
+        expect(reg.sheet(`hero.${h}.base.sheet.${k}`), `${h} base ${k}`).toBeDefined();
+      }
+    const w = createWorld(1, { heroes: ['mountain'] });
+    for (const id of [
+      'road-baton',
+      'tire-iron',
+      'noodle-box',
+      'electrolyte-drink',
+      'nut-bar',
+      'convoy-lunchbox',
+    ]) {
+      const it = spawnItem(w, weaponIndex(id), 0, 0);
+      expect(it.state).toBe(ItemState.Ground);
+      const s = pick.item(it, 0);
+      expect(s, id).not.toBeNull();
+      expect(reg.sheet(s!.sheet), id).toBeDefined();
+    }
+    // An armed hero holds each tool in its ready stance.
+    const hero = heroOf(w, 0)!;
+    pick.setOutfit('s3');
+    for (const [id, sheet] of [
+      ['road-baton', 'hero.mountain.sheet.baton'],
+      ['tire-iron', 'hero.mountain.sheet.tireiron'],
+    ] as const) {
+      hero.wkit = WEAPONS.findIndex((x) => x.id === id);
+      hero.state = MoveState.Idle;
+      expect(pick.fighter(hero, 0)!.sheet).toBe(sheet);
+      pick.setOutfit('base');
+      expect(pick.fighter(hero, 0)!.sheet).toBe(sheet.replace('.sheet.', '.base.sheet.'));
+      pick.setOutfit('s3');
+    }
+    pick.setOutfit('base');
+  });
+
+  test('the protected people, evidence, roadside and convoy pictures are in the manifest', () => {
+    for (const id of ['archivist', 'travelers', 'waystation', 'annex']) {
+      expect(reg.sheet(`npc.s4-${id}.sheet`), id).toBeDefined();
+      expect(reg.sheet(`npc.s4-${id}.walk`), id).toBeDefined();
+    }
+    for (const p of ['weapons', 'food', 'evidence', 'roadside', 'facility', 'convoy'])
+      expect(reg.sheet(`prop.s4-${p}`), p).toBeDefined();
+  });
+
+  test('every Stage 4 action sound is a coded recipe', () => {
+    const ids = new Set(STAGE3_SFX.map((s) => s.id));
+    for (const sound of Object.values(ACTION_START)) expect(ids.has(sound), sound).toBe(true);
+  });
+});

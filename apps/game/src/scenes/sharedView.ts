@@ -164,7 +164,12 @@ export class SharedView {
       if (prof?.noncombatant) label(x, z - 300, 'm24.noncombatant', '#cccccc');
       if (!e) continue;
       if (e.disguised) label(x, z - 300, 'm24.disguised', '#cccccc');
-      if (e.floorAt > 0) label(x, z - 320, 'm24.withdraw', '#ffe7a3');
+      // M31a: Soren and Chen Yue reach their Resolve floor (spec §9: named Resolve).
+      if (e.floorAt > 0) {
+        const id = ENEMIES[f.hero]?.id ?? '';
+        const stage4 = id === 'soren' || id === 'chenyue';
+        label(x, z - 320, stage4 ? 'm31.resolveFloor' : 'm24.withdraw', '#ffe7a3');
+      }
       const r = e.rider;
       if (r && r.phase !== PassPhase.Dismounted) {
         const lane = profileOf(f)?.mount?.lane ?? 0;

@@ -35,6 +35,21 @@ const S3_POSES: Record<string, { safe: [number, number, number] }> = {
   teacher: { safe: [2, 3, 4] },
 };
 
+/**
+ * M31a: the Stage 4 protected people (npc.s4-<id>.sheet, 3 x 2): 0 Protected, 1 its
+ * second beat, 2 disrupted, 3 Evacuating, 4 Cleared, 5 at rest; walking uses their walk
+ * sheet.
+ */
+const S4_PEOPLE = new Set(['archivist', 'travelers', 'waystation', 'annex']);
+/**
+ * M31a: the Stage 4 evidence pictures (prop.s4-evidence: 0 originals Secure, 1 Disturbed,
+ * 2 Recovered; 3 recorder Intact, 4 Damaged, 5 Lost) by case outcome.
+ */
+const S4_CASE_CELL: Record<string, Record<string, number>> = {
+  originals: { documented: 0, disturbed: 1, recovered: 2, missing: 0 },
+  recorder: { documented: 3, disturbed: 4, recovered: 4, missing: 5 },
+};
+
 /** Objective events with a caption line (ObjEvent numbers). */
 const EVENT_TEXT: readonly number[] = [1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13];
 
@@ -53,6 +68,8 @@ export class ObjectivesView {
   private panel!: Phaser.GameObjects.Graphics;
   /** M28: the rescued people's sprites, by unit index. */
   private readonly people = new Map<number, Phaser.GameObjects.Sprite>();
+  /** M31a: the Stage 4 evidence sprites, by case index. */
+  private readonly cases = new Map<number, Phaser.GameObjects.Sprite>();
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -70,10 +87,11 @@ export class ObjectivesView {
     toLeft: boolean,
     frame: number,
   ): boolean {
-    const poses = S3_POSES[id];
+    const s4 = S4_PEOPLE.has(id);
+    const poses = s4 ? { safe: [4, 4, 4] as [number, number, number] } : S3_POSES[id];
     if (!poses || !this.assets) return false;
-    const base = `npc.s3-${id}.sheet`;
-    const walkId = `npc.s3-${id}.walk`;
+    const base = s4 ? `npc.s4-${id}.sheet` : `npc.s3-${id}.sheet`;
+    const walkId = s4 ? `npc.s4-${id}.walk` : `npc.s3-${id}.walk`;
     const walking = phase === UnitPhase.Moving && this.scene.textures.exists(walkId);
     const sheet = walking ? walkId : base;
     const meta = this.assets.sheet(sheet)?.sheet;
@@ -81,12 +99,20 @@ export class ObjectivesView {
     const cell = walking
       ? Math.floor(frame / 9) % meta.cells.length
       : phase === UnitPhase.Captive
-        ? 0
+        ? s4
+          ? cond > 0
+            ? 2
+            : Math.floor(frame / 50) % 2
+          : 0
         : phase === UnitPhase.Safe
           ? poses.safe[Math.min(cond, 2)]!
           : phase === UnitPhase.Moving
-            ? 5
-            : 1;
+            ? s4
+              ? 3
+              : 5
+            : s4
+              ? 3
+              : 1;
     let sp = this.people.get(i);
     if (!sp) {
       sp = this.scene.add.sprite(x, z, sheet, cell);
@@ -100,6 +126,35 @@ export class ObjectivesView {
     sp.setDepth(1 + z / 2000);
     sp.setFlipX(phase === UnitPhase.Moving && toLeft);
     return true;
+  }
+
+  /** M31a: draws a Stage 4 evidence object (prop.s4-evidence); false without its art. */
+  private evidence(i: number, cell: number, x: number, z: number, faded: boolean): boolean {
+    const sheet = 'prop.s4-evidence';
+    const meta = this.assets?.sheet(sheet)?.sheet;
+    const c = meta?.cells[cell];
+    if (!meta || !c || !this.scene.textures.exists(sheet)) return false;
+    let sp = this.cases.get(i);
+    if (!sp) {
+      sp = this.scene.add.sprite(x, z, sheet, cell);
+      this.cases.set(i, sp);
+    }
+    sp.setVisible(true);
+    sp.setTexture(sheet, cell);
+    sp.setOrigin(0.5, c.foot / meta.cell);
+    sp.setScale(0.32);
+    sp.setPosition(x, z);
+    sp.setDepth(1 + z / 2000);
+    sp.setAlpha(faded ? 0.75 : 1);
+    return true;
+  }
+
+  private dropCases(keep: Set<number>): void {
+    for (const [i, sp] of this.cases) {
+      if (keep.has(i)) continue;
+      sp.destroy();
+      this.cases.delete(i);
+    }
   }
 
   private dropPeople(keep: Set<number>): void {
@@ -119,6 +174,7 @@ export class ObjectivesView {
 
   hide(): void {
     this.dropPeople(new Set());
+    this.dropCases(new Set());
     this.g.clear();
     this.panel.clear();
     for (const p of [this.words, this.hud]) {
@@ -191,7 +247,10 @@ export class ObjectivesView {
       }
       const color = CONDITION_COLOR[Math.min(cond, 2)]!;
       label(x, z - 320, say(`m25.unit.${d.id}`), '#ffffff', 20);
-      label(x, z - 296, say(`m25.unit.phase.${u.phase}`), '#dddddd', 18);
+      // M31a: the Stage 4 people's own words (Protected, Evacuating, Cleared).
+      const phaseKey =
+        d.ladder === 'testimony' ? `m31.unit.phase.${u.phase}` : `m25.unit.phase.${u.phase}`;
+      label(x, z - 296, say(phaseKey), '#dddddd', 18);
       label(x, z - 270, `${CONDITION_ICON[Math.min(cond, 2)]} ${condName}`, color, 20);
       label(
         x,
@@ -203,15 +262,34 @@ export class ObjectivesView {
     });
 
     this.dropPeople(drawn);
+    const drawnCases = new Set<number>();
 
     defs.cases.forEach((d, i) => {
       const c = state.cases[i]!;
       const disturbed = c.state === CaseState.Disturbed;
-      g.fillStyle(disturbed ? 0x8a5a3a : 0x5a6a7a, 0.95);
-      g.fillRect(d.x - 40, d.z - 50, 80, 50);
-      g.lineStyle(3, c.state === CaseState.Sealed ? 0x9be8b0 : 0x000000, 0.9);
-      g.strokeRect(d.x - 40, d.z - 50, 80, 50);
-      if (disturbed) {
+      const s4 = d.outcome ? S4_CASE_CELL[d.outcome] : undefined;
+      if (
+        s4 &&
+        this.evidence(
+          i,
+          s4[caseOutcome(c)] ?? 0,
+          d.x,
+          d.z,
+          c.state === CaseState.Present && d.outcome === 'recorder',
+        )
+      ) {
+        drawnCases.add(i);
+        if (c.state === CaseState.Sealed) {
+          g.lineStyle(3, 0x9be8b0, 0.9);
+          g.strokeEllipse(d.x, d.z, 130, 30);
+        }
+      } else {
+        g.fillStyle(disturbed ? 0x8a5a3a : 0x5a6a7a, 0.95);
+        g.fillRect(d.x - 40, d.z - 50, 80, 50);
+        g.lineStyle(3, c.state === CaseState.Sealed ? 0x9be8b0 : 0x000000, 0.9);
+        g.strokeRect(d.x - 40, d.z - 50, 80, 50);
+      }
+      if (disturbed && !s4) {
         // Scattered papers beside the case.
         g.fillStyle(0xf0e8d0, 0.9);
         for (const [ox, oz] of [
@@ -223,8 +301,18 @@ export class ObjectivesView {
       }
       label(d.x, d.z - 104, say(`m25.case.${d.id}`), '#ffffff', 18);
       label(d.x, d.z - 82, say(`m25.case.state.${c.state}`), disturbed ? '#ffb3a3' : '#dddddd', 16);
-      // M30: the bridge anchor names its own outcomes (Secure, Stabilized, Threatened).
-      if (c.state !== CaseState.Present && !disturbed)
+      // M30: the bridge anchor names its own outcomes (Secure, Stabilized, Threatened);
+      // M31a: the sealed originals (Secure, Disturbed, Recovered) and the convoy recorder
+      // (Intact, Damaged, Lost) name theirs too, in every state.
+      if (s4)
+        label(
+          d.x,
+          d.z - 60,
+          say(`m31.${d.outcome}.${caseOutcome(c)}`),
+          disturbed ? '#ffb3a3' : '#cfe0ff',
+          16,
+        );
+      else if (c.state !== CaseState.Present && !disturbed)
         label(
           d.x,
           d.z - 60,
@@ -272,6 +360,8 @@ export class ObjectivesView {
         18,
       );
     });
+
+    this.dropCases(drawnCases);
 
     for (const h of o.hints) {
       if (h.hint === HoldKind.None) continue;

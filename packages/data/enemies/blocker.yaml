@@ -1,0 +1,82 @@
+# Road Blocker (Stage 4 spec §10): ordinary close-range lane denial in indigo, charcoal and
+# dust-tan work clothes (§24.1). Broad forearm strikes, a two-handed shove, a low shoulder
+# charge and a slow, clearly telegraphed overhead hammer-fist; recovery leaves it open.
+# Sheets: IDLE (1/2 idle, 3 planting the barrier panel, 6 shove), ATTACK (0 sweep wind-up,
+# 1 follow-through, 2 shove, 3 shoulder charge, 4 hammer-fist, 5 recovery), BARRIER, HIT
+# (0 light, 1 body, 2 down, 3 get-up, 4 surrender, 5 restrained), WALK. M31 candidates.
+id: blocker
+name: Road Blocker
+bodyWidth: 72
+actions:
+  - id: forearm-sweep
+    name: Forearm Sweep
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 125, y: 120, h: 130, depth: 36 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 20, push: 8 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: lane-shove
+    name: Lane Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 110, h: 150, depth: 38 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 10, scale: 10, guard: 14 }
+    meter: 0
+    tags: [counterable, wallBounce]
+
+  - id: shoulder-charge
+    name: Shoulder Charge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: [3, 8, 3], recovery: 26, blockstun: 16 }
+    hitbox: { x: 20, w: 120, y: 80, h: 180, depth: 40 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 14, scale: 12, guard: 16 }
+    meter: 0
+    tags: [counterable, impact]
+    moves:
+      - { from: 10, to: 30, forward: 6 }
+
+  - id: hammer-fist
+    name: Overhead Hammer-Fist
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 24, active: 4, recovery: 30, blockstun: 18 }
+    hitbox: { x: 20, w: 115, y: 120, h: 150, depth: 36 }
+    damage: 60
+    reaction: { kind: knockdown, hitstun: 28, push: 4, lift: 3 }
+    costs: { stun: 16, scale: 14, starter: 10, guard: 18 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 300
+  walk: { x: 2.5, z: 2 }
+  perception: 6
+  ring: 260
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 22, shaken: 40 }
+  weapons: never
+  firearms: false
+  attacks:
+    - { action: forearm-sweep, threat: 14, cooldown: 90 }
+    - { action: lane-shove, threat: 12, cooldown: 120 }
+    - { action: shoulder-charge, threat: 22, cooldown: 240, minDifficulty: medium }
+    - { action: hammer-fist, threat: 24, cooldown: 280 }
+
+variants:
+  - id: blocker-elite
+    name: Road Blocker Foreman
+    minDifficulty: hard
+    health: 330
+    defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 26 }

@@ -1,0 +1,114 @@
+# Tire Iron (Stage 4 spec §13.1): a dark-steel L-shaped wheel wrench with a socket end, a flat
+# blunt pry end and rust tape on the grip. The heroes strike only with the bar and the blunt
+# ends. Slower committed impact, guard pressure, knockback and a low sweep; it opens tagged
+# roadside barriers at once (M24 E3). A stage pickup, never a Store weapon. One-handed to
+# carry (ordinary walk), its heavy strikes are two-handed. Sheet cells (HERO-*-TIREIRON): 0
+# pick-up, 1 ready, 2 overhead impact, 3 horizontal swing, 4 low sweep, 5 throw. M31 Combat
+# Lab candidates.
+id: tire-iron
+name: Tire Iron
+class: temporaryMelee
+hands: 1
+integrity: { max: 110, worn: 70, critical: 28, hit: 6, guard: 4, clash: 8, throw: 20, deflect: 5 }
+gripResistance: 40
+pickup: 7
+throw:
+  speed: 14
+  lift: 2
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+opens: [barrier]
+actions:
+  - id: tire-overhead
+    name: Overhead Impact
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 20 }
+    hitbox: { x: 20, w: 135, y: 120, h: 140, depth: 36 }
+    damage: 60
+    reaction: { kind: stagger, hitstun: 22, push: 5 }
+    costs: { stun: 14, scale: 12, starter: 15, guard: 22 }
+    meter: 4
+    clash: heavy
+    disarmPower: 50
+    breakPower: 60
+    tags: [impact]
+    links:
+      - { to: tire-swing, category: chain, on: [hit, guard] }
+
+  - id: tire-swing
+    name: Wheel-Brace Swing
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 22 }
+    hitbox: { x: 15, w: 150, y: 110, h: 130, depth: 38 }
+    damage: 58
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 16, scale: 14, guard: 18 }
+    meter: 5
+    clash: heavy
+    breakPower: 55
+    tags: [impact, wallBounce]
+
+  - id: tire-drive
+    name: Pry-End Drive
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 14, active: 4, recovery: 22 }
+    hitbox: { x: 20, w: 150, y: 120, h: 110, depth: 36 }
+    damage: 64
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 16, scale: 14, guard: 20 }
+    meter: 5
+    clash: heavy
+    disarmPower: 60
+    breakPower: 60
+
+  - id: tire-low
+    name: Axle Sweep
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 12, active: 4, recovery: 22 }
+    hitbox: { x: 15, w: 150, y: 0, h: 80, depth: 40 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 30, push: 4, lift: 5 }
+    costs: { stun: 18, scale: 12 }
+    meter: 5
+    breakPower: 50
+    tags: [opensGroundWindow]
+
+  - id: tire-air
+    name: Dropping Brace
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 12, landing: true }
+    hitbox: { x: 10, w: 140, y: -10, h: 150, depth: 36 }
+    damage: 44
+    reaction: { kind: stagger, hitstun: 18, push: 4, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 12 }
+    meter: 3
+    clash: heavy
+
+  - id: tire-ground
+    name: Bar Pin
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18 }
+    hitbox: { x: 10, w: 150, y: 0, h: 70, depth: 36 }
+    damage: 46
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: tire-throw
+    name: Tire Iron Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 11, active: 1, recovery: 15 }
+    hitbox: { x: 0, w: 80, y: 110, h: 60, depth: 30 }
+    damage: 54
+    reaction: { kind: knockdown, hitstun: 28, push: 6, lift: 5 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    breakPower: 55
+    tags: [impact]

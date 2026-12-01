@@ -112,6 +112,33 @@ mounts:
     # Hops: a plain hop, the long ramp hop, and the lane shift with a direction held.
     hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
 
+  # M31 Stage 4 Council utility bike (Stage 4 spec §12, §24.1): one per active hero, drawn
+  # with the heroes' existing bike sheets and a small Council decal (review 13, S4-2). Stage-
+  # local, never in the Store, free roam or traffic. At zero Stability the rider is set down
+  # safely (never a crash or a death): the bike is lost for the corridor and the hero
+  # finishes on foot inside the same pursuit, regrouping at the next secure anchor. A held
+  # tool is stowed while riding and restored after. Combat Lab candidates.
+  - id: council-bike
+    name: Council Utility Bike
+    # Identification variants, one per player slot (one shared art package).
+    plates: [RC-04, RC-09]
+    kind: bike
+    atZero: dismount
+    fallback: 3
+    speed: { base: 8, min: 5, max: 11, accel: 0.2, brake: 0.35 }
+    steer: 6
+    laneDrift: 1
+    assistDrift: 3
+    stability: 110
+    recover: { delay: 150, every: 6, amount: 1 }
+    wobble: 18
+    impact: { barrier: 20, gate: 25, push: 60 }
+    crash: 60
+    protect: 120
+    rescue: { window: 180, x: 220, z: 140, restore: 40 }
+    tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
+    hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
+
 # Road Rider: the Lane-Pressure Pursuer. Rider-delivered attacks only; no ramming.
 roadRider:
   id: road-rider
@@ -712,3 +739,49 @@ corridors:
       - { at: 8200, min: medium, riders: [{ from: behind, lane: 1 }] }
       - { at: 8200, min: hard, riders: [{ from: ahead, lane: 2 }] }
       - { at: 10200, min: extreme, riders: [{ from: behind, lane: 0 }, { from: ahead, lane: 2 }] }
+
+  # --- M31 · Stage 4 systems: the Broken-Road Test Track (Stage 4 spec §12) -------------------
+  # Appended after the Stage 3 rides (corridor indices are encoded; lesson G1). One Council
+  # utility bike per active hero over a broken mountain road: cracked shoulders, warned
+  # cargo and stone, a collapsed lane, barriers and Bike Pursuers from behind and ahead. At
+  # zero Stability a rider is set down safely and finishes on foot; the partner rides on
+  # under the tether. Lab only (the Stage 4 journey's own ride comes with M31b).
+  - id: broken-road-track
+    name: Broken-Road Test Track
+    goal: Ride the broken road; keep your bike steady
+    mount: council-bike
+    start: 300
+    finish: 13400
+    length: 14400
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 2800, top: 640, bottom: 980 }
+      - { at: 3400, top: 700, bottom: 940 }
+      - { at: 5400, top: 700, bottom: 940 }
+      - { at: 6000, top: 640, bottom: 900 }
+      - { at: 8000, top: 640, bottom: 900 }
+      - { at: 8600, top: 690, bottom: 980 }
+      - { at: 10600, top: 690, bottom: 980 }
+      - { at: 11200, top: 640, bottom: 980 }
+      - { at: 14400, top: 640, bottom: 980 }
+    obstacles:
+      - { at: 1800, z: 810, kind: barrier }
+      - { at: 3000, z: 700, kind: barrier }
+      - { at: 3000, z: 920, kind: barrier }
+      - { at: 4400, z: 820, kind: ramp }
+      - { at: 6600, z: 690, kind: gate }
+      - { at: 6600, z: 860, kind: gate }
+      - { at: 7600, z: 760, kind: barrier }
+      - { at: 9400, z: 900, kind: ramp }
+      - { at: 11600, z: 720, kind: barrier }
+      - { at: 11600, z: 900, kind: barrier }
+    equipment: []
+    checkpoints: [4800, 9200]
+    waves:
+      - { at: 2200, min: easy, riders: [{ from: behind, lane: 2 }] }
+      - { at: 5000, min: easy, riders: [{ from: ahead, lane: 0 }] }
+      - { at: 5000, min: medium, riders: [{ from: behind, lane: 2 }] }
+      - { at: 8400, min: easy, riders: [{ from: behind, lane: 1 }] }
+      - { at: 8400, min: hard, riders: [{ from: ahead, lane: 2 }] }
+      - { at: 10400, min: medium, riders: [{ from: behind, lane: 0 }, { from: ahead, lane: 2 }] }
+      - { at: 10400, min: extreme, riders: [{ from: behind, lane: 2 }] }

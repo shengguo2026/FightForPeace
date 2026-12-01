@@ -170,6 +170,24 @@ const WEAPON_POSES: Record<
   'utilhook-reach': { sheet: 'utilhook', cells: [1, 2, 2] },
   'utilhook-pull': { sheet: 'utilhook', cells: [2, 3, 3] },
   'utilhook-throw': { sheet: 'utilhook', cells: [5, 5, 5] },
+  // M31a Stage 4 tools. Folding Road Baton (baton: 0 pick-up and flick open, 1 ready,
+  // 2 standing strike, 3 jumping downward strike, 4 low strike, 5 throw).
+  'baton-flick': { sheet: 'baton', cells: [1, 2, 2] },
+  'baton-check': { sheet: 'baton', cells: [1, 2, 1] },
+  'baton-jab': { sheet: 'baton', cells: [1, 2, 2] },
+  'baton-low': { sheet: 'baton', cells: [1, 4, 4] },
+  'baton-air': { sheet: 'baton', cells: [3, 3, 3] },
+  'baton-ground': { sheet: 'baton', cells: [4, 4, 4] },
+  'baton-throw': { sheet: 'baton', cells: [5, 5, 5] },
+  // Tire Iron (tireiron: 0 pick-up, 1 ready, 2 overhead, 3 horizontal swing, 4 low sweep,
+  // 5 throw).
+  'tire-overhead': { sheet: 'tireiron', cells: [1, 2, 2] },
+  'tire-swing': { sheet: 'tireiron', cells: [1, 3, 3] },
+  'tire-drive': { sheet: 'tireiron', cells: [1, 3, 3] },
+  'tire-low': { sheet: 'tireiron', cells: [1, 4, 4] },
+  'tire-air': { sheet: 'tireiron', cells: [2, 2, 2] },
+  'tire-ground': { sheet: 'tireiron', cells: [2, 4, 4] },
+  'tire-throw': { sheet: 'tireiron', cells: [5, 5, 5] },
 };
 
 /**
@@ -194,6 +212,9 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
   'rescue-hook-pole': { sheet: 'hookpole', cell: 1, walk: 'hookpole-walk' },
   'wooden-cudgel': { sheet: 'cudgel', cell: 1, walk: 'cudgel-walk' },
   'utility-hook': { sheet: 'utilhook', cell: 1, walk: 'utilhook-walk' },
+  // M31a Stage 4 tools (spec §24.1: no tool walk sheet; the plain walk with the tool in hand).
+  'road-baton': { sheet: 'baton', cell: 1, walk: 'baton-walk' },
+  'tire-iron': { sheet: 'tireiron', cell: 1, walk: 'tireiron-walk' },
 };
 
 /** M22: how a Stage 2 weapon is carried when no pose art shows it (see heldProp). */
@@ -222,7 +243,18 @@ const S3_FOOD_HELD: Record<string, HeldProp> = {
   'camp-meal': { sheet: 'prop.s3-food', cell: 3, ...FOOD_GRIP },
 };
 
+/** M31a: Stage 4 provisions carried in hand (prop.s4-food cells). */
+const S4_FOOD_HELD: Record<string, HeldProp> = {
+  'noodle-box': { sheet: 'prop.s4-food', cell: 0, ...FOOD_GRIP },
+  'electrolyte-drink': { sheet: 'prop.s4-food', cell: 1, ...FOOD_GRIP },
+  'nut-bar': { sheet: 'prop.s4-food', cell: 2, ...FOOD_GRIP },
+  'convoy-lunchbox': { sheet: 'prop.s4-food', cell: 3, ...FOOD_GRIP },
+};
+
 const S2_HELD: Record<string, HeldProp> = {
+  // M31a: the Stage 4 tools while walking (prop.s4-weapons: 0 baton, 2 tire iron).
+  'road-baton': { sheet: 'prop.s4-weapons', cell: 0, scale: 0.4, angle: 0.5, dx: 34, dy: 130 },
+  'tire-iron': { sheet: 'prop.s4-weapons', cell: 2, scale: 0.45, angle: 0.5, dx: 34, dy: 130 },
   'service-lance': { sheet: 'prop.s2-lance', cell: 2, scale: 0.8, angle: 0.1, dx: 30, dy: 200 },
   'six-round-sidearm': {
     sheet: 'prop.s2-firearms',
@@ -578,6 +610,74 @@ const ENEMY_POSES: Record<
     'winch-crank': { sheet: 'attack-c', cells: [2, 2, 2] },
     'sluice-parry': { sheet: 'attack-a', cells: [0, 0, 5] },
   },
+  // --- M31a Stage 4 road crew, rivals and Kael (variants use their base kit's art) ---
+  blocker: {
+    'forearm-sweep': { sheet: 'attack', cells: [0, 1, 1] },
+    'lane-shove': { sheet: 'attack', cells: [3, 2, 2] },
+    'shoulder-charge': { sheet: 'attack', cells: [3, 3, 5] },
+    'hammer-fist': { sheet: 'attack', cells: [5, 4, 5] },
+  },
+  interceptor: {
+    'baton-check': { sheet: 'attack', cells: [0, 0, 5] },
+    'backhand-return': { sheet: 'attack', cells: [0, 1, 5] },
+    'baton-low': { sheet: 'attack', cells: [2, 2, 5] },
+    'hop-thrust': { sheet: 'idle', cells: [3, 3, 5] },
+    'baton-counter': { sheet: 'attack', cells: [4, 4, 5] },
+  },
+  pursuer: {
+    'foot-jab': { sheet: 'foot', cells: [0, 2, 5] },
+    'foot-cross': { sheet: 'foot', cells: [0, 3, 5] },
+    'front-kick': { sheet: 'foot', cells: [1, 4, 5] },
+  },
+  restrainer: {
+    'strap-throw': { sheet: 'strap', cells: [0, 1, 5] },
+    'wrist-wrap': { sheet: 'strap', cells: [2, 3, 3] },
+    'strap-lash': { sheet: 'strap', cells: [0, 1, 5] },
+    'coil-back': { sheet: 'strap', cells: [5, 5, 5] },
+  },
+  cbreaker: {
+    'iron-overhead': { sheet: 'attack', cells: [0, 0, 5] },
+    'iron-swing': { sheet: 'attack', cells: [0, 1, 5] },
+    'iron-low': { sheet: 'attack', cells: [1, 1, 5] },
+  },
+  grappler: {
+    'kick-catch': { sheet: 'counter', cells: [0, 1, 5] },
+    'arm-drag': { sheet: 'counter', cells: [2, 2, 5] },
+    'waist-lift': { sheet: 'counter', cells: [3, 3, 5] },
+    'palm-check': { sheet: 'idle', cells: [1, 5, 5] },
+    'arm-control': { sheet: 'counter', cells: [4, 4, 5] },
+  },
+  soren: {
+    'chasse-kick': { sheet: 'kicks', cells: [5, 0, 5] },
+    'fouette-kick': { sheet: 'kicks', cells: [5, 1, 5] },
+    'revers-low': { sheet: 'kicks', cells: [5, 2, 5] },
+    'spin-back-kick': { sheet: 'kicks', cells: [3, 4, 5] },
+    'long-backstep': { sheet: 'evade', cells: [0, 0, 1] },
+  },
+  chenyue: {
+    'hip-throw': { sheet: 'throws', cells: [0, 1, 2] },
+    'arm-wrap': { sheet: 'restrain', cells: [0, 1, 4] },
+    'foot-sweep': { sheet: 'throws', cells: [5, 3, 5] },
+    redirect: { sheet: 'throws', cells: [4, 4, 5] },
+    'grip-pull': { sheet: 'throws', cells: [5, 0, 5] },
+  },
+  kael: {
+    'kael-jab': { sheet: 'pursuit-a', cells: [0, 0, 0] },
+    'kael-cross': { sheet: 'pursuit-a', cells: [0, 1, 1] },
+    'body-hook': { sheet: 'pursuit-a', cells: [0, 2, 2] },
+    'kael-uppercut': { sheet: 'pursuit-a', cells: [2, 3, 3] },
+    'low-kick': { sheet: 'pursuit-b', cells: [1, 1, 1] },
+    teep: { sheet: 'pursuit-b', cells: [2, 2, 2] },
+    'jumping-knee': { sheet: 'pursuit-b', cells: [[2, 3], 3, 5] },
+    'lane-cut': { sheet: 'pursuit-a', cells: [5, 5, 4] },
+    'catch-and-hook': { sheet: 'pursuit-b', cells: [0, 0, 0] },
+    'double-leg': { sheet: 'chain-a', cells: [0, 0, 5] },
+    'clinch-knees': { sheet: 'chain-a', cells: [1, 1, 1] },
+    'body-lock-trip': { sheet: 'chain-a', cells: [2, 4, 4] },
+    'kael-hip-throw': { sheet: 'chain-b', cells: [0, 1, 4] },
+    'joint-control': { sheet: 'chain-b', cells: [5, 5, 4] },
+    'ground-control': { sheet: 'chain-b', cells: [2, 3, 4] },
+  },
 };
 
 /** Exit sheet cells: surrender (standing), kneeling, and the two flee-run cells (left). */
@@ -614,6 +714,16 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   rainfeinter: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
   caller: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
   mara: { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3] },
+  // M31a Stage 4 (idle and walk on separate sheets; the walk sheet is the cycle).
+  kael: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  soren: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  chenyue: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  blocker: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  interceptor: { sheet: 'idle', idle: [0, 2], walk: [3] },
+  restrainer: { sheet: 'idle', idle: [0, 1], walk: [3] },
+  cbreaker: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  grappler: { sheet: 'idle', idle: [0, 1], walk: [3] },
+  pursuer: { sheet: 'foot', idle: [0, 1], walk: [0] },
 };
 /**
  * M30: the Storm roles' HIT sheets (0 light, 1 heavy, 2 knocked down, 3 get-up,
@@ -626,7 +736,20 @@ const STORM_HIT = new Set([
   'breaker',
   'rainfeinter',
   'caller',
+  // M31a: the Stage 4 road crew's HIT sheets have the same cells.
+  'blocker',
+  'interceptor',
+  'restrainer',
+  'cbreaker',
+  'grappler',
+  'pursuer',
 ]);
+/**
+ * M31a: Soren and Chen Yue (M24 E7 rivals). HIT: 0 light, 1 body, 2 stagger (Soren) or
+ * breakfall (Chen), 3 one knee or rolling up, 4 getting up, 5 the Resolve floor (standing,
+ * guard dropped, never knocked out). Their WITHDRAW sheet plays once as they leave.
+ */
+const RIVALS = new Set(['soren', 'chenyue']);
 /**
  * M27: the Stage 3 roles have a HIT sheet instead of REACT and EXIT (0 light, 1 heavy,
  * 2 launched, 3 down, 4 get-up, 5 surrender or flee) and a six-pose flee run. The Mounted
@@ -928,26 +1051,47 @@ export class SpritePicker {
     const exit = EXIT_CELLS[art] ?? EXIT_DEFAULT;
     const look = isBoss ? (boss.look ?? 1) : 1;
     const idle =
-      look === 3 && this.has(`${base}.scorched`)
-        ? { sheet: 'scorched', idle: [0], walk: [1] }
-        : look >= 2 && this.has(`${base}.unbound-idle-walk`)
-          ? { sheet: 'unbound-idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] }
-          : art === 'marauder' && f.item === 0 && this.has(`${base}.disarm`)
-            ? { sheet: 'disarm', idle: [3], walk: [3] }
-            : // M27: Garran without the Hookstaff stands in his forearm guard.
-              art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
-              ? { sheet: 'defense', idle: [4], walk: [4, 5] }
-              : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
-                // stance (Brake Release); with the hook she uses her idle and walk.
-                art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
-                ? { sheet: 'brake', idle: [4], walk: [4] }
-                : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
-                  ? { sheet: 'hook-jam', idle: [5], walk: [5] }
-                  : (IDLE_SHEETS[art] ?? { sheet: 'idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] });
+      // M31a: Kael in Burdened Resolve (jacket tied round the waist) rests between exchanges.
+      art === 'kael' && look === 3 && this.has(`${base}.resolve`)
+        ? { sheet: 'resolve', idle: [4], walk: [4] }
+        : look === 3 && this.has(`${base}.scorched`)
+          ? { sheet: 'scorched', idle: [0], walk: [1] }
+          : look >= 2 && this.has(`${base}.unbound-idle-walk`)
+            ? { sheet: 'unbound-idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] }
+            : art === 'marauder' && f.item === 0 && this.has(`${base}.disarm`)
+              ? { sheet: 'disarm', idle: [3], walk: [3] }
+              : // M27: Garran without the Hookstaff stands in his forearm guard.
+                art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
+                ? { sheet: 'defense', idle: [4], walk: [4, 5] }
+                : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
+                  // stance (Brake Release); with the hook she uses her idle and walk.
+                  art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
+                  ? { sheet: 'brake', idle: [4], walk: [4] }
+                  : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
+                    ? { sheet: 'hook-jam', idle: [5], walk: [5] }
+                    : (IDLE_SHEETS[art] ?? {
+                        sheet: 'idle-walk',
+                        idle: [0, 1],
+                        walk: [2, 3, 4, 5],
+                      });
     // M27: the Mounted Raider on its bandit horse (2 x 2 mounted sheets: ride = gallop,
     // steer into depth, hard halt, circling; attack = wind-up, strike, riding past low,
     // pointing) until its Stability runs out and it dismounts.
     const rider = f.ext?.rider;
+    if (art === 'pursuer' && rider && rider.phase !== PassPhase.Dismounted) {
+      // M31a Bike Pursuer (RIDE: 0 fast, 1 steering, 2 braking, 3 cruising; ATTACK: 0 lane
+      // swerve warning, 1 shove, 2 side kick, 3 blocking the lane; DISMOUNT: 0 wobbling,
+      // 1 stepping off, 2 bike laid down, 3 fists up beside it).
+      if (f.state === MoveState.Attack) {
+        const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
+        return s('mount-attack', a && phase(f, a) === 0 ? 0 : a?.id === 'front-kick' ? 2 : 1);
+      }
+      if (rider.phase === PassPhase.Warn) return s('mount-attack', 0);
+      if (rider.phase === PassPhase.Pass) return s('mount-ride', loop(undefined, frame, 4, [0, 1]));
+      if (f.state === MoveState.Hitstun || f.state === MoveState.Recoil)
+        return s('mount-dismount', 0);
+      return s('mount-ride', f.state === MoveState.Walk ? loop(undefined, frame, 6, [0, 1]) : 3);
+    }
     if (art === 'rider3' && rider && rider.phase !== PassPhase.Dismounted) {
       if (f.state === MoveState.Attack) {
         const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
@@ -1001,6 +1145,24 @@ export class SpritePicker {
       if (boss.stagger > 0 && f.state !== MoveState.Launched && f.state !== MoveState.Down)
         return s('hit', 5);
     }
+    // M31a Kael Rell: into Chain Control he waves his crew back (IDLE 4), into Burdened
+    // Resolve the long stare (RESOLVE 5); his capture (CAPTURE: 0 Resolve broken on both
+    // knees, 1 open hands raised, 2 standing, 3 restraints, 4 blanket, 5 seated in custody;
+    // the forced capture starts down) and the Stagger (HIT 2).
+    if (art === 'kael' && isBoss) {
+      if (boss.shift > 0) return boss.phase === 0 ? s('idle', 4) : s('resolve', 5);
+      if ((boss.capture ?? 0) > 0 && f.state === MoveState.Surrender) {
+        const age = boss.captureAge ?? f.stateFrame;
+        if (boss.capture === 1)
+          return s('capture', age < 40 ? 0 : age < 100 ? 1 : age < 160 ? 2 : age < 240 ? 3 : 4);
+        return age < 40 ? s('hit', 3) : s('capture', age < 120 ? 3 : age < 240 ? 4 : 5);
+      }
+      if (boss.stagger > 0 && f.state !== MoveState.Launched && f.state !== MoveState.Down)
+        return s('hit', 2);
+    }
+    // M31a rivals: standing at the Resolve floor (HIT 5) until they withdraw.
+    if (RIVALS.has(art) && (f.ext?.floorAt ?? 0) > 0 && f.state === MoveState.Idle)
+      return s('hit', 5);
     if (isBoss && boss.shift > 0) {
       // Phase transition: the PHASE sheet plays through once over the shift.
       const meta = this.has(`${base}.phase`);
@@ -1047,10 +1209,16 @@ export class SpritePicker {
                   ? 'scorched-walk'
                   : idle.sheet === 'unbound-idle-walk'
                     ? 'unbound-walk'
-                    : idle.sheet === 'on-foot' || idle.sheet === 'idle-walk'
+                    : idle.sheet === 'on-foot' ||
+                        idle.sheet === 'idle-walk' ||
+                        // M31a: the Stage 4 cast's separate WALK sheets.
+                        idle.sheet === 'idle' ||
+                        idle.sheet === 'resolve'
                       ? 'walk'
                       : idle.sheet === 'foot'
-                        ? 'foot-walk'
+                        ? this.has(`${base}.foot-walk`)
+                          ? 'foot-walk'
+                          : 'walk'
                         : idle.sheet === 'idle-run' && this.has(`${base}.run`)
                           ? 'run'
                           : null;
@@ -1060,6 +1228,9 @@ export class SpritePicker {
         return s(idle.sheet, loop(undefined, frame, 8, idle.walk));
       case MoveState.Guard:
         if (art === 'garran') return s('defense', f.item !== 0 ? 0 : 4);
+        if (art === 'kael') return s('defense', 0);
+        if (art === 'soren') return s('idle', 2);
+        if (art === 'chenyue') return s('idle', 2);
         if (art === 'mara') return s('defense', maraHook ? 0 : f.item !== 0 ? 4 : 5);
         return (
           s('guard', 0) ??
@@ -1084,6 +1255,7 @@ export class SpritePicker {
           return s(own.sheet, cellAt(own.cells[p], f, a!)) ?? s(idle.sheet, 0);
         }
         // M19 visible counter stances (Iron Measure, Jackal's Measure) before an action runs.
+        if (f.state === MoveState.Counter && art === 'kael') return s('resolve', 0);
         if (f.state === MoveState.Counter)
           return s('stance', 0) ?? s('unbound-b', 0) ?? s('attack', 0);
         if (a && WEAPON_POSES[a.id]) return s('attack-c', [2, 3, 5][p]!) ?? s('attack', p);
@@ -1091,6 +1263,7 @@ export class SpritePicker {
       }
       case MoveState.Blockstun:
         if (art === 'garran') return s('defense', f.item !== 0 ? 1 : 5);
+        if (art === 'kael') return s('defense', 1);
         if (art === 'mara') return s('defense', maraHook ? 1 : 5);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.hit);
         return s('guard', 1) ?? s('armor', 1) ?? s(react, 0);
@@ -1114,6 +1287,7 @@ export class SpritePicker {
         if (art === 'rider') return s('on-foot', 5);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.down);
         if (STORM_HIT.has(art)) return s('hit', 2);
+        if (art === 'chenyue') return s('hit', 2);
         return s(react, 3);
       case MoveState.GetUp:
       case MoveState.Recover:
@@ -1124,11 +1298,20 @@ export class SpritePicker {
         if (react === 'hit') return s(react, 4);
         return s(react, f.stateFrame < f.stun / 2 ? 4 : 5);
       case MoveState.Flee: {
+        // M31a: a rival's withdrawal plays the WITHDRAW sheet once and holds its last cell.
+        if (RIVALS.has(art) && this.has(`${base}.withdraw`))
+          return s('withdraw', Math.min(5, Math.floor(f.stateFrame / 24)));
         // M22: a six-pose flee run where delivered (drawn facing right like every cell).
         const run = this.has(`${base}.flee`) ?? this.has(`${base}.foot-flee`);
         if (run) return s(this.has(`${base}.flee`) ? 'flee' : 'foot-flee', loop(run, frame, 12));
         const cell = loop(undefined, frame, 8, exit.flee);
-        return s(exitSheet, cell, !FLEE_DRAWN_RIGHT.has(art)) ?? s('idle-walk', 2);
+        // M31a: the Stage 4 crew have no flee sheet: they hurry off on their walk cycle.
+        const walk = this.has(`${base}.walk`);
+        return (
+          s(exitSheet, cell, !FLEE_DRAWN_RIGHT.has(art)) ??
+          s('idle-walk', 2) ??
+          (walk ? s('walk', loop(walk, frame, 12)) : null)
+        );
       }
       case MoveState.Surrender:
         if (art === 'rider3') return s('foot', RIDER3_FOOT.surrender);
@@ -1158,7 +1341,7 @@ export class SpritePicker {
     if (weapon.id === 'handwheel' && !this.has(`${base}.handwheel`) && this.has('prop.handwheel'))
       return { sheet: 'prop.handwheel', cell: 1, scale: 0.3, angle: 0, dx: 55, dy: 185 };
     // M28: Stage 3 food is held in front of the chest on the plain poses.
-    const food = S3_FOOD_HELD[weapon.id];
+    const food = S3_FOOD_HELD[weapon.id] ?? S4_FOOD_HELD[weapon.id];
     if (food && this.has(food.sheet)) return food;
     if (PROP_ONLY.has(weapon.id)) {
       const held = S2_HELD[weapon.id];
@@ -1217,6 +1400,17 @@ export class SpritePicker {
     };
     const s3 = S3_ITEM[def.id];
     if (s3 && this.has(s3.sheet)) return s3;
+    // M31a Stage 4 tools (worn out from the second condition) and provisions.
+    const S4_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'road-baton': { sheet: 'prop.s4-weapons', cell: cond >= 2 ? 1 : 0 },
+      'tire-iron': { sheet: 'prop.s4-weapons', cell: cond >= 2 ? 3 : 2 },
+      'noodle-box': { sheet: 'prop.s4-food', cell: 0 },
+      'electrolyte-drink': { sheet: 'prop.s4-food', cell: 1 },
+      'nut-bar': { sheet: 'prop.s4-food', cell: 2 },
+      'convoy-lunchbox': { sheet: 'prop.s4-food', cell: 3 },
+    };
+    const s4 = S4_ITEM[def.id];
+    if (s4 && this.has(s4.sheet)) return s4;
     return null;
   }
 }

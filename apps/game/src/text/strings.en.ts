@@ -16,6 +16,7 @@ import { M26_EN } from './strings.m26';
 import { M27_EN } from './strings.m27';
 import { M28_EN } from './strings.m28';
 import { M30_EN } from './strings.m30';
+import { M31_EN } from './strings.m31';
 import { MOVES_EN } from './strings.moves';
 import { LABELS_EN } from './strings.labels';
 
@@ -337,6 +338,7 @@ export const EN = {
   ...M27_EN,
   ...M28_EN,
   ...M30_EN,
+  ...M31_EN,
   ...MOVES_EN,
   ...LABELS_EN,
   ...prefixed('prompt.', TEXT),

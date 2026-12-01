@@ -1,0 +1,91 @@
+# Chen Yue (Stage 4 spec §9.2, §16.3): Kael's companion, a Resolve-limited rival. Judo
+# redirection, safe throws (she controls the sleeve so the fall is safe) and a non-injurious
+# restraint attempt with the universal Grab Escape window, the partner release and a time-out.
+# Her Resolve (the M24 E7 floor) stops at the floor; once there she withdraws to treat the
+# waystation civilians (the authored moment, M31b). She cannot be turned into a boss,
+# custody target, loot source or repeated score source. Sheets: IDLE, THROWS (0 grip and
+# off-balance, 1 hip-throw entry, 2 shoulder-throw follow-through, 3 foot sweep,
+# 4 redirect, 5 back to stance), RESTRAIN, HIT (5 the floor), WITHDRAW, WALK. M31 candidates.
+id: chenyue
+name: Chen Yue
+bodyWidth: 62
+actions:
+  - id: hip-throw
+    name: Hip Throw
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 3, recovery: 28 }
+    hitbox: { x: 20, w: 110, y: 100, h: 160, depth: 40 }
+    damage: 38
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 36, escapeFrom: 12, escapeWindow: 12 }
+
+  - id: arm-wrap
+    name: Arm-Wrap Hold
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 26, active: 3, recovery: 30 }
+    hitbox: { x: 20, w: 115, y: 100, h: 160, depth: 40 }
+    damage: 10
+    reaction: { kind: stagger, hitstun: 20 }
+    costs: { stun: 10, scale: 10, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, restraint]
+    grab: { hold: 44, escapeFrom: 16, escapeWindow: 12, restraint: 110 }
+    note: 'Non-injurious: a hold, never a strike; escapable, partner-releasable, timed out.'
+
+  - id: foot-sweep
+    name: Foot Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 15, w: 120, y: 0, h: 70, depth: 32 }
+    damage: 28
+    reaction: { kind: knockdown, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: redirect
+    name: Redirect
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 4, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 115, y: 80, h: 170, depth: 36 }
+    damage: 30
+    reaction: { kind: knockdown, hitstun: 24, push: 8, lift: 4 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: [terminalKnockdown]
+
+  - id: grip-pull
+    name: Grip Pull
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 110, y: 130, h: 110, depth: 34 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 18, push: -4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: elite
+  health: 460
+  walk: { x: 3.2, z: 2.4 }
+  perception: 3
+  ring: 300
+  defense:
+    { tier: specialist, guard: { every: 3, of: 1 }, counter: true, guardHold: 22, cooldown: 260 }
+  weapons: never
+  firearms: false
+  rival: { floor: 35, withdraw: 90 }
+  attacks:
+    - { action: grip-pull, threat: 12, cooldown: 90 }
+    - { action: foot-sweep, threat: 14, cooldown: 140 }
+    - { action: hip-throw, threat: 26, cooldown: 240 }
+    - { action: arm-wrap, threat: 30, cooldown: 360, minDifficulty: medium }

@@ -25,6 +25,7 @@ const SAME_EVERYWHERE = [
   /^m21\.whatsNew\.garran\.title$/, // M28: Garran Voss
   /^speaker\.(gaowen|luya)$/, // M30: Gao Wen and Dr. Lu Ya as speakers
   /^enemy\.mara\.name$/, // M30: Mara Venn
+  /^enemy\.(soren|chenyue|kael)\.name$/, // M31a: Soren Beck, Chen Yue and Kael Rell
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

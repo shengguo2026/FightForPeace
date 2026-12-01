@@ -151,7 +151,11 @@ export function setupObjectives(world: World, arena: number): void {
       locked: false,
       leg: 0,
     })),
-    cases: def.cases.map(() => ({ state: CaseState.Present, disturbed: false })),
+    // M31: a case may start in the heroes' care (Stage 4 originals in the convoy).
+    cases: def.cases.map((c) => ({
+      state: c.start === 'collected' ? CaseState.Collected : CaseState.Present,
+      disturbed: false,
+    })),
     channels: def.channels.map((c) => ({
       phase: ChannelPhase.Idle,
       actor: 0,

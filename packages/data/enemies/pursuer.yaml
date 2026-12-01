@@ -1,0 +1,80 @@
+# Bike Pursuer (Stage 4 spec §10, §12): mounted pressure followed by safe dismounted combat.
+# In an on-foot arena it rides warned lane passes on a pursuer bike (M24 E6): hits cost
+# Stability, never Health; at zero the bike is laid down gently, the rider steps clear
+# unhurt (protected recovery) and fights on foot. The bike is never wrecked, burnt or
+# crashed. In the pursuit corridor the same rider uses the Road Rider pattern. Sheets: RIDE,
+# ATTACK, DISMOUNT (2 x 2 mounted), FOOT (0/1 idle, 2 jab, 3 cross, 4 front kick, 5 recovery),
+# HIT, WALK. M31 candidates.
+id: pursuer
+name: Bike Pursuer
+bodyWidth: 66
+actions:
+  - id: foot-jab
+    name: Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 15, blockstun: 12 }
+    hitbox: { x: 20, w: 110, y: 160, h: 80, depth: 30 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 16, push: 2 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: foot-cross
+    name: Cross
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 120, y: 150, h: 90, depth: 32 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 18, push: 4 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: front-kick
+    name: Front Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 140, y: 90, h: 90, depth: 32 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 240
+  walk: { x: 3, z: 2 }
+  perception: 6
+  ring: 320
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 25, shaken: 45 }
+  weapons: never
+  firearms: false
+  mount:
+    {
+      kind: bike,
+      stability: 120,
+      share: 60,
+      speed: 15,
+      warn: 80,
+      rest: 110,
+      damage: 40,
+      push: 10,
+      lane: 60,
+    }
+  attacks:
+    - { action: foot-jab, threat: 10, cooldown: 70 }
+    - { action: foot-cross, threat: 14, cooldown: 110 }
+    - { action: front-kick, threat: 16, cooldown: 150 }
+
+variants:
+  - id: pursuer-elite
+    name: Bike Pursuer Outrider
+    minDifficulty: hard
+    health: 260
+    defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 22 }

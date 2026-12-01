@@ -12,6 +12,13 @@ ladders:
       - { id: secure, at: 0, share: 100 }
       - { id: strained, at: 1, share: 50 }
       - { id: critical, at: 2, share: 0 }
+  # M31 Stage 4 §7.2 protected people (the archivist and the three groups): one bounded
+  # marked disruption at most (the unit's grace closes every other action against it).
+  # Protected / Evacuating / Cleared are the unit's phases, not ladder states.
+  - id: testimony
+    states:
+      - { id: protected, at: 0, share: 100 }
+      - { id: disrupted, at: 1, share: 60 }
 
 # Evidence outcomes: a sealed case nothing disturbed is Documented; one disturbed and then
 # recovered is Recovered; one still disturbed at the end is Disturbed; never collected is
@@ -25,3 +32,10 @@ outcomes:
   # M30: a rescue group's contextual recovery (clinic emergency case, secondary anchor,
   # shelter reinforcement). Optional: it never decides the research record.
   - { id: relief, documented: 100, recovered: 100, disturbed: 100, missing: 0 }
+  # M31 Stage 4 §7.1 sealed originals: they start Secure in the convoy (case `start:
+  # collected`); a completed breach Disturbs them, a hero's hold Recovers them, and the
+  # anchor's seal commits them. Never lost (no missing state is reachable).
+  - { id: originals, documented: 100, recovered: 75, disturbed: 25, missing: 0 }
+  # M31 Stage 4 §7.3 convoy recorder: sealed undisturbed is Intact, disturbed (recovered or
+  # not) is Damaged, never collected is Lost. It never gates the mandatory route.
+  - { id: recorder, documented: 100, recovered: 50, disturbed: 50, missing: 0 }

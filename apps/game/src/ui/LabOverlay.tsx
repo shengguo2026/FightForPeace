@@ -471,11 +471,13 @@ function ArenaPanel({ state, actions }: { state: LabState; actions: LabActions }
       beats: [] as string[],
       allDifficulties: true,
     })),
-    // M27: the Stage 3 rooms run at all five difficulties (the roles' gates need them).
+    // M27: the Stage 3 rooms run at all five difficulties (the roles' gates need them);
+    // M31a: and the Stage 4 rooms (the Convoy Breaker is Extreme, the Counter Grappler
+    // Ultimate).
     ...arenaNames().map((a) => ({
       ...a,
       beats: [] as string[],
-      allDifficulties: a.id.startsWith('lab-m27-'),
+      allDifficulties: a.id.startsWith('lab-m27-') || a.id.startsWith('lab-m31-'),
     })),
   ];
   const isPursuit = CORRIDORS.some((c) => c.id === pick.arena);

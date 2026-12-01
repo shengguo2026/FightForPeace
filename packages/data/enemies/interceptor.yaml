@@ -1,0 +1,93 @@
+# Baton Interceptor (Stage 4 spec §10): mid-range utility control with readable recovery. Her
+# collapsible baton is part of her kit (never dropped as loot). Quick checks, a backhand
+# return, a low strike, a hop-in thrust and a guarded counter; every string ends in a
+# visible overextension. Sheets: IDLE (2 flick open, 3 ready, 4 hop step), ATTACK (0 check,
+# 1 backhand, 2 low, 3 hop-in thrust, 4 counter, 5 recovery), HIT, WALK. M31 candidates.
+id: interceptor
+name: Baton Interceptor
+bodyWidth: 64
+actions:
+  - id: baton-check
+    name: Baton Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 135, y: 140, h: 90, depth: 32 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: backhand-return
+    name: Backhand Return
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 22, blockstun: 12 }
+    hitbox: { x: 20, w: 135, y: 150, h: 90, depth: 32 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 18, push: 5 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: baton-low
+    name: Low Baton Strike
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 15, w: 135, y: 0, h: 80, depth: 30 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 2 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: hop-thrust
+    name: Hop-In Thrust
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 3, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 150, y: 130, h: 80, depth: 30 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 20, push: 8 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 6, to: 18, forward: 5 }
+
+  - id: baton-counter
+    name: Crossed-Baton Counter
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 4, active: 4, recovery: 20 }
+    hitbox: { x: 15, w: 120, y: 100, h: 150, depth: 34 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: []
+
+profile:
+  role: flanker
+  health: 250
+  walk: { x: 3.5, z: 2.5 }
+  perception: 4
+  ring: 330
+  defense:
+    { tier: specialist, guard: { every: 3, of: 1 }, counter: true, guardHold: 20, cooldown: 300 }
+  morale: { breakAt: 22, shaken: 40 }
+  weapons: never
+  firearms: false
+  attacks:
+    - { action: baton-check, threat: 12, cooldown: 80 }
+    - { action: backhand-return, threat: 14, cooldown: 120 }
+    - { action: baton-low, threat: 12, cooldown: 120 }
+    - { action: hop-thrust, threat: 18, cooldown: 200, minDifficulty: medium }
+
+variants:
+  - id: interceptor-elite
+    name: Baton Interceptor Lead
+    minDifficulty: hard
+    health: 280

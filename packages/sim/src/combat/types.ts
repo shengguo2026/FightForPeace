@@ -725,6 +725,8 @@ export interface CaseDef {
   recovers?: string;
   /** M30: optional (one hold, never sealed; the exit does not wait for it). */
   optional?: boolean;
+  /** M31: 'collected' starts it in the heroes' care (Stage 4 sealed originals, Secure). */
+  start?: 'present' | 'collected';
 }
 
 /** A hostile channel against a unit (`unit`) or a case, by index in the arena's list. */
