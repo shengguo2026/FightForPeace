@@ -33286,6 +33286,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.river.sheet.tireiron-walk": {
+      "url": "art/river-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 76,
+            "x1": 300,
+            "foot": 355
+          },
+          {
+            "x0": 112,
+            "y0": 75,
+            "x1": 262,
+            "foot": 355
+          },
+          {
+            "x0": 122,
+            "y0": 66,
+            "x1": 265,
+            "foot": 355
+          },
+          {
+            "x0": 105,
+            "y0": 84,
+            "x1": 282,
+            "foot": 355
+          },
+          {
+            "x0": 108,
+            "y0": 85,
+            "x1": 261,
+            "foot": 355
+          },
+          {
+            "x0": 114,
+            "y0": 80,
+            "x1": 261,
+            "foot": 355
+          }
+        ],
+        "scale": 1.13
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.river.sheet.utilhook": {
       "url": "art/river-utilhook.webp",
       "sheet": {
