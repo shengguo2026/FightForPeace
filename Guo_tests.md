@@ -2343,7 +2343,7 @@ Write down anything that looks too big or too small (each Stage 4 kit was fitted
 
 What's fixed:
 
-- **Tools while walking:** the Folding Road Baton and the Tire Iron now hang from the back hand and swing with it through the walk cycle (before they floated at the hip). Carried food sits in the lead fist when standing and swings in the back hand while walking (before it floated in front of the chest). This applies to the Stage 3 and Storm food too.
+- **Tools while walking:** every hero now has drawn walk sheets with the Folding Road Baton and the Tire Iron in the hand (Google Flow, in the Stage 3 outfit and the Stage 1 and 2 outfit), like the staff and axe walks of the earlier stages. Fire uses his Stage 3 tool walks in both outfits, which differ only in the colour of his boot laces. Carried food sits in the lead fist when standing and swings in the back hand while walking (before it floated in front of the chest). This applies to the Stage 3 and Storm food too.
 - **Food as in the stages (second round):** the M31 Lab rooms use the stage food rules: food is eaten by walking over it when it would help, and food picked up with **J** is eaten at once (the M24 Lab rooms keep carried provisions).
 - **Thrown weapons hit again:** every weapon from Stage 3 onwards (Wood Axe, Quarry Hammer, Hookstaff, cudgel, Folding Road Baton, Tire Iron, …) was thrown with the wrong weapon's numbers, so the throw passed through enemies, while food did damage it should not do. Throws now hit; food is handed over and never hurts.
 - **Counter Grappler no longer vanishes:** its Combo Breaker had no pose; it now shoves with open palms. Kael's Combo Breaker steps out of the exchange. Every Stage 4 kit now has a pose in every state.
@@ -2370,7 +2370,7 @@ pnpm dev
 
 Open `http://localhost:5173/?lab`, press **F1**, pick the room in the **Arena** list and press **Restart**.
 
-1. **Tools in hand** (*M31 Lab: Roadside Impact Network*): pick up the Folding Road Baton with **J** and walk left and right: the baton hangs from the back hand and swings with the arm. Drop it (**S + J**) and do the same with the Tire Iron.
+1. **Tools in hand** (*M31 Lab: Roadside Impact Network*): pick up the Folding Road Baton with **J** and walk left and right: the hero walks with the baton held in the hand (a drawn walk, not a separate picture next to the hand). Drop it (**S + J**) and do the same with the Tire Iron. Try all four heroes.
 2. **Food as in Stage 3** (*M31 Lab: Changling Road Crew*): with full Health, walk over the Noodle Box: it stays. Take some damage and walk over it: it is eaten at once. Pick up the Electrolyte Drink with **J**: it is drunk at once (no **W + J**). All M31 rooms now follow these stage food rules.
 3. **Throws hit** (*M31 Trial: Bike Pursuer* and *M31 Trial: Road Blocker*): pick up a tool, stand a few steps away and throw it with **J**: it hits and knocks the enemy down. Throw the Noodle Box at an enemy: it does no damage. In a Stage 3 room (`?stage=3&difficulty=medium&beat=2`), a thrown Wood Axe or Quarry Hammer hits too.
 4. **Counter Grappler** (*M31 Trial: Counter Grappler*, **Ultimate**): hit it with long combos until it uses its Combo Breaker: it shoves with both palms and never disappears.
