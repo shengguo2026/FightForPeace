@@ -14,6 +14,7 @@ import {
   WeaponEvent,
 } from '../world/types';
 import { WEAPONS } from './armory';
+import { ARENAS } from '../enemies/data';
 import { selectAction, startAction } from './actions';
 import {
   DEFENSE,
@@ -139,8 +140,8 @@ export function resolvePickups(world: World): void {
     logWeapon(world, win!.fighter, reclaim ? WeaponEvent.Reclaim : WeaponEvent.Pickup, item.id);
     // M28: in a stage run, food is eaten the moment it is picked up, as the Stage 1 and 2
     // recovery food is (carrying a meal into a fight read as odd, Guo 2026-11-25).
-    if (world.run && WEAPONS[item.def]!.provision && eatProvision(world, win!.fighter))
-      world.run.stats.food += 1;
+    if (stageFood(world) && WEAPONS[item.def]!.provision && eatProvision(world, win!.fighter))
+      if (world.run) world.run.stats.food += 1;
     for (const r of lose) {
       enter(r.fighter, MoveState.Idle, 0);
       logWeapon(world, r.fighter, WeaponEvent.Contested, item.id);
@@ -332,7 +333,10 @@ function bounceOff(world: World, item: Item): void {
  */
 export function stepItems(world: World): void {
   resolvePickups(world);
-  if (world.run) world.run.stats.food += walkOverFood(world, ITEM.reachX, ITEM.reachZ);
+  if (stageFood(world)) {
+    const eaten = walkOverFood(world, ITEM.reachX, ITEM.reachZ);
+    if (world.run) world.run.stats.food += eaten;
+  }
   for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
     const item = heldItem(world, f);
     const a = runningAction(f);
@@ -435,6 +439,17 @@ export function payContact(world: World, att: Fighter, guarded: boolean): void {
   if (!isWeaponAction(att)) return;
   const def = heldDef(world, att);
   if (def) payIntegrity(world, att, guarded ? def.integrity.guard : def.integrity.hit);
+}
+
+/**
+ * The stage food rules: in a stage run, and (Guo 2026-12-01) in a Lab arena marked
+ * `food: stage`, food is eaten by walking over it when it would help, and food picked up
+ * with Interact is eaten at once. Elsewhere (the M24 Lab rooms) provisions are carried.
+ */
+function stageFood(world: World): boolean {
+  if (world.run) return true;
+  const enc = world.encounter;
+  return !!enc && ARENAS[enc.arena]?.food === 'stage';
 }
 
 /** An attack tagged projectileDeflect strikes enemy thrown weapons aside. */

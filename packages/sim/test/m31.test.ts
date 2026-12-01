@@ -1,7 +1,14 @@
 import { fx } from '../src/math/fixed';
 import { ActionBit } from '../src/input/bits';
 import { Cheat } from '../src/cheats/cheats';
-import { type FrameInput, MoveState, Special, type Fighter, type World } from '../src/world/types';
+import {
+  type FrameInput,
+  ItemState,
+  MoveState,
+  Special,
+  type Fighter,
+  type World,
+} from '../src/world/types';
 import { createWorld, hashWorld, heroOf, step } from '../src/world/world';
 import { ARENAS, PROFILES } from '../src/enemies/data';
 import { ENEMIES, kitOf, routeAction, routeCode } from '../src/combat/roster';
@@ -573,6 +580,34 @@ describe('M31a playtest fixes (Guo 2026-12-01)', () => {
       }
       expect(e.health, id).toBeLessThan(hp);
     }
+  });
+
+  test('the M31 rooms use the stage food rules: walk over food, or pick it up and eat', () => {
+    const w = lab('lab-m31-crew');
+    arrive(w);
+    const h = heroOf(w, 0)!;
+    const box = itemOf(w, 'noodle-box');
+    // Full Health: walking over leaves it lying.
+    h.x = box.x;
+    h.z = box.z;
+    step(w, [IDLE]);
+    expect(box.state).toBe(ItemState.Ground);
+    // Hurt: walking over eats it.
+    h.health = 100;
+    step(w, [IDLE]);
+    expect(box.state).toBe(ItemState.Gone);
+    expect(h.health).toBeGreaterThan(100);
+    expect(h.item).toBe(0);
+    // Picked up with Interact, food is eaten at once (no W + J).
+    const drink = itemOf(w, 'electrolyte-drink');
+    h.defense = 100;
+    h.x = drink.x - fx(30);
+    h.z = drink.z;
+    h.facing = 1;
+    step(w, [PRESS]);
+    idle(w, 30);
+    expect(drink.state).toBe(ItemState.Gone);
+    expect(h.item).toBe(0);
   });
 
   test('a hero still in protected air recovery starts the next beat actionable', () => {

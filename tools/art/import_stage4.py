@@ -177,6 +177,19 @@ def main() -> None:
                     entry["sheet"]["scale"] = fit(entry, 1, stand)
                     print(f"{hero} {twin}.{key}: scale {entry['sheet']['scale']}")
                     assets[f"hero.{hero}.{twin}.{key}"] = prov(entry, f"{folder}/{p.name}")
+                # Guo 2026-12-01: optional tool walk cycles (HERO-*-BATON-WALK and the BASE
+                # twin), fitted from contact cell 0 to the hero's walk; without one the plain
+                # walk is drawn with the tool in the back hand.
+                walk = assets.get(f"hero.{hero}.s3.sheet.walk") or assets[f"hero.{hero}.sheet.walk"]
+                stride = height(walk, 0) * walk["sheet"].get("scale", 1)
+                for twin, stem in (("sheet", f"{prefix}-{suffix}-WALK"), ("base.sheet", f"{prefix}-BASE-{suffix}-WALK")):
+                    p = import_art.source(base, folder, stem)
+                    if p is None:
+                        continue
+                    name = f"{hero}-{key}-walk" if twin == "sheet" else f"{hero}-base-{key}-walk"
+                    entry = import_art.convert(p, name)
+                    entry["sheet"]["scale"] = fit(entry, 0, stride)
+                    assets[f"hero.{hero}.{twin}.{key}-walk"] = prov(entry, f"{folder}/{p.name}")
     if want("npcs"):
         for key, (pose, walk) in NPCS.items():
             entry = import_stage2.grid_sheet(base / "npcs" / pose, f"npc-s4-{key}", 3, 2, False)

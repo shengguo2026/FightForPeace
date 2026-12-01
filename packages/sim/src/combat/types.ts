@@ -655,6 +655,8 @@ export interface ArenaDef {
   weaponSpot: { x: number; z: number } | null;
   devices: readonly { kind: string; x: number; z: number; count: number }[];
   surge: { z0: number; z1: number; warn: number; active: number; damage: number } | null;
+  /** Guo 2026-12-01: `stage` gives a Lab arena the stage-run food rules (walk-over food). */
+  food?: 'stage';
   waves: readonly { next: number; enemies: readonly ArenaEnemyDef[] }[];
   substitutions: readonly { from: string; to: string; minDifficulty: number; count: number }[];
   /** M19: the finite reserve the Signalman's Replace the Line draws from (kit ids). */

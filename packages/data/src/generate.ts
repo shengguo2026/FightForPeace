@@ -2008,6 +2008,11 @@ export const ArenaSchema = T.Object(
           weaponSpot: T.Optional(Spot),
           devices: T.Optional(Devices),
           surge: T.Optional(Surge),
+          /**
+           * Guo 2026-12-01: `stage` gives a Lab arena the stage-run food rules (walk over
+           * food to eat it when it would help; food picked up with Interact is eaten at once).
+           */
+          food: T.Optional(T.Literal('stage')),
           waves: Waves,
           substitutions: T.Optional(Substitutions),
           /** M19: finite reserve for Replace the Line (kit ids). */
@@ -2394,6 +2399,7 @@ function convertArenas(
     weaponSpot: a.weaponSpot ?? null,
     devices: a.devices ?? [],
     surge: a.surge ?? null,
+    ...(a.food ? { food: a.food } : {}),
     waves: a.waves.map((w) => ({
       next: w.next ?? 0,
       enemies: w.enemies.map((e) => ({

@@ -65643,6 +65643,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -65728,6 +65729,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -65794,6 +65796,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -65848,6 +65851,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -65909,6 +65913,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -65968,6 +65973,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66022,6 +66028,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66081,6 +66088,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66140,6 +66148,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66328,6 +66337,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66593,6 +66603,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66740,6 +66751,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66787,6 +66799,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66835,6 +66848,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
@@ -66883,6 +66897,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "weaponSpot": null,
     "devices": [],
     "surge": null,
+    "food": "stage",
     "waves": [
       {
         "next": 0,
