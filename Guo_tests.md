@@ -2351,6 +2351,7 @@ What's fixed:
 - **Handcart:** the red "Moving hazard" box is gone; the handcart picture is drawn with an outline and the label *Handcart*.
 - **Chain of Custody:** a disturbed case no longer reads "Disturbed" twice; its second line says *Hold Interact: recover*.
 - **A protected hero in the next beat:** a hero still recovering in the air when a beat changed started the next beat untouchable, so enemies stood and waited (found by the test bot at Mara). Every beat now starts with the heroes actionable.
+- **Wind's dash:** she no longer grows while dashing (her dash sheet was drawn at her own larger size and missed the size correction of 2026-11-29).
 - The Chinese and German provision names now match the spec (驿站面餐盒, 护送餐盒, *Gerösteter Nussriegel*, *Proviantbox des Geleits*).
 
 ### Get and start the build
@@ -2377,4 +2378,5 @@ Open `http://localhost:5173/?lab`, press **F1**, pick the room in the **Arena** 
 5. **Soren** (*M31 Lab: Soren's Line*): watch him walk, then kick: same dark navy track jacket and jeans in both.
 6. **Handcart** (*M31 Lab: Roadside Impact Network*): the handcart is drawn as a cart with the label *Handcart*; no red box.
 7. **Chain of Custody** (*Medium*): let the Convoy Breaker finish a breach: the case reads *Hold Interact: recover* above *Disturbed*. Hold **J** to recover, then **J** again to seal. Also collect and seal the **Convoy recorder** on the road (hold **J**). Both groups *Cleared* without a disruption give 38/38; recovered and sealed originals plus a sealed recorder give about 54/62 (only originals that were never disturbed give the full 62).
-8. **Storm and Stage 3 unchanged otherwise:** play the Storm to Mara (`?stage=storm&difficulty=medium&beat=10`): she fights as before.
+8. **Wind's dash** (any room, e.g. *M31 Lab: Roadside Impact Network*, with Wind): walk, then dash (double-tap a direction): she stays the same size as when walking, in both outfits (also try `?stage=1`).
+9. **Storm and Stage 3 unchanged otherwise:** play the Storm to Mara (`?stage=storm&difficulty=medium&beat=10`): she fights as before.

@@ -15,10 +15,12 @@ describe('hero draw size (Wind, 2026-11-29)', () => {
     expect(heroDrawScale('hero.wind.sheet.idle')).toBe(0.86);
     expect(heroDrawScale('hero.wind.s3.sheet.walk')).toBe(0.86);
     expect(heroDrawScale('hero.wind.pose.standing.windmark-jab')).toBe(0.86);
+    // Guo 2026-12-01: her dash was drawn at her own size and grew her while dashing.
+    expect(heroDrawScale('hero.wind.sheet.dash')).toBe(0.86);
+    expect(heroDrawScale('hero.wind.s3.sheet.dash')).toBe(0.86);
   });
 
   it('keeps sheets already drawn at the shared size, and the other heroes', () => {
-    expect(heroDrawScale('hero.wind.sheet.dash')).toBe(1);
     expect(heroDrawScale('hero.wind.s3.sheet.jump')).toBe(1);
     expect(heroDrawScale('hero.wind.sheet.horse-gallop')).toBe(1);
     expect(heroDrawScale('hero.river.sheet.idle')).toBe(1);

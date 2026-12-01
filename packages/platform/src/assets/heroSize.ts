@@ -8,14 +8,16 @@
  * Mountain, Fire and River; 0.86 puts her at 298 px, and her head beside River's.
  *
  * Sheets listed in `SAME_AS_OTHERS` were already drawn at the other heroes' size and keep
- * their scale: her dash and jump (profile poses whose scale was set by height), and the
- * horse and mount sheets (rider and horse together, already matched across heroes).
+ * their scale: her jump (a crouch whose scale was set by height), and the horse and mount
+ * sheets (rider and horse together, already matched across heroes). Her dash was listed
+ * here too, but it was drawn at her own larger size, so she grew while dashing (Guo,
+ * 2026-12-01); it now takes the factor like her walk.
  */
 export const HERO_DRAW_SCALE: Readonly<Record<string, number>> = {
   wind: 0.86,
 };
 
-const SAME_AS_OTHERS = [/\.sheet\.dash$/, /\.sheet\.jump$/, /\.sheet\.horse-/, /\.sheet\.mount-/];
+const SAME_AS_OTHERS = [/\.sheet\.jump$/, /\.sheet\.horse-/, /\.sheet\.mount-/];
 
 /** The extra draw factor for a sheet (a manifest key such as `hero.wind.s3.sheet.walk`). */
 export function heroDrawScale(sheet: string): number {
