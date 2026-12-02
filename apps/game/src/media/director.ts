@@ -12,6 +12,11 @@ import {
   STORM_AMBIENCE,
   STORM_BEAT_MUSIC,
   STORM_ROOM_AREA,
+  KAEL_CUE,
+  STAGE4_AMBIENCE,
+  STAGE4_BEAT_MUSIC,
+  STAGE4_RIVAL_MUSIC,
+  STAGE4_ROOM_AREA,
 } from '@ffp/platform';
 import {
   ARENAS,
@@ -22,6 +27,7 @@ import {
   ROOMS,
   RunPhase,
   STAGES,
+  profileOf,
   type World,
 } from '@ffp/sim';
 import type { Screen } from '../shell/shell';
@@ -141,22 +147,48 @@ function stormMusic(c: MusicContext, beatId: string): { cue: string; state: stri
   return danger && m.danger ? m.danger : m.combat;
 }
 
+/** M31c: the Stage 4 area of the arena or Council-bike corridor the world is in (null: none). */
+export function stage4Area(world: World): string | null {
+  const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
+  const corridor = world.pursuit ? CORRIDORS[world.pursuit.corridor]?.id : undefined;
+  const id = corridor ?? arena;
+  return id ? (STAGE4_ROOM_AREA[id] ?? null) : null;
+}
+
+/** M31c: Soren or Chen Yue is in the fight (a Resolve-limited rival that has not withdrawn). */
+function rivalInFight(w: World): boolean {
+  return w.bodies.some(
+    (b) =>
+      b.team !== 'hero' &&
+      b.health > 0 &&
+      b.state !== MoveState.Flee &&
+      profileOf(b)?.rival !== null &&
+      profileOf(b)?.rival !== undefined,
+  );
+}
+
 /**
- * M31b: Stage 4 plays the Stage 3 cues until its own score (M31c): the trail by day, the
- * quarry in a fight, the camp while a hostile action is under way, the ride on the broken
- * road, the enclosure for Kael and the paths through the mist for the results.
+ * M31c: Stage 4's Burden of Blood. At the facility gate Kael's cue follows his phase
+ * (Measured Pursuit, Chain Control, Burdened Resolve) and his capture; the broken road rides
+ * Wheels under Pressure's pursuit loop; while Soren or Chen Yue is in the fight, Three Who
+ * Stand Together plays; elsewhere each beat has an explore and a combat cue, and the low
+ * loop while a hostile action is under way. The results play A Road Chosen Freely.
  */
 function stage4Music(c: MusicContext, beatId: string): { cue: string; state: string } | null {
   const w = c.world;
   const run = w.run!;
-  if (c.results) return { cue: 'mus.stage3.paths-through-the-mist', state: 'victory' };
-  const m =
-    STAGE3_BEAT_MUSIC[
-      w.pursuit !== null ? 'ridge-ride' : beatId === 'kael' ? 'ren-enclosure' : 'mist-beds'
-    ];
+  if (c.results) return { cue: 'mus.stage4.a-road-chosen-freely', state: 'ending' };
+  const boss = w.encounter?.boss;
+  if (beatId === 'kael') {
+    if (!boss || boss.capture > 0 || run.phase === RunPhase.Complete)
+      return boss ? { cue: KAEL_CUE, state: 'capture' } : null;
+    return { cue: KAEL_CUE, state: ['pursuit', 'chain', 'resolve'][boss.phase] ?? 'resolve' };
+  }
+  const m = STAGE4_BEAT_MUSIC[beatId];
   if (!m) return null;
-  const fighting = run.phase === RunPhase.Locked || w.pursuit !== null;
-  if (!fighting) return m.explore;
+  if (w.pursuit !== null) return m.combat;
+  if (rivalInFight(w)) return STAGE4_RIVAL_MUSIC;
+  if (run.phase !== RunPhase.Locked) return m.explore;
   const danger = w.objectives?.channels.some((x) => x.phase === ChannelPhase.Working) ?? false;
   return danger && m.danger ? m.danger : m.combat;
 }
@@ -205,6 +237,8 @@ export function ambienceFor(c: MusicContext): string | null {
   if (area) return STAGE2_AMBIENCE[area] ?? null;
   const sq = stormArea(c.world);
   if (sq) return STORM_AMBIENCE[sq] ?? null;
+  const s4 = stage4Area(c.world);
+  if (s4) return STAGE4_AMBIENCE[s4] ?? null;
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

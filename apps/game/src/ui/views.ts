@@ -74,6 +74,8 @@ import {
   S3_PREPARED_ROUTE,
   STAGE3_STORY_SHOTS,
   STORM_STORY_SHOTS,
+  STAGE4_STORY_SHOTS,
+  S4_MOMENTS,
   SQ_MOMENTS,
 } from '@ffp/platform';
 import type { GameSession } from '../game';
@@ -910,7 +912,8 @@ export function refreshStage(session: GameSession, lab: LabState): void {
 const CAPTION = new WeakMap<World, { seen: string[]; key: string; at: number }>();
 
 /**
- * M31b: Stage 4's story moments as captions over the fight (its stills are M31c): the
+ * M31b: Stage 4's story moments as captions over the fight (M31c adds Kael's still as a
+ * picture-in-picture): the
  * transfer, Soren and Chen arriving and withdrawing, the final withdrawal and Kael. A world
  * restored from a continue does not replay a moment it already holds.
  */
@@ -960,10 +963,14 @@ function storyPip(world: World): { shot: string; ms: number } | null {
   if (!s) PIP.set(world, (s = { seen: flags.length, shot: '', at: 0 }));
   if (flags.length > s.seen) {
     s.seen = flags.length;
-    s.shot = STAGE3_STORY_SHOTS[flags.at(-1)!] ?? STORM_STORY_SHOTS[flags.at(-1)!] ?? '';
+    s.shot =
+      STAGE3_STORY_SHOTS[flags.at(-1)!] ??
+      STORM_STORY_SHOTS[flags.at(-1)!] ??
+      STAGE4_STORY_SHOTS[flags.at(-1)!] ??
+      '';
     s.at = world.frame;
   }
-  const shot = [...S3_PREPARED_ROUTE.shots, ...SQ_MOMENTS.shots].find(
+  const shot = [...S3_PREPARED_ROUTE.shots, ...SQ_MOMENTS.shots, ...S4_MOMENTS.shots].find(
     (x) => !('motif' in x) && x.id === s.shot,
   );
   const ms = Math.round(((world.frame - s.at) * 1000) / 60);

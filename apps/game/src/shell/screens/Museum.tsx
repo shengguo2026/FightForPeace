@@ -13,6 +13,8 @@ import {
   STAGE3_MUSIC,
   STORM_CHAPTERS,
   STORM_MUSIC,
+  STAGE4_CHAPTERS,
+  STAGE4_MUSIC,
   dossierView,
   museumState,
   openDossierPage,
@@ -32,7 +34,7 @@ import { ART, Button, Panel, Screen } from '../ui';
 export const museumListen = signal<{ cue: string; state: string } | null>(null);
 
 /** Music entries reuse the score's localized cue titles (the cue's `title`). */
-const SCORE = [...STAGE1_MUSIC, ...STAGE2_MUSIC, ...STAGE3_MUSIC, ...STORM_MUSIC];
+const SCORE = [...STAGE1_MUSIC, ...STAGE2_MUSIC, ...STAGE3_MUSIC, ...STORM_MUSIC, ...STAGE4_MUSIC];
 
 /** The localized name of a Museum entry. */
 export function entryName(e: MuseumEntryDef): string {
@@ -49,6 +51,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(STAGE2_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE3_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STORM_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(STAGE4_CHAPTERS.map((c) => [c.id, c])),
 };
 
 /** The ending as the best outcome (the Museum shows the whole story). */
@@ -60,6 +63,8 @@ const BEST = {
   preservation: 0,
   rescueCritical: 0,
   rescueStrained: 0,
+  branchAnnex: 1,
+  branchRecord: 1,
 };
 
 /**
@@ -197,6 +202,11 @@ export function MuseumScreen({ shell }: { shell: Shell }) {
 
 /** M28: the Silvermist Ecology Folio is upgraded once both Stage 3 branches were completed. */
 const FOLIO_PAGES = ['collection.qinglan-rescue-bell', 'collection.gao-wen-trail-ledger'];
+/**
+ * M31c (Stage 4 §14): the road-guardian training token is upgraded once both Stage 4 branches
+ * were completed in one eligible run (the People and Proof Preserved achievement).
+ */
+const PEOPLE_AND_PROOF = 'ach.stage4.people-and-proof';
 
 function EntryDetail({
   e,
@@ -281,6 +291,13 @@ function EntryDetail({
               })
                 ? t('m28.folioComplete')
                 : t('m28.folioPartial')}
+            </p>
+          ) : null}
+          {e.id === 'collection.road-guardian-token' ? (
+            <p class="ffp-hint" data-testid="museum-token-edition">
+              {shell.active.value?.progress.achievements[PEOPLE_AND_PROOF] !== undefined
+                ? t('m31c.tokenComplete')
+                : t('m31c.tokenPartial')}
             </p>
           ) : null}
         </>

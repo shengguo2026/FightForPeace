@@ -291,6 +291,83 @@ store:
     reveal: { open: stage3 }
     soon: true
 
+  # --- M31c · Stage 4 (Stage 4 spec §16.1, §24.1; campaign decision 6) -------------------
+  # The Road and Convoy Guardian Outfit and the Traveler's Homecoming Attire per hero, as
+  # Coming-soon previews without a price. Stage 4 is played in the Stage 3 outfit (no Stage 4
+  # default evolution, review 13 S4-1).
+  - id: store.wardrobe.mountain.road-convoy-guardian
+    group: wardrobe
+    hero: mountain
+    kind: outfit
+    name: Road and Convoy Guardian Outfit
+    tint: '#5f6f52'
+    band: medium
+    reveal: { open: stage4 }
+    soon: true
+  - id: store.wardrobe.mountain.travelers-homecoming
+    group: wardrobe
+    hero: mountain
+    kind: outfit
+    name: Traveler's Homecoming Attire
+    tint: '#a47b4f'
+    band: medium
+    reveal: { open: stage4 }
+    soon: true
+  - id: store.wardrobe.river.road-convoy-guardian
+    group: wardrobe
+    hero: river
+    kind: outfit
+    name: Road and Convoy Guardian Outfit
+    tint: '#3f7f86'
+    band: medium
+    reveal: { open: stage4 }
+    soon: true
+  - id: store.wardrobe.river.travelers-homecoming
+    group: wardrobe
+    hero: river
+    kind: outfit
+    name: Traveler's Homecoming Attire
+    tint: '#8c6a8f'
+    band: medium
+    reveal: { open: stage4 }
+    soon: true
+  - id: store.wardrobe.wind.road-convoy-guardian
+    group: wardrobe
+    hero: wind
+    kind: outfit
+    name: Road and Convoy Guardian Outfit
+    tint: '#6f7f8c'
+    band: medium
+    reveal: { open: stage4 }
+    soon: true
+  - id: store.wardrobe.wind.travelers-homecoming
+    group: wardrobe
+    hero: wind
+    kind: outfit
+    name: Traveler's Homecoming Attire
+    tint: '#b0975a'
+    band: medium
+    reveal: { open: stage4 }
+    soon: true
+  - id: store.wardrobe.fire.road-convoy-guardian
+    group: wardrobe
+    hero: fire
+    kind: outfit
+    name: Road and Convoy Guardian Outfit
+    tint: '#8e4a3a'
+    band: medium
+    reveal: { open: stage4 }
+    soon: true
+  - id: store.wardrobe.fire.travelers-homecoming
+    group: wardrobe
+    hero: fire
+    kind: outfit
+    name: Traveler's Homecoming Attire
+    tint: '#b86b45'
+    band: medium
+    reveal: { open: stage4 }
+    soon: true
+
 # Achievement foundation: data-defined tracks by group, keyed by content ID. Only
 # `narrative` achievements can be earned in a Cheat-Assisted run, and then without Credits.
 achievements:
@@ -738,6 +815,60 @@ academy:
         trial: { goals: [redirect], count: 1, frames: 0 }
         mastery: { goals: [redirect], count: 2, frames: 0 }
 
+  # --- M31c · Stage 4 Academy (Stage 4 spec §18.1) ----------------------------------------
+  # Spoiler-safe lessons that open with Stage 4, and the Kael Matchup Lab that opens with its
+  # first clear (authentic grapple defense, Exact Block, Combo Breaker and punish training
+  # against his three phases). Training never gates progress, rank, achievements, moves or
+  # power.
+  - id: academy.stage4
+    name: Stage 4 Academy
+    lessons:
+      - id: academy.stage4.convoy-interruption
+        course: defense
+        name: Convoy Interruption
+        drill: { arena: lab-m31-chain }
+        guided: [interrupt]
+        trial: { goals: [interrupt], count: 2, frames: 0 }
+        mastery: { goals: [interrupt], count: 3, frames: 3600 }
+      - id: academy.stage4.road-control
+        course: specialization
+        name: Road Control
+        drill: { corridor: broken-road-track }
+        guided: [pursuitControl]
+        trial: { goals: [pursuitControl], count: 1, frames: 0 }
+        mastery: { goals: [pursuitSave], count: 1, frames: 0 }
+      - id: academy.stage4.break-the-hold
+        course: defense
+        name: Break the Hold
+        drill: { arena: lab-m31-restrainer }
+        guided: [escape]
+        trial: { goals: [escape], count: 2, frames: 0 }
+        mastery: { goals: [escape], count: 3, frames: 2400 }
+  - id: academy.kael-matchup
+    name: Kael Matchup Lab
+    lessons:
+      - id: academy.kael-matchup.pursuit
+        course: mastery
+        name: 'Measured Pursuit: block, then punish'
+        drill: { arena: lab-m31-kael-pursuit }
+        guided: [guard]
+        trial: { goals: [exact], count: 2, frames: 0 }
+        mastery: { goals: [counter], count: 1, frames: 0 }
+      - id: academy.kael-matchup.chain
+        course: mastery
+        name: 'Chain Control: grapple defense'
+        drill: { arena: lab-m31-kael-chain }
+        guided: [escape]
+        trial: { goals: [escape], count: 2, frames: 0 }
+        mastery: { goals: [escape], count: 3, frames: 3600 }
+      - id: academy.kael-matchup.resolve
+        course: mastery
+        name: 'Burdened Resolve: Exact Block and Combo Breaker'
+        drill: { arena: lab-m31-kael-resolve }
+        guided: [exact]
+        trial: { goals: [exact], count: 2, frames: 0 }
+        mastery: { goals: [breaker], count: 1, frames: 0 }
+
 # --- M21 campaign layer (roadmap Stage 2 decision 2) --------------------------------------
 # The stage list in Story Mode order. A stage opens when the stage it names was completed
 # once on the profile (any full run, Cheat-Assisted included: story progress is narrative).
@@ -772,17 +903,17 @@ campaign:
       still: story.stage3.title-loop
       menuBg: menu-bg-s3
       music: { cue: mus.stage3.paths-through-the-mist, state: ending }
-  # M31b: Stage 4 opens after Stage 3. Its title loop (F01) and menu picture arrive with M31c;
-  # until then it keeps Stage 3's title screen.
+  # M31b: Stage 4 opens after Stage 3. M31c: its title screen is the F01 Changling title loop
+  # (people-free, audio stripped), the Stage 4 menu picture and Records in Transit.
   - id: stage4
     content: story.stage4.weight-of-inheritance
     opens: { complete: stage3 }
     whatsNew: [chain, people, tools, bikes, rivals, kael]
     titleScreen:
-      clip: cine.stage3.title-loop
-      still: story.stage3.title-loop
-      menuBg: menu-bg-s3
-      music: { cue: mus.stage3.paths-through-the-mist, state: ending }
+      clip: cine.stage4.title-loop
+      still: story.stage4.title-loop
+      menuBg: menu-bg-s4
+      music: { cue: mus.stage4.records-in-transit, state: title }
 
 # --- M21 Village Museum and Archive (Stage 2 spec §14.2, F&D §9.1) ------------------------
 # Every entry has a stable ID, a section, the stage whose pages it belongs to (pages of a
@@ -1301,6 +1432,130 @@ museum:
       asset: 'storehouse-ledger',
       unlock: { mission: curated.storm-over-qinglan, branch: storehouse },
     }
+  # M31c: Stage 4 pictures, the three chapters of The Weight of Inheritance, the Burden of
+  # Blood score, The Four Seals and the road-guardian training token (upgraded once both
+  # branches were completed in one eligible run: People and Proof Preserved), and the
+  # convoy recorder of The Record Survives.
+  - { id: picture.keyart-s4, section: picture, stage: stage4, asset: keyart-s4, unlock: always }
+  - { id: picture.s4-o01, section: picture, stage: stage4, asset: s4-o01, unlock: start }
+  - { id: picture.s4-o03, section: picture, stage: stage4, asset: s4-o03, unlock: start }
+  - { id: picture.s4-brief, section: picture, stage: stage4, asset: s4-brief, unlock: start }
+  - {
+      id: picture.s4-kael-stands,
+      section: picture,
+      stage: stage4,
+      asset: s4-kael-stands,
+      unlock: complete,
+    }
+  - { id: picture.s4-e01, section: picture, stage: stage4, asset: s4-e01, unlock: complete }
+  - { id: picture.s4-b02, section: picture, stage: stage4, asset: s4-b02, unlock: complete }
+  - { id: picture.s4-e05, section: picture, stage: stage4, asset: s4-e05, unlock: complete }
+  - { id: picture.s4-e06, section: picture, stage: stage4, asset: s4-e06, unlock: complete }
+  - {
+      id: picture.portrait-kael,
+      section: picture,
+      stage: stage4,
+      asset: portrait-kael,
+      unlock: complete,
+    }
+  - {
+      id: picture.portrait-soren,
+      section: picture,
+      stage: stage4,
+      asset: portrait-soren,
+      unlock: complete,
+    }
+  - {
+      id: picture.portrait-chenyue,
+      section: picture,
+      stage: stage4,
+      asset: portrait-chenyue,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage4.opening,
+      section: cinema,
+      stage: stage4,
+      asset: cine.stage4.opening,
+      unlock: start,
+    }
+  - {
+      id: cinema.stage4.truth,
+      section: cinema,
+      stage: stage4,
+      asset: cine.stage4.truth,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage4.road,
+      section: cinema,
+      stage: stage4,
+      asset: cine.stage4.road,
+      unlock: complete,
+    }
+  - {
+      id: music.stage4.records-in-transit,
+      section: music,
+      stage: stage4,
+      asset: 'mus.stage4.records-in-transit:title',
+      unlock: always,
+    }
+  - {
+      id: music.stage4.wheels-under-pressure,
+      section: music,
+      stage: stage4,
+      asset: 'mus.stage4.wheels-under-pressure:combat',
+      unlock: start,
+    }
+  - {
+      id: music.stage4.three-who-stand-together,
+      section: music,
+      stage: stage4,
+      asset: 'mus.stage4.three-who-stand-together:rival',
+      unlock: start,
+    }
+  - {
+      id: music.stage4.kael-inherited-weight,
+      section: music,
+      stage: stage4,
+      asset: 'mus.stage4.kael-inherited-weight:pursuit',
+      unlock: complete,
+    }
+  - {
+      id: music.stage4.truth-under-seal,
+      section: music,
+      stage: stage4,
+      asset: 'mus.stage4.truth-under-seal:review',
+      unlock: complete,
+    }
+  - {
+      id: music.stage4.a-road-chosen-freely,
+      section: music,
+      stage: stage4,
+      asset: 'mus.stage4.a-road-chosen-freely:ending',
+      unlock: complete,
+    }
+  - {
+      id: collection.four-seals,
+      section: collection,
+      stage: stage4,
+      asset: four-seals,
+      unlock: complete,
+    }
+  - {
+      id: collection.road-guardian-token,
+      section: collection,
+      stage: stage4,
+      asset: road-guardian-token,
+      unlock: { branch: no-one-left },
+    }
+  - {
+      id: collection.convoy-recorder,
+      section: collection,
+      stage: stage4,
+      asset: convoy-recorder,
+      unlock: { branch: record-survives },
+    }
 
 # Sponsor Dossier (Investigation): confirmed facts and the current theory (the newest
 # unlocked theory replaces the older ones). No empty slots, no counts (F&D §9.1).
@@ -1316,6 +1571,13 @@ dossier:
   - { id: fact.invoice-batch, kind: fact, stage: stage3, unlock: complete }
   - { id: fact.prepared-route, kind: fact, stage: stage3, unlock: complete }
   - { id: theory.paid-route, kind: theory, stage: stage3, unlock: complete }
+  # M31c (spec §24.3 dossier.stage4.broker_trail): the broker trail from the four seal groups,
+  # a page the player opens, its confirmed facts and the newer theory. The sponsor stays
+  # unnamed and unshown (§24.5).
+  - { id: page.broker-trail, kind: page, stage: stage4, asset: s4-seals, unlock: complete }
+  - { id: fact.broker-trail, kind: fact, stage: stage4, unlock: complete }
+  - { id: fact.altered-instructions, kind: fact, stage: stage4, unlock: complete }
+  - { id: theory.brokered-histories, kind: theory, stage: stage4, unlock: complete }
 
 # Formula research (Stage 2 spec §14.4): four milestones; Stage 2 completes the first and
 # records inputs for the second. Fictional and non-actionable text only.

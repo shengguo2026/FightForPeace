@@ -15,6 +15,11 @@ import { useNav } from '../hooks';
 import { ART, Button, Panel, Screen } from '../ui';
 import { PersonalPaths, contentName } from './MissionHub';
 
+/** M31c: each emblem's picture (the Storm emblem is the default). */
+const EMBLEM_ART: Record<string, string> = {
+  'emblem.verified-passage': 'badge-verified-passage',
+};
+
 /** Collection and Records: the mission record per content ID and the recent runs. */
 export function RecordsScreen({ shell }: { shell: Shell }) {
   void locale.value;
@@ -86,7 +91,7 @@ export function RecordsScreen({ shell }: { shell: Shell }) {
                   <div class="ffp-hint" data-testid="record-reward" data-reward={r.id}>
                     {r.kind === 'emblem' ? (
                       <img
-                        src={ART('badge-rescue-knot')}
+                        src={ART(EMBLEM_ART[r.id] ?? 'badge-rescue-knot')}
                         alt=""
                         style={{ width: '40px', height: '40px', verticalAlign: 'middle' }}
                       />

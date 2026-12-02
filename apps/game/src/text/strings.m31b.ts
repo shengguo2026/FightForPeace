@@ -33,7 +33,7 @@ export const M31B_EN = {
   'm31b.brief.objective':
     'Bring the sealed originals, Wen Shuyi and the travelers to the Regional Council evidence facility, and take Kael Rell into custody alive.',
 
-  // Story moments over the fight (the stills arrive with M31c).
+  // Story moments over the fight (captions; Kael's moment also shows its still, M31c).
   'm31b.story.transfer':
     'Transfer authorized. Seal the originals and see the convoy and everyone with it to the Regional Council.',
   'm31b.story.soren': 'Soren Beck steps onto the road shoulder: the convoy stops here.',

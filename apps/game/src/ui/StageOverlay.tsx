@@ -1,4 +1,11 @@
-import { ACHIEVEMENTS, S3_PREPARED_ROUTE, SQ_MOMENTS, STORE, type Settlement } from '@ffp/platform';
+import {
+  ACHIEVEMENTS,
+  S3_PREPARED_ROUTE,
+  S4_MOMENTS,
+  SQ_MOMENTS,
+  STORE,
+  type Settlement,
+} from '@ffp/platform';
 import { StoryPip } from '../media/Cinematic';
 import { HEROES } from '@ffp/sim';
 import { useState } from 'preact/hooks';
@@ -35,9 +42,11 @@ export function StageHud({ state }: { state: LabState }) {
     >
       {hud.pip
         ? (() => {
-            const shot = [...S3_PREPARED_ROUTE.shots, ...SQ_MOMENTS.shots].find(
-              (x) => !('motif' in x) && x.id === hud.pip!.shot,
-            );
+            const shot = [
+              ...S3_PREPARED_ROUTE.shots,
+              ...SQ_MOMENTS.shots,
+              ...S4_MOMENTS.shots,
+            ].find((x) => !('motif' in x) && x.id === hud.pip!.shot);
             return shot && !('motif' in shot) ? <StoryPip shot={shot} ms={hud.pip.ms} /> : null;
           })()
         : null}

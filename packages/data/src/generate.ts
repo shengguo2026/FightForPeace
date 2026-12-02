@@ -3163,6 +3163,10 @@ const GOAL_NAMES = [
   // M28 Stage 3 drill goals.
   'rescue',
   'redirect',
+  // M31c Stage 4 drill goals.
+  'interrupt',
+  'escape',
+  'breaker',
 ] as const;
 const GoalName = T.Union(GOAL_NAMES.map((g) => T.Literal(g)));
 const StageRef = T.String({ pattern: '^stage[0-9]+$' });

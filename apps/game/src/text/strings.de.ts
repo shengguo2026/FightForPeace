@@ -18,6 +18,7 @@ import { M28_DE } from './strings.m28';
 import { M30_DE } from './strings.m30';
 import { M31_DE } from './strings.m31';
 import { M31B_DE } from './strings.m31b';
+import { M31C_DE } from './strings.m31c';
 import { MOVES_DE } from './strings.moves';
 import { LABELS_DE } from './strings.labels';
 
@@ -659,5 +660,6 @@ export const DE: Catalog = {
   ...M30_DE,
   ...M31_DE,
   ...M31B_DE,
+  ...M31C_DE,
   ...MOVES_DE,
 };

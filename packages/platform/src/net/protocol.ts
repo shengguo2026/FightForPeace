@@ -15,7 +15,7 @@ import manifest from '../assets/manifest.json';
  * player (`absent`), authority migration (`promoted`), and the way back (`rejoin`,
  * `back`). Bump NET_PROTOCOL whenever a message changes.
  */
-export const NET_PROTOCOL = 2;
+export const NET_PROTOCOL = 3;
 
 /** What two copies of the game compare before readiness (spec §18.2). */
 export interface Compat {
@@ -81,6 +81,12 @@ export interface LobbyPlayer {
 export interface LobbyState {
   stage: string;
   difficulty: string;
+  /**
+   * M31c (Stage 4 §18.2): the Assisted aids the host chose for a Stage 4 run (bit set, 0 or
+   * absent = none). Changing them clears both players' readiness, so the guest's readiness is
+   * their consent to the aids shown.
+   */
+  aids?: number;
   players: LobbyPlayer[];
 }
 
@@ -90,6 +96,8 @@ export interface StartInfo {
   stage: string;
   difficulty: string;
   heroes: string[];
+  /** M31c: the Assisted aids both players agreed to in the lobby (absent = none). */
+  aids?: number;
   loadouts: LoadoutChange[][];
   facing: FacingMode[];
   /** Local input delay in frames (0 on a home network; raised up to MAX_DELAY if needed). */

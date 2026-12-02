@@ -1,5 +1,10 @@
-import { STORM_STINGERS, type PresentationEvent, type SfxCategory } from '@ffp/platform';
-import { BranchOutcome, RunEvent } from '@ffp/sim';
+import {
+  STAGE4_STINGERS,
+  STORM_STINGERS,
+  type PresentationEvent,
+  type SfxCategory,
+} from '@ffp/platform';
+import { BranchOutcome, RiderState, RunEvent, type Pursuit } from '@ffp/sim';
 import { audio } from './audio';
 
 const RUN_SOUNDS: Partial<Record<number, string>> = {
@@ -97,4 +102,69 @@ export function playStormStingers(events: readonly PresentationEvent[]): void {
     const id = stormStinger(e);
     if (id) audio.sfx(id, 'ui');
   }
+}
+
+/**
+ * M31c: the Stage 4 event stinger of a run event (music_prompts_stage4.md): a checkpoint,
+ * a person reaching the convoy's safety (convoy released), an arena's exit opening (encounter
+ * cleared), a completed branch (the recorder recovered in *The Record Survives*, else branch
+ * complete), a rival's withdrawal, and the four seals ready after Kael's custody (evidence
+ * authenticated). `beat` is the id of the beat the event happened in. Null: none.
+ */
+export function stage4Stinger(e: PresentationEvent, beat: string): string | null {
+  if (e.kind !== 'run') return null;
+  switch (e.event) {
+    case RunEvent.Checkpoint:
+      return STAGE4_STINGERS.checkpoint;
+    case RunEvent.Rescued:
+      return STAGE4_STINGERS.released;
+    case RunEvent.ExitOpen:
+      return STAGE4_STINGERS.cleared;
+    case RunEvent.BranchEnd:
+      if (e.detail !== BranchOutcome.Completed) return null;
+      return beat === 'record-survives' ? STAGE4_STINGERS.recorder : STAGE4_STINGERS.branch;
+    case RunEvent.Story:
+      return e.detail === 2 ? STAGE4_STINGERS.withdraws : null;
+    case RunEvent.EvidenceReady:
+      return STAGE4_STINGERS.authenticated;
+    default:
+      return null;
+  }
+}
+
+/**
+ * M31c: counts heroes whose Council bike reached zero Stability since the last frame (their
+ * safe dismount: the rider goes on foot). Presentation only; a new world starts afresh.
+ */
+export class DismountWatch {
+  private generation = -1;
+  private onFoot: boolean[] = [];
+
+  update(generation: number, pursuit: Pursuit | null): number {
+    if (generation !== this.generation || !pursuit) {
+      this.generation = generation;
+      this.onFoot = pursuit ? pursuit.riders.map((r) => r.state === RiderState.OnFoot) : [];
+      return 0;
+    }
+    let n = 0;
+    pursuit.riders.forEach((r, i) => {
+      const now = r.state === RiderState.OnFoot;
+      if (now && !this.onFoot[i]) n += 1;
+      this.onFoot[i] = now;
+    });
+    return n;
+  }
+}
+
+/** M31c: plays the Stage 4 stingers of the events and of new safe dismounts (UI bus). */
+export function playStage4Stingers(
+  events: readonly PresentationEvent[],
+  beat: string,
+  dismounts: number,
+): void {
+  for (const e of events) {
+    const id = stage4Stinger(e, beat);
+    if (id) audio.sfx(id, 'ui');
+  }
+  if (dismounts > 0) audio.sfx(STAGE4_STINGERS.dismount, 'ui');
 }

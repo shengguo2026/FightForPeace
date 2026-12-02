@@ -533,3 +533,17 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **Fix:** a hero who joins mid-beat brings the beat's co-op items with them.
 - **Rule:** anything that depends on the number of players is decided when a player joins as well as when a beat begins.
 
+
+## S · Found while bringing in the Stage 4 media (M31c)
+
+### S1 · A chapter's title key comes from the last part of its id
+
+- **What happened:** Kael's moment at the facility gate was first called `cine.stage4.moments`; chapter titles are looked up as `m22.chapter.<last part>`, and `moments` already named Storm over Qinglan's *At the Turnout*, so Stage 4 would have shown the wrong title.
+- **Fix:** the moment is `cine.stage4.final-approach`; a translation check lists every chapter title key the new chapters need.
+- **Rule:** a new cinematic's last id segment must be unique across all stages (or its title key must be checked against the existing catalogue before it is used).
+
+### S2 · Beat tracking drifts on steady cues; give them their tempo
+
+- **What happened:** the loop builder tracked *Wheels under Pressure* at about 80 BPM instead of 116, so the planned loop no longer fit the file.
+- **Fix:** steady cues are cut at their known tempo (fixed-tempo tracking); only the rubato cues use free tracking from a start tempo.
+- **Rule:** when the tempo of a generated cue is known, pass it to the tracker; check every planned loop against the file before building.

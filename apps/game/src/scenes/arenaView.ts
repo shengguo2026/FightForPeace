@@ -144,7 +144,11 @@ export class ArenaView {
   preload(): void {
     // M22: Stage 2's twelve areas load when a run first enters them (see rebuild).
     for (const l of this.assets.layers())
-      if (!l.id.startsWith('bg.stage2.') && !l.id.startsWith('bg.stage3.'))
+      if (
+        !l.id.startsWith('bg.stage2.') &&
+        !l.id.startsWith('bg.stage3.') &&
+        !l.id.startsWith('bg.stage4.')
+      )
         this.scene.load.image(l.id, l.url);
   }
 

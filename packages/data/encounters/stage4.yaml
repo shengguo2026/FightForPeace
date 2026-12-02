@@ -1,8 +1,8 @@
 # M31b · Stage 4 *The Weight of Inheritance*: the journey's encounters (Stage 4 spec §6–§15,
 # plan docs/superpowers/plans/2026-12-01-m31b-stage4-journey.md). Each arena is one arena beat
 # of stages/stage4.yaml. Loaded right before that stage file, after the M31 Lab rooms (arena
-# indices only ever append, lesson G1). The Stage 4 environments arrive with M31c, so the
-# arenas stand on earlier backdrops (as the M31a Lab rooms do). Pixels and frames at 60 Hz;
+# indices only ever append, lesson G1). Each arena stands on its Stage 4 area's backdrop
+# (M31c, STAGE4_ROOM_AREA in packages/platform/src/media/stage4.ts). Pixels and frames at 60 Hz;
 # every number is a Combat Lab candidate.
 #
 # Chain of custody (plan decision 3): the sealed originals are a case per act that shows them

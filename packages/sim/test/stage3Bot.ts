@@ -32,7 +32,7 @@ function toward(w: World, slot: number, x: number, z: number): FrameInput {
 /** Per world and slot: the last x, frames without progress and an active sidestep. */
 const STUCK = new WeakMap<
   World,
-  { x: number; z: number; still: number; side: number; until: number }[]
+  { x: number; z: number; still: number; side: number; sideX?: number; until: number }[]
 >();
 
 /**
@@ -46,7 +46,10 @@ function unstick(w: World, slot: number, input: FrameInput): FrameInput {
   let all = STUCK.get(w);
   if (!all) STUCK.set(w, (all = []));
   const s = (all[slot] ??= { x: h.x, z: h.z, still: 0, side: 0, until: 0 });
-  if (w.frame < s.until) return { ...input, moveX: 0, moveZ: s.side as FrameInput['moveZ'] };
+  if (w.frame < s.until)
+    return s.sideX
+      ? { ...input, moveX: s.sideX as FrameInput['moveX'], moveZ: 0 }
+      : { ...input, moveX: 0, moveZ: s.side as FrameInput['moveZ'] };
   const trying = input.moveX !== 0 || input.moveZ !== 0;
   // M29: walking only in depth is moving too (it used to count as stuck, and the sidestep
   // turned the bot away from a rider waiting low in the arena, forever).
@@ -58,7 +61,20 @@ function unstick(w: World, slot: number, input: FrameInput): FrameInput {
   if (s.still >= 30) {
     s.still = 0;
     s.side = h.z < fx(810) ? 1 : -1;
-    s.until = w.frame + 45;
+    // M31c (Stage 4 only, the Stage 3 tables keep their bot): blocked while walking only in
+    // depth (a barrier between the bot and an enemy beyond it), it steps around sideways.
+    const s4 = w.run ? STAGES[w.run.stage]?.id === 'stage4' : false;
+    const mounted = w.bodies.some(
+      (e) =>
+        e.team === 'enemy' && !e.ko && e.ext?.rider && e.ext.rider.phase !== PassPhase.Dismounted,
+    );
+    s.sideX =
+      s4 && !mounted && input.moveX === 0
+        ? h.x < Math.trunc((w.bounds.minX + w.bounds.maxX) / 2)
+          ? 1
+          : -1
+        : 0;
+    s.until = w.frame + (s.sideX ? 60 : 45);
   }
   return input;
 }

@@ -22,6 +22,9 @@ import {
   STORM_BRIEF_STILLS,
   STORM_ENDING,
   STORM_INTRO,
+  STAGE4_BRIEF_STILLS,
+  STAGE4_ENDING,
+  STAGE4_INTRO,
   type StoryState,
   campaignList,
 } from '@ffp/platform';
@@ -472,11 +475,19 @@ export function IntroScreen({ shell }: { shell: Shell }) {
   void locale.value;
   const s = shell.active.value?.settings;
   const intro = shell.stagePick.value.stage;
-  if (intro === 'stage2' || intro === 'stage3' || intro === 'storm')
+  if (intro === 'stage2' || intro === 'stage3' || intro === 'storm' || intro === 'stage4')
     return (
       <Chapters
         shell={shell}
-        defs={intro === 'storm' ? STORM_INTRO : intro === 'stage3' ? STAGE3_INTRO : STAGE2_INTRO}
+        defs={
+          intro === 'stage4'
+            ? STAGE4_INTRO
+            : intro === 'storm'
+              ? STORM_INTRO
+              : intro === 'stage3'
+                ? STAGE3_INTRO
+                : STAGE2_INTRO
+        }
         testId="intro"
         onDone={() => shell.go('briefing')}
       />
@@ -505,15 +516,20 @@ export function EndingScreen({ shell }: { shell: Shell }) {
   if (!state) return null;
   return (
     <div class="ffp-shell" style={{ pointerEvents: 'auto', zIndex: 40 }}>
-      {state.stage === 'stage2' || state.stage === 'stage3' || state.stage === 'storm' ? (
+      {state.stage === 'stage2' ||
+      state.stage === 'stage3' ||
+      state.stage === 'storm' ||
+      state.stage === 'stage4' ? (
         <Chapters
           shell={shell}
           defs={
-            state.stage === 'storm'
-              ? STORM_ENDING
-              : state.stage === 'stage3'
-                ? STAGE3_ENDING
-                : STAGE2_ENDING
+            state.stage === 'stage4'
+              ? STAGE4_ENDING
+              : state.stage === 'storm'
+                ? STORM_ENDING
+                : state.stage === 'stage3'
+                  ? STAGE3_ENDING
+                  : STAGE2_ENDING
           }
           state={state}
           testId="ending"
@@ -612,12 +628,14 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   const storm = stage === 'storm';
   const bg = storm
     ? STORM_BRIEF_STILLS[at]!
-    : // M31b: Stage 4 stands on the Stage 3 stills until its own (M31c).
-      stage === 'stage3' || stage === 'stage4'
-      ? STAGE3_BRIEF_STILLS[at]!
-      : stage === 'stage2'
-        ? STAGE2_BRIEF_STILLS[at]!
-        : 's1-brief-01';
+    : // M31c: Stage 4 over the Council transfer room, then the four seal groups.
+      stage === 'stage4'
+      ? STAGE4_BRIEF_STILLS[at]!
+      : stage === 'stage3'
+        ? STAGE3_BRIEF_STILLS[at]!
+        : stage === 'stage2'
+          ? STAGE2_BRIEF_STILLS[at]!
+          : 's1-brief-01';
   return (
     <Screen bg={ART(bg)} testId="briefing">
       <div
@@ -692,6 +710,18 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
               autofocus
               testId="briefing-continue"
             />
+            {stage === 'stage4' ? (
+              <Button
+                label={t('guide.chain.title')}
+                detail={t('m31c.guideDetail')}
+                testId="briefing-guide-chain"
+                onPress={() => {
+                  shell.guideChapter.value = 'chain';
+                  shell.guideFrom.value = 'briefing';
+                  shell.go('guide');
+                }}
+              />
+            ) : null}
             <Button
               label={t('secrets.title')}
               detail={shell.draftCheats() ? t('secrets.chosen') : t('secrets.briefingDetail')}

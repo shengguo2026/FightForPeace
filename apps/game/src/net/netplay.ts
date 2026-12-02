@@ -418,6 +418,21 @@ export class NetPlay {
     });
   }
 
+  /**
+   * M31c, host only: turns one Assisted aid of a Stage 4 run on or off. Every player's
+   * readiness is cleared, so the guest's readiness is their consent to the aids shown.
+   */
+  toggleAid(bit: number): void {
+    const l = this.lobby.value;
+    if (!l || this.role.value !== 'host') return;
+    this.setLobby(l, (n) => {
+      const aids = (n.aids ?? 0) ^ bit;
+      if (aids) n.aids = aids;
+      else delete n.aids;
+      n.players = n.players.map((p) => ({ ...p, ready: false }));
+    });
+  }
+
   private setLobby(l: LobbyState, change: (n: LobbyState) => void): void {
     const next = structuredClone(l);
     change(next);
@@ -542,6 +557,7 @@ export class NetPlay {
       stage: l.stage,
       difficulty: l.difficulty,
       heroes,
+      ...(l.stage === 'stage4' && l.aids ? { aids: l.aids } : {}),
       loadouts: [
         loadoutChanges(this.shell.active.value, heroes[0]!),
         this.guestHello?.loadouts[heroes[1]!] ?? [],

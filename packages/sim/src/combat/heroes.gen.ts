@@ -72364,6 +72364,134 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "requires": null,
       "mastery": 0,
       "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.road-convoy-guardian",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Road and Convoy Guardian Outfit",
+      "tint": "#5f6f52",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage4",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.travelers-homecoming",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Traveler's Homecoming Attire",
+      "tint": "#a47b4f",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage4",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.road-convoy-guardian",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Road and Convoy Guardian Outfit",
+      "tint": "#3f7f86",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage4",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.travelers-homecoming",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Traveler's Homecoming Attire",
+      "tint": "#8c6a8f",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage4",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.road-convoy-guardian",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Road and Convoy Guardian Outfit",
+      "tint": "#6f7f8c",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage4",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.travelers-homecoming",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Traveler's Homecoming Attire",
+      "tint": "#b0975a",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage4",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.road-convoy-guardian",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Road and Convoy Guardian Outfit",
+      "tint": "#8e4a3a",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage4",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.travelers-homecoming",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Traveler's Homecoming Attire",
+      "tint": "#b86b45",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage4",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
     }
   ],
   "achievements": [
@@ -74334,6 +74462,216 @@ export const PROGRESSION_DATA: ProgressionDef = {
           }
         }
       ]
+    },
+    {
+      "id": "academy.stage4",
+      "name": "Stage 4 Academy",
+      "lessons": [
+        {
+          "id": "academy.stage4.convoy-interruption",
+          "course": "defense",
+          "name": "Convoy Interruption",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m31-chain"
+          },
+          "guided": [
+            "interrupt"
+          ],
+          "trial": {
+            "goals": [
+              "interrupt"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "interrupt"
+            ],
+            "count": 3,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.stage4.road-control",
+          "course": "specialization",
+          "name": "Road Control",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "drill": {
+            "room": null,
+            "corridor": "broken-road-track",
+            "showcase": null,
+            "arena": null
+          },
+          "guided": [
+            "pursuitControl"
+          ],
+          "trial": {
+            "goals": [
+              "pursuitControl"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "pursuitSave"
+            ],
+            "count": 1,
+            "frames": 0
+          }
+        },
+        {
+          "id": "academy.stage4.break-the-hold",
+          "course": "defense",
+          "name": "Break the Hold",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m31-restrainer"
+          },
+          "guided": [
+            "escape"
+          ],
+          "trial": {
+            "goals": [
+              "escape"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "escape"
+            ],
+            "count": 3,
+            "frames": 2400
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.kael-matchup",
+      "name": "Kael Matchup Lab",
+      "lessons": [
+        {
+          "id": "academy.kael-matchup.pursuit",
+          "course": "mastery",
+          "name": "Measured Pursuit: block, then punish",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m31-kael-pursuit"
+          },
+          "guided": [
+            "guard"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "counter"
+            ],
+            "count": 1,
+            "frames": 0
+          }
+        },
+        {
+          "id": "academy.kael-matchup.chain",
+          "course": "mastery",
+          "name": "Chain Control: grapple defense",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m31-kael-chain"
+          },
+          "guided": [
+            "escape"
+          ],
+          "trial": {
+            "goals": [
+              "escape"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "escape"
+            ],
+            "count": 3,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.kael-matchup.resolve",
+          "course": "mastery",
+          "name": "Burdened Resolve: Exact Block and Combo Breaker",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m31-kael-resolve"
+          },
+          "guided": [
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "breaker"
+            ],
+            "count": 1,
+            "frames": 0
+          }
+        }
+      ]
     }
   ],
   "campaign": [
@@ -74409,12 +74747,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "kael"
       ],
       "titleScreen": {
-        "clip": "cine.stage3.title-loop",
-        "still": "story.stage3.title-loop",
-        "menuBg": "menu-bg-s3",
+        "clip": "cine.stage4.title-loop",
+        "still": "story.stage4.title-loop",
+        "menuBg": "menu-bg-s4",
         "music": {
-          "cue": "mus.stage3.paths-through-the-mist",
-          "state": "ending"
+          "cue": "mus.stage4.records-in-transit",
+          "state": "title"
         }
       }
     }
@@ -75408,6 +75746,246 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "branch": "storehouse",
         "mission": "curated.storm-over-qinglan"
       }
+    },
+    {
+      "id": "picture.keyart-s4",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "keyart-s4",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s4-o01",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "s4-o01",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s4-o03",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "s4-o03",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s4-brief",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "s4-brief",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s4-kael-stands",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "s4-kael-stands",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s4-e01",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "s4-e01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s4-b02",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "s4-b02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s4-e05",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "s4-e05",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s4-e06",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "s4-e06",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.portrait-kael",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "portrait-kael",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.portrait-soren",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "portrait-soren",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.portrait-chenyue",
+      "section": "picture",
+      "stage": "stage4",
+      "asset": "portrait-chenyue",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage4.opening",
+      "section": "cinema",
+      "stage": "stage4",
+      "asset": "cine.stage4.opening",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage4.truth",
+      "section": "cinema",
+      "stage": "stage4",
+      "asset": "cine.stage4.truth",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage4.road",
+      "section": "cinema",
+      "stage": "stage4",
+      "asset": "cine.stage4.road",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage4.records-in-transit",
+      "section": "music",
+      "stage": "stage4",
+      "asset": "mus.stage4.records-in-transit:title",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage4.wheels-under-pressure",
+      "section": "music",
+      "stage": "stage4",
+      "asset": "mus.stage4.wheels-under-pressure:combat",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage4.three-who-stand-together",
+      "section": "music",
+      "stage": "stage4",
+      "asset": "mus.stage4.three-who-stand-together:rival",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage4.kael-inherited-weight",
+      "section": "music",
+      "stage": "stage4",
+      "asset": "mus.stage4.kael-inherited-weight:pursuit",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage4.truth-under-seal",
+      "section": "music",
+      "stage": "stage4",
+      "asset": "mus.stage4.truth-under-seal:review",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage4.a-road-chosen-freely",
+      "section": "music",
+      "stage": "stage4",
+      "asset": "mus.stage4.a-road-chosen-freely:ending",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.four-seals",
+      "section": "collection",
+      "stage": "stage4",
+      "asset": "four-seals",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.road-guardian-token",
+      "section": "collection",
+      "stage": "stage4",
+      "asset": "road-guardian-token",
+      "unlock": {
+        "kind": "branch",
+        "branch": "no-one-left"
+      }
+    },
+    {
+      "id": "collection.convoy-recorder",
+      "section": "collection",
+      "stage": "stage4",
+      "asset": "convoy-recorder",
+      "unlock": {
+        "kind": "branch",
+        "branch": "record-survives"
+      }
     }
   ],
   "dossier": [
@@ -75495,6 +76073,46 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "id": "theory.paid-route",
       "kind": "theory",
       "stage": "stage3",
+      "asset": null,
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "page.broker-trail",
+      "kind": "page",
+      "stage": "stage4",
+      "asset": "s4-seals",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "fact.broker-trail",
+      "kind": "fact",
+      "stage": "stage4",
+      "asset": null,
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "fact.altered-instructions",
+      "kind": "fact",
+      "stage": "stage4",
+      "asset": null,
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "theory.brokered-histories",
+      "kind": "theory",
+      "stage": "stage4",
       "asset": null,
       "unlock": {
         "kind": "complete",
