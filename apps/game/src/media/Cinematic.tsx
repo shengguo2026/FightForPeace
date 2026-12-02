@@ -141,6 +141,10 @@ export function Cinematic({
   const failed = useRef(new Set<string>());
   const video = useRef<HTMLVideoElement>(null);
   const finished = useRef(false);
+  /** M31c: the shot on screen is a clip with its own sound (it keeps its own clock). */
+  const soundClip = useRef(false);
+  /** M31c: the player is held for a line still being spoken (a muted clip waits too). */
+  const holding = useRef(false);
   const finish = () => {
     if (finished.current) return;
     finished.current = true;
@@ -165,10 +169,13 @@ export function Cinematic({
     const loop = (now: number) => {
       const dt = Math.min(100, now - last);
       last = now;
-      // M28: a still picture waits for its line to be spoken to the end (a clip keeps its
-      // own clock, and paused or skipped shots are not held).
+      // M28: a still picture waits for its line to be spoken to the end (paused or skipped
+      // shots are not held). M31c: so does a muted clip, or a clip shown as its stills (the
+      // last line of A Road Chosen Freely was cut off); only a clip with its own sound keeps
+      // its own clock.
       const f = player.frame();
-      const cue = voice && f && !f.paused && !f.shot.clip ? player.subtitle(locale.value) : null;
+      const cue =
+        voice && f && !f.paused && !soundClip.current ? player.subtitle(locale.value) : null;
       const key = cue && f ? `${f.index}:${cue.cue.at}` : '';
       if (key !== waitKey) {
         waitKey = key;
@@ -178,6 +185,7 @@ export function Cinematic({
         ? narrationStep(dt, f.time, cue ? cue.cue.until : null, speaking(), waited)
         : dt;
       if (step < dt) waited += dt - step;
+      holding.current = step < dt;
       player.advance(step);
       if (player.done) {
         finish();
@@ -195,6 +203,7 @@ export function Cinematic({
     shot?.clip && !stills && can('videoCinematics') && !failed.current.has(shot.clip)
       ? assets.video(shot.clip)
       : undefined;
+  soundClip.current = !!clip?.video.audio;
   useEffect(() => {
     if (finished.current) return;
     activeCinematic.value = {
@@ -216,8 +225,9 @@ export function Cinematic({
     const v = video.current;
     if (!v || !frame) return;
     v.volume = Math.max(0, Math.min(1, audio.videoVolume()));
-    if (frame.paused && !v.paused) v.pause();
-    else if (!frame.paused && v.paused && v.readyState >= 2) void v.play().catch(() => {});
+    const hold = frame.paused || holding.current;
+    if (hold && !v.paused) v.pause();
+    else if (!hold && v.paused && !v.ended && v.readyState >= 2) void v.play().catch(() => {});
     if (v.readyState >= 1 && Math.abs(v.currentTime * 1000 - frame.time) > 500)
       v.currentTime = Math.min(frame.time / 1000, Math.max(0, v.duration - 0.05) || 0);
   });

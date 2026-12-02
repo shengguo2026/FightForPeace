@@ -547,3 +547,9 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **What happened:** the loop builder tracked *Wheels under Pressure* at about 80 BPM instead of 116, so the planned loop no longer fit the file.
 - **Fix:** steady cues are cut at their known tempo (fixed-tempo tracking); only the rubato cues use free tracking from a start tempo.
 - **Rule:** when the tempo of a generated cue is known, pass it to the tracker; check every planned loop against the file before building.
+
+### S3 · A muted clip shot must wait for its narration like a still
+
+- **What happened:** Guo's playtest: the last line of *A Road Chosen Freely* was cut off by the results screen. The final shot has a clip, and the narration hold skipped every shot with a clip, even when the clip is muted or shown as its stills.
+- **Fix:** only a clip that plays with its own sound keeps its own clock; any other shot waits for its line, and a muted clip pauses while it waits.
+- **Rule:** decide holds by what is actually on screen and audible, not by what the shot definition could show.

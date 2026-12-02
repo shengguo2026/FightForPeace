@@ -2462,4 +2462,5 @@ Open `http://localhost:5173/`. Every title shows **v0.31.2** in the corner.
 10. **Store:** Wardrobe shows the *Road and Convoy Guardian Outfit* and *Traveler's Homecoming Attire* for each hero as Coming soon.
 11. **Records:** after a rank-A clear, the Verified Passage emblem shows its own picture.
 12. **Wi-Fi aids (two PCs, both on 0.31.2):** host a lobby, pick Stage 4. The host sees three aid rows; the guest sees them read-only with *Being ready means you agree to them*. Both press Ready, then the host turns an aid on: both Ready marks clear. Ready again: the run starts with the aid (the results say Assisted on both PCs).
-13. **Languages:** switch to 中文 and Deutsch and repeat steps 1, 2, 6 and 8: subtitles, the Guide chapter, Museum names and descriptions are translated, with no cut-off text.
+13. **Last line:** with narration on (Settings), the last line of *A Road Chosen Freely* is spoken to the end before the results appear, with video on and with video off.
+14. **Languages:** switch to 中文 and Deutsch and repeat steps 1, 2, 6 and 8: subtitles, the Guide chapter, Museum names and descriptions are translated, with no cut-off text.
