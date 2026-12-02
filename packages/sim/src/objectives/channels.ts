@@ -16,7 +16,7 @@ import { profileOf } from '../enemies/data';
 import { face, walkTo } from '../enemies/ai';
 import { Intervention } from '../world/stage';
 import { RobotState } from '../shared/state';
-import { MoveState, type Fighter, type World } from '../world/types';
+import { Aid, MoveState, type Fighter, type World } from '../world/types';
 import { fx } from '../math/fixed';
 import {
   CaseState,
@@ -177,7 +177,7 @@ export function stepChannels(world: World): void {
       }
       c.paused = false;
       c.progress += 1;
-      if (c.progress >= d.tell) complete(world, i);
+      if (c.progress >= tellOf(world, d.tell)) complete(world, i);
       return;
     }
     // Idle: offer it to the nearest free enemy (lowest id on a tie) not working another.
@@ -234,7 +234,15 @@ export function channelProgress(world: World, i: number): number {
   const o = world.objectives;
   const d = objectiveDefs(world)?.channels[i];
   if (!o || !d) return 0;
-  return Math.trunc((o.channels[i]!.progress * 1000) / d.tell);
+  return Math.trunc((o.channels[i]!.progress * 1000) / tellOf(world, d.tell));
+}
+
+/**
+ * M31b (Stage 4 §18.2): a channel's tell in frames; the Extended Protection Window aid makes
+ * it last half as long again.
+ */
+export function tellOf(world: World, tell: number): number {
+  return ((world.run?.aids ?? 0) & Aid.Protection) !== 0 ? tell + Math.trunc(tell / 2) : tell;
 }
 
 /** Is any enemy (alive, combatant) inside a unit's protected zone right now? */

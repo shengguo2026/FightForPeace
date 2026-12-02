@@ -1,0 +1,241 @@
+# Stage 4 · The Weight of Inheritance (Stage 4 spec §5–§7, §12–§15, §19, §24; plan
+# docs/superpowers/plans/2026-12-01-m31b-stage4-journey.md). Five acts, ten mandatory
+# encounters, the Broken-Road ride, two optional branches and Kael; fifteen beats.
+#
+#   1 Council Transfer Yard       Seals at the Gate (the seal tutorial), Release of the Convoy
+#                                 (Wen Shuyi); the run's start is the first checkpoint
+#   2 Changling Trade Road        Barrier across Changling (CP1, after the convoy release),
+#                                 Travelers on the Shoulder (Pei Lan; the first breach; Soren)
+#   3 Damaged Waystation          Shutters Down (CP2, after Soren's withdrawal), optional No
+#                                 One Left at the Waystation (Ma Jun), The Evacuation Corridor
+#                                 (He Dalin; Chen Yue)
+#   4 Broken-Road Pursuit         the ride (CP3, after the waystation clearance), Riders on the
+#                                 Broken Road, optional The Record Survives, Where the Road
+#                                 Gives Way
+#   5 Evidence-Facility Approach  Dividers and Document Carts (CP4, after the pursuit; the
+#                                 second breach), The Last Barrier (the final withdrawal),
+#                                 The Weight He Carries (CP5, Kael), then the four seals
+#
+# Arena beats run an arena of encounters/stage4.yaml; `width` equals the arena's. Branches
+# are chosen by the exit lane (upper half: the branch). `story:`, `storyClear:` and
+# `withdraw:` (M31b: a rival of the beat withdraws) name story moments shown over the fight;
+# none is an objective. Every number is a Combat Lab candidate.
+id: stage4
+name: 'The Weight of Inheritance'
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds (first clear 35–45 minutes, replay 25–30; spec §6). The efficiency
+# measure compares it with the par; each completed branch adds 240 s of allowance.
+timePar: [1500, 2100, 2700]
+# Spec §15, the Chain-of-Custody Guardian Grade on the shared M25 module: evidence and chain of
+# custody 40, archivist, traveler and civilian safety 25, combat and nonlethal control 25,
+# resource and active-time efficiency 10. A breach and a disruption in one run, or a second
+# breach, cap the rank at A; two or more groups disrupted (major avoidable protected damage)
+# cap it at B; a Lost recorder has no cap. A Cheat-Assisted run receives no grade.
+grade:
+  categories:
+    - { id: custody, measure: custody, weight: 40 }
+    - { id: people, measure: people, weight: 25 }
+    - { id: control, measure: control, weight: 25 }
+    - { id: efficiency, measure: efficiency, weight: 10 }
+  ranks: { S: 90, A: 75, B: 60 }
+  custodyCaps:
+    - { id: breach-and-disruption, rank: A }
+    - { id: second-breach, rank: A }
+    - { id: protected-damage, rank: B }
+  cheat: none
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 1500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+# Truth Under Seal (spec §5.3–§5.4) told by the epilogue cards in a fixed order: Kael's custody
+# and treatment, the originals, each group by its condition, each completed branch, the
+# recorder, the rivals' escort, the four seals, Sheng Guo's distinction, Xu Lian, Kael's choice
+# and the road to Stage 5. Only the inserts vary with the run, never a fact.
+# Text: epilogue.stage4.<card>.
+epilogue:
+  - { id: capture, by: capture }
+  - { id: originals, by: custody }
+  - { id: people, by: people }
+  - { id: branch, by: branches }
+  - { id: recorder, by: recorder }
+  - { id: escort }
+  - { id: seals }
+  - { id: distinction }
+  - { id: xu-lian }
+  - { id: decision }
+  - { id: stage5 }
+beats:
+  # --- Act 1 · Council Transfer Yard ------------------------------------------------------
+  - id: seals-gate
+    name: 'Seals at the Gate'
+    area: courtyard
+    width: 2880
+    segment: 1
+    arena: s4-seals-gate
+    story: transfer
+    objective: 'Seal the originals in the convoy van and clear the gate'
+
+  - id: convoy-release
+    name: 'Release of the Convoy'
+    area: courtyard
+    width: 2880
+    segment: 1
+    arena: s4-convoy-release
+    objective: 'Signal Wen Shuyi to the van and release the convoy'
+
+  # --- Act 2 · Changling Trade Road -------------------------------------------------------
+  - id: changling-barrier
+    name: 'Barrier across Changling'
+    area: fields
+    width: 2880
+    segment: 2
+    checkpoint: true
+    arena: s4-changling-barrier
+    objective: 'Open the barrier across the Changling road'
+
+  - id: travelers-shoulder
+    name: 'Travelers on the Shoulder'
+    area: fields
+    width: 2880
+    segment: 2
+    arena: s4-travelers-shoulder
+    story: soren
+    withdraw: soren-withdraws
+    objective: "Bring Pei Lan's travelers to the convoy and hold Soren's line"
+
+  # --- Act 3 · Damaged Waystation ---------------------------------------------------------
+  - id: shutters-down
+    name: 'Shutters Down'
+    area: mill
+    width: 2880
+    segment: 3
+    checkpoint: true
+    arena: s4-shutters-down
+    objective: 'Clear the waystation yard'
+    next: [annex, evacuation-corridor]
+
+  - id: annex
+    name: 'No One Left at the Waystation'
+    area: mill
+    width: 2880
+    segment: 3
+    arena: s4-annex
+    objective: "Bring Ma Jun's annex group out of the service annex"
+    branch:
+      id: no-one-left
+      name: 'No One Left at the Waystation'
+      artifact: road-guardian-token
+      artifactName: 'Road-Guardian Training Token'
+      units: true
+    next: [evacuation-corridor]
+
+  - id: evacuation-corridor
+    name: 'The Evacuation Corridor'
+    area: mill
+    width: 2880
+    segment: 3
+    arena: s4-evacuation-corridor
+    story: chen
+    withdraw: chen-withdraws
+    objective: "Lead He Dalin's group out and break Chen Yue's hold"
+
+  # --- Act 4 · Broken-Road Pursuit --------------------------------------------------------
+  - id: broken-road-ride
+    name: 'The Broken Road'
+    area: fields
+    width: 1920
+    segment: 4
+    checkpoint: true
+    corridor: s4-broken-road
+    objective: 'Ride the broken road after the convoy'
+
+  - id: broken-road-riders
+    name: 'Riders on the Broken Road'
+    area: fields
+    width: 2880
+    segment: 4
+    arena: s4-broken-road-riders
+    objective: 'Bring the Bike Pursuers off their bikes'
+    next: [record-survives, road-gives-way]
+
+  - id: record-survives
+    name: 'The Record Survives'
+    area: fields
+    width: 2880
+    segment: 4
+    arena: s4-record-survives
+    objective: 'Recover the convoy recorder'
+    branch:
+      id: record-survives
+      name: 'The Record Survives'
+      artifact: convoy-recorder
+      artifactName: 'Convoy Recorder'
+    next: [road-gives-way]
+
+  - id: road-gives-way
+    name: 'Where the Road Gives Way'
+    area: fields
+    width: 2880
+    segment: 4
+    arena: s4-road-gives-way
+    objective: 'Cross where the road gives way'
+
+  # --- Act 5 · Evidence-Facility Approach -------------------------------------------------
+  - id: dividers-carts
+    name: 'Dividers and Document Carts'
+    area: canal
+    width: 2880
+    segment: 5
+    checkpoint: true
+    arena: s4-dividers-carts
+    objective: 'Keep the originals sealed on the facility approach'
+
+  - id: last-barrier
+    name: 'The Last Barrier'
+    area: canal
+    width: 2880
+    segment: 5
+    arena: s4-last-barrier
+    storyClear: final-withdrawal
+    objective: 'Break through the last barrier'
+
+  - id: kael
+    name: 'The Weight He Carries'
+    area: courtyard
+    width: 2880
+    heroX: 500
+    segment: 5
+    checkpoint: true
+    arena: s4-kael
+    story: kael
+    objective: 'Defeat Kael Rell and take him into custody alive'
+    # Appears when Kael is in custody; examining it ends the stage (Truth Under Seal).
+    evidence:
+      x: 2300
+      z: 760
+      text: 'The four seals, ochre, teal, plum and slate, unbroken. Wen Shuyi lays the authenticated records side by side for Kael to see.'

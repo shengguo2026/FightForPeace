@@ -815,6 +815,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     story = dt(`${beatKey}.clue`, beat.clue.text);
   if (e.kind === RunEvent.Complete && beat.evidence)
     story = dt(`${beatKey}.evidence`, beat.evidence.text);
+  else if (!story) story = stage4Caption(world);
   const notices: Partial<Record<number, string>> = {
     [RunEvent.Checkpoint]: t('run.checkpoint'),
     [RunEvent.WorkerFreed]: t('run.workerFreed'),
@@ -843,13 +844,15 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'storm'
-        ? t('m30.resultsTitle')
-        : r.stage === 'stage3'
-          ? t('m28.resultsTitle')
-          : stage2
-            ? t('m20.resultsTitle')
-            : t('run.resultsTitle'),
+      r.stage === 'stage4'
+        ? t('m31b.resultsTitle')
+        : r.stage === 'storm'
+          ? t('m30.resultsTitle')
+          : r.stage === 'stage3'
+            ? t('m28.resultsTitle')
+            : stage2
+              ? t('m20.resultsTitle')
+              : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
@@ -858,15 +861,19 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
       // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
       label:
-        r.stage === 'storm'
-          ? dt(`m30.grade.${g.id}`, g.id)
-          : r.stage === 'stage3'
-            ? dt(`m28.grade.${g.id}`, g.id)
-            : dt(`grade.${g.id}`, g.id),
+        r.stage === 'stage4'
+          ? dt(`m31b.grade.${g.id}`, g.id)
+          : r.stage === 'storm'
+            ? dt(`m30.grade.${g.id}`, g.id)
+            : r.stage === 'stage3'
+              ? dt(`m28.grade.${g.id}`, g.id)
+              : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
-          : g.value,
+          : r.stage === 'stage4' && g.id === 'custody'
+            ? dt(`m31b.originals.${g.value}`, String(g.value))
+            : g.value,
       grade: g.grade,
     })),
     overall: r.overall,
@@ -882,19 +889,55 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'storm'
-        ? t('m30.sponsorHook')
-        : r.stage === 'stage3'
-          ? t('m28.sponsorHook')
-          : stage2
-            ? t('m20.sponsorHook')
-            : t('run.sponsorHook'),
+      r.stage === 'stage4'
+        ? t('m31b.closingLine')
+        : r.stage === 'storm'
+          ? t('m30.sponsorHook')
+          : r.stage === 'stage3'
+            ? t('m28.sponsorHook')
+            : stage2
+              ? t('m20.sponsorHook')
+              : t('run.sponsorHook'),
     ],
-    sections: stage2Sections(r),
+    sections: r.stage === 'stage4' ? stage4Sections(r) : stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
     epilogueIds: [...r.epilogue],
   };
   lab.results.value = view;
+}
+
+/** M31b: per world, the Stage 4 story moments already captioned and the one on screen. */
+const CAPTION = new WeakMap<World, { seen: string[]; key: string; at: number }>();
+
+/**
+ * M31b: Stage 4's story moments as captions over the fight (its stills are M31c): the
+ * transfer, Soren and Chen arriving and withdrawing, the final withdrawal and Kael. A world
+ * restored from a continue does not replay a moment it already holds.
+ */
+function stage4Caption(world: World): string {
+  const run = world.run;
+  const j = run?.journey;
+  if (!run || !j) return '';
+  const def = STAGES[run.stage]!;
+  if (def.id !== 'stage4') return '';
+  const flags = [
+    ...j.story.map((b) => def.beats[b]?.story ?? ''),
+    ...j.storyClear.map((b) => def.beats[b]?.storyClear ?? ''),
+    ...(j.withdrawals ?? []).map((b) => def.beats[b]?.withdraw ?? ''),
+  ].filter((f) => f !== '');
+  let s = CAPTION.get(world);
+  if (!s) {
+    const fresh = run.beat === 0 && world.frame < 120;
+    CAPTION.set(world, (s = { seen: fresh ? [] : [...flags], key: '', at: 0 }));
+  }
+  const added = flags.find((f) => !s.seen.includes(f));
+  if (added) {
+    s.seen.push(added);
+    s.key = added;
+    s.at = world.frame;
+  }
+  if (!s.key || world.frame - s.at >= STORY_FRAMES) return '';
+  return t(`m31b.story.${s.key}` as TextId);
 }
 
 /** M28: per world, the story moments already seen and the one on screen (from its frame). */
@@ -956,8 +999,76 @@ function stormLines(r: StageResults): string[] {
   return out;
 }
 
+/**
+ * M31b: the Chain-of-Custody Result Ledger (Stage 4 spec §19.2) in its five sections:
+ * Evidence Integrity, People Protected, Combat and Restraint, Road Performance, and
+ * Recognition and Records. A rival's withdrawal is told, never counted.
+ */
+function stage4Sections(r: StageResults): { title: string; lines: string[] }[] {
+  const j = r.journey;
+  const c = j?.custody;
+  const def = STAGES.find((s) => s.id === r.stage)!;
+  const out: { title: string; lines: string[] }[] = [];
+  if (c)
+    out.push({
+      title: t('m31b.section.evidence'),
+      lines: [
+        t('m31b.originalsLine', { state: dt(`m31b.originals.${c.originals}`, c.originals) }),
+        t('m31b.breachesLine', { n: c.breaches }),
+        t('m31b.recorderLine', { state: t(`m31b.recorder.${c.recorder}` as TextId) }),
+      ],
+    });
+  if (j)
+    out.push({
+      title: t('m31b.section.people'),
+      lines: j.rescues.map(
+        (x) =>
+          `${t(`m25.unit.${x.id}` as TextId)}: ${t(`objective.ladder.testimony.${x.stateId}` as TextId)}` +
+          (x.branch ? ` · ${t('m28.branchRescue')}` : ''),
+      ),
+    });
+  const st = r.stats;
+  const cap = r.capture;
+  out.push({
+    title: t('m31b.section.combat'),
+    lines: [
+      ...(cap ? [t(`m31b.capture.${cap.route === 1 ? 'resolve' : 'forced'}` as TextId)] : []),
+      t('m31b.restraintLine', { defeated: st.defeated, surrendered: st.surrendered }),
+      ...(j?.withdrawals ?? []).map((w) => t(`m31b.withdrawal.${w}` as TextId)),
+    ],
+  });
+  out.push({
+    title: t('m31b.section.road'),
+    lines: [
+      t('m31b.roadLine', { n: j?.breaks ?? 0 }),
+      ...r.branches.map((b) => {
+        const key = `stage.${r.stage}.branch.${b.id}`;
+        const name = dt(key, def.beats[b.beat]?.branch?.name ?? b.id);
+        return `${name}: ${t(`m20.outcome.${b.outcome}` as TextId)}`;
+      }),
+    ],
+  });
+  out.push({
+    title: t('m31b.section.records'),
+    lines: [
+      r.cheatAssisted
+        ? t('m31b.recordCheat')
+        : (r.aids ?? []).length > 0
+          ? t('m31b.recordAssisted', {
+              aids: (r.aids ?? []).map((a) => t(`m31b.aid.${a}` as TextId)).join(', '),
+            })
+          : r.standard
+            ? t('m31b.recordStandard')
+            : t('m31b.recordOpen'),
+      t('m31b.continuesLine', { n: r.continuesUsed }),
+    ],
+  });
+  return out;
+}
+
 /** M20 results lines: Preservation, Civil-Protection Response and Marek's capture. */
 function stage2Lines(r: StageResults): string[] {
+  if (r.stage === 'stage4') return [];
   if (r.journey && r.stage === 'storm') return stormLines(r);
   if (r.journey) return stage3Lines(r);
   const out: string[] = [];

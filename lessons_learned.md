@@ -512,3 +512,24 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **What happened:** with throws fixed, the Storm bot stalled at Mara: the hero had been launched into its protected air recovery just as the beat changed, and the beat start set it Idle without clearing `protectedRecovery`, so no enemy would ever attack it. Similarly, the Counter Grappler's Combo Breaker had no pose and vanished.
 - **Fix:** `placeHero` clears the protection flags; every enemy state falls back to the kit's idle pose, and a test draws every Stage 4 kit in every state.
 - **Rule:** code that sets a fighter's state directly resets every flag the reaction code would have cleared; a sprite test covers every state, not only the expected ones.
+
+## R · Found while building the Stage 4 journey (M31b)
+
+### R1 · A per-beat probe shows where a journey is too costly before the full bot run does
+
+- **What happened:** the first full Stage 4 bot runs never reached Kael. A probe that starts every beat with full Health and measures what the beat costs showed the opening acts costing more than a life between checkpoints, and a Bike Pursuer arena where the bot stood mid-floor while the passes wore it down.
+- **Fix:** the opening encounters were lightened at Easy and Medium without changing the §10 counts (fighters moved between beats and difficulties), and the test bot learned to guard a pass in its lane and strike a rider at rest.
+- **Rule:** before a journey test, measure each beat alone and compare each checkpoint segment with one life plus its food; move fighters, do not change the agreed totals.
+
+### R2 · A co-op run finds the waits a solo run never meets
+
+- **What happened:** two heroes pinned against the arena edge in a rider's lane pushed the bike back every frame, so the pass never ended and the arena never cleared (the Medium co-op bot run, lesson O1 again).
+- **Fix:** a pass ends after one crossing of the arena plus half a second.
+- **Rule:** every movement that "goes until it arrives" gets a frame bound; run each journey in co-op as well as solo before calling it done.
+
+### R3 · Items for the second hero must not depend on the first frame
+
+- **What happened:** the second hero's lunchbox was spawned when the beat began, but the second player's hero only exists from their first input, so a co-op run that started at a beat never got it.
+- **Fix:** a hero who joins mid-beat brings the beat's co-op items with them.
+- **Rule:** anything that depends on the number of players is decided when a player joins as well as when a beat begins.
+

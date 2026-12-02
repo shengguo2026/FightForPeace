@@ -100,7 +100,10 @@ export function stepRider(world: World, f: Fighter): boolean {
   // M29: solid scenery in the lane (a fence, a scaffold post) ends the pass in front of it,
   // as the arena edge does; the rider used to walk into it and stand there for good.
   const ahead = { x: f.x + r.dir * m.speed, z: f.z, hw: BODY_HALF_W, hd: BODY_HALF_D };
-  const blocked = solidAt(world, ahead) !== null;
+  // M31b: a pass never outlasts a crossing of the arena (heroes pinned against the edge in
+  // its lane pushed the bike back every frame, and it never arrived; lesson O1).
+  const crossing = Math.trunc((world.bounds.maxX - world.bounds.minX) / Math.max(1, m.speed));
+  const blocked = solidAt(world, ahead) !== null || r.frame > crossing + 30;
   if (!blocked) f.x += r.dir * m.speed;
   if (blocked || (r.dir > 0 && f.x >= end) || (r.dir < 0 && f.x <= end)) {
     if (!blocked) f.x = end;

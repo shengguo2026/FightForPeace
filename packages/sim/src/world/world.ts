@@ -38,6 +38,7 @@ import { stepHandoffs } from '../coop/handoff';
 import { stepTeam } from '../coop/team';
 import {
   installHeroFactory,
+  joinCoopItems,
   setupStage,
   stageIndex,
   stageHero,
@@ -156,6 +157,8 @@ export interface WorldOptions {
   pursuit?: string;
   /** M17: optional steering assistance in the pursuit (stronger soft-lane guidance). */
   steeringAssist?: boolean;
+  /** M31b (Stage 4 §18.2): Assisted aids of a stage run (Aid bits). */
+  aids?: number;
   /** M18: a greenhouse room id (ROOMS); the world becomes that greenhouse test room. */
   greenhouse?: string;
 }
@@ -421,7 +424,14 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
       world.cheats.hero = [options.cheats.hero[0] ?? 0, options.cheats.hero[1] ?? 0];
       world.cheats.session = options.cheats.session;
     }
-    setupStage(world, stage, diff, options.beat ?? 0, options.steeringAssist ?? false);
+    setupStage(
+      world,
+      stage,
+      diff,
+      options.beat ?? 0,
+      options.steeringAssist ?? false,
+      options.aids ?? 0,
+    );
     if (options.cheats) {
       setCheats(world, options.cheats.hero, options.cheats.session);
       if (options.cheats.marked && options.cheats.firstBeat !== undefined)
@@ -569,6 +579,8 @@ function spawnHero(world: World, slot: number): void {
   if (world.run) world.run.lastHealth[slot] = f.health;
   world.bodies.push(f);
   world.bodies.sort((a, b) => a.id - b.id);
+  // M31b: the arena's co-op items appear for the hero who joined.
+  if (world.run && world.encounter) joinCoopItems(world);
 }
 
 /**
@@ -1000,7 +1012,8 @@ function encodeRun(w: ByteWriter, world: World): void {
     const c = r.capture;
     for (const v of [c.route, c.gunLost, c.gunAmmo, c.scorch, c.scorchStops, c.intercept]) w.i32(v);
   }
-  w.u8(r.assist ? 1 : 0);
+  // M31b: the Assisted aids ride in the high bits (0 before Stage 4: hashes unchanged).
+  w.u8((r.assist ? 1 : 0) | ((r.aids ?? 0) << 1));
   w.u8(r.resume);
   w.u8(cp ? 1 : 0);
   if (cp) encodeRecords(w, cp);
@@ -1030,6 +1043,12 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
   w.u32(j.breaks);
   // M30: the brake outcome rides in the high bits (0 on Stage 3).
   w.u32(j.redirects | ((j.brake ?? 0) << 16));
+  // M31b: Stage 4's rival withdrawals (absent before Stage 4: nothing written).
+  if (j.withdrawals) {
+    w.u8(0x31);
+    w.u32(j.withdrawals.length);
+    for (const b of j.withdrawals) w.u32(b);
+  }
 }
 
 function encodeRecords(

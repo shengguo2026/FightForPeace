@@ -6,8 +6,10 @@ import { fx } from '../src/math/fixed';
 import { CaseState, HoldKind, UnitPhase, objectiveDefs } from '../src/objectives/state';
 import { objectiveHint } from '../src/objectives/units';
 import { stageBotInput } from './stageBot';
-import { beatOf } from '../src/stage/run';
+import { STAGES, beatOf } from '../src/stage/run';
 import { WEAPONS } from '../src/combat/armory';
+import { PassPhase } from '../src/shared/state';
+import { profileOf } from '../src/enemies/data';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 
@@ -61,6 +63,61 @@ function unstick(w: World, slot: number, input: FrameInput): FrameInput {
   return input;
 }
 
+/**
+ * M31b: mounted riders in an on-foot arena (the Bike Pursuers). The bot guards a pass in its
+ * lane, facing the bike, and strikes a rider resting at the arena edge, as a player learns
+ * to; it used to stand mid-floor while the passes wore it down.
+ */
+function riders(w: World, slot: number): FrameInput | null {
+  const h = heroOf(w, slot);
+  if (!h) return null;
+  const mounted = w.bodies.filter(
+    (e) =>
+      e.team === 'enemy' && !e.ko && e.ext?.rider && e.ext.rider.phase !== PassPhase.Dismounted,
+  );
+  if (mounted.length === 0) return null;
+  for (const e of mounted) {
+    const r = e.ext!.rider!;
+    const m = profileOf(e)?.mount;
+    if (!m || (r.phase !== PassPhase.Warn && r.phase !== PassPhase.Pass)) continue;
+    if (Math.abs(h.z - r.lane) > fx(m.lane + 10)) continue;
+    const late = r.phase === PassPhase.Pass || r.frame >= m.warn - 24;
+    const coming = r.phase === PassPhase.Warn || (e.x - h.x) * r.dir < 0;
+    if (late && coming && Math.abs(e.x - h.x) < fx(420)) {
+      const side = e.x >= h.x ? 1 : -1;
+      return {
+        ...IDLE,
+        held: ActionBit.Guard,
+        moveX: (h.facing === side ? 0 : side) as FrameInput['moveX'],
+      };
+    }
+  }
+  // Only riders left on the floor: go to the nearest one at rest and strike it.
+  const onFoot = w.bodies.some(
+    (e) => e.team === 'enemy' && !e.ko && !nonCombatant(e) && !mounted.includes(e),
+  );
+  if (onFoot) return null;
+  const still = mounted.filter((e) => e.ext!.rider!.phase !== PassPhase.Pass);
+  if (still.length === 0) return null;
+  let best = still[0]!;
+  const far = (e: (typeof still)[number]) => Math.abs(e.x - h.x) + Math.abs(e.z - h.z);
+  for (const e of still) if (far(e) < far(best)) best = e;
+  // Stand on the floor side of a rider resting at the edge, facing it.
+  const inward = best.x < (w.bounds.minX + w.bounds.maxX) / 2 ? 1 : -1;
+  const spotX = best.x + inward * fx(85);
+  const dx = spotX - h.x;
+  if (Math.abs(dx) < fx(25) && Math.abs(best.z - h.z) < fx(16)) {
+    const side = -inward;
+    if (h.facing !== side) return { ...IDLE, moveX: side as FrameInput['moveX'] };
+    return { ...IDLE, pressed: w.frame % 8 === 0 ? ActionBit.Attack : 0 };
+  }
+  return {
+    ...IDLE,
+    moveX: Math.abs(dx) >= fx(25) ? (dx > 0 ? 1 : -1) : 0,
+    moveZ: Math.abs(best.z - h.z) >= fx(16) ? (best.z > h.z ? 1 : -1) : 0,
+  };
+}
+
 export function stage3BotInput(
   w: World,
   slot = 0,
@@ -91,6 +148,10 @@ function stage3Inner(
   const h = heroOf(w, slot);
   const o = w.objectives;
   const defs = objectiveDefs(w);
+  // Stage 4 only: the Stage 3 balance table keeps its bot (lesson O1 sweeps).
+  const s4 = w.run ? STAGES[w.run.stage]?.id === 'stage4' : false;
+  const ride = s4 && h && !h.ko ? riders(w, slot) : null;
+  if (ride) return ride;
   if (!h || h.ko || !o || !defs) return stageBotInput(w, slot, style);
   const fighting = w.bodies.some((e) => e.team === 'enemy' && !e.ko && !nonCombatant(e));
   if (fighting) return stageBotInput(w, slot, style);

@@ -1,0 +1,529 @@
+# M31b · Stage 4 *The Weight of Inheritance*: the journey's encounters (Stage 4 spec §6–§15,
+# plan docs/superpowers/plans/2026-12-01-m31b-stage4-journey.md). Each arena is one arena beat
+# of stages/stage4.yaml. Loaded right before that stage file, after the M31 Lab rooms (arena
+# indices only ever append, lesson G1). The Stage 4 environments arrive with M31c, so the
+# arenas stand on earlier backdrops (as the M31a Lab rooms do). Pixels and frames at 60 Hz;
+# every number is a Combat Lab candidate.
+#
+# Chain of custody (plan decision 3): the sealed originals are a case per act that shows them
+# (`outcome: originals`, `start: collected`, Secure from the first frame); `commit: true`
+# holds the exit while they are Disturbed, so a breach is recovered inside its encounter.
+# Exactly two breach channels exist in the stage (Travelers on the Shoulder, Dividers and
+# Document Carts), worked only by the Convoy Breaker, who arrives from Extreme. The archivist
+# and the three groups are units on the `testimony` ladder (Protected until a hero signals
+# them, Evacuating, Cleared at the anchor), each with one marked disruption channel and
+# `grace: 3600` (one bounded disruption at most). The recorder is a case in the optional
+# branch only (`outcome: recorder`): skipped, it is Lost.
+#
+# Population (plan decision 9, spec §10): solo Easy 20, Medium 28, Hard 32, Extreme 35, Ultimate
+# 38 ordinary enemies; co-op adds about a third (`coop: true`). Soren, Chen and Kael are not
+# ordinary enemies. Provisions (spec §13.3): Medium solo three noodle boxes, two drinks, two
+# nut bars; Easy one more of each; Hard one noodle box fewer, Extreme also one drink fewer,
+# Ultimate also one nut bar fewer; co-op one more of each; one lunchbox per hero before Kael.
+#
+# Scenery tags (presentation only, lesson Q2): `barrier`, `crate`, `guardrail`, `handcart`
+# (M31a) and the M31b `stone` and `cargo` hazards on the broken road.
+arenas:
+  # --- Act 1 · Council Transfer Yard ----------------------------------------------------------
+  # Seals at the Gate: the originals are in the van, Secure; a hero seals them for the road
+  # (the evidence tutorial). Both tools lie at the gate.
+  - id: s4-seals-gate
+    name: 'Seals at the Gate'
+    area: courtyard
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: road-baton, x: 700, z: 760 }
+        - { weapon: tire-iron, x: 760, z: 920 }
+        - { weapon: noodle-box, x: 1150, z: 940, coop: true }
+      breakables:
+        - { x: 2000, z: 680, hw: 60, hd: 24, h: 150, thresholds: [50, 100, 150], tags: [barrier] }
+        - { x: 2400, z: 940, hw: 40, hd: 30, h: 80, thresholds: [30, 60, 90], tags: [crate] }
+    objectives:
+      cases:
+        - {
+            id: originals,
+            outcome: originals,
+            start: collected,
+            commit: true,
+            x: 1400,
+            z: 760,
+            collect: 60,
+            seal: 90,
+            recover: 60,
+          }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2100, z: 760 }
+          - { kit: interceptor, x: 2400, z: 900, minDifficulty: medium }
+          - { kit: blocker, x: 300, z: 860, coop: true }
+        next: 0
+      - enemies:
+          - { kit: blocker, x: 2600, z: 820, minDifficulty: hard }
+
+  # Release of the Convoy: Wen Shuyi walks from the gate office to the van; a Road Blocker's
+  # marked barrier push is the one disruption she can suffer. A handcart runs the yard.
+  - id: s4-convoy-release
+    name: 'Release of the Convoy'
+    area: courtyard
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: electrolyte-drink, x: 1100, z: 930 }
+      movers:
+        - {
+            from: [2700, 680],
+            to: [200, 680],
+            size: [60, 40, 90],
+            start: 420,
+            rest: 480,
+            warn: 90,
+            active: 110,
+            damage: 50,
+            redirect: any,
+            tags: [handcart],
+          }
+    objectives:
+      units:
+        - id: archivist
+          ladder: testimony
+          x: 1700
+          z: 780
+          zone: [280, 160]
+          free: 45
+          cheer: 30
+          speed: 4
+          grace: 3600
+          route:
+            - { x: 1200, z: 900, wait: true }
+            - { x: 520, z: 900 }
+      channels:
+        - {
+            target: archivist,
+            kind: barrier,
+            x: 1840,
+            z: 700,
+            tell: 220,
+            start: 540,
+            cooldown: 360,
+            kits: [blocker],
+          }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2200, z: 760 }
+          - { kit: blocker, x: 2450, z: 900 }
+          - { kit: interceptor, x: 300, z: 860, coop: true }
+        next: 0
+      - enemies:
+          - { kit: interceptor, x: 2500, z: 820, minDifficulty: medium }
+
+  # --- Act 2 · Changling Trade Road ----------------------------------------------------------
+  # Barrier across Changling: roadside barriers the Tire Iron opens at once, a guardrail and
+  # crates; the first Bike Pursuer passes from Hard.
+  - id: s4-changling-barrier
+    name: 'Barrier across Changling'
+    area: fields
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 800, z: 760 }
+        - { weapon: noodle-box, x: 1100, z: 940, maxDifficulty: medium }
+      breakables:
+        - { x: 1500, z: 700, hw: 60, hd: 24, h: 150, thresholds: [50, 100, 150], tags: [barrier] }
+        - { x: 1500, z: 920, hw: 60, hd: 24, h: 150, thresholds: [50, 100, 150], tags: [barrier] }
+        - { x: 2300, z: 660, hw: 70, hd: 20, h: 110, thresholds: [60, 120, 180], tags: [guardrail] }
+        - { x: 2500, z: 960, hw: 40, hd: 30, h: 80, thresholds: [30, 60, 90], tags: [crate] }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2100, z: 780 }
+          - { kit: interceptor, x: 2350, z: 900 }
+          - { kit: blocker, x: 300, z: 860, coop: true }
+        next: 0
+      - enemies:
+          - { kit: restrainer, x: 2550, z: 900, minDifficulty: medium }
+          - { kit: pursuer, x: 2600, z: 820, minDifficulty: hard }
+          - { kit: grappler, x: 2700, z: 720, minDifficulty: ultimate }
+
+  # Travelers on the Shoulder: Pei Lan's travelers wait on the shoulder until a hero signals
+  # them on; an Interceptor's marked cart shove is their one disruption. The originals ride in
+  # the van with the first breach (the Convoy Breaker's pry, from Extreme). Soren's Line is
+  # the second wave: once his Resolve holds, he breaks off to shield the travelers.
+  - id: s4-travelers-shoulder
+    name: 'Travelers on the Shoulder'
+    area: fields
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: road-baton, x: 700, z: 920 }
+        - { weapon: electrolyte-drink, x: 1000, z: 700, maxDifficulty: hard }
+        - { weapon: noodle-box, x: 1050, z: 940, maxDifficulty: easy }
+    objectives:
+      units:
+        - id: travelers
+          ladder: testimony
+          x: 1900
+          z: 940
+          zone: [280, 150]
+          free: 45
+          cheer: 30
+          speed: 3
+          grace: 3600
+          route:
+            - { x: 1300, z: 960, wait: true }
+            - { x: 560, z: 960 }
+      cases:
+        - {
+            id: originals,
+            outcome: originals,
+            start: collected,
+            commit: true,
+            x: 1450,
+            z: 740,
+            collect: 60,
+            seal: 90,
+            recover: 60,
+          }
+      channels:
+        - {
+            target: travelers,
+            kind: cart,
+            x: 2050,
+            z: 980,
+            tell: 220,
+            start: 480,
+            cooldown: 360,
+            kits: [interceptor],
+          }
+        # The first of the stage's two fixed breaches.
+        - {
+            target: originals,
+            kind: pry,
+            x: 1580,
+            z: 700,
+            tell: 240,
+            start: 1200,
+            cooldown: 300,
+            kits: [cbreaker],
+          }
+    waves:
+      - enemies:
+          - { kit: interceptor, x: 2200, z: 760, minDifficulty: medium }
+          - { kit: blocker, x: 2450, z: 860 }
+          - { kit: interceptor, x: 300, z: 760, coop: true }
+        next: 0
+      - enemies:
+          - { kit: soren, x: 2500, z: 800 }
+          - { kit: cbreaker, x: 2700, z: 700, minDifficulty: extreme }
+
+  # --- Act 3 · Damaged Waystation ------------------------------------------------------------
+  # Shutters Down: the waystation's shutters, shelving and furniture.
+  - id: s4-shutters-down
+    name: 'Shutters Down'
+    area: mill
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: nut-bar, x: 1100, z: 940 }
+        - { weapon: noodle-box, x: 1150, z: 700 }
+      breakables:
+        - { x: 1700, z: 680, hw: 60, hd: 24, h: 160, thresholds: [50, 100, 150], tags: [barrier] }
+        - { x: 2100, z: 940, hw: 40, hd: 30, h: 90, thresholds: [30, 60, 90], tags: [crate] }
+        - { x: 2500, z: 700, hw: 40, hd: 30, h: 90, thresholds: [30, 60, 90], tags: [crate] }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2200, z: 780 }
+          - { kit: restrainer, x: 2400, z: 900 }
+          - { kit: blocker, x: 300, z: 860, coop: true }
+        next: 0
+      - enemies:
+          - { kit: interceptor, x: 2600, z: 760, minDifficulty: medium }
+          - { kit: blocker, x: 2700, z: 680, minDifficulty: extreme }
+
+  # No One Left at the Waystation (optional): Ma Jun's annex group, one Road Blocker's marked
+  # door shove as its disruption, at most one brief engagement (spec §10).
+  - id: s4-annex
+    name: 'No One Left at the Waystation'
+    area: mill
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: electrolyte-drink, x: 900, z: 930 }
+    objectives:
+      units:
+        - id: annex
+          ladder: testimony
+          x: 1900
+          z: 760
+          zone: [280, 160]
+          free: 45
+          cheer: 30
+          speed: 4
+          grace: 3600
+          route:
+            - { x: 1300, z: 900, wait: true }
+            - { x: 520, z: 900 }
+      channels:
+        - {
+            target: annex,
+            kind: door,
+            x: 2050,
+            z: 700,
+            tell: 220,
+            start: 420,
+            cooldown: 360,
+            kits: [blocker],
+          }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2300, z: 780 }
+          - { kit: interceptor, x: 2500, z: 900, minDifficulty: hard }
+
+  # The Evacuation Corridor: He Dalin leads the main waystation group out; a Restraint
+  # Controller's marked strap at the corridor is their one disruption. Chen Yue's Hold is the
+  # second wave: once her Resolve holds, she turns to the injured and leaves.
+  - id: s4-evacuation-corridor
+    name: 'The Evacuation Corridor'
+    area: mill
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: noodle-box, x: 1100, z: 940 }
+        - { weapon: nut-bar, x: 1150, z: 700, maxDifficulty: easy }
+      breakables:
+        - { x: 2450, z: 700, hw: 40, hd: 30, h: 90, thresholds: [30, 60, 90], tags: [crate] }
+    objectives:
+      units:
+        - id: waystation
+          ladder: testimony
+          x: 1850
+          z: 900
+          zone: [300, 160]
+          free: 45
+          cheer: 30
+          speed: 3
+          grace: 3600
+          route:
+            - { x: 1250, z: 940, wait: true }
+            - { x: 520, z: 940 }
+      channels:
+        - {
+            target: waystation,
+            kind: strap,
+            x: 2000,
+            z: 980,
+            tell: 220,
+            start: 540,
+            cooldown: 360,
+            kits: [restrainer, blocker],
+          }
+    waves:
+      - enemies:
+          - { kit: interceptor, x: 2200, z: 760 }
+          - { kit: blocker, x: 2400, z: 880 }
+          - { kit: restrainer, x: 300, z: 760, coop: true, minDifficulty: medium }
+        next: 0
+      - enemies:
+          - { kit: chenyue, x: 2500, z: 800 }
+          - { kit: restrainer, x: 2650, z: 900, minDifficulty: medium }
+
+  # --- Act 4 · Broken-Road Pursuit ------------------------------------------------------------
+  # Riders on the Broken Road: Bike Pursuers pass through the lanes until their Stability runs
+  # out and they dismount to fight on foot.
+  - id: s4-broken-road-riders
+    name: 'Riders on the Broken Road'
+    area: fields
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: road-baton, x: 700, z: 780 }
+        - { weapon: electrolyte-drink, x: 1000, z: 940, maxDifficulty: easy }
+    waves:
+      - enemies:
+          - { kit: pursuer, x: 2400, z: 760 }
+          - { kit: pursuer, x: 2600, z: 900 }
+          - { kit: pursuer, x: 300, z: 720, coop: true }
+        next: 0
+      - enemies:
+          - { kit: blocker, x: 2600, z: 760 }
+          - { kit: pursuer, x: 2700, z: 820, minDifficulty: hard }
+
+  # The Record Survives (optional): the convoy recorder lies where it fell; an Interceptor's
+  # marked kick scatters it (Damaged once recovered). The exit waits until it is in hand.
+  - id: s4-record-survives
+    name: 'The Record Survives'
+    area: fields
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: nut-bar, x: 900, z: 930 }
+    objectives:
+      cases:
+        - {
+            id: recorder,
+            outcome: recorder,
+            commit: true,
+            x: 1900,
+            z: 920,
+            collect: 60,
+            seal: 60,
+            recover: 60,
+          }
+      channels:
+        - {
+            target: recorder,
+            kind: kick,
+            x: 2020,
+            z: 880,
+            tell: 220,
+            start: 360,
+            cooldown: 300,
+            kits: [interceptor],
+          }
+    waves:
+      - enemies:
+          - { kit: interceptor, x: 2300, z: 780 }
+          - { kit: blocker, x: 2500, z: 900, minDifficulty: hard }
+
+  # Where the Road Gives Way: warned falling stone and sliding cargo on a collapsed lane.
+  - id: s4-road-gives-way
+    name: 'Where the Road Gives Way'
+    area: fields
+    width: 2880
+    heroX: 300
+    scenery:
+      hazards:
+        - { x: 1500, z: 700, hw: 80, hd: 40, h: 120, rest: 420, warn: 90, active: 40, damage: 40 }
+        - { x: 2100, z: 940, hw: 80, hd: 40, h: 120, rest: 480, warn: 90, active: 40, damage: 40 }
+      movers:
+        - {
+            from: [2700, 820],
+            to: [300, 820],
+            size: [70, 50, 80],
+            start: 600,
+            rest: 540,
+            warn: 100,
+            active: 110,
+            damage: 45,
+            redirect: any,
+            tags: [cargo],
+          }
+    waves:
+      - enemies:
+          - { kit: pursuer, x: 2400, z: 760 }
+          - { kit: interceptor, x: 2550, z: 900 }
+          - { kit: blocker, x: 300, z: 860, coop: true, minDifficulty: medium }
+        next: 0
+      - enemies:
+          - { kit: restrainer, x: 2650, z: 820 }
+          - { kit: grappler, x: 2700, z: 700, minDifficulty: ultimate }
+
+  # --- Act 5 · Evidence-Facility Approach ---------------------------------------------------
+  # Dividers and Document Carts: the second fixed breach (the Convoy Breaker's pry, from
+  # Extreme) among dividers and a warned document cart.
+  - id: s4-dividers-carts
+    name: 'Dividers and Document Carts'
+    area: canal
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 700, z: 760 }
+        - { weapon: electrolyte-drink, x: 1000, z: 940, coop: true }
+      breakables:
+        - { x: 2200, z: 680, hw: 60, hd: 24, h: 140, thresholds: [50, 100, 150], tags: [barrier] }
+      movers:
+        - {
+            from: [2700, 960],
+            to: [300, 960],
+            size: [60, 40, 90],
+            start: 480,
+            rest: 540,
+            warn: 90,
+            active: 110,
+            damage: 45,
+            redirect: any,
+            tags: [handcart],
+          }
+    objectives:
+      cases:
+        - {
+            id: originals,
+            outcome: originals,
+            start: collected,
+            commit: true,
+            x: 1400,
+            z: 780,
+            collect: 60,
+            seal: 90,
+            recover: 60,
+          }
+      channels:
+        # The second of the stage's two fixed breaches.
+        - {
+            target: originals,
+            kind: pry,
+            x: 1530,
+            z: 720,
+            tell: 240,
+            start: 900,
+            cooldown: 300,
+            kits: [cbreaker],
+          }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2200, z: 760 }
+          - { kit: interceptor, x: 2450, z: 900 }
+          - { kit: interceptor, x: 300, z: 760, coop: true }
+        next: 0
+      - enemies:
+          - { kit: restrainer, x: 2600, z: 820, minDifficulty: medium }
+          - { kit: interceptor, x: 2650, z: 700, minDifficulty: hard }
+          - { kit: cbreaker, x: 2700, z: 900, minDifficulty: extreme }
+
+  # The Last Barrier: the retractable barrier before the facility. When it falls, Soren and
+  # Chen urge Kael to withdraw; he sends them to escort the civilians and stays.
+  - id: s4-last-barrier
+    name: 'The Last Barrier'
+    area: canal
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: nut-bar, x: 1050, z: 700, maxDifficulty: extreme }
+        - { weapon: nut-bar, x: 1000, z: 940, coop: true }
+      breakables:
+        - { x: 2500, z: 700, hw: 60, hd: 24, h: 160, thresholds: [60, 120, 180], tags: [barrier] }
+        - { x: 2500, z: 920, hw: 60, hd: 24, h: 160, thresholds: [60, 120, 180], tags: [barrier] }
+    waves:
+      - enemies:
+          - { kit: blocker, x: 2100, z: 760 }
+          - { kit: restrainer, x: 2300, z: 900 }
+          - { kit: blocker, x: 300, z: 860, coop: true, minDifficulty: medium }
+        next: 0
+      - enemies:
+          - { kit: interceptor, x: 2600, z: 820, minDifficulty: medium }
+          - { kit: blocker, x: 2650, z: 700, minDifficulty: ultimate }
+
+  # The Weight He Carries: Kael alone. One Convoy Lunchbox per active hero lies at the entry.
+  # Once he is in custody the four seals can be examined (Truth Under Seal).
+  - id: s4-kael
+    name: 'The Weight He Carries'
+    area: courtyard
+    width: 2880
+    heroX: 500
+    scenery:
+      items:
+        - { weapon: convoy-lunchbox, x: 420, z: 900 }
+        - { weapon: convoy-lunchbox, x: 470, z: 700, coop: true }
+    waves:
+      - enemies:
+          - { kit: kael, x: 1900, z: 820 }

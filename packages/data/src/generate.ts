@@ -1322,6 +1322,8 @@ const Scenery = T.Object(
             // M28 (Stage 3 §10): an item only from / up to a difficulty (stage arena beats).
             minDifficulty: T.Optional(DifficultyId),
             maxDifficulty: T.Optional(DifficultyId),
+            // M31b (Stage 4 §13.3): an item only in co-op (the second hero's lunchbox).
+            coop: T.Optional(T.Boolean()),
           },
           { additionalProperties: false },
         ),
@@ -1464,6 +1466,7 @@ function convertScenery(sc: Static<typeof Scenery>): unknown {
       z: i.z,
       ...(i.minDifficulty ? { min: DIFFICULTY_ORDER.indexOf(i.minDifficulty as never) } : {}),
       ...(i.maxDifficulty ? { max: DIFFICULTY_ORDER.indexOf(i.maxDifficulty as never) } : {}),
+      ...(i.coop ? { coop: true } : {}),
     })),
     surfaces: sc.surfaces ?? [],
     breakables: (sc.breakables ?? []).map((b) => ({
@@ -1821,6 +1824,12 @@ const ArenaObjectives = T.Object(
              * Disturbs it and the anchor's seal commits it. Default 'present'.
              */
             start: T.Optional(T.Union([T.Literal('present'), T.Literal('collected')])),
+            /**
+             * M31b (Stage 4 §7.4): the stage exit waits while the case is Disturbed, so a
+             * breach is recovered inside its encounter and committed before the next
+             * checkpoint.
+             */
+            commit: T.Optional(T.Boolean()),
           },
           { additionalProperties: false },
         ),
@@ -2120,6 +2129,11 @@ export const StageSchema = T.Object(
                 // M30 (Storm §17): route and relief protection, active-time efficiency.
                 T.Literal('route'),
                 T.Literal('efficiency'),
+                // M31b (Stage 4 §15): evidence and chain of custody, protected people,
+                // combat and nonlethal control.
+                T.Literal('custody'),
+                T.Literal('people'),
+                T.Literal('control'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -2150,6 +2164,26 @@ export const StageSchema = T.Object(
               {
                 ladder: ObjId,
                 state: ObjId,
+                rank: T.Union([T.Literal('A'), T.Literal('B'), T.Literal('C')]),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+        ),
+        /**
+         * M31b (Stage 4 §15): chain-of-custody caps. `breach-and-disruption`: a breach and a
+         * disruption in one run; `second-breach`: two breaches; `protected-damage`: two or
+         * more protected groups disrupted.
+         */
+        custodyCaps: T.Optional(
+          T.Array(
+            T.Object(
+              {
+                id: T.Union([
+                  T.Literal('breach-and-disruption'),
+                  T.Literal('second-breach'),
+                  T.Literal('protected-damage'),
+                ]),
                 rank: T.Union([T.Literal('A'), T.Literal('B'), T.Literal('C')]),
               },
               { additionalProperties: false },
@@ -2243,6 +2277,8 @@ export const StageSchema = T.Object(
           story: T.Optional(KitId),
           // M28: a story moment shown when the beat's encounter is cleared.
           storyClear: T.Optional(KitId),
+          // M31b: a story moment shown when a Resolve-limited rival of the beat withdraws.
+          withdraw: T.Optional(KitId),
           segment: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
           branch: T.Optional(
             T.Object(
@@ -2281,6 +2317,11 @@ export const StageSchema = T.Object(
                 // M28: one card per rescued person by condition; the research record.
                 T.Literal('rescues'),
                 T.Literal('record'),
+                // M31b: the originals' outcome, each protected group by condition, the
+                // convoy recorder.
+                T.Literal('custody'),
+                T.Literal('people'),
+                T.Literal('recorder'),
               ]),
             ),
           },
@@ -2496,6 +2537,8 @@ export function loadStage(
       problems.push(`${b.id}: an arena beat has no camera locks (the arena has waves)`);
     if (b.branch?.units && !b.arena)
       problems.push(`${b.id}: only an arena beat has protected units`);
+    if (b.withdraw && !b.arena)
+      problems.push(`${b.id}: only an arena beat has a rival to withdraw`);
     if ((b.corridor || b.room) && (b.locks ?? []).length > 0)
       problems.push(`${b.id}: a corridor or room beat has no camera locks (the room has waves)`);
     if (b.corridor && ((b.workers ?? []).length > 0 || b.clue || b.evidence || b.pickups?.length))
@@ -2529,6 +2572,7 @@ export function loadStage(
       arena: arenaBeat,
       story: b.story ?? '',
       storyClear: b.storyClear ?? '',
+      withdraw: b.withdraw ?? '',
       segment: b.segment ?? 0,
       branch: b.branch
         ? {
@@ -2602,6 +2646,7 @@ export function loadStage(
         caps: (d.grade.caps ?? []).map((c) => ({ ...c })),
         cheat: d.grade.cheat ?? 'grade',
         conditionCaps: (d.grade.conditionCaps ?? []).map((c) => ({ ...c })),
+        custodyCaps: (d.grade.custodyCaps ?? []).map((c) => ({ ...c })),
       },
       score: {
         ...d.score,
@@ -3254,6 +3299,15 @@ const ProgressionYaml = T.Object(
           name: T.String({ minLength: 1 }),
           credits: Credits,
           narrative: T.Optional(T.Boolean()),
+          /**
+           * M31b (Stage 4 §15, §18.2): Assisted aids that disable this achievement
+           * (protection, road, grapple); the other aids leave it available.
+           */
+          aids: T.Optional(
+            T.Array(T.Union([T.Literal('protection'), T.Literal('road'), T.Literal('grapple')]), {
+              maxItems: 3,
+            }),
+          ),
           rule: T.Object(
             {
               kind: T.Union(
@@ -3276,6 +3330,10 @@ const ProgressionYaml = T.Object(
                   // M30 Storm over Qinglan rules (spec §18).
                   'recoveries',
                   'brake',
+                  // M31b Stage 4 rules (spec §15): no breach (Unbroken Chain), no
+                  // disruption (Safe Testimony).
+                  'chain',
+                  'testimony',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),
@@ -3570,6 +3628,7 @@ export function loadProgression(
       name: a.name,
       credits: a.credits,
       narrative: a.narrative ?? false,
+      aids: [...(a.aids ?? [])],
       rule: {
         kind: a.rule.kind,
         content: a.rule.content ?? null,

@@ -9,6 +9,8 @@ export interface LayoutItem {
   /** M28: only from / up to this difficulty index (absent: every difficulty). */
   min?: number;
   max?: number;
+  /** M31b: only when two heroes play (Stage 4 §13.3: the second hero's lunchbox). */
+  coop?: boolean;
 }
 
 export interface StageLayout {

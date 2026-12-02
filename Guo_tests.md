@@ -2380,3 +2380,46 @@ Open `http://localhost:5173/?lab`, press **F1**, pick the room in the **Arena** 
 7. **Chain of Custody** (*Medium*): let the Convoy Breaker finish a breach: the case reads *Hold Interact: recover* above *Disturbed*. Hold **J** to recover, then **J** again to seal. Also collect and seal the **Convoy recorder** on the road (hold **J**). Both groups *Cleared* without a disruption give 38/38; recovered and sealed originals plus a sealed recorder give about 54/62 (only originals that were never disturbed give the full 62).
 8. **Wind's dash** (any room, e.g. *M31 Lab: Roadside Impact Network*, with Wind): walk, then dash (double-tap a direction): she stays the same size as when walking, in both outfits (also try `?stage=1`).
 9. **Storm and Stage 3 unchanged otherwise:** play the Storm to Mara (`?stage=storm&difficulty=medium&beat=10`): she fights as before.
+
+## M31b · Stage 4 journey (0.31.1)
+
+Stage 4 · *The Weight of Inheritance* is playable after Stage 3: five acts and fourteen beats from Seals at the Gate to Kael Rell, two optional branches, the *Truth Under Seal* epilogue and the Chain-of-Custody Result Ledger.
+
+- **Withdrawals never score:** Soren (Travelers on the Shoulder) and Chen Yue (The Evacuation Corridor) withdraw; the ledger records each withdrawal and no points are given for it.
+- **Assisted aids** on the stage screen: Extended Protection Window, Guided Road Control and Extended Grapple Response. An aided run is marked Assisted, its records are kept apart, and each aid makes the achievement it names unavailable. A Continue keeps the aids the run started with.
+- **Rewards:** rank A gives the emblem *Verified Passage*; rank S gives the title *Keeper of the Chain*.
+- **Fixes:** a motorbike pass can no longer pin two heroes at the screen edge (co-op on Medium could get stuck); a second player who joins mid-fight gets the co-op lunchbox; the top bar says *Stage 4* (it would have said Stage 5, because Storm over Qinglan sits in the stage list).
+
+### Get and start the build
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+(Before the merge, use `claude/project-thread-66myot` instead of `main` in the checkout and pull lines.)
+
+### Test steps
+
+Open `http://localhost:5173/`. Every title shows **v0.31.1** in the corner.
+
+1. **Unlock:** with Stage 3 not yet complete, **Play → Solo → Stage**: *The Weight of Inheritance* is shown locked. Complete Stage 3 (or use a save that has it): Stage 4 can be picked.
+2. **Aids:** pick Stage 4, Easy. Three aid rows appear under Continues with the note *Assisted run: its records are kept apart…*. Turn *Extended Protection Window* on, then **Next**.
+3. **What's New and the briefing:** the What's New cards start with *The chain of custody* and include *Kael Rell's three phases*. The briefing names the Regional Council, and its objective names Kael Rell.
+4. **Seals at the Gate:** the run starts at beat 1/14, *Seals at the Gate*. The top bar reads **Stage 4 · Beat 1/14**. The transfer caption shows over the start.
+5. **Soren withdraws** (beat 4, *Travelers on the Shoulder*): fight Soren until he withdraws. He leaves the road, and the score does not go up for him. For a direct start, open `http://localhost:5173/?stage=4&difficulty=medium&beat=3`.
+6. **Branch 1:** after *Shutters Down*, leave by the upper half of the exit to reach *No One Left at the Waystation*. Leave by the lower half on another run: the branch is skipped.
+7. **Chen Yue withdraws** (beat 7, *The Evacuation Corridor*, `?stage=4&difficulty=medium&beat=6`): Chen withdraws, again with no points.
+8. **The Broken Road** (beats 8–9): ride the corridor, then fight the riders. Guard or step out of the lane when a bike warns. In co-op (two players on one keyboard or with a pad), on Medium, the bikes pass and never keep both heroes pinned at the edge.
+9. **Branch 2:** *The Record Survives* after the riders, through the upper half of the exit.
+10. **Kael Rell** (beat 14, `?stage=4&difficulty=medium&beat=13`): he fights in three phases. His Combo Breaker steps out of the exchange.
+11. **Truth Under Seal:** after Kael, the epilogue cards play (Skip works). The results title is *The Weight of Inheritance: Truth Under Seal*, with four grades and five ledger sections: Evidence Integrity, People Protected, Combat and Restraint, Road Performance, and Recognition and Records. Soren and Chen are listed as withdrawals marked *(never scored)*.
+12. **Assisted records:** with an aid on, the results say *Assisted (…): kept in the Assisted records* with the aid's name, and the record of an aided run does not replace the unaided best. Play once with no aids: the unaided record is saved normally.
+13. **Rewards:** a rank-A clear unlocks *Verified Passage*, and a rank-S clear unlocks the title *Keeper of the Chain* (check the Locker or Profile).
+14. **Continue:** quit after *Shutters Down* (checkpoint 2), then use **Continue**: the run resumes there with the same aids, and Soren's withdrawal is still in the ledger.
+15. **Languages:** switch to 中文 and Deutsch: the stage screen, What's New, the briefing and the results have no English left over and no cut-off text.
+16. **Earlier stages unchanged:** Stage 3 and Storm over Qinglan play as before (the Lab's *Arena* list shows them as *Stage 3: …* and *Storm over Qinglan (full journey)*).

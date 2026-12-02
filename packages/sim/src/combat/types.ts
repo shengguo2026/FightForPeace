@@ -729,6 +729,8 @@ export interface CaseDef {
   optional?: boolean;
   /** M31: 'collected' starts it in the heroes' care (Stage 4 sealed originals, Secure). */
   start?: 'present' | 'collected';
+  /** M31b: the stage exit waits while it is Disturbed (Stage 4 §7.4). */
+  commit?: boolean;
 }
 
 /** A hostile channel against a unit (`unit`) or a case, by index in the arena's list. */
@@ -810,6 +812,8 @@ export interface BeatDef {
   story: string;
   /** M28: story moment shown when the beat's encounter is cleared, or ''. */
   storyClear: string;
+  /** M31b: story moment shown when a Resolve-limited rival of the beat withdraws, or ''. */
+  withdraw: string;
   /** M20: the route segment (1–4; 0 = none). */
   segment: number;
   /** M20: an optional branch beat: its goal and Museum artifact (null = on the spine). */
@@ -880,7 +884,18 @@ export interface StageDef {
 
 export interface EpilogueCardDef {
   id: string;
-  by: '' | 'capture' | 'categories' | 'branches' | 'preservation' | 'rescues' | 'record';
+  by:
+    | ''
+    | 'capture'
+    | 'categories'
+    | 'branches'
+    | 'preservation'
+    | 'rescues'
+    | 'record'
+    // M31b: the originals' outcome, each protected group by condition, the recorder.
+    | 'custody'
+    | 'people'
+    | 'recorder';
 }
 
 export interface GradeCategoryDef {
@@ -898,7 +913,11 @@ export interface GradeCategoryDef {
     | 'combat'
     | 'branches'
     | 'route'
-    | 'efficiency';
+    | 'efficiency'
+    // M31b (Stage 4 §15).
+    | 'custody'
+    | 'people'
+    | 'control';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -914,6 +933,11 @@ export interface StageGradeDef {
   cheat: 'grade' | 'none';
   /** M28: a rescued person ending in this ladder state caps the rank (Stage 3 §22.2). */
   conditionCaps: readonly { ladder: string; state: string; rank: string }[];
+  /** M31b (Stage 4 §15): chain-of-custody caps (absent before Stage 4). */
+  custodyCaps?: readonly {
+    id: 'breach-and-disruption' | 'second-breach' | 'protected-damage';
+    rank: string;
+  }[];
 }
 
 export interface StageScoreDef {
@@ -1040,6 +1064,8 @@ export interface AchievementDef {
   credits: number;
   /** Tests story occurrence only: allowed in Cheat-Assisted runs (without Credits). */
   narrative: boolean;
+  /** M31b: Assisted aids that disable it (Stage 4 §15, §18.2). */
+  aids: readonly ('protection' | 'road' | 'grapple')[];
   rule: {
     kind:
       | 'clear'
@@ -1056,7 +1082,10 @@ export interface AchievementDef {
       | 'steady'
       | 'dossier'
       | 'recoveries'
-      | 'brake';
+      | 'brake'
+      // M31b Stage 4: no breach, no disruption.
+      | 'chain'
+      | 'testimony';
     content: string | null;
     rank: string | null;
     difficulty: string | null;

@@ -448,9 +448,9 @@ function ArenaPanel({ state, actions }: { state: LabState; actions: LabActions }
   // M9: the stage journeys come first (all five difficulties), then the M7 arenas.
   const stages = stageNames();
   const arenas = [
-    ...stages.map((s, i) => ({
+    ...stages.map((s) => ({
       id: s.id,
-      name: `Stage ${i + 1}: ${s.name} (full journey)`,
+      name: `${/^stage\d+$/.test(s.id) ? `Stage ${s.id.slice(5)}: ` : ''}${s.name} (full journey)`,
       minDifficulty: 0,
       beats: s.beats,
       allDifficulties: true,

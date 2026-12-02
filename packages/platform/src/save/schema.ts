@@ -95,6 +95,8 @@ export interface CheckpointRecord {
   cheats?: CheckpointCheats | null;
   /** M11: Standard (default) or Open run: the store ids of equipped techniques per slot. */
   loadout?: string[][];
+  /** M31b: the run's Assisted aids (Aid bits of the simulation; absent: none). */
+  aids?: number;
 }
 
 export interface CheckpointCheats {
@@ -417,6 +419,7 @@ export function normalizeProfile(raw: unknown): Profile {
                     Array.isArray(l) ? l.filter((c): c is string => typeof c === 'string') : [],
                   )
               : [],
+            ...(num(cp.aids, 0) > 0 ? { aids: clamp(Math.round(num(cp.aids, 0)), 0, 7) } : {}),
           }
         : null,
     missions: record(raw.missions, (v) =>

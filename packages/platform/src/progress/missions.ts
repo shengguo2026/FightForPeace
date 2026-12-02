@@ -348,15 +348,47 @@ export function missionOfStage(stage: string): MissionPackageDef | null {
   return MISSION_PACKAGES.find((m) => m.stage === stage) ?? null;
 }
 
-/** M30: the one-time profile rewards of a Curated Mission (spec §18): emblem and title. */
+/**
+ * M30: the one-time profile rewards of a Curated Mission (spec §18): emblem and title. M31b:
+ * the same table keys a story stage by its content ID (Stage 4 spec §15: Verified Passage at
+ * the first A, Keeper of the Chain at the first S; a continued run earns neither).
+ */
 export const MISSION_REWARDS: Readonly<
-  Record<string, readonly { id: string; rank: 'A' | 'S'; kind: 'emblem' | 'title' }[]>
+  Record<
+    string,
+    readonly { id: string; rank: 'A' | 'S'; kind: 'emblem' | 'title'; unbroken?: boolean }[]
+  >
 > = {
   'curated.storm-over-qinglan': [
     { id: 'emblem.qinglan-rescue-knot', rank: 'A', kind: 'emblem' },
     { id: 'title.storm-responder', rank: 'S', kind: 'title' },
   ],
+  'story.stage4.weight-of-inheritance': [
+    { id: 'emblem.verified-passage', rank: 'A', kind: 'emblem', unbroken: true },
+    { id: 'title.keeper-of-the-chain', rank: 'S', kind: 'title', unbroken: true },
+  ],
 };
+
+/**
+ * The first eligible A and S of a mission or story stage grant its emblem and title once
+ * (never Cheat-Assisted; `unbroken` rewards never for a run that used a continue).
+ * Idempotent: returns only what it granted now.
+ */
+export function grantRankRewards(p: Profile, id: string, results: StageResults): string[] {
+  const rewards: string[] = [];
+  if (results.cheatAssisted) return rewards;
+  const rank = results.overall;
+  const got = p.progress.progress[`rewards:${id}`] ?? [];
+  for (const r of MISSION_REWARDS[id] ?? []) {
+    const ok = rank === 'S' || (r.rank === 'A' && rank === 'A');
+    if (!ok || got.includes(r.id)) continue;
+    if (r.unbroken && results.continuesUsed > 0) continue;
+    got.push(r.id);
+    rewards.push(r.id);
+  }
+  if (got.length > 0) p.progress.progress[`rewards:${id}`] = got;
+  return rewards;
+}
 
 /** The profile rewards a mission granted (the order they were earned). */
 export function missionRewards(p: Profile, id: string): string[] {
@@ -405,17 +437,6 @@ export function completeMissionStage(
     p.museum.unlocked[e.id] = now;
     unlocked.push(e.id);
   }
-  const rewards: string[] = [];
-  if (!results.cheatAssisted) {
-    const rank = results.overall;
-    const got = p.progress.progress[`rewards:${m.id}`] ?? [];
-    for (const r of MISSION_REWARDS[m.id] ?? []) {
-      const ok = rank === 'S' || (r.rank === 'A' && rank === 'A');
-      if (!ok || got.includes(r.id)) continue;
-      got.push(r.id);
-      rewards.push(r.id);
-    }
-    if (got.length > 0) p.progress.progress[`rewards:${m.id}`] = got;
-  }
+  const rewards = grantRankRewards(p, m.id, results);
   return { first, unlocked, rewards };
 }

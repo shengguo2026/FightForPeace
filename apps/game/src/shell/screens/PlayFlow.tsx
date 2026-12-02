@@ -1,7 +1,7 @@
 import { can } from '../../system/probe';
 import { useLayoutEffect, useState } from 'preact/hooks';
 import type { DeviceId } from '@ffp/platform';
-import { DIFFICULTIES, HEROES, STAGES, defaultLoadout, equipMove, SLOTS } from '@ffp/sim';
+import { AID_IDS, DIFFICULTIES, HEROES, STAGES, defaultLoadout, equipMove, SLOTS } from '@ffp/sim';
 import { moveInputText } from '../../text/en';
 import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
 import { PLAYER_COLORS, PromptText } from '../../ui/InputPrompt';
@@ -270,10 +270,41 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
           autofocus
         />
         <p class="ffp-hint">{t('play.continues', { n: continues })}</p>
+        {pick.stage === 'stage4' && !shell.net.active ? <AidChoices shell={shell} /> : null}
         <Button label={t('common.next')} onPress={() => shell.stageDone()} testId="stage-next" />
         <Button label={t('common.back')} onPress={() => shell.go('lobby')} />
       </Panel>
     </Screen>
+  );
+}
+
+/**
+ * M31b (Stage 4 §18.2): the three Assisted aids of a local Stage 4 run. Any aid keeps the
+ * run's records in the Assisted category and disables exactly the achievement it names.
+ */
+function AidChoices({ shell }: { shell: Shell }) {
+  const aids = shell.stageAids.value;
+  const onOff = [
+    { value: false, label: t('m31b.aid.off') },
+    { value: true, label: t('m31b.aid.on') },
+  ];
+  return (
+    <>
+      {AID_IDS.map((id, i) => (
+        <Choice
+          label={t(`m31b.aid.${id}` as TextId)}
+          value={(aids & (1 << i)) !== 0}
+          options={onOff}
+          onChange={(v) => {
+            if (v !== ((shell.stageAids.value & (1 << i)) !== 0)) shell.toggleAid(1 << i);
+          }}
+          testId={`stage-aid-${id}`}
+        />
+      ))}
+      <p class="ffp-hint" data-testid="stage-aids-note">
+        {aids ? t('m31b.aid.assisted') : t('m31b.aid.note')}
+      </p>
+    </>
   );
 }
 
@@ -507,6 +538,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
 const BRIEF = [1, 2, 3, 4, 5] as const;
 /** The briefing lines of a stage (M21: Stage 2 has its own). */
 function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
+  if (stage === 'stage4') return `m31b.brief.${n}`;
   if (stage === 'storm') return `m30.brief.${n}`;
   if (stage === 'stage3') return `m28.brief.${n}`;
   return stage === 'stage2' ? `m21.brief.stage2.${n}` : `brief.${n}`;
@@ -580,7 +612,8 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   const storm = stage === 'storm';
   const bg = storm
     ? STORM_BRIEF_STILLS[at]!
-    : stage === 'stage3'
+    : // M31b: Stage 4 stands on the Stage 3 stills until its own (M31c).
+      stage === 'stage3' || stage === 'stage4'
       ? STAGE3_BRIEF_STILLS[at]!
       : stage === 'stage2'
         ? STAGE2_BRIEF_STILLS[at]!
@@ -633,11 +666,13 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
               {t(
                 storm
                   ? 'm30.brief.objective'
-                  : stage === 'stage3'
-                    ? 'm28.brief.objective'
-                    : stage === 'stage2'
-                      ? 'm21.brief.stage2.objective'
-                      : 'brief.objective',
+                  : stage === 'stage4'
+                    ? 'm31b.brief.objective'
+                    : stage === 'stage3'
+                      ? 'm28.brief.objective'
+                      : stage === 'stage2'
+                        ? 'm21.brief.stage2.objective'
+                        : 'brief.objective',
               )}
             </p>
             <h3>{t('play.loadout')}</h3>

@@ -42,6 +42,8 @@ import {
   setupGreenhouse,
 } from '../preservation/greenhouse';
 import {
+  AID_IDS,
+  Aid,
   BranchOutcome,
   ChannelKind,
   type RunAsset,
@@ -170,9 +172,18 @@ export function installHeroFactory(f: HeroFactory): void {
   makeHero = f;
 }
 
-/** M28: an empty journey record. */
-export function newJourney(): RunJourney {
-  return { rescues: [], cases: [], story: [], storyClear: [], breaks: 0, redirects: 0 };
+/** M28: an empty journey record (M31b: with its withdrawal list when the stage has rivals). */
+export function newJourney(def?: StageDef): RunJourney {
+  const j: RunJourney = {
+    rescues: [],
+    cases: [],
+    story: [],
+    storyClear: [],
+    breaks: 0,
+    redirects: 0,
+  };
+  if (def?.beats.some((b) => b.withdraw)) j.withdrawals = [];
+  return j;
 }
 
 /** M28: a copy of a journey record. */
@@ -185,6 +196,7 @@ function copyJourney(j: RunJourney): RunJourney {
     breaks: j.breaks,
     redirects: j.redirects,
     ...(j.brake !== undefined ? { brake: j.brake } : {}),
+    ...(j.withdrawals ? { withdrawals: [...j.withdrawals] } : {}),
   };
 }
 
@@ -230,7 +242,7 @@ export function newRun(stage: number, difficulty: number, beat = 0): StageRun {
     assist: false,
     resume: RunPhase.Walk,
   };
-  if (hasJourney(def)) run.journey = newJourney();
+  if (hasJourney(def)) run.journey = newJourney(def);
   return run;
 }
 
@@ -354,6 +366,21 @@ export function enterBeat(world: World, n: number, record = true): void {
 }
 
 /**
+ * M31b: a hero joined an arena beat in progress (the second player's first input): the
+ * beat's co-op items (the second hero's lunchbox, the co-op provisions) appear then, once.
+ */
+export function joinCoopItems(world: World): void {
+  const run = world.run;
+  const beat = run ? beatOf(world) : null;
+  if (!run || !beat || !isArenaBeat(beat) || !world.encounter) return;
+  if (heroes(world).length !== 2) return;
+  const lay = arenaLayout(beat.arena);
+  for (const i of lay?.items ?? [])
+    if (i.coop && (i.min ?? 0) <= run.difficulty && run.difficulty <= (i.max ?? 9))
+      spawnItem(world, weaponIndex(i.weapon), fx(i.x), fx(i.z));
+}
+
+/**
  * M28: an arena beat's encounter: its scenery (weapons, food, breakables, movers), devices,
  * waves and M25 objectives. People the run already took to safety wait at their shelter
  * and sealed cases stay sealed (a continue never erases nor repeats a rescue or evidence).
@@ -365,8 +392,10 @@ function enterArena(world: World, beat: BeatDef): void {
   const lay = arenaLayout(beat.arena);
   if (lay) {
     world.environment = createEnvironment(lay);
+    // M31b: a co-op item (the second hero's lunchbox) only when two heroes play.
+    const coop = heroes(world).length >= 2;
     for (const i of lay.items)
-      if ((i.min ?? 0) <= run.difficulty && run.difficulty <= (i.max ?? 9))
+      if ((i.min ?? 0) <= run.difficulty && run.difficulty <= (i.max ?? 9) && (!i.coop || coop))
         spawnItem(world, weaponIndex(i.weapon), fx(i.x), fx(i.z));
     setupSharedScenery(world, lay);
   }
@@ -600,7 +629,7 @@ function records(
  * meter, the counters return to the checkpoint (the clock keeps running) and the beat
  * starts again. Without a checkpoint yet, the run's start counts as one.
  */
-function restoreCheckpoint(world: World): void {
+export function restoreCheckpoint(world: World): void {
   const run = world.run!;
   const def = STAGES[run.stage]!;
   const cp = run.checkpoint ?? {
@@ -629,6 +658,11 @@ function restoreCheckpoint(world: World): void {
     back.cases = now.cases.map((c) => ({ ...c }));
     for (const b of now.story) if (!back.story.includes(b)) back.story.push(b);
     for (const b of now.storyClear) if (!back.storyClear.includes(b)) back.storyClear.push(b);
+    // M31b: a rival's withdrawal is not shown (nor recorded) twice.
+    if (now.withdrawals) {
+      back.withdrawals ??= [];
+      for (const b of now.withdrawals) if (!back.withdrawals.includes(b)) back.withdrawals.push(b);
+    }
     run.journey = back;
   }
   run.capture = null;
@@ -642,6 +676,7 @@ function restartStage(world: World): void {
   const run = world.run!;
   const fresh = newRun(run.stage, run.difficulty, 0);
   fresh.assist = run.assist;
+  if (run.aids) fresh.aids = run.aids;
   world.run = fresh;
   rebuildHeroes(world, 100, [0, 0]);
   enterBeat(world, 0, false);
@@ -667,9 +702,12 @@ export function setupStage(
   difficulty: number,
   beat = 0,
   assist = false,
+  aids = 0,
 ): void {
   world.run = newRun(stage, difficulty, beat);
-  world.run.assist = assist;
+  // M31b: Guided Road Control is the pursuit's steering assistance.
+  world.run.assist = assist || (aids & Aid.Road) !== 0;
+  if (aids) world.run.aids = aids;
   world.dummy.refill = false;
   enterBeat(world, beat, false);
   // The start (or the practice beat) is the implicit first checkpoint, never announced.
@@ -769,6 +807,9 @@ export function exitOpen(world: World): boolean {
     // M30: an optional case (a group's recovery) never holds the exit.
     const defs = objectiveDefs(world);
     if (o.cases.some((c, i) => c.state === CaseState.Present && !defs?.cases[i]?.optional))
+      return false;
+    // M31b (Stage 4 §7.4): a breach is recovered before the heroes move on.
+    if (o.cases.some((c, i) => c.state === CaseState.Disturbed && defs?.cases[i]?.commit))
       return false;
   }
   return true;
@@ -920,6 +961,17 @@ function countOutcomes(world: World): void {
   }
   for (const e of world.bodies) {
     if (e.team !== 'enemy' || !profileOf(e) || run.counted.includes(e.id)) continue;
+    // M31b (review 15 check 4): a Resolve-limited rival's withdrawal is never an outcome
+    // (no score, no Credits, no defeat); the run records it and its story moment plays.
+    if (e.state === MoveState.Flee && profileOf(e)?.rival) {
+      run.counted.push(e.id);
+      const j = run.journey;
+      if (j?.withdrawals && !j.withdrawals.includes(run.beat)) {
+        j.withdrawals.push(run.beat);
+        if (beatOf(world)?.withdraw) event(world, RunEvent.Story, 2);
+      }
+      continue;
+    }
     if (e.state === MoveState.Flee) run.stats.fled += 1;
     else if (e.state === MoveState.Surrender) run.stats.surrendered += 1;
     else if (e.state === MoveState.Defeated) run.stats.defeated += 1;
@@ -1136,6 +1188,8 @@ export interface StageResults {
   epilogue: string[];
   /** M28: the journey record (Stage 3: rescues, research record, story, horses, winch). */
   journey?: JourneyResult | null;
+  /** M31b (Stage 4 §18.2): the Assisted aids of the run (empty: unassisted). */
+  aids?: string[];
 }
 
 /** M28: what a journey stage's results show. */
@@ -1152,6 +1206,9 @@ export interface JourneyResult {
   redirects: number;
   /** M30: Mara's brake: held, released, or none (no brake in the stage). */
   brake?: 'held' | 'released' | 'none';
+  /** M31b (Stage 4): the chain of custody and the rivals' withdrawal moments reached. */
+  custody?: CustodyResult;
+  withdrawals?: string[];
 }
 
 export interface PreservationResult {
@@ -1250,6 +1307,29 @@ function measure(
       const pct = routeShare(run, def);
       return { pct, value: `${pct}%` };
     }
+    // --- M31b (Stage 4 §15) ---
+    case 'custody': {
+      const c = custodyOf(run, def);
+      return { pct: c.share, value: c.originals };
+    }
+    case 'people': {
+      const list = journeyRescues(run, def).filter((r) => !r.branch);
+      const total = def.beats.reduce(
+        (n, b) => n + (isArenaBeat(b) && !b.branch ? testimonyUnits(b).length : 0),
+        0,
+      );
+      const got = list.reduce((n, r) => n + r.share, 0);
+      const pct = total === 0 ? 100 : Math.trunc(got / total);
+      const protectedN = list.filter((r) => r.state === 0).length;
+      return { pct, value: `${protectedN}/${total}` };
+    }
+    case 'control': {
+      // Continues and downs as in Stage 3's combat quality; custody by the forced capture
+      // instead of Kael's own Resolve costs 10.
+      const forced = run.capture && run.capture.route !== 1 ? 10 : 0;
+      const pct = Math.max(0, 100 - 20 * run.continuesUsed - 5 * s.downs - forced);
+      return { pct, value: `${pct}%` };
+    }
     case 'efficiency': {
       // Active time against the par, each completed branch adding its allowance, minus
       // 20 points per continue.
@@ -1283,6 +1363,64 @@ export function routeShare(run: StageRun, def: StageDef): number {
     ? 10
     : 0;
   return Math.min(100, anchor + brake + Math.min(30, bonus * 10) + relay);
+}
+
+/** M31b: the protected people of an arena beat (testimony ladder), as authored. */
+function testimonyUnits(b: BeatDef) {
+  return (ARENAS[b.arena]?.objectives?.units ?? []).filter((u) => u.ladder === 'testimony');
+}
+
+/** M31b: the convoy recorder's state by the case outcome (never collected: Lost). */
+const RECORDER_STATE = {
+  documented: 'intact',
+  recovered: 'damaged',
+  disturbed: 'damaged',
+  missing: 'lost',
+} as const;
+
+/** M31b (Stage 4 §7, §15): the chain of custody a run kept. */
+export interface CustodyResult {
+  /** The originals' worst outcome (documented = Secure, recovered = Recovered). */
+  originals: string;
+  /** The recorder: intact, damaged or lost. */
+  recorder: 'intact' | 'damaged' | 'lost';
+  /** Completed breaches (originals cases a breach disturbed). */
+  breaches: number;
+  /** Protected groups (spine and branch) a completed action disrupted. */
+  disruptions: number;
+  /** Of those, the groups on the main route. */
+  spineDisruptions: number;
+  /** Evidence and chain-of-custody share (0–100): originals 80 %, recorder 20 %. */
+  share: number;
+}
+
+/** M31b: the chain of custody of a run (Stage 4; harmless on stages without it). */
+export function custodyOf(run: StageRun, def: StageDef): CustodyResult {
+  const originals = journeyRecord(run, def, 'originals');
+  const rec = journeyRecord(run, def, 'recorder');
+  const hasRecorder = def.beats.some(
+    (b) =>
+      isArenaBeat(b) &&
+      (ARENAS[b.arena]?.objectives?.cases ?? []).some((c) => c.outcome === 'recorder'),
+  );
+  const recorder = hasRecorder
+    ? RECORDER_STATE[rec.outcome as keyof typeof RECORDER_STATE]
+    : 'intact';
+  const recorderShare = hasRecorder ? rec.share : 100;
+  const breaches = (run.journey?.cases ?? []).filter((c) => {
+    const b = def.beats[c.beat];
+    const d = b ? ARENAS[b.arena]?.objectives?.cases[c.case] : undefined;
+    return d?.outcome === 'originals' && c.disturbed;
+  }).length;
+  const people = journeyRescues(run, def).filter((r) => r.stateId === 'disrupted');
+  return {
+    originals: originals.outcome,
+    recorder,
+    breaches,
+    disruptions: people.length,
+    spineDisruptions: people.filter((r) => !r.branch).length,
+    share: Math.trunc((originals.share * 80 + recorderShare * 20) / 100),
+  };
 }
 
 /** M28: the protected units of an arena beat (rescue ladder), as authored. */
@@ -1338,8 +1476,15 @@ export function journeyRescues(run: StageRun, def: StageDef): RescueResult[] {
   });
 }
 
-/** M28: the research record over the stage's cases (the worst case decides). */
-export function journeyRecord(run: StageRun, def: StageDef): { outcome: string; share: number } {
+/**
+ * M28: the research record over the stage's cases (the worst case decides). M31b: only the
+ * cases with outcome table `only` when given (Stage 4 keeps originals and recorder apart).
+ */
+export function journeyRecord(
+  run: StageRun,
+  def: StageDef,
+  only?: string,
+): { outcome: string; share: number } {
   const order = ['documented', 'recovered', 'disturbed', 'missing'] as const;
   let worst = -1;
   let share = 100;
@@ -1348,6 +1493,7 @@ export function journeyRecord(run: StageRun, def: StageDef): { outcome: string; 
     const cases = ARENAS[b.arena]?.objectives?.cases ?? [];
     cases.forEach((d, ci) => {
       if (d.optional) return; // M30: a recovery never decides the record.
+      if (only && d.outcome !== only) return;
       const rec = run.journey?.cases.find((c) => c.beat === bi && c.case === ci);
       const o = rec ? caseOutcome({ state: rec.state, disturbed: rec.disturbed }) : 'missing';
       const i = order.indexOf(o);
@@ -1430,6 +1576,17 @@ export function epilogueCards(run: StageRun, def: StageDef): string[] {
           .map((r) => `${card.id}.${r.id}.${r.stateId}`);
       case 'record':
         return run.journey ? [`${card.id}.${journeyRecord(run, def).outcome}`] : [];
+      // --- M31b (Stage 4) ---
+      case 'custody': {
+        const o = custodyOf(run, def).originals;
+        return [`${card.id}.${o === 'documented' ? 'secure' : 'recovered'}`];
+      }
+      case 'people':
+        return journeyRescues(run, def)
+          .filter((r) => !r.branch)
+          .map((r) => `${card.id}.${r.id}.${r.stateId}`);
+      case 'recorder':
+        return [`${card.id}.${custodyOf(run, def).recorder}`];
       default:
         return [card.id];
     }
@@ -1483,6 +1640,19 @@ export function stageResults(world: World): StageResults | null {
       ? [{ reason: `${cap.ladder}.${cap.state}`, rank: cap.rank }]
       : [];
   });
+  // M31b (Stage 4 §15): the chain-of-custody caps.
+  if (g.custodyCaps?.length) {
+    const c = custodyOf(run, def);
+    for (const cap of g.custodyCaps) {
+      const hit =
+        cap.id === 'breach-and-disruption'
+          ? c.breaches > 0 && c.disruptions > 0
+          : cap.id === 'second-breach'
+            ? c.breaches >= 2
+            : c.spineDisruptions >= 2;
+      if (hit) conditions.push({ reason: `custody.${cap.id}`, rank: cap.rank });
+    }
+  }
   const result = grade100(g, inputs, conditions, g.cheat === 'none' && world.cheats.marked);
   const grades: Grade[] = result.lines;
   const { points, overall, capped } = result;
@@ -1527,8 +1697,15 @@ export function stageResults(world: World): StageResults | null {
           breaks: run.journey.breaks,
           redirects: run.journey.redirects,
           brake: (['none', 'held', 'released'] as const)[run.journey.brake ?? 0] ?? 'none',
+          ...(run.journey.withdrawals
+            ? {
+                custody: custodyOf(run, def),
+                withdrawals: run.journey.withdrawals.map((b) => def.beats[b]!.withdraw),
+              }
+            : {}),
         }
       : null,
+    aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),
   };
 }
 

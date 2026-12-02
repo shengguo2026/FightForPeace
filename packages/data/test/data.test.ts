@@ -539,6 +539,7 @@ describe('mounted system (M17)', () => {
       's3-ridge-pursuit',
       // M31a: the Council bike's Broken-Road test track.
       'broken-road-track',
+      's4-broken-road',
     ]);
   });
 

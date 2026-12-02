@@ -511,6 +511,56 @@ achievements:
     credits: 200
     rule: { kind: clear, content: curated.storm-over-qinglan, coop: true }
 
+  # --- M31b · the eight Stage 4 achievements (Stage 4 spec §15) ------------------------------
+  # Credit rewards are candidates. Only the clear is narrative. Each Assisted aid disables
+  # exactly the achievement §15 names (`aids`); the clear and the branch achievements stay
+  # available to every Assisted run. The co-op one is never required.
+  - id: ach.stage4.weight-of-inheritance
+    group: story
+    name: The Weight of Inheritance
+    credits: 150
+    narrative: true
+    rule: { kind: clear, content: story.stage4.weight-of-inheritance }
+  - id: ach.stage4.no-one-left
+    group: discovery
+    name: No One Left at the Waystation
+    credits: 150
+    rule: { kind: branch, content: story.stage4.weight-of-inheritance, branch: no-one-left }
+  - id: ach.stage4.record-survives
+    group: discovery
+    name: The Record Survives
+    credits: 150
+    rule: { kind: branch, content: story.stage4.weight-of-inheritance, branch: record-survives }
+  - id: ach.stage4.people-and-proof
+    group: discovery
+    name: People and Proof Preserved
+    credits: 250
+    rule: { kind: branches, content: story.stage4.weight-of-inheritance, count: 2 }
+  - id: ach.stage4.unbroken-chain
+    group: stageMastery
+    name: Unbroken Chain
+    credits: 300
+    aids: [protection]
+    rule: { kind: chain, content: story.stage4.weight-of-inheritance }
+  - id: ach.stage4.safe-testimony
+    group: stageMastery
+    name: Safe Testimony
+    credits: 250
+    aids: [protection]
+    rule: { kind: testimony, content: story.stage4.weight-of-inheritance }
+  - id: ach.stage4.broken-road
+    group: combatTechnique
+    name: Broken Road, Unbroken Ride
+    credits: 200
+    aids: [road]
+    rule: { kind: steady, content: story.stage4.weight-of-inheritance }
+  - id: ach.stage4.together-on-the-road
+    group: coop
+    name: Together on the Road
+    credits: 200
+    aids: [grapple]
+    rule: { kind: clear, content: story.stage4.weight-of-inheritance, coop: true }
+
 # One representative Academy route (spec §14.2): every lesson runs Demonstration, Guided
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,
 # recipe (the hero's recipe id), guard, exact, counter, special, ultimate. `frames` is a
@@ -717,6 +767,17 @@ campaign:
     content: story.stage3.herb-mountain
     opens: { complete: stage2 }
     whatsNew: [horses, rescues, record, highland-weapons, bandits, garran]
+    titleScreen:
+      clip: cine.stage3.title-loop
+      still: story.stage3.title-loop
+      menuBg: menu-bg-s3
+      music: { cue: mus.stage3.paths-through-the-mist, state: ending }
+  # M31b: Stage 4 opens after Stage 3. Its title loop (F01) and menu picture arrive with M31c;
+  # until then it keeps Stage 3's title screen.
+  - id: stage4
+    content: story.stage4.weight-of-inheritance
+    opens: { complete: stage3 }
+    whatsNew: [chain, people, tools, bikes, rivals, kael]
     titleScreen:
       clip: cine.stage3.title-loop
       still: story.stage3.title-loop

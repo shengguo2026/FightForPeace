@@ -19,7 +19,7 @@ import { enter, interrupt, recoil, toActionable } from './reactions';
 import { activeSegment, activeSpan, kitOf, routeAction, routeCodeOf, segmentCount } from './roster';
 import { type ActionDef, Dir, Reject } from './types';
 import { coopAction, logCoop } from '../coop/data';
-import { CoopEvent } from '../world/types';
+import { Aid, CoopEvent } from '../world/types';
 
 /**
  * Candidate grab constants (F&D §6.7, spec §7.8, Appendix B.6). Frames at 60 Hz; distances
@@ -466,7 +466,16 @@ export function escapeOpen(world: World, t: Fighter): boolean {
   const a = g ? kitOf(g)?.actions[g.action] : undefined;
   if (!g || !a?.grab) return false;
   const h = holdFrame(world, g);
-  return h >= a.grab.escapeFrom && h < a.grab.escapeFrom + a.grab.escapeWindow;
+  return h >= a.grab.escapeFrom && h < a.grab.escapeFrom + escapeWindowOf(world, t, a.grab);
+}
+
+/**
+ * M31b (Stage 4 §18.2): the Grab Escape window of a hold on `t`; the Extended Grapple
+ * Response aid doubles it for a held hero.
+ */
+export function escapeWindowOf(world: World, t: Fighter, grab: { escapeWindow: number }): number {
+  const aided = t.team === 'hero' && ((world.run?.aids ?? 0) & Aid.Grapple) !== 0;
+  return aided ? grab.escapeWindow * 2 : grab.escapeWindow;
 }
 
 /**
@@ -482,7 +491,7 @@ export function tryEscape(world: World, t: Fighter): void {
   t.escapeTried = true;
   const h = holdFrame(world, g);
   const from = a.grab.escapeFrom;
-  const to = from + a.grab.escapeWindow;
+  const to = from + escapeWindowOf(world, t, a.grab);
   if (h < from) {
     logGrab(world, t, GrabEvent.EscapeEarly, from - h);
     return;
