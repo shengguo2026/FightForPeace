@@ -6,6 +6,7 @@ import {
   STORE,
   deleteCombo,
   renameCombo,
+  stageCompleted,
   stageOpen,
 } from '@ffp/platform';
 import type { PromptContext } from '@ffp/platform';
@@ -88,8 +89,14 @@ export function AcademyScreen({ shell }: { shell: Shell }) {
   const stage2 = !!me && stageOpen(me, 'stage2');
   // M28: the Stage 3 drills open with Stage 3.
   const stage3 = !!me && stageOpen(me, 'stage3');
+  // M31c: the Stage 4 drills open with Stage 4; the Kael Matchup Lab with its first clear.
+  const stage4 = !!me && stageOpen(me, 'stage4');
+  const kaelLab = !!me && stageCompleted(me, 'stage4');
   const locked = (id: string) =>
-    (id === 'academy.stage2' && !stage2) || (id === 'academy.stage3' && !stage3);
+    (id === 'academy.stage2' && !stage2) ||
+    (id === 'academy.stage3' && !stage3) ||
+    (id === 'academy.stage4' && !stage4) ||
+    (id === 'academy.kael-matchup' && !kaelLab);
   return (
     <Screen bg={ART('menu-bg')} dim align="start" testId="academy">
       <div class="ffp-row" style={{ width: '88vw', alignItems: 'flex-start' }}>
@@ -107,7 +114,9 @@ export function AcademyScreen({ shell }: { shell: Shell }) {
               <h2 style={{ margin: '12px 0 4px' }}>{dt(`${r.id}.name`, r.name)}</h2>
               {locked(r.id) ? (
                 <p class="ffp-hint" data-testid={`academy-${r.id.split('.').pop()}-locked`}>
-                  {t('m21.academyLocked')}
+                  {r.id === 'academy.kael-matchup'
+                    ? t('m31c.kaelLabLocked')
+                    : t('m21.academyLocked')}
                 </p>
               ) : null}
               {(locked(r.id) ? [] : r.lessons).map((l, i) => (
@@ -221,6 +230,9 @@ const GOAL_KEY: Record<LessonGoal, TextId> = {
   breachStop: 'm21.goal.breachStop',
   rescue: 'm28.goal.rescue',
   redirect: 'm28.goal.redirect',
+  interrupt: 'm31c.goal.interrupt',
+  escape: 'm31c.goal.escape',
+  breaker: 'm31c.goal.breaker',
 };
 
 const PHASE_KEY: Record<string, TextId> = {

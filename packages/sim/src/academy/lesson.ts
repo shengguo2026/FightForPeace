@@ -3,7 +3,15 @@ import { recipeDone } from '../combat/recipes';
 import { HEROES } from '../combat/roster';
 import { routeAction } from '../combat/roster';
 import type { LessonGoal, LessonPhaseDef } from '../combat/types';
-import { DefEvent, EncEvent, GunLost, ItemState, MoveState, type World } from '../world/types';
+import {
+  DefEvent,
+  EncEvent,
+  GrabEvent,
+  GunLost,
+  ItemState,
+  MoveState,
+  type World,
+} from '../world/types';
 import { heroOf } from '../world/world';
 
 /**
@@ -25,6 +33,8 @@ export interface LessonTracker {
   /** M21 drill counters as last seen (a rise meets the goal), and held firearms' rounds. */
   drill: Record<string, number>;
   rounds: Record<number, number>;
+  /** M31c: the hero was in a Combo Breaker last step (a breaker counts once). */
+  lastBreaker?: boolean;
 }
 
 /** M21 drill counters read from the drill room's records (never changed by a lesson). */
@@ -43,6 +53,8 @@ export function drillCounters(world: World): Record<string, number> {
     // M28: people brought to safety, Garran's winch loads redirected.
     rescue: world.objectives?.units.filter((u) => u.locked).length ?? 0,
     redirect: world.encounter?.boss?.redirects ?? 0,
+    // M31c: marked hostile actions a hero interrupted (Convoy Interruption).
+    interrupt: (world.objectives?.channels ?? []).reduce((n, c) => n + c.stops, 0),
   };
 }
 
@@ -100,6 +112,11 @@ export function goalsNow(
   if (Math.abs(h.x - t.startX) >= WALK_GOAL) out.push('walk');
   if (h.state === MoveState.Air && h.y > 0) out.push('jump');
   if (h.state === MoveState.Dash) out.push('dash');
+  // M31c: a Grab Escape out of an enemy hold (Break the Hold, Kael's Chain Control) and a
+  // Combo Breaker.
+  if (h.grabFrame === world.frame && h.grabEvent === GrabEvent.Escape) out.push('escape');
+  if (h.state === MoveState.Breaker && t.lastBreaker !== true) out.push('breaker');
+  t.lastBreaker = h.state === MoveState.Breaker;
   if (h.defFrame !== t.lastDefFrame && h.defFrame >= 0) {
     t.lastDefFrame = h.defFrame;
     if (h.defEvent === DefEvent.Guard) out.push('guard');

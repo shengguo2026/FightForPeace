@@ -2,7 +2,7 @@
 # Resolve-limited rivals, every phase of Kael Rell, the roadside impact network and the
 # chain-of-custody room (plan docs/superpowers/plans/2026-12-01-m31a-stage4-systems.md).
 # Appended after every earlier arena (arena indices are encoded; never insert before). The
-# Stage 4 environments arrive with M31c, so the rooms stand on earlier backdrops. Trial
+# rooms stand on the Stage 4 backdrops of their places (M31c, STAGE4_ROOM_AREA). Trial
 # rooms ignore the roles' difficulty gates (like the M27 trials); mixed rooms follow them.
 # Pixels and frames at 60 Hz; Combat Lab candidates.
 #

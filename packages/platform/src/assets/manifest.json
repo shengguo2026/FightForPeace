@@ -1400,6 +1400,342 @@
         "tool": "Codex image generation"
       }
     },
+    "bg.stage4.brokenroad.far": {
+      "url": "art/bg-s4-brokenroad-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-BROKENROAD-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.brokenroad.fg": {
+      "url": "art/bg-s4-brokenroad-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 841,
+        "bottom": 1023,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-BROKENROAD-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.brokenroad.floor": {
+      "url": "art/bg-s4-brokenroad-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-BROKENROAD-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.brokenroad.mid": {
+      "url": "art/bg-s4-brokenroad-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 264,
+        "bottom": 666,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-BROKENROAD-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.facility.far": {
+      "url": "art/bg-s4-facility-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-FACILITY-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.facility.fg": {
+      "url": "art/bg-s4-facility-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 844,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-FACILITY-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.facility.floor": {
+      "url": "art/bg-s4-facility-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-FACILITY-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.facility.mid": {
+      "url": "art/bg-s4-facility-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 137,
+        "bottom": 654,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-FACILITY-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.serviceannex.far": {
+      "url": "art/bg-s4-serviceannex-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-SERVICEANNEX-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.serviceannex.fg": {
+      "url": "art/bg-s4-serviceannex-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 900,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-SERVICEANNEX-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.serviceannex.floor": {
+      "url": "art/bg-s4-serviceannex-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-SERVICEANNEX-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.serviceannex.mid": {
+      "url": "art/bg-s4-serviceannex-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 105,
+        "bottom": 626,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-SERVICEANNEX-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.traderoad.far": {
+      "url": "art/bg-s4-traderoad-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-TRADEROAD-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.traderoad.fg": {
+      "url": "art/bg-s4-traderoad-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 872,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-TRADEROAD-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.traderoad.floor": {
+      "url": "art/bg-s4-traderoad-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-TRADEROAD-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.traderoad.mid": {
+      "url": "art/bg-s4-traderoad-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 131,
+        "bottom": 666,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-TRADEROAD-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.transferyard.far": {
+      "url": "art/bg-s4-transferyard-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-TRANSFERYARD-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.transferyard.fg": {
+      "url": "art/bg-s4-transferyard-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 862,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-TRANSFERYARD-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.transferyard.floor": {
+      "url": "art/bg-s4-transferyard-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-TRANSFERYARD-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.transferyard.mid": {
+      "url": "art/bg-s4-transferyard-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 130,
+        "bottom": 690,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-TRANSFERYARD-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.waystation.far": {
+      "url": "art/bg-s4-waystation-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-WAYSTATION-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.waystation.fg": {
+      "url": "art/bg-s4-waystation-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 871,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-WAYSTATION-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.waystation.floor": {
+      "url": "art/bg-s4-waystation-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-WAYSTATION-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage4.waystation.mid": {
+      "url": "art/bg-s4-waystation-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 212,
+        "bottom": 647,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage4/ENV-WAYSTATION-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
     "bg.storm.runoff.far": {
       "url": "art/bg-sq-runoff-far.webp",
       "layer": {
@@ -2402,6 +2738,36 @@
       },
       "provenance": {
         "source": "story/stage3/F01-silvermist-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "audio track removed; 960 px H.264 CRF 30"
+      }
+    },
+    "cine.stage4.e06": {
+      "url": "media/cine/s4-e06.mp4",
+      "video": {
+        "mp4": "media/cine/s4-e06.mp4",
+        "ms": 7917,
+        "w": 960,
+        "h": 540,
+        "audio": false
+      },
+      "provenance": {
+        "source": "story/stage4/E06-the-record-before-dawn-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "audio track removed; 960 px H.264 CRF 30"
+      }
+    },
+    "cine.stage4.title-loop": {
+      "url": "media/cine/s4-title-loop.mp4",
+      "video": {
+        "mp4": "media/cine/s4-title-loop.mp4",
+        "ms": 7917,
+        "w": 960,
+        "h": 540,
+        "audio": false
+      },
+      "provenance": {
+        "source": "story/stage4/F01-changling-title-loop-v1.mp4",
         "tool": "Google Flow (Veo)",
         "edits": "audio track removed; 960 px H.264 CRF 30"
       }
@@ -40972,6 +41338,303 @@
         "edits": "24 bars from 13.41 s, the bar before blended into the last bar; -0.5 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.stage4.a-road-chosen-freely.coda": {
+      "url": "media/music/s4-a-road-chosen-freely-coda.mp3",
+      "audio": {
+        "ms": 98200
+      },
+      "provenance": {
+        "source": "music/stage4/05B_A Road Chosen Freely.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.a-road-chosen-freely.ending": {
+      "url": "media/music/s4-a-road-chosen-freely-ending.mp3",
+      "audio": {
+        "ms": 52384
+      },
+      "provenance": {
+        "source": "music/stage4/05B_A Road Chosen Freely.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 8.464 s, the bar before blended into the last bar; +2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.kael-inherited-weight.capture": {
+      "url": "media/music/s4-kael-inherited-weight-capture.mp3",
+      "audio": {
+        "ms": 30867
+      },
+      "provenance": {
+        "source": "music/stage4/04_Kael_Inherited Weight.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 126.0 s, faded out; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.kael-inherited-weight.chain": {
+      "url": "media/music/s4-kael-inherited-weight-chain.mp3",
+      "audio": {
+        "ms": 22837
+      },
+      "provenance": {
+        "source": "music/stage4/04_Kael_Inherited Weight.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 77.206 s, the bar before blended into the last bar; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.kael-inherited-weight.pursuit": {
+      "url": "media/music/s4-kael-inherited-weight-pursuit.mp3",
+      "audio": {
+        "ms": 60952
+      },
+      "provenance": {
+        "source": "music/stage4/04_Kael_Inherited Weight.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 8.139 s, the bar before blended into the last bar; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.kael-inherited-weight.resolve": {
+      "url": "media/music/s4-kael-inherited-weight-resolve.mp3",
+      "audio": {
+        "ms": 22848
+      },
+      "provenance": {
+        "source": "music/stage4/04_Kael_Inherited Weight.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 101.483 s, the bar before blended into the last bar; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.kael-inherited-weight.sting-capture": {
+      "url": "media/music/s4-kael-inherited-weight-sting-capture.mp3",
+      "audio": {
+        "ms": 3810
+      },
+      "provenance": {
+        "source": "music/stage4/04_Kael_Inherited Weight.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 126 BPM from the onset at 131.901 s, faded out; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.kael-inherited-weight.sting-chain": {
+      "url": "media/music/s4-kael-inherited-weight-sting-chain.mp3",
+      "audio": {
+        "ms": 3810
+      },
+      "provenance": {
+        "source": "music/stage4/04_Kael_Inherited Weight.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 126 BPM from the onset at 74.327 s, faded out; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.kael-inherited-weight.sting-resolve": {
+      "url": "media/music/s4-kael-inherited-weight-sting-resolve.mp3",
+      "audio": {
+        "ms": 3810
+      },
+      "provenance": {
+        "source": "music/stage4/04_Kael_Inherited Weight.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 126 BPM from the onset at 104.803 s, faded out; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.records-in-transit.brief": {
+      "url": "media/music/s4-records-in-transit-brief.mp3",
+      "audio": {
+        "ms": 34284
+      },
+      "provenance": {
+        "source": "music/stage4/01_Records in Transit.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 20.039 s, the bar before blended into the last bar; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.records-in-transit.explore": {
+      "url": "media/music/s4-records-in-transit-explore.mp3",
+      "audio": {
+        "ms": 68569
+      },
+      "provenance": {
+        "source": "music/stage4/01_Records in Transit.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 62.369 s, the bar before blended into the last bar; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.records-in-transit.title": {
+      "url": "media/music/s4-records-in-transit-title.mp3",
+      "audio": {
+        "ms": 34458
+      },
+      "provenance": {
+        "source": "music/stage4/01_Records in Transit.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 8.081 s, the bar before blended into the last bar; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.sting.authenticated": {
+      "url": "media/music/s4-sting-authenticated.mp3",
+      "audio": {
+        "ms": 6487
+      },
+      "provenance": {
+        "source": "music/stage4/05A_Truth under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 74 BPM from the onset at 19.563 s, faded out; +0.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.sting.branch": {
+      "url": "media/music/s4-sting-branch.mp3",
+      "audio": {
+        "ms": 6486
+      },
+      "provenance": {
+        "source": "music/stage4/05B_A Road Chosen Freely.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 74 BPM from the onset at 63.611 s, faded out; +2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.sting.checkpoint": {
+      "url": "media/music/s4-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 4286
+      },
+      "provenance": {
+        "source": "music/stage4/01_Records in Transit.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 112 BPM from the onset at 69.323 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.sting.cleared": {
+      "url": "media/music/s4-sting-cleared.mp3",
+      "audio": {
+        "ms": 4138
+      },
+      "provenance": {
+        "source": "music/stage4/02_Wheels under Pressure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 116 BPM from the onset at 40.902 s, faded out; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.sting.dismount": {
+      "url": "media/music/s4-sting-dismount.mp3",
+      "audio": {
+        "ms": 4138
+      },
+      "provenance": {
+        "source": "music/stage4/02_Wheels under Pressure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 116 BPM from the onset at 132.04 s, faded out; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.sting.recorder": {
+      "url": "media/music/s4-sting-recorder.mp3",
+      "audio": {
+        "ms": 4138
+      },
+      "provenance": {
+        "source": "music/stage4/02_Wheels under Pressure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 116 BPM from the onset at 94.807 s, faded out; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.sting.released": {
+      "url": "media/music/s4-sting-released.mp3",
+      "audio": {
+        "ms": 4286
+      },
+      "provenance": {
+        "source": "music/stage4/01_Records in Transit.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 112 BPM from the onset at 106.823 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.sting.withdraws": {
+      "url": "media/music/s4-sting-withdraws.mp3",
+      "audio": {
+        "ms": 4660
+      },
+      "provenance": {
+        "source": "music/stage4/03_Three Who Stand Together.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 103 BPM from the onset at 129.463 s, faded out; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.three-who-stand-together.opening": {
+      "url": "media/music/s4-three-who-stand-together-opening.mp3",
+      "audio": {
+        "ms": 75000
+      },
+      "provenance": {
+        "source": "music/stage4/03_Three Who Stand Together.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.three-who-stand-together.rival": {
+      "url": "media/music/s4-three-who-stand-together-rival.mp3",
+      "audio": {
+        "ms": 36223
+      },
+      "provenance": {
+        "source": "music/stage4/03_Three Who Stand Together.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 72.249 s, the bar before blended into the last bar; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.three-who-stand-together.withdraw": {
+      "url": "media/music/s4-three-who-stand-together-withdraw.mp3",
+      "audio": {
+        "ms": 30416
+      },
+      "provenance": {
+        "source": "music/stage4/03_Three Who Stand Together.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 125.446 s, faded out; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.truth-under-seal.review": {
+      "url": "media/music/s4-truth-under-seal-review.mp3",
+      "audio": {
+        "ms": 155328
+      },
+      "provenance": {
+        "source": "music/stage4/05A_Truth under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +0.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.wheels-under-pressure.combat": {
+      "url": "media/music/s4-wheels-under-pressure-combat.mp3",
+      "audio": {
+        "ms": 65178
+      },
+      "provenance": {
+        "source": "music/stage4/02_Wheels under Pressure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 25.391 s, the bar before blended into the last bar; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.wheels-under-pressure.low": {
+      "url": "media/music/s4-wheels-under-pressure-low.mp3",
+      "audio": {
+        "ms": 23998
+      },
+      "provenance": {
+        "source": "music/stage4/02_Wheels under Pressure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 115.043 s, the bar before blended into the last bar; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage4.wheels-under-pressure.pursuit": {
+      "url": "media/music/s4-wheels-under-pressure-pursuit.mp3",
+      "audio": {
+        "ms": 63983
+      },
+      "provenance": {
+        "source": "music/stage4/02_Wheels under Pressure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 92.067 s, the bar before blended into the last bar; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.storm.guide-them-home.danger": {
       "url": "media/music/sq-guide-them-home-danger.mp3",
       "audio": {
@@ -42845,6 +43508,59 @@
       },
       "provenance": {
         "source": "npcs/NPC-S4-ARCHIVIST-WALK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "npc.s4-council.sheet": {
+      "url": "art/npc-s4-council.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 126,
+            "y0": 22,
+            "x1": 259,
+            "foot": 369
+          },
+          {
+            "x0": 135,
+            "y0": 38,
+            "x1": 248,
+            "foot": 368
+          },
+          {
+            "x0": 95,
+            "y0": 22,
+            "x1": 287,
+            "foot": 369
+          },
+          {
+            "x0": 113,
+            "y0": 32,
+            "x1": 271,
+            "foot": 369
+          },
+          {
+            "x0": 131,
+            "y0": 24,
+            "x1": 251,
+            "foot": 369
+          },
+          {
+            "x0": 86,
+            "y0": 119,
+            "x1": 299,
+            "foot": 369
+          }
+        ],
+        "scale": 0.85
+      },
+      "provenance": {
+        "source": "npcs/NPC-S4-COUNCIL.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }
@@ -46100,6 +46816,223 @@
       "url": "art/shell/s3-title-loop.webp",
       "provenance": {
         "source": "story/stage3/F01-silvermist-title-loop-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.b01": {
+      "url": "art/shell/s4-b01.webp",
+      "provenance": {
+        "source": "story/stage4/B01-courtship-and-son-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.b01-end": {
+      "url": "art/shell/s4-b01-end.webp",
+      "provenance": {
+        "source": "story/stage4/B01-courtship-and-son-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.b02": {
+      "url": "art/shell/s4-b02.webp",
+      "provenance": {
+        "source": "story/stage4/B02-the-separation-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.b02-end": {
+      "url": "art/shell/s4-b02-end.webp",
+      "provenance": {
+        "source": "story/stage4/B02-the-separation-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.b03": {
+      "url": "art/shell/s4-b03.webp",
+      "provenance": {
+        "source": "story/stage4/B03-the-isolation-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.b03-end": {
+      "url": "art/shell/s4-b03-end.webp",
+      "provenance": {
+        "source": "story/stage4/B03-the-isolation-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.brief": {
+      "url": "art/shell/s4-brief.webp",
+      "provenance": {
+        "source": "story/stage4/S4-BRIEF-transfer-authorization-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e01": {
+      "url": "art/shell/s4-e01.webp",
+      "provenance": {
+        "source": "story/stage4/E01-kael-in-custody-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e01-end": {
+      "url": "art/shell/s4-e01-end.webp",
+      "provenance": {
+        "source": "story/stage4/E01-kael-in-custody-end-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e02": {
+      "url": "art/shell/s4-e02.webp",
+      "provenance": {
+        "source": "story/stage4/E02-four-seals-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e02-end": {
+      "url": "art/shell/s4-e02-end.webp",
+      "provenance": {
+        "source": "story/stage4/E02-four-seals-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e03": {
+      "url": "art/shell/s4-e03.webp",
+      "provenance": {
+        "source": "story/stage4/E03-the-elders-distinction-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e03-end": {
+      "url": "art/shell/s4-e03-end.webp",
+      "provenance": {
+        "source": "story/stage4/E03-the-elders-distinction-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e04": {
+      "url": "art/shell/s4-e04.webp",
+      "provenance": {
+        "source": "story/stage4/E04-her-records-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e04-end": {
+      "url": "art/shell/s4-e04-end.webp",
+      "provenance": {
+        "source": "story/stage4/E04-her-records-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e05": {
+      "url": "art/shell/s4-e05.webp",
+      "provenance": {
+        "source": "story/stage4/E05-road-chosen-freely-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e05-end": {
+      "url": "art/shell/s4-e05-end.webp",
+      "provenance": {
+        "source": "story/stage4/E05-road-chosen-freely-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e06": {
+      "url": "art/shell/s4-e06.webp",
+      "provenance": {
+        "source": "story/stage4/E06-the-record-before-dawn-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.e06-end": {
+      "url": "art/shell/s4-e06-end.webp",
+      "provenance": {
+        "source": "story/stage4/E06-the-record-before-dawn-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.insert-annex": {
+      "url": "art/shell/s4-insert-annex.webp",
+      "provenance": {
+        "source": "story/stage4/E-INSERT-ANNEX-token-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.insert-record": {
+      "url": "art/shell/s4-insert-record.webp",
+      "provenance": {
+        "source": "story/stage4/E-INSERT-RECORD-intact-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.kael-stands": {
+      "url": "art/shell/s4-kael-stands.webp",
+      "provenance": {
+        "source": "story/stage4/S4-KAEL-STANDS-final-approach-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.o01": {
+      "url": "art/shell/s4-o01.webp",
+      "provenance": {
+        "source": "story/stage4/O01-travelers-protected-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.o01-end": {
+      "url": "art/shell/s4-o01-end.webp",
+      "provenance": {
+        "source": "story/stage4/O01-travelers-protected-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.o02": {
+      "url": "art/shell/s4-o02.webp",
+      "provenance": {
+        "source": "story/stage4/O02-nothing-taken-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.o02-end": {
+      "url": "art/shell/s4-o02-end.webp",
+      "provenance": {
+        "source": "story/stage4/O02-nothing-taken-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.o03": {
+      "url": "art/shell/s4-o03.webp",
+      "provenance": {
+        "source": "story/stage4/O03-the-courier-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.o03-end": {
+      "url": "art/shell/s4-o03-end.webp",
+      "provenance": {
+        "source": "story/stage4/O03-the-courier-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.review": {
+      "url": "art/shell/s4-review.webp",
+      "provenance": {
+        "source": "story/stage4/S4-REVIEW-examination-room-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.seals": {
+      "url": "art/shell/s4-seals.webp",
+      "provenance": {
+        "source": "story/stage4/S4-SEALS-four-groups-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage4.title-loop": {
+      "url": "art/shell/s4-title-loop.webp",
+      "provenance": {
+        "source": "story/stage4/F01-changling-title-loop-start-v1.png",
         "tool": "Codex image generation"
       }
     },

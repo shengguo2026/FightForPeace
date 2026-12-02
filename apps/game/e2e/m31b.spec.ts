@@ -56,6 +56,9 @@ test('Stage 4: aids, What’s New, the briefing, the gate, Truth Under Seal and 
   await expect(page.getByTestId('whats-new')).toBeVisible();
   await expect(page.getByTestId('whats-new')).toContainText('The chain of custody');
   for (let i = 0; i < 6; i += 1) await page.getByTestId('whats-new-next').click();
+  // M31c: the opening chapter plays before the briefing.
+  await expect(page.getByTestId('intro')).toBeVisible();
+  await page.getByTestId('intro-skip-all').click();
   await expect(page.getByTestId('briefing')).toBeVisible();
   await expect(page.getByTestId('briefing')).toContainText('Regional Council');
   await page.keyboard.press('Escape');
@@ -71,6 +74,10 @@ test('Stage 4: aids, What’s New, the briefing, the gate, Truth Under Seal and 
   await expect(page.getByTestId('epilogue')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('epilogue-card')).toBeVisible();
   await page.getByTestId('epilogue-skip').click();
+  // M31c: Truth Under Seal and A Road Chosen Freely follow the epilogue cards.
+  await expect(page.getByTestId('ending')).toBeVisible({ timeout: 30_000 });
+  await page.getByTestId('ending-skip').click();
+  await page.getByTestId('ending-skip').click();
   await expect(page.getByTestId('results')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('results')).toContainText('Truth Under Seal');
   await expect(page.getByTestId('results-grade')).toHaveCount(4);

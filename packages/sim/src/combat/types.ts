@@ -1150,7 +1150,11 @@ export type LessonGoal =
   | 'breachStop'
   // M28 Stage 3 drill goals.
   | 'rescue'
-  | 'redirect';
+  | 'redirect'
+  // M31c Stage 4 drill goals.
+  | 'interrupt'
+  | 'escape'
+  | 'breaker';
 
 export interface LessonPhaseDef {
   goals: readonly LessonGoal[];

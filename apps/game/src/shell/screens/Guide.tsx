@@ -8,6 +8,7 @@ import {
   supersededCodes,
   type CheatDef,
 } from '@ffp/sim';
+import { stageOpen } from '@ffp/platform';
 import { PromptText } from '../../ui/InputPrompt';
 import { PLAYER_COLORS } from '../../ui/InputPrompt';
 import { heroName, locale, t, type TextId } from '../../text/i18n';
@@ -68,6 +69,16 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
     ],
   },
   { id: 'stage', cards: [['guide.card.hold', '{action:Interact}']] },
+  // M31c (Stage 4 §18.1): Protect the Chain, from the briefing, pause and Help once Stage 4
+  // is open: objective states, branches, rival Resolve, warnings, Stability, live capture and
+  // eligibility.
+  {
+    id: 'chain',
+    cards: [
+      ['guide.card.hold', '{action:Interact}'],
+      ['m31c.card.escape', '{action:Guard}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -101,10 +112,12 @@ export function GuideScreen({ shell }: { shell: Shell }) {
   const chapter = shell.guideChapter.value;
   const ctx = ctx0(shell);
   const q = query.trim().toLowerCase();
-  const list = CHAPTERS.filter(
+  const me = shell.active.value;
+  const shown = CHAPTERS.filter((c) => c.id !== 'chain' || (!!me && stageOpen(me, 'stage4')));
+  const list = shown.filter(
     (c) => !q || title(c.id).toLowerCase().includes(q) || body(c.id).toLowerCase().includes(q),
   );
-  const cur = CHAPTERS.find((c) => c.id === chapter) ?? CHAPTERS[0]!;
+  const cur = shown.find((c) => c.id === chapter) ?? shown[0]!;
   return (
     <Screen bg={ART('menu-bg')} dim align="start" testId="guide">
       <div class="ffp-row" style={{ width: '92vw', alignItems: 'flex-start' }}>

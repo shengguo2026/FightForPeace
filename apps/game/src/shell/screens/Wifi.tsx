@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
-import { DIFFICULTIES } from '@ffp/sim';
+import { AID_IDS, DIFFICULTIES } from '@ffp/sim';
 import { campaignList } from '@ffp/platform';
 import { difficultyName, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
 import { PLAYER_COLORS, PromptText } from '../../ui/InputPrompt';
@@ -311,6 +311,9 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
             <span class="ffp-hint">{t('net.difficultyHost')}</span>
           </p>
         )}
+        {lobby.stage === 'stage4' ? (
+          <NetAids aids={lobby.aids ?? 0} host={host} shell={shell} />
+        ) : null}
         <p class="ffp-hint">
           {t('net.startHint')} {t('net.noCheats')} · {t('net.rtt', { n: net.rtt.value })}
         </p>
@@ -325,6 +328,43 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
         />
       </Panel>
     </Screen>
+  );
+}
+
+/**
+ * M31c (Stage 4 §18.2): the Assisted aids of a Wi-Fi Stage 4 run. The host chooses; any change
+ * clears both players' readiness, so the guest's readiness is their consent to the aids shown.
+ */
+function NetAids({ aids, host, shell }: { aids: number; host: boolean; shell: Shell }) {
+  const onOff = [
+    { value: false, label: t('m31b.aid.off') },
+    { value: true, label: t('m31b.aid.on') },
+  ];
+  return (
+    <div data-testid="net-aids">
+      {AID_IDS.map((id, i) => {
+        const on = (aids & (1 << i)) !== 0;
+        return host ? (
+          <Choice
+            label={t(`m31b.aid.${id}` as TextId)}
+            value={on}
+            options={onOff}
+            onChange={(v) => {
+              if (v !== on) shell.net.toggleAid(1 << i);
+            }}
+            testId={`net-aid-${id}`}
+          />
+        ) : (
+          <p style={{ margin: '0 0 4px' }} data-testid={`net-aid-${id}-guest`}>
+            {t(`m31b.aid.${id}` as TextId)}: <b>{on ? t('m31b.aid.on') : t('m31b.aid.off')}</b>
+          </p>
+        );
+      })}
+      <p class="ffp-hint" data-testid="net-aids-note">
+        {aids ? t('m31b.aid.assisted') : t('m31b.aid.note')}{' '}
+        {t(host ? 'm31c.aid.hostConsent' : 'm31c.aid.guestConsent')}
+      </p>
+    </div>
   );
 }
 

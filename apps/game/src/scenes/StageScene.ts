@@ -55,6 +55,7 @@ import {
   STAGE3_ROOM_AREA,
   STORM_ROOM_AREA,
   stormBackdrop,
+  STAGE4_ROOM_AREA,
   enemyMountCell,
   heroMountCell,
   raiderHorseCell,
@@ -74,7 +75,12 @@ import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { onlineArt } from './onlineArt';
 import { PresentationTracker, Stage3SoundTracker } from '@ffp/platform';
-import { playEventSounds, playStormStingers } from '../media/sounds';
+import {
+  DismountWatch,
+  playEventSounds,
+  playStage4Stingers,
+  playStormStingers,
+} from '../media/sounds';
 import { audio } from '../media/audio';
 import { callout, dt, heroName, locale, t as tr, type TextId } from '../text/i18n';
 import { presentation } from '../shell/presentation';
@@ -269,6 +275,8 @@ export class StageScene extends Phaser.Scene {
   private worldKey = '';
   private inArena = false;
   private readonly arena = new ArenaView(this, this.assets);
+  /** M31c: heroes' safe dismounts on the broken road (the Stage 4 dismount stinger). */
+  private readonly dismounts = new DismountWatch();
   private readonly pursuit = new PursuitView(this);
   private readonly greenhouse = new GreenhouseView(this);
   private readonly sharedView = new SharedView(this);
@@ -492,6 +500,14 @@ export class StageScene extends Phaser.Scene {
     // M30: the Storm over Qinglan stingers (people sheltered, checkpoint, branch, anchor,
     // capture).
     if (snap.run && STAGES[snap.run.stage]?.id === 'storm') playStormStingers(events);
+    // M31c: the Stage 4 stingers (checkpoint, convoy released, encounter cleared, recorder,
+    // rival withdraws, seals ready, branch, and a hero's safe dismount on the broken road).
+    if (snap.run && STAGES[snap.run.stage]?.id === 'stage4')
+      playStage4Stingers(
+        events,
+        STAGES[snap.run.stage]?.beats[snap.run.beat]?.id ?? '',
+        this.dismounts.update(snap.generation, snap.pursuit),
+      );
     // M27: the Stage 3 recipes (weapons, bandits, Garran, quarry scenery, food, riders).
     const boss = snap.encounter?.boss;
     for (const snd of this.stage3Sounds.update({
@@ -1710,6 +1726,8 @@ function stage2AreaOf(
   if (STAGE2_ROOM_AREA[id]) return `stage2.${STAGE2_ROOM_AREA[id]}`;
   // M30: a Storm over Qinglan arena (its own areas, the Stage 3 signal hut for the relay).
   if (STORM_ROOM_AREA[id]) return stormBackdrop(STORM_ROOM_AREA[id]);
+  // M31c: a Stage 4 arena, the broken-road corridor or an M31 Lab room of the same places.
+  if (STAGE4_ROOM_AREA[id]) return `stage4.${STAGE4_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 

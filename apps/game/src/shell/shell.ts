@@ -37,6 +37,7 @@ import {
   type SaveBackend,
 } from '@ffp/platform';
 import {
+  BranchOutcome,
   DIFFICULTIES,
   GREENHOUSE,
   HEROES,
@@ -645,7 +646,11 @@ export class Shell {
     // M22: Stage 2 opens with its four story chapters, then the briefing; M28: Stage 3
     // with Silvermist.
     if (stage === 'stage1') this.go('intro');
-    else this.openWhatsNew(stage, stage === 'stage2' || stage === 'stage3' ? 'intro' : 'briefing');
+    else
+      this.openWhatsNew(
+        stage,
+        stage === 'stage2' || stage === 'stage3' || stage === 'stage4' ? 'intro' : 'briefing',
+      );
   }
 
   /** M21: the What's New briefing of `stage` when it is still due, else straight to `then`. */
@@ -730,6 +735,7 @@ export class Shell {
       start.heroes,
       {
         loadouts: start.loadouts,
+        ...(start.aids ? { aids: start.aids } : {}),
       },
       start.seed,
     );
@@ -1177,6 +1183,19 @@ export class Shell {
             (r) => !r.branch && r.stateId !== 'secure',
           ).length,
         };
+      // M31c: Stage 4's Truth Under Seal and A Road Chosen Freely follow its epilogue cards
+      // (story state: the two optional branches completed, for their inserts).
+      if (!this.net.active && stage.id === 'stage4') {
+        const done = (id: string) =>
+          results.branches.some((b) => b.id === id && b.outcome === BranchOutcome.Completed)
+            ? 1
+            : 0;
+        this.chapters.value = {
+          stage: 'stage4',
+          branchAnnex: done('no-one-left'),
+          branchRecord: done('record-survives'),
+        };
+      }
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).
       if (!this.net.active && stage.id === 'stage3')

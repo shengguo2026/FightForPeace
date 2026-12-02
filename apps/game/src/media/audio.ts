@@ -9,6 +9,7 @@ import {
   STAGE2_MUSIC,
   STAGE3_MUSIC,
   STORM_MUSIC,
+  STAGE4_MUSIC,
 } from '@ffp/platform';
 import { synthAmbience, synthMusic, synthSfx } from './synth';
 
@@ -37,6 +38,7 @@ export class AudioEngine {
     ...STAGE2_MUSIC,
     ...STAGE3_MUSIC,
     ...STORM_MUSIC,
+    ...STAGE4_MUSIC,
   ]);
   readonly mixer = new SfxMixer();
   private ctx: AudioContext | null = null;

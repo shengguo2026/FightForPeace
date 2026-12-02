@@ -2423,3 +2423,44 @@ Open `http://localhost:5173/`. Every title shows **v0.31.1** in the corner.
 14. **Continue:** quit after *Shutters Down* (checkpoint 2), then use **Continue**: the run resumes there with the same aids, and Soren's withdrawal is still in the ledger.
 15. **Languages:** switch to 中文 and Deutsch: the stage screen, What's New, the briefing and the results have no English left over and no cut-off text.
 16. **Earlier stages unchanged:** Stage 3 and Storm over Qinglan play as before (the Lab's *Arena* list shows them as *Stage 3: …* and *Storm over Qinglan (full journey)*).
+
+## M31c · Stage 4 media, translation and polish (0.31.2)
+
+Stage 4 is complete with its own pictures, backdrops, music, Guide chapter, Academy lessons, Museum entries and Store previews, in English, 中文 and Deutsch.
+
+- **Chapters:** *Three Who Stand Between* plays before the briefing; *Truth Under Seal* and *A Road Chosen Freely* play after the epilogue cards. The two branch pictures appear only when that branch was completed in the run. Kael alone at the facility gate appears as a small picture at the start of his fight.
+- **Backdrops and music:** six Stage 4 places have their own backdrops; the *Burden of Blood* score replaces the Stage 3 stand-ins. Kael's music follows his three phases, and short stingers mark a checkpoint, the convoy release, a cleared arena, the recorder, a rider set down, a rival withdrawing, the originals authenticated and a branch.
+- **Guide, Academy, Museum, Store:** the Guide chapter *Protect the Chain*; Academy *Stage 4 Academy* (three lessons) and, after a clear, *Kael Matchup Lab*; the Museum's Stage 4 pictures, chapters, music and three pieces; the broker-trail dossier page; eight Stage 4 outfits as Coming soon.
+- **Wi-Fi aids:** the host chooses the Assisted aids in the lobby; any change clears both players' Ready, so the guest agrees by pressing Ready. Both PCs need 0.31.2 (older builds will not connect).
+
+### Get and start the build
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+(Before the merge, use `claude/project-thread-tvh1ky` instead of `main` in the checkout and pull lines.)
+
+### Test steps
+
+Open `http://localhost:5173/`. Every title shows **v0.31.2** in the corner.
+
+1. **Opening chapter:** with Stage 3 complete, **Play → Solo → Stage → Stage 4**, Next, page through What's New. *Three Who Stand Between* plays: three still scenes (the road bend, the travelers being treated, the courier at night) with subtitles and music. **Skip all chapters** leads to the briefing.
+2. **Briefing and Guide:** the briefing shows the Council transfer room, then the four seals. On the summary (Esc skips to it), press **Protect the Chain**: the Guide opens on that chapter (states, branches, rivals, warnings, Stability, live capture, Assisted). Back returns to the briefing.
+3. **Backdrops:** *Seals at the Gate* stands in the Council Transfer Yard (gate, white-and-green van). Check the trade road (`?stage=4&difficulty=medium&beat=2`), the waystation (`beat=4`), the broken road (`beat=7`) and the facility (`beat=12`): each has its own place.
+4. **Music:** the yard plays *Records in Transit*, fights switch to *Wheels under Pressure*, Soren's and Chen's fights to *Three Who Stand Together*. A checkpoint and a cleared arena play a short stinger.
+5. **Kael** (`?stage=4&difficulty=medium&beat=13`): a small picture of Kael alone at the gate appears with Soren's and Kael's lines; his music changes as his phases change.
+6. **Ending chapters:** after Kael and the epilogue cards, *Truth Under Seal* plays (custody, the four seals, three faded memories, the elder, Xu Lian's records), then *A Road Chosen Freely* (Kael at the window, then the archive box before dawn: a short moving clip if video is on in Settings, otherwise its stills). Complete *No One Left at the Waystation* in a run: the token picture appears at the start of the last chapter; complete *The Record Survives*: the recorder picture appears.
+7. **Title screen:** after a Stage 4 clear, the title screen shows the Changling road at dusk with *Records in Transit*.
+8. **Museum:** Pictures (key art, scenes, Kael's, Soren's and Chen Yue's portraits), Cinema (the three chapters play), Music (six cues), Collection (*The Four Seals* after a clear; the token and the recorder only after their branches; with both branches in one run the token's note says *People and Proof Preserved*). Investigation shows *The Broker Trail* page; nobody is named behind the broker.
+9. **Academy:** *Stage 4 Academy* has Convoy Interruption, Road Control and Break the Hold. *Kael Matchup Lab* is locked with *Opens after your first clear of Stage 4* until a clear, then has three lessons (block then punish, break free from a hold with one timed Guard, Exact Block and Combo Breaker).
+10. **Store:** Wardrobe shows the *Road and Convoy Guardian Outfit* and *Traveler's Homecoming Attire* for each hero as Coming soon.
+11. **Records:** after a rank-A clear, the Verified Passage emblem shows its own picture.
+12. **Wi-Fi aids (two PCs, both on 0.31.2):** host a lobby, pick Stage 4. The host sees three aid rows; the guest sees them read-only with *Being ready means you agree to them*. Both press Ready, then the host turns an aid on: both Ready marks clear. Ready again: the run starts with the aid (the results say Assisted on both PCs).
+13. **Last line:** with narration on (Settings), the last line of *A Road Chosen Freely* is spoken to the end before the results appear, with video on and with video off.
+14. **Languages:** switch to 中文 and Deutsch and repeat steps 1, 2, 6 and 8: subtitles, the Guide chapter, Museum names and descriptions are translated, with no cut-off text.
