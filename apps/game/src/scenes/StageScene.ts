@@ -127,6 +127,9 @@ const S2_WORKERS: Partial<
   },
 };
 
+/** M32a: sprite keys of the platform art, apart from the movers' and the scenery's ids. */
+const PLATFORM_ART = 900_000;
+
 const PROP_SCALE: Partial<Record<string, number>> = {
   handwheel: 0.3,
   workstaff: 0.9,
@@ -153,6 +156,18 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'electrolyte-drink': 0.26,
   'nut-bar': 0.26,
   'convoy-lunchbox': 0.3,
+  // M32a: the Stage 5 tools, Rovan's weapons (evidence) and the historical provisions; the
+  // bun was drawn at the 0.6 default, as large as a hero's head (Guo 2026-12-06).
+  'village-staff': 0.6,
+  'work-axe': 0.5,
+  'raider-saber': 0.45,
+  'wagon-hook': 0.7,
+  'rovan-pole': 0.7,
+  'rovan-saber': 0.45,
+  'grain-bun': 0.28,
+  'warm-tea': 0.26,
+  'sesame-cake': 0.26,
+  'communal-stew': 0.3,
 };
 
 export const VIEW_WIDTH = 1920;
@@ -257,6 +272,8 @@ export class StageScene extends Phaser.Scene {
   private sprites = new Map<number, Phaser.GameObjects.Sprite>();
   private itemSprites = new Map<number, Phaser.GameObjects.Sprite>();
   private propSprites = new Map<number, Phaser.GameObjects.Sprite>();
+  /** M32a: whether this arena's moving platforms are drawn as the reserve wagon. */
+  private wagonPlatforms = false;
   /** Placeholder weapons in the hands of heroes without weapon sheets (by fighter id). */
   private heldSprites = new Map<number, Phaser.GameObjects.Sprite>();
   private heldKeep = new Set<number>();
@@ -424,7 +441,9 @@ export class StageScene extends Phaser.Scene {
     this.boss = this.arena.bossView(snap.encounter, current, snap.frame);
     this.inArena = snap.encounter !== null;
     this.drawScenery(snap.environment, snap.frame, collision);
-    this.drawMoverArt(snap.shared);
+    this.wagonPlatforms = stage5Arena(snap.encounter);
+    this.sharedView.platformArt = this.wagonPlatforms && this.art.has('prop.s5-wagon');
+    this.drawMoverArt(snap.shared, snap.frame);
     // M24 shared systems (placeholder boxes and labels).
     this.sharedView.draw(snap.shared, current, snap.items, snap.frame, snap.environment.breakables);
     // M25 objectives (protected units, evidence cases, hostile channels, live grade).
@@ -553,7 +572,10 @@ export class StageScene extends Phaser.Scene {
     const art = new Set<string>();
     const scale = 0.62;
     // M27: corridors ridden on the mountain horse draw the Stage 3 horse sheets.
-    const horse = mountOf(CORRIDORS[p.corridor]!).id === 'mountain-horse';
+    // M32a: and the village lanes on the village horse (Stage 5 rider and raider sheets).
+    const mountId = mountOf(CORRIDORS[p.corridor]!).id;
+    const horse = mountId === 'mountain-horse' || mountId === 'village-horse';
+    const raider = mountId === 'village-horse' ? 'raidrider' : 'rider3';
     // M31a: the Council bike is the Stage 2 hero bike ridden in the Stage 3 outfit.
     const s3bike = mountOf(CORRIDORS[p.corridor]!).id === 'council-bike';
     for (const f of snap.current) {
@@ -612,9 +634,11 @@ export class StageScene extends Phaser.Scene {
       }
     }
     for (const e of p.enemies) {
-      const gallop = this.assets.sheet('enemy.rider3.sheet.mount-gallop') !== undefined;
+      const gallop = this.assets.sheet(`enemy.${raider}.sheet.mount-gallop`) !== undefined;
       const pick =
-        horse && !e.boss ? raiderHorseCell({ ...e, frame: snap.frame, gallop }) : enemyMountCell(e);
+        horse && !e.boss
+          ? raiderHorseCell({ ...e, frame: snap.frame, gallop }, raider)
+          : enemyMountCell(e);
       if (this.mountSprite(-1 - e.id, pick, fxToPixels(e.x), fxToPixels(e.z), scale)) {
         mountKeep.add(-1 - e.id);
         art.add(`e${e.id}`);
@@ -1098,7 +1122,7 @@ export class StageScene extends Phaser.Scene {
    * M27: the quarry movers drawn with the Stage 3 prop art (mine cart, the winch's cargo
    * net, the sliding cover panel); the warning band and labels stay in the shared view.
    */
-  private drawMoverArt(shared: SharedState | null): void {
+  private drawMoverArt(shared: SharedState | null, frame: number): void {
     for (const m of shared?.movers ?? []) {
       const art = m.tags.includes('cart')
         ? (['prop.s3-quarry', 0] as const)
@@ -1114,21 +1138,51 @@ export class StageScene extends Phaser.Scene {
                 : // M31a: the Stage 4 handcart (PROP-S4-ROADSIDE 2).
                   m.tags.includes('handcart')
                   ? (['prop.s4-roadside', 2] as const)
-                  : null;
+                  : // M32a: the Broken Wagon (VEH-S5-WAGON: 2 the covered wagon, 3 the same
+                    // wrecked), which stays where its run ended.
+                    m.tags.includes('wagon')
+                    ? (['prop.s5-wagon', m.phase === MoverPhase.Done ? 3 : 2] as const)
+                    : null;
       if (!art || !this.art.has(art[0])) continue;
       const meta = this.assets.sheet(art[0])?.sheet;
       const c = meta?.cells[art[1]];
       if (!meta || !c) continue;
       const sp = this.sprite(this.propSprites, m.id, art[0]);
-      sp.setVisible(m.phase !== MoverPhase.Done);
+      sp.setVisible(m.phase !== MoverPhase.Done || art[0] === 'prop.s5-wagon');
       sp.setTexture(art[0], art[1]);
       sp.setOrigin(0.5, c.foot / meta.cell);
       const h = fxToPixels(m.h);
-      sp.setScale(Math.max(0.3, h / Math.max(1, c.foot - c.y0)));
+      // The Broken Wagon's box is its bed (140 px); the covered wagon stands taller.
+      const tall = art[0] === 'prop.s5-wagon' ? 1.7 : 1;
+      sp.setScale(Math.max(0.3, (h * tall) / Math.max(1, c.foot - c.y0)));
       const z = fxToPixels(m.z) + fxToPixels(m.hd);
       sp.setPosition(fxToPixels(m.x), z);
       sp.setDepth(this.depthAt(z));
       sp.setTint(m.redirectedBy ? 0xb8ffc8 : 0xffffff);
+    }
+    // M32a: a Stage 5 moving platform is the reserve wagon with its team (VEH-S5-WAGON 0),
+    // which drew as a bare box (Guo 2026-12-06); it faces the way it travels.
+    for (const p of shared?.platforms ?? []) {
+      const sheet = 'prop.s5-wagon';
+      if (!this.wagonPlatforms || !this.art.has(sheet)) continue;
+      const meta = this.assets.sheet(sheet)?.sheet;
+      // The team steps between its two frames (0 and 1) while the wagon rolls (Guo
+      // 2026-12-06: the horses stood still); it stands on frame 0 while it waits.
+      const cell = p.moved !== 0 ? Math.floor(frame / 12) % 2 : 0;
+      const c = meta?.cells[cell];
+      if (!meta || !c) continue;
+      const sp = this.sprite(this.propSprites, PLATFORM_ART + p.id, sheet);
+      sp.setTexture(sheet, cell);
+      sp.setOrigin(0.5, c.foot / meta.cell);
+      // The wagon body (source x 20 to 290 of the 576-wide cell) spans the platform; the
+      // team pulls ahead of it, so the picture's centre sits 133 source pixels forward.
+      const scale = (fxToPixels(p.hw) * 2.7) / 270;
+      const dir = p.dir < 0 ? -1 : 1;
+      sp.setScale(scale);
+      const z = fxToPixels(p.z) + fxToPixels(p.hd);
+      sp.setPosition(fxToPixels(p.x) + dir * 133 * scale, z);
+      sp.setFlipX(dir < 0);
+      sp.setDepth(this.depthAt(fxToPixels(p.z) - fxToPixels(p.hd)));
     }
   }
 
@@ -1729,6 +1783,12 @@ function stage2AreaOf(
   // M31c: a Stage 4 arena, the broken-road corridor or an M31 Lab room of the same places.
   if (STAGE4_ROOM_AREA[id]) return `stage4.${STAGE4_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
+}
+
+/** M32a: a Stage 5 arena (the M32 Lab rooms and the village stage). */
+function stage5Arena(encounter: Encounter | null): boolean {
+  const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';
+  return encounter !== null && (id.startsWith('lab-m32') || id.startsWith('s5-'));
 }
 
 /** M27: whether the heroes wear the Stage 3 outfit (the M27 and M31 Lab rooms, horse and Council bike corridors). */

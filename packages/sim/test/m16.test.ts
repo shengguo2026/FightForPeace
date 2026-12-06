@@ -60,7 +60,15 @@ function strikeIn(w: World, slot: number, id: string, inFrames: number): void {
 
 describe('the four-hero roster (spec §7)', () => {
   test('four heroes in roster order, each a guardian; the twins share the twin tag', () => {
-    expect(HEROES.map((h) => h.id)).toEqual(['mountain', 'river', 'wind', 'fire']);
+    // M32: the two Stage 5 historical heroes follow the four founders (appended).
+    expect(HEROES.map((h) => h.id)).toEqual([
+      'mountain',
+      'river',
+      'wind',
+      'fire',
+      'young-sheng-guo',
+      'liang-zhen',
+    ]);
     for (const h of HEROES) expect(h.tags).toContain('guardian');
     expect(HEROES.filter((h) => h.tags.includes('twin')).map((h) => h.id)).toEqual([
       'wind',
@@ -85,8 +93,8 @@ describe('the four-hero roster (spec §7)', () => {
     }
   });
 
-  test('all six pairs start, each hero once', () => {
-    const ids = HEROES.map((h) => h.id);
+  test('all six founder pairs start, each hero once', () => {
+    const ids = HEROES.slice(0, 4).map((h) => h.id);
     let pairs = 0;
     for (let i = 0; i < ids.length; i += 1)
       for (let j = i + 1; j < ids.length; j += 1) {
@@ -271,7 +279,7 @@ describe("Reciprocal Handoffs and Twin Guardians' Accord", () => {
     const confluence = TEAM_FINISHERS.findIndex((f) => f.id === 'confluence');
     expect(TEAM_FINISHERS[accord]!.bossStrike).toBe(true);
     expect(TEAM_FINISHERS[confluence]!.bossStrike).toBe(false);
-    const ids = HEROES.map((h) => h.id);
+    const ids = HEROES.slice(0, 4).map((h) => h.id);
     for (const a of ids)
       for (const b of ids) {
         if (a === b) continue;

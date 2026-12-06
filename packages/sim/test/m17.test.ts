@@ -112,6 +112,23 @@ describe('M17 data: bike, kits, Road Rider and corridor', () => {
         'Convoy Break',
         "Warden's Passage",
       ],
+      // M32a: the Stage 5 historical heroes on village horses.
+      'young-sheng-guo': [
+        'Courier Palm',
+        'Lane-Turn Kick',
+        'Hedge Hop',
+        'Measured Lean',
+        'Relay Escort',
+        'Dawn Bell Ride',
+      ],
+      'liang-zhen': [
+        'Bridle Forearm',
+        'Bank-Sweep Strike',
+        'Ditch Hop',
+        'Stone Lean',
+        'Channel Ride',
+        'Current Ride',
+      ],
     };
     HEROES.forEach((h, i) => {
       const kit = mountedKit(i);

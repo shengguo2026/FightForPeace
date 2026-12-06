@@ -2552,3 +2552,80 @@ Use a test folder, for example `C:\Games`, and an older release zip you already 
 6. **Next release:** delete the new game folder entirely, unzip the same zip again (as if it were the next release) and start it. No *Copied the saves* line this time; your profile and Continue are still there.
 7. **Only once:** in Settings > Profile Data delete your profiles, close and start again: they do not come back from the old folder.
 8. **Languages:** switch to 中文 and Deutsch: the village corner and Settings > Profile Data show the new save place without cut-off text.
+
+## M32a · Stage 5 systems in the Combat Lab (0.32.0)
+
+What's new: the first of the three Stage 5 milestones (M32a systems, M32b journey, M32c Chronicle, Remix and media). Everything *The Bell Before Dawn* needs is playable in the **Combat Lab** with the approved Stage 5 art: the two historical heroes **Sheng Guo** (young) and **Liang Zhen** with their full kits, horse moves and the *Two Defenders* team attack; Rovan's six raiders (**False Merchant**, **Torch Saboteur**, **Wagon Guard**, **Mounted Raider**, **Route-Cutter Veteran**, **Field Captain**, each with a stronger variant); **Rovan Kest** in three phases with a withdrawal and a capture; the **Village Gate Staff**, **Carpenter's Work Axe**, **Raider Short Saber** and **Wagon Hook Pole**; the **Fire Bucket** against torch fires; the historical food; the **Reserve Wagon Passage**; the **Broken Wagon** with Liang's injury and the protected hand-over to Sheng; **Field Protector Support** in co-op; Qiao Lan running to the bell; and the **Relay Test Ride** on the village horses. No Stage 5 journey yet (M32b). The two historical heroes appear only in the Lab and (later) in Stage 5: the normal hero pickers still offer the four founders only.
+
+### Get and start the build
+
+To test the branch before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin claude/project-thread-e8u0n2
+git checkout claude/project-thread-e8u0n2
+git pull origin claude/project-thread-e8u0n2
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched (`pnpm dev` saves in the browser; the portable release keeps using `%LOCALAPPDATA%\FightForPeace\saves`).
+
+### Test steps
+
+Every room opens from the Lab: `http://localhost:5173/?lab`, press **F1**, pick the room in the **Arena** list (all start with "M32") and press **Restart**. The M32 rooms offer all five difficulties. Pick the hero with **F2** (Lab settings): *Player 1 hero* `young-sheng-guo` or `liang-zhen` (any founder works too), **F2** again to close, then **Restart**. Keys: move **W A S D**, attack **T**, jump **Y** (Z on QWERTZ), guard **G**, grab / pick up / interact **J**, Special **U** (with **D** forward, **A** backward), Ultimate **H**, Team Attack **B**. Player 2 joins with **Num 4** (arrows, Attack Num 4, Guard Num 1, Interact Num 3, Team Attack Num 0).
+
+1. **Version:** the corner shows 0.32.0.
+2. **Sheng Guo** (*M32 Lab: Two Defenders*, hero `young-sheng-guo`): light, precise open-hand strikes, short evasive steps, low sweeps. **Backward + U** (*Measured Reversal*) catches an attack and disarms; **U** is *Civic Arc*, **H** *Dawn Bell Accord*. He looks like the elder, but young: indigo work jacket, no beard. Every move has its own picture (nothing jumps back to the idle pose mid-move).
+3. **Liang Zhen** (same room, hero `liang-zhen`): heavier, rooted forearms and shoulder; **Backward + U** (*Returning Anchor*) turns into a throw. Height: Liang a little broader, both as tall as the founders.
+4. **Two Defenders:** Player 1 Sheng, Player 2 Liang (F2 *Player 2 hero* `liang-zhen`, join with Num 4). Stagger a raider, press **B**, then Player 2 **Num 0**: the team attack *Two Defenders* plays.
+5. **False Merchant** (*M32 Trial: False Merchant*): he walks in disguised (straw hat, bundle on the back) and cannot be hit; at combat start he throws off the hat and fights with a cudgel (overhead, side swing, low poke). On **Hard** the Ringleader appears.
+6. **Torch Saboteur** (*M32 Trial: Torch Saboteur*): quick jab, low kick, shove; he walks to a timber structure and holds the torch to it (warning bar). Hit him before the bar fills.
+7. **Wagon Guard** (*M32 Trial: Wagon Guard*): shield up, slow pole sweeps and thrusts, a shield bash; he covers another raider's action.
+8. **Mounted Raider** (*M32 Trial: Mounted Raider*, **Medium** or higher): he warns his lane and rides through on a chestnut horse (legs galloping). Hits lower only the horse's **Stability**; at zero he gets off safely and fights on foot with his pole. The horse is never hurt.
+9. **Route-Cutter Veteran** (*M32 Trial: Route-Cutter Veteran*): feints (a shoulder fake, a step-in fake), then the real angled cut; a low pole sweep.
+10. **Field Captain** (*M32 Trial: Field Captain*): staff strikes; he raises the whistle (*Formation Signal*, a whistle sound): any hit during it cancels the signal.
+11. **Historical tools** (*M32 Lab: Historical Tool Set*): pick up each weapon with **J**: the **staff** (thrusts and sweeps), the **axe** (slower; one hit opens the stacked timber, it cannot hurt the protected crate), the **saber** (one hand, fast) and the **hook pole** (long reach; hit the rolling log during its warning to send it back). Each weapon has its own stance, attacks and a walk with the weapon in hand (Sheng and Liang). Then repeat with a founder (`mountain`): the staff, axe and hook pole use the Hiking Staff, Wood Axe and Hookstaff pictures, the saber its own saber pictures, in both outfits.
+12. **Buckets against torches** (*M32 Lab: Buckets against Torches*): let a Torch Saboteur finish his torch: the storehouse catches fire and loses a state every few seconds. Pick up a **Fire Bucket** (**J**) and hit the burning structure with **T**: the fire goes out (splash sound).
+13. **Reserve wagon** (*M32 Lab: Reserve Wagon Passage*): the supply wagon rolls along the road; raiders try to damage it. It can be damaged but never destroyed. Fight on the wagon bed and beside it.
+14. **The Broken Wagon, solo Liang** (*M32 Lab: The Broken Wagon*, hero `liang-zhen`): bring Rovan below about half his Health: he goes to the wagon and pulls the pin (*Pull the Wagon Pin*, warning). Hit him during it to stop him; if he finishes, the wagon rolls down (warned, it hits nobody). When it has run, Liang is hurt and **Sheng takes over** (a short protected pause: nobody attacks, warning bars stop). Sheng's bars are the same share as Liang's were (never higher); a weapon Liang held is kept for later, food he held is set down. Qiao Lan runs along the back of the room.
+15. **The Broken Wagon, solo Sheng and co-op:** the same room with Sheng: he plays on, only the protected pause runs. In co-op (Player 1 Sheng, Player 2 Liang) Liang sits down on a crate and becomes the **supporter** (Liang's seated support picture).
+16. **Field Protector Support** (*M32 Lab: Field Protector Support*, co-op, Player 2 `liang-zhen`): at the start Liang becomes the supporter. Player 2 uses each action once with a direction plus **Num 4**: **Up** *Warn the Lane* (the next rider or log warning lasts twice as long), **Right** (forward) *Brace the Gate* (the gate takes no damage for a while), **Down** *Redirect the Debris* (the next rolling log turns back), **Left** (back) *Hand Over a Provision* (the Grain Bun is placed beside Sheng). **Num 1** cycles, **Num 4** alone uses the selected one. Each works only once; pressing too fast is refused.
+17. **Rovan, Mounted Road-Cutter** (*M32 Lab: Rovan, Mounted Road-Cutter*): he rides warned lane passes with the long hooked pole (dark horse, galloping legs). When the horse's Stability runs out, or at 70 % Health, he gets off safely and the boss bar shows *Convoy Weapon Control*.
+18. **Rovan, Convoy Weapon Control** (*M32 Lab: Rovan, Convoy Weapon Control*): saber lane cuts, a backhand, a thrust feint; below 55 % he goes for the wagon pin. At 35 % he **withdraws**: he runs off with the records under his arm (legs running, not sliding).
+19. **Rovan, Last Stand** (*M32 Lab: Rovan, Road-Cutter's Last Stand*): coat off, empty hands: rough jabs, hooks, elbows, a leg trip, a shoulder shove, rough clinches (escape with **G**), exact blocks and one Combo Breaker.
+20. **The whole fight** (*The Road-Cutter Stopped (I)*, then *(II)*): room I ends with his withdrawal at 35 %; room II starts him in the Last Stand. A Resolve break at or below 25 % is the clean surrender (one knee, drops the saber, hands raised, bound, seated); Health 0 is the forced capture. His saber and pole stay on the ground as evidence (each its own picture, labelled *Evidence: nobody may take it*), never as pickups.
+21. **Old Village Raiders** (*M32 Lab: Old Village Raiders*): try Easy, Medium, Extreme and Ultimate: more roles appear with the difficulty. Capture some raiders: those who flee run off with their legs moving; captured ones sit with bound wrists.
+22. **Relay Test Ride** (Arena list: *Relay Test Ride (mounted pursuit, greybox)*): Sheng or Liang on the village horse (gallop, lanes, carts, a gate, two checkpoints). Mounted Raiders come from behind and ahead on their horses. Run the Stability out on purpose: the hero gets off safely and finishes on foot. Try co-op too.
+23. **Food:** Steamed Grain Bun (Health), Warm Tea (Defense), Sesame Cake (Attack Bar), Communal Stew (a little of all three): walk over them when hurt; they stay on the ground when you are full.
+24. **Sounds:** in the Lab sound panel pick the group **Stage 5 · stage5** and listen to the 30 new sounds (staff, axe, saber and hook, flint and fire, bucket, whistle, bell, wagon, support, food). In play the weapon swings, hits, whistle, food and weapon breaks use them.
+25. **Languages:** in Deutsch and 简体中文 the hero, move, raider, weapon, food and room names are translated; the heroes read 盛国 and 梁震, Rovan's phases 马上截路者 / 夺械控车 / 截路者的最后一搏 and *Der berittene Straßenräuber / Herr der Konvoiwaffen / Das letzte Gefecht des Straßenräubers*.
+26. **Hero pickers:** Play, the Academy, Records, Preview and Wi-Fi still offer only the four founders; Sheng and Liang appear only in the Lab settings.
+27. **Earlier stages unchanged:** play a Stage 4 room (`?stage=4&difficulty=medium&beat=2`) and an M31 Lab room: nothing should feel different from 0.31.2.
+
+Write down anything that looks too big or too small, any pose that looks wrong (Stage 5 kits were fitted once from their idles), any sound that is wrong or too loud, and any room that is too hard or too easy.
+
+### M32a retest after Guo's findings (2026-12-06)
+
+Same commands as above (`git pull` on the branch first if you already have it). Answers to the questions: Sheng and Liang do have an Ultimate (**H** with a full bar: Sheng's *Dawn Bell Accord*, Liang's *Stone Guides the Current*); Rovan's dropped saber and pole are evidence by design (Stage 5 spec §11.2), never pickups; Qiao Lan is a noncombatant who only runs to the bell when the wagon breaks, so she cannot be hit or rescued in this room.
+
+1. **Sizes** (*M32 Trial: False Merchant*, hero `young-sheng-guo`, then `liang-zhen`): walk, run, attack, guard, get hit and pick up each weapon in *Historical Tool Set*: the hero keeps one size throughout (with and without a weapon). The merchant keeps his size when he reveals, attacks, is hit and sits bound. The Grain Bun is a small bun, not head-sized.
+2. **Attacks:** press **T** several times with Sheng and with Liang: each hit now shows the wind-up, the full strike with the arm extended, and the return (not only a wave of the hand).
+3. **Reserve wagon** (*M32 Lab: Reserve Wagon Passage*): the moving platform is the covered wagon with its two horses (named *Reserve wagon (ride along)*); the horses face the way it travels.
+4. **Broken Wagon** (*M32 Lab: The Broken Wagon*, also *Convoy Weapon Control* and *Road-Cutter Stopped (I)*): the covered wagon stands at the right (*Covered wagon (pinned)*); no empty ring and no dark dot. When Rovan pulls the pin it rolls (*Runaway wagon*, red outline while it runs) and stays there wrecked.
+5. **Rovan's horse** (*Rovan, Mounted Road-Cutter*): knock him off the horse: the horse does not come back; he stands up and points before the saber phase.
+6. **Evidence:** when Rovan drops his weapons, the saber and the hooked pole lie on the ground once each, labelled *Evidence: nobody may take it*; the boss bar says *dropped as evidence, nobody may take it*.
+7. **Known art limit:** in *Convoy Weapon Control* Rovan's idle and walk pictures still show the hooked pole in his hand although he fights with the saber (every delivered idle and walk picture includes it); a redraw is listed for the M33 picture review.
+8. **Second retest** (after Guo's second findings): in *Reserve Wagon Passage* the two horses step while the wagon rolls (two frames, a walk at the wagon's slow pace) and stand still while it waits; Liang keeps his size when hit; Qiao Lan stands a little shorter than Sheng.

@@ -2,6 +2,8 @@ import { fx } from '../math/fixed';
 import { dealDamage } from './damage';
 import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
 import { logOpened, opensAtOnce, propertyIncident, strikeMovers } from '../shared/scenery';
+import { capPower, douse, recordChange, spared, structureHolds } from '../shared/m32';
+import { m32Hooks } from '../shared/m32state';
 import {
   BreakState,
   DefEvent,
@@ -98,6 +100,9 @@ export function createEnvironment(layout: StageLayout): Environment {
       ...(b.tags && b.tags.length > 0 ? { tags: [...b.tags] } : {}),
       ...(b.property ? { property: b.property } : {}),
       ...(b.cluster ? { cluster: b.cluster } : {}),
+      ...(b.name ? { name: b.name } : {}),
+      ...(b.unbreakable ? { unbreakable: true } : {}),
+      ...(b.burn ? { burn: b.burn } : {}),
     })),
     hazards: layout.hazards.map((h) => ({
       id: id++,
@@ -222,6 +227,12 @@ export function strikeScenery(
     if (b.state === BreakState.Broken || att.propHits.includes(b.id)) continue;
     if (box.x0 >= b.x + b.hw || box.x1 <= b.x - b.hw || box.y0 >= b.h) continue;
     if (Math.abs(box.z - b.z) > box.depth + b.hd) continue;
+    // M32: a Fire Bucket puts a fire out and never damages; the work axe spares protected,
+    // objective and required property.
+    if (douse(world, att, b) || spared(world, att, b)) {
+      att.propHits.push(b.id);
+      continue;
+    }
     // M24: a tool whose `opens` lists one of its tags breaks it at once (pry bar, tire iron).
     if (b.tags && opensAtOnce(world, att, b)) {
       att.propHits.push(b.id);
@@ -242,7 +253,11 @@ export function strikeScenery(
 export function addBreakPower(world: World, id: number, power: number, by: number): void {
   const b = world.environment.breakables.find((x) => x.id === id);
   if (!b || b.state === BreakState.Broken) return;
+  // M32: a braced gate or an unbreakable structure at its cap holds.
+  if (world.m32 && structureHolds(world, b)) return;
+  const before = b.state;
   b.power += power;
+  capPower(b);
   const [loose, critical, broken] = b.thresholds;
   b.state =
     b.power >= broken
@@ -253,6 +268,8 @@ export function addBreakPower(world: World, id: number, power: number, by: numbe
           ? BreakState.Loosened
           : BreakState.Intact;
   log(world, EnvEvent.Break, by, b.id, 0, power, b.state);
+  // M32: every state change is recorded with its source (hero, enemy, canon).
+  if (world.m32) recordChange(world, b, by, before);
   // M24: protected property damaged by a hero is an avoidable incident (once per cluster).
   if (b.property) propertyIncident(world, b, by);
   if (b.state !== BreakState.Broken || b.spawned || b.fragment < 0) return;
@@ -424,3 +441,5 @@ export function hazardStrike(
   log(world, EnvEvent.HazardHit, t.id, prop, 0, dmg, 0);
   return true;
 }
+
+m32Hooks.addPower = addBreakPower;

@@ -4,7 +4,12 @@ import { type Encounter, type Fighter, HazardPhase, MoveState, type World } from
 import { LAB_LAYOUT } from '../world/stage';
 import { ARENAS, DIFFICULTIES, livingHeroes, profileOf } from './data';
 import { VIEW_WIDTH } from './director';
-import { newBossState, spawnEnemy, startPhase } from './boss';
+import { newBossState, resumeBoss, spawnEnemy, startPhase } from './boss';
+import { setupM32 } from '../shared/m32';
+import { m32Hooks } from '../shared/m32state';
+import { PassPhase } from '../shared/state';
+
+m32Hooks.spawn = spawnEnemy;
 import { sweepBodies } from './ai';
 import { nonCombatant } from '../combat/damage';
 import { ENEMIES } from '../combat/roster';
@@ -61,6 +66,7 @@ export function setupArena(world: World): void {
   const p1 = world.bodies.find((b) => b.team === 'hero' && b.slot === 0);
   if (p1) p1.x = fx(arena.heroX);
   updateView(world);
+  setupM32(world);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */
@@ -134,7 +140,8 @@ export function fighting(world: World): Fighter[] {
       b.team === 'enemy' &&
       profileOf(b) &&
       !b.ko &&
-      !nonCombatant(b) &&
+      // M32: a disguised raider (the False Merchant) still counts until he reveals.
+      (!nonCombatant(b) || (b.ext?.disguised ?? false)) &&
       !profileOf(b)!.noncombatant,
   );
 }
@@ -173,8 +180,17 @@ function spawnWave(world: World, n: number): void {
       enc.boss = newBossState(f);
       // M27 Lab rooms may start a boss in a later phase, at that phase's Health.
       const start = Math.min(e.phase ?? 0, boss.phases.length - 1);
-      if (start > 0) f.health = Math.trunc((f.maxHealth * boss.phases[start]!.from) / 100);
-      startPhase(world, f, start);
+      // M32: a resumed boss continues from the carried record (nothing refills).
+      const carried = e.resume && world.m32?.carried && world.m32.carried.kit === f.hero;
+      const phase = carried ? Math.min(world.m32!.carried!.phase, boss.phases.length - 1) : start;
+      // M32: a 'ride' boss started past his mounted phase is already on foot.
+      if (phase > 0 && boss.phases[0]!.require === 'ride' && f.ext?.rider)
+        f.ext.rider.phase = PassPhase.Dismounted;
+      if (carried) resumeBoss(world, f);
+      else {
+        if (start > 0) f.health = Math.trunc((f.maxHealth * boss.phases[start]!.from) / 100);
+        startPhase(world, f, start);
+      }
       intercepted(world, f);
     }
   }

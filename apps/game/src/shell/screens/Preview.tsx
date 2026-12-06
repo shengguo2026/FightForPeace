@@ -5,7 +5,7 @@ import { PromptText } from '../../ui/InputPrompt';
 import { dt, heroName, locale, t, type TextId } from '../../text/i18n';
 import type { PreviewView } from '../../academy/runner';
 import type { Shell } from '../shell';
-import { HERO_ROSTER } from '../shell';
+import { PICKER_ROSTER } from '../shell';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen } from '../ui';
 import { actionInput, ctx0 } from './Academy';
@@ -115,7 +115,7 @@ export function MoveListScreen({ shell }: { shell: Shell }) {
           <Choice
             label={t('academy.hero')}
             value={hero}
-            options={HERO_ROSTER.map((h) => ({ value: h as string, label: heroName(h) }))}
+            options={PICKER_ROSTER.map((h) => ({ value: h as string, label: heroName(h) }))}
             testId="movelist-hero"
             autofocus
             onChange={(h) => (shell.practice.value = { ...set, hero: h, trial: [] })}

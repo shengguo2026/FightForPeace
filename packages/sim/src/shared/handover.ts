@@ -12,7 +12,9 @@ import { fx } from '../math/fixed';
 import { type Fighter, type FrameInput, ItemState, MoveState, type World } from '../world/types';
 import { ActionBit } from '../input/bits';
 import { WEAPONS } from '../combat/armory';
-import { HEROES, heroIndex, kitOf } from '../combat/roster';
+import { HEROES, heroHealth, heroIndex, kitOf } from '../combat/roster';
+import { M32Event, ensureM32, m32Hooks, m32Log } from './m32state';
+import { Support, chooseSupport, stage5Support, supportSet } from './m32';
 import { defaultLoadout } from '../combat/loadout';
 import { claim, spawnItem } from '../combat/held';
 import { enter, toActionable } from '../combat/reactions';
@@ -30,14 +32,26 @@ function mapped(value: number, max: number, nextMax: number): number {
  * Hands the slot's control to hero `id`. Returns false when the slot has no hero or the
  * hero is unknown. Deterministic and checkpoint-safe (everything stays in the world).
  */
-export function handOver(world: World, slot: number, id: string): boolean {
+export function handOver(
+  world: World,
+  slot: number,
+  id: string,
+  opts: { protect?: number } = {},
+): boolean {
   const f = world.bodies.find((b) => b.team === 'hero' && b.slot === slot);
   const hero = heroIndex(id);
   if (!f || hero < 0 || !HEROES[hero]) return false;
   const s = ensureShared(world);
-  // The held item moves into the slot's single-use cache.
+  // The held item moves into the slot's single-use cache. M32 (lesson T3, review 17 reading
+  // b): food is never carried over; a held provision is set down where the hero stands.
   const held = f.item !== 0 ? world.items.find((i) => i.id === f.item) : undefined;
-  if (held) {
+  if (held && opts.protect !== undefined && WEAPONS[held.def]?.provision) {
+    held.state = ItemState.Ground;
+    held.holder = 0;
+    held.y = 0;
+    f.item = 0;
+    m32Log(world, M32Event.ProvisionDropped, held.id);
+  } else if (held) {
     const def = WEAPONS[held.def];
     s.caches = s.caches.filter((c) => c.slot !== slot);
     s.caches.push({
@@ -55,10 +69,12 @@ export function handOver(world: World, slot: number, id: string): boolean {
   }
   f.wkit = -1;
   f.breakPending = false;
-  // Health, Defense and the Attack Bar map by percentage (the new maxima are the same today;
-  // the mapping keeps a future hero with other maxima honest). Never upwards.
+  // Health, Defense and the Attack Bar map by percentage of the new hero's maxima (M32:
+  // Liang Zhen's Health maximum is higher than Sheng's). Never upwards.
   const maxHealth = f.maxHealth;
-  f.health = Math.max(1, mapped(f.health, maxHealth, f.maxHealth));
+  const nextMax = heroHealth(hero);
+  f.health = Math.max(1, mapped(f.health, maxHealth, nextMax));
+  f.maxHealth = nextMax;
   f.defense = mapped(f.defense, 100, 100);
   f.meter = mapped(f.meter, METER.max, METER.max);
   // Combo and temporary states clear.
@@ -72,6 +88,11 @@ export function handOver(world: World, slot: number, id: string): boolean {
   f.loadout = [...defaultLoadout(kitOf(f))];
   world.playerLoadout[slot] = [...f.loadout];
   sharedLog(world, SharedEvent.HandOver, f.id, hero);
+  // M32: the protected transition (every fighter holds, channels pause, the announcement).
+  if (opts.protect !== undefined) {
+    ensureM32(world).protectUntil = world.frame + opts.protect;
+    m32Log(world, M32Event.Protected, f.id, opts.protect);
+  }
   return true;
 }
 
@@ -106,15 +127,23 @@ export const SUPPORT_ACTIONS = [
 const SUPPORT = { heal: 60, delay: 300, stagger: 40, range: fx(500) };
 
 /** Makes the slot's hero a non-mobile supporter with `count` one-shot actions. */
-export function becomeSupporter(
-  world: World,
-  slot: number,
-  count = SUPPORT_ACTIONS.length,
-): boolean {
+export function becomeSupporter(world: World, slot: number, count?: number): boolean {
   const f = world.bodies.find((b) => b.team === 'hero' && b.slot === slot);
   if (!f) return false;
   const e = extOf(world, f);
-  e.support = { used: 0, count: Math.min(count, SUPPORT_ACTIONS.length) };
+  const set = supportSet(world);
+  e.support = { used: 0, count: Math.min(count ?? set.length, set.length) };
+  // M32: a held weapon is set down (the supporter takes no part in the fight).
+  if (world.m32 && f.item !== 0) {
+    const it = world.items.find((i) => i.id === f.item);
+    if (it) {
+      it.state = ItemState.Ground;
+      it.holder = 0;
+      it.y = 0;
+    }
+    f.item = 0;
+    f.wkit = -1;
+  }
   toActionable(f);
   sharedLog(world, SharedEvent.SupportAction, f.id, -1);
   return true;
@@ -135,6 +164,19 @@ export function stepSupporter(world: World, f: Fighter, input: FrameInput): bool
   f.vx = 0;
   f.vz = 0;
   f.state = MoveState.Idle;
+  // M32: an arena with its own support set uses the Stage 5 selection (direction plus
+  // Attack, or Guard to cycle); each action once, never in rapid repeat.
+  const set = supportSet(world);
+  if (world.m32 && set.some((k) => k >= Support.WarnLane)) {
+    const pick = chooseSupport(world, f, input, sup.used, sup.count);
+    if (pick === -2) sharedLog(world, SharedEvent.Refused, f.id);
+    if (pick < 0) return true;
+    sup.used |= 1 << pick;
+    const kind = set[pick]!;
+    if (!stage5Support(world, f, kind)) placeholder(world, f, kind);
+    sharedLog(world, SharedEvent.SupportAction, f.id, kind);
+    return true;
+  }
   if ((input.pressed & ActionBit.Attack) === 0) return true;
   let next = -1;
   for (let i = 0; i < sup.count; i += 1)
@@ -148,6 +190,13 @@ export function stepSupporter(world: World, f: Fighter, input: FrameInput): bool
   }
   sup.used |= 1 << next;
   const kind = SUPPORT_ACTIONS[next]!;
+  placeholder(world, f, kind);
+  sharedLog(world, SharedEvent.SupportAction, f.id, kind);
+  return true;
+}
+
+/** The M24 placeholder actions (heal, guard, delay, stagger). */
+function placeholder(world: World, f: Fighter, kind: number): void {
   const partner = world.bodies.find((b) => b.team === 'hero' && b.id !== f.id && !b.ko);
   if (kind === SupportAction.Heal && partner)
     partner.health = Math.min(partner.maxHealth, partner.health + SUPPORT.heal);
@@ -164,6 +213,7 @@ export function stepSupporter(world: World, f: Fighter, input: FrameInput): bool
       enter(t, MoveState.Hitstun, SUPPORT.stagger);
     }
   }
-  sharedLog(world, SharedEvent.SupportAction, f.id, kind);
-  return true;
 }
+
+m32Hooks.handOver = handOver;
+m32Hooks.supporter = becomeSupporter;

@@ -67,7 +67,7 @@ describe('M24 registry order and data (rule 2)', () => {
     // (M25 appends its test room after them, M27 its Stage 3 rooms.)
     const lab = ARENAS.findIndex((a) => a.id.startsWith('lab-m24-'));
     const after = ARENAS.slice(lab).filter(
-      (a) => !/^(lab-m2[57]-|lab-m31-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.)/.test(a.id),
+      (a) => !/^(lab-m2[57]-|lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.)/.test(a.id),
     );
     expect(after.every((a) => a.id.startsWith('lab-m24-'))).toBe(true);
     expect(after.length).toBe(9);

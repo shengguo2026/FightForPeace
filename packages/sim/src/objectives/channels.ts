@@ -18,6 +18,7 @@ import { Intervention } from '../world/stage';
 import { RobotState } from '../shared/state';
 import { Aid, MoveState, type Fighter, type World } from '../world/types';
 import { fx } from '../math/fixed';
+import { channelAgainst, namedBreakable, protecting, structureDone } from '../shared/m32';
 import {
   CaseState,
   ChannelPhase,
@@ -61,6 +62,8 @@ function free(world: World, f: Fighter): boolean {
 function targetLocked(world: World, i: number): boolean {
   const o = world.objectives!;
   const d = objectiveDefs(world)!.channels[i]!;
+  // M32: a structure is done once Broken (or at its cap).
+  if (d.breakable !== undefined) return structureDone(world, d.breakable);
   return d.unit
     ? (o.units[d.target]?.locked ?? true)
     : (o.cases[d.target]?.state ?? CaseState.Sealed) === CaseState.Sealed;
@@ -96,8 +99,21 @@ function complete(world: World, i: number): void {
   const o = world.objectives!;
   const d = objectiveDefs(world)!.channels[i]!;
   const c = o.channels[i]!;
+  const actor = c.actor;
   c.phase = ChannelPhase.Done;
   release(c);
+  // M32: against a structure, one state (and fire, when it burns); the channel is offered
+  // again after its cooldown while the structure stands.
+  if (d.breakable !== undefined) {
+    channelAgainst(world, d.breakable, actor);
+    objectiveLog(world, ObjEvent.ChannelDone, i, d.breakable);
+    if (!structureDone(world, d.breakable)) {
+      c.phase = ChannelPhase.Idle;
+      c.progress = 0;
+      c.readyAt = world.frame + d.cooldown;
+    }
+    return;
+  }
   if (d.unit) {
     const u = o.units[d.target]!;
     if (!u.locked) u.count += 1;
@@ -146,6 +162,8 @@ export function stepChannels(world: World): void {
   const o = world.objectives;
   const defs = objectiveDefs(world);
   if (!o || !defs) return;
+  // M32: the protected hand-over transition holds every channel's progress.
+  if (protecting(world)) return;
   const paused = pausedChannel(world);
   o.channels.forEach((c, i) => {
     if (c.phase === ChannelPhase.Done || c.phase === ChannelPhase.Closed) return;
@@ -215,7 +233,12 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
   const defs = objectiveDefs(world)!;
   const d = defs.channels[i]!;
   const c = o.channels[i]!;
-  const tx = d.unit ? o.units[d.target]!.x : fx(defs.cases[d.target]!.x);
+  const tx =
+    d.breakable !== undefined
+      ? (namedBreakable(world, d.breakable)?.x ?? fx(d.x))
+      : d.unit
+        ? o.units[d.target]!.x
+        : fx(defs.cases[d.target]!.x);
   if (c.phase === ChannelPhase.Approach) {
     if (!walkTo(f, prof, fx(d.x), fx(d.z), SPOT_X, SPOT_Z)) return true;
     c.phase = ChannelPhase.Working;

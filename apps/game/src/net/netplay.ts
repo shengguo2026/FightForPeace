@@ -27,6 +27,7 @@ import {
   PROXY_GRACE_FRAMES,
   type World,
   HEROES,
+  PICKABLE_HEROES,
   cheatRegistryHash,
   heroOf,
   rulesHash,
@@ -37,6 +38,8 @@ import type { Shell } from '../shell/shell';
 export const ROOM_API = '/__ffp/room';
 export const DEFAULT_ROOM_PORT = 7350;
 const ROSTER: readonly string[] = HEROES.map((h) => h.id);
+/** M32a: the heroes a Wi-Fi player may pick (historical heroes excluded). */
+const PICKS: readonly string[] = PICKABLE_HEROES;
 /** A game connected to its partner's room tries again this often after losing it. */
 const RECONNECT_MS = 2000;
 
@@ -356,7 +359,7 @@ export class NetPlay {
 
   private preferredHero(): string {
     const last = this.shell.active.value?.lastHeroes[0];
-    return last && ROSTER.includes(last) ? last : 'mountain';
+    return last && PICKS.includes(last) ? last : 'mountain';
   }
 
   // --- the lobby -----------------------------------------------------------------------
@@ -469,7 +472,7 @@ export class NetPlay {
           return;
         }
         this.guestHello = { loadouts: m.loadouts, facing: m.facing };
-        const free = ROSTER.find((h) => h !== l.players[0]?.hero) ?? 'river';
+        const free = PICKS.find((h) => h !== l.players[0]?.hero) ?? 'river';
         const next: LobbyState = {
           ...l,
           players: [

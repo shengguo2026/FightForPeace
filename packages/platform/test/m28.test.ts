@@ -1,5 +1,6 @@
 import {
   HEROES,
+  PICKABLE_HEROES,
   MoveState,
   claim,
   createWorld,
@@ -353,7 +354,8 @@ describe('M28 playtest fixes', () => {
     for (const outfit of ['base', 's3'] as const) {
       const pick = new SpritePicker(reg);
       pick.setOutfit(outfit);
-      for (const h of HEROES) {
+      // M32a: the historical heroes never hold the Hookstaff (Stage 5 weapons only).
+      for (const h of HEROES.filter((x) => PICKABLE_HEROES.includes(x.id))) {
         const w = createWorld(1, { heroes: [h.id, 'river'] });
         const f = heroOf(w, 0)!;
         claim(w, f, spawnItem(w, weaponIndex('quarry-hookstaff'), f.x, f.z));

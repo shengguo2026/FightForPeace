@@ -2,6 +2,7 @@
  * M24 scenery engine: moving hazards (E2), tagged scenery and tool permissions with
  * property incidents (E3) and moving platforms (E4). Authored, deterministic, never lethal.
  */
+import { debrisCalled, moverFinished, warnBonus } from './m32';
 import { fx } from '../math/fixed';
 import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
 import { WEAPONS } from '../combat/armory';
@@ -121,10 +122,11 @@ export function stepMovers(world: World): void {
         continue;
       }
       m.released -= 1;
-      m.phaseFrame = 0;
+      m.phaseFrame = -warnBonus(world, m.warn);
       m.phase = MoverPhase.Warn;
       m.redirectedBy = 0;
       m.hitIds = [];
+      debrisCalled(world, m);
       sharedLog(world, SharedEvent.MoverWarn, m.id);
       placeMover(m);
       continue;
@@ -142,14 +144,18 @@ export function stepMovers(world: World): void {
       m.phaseFrame = 0;
       if (m.phase === MoverPhase.Rest) {
         m.phase = MoverPhase.Warn;
+        m.phaseFrame = -warnBonus(world, m.warn);
         m.redirectedBy = 0;
         m.hitIds = [];
+        debrisCalled(world, m);
         sharedLog(world, SharedEvent.MoverWarn, m.id);
       } else if (m.phase === MoverPhase.Warn) {
         m.phase = MoverPhase.Active;
       } else {
         m.done += 1;
         m.phase = m.cycles > 0 && m.done >= m.cycles ? MoverPhase.Done : MoverPhase.Rest;
+        // M32: a triggered run that ended starts its listeners (the injury, story actors).
+        if (m.trigger) moverFinished(world, m);
       }
     }
     placeMover(m);
@@ -205,7 +211,8 @@ export function moverHits(world: World): void {
   const s = world.shared;
   if (!s) return;
   for (const m of s.movers) {
-    if (m.phase !== MoverPhase.Active) continue;
+    // M32: a harmless mover (the Broken Wagon) never strikes a person.
+    if (m.phase !== MoverPhase.Active || m.harmless) continue;
     for (const t of [...world.bodies].sort((a, b) => a.id - b.id)) {
       if (m.hitIds.includes(t.id) || nonCombatant(t)) continue;
       // Redirected cargo is turned against the hostiles: it never strikes a hero.

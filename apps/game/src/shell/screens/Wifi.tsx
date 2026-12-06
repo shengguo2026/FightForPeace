@@ -5,7 +5,7 @@ import { difficultyName, heroName, locale, stageName, t, type TextId } from '../
 import { PLAYER_COLORS, PromptText } from '../../ui/InputPrompt';
 import { DEFAULT_ROOM_PORT } from '../../net/netplay';
 import { onlineArt } from '../../scenes/onlineArt';
-import { HERO_ROSTER, type Shell } from '../shell';
+import { PICKER_ROSTER, type Shell } from '../shell';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen } from '../ui';
 
@@ -244,7 +244,7 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
               <Choice
                 label={t('net.hero')}
                 value={p.hero ?? 'mountain'}
-                options={HERO_ROSTER.filter((h) => h !== other?.hero).map((h) => ({
+                options={PICKER_ROSTER.filter((h) => h !== other?.hero).map((h) => ({
                   value: h,
                   label: heroName(h),
                 }))}

@@ -139,7 +139,51 @@ mounts:
     tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
     hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
 
-# Road Rider: the Lane-Pressure Pursuer. Rider-delivered attacks only; no ramming.
+  # Road Rider: the Lane-Pressure Pursuer. Rider-delivered attacks only; no ramming.
+  # M32a (Stage 5 §12): the village horse the heroes ride in the Reserve Relay Ride and
+  # the raider horse of the Mounted Raiders (the enemy horse's numbers are its profile's
+  # mount; this row names it in the catalogue). Both set the rider down safely at zero
+  # Stability; neither is ever harmed or used as a collision weapon. STEADYRIDE reaches the
+  # player horses only.
+  - id: village-horse
+    name: Village Horse
+    plates: [QL-01, QL-02]
+    kind: horse
+    atZero: dismount
+    fallback: 3
+    speed: { base: 7, min: 4, max: 10, accel: 0.18, brake: 0.45 }
+    steer: 6
+    laneDrift: 1
+    assistDrift: 3
+    stability: 110
+    recover: { delay: 150, every: 6, amount: 1 }
+    wobble: 18
+    impact: { barrier: 20, gate: 25, push: 60 }
+    crash: 60
+    protect: 120
+    rescue: { window: 180, x: 220, z: 140, restore: 40 }
+    tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
+    hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
+  - id: raider-horse
+    name: Raider Horse
+    plates: [RK-03, RK-05]
+    kind: horse
+    atZero: dismount
+    fallback: 3
+    speed: { base: 8, min: 5, max: 11, accel: 0.2, brake: 0.4 }
+    steer: 6
+    laneDrift: 1
+    assistDrift: 3
+    stability: 100
+    recover: { delay: 150, every: 6, amount: 1 }
+    wobble: 18
+    impact: { barrier: 20, gate: 25, push: 60 }
+    crash: 60
+    protect: 120
+    rescue: { window: 180, x: 220, z: 140, restore: 40 }
+    tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
+    hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
+
 roadRider:
   id: road-rider
   name: Road Rider
@@ -515,6 +559,152 @@ heroes:
         evade: { from: 1, to: 64 },
       }
 
+  # M32a (Stage 5 §12.1): the historical heroes' compact mounted mapping (direction, T, Z,
+  # G, U, H) on the village horse, drawn from their seven horse sheets. Combat Lab candidates.
+  young-sheng-guo:
+    - {
+        id: courier-palm,
+        name: Courier Palm,
+        slot: neutral,
+        startup: 6,
+        active: 3,
+        recovery: 12,
+        reach: { x: 130, z: 105 },
+        damage: 30,
+        stability: 30,
+        meter: 55,
+      }
+    - {
+        id: lane-turn-kick,
+        name: Lane-Turn Kick,
+        slot: directional,
+        startup: 9,
+        active: 5,
+        recovery: 17,
+        reach: { x: 150, near: 50, far: 200 },
+        damage: 36,
+        stability: 36,
+        meter: 65,
+        miss: 28,
+      }
+    - {
+        id: hedge-hop,
+        name: Hedge Hop,
+        slot: hop,
+        startup: 0,
+        active: 0,
+        recovery: 3,
+        evade: { from: 2, to: 13 },
+      }
+    - {
+        id: measured-lean,
+        name: Measured Lean,
+        slot: lean,
+        startup: 0,
+        active: 12,
+        recovery: 12,
+        evade: { from: 1, to: 12 },
+        restore: 16,
+      }
+    - {
+        id: relay-escort,
+        name: Relay Escort,
+        slot: special,
+        startup: 14,
+        active: 6,
+        recovery: 20,
+        reach: { x: 160, z: 110 },
+        damage: 44,
+        stability: 40,
+        meter: 60,
+        seek: partner,
+        guard: 120,
+      }
+    - {
+        id: dawn-bell-ride,
+        name: Dawn Bell Ride,
+        slot: ultimate,
+        startup: 18,
+        active: 26,
+        recovery: 16,
+        radius: 760,
+        damage: 80,
+        stability: 75,
+        guard: 150,
+        evade: { from: 1, to: 60 },
+      }
+  liang-zhen:
+    - {
+        id: bridle-forearm,
+        name: Bridle Forearm,
+        slot: neutral,
+        startup: 7,
+        active: 4,
+        recovery: 14,
+        reach: { x: 135, z: 105 },
+        damage: 44,
+        stability: 34,
+        meter: 60,
+      }
+    - {
+        id: bank-sweep-strike,
+        name: Bank-Sweep Strike,
+        slot: directional,
+        startup: 10,
+        active: 5,
+        recovery: 20,
+        reach: { x: 150, near: 50, far: 200 },
+        damage: 50,
+        stability: 40,
+        meter: 70,
+        miss: 36,
+      }
+    - {
+        id: ditch-hop,
+        name: Ditch Hop,
+        slot: hop,
+        startup: 0,
+        active: 0,
+        recovery: 5,
+        evade: { from: 3, to: 12 },
+      }
+    - {
+        id: stone-lean,
+        name: Stone Lean,
+        slot: lean,
+        startup: 0,
+        active: 11,
+        recovery: 15,
+        evade: { from: 1, to: 11 },
+        restore: 14,
+      }
+    - {
+        id: channel-ride,
+        name: Channel Ride,
+        slot: special,
+        startup: 14,
+        active: 6,
+        recovery: 22,
+        reach: { x: 170, z: 110 },
+        damage: 56,
+        stability: 46,
+        meter: 65,
+        seek: threat,
+      }
+    - {
+        id: current-ride,
+        name: Current Ride,
+        slot: ultimate,
+        startup: 20,
+        active: 26,
+        recovery: 18,
+        radius: 760,
+        damage: 95,
+        stability: 80,
+        guard: 120,
+        evade: { from: 1, to: 64 },
+      }
+
 # The greybox Guided Pursuit Corridor (Segment 1's teaching pursuit in miniature): the
 # first stretch has no enemies, then obstacles, mounted attacks, Road Riders and rescue
 # are layered. Road edges are control points (top and bottom of the road at `at`).
@@ -825,3 +1015,43 @@ corridors:
       - { at: 7600, min: easy, riders: [{ from: behind, lane: 1 }] }
       - { at: 7600, min: hard, riders: [{ from: ahead, lane: 2 }] }
       - { at: 9400, min: extreme, riders: [{ from: behind, lane: 0 }] }
+
+  # --- M32a · Stage 5 systems: the Relay Test Ride (Stage 5 spec §12.1) -----------------------
+  # Appended after the Stage 4 ride (corridor indices are encoded; lesson G1). One village
+  # horse per active hero through the old village lanes: carts, a gate, two checkpoints and
+  # raider riders from behind and ahead. At zero Stability a horse withdraws safely and its
+  # hero finishes on foot, regrouping at the end (the on-foot fallback). Held weapons are
+  # stowed and restored exactly. Lab only (the Stage 5 journey's ride comes with M32b).
+  - id: relay-test-ride
+    name: Relay Test Ride
+    goal: Ride the village lanes to the reserve; keep your horse steady
+    mount: village-horse
+    start: 300
+    finish: 11400
+    length: 12200
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 2400, top: 640, bottom: 980 }
+      - { at: 3000, top: 690, bottom: 950 }
+      - { at: 5600, top: 690, bottom: 950 }
+      - { at: 6200, top: 640, bottom: 920 }
+      - { at: 8600, top: 640, bottom: 920 }
+      - { at: 9200, top: 640, bottom: 980 }
+      - { at: 12200, top: 640, bottom: 980 }
+    obstacles:
+      - { at: 1800, z: 810, kind: barrier }
+      - { at: 3400, z: 720, kind: barrier }
+      - { at: 3400, z: 900, kind: barrier }
+      - { at: 5000, z: 780, kind: gate }
+      - { at: 7000, z: 700, kind: barrier }
+      - { at: 7000, z: 870, kind: barrier }
+      - { at: 9800, z: 900, kind: barrier }
+    equipment: []
+    checkpoints: [4400, 8400]
+    waves:
+      - { at: 2200, min: easy, riders: [{ from: behind, lane: 2 }] }
+      - { at: 4800, min: easy, riders: [{ from: ahead, lane: 0 }] }
+      - { at: 4800, min: hard, riders: [{ from: behind, lane: 2 }] }
+      - { at: 7800, min: medium, riders: [{ from: behind, lane: 1 }] }
+      - { at: 7800, min: extreme, riders: [{ from: ahead, lane: 2 }] }
+      - { at: 10000, min: ultimate, riders: [{ from: behind, lane: 0 }, { from: ahead, lane: 2 }] }

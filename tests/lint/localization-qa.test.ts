@@ -28,6 +28,8 @@ const SAME_EVERYWHERE = [
   /^enemy\.(soren|chenyue|kael)\.name$/, // M31a: Soren Beck, Chen Yue and Kael Rell
   /^speaker\.(kael|soren|chenyue|wenshuyi)$/, // M31c: the Stage 4 people as speakers
   /^museum\.picture\.portrait-(soren|chenyue)\.name$/, // M31c: Soren Beck, Chen Yue
+  /^hero\.(young-sheng-guo|liang-zhen)\.name$/, // M32a: Sheng Guo and Liang Zhen (§19)
+  /^enemy\.(rovan|qiao)\.name$/, // M32a: Rovan Kest and Qiao Lan
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

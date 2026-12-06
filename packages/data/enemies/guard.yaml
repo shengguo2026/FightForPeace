@@ -1,0 +1,70 @@
+# Wagon Guard (Stage 5 spec §10.3): a heavy raider with a pole and a short shield (M19
+# escort role, precedent `m24-shield-escort`): slow turns, lane control, and the Lockstep
+# escort that covers a Torch Saboteur's channel (GUARD-PROTECT). His shield is finite gear
+# (one break, one stagger). Sheets: IDLE (0/1 idle, 2 planting the pole, 3 braced, 4 turn,
+# 5 guard), ATTACK (0 raised, 1 waist sweep, 2 thrust, 3 shield bash, 4 slow turn, 5 ready),
+# PROTECT, HIT, WALK, FLEE. Easy+. M32a candidates.
+id: guard
+name: Wagon Guard
+bodyWidth: 78
+actions:
+  - id: guard-sweep
+    name: Pole Sweep
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 5, recovery: 24, blockstun: 16 }
+    hitbox: { x: 10, w: 160, y: 80, h: 140, depth: 40 }
+    damage: 46
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: guard-thrust
+    name: Pole Thrust
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 170, y: 150, h: 80, depth: 34 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 18, push: 7 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shield-bash
+    name: Shield Bash
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 16 }
+    hitbox: { x: 20, w: 110, y: 80, h: 180, depth: 40 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 12, scale: 12, guard: 18 }
+    meter: 0
+    tags: [counterable, impact]
+    moves:
+      - { from: 6, to: 18, forward: 3 }
+
+profile:
+  role: defender
+  health: 380
+  walk: { x: 2.2, z: 1.8 }
+  perception: 6
+  ring: 260
+  defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 28 }
+  morale: { breakAt: 20, shaken: 40 }
+  weapons: never
+  firearms: false
+  escort: { threat: 14, range: 700 }
+  gear:
+    - { id: short-shield, name: Short Shield, guard: 140, benefit: front, stagger: 50 }
+  attacks:
+    - { action: guard-sweep, threat: 16, cooldown: 120 }
+    - { action: guard-thrust, threat: 12, cooldown: 90 }
+    - { action: shield-bash, threat: 18, cooldown: 180, minDifficulty: medium }
+variants:
+  - id: guard-elite
+    name: Wagon Guard Sergeant
+    minDifficulty: hard
+    health: 420

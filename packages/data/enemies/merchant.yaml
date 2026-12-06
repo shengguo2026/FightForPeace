@@ -1,0 +1,68 @@
+# False Merchant (Stage 5 spec §10.1): a raider in a straw hat with a sack over his shoulder
+# who walks beside the convoy as a trader (M24 E8 `entry: disguised`, DISGUISE-WALK) and
+# reveals when the fight starts or a hero comes close: hat and jacket off, a cudgel from the
+# bundle. Simple flank; he never disguises again. Sheets: IDLE_v2 (0/1 disguised, 2/3
+# reveal, 4/5 revealed idle), DISGUISE-WALK_v2, ATTACK (0 cudgel raised, 1 overhead, 2 side
+# swing, 3 sidestep, 4 low poke, 5 ready), HIT, WALK, FLEE. Easy+. M32a candidates.
+id: merchant
+name: False Merchant
+bodyWidth: 70
+actions:
+  - id: cudgel-overhead
+    name: Concealed Cudgel
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 48
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cudgel-side
+    name: Side Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 100, h: 120, depth: 34 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 20, push: 8 }
+    costs: { stun: 12, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: merchant-low-poke
+    name: Low Poke
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 32 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 2 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: flanker
+  health: 280
+  walk: { x: 3.5, z: 2.5 }
+  perception: 6
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 22 }
+  morale: { breakAt: 25, shaken: 50 }
+  weapons: never
+  firearms: false
+  entry: disguised
+  reveal: { after: 120, range: 280 }
+  attacks:
+    - { action: cudgel-overhead, threat: 14, cooldown: 80 }
+    - { action: cudgel-side, threat: 12, cooldown: 110 }
+    - { action: merchant-low-poke, threat: 10, cooldown: 140, minDifficulty: medium }
+variants:
+  - id: merchant-elite
+    name: False Merchant Ringleader
+    minDifficulty: hard
+    health: 320
+    defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 24 }

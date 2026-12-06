@@ -605,3 +605,33 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **Fix:** Batch B11 of `codex_prompts_no_escape_at_reedwater.md` in the Pictures repo: 42 sheets so Lin has every weapon sheet of the other heroes (Stages 1 to 5 and *Storm over Qinglan*), an armed walk for every carried weapon, the rescue actions and 7 horse and 6 motorbike sheets.
 - **Rule:** for every future stage, mission and mode, list the new weapons and new mounts first, then prompt them for **every hero the picker can offer**, in the same prompt file as the stage (pre-flight item 25): the **four main heroes in two outfits each** and **every other hero (historical, guest or unlockable) in one outfit only**. No further outfits are drawn for future weapons and mounts: the alternative outfits shown in the store are previews only, cannot be bought, and get no character sheets until Guo decides otherwise. When a new hero joins, the same prompt file also gives that hero the sheets for every weapon and mount that already exists. A cell left out of the grid needs a stated reason (for example "the mode never offers this weapon") and Guo's approval.
 
+## V · Found while building the Stage 5 systems (M32a)
+
+### V1 · A replay script that walks the whole roster changes every recorded seed when a hero is added
+
+- **What happened:** the golden replay scripts built one replay per hero and per hero pair from `HEROES`, and numbered their seeds by position. Appending young Sheng Guo and Liang Zhen added nine new pair replays and shifted the seeds of the later existing pairs, so three recorded hashes changed although no rule touched them.
+- **Caught:** the full test run before the M32a pull request (re-recording showed three changed hashes).
+- **Fix:** the scripts iterate `PICKABLE_HEROES` (the modern roster); the historical heroes are checked in `packages/sim/test/m32.test.ts` and `m32-scenes.test.ts`. After the fix only the rules tag moved to `m32`.
+- **Rule:** a generated list of replays (or anything recorded) never takes its seed or name from a position in a growing registry. New entries get their own seeds after the old ones; after a roster change, re-record and check that every old `expectedHash` is unchanged before accepting the new files.
+
+### V2 · Hooks between engine modules must live in a module that imports nothing at run time
+
+- **What happened:** the Stage 5 rules (`m32.ts`) needed the spawner, the hand-over and the supporter from modules that themselves import `m32.ts`. Installing those functions from the importing modules into `m32.ts` crashed at start-up with "Cannot access before initialization" (an import cycle evaluated in the wrong order).
+- **Caught:** the first M32a sim test run.
+- **Fix:** the hook table `m32Hooks` lives in `shared/m32state.ts`, which has only type imports; `environment.ts`, `encounter.ts`, `handover.ts` and `world.ts` install their functions into it.
+- **Rule:** when two engine modules need each other, put the shared state or the hook table in a third module with no run-time imports, and let each side install into it; never install from a module that the target imports.
+
+### V3 · Tests that list "the arenas after X" must be told about every new Lab file
+
+- **What happened:** five older tests (M24, M25, M27 registry order, the hookstaff cells, the Stage 1 weapons) described "everything appended after my rooms" with a fixed list of id prefixes or walked every hero. The new `lab-m32-` rooms and the two historical heroes broke them, although no earlier index moved.
+- **Caught:** the full test run before the M32a pull request.
+- **Fix:** each list now includes `lab-m32-`; tests about weapons only the modern heroes carry walk `PICKABLE_HEROES`.
+- **Rule:** a milestone that appends a registry file searches the tests for the previous milestone's prefix (here `lab-m31-`) and adds its own wherever that prefix is listed; a test that walks every hero states whether it means the picker roster or every playable hero.
+
+### V4 · One scale per character from its idle does not hold for a new art batch
+
+- **What happened:** the Stage 5 importer fitted Sheng Guo, Liang Zhen and each raider once from idle cell 0 and gave every sheet that scale, trusting the prompts' "same scale on every sheet". The generator did not keep it: Sheng's attack sheets came out about 25 % larger than his idle, Liang's staff and hook sheets 20 % smaller, the raiders' attack and hit sheets 10 to 15 % larger. Guo saw everyone grow when moving or hit and shrink with a weapon, and the Grain Bun drew at the 0.6 default, as big as a head.
+- **Caught:** Guo's Lab test of 0.32.0 (2026-12-06).
+- **Fix:** `fit_head_scale.py` takes key prefixes (`hero.liang-zhen.`, `enemy.rovan.`); every Stage 5 sheet was measured (head size, and standing height for walks) and checked by eye in strips beside idle; 87 scales went into `size_fixes.py`. The Stage 5 props got `PROP_SCALE` entries.
+- **Rule:** an art import is not done until every new character's sheets were measured against its idle with `fit_head_scale.py` and looked at side by side; never assume a batch keeps one size. Every new pickup gets a `PROP_SCALE` entry.
+

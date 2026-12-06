@@ -111,7 +111,10 @@ describe('M31b Stage 4 route', () => {
     const first = ids.findIndex((a) => a.startsWith('s4-'));
     const lastLab = ids.map((a) => a.startsWith('lab-m31')).lastIndexOf(true);
     expect(first).toBeGreaterThan(lastLab);
-    expect(CORRIDORS.at(-1)!.id).toBe('s4-broken-road');
+    // M32a appends the Relay Test Ride after it (corridor indices are encoded).
+    const c = CORRIDORS.map((x) => x.id);
+    expect(c.indexOf('s4-broken-road')).toBe(c.indexOf('broken-road-track') + 1);
+    expect(c.indexOf('relay-test-ride')).toBeGreaterThan(c.indexOf('s4-broken-road'));
   });
 
   test('population (§10): solo 20 / 28 / 32 / 35 / 38 ordinary enemies, co-op about a third more', () => {

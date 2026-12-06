@@ -1,4 +1,6 @@
 import { initShared, phaseHeld } from '../shared/fighters';
+import { dismount, dismounted, mounted } from '../shared/riders';
+import { M32Event, ensureM32, m32Log } from '../shared/m32state';
 import { phaseFloor } from '../combat/damage';
 import { type BossState, type Fighter, ItemState, MoveState, type World } from '../world/types';
 import type { ActionDef } from '../combat/types';
@@ -242,9 +244,13 @@ export function stepBoss(world: World): void {
   // M24: a held phase (gear or dismount) releases its queued transition once it is met.
   if (!b.pending && f.ext && !phaseHeld(world, f)) {
     const floor = phaseFloor(world, f);
-    if (floor > 0 && f.health <= floor) {
+    // M32 'ride': the mounted phase also ends on the dismount, whatever his Health.
+    const rideOver = prof.phases[b.phase]?.require === 'ride' && dismounted(f);
+    if ((floor > 0 && f.health <= floor) || rideOver) {
       b.pending = true;
       b.pendingSince = world.frame;
+      // At its threshold he dismounts safely (never a horse fall).
+      if (prof.phases[b.phase]?.require === 'ride' && mounted(f)) dismount(world, f, f.x);
     }
   }
   if (!b.pending) return;
@@ -326,7 +332,59 @@ function stepShift(world: World, f: Fighter): void {
   // The new phase starts only once every hero is in a safe actionable state.
   if (!heroesSafe(world)) return;
   b.shift = 0;
+  // M32: a withdrawing phase ends with the boss walking off (the carried-boss record).
+  if (profileOf(f)!.boss!.phases[b.phase]!.withdraw) {
+    withdrawBoss(world, f);
+    return;
+  }
   startPhase(world, f, b.phase + 1);
+}
+
+/**
+ * M32 boss withdraw (plan decision 6): his Health, Defense, Resolve, phase and breaks go
+ * into the carried-boss record; he turns and walks off on his walk cycle (Flee: never a
+ * target) and the arena lets him go. Any armed weapon of the phase is left as evidence.
+ */
+export function withdrawBoss(world: World, f: Fighter): void {
+  const enc = world.encounter!;
+  const b = enc.boss!;
+  const prof = profileOf(f)!.boss!;
+  const next = Math.min(b.phase + 1, prof.phases.length - 1);
+  const s = ensureM32(world);
+  s.carried = {
+    kit: f.hero,
+    health: Math.max(1, f.health - b.carry),
+    defense: f.defense,
+    resolve: b.resolve,
+    phase: next,
+    breaks: b.breaks,
+  };
+  const armed = prof.phases[b.phase]!.armed;
+  if (armed) disarmForPhase(world, f, armed);
+  enc.boss = null;
+  toActionable(f);
+  f.threat = 0;
+  enter(f, MoveState.Flee, 0);
+  m32Log(world, M32Event.Withdraw, f.id, next);
+}
+
+/**
+ * M32 resume: the boss of a `resume` entry starts from the carried record (Health exact,
+ * Resolve at most the phase's maximum; the caller falls back to `phase` without one).
+ */
+export function resumeBoss(world: World, f: Fighter): void {
+  const c = world.m32?.carried;
+  const prof = profileOf(f)!.boss!;
+  if (!c) return;
+  const n = Math.min(c.phase, prof.phases.length - 1);
+  f.health = Math.min(f.maxHealth, c.health);
+  f.defense = c.defense;
+  world.m32!.carried = null;
+  startPhase(world, f, n);
+  const b = world.encounter!.boss!;
+  b.resolve = Math.min(c.resolve > 0 ? c.resolve : b.resolveMax, b.resolveMax);
+  b.breaks = c.breaks;
+  m32Log(world, M32Event.Resume, f.id, n);
 }
 
 /** Enters phase `n`: stored carryover applies, Resolve refills, supports and items arrive. */

@@ -188,6 +188,50 @@ const WEAPON_POSES: Record<
   'tire-air': { sheet: 'tireiron', cells: [2, 2, 2] },
   'tire-ground': { sheet: 'tireiron', cells: [2, 4, 4] },
   'tire-throw': { sheet: 'tireiron', cells: [5, 5, 5] },
+  // M32a Stage 5 weapons (young Sheng Guo and Liang Zhen; the modern heroes draw the
+  // Raider Short Saber on their own SABER sheets and the other three on the Hiking Staff,
+  // Wood Axe and Hookstaff sheets through the weapon's `as`). Every Stage 5 weapon sheet:
+  // 0 pick-up, 1 ready, 2 strike, 3 airborne strike, 4 low strike, 5 throw.
+  'vstaff-thrust': { sheet: 'vstaff', cells: [1, 2, 2] },
+  'vstaff-sweep': { sheet: 'vstaff', cells: [1, 4, 4] },
+  'vstaff-arc': { sheet: 'vstaff', cells: [2, 4, 4] },
+  'vstaff-low': { sheet: 'vstaff', cells: [1, 4, 4] },
+  'vstaff-air': { sheet: 'vstaff', cells: [3, 3, 3] },
+  'vstaff-ground': { sheet: 'vstaff', cells: [3, 4, 4] },
+  'vstaff-dash': { sheet: 'vstaff', cells: [1, 2, 2] },
+  'vstaff-throw': { sheet: 'vstaff', cells: [5, 5, 5] },
+  'measured-staff-check': { sheet: 'vstaff', cells: [1, 2, 2] },
+  'braced-staff-drive': { sheet: 'vstaff', cells: [1, 2, 2] },
+  'waxe-strike': { sheet: 'waxe', cells: [1, 2, 2] },
+  'waxe-haft': { sheet: 'waxe', cells: [1, 2, 1] },
+  'waxe-cleave': { sheet: 'waxe', cells: [3, 2, 2] },
+  'waxe-low': { sheet: 'waxe', cells: [1, 4, 4] },
+  'waxe-air': { sheet: 'waxe', cells: [3, 3, 3] },
+  'waxe-ground': { sheet: 'waxe', cells: [3, 4, 4] },
+  'waxe-dash': { sheet: 'waxe', cells: [1, 2, 2] },
+  'waxe-throw': { sheet: 'waxe', cells: [5, 5, 5] },
+  'axe-haft-turn': { sheet: 'waxe', cells: [1, 2, 2] },
+  'beam-lever-strike': { sheet: 'waxe', cells: [1, 4, 4] },
+  'saber-tap': { sheet: 'saber', cells: [1, 2, 2] },
+  'saber-cut': { sheet: 'saber', cells: [1, 2, 2] },
+  'saber-advance': { sheet: 'saber', cells: [1, 2, 2] },
+  'saber-low': { sheet: 'saber', cells: [1, 4, 4] },
+  'saber-air': { sheet: 'saber', cells: [3, 3, 3] },
+  'saber-ground': { sheet: 'saber', cells: [3, 4, 4] },
+  'saber-dash': { sheet: 'saber', cells: [1, 2, 2] },
+  'saber-throw': { sheet: 'saber', cells: [5, 5, 5] },
+  'measured-tap': { sheet: 'saber', cells: [1, 2, 2] },
+  'guard-press-cut': { sheet: 'saber', cells: [1, 2, 2] },
+  'whook-thrust': { sheet: 'whook', cells: [1, 2, 2] },
+  'whook-sweep': { sheet: 'whook', cells: [1, 4, 4] },
+  'whook-reach': { sheet: 'whook', cells: [1, 4, 4] },
+  'whook-low': { sheet: 'whook', cells: [1, 4, 4] },
+  'whook-air': { sheet: 'whook', cells: [3, 3, 3] },
+  'whook-ground': { sheet: 'whook', cells: [3, 4, 4] },
+  'whook-dash': { sheet: 'whook', cells: [1, 2, 2] },
+  'whook-throw': { sheet: 'whook', cells: [5, 5, 5] },
+  'redirecting-reach': { sheet: 'whook', cells: [1, 4, 4] },
+  'levering-sweep': { sheet: 'whook', cells: [1, 4, 4] },
 };
 
 /**
@@ -215,7 +259,27 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
   // M31a Stage 4 tools (spec §24.1: no tool walk sheet; the plain walk with the tool in hand).
   'road-baton': { sheet: 'baton', cell: 1, walk: 'baton-walk' },
   'tire-iron': { sheet: 'tireiron', cell: 1, walk: 'tireiron-walk' },
+  // M32a Stage 5 weapons (a modern hero without the sheet holds the `as` weapon's stance).
+  'village-staff': { sheet: 'vstaff', cell: 1, walk: 'vstaff-walk' },
+  'work-axe': { sheet: 'waxe', cell: 1, walk: 'waxe-walk' },
+  'raider-saber': { sheet: 'saber', cell: 1, walk: 'saber-walk' },
+  'wagon-hook': { sheet: 'whook', cell: 1, walk: 'whook-walk' },
 };
+
+/**
+ * M32a: the stance of the weapon a hero holds: the weapon's own, or (a modern hero with a
+ * Stage 5 weapon) the stance of the weapon its `as` maps that hero to.
+ */
+function stanceOf(
+  weapon: { id: string; as?: Readonly<Record<string, string>> },
+  hero: string,
+  has: (key: string) => boolean,
+): { sheet: string; cell: number; walk: string } | undefined {
+  const own = WEAPON_STANCE[weapon.id];
+  const mapped = weapon.as?.[hero];
+  if (mapped && !(own && has(own.sheet))) return WEAPON_STANCE[mapped] ?? own;
+  return own;
+}
 
 /** M22: how a Stage 2 weapon is carried when no pose art shows it (see heldProp). */
 /**
@@ -253,8 +317,19 @@ const FRONT_HAND: Record<string, { dx: number; dy: number }> = {
   river: { dx: 64, dy: 222 },
   wind: { dx: 80, dy: 256 },
   fire: { dx: 66, dy: 228 },
+  // M32a: measured on the Stage 5 IDLE sheets (Sheng's hands hang at his sides, Liang's
+  // fists are up at the chest).
+  'young-sheng-guo': { dx: 46, dy: 160 },
+  'liang-zhen': { dx: 58, dy: 222 },
 };
-const BACK_HAND_Y: Record<string, number> = { mountain: 150, river: 165, wind: 167, fire: 172 };
+const BACK_HAND_Y: Record<string, number> = {
+  mountain: 150,
+  river: 165,
+  wind: 167,
+  fire: 172,
+  'young-sheng-guo': 160,
+  'liang-zhen': 170,
+};
 const WALK_BACK_HAND_X = [-85, -68, -40, -88, -70, -42];
 const WALK_SWING = [0.3, 0.15, -0.1, 0.3, 0.15, -0.1];
 
@@ -271,6 +346,14 @@ const S3_FOOD_HELD: Record<string, HeldProp> = {
   'vegetable-broth': { sheet: 'prop.s3-food', cell: 1, ...FOOD_GRIP },
   'seed-cake': { sheet: 'prop.s3-food', cell: 2, ...FOOD_GRIP },
   'camp-meal': { sheet: 'prop.s3-food', cell: 3, ...FOOD_GRIP },
+};
+
+/** M32a: Stage 5 provisions carried in hand (prop.s5-food cells). */
+const S5_FOOD_HELD: Record<string, HeldProp> = {
+  'grain-bun': { sheet: 'prop.s5-food', cell: 0, ...FOOD_GRIP },
+  'warm-tea': { sheet: 'prop.s5-food', cell: 1, ...FOOD_GRIP },
+  'sesame-cake': { sheet: 'prop.s5-food', cell: 2, ...FOOD_GRIP },
+  'communal-stew': { sheet: 'prop.s5-food', cell: 3, ...FOOD_GRIP },
 };
 
 /** M31a: Stage 4 provisions carried in hand (prop.s4-food cells). */
@@ -339,6 +422,12 @@ const S2_HELD: Record<string, HeldProp> = {
   },
   'wood-axe': { sheet: 'prop.s3-weapons', cell: 1, scale: 0.6, angle: 0.3, dx: 40, dy: 180 },
   'quarry-hammer': { sheet: 'prop.s3-weapons', cell: 2, scale: 0.7, angle: 0.3, dx: 40, dy: 175 },
+  // M32a: the Stage 5 pickups (prop.s5-weapons: 0 staff, 1 axe, 2 saber, 3 hook pole), for a
+  // hero without the weapon's walk sheet.
+  'village-staff': { sheet: 'prop.s5-weapons', cell: 0, scale: 0.8, angle: 0.4, dx: 30, dy: 180 },
+  'work-axe': { sheet: 'prop.s5-weapons', cell: 1, scale: 0.6, angle: 0.3, dx: 40, dy: 180 },
+  'raider-saber': { sheet: 'prop.s5-weapons', cell: 2, scale: 0.45, angle: -0.3, dx: 40, dy: 160 },
+  'wagon-hook': { sheet: 'prop.s5-weapons', cell: 3, scale: 0.8, angle: -0.35, dx: 40, dy: 210 },
   'bandit-revolver': {
     sheet: 'prop.s3-weapons',
     cell: 3,
@@ -414,6 +503,25 @@ const HERO_POSES: Record<string, Record<string, Posed>> = {
   river: {
     // Back throw: pose 4 of the grab sheet (rolling backward, feet over the head).
     'eddy-swing': { sheet: 'sheet.grab-throw', cells: [[1, 3], [3], [3, 3, 5]] },
+    'confluence-strike': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
+  },
+  // M32a: the follow-ups of a Special or Ultimate play the rest of its sheet; the team
+  // attacks use TEAM-ATTACK (calling, stepping in, strike, holding, stepping back, ready).
+  'young-sheng-guo': {
+    'reversal-turn': { sheet: 'pose.special.measured-reversal', cells: [2, [3, 4], 5] },
+    'two-defenders': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
+    'confluence-strike': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
+  },
+  'liang-zhen': {
+    'confluence-rise': { sheet: 'pose.special.confluence-guard', cells: [3, [4], 5] },
+    'anchor-throw': { sheet: 'pose.special.returning-anchor', cells: [3, [3, 4], 5] },
+    'anchor-brace': { sheet: 'pose.special.returning-anchor', cells: [2, [2], 5] },
+    'current-takedown': {
+      sheet: 'pose.ultimate.stone-guides-the-current',
+      cells: [2, [2, 3, 4], 5],
+    },
+    'current-braced': { sheet: 'pose.ultimate.stone-guides-the-current', cells: [1, [1, 4], 5] },
+    'two-defenders': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
     'confluence-strike': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
   },
 };
@@ -727,6 +835,81 @@ const ENEMY_POSES: Record<
     'joint-control': { sheet: 'chain-b', cells: [5, 5, 4] },
     'ground-control': { sheet: 'chain-b', cells: [2, 3, 4] },
   },
+  // --- M32a Stage 5 raiders and Rovan Kest (codex_prompts_stage5.md #015-#022, #169-#207) ---
+  // ATTACK: 0 cudgel raised, 1 overhead, 2 side swing, 3 sidestep, 4 low poke, 5 ready.
+  merchant: {
+    'cudgel-overhead': { sheet: 'attack', cells: [0, 1, 5] },
+    'cudgel-side': { sheet: 'attack', cells: [0, 2, 5] },
+    'merchant-low-poke': { sheet: 'attack', cells: [3, 4, 5] },
+  },
+  // ATTACK: 0 jab, 1 low kick, 2 shove, 3 dodge back, 4 lunging grab, 5 ready.
+  torch: {
+    'torch-jab': { sheet: 'attack', cells: [5, 0, 5] },
+    'torch-low-kick': { sheet: 'attack', cells: [5, 1, 5] },
+    'torch-shove': { sheet: 'attack', cells: [4, 2, 5] },
+  },
+  // ATTACK: 0 pole raised, 1 wide sweep, 2 thrust, 3 shield bash, 4 slow turn, 5 ready.
+  guard: {
+    'guard-sweep': { sheet: 'attack', cells: [0, 1, 5] },
+    'guard-thrust': { sheet: 'attack', cells: [0, 2, 5] },
+    'shield-bash': { sheet: 'attack', cells: [5, 3, 5] },
+  },
+  // FEINT: 0 shoulder fake, 1 step-in fake, 2 angled cut, 3 low pole sweep, 4 switching
+  // weapons, 5 guard.
+  veteran: {
+    'angled-cut': { sheet: 'feint', cells: [0, 2, 5] },
+    'step-in-strike': { sheet: 'feint', cells: [1, 2, 5] },
+    'veteran-low-sweep': { sheet: 'feint', cells: [4, 3, 5] },
+  },
+  // ATTACK: 0 staff raised, 1 downward strike, 2 thrust, 3 low sweep, 4 pointing the staff
+  // (formation), 5 ready; IDLE 2 and 3: the whistle and the raised fist (the warned signal).
+  fieldcaptain: {
+    'staff-strike': { sheet: 'attack', cells: [0, 1, 5] },
+    'staff-thrust': { sheet: 'attack', cells: [0, 2, 5] },
+    'staff-low-sweep': { sheet: 'attack', cells: [0, 3, 5] },
+    'formation-signal': { sheet: 'idle', cells: [2, 3, 4] },
+  },
+  // On foot (FOOT: 0 idle, 1 jab, 2 sweep, 3 overhead, 4 dodge, 5 ready).
+  raidrider: {
+    'rider-pole-jab': { sheet: 'foot', cells: [0, 1, 5] },
+    'rider-pole-sweep': { sheet: 'foot', cells: [0, 2, 5] },
+    'rider-overhead': { sheet: 'foot', cells: [0, 3, 5] },
+  },
+  // POLE: 0 low sweep, 1 butt jab, 2 lifting a crate, 3 throwing it, 4 command, 5 stepping
+  // back; SABER: 0 raised, 1 lane cut, 2 backhand, 3 clash, 4 thrust feint, 5 recovering;
+  // LASTSTAND-A: 0 jab, 1 hook, 2 elbow, 3 leg trip, 4 shoulder shove, 5 rough guard;
+  // LASTSTAND-B: 0 clinch, 1 escape, 2 turning to run, 3 exact block, 4 counter, 5 breaker.
+  rovan: {
+    'rovanpole-sweep': { sheet: 'pole', cells: [5, 0, 5] },
+    'rovanpole-jab': { sheet: 'pole', cells: [5, 1, 5] },
+    'rovanpole-throw': { sheet: 'pole', cells: [2, 3, 3] },
+    'rovansaber-lane-cut': { sheet: 'saber', cells: [0, 1, 5] },
+    'rovansaber-backhand': { sheet: 'saber', cells: [1, 2, 5] },
+    'rovansaber-thrust': { sheet: 'saber', cells: [4, 4, 5] },
+    'rovansaber-throw': { sheet: 'saber', cells: [0, 0, 5] },
+    'rough-jab': { sheet: 'laststand-a', cells: [5, 0, 5] },
+    'short-hook': { sheet: 'laststand-a', cells: [5, 1, 5] },
+    'road-elbow': { sheet: 'laststand-a', cells: [5, 2, 5] },
+    'leg-trip': { sheet: 'laststand-a', cells: [5, 3, 5] },
+    'shoulder-shove': { sheet: 'laststand-a', cells: [5, 4, 5] },
+    'rough-clinch': { sheet: 'laststand-b', cells: [0, 0, 1] },
+    'road-counter': { sheet: 'laststand-b', cells: [3, 4, 4] },
+    'winch-crank': { sheet: 'pole', cells: [2, 2, 2] },
+  },
+};
+
+/**
+ * M32a: the Stage 5 roles' guard poses (sheet, cell); Rovan in his Last Stand uses the
+ * exact block of LASTSTAND-B.
+ */
+const S5_GUARD: Record<string, [string, number]> = {
+  merchant: ['attack', 5],
+  torch: ['idle', 1],
+  guard: ['protect', 1],
+  veteran: ['feint', 5],
+  fieldcaptain: ['idle', 5],
+  raidrider: ['foot', 5],
+  rovan: ['idle', 4],
 };
 
 /** Exit sheet cells: surrender (standing), kneeling, and the two flee-run cells (left). */
@@ -773,6 +956,15 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   cbreaker: { sheet: 'idle', idle: [0, 1], walk: [0] },
   grappler: { sheet: 'idle', idle: [0, 1], walk: [3] },
   pursuer: { sheet: 'foot', idle: [0, 1], walk: [0] },
+  // M32a Stage 5 (separate WALK and FLEE cycles; the False Merchant's revealed idle is IDLE
+  // 4 and 5, disguised 0 and 1; Rovan's Last Stand idle is IDLE 5).
+  merchant: { sheet: 'idle', idle: [4, 5], walk: [0] },
+  torch: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  guard: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  veteran: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  fieldcaptain: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  raidrider: { sheet: 'foot', idle: [0, 5], walk: [0] },
+  rovan: { sheet: 'idle', idle: [0, 1], walk: [0] },
 };
 /**
  * M30: the Storm roles' HIT sheets (0 light, 1 heavy, 2 knocked down, 3 get-up,
@@ -792,6 +984,13 @@ const STORM_HIT = new Set([
   'cbreaker',
   'grappler',
   'pursuer',
+  // M32a: the Stage 5 raiders (5 is seated with the wrists bound).
+  'merchant',
+  'torch',
+  'guard',
+  'veteran',
+  'fieldcaptain',
+  'raidrider',
 ]);
 /**
  * M31a: Soren and Chen Yue (M24 E7 rivals). HIT: 0 light, 1 body, 2 stagger (Soren) or
@@ -875,6 +1074,8 @@ export type HeroOutfit = 'base' | 's3';
 
 /** Stage 3 armed walks, drawn in the Stage 3 outfit (no S3 twin needed). */
 const S3_NATIVE_WALKS = new Set([
+  // M32a: the saber walks (the modern heroes' plain SABER-WALK is the Stage 3 outfit).
+  'saber-walk',
   'hike-walk',
   'axe-walk',
   'hammer-walk',
@@ -883,6 +1084,18 @@ const S3_NATIVE_WALKS = new Set([
   'baton-walk',
   'tireiron-walk',
 ]);
+
+/**
+ * M32a: the historical heroes (Stage 5) have one outfit: their sheets are drawn as they are
+ * in every outfit setting (no base or S3 twins, every walk and run their own).
+ */
+const ONE_OUTFIT = new Set(['young-sheng-guo', 'liang-zhen']);
+/** M32a: the six-pose move sheets of the historical heroes, by phase (startup, active, recovery). */
+const SIX_POSES: readonly [Cells, Cells, Cells] = [
+  [0, 1],
+  [2, 3],
+  [4, 5],
+];
 
 export class SpritePicker {
   constructor(private readonly assets: AssetRegistry) {}
@@ -916,6 +1129,7 @@ export class SpritePicker {
     const dot = id.indexOf('.', 5);
     const rest = id.slice(dot + 1);
     if (rest.startsWith('s3.') || rest.startsWith('base.')) return id;
+    if (ONE_OUTFIT.has(id.slice(5, dot))) return id;
     if (this.outfit === 'base') {
       const twin = `${id.slice(0, dot)}.base.${rest}`;
       return this.assets.sheet(twin) ? twin : id;
@@ -943,12 +1157,15 @@ export class SpritePicker {
     const weapon = f.wkit >= 0 ? WEAPONS[f.wkit] : undefined;
     // M28: a weapon no pose sheet shows keeps the plain poses; heldProp draws it in hand.
     const propOnly = weapon !== undefined && PROP_ONLY.has(weapon.id);
-    const stance = weapon && !propOnly ? WEAPON_STANCE[weapon.id] : undefined;
+    const stance = weapon && !propOnly ? stanceOf(weapon, hero.id, (k) => !!meta(k)) : undefined;
     const staff = weapon?.melee === true && weapon.id !== 'service-lance' && !propOnly;
     // M28: carried food keeps the plain stance and walk (the parcel is drawn in hand by
     // heldProp); only the Stage 1 handwheel and other two-handed loads use the wheel carry.
     const wheel =
       weapon !== undefined && !staff && !stance && !propOnly && weapon.class !== 'provision';
+    // M32a Field Protector Support: the supporter sits out the fight (SUPPORT 0, seated on a
+    // crate, watching); a hero without the sheet stands in its idle.
+    if (f.ext?.support) return s('support', 0) ?? s('idle', 0);
     switch (f.state) {
       case MoveState.Attack: {
         const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
@@ -976,6 +1193,12 @@ export class SpritePicker {
           return { sheet: `${base}.${posed.sheet}`, cell: cellAt(posed.cells[p], f, a) };
         }
         const own = this.has(a.pose);
+        // M32a: Sheng Guo's and Liang Zhen's move sheets are six-pose sequences (1 ready,
+        // 2 wind-up, 3 strike, 4 held, 5 return, 6 ready; codex_prompts_stage5.md). Cells 0,
+        // 1 and 5 alone never showed the strike, so the attacks read as a wave of the hand
+        // (Guo 2026-12-06): the whole sequence plays over the action instead.
+        if (own && ONE_OUTFIT.has(hero.id) && filled(own).length === 6)
+          return { sheet: a.pose, cell: cellAt(SIX_POSES[p], f, a) };
         if (own) {
           const cells = filled(own);
           const cell =
@@ -1097,6 +1320,14 @@ export class SpritePicker {
     const base = `enemy.${art}.sheet`;
     const s = (key: string, cell: number, drawnLeft = false): SpriteFrame | null =>
       this.has(`${base}.${key}`) ? { sheet: `${base}.${key}`, cell, drawnLeft } : null;
+    // M32a: Qiao Lan, a story actor (never fought): her run (npc.s5-qiao.walk) while she
+    // moves, else standing alert (QIAO-WARNING 1).
+    if (art === 'qiao') {
+      const run = this.has('npc.s5-qiao.walk');
+      if ((f.state === MoveState.Walk || f.state === MoveState.Flee) && run)
+        return { sheet: 'npc.s5-qiao.walk', cell: loop(run, frame, 12) };
+      return this.has('npc.s5-qiao.sheet') ? { sheet: 'npc.s5-qiao.sheet', cell: 1 } : null;
+    }
     const isBoss = boss !== undefined && boss.id === f.id;
     const p2 = isBoss && boss.phase >= 1;
     // M27: the Stage 3 HIT sheet stands in for REACT (same cells 0-4).
@@ -1111,29 +1342,36 @@ export class SpritePicker {
     const exit = EXIT_CELLS[art] ?? EXIT_DEFAULT;
     const look = isBoss ? (boss.look ?? 1) : 1;
     const idle =
-      // M31a: Kael in Burdened Resolve (jacket tied round the waist) rests between exchanges.
-      art === 'kael' && look === 3 && this.has(`${base}.resolve`)
-        ? { sheet: 'resolve', idle: [4], walk: [4] }
-        : look === 3 && this.has(`${base}.scorched`)
-          ? { sheet: 'scorched', idle: [0], walk: [1] }
-          : look >= 2 && this.has(`${base}.unbound-idle-walk`)
-            ? { sheet: 'unbound-idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] }
-            : art === 'marauder' && f.item === 0 && this.has(`${base}.disarm`)
-              ? { sheet: 'disarm', idle: [3], walk: [3] }
-              : // M27: Garran without the Hookstaff stands in his forearm guard.
-                art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
-                ? { sheet: 'defense', idle: [4], walk: [4, 5] }
-                : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
-                  // stance (Brake Release); with the hook she uses her idle and walk.
-                  art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
-                  ? { sheet: 'brake', idle: [4], walk: [4] }
-                  : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
-                    ? { sheet: 'hook-jam', idle: [5], walk: [5] }
-                    : (IDLE_SHEETS[art] ?? {
-                        sheet: 'idle-walk',
-                        idle: [0, 1],
-                        walk: [2, 3, 4, 5],
-                      });
+      // M32a: the False Merchant in disguise (IDLE 0 and 1, his own disguised walk) and Rovan
+      // in his Last Stand (coat off, empty hands: IDLE 5).
+      art === 'merchant' && f.ext?.disguised
+        ? { sheet: 'idle', idle: [0, 1], walk: [0] }
+        : art === 'rovan' && look === 3
+          ? { sheet: 'idle', idle: [5], walk: [0] }
+          : // M31a: Kael in Burdened Resolve (jacket tied round the waist) rests between
+            // exchanges.
+            art === 'kael' && look === 3 && this.has(`${base}.resolve`)
+            ? { sheet: 'resolve', idle: [4], walk: [4] }
+            : look === 3 && this.has(`${base}.scorched`)
+              ? { sheet: 'scorched', idle: [0], walk: [1] }
+              : look >= 2 && this.has(`${base}.unbound-idle-walk`)
+                ? { sheet: 'unbound-idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] }
+                : art === 'marauder' && f.item === 0 && this.has(`${base}.disarm`)
+                  ? { sheet: 'disarm', idle: [3], walk: [3] }
+                  : // M27: Garran without the Hookstaff stands in his forearm guard.
+                    art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
+                    ? { sheet: 'defense', idle: [4], walk: [4, 5] }
+                    : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
+                      // stance (Brake Release); with the hook she uses her idle and walk.
+                      art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
+                      ? { sheet: 'brake', idle: [4], walk: [4] }
+                      : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
+                        ? { sheet: 'hook-jam', idle: [5], walk: [5] }
+                        : (IDLE_SHEETS[art] ?? {
+                            sheet: 'idle-walk',
+                            idle: [0, 1],
+                            walk: [2, 3, 4, 5],
+                          });
     // M27: the Mounted Raider on its bandit horse (2 x 2 mounted sheets: ride = gallop,
     // steer into depth, hard halt, circling; attack = wind-up, strike, riding past low,
     // pointing) until its Stability runs out and it dismounts.
@@ -1151,6 +1389,45 @@ export class SpritePicker {
       if (f.state === MoveState.Hitstun || f.state === MoveState.Recoil)
         return s('mount-dismount', 0);
       return s('mount-ride', f.state === MoveState.Walk ? loop(undefined, frame, 6, [0, 1]) : 3);
+    }
+    // M32a: the Mounted Raider (MOUNT-ATTACK: 0 charging, 1 strike, 2 angled pass, 3 pulling
+    // away) and Rovan's Mounted Road-Cutter (MOUNT-CHARGE: 0 lowering the pole, 1 charging,
+    // 2 angled pass, 3 withdrawal feint); both ride on MOUNT-RIDE (walk, trot, turn, halt)
+    // and MOUNT-GALLOP (four-frame canter), and flinch on MOUNT-DISMOUNT 0.
+    if ((art === 'raidrider' || art === 'rovan') && rider && rider.phase !== PassPhase.Dismounted) {
+      const atk = art === 'rovan' ? 'mount-charge' : 'mount-attack';
+      if (f.state === MoveState.Attack) {
+        const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
+        const p = a ? phase(f, a) : 1;
+        const sweep = a?.id === 'rovanpole-sweep' || a?.id === 'rider-pole-sweep';
+        return s(atk, p === 0 ? 0 : p === 2 ? 3 : sweep ? 2 : 1);
+      }
+      if (rider.phase === PassPhase.Warn) return s(atk, 0);
+      if (f.state === MoveState.Hitstun || f.state === MoveState.Recoil)
+        return s('mount-dismount', 0);
+      const moving = rider.phase === PassPhase.Pass || f.state === MoveState.Walk;
+      if (moving && this.has(`${base}.mount-gallop`))
+        return s('mount-gallop', loop(undefined, frame, 10, [0, 1, 2, 3]));
+      if (rider.phase === PassPhase.Pass) return s(atk, 1) ?? s('mount-ride', 1);
+      return s('mount-ride', moving ? loop(undefined, frame, 6, [0, 1]) : 3);
+    }
+    // M32a Rovan Kest: the safe dismount into Convoy Weapon Control (MOUNT-DISMOUNT 0-3)
+    // and the coat coming off into the Last Stand (IDLE 5); his capture (CAPTURE: 0 one knee,
+    // 1 letting the saber fall, 2 hands raised, 3 kneeling to be bound, 4 seated bound,
+    // 5 seated, head lowered; the forced capture starts down) and the Stagger (HIT 2).
+    if (art === 'rovan' && isBoss) {
+      // The shift out of the mounted phase starts after he is already off the horse (the
+      // dismount knocks him down first), so MOUNT-DISMOUNT drew the horse back under him
+      // (Guo 2026-12-06): he stands and points the raiders on (IDLE 3) instead.
+      if (boss.shift > 0) return s('idle', boss.phase > 0 ? 5 : 3);
+      if ((boss.capture ?? 0) > 0 && f.state === MoveState.Surrender) {
+        const age = boss.captureAge ?? f.stateFrame;
+        if (boss.capture === 1)
+          return s('capture', age < 30 ? 0 : age < 80 ? 1 : age < 150 ? 2 : age < 230 ? 3 : 4);
+        return age < 40 ? s('hit', 3) : s('capture', age < 120 ? 3 : age < 240 ? 4 : 5);
+      }
+      if (boss.stagger > 0 && f.state !== MoveState.Launched && f.state !== MoveState.Down)
+        return s('hit', 2);
     }
     if (art === 'rider3' && rider && rider.phase !== PassPhase.Dismounted) {
       if (f.state === MoveState.Attack) {
@@ -1261,35 +1538,37 @@ export class SpritePicker {
           // one (Stage 1) keep the walk poses of their idle sheet.
           // M30: Mara after the jam (short handle) walks on WALK-HANDLE (Guo 2026-11-29).
           const own =
-            art === 'mara' && (idle.sheet === 'hook-jam' || idle.sheet === 'brake')
-              ? 'walk-handle'
-              : idle.sheet === 'disarm'
-                ? 'disarmed-walk'
-                : idle.sheet === 'scorched'
-                  ? 'scorched-walk'
-                  : idle.sheet === 'unbound-idle-walk'
-                    ? 'unbound-walk'
-                    : // Guo 2026-12-06: Kael in Burdened Resolve (jacket tied round the
-                      // waist) and Garran without the Hookstaff, once their walks arrive
-                      // (codex_prompts_missing_walking.md); until then the WALK sheet and
-                      // the DEFENSE guard poses.
-                      idle.sheet === 'resolve' && this.has(`${base}.resolve-walk`)
-                      ? 'resolve-walk'
-                      : idle.sheet === 'defense' && this.has(`${base}.disarmed-walk`)
-                        ? 'disarmed-walk'
-                        : idle.sheet === 'on-foot' ||
-                            idle.sheet === 'idle-walk' ||
-                            // M31a: the Stage 4 cast's separate WALK sheets.
-                            idle.sheet === 'idle' ||
-                            idle.sheet === 'resolve'
-                          ? 'walk'
-                          : idle.sheet === 'foot'
-                            ? this.has(`${base}.foot-walk`)
-                              ? 'foot-walk'
-                              : 'walk'
-                            : idle.sheet === 'idle-run' && this.has(`${base}.run`)
-                              ? 'run'
-                              : null;
+            art === 'merchant' && f.ext?.disguised
+              ? 'disguise-walk'
+              : art === 'mara' && (idle.sheet === 'hook-jam' || idle.sheet === 'brake')
+                ? 'walk-handle'
+                : idle.sheet === 'disarm'
+                  ? 'disarmed-walk'
+                  : idle.sheet === 'scorched'
+                    ? 'scorched-walk'
+                    : idle.sheet === 'unbound-idle-walk'
+                      ? 'unbound-walk'
+                      : // Guo 2026-12-06: Kael in Burdened Resolve (jacket tied round the
+                        // waist) and Garran without the Hookstaff, once their walks arrive
+                        // (codex_prompts_missing_walking.md); until then the WALK sheet and
+                        // the DEFENSE guard poses.
+                        idle.sheet === 'resolve' && this.has(`${base}.resolve-walk`)
+                        ? 'resolve-walk'
+                        : idle.sheet === 'defense' && this.has(`${base}.disarmed-walk`)
+                          ? 'disarmed-walk'
+                          : idle.sheet === 'on-foot' ||
+                              idle.sheet === 'idle-walk' ||
+                              // M31a: the Stage 4 cast's separate WALK sheets.
+                              idle.sheet === 'idle' ||
+                              idle.sheet === 'resolve'
+                            ? 'walk'
+                            : idle.sheet === 'foot'
+                              ? this.has(`${base}.foot-walk`)
+                                ? 'foot-walk'
+                                : 'walk'
+                              : idle.sheet === 'idle-run' && this.has(`${base}.run`)
+                                ? 'run'
+                                : null;
           const ownMeta = own ? this.has(`${base}.${own}`) : undefined;
           if (own && ownMeta) return s(own, loop(ownMeta, frame, 9));
         }
@@ -1300,6 +1579,8 @@ export class SpritePicker {
         if (art === 'soren') return s('idle', 2);
         if (art === 'chenyue') return s('idle', 2);
         if (art === 'mara') return s('defense', maraHook ? 0 : f.item !== 0 ? 4 : 5);
+        if (art === 'rovan' && look === 3) return s('laststand-b', 3);
+        if (S5_GUARD[art]) return s(S5_GUARD[art][0], S5_GUARD[art][1]);
         return (
           s('guard', 0) ??
           s('armor', 0) ??
@@ -1324,6 +1605,8 @@ export class SpritePicker {
         }
         // M19 visible counter stances (Iron Measure, Jackal's Measure) before an action runs.
         if (f.state === MoveState.Counter && art === 'kael') return s('resolve', 0);
+        if (f.state === MoveState.Counter && art === 'rovan')
+          return look === 3 ? s('laststand-b', 3) : s('saber', 3);
         if (f.state === MoveState.Counter)
           return (
             s('stance', 0) ??
@@ -1342,16 +1625,20 @@ export class SpritePicker {
       case MoveState.Breaker:
         if (art === 'grappler') return s('idle', 4);
         if (art === 'kael') return s('defense', 3);
+        if (art === 'rovan') return s('laststand-b', 5);
         return s('idle-walk', 0) ?? s(idle.sheet, idle.idle[0]!);
       case MoveState.CounterMiss:
         if (art === 'grappler') return s('idle', 2);
         if (art === 'kael') return s('defense', 2);
+        if (art === 'rovan') return s('laststand-a', 5);
         return s('idle-walk', 0) ?? s(idle.sheet, idle.idle[0]!);
       case MoveState.Blockstun:
         if (art === 'garran') return s('defense', f.item !== 0 ? 1 : 5);
         if (art === 'kael') return s('defense', 1);
         if (art === 'mara') return s('defense', maraHook ? 1 : 5);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.hit);
+        if (art === 'rovan') return look === 3 ? s('laststand-b', 3) : s('saber', 3);
+        if (S5_GUARD[art]) return s(S5_GUARD[art][0], S5_GUARD[art][1]);
         return s('guard', 1) ?? s('armor', 1) ?? s(react, 0);
       case MoveState.GuardCrush:
         if (art === 'rider3') return s('foot', RIDER3_FOOT.hit);
@@ -1394,6 +1681,9 @@ export class SpritePicker {
             return s('walk', loop(walk, frame, RIVAL_WALK_FPS));
           if (this.has(`${base}.withdraw`)) return s('withdraw', 0);
         }
+        // M32a: Rovan withdraws on his WITHDRAW run cycle (records and goods under his arm).
+        const away = art === 'rovan' ? this.has(`${base}.withdraw`) : undefined;
+        if (away) return s('withdraw', loop(away, frame, 12));
         // M22: a six-pose flee run where delivered (drawn facing right like every cell).
         const run = this.has(`${base}.flee`) ?? this.has(`${base}.foot-flee`);
         if (run) return s(this.has(`${base}.flee`) ? 'flee' : 'foot-flee', loop(run, frame, 12));
@@ -1439,7 +1729,7 @@ export class SpritePicker {
     if (weapon.id === 'handwheel' && !this.has(`${base}.handwheel`) && this.has('prop.handwheel'))
       return { sheet: 'prop.handwheel', cell: 1, scale: 0.3, angle: 0, dx: 55, dy: 185 };
     // M28: Stage 3 food is held in front of the chest on the plain poses.
-    const food = S3_FOOD_HELD[weapon.id] ?? S4_FOOD_HELD[weapon.id];
+    const food = S3_FOOD_HELD[weapon.id] ?? S4_FOOD_HELD[weapon.id] ?? S5_FOOD_HELD[weapon.id];
     if (food && this.has(food.sheet)) {
       // Guo 2026-12-01: held in the lead fist (not floating at the chest), and swung in the
       // back hand while walking.
@@ -1453,10 +1743,10 @@ export class SpritePicker {
     }
     // M22: a Stage 2 weapon while walking (no armed walk sheets yet), or always for a hero
     // without that weapon's stance sheet. The firearm pictures point left (mirror).
-    const stance = WEAPON_STANCE[weapon.id];
+    const stance = stanceOf(weapon, hero.id, (k) => !!this.has(`${base}.${k}`));
     const walking = f.state === MoveState.Walk && !this.has(`${base}.${stance?.walk}`);
     if (stance && (walking || !this.has(`${base}.${stance.sheet}`))) {
-      const held = S2_HELD[weapon.id];
+      const held = S2_HELD[weapon.id] ?? S2_HELD[weapon.as?.[hero.id] ?? ''];
       if (held && this.has(held.sheet))
         return held.ox === undefined
           ? held
@@ -1518,6 +1808,24 @@ export class SpritePicker {
     };
     const s4 = S4_ITEM[def.id];
     if (s4 && this.has(s4.sheet)) return s4;
+    // M32a Stage 5 pickups, Rovan's weapons as evidence and the historical provisions. Cell 5
+    // pictures his saber and pole together on a cloth, so both dropped weapons showed it and
+    // the bundle lay on the road twice (Guo 2026-12-06): each now draws its own picture (the
+    // pole as the hooked pole, the saber as the raider saber) under an Evidence label.
+    const S5_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'village-staff': { sheet: 'prop.s5-weapons', cell: 0 },
+      'work-axe': { sheet: 'prop.s5-weapons', cell: 1 },
+      'raider-saber': { sheet: 'prop.s5-weapons', cell: 2 },
+      'wagon-hook': { sheet: 'prop.s5-weapons', cell: 3 },
+      'rovan-pole': { sheet: 'prop.s5-weapons', cell: 3 },
+      'rovan-saber': { sheet: 'prop.s5-weapons', cell: 2 },
+      'grain-bun': { sheet: 'prop.s5-food', cell: 0 },
+      'warm-tea': { sheet: 'prop.s5-food', cell: 1 },
+      'sesame-cake': { sheet: 'prop.s5-food', cell: 2 },
+      'communal-stew': { sheet: 'prop.s5-food', cell: 3 },
+    };
+    const s5 = S5_ITEM[def.id];
+    if (s5 && this.has(s5.sheet)) return s5;
     return null;
   }
 }

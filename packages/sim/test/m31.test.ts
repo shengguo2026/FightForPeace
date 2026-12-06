@@ -125,11 +125,14 @@ describe('M31 registry order and data', () => {
     const first = arenas.indexOf(ROOMS[0]!);
     // M31b appends the Stage 4 journey's arenas (s4- and stage4.) after them.
     expect(arenas.slice(first, first + ROOMS.length)).toEqual(ROOMS);
-    expect(arenas.slice(first + ROOMS.length).every((a) => /^(s4-|stage4\.)/.test(a))).toBe(true);
+    // M32a appends its Lab rooms after them.
+    expect(
+      arenas.slice(first + ROOMS.length).every((a) => /^(s4-|stage4\.|lab-m32-)/.test(a)),
+    ).toBe(true);
     expect(arenas.slice(0, first).at(-1)).toMatch(/^(sq-|storm\.)/);
     // The Broken-Road Test Track comes right before the Stage 4 journey's corridor.
-    expect(CORRIDORS.at(-2)!.id).toBe('broken-road-track');
-    expect(CORRIDORS.at(-1)!.id).toBe('s4-broken-road');
+    const c = CORRIDORS.map((x) => x.id);
+    expect(c.indexOf('s4-broken-road')).toBe(c.indexOf('broken-road-track') + 1);
   });
 
   test('roles, rivals, Kael and the Council bike', () => {

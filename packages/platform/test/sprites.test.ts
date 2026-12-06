@@ -2,6 +2,7 @@ import {
   ENEMIES,
   type Fighter,
   HEROES,
+  PICKABLE_HEROES,
   ItemState,
   MoveState,
   WEAPONS,
@@ -56,9 +57,9 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 
 /** M22: Stage 2 mounted hero sheets and the bikes are 2x2 grids (wide 576 px mounted cells). */
 // M27: the Stage 3 horse sheets and the Mounted Raider's bandit horse too; M31a: the Bike
-// Pursuer's mounted sheets and the convoy van states.
+// Pursuer's mounted sheets and the convoy van states; M32a: the Stage 5 horses and wagon.
 const TWO_BY_TWO =
-  /^(hero\.\w+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|enemy\.(rider3?|pursuer)\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
+  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan)\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {
@@ -116,7 +117,9 @@ test('every action of every hero, with and without a weapon, is drawable in ever
       });
     }
   }
-});
+  // M32a: six heroes and every Stage 5 weapon make this sweep about 1.5x longer; CI runners
+  // took just over the default 5 s.
+}, 30_000);
 
 test('a back throw is drawn as a turn toward the back, not the forward throw', () => {
   const backs: Record<string, [forward: string, back: string]> = {
@@ -200,7 +203,8 @@ test('an armed founder stands with the staff; loose weapons show their condition
 });
 
 test('every hero holds the Stage 1 weapons in its own poses (no placeholder prop)', () => {
-  for (const h of HEROES) {
+  // M32a: the historical heroes play Stage 5 only, with the Stage 5 weapons.
+  for (const h of HEROES.filter((x) => PICKABLE_HEROES.includes(x.id))) {
     for (const [weapon, sheet] of [
       ['workstaff', 'staff-a'],
       ['handwheel', 'handwheel'],
@@ -433,6 +437,8 @@ test('every enemy kit and variant has approved sheets', () => {
   // The M24 Combat Lab test kits draw as placeholders on purpose; they never appear in play.
   const missing = ENEMIES.filter((k) => !k.id.startsWith('m24-'))
     .filter((k) => {
+      // M32a: Qiao Lan (a story actor) is drawn with her people sheets.
+      if (k.id === 'qiao') return !reg.sheet('npc.s5-qiao.sheet');
       const art = k.id === 'recruit' ? 'trainer' : (k.art ?? k.id);
       return !sheets.has(`enemy.${art}`);
     })

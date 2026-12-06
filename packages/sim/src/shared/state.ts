@@ -44,6 +44,8 @@ export interface Mover {
    */
   trigger?: string;
   released?: number;
+  /** M32: never strikes a person (static, not encoded). */
+  harmless?: boolean;
 }
 
 /** A moving platform (fixed point). */

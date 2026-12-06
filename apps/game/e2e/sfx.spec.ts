@@ -6,7 +6,7 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await page.waitForFunction(() => (window.__ffp?.frame() ?? 0) > 10);
-  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (145)');
+  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (175)');
   await page.getByTestId('sfx-sfx.hit.heavy').click();
   await page.getByTestId('sfx-group').selectOption('stage1');
   await page.getByTestId('sfx-sfx.run.river-restored').click();

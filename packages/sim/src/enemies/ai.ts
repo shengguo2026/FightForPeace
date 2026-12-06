@@ -866,6 +866,8 @@ function bossObjective(world: World, f: Fighter, prof: EnemyProfile): boolean {
   if (!phase?.device || !enc || f.threat > 0) return false;
   const dev = enc.devices.find((d) => d.kind === phase.device && d.active);
   if (!dev) return false;
+  // M32: a device worked only below a Health line (Rovan's Broken Wagon pin at 55 %).
+  if (phase.deviceBelow && f.health * 100 > phase.deviceBelow * f.maxHealth) return false;
   if (f.aiStep % (AI.objectiveEvery + 1) !== AI.objectiveEvery) return false;
   const index = actionIndex(f, 'winch-crank');
   if (index < 0) return false;

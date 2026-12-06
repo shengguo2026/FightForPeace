@@ -86,7 +86,22 @@ teamFinishers:
     confirm: 30
     minScale: 50
 
-# Tagged co-op actions (roadmap campaign guardrail M8).
+  # Tagged co-op actions (roadmap campaign guardrail M8).  # M32a (Stage 5 §8, plan decision 3): young Sheng Guo and Liang Zhen's own team attack,
+  # matched before the generic rows (`first`); with any other partner (the Stage 5 Remix)
+  # they use Confluence Strike. Candidate name after story shot T01.
+  - id: two-defenders
+    name: Two Defenders
+    pair: [defender, defender]
+    targets: [stagger, airborne]
+    move: two-defenders
+    range: { x: 380, z: 110 }
+    place: 110
+    cost: 50
+    confirm: 30
+    minScale: 50
+    bossStrike: true
+    first: true
+
 coopActions:
   # Neutral Interact next to a restrained partner frees them at once.
   - id: restraint-release

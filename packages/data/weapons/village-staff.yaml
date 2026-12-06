@@ -1,0 +1,163 @@
+# Village Gate Staff (Stage 5 spec §13.1): a long ash staff from the old gate's weapon rack.
+# Balanced reach, broad rescue arcs, controlled thrusts, modest guard pressure. Two-handed.
+# Weapons appear only on authored racks, as tools or as drops (never stored, bought or
+# pre-equipped). Sheet cells (HERO-SHG-STAFF, HERO-LZ-STAFF): 0 pick-up, 1 ready, 2 thrust,
+# 3 airborne strike, 4 low sweep, 5 throw. The modern heroes (Stage 5 Remix) use the Hiking
+# Staff's actions and sheets (`as`, spec §24.1 S5-3); integrity and tool rules stay this
+# staff's. Young Sheng and Liang have their own interpretation of the starter (affinity).
+# M32a Combat Lab candidates.
+id: village-staff
+name: Village Gate Staff
+class: temporaryMelee
+hands: 2
+integrity: { max: 110, worn: 66, critical: 26, hit: 6, guard: 3, clash: 10, throw: 20, deflect: 4 }
+gripResistance: 38
+pickup: 8
+hazardDestructible: true
+throw:
+  speed: 15
+  lift: 1
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+as: { mountain: hiking-staff, river: hiking-staff, wind: hiking-staff, fire: hiking-staff }
+actions:
+  - id: vstaff-thrust
+    name: Gate Staff Thrust
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 7, active: 3, recovery: 12 }
+    hitbox: { x: 20, w: 155, y: 150, h: 80, depth: 34 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 15 }
+    meter: 3
+    clash: light
+    breakPower: 20
+    links:
+      - { to: vstaff-sweep, category: chain, on: [hit, guard] }
+
+  - id: vstaff-sweep
+    name: Gate Staff Sweep
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 16 }
+    hitbox: { x: 10, w: 170, y: 0, h: 120, depth: 40 }
+    damage: 46
+    reaction: { kind: knockdown, hitstun: 28, push: 4, lift: 4 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    clash: light
+    breakPower: 30
+    tags: [opensGroundWindow]
+
+  - id: vstaff-arc
+    name: Rescue Arc
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 11, active: 6, recovery: 18 }
+    hitbox: { x: -30, w: 220, y: 60, h: 150, depth: 60 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 12, guard: 14 }
+    meter: 4
+    clash: light
+    breakPower: 25
+    note: A broad arc that clears space in front of the people behind the hero.
+
+  - id: vstaff-low
+    name: Gate Staff Low Sweep
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 10, active: 4, recovery: 18 }
+    hitbox: { x: 10, w: 165, y: 0, h: 70, depth: 40 }
+    damage: 38
+    reaction: { kind: trip, hitstun: 28, push: 3, lift: 4 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    breakPower: 20
+    tags: [opensGroundWindow]
+
+  - id: vstaff-air
+    name: Gate Staff Drop
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 12, landing: true }
+    hitbox: { x: 10, w: 150, y: -20, h: 150, depth: 36 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 18, push: 3, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 12 }
+    meter: 3
+    clash: light
+
+  - id: vstaff-ground
+    name: Gate Staff Pin
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 17 }
+    hitbox: { x: 10, w: 160, y: 0, h: 70, depth: 36 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: vstaff-dash
+    name: Gate Staff Lunge
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 18 }
+    hitbox: { x: 20, w: 170, y: 130, h: 90, depth: 34 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 12, scale: 12 }
+    meter: 4
+    clash: light
+    moves:
+      - { from: 1, to: 9, forward: 6 }
+
+  - id: vstaff-throw
+    name: Gate Staff Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 10, active: 1, recovery: 14 }
+    hitbox: { x: 0, w: 120, y: 120, h: 50, depth: 30 }
+    damage: 46
+    reaction: { kind: knockdown, hitstun: 28, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    breakPower: 30
+
+affinity:
+  young-sheng-guo:
+    - id: measured-staff-check
+      name: Measured Staff Check
+      replaces: vstaff-thrust
+      category: standing
+      input: { context: neutral, dir: neutral }
+      frames: { startup: 6, active: 3, recovery: 12 }
+      hitbox: { x: 20, w: 150, y: 150, h: 80, depth: 34 }
+      damage: 30
+      reaction: { kind: stagger, hitstun: 20, push: 2 }
+      costs: { stun: 10, scale: 10, starter: 15 }
+      meter: 3
+      clash: light
+      disarmPower: 55
+      breakPower: 15
+      links:
+        - { to: vstaff-sweep, category: chain, on: [hit, guard] }
+
+  liang-zhen:
+    - id: braced-staff-drive
+      name: Braced Staff Drive
+      replaces: vstaff-thrust
+      category: standing
+      input: { context: neutral, dir: neutral }
+      frames: { startup: 8, active: 4, recovery: 13 }
+      hitbox: { x: 20, w: 160, y: 140, h: 90, depth: 36 }
+      damage: 42
+      reaction: { kind: knockback, hitstun: 20, push: 6 }
+      costs: { stun: 11, scale: 10, starter: 15, guard: 18 }
+      meter: 3
+      clash: heavy
+      breakPower: 25
+      links:
+        - { to: vstaff-sweep, category: chain, on: [hit, guard] }

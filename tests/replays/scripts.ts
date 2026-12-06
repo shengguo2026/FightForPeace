@@ -17,6 +17,7 @@ import {
   fx,
   heroOf,
   step,
+  PICKABLE_HEROES,
 } from '@ffp/sim';
 import { botInput } from '../../packages/sim/test/arenaBot';
 import { stageBotInput } from '../../packages/sim/test/stageBot';
@@ -711,7 +712,9 @@ function heroKitOptions(id: string): WorldOptions {
   return { dummies: 1, infiniteMeter: true, counterHit: true, heroes: [id] };
 }
 
-export const HERO_IDS = HEROES.map((h) => h.id);
+// M32a: the modern roster only (the historical heroes play Stage 5; adding them here would
+// shift every pair's seed and change the recorded hashes).
+export const HERO_IDS = HEROES.map((h) => h.id).filter((id) => PICKABLE_HEROES.includes(id));
 
 export const heroKitScripts: ReplayScript[] = HERO_IDS.map((id, i) => ({
   name: `hero-${id}`,

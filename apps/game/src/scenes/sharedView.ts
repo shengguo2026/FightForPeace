@@ -4,6 +4,7 @@ import {
   ENEMIES,
   type Fighter,
   type Item,
+  ItemState,
   MoverPhase,
   PassPhase,
   RobotState,
@@ -28,6 +29,8 @@ const ROBOT_COLOR = [0x8fb8ff, 0xffd166, 0xff6b4a, 0x999999, 0x6fd18a, 0x555555]
 export class SharedView {
   private g!: Phaser.GameObjects.Graphics;
   private words!: TextPool;
+  /** M32a: the stage draws the moving platforms (the Stage 5 reserve wagon). */
+  platformArt = false;
 
   constructor(private readonly scene: Phaser.Scene) {}
 
@@ -103,7 +106,9 @@ export class SharedView {
           (['debris', 'timber'].some((k) => m.tags.includes(k)) &&
             this.scene.textures.exists('prop.sq-timber')) ||
           // Guo 2026-12-01: the Stage 4 handcart draws from the roadside sheet.
-          (m.tags.includes('handcart') && this.scene.textures.exists('prop.s4-roadside'));
+          (m.tags.includes('handcart') && this.scene.textures.exists('prop.s4-roadside')) ||
+          // Guo 2026-12-06: the Broken Wagon drew as a red box; it has the wagon art now.
+          (m.tags.includes('wagon') && this.scene.textures.exists('prop.s5-wagon'));
         if (!drawn) {
           g.fillStyle(
             active ? (m.redirectedBy ? 0x6fd18a : 0xff3b30) : 0x8a7a66,
@@ -111,16 +116,35 @@ export class SharedView {
           );
           g.fillRect(x - hw!, z - h!, hw! * 2, h!);
         }
-        g.lineStyle(3, active ? (m.redirectedBy ? 0x6fd18a : 0xff3b30) : 0x000000, 0.8);
-        g.strokeRect(x - hw!, z - h!, hw! * 2, h!);
+        // Drawn props need no outline at rest (Guo 2026-12-06: the parked wagon in a box).
+        if (active || !drawn) {
+          g.lineStyle(3, active ? (m.redirectedBy ? 0x6fd18a : 0xff3b30) : 0x000000, 0.8);
+          g.strokeRect(x - hw!, z - h!, hw! * 2, h!);
+        }
         // M27: the quarry movers are named (mine cart, winch cargo, sliding cover).
         const tag = ['cart', 'cargo', 'cover'].find((k) => m.tags?.includes(k));
         const storm = ['debris', 'timber'].find((k) => m.tags?.includes(k));
-        const road = m.tags?.includes('handcart') ? 'm31.handcart' : null;
-        label(x, z - h! - 14, tag ? `m27.${tag}` : storm ? `m30.${storm}` : (road ?? 'm24.mover'));
+        const road = m.tags?.includes('handcart')
+          ? 'm31.handcart'
+          : m.tags?.includes('wagon')
+            ? active
+              ? 'm32.wagon.runaway'
+              : 'm32.wagon.parked'
+            : null;
+        const lift = m.tags?.includes('wagon') ? h! * 0.8 : 0;
+        label(
+          x,
+          z - h! - 14 - lift,
+          tag ? `m27.${tag}` : storm ? `m30.${storm}` : (road ?? 'm24.mover'),
+        );
       }
       for (const p of shared.platforms) {
         const [x, z, hw, hd] = [p.x, p.z, p.hw, p.hd].map(px) as number[];
+        if (this.platformArt) {
+          // The reserve wagon is drawn by the stage: name it above its cover.
+          label(x!, z! - hd! - 250, 'm32.wagon.reserve', '#f0e0c0');
+          continue;
+        }
         g.fillStyle(0x7a6a50, 0.55);
         g.fillRect(x! - hw!, z! - hd!, hw! * 2, hd! * 2);
         g.lineStyle(3, 0xd8c7a0, 0.9);
@@ -225,6 +249,12 @@ export class SharedView {
         for (let i = 0; i < e.support.count; i += 1) if ((e.support.used & (1 << i)) === 0) n += 1;
         label(x, z - 300, 'm24.supporter', '#9be8b0', n);
       }
+    }
+    // M32a: a boss's dropped weapon is evidence nobody may pick up; say so beside it (Guo
+    // 2026-12-06 took Rovan's dropped saber and pole for pickups that would not work).
+    for (const it of items) {
+      if (it.state !== ItemState.Ground || !WEAPONS[it.def]?.bossOnly) continue;
+      label(px(it.x), px(it.z) - 70, 'm32.evidence', '#ffe7a3');
     }
     for (const it of items) {
       if (it.fuseAt === undefined) continue;

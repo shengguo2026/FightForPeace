@@ -214,6 +214,13 @@ export interface HeroDef {
   bodyWidth: number;
   /** Hero tags (M8): team finishers name their pairs by these. */
   tags: readonly string[];
+  /**
+   * M32a: 'historical' heroes (young Sheng Guo, Liang Zhen) appear only in a stage
+   * `roster:`, the Stage 5 Remix and Academy Free Practice after the Stage 5 clear.
+   */
+  access?: 'historical';
+  /** M32a: Health maximum of a hero with its own (default HERO_HEALTH). */
+  health?: number;
   actions: readonly ActionDef[];
   recipes: readonly RecipeDef[];
   /** M21 Move Preview showcases (heroes only; enemy kits have none). */
@@ -315,6 +322,10 @@ export interface WeaponDef {
   redirects: readonly string[];
   /** M30: boss-only equipment: loose, it is evidence and never a pickup. */
   bossOnly: boolean;
+  /** M32: hero id → the weapon whose actions and sheets that hero uses with this one. */
+  as?: Readonly<Record<string, string>>;
+  /** M32: never damages protected, objective or required property. */
+  spares?: boolean;
   /** Heavy weapon: what the holder cannot do, and its walk speed in percent (100 = normal). */
   restrict: { jump: boolean; grab: boolean; mount: boolean; carry: boolean; speed: number };
   /** Heat-limited bursts: heat per shot, the lock threshold, cooling per frame. */
@@ -499,7 +510,11 @@ export interface BossPhaseDef {
    * M24: what else the phase needs before it ends. 'gear': its Health threshold holds until
    * every gear piece is broken; 'dismount': it ends when the boss is dismounted.
    */
-  require: 'none' | 'gear' | 'dismount';
+  require: 'none' | 'gear' | 'dismount' | 'ride';
+  /** M32: the phase ends with a withdrawal (carried-boss record) instead of a transition. */
+  withdraw?: boolean;
+  /** M32: its device is worked only at or below this Health percent. */
+  deviceBelow?: number;
 }
 
 export interface BossDef {
@@ -640,6 +655,27 @@ export interface ArenaEnemyDef {
   coop: boolean;
   /** M27: a boss starts in this phase at that phase's Health (absent: phase 0). */
   phase?: number;
+  /** M32: a boss resumes from the carried-boss record (fallback: `phase`). */
+  resume?: boolean;
+}
+
+/** M32 story actor: a noncombatant kit that walks its route once its trigger fires. */
+export interface StoryActorDef {
+  kit: string;
+  x: number;
+  z: number;
+  speed: number;
+  /** 'start' (with the first wave) or a triggered mover's device kind. */
+  trigger: string;
+  route: readonly { x: number; z: number }[];
+}
+
+/** M32 injury event (Stage 5 §9.2–§9.3). */
+export interface InjuryDef {
+  trigger: string;
+  injured: string;
+  successor: string;
+  protect: number;
 }
 
 export interface ArenaDef {
@@ -669,6 +705,12 @@ export interface ArenaDef {
   objectives: ArenaObjectivesDef | null;
   /** M25: the arena's own 100-point grade, or null. */
   grade: ArenaGradeDef | null;
+  /** M32: the co-op supporter's authored actions (SupportAction codes), each once. */
+  support?: readonly number[];
+  /** M32: the injury event (hand-over in solo, supporter in co-op). */
+  injury?: InjuryDef;
+  /** M32: story actors. */
+  actors?: readonly StoryActorDef[];
 }
 
 // --- M25 objective and grade framework ---------------------------------------------------
@@ -737,6 +779,8 @@ export interface CaseDef {
 export interface ChannelDef {
   unit: boolean;
   target: number;
+  /** M32: index of the arena breakable it works against (`target` is then -1). */
+  breakable?: number;
   kind: string;
   x: number;
   z: number;
@@ -996,6 +1040,8 @@ export interface TeamFinisherDef {
   minScale: number;
   /** M16: a resisting boss may be the target (coordinated strikes as Resolve pressure). */
   bossStrike: boolean;
+  /** M32a: matched before every other row (Two Defenders); absent on earlier rows. */
+  first?: boolean;
 }
 
 /** A tagged co-op action: restraint release, partner interrupt or grab assist. */

@@ -1,0 +1,205 @@
+# Rovan Kest, the Road-Cutter (Stage 5 spec §11): the raider chief of the old relay road,
+# a mounted veteran in a dark coat with a hooked pole and a saber. Capture only (M19).
+#
+# Mounted Road-Cutter (100 %): on his dark-bay horse (M24 boss `mount`), warned lane passes
+# with the blunt hooked pole and withdrawal feints. Stability is his horse's. The phase ends
+# on the dismount (`require: ride`) or at 70 %, a safe dismount in both cases
+# (ENM-ROVAN-DISMOUNT), never a horse fall; the pole stays on the road as evidence.
+#
+# Convoy Weapon Control (70 %): on foot with his saber (boss-only, evidence when lost): lane
+# cuts, clashes and a thrust feint. At 55 % he works the Broken Wagon's pin (`device:
+# broken-wagon`, a visible, interruptible action; completed, the warned wagon runs once). At
+# 35 % he withdraws (ENM-ROVAN-WITHDRAW): his values go into the carried record and the next
+# arena resumes him; nothing refills.
+#
+# Road-Cutter's Last Stand (35 %): rough jabs, hooks, elbows, a leg trip, a shoulder shove,
+# rough clinches (universal escape and partner interrupt), Exact Block, Counter and one
+# Defense-consuming Combo Breaker.
+#
+# Capture: a Resolve break at or below 25 % Health, a final blow in a Stagger window, or
+# the forced capture at Health 0. A mover that strikes him costs Resolve only. No armor,
+# rage, reinforcements or timer. M32a candidates.
+id: rovan
+name: Rovan Kest
+bodyWidth: 74
+actions:
+  - id: rough-jab
+    name: Rough Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 16, blockstun: 12 }
+    hitbox: { x: 20, w: 105, y: 160, h: 90, depth: 32 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: short-hook
+    name: Short Hook
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 105, y: 150, h: 100, depth: 34 }
+    damage: 48
+    reaction: { kind: stagger, hitstun: 20, push: 4 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: road-elbow
+    name: Road Elbow
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 95, y: 160, h: 100, depth: 34 }
+    damage: 56
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 14, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: leg-trip
+    name: Leg Trip
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 24, blockstun: 12 }
+    hitbox: { x: 15, w: 120, y: 0, h: 70, depth: 36 }
+    damage: 40
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 12, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shoulder-shove
+    name: Shoulder Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: [3, 6, 3], recovery: 26, blockstun: 16 }
+    hitbox: { x: 20, w: 115, y: 90, h: 170, depth: 40 }
+    damage: 50
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 14, scale: 12, guard: 16 }
+    meter: 0
+    tags: [counterable, impact]
+    moves:
+      - { from: 8, to: 26, forward: 5 }
+
+  - id: rough-clinch
+    name: Rough Clinch
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 3, recovery: 32 }
+    hitbox: { x: 20, w: 110, y: 100, h: 170, depth: 40 }
+    damage: 55
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 40, escapeFrom: 14, escapeWindow: 12 }
+    moves:
+      - { from: 1, to: 18, forward: 1 }
+
+  - id: road-counter
+    name: Road Counter
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 4, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 115, y: 80, h: 180, depth: 36 }
+    damage: 60
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 5 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [terminalKnockdown]
+
+  - id: winch-crank
+    name: Pull the Wagon Pin
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 46, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [objective]
+
+profile:
+  role: boss
+  health: 2800
+  walk: { x: 2.8, z: 2 }
+  perception: 0
+  ring: 300
+  defense:
+    tier: boss
+    guard: { every: 3, of: 1 }
+    exact: true
+    guardHold: 24
+    cooldown: 170
+  weapons: never
+  firearms: false
+  mount:
+    {
+      kind: horse,
+      stability: 260,
+      share: 60,
+      speed: 15,
+      warn: 80,
+      rest: 100,
+      damage: 60,
+      push: 12,
+      lane: 70,
+    }
+  attacks: []
+  boss:
+    flinchCap: 3
+    budgets: { stun: 70, juggle: 70 }
+    stagger: { telegraph: 30, duration: 300, reentry: 40 }
+    transition: { grace: 180, carryCap: 120, shift: 100 }
+    share: 40
+    surrender: 25
+    capture: true
+    phases:
+      - name: Mounted Road-Cutter
+        from: 100
+        resolve: 260
+        look: 1
+        require: ride
+        armed: rovan-pole
+        attacks:
+          - { action: rovanpole-jab, threat: 20, cooldown: 120, when: armed }
+          - { action: rovanpole-sweep, threat: 22, cooldown: 180, when: armed }
+          - { action: rough-jab, threat: 14, cooldown: 100, when: unarmed }
+      - name: Convoy Weapon Control
+        from: 70
+        resolve: 300
+        look: 2
+        armed: rovan-saber
+        counter: true
+        device: broken-wagon
+        deviceBelow: 55
+        withdraw: true
+        attacks:
+          - { action: rovansaber-lane-cut, threat: 22, cooldown: 110, when: armed }
+          - {
+              action: rovansaber-thrust,
+              threat: 26,
+              cooldown: 220,
+              when: armed,
+              minDifficulty: medium,
+            }
+          - { action: rough-jab, threat: 14, cooldown: 90, when: unarmed }
+          - { action: short-hook, threat: 16, cooldown: 120, when: unarmed }
+      - name: "Road-Cutter's Last Stand"
+        from: 35
+        resolve: 320
+        look: 3
+        counter: true
+        breaker: true
+        attacks:
+          - { action: rough-jab, threat: 14, cooldown: 80 }
+          - { action: short-hook, threat: 16, cooldown: 110 }
+          - { action: road-elbow, threat: 20, cooldown: 150 }
+          - { action: leg-trip, threat: 20, cooldown: 200, minDifficulty: medium }
+          - { action: shoulder-shove, threat: 24, cooldown: 240 }
+          - { action: rough-clinch, threat: 28, cooldown: 280, minDifficulty: medium }

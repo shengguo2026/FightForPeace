@@ -14,7 +14,7 @@ import {
 import { AssetRegistry } from '../src/assets/registry';
 import { SpritePicker } from '../src/assets/sprites';
 import { ACTION_START } from '../src/media/stage3Sounds';
-import { STAGE3_SFX } from '../src/media/codedSfx';
+import { STAGE3_SFX, STAGE5_SFX } from '../src/media/codedSfx';
 
 /**
  * M31a Stage 4 systems art: the road crew, Soren Beck, Chen Yue and Kael Rell draw every
@@ -279,7 +279,8 @@ describe('M31a Stage 4 art', () => {
   });
 
   test('every Stage 4 action sound is a coded recipe', () => {
-    const ids = new Set(STAGE3_SFX.map((s) => s.id));
+    // M32a: Stage 5 sounds join the same tracker (their own recipes).
+    const ids = new Set([...STAGE3_SFX, ...STAGE5_SFX].map((s) => s.id));
     for (const sound of Object.values(ACTION_START)) expect(ids.has(sound), sound).toBe(true);
   });
 });

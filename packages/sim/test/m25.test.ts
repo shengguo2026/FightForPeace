@@ -74,7 +74,9 @@ describe('M25 data', () => {
     // M28 then appends Stage 3's arenas (encounters/stage3.yaml and the stage's own).
     // M30 appends Storm over Qinglan's (encounters/storm.yaml).
     expect(
-      after.every((a) => /^(lab-m27-|lab-m31-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.)/.test(a.id)),
+      after.every((a) =>
+        /^(lab-m27-|lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.)/.test(a.id),
+      ),
     ).toBe(true);
     const d = def();
     expect(d.units.map((u) => u.id)).toEqual(['captive']);

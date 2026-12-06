@@ -1,0 +1,163 @@
+# Wagon Hook Pole (Stage 5 spec §13.1): a long cargo pole with an iron hook from the
+# storehouse platforms. Spacing and separation; its hook redirects a tagged rolling-debris
+# hazard in its warning (`redirects: [debris]`); it never pulls people, bosses, horses,
+# evidence or fixed structures (no `pull` on any strike). Two-handed. Sheet cells
+# (HERO-SHG-HOOKPOLE, HERO-LZ-HOOKPOLE): 0 pick-up, 1 ready, 2 butt-cap thrust, 3 airborne
+# shaft strike, 4 low hook reach, 5 throw. The modern heroes use the Quarry Hookstaff's
+# actions and sheets (`as`, spec §24.1 S5-3). M32a Combat Lab candidates.
+id: wagon-hook
+name: Wagon Hook Pole
+class: temporaryMelee
+hands: 2
+integrity: { max: 105, worn: 63, critical: 25, hit: 6, guard: 3, clash: 10, throw: 20, deflect: 4 }
+gripResistance: 36
+pickup: 8
+hazardDestructible: true
+throw:
+  speed: 14
+  lift: 1
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+redirects: [debris]
+as:
+  {
+    mountain: quarry-hookstaff,
+    river: quarry-hookstaff,
+    wind: quarry-hookstaff,
+    fire: quarry-hookstaff,
+  }
+actions:
+  - id: whook-thrust
+    name: Butt-Cap Thrust
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 13 }
+    hitbox: { x: 20, w: 170, y: 150, h: 80, depth: 34 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 18, push: 7 }
+    costs: { stun: 10, scale: 10, starter: 15 }
+    meter: 3
+    clash: light
+    breakPower: 15
+    links:
+      - { to: whook-sweep, category: chain, on: [hit, guard] }
+
+  - id: whook-sweep
+    name: Shaft Sweep
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 10, active: 4, recovery: 17 }
+    hitbox: { x: 10, w: 180, y: 40, h: 140, depth: 40 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 13, scale: 12 }
+    meter: 4
+    clash: light
+    breakPower: 20
+
+  - id: whook-reach
+    name: Hook Reach
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 11, active: 5, recovery: 18 }
+    hitbox: { x: 40, w: 190, y: 60, h: 120, depth: 36 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 10 }
+    meter: 4
+    clash: light
+    note: Reaches for a load or a hazard; it separates a person, never pulls one.
+
+  - id: whook-low
+    name: Low Hook
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 10, active: 4, recovery: 18 }
+    hitbox: { x: 20, w: 175, y: 0, h: 70, depth: 40 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 28, push: 3, lift: 4 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    tags: [opensGroundWindow]
+
+  - id: whook-air
+    name: Pole Drop
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 12, landing: true }
+    hitbox: { x: 10, w: 160, y: -20, h: 150, depth: 36 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 18, push: 4, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 12 }
+    meter: 3
+    clash: light
+
+  - id: whook-ground
+    name: Pole Pin
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 17 }
+    hitbox: { x: 10, w: 170, y: 0, h: 70, depth: 36 }
+    damage: 38
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: whook-dash
+    name: Pole Run
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 10, active: 4, recovery: 18 }
+    hitbox: { x: 20, w: 180, y: 130, h: 90, depth: 34 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 12 }
+    meter: 4
+    clash: light
+    moves:
+      - { from: 1, to: 10, forward: 6 }
+
+  - id: whook-throw
+    name: Hook Pole Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 10, active: 1, recovery: 14 }
+    hitbox: { x: 0, w: 120, y: 120, h: 50, depth: 30 }
+    damage: 42
+    reaction: { kind: knockdown, hitstun: 28, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+
+affinity:
+  young-sheng-guo:
+    - id: redirecting-reach
+      name: Redirecting Reach
+      replaces: whook-thrust
+      category: standing
+      input: { context: neutral, dir: neutral }
+      frames: { startup: 7, active: 4, recovery: 13 }
+      hitbox: { x: 20, w: 175, y: 140, h: 90, depth: 36 }
+      damage: 30
+      reaction: { kind: knockback, hitstun: 20, push: 9 }
+      costs: { stun: 10, scale: 10, starter: 15 }
+      meter: 3
+      clash: light
+      disarmPower: 50
+      links:
+        - { to: whook-sweep, category: chain, on: [hit, guard] }
+
+  liang-zhen:
+    - id: levering-sweep
+      name: Levering Sweep
+      replaces: whook-thrust
+      category: standing
+      input: { context: neutral, dir: neutral }
+      frames: { startup: 9, active: 4, recovery: 14 }
+      hitbox: { x: 10, w: 180, y: 0, h: 150, depth: 40 }
+      damage: 42
+      reaction: { kind: knockback, hitstun: 22, push: 11 }
+      costs: { stun: 11, scale: 10, starter: 15, guard: 16 }
+      meter: 3
+      clash: light
+      links:
+        - { to: whook-sweep, category: chain, on: [hit, guard] }

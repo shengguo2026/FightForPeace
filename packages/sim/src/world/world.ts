@@ -26,6 +26,8 @@ import { LAB_LAYOUT, type StageLayout } from './stage';
 import { arenaIndex, difficultyIndex, MEDIUM, profileOf } from '../enemies/data';
 import { arenaLayout, newEncounter, setupArena, stepEncounter } from '../enemies/encounter';
 import { encodeShared } from '../shared/state';
+import { type CarriedBoss, encodeM32, ensureM32, m32Hooks, protecting } from '../shared/m32state';
+import { holdAll, stepM32, storyActor } from '../shared/m32';
 import { encodeObjectives, setupObjectives } from '../objectives/state';
 import { stepObjectives } from '../objectives/results';
 import { setupSharedScenery } from '../shared/scenery';
@@ -84,6 +86,7 @@ import {
 export const DUMMY_HEALTH = 1000;
 export const HERO_HEALTH = 1000;
 
+m32Hooks.heroIds = () => HEROES.map((h) => h.id);
 /** Version of the byte layout written by encodeWorld. Bump on any layout change. */
 export const STATE_FORMAT = 19;
 
@@ -144,6 +147,11 @@ export interface WorldOptions {
    * is earned, 2 forced dismount). Replays carry it as a world option.
    */
   intercept?: number;
+  /**
+   * M32: a boss who withdrew in an earlier room (the carried-boss record): an arena entry
+   * with `resume` starts him from it. Replays carry it as a world option.
+   */
+  carried?: CarriedBoss;
   /** M9: a stage id (STAGES); the world becomes a run through that stage's beats. */
   stage?: string;
   /** M9: practice from this beat (0 = the stage start). */
@@ -232,8 +240,9 @@ export function createFighter(
     verdictFrame: 0,
     stun: 0,
     airRecover: false,
-    health: team === 'hero' ? HERO_HEALTH : DUMMY_HEALTH,
-    maxHealth: team === 'hero' ? HERO_HEALTH : DUMMY_HEALTH,
+    // M32a: a hero kit may have its own Health maximum (Liang Zhen); default HERO_HEALTH.
+    health: team === 'hero' ? (HEROES[hero]?.health ?? HERO_HEALTH) : DUMMY_HEALTH,
+    maxHealth: team === 'hero' ? (HEROES[hero]?.health ?? HERO_HEALTH) : DUMMY_HEALTH,
     ctx: emptyContext(),
     protectedRecovery: false,
     bounce: 0,
@@ -455,6 +464,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
       setupSharedScenery(world, mill);
     }
     setupArena(world);
+    if (options.carried) ensureM32(world).carried = { ...options.carried };
     // M25: the arena's protected units, evidence cases and hostile channels.
     setupObjectives(world, arena);
     return world;
@@ -608,7 +618,14 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
     world.frame += 1;
     return;
   }
+  // M32: the protected hand-over transition holds every fighter, wave and channel.
+  if (protecting(world)) {
+    holdAll(world);
+    world.frame += 1;
+    return;
+  }
   stepEncounter(world);
+  if (world.m32) stepM32(world);
   stepBoss(world);
   // Team Attack: invitations, confirmations and the atomic commit, before anyone moves.
   stepTeam(world, inputs);
@@ -629,6 +646,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
     } else if (world.encounter && profileOf(f)) {
       // Arena enemies: Combo Breaker while trapped, reactions, then their AI.
       if (enemyBreaker(world, f)) continue;
+      // M32: a story actor walks its route (stepM32) instead of any AI.
+      if (world.m32 && storyActor(world, f)) continue;
       if (!stepReaction(world, f)) stepEnemy(world, f);
     } else if (!stepReaction(world, f)) {
       stepTrainer(world, f);
@@ -703,6 +722,12 @@ function applyHeroChoice(world: World, f: Fighter): void {
   f.hero = want;
   f.chainUsed = 0;
   f.loadout = [...(world.playerLoadout[f.slot] ?? defaultLoadout(kitOf(f)))];
+  // M32a: heroes may differ in Health maximum (Liang Zhen); never above the new maximum.
+  const max = HEROES[want]?.health ?? HERO_HEALTH;
+  if (max !== f.maxHealth) {
+    f.maxHealth = max;
+    f.health = Math.min(f.health, max);
+  }
 }
 
 /** Accepts M0-shaped inputs (without held/dirPressed) so old callers keep working. */
@@ -944,6 +969,8 @@ export function encodeWorld(world: World): Uint8Array {
   encodeShared(w, world);
   // M25: objective state, only when present.
   encodeObjectives(w, world);
+  // M32: Stage 5 systems state, only when present.
+  encodeM32(w, world);
   return w.bytes();
 }
 

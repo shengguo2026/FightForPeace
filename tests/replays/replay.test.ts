@@ -2,6 +2,7 @@ import {
   DefEvent,
   GrabEvent,
   HEROES,
+  PICKABLE_HEROES,
   PursuitPhase,
   RULES_VERSION,
   type ReplayLog,
@@ -290,7 +291,8 @@ const HERO_LOGS: Record<string, ReplayLog> = {
   fire: heroFireJson as ReplayLog,
 };
 
-test.each(HEROES.map((h) => h.id))(
+// M32a: the modern roster (the historical heroes' kits are checked in sim/test/m32).
+test.each(HEROES.map((h) => h.id).filter((id) => PICKABLE_HEROES.includes(id)))(
   'hero-%s lands its recipes, three starting Specials and the signature Ultimate',
   (id) => {
     const h = HEROES.find((x) => x.id === id)!;

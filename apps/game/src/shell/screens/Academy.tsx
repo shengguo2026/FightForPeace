@@ -15,7 +15,7 @@ import { moveInputText } from '../../text/en';
 import { dt, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
 import { lessonDef } from '../../academy/runner';
 import type { Shell } from '../shell';
-import { HERO_ROSTER } from '../shell';
+import { PICKER_ROSTER } from '../shell';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen } from '../ui';
 
@@ -82,7 +82,7 @@ export function AcademyScreen({ shell }: { shell: Shell }) {
   void locale.value;
   useNav(() => shell.go('village'));
   const set = shell.practice.value;
-  const heroOptions = HERO_ROSTER.map((h) => ({ value: h as string, label: heroName(h) }));
+  const heroOptions = PICKER_ROSTER.map((h) => ({ value: h as string, label: heroName(h) }));
   const [focus, setFocus] = useState<string | null>(null);
   const def = focus ? lessonDef(focus) : undefined;
   const me = shell.active.value;
@@ -341,7 +341,7 @@ export function PracticeSetupScreen({ shell }: { shell: Shell }) {
         <Choice
           label={t('academy.hero')}
           value={set.hero}
-          options={HERO_ROSTER.map((h) => ({ value: h as string, label: heroName(h) }))}
+          options={PICKER_ROSTER.map((h) => ({ value: h as string, label: heroName(h) }))}
           onChange={(hero) => (shell.practice.value = { ...set, hero, trial: [] })}
           autofocus
         />

@@ -58,11 +58,12 @@ function tagsOf(f: Fighter): readonly string[] {
 export function finisherFor(a: Fighter, b: Fighter): number {
   const ta = tagsOf(a);
   const tb = tagsOf(b);
-  return TEAM_FINISHERS.findIndex(
-    (f) =>
-      (ta.includes(f.pair[0]!) && tb.includes(f.pair[1]!)) ||
-      (ta.includes(f.pair[1]!) && tb.includes(f.pair[0]!)),
-  );
+  const match = (f: TeamFinisherDef) =>
+    (ta.includes(f.pair[0]!) && tb.includes(f.pair[1]!)) ||
+    (ta.includes(f.pair[1]!) && tb.includes(f.pair[0]!));
+  // M32a: rows marked `first` (Two Defenders) are matched before the others.
+  const first = TEAM_FINISHERS.findIndex((f) => f.first === true && match(f));
+  return first >= 0 ? first : TEAM_FINISHERS.findIndex(match);
 }
 
 function moveIndex(f: Fighter, fin: TeamFinisherDef): number {
