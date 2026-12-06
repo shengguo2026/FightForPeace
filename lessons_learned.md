@@ -390,7 +390,7 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 
 **Coverage matrix (write it at the top of the prompt file)**
 
-4. Every playable hero × every weapon of the stage has stance/attack sheets **and** an armed walk (A2). Heroes added since the last stage are included.
+4. Every playable hero × every outfit they can play in × every weapon of the stage (pickups, drops, Remix and mission weapons) has stance/attack sheets **and** an armed walk (A2, T2), one-handed weapons included. Heroes added since the last stage are included; the matrix has no "no walk" cell without a stated reason.
 5. Every character has every on-screen movement as a cycle of 4–6 cells: walk, run, flee or withdraw, walk away after rescue, and each state variant (dismounted, disarmed, phase change, injured). Characters that never move are listed as "stands only" (A3). Retreats, withdrawals and exits after a defeat count as movement: a WITHDRAW, EXIT or CAPTURE story sheet never replaces the walk, and the game plays a cycle whenever the body moves (T1).
 6. Every story scene is a still sequence with a start and end picture, localized subtitles and a transition; the stage plans one Flow clip (the title loop) and none with people (C3).
 7. The music list is the smallest that works: existing cues reused where they fit, new cues only for what is new, boss states and stingers cut from longer cues (C4).
@@ -409,7 +409,7 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 **Back-apply and publish**
 
 16. Every new lesson found while writing is also checked against the stages already prompted, even ones that are "complete" (A2: the Stage 2 armed walks were missed this way).
-17. The prompt file is written with a file editor, `git status` shows only the intended files, and it is pushed to Pictures `main` after a `git pull` (D1–D3). Its name follows D4: `codex_prompts_stageN.md`, `flow_prompts_stageN.md`, `music_prompts_stageN.md`, and later additions in `codex_prompts_stageN_<topic>.md`.
+17. No **Save as** path of the prompt file exists yet in the Pictures repo and no new folder or ID prefix is used by an earlier stage (T4). The prompt file is written with a file editor, `git status` shows only the intended files, and it is pushed to Pictures `main` after a `git pull` (D1–D3). Its name follows D4: `codex_prompts_stageN.md`, `flow_prompts_stageN.md`, `music_prompts_stageN.md`, and later additions in `codex_prompts_stageN_<topic>.md`.
 18. This file stays the living base: every new finding is added here as a lesson in the same PR as its fix, and this checklist gets a new item when the finding needs one.
 
 **Before the stage's acceptance**
@@ -419,6 +419,7 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 21. Every condition ladder, evidence outcome and stage grade of the stage is data on the M25 modules (`objectives.yaml`, the stage's `grade`), with a test that the condition never changes without a visible hostile action (H3).
 22. Every new mission, Chronicle, Remix or operation is a package in `packages/data/missions/missions.yaml` with its stable kebab-case ID, version, canon label, story gate and hero rule; the spec names that ID (I1).
 23. The stage's sound effects are coded recipes in `packages/platform/src/media/` (one per sound the stage plays, its own Lab group), Guo has listened to them in the Lab, and the prompt files list no sound effects for an outside generator (J1).
+24. Life recovery items are taken by walking over them and every other item only with the Grab button (T3); the spec names any approved exception, and the systems milestone has a test for both halves of the rule.
 
 ## N · Found while building the Stage 3 journey (M28)
 
@@ -565,3 +566,24 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
   - **Art:** for every character, list every way it moves on screen **including retreats, withdrawals, exits and flights after a defeat, a broken morale or a captured leader**, and every look it can move in (disarmed, changed clothes, phase change). Each needs its own walk or run cycle of six poses with the legs alternating (A1, A3). A sheet named WITHDRAW, EXIT or CAPTURE is a story sequence drawn in place, not a cycle; it never replaces the walk.
   - **Code:** a state in which the simulation moves a body (any `vx`/`vz` other than zero: walk, flee, withdraw, escort, run home) must pick a locomotion cycle; a one-shot sheet may only play while the body stands still, or for its first short beat (a turn). A test walks every enemy kit through its moving states over a few frames and fails when one pose is held, or no pose is drawn, while it moves.
   - **Review:** when a sheet is wired, check its state against what the simulation does in that state (does the body move?), not only that the sheet exists.
+
+### T2 · Every new weapon needs an armed walk for every hero and outfit, even a one-handed one
+
+- **What happened:** the same gap as A2 came back three times. Stage 4's Folding Road Baton and Tire Iron had stance and attack sheets but no walks, so the heroes walked with the plain walk and the tool pasted next to the hand until the walk sheets were drawn after Guo's M31a test (both outfits, Google Flow). Guo saw the same gap in *Storm over Qinglan*. The Stage 5 prompt file then planned the Raider Short Saber for young Sheng Guo, Liang Zhen and the four modern heroes in both outfits with "one-handed, so no walk sheet" in the coverage matrix; the delivered set of 282 pictures had ten saber sheets and no saber walk.
+- **Caught:** Guo's Stage 4 playtest (M31a) and Guo's review of the delivered Stage 5 pictures, 2026-12-06 ("we still need pictures for each hero and each outfit of walking with Saber").
+- **Fix:** Stage 5 Batch B12 (#283–#292 in `codex_prompts_stage5.md` in the Pictures repo): a saber walk for Sheng, Liang and each modern hero in the Stage 3 and the Stage 1 and 2 outfit. Each attaches the approved saber sheet of the same hero and outfit; the saber hand stays low and still, the free arm swings and swaps between cell 1 and cell 4.
+- **Rule:** the coverage matrix lists **every playable hero × every outfit they can play in × every weapon the stage adds** (pickups, drops, Remix weapons, mission-only tools), and every cell has a stance/attack sheet **and** an armed walk. "One-handed", "light", "small" or "thrown" is never a reason to skip the walk: a one-handed walk keeps the weapon hand still and swings the free arm. A weapon that really is never carried while walking (dropped on pickup, used in place) says so in the matrix with the reason, and the game drops it before the hero walks. Check the matrix for "no walk" before the prompt file is published (pre-flight item 4).
+
+### T3 · Pickups: life recovery items are taken by walking over them; everything else needs the Grab button
+
+- **What happened:** the pickup rule changed between stages and had to be fixed after testing more than once. Stage 1 and 2 food is eaten on touch. The Stage 3 spec asked for food picked up with `J`, carried and eaten later (G3, E13); Guo's M28 tests then changed Stage 3 back to eating food by walking over it. The M31a Stage 4 Lab rooms started again with carried provisions eaten with **W + J**, Guo found the same food problem in *Storm over Qinglan*, and the Stage 4 test had the rooms changed to the stage rule a second time ("Food as in the stages, second round").
+- **Caught:** Guo's M28 tests (2026-11-25) and Guo's Stage 4 and Qinglan tests (M31a playtest, 2026-12-06).
+- **Fix:** `walkOverFood` (M28) in every stage run and every M31 room; food picked up with `J` is eaten at once; weapons and tools are never taken by walking over them (`m6.test.ts`: pickups are explicit).
+- **Rule:** in every stage, mission, Remix and mode: **life recovery items** (food and drink that restore Health, Defense or the Attack bar) are taken by **walking over them** when they would help, without pressing a button, and stay on the ground when the hero is full. **Every other item** (weapons, tools, evidence, records, keys, supplies to deliver) is picked up only with the **Grab button** (`J` / Num 3 / East), never by walking over it. A stage spec or mission that wants carried food or a different rule must say so as an explicit exception that Guo has approved; the systems milestone tests both halves of the rule (pre-flight item 24).
+
+### T4 · A new character's file names clashed with an older stage's, so Codex skipped them
+
+- **What happened:** the Stage 5 Torch Saboteur, Field Captain and Mounted Raider were prompted under `enemies/saboteur/ENM-SABOTEUR-*`, `enemies/captain/ENM-CAPTAIN-*` and `enemies/rider/ENM-RIDER-*`, the paths of the Storm crew's saboteur, captain and rider. Codex makes "the lowest number whose Save as file does not exist", so seven Stage 5 sheets were never drawn (the Storm files already stood there) and looked delivered, and one Stage 5 entry overwrote Storm's captain walk. The same walk review found that most Stage 5 walk and run sheets again repeated half a cycle (A1, A5), although every prompt named the leading leg and arm per cell.
+- **Caught:** the review of all 282 Stage 5 pictures, 2026-12-06 (the saboteur and rider walks wore Storm's goggles and helmet).
+- **Fix:** the three kits got their own folders and IDs (`enemies/torch/ENM-TORCH-*`, `enemies/fieldcaptain/ENM-FCAPTAIN-*`, `enemies/raidrider/ENM-RAIDRIDER-*`), Storm's captain walk was restored, the eight entries are to be made again; the walk redos use an extra rule that names the arm nearest the viewer and where it is in cell 1 and cell 4.
+- **Rule:** before a prompt file is published, check that no **Save as** path exists yet in the Pictures repo and no new folder or ID prefix is already used by another stage (`git ls-files` against every Save as path); a role that repeats an older role's name gets a stage-specific ID. During review, check that each delivered file was added by the stage's own commit (`git log` per file), not only that it exists.
