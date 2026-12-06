@@ -350,7 +350,8 @@ const DE: Catalog = {
   'arena.lab-m32-road-cutter-end.name': 'M32-Labor: Der Straßenräuber gestoppt (II)',
   'arena.lab-m32-raiders.name': 'M32-Labor: Räuber im alten Dorf',
   'corridor.relay-test-ride.name': 'Staffel-Proberitt',
-  'corridor.relay-test-ride.goal': 'Reitet durch die Dorfgassen zum Vorrat; haltet euer Pferd ruhig',
+  'corridor.relay-test-ride.goal':
+    'Reitet durch die Dorfgassen zum Vorrat; haltet euer Pferd ruhig',
 };
 
 const KITS = ['merchant', 'torch', 'guard', 'veteran', 'fieldcaptain', 'raidrider'];

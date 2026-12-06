@@ -14,7 +14,14 @@
  * - The injury event and the protected transition; story actors.
  */
 import { fx } from '../math/fixed';
-import { type Breakable, type Fighter, type FrameInput, ItemState, MoveState, type World } from '../world/types';
+import {
+  type Breakable,
+  type Fighter,
+  type FrameInput,
+  ItemState,
+  MoveState,
+  type World,
+} from '../world/types';
 import { ActionBit } from '../input/bits';
 import { WEAPONS } from '../combat/armory';
 import { ENEMIES } from '../combat/roster';
@@ -54,7 +61,13 @@ function usesM32(world: World): boolean {
   const a = arenaOf(world);
   if (!a) return false;
   const named = (a.scenery?.breakables ?? []).some((b) => b.name || b.burn || b.unbreakable);
-  return named || !!a.support || !!a.injury || !!a.actors || a.waves.some((w) => w.enemies.some((e) => e.resume));
+  return (
+    named ||
+    !!a.support ||
+    !!a.injury ||
+    !!a.actors ||
+    a.waves.some((w) => w.enemies.some((e) => e.resume))
+  );
 }
 
 /** Arena setup: the M32 state (when used) and the story actors, placed where they wait. */
@@ -168,7 +181,6 @@ function toNext(b: Breakable): number {
   return Math.max(1, t - b.power);
 }
 
-
 /** Forced source of the next recorded change (channels, fire, canon events). */
 let forced = -1;
 
@@ -212,7 +224,8 @@ export function recordChange(world: World, b: Breakable, by: number, before: num
   if (source < 0) {
     const f = world.bodies.find((x) => x.id === by);
     const item = f ? undefined : world.items.find((i) => i.id === by);
-    const who = f ?? (item ? world.bodies.find((x) => x.id === (item.owner || item.lastHolder)) : undefined);
+    const who =
+      f ?? (item ? world.bodies.find((x) => x.id === (item.owner || item.lastHolder)) : undefined);
     source = who?.team === 'hero' ? Source.Hero : who ? Source.Enemy : Source.Canon;
   }
   s.events.push({ frame: world.frame, source, prop: b.id, state: b.state });
@@ -273,7 +286,6 @@ export function sourcedCounts(world: World): [number, number, number] {
 
 // --- injury, hand-over protection and support --------------------------------------------
 
-
 /**
  * The injury event (Stage 5 §9.2–§9.3): solo, control passes to the successor (the
  * protected hand-over); with the successor already in play, the transition alone runs (the
@@ -300,7 +312,6 @@ export function injury(world: World): void {
   m32Log(world, M32Event.Injury, heroes.length);
 }
 
-
 /** The supporter's action set: the arena's authored one, or the M24 placeholders. */
 export function supportSet(world: World): readonly number[] {
   return arenaOf(world)?.support ?? [Support.Heal, Support.Guard, Support.Delay, Support.Stagger];
@@ -311,7 +322,13 @@ export function supportSet(world: World): readonly number[] {
  * the set's order); Guard moves the cursor to the next unused action and Attack alone uses
  * the cursor's. Returns the chosen index, or -1.
  */
-export function chooseSupport(world: World, f: Fighter, input: FrameInput, used: number, count: number): number {
+export function chooseSupport(
+  world: World,
+  f: Fighter,
+  input: FrameInput,
+  used: number,
+  count: number,
+): number {
   const s = ensureM32(world);
   const unused = (i: number) => i < count && (used & (1 << i)) === 0;
   if (input.pressed & ActionBit.Guard) {
@@ -327,8 +344,7 @@ export function chooseSupport(world: World, f: Fighter, input: FrameInput, used:
   if ((input.pressed & ActionBit.Attack) === 0) return -1;
   if (world.frame < s.supportReady) return -2;
   const fwd = input.moveX * f.facing;
-  const pick =
-    input.moveZ < 0 ? 0 : fwd > 0 ? 1 : input.moveZ > 0 ? 2 : fwd < 0 ? 3 : s.cursor;
+  const pick = input.moveZ < 0 ? 0 : fwd > 0 ? 1 : input.moveZ > 0 ? 2 : fwd < 0 ? 3 : s.cursor;
   if (!unused(pick)) return -2;
   s.supportReady = world.frame + SUPPORT_GAP;
   return pick;
@@ -361,7 +377,10 @@ export function stage5Support(world: World, f: Fighter, kind: number): boolean {
     });
     const it = best >= 0 ? world.items[best] : undefined;
     if (it && partner) {
-      it.x = Math.max(world.bounds.minX, Math.min(world.bounds.maxX, partner.x - partner.facing * HAND_X));
+      it.x = Math.max(
+        world.bounds.minX,
+        Math.min(world.bounds.maxX, partner.x - partner.facing * HAND_X),
+      );
       it.z = partner.z;
     }
   } else return false;

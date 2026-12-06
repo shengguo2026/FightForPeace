@@ -14,7 +14,8 @@ import type { Fighter, World } from '../world/types';
 export const m32Hooks: {
   addPower: ((world: World, id: number, power: number, by: number) => void) | null;
   spawn: ((world: World, kit: number, x: number, z: number) => Fighter) | null;
-  handOver: ((world: World, slot: number, id: string, opts?: { protect?: number }) => boolean) | null;
+  handOver:
+    ((world: World, slot: number, id: string, opts?: { protect?: number }) => boolean) | null;
   supporter: ((world: World, slot: number, count?: number) => boolean) | null;
   heroIds: () => readonly string[];
 } = { addPower: null, spawn: null, handOver: null, supporter: null, heroIds: () => [] };
@@ -149,7 +150,14 @@ export function encodeM32(w: ByteWriter, world: World): void {
   }
   w.u32(s.events.length);
   for (const e of s.events) for (const v of [e.frame, e.source, e.prop, e.state]) w.i32(v);
-  for (const v of [s.protectUntil, s.braceUntil, s.warnBoost, s.redirectBy, s.cursor, s.supportReady])
+  for (const v of [
+    s.protectUntil,
+    s.braceUntil,
+    s.warnBoost,
+    s.redirectBy,
+    s.cursor,
+    s.supportReady,
+  ])
     w.i32(v);
   w.u8(s.injured ? 1 : 0);
   w.u32(s.actors.length);

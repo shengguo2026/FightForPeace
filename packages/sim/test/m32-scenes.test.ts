@@ -28,17 +28,20 @@ const CASES = ROOMS.flatMap((arena, r) =>
   ),
 );
 
-test.each(CASES)('%s at %s (co-op %s, %s) runs 30 s deterministically', (arena, difficulty, coop, heroes) => {
-  const run = () => {
-    const w = createWorld(32, { arena, difficulty, heroes: [...heroes] });
-    for (let i = 0; i < 1800 && w.encounter!.result === 0; i += 1)
-      step(w, coop ? [botInput(w, 0), botInput(w, 1)] : [botInput(w)]);
-    return w;
-  };
-  const a = run();
-  expect(hashWorld(a)).toBe(hashWorld(run()));
-  expect(a.frame).toBeGreaterThan(300);
-});
+test.each(CASES)(
+  '%s at %s (co-op %s, %s) runs 30 s deterministically',
+  (arena, difficulty, coop, heroes) => {
+    const run = () => {
+      const w = createWorld(32, { arena, difficulty, heroes: [...heroes] });
+      for (let i = 0; i < 1800 && w.encounter!.result === 0; i += 1)
+        step(w, coop ? [botInput(w, 0), botInput(w, 1)] : [botInput(w)]);
+      return w;
+    };
+    const a = run();
+    expect(hashWorld(a)).toBe(hashWorld(run()));
+    expect(a.frame).toBeGreaterThan(300);
+  },
+);
 
 test.each([false, true])('the Relay Test Ride runs (co-op %s)', (coop) => {
   const w = createWorld(4, { difficulty: 'medium', heroes: ['young-sheng-guo', 'liang-zhen'] });

@@ -224,5 +224,8 @@ function villageRaiderCell(e: EnemyRideView): MountPick {
   if (e.critical) return { sheet: k('dismount'), cell: 0 };
   if (e.gallop && e.frame !== undefined)
     return { sheet: k('gallop'), cell: Math.floor(e.frame / GALLOP_FRAMES) % 4 };
-  return { sheet: k('ride'), cell: e.frame !== undefined && Math.floor(e.frame / 6) % 2 === 1 ? 1 : 0 };
+  return {
+    sheet: k('ride'),
+    cell: e.frame !== undefined && Math.floor(e.frame / 6) % 2 === 1 ? 1 : 0,
+  };
 }

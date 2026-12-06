@@ -185,8 +185,8 @@ describe('M32a Stage 5 art', () => {
     f.state = MoveState.Guard;
     expect(pick.fighter(f, 0, last as never)!.sheet).toBe('enemy.rovan.sheet.laststand-b');
     f.state = MoveState.Surrender;
-    const cells = [0, 60, 120, 200, 300].map(
-      (age) => pick.fighter(f, 0, { ...last, capture: 1, captureAge: age } as never)!,
+    const cells = [0, 60, 120, 200, 300].map((age) =>
+      pick.fighter(f, 0, { ...last, capture: 1, captureAge: age } as never)!,
     );
     expect(cells.every((c) => c.sheet === 'enemy.rovan.sheet.capture')).toBe(true);
     expect(new Set(cells.map((c) => c.cell)).size).toBe(5);
@@ -353,7 +353,10 @@ describe('M32a Stage 5 art', () => {
       expect(d.group).toBe('stage5');
       const pcm = renderCodedSfx(d.id)!;
       expect(pcm.length, d.id).toBeGreaterThan(0);
-      expect(pcm.some((v) => v !== 0), d.id).toBe(true);
+      expect(
+        pcm.some((v) => v !== 0),
+        d.id,
+      ).toBe(true);
     }
     // Every Stage 5 weapon action and raider tell starts a Stage 5 sound.
     for (const w of ['village-staff', 'work-axe', 'raider-saber', 'wagon-hook']) {

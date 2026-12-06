@@ -18,7 +18,13 @@ throw:
   lift: 1
   responses: [blockable, exactDeflectable, strikeDeflectable]
 redirects: [debris]
-as: { mountain: quarry-hookstaff, river: quarry-hookstaff, wind: quarry-hookstaff, fire: quarry-hookstaff }
+as:
+  {
+    mountain: quarry-hookstaff,
+    river: quarry-hookstaff,
+    wind: quarry-hookstaff,
+    fire: quarry-hookstaff,
+  }
 actions:
   - id: whook-thrust
     name: Butt-Cap Thrust

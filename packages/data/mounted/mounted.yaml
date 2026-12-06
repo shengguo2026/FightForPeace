@@ -139,7 +139,7 @@ mounts:
     tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
     hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
 
-# Road Rider: the Lane-Pressure Pursuer. Rider-delivered attacks only; no ramming.
+  # Road Rider: the Lane-Pressure Pursuer. Rider-delivered attacks only; no ramming.
   # M32a (Stage 5 §12): the village horse the heroes ride in the Reserve Relay Ride and
   # the raider horse of the Mounted Raiders (the enemy horse's numbers are its profile's
   # mount; this row names it in the catalogue). Both set the rider down safely at zero

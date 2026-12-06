@@ -50,7 +50,15 @@ arenas:
           burn: { step: 420 }
     objectives:
       channels:
-        - { target: timber-wall, kind: torch, x: 1900, z: 740, tell: 240, cooldown: 300, kits: [torch] }
+        - {
+            target: timber-wall,
+            kind: torch,
+            x: 1900,
+            z: 740,
+            tell: 240,
+            cooldown: 300,
+            kits: [torch],
+          }
     waves:
       - enemies:
           - { kit: torch, x: 2300, z: 780 }
@@ -146,7 +154,16 @@ arenas:
         - { weapon: wagon-hook, x: 900, z: 760 }
       breakables:
         - { x: 1500, z: 700, hw: 70, hd: 30, h: 140, thresholds: [60, 120, 180], tags: [timber] }
-        - { x: 1500, z: 930, hw: 70, hd: 24, h: 140, thresholds: [60, 120, 180], property: protected, cluster: 1 }
+        - {
+            x: 1500,
+            z: 930,
+            hw: 70,
+            hd: 24,
+            h: 140,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
       movers:
         - {
             from: [3200, 820],
@@ -197,8 +214,25 @@ arenas:
           burn: { step: 360 }
     objectives:
       channels:
-        - { target: storehouse, kind: torch, x: 1700, z: 720, tell: 240, cooldown: 360, kits: [torch] }
-        - { target: reserve-shed, kind: torch, x: 2500, z: 900, tell: 240, start: 300, cooldown: 360, kits: [torch] }
+        - {
+            target: storehouse,
+            kind: torch,
+            x: 1700,
+            z: 720,
+            tell: 240,
+            cooldown: 360,
+            kits: [torch],
+          }
+        - {
+            target: reserve-shed,
+            kind: torch,
+            x: 2500,
+            z: 900,
+            tell: 240,
+            start: 300,
+            cooldown: 360,
+            kits: [torch],
+          }
     waves:
       - enemies:
           - { kit: torch, x: 2200, z: 760 }
@@ -227,7 +261,16 @@ arenas:
         - { x0: 400, x1: 3400, z: 820, hw: 140, hd: 70, speed: 1.5, wait: 240 }
     objectives:
       channels:
-        - { target: supply-wagon, kind: wagon, x: 900, z: 900, tell: 300, start: 240, cooldown: 420, kits: [guard, veteran] }
+        - {
+            target: supply-wagon,
+            kind: wagon,
+            x: 900,
+            z: 900,
+            tell: 300,
+            start: 240,
+            cooldown: 420,
+            kits: [guard, veteran],
+          }
     waves:
       - enemies:
           - { kit: guard, x: 1900, z: 760 }
@@ -316,7 +359,15 @@ arenas:
           }
     objectives:
       channels:
-        - { target: village-gate, kind: gate, x: 2400, z: 760, tell: 240, cooldown: 300, kits: [guard] }
+        - {
+            target: village-gate,
+            kind: gate,
+            x: 2400,
+            z: 760,
+            tell: 240,
+            cooldown: 300,
+            kits: [guard],
+          }
     support: [warn-lane, brace-gate, redirect-debris, hand-provision]
     injury: { trigger: start, injured: liang-zhen, successor: young-sheng-guo, protect: 120 }
     waves:

@@ -181,7 +181,13 @@ profile:
         withdraw: true
         attacks:
           - { action: rovansaber-lane-cut, threat: 22, cooldown: 110, when: armed }
-          - { action: rovansaber-thrust, threat: 26, cooldown: 220, when: armed, minDifficulty: medium }
+          - {
+              action: rovansaber-thrust,
+              threat: 26,
+              cooldown: 220,
+              when: armed,
+              minDifficulty: medium,
+            }
           - { action: rough-jab, threat: 14, cooldown: 90, when: unarmed }
           - { action: short-hook, threat: 16, cooldown: 120, when: unarmed }
       - name: "Road-Cutter's Last Stand"

@@ -11,7 +11,14 @@ import { Cheat } from '../src/cheats/cheats';
 import { BreakState, type FrameInput, ItemState, MoveState, type World } from '../src/world/types';
 import { createWorld, hashWorld, heroOf, step } from '../src/world/world';
 import { ARENAS, PROFILES } from '../src/enemies/data';
-import { ENEMIES, HEROES, PICKABLE_HEROES, heroHealth, heroIndex, kitOf } from '../src/combat/roster';
+import {
+  ENEMIES,
+  HEROES,
+  PICKABLE_HEROES,
+  heroHealth,
+  heroIndex,
+  kitOf,
+} from '../src/combat/roster';
 import { WEAPONS, armedKit, weaponIndex } from '../src/combat/armory';
 import { claim, spawnItem } from '../src/combat/held';
 import { addBreakPower, strikeScenery } from '../src/combat/environment';
@@ -133,14 +140,20 @@ describe('M32a weapons, provisions and `as`', () => {
     const hiking = weaponIndex('hiking-staff');
     const m = HEROES[heroIndex('mountain')]!;
     const own = m.actions.length;
-    const borrowed = armedKit(m, 'mountain', staff).actions.slice(own).map((a) => a.id);
-    const direct = armedKit(m, 'mountain', hiking).actions.slice(own).map((a) => a.id);
+    const borrowed = armedKit(m, 'mountain', staff)
+      .actions.slice(own)
+      .map((a) => a.id);
+    const direct = armedKit(m, 'mountain', hiking)
+      .actions.slice(own)
+      .map((a) => a.id);
     expect(borrowed).toEqual(direct);
     const s = HEROES[heroIndex('young-sheng-guo')]!;
     const sk = armedKit(s, 'young-sheng-guo', staff).actions.slice(s.actions.length);
     expect(sk.map((a) => a.id)).toContain('measured-staff-check');
     const l = HEROES[heroIndex('liang-zhen')]!;
-    const lk = armedKit(l, 'liang-zhen', weaponIndex('raider-saber')).actions.slice(l.actions.length);
+    const lk = armedKit(l, 'liang-zhen', weaponIndex('raider-saber')).actions.slice(
+      l.actions.length,
+    );
     expect(lk.map((a) => a.id)).toContain('guard-press-cut');
   });
 });
@@ -196,7 +209,7 @@ describe('M32a hand-over, protected transition and support', () => {
     const up: FrameInput = { ...IDLE, moveZ: -1, pressed: ActionBit.Attack };
     const fwd: FrameInput = { ...IDLE, moveX: liang.facing as 1 | -1, pressed: ActionBit.Attack };
     const down: FrameInput = { ...IDLE, moveZ: 1, pressed: ActionBit.Attack };
-    const back: FrameInput = { ...IDLE, moveX: (-liang.facing) as 1 | -1, pressed: ActionBit.Attack };
+    const back: FrameInput = { ...IDLE, moveX: -liang.facing as 1 | -1, pressed: ActionBit.Attack };
     step(w, [IDLE, up]);
     expect(w.m32!.warnBoost).toBe(1);
     step(w, [IDLE, up]);
@@ -312,7 +325,16 @@ describe('M32a raiders', () => {
   test('six roles, Qiao and Rovan come after the Stage 4 kits', () => {
     const ids = ENEMIES.map((k) => k.id);
     const last = ids.indexOf('soren');
-    for (const id of ['merchant', 'torch', 'guard', 'raidrider', 'veteran', 'fieldcaptain', 'qiao', 'rovan'])
+    for (const id of [
+      'merchant',
+      'torch',
+      'guard',
+      'raidrider',
+      'veteran',
+      'fieldcaptain',
+      'qiao',
+      'rovan',
+    ])
       expect(ids.indexOf(id), id).toBeGreaterThan(last);
     const p = (id: string) => PROFILES[kit(id)]!;
     expect(p('merchant').entry).toBe('disguised');
@@ -419,7 +441,9 @@ describe('M32a determinism and registry order', () => {
   test('the Lab rooms come after the Stage 4 arenas; the relay test ride after the Stage 4 corridor', () => {
     const ids = ARENAS.map((a) => a.id);
     const first = ids.findIndex((a) => a.startsWith('lab-m32-'));
-    expect(first).toBeGreaterThan(ids.map((a) => a.startsWith('s4-') || a.startsWith('stage4.')).lastIndexOf(true));
+    expect(first).toBeGreaterThan(
+      ids.map((a) => a.startsWith('s4-') || a.startsWith('stage4.')).lastIndexOf(true),
+    );
     const c = CORRIDORS.map((x) => x.id);
     expect(c.at(-1)).toBe('relay-test-ride');
     expect(RULES_VERSION).toBe('m32');

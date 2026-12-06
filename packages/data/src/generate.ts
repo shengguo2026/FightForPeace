@@ -750,7 +750,10 @@ export const WeaponSchema = T.Object(
      * modern heroes in Stage 5 Remix); integrity, tags and tool rules stay this weapon's.
      */
     as: T.Optional(
-      T.Record(T.String({ pattern: '^[a-z][a-z0-9-]*$' }), T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
+      T.Record(
+        T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+        T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+      ),
     ),
     /** M32: its strikes never damage protected, objective or required property (work axe). */
     spares: T.Optional(T.Boolean()),
@@ -2531,7 +2534,8 @@ function convertArenas(
     const named = (sc?.breakables ?? []).map((b) => b.id ?? '');
     problems.push(...objectiveProblems(a.id, a.width, a.objectives, a.grade, named));
     for (const ac of a.actors ?? [])
-      if (!kits.includes(ac.kit)) problems.push(`${a.id}: a story actor names unknown kit "${ac.kit}"`);
+      if (!kits.includes(ac.kit))
+        problems.push(`${a.id}: a story actor names unknown kit "${ac.kit}"`);
     for (const c of a.objectives?.channels ?? [])
       for (const k of c.kits ?? [])
         if (!kits.includes(k)) problems.push(`${a.id}: a channel names unknown kit "${k}"`);
@@ -3077,7 +3081,9 @@ export function compileWeapon(w: WeaponYaml): unknown {
     opens: w.opens ?? [],
     redirects: w.redirects ?? [],
     bossOnly: w.bossOnly ?? false,
-    ...(w.as ? { as: Object.fromEntries(Object.entries(w.as).sort(([a], [b]) => a.localeCompare(b))) } : {}),
+    ...(w.as
+      ? { as: Object.fromEntries(Object.entries(w.as).sort(([a], [b]) => a.localeCompare(b))) }
+      : {}),
     ...(w.spares ? { spares: true } : {}),
     restrict: {
       jump: w.restrict?.jump ?? false,

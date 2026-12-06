@@ -2,13 +2,7 @@ import { fx } from '../math/fixed';
 import { dealDamage } from './damage';
 import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
 import { logOpened, opensAtOnce, propertyIncident, strikeMovers } from '../shared/scenery';
-import {
-  capPower,
-  douse,
-  recordChange,
-  spared,
-  structureHolds,
-} from '../shared/m32';
+import { capPower, douse, recordChange, spared, structureHolds } from '../shared/m32';
 import { m32Hooks } from '../shared/m32state';
 import {
   BreakState,
