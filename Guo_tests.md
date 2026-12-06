@@ -2500,7 +2500,7 @@ Open `http://localhost:5173/`. The title shows **v0.31.2**.
 
 ## Missing walking pictures MW01–MW04 imported (0.31.2, 2026-12-06)
 
-What's new: Kael walks with his jacket tied round the waist in Burdened Resolve (MW01), Garran walks in his wrestler's guard after a hero takes the Hookstaff (MW02), and the Rainstep Feinter and the Crew Caller have real six-pose walks, also used when they flee (MW03, MW04). The Glasshouse Runner's run (MW05) went back for a redo (the same leg and arm were in front in both halves); she keeps her old run until v2 is approved.
+What's new: Kael walks with his jacket tied round the waist in Burdened Resolve (MW01), Garran walks in his wrestler's guard after a hero takes the Hookstaff (MW02), and the Rainstep Feinter and the Crew Caller have real six-pose walks, also used when they flee (MW03, MW04). The Glasshouse Runner runs toward the hero on her new run cycle (MW05 v2; v1 repeated one stride).
 
 ### Get and start the build
 
@@ -2520,3 +2520,4 @@ pnpm dev
 1. **Kael** (`http://localhost:5173/?stage=4&difficulty=medium&beat=13`): bring Kael into his last phase (Burdened Resolve, jacket tied round his waist). When he walks, the jacket stays tied round the waist (it never jumps back onto his shoulders) and his legs alternate.
 2. **Garran** (`http://localhost:5173/?stage=3&difficulty=medium`, play to Garran): take his Hookstaff (hit him until he drops it, then pick it up with **J**). He walks toward you in a guard with empty hands, legs alternating, no gliding.
 3. **Feinter and Caller** (`http://localhost:5173/?stage=storm&difficulty=medium`): the Rainstep Feinter (two batons) and the Crew Caller (walking stick) walk in with six-step walks, legs alternating. Capture Mara while they are still up: they walk off the same way.
+4. **Glasshouse Runner** (`http://localhost:5173/?stage=2&difficulty=medium`, the glasshouse rooms): she runs toward you with her legs alternating (no gliding), the same size as when she stands.

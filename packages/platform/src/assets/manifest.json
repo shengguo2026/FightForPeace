@@ -7367,6 +7367,58 @@
         ]
       }
     },
+    "enemy.glassrunner.sheet.run": {
+      "url": "art/glassrunner-run.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 58,
+            "y0": 47,
+            "x1": 312,
+            "foot": 371
+          },
+          {
+            "x0": 75,
+            "y0": 38,
+            "x1": 277,
+            "foot": 371
+          },
+          {
+            "x0": 29,
+            "y0": 41,
+            "x1": 348,
+            "foot": 323
+          },
+          {
+            "x0": 40,
+            "y0": 41,
+            "x1": 305,
+            "foot": 369
+          },
+          {
+            "x0": 92,
+            "y0": 33,
+            "x1": 286,
+            "foot": 365
+          },
+          {
+            "x0": 36,
+            "y0": 36,
+            "x1": 362,
+            "foot": 327
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "enemies/glassrunner/ENM-GLASSRUNNER-RUN_v2.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.grappler.sheet.counter": {
       "url": "art/grappler-counter.webp",
       "sheet": {

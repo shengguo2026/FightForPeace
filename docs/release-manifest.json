@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 3,
   "rulesHash": 4280286299,
-  "contentHash": 4219093581,
+  "contentHash": 3995240382,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-recipes": 2092680865,
@@ -278,6 +278,7 @@
     "enemy.garran.sheet.walk": "enemies/garran/ENM-GARRAN-WALK.png",
     "enemy.garran.sheet.winch": "enemies/garran/ENM-GARRAN-WINCH.png",
     "enemy.glassrunner.sheet.flee": "enemies/glassrunner/ENM-GLASSRUNNER-FLEE.png",
+    "enemy.glassrunner.sheet.run": "enemies/glassrunner/ENM-GLASSRUNNER-RUN_v2.png",
     "enemy.grappler.sheet.counter": "enemies/grappler/ENM-GRAPPLER-COUNTER.png",
     "enemy.grappler.sheet.hit": "enemies/grappler/ENM-GRAPPLER-HIT.png",
     "enemy.grappler.sheet.idle": "enemies/grappler/ENM-GRAPPLER-IDLE.png",

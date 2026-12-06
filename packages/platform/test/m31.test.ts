@@ -165,12 +165,13 @@ describe('M31a Stage 4 art', () => {
     }
   });
 
-  test('the walks added for lesson T1 are used (MW02 to MW04)', () => {
+  test('the walks added for lesson T1 are used (MW02 to MW05)', () => {
     // Garran without the Hookstaff (item 0), the Rainstep Feinter and the Crew Caller.
     for (const [id, sheet] of [
       ['garran', 'disarmed-walk'],
       ['rainfeinter', 'walk'],
       ['caller', 'walk'],
+      ['glassrunner', 'run'],
     ] as const) {
       const f = enemy(id, MoveState.Walk);
       const steps = [0, 7, 14, 21, 28, 35].map((t) => pick.fighter(f, t)!);
