@@ -117,7 +117,9 @@ test('every action of every hero, with and without a weapon, is drawable in ever
       });
     }
   }
-});
+  // M32a: six heroes and every Stage 5 weapon make this sweep about 1.5x longer; CI runners
+  // took just over the default 5 s.
+}, 30_000);
 
 test('a back throw is drawn as a turn toward the back, not the forward throw', () => {
   const backs: Record<string, [forward: string, back: string]> = {
