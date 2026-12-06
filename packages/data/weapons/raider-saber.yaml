@@ -1,0 +1,155 @@
+# Raider Short Saber (Stage 5 spec §13.1): a raider's short curved saber, dropped on a
+# disarm. Fast non-gory precision (taps with the flat and the back of the blade), advance
+# and controlled disarm; no bonus against a restrained target. One-handed: the free arm
+# swings in its walk (lesson T2). Every playable hero has its sheets (Sheng and Liang; the
+# modern heroes in both outfits, Pictures #275-#282 and the walks #283-#292). Sheet cells
+# (HERO-*-SABER): 0 pick-up, 1 ready, 2 tap strike, 3 airborne tap, 4 low strike and disarm
+# flick, 5 toss. M32a Combat Lab candidates.
+id: raider-saber
+name: Raider Short Saber
+class: temporaryMelee
+hands: 1
+integrity: { max: 90, worn: 54, critical: 22, hit: 5, guard: 4, clash: 9, throw: 18, deflect: 4 }
+gripResistance: 30
+pickup: 6
+throw:
+  speed: 15
+  lift: 2
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+actions:
+  - id: saber-tap
+    name: Flat Tap
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 5, active: 2, recovery: 10 }
+    hitbox: { x: 20, w: 130, y: 160, h: 80, depth: 32 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 17, push: 2 }
+    costs: { stun: 9, scale: 10, starter: 15 }
+    meter: 3
+    clash: light
+    disarmPower: 35
+    links:
+      - { to: saber-cut, category: chain, on: [hit, guard] }
+
+  - id: saber-cut
+    name: Back-Edge Cut
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 7, active: 3, recovery: 13 }
+    hitbox: { x: 20, w: 135, y: 140, h: 100, depth: 34 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 12, scale: 12 }
+    meter: 4
+    clash: light
+
+  - id: saber-advance
+    name: Saber Advance
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 9, active: 4, recovery: 15 }
+    hitbox: { x: 20, w: 140, y: 140, h: 100, depth: 34 }
+    damage: 42
+    reaction: { kind: stagger, hitstun: 22, push: 4 }
+    costs: { stun: 12, scale: 12 }
+    meter: 4
+    clash: light
+    moves:
+      - { from: 1, to: 9, forward: 5 }
+
+  - id: saber-low
+    name: Disarm Flick
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 8, active: 3, recovery: 16 }
+    hitbox: { x: 15, w: 135, y: 0, h: 120, depth: 36 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 22, push: 2 }
+    costs: { stun: 12, scale: 10 }
+    meter: 4
+    disarmPower: 90
+    note: A low flick at the wrist or the shin that can knock a weapon out of the hand.
+
+  - id: saber-air
+    name: Dropping Tap
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 7, active: 3, recovery: 11, landing: true }
+    hitbox: { x: 10, w: 130, y: -10, h: 140, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 3, airPop: 6 }
+    costs: { stun: 10, scale: 10, juggle: 10 }
+    meter: 3
+    clash: light
+
+  - id: saber-ground
+    name: Pommel Check
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 16 }
+    hitbox: { x: 10, w: 130, y: 0, h: 70, depth: 36 }
+    damage: 36
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: saber-dash
+    name: Saber Lunge
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 16 }
+    hitbox: { x: 20, w: 150, y: 140, h: 90, depth: 34 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 20, push: 7 }
+    costs: { stun: 12, scale: 12 }
+    meter: 4
+    clash: light
+    moves:
+      - { from: 1, to: 8, forward: 6 }
+
+  - id: saber-throw
+    name: Saber Toss
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 9, active: 1, recovery: 13 }
+    hitbox: { x: 0, w: 70, y: 110, h: 50, depth: 28 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 22, push: 4 }
+    costs: { stun: 12, scale: 10 }
+    meter: 3
+
+affinity:
+  young-sheng-guo:
+    - id: measured-tap
+      name: Measured Tap
+      replaces: saber-tap
+      category: standing
+      input: { context: neutral, dir: neutral }
+      frames: { startup: 5, active: 2, recovery: 10 }
+      hitbox: { x: 20, w: 125, y: 160, h: 80, depth: 32 }
+      damage: 26
+      reaction: { kind: stagger, hitstun: 19, push: 2 }
+      costs: { stun: 9, scale: 10, starter: 15 }
+      meter: 3
+      clash: light
+      disarmPower: 70
+      links:
+        - { to: saber-cut, category: chain, on: [hit, guard] }
+
+  liang-zhen:
+    - id: guard-press-cut
+      name: Guard-Press Cut
+      replaces: saber-tap
+      category: standing
+      input: { context: neutral, dir: neutral }
+      frames: { startup: 6, active: 3, recovery: 11 }
+      hitbox: { x: 20, w: 130, y: 150, h: 90, depth: 34 }
+      damage: 36
+      reaction: { kind: stagger, hitstun: 18, push: 3 }
+      costs: { stun: 10, scale: 10, starter: 15, guard: 16 }
+      meter: 3
+      clash: heavy
+      links:
+        - { to: saber-cut, category: chain, on: [hit, guard] }

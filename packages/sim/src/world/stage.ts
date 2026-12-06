@@ -32,6 +32,10 @@ export interface StageLayout {
     /** M24 property class (PropertyClass) and its damage cluster (one incident per cluster). */
     property?: number;
     cluster?: number;
+    /** M32: name hostile channels target; never Broken; burn step (frames). */
+    name?: string;
+    unbreakable?: boolean;
+    burn?: number;
   }[];
   hazards: readonly {
     x: number;
@@ -78,6 +82,8 @@ export interface MoverLayout {
   tags: readonly string[];
   /** M27: waits at rest until a boss completes this device kind (absent: on its schedule). */
   trigger?: string;
+  /** M32: never strikes a person (the Broken Wagon). */
+  harmless?: boolean;
 }
 
 export interface PlatformLayout {

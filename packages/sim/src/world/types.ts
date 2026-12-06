@@ -1,5 +1,6 @@
 import type { FighterExt, SharedState } from '../shared/state';
 import type { ObjectiveState } from '../objectives/state';
+import type { M32State } from '../shared/m32state';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -695,6 +696,10 @@ export interface Breakable {
   tags?: string[];
   property?: number;
   cluster?: number;
+  /** M32 static data: channel name, never Broken, burn step (frames). */
+  name?: string;
+  unbreakable?: boolean;
+  burn?: number;
 }
 
 /** Hazard phases. Numbers are encoded; never renumber. */
@@ -1062,6 +1067,8 @@ export interface World {
   shared?: SharedState;
   /** M25 objective state (protected units, evidence cases, hostile channels), when used. */
   objectives?: ObjectiveState;
+  /** M32 Stage 5 systems (carried boss, fire, sourced events, support, actors), when used. */
+  m32?: M32State;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

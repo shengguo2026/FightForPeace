@@ -1,0 +1,168 @@
+# Carpenter's Work Axe (Stage 5 spec §13.1): a short carpenter's axe from the storehouse
+# timber stacks. Slower, guard damage and tagged wood: it opens `timber` at once (M24 E3)
+# and never damages evidence, the reserves or protected structures (`spares`). The heroes
+# strike with the back of the head and the haft, the edge turned away. Two-handed. Sheet
+# cells (HERO-SHG-AXE, HERO-LZ-AXE): 0 pick-up, 1 ready, 2 horizontal strike, 3 airborne
+# haft strike, 4 low hooking strike, 5 toss. The modern heroes use the Wood Axe's actions
+# and sheets (`as`, spec §24.1 S5-3). M32a Combat Lab candidates.
+id: work-axe
+name: "Carpenter's Work Axe"
+class: temporaryMelee
+hands: 2
+integrity: { max: 120, worn: 72, critical: 30, hit: 6, guard: 4, clash: 8, throw: 20, deflect: 5 }
+gripResistance: 40
+pickup: 8
+throw:
+  speed: 13
+  lift: 2
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+opens: [timber]
+spares: true
+as: { mountain: wood-axe, river: wood-axe, wind: wood-axe, fire: wood-axe }
+actions:
+  - id: waxe-strike
+    name: Axe-Back Strike
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 19 }
+    hitbox: { x: 20, w: 135, y: 130, h: 120, depth: 36 }
+    damage: 52
+    reaction: { kind: stagger, hitstun: 22, push: 5 }
+    costs: { stun: 13, scale: 12, starter: 15, guard: 22 }
+    meter: 4
+    clash: heavy
+    disarmPower: 45
+    breakPower: 55
+    tags: [impact]
+    links:
+      - { to: waxe-haft, category: chain, on: [hit, guard] }
+
+  - id: waxe-haft
+    name: Haft Upstroke
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 21 }
+    hitbox: { x: 15, w: 140, y: 110, h: 150, depth: 38 }
+    damage: 54
+    reaction: { kind: knockback, hitstun: 24, push: 11 }
+    costs: { stun: 15, scale: 14, guard: 18 }
+    meter: 5
+    clash: heavy
+    breakPower: 50
+    tags: [wallBounce]
+
+  - id: waxe-cleave
+    name: Timber Cleave
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 14, active: 4, recovery: 22 }
+    hitbox: { x: 20, w: 145, y: 120, h: 130, depth: 36 }
+    damage: 58
+    reaction: { kind: knockback, hitstun: 24, push: 10 }
+    costs: { stun: 16, scale: 14, guard: 22 }
+    meter: 5
+    clash: heavy
+    breakPower: 70
+    tags: [impact]
+
+  - id: waxe-low
+    name: Haft Hook
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 12, active: 4, recovery: 22 }
+    hitbox: { x: 15, w: 140, y: 0, h: 80, depth: 40 }
+    damage: 44
+    reaction: { kind: knockdown, hitstun: 30, push: 4, lift: 5 }
+    costs: { stun: 18, scale: 12 }
+    meter: 5
+    breakPower: 40
+    tags: [opensGroundWindow]
+
+  - id: waxe-air
+    name: Dropping Haft
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 12, landing: true }
+    hitbox: { x: 10, w: 135, y: -10, h: 150, depth: 36 }
+    damage: 42
+    reaction: { kind: stagger, hitstun: 18, push: 4, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 12 }
+    meter: 3
+    clash: heavy
+
+  - id: waxe-ground
+    name: Haft Pin
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18 }
+    hitbox: { x: 10, w: 150, y: 0, h: 70, depth: 36 }
+    damage: 44
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: waxe-dash
+    name: Carpenter Rush
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 11, active: 4, recovery: 20 }
+    hitbox: { x: 20, w: 140, y: 120, h: 120, depth: 36 }
+    damage: 50
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 13, scale: 12, guard: 18 }
+    meter: 4
+    clash: heavy
+    breakPower: 45
+    moves:
+      - { from: 1, to: 11, forward: 5 }
+
+  - id: waxe-throw
+    name: Axe Toss
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 11, active: 1, recovery: 15 }
+    hitbox: { x: 0, w: 80, y: 110, h: 60, depth: 30 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 28, push: 6, lift: 5 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    breakPower: 45
+    tags: [impact]
+
+affinity:
+  young-sheng-guo:
+    - id: axe-haft-turn
+      name: Axe-Haft Turn
+      replaces: waxe-strike
+      category: standing
+      input: { context: neutral, dir: neutral }
+      frames: { startup: 10, active: 4, recovery: 18 }
+      hitbox: { x: 20, w: 130, y: 130, h: 120, depth: 36 }
+      damage: 44
+      reaction: { kind: stagger, hitstun: 24, push: 4 }
+      costs: { stun: 12, scale: 12, starter: 15, guard: 16 }
+      meter: 4
+      clash: heavy
+      disarmPower: 75
+      breakPower: 45
+      links:
+        - { to: waxe-haft, category: chain, on: [hit, guard] }
+
+  liang-zhen:
+    - id: beam-lever-strike
+      name: Beam-Lever Strike
+      replaces: waxe-strike
+      category: standing
+      input: { context: neutral, dir: neutral }
+      frames: { startup: 12, active: 4, recovery: 19 }
+      hitbox: { x: 20, w: 140, y: 120, h: 130, depth: 38 }
+      damage: 58
+      reaction: { kind: knockback, hitstun: 24, push: 9 }
+      costs: { stun: 14, scale: 12, starter: 15, guard: 26 }
+      meter: 4
+      clash: heavy
+      breakPower: 60
+      tags: [impact]
+      links:
+        - { to: waxe-haft, category: chain, on: [hit, guard] }

@@ -12,6 +12,7 @@ import { enter } from '../combat/reactions';
 import { hazardStrike, solidAt } from '../combat/environment';
 import { profileOf } from '../enemies/data';
 import { PassPhase, SharedEvent, extOf, sharedLog } from './state';
+import { warnBonus } from './m32';
 
 /** Down frames of the safe dismount (then the ordinary get-up). */
 export const DISMOUNT_DOWN = 50;
@@ -80,7 +81,8 @@ export function stepRider(world: World, f: Fighter): boolean {
       r.lane = Math.max(world.bounds.minZ, Math.min(world.bounds.maxZ, t ? t.z : f.z));
       f.z = r.lane;
       r.phase = PassPhase.Warn;
-      r.frame = 0;
+      // M32 Warn the Lane: this warning lasts twice as long.
+      r.frame = -warnBonus(world, m.warn);
       r.hitIds = [];
       sharedLog(world, SharedEvent.PassWarn, f.id, r.lane);
     }

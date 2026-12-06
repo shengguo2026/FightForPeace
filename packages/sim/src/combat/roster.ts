@@ -6,6 +6,20 @@ import { type ActionDef, Dir, type HeroDef, type InputContext } from './types';
 export const HEROES: readonly HeroDef[] = HERO_DATA;
 /** Enemy kits (M4: the training enemy). */
 export const ENEMIES: readonly HeroDef[] = ENEMY_DATA;
+/**
+ * M32a (review 17 check 3): heroes an ordinary hero picker offers. Historical heroes
+ * (`access: historical`) are offered only by a stage `roster:`, the Stage 5 Remix, Academy
+ * Free Practice after the first Stage 5 clear, and the Combat Lab (the systems test bench).
+ */
+export function pickable(h: HeroDef): boolean {
+  return h.access !== 'historical';
+}
+/** Ids of the heroes every ordinary picker offers, in roster order. */
+export const PICKABLE_HEROES: readonly string[] = HERO_DATA.filter(pickable).map((h) => h.id);
+/** Health maximum of hero kit `hero` (M32a: a hero may have its own; default 1000). */
+export function heroHealth(hero: number): number {
+  return HERO_DATA[hero]?.health ?? 1000;
+}
 /** Kit index of the training enemy used by Lab dummies. */
 export const TRAINER_KIT = 0;
 /** Route codes of enemy actions start at this kit code (heroes use their roster index). */

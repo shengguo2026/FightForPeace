@@ -45,7 +45,9 @@ export function armedKit(base: HeroDef, kitKey: string, weapon: number): HeroDef
   const key = `${kitKey}/${weapon}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  const w = REGISTRY[weapon]!;
+  const held = REGISTRY[weapon]!;
+  // M32: a hero listed in `as` uses the mapped weapon's actions (integrity stays the held one's).
+  const w = held.as?.[base.id] ? REGISTRY[weaponIndex(held.as[base.id]!)]! : held;
   const off = base.actions.length;
   const overrides = new Map(
     (w.affinity.find((x) => x.hero === base.id)?.actions ?? []).map((o) => [o.replaces, o.action]),

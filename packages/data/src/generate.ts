@@ -397,7 +397,14 @@ const BossPhase = T.Object(
      * M24: the phase also needs this before it ends: 'gear' (its Health threshold holds until
      * every gear piece is broken) or 'dismount' (it ends when the boss is dismounted).
      */
-    require: T.Optional(T.Union([T.Literal('gear'), T.Literal('dismount')])),
+    require: T.Optional(T.Union([T.Literal('gear'), T.Literal('dismount'), T.Literal('ride')])),
+    /**
+     * M32: the phase ends with a withdrawal instead of a transition: at its threshold the
+     * boss walks off; his values go into the carried-boss record a later arena resumes.
+     */
+    withdraw: T.Optional(T.Boolean()),
+    /** M32: the phase's device is worked only at or below this Health percent. */
+    deviceBelow: T.Optional(T.Integer({ minimum: 1, maximum: 99 })),
     /** M19: Scorched Claim, a bounded low-Health objective behaviour (no phase, no refill). */
     scorch: T.Optional(
       T.Object(
@@ -606,6 +613,14 @@ export const HeroSchema = T.Object(
     bodyWidth: T.Integer({ minimum: 20, maximum: 400 }),
     /** Hero tags (M8): team finishers name the pairs they support by these, never by hero id. */
     tags: T.Optional(T.Array(T.String({ pattern: '^[a-z][A-Za-z0-9]*$' }))),
+    /**
+     * M32a (Stage 5 §24.1 S5-2): 'historical' keeps a hero out of every hero picker except a
+     * stage `roster:`, the Stage 5 Remix and (after the first Stage 5 clear) Academy Free
+     * Practice. Absent: an ordinary hero.
+     */
+    access: T.Optional(T.Literal('historical')),
+    /** M32a: the hero's Health maximum (default 1000, the founders' value). */
+    health: T.Optional(T.Integer({ minimum: 100, maximum: 5000 })),
     actions: T.Array(Action, { minItems: 1, maxItems: 48 }),
     recipes: T.Optional(T.Array(Recipe, { maxItems: 16 })),
     /** M21 Move Preview showcases (heroes only): authored routes CI replays step by step. */
@@ -730,6 +745,15 @@ export const WeaponSchema = T.Object(
     bossOnly: T.Optional(T.Boolean()),
     /** Moving-hazard tags its strikes may redirect during their warning (hook pole). */
     redirects: T.Optional(T.Array(T.String({ pattern: '^[a-z][a-z0-9-]*$' }), { maxItems: 8 })),
+    /**
+     * M32: heroes (by id) who use another weapon's actions and sheets with this weapon (the
+     * modern heroes in Stage 5 Remix); integrity, tags and tool rules stay this weapon's.
+     */
+    as: T.Optional(
+      T.Record(T.String({ pattern: '^[a-z][a-z0-9-]*$' }), T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
+    ),
+    /** M32: its strikes never damage protected, objective or required property (work axe). */
+    spares: T.Optional(T.Boolean()),
     /** Heavy weapon: what the holder cannot do and its walk speed (percent). */
     restrict: T.Optional(
       T.Object(
@@ -899,6 +923,8 @@ export function loadHero(
       problems.push(`"${a.id}": only aerial actions use landing recovery`);
   }
   if (kind === 'hero' && hero.profile) problems.push('only enemy kits have an AI profile');
+  if (kind === 'enemy' && (hero.access || hero.health !== undefined))
+    problems.push('access and health are hero fields (enemy kits use profile.health)');
   if (hero.variants && !hero.profile) problems.push('variants need a base profile');
   if (hero.profile) problems.push(...profileProblems(hero.profile, ids));
   // M24: a feint stops during the startup, before anything can hit.
@@ -1043,7 +1069,7 @@ function profileProblems(p: ProfileYaml, ids: ReadonlySet<string>): string[] {
   if (p.mount && p.entry === 'dismount') out.push('a mounted enemy cannot also arrive dismounted');
   for (const ph of p.boss?.phases ?? []) {
     if (ph.require === 'gear' && !p.gear) out.push(`phase "${ph.name}" requires gear it has not`);
-    if (ph.require === 'dismount' && !p.mount)
+    if ((ph.require === 'dismount' || ph.require === 'ride') && !p.mount)
       out.push(`phase "${ph.name}" requires a dismount but has no mount`);
   }
   if (p.rival && p.boss) out.push('a boss uses phases, not a rival floor');
@@ -1182,6 +1208,8 @@ export function compileProfile(p: ProfileYaml): unknown {
             summon: ph.summon ?? '',
             scorch: ph.scorch ?? null,
             require: ph.require ?? 'none',
+            ...(ph.withdraw ? { withdraw: true } : {}),
+            ...(ph.deviceBelow ? { deviceBelow: ph.deviceBelow } : {}),
           })),
         }
       : null,
@@ -1284,6 +1312,8 @@ const Waves = T.Array(
             coop: T.Optional(T.Boolean()),
             /** M27: a boss starts in this phase (0-based) at that phase's Health (Lab rooms). */
             phase: T.Optional(T.Integer({ minimum: 1, maximum: 5 })),
+            /** M32: a boss resumes from the carried-boss record (fallback: `phase`). */
+            resume: T.Optional(T.Boolean()),
           },
           { additionalProperties: false },
         ),
@@ -1360,6 +1390,17 @@ const Scenery = T.Object(
               ]),
             ),
             cluster: T.Optional(T.Integer({ minimum: 0, maximum: 1000 })),
+            /** M32: a name hostile channels may target (`target: <id>`). */
+            id: T.Optional(T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
+            /** M32: never reaches Broken (the supply wagon stops at Critical). */
+            unbreakable: T.Optional(T.Boolean()),
+            /** M32: a completed torch channel sets it burning: one state lost per `step` frames. */
+            burn: T.Optional(
+              T.Object(
+                { step: T.Integer({ minimum: 60, maximum: 3600 }) },
+                { additionalProperties: false },
+              ),
+            ),
           },
           { additionalProperties: false },
         ),
@@ -1406,6 +1447,8 @@ const Scenery = T.Object(
              * arena's `devices` kind, e.g. `winch`), then runs one warned cycle.
              */
             trigger: T.Optional(T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
+            /** M32: never strikes a person (the Broken Wagon's run). */
+            harmless: T.Optional(T.Boolean()),
           },
           { additionalProperties: false },
         ),
@@ -1480,6 +1523,9 @@ function convertScenery(sc: Static<typeof Scenery>): unknown {
       tags: b.tags ?? [],
       property: PROPERTY_CODE[b.property ?? 'expendable'],
       cluster: b.cluster ?? 0,
+      ...(b.id ? { name: b.id } : {}),
+      ...(b.unbreakable ? { unbreakable: true } : {}),
+      ...(b.burn ? { burn: b.burn.step } : {}),
     })),
     hazards: sc.hazards ?? [],
     movers: (sc.movers ?? []).map((m) => ({
@@ -1499,6 +1545,7 @@ function convertScenery(sc: Static<typeof Scenery>): unknown {
       cycles: m.cycles ?? 0,
       tags: m.tags ?? [],
       ...(m.trigger ? { trigger: m.trigger } : {}),
+      ...(m.harmless ? { harmless: true } : {}),
     })),
     platforms: sc.platforms ?? [],
     stations: (sc.stations ?? []).map((st) => ({
@@ -1922,6 +1969,7 @@ function objectiveProblems(
   width: number,
   o: Static<typeof ArenaObjectives> | undefined,
   g: Static<typeof ArenaGrade> | undefined,
+  named: readonly string[] = [],
 ): string[] {
   const out: string[] = [];
   const units = o?.units ?? [];
@@ -1932,7 +1980,8 @@ function objectiveProblems(
     if (u.x > width || u.route.some((p) => p.x > width))
       out.push(`${id}: unit "${u.id}" leaves the arena`);
   for (const c of o?.channels ?? []) {
-    if (!ids.includes(c.target)) out.push(`${id}: a channel targets unknown "${c.target}"`);
+    if (!ids.includes(c.target) && !named.includes(c.target))
+      out.push(`${id}: a channel targets unknown "${c.target}"`);
     if (c.x > width) out.push(`${id}: a channel lies outside the arena`);
   }
   if (g) {
@@ -1955,7 +2004,11 @@ function objectiveProblems(
   return out;
 }
 
-function convertObjectives(o: Static<typeof ArenaObjectives>, kits: readonly string[]): unknown {
+function convertObjectives(
+  o: Static<typeof ArenaObjectives>,
+  kits: readonly string[],
+  named: readonly string[] = [],
+): unknown {
   const units = o.units ?? [];
   const cases = o.cases ?? [];
   return {
@@ -1975,9 +2028,13 @@ function convertObjectives(o: Static<typeof ArenaObjectives>, kits: readonly str
     cases: cases.map((c) => ({ ...c })),
     channels: (o.channels ?? []).map((c) => {
       const unit = units.findIndex((u) => u.id === c.target);
+      const kase = cases.findIndex((x) => x.id === c.target);
+      // M32: a channel against a named breakable (torch saboteurs against structures).
+      const breakable = unit < 0 && kase < 0 ? named.indexOf(c.target) : -1;
       return {
         unit: unit >= 0,
-        target: unit >= 0 ? unit : cases.findIndex((x) => x.id === c.target),
+        target: unit >= 0 ? unit : kase,
+        ...(breakable >= 0 ? { breakable } : {}),
         kind: c.kind,
         x: c.x,
         z: c.z,
@@ -1999,6 +2056,20 @@ function convertArenaGrade(g: Static<typeof ArenaGrade>): unknown {
     cheat: g.cheat ?? 'grade',
   };
 }
+
+/** M32 Field Protector Support actions (Stage 5 §9.3). Codes are encoded; never renumber. */
+const SUPPORT_CODE = {
+  'warn-lane': 4,
+  'brace-gate': 5,
+  'redirect-debris': 6,
+  'hand-provision': 7,
+} as const;
+const SupportKind = T.Union([
+  T.Literal('warn-lane'),
+  T.Literal('brace-gate'),
+  T.Literal('redirect-debris'),
+  T.Literal('hand-provision'),
+]);
 
 export const ArenaSchema = T.Object(
   {
@@ -2032,6 +2103,52 @@ export const ArenaSchema = T.Object(
           objectives: T.Optional(ArenaObjectives),
           /** M25: the arena's own 100-point grade. */
           grade: T.Optional(ArenaGrade),
+          /** M32: the co-op Field Protector's authored support actions (each once). */
+          support: T.Optional(T.Array(SupportKind, { minItems: 1, maxItems: 4 })),
+          /**
+           * M32: the injury event: when the triggered mover `trigger` ends its run (or at the
+           * first wave with `start`), the `injured` hero leaves the fight. Solo: control
+           * passes to `successor` (hand-over, protected for `protect` frames); co-op: the
+           * injured hero's player becomes the supporter.
+           */
+          injury: T.Optional(
+            T.Object(
+              {
+                trigger: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+                injured: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+                successor: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+                protect: T.Integer({ minimum: 0, maximum: 600 }),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+          /** M32: story actors (noncombatant kits that walk a route when triggered). */
+          actors: T.Optional(
+            T.Array(
+              T.Object(
+                {
+                  kit: KitId,
+                  x: T.Integer({ minimum: 0, maximum: 7680 }),
+                  z: T.Integer({ minimum: 0, maximum: 2000 }),
+                  speed: T.Number({ exclusiveMinimum: 0, maximum: 20 }),
+                  /** 'start' (with the first wave) or a triggered mover's device kind. */
+                  trigger: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+                  route: T.Array(
+                    T.Object(
+                      {
+                        x: T.Integer({ minimum: 0, maximum: 7680 }),
+                        z: T.Integer({ minimum: 0, maximum: 2000 }),
+                      },
+                      { additionalProperties: false },
+                    ),
+                    { minItems: 1, maxItems: 8 },
+                  ),
+                },
+                { additionalProperties: false },
+              ),
+              { maxItems: 4 },
+            ),
+          ),
         },
         { additionalProperties: false },
       ),
@@ -2411,7 +2528,10 @@ function convertArenas(
     for (const st of sc?.stations ?? [])
       if ((st.kind === 'cover') !== Boolean(st.cover))
         problems.push(`${a.id}: a cover station (and only one) has a cover`);
-    problems.push(...objectiveProblems(a.id, a.width, a.objectives, a.grade));
+    const named = (sc?.breakables ?? []).map((b) => b.id ?? '');
+    problems.push(...objectiveProblems(a.id, a.width, a.objectives, a.grade, named));
+    for (const ac of a.actors ?? [])
+      if (!kits.includes(ac.kit)) problems.push(`${a.id}: a story actor names unknown kit "${ac.kit}"`);
     for (const c of a.objectives?.channels ?? [])
       for (const k of c.kits ?? [])
         if (!kits.includes(k)) problems.push(`${a.id}: a channel names unknown kit "${k}"`);
@@ -2450,6 +2570,7 @@ function convertArenas(
         minDifficulty: lvl(e.minDifficulty),
         coop: e.coop ?? false,
         ...(e.phase ? { phase: e.phase } : {}),
+        ...(e.resume ? { resume: true } : {}),
       })),
     })),
     substitutions: (a.substitutions ?? []).map((s) => ({
@@ -2461,8 +2582,37 @@ function convertArenas(
     reserve: a.reserve ?? [],
     stage,
     scenery: a.scenery ? convertScenery(a.scenery) : null,
-    objectives: a.objectives ? convertObjectives(a.objectives, kits) : null,
+    objectives: a.objectives
+      ? convertObjectives(
+          a.objectives,
+          kits,
+          (a.scenery?.breakables ?? []).map((b) => b.id ?? ''),
+        )
+      : null,
     grade: a.grade ? convertArenaGrade(a.grade) : null,
+    ...(a.support ? { support: a.support.map((k) => SUPPORT_CODE[k]) } : {}),
+    ...(a.injury
+      ? {
+          injury: {
+            trigger: a.injury.trigger,
+            injured: a.injury.injured,
+            successor: a.injury.successor,
+            protect: a.injury.protect,
+          },
+        }
+      : {}),
+    ...(a.actors
+      ? {
+          actors: a.actors.map((ac) => ({
+            kit: ac.kit,
+            x: ac.x,
+            z: ac.z,
+            speed: ac.speed,
+            trigger: ac.trigger,
+            route: ac.route.map((p) => ({ x: p.x, z: p.z })),
+          })),
+        }
+      : {}),
   }));
 }
 
@@ -2776,6 +2926,9 @@ export function compileHero(hero: HeroYaml, kind: 'hero' | 'enemy' = 'hero'): un
     name: hero.name,
     bodyWidth: hero.bodyWidth,
     tags: [...(hero.tags ?? [])].sort(),
+    // M32a: only historical heroes carry these (every earlier kit compiles as before).
+    ...(hero.access ? { access: hero.access } : {}),
+    ...(hero.health !== undefined ? { health: hero.health } : {}),
     actions: hero.actions.map((a) =>
       compileAction(a, index, hero.actions, `${kind}.${hero.id}.pose.${a.category}.${a.id}`),
     ),
@@ -2924,6 +3077,8 @@ export function compileWeapon(w: WeaponYaml): unknown {
     opens: w.opens ?? [],
     redirects: w.redirects ?? [],
     bossOnly: w.bossOnly ?? false,
+    ...(w.as ? { as: Object.fromEntries(Object.entries(w.as).sort(([a], [b]) => a.localeCompare(b))) } : {}),
+    ...(w.spares ? { spares: true } : {}),
     restrict: {
       jump: w.restrict?.jump ?? false,
       grab: w.restrict?.grab ?? false,
@@ -3019,6 +3174,11 @@ export const CoopSchema = T.Object(
            * coordinated strikes as Resolve pressure (a flinch), not the full lift.
            */
           bossStrike: T.Optional(T.Boolean()),
+          /**
+           * M32a: matched before every other row (appended rows keep the earlier indices;
+           * Two Defenders wins over the generic Confluence row for Sheng and Liang).
+           */
+          first: T.Optional(T.Boolean()),
         },
         { additionalProperties: false },
       ),
@@ -3117,6 +3277,7 @@ export function compileCoop(c: CoopYaml): unknown {
       confirm: f.confirm,
       minScale: f.minScale,
       bossStrike: f.bossStrike ?? false,
+      ...(f.first ? { first: true } : {}),
     })),
     actions: c.coopActions.map((a) =>
       a.kind === 'release'
@@ -4738,6 +4899,8 @@ export const FROZEN_STAGES = ['stage1.yaml', 'stage2.yaml'] as const;
  * stage files added since (Stage 4 onwards) load after the M31 rooms.
  */
 export const FROZEN_LATE_STAGES = ['stage3.yaml', 'storm.yaml'] as const;
+/** M32: stage files loaded after the M31 Lab rooms and before the M32 Lab rooms (frozen). */
+export const STAGES_AFTER_M31 = ['stage4.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -4904,7 +5067,18 @@ export function variantTable(kits: readonly HeroYaml[]): Record<string, [string,
   return t;
 }
 
-const ROSTER_ORDER = ['mountain.yaml', 'river.yaml', 'wind.yaml', 'fire.yaml'];
+/**
+ * Fixed roster order (lessons G1, K1): the founders, then the M32a historical heroes (Sheng
+ * then Liang). A later hero file is appended here so it never shifts an earlier index.
+ */
+const ROSTER_ORDER = [
+  'mountain.yaml',
+  'river.yaml',
+  'wind.yaml',
+  'fire.yaml',
+  'young-sheng-guo.yaml',
+  'liang-zhen.yaml',
+];
 function order(file: string): number {
   const i = ROSTER_ORDER.indexOf(file);
   return i === -1 ? ROSTER_ORDER.length : i;
@@ -4949,6 +5123,13 @@ export function generate(
   const arms = JSON.stringify(weaponYaml.map(compileWeapon), null, 2);
   // Boss phases may use the actions of the weapon the phase claims.
   const problems: string[] = [];
+  // M32: `as` names a roster hero and a known melee weapon.
+  for (const w of weaponYaml)
+    for (const [hero, other] of Object.entries(w.as ?? {})) {
+      if (!heroIds.includes(hero)) problems.push(`${w.id}: as names unknown hero "${hero}"`);
+      if (!weaponYaml.some((x) => x.id === other && x.id !== w.id))
+        problems.push(`${w.id}: as names unknown weapon "${other}"`);
+    }
   for (const k of enemyYaml) {
     // M19: an armed profile spawns with its weapon; its attacks may use the weapon's actions.
     const armed = k.profile?.armed;
@@ -5122,7 +5303,27 @@ export function generate(
         weaponYaml.map((w) => w.id),
       ),
     );
-  for (const f of lateNew) loadLate(f);
+  // M32: the Stage 4 files stay right after the M31 rooms; the M32 Lab rooms follow them and
+  // later stage files load after those (append only, lesson G1).
+  const afterM31 = lateNew.filter((f) => STAGES_AFTER_M31.includes(basename(f) as never));
+  const newer = lateNew.filter((f) => !STAGES_AFTER_M31.includes(basename(f) as never));
+  for (const f of afterM31) loadLate(f);
+  const lab32 = encounters ? join(encounters, 'lab-m32.yaml') : null;
+  if (lab32 && existsSync(lab32))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab32, 'utf8'),
+        kitIds,
+        'lab-m32.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
+  for (const f of newer) loadLate(f);
+  // M32: an injury names two roster heroes.
+  for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])
+    if (a.injury && !(heroIds.includes(a.injury.injured) && heroIds.includes(a.injury.successor)))
+      problems.push(`${a.id}: the injury names unknown heroes`);
+  if (problems.length > 0) throw new HeroDataError(problems.join('\n'));
   // M25: ladders and evidence outcomes shared by stages; arenas name known ones.
   const objectives = (
     objectivesFile
