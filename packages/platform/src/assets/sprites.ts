@@ -1348,30 +1348,35 @@ export class SpritePicker {
         ? { sheet: 'idle', idle: [0, 1], walk: [0] }
         : art === 'rovan' && look === 3
           ? { sheet: 'idle', idle: [5], walk: [0] }
-          : // M31a: Kael in Burdened Resolve (jacket tied round the waist) rests between
-            // exchanges.
-            art === 'kael' && look === 3 && this.has(`${base}.resolve`)
-            ? { sheet: 'resolve', idle: [4], walk: [4] }
-            : look === 3 && this.has(`${base}.scorched`)
-              ? { sheet: 'scorched', idle: [0], walk: [1] }
-              : look >= 2 && this.has(`${base}.unbound-idle-walk`)
-                ? { sheet: 'unbound-idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] }
-                : art === 'marauder' && f.item === 0 && this.has(`${base}.disarm`)
-                  ? { sheet: 'disarm', idle: [3], walk: [3] }
-                  : // M27: Garran without the Hookstaff stands in his forearm guard.
-                    art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
-                    ? { sheet: 'defense', idle: [4], walk: [4, 5] }
-                    : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
-                      // stance (Brake Release); with the hook she uses her idle and walk.
-                      art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
-                      ? { sheet: 'brake', idle: [4], walk: [4] }
-                      : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
-                        ? { sheet: 'hook-jam', idle: [5], walk: [5] }
-                        : (IDLE_SHEETS[art] ?? {
-                            sheet: 'idle-walk',
-                            idle: [0, 1],
-                            walk: [2, 3, 4, 5],
-                          });
+          : // In Convoy Weapon Control his pole lies on the road as evidence: the saber-only
+            // idle and walk (#293, #294; SABER-IDLE 0 idle, 1 and 5 idle beats, 2 taunt,
+            // 3 command, 4 guard), not the IDLE and WALK that carry the pole (Guo 2026-12-06).
+            art === 'rovan' && look === 2 && this.has(`${base}.saber-idle`)
+            ? { sheet: 'saber-idle', idle: [0, 1, 0, 5], walk: [0] }
+            : // M31a: Kael in Burdened Resolve (jacket tied round the waist) rests between
+              // exchanges.
+              art === 'kael' && look === 3 && this.has(`${base}.resolve`)
+              ? { sheet: 'resolve', idle: [4], walk: [4] }
+              : look === 3 && this.has(`${base}.scorched`)
+                ? { sheet: 'scorched', idle: [0], walk: [1] }
+                : look >= 2 && this.has(`${base}.unbound-idle-walk`)
+                  ? { sheet: 'unbound-idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] }
+                  : art === 'marauder' && f.item === 0 && this.has(`${base}.disarm`)
+                    ? { sheet: 'disarm', idle: [3], walk: [3] }
+                    : // M27: Garran without the Hookstaff stands in his forearm guard.
+                      art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
+                      ? { sheet: 'defense', idle: [4], walk: [4, 5] }
+                      : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
+                        // stance (Brake Release); with the hook she uses her idle and walk.
+                        art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
+                        ? { sheet: 'brake', idle: [4], walk: [4] }
+                        : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
+                          ? { sheet: 'hook-jam', idle: [5], walk: [5] }
+                          : (IDLE_SHEETS[art] ?? {
+                              sheet: 'idle-walk',
+                              idle: [0, 1],
+                              walk: [2, 3, 4, 5],
+                            });
     // M27: the Mounted Raider on its bandit horse (2 x 2 mounted sheets: ride = gallop,
     // steer into depth, hard halt, circling; attack = wind-up, strike, riding past low,
     // pointing) until its Stability runs out and it dismounts.
@@ -1540,35 +1545,37 @@ export class SpritePicker {
           const own =
             art === 'merchant' && f.ext?.disguised
               ? 'disguise-walk'
-              : art === 'mara' && (idle.sheet === 'hook-jam' || idle.sheet === 'brake')
-                ? 'walk-handle'
-                : idle.sheet === 'disarm'
-                  ? 'disarmed-walk'
-                  : idle.sheet === 'scorched'
-                    ? 'scorched-walk'
-                    : idle.sheet === 'unbound-idle-walk'
-                      ? 'unbound-walk'
-                      : // Guo 2026-12-06: Kael in Burdened Resolve (jacket tied round the
-                        // waist) and Garran without the Hookstaff, once their walks arrive
-                        // (codex_prompts_missing_walking.md); until then the WALK sheet and
-                        // the DEFENSE guard poses.
-                        idle.sheet === 'resolve' && this.has(`${base}.resolve-walk`)
-                        ? 'resolve-walk'
-                        : idle.sheet === 'defense' && this.has(`${base}.disarmed-walk`)
-                          ? 'disarmed-walk'
-                          : idle.sheet === 'on-foot' ||
-                              idle.sheet === 'idle-walk' ||
-                              // M31a: the Stage 4 cast's separate WALK sheets.
-                              idle.sheet === 'idle' ||
-                              idle.sheet === 'resolve'
-                            ? 'walk'
-                            : idle.sheet === 'foot'
-                              ? this.has(`${base}.foot-walk`)
-                                ? 'foot-walk'
-                                : 'walk'
-                              : idle.sheet === 'idle-run' && this.has(`${base}.run`)
-                                ? 'run'
-                                : null;
+              : idle.sheet === 'saber-idle' && this.has(`${base}.saber-walk`)
+                ? 'saber-walk'
+                : art === 'mara' && (idle.sheet === 'hook-jam' || idle.sheet === 'brake')
+                  ? 'walk-handle'
+                  : idle.sheet === 'disarm'
+                    ? 'disarmed-walk'
+                    : idle.sheet === 'scorched'
+                      ? 'scorched-walk'
+                      : idle.sheet === 'unbound-idle-walk'
+                        ? 'unbound-walk'
+                        : // Guo 2026-12-06: Kael in Burdened Resolve (jacket tied round the
+                          // waist) and Garran without the Hookstaff, once their walks arrive
+                          // (codex_prompts_missing_walking.md); until then the WALK sheet and
+                          // the DEFENSE guard poses.
+                          idle.sheet === 'resolve' && this.has(`${base}.resolve-walk`)
+                          ? 'resolve-walk'
+                          : idle.sheet === 'defense' && this.has(`${base}.disarmed-walk`)
+                            ? 'disarmed-walk'
+                            : idle.sheet === 'on-foot' ||
+                                idle.sheet === 'idle-walk' ||
+                                // M31a: the Stage 4 cast's separate WALK sheets.
+                                idle.sheet === 'idle' ||
+                                idle.sheet === 'resolve'
+                              ? 'walk'
+                              : idle.sheet === 'foot'
+                                ? this.has(`${base}.foot-walk`)
+                                  ? 'foot-walk'
+                                  : 'walk'
+                                : idle.sheet === 'idle-run' && this.has(`${base}.run`)
+                                  ? 'run'
+                                  : null;
           const ownMeta = own ? this.has(`${base}.${own}`) : undefined;
           if (own && ownMeta) return s(own, loop(ownMeta, frame, 9));
         }

@@ -180,7 +180,11 @@ describe('M32a Stage 5 art', () => {
       sheet: 'enemy.rovan.sheet.idle',
       cell: 3,
     });
+    // Convoy Weapon Control: the saber-only idle and walk, no pole (Guo 2026-12-06).
+    const saber = { ...boss, phase: 1, shift: 0, look: 2 };
+    expect(pick.fighter(f, 0, saber as never)!.sheet).toBe('enemy.rovan.sheet.saber-walk');
     f.state = MoveState.Idle;
+    expect(pick.fighter(f, 0, saber as never)!.sheet).toBe('enemy.rovan.sheet.saber-idle');
     const last = { ...boss, phase: 2, shift: 0, look: 3 };
     expect(pick.fighter(f, 0, last as never)).toMatchObject({
       sheet: 'enemy.rovan.sheet.idle',

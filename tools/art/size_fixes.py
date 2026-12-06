@@ -136,6 +136,9 @@ SIZE_FIX: dict[str, float] = {
     # her standing poses and run now stand at about 0.9 of Sheng's idle height.
     "npc.s5-qiao.sheet": 0.72,
     "npc.s5-qiao.walk": 0.75,
+    # Rovan's saber-only walk (#294) stands 1.13 x his idle at the shared 1.013: set to his
+    # pole walk's drawn height. The saber-only idle (#293) matches his idle as delivered.
+    "enemy.rovan.sheet.saber-walk": 0.89,
     "enemy.merchant.sheet.attack": 0.893,
     "enemy.merchant.sheet.flee": 0.893,
     "enemy.merchant.sheet.hit": 0.893,
