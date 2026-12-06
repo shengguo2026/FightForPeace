@@ -5,13 +5,18 @@
 //   node server/server.mjs [--port 7000] [--no-open]      (also: FFP_PORT=7000)
 //
 // M12: the host's game opens a LAN room through /__ffp/room (room.mjs).
-// M10: profiles are saved by this server into ../saves (one JSON file per record), so they
-// do not depend on the port or the browser; copying the game folder copies the saves.
+// M10: profiles are saved by this server as one JSON file per record, so they do not depend
+// on the port or the browser. Since the release after 0.31.2 the files live in the player's own data folder
+// (Windows: %LOCALAPPDATA%\FightForPeace\saves), not in the game folder, so unzipping a new
+// release never leaves the saves behind; the first start copies them over from the old
+// game folder (userSavesDir, migrateSaves).
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   createReadStream,
   appendFileSync,
+  copyFileSync,
+  existsSync,
   mkdirSync,
   readFileSync,
   readdirSync,
@@ -21,6 +26,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import http from 'node:http';
+import { homedir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ROOM_API, createRoomService } from './room.mjs';
@@ -107,6 +113,107 @@ export function resolveRequest(root, urlPath) {
 /** A short id for a game folder, so a second start can find its own running server. */
 export function folderId(appDir) {
   return createHash('sha256').update(resolve(appDir)).digest('hex').slice(0, 16);
+}
+
+/**
+ * The player's own save folder, outside the game folder, so a new release does not start
+ * with empty saves: FFP_SAVES_DIR if set; Windows %LOCALAPPDATA%\FightForPeace\saves;
+ * macOS ~/Library/Application Support/FightForPeace/saves; elsewhere
+ * $XDG_DATA_HOME/fightforpeace/saves (default ~/.local/share).
+ */
+export function userSavesDir(env = process.env, platform = process.platform, home = homedir()) {
+  if (env.FFP_SAVES_DIR) return resolve(env.FFP_SAVES_DIR);
+  if (platform === 'win32') {
+    const local = env.LOCALAPPDATA || join(home, 'AppData', 'Local');
+    return join(local, 'FightForPeace', 'saves');
+  }
+  if (platform === 'darwin') {
+    return join(home, 'Library', 'Application Support', 'FightForPeace', 'saves');
+  }
+  const data = env.XDG_DATA_HOME || join(home, '.local', 'share');
+  return join(data, 'fightforpeace', 'saves');
+}
+
+/** The save record files in `dir` (name.json), or [] when there is no such folder. */
+function recordFiles(dir) {
+  try {
+    return readdirSync(dir).filter((f) => f.endsWith('.json') && RECORD_NAME.test(f.slice(0, -5)));
+  } catch {
+    return [];
+  }
+}
+
+/** Newest modification time of the record files in `dir` (0 when it has none). */
+function newestRecord(dir) {
+  let newest = 0;
+  for (const f of recordFiles(dir)) {
+    try {
+      newest = Math.max(newest, statSync(join(dir, f)).mtimeMs);
+    } catch {
+      // vanished meanwhile
+    }
+  }
+  return newest;
+}
+
+/**
+ * Old in-folder save folders a player may have: this game folder's own `saves`, and the
+ * `saves` of other Fight For Peace game folders next to it (earlier releases unzipped side
+ * by side, each with a VERSION file and a server folder).
+ */
+export function legacySaveDirs(appDir) {
+  const own = resolve(appDir);
+  const out = [join(own, 'saves')];
+  const parent = dirname(own);
+  let names;
+  try {
+    names = readdirSync(parent);
+  } catch {
+    return out;
+  }
+  for (const name of names.sort()) {
+    const dir = join(parent, name);
+    if (dir === own) continue;
+    if (!existsSync(join(dir, 'VERSION')) || !existsSync(join(dir, 'server', 'server.mjs')))
+      continue;
+    out.push(join(dir, 'saves'));
+  }
+  return out;
+}
+
+/**
+ * First start with the user save folder: when it holds no records yet, copies the records
+ * of the most recently played old save folder into it. The old files stay where they are
+ * (a backup). Happens once: MIGRATED-FROM.txt records it, so profiles the player deletes
+ * later do not come back. Returns the folder copied from, or null when nothing was copied.
+ */
+export const MIGRATED_NOTE = 'MIGRATED-FROM.txt';
+
+export function migrateSaves(savesDir, candidates) {
+  if (existsSync(join(savesDir, MIGRATED_NOTE))) return null;
+  if (recordFiles(savesDir).length > 0) return null;
+  let best = null;
+  let bestTime = 0;
+  for (const dir of candidates) {
+    if (resolve(dir) === resolve(savesDir)) continue;
+    const t = newestRecord(dir);
+    if (t > bestTime) {
+      best = dir;
+      bestTime = t;
+    }
+  }
+  if (!best) return null;
+  mkdirSync(savesDir, { recursive: true });
+  for (const f of recordFiles(best)) {
+    const tmp = join(savesDir, `${f}.${process.pid}.tmp`);
+    copyFileSync(join(best, f), tmp);
+    renameSync(tmp, join(savesDir, f));
+  }
+  writeFileSync(
+    join(savesDir, MIGRATED_NOTE),
+    `Copied on ${new Date().toISOString()} from:\r\n${best}\r\n`,
+  );
+  return best;
 }
 
 /**
@@ -373,16 +480,25 @@ async function main() {
     if (args.open) openBrowser(url);
     return;
   }
+  // Saves live in the player's own data folder; the first start copies the old ones over.
+  const savesDir = userSavesDir();
+  try {
+    const from = migrateSaves(savesDir, legacySaveDirs(appDir));
+    if (from) log(`Copied the saves from ${from} to ${savesDir}`);
+  } catch (err) {
+    log(`Could not copy the old saves to ${savesDir}: ${err.message}`);
+  }
   const { port, url } = await startServer({
     root: gameDir,
     port: args.port,
     info: { folder: id, version },
-    saves: join(appDir, 'saves'),
+    saves: savesDir,
     // M12: Host a Wi-Fi game opens a room listener on the local network (port 7350+).
     rooms: createRoomService({ log }),
   });
   writeFileSync(portFile, `${port}\n`);
   log(`Fight For Peace ${version} running at ${url}`);
+  log(`Saves: ${savesDir}`);
   console.log('Close this window (or press Ctrl+C) to stop the game.');
   if (args.open) openBrowser(url);
 }

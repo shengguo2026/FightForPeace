@@ -320,7 +320,7 @@ const DE_BASE: Catalog = {
   'menu.noStorage':
     'Dieser Browser erlaubt kein Speichern: Der Fortschritt bleibt nur, bis du den Tab schließt.',
   'menu.recovered': 'Der letzte Spielstand war beschädigt; die vorherige Kopie wurde geladen.',
-  'menu.storageServer': 'Spielstände: Spielordner',
+  'menu.storageServer': 'Spielstände: Benutzerordner',
   'menu.storageBrowser': 'Spielstände: dieser Browser',
   'menu.storageMemory': 'Spielstände: nicht gespeichert',
   'menu.version': 'Version {v}',
@@ -514,7 +514,8 @@ const DE_BASE: Catalog = {
   'settings.restored': 'Sicherung wiederhergestellt.',
   'settings.noBackups': 'Noch keine Sicherungen.',
   'settings.storage': 'Speicherort der Spielstände: {where}',
-  'settings.storageServer': 'der Ordner saves im Spielordner',
+  'settings.storageServer':
+    'dein Benutzerordner auf diesem Computer (Windows: %LOCALAPPDATA%\\FightForPeace\\saves)',
   'settings.storageBrowser': 'dieser Browser',
   'settings.storageMemory': 'nirgends (dieser Browser blockiert das Speichern)',
   'remap.title': 'Steuerung',

@@ -14,6 +14,14 @@ export function byteRange(
 ): { start: number; end: number } | 'invalid' | null;
 export function resolveRequest(root: string, urlPath: string): string | null;
 export function folderId(appDir: string): string;
+export const MIGRATED_NOTE: string;
+export function userSavesDir(
+  env?: Record<string, string | undefined>,
+  platform?: string,
+  home?: string,
+): string;
+export function legacySaveDirs(appDir: string): string[];
+export function migrateSaves(savesDir: string, candidates: string[]): string | null;
 export function startServer(o: {
   root: string;
   port?: number;
