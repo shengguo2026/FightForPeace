@@ -628,3 +628,10 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **Fix:** each list now includes `lab-m32-`; tests about weapons only the modern heroes carry walk `PICKABLE_HEROES`.
 - **Rule:** a milestone that appends a registry file searches the tests for the previous milestone's prefix (here `lab-m31-`) and adds its own wherever that prefix is listed; a test that walks every hero states whether it means the picker roster or every playable hero.
 
+### V4 · One scale per character from its idle does not hold for a new art batch
+
+- **What happened:** the Stage 5 importer fitted Sheng Guo, Liang Zhen and each raider once from idle cell 0 and gave every sheet that scale, trusting the prompts' "same scale on every sheet". The generator did not keep it: Sheng's attack sheets came out about 25 % larger than his idle, Liang's staff and hook sheets 20 % smaller, the raiders' attack and hit sheets 10 to 15 % larger. Guo saw everyone grow when moving or hit and shrink with a weapon, and the Grain Bun drew at the 0.6 default, as big as a head.
+- **Caught:** Guo's Lab test of 0.32.0 (2026-12-06).
+- **Fix:** `fit_head_scale.py` takes key prefixes (`hero.liang-zhen.`, `enemy.rovan.`); every Stage 5 sheet was measured (head size, and standing height for walks) and checked by eye in strips beside idle; 87 scales went into `size_fixes.py`. The Stage 5 props got `PROP_SCALE` entries.
+- **Rule:** an art import is not done until every new character's sheets were measured against its idle with `fit_head_scale.py` and looked at side by side; never assume a batch keeps one size. Every new pickup gets a `PROP_SCALE` entry.
+

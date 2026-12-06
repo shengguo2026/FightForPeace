@@ -6559,7 +6559,7 @@
             "foot": 358
           }
         ],
-        "scale": 0.99
+        "scale": 0.934
       },
       "provenance": {
         "source": "enemies/fieldcaptain/ENM-FCAPTAIN-ATTACK.png",
@@ -6611,7 +6611,7 @@
             "foot": 313
           }
         ],
-        "scale": 0.99
+        "scale": 0.943
       },
       "provenance": {
         "source": "enemies/fieldcaptain/ENM-FCAPTAIN-FLEE.png",
@@ -6663,7 +6663,7 @@
             "foot": 337
           }
         ],
-        "scale": 0.99
+        "scale": 0.9
       },
       "provenance": {
         "source": "enemies/fieldcaptain/ENM-FCAPTAIN-HIT.png",
@@ -6767,7 +6767,7 @@
             "foot": 360
           }
         ],
-        "scale": 0.99
+        "scale": 0.934
       },
       "provenance": {
         "source": "enemies/fieldcaptain/ENM-FCAPTAIN-WALK.png",
@@ -7932,7 +7932,7 @@
             "foot": 360
           }
         ],
-        "scale": 0.902
+        "scale": 0.82
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-ATTACK.png",
@@ -7984,7 +7984,7 @@
             "foot": 334
           }
         ],
-        "scale": 0.902
+        "scale": 0.82
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-FLEE.png",
@@ -8036,7 +8036,7 @@
             "foot": 357
           }
         ],
-        "scale": 0.902
+        "scale": 0.805
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-HIT.png",
@@ -8140,7 +8140,7 @@
             "foot": 359
           }
         ],
-        "scale": 0.902
+        "scale": 0.835
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-PROTECT.png",
@@ -8192,7 +8192,7 @@
             "foot": 362
           }
         ],
-        "scale": 0.902
+        "scale": 0.835
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-WALK.png",
@@ -11391,7 +11391,7 @@
             "foot": 362
           }
         ],
-        "scale": 1.027
+        "scale": 0.893
       },
       "provenance": {
         "source": "enemies/merchant/ENM-MERCHANT-ATTACK.png",
@@ -11443,7 +11443,7 @@
             "foot": 368
           }
         ],
-        "scale": 1.027
+        "scale": 0.893
       },
       "provenance": {
         "source": "enemies/merchant/ENM-MERCHANT-DISGUISE-WALK_v2.png",
@@ -11495,7 +11495,7 @@
             "foot": 307
           }
         ],
-        "scale": 1.027
+        "scale": 0.893
       },
       "provenance": {
         "source": "enemies/merchant/ENM-MERCHANT-FLEE.png",
@@ -11547,7 +11547,7 @@
             "foot": 336
           }
         ],
-        "scale": 1.027
+        "scale": 0.893
       },
       "provenance": {
         "source": "enemies/merchant/ENM-MERCHANT-HIT.png",
@@ -11651,7 +11651,7 @@
             "foot": 360
           }
         ],
-        "scale": 1.027
+        "scale": 0.917
       },
       "provenance": {
         "source": "enemies/merchant/ENM-MERCHANT-WALK.png",
@@ -13937,7 +13937,7 @@
             "foot": 360
           }
         ],
-        "scale": 1.013
+        "scale": 0.965
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-CAPTURE.png",
@@ -13989,7 +13989,7 @@
             "foot": 343
           }
         ],
-        "scale": 1.013
+        "scale": 0.921
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-HIT.png",
@@ -14093,7 +14093,7 @@
             "foot": 363
           }
         ],
-        "scale": 1.013
+        "scale": 0.881
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-LASTSTAND-A.png",
@@ -14145,7 +14145,7 @@
             "foot": 364
           }
         ],
-        "scale": 1.013
+        "scale": 0.904
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-LASTSTAND-B.png",
@@ -14361,7 +14361,7 @@
             "foot": 358
           }
         ],
-        "scale": 1.013
+        "scale": 0.921
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-POLE.png",
@@ -14413,7 +14413,7 @@
             "foot": 361
           }
         ],
-        "scale": 1.013
+        "scale": 0.904
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-SABER.png",
@@ -14465,7 +14465,7 @@
             "foot": 356
           }
         ],
-        "scale": 1.013
+        "scale": 0.965
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-WALK.png",
@@ -14517,7 +14517,7 @@
             "foot": 308
           }
         ],
-        "scale": 1.013
+        "scale": 0.938
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-WITHDRAW.png",
@@ -16548,7 +16548,7 @@
             "foot": 358
           }
         ],
-        "scale": 1.039
+        "scale": 0.903
       },
       "provenance": {
         "source": "enemies/torch/ENM-TORCH-ATTACK.png",
@@ -16600,7 +16600,7 @@
             "foot": 318
           }
         ],
-        "scale": 1.039
+        "scale": 0.945
       },
       "provenance": {
         "source": "enemies/torch/ENM-TORCH-FLEE.png",
@@ -16652,7 +16652,7 @@
             "foot": 327
           }
         ],
-        "scale": 1.039
+        "scale": 0.903
       },
       "provenance": {
         "source": "enemies/torch/ENM-TORCH-HIT.png",
@@ -16756,7 +16756,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.039
+        "scale": 0.945
       },
       "provenance": {
         "source": "enemies/torch/ENM-TORCH-SABOTAGE.png",
@@ -16808,7 +16808,7 @@
             "foot": 369
           }
         ],
-        "scale": 1.039
+        "scale": 0.903
       },
       "provenance": {
         "source": "enemies/torch/ENM-TORCH-WALK.png",
@@ -17361,7 +17361,7 @@
             "foot": 355
           }
         ],
-        "scale": 1.013
+        "scale": 0.881
       },
       "provenance": {
         "source": "enemies/veteran/ENM-VETERAN-FEINT.png",
@@ -17413,7 +17413,7 @@
             "foot": 327
           }
         ],
-        "scale": 1.013
+        "scale": 0.881
       },
       "provenance": {
         "source": "enemies/veteran/ENM-VETERAN-FLEE_v2.png",
@@ -17465,7 +17465,7 @@
             "foot": 330
           }
         ],
-        "scale": 1.013
+        "scale": 0.844
       },
       "provenance": {
         "source": "enemies/veteran/ENM-VETERAN-HIT.png",
@@ -17569,7 +17569,7 @@
             "foot": 370
           }
         ],
-        "scale": 1.013
+        "scale": 0.844
       },
       "provenance": {
         "source": "enemies/veteran/ENM-VETERAN-WALK_v2.png",
@@ -24405,7 +24405,7 @@
             "foot": 355
           }
         ],
-        "scale": 1.013
+        "scale": 1.066
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-EAVE-GUARD.png",
@@ -24509,7 +24509,7 @@
             "foot": 359
           }
         ],
-        "scale": 1.013
+        "scale": 0.956
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-BRIDGE-LINE-SHOULDER.png",
@@ -24561,7 +24561,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.013
+        "scale": 0.938
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-ANCHOR-FOLD.png",
@@ -24821,7 +24821,7 @@
             "foot": 359
           }
         ],
-        "scale": 1.013
+        "scale": 0.956
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-CONFLUENCE-GUARD.png",
@@ -24977,7 +24977,7 @@
             "foot": 364
           }
         ],
-        "scale": 1.013
+        "scale": 0.889
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-FOUNDATION-PALM.png",
@@ -25029,7 +25029,7 @@
             "foot": 362
           }
         ],
-        "scale": 1.013
+        "scale": 0.956
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-LOW-CHANNEL-TURN.png",
@@ -25185,7 +25185,7 @@
             "foot": 361
           }
         ],
-        "scale": 1.013
+        "scale": 0.913
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-STONECOURSE-PRESS.png",
@@ -25237,7 +25237,7 @@
             "foot": 366
           }
         ],
-        "scale": 1.013
+        "scale": 0.956
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-TURNING-FOREARM.png",
@@ -25445,7 +25445,7 @@
             "foot": 347
           }
         ],
-        "scale": 1.013
+        "scale": 0.929
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-DASH.png",
@@ -25549,7 +25549,7 @@
             "foot": 365
           }
         ],
-        "scale": 1.013
+        "scale": 0.938
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-GRAB-THROW.png",
@@ -25601,7 +25601,7 @@
             "foot": 357
           }
         ],
-        "scale": 1.013
+        "scale": 0.956
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-GUARD.png",
@@ -26148,7 +26148,7 @@
             "foot": 320
           }
         ],
-        "scale": 1.013
+        "scale": 0.956
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-RUN_v2.png",
@@ -26252,7 +26252,7 @@
             "foot": 372
           }
         ],
-        "scale": 1.013
+        "scale": 0.909
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-SABER-WALK.png",
@@ -26304,7 +26304,7 @@
             "foot": 374
           }
         ],
-        "scale": 1.013
+        "scale": 0.844
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-SUPPORT.png",
@@ -26408,7 +26408,7 @@
             "foot": 351
           }
         ],
-        "scale": 1.013
+        "scale": 1.2
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-STAFF.png",
@@ -26460,7 +26460,7 @@
             "foot": 365
           }
         ],
-        "scale": 1.013
+        "scale": 0.893
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-STAFF-WALK.png",
@@ -26512,7 +26512,7 @@
             "foot": 352
           }
         ],
-        "scale": 1.013
+        "scale": 0.921
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-WAGON-INJURY.png",
@@ -26564,7 +26564,7 @@
             "foot": 371
           }
         ],
-        "scale": 1.013
+        "scale": 0.909
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-WALK_v2.png",
@@ -26668,7 +26668,7 @@
             "foot": 371
           }
         ],
-        "scale": 1.013
+        "scale": 0.934
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-AXE-WALK.png",
@@ -26720,7 +26720,7 @@
             "foot": 366
           }
         ],
-        "scale": 1.013
+        "scale": 1.2
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-HOOKPOLE.png",
@@ -26772,7 +26772,7 @@
             "foot": 369
           }
         ],
-        "scale": 1.013
+        "scale": 0.913
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-HOOKPOLE-WALK.png",
@@ -46984,7 +46984,7 @@
             "foot": 351
           }
         ],
-        "scale": 0.987
+        "scale": 0.897
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-DESCENDING-MEASURE.png",
@@ -47036,7 +47036,7 @@
             "foot": 352
           }
         ],
-        "scale": 0.987
+        "scale": 0.809
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-RAFTER-CHECK.png",
@@ -47088,7 +47088,7 @@
             "foot": 361
           }
         ],
-        "scale": 0.987
+        "scale": 0.881
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-MEDIATORS-ENTRY.png",
@@ -47140,7 +47140,7 @@
             "foot": 370
           }
         ],
-        "scale": 0.987
+        "scale": 0.802
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-MEASURED-RISE.png",
@@ -47192,7 +47192,7 @@
             "foot": 364
           }
         ],
-        "scale": 0.987
+        "scale": 0.809
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-QUIET-RESTRAINT.png",
@@ -47244,7 +47244,7 @@
             "foot": 348
           }
         ],
-        "scale": 0.987
+        "scale": 0.881
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-SETTLING-HAND.png",
@@ -47296,7 +47296,7 @@
             "foot": 352
           }
         ],
-        "scale": 0.987
+        "scale": 0.809
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-THRESHOLD-REAP.png",
@@ -47348,7 +47348,7 @@
             "foot": 359
           }
         ],
-        "scale": 0.987
+        "scale": 0.914
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-CIVIC-ARC.png",
@@ -47400,7 +47400,7 @@
             "foot": 364
           }
         ],
-        "scale": 0.987
+        "scale": 0.809
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-INTERVENING-PASSAGE.png",
@@ -47452,7 +47452,7 @@
             "foot": 363
           }
         ],
-        "scale": 0.987
+        "scale": 0.851
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-MEASURED-REVERSAL.png",
@@ -47504,7 +47504,7 @@
             "foot": 367
           }
         ],
-        "scale": 0.987
+        "scale": 0.796
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-BALANCED-ELBOW.png",
@@ -47556,7 +47556,7 @@
             "foot": 359
           }
         ],
-        "scale": 0.987
+        "scale": 0.844
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-INTERCESSION-STEP.png",
@@ -47608,7 +47608,7 @@
             "foot": 365
           }
         ],
-        "scale": 0.987
+        "scale": 0.881
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-LISTENING-PALM.png",
@@ -47712,7 +47712,7 @@
             "foot": 360
           }
         ],
-        "scale": 0.987
+        "scale": 0.809
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-PEACEFUL-RELEASE.png",
@@ -47764,7 +47764,7 @@
             "foot": 362
           }
         ],
-        "scale": 0.987
+        "scale": 0.823
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-RESERVED-REPLY.png",
@@ -47816,7 +47816,7 @@
             "foot": 367
           }
         ],
-        "scale": 0.987
+        "scale": 0.759
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-SOUTH-COURT-PASS.png",
@@ -47868,7 +47868,7 @@
             "foot": 368
           }
         ],
-        "scale": 0.987
+        "scale": 0.823
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-DAWN-BELL-ACCORD.png",
@@ -47920,7 +47920,7 @@
             "foot": 364
           }
         ],
-        "scale": 0.987
+        "scale": 0.748
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-BACK-THROW.png",
@@ -47972,7 +47972,7 @@
             "foot": 361
           }
         ],
-        "scale": 0.987
+        "scale": 0.809
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-BREAKER-PICKUP.png",
@@ -48024,7 +48024,7 @@
             "foot": 345
           }
         ],
-        "scale": 0.987
+        "scale": 0.881
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-DASH.png",
@@ -48076,7 +48076,7 @@
             "foot": 362
           }
         ],
-        "scale": 0.987
+        "scale": 0.802
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-EXACT-COUNTER.png",
@@ -48128,7 +48128,7 @@
             "foot": 364
           }
         ],
-        "scale": 0.987
+        "scale": 0.783
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-GRAB-THROW.png",
@@ -48180,7 +48180,7 @@
             "foot": 361
           }
         ],
-        "scale": 0.987
+        "scale": 0.765
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-GUARD.png",
@@ -48519,7 +48519,7 @@
             "foot": 367
           }
         ],
-        "scale": 0.987
+        "scale": 0.771
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-HURT.png",
@@ -48623,7 +48623,7 @@
             "foot": 353
           }
         ],
-        "scale": 0.987
+        "scale": 0.881
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-JUMP.png",
@@ -48675,7 +48675,7 @@
             "foot": 353
           }
         ],
-        "scale": 0.987
+        "scale": 0.851
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-KNOCKDOWN.png",
@@ -48727,7 +48727,7 @@
             "foot": 309
           }
         ],
-        "scale": 0.987
+        "scale": 0.866
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-RUN_v2.png",
@@ -48779,7 +48779,7 @@
             "foot": 357
           }
         ],
-        "scale": 0.987
+        "scale": 0.829
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-SABER.png",
@@ -48831,7 +48831,7 @@
             "foot": 370
           }
         ],
-        "scale": 0.987
+        "scale": 0.862
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-SABER-WALK.png",
@@ -48883,7 +48883,7 @@
             "foot": 357
           }
         ],
-        "scale": 0.987
+        "scale": 0.823
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-TEAM-ATTACK.png",
@@ -48987,7 +48987,7 @@
             "foot": 363
           }
         ],
-        "scale": 0.987
+        "scale": 0.881
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-STAFF-WALK.png",
@@ -49091,7 +49091,7 @@
             "foot": 358
           }
         ],
-        "scale": 0.987
+        "scale": 0.802
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-AXE.png",
@@ -49143,7 +49143,7 @@
             "foot": 362
           }
         ],
-        "scale": 0.987
+        "scale": 0.809
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-AXE-WALK.png",
@@ -49247,7 +49247,7 @@
             "foot": 362
           }
         ],
-        "scale": 0.987
+        "scale": 0.893
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-HOOKPOLE-WALK.png",
@@ -49299,7 +49299,7 @@
             "foot": 366
           }
         ],
-        "scale": 0.987
+        "scale": 0.866
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-WITHDRAW-VICTORY.png",

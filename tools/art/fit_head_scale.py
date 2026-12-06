@@ -20,6 +20,7 @@ record the scale in size_fixes.py (every importer applies it last).
 Usage (from the repository root; needs numpy, pillow and opencv-python-headless):
 
     python3 tools/art/fit_head_scale.py
+    python3 tools/art/fit_head_scale.py hero.liang-zhen. enemy.rovan.   # other characters
 """
 
 from __future__ import annotations
@@ -122,14 +123,14 @@ def head_ratio(vs: list, cell: np.ndarray) -> tuple[float, float]:
 def measure(job: tuple[str, str]) -> list[tuple[str, float, float | None, list]]:
     hero, outfit = job
     assets = json.loads(MANIFEST.read_text(encoding="utf-8"))["assets"]
-    pre = f"hero.{hero}.{outfit}"
+    pre = hero if hero.endswith(".") else f"hero.{hero}.{outfit}"
     idle = assets.get(f"{pre}sheet.idle")
     if not idle:
         return []
     vs = variants(head_template(idle))
     rows = []
     for key in sorted(assets):
-        if not key.startswith(pre) or (not outfit and key.startswith(f"hero.{hero}.s3.")):
+        if not key.startswith(pre) or (not outfit and key.startswith(f"hero.{hero}.s3.")) or ".base." in key:
             continue
         e = assets[key]
         s = e.get("sheet")
@@ -147,7 +148,10 @@ def measure(job: tuple[str, str]) -> list[tuple[str, float, float | None, list]]
 
 
 def main() -> None:
-    jobs = [(h, o) for h in HEROES for o in OUTFITS]
+    # Optional arguments: manifest key prefixes such as `hero.liang-zhen.` or `enemy.rovan.`
+    # (each with its own `sheet.idle`), measured instead of the four founders.
+    prefixes = [a for a in sys.argv[1:] if a.endswith(".")]
+    jobs = [(p, "") for p in prefixes] or [(h, o) for h in HEROES for o in OUTFITS]
     with ProcessPoolExecutor() as pool:
         results = [r for rows in pool.map(measure, jobs) for r in rows]
     off = []

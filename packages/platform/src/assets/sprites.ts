@@ -1090,6 +1090,12 @@ const S3_NATIVE_WALKS = new Set([
  * in every outfit setting (no base or S3 twins, every walk and run their own).
  */
 const ONE_OUTFIT = new Set(['young-sheng-guo', 'liang-zhen']);
+/** M32a: the six-pose move sheets of the historical heroes, by phase (startup, active, recovery). */
+const SIX_POSES: readonly [Cells, Cells, Cells] = [
+  [0, 1],
+  [2, 3],
+  [4, 5],
+];
 
 export class SpritePicker {
   constructor(private readonly assets: AssetRegistry) {}
@@ -1187,6 +1193,12 @@ export class SpritePicker {
           return { sheet: `${base}.${posed.sheet}`, cell: cellAt(posed.cells[p], f, a) };
         }
         const own = this.has(a.pose);
+        // M32a: Sheng Guo's and Liang Zhen's move sheets are six-pose sequences (1 ready,
+        // 2 wind-up, 3 strike, 4 held, 5 return, 6 ready; codex_prompts_stage5.md). Cells 0,
+        // 1 and 5 alone never showed the strike, so the attacks read as a wave of the hand
+        // (Guo 2026-12-06): the whole sequence plays over the action instead.
+        if (own && ONE_OUTFIT.has(hero.id) && filled(own).length === 6)
+          return { sheet: a.pose, cell: cellAt(SIX_POSES[p], f, a) };
         if (own) {
           const cells = filled(own);
           const cell =
@@ -1404,11 +1416,10 @@ export class SpritePicker {
     // 1 letting the saber fall, 2 hands raised, 3 kneeling to be bound, 4 seated bound,
     // 5 seated, head lowered; the forced capture starts down) and the Stagger (HIT 2).
     if (art === 'rovan' && isBoss) {
-      if (boss.shift > 0) {
-        if (boss.phase > 0) return s('idle', 5);
-        const n = Math.min(3, Math.floor(((boss.shiftFrames - boss.shift) * 4) / boss.shiftFrames));
-        return s('mount-dismount', n) ?? s('idle', 0);
-      }
+      // The shift out of the mounted phase starts after he is already off the horse (the
+      // dismount knocks him down first), so MOUNT-DISMOUNT drew the horse back under him
+      // (Guo 2026-12-06): he stands and points the raiders on (IDLE 3) instead.
+      if (boss.shift > 0) return s('idle', boss.phase > 0 ? 5 : 3);
       if ((boss.capture ?? 0) > 0 && f.state === MoveState.Surrender) {
         const age = boss.captureAge ?? f.stateFrame;
         if (boss.capture === 1)
@@ -1797,15 +1808,17 @@ export class SpritePicker {
     };
     const s4 = S4_ITEM[def.id];
     if (s4 && this.has(s4.sheet)) return s4;
-    // M32a Stage 5 pickups, Rovan's weapons as evidence (one picture: saber and pole on a
-    // cloth) and the historical provisions.
+    // M32a Stage 5 pickups, Rovan's weapons as evidence and the historical provisions. Cell 5
+    // pictures his saber and pole together on a cloth, so both dropped weapons showed it and
+    // the bundle lay on the road twice (Guo 2026-12-06): each now draws its own picture (the
+    // pole as the hooked pole, the saber as the raider saber) under an Evidence label.
     const S5_ITEM: Partial<Record<string, SpriteFrame>> = {
       'village-staff': { sheet: 'prop.s5-weapons', cell: 0 },
       'work-axe': { sheet: 'prop.s5-weapons', cell: 1 },
       'raider-saber': { sheet: 'prop.s5-weapons', cell: 2 },
       'wagon-hook': { sheet: 'prop.s5-weapons', cell: 3 },
-      'rovan-pole': { sheet: 'prop.s5-weapons', cell: 5 },
-      'rovan-saber': { sheet: 'prop.s5-weapons', cell: 5 },
+      'rovan-pole': { sheet: 'prop.s5-weapons', cell: 3 },
+      'rovan-saber': { sheet: 'prop.s5-weapons', cell: 2 },
       'grain-bun': { sheet: 'prop.s5-food', cell: 0 },
       'warm-tea': { sheet: 'prop.s5-food', cell: 1 },
       'sesame-cake': { sheet: 'prop.s5-food', cell: 2 },

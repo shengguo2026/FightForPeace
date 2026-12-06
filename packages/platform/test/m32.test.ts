@@ -174,8 +174,12 @@ describe('M32a Stage 5 art', () => {
     expect(pick.fighter(f, 0)!.sheet).toBe('enemy.rovan.sheet.mount-gallop');
     f.ext = rider(PassPhase.Dismounted);
     expect(pick.fighter(f, 0)!.sheet).toBe('enemy.rovan.sheet.walk');
+    // He is already off the horse when the shift starts: no horse under him (Guo 2026-12-06).
     const boss = { id: f.id, phase: 0, shift: 50, shiftFrames: 100, stagger: 0, look: 1 };
-    expect(pick.fighter(f, 0, boss as never)!.sheet).toBe('enemy.rovan.sheet.mount-dismount');
+    expect(pick.fighter(f, 0, boss as never)).toMatchObject({
+      sheet: 'enemy.rovan.sheet.idle',
+      cell: 3,
+    });
     f.state = MoveState.Idle;
     const last = { ...boss, phase: 2, shift: 0, look: 3 };
     expect(pick.fighter(f, 0, last as never)).toMatchObject({
@@ -190,6 +194,37 @@ describe('M32a Stage 5 art', () => {
     );
     expect(cells.every((c) => c.sheet === 'enemy.rovan.sheet.capture')).toBe(true);
     expect(new Set(cells.map((c) => c.cell)).size).toBe(5);
+  });
+
+  test("the historical heroes' attacks play the whole six-pose sequence, strike included", () => {
+    for (const id of HISTORICAL) {
+      const f = hero(id);
+      const actions = kitOf(f)!.actions;
+      const i = actions.findIndex((a) => a.pose === `hero.${id}.pose.standing.${a.id}`);
+      expect(i, id).toBeGreaterThanOrEqual(0);
+      f.state = MoveState.Attack;
+      f.action = i;
+      const seen = new Set<number>();
+      for (let t = 0; t < totalFrames(actions[i]!); t += 1) {
+        f.stateFrame = t;
+        const s = pick.fighter(f, 0)!;
+        expect(s.sheet).toBe(actions[i]!.pose);
+        seen.add(s.cell);
+      }
+      // The strike (pose 3, cell 2) is shown, not only ready, wind-up and return.
+      expect(seen.has(2), `${id} ${actions[i]!.id}`).toBe(true);
+    }
+  });
+
+  test("Rovan's dropped weapons are evidence, each with its own picture", () => {
+    const w = createWorld(1, { heroes: ['mountain'] });
+    const sheets = ['rovan-pole', 'rovan-saber'].map((id) => {
+      const item = spawnItem(w, weaponIndex(id), 0, 0);
+      item.state = ItemState.Ground;
+      return pick.item(item, 0)!;
+    });
+    expect(sheets[0]!.cell).not.toBe(sheets[1]!.cell);
+    expect(sheets.every((s) => s.cell !== 5)).toBe(true);
   });
 
   test('the Mounted Raider rides its horse in the arena and on the relay ride', () => {

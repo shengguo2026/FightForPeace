@@ -2606,7 +2606,7 @@ Every room opens from the Lab: `http://localhost:5173/?lab`, press **F1**, pick 
 17. **Rovan, Mounted Road-Cutter** (*M32 Lab: Rovan, Mounted Road-Cutter*): he rides warned lane passes with the long hooked pole (dark horse, galloping legs). When the horse's Stability runs out, or at 70 % Health, he gets off safely and the boss bar shows *Convoy Weapon Control*.
 18. **Rovan, Convoy Weapon Control** (*M32 Lab: Rovan, Convoy Weapon Control*): saber lane cuts, a backhand, a thrust feint; below 55 % he goes for the wagon pin. At 35 % he **withdraws**: he runs off with the records under his arm (legs running, not sliding).
 19. **Rovan, Last Stand** (*M32 Lab: Rovan, Road-Cutter's Last Stand*): coat off, empty hands: rough jabs, hooks, elbows, a leg trip, a shoulder shove, rough clinches (escape with **G**), exact blocks and one Combo Breaker.
-20. **The whole fight** (*The Road-Cutter Stopped (I)*, then *(II)*): room I ends with his withdrawal at 35 %; room II starts him in the Last Stand. A Resolve break at or below 25 % is the clean surrender (one knee, drops the saber, hands raised, bound, seated); Health 0 is the forced capture. His saber and pole stay on the ground as evidence (the evidence cloth picture), never as pickups.
+20. **The whole fight** (*The Road-Cutter Stopped (I)*, then *(II)*): room I ends with his withdrawal at 35 %; room II starts him in the Last Stand. A Resolve break at or below 25 % is the clean surrender (one knee, drops the saber, hands raised, bound, seated); Health 0 is the forced capture. His saber and pole stay on the ground as evidence (each its own picture, labelled *Evidence: nobody may take it*), never as pickups.
 21. **Old Village Raiders** (*M32 Lab: Old Village Raiders*): try Easy, Medium, Extreme and Ultimate: more roles appear with the difficulty. Capture some raiders: those who flee run off with their legs moving; captured ones sit with bound wrists.
 22. **Relay Test Ride** (Arena list: *Relay Test Ride (mounted pursuit, greybox)*): Sheng or Liang on the village horse (gallop, lanes, carts, a gate, two checkpoints). Mounted Raiders come from behind and ahead on their horses. Run the Stability out on purpose: the hero gets off safely and finishes on foot. Try co-op too.
 23. **Food:** Steamed Grain Bun (Health), Warm Tea (Defense), Sesame Cake (Attack Bar), Communal Stew (a little of all three): walk over them when hurt; they stay on the ground when you are full.
@@ -2616,3 +2616,16 @@ Every room opens from the Lab: `http://localhost:5173/?lab`, press **F1**, pick 
 27. **Earlier stages unchanged:** play a Stage 4 room (`?stage=4&difficulty=medium&beat=2`) and an M31 Lab room: nothing should feel different from 0.31.2.
 
 Write down anything that looks too big or too small, any pose that looks wrong (Stage 5 kits were fitted once from their idles), any sound that is wrong or too loud, and any room that is too hard or too easy.
+
+### M32a retest after Guo's findings (2026-12-06)
+
+Same commands as above (`git pull` on the branch first if you already have it). Answers to the questions: Sheng and Liang do have an Ultimate (**H** with a full bar: Sheng's *Dawn Bell Accord*, Liang's *Stone Guides the Current*); Rovan's dropped saber and pole are evidence by design (Stage 5 spec §11.2), never pickups; Qiao Lan is a noncombatant who only runs to the bell when the wagon breaks, so she cannot be hit or rescued in this room.
+
+1. **Sizes** (*M32 Trial: False Merchant*, hero `young-sheng-guo`, then `liang-zhen`): walk, run, attack, guard, get hit and pick up each weapon in *Historical Tool Set*: the hero keeps one size throughout (with and without a weapon). The merchant keeps his size when he reveals, attacks, is hit and sits bound. The Grain Bun is a small bun, not head-sized.
+2. **Attacks:** press **T** several times with Sheng and with Liang: each hit now shows the wind-up, the full strike with the arm extended, and the return (not only a wave of the hand).
+3. **Reserve wagon** (*M32 Lab: Reserve Wagon Passage*): the moving platform is the covered wagon with its two horses (named *Reserve wagon (ride along)*); the horses face the way it travels.
+4. **Broken Wagon** (*M32 Lab: The Broken Wagon*, also *Convoy Weapon Control* and *Road-Cutter Stopped (I)*): the covered wagon stands at the right (*Covered wagon (pinned)*); no empty ring and no dark dot. When Rovan pulls the pin it rolls (*Runaway wagon*, red outline while it runs) and stays there wrecked.
+5. **Rovan's horse** (*Rovan, Mounted Road-Cutter*): knock him off the horse: the horse does not come back; he stands up and points before the saber phase.
+6. **Evidence:** when Rovan drops his weapons, the saber and the hooked pole lie on the ground once each, labelled *Evidence: nobody may take it*; the boss bar says *dropped as evidence, nobody may take it*.
+7. **Known art limit:** in *Convoy Weapon Control* Rovan's idle and walk pictures still show the hooked pole in his hand although he fights with the saber (every delivered idle and walk picture includes it); a redraw is listed for the M33 picture review.
+

@@ -616,7 +616,7 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
     const armedDef = phase.armed ? WEAPONS.find((w) => w.id === phase.armed) : undefined;
     const melee = armedDef && armedDef.class !== 'firearm';
     const gun = melee
-      ? ` · ${dt(`weapon.${armedDef.id}.name`, armedDef.name)}${f.item !== 0 ? '' : ` (${t('m27.armed.loose')})`}`
+      ? ` · ${dt(`weapon.${armedDef.id}.name`, armedDef.name)}${f.item !== 0 ? '' : ` (${t(armedDef.bossOnly ? 'm32.armed.evidence' : 'm27.armed.loose')})`}`
       : phase.armed
         ? b.gunLost > 0
           ? ` · ${t(`m19.gun.${b.gunLost}` as TextId)}`
@@ -675,7 +675,9 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
     const ownWinch = boss !== undefined && ENEMIES[boss.hero]?.id === 'commander';
     let shown = false;
     for (const d of enc.devices) {
-      if (!d.active) continue;
+      // M32a: the Broken Wagon's pin is the wagon itself (drawn by the stage); its winch
+      // ring and crank pip read as an empty oval and a stray dot (Guo 2026-12-06).
+      if (!d.active || d.kind === 'broken-wagon') continue;
       const x = fxToPixels(d.x);
       const z = fxToPixels(d.z);
       // The winch spot on the floor and its cranks.

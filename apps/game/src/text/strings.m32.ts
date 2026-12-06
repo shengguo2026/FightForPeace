@@ -9,9 +9,21 @@ import { ENEMIES } from '@ffp/sim';
  * Ride. The hero, phase and support names are the spec's agreed names (§24.5: 盛国, 梁震;
  * 马上截路者, 夺械控车, 截路者的最后一搏). The English names come from the data files.
  */
-export const M32_EN: Catalog = {};
+export const M32_EN = {
+  // Guo 2026-12-06: the reserve wagon, the Broken Wagon and Rovan's evidence named on screen.
+  'm32.wagon.reserve': 'Reserve wagon (ride along)',
+  'm32.wagon.runaway': 'Runaway wagon',
+  'm32.wagon.parked': 'Covered wagon (pinned)',
+  'm32.evidence': 'Evidence: nobody may take it',
+  'm32.armed.evidence': 'dropped as evidence, nobody may take it',
+} as const;
 
 const ZH: Catalog = {
+  'm32.wagon.reserve': '储备粮车（可随车移动）',
+  'm32.wagon.runaway': '失控的马车',
+  'm32.wagon.parked': '篷车（已插销）',
+  'm32.evidence': '证物：任何人不得拿取',
+  'm32.armed.evidence': '已作为证物掉落，任何人不得拿取',
   // Young Sheng Guo (Measured Hand).
   'hero.young-sheng-guo.name': '盛国',
   'hero.young-sheng-guo.action.listening-palm': '听劲掌',
@@ -183,6 +195,11 @@ const ZH: Catalog = {
 };
 
 const DE: Catalog = {
+  'm32.wagon.reserve': 'Vorratswagen (mitfahren)',
+  'm32.wagon.runaway': 'Durchgehender Wagen',
+  'm32.wagon.parked': 'Planwagen (gesichert)',
+  'm32.evidence': 'Beweisstück: niemand darf es nehmen',
+  'm32.armed.evidence': 'als Beweisstück fallen gelassen, niemand darf es nehmen',
   // Young Sheng Guo (Measured Hand). English and German keep the name Sheng Guo (§19).
   'hero.young-sheng-guo.name': 'Sheng Guo',
   'hero.young-sheng-guo.action.listening-palm': 'Lauschende Handfläche',
