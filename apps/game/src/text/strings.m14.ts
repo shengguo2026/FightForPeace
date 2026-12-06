@@ -27,7 +27,7 @@ export const M14_EN = {
   'system.via.webm': 'WebM',
   'system.via.mp4': 'MP4',
   'system.via.indexeddb': 'in this browser',
-  'system.via.server': 'in the game folder',
+  'system.via.server': 'in your user folder',
   'system.feature.saves.off': 'Progress is kept only until you close the game (temporary profile).',
   'system.feature.sound.off': 'The game runs silent; subtitles and on-screen warnings stay.',
   'system.feature.videoCinematics.off':
@@ -90,7 +90,7 @@ export const M14_ZH: Catalog = {
   'system.via.webm': 'WebM',
   'system.via.mp4': 'MP4',
   'system.via.indexeddb': '保存在此浏览器中',
-  'system.via.server': '保存在游戏文件夹中',
+  'system.via.server': '保存在用户文件夹中',
   'system.feature.saves.off': '进度只保留到关闭游戏为止（临时档案）。',
   'system.feature.sound.off': '游戏将静音运行；字幕和画面警示保留。',
   'system.feature.videoCinematics.off': '过场以静态画面配相同字幕呈现。',
@@ -152,7 +152,7 @@ export const M14_DE: Catalog = {
   'system.via.webm': 'WebM',
   'system.via.mp4': 'MP4',
   'system.via.indexeddb': 'in diesem Browser',
-  'system.via.server': 'im Spielordner',
+  'system.via.server': 'im Benutzerordner',
   'system.feature.saves.off':
     'Der Fortschritt bleibt nur erhalten, bis du das Spiel schließt (vorübergehendes Profil).',
   'system.feature.sound.off': 'Das Spiel läuft ohne Ton; Untertitel und Warnungen bleiben.',

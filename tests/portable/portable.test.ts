@@ -1,6 +1,14 @@
 // Portable build (docs/review/06 §2): local server and release zip. Paths are built with
 // path.join and compared after normalising, so these pass on Windows and Linux alike.
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from 'node:fs';
 import { createServer, request, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -8,12 +16,16 @@ import { join, resolve, sep } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import {
   ID_PATH,
+  MIGRATED_NOTE,
   SAVES_PATH,
   byteRange,
+  legacySaveDirs,
+  migrateSaves,
   mimeType,
   parseArgs,
   resolveRequest,
   startServer,
+  userSavesDir,
 } from '../../tools/portable/server.mjs';
 import { assemble, crlf, lf } from '../../tools/release.mjs';
 import { buildZip, readZip } from '../../tools/zip.mjs';
@@ -156,6 +168,83 @@ describe('portable server', () => {
     expect(foreign.status).toBe(403);
     expect((await fetch(`${base}${SAVES_PATH}profile.p1`, { method: 'DELETE' })).status).toBe(200);
     expect((await fetch(`${base}${SAVES_PATH}profile.p1`)).status).toBe(404);
+  });
+
+  it("keeps saves in the player's own data folder, outside the game folder", () => {
+    expect(
+      userSavesDir({ LOCALAPPDATA: 'C:\\Users\\ABC\\AppData\\Local' }, 'win32', 'C:\\Users\\ABC'),
+    ).toBe(join('C:\\Users\\ABC\\AppData\\Local', 'FightForPeace', 'saves'));
+    expect(userSavesDir({}, 'win32', '/h')).toBe(
+      join('/h', 'AppData', 'Local', 'FightForPeace', 'saves'),
+    );
+    expect(userSavesDir({}, 'darwin', '/Users/abc')).toBe(
+      join('/Users/abc', 'Library', 'Application Support', 'FightForPeace', 'saves'),
+    );
+    expect(userSavesDir({}, 'linux', '/home/abc')).toBe(
+      join('/home/abc', '.local', 'share', 'fightforpeace', 'saves'),
+    );
+    expect(userSavesDir({ XDG_DATA_HOME: '/data' }, 'linux', '/home/abc')).toBe(
+      join('/data', 'fightforpeace', 'saves'),
+    );
+    expect(userSavesDir({ FFP_SAVES_DIR: join(tmp, 'mine') }, 'win32', '/h')).toBe(
+      join(tmp, 'mine'),
+    );
+  });
+
+  it('copies the saves of the most recently played old release once, and keeps the old files', () => {
+    const release = (name: string, records: Record<string, string>, when: number) => {
+      const dir = join(tmp, 'Games', name);
+      mkdirSync(join(dir, 'server'), { recursive: true });
+      writeFileSync(join(dir, 'VERSION'), name);
+      writeFileSync(join(dir, 'server', 'server.mjs'), '');
+      mkdirSync(join(dir, 'saves'), { recursive: true });
+      for (const [k, v] of Object.entries(records)) {
+        const file = join(dir, 'saves', `${k}.json`);
+        writeFileSync(file, v);
+        utimesSync(file, when, when);
+      }
+      return dir;
+    };
+    release('FightForPeace-0.30.0', { 'profile.p1': '"old"' }, 1_000);
+    const played = release(
+      'FightForPeace-0.31.2',
+      { 'profile.p1': '"newer"', device: '{}' },
+      2_000,
+    );
+    const current = release('FightForPeace-0.31.3', {}, 3_000);
+    mkdirSync(join(tmp, 'Games', 'Holiday photos', 'saves'), { recursive: true });
+    writeFileSync(join(tmp, 'Games', 'Holiday photos', 'saves', 'x.json'), '{}');
+    const user = join(tmp, 'AppData', 'Local', 'FightForPeace', 'saves');
+
+    const candidates = legacySaveDirs(current);
+    expect(candidates[0]).toBe(join(current, 'saves'));
+    expect(candidates).not.toContain(join(tmp, 'Games', 'Holiday photos', 'saves'));
+    expect(migrateSaves(user, candidates)).toBe(join(played, 'saves'));
+    expect(readFileSync(join(user, 'profile.p1.json'), 'utf8')).toBe('"newer"');
+    expect(readFileSync(join(user, 'device.json'), 'utf8')).toBe('{}');
+    expect(existsSync(join(user, MIGRATED_NOTE))).toBe(true);
+    // The old files stay as a backup.
+    expect(readFileSync(join(played, 'saves', 'profile.p1.json'), 'utf8')).toBe('"newer"');
+
+    // Only once: a player who later deletes every profile does not get them back.
+    rmSync(join(user, 'profile.p1.json'));
+    rmSync(join(user, 'device.json'));
+    expect(migrateSaves(user, candidates)).toBeNull();
+    expect(existsSync(join(user, 'profile.p1.json'))).toBe(false);
+  });
+
+  it('leaves existing user saves alone and copies nothing when there are no old saves', () => {
+    const user = join(tmp, 'user-saves');
+    mkdirSync(user, { recursive: true });
+    writeFileSync(join(user, 'profile.p1.json'), '"mine"');
+    const old = join(tmp, 'old', 'saves');
+    mkdirSync(old, { recursive: true });
+    writeFileSync(join(old, 'profile.p1.json'), '"old"');
+    expect(migrateSaves(user, [old])).toBeNull();
+    expect(readFileSync(join(user, 'profile.p1.json'), 'utf8')).toBe('"mine"');
+    const empty = join(tmp, 'empty-user');
+    expect(migrateSaves(empty, [join(tmp, 'nowhere')])).toBeNull();
+    expect(existsSync(empty)).toBe(false);
   });
 
   it('moves to the next port when the first is busy', async () => {

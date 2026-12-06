@@ -83,7 +83,7 @@ const SHELL = {
   'menu.noStorage':
     'This browser does not allow saving: progress is kept only until you close the tab.',
   'menu.recovered': 'The last save was damaged; the previous copy was loaded.',
-  'menu.storageServer': 'Saves: game folder',
+  'menu.storageServer': 'Saves: your user folder',
   'menu.storageBrowser': 'Saves: this browser',
   'menu.storageMemory': 'Saves: not kept',
   'menu.version': 'Version {v}',
@@ -277,7 +277,8 @@ const SHELL = {
   'settings.restored': 'Backup restored.',
   'settings.noBackups': 'No backups yet.',
   'settings.storage': 'Where saves are kept: {where}',
-  'settings.storageServer': 'the saves folder inside the game folder',
+  'settings.storageServer':
+    'your user folder on this computer (Windows: %LOCALAPPDATA%\\FightForPeace\\saves)',
   'settings.storageBrowser': 'this browser',
   'settings.storageMemory': 'nowhere (this browser blocks saving)',
 

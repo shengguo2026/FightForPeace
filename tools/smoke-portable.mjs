@@ -129,16 +129,20 @@ async function main() {
   }
   console.log(`Unzipped to "${app}"; starting on port ${port}`);
   const args = ['--no-open', '--port', String(port)];
+  // The test keeps its saves in its temp folder, never in the player's own save folder.
+  const env = { ...process.env, FFP_SAVES_DIR: join(tmp, 'user-saves') };
   const child = windows
     ? // With /s, cmd strips the outermost pair of quotes, so the quoted path (it has a space)
       // goes inside one more pair, as Explorer does when the player double-clicks start.bat.
       spawn('cmd.exe', ['/d', '/s', '/c', `""${join(app, 'start.bat')}" ${args.join(' ')}"`], {
         cwd: app,
+        env,
         windowsVerbatimArguments: true,
         stdio: ['ignore', 'pipe', 'pipe'],
       })
     : spawn(join(app, 'start.sh'), args, {
         cwd: app,
+        env,
         detached: true,
         stdio: ['ignore', 'pipe', 'pipe'],
       });

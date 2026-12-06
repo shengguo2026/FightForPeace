@@ -1,7 +1,8 @@
 /**
  * Where saves live (review 06 §2.4): a small key-value store of named text records.
  * - IndexedDB in the browser build (`pnpm dev`, any browser),
- * - the portable build's local server, which writes them into `saves/` in the game folder,
+ * - the portable build's local server, which writes them into the player's own save folder
+ *   (Windows: %LOCALAPPDATA%\FightForPeace\saves; tools/portable/server.mjs userSavesDir),
  * - memory, for tests and for a browser without storage (then nothing persists).
  */
 export interface SaveBackend {

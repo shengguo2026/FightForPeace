@@ -82,10 +82,20 @@ THIRD-PARTY-NOTICES.txt lists the open-source packages inside the game and their
 
 Saves
 -----
-Profiles, settings, controls and progress are saved in the "saves" folder inside this
-game folder (one file per profile, with daily backups). Settings > Profile Data can also
-export every profile as a .ffpsave file and import one again, with a preview first.
+Profiles, settings, controls and progress are saved in your own user folder, outside the
+game folder, so a new version finds them again (one file per profile, with daily backups):
+  Windows:  %LOCALAPPDATA%\FightForPeace\saves   (C:\Users\<you>\AppData\Local\...)
+  macOS:    ~/Library/Application Support/FightForPeace/saves
+  Linux:    ~/.local/share/fightforpeace/saves   (or $XDG_DATA_HOME/fightforpeace/saves)
+The console window and logs\server.log show the folder when the game starts. To use
+another folder, set the environment variable FFP_SAVES_DIR before starting.
+Settings > Profile Data can also export every profile as a .ffpsave file and import one
+again, with a preview first.
 
 Updating
 --------
-Unzip the new version next to the old one and copy the "saves" folder across.
+Unzip the new version next to the old one (for example both in the same Games folder)
+and start it. Nothing needs to be copied: the saves are in your user folder. Versions
+that kept the saves inside the game folder are picked up automatically: the first start
+copies the saves of the most recently played older "FightForPeace-..." folder next to it
+(or of this folder's own "saves") into your user folder. The old files stay as a backup.
