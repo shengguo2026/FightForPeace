@@ -149,11 +149,12 @@ test('hero eligibility: fixed participants, a pool, any unique hero', () => {
     'wind',
     'fire',
   ]);
-  // Characters who are not playable yet never become choices.
+  // Characters who are not playable yet never become choices; M32a made young Sheng Guo
+  // and Liang Zhen playable (the Stage 5 fixed participants).
   const bell = pkg('chronicle.bell-before-dawn');
   expect(missionHeroes(bell, 2)).toEqual({
     fixed: ['young-sheng-guo', 'liang-zhen'],
-    eligible: [],
+    eligible: ['young-sheng-guo', 'liang-zhen'],
   });
   const p = withStages('stage1', 'stage2', 'stage3');
   expect(launchBlock(p, pkg('curated.lab-sealed-case'), 2)).toBe('players');

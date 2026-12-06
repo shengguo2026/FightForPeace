@@ -22,7 +22,7 @@ import {
   routeAction,
 } from '@ffp/sim';
 import type { SfxCategory } from './mixer';
-import { STAGE3_SFX } from './codedSfx';
+import { STAGE3_SFX, STAGE5_SFX } from './codedSfx';
 
 export interface Stage3Sound {
   id: string;
@@ -107,6 +107,36 @@ export const ACTION_START: Readonly<Record<string, string>> = {
   'double-leg': 'sfx.garran.clinch',
   'kael-hip-throw': 'sfx.garran.cast',
   'body-lock-trip': 'sfx.garran.trip',
+  // M32a Stage 5: the village weapons (young Sheng and Liang's own affinity actions too),
+  // Rovan's pole and saber, and the raiders' warned tells.
+  ...Object.fromEntries(
+    [
+      ['vstaff', 'sfx.village.staff-swing'],
+      ['waxe', 'sfx.village.axe-swing'],
+      ['saber', 'sfx.village.saber-swing'],
+      ['whook', 'sfx.village.hook-swing'],
+    ].flatMap(([k, id]) =>
+      ['thrust', 'sweep', 'arc', 'strike', 'haft', 'cleave', 'tap', 'cut', 'advance', 'reach']
+        .concat(['low', 'air', 'ground', 'dash'])
+        .map((a) => [`${k}-${a}`, id!]),
+    ),
+  ),
+  'measured-staff-check': 'sfx.village.staff-swing',
+  'braced-staff-drive': 'sfx.village.staff-swing',
+  'axe-haft-turn': 'sfx.village.axe-swing',
+  'beam-lever-strike': 'sfx.village.axe-swing',
+  'measured-tap': 'sfx.village.saber-swing',
+  'guard-press-cut': 'sfx.village.saber-swing',
+  'redirecting-reach': 'sfx.village.hook-swing',
+  'levering-sweep': 'sfx.village.hook-swing',
+  'rovanpole-sweep': 'sfx.village.hook-swing',
+  'rovanpole-jab': 'sfx.village.hook-swing',
+  'rovansaber-lane-cut': 'sfx.village.saber-swing',
+  'rovansaber-backhand': 'sfx.village.saber-swing',
+  'rovansaber-thrust': 'sfx.village.saber-swing',
+  'formation-signal': 'sfx.village.raider-whistle',
+  'angled-cut': 'sfx.village.saber-swing',
+  'step-in-strike': 'sfx.village.saber-swing',
 };
 
 /** Sounds when an action reaches its active frames (the strike lands or is thrown). */
@@ -128,6 +158,12 @@ const HIT_FAMILY: Readonly<Record<string, string>> = {
   // M31a Stage 4 tools.
   baton: 'sfx.staff.hit',
   tire: 'sfx.hammer.hit',
+  // M32a Stage 5 weapons.
+  vstaff: 'sfx.village.staff-hit',
+  waxe: 'sfx.village.axe-hit',
+  saber: 'sfx.village.saber-hit',
+  whook: 'sfx.village.staff-hit',
+  rovansaber: 'sfx.village.saber-clash',
 };
 
 const FOOD: Readonly<Record<string, string>> = {
@@ -140,6 +176,11 @@ const FOOD: Readonly<Record<string, string>> = {
   'electrolyte-drink': 'sfx.food.broth',
   'nut-bar': 'sfx.food.seedcake',
   'convoy-lunchbox': 'sfx.food.campmeal',
+  // M32a: the historical provisions.
+  'grain-bun': 'sfx.village.food-bun',
+  'warm-tea': 'sfx.village.food-tea',
+  'sesame-cake': 'sfx.village.food-cake',
+  'communal-stew': 'sfx.village.food-stew',
 };
 const STAGE3_WEAPONS = new Set([
   'hiking-staff',
@@ -149,12 +190,21 @@ const STAGE3_WEAPONS = new Set([
   'quarry-hookstaff',
   'road-baton',
   'tire-iron',
+  'village-staff',
+  'work-axe',
+  'raider-saber',
+  'wagon-hook',
+  'fire-bucket',
 ]);
 /** Breaking a Stage 3 weapon. */
 const WEAPON_BREAK: Readonly<Record<string, string>> = {
   'hiking-staff': 'sfx.staff.break',
   'wood-axe': 'sfx.axe.break',
   'quarry-hookstaff': 'sfx.hookstaff.break',
+  'village-staff': 'sfx.village.weapon-break',
+  'work-axe': 'sfx.village.weapon-break',
+  'raider-saber': 'sfx.village.weapon-break',
+  'wagon-hook': 'sfx.village.weapon-break',
 };
 
 /** Garran's boss state the tracker reads. */
@@ -175,7 +225,7 @@ export interface Stage3Snapshot {
   boss: Stage3BossView | null;
 }
 
-const CATEGORY = new Map(STAGE3_SFX.map((d) => [d.id, d.category]));
+const CATEGORY = new Map([...STAGE3_SFX, ...STAGE5_SFX].map((d) => [d.id, d.category]));
 
 /** The category a Stage 3 sound plays in (its recipe's), 'contact' when unknown. */
 export function stage3Category(id: string): SfxCategory {

@@ -2,6 +2,7 @@ import {
   ARENAS,
   ENEMIES,
   HEROES,
+  PICKABLE_HEROES,
   MISSIONS,
   PROFILES,
   STAGES,
@@ -96,7 +97,8 @@ export function missionHeroes(
     return { fixed, eligible: fixed.filter((h) => ROSTER.includes(h)) };
   }
   if (r.rule === 'pool') return { fixed: null, eligible: r.list.filter((h) => ROSTER.includes(h)) };
-  return { fixed: null, eligible: [...ROSTER] };
+  // M32a: 'any' offers the pickable heroes (historical heroes come through a stage roster).
+  return { fixed: null, eligible: [...PICKABLE_HEROES] };
 }
 
 /** Why the package cannot be launched with `players` players (null: it can). */
@@ -175,7 +177,7 @@ export function operationPool(p: Profile): OperationPool {
   const kits = new Set<string>();
   for (const a of arenas)
     for (const w of a.waves) for (const e of w.enemies) if (!isBoss(e.kit)) kits.add(e.kit);
-  return { stages, arenas: arenas.length, enemies: [...kits].sort(), heroes: [...ROSTER] };
+  return { stages, arenas: arenas.length, enemies: [...kits].sort(), heroes: [...PICKABLE_HEROES] };
 }
 
 // --- Run Archive (spec §7) --------------------------------------------------------------

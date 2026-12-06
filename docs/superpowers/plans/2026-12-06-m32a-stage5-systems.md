@@ -208,6 +208,31 @@ Pursuit menu: *Relay Test Ride*.
   weapons, food, horses, support actions, rooms (§24.5 names); catalogue and localization QA.
 - Every golden replay keeps its hash.
 
+## Built as (notes from the build, 2026-12-06)
+
+- **Phase 1 uses the pole.** Rovan's *Mounted Road-Cutter* is `require: ride`: the phase ends
+  when his horse's Stability runs out (a safe dismount) or at 70 %, whichever comes first; he
+  is armed with the boss-only `rovan-pole` from the start, and the saber (`rovan-saber`)
+  comes with phase 2.
+- **The wagon pin is gated below 55 %.** A boss phase may set `deviceBelow`: the device action
+  (*Pull the Wagon Pin*, the `broken-wagon` device) is offered only once his Health is under
+  that share, so the Broken Wagon runs once in the middle of phase 2.
+- **Support is confirmed with Attack.** A direction plus Attack picks a support action
+  (Up Warn the Lane, Forward Brace the Gate, Down Redirect the Debris, Back Hand Over a
+  Provision); Guard cycles and Attack confirms; 45 frames between two actions.
+- **The hand-over drops a provision.** Food is never cached (lesson T3): with `protect`, a
+  provision in Liang's hands is set down on the ground at the hand-over; a weapon goes into
+  the cache at its exact durability.
+- **Resume through `WorldOptions.carried`.** The carried-boss record is a world option (and
+  `world.m32.carried`); a wave enemy with `resume: true` starts from it. Without one (the Lab
+  room *The Road-Cutter Stopped (II)* started on its own) the room's start values apply.
+- **The modern heroes' saber** uses the Raider Short Saber's own actions on their own SABER
+  and SABER-WALK sheets (both outfits); the staff, axe and hook pole borrow the Hiking Staff,
+  Wood Axe and Quarry Hookstaff kits and sheets through `as`.
+- **Golden replays** keep every hash: the replay scripts iterate the modern roster only
+  (`PICKABLE_HEROES`), so adding the two heroes did not shift the pair seeds; only the rules
+  tag moved to `m32`.
+
 ## Left for M32b and M32c
 
 - M32b: the five acts and their beats, the relay ride and wagon passage on the route, the four
@@ -218,15 +243,15 @@ Pursuit menu: *Relay Test Ride*.
 
 ## Tasks
 
-- [ ] Plan (this file), spec 1.1 §24, review 17, roadmap split.
-- [ ] Heroes: two hero files, roster order, historical access, mounted slots, team attack.
-- [ ] Engine: hand-over changes and the protected transition; support actions as stage data;
+- [x] Plan (this file), spec 1.1 §24, review 17, roadmap split.
+- [x] Heroes: two hero files, roster order, historical access, mounted slots, team attack.
+- [x] Engine: hand-over changes and the protected transition; support actions as stage data;
       boss withdraw and resume; boss weapon as evidence; channels against breakables, burn,
       bucket, incident sources; story actors.
-- [ ] Data: six raider roles, Rovan, four weapons with `as:`, provisions, fire bucket, horses,
+- [x] Data: six raider roles, Rovan, four weapons with `as:`, provisions, fire bucket, horses,
       wagon platform, Broken Wagon mover, Relay Test Ride.
-- [ ] Lab rooms (`lab-m32.yaml`), all five difficulties.
-- [ ] Art import (`tools/art/import_stage5.py`), sprite, mounted and supporter mappings.
-- [ ] Stage 5 sounds (`stage5sfx.ts`) and the Lab sound group.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m32`, version 0.32.0, README, lessons, `Guo_tests.md` M32a.
+- [x] Lab rooms (`lab-m32.yaml`), all five difficulties.
+- [x] Art import (`tools/art/import_stage5.py`), sprite, mounted and supporter mappings.
+- [x] Stage 5 sounds (`stage5sfx.ts`) and the Lab sound group.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m32`, version 0.32.0, README, lessons, `Guo_tests.md` M32a.

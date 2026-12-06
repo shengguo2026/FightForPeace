@@ -117,7 +117,8 @@ export interface EnemyRideView {
  * hard halt, circling; attack = wind-up, strike, riding past low, pointing; disengage =
  * stumble, sliding off, the horse trotting away, on foot).
  */
-export function raiderHorseCell(e: EnemyRideView): MountPick {
+export function raiderHorseCell(e: EnemyRideView, art = 'rider3'): MountPick {
+  if (art === 'raidrider') return villageRaiderCell(e);
   const ride = 'enemy.rider3.sheet.mount-ride';
   const atk = 'enemy.rider3.sheet.mount-attack';
   const off = 'enemy.rider3.sheet.mount-disengage';
@@ -193,4 +194,35 @@ export function enemyMountCell(e: EnemyRideView): MountPick {
       return { sheet: stab, cell: 3 };
   }
   return e.critical ? { sheet: stab, cell: 1 } : { sheet: ride, cell: 0 };
+}
+
+/**
+ * M32a: the Stage 5 Mounted Raider on the raider horse (RAIDRIDER: ride = walk, trot, turn
+ * into depth, halt; attack = charging, pole strike, angled pass, pulling away; dismount =
+ * uneasy, swinging down, beside the calm horse, the horse trotting away; gallop = canter).
+ */
+function villageRaiderCell(e: EnemyRideView): MountPick {
+  const k = (s: string) => `enemy.raidrider.sheet.mount-${s}`;
+  switch (e.state) {
+    case EnemyState.Windup:
+      return { sheet: k('attack'), cell: 0 };
+    case EnemyState.Strike:
+      return { sheet: k('attack'), cell: e.attack === 1 ? 2 : 1 };
+    case EnemyState.Recover:
+      return { sheet: k('dismount'), cell: 0 };
+    case EnemyState.Cutoff:
+      return { sheet: k('ride'), cell: 2 };
+    case EnemyState.Fade:
+      return { sheet: k('ride'), cell: 3 };
+    case EnemyState.Leave:
+      return { sheet: k('attack'), cell: 3 };
+    case EnemyState.Crash:
+      return { sheet: k('dismount'), cell: 1 };
+    case EnemyState.Down:
+      return { sheet: k('dismount'), cell: 3 };
+  }
+  if (e.critical) return { sheet: k('dismount'), cell: 0 };
+  if (e.gallop && e.frame !== undefined)
+    return { sheet: k('gallop'), cell: Math.floor(e.frame / GALLOP_FRAMES) % 4 };
+  return { sheet: k('ride'), cell: e.frame !== undefined && Math.floor(e.frame / 6) % 2 === 1 ? 1 : 0 };
 }

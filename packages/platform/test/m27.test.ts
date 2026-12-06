@@ -22,7 +22,7 @@ import {
 import { AssetRegistry } from '../src/assets/registry';
 import { SpritePicker } from '../src/assets/sprites';
 import { heroMountCell, raiderHorseCell } from '../src/assets/mounted';
-import { STAGE3_SFX } from '../src/media/codedSfx';
+import { STAGE3_SFX, STAGE5_SFX } from '../src/media/codedSfx';
 import {
   ACTION_ACTIVE,
   ACTION_START,
@@ -262,7 +262,8 @@ describe('M27 art', () => {
 });
 
 describe('M27 sounds', () => {
-  const ids = new Set(STAGE3_SFX.map((d) => d.id));
+  // M32a: the Stage 5 sounds share the tracker.
+  const ids = new Set([...STAGE3_SFX, ...STAGE5_SFX].map((d) => d.id));
 
   test('every Stage 3 sound the game triggers exists as a recipe', () => {
     for (const id of [...Object.values(ACTION_START), ...Object.values(ACTION_ACTIVE)])

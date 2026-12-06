@@ -7,7 +7,7 @@ import {
   stageOfContent,
   stageOpen,
 } from '@ffp/platform';
-import { HERO_ROSTER } from '../shell';
+import { PICKER_ROSTER } from '../shell';
 import { clock } from '@ffp/sim';
 import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
 import type { Shell } from '../shell';
@@ -75,7 +75,7 @@ export function RecordsScreen({ shell }: { shell: Shell }) {
               </p>
             ) : null}
             <h2>{t('records.mastery')}</h2>
-            {HERO_ROSTER.map((h) => (
+            {PICKER_ROSTER.map((h) => (
               <div class="ffp-hint" data-testid={`record-mastery-${h}`}>
                 {heroName(h)} ·{' '}
                 {t('records.masteryLevel', {

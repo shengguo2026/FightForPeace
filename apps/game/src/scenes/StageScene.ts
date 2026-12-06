@@ -553,7 +553,10 @@ export class StageScene extends Phaser.Scene {
     const art = new Set<string>();
     const scale = 0.62;
     // M27: corridors ridden on the mountain horse draw the Stage 3 horse sheets.
-    const horse = mountOf(CORRIDORS[p.corridor]!).id === 'mountain-horse';
+    // M32a: and the village lanes on the village horse (Stage 5 rider and raider sheets).
+    const mountId = mountOf(CORRIDORS[p.corridor]!).id;
+    const horse = mountId === 'mountain-horse' || mountId === 'village-horse';
+    const raider = mountId === 'village-horse' ? 'raidrider' : 'rider3';
     // M31a: the Council bike is the Stage 2 hero bike ridden in the Stage 3 outfit.
     const s3bike = mountOf(CORRIDORS[p.corridor]!).id === 'council-bike';
     for (const f of snap.current) {
@@ -612,9 +615,11 @@ export class StageScene extends Phaser.Scene {
       }
     }
     for (const e of p.enemies) {
-      const gallop = this.assets.sheet('enemy.rider3.sheet.mount-gallop') !== undefined;
+      const gallop = this.assets.sheet(`enemy.${raider}.sheet.mount-gallop`) !== undefined;
       const pick =
-        horse && !e.boss ? raiderHorseCell({ ...e, frame: snap.frame, gallop }) : enemyMountCell(e);
+        horse && !e.boss
+          ? raiderHorseCell({ ...e, frame: snap.frame, gallop }, raider)
+          : enemyMountCell(e);
       if (this.mountSprite(-1 - e.id, pick, fxToPixels(e.x), fxToPixels(e.z), scale)) {
         mountKeep.add(-1 - e.id);
         art.add(`e${e.id}`);

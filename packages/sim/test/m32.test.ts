@@ -194,9 +194,9 @@ describe('M32a hand-over, protected transition and support', () => {
     expect(nonCombatant(liang)).toBe(true);
     idle(w, 130, true);
     const up: FrameInput = { ...IDLE, moveZ: -1, pressed: ActionBit.Attack };
-    const fwd: FrameInput = { ...IDLE, moveX: liang.facing, pressed: ActionBit.Attack };
+    const fwd: FrameInput = { ...IDLE, moveX: liang.facing as 1 | -1, pressed: ActionBit.Attack };
     const down: FrameInput = { ...IDLE, moveZ: 1, pressed: ActionBit.Attack };
-    const back: FrameInput = { ...IDLE, moveX: -liang.facing, pressed: ActionBit.Attack };
+    const back: FrameInput = { ...IDLE, moveX: (-liang.facing) as 1 | -1, pressed: ActionBit.Attack };
     step(w, [IDLE, up]);
     expect(w.m32!.warnBoost).toBe(1);
     step(w, [IDLE, up]);

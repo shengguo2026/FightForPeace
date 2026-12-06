@@ -29,6 +29,13 @@ test('aerial actions, and only aerial actions, use the aerial placeholder', () =
       'reedwing-tap',
       'stonefall-knee',
       'tailwind-chase',
+      // M32a: young Sheng Guo and Liang Zhen.
+      'rafter-check',
+      'descending-measure',
+      'courtyard-turn',
+      'eave-guard',
+      'falling-buttress',
+      'crossing-current',
     ].sort(),
   );
 });

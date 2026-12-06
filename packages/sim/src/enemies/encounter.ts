@@ -140,7 +140,8 @@ export function fighting(world: World): Fighter[] {
       b.team === 'enemy' &&
       profileOf(b) &&
       !b.ko &&
-      !nonCombatant(b) &&
+      // M32: a disguised raider (the False Merchant) still counts until he reveals.
+      (!nonCombatant(b) || (b.ext?.disguised ?? false)) &&
       !profileOf(b)!.noncombatant,
   );
 }

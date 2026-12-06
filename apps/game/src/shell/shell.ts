@@ -41,6 +41,7 @@ import {
   DIFFICULTIES,
   GREENHOUSE,
   HEROES,
+  PICKABLE_HEROES,
   STAGES,
   cheatMask,
   codesOf,
@@ -141,6 +142,12 @@ export type PauseConfirm = { kind: 'restart' | 'village'; agreed: boolean[] } | 
 
 /** Every playable hero in roster order (M16: the founders, then the twins). */
 export const HERO_ROSTER: readonly string[] = HEROES.map((h) => h.id);
+/**
+ * M32a: the heroes the pickers offer (historical heroes only through a stage roster, the
+ * Stage 5 Remix or, after the first Stage 5 clear, Academy Free Practice; M32b/c).
+ * HERO_ROSTER keeps every roster index (cursors are roster indices).
+ */
+export const PICKER_ROSTER: readonly string[] = PICKABLE_HEROES;
 export const DIFFICULTY_ORDER = DIFFICULTIES.map((d) => d.id);
 
 /** M26: the Mission Mode package picked for the next run, and its difficulty. */
@@ -554,6 +561,7 @@ export class Shell {
         (i === 1 ? this.partner.value?.lastHeroes[0] : last[0]) ??
         HERO_ROSTER[i];
       let cursor = Math.max(0, HERO_ROSTER.indexOf(want ?? 'mountain'));
+      if (!rule && !PICKER_ROSTER.includes(HERO_ROSTER[cursor]!)) cursor = i % PICKER_ROSTER.length;
       if (rule && !rule.eligible.includes(HERO_ROSTER[cursor]!))
         cursor = Math.max(0, HERO_ROSTER.indexOf(rule.eligible[0] ?? 'mountain'));
       if (i === 1 && cursor === picks[0]?.cursor) cursor = this.nextHero(cursor, 1);
@@ -585,7 +593,8 @@ export class Shell {
     let cursor = from;
     for (let k = 0; k < n; k += 1) {
       cursor = (cursor + step + n) % n;
-      if (!rule || rule.eligible.includes(HERO_ROSTER[cursor]!)) return cursor;
+      const id = HERO_ROSTER[cursor]!;
+      if (rule ? rule.eligible.includes(id) : PICKER_ROSTER.includes(id)) return cursor;
     }
     return from;
   }
@@ -601,6 +610,7 @@ export class Shell {
     const p = picks[slot];
     if (!p || p.confirmed) return false;
     const rule = this.missionHeroRule();
+    if (!rule && !PICKER_ROSTER.includes(HERO_ROSTER[p.cursor]!)) return false;
     if (rule) {
       const hero = HERO_ROSTER[p.cursor]!;
       if (!rule.eligible.includes(hero)) return false;
