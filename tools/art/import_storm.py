@@ -63,8 +63,8 @@ ENEMIES: dict[str, tuple[str, str, list[str]]] = {
     "snatcher": ("enemies/snatcher", "ENM-SNATCHER", ["IDLE-RUN", "CARRY", "HIT", "RUN"]),
     "hooklooter": ("enemies/hooklooter", "ENM-HOOKLOOTER", ["IDLE-WALK", "ATTACK", "HIT", "WALK"]),
     "breaker": ("enemies/breaker", "ENM-BREAKER", ["IDLE-WALK", "ATTACK", "HIT", "WALK"]),
-    "rainfeinter": ("enemies/feinter", "ENM-FEINTER", ["IDLE-WALK", "FEINT", "HIT"]),
-    "caller": ("enemies/caller", "ENM-CALLER", ["IDLE-WALK", "WHISTLE", "HIT"]),
+    "rainfeinter": ("enemies/feinter", "ENM-FEINTER", ["IDLE-WALK", "FEINT", "HIT", "WALK"]),
+    "caller": ("enemies/caller", "ENM-CALLER", ["IDLE-WALK", "WHISTLE", "HIT", "WALK"]),
 }
 # The Storm sheets stand about 400-410 px like the Stage 3 roles drawn at 0.85-0.9.
 ENEMY_SCALE = 0.88
