@@ -1,0 +1,70 @@
+# Rovan Kest's saber (Stage 5 spec §11.2): boss-only equipment and evidence, never a
+# player pickup (`bossOnly`). Convoy Weapon Control: lane cuts at waist height (clean
+# blade, never blood), backhand cuts, clashes and a thrust feint. On a disarm or at his
+# withdrawal it lies on the road as evidence. Sheet: ENM-ROVAN-SABER (0 raised, 1 lane cut,
+# 2 backhand, 3 clash, 4 thrust feint, 5 recover). M32a candidates.
+id: rovan-saber
+name: Road-Cutter's Saber
+class: temporaryMelee
+hands: 1
+integrity: { max: 140, worn: 84, critical: 34, hit: 5, guard: 3, clash: 8, throw: 18, deflect: 4 }
+gripResistance: 45
+pickup: 8
+bossOnly: true
+throw:
+  speed: 15
+  lift: 2
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+actions:
+  - id: rovansaber-lane-cut
+    name: Lane Cut
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 150, y: 100, h: 120, depth: 40 }
+    damage: 58
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 14, scale: 12, starter: 15, guard: 14 }
+    meter: 4
+    clash: heavy
+    tags: [counterable]
+    links:
+      - { to: rovansaber-backhand, category: chain, on: [hit, guard] }
+
+  - id: rovansaber-backhand
+    name: Backhand Cut
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 140, y: 110, h: 120, depth: 36 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 12, guard: 12 }
+    meter: 4
+    clash: heavy
+    tags: [counterable]
+
+  - id: rovansaber-thrust
+    name: Thrust Feint
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 18, active: [3, 6, 3], recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 160, y: 140, h: 90, depth: 34 }
+    damage: 54
+    reaction: { kind: stagger, hitstun: 22, push: 4 }
+    costs: { stun: 12, scale: 12, guard: 12 }
+    meter: 4
+    tags: [counterable]
+    moves:
+      - { from: 10, to: 28, forward: 3 }
+
+  - id: rovansaber-throw
+    name: Saber Toss
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 10, active: 1, recovery: 14 }
+    hitbox: { x: 0, w: 70, y: 110, h: 50, depth: 28 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 22, push: 4 }
+    costs: { stun: 12, scale: 10 }
+    meter: 4

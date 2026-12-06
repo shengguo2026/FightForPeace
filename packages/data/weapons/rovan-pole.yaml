@@ -1,0 +1,51 @@
+# Rovan Kest's long hooked pole (Stage 5 spec §11.2): boss-only equipment and evidence,
+# never a player pickup (`bossOnly`). He rides with it in the Mounted Road-Cutter phase (the
+# blunt, rounded hook); at the dismount it is left on the road as evidence. Sheets:
+# ENM-ROVAN-POLE (0 low sweep, 1 butt jab), ENM-ROVAN-CHARGE. M32a candidates.
+id: rovan-pole
+name: Road-Cutter's Hooked Pole
+class: temporaryMelee
+hands: 2
+integrity: { max: 150, worn: 90, critical: 36, hit: 5, guard: 3, clash: 8, throw: 20, deflect: 4 }
+gripResistance: 45
+pickup: 10
+bossOnly: true
+throw:
+  speed: 13
+  lift: 1
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+actions:
+  - id: rovanpole-sweep
+    name: Ankle Sweep
+    category: low
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 14, active: 5, recovery: 22, blockstun: 14 }
+    hitbox: { x: 10, w: 200, y: 0, h: 80, depth: 42 }
+    damage: 50
+    reaction: { kind: trip, hitstun: 26, push: 4, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 15, guard: 12 }
+    meter: 4
+    tags: [counterable]
+
+  - id: rovanpole-jab
+    name: Butt Jab
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 180, y: 150, h: 80, depth: 34 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 4
+    tags: [counterable]
+
+  - id: rovanpole-throw
+    name: Pole Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 12, active: 1, recovery: 16 }
+    hitbox: { x: 0, w: 120, y: 120, h: 50, depth: 30 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4

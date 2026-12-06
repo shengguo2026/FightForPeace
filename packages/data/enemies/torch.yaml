@@ -1,0 +1,66 @@
+# Torch Saboteur (Stage 5 spec §10.2): a crouched raider with a torch who works the
+# warned sabotage channel (M25 hostile channel, plan decision 10) against a tagged timber
+# structure: the visible tell is the torch held to the post; any hit interrupts it (the
+# torch drops). He never targets people or evidence. Quick empty-hand attacks only.
+# Sheets: IDLE (0/1 idle, 2 flint, 3 lit, 4 crouched, 5 dropping the torch), SABOTAGE,
+# ATTACK (0 jab, 1 low kick, 2 shove, 3 dodge back, 4 lunging grab, 5 ready), HIT, WALK,
+# FLEE. Easy+ (protected by Wagon Guards from Hard). M32a candidates.
+id: torch
+name: Torch Saboteur
+bodyWidth: 66
+actions:
+  - id: torch-jab
+    name: Quick Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 14, blockstun: 12 }
+    hitbox: { x: 20, w: 100, y: 150, h: 100, depth: 32 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 16, push: 2 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: torch-low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 15, w: 110, y: 0, h: 70, depth: 30 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 16, push: 2 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: torch-shove
+    name: Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 22
+    reaction: { kind: knockback, hitstun: 20, push: 11 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: flanker
+  health: 240
+  walk: { x: 3.5, z: 2.5 }
+  perception: 6
+  ring: 320
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 30, shaken: 55 }
+  weapons: never
+  firearms: false
+  attacks:
+    - { action: torch-jab, threat: 10, cooldown: 70 }
+    - { action: torch-low-kick, threat: 10, cooldown: 110 }
+    - { action: torch-shove, threat: 12, cooldown: 140 }
+variants:
+  - id: torch-elite
+    name: Torch Saboteur Veteran
+    minDifficulty: extreme
+    health: 270

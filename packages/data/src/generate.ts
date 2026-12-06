@@ -1281,7 +1281,7 @@ const Spot = T.Object({ x: T.Integer(), z: T.Integer() }, { additionalProperties
 const Devices = T.Array(
   T.Object(
     {
-      kind: T.Literal('winch'),
+      kind: T.Union([T.Literal('winch'), T.Literal('broken-wagon')]),
       x: T.Integer(),
       z: T.Integer(),
       count: T.Integer({ minimum: 1, maximum: 20 }),
@@ -4943,6 +4943,18 @@ export const FROZEN_WEAPONS = [
   'nut-bar.yaml',
   'road-baton.yaml',
   'tire-iron.yaml',
+  // M32a Stage 5 weapons, tools and provisions (frozen in their order: later files append).
+  'communal-stew.yaml',
+  'fire-bucket.yaml',
+  'grain-bun.yaml',
+  'raider-saber.yaml',
+  'rovan-pole.yaml',
+  'rovan-saber.yaml',
+  'sesame-cake.yaml',
+  'village-staff.yaml',
+  'wagon-hook.yaml',
+  'warm-tea.yaml',
+  'work-axe.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -4996,6 +5008,15 @@ export const FROZEN_ENEMIES = [
   'pursuer.yaml',
   'restrainer.yaml',
   'soren.yaml',
+  // M32a Stage 5 raiders, Qiao Lan and Rovan Kest.
+  'fieldcaptain.yaml',
+  'guard.yaml',
+  'merchant.yaml',
+  'qiao.yaml',
+  'raidrider.yaml',
+  'rovan.yaml',
+  'torch.yaml',
+  'veteran.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */

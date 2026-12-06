@@ -13276,7 +13276,118 @@ export const HERO_DATA: readonly HeroDef[] = [
         "counterHit": true
       }
     ],
-    "showcases": []
+    "showcases": [
+      {
+        "id": "measured-release",
+        "name": "Measured Release",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "elbow-into-civic-arc",
+        "name": "Elbow into Civic Arc",
+        "meter": 50,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "id": "courtyard-rise",
+        "name": "Courtyard Rise",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": true,
+            "team": false,
+            "any": []
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "liang-zhen",
@@ -15906,7 +16017,118 @@ export const HERO_DATA: readonly HeroDef[] = [
         "counterHit": true
       }
     ],
-    "showcases": []
+    "showcases": [
+      {
+        "id": "stonecourse-drive",
+        "name": "Stonecourse Drive",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "forearm-into-confluence-guard",
+        "name": "Forearm into Confluence Guard",
+        "meter": 50,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "id": "skyward-buttress",
+        "name": "Skyward Buttress",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": true,
+            "team": false,
+            "any": []
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -42965,6 +43187,2997 @@ export const ENEMY_DATA: readonly HeroDef[] = [
     ],
     "recipes": [],
     "art": "soren"
+  },
+  {
+    "id": "fieldcaptain",
+    "name": "Field Captain",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "staff-strike",
+        "name": "Downward Staff Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 30720,
+          "h": 38400,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.fieldcaptain.pose.standing.staff-strike"
+      },
+      {
+        "id": "staff-thrust",
+        "name": "Staff Thrust",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 38400,
+          "y": 38400,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 1792,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.fieldcaptain.pose.standing.staff-thrust"
+      },
+      {
+        "id": "staff-low-sweep",
+        "name": "Low Staff Sweep",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 2560,
+          "w": 38400,
+          "y": 0,
+          "h": 17920,
+          "depth": 9728
+        },
+        "hurtbox": "low",
+        "damage": 36,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.fieldcaptain.pose.low.staff-low-sweep"
+      },
+      {
+        "id": "formation-signal",
+        "name": "Formation Signal",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 46,
+        "active": [
+          2
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "command"
+        ],
+        "links": [],
+        "pose": "enemy.fieldcaptain.pose.standing.formation-signal"
+      }
+    ],
+    "recipes": [],
+    "art": "fieldcaptain"
+  },
+  {
+    "id": "guard",
+    "name": "Wagon Guard",
+    "bodyWidth": 78,
+    "tags": [],
+    "actions": [
+      {
+        "id": "guard-sweep",
+        "name": "Pole Sweep",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          5
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 40960,
+          "y": 20480,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.guard.pose.standing.guard-sweep"
+      },
+      {
+        "id": "guard-thrust",
+        "name": "Pole Thrust",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 43520,
+          "y": 38400,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 1792,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.guard.pose.standing.guard-thrust"
+      },
+      {
+        "id": "shield-bash",
+        "name": "Shield Bash",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 20480,
+          "h": 46080,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 24,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 6,
+            "to": 18,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "impact"
+        ],
+        "links": [],
+        "pose": "enemy.guard.pose.standing.shield-bash"
+      }
+    ],
+    "recipes": [],
+    "art": "guard"
+  },
+  {
+    "id": "guard-elite",
+    "name": "Wagon Guard Sergeant",
+    "bodyWidth": 78,
+    "tags": [],
+    "actions": [
+      {
+        "id": "guard-sweep",
+        "name": "Pole Sweep",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          5
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 40960,
+          "y": 20480,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.guard-elite.pose.standing.guard-sweep"
+      },
+      {
+        "id": "guard-thrust",
+        "name": "Pole Thrust",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 43520,
+          "y": 38400,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 1792,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.guard-elite.pose.standing.guard-thrust"
+      },
+      {
+        "id": "shield-bash",
+        "name": "Shield Bash",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 20480,
+          "h": 46080,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 24,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 6,
+            "to": 18,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "impact"
+        ],
+        "links": [],
+        "pose": "enemy.guard-elite.pose.standing.shield-bash"
+      }
+    ],
+    "recipes": [],
+    "art": "guard"
+  },
+  {
+    "id": "merchant",
+    "name": "False Merchant",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "cudgel-overhead",
+        "name": "Concealed Cudgel",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.merchant.pose.standing.cudgel-overhead"
+      },
+      {
+        "id": "cudgel-side",
+        "name": "Side Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 15,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 25600,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.merchant.pose.standing.cudgel-side"
+      },
+      {
+        "id": "merchant-low-poke",
+        "name": "Low Poke",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "low",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.merchant.pose.low.merchant-low-poke"
+      }
+    ],
+    "recipes": [],
+    "art": "merchant"
+  },
+  {
+    "id": "merchant-elite",
+    "name": "False Merchant Ringleader",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "cudgel-overhead",
+        "name": "Concealed Cudgel",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.merchant-elite.pose.standing.cudgel-overhead"
+      },
+      {
+        "id": "cudgel-side",
+        "name": "Side Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 15,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 25600,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.merchant-elite.pose.standing.cudgel-side"
+      },
+      {
+        "id": "merchant-low-poke",
+        "name": "Low Poke",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "low",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.merchant-elite.pose.low.merchant-low-poke"
+      }
+    ],
+    "recipes": [],
+    "art": "merchant"
+  },
+  {
+    "id": "qiao",
+    "name": "Qiao Lan",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "qiao-wave",
+        "name": "Warning Wave",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.qiao.pose.standing.qiao-wave"
+      }
+    ],
+    "recipes": [],
+    "art": "qiao"
+  },
+  {
+    "id": "raidrider",
+    "name": "Mounted Raider",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rider-pole-jab",
+        "name": "Pole Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 38400,
+          "y": 38400,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.raidrider.pose.standing.rider-pole-jab"
+      },
+      {
+        "id": "rider-pole-sweep",
+        "name": "Pole Sweep",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 15,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 40960,
+          "y": 15360,
+          "h": 35840,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.raidrider.pose.standing.rider-pole-sweep"
+      },
+      {
+        "id": "rider-overhead",
+        "name": "Overhead Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 20,
+        "active": [
+          4
+        ],
+        "recovery": 26,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 35840,
+          "y": 30720,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 54,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1024,
+          "lift": 768,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 27,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.raidrider.pose.standing.rider-overhead"
+      }
+    ],
+    "recipes": [],
+    "art": "raidrider"
+  },
+  {
+    "id": "raidrider-elite",
+    "name": "Mounted Raider Outrider",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rider-pole-jab",
+        "name": "Pole Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 38400,
+          "y": 38400,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.raidrider-elite.pose.standing.rider-pole-jab"
+      },
+      {
+        "id": "rider-pole-sweep",
+        "name": "Pole Sweep",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 15,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 40960,
+          "y": 15360,
+          "h": 35840,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.raidrider-elite.pose.standing.rider-pole-sweep"
+      },
+      {
+        "id": "rider-overhead",
+        "name": "Overhead Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 20,
+        "active": [
+          4
+        ],
+        "recovery": 26,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 35840,
+          "y": 30720,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 54,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1024,
+          "lift": 768,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 27,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.raidrider-elite.pose.standing.rider-overhead"
+      }
+    ],
+    "recipes": [],
+    "art": "raidrider"
+  },
+  {
+    "id": "rovan",
+    "name": "Rovan Kest",
+    "bodyWidth": 74,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rough-jab",
+        "name": "Rough Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 26880,
+          "y": 40960,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.rovan.pose.standing.rough-jab"
+      },
+      {
+        "id": "short-hook",
+        "name": "Short Hook",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 26880,
+          "y": 38400,
+          "h": 25600,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.rovan.pose.standing.short-hook"
+      },
+      {
+        "id": "road-elbow",
+        "name": "Road Elbow",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 24320,
+          "y": 40960,
+          "h": 25600,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 56,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 28,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.rovan.pose.standing.road-elbow"
+      },
+      {
+        "id": "leg-trip",
+        "name": "Leg Trip",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 40,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.rovan.pose.low.leg-trip"
+      },
+      {
+        "id": "shoulder-shove",
+        "name": "Shoulder Shove",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          3,
+          6,
+          3
+        ],
+        "recovery": 26,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 23040,
+          "h": 43520,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 24,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 8,
+            "to": 26,
+            "forward": 1280,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "impact"
+        ],
+        "links": [],
+        "pose": "enemy.rovan.pose.standing.shoulder-shove"
+      },
+      {
+        "id": "rough-clinch",
+        "name": "Rough Clinch",
+        "category": "grab",
+        "context": "script",
+        "dir": 0,
+        "startup": 20,
+        "active": [
+          3
+        ],
+        "recovery": 32,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 25600,
+          "h": 43520,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 55,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": {
+          "hold": 40,
+          "escapeFrom": 14,
+          "escapeWindow": 12,
+          "restraint": 0
+        },
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 27,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 18,
+            "forward": 256,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "rescueInterruptible"
+        ],
+        "links": [],
+        "pose": "enemy.rovan.pose.grab.rough-clinch"
+      },
+      {
+        "id": "road-counter",
+        "name": "Road Counter",
+        "category": "counter",
+        "context": "counter",
+        "dir": 0,
+        "startup": 4,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 29440,
+          "y": 20480,
+          "h": 46080,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 60,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "enemy.rovan.pose.counter.road-counter"
+      },
+      {
+        "id": "winch-crank",
+        "name": "Pull the Wagon Pin",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          46
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "objective"
+        ],
+        "links": [],
+        "pose": "enemy.rovan.pose.standing.winch-crank"
+      }
+    ],
+    "recipes": [],
+    "art": "rovan"
+  },
+  {
+    "id": "torch",
+    "name": "Torch Saboteur",
+    "bodyWidth": 66,
+    "tags": [],
+    "actions": [
+      {
+        "id": "torch-jab",
+        "name": "Quick Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 38400,
+          "h": 25600,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.torch.pose.standing.torch-jab"
+      },
+      {
+        "id": "torch-low-kick",
+        "name": "Low Kick",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 3840,
+          "w": 28160,
+          "y": 0,
+          "h": 17920,
+          "depth": 7680
+        },
+        "hurtbox": "low",
+        "damage": 28,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.torch.pose.low.torch-low-kick"
+      },
+      {
+        "id": "torch-shove",
+        "name": "Shove",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 22,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2816,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 11,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.torch.pose.standing.torch-shove"
+      }
+    ],
+    "recipes": [],
+    "art": "torch"
+  },
+  {
+    "id": "torch-elite",
+    "name": "Torch Saboteur Veteran",
+    "bodyWidth": 66,
+    "tags": [],
+    "actions": [
+      {
+        "id": "torch-jab",
+        "name": "Quick Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 38400,
+          "h": 25600,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.torch-elite.pose.standing.torch-jab"
+      },
+      {
+        "id": "torch-low-kick",
+        "name": "Low Kick",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 3840,
+          "w": 28160,
+          "y": 0,
+          "h": 17920,
+          "depth": 7680
+        },
+        "hurtbox": "low",
+        "damage": 28,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.torch-elite.pose.low.torch-low-kick"
+      },
+      {
+        "id": "torch-shove",
+        "name": "Shove",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 22,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2816,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 11,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.torch-elite.pose.standing.torch-shove"
+      }
+    ],
+    "recipes": [],
+    "art": "torch"
+  },
+  {
+    "id": "veteran",
+    "name": "Route-Cutter Veteran",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "angled-cut",
+        "name": "Angled Cut",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 25600,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.veteran.pose.standing.angled-cut"
+      },
+      {
+        "id": "step-in-strike",
+        "name": "Step-In Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          3,
+          6,
+          3
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 33280,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 8,
+            "to": 26,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.veteran.pose.standing.step-in-strike"
+      },
+      {
+        "id": "veteran-low-sweep",
+        "name": "Low Pole Sweep",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 40960,
+          "y": 0,
+          "h": 20480,
+          "depth": 10240
+        },
+        "hurtbox": "low",
+        "damage": 40,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.veteran.pose.low.veteran-low-sweep"
+      }
+    ],
+    "recipes": [],
+    "art": "veteran"
+  },
+  {
+    "id": "veteran-elite",
+    "name": "Route-Cutter Old Hand",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "angled-cut",
+        "name": "Angled Cut",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 25600,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.veteran-elite.pose.standing.angled-cut"
+      },
+      {
+        "id": "step-in-strike",
+        "name": "Step-In Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          3,
+          6,
+          3
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 33280,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 8,
+            "to": 26,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.veteran-elite.pose.standing.step-in-strike"
+      },
+      {
+        "id": "veteran-low-sweep",
+        "name": "Low Pole Sweep",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 40960,
+          "y": 0,
+          "h": 20480,
+          "depth": 10240
+        },
+        "hurtbox": "low",
+        "damage": 40,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.veteran-elite.pose.low.veteran-low-sweep"
+      }
+    ],
+    "recipes": [],
+    "art": "veteran"
   }
 ];
 
@@ -50402,6 +53615,1200 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     },
     "noncombatant": false,
     "boss": null
+  },
+  {
+    "role": "elite",
+    "health": 420,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 8,
+    "ring": 87040,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 18,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "staff-strike",
+        "threat": 16,
+        "cooldown": 100,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "staff-thrust",
+        "threat": 12,
+        "cooldown": 80,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "staff-low-sweep",
+        "threat": 14,
+        "cooldown": 160,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 35,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [
+      {
+        "kind": 1,
+        "action": "formation-signal",
+        "threat": 18,
+        "cooldown": 600,
+        "minDifficulty": 0,
+        "frames": 300
+      }
+    ],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "defender",
+    "health": 380,
+    "walkX": 563,
+    "walkZ": 461,
+    "perception": 6,
+    "ring": 66560,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 28,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 20,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "guard-sweep",
+        "threat": 16,
+        "cooldown": 120,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "guard-thrust",
+        "threat": 12,
+        "cooldown": 90,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "shield-bash",
+        "threat": 18,
+        "cooldown": 180,
+        "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 40,
+    "armed": null,
+    "objective": null,
+    "escort": {
+      "threat": 14,
+      "range": 179200
+    },
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [
+      {
+        "id": "short-shield",
+        "name": "Short Shield",
+        "guard": 140,
+        "benefit": 0,
+        "stagger": 50
+      }
+    ],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "defender",
+    "health": 420,
+    "walkX": 563,
+    "walkZ": 461,
+    "perception": 6,
+    "ring": 66560,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 28,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 20,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "guard-sweep",
+        "threat": 16,
+        "cooldown": 120,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "guard-thrust",
+        "threat": 12,
+        "cooldown": 90,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "shield-bash",
+        "threat": 18,
+        "cooldown": 180,
+        "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 40,
+    "armed": null,
+    "objective": null,
+    "escort": {
+      "threat": 14,
+      "range": 179200
+    },
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [
+      {
+        "id": "short-shield",
+        "name": "Short Shield",
+        "guard": 140,
+        "benefit": 0,
+        "stagger": 50
+      }
+    ],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "flanker",
+    "health": 280,
+    "walkX": 896,
+    "walkZ": 640,
+    "perception": 6,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 22,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 25,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "cudgel-overhead",
+        "threat": 14,
+        "cooldown": 80,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "cudgel-side",
+        "threat": 12,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "merchant-low-poke",
+        "threat": 10,
+        "cooldown": 140,
+        "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 50,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "disguised",
+    "reveal": 120,
+    "revealRange": 71680,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "flanker",
+    "health": 320,
+    "walkX": 896,
+    "walkZ": 640,
+    "perception": 6,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 25,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "cudgel-overhead",
+        "threat": 14,
+        "cooldown": 80,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "cudgel-side",
+        "threat": 12,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "merchant-low-poke",
+        "threat": 10,
+        "cooldown": 140,
+        "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 50,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "disguised",
+    "reveal": 120,
+    "revealRange": 71680,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 1024,
+    "walkZ": 768,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 260,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 8,
+    "ring": 81920,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 4,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 20,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 25,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "rider-pole-jab",
+        "threat": 12,
+        "cooldown": 90,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "rider-pole-sweep",
+        "threat": 14,
+        "cooldown": 130,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "rider-overhead",
+        "threat": 22,
+        "cooldown": 240,
+        "minDifficulty": 2,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 50,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": {
+      "kind": 0,
+      "stability": 130,
+      "share": 60,
+      "speed": 3584,
+      "warn": 70,
+      "rest": 100,
+      "damage": 45,
+      "push": 2560,
+      "lane": 15360
+    },
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 290,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 8,
+    "ring": 81920,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 4,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 20,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 25,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "rider-pole-jab",
+        "threat": 12,
+        "cooldown": 90,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "rider-pole-sweep",
+        "threat": 14,
+        "cooldown": 130,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "rider-overhead",
+        "threat": 22,
+        "cooldown": 240,
+        "minDifficulty": 2,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 50,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": {
+      "kind": 0,
+      "stability": 130,
+      "share": 60,
+      "speed": 3584,
+      "warn": 70,
+      "rest": 100,
+      "damage": 45,
+      "push": 2560,
+      "lane": 15360
+    },
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "boss",
+    "health": 2800,
+    "walkX": 717,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "boss",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": true,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 170,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": {
+      "kind": 0,
+      "stability": 260,
+      "share": 60,
+      "speed": 3840,
+      "warn": 80,
+      "rest": 100,
+      "damage": 60,
+      "push": 3072,
+      "lane": 17920
+    },
+    "rival": null,
+    "noncombatant": false,
+    "boss": {
+      "flinchCap": 3,
+      "budgets": {
+        "stun": 70,
+        "juggle": 70
+      },
+      "stagger": {
+        "telegraph": 30,
+        "duration": 300,
+        "reentry": 40
+      },
+      "transition": {
+        "grace": 180,
+        "carryCap": 120,
+        "shift": 100
+      },
+      "share": 40,
+      "surrender": 25,
+      "capture": true,
+      "phases": [
+        {
+          "name": "Mounted Road-Cutter",
+          "from": 100,
+          "resolve": 260,
+          "look": 1,
+          "weapon": "",
+          "counter": false,
+          "breaker": false,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "rovanpole-jab",
+              "threat": 20,
+              "cooldown": 120,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "rovanpole-sweep",
+              "threat": 22,
+              "cooldown": 180,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "rough-jab",
+              "threat": 14,
+              "cooldown": 100,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 2,
+              "feint": 0,
+              "feintDelay": 0
+            }
+          ],
+          "armed": "rovan-pole",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "ride"
+        },
+        {
+          "name": "Convoy Weapon Control",
+          "from": 70,
+          "resolve": 300,
+          "look": 2,
+          "weapon": "",
+          "counter": true,
+          "breaker": false,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "broken-wagon",
+          "attacks": [
+            {
+              "action": "rovansaber-lane-cut",
+              "threat": 22,
+              "cooldown": 110,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "rovansaber-thrust",
+              "threat": 26,
+              "cooldown": 220,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "rough-jab",
+              "threat": 14,
+              "cooldown": 90,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 2,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "short-hook",
+              "threat": 16,
+              "cooldown": 120,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 2,
+              "feint": 0,
+              "feintDelay": 0
+            }
+          ],
+          "armed": "rovan-saber",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "none",
+          "withdraw": true,
+          "deviceBelow": 55
+        },
+        {
+          "name": "Road-Cutter's Last Stand",
+          "from": 35,
+          "resolve": 320,
+          "look": 3,
+          "weapon": "",
+          "counter": true,
+          "breaker": true,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "rough-jab",
+              "threat": 14,
+              "cooldown": 80,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "short-hook",
+              "threat": 16,
+              "cooldown": 110,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "road-elbow",
+              "threat": 20,
+              "cooldown": 150,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "leg-trip",
+              "threat": 20,
+              "cooldown": 200,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "shoulder-shove",
+              "threat": 24,
+              "cooldown": 240,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "rough-clinch",
+              "threat": 28,
+              "cooldown": 280,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "none"
+        }
+      ]
+    }
+  },
+  {
+    "role": "flanker",
+    "health": 240,
+    "walkX": 896,
+    "walkZ": 640,
+    "perception": 6,
+    "ring": 81920,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 4,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 20,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 30,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "torch-jab",
+        "threat": 10,
+        "cooldown": 70,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "torch-low-kick",
+        "threat": 10,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "torch-shove",
+        "threat": 12,
+        "cooldown": 140,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 55,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "flanker",
+    "health": 270,
+    "walkX": 896,
+    "walkZ": 640,
+    "perception": 6,
+    "ring": 81920,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 4,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 20,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 30,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "torch-jab",
+        "threat": 10,
+        "cooldown": 70,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "torch-low-kick",
+        "threat": 10,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "torch-shove",
+        "threat": 12,
+        "cooldown": 140,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 55,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "elite",
+    "health": 400,
+    "walkX": 896,
+    "walkZ": 640,
+    "perception": 8,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 18,
+    "weapons": 2,
+    "group": null,
+    "attacks": [
+      {
+        "action": "angled-cut",
+        "threat": 16,
+        "cooldown": 100,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 8,
+        "feintDelay": 26
+      },
+      {
+        "action": "step-in-strike",
+        "threat": 20,
+        "cooldown": 150,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 10,
+        "feintDelay": 30
+      },
+      {
+        "action": "veteran-low-sweep",
+        "threat": 16,
+        "cooldown": 180,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 35,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
+  },
+  {
+    "role": "elite",
+    "health": 440,
+    "walkX": 896,
+    "walkZ": 640,
+    "perception": 8,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 18,
+    "weapons": 2,
+    "group": null,
+    "attacks": [
+      {
+        "action": "angled-cut",
+        "threat": 16,
+        "cooldown": 100,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 8,
+        "feintDelay": 26
+      },
+      {
+        "action": "step-in-strike",
+        "threat": 20,
+        "cooldown": 150,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 10,
+        "feintDelay": 30
+      },
+      {
+        "action": "veteran-low-sweep",
+        "threat": 16,
+        "cooldown": 180,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 35,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "boss": null
   }
 ];
 
@@ -50602,7 +55009,40 @@ export const ENEMY_VARIANTS: Readonly<Record<string, readonly (readonly [string,
       2
     ]
   ],
-  "soren": []
+  "soren": [],
+  "fieldcaptain": [],
+  "guard": [
+    [
+      "guard-elite",
+      2
+    ]
+  ],
+  "merchant": [
+    [
+      "merchant-elite",
+      2
+    ]
+  ],
+  "qiao": [],
+  "raidrider": [
+    [
+      "raidrider-elite",
+      3
+    ]
+  ],
+  "rovan": [],
+  "torch": [
+    [
+      "torch-elite",
+      3
+    ]
+  ],
+  "veteran": [
+    [
+      "veteran-elite",
+      4
+    ]
+  ]
 };
 
 export const WEAPON_DATA: readonly WeaponDef[] = [
@@ -62784,6 +67224,584 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
         ]
       }
     ]
+  },
+  {
+    "id": "rovan-pole",
+    "name": "Road-Cutter's Hooked Pole",
+    "class": "temporaryMelee",
+    "hands": 2,
+    "debris": "none",
+    "melee": true,
+    "integrity": {
+      "deflect": 4,
+      "max": 150,
+      "worn": 90,
+      "critical": 36,
+      "hit": 5,
+      "guard": 3,
+      "clash": 8,
+      "throw": 20
+    },
+    "gripResistance": 45,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 10,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 3328,
+      "lift": 256,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": true,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "rovanpole-sweep",
+        "name": "Ankle Sweep",
+        "category": "low",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          5
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 51200,
+          "y": 0,
+          "h": 20480,
+          "depth": 10752
+        },
+        "hurtbox": "low",
+        "damage": 50,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 1024,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "weapon.rovan-pole.pose.low.rovanpole-sweep"
+      },
+      {
+        "id": "rovanpole-jab",
+        "name": "Butt Jab",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 46080,
+          "y": 38400,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "weapon.rovan-pole.pose.standing.rovanpole-jab"
+      },
+      {
+        "id": "rovanpole-throw",
+        "name": "Pole Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          1
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 0,
+          "w": 30720,
+          "y": 30720,
+          "h": 12800,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.rovan-pole.pose.weaponThrow.rovanpole-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "rovan-saber",
+    "name": "Road-Cutter's Saber",
+    "class": "temporaryMelee",
+    "hands": 1,
+    "debris": "none",
+    "melee": true,
+    "integrity": {
+      "deflect": 4,
+      "max": 140,
+      "worn": 84,
+      "critical": 34,
+      "hit": 5,
+      "guard": 3,
+      "clash": 8,
+      "throw": 18
+    },
+    "gripResistance": 45,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 8,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 3840,
+      "lift": 512,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": true,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "rovansaber-lane-cut",
+        "name": "Lane Cut",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 38400,
+          "y": 25600,
+          "h": 30720,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 58,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 29,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "weapon.rovan-saber.pose.standing.rovansaber-lane-cut"
+      },
+      {
+        "id": "rovansaber-backhand",
+        "name": "Backhand Cut",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 35840,
+          "y": 28160,
+          "h": 30720,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "weapon.rovan-saber.pose.standing.rovansaber-backhand"
+      },
+      {
+        "id": "rovansaber-thrust",
+        "name": "Thrust Feint",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 18,
+        "active": [
+          3,
+          6,
+          3
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 40960,
+          "y": 35840,
+          "h": 23040,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 54,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 27,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 10,
+            "to": 28,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "weapon.rovan-saber.pose.standing.rovansaber-thrust"
+      },
+      {
+        "id": "rovansaber-throw",
+        "name": "Saber Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          1
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 0,
+          "w": 17920,
+          "y": 28160,
+          "h": 12800,
+          "depth": 7168
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.rovan-saber.pose.weaponThrow.rovansaber-throw"
+      }
+    ],
+    "affinity": []
   },
   {
     "id": "sesame-cake",
@@ -77552,6 +82570,1586 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "stage": true,
     "scenery": null,
     "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-merchant",
+    "name": "M32 Trial: False Merchant",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 1500,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 700,
+          "z": 800
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 600,
+          "z": 920
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-torch",
+    "name": "M32 Trial: Torch Saboteur",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "torch",
+            "x": 2300,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "fire-bucket",
+          "x": 700,
+          "z": 900
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 700,
+          "hw": 90,
+          "hd": 24,
+          "h": 180,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "timber"
+          ],
+          "property": 1,
+          "cluster": 1,
+          "name": "timber-wall",
+          "burn": 420
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "torch",
+          "x": 1900,
+          "z": 740,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "torch"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "lab-m32-guard",
+    "name": "M32 Trial: Wagon Guard",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2100,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "work-axe",
+          "x": 700,
+          "z": 800
+        },
+        {
+          "weapon": "warm-tea",
+          "x": 600,
+          "z": 920
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-raidrider",
+    "name": "M32 Trial: Mounted Raider",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "raidrider",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "raidrider",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "wagon-hook",
+          "x": 700,
+          "z": 800
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-veteran",
+    "name": "M32 Trial: Route-Cutter Veteran",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "veteran",
+            "x": 2100,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "veteran",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "raider-saber",
+          "x": 700,
+          "z": 800
+        },
+        {
+          "weapon": "wagon-hook",
+          "x": 1800,
+          "z": 920
+        },
+        {
+          "weapon": "sesame-cake",
+          "x": 600,
+          "z": 920
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-fieldcaptain",
+    "name": "M32 Trial: Field Captain",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "fieldcaptain",
+            "x": 2100,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2400,
+            "z": 700,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 2400,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 700,
+          "z": 800
+        },
+        {
+          "weapon": "communal-stew",
+          "x": 600,
+          "z": 920
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-two-defenders",
+    "name": "M32 Lab: Two Defenders",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 1500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 1700,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "grain-bun",
+          "x": 600,
+          "z": 920
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-tools",
+    "name": "M32 Lab: Historical Tool Set",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2300,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "veteran",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 600,
+          "z": 720
+        },
+        {
+          "weapon": "work-axe",
+          "x": 700,
+          "z": 820
+        },
+        {
+          "weapon": "raider-saber",
+          "x": 800,
+          "z": 920
+        },
+        {
+          "weapon": "wagon-hook",
+          "x": 900,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 700,
+          "hw": 70,
+          "hd": 30,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "timber"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1500,
+          "z": 930,
+          "hw": 70,
+          "hd": 24,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 3200,
+          "z0": 820,
+          "x1": 400,
+          "z1": 820,
+          "hw": 50,
+          "hd": 50,
+          "h": 70,
+          "start": 240,
+          "rest": 420,
+          "warn": 90,
+          "active": 110,
+          "damage": 45,
+          "redirect": "debris",
+          "cycles": 0,
+          "tags": [
+            "debris"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-buckets",
+    "name": "M32 Lab: Buckets against Torches",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "torch",
+            "x": 2200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2900,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "fire-bucket",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "fire-bucket",
+          "x": 700,
+          "z": 920
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1800,
+          "z": 680,
+          "hw": 120,
+          "hd": 30,
+          "h": 200,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "storehouse",
+          "burn": 360
+        },
+        {
+          "x": 2600,
+          "z": 940,
+          "hw": 90,
+          "hd": 30,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 2,
+          "name": "reserve-shed",
+          "burn": 360
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "torch",
+          "x": 1700,
+          "z": 720,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 360,
+          "kits": [
+            "torch"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 1,
+          "kind": "torch",
+          "x": 2500,
+          "z": 900,
+          "tell": 240,
+          "start": 300,
+          "cooldown": 360,
+          "kits": [
+            "torch"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "lab-m32-wagon",
+    "name": "M32 Lab: Reserve Wagon Passage",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 1900,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "raidrider",
+            "x": 3500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "wagon-hook",
+          "x": 700,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 600,
+          "z": 820,
+          "hw": 110,
+          "hd": 40,
+          "h": 120,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 2,
+          "cluster": 0,
+          "name": "supply-wagon",
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [
+        {
+          "x0": 400,
+          "x1": 3400,
+          "z": 820,
+          "hw": 140,
+          "hd": 70,
+          "speed": 1.5,
+          "wait": 240
+        }
+      ],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "wagon",
+          "x": 900,
+          "z": 900,
+          "tell": 300,
+          "start": 240,
+          "cooldown": 420,
+          "kits": [
+            "guard",
+            "veteran"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "lab-m32-broken-wagon",
+    "name": "M32 Lab: The Broken Wagon",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 700,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [
+      {
+        "kind": "broken-wagon",
+        "x": 2900,
+        "z": 680,
+        "count": 1
+      }
+    ],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rovan",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 900,
+          "z": 760
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 500,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 2900,
+          "z0": 700,
+          "x1": 600,
+          "z1": 700,
+          "hw": 110,
+          "hd": 50,
+          "h": 140,
+          "start": 0,
+          "rest": 0,
+          "warn": 120,
+          "active": 150,
+          "damage": 0,
+          "redirect": "",
+          "cycles": 1,
+          "tags": [
+            "wagon"
+          ],
+          "trigger": "broken-wagon",
+          "harmless": true
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "support": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "injury": {
+      "trigger": "broken-wagon",
+      "injured": "liang-zhen",
+      "successor": "young-sheng-guo",
+      "protect": 180
+    },
+    "actors": [
+      {
+        "kit": "qiao",
+        "x": 3000,
+        "z": 960,
+        "speed": 5,
+        "trigger": "broken-wagon",
+        "route": [
+          {
+            "x": 2400,
+            "z": 960
+          },
+          {
+            "x": 3200,
+            "z": 980
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab-m32-support",
+    "name": "M32 Lab: Field Protector Support",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 700,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2200,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "raidrider",
+            "x": 3200,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "work-axe",
+          "x": 900,
+          "z": 760
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 300,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2500,
+          "z": 700,
+          "hw": 80,
+          "hd": 30,
+          "h": 220,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "gate"
+          ],
+          "property": 1,
+          "cluster": 1,
+          "name": "village-gate"
+        }
+      ],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 3200,
+          "z0": 840,
+          "x1": 400,
+          "z1": 840,
+          "hw": 50,
+          "hd": 50,
+          "h": 70,
+          "start": 300,
+          "rest": 480,
+          "warn": 90,
+          "active": 110,
+          "damage": 45,
+          "redirect": "debris",
+          "cycles": 0,
+          "tags": [
+            "debris"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "gate",
+          "x": 2400,
+          "z": 760,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "guard"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "support": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "injury": {
+      "trigger": "start",
+      "injured": "liang-zhen",
+      "successor": "young-sheng-guo",
+      "protect": 120
+    }
+  },
+  {
+    "id": "lab-m32-rovan-mounted",
+    "name": "M32 Lab: Rovan, Mounted Road-Cutter",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 700,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rovan",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "wagon-hook",
+          "x": 900,
+          "z": 760
+        },
+        {
+          "weapon": "village-staff",
+          "x": 900,
+          "z": 920
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-rovan-weapons",
+    "name": "M32 Lab: Rovan, Convoy Weapon Control",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 700,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [
+      {
+        "kind": "broken-wagon",
+        "x": 2900,
+        "z": 680,
+        "count": 1
+      }
+    ],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rovan",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "raider-saber",
+          "x": 900,
+          "z": 760
+        },
+        {
+          "weapon": "warm-tea",
+          "x": 500,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 2900,
+          "z0": 700,
+          "x1": 600,
+          "z1": 700,
+          "hw": 110,
+          "hd": 50,
+          "h": 140,
+          "start": 0,
+          "rest": 0,
+          "warn": 120,
+          "active": 150,
+          "damage": 0,
+          "redirect": "",
+          "cycles": 1,
+          "tags": [
+            "wagon"
+          ],
+          "trigger": "broken-wagon",
+          "harmless": true
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-rovan-last-stand",
+    "name": "M32 Lab: Rovan, Road-Cutter's Last Stand",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 700,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rovan",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "communal-stew",
+          "x": 500,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-road-cutter",
+    "name": "M32 Lab: The Road-Cutter Stopped (I)",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 700,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [
+      {
+        "kind": "broken-wagon",
+        "x": 2900,
+        "z": 680,
+        "count": 1
+      }
+    ],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rovan",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "wagon-hook",
+          "x": 900,
+          "z": 760
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 500,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 2900,
+          "z0": 700,
+          "x1": 600,
+          "z1": 700,
+          "hw": 110,
+          "hd": 50,
+          "h": 140,
+          "start": 0,
+          "rest": 0,
+          "warn": 120,
+          "active": 150,
+          "damage": 0,
+          "redirect": "",
+          "cycles": 1,
+          "tags": [
+            "wagon"
+          ],
+          "trigger": "broken-wagon",
+          "harmless": true
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-road-cutter-end",
+    "name": "M32 Lab: The Road-Cutter Stopped (II)",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rovan",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2,
+            "resume": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "warm-tea",
+          "x": 500,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m32-raiders",
+    "name": "M32 Lab: Old Village Raiders",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 1600,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "raidrider",
+            "x": 3600,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "veteran",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "fieldcaptain",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 3300,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "fire-bucket",
+          "x": 800,
+          "z": 920
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 680,
+          "hw": 110,
+          "hd": 30,
+          "h": 190,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "granary",
+          "burn": 420
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "torch",
+          "x": 1900,
+          "z": 720,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 360,
+          "kits": [
+            "torch"
+          ]
+        }
+      ]
+    },
     "grade": null
   }
 ];

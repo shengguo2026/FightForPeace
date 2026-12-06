@@ -457,3 +457,16 @@ recipes:
     family: ground
     steps: [threshold-reap, settling-hand, quiet-restraint|measured-rise]
     setup: { counterHit: true }
+
+# M21 Move Preview showcases (CI replays every step).
+showcases:
+  - id: measured-release
+    name: Measured Release
+    steps: [listening-palm, balanced-elbow, peaceful-release]
+  - id: elbow-into-civic-arc
+    name: Elbow into Civic Arc
+    meter: 50
+    steps: [listening-palm, balanced-elbow, civic-arc]
+  - id: courtyard-rise
+    name: Courtyard Rise
+    steps: [listening-palm, north-court-turn, jump, rafter-check, descending-measure]

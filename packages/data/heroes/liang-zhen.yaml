@@ -501,3 +501,16 @@ recipes:
     family: ground
     steps: [riverbed-reap, settling-weight, anchor-fold|returning-surge]
     setup: { counterHit: true }
+
+# M21 Move Preview showcases (CI replays every step).
+showcases:
+  - id: stonecourse-drive
+    name: Stonecourse Drive
+    steps: [foundation-palm, turning-forearm, stonecourse-press]
+  - id: forearm-into-confluence-guard
+    name: Forearm into Confluence Guard
+    meter: 50
+    steps: [foundation-palm, turning-forearm, confluence-guard]
+  - id: skyward-buttress
+    name: Skyward Buttress
+    steps: [foundation-palm, skyward-leverage, jump, eave-guard, falling-buttress]

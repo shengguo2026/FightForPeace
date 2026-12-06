@@ -62,6 +62,8 @@ export * from './shared/riders';
 export * from './shared/robot';
 export * from './shared/weapons';
 export * from './shared/handover';
+export * from './shared/m32state';
+export * from './shared/m32';
 export * from './objectives/grade';
 export * from './objectives/state';
 export * from './objectives/channels';

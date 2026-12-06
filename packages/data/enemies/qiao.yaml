@@ -1,0 +1,29 @@
+# Qiao Lan (Stage 5 §9.1): the young bell-ringer who runs to warn the village. A story
+# actor (M32 decision 14): a noncombatant that walks her authored route when her story
+# trigger fires; she has no Health, items or ledger. Sheets: NPC-S5-QIAO-WARNING (poses),
+# NPC-S5-QIAO-RUN_v2 (her run). M32a Lab candidate.
+id: qiao
+name: Qiao Lan
+bodyWidth: 56
+actions:
+  - id: qiao-wave
+    name: Warning Wave
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 1, active: 1, recovery: 1 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+profile:
+  role: pressure
+  health: 100
+  walk: { x: 4, z: 3 }
+  perception: 0
+  ring: 300
+  defense: { tier: basic, guard: { every: 9, of: 1 }, guardHold: 1 }
+  weapons: never
+  firearms: false
+  noncombatant: true
+  attacks: []

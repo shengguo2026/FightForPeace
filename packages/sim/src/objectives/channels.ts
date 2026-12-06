@@ -18,7 +18,7 @@ import { Intervention } from '../world/stage';
 import { RobotState } from '../shared/state';
 import { Aid, MoveState, type Fighter, type World } from '../world/types';
 import { fx } from '../math/fixed';
-import { channelAgainst, protecting, structureDone } from '../shared/m32';
+import { channelAgainst, namedBreakable, protecting, structureDone } from '../shared/m32';
 import {
   CaseState,
   ChannelPhase,
@@ -233,7 +233,12 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
   const defs = objectiveDefs(world)!;
   const d = defs.channels[i]!;
   const c = o.channels[i]!;
-  const tx = d.unit ? o.units[d.target]!.x : fx(defs.cases[d.target]!.x);
+  const tx =
+    d.breakable !== undefined
+      ? (namedBreakable(world, d.breakable)?.x ?? fx(d.x))
+      : d.unit
+        ? o.units[d.target]!.x
+        : fx(defs.cases[d.target]!.x);
   if (c.phase === ChannelPhase.Approach) {
     if (!walkTo(f, prof, fx(d.x), fx(d.z), SPOT_X, SPOT_Z)) return true;
     c.phase = ChannelPhase.Working;

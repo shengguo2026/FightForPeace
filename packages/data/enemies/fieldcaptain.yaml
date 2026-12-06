@@ -1,0 +1,74 @@
+# Field Captain (Stage 5 spec §10.6): Rovan's lieutenant with a short staff and a whistle.
+# His formation signal (M19 call, `crossfang`) is a visible hand or whistle signal with a
+# long startup; any hit during it cancels the formation (the whistle drops). He brings no
+# reinforcements. Sheets: IDLE (0/1 idle, 2 whistle, 3 hand signal, 4 interrupted, 5 guard),
+# ATTACK (0 staff raised, 1 downward strike, 2 thrust, 3 low sweep, 4 pointing the staff,
+# 5 ready), HIT, WALK, FLEE. Ultimate. M32a candidates.
+id: fieldcaptain
+name: Field Captain
+bodyWidth: 70
+actions:
+  - id: staff-strike
+    name: Downward Staff Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 120, h: 150, depth: 34 }
+    damage: 46
+    reaction: { kind: stagger, hitstun: 20, push: 4 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: staff-thrust
+    name: Staff Thrust
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 150, y: 150, h: 80, depth: 32 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 7 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: staff-low-sweep
+    name: Low Staff Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 10, w: 150, y: 0, h: 70, depth: 38 }
+    damage: 36
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 12, scale: 12, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: formation-signal
+    name: Formation Signal
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 46, active: 2, recovery: 16 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [command]
+
+profile:
+  role: elite
+  health: 420
+  walk: { x: 3, z: 2 }
+  perception: 8
+  ring: 340
+  defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 18, shaken: 35 }
+  weapons: never
+  firearms: false
+  commands:
+    - { kind: crossfang, action: formation-signal, threat: 18, cooldown: 600, frames: 300 }
+  attacks:
+    - { action: staff-strike, threat: 16, cooldown: 100 }
+    - { action: staff-thrust, threat: 12, cooldown: 80 }
+    - { action: staff-low-sweep, threat: 14, cooldown: 160 }

@@ -1,0 +1,67 @@
+# Route-Cutter Veteran (Stage 5 spec §10.5): an older raider who fakes and denies angles
+# (M24 E8 feints: every second use of a feinted attack stops at its tell and follows after
+# the delay), switches between his saber and a hook pole, picks up a loose weapon (M19) and
+# follows a retreating hero. Sheets: IDLE (0/1 saber idle, 2 drawing the pole, 3 pole idle,
+# 4 feint stance, 5 guard), FEINT (0 shoulder fake, 1 step-in fake, 2 angled cut, 3 low pole
+# sweep, 4 weapon switch, 5 guard), HIT, WALK_v2, FLEE_v2. Extreme+. M32a candidates.
+id: veteran
+name: Route-Cutter Veteran
+bodyWidth: 70
+actions:
+  - id: angled-cut
+    name: Angled Cut
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 100, h: 140, depth: 36 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: step-in-strike
+    name: Step-In Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: [3, 6, 3], recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 130, h: 120, depth: 34 }
+    damage: 52
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 8, to: 26, forward: 3 }
+
+  - id: veteran-low-sweep
+    name: Low Pole Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 10, w: 160, y: 0, h: 80, depth: 40 }
+    damage: 40
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 12, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: elite
+  health: 400
+  walk: { x: 3.5, z: 2.5 }
+  perception: 8
+  ring: 300
+  defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 18, shaken: 35 }
+  weapons: preferred
+  firearms: false
+  attacks:
+    - { action: angled-cut, threat: 16, cooldown: 100, feint: { at: 8, delay: 26 } }
+    - { action: step-in-strike, threat: 20, cooldown: 150, feint: { at: 10, delay: 30 } }
+    - { action: veteran-low-sweep, threat: 16, cooldown: 180 }
+variants:
+  - id: veteran-elite
+    name: Route-Cutter Old Hand
+    minDifficulty: ultimate
+    health: 440

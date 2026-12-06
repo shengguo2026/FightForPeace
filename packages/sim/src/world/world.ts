@@ -26,7 +26,7 @@ import { LAB_LAYOUT, type StageLayout } from './stage';
 import { arenaIndex, difficultyIndex, MEDIUM, profileOf } from '../enemies/data';
 import { arenaLayout, newEncounter, setupArena, stepEncounter } from '../enemies/encounter';
 import { encodeShared } from '../shared/state';
-import { encodeM32, m32Hooks, protecting } from '../shared/m32state';
+import { type CarriedBoss, encodeM32, ensureM32, m32Hooks, protecting } from '../shared/m32state';
 import { holdAll, stepM32, storyActor } from '../shared/m32';
 import { encodeObjectives, setupObjectives } from '../objectives/state';
 import { stepObjectives } from '../objectives/results';
@@ -147,6 +147,11 @@ export interface WorldOptions {
    * is earned, 2 forced dismount). Replays carry it as a world option.
    */
   intercept?: number;
+  /**
+   * M32: a boss who withdrew in an earlier room (the carried-boss record): an arena entry
+   * with `resume` starts him from it. Replays carry it as a world option.
+   */
+  carried?: CarriedBoss;
   /** M9: a stage id (STAGES); the world becomes a run through that stage's beats. */
   stage?: string;
   /** M9: practice from this beat (0 = the stage start). */
@@ -459,6 +464,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
       setupSharedScenery(world, mill);
     }
     setupArena(world);
+    if (options.carried) ensureM32(world).carried = { ...options.carried };
     // M25: the arena's protected units, evidence cases and hostile channels.
     setupObjectives(world, arena);
     return world;

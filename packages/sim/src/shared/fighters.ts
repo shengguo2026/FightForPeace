@@ -215,7 +215,8 @@ export function phaseHeld(world: World, t: Fighter): boolean {
   const b = world.encounter?.boss;
   if (!b || b.id !== t.id) return false;
   const ph = profileOf(t)?.boss?.phases[b.phase];
-  if (!ph || ph.require === 'none') return false;
+  // M32 'ride' never holds Health: its threshold dismounts him (stepBoss).
+  if (!ph || ph.require === 'none' || ph.require === 'ride') return false;
   if (ph.require === 'gear') return !gearBroken(t);
   return !dismounted(t);
 }
