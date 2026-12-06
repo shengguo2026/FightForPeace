@@ -130,6 +130,12 @@ SIZE_FIX: dict[str, float] = {
     "hero.liang-zhen.sheet.waxe-walk": 0.934,
     "hero.liang-zhen.sheet.whook": 1.2,
     "hero.liang-zhen.sheet.whook-walk": 0.913,
+    # Guo 2026-12-06 (second test): Liang still grew when hit (HURT stands 1.09 x idle).
+    "hero.liang-zhen.sheet.hurt": 0.93,
+    # Qiao Lan was fitted from her crouched pose 0 and drew a head taller than the heroes;
+    # her standing poses and run now stand at about 0.9 of Sheng's idle height.
+    "npc.s5-qiao.sheet": 0.72,
+    "npc.s5-qiao.walk": 0.75,
     "enemy.merchant.sheet.attack": 0.893,
     "enemy.merchant.sheet.flee": 0.893,
     "enemy.merchant.sheet.hit": 0.893,

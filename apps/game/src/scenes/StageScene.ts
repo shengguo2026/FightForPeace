@@ -443,7 +443,7 @@ export class StageScene extends Phaser.Scene {
     this.drawScenery(snap.environment, snap.frame, collision);
     this.wagonPlatforms = stage5Arena(snap.encounter);
     this.sharedView.platformArt = this.wagonPlatforms && this.art.has('prop.s5-wagon');
-    this.drawMoverArt(snap.shared);
+    this.drawMoverArt(snap.shared, snap.frame);
     // M24 shared systems (placeholder boxes and labels).
     this.sharedView.draw(snap.shared, current, snap.items, snap.frame, snap.environment.breakables);
     // M25 objectives (protected units, evidence cases, hostile channels, live grade).
@@ -1122,7 +1122,7 @@ export class StageScene extends Phaser.Scene {
    * M27: the quarry movers drawn with the Stage 3 prop art (mine cart, the winch's cargo
    * net, the sliding cover panel); the warning band and labels stay in the shared view.
    */
-  private drawMoverArt(shared: SharedState | null): void {
+  private drawMoverArt(shared: SharedState | null, frame: number): void {
     for (const m of shared?.movers ?? []) {
       const art = m.tags.includes('cart')
         ? (['prop.s3-quarry', 0] as const)
@@ -1166,10 +1166,13 @@ export class StageScene extends Phaser.Scene {
       const sheet = 'prop.s5-wagon';
       if (!this.wagonPlatforms || !this.art.has(sheet)) continue;
       const meta = this.assets.sheet(sheet)?.sheet;
-      const c = meta?.cells[0];
+      // The team steps between its two frames (0 and 1) while the wagon rolls (Guo
+      // 2026-12-06: the horses stood still); it stands on frame 0 while it waits.
+      const cell = p.moved !== 0 ? Math.floor(frame / 12) % 2 : 0;
+      const c = meta?.cells[cell];
       if (!meta || !c) continue;
       const sp = this.sprite(this.propSprites, PLATFORM_ART + p.id, sheet);
-      sp.setTexture(sheet, 0);
+      sp.setTexture(sheet, cell);
       sp.setOrigin(0.5, c.foot / meta.cell);
       // The wagon body (source x 20 to 290 of the 576-wide cell) spans the platform; the
       // team pulls ahead of it, so the picture's centre sits 133 source pixels forward.

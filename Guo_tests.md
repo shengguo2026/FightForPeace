@@ -2628,4 +2628,4 @@ Same commands as above (`git pull` on the branch first if you already have it). 
 5. **Rovan's horse** (*Rovan, Mounted Road-Cutter*): knock him off the horse: the horse does not come back; he stands up and points before the saber phase.
 6. **Evidence:** when Rovan drops his weapons, the saber and the hooked pole lie on the ground once each, labelled *Evidence: nobody may take it*; the boss bar says *dropped as evidence, nobody may take it*.
 7. **Known art limit:** in *Convoy Weapon Control* Rovan's idle and walk pictures still show the hooked pole in his hand although he fights with the saber (every delivered idle and walk picture includes it); a redraw is listed for the M33 picture review.
-
+8. **Second retest** (after Guo's second findings): in *Reserve Wagon Passage* the two horses step while the wagon rolls (two frames, a walk at the wagon's slow pace) and stand still while it waits; Liang keeps his size when hit; Qiao Lan stands a little shorter than Sheng.

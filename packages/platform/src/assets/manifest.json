@@ -25940,7 +25940,7 @@
             "foot": 368
           }
         ],
-        "scale": 1.013
+        "scale": 0.93
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-HURT.png",
@@ -52581,7 +52581,7 @@
             "foot": 375
           }
         ],
-        "scale": 0.962
+        "scale": 0.72
       },
       "provenance": {
         "source": "npcs/NPC-S5-QIAO-WARNING.png",
@@ -52634,7 +52634,7 @@
             "foot": 331
           }
         ],
-        "scale": 0.704
+        "scale": 0.75
       },
       "provenance": {
         "source": "npcs/NPC-S5-QIAO-RUN_v2.png",
