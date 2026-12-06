@@ -1,7 +1,7 @@
 # Fight for Peace Stage 5 Product Content and Technical Specification
 
-**Version:** 1.0 approved  
-**Date:** 2026-11-02  
+**Version:** 1.1 approved (production decisions of 2026-11-30 added in §24)  
+**Date:** 2026-11-02, updated 2026-12-06  
 **Stage title:** *The Bell Before Dawn* / *黎明前的钟声* / *Die Glocke vor der Morgendämmerung*  
 **Campaign continuity source:** `story_line.md`  
 **Decision ledger:** `Features_Decisions.md`  
@@ -719,3 +719,74 @@ Before implementation planning, a fresh builder must confirm that this specifica
 Any builder question already answered by the approved record must be resolved in this document. Minor production calls may be marked as such. Only questions that materially change the approved product return to the user.
 
 Implementation planning remains a separate future task and must not begin from this draft until the specification is reviewed and explicitly approved.
+
+## 24. Production decisions of 2026-11-30
+
+Review 14 (`docs/review/14-stage5-production-readiness.md`) proposed sixteen production decisions. Guo chose S5-1 to S5-4 and accepted S5-5 to S5-16 as written on 2026-11-30. They are folded in here at the start of M32 and control where they are more specific than §1–§23. None changes the story, the route, the fixed history, Qiao Lan's sacrifice, Liang Zhen's injury, Rovan's legal defeat and live capture, or the Stage 6 transition.
+
+### 24.1 Mission Remix and historical-hero access
+
+- **Remix with other heroes (S5-1).** In *Mission Remix* nobody is injured. The Broken Wagon stays a warned wagon hazard during the evacuation, Rovan withdraws to the Warning Gate, and Road-Cutter's Last Stand is fought by every hero of the run: no Field Protector Support, no support cache and no control handoff. Qiao's warning stays as a world event; the story still sequences are replaced by short Remix cards, because Remix is non-canonical (§18.1).
+- **Where young Sheng and Liang play (S5-2).** After the first clear they may be played in Stage 5 only (Canonical Replay, Stage 5 Remix and, later, the Stage 5 Chapter Challenge) and in Academy Free Practice. They are not offered in Stages 1–4, Curated Missions or Random Operations; any later mode that wants them decides it then and adds their sheets. This is how §15.3's "approved historical-hero Mission access" is read.
+- **Modern heroes' Stage 5 weapons (S5-3).** In Remix the four modern heroes use the Village Gate Staff, Carpenter's Work Axe and Wagon Hook Pole with the sheets of the Hiking Staff, Wood Axe and Quarry Hookstaff (both outfits and their walks exist). Only the Raider Short Saber has new sheets for them: one combat sheet and one walk per hero and outfit (lesson T2: Pictures #275–#282 and #285–#292).
+- **Outfits (S5-5).** Young Sheng and Liang have one playable outfit, their canonical default (§16.1, §16.2). *Historical Civic-Defender Interpretation* and *Village Archive Commemoration Attire* (§16.3) are Store previews marked **Coming soon** (four pictures). Modern heroes play the Remix in the Stage 3 outfit; the base outfit stays selectable, as in Stage 4.
+
+### 24.2 Art and presentation
+
+- **Sheet list (S5-6).** Per young hero, as for Wind and Fire in Stage 2: model sheet, idle, walk, run, dash, jump, one sheet per normal (15), guard, Exact Block and Counter, hurt, knockdown, Combo Breaker and pickup, grab and throw, back throw, withdrawal and victory, three Specials and the Ultimate, team attack, four weapon sheets with an armed walk each (the saber walk was added on 2026-12-06, lesson T2), seven horse sheets (ride, gallop, attack, defense, Special, Ultimate, Stability), expressions, portrait and select render. Liang has two more: the wagon injury and Field Protector Support.
+- **Qiao's warning and Liang's injury (S5-7).** Hybrid: in-engine sprites for the action the player sees (Qiao runs to the bell, rings it and holds the mechanism; Liang braces the wagon, is struck and falls to one knee), then a short still sequence for what must never be animated: the cutaway to the empty post at dawn and Sheng lifting Liang clear. Her death and his wound are never drawn.
+- **The historical look (S5-10).** The same river village about forty years before Stage 1: timber-and-tile houses, packed-earth lanes, stone terraces, a timber warning platform with a bronze bell, oil lanterns, carts and horses. No electricity poles, engines, plastic, radios, greenhouses or modern fabrics. Hemp and cotton work clothes. Rovan's band wears dust-brown, ochre, faded blue-grey and oxblood road clothes with faces uncovered and no emblem; no firearms.
+- **Character looks (S5-9).** Fixed by the approved anchor pictures (Pictures `codex_prompts_stage5.md`, Batch A1). Ages: Sheng 26, Liang 31, Rovan 40, Oren 42, Su Yan 24, Brann 33, Qiao 36, Chen Wei 38, Chen An 11, Zhao Heng 58, Lin Mei 44, Tomas 9. Young Sheng carries the elder's face forty years younger; Oren shares Tomas's and Kael's narrow nose and straight brows.
+- **Shots and Flow (S5-13).** 25 story shots, most as start and end pictures (37 pictures). One Flow clip: **F01**, the people-free title loop at the old warning gate before dawn (approved 2026-12-06). The optional P03 clip was skipped by Guo on 2026-12-06; the bell today is a still sequence of its two pictures.
+- **No readable writing** in any picture: receipts, ledgers, seals and route records are blank shapes; the game draws their text (§17.1).
+
+### 24.3 People (S5-8)
+
+| Role | Name | Age | Notes |
+|---|---|---|---|
+| Neutral archivist (§5.1) | **Wen Shuyi** (温书仪) | 46 | The same archivist as Stage 4. |
+| Trade-entrance workers' leader | **Du Shan** (杜山) | 45 | Porter foreman. |
+| Reserve staff's leader | **Fang Ru** (方茹) | 50 | Reserve keeper. |
+| Storehouse evacuees' leader | **Tan Xiu** (谭秀) | 38 | Weaver with two children. |
+| Annex clerks' leader (*The Ledger Holds*) | **Su Yan** (苏妍) | 24 | |
+| Oren's wife | unnamed | | |
+
+### 24.4 Stable IDs (S5-12)
+
+Kebab-case, as every released ID (lesson I1; review 14 wrote some with underscores): story `story.stage5.bell-before-dawn`, Chronicle `chronicle.bell-before-dawn`, Remix `remix.bell-before-dawn` (both already packages in `missions.yaml` since M26), heroes `young-sheng-guo` and `liang-zhen`, branches `branch.stage5.ledger-holds` and `branch.stage5.warning-endures`, Museum `museum.stage5.trade-ledger`, `museum.stage5.qiao-mallet`, `museum.stage5.warning-component` and `museum.stage5.first-warning-bell`, dossier `dossier.stage5.road-cutter-routes`.
+
+### 24.5 Encounter, phase, state and Museum names (S5-11)
+
+| Act | English | 中文 | Deutsch |
+|---|---|---|---|
+| 1 | The Weight That Did Not Match | 对不上的重量 | Das Gewicht, das nicht stimmte |
+| 2 | False Colours Fall | 假旗落地 | Falsche Farben fallen |
+| 2 | Hold the Old Gate | 守住旧门 | Haltet das alte Tor |
+| 3 | Grain, Seed and Medicine | 粮、种与药 | Korn, Saat und Arznei |
+| 3 | Buckets against Torches | 水桶对火把 | Eimer gegen Fackeln |
+| 4 | Riders at the Platforms | 平台前的骑手 | Reiter an den Plattformen |
+| 4 | The Storehouse Line | 仓前防线 | Die Linie vor dem Lager |
+| 5 | The Last Approach | 最后的路口 | Der letzte Zugang |
+| Boss | The Road-Cutter Stopped | 截路者止步 | Der Straßenräuber gestoppt |
+
+Rovan's phases: *Mounted Road-Cutter* 马上截路者 *Der berittene Straßenräuber*; *Convoy Weapon Control* 夺械控车 *Herr der Konvoiwaffen*; *Road-Cutter's Last Stand* 截路者的最后一搏 *Das letzte Gefecht des Straßenräubers*. Hero support mode: *Field Protector Support* 护场支援 *Unterstützung des Feldschützers*.
+
+| Ledger | English | 中文 | Deutsch |
+|---|---|---|---|
+| People | Secure / Strained / Cleared | 安全 / 吃紧 / 已撤离 | Sicher / Bedrängt / In Sicherheit |
+| Reserve | Protected / Contested / Secured | 受保护 / 争夺中 / 已保全 | Geschützt / Umkämpft / Gesichert |
+| Warning | Warning Raised · Contained / Strained | 警报已响 · 已控制 / 吃紧 | Warnung ausgelöst · Eingedämmt / Bedrängt |
+| Evidence | Identified / Authenticated / Committed | 已识别 / 已核验 / 已立证 | Erkannt / Beglaubigt / Festgestellt |
+| Infrastructure | Intact / Damaged / Critical / Broken | 完好 / 受损 / 危急 / 损毁 | Intakt / Beschädigt / Kritisch / Zerstört |
+
+Museum: *The Trade Ledger* 商贸账册 *Das Handelsbuch*; *Qiao Lan's Mallet* 乔岚的木槌 *Qiao Lans Holzhammer*; *The Original Warning Catch* 原警钟机括 *Die ursprüngliche Warnmechanik*; *The First Warning Bell* 初警之钟 *Die Glocke der ersten Warnung*.
+
+### 24.6 Music (S5-4)
+
+§17.2's seven cue names stand (the specification outranks the music direction, which was corrected). They are delivered as five generations (lesson C4), approved by Guo on 2026-12-06 (Pictures `APPROVED_VARIANTS.md`): **M01** *Before the Bell*; **M02** *The Bell Carries*, whose opening is cut as *False Colours at the Gate*; **M03** *Timber and Duty*; **M04** *Cut the Road No More*, delivered as four standalone parts for Rovan (04A *Mounted Road-Cutter*, 04B *Convoy Weapon Control*, 04C *Last Stand*, 04D *Capture*), with the full cue kept as a spare source; **M05** *What Judgment Left Behind*, whose quiet opening is cut as *Records under Lamplight*. Stingers are cut from these. Sound effects are coded recipes (lesson J1).
+
+### 24.7 Delivery
+
+- **Academy and Chapter Challenge (S5-14).** The six *Answer the Bell* Academy lessons (§18.2) belong to M35 (Academy curriculum for Stages 1–5); the Stage 5 Chapter Challenge to M42. M32 builds the *Answer the Bell* Guide chapter and keeps the data hooks.
+- **Builder review (S5-15).** Done at the start of M32: `docs/review/17-stage5-builder-review.md` answers §23.
+- **Milestone split (S5-16).** Roadmap M32 is built in three parts: **M32a** systems (young Sheng and Liang kits, horses and the supply wagon, the four weapons, the six raider roles and Rovan's three phases in the Combat Lab, the handoff and support; about 9 weeks), **M32b** journey (five acts, ledgers, branches, checkpoints, grade, results; about 8 weeks) and **M32c** Chronicle, Remix and media (Hub records, Remix rules, art and music import, stills, Museum, Guide, three languages, acceptance; about 7 weeks).
