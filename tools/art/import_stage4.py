@@ -50,7 +50,7 @@ ENEMIES: dict[str, tuple[str, str, str, list[str], int]] = {
         "enemies/kael",
         "ENM-KAEL",
         "IDLE",
-        ["IDLE", "WALK", "PURSUIT-A", "PURSUIT-B", "CHAIN-A", "CHAIN-B", "DEFENSE", "RESOLVE", "HIT", "CAPTURE"],
+        ["IDLE", "WALK", "PURSUIT-A", "PURSUIT-B", "CHAIN-A", "CHAIN-B", "DEFENSE", "RESOLVE", "HIT", "CAPTURE", "RESOLVE-WALK"],
         315,
     ),
     "soren": ("enemies/soren", "ENM-SOREN", "IDLE", ["IDLE", "WALK", "KICKS", "EVADE", "HIT", "WITHDRAW"], 312),

@@ -4102,6 +4102,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.caller.sheet.walk": {
+      "url": "art/caller-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 8,
+            "x1": 268,
+            "foot": 356
+          },
+          {
+            "x0": 101,
+            "y0": 12,
+            "x1": 264,
+            "foot": 356
+          },
+          {
+            "x0": 89,
+            "y0": 7,
+            "x1": 307,
+            "foot": 356
+          },
+          {
+            "x0": 86,
+            "y0": 9,
+            "x1": 285,
+            "foot": 356
+          },
+          {
+            "x0": 92,
+            "y0": 12,
+            "x1": 264,
+            "foot": 356
+          },
+          {
+            "x0": 98,
+            "y0": 10,
+            "x1": 305,
+            "foot": 356
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/caller/ENM-CALLER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.caller.sheet.whistle": {
       "url": "art/caller-whistle.webp",
       "sheet": {
@@ -6617,6 +6669,57 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.garran.sheet.disarmed-walk": {
+      "url": "art/garran-disarmed-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 15,
+            "x1": 307,
+            "foot": 370
+          },
+          {
+            "x0": 94,
+            "y0": 31,
+            "x1": 293,
+            "foot": 371
+          },
+          {
+            "x0": 91,
+            "y0": 5,
+            "x1": 301,
+            "foot": 365
+          },
+          {
+            "x0": 78,
+            "y0": 14,
+            "x1": 325,
+            "foot": 371
+          },
+          {
+            "x0": 92,
+            "y0": 30,
+            "x1": 291,
+            "foot": 372
+          },
+          {
+            "x0": 81,
+            "y0": 4,
+            "x1": 300,
+            "foot": 369
+          }
+        ]
+      },
+      "provenance": {
+        "source": "enemies/garran/ENM-GARRAN-DISARMED-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.garran.sheet.ground": {
       "url": "art/garran-ground.webp",
       "sheet": {
@@ -7262,6 +7365,58 @@
             "foot": 354
           }
         ]
+      }
+    },
+    "enemy.glassrunner.sheet.run": {
+      "url": "art/glassrunner-run.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 58,
+            "y0": 47,
+            "x1": 312,
+            "foot": 371
+          },
+          {
+            "x0": 75,
+            "y0": 38,
+            "x1": 277,
+            "foot": 371
+          },
+          {
+            "x0": 29,
+            "y0": 41,
+            "x1": 348,
+            "foot": 323
+          },
+          {
+            "x0": 40,
+            "y0": 41,
+            "x1": 305,
+            "foot": 369
+          },
+          {
+            "x0": 92,
+            "y0": 33,
+            "x1": 286,
+            "foot": 365
+          },
+          {
+            "x0": 36,
+            "y0": 36,
+            "x1": 362,
+            "foot": 327
+          }
+        ],
+        "scale": 0.9
+      },
+      "provenance": {
+        "source": "enemies/glassrunner/ENM-GLASSRUNNER-RUN_v2.png",
+        "tool": "Codex image generation"
       }
     },
     "enemy.grappler.sheet.counter": {
@@ -8353,6 +8508,58 @@
       },
       "provenance": {
         "source": "enemies/kael/ENM-KAEL-RESOLVE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.kael.sheet.resolve-walk": {
+      "url": "art/kael-resolve-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 83,
+            "y0": 15,
+            "x1": 301,
+            "foot": 373
+          },
+          {
+            "x0": 77,
+            "y0": 47,
+            "x1": 304,
+            "foot": 373
+          },
+          {
+            "x0": 97,
+            "y0": 15,
+            "x1": 287,
+            "foot": 372
+          },
+          {
+            "x0": 74,
+            "y0": 16,
+            "x1": 302,
+            "foot": 371
+          },
+          {
+            "x0": 112,
+            "y0": 20,
+            "x1": 259,
+            "foot": 372
+          },
+          {
+            "x0": 107,
+            "y0": 11,
+            "x1": 281,
+            "foot": 371
+          }
+        ],
+        "scale": 0.873
+      },
+      "provenance": {
+        "source": "enemies/kael/ENM-KAEL-RESOLVE-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -11234,6 +11441,58 @@
       },
       "provenance": {
         "source": "enemies/feinter/ENM-FEINTER-IDLE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.rainfeinter.sheet.walk": {
+      "url": "art/rainfeinter-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 100,
+            "y0": 11,
+            "x1": 278,
+            "foot": 357
+          },
+          {
+            "x0": 93,
+            "y0": 21,
+            "x1": 251,
+            "foot": 356
+          },
+          {
+            "x0": 90,
+            "y0": 7,
+            "x1": 280,
+            "foot": 355
+          },
+          {
+            "x0": 97,
+            "y0": 15,
+            "x1": 305,
+            "foot": 355
+          },
+          {
+            "x0": 81,
+            "y0": 29,
+            "x1": 267,
+            "foot": 355
+          },
+          {
+            "x0": 88,
+            "y0": 15,
+            "x1": 293,
+            "foot": 355
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "enemies/feinter/ENM-FEINTER-WALK.png",
         "tool": "Codex image generation"
       }
     },

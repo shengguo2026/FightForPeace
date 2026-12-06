@@ -45,6 +45,8 @@ ENEMIES: dict[str, tuple[str, str, dict[str, float | None]]] = {
             "IDLE-WALK": None, "WALK": None, "HOOK-A": None, "HOOK-B": None,
             "CLINCH": 0.94, "GROUND": 0.92, "WINCH": 0.95, "DEFENSE": None, "HIT": None,
             "CAPTURE": 0.9,
+            # Guo 2026-12-06 (MW02): his walk after a hero takes the Hookstaff.
+            "DISARMED-WALK": None,
         },
     ),
     "ambusher": (

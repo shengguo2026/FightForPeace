@@ -128,6 +128,8 @@ OTHER_WALKS = [  # (source, manifest id, file name, scale)
     ("enemies/marauder/ENM-MARAUDER-DISARMED-WALK.png", "enemy.marauder.sheet.disarmed-walk",
      "marauder-disarmed-walk", 0.84),
     ("enemies/marek/ENM-MAREK-SCORCHED-WALK.png", "enemy.marek.sheet.scorched-walk", "marek-scorched-walk", 0.9),
+    # Guo 2026-12-06 (MW05 v2): her approach run; the IDLE-RUN run poses repeated one stride.
+    ("enemies/glassrunner/ENM-GLASSRUNNER-RUN_v2.png", "enemy.glassrunner.sheet.run", "glassrunner-run", 0.9),
     ("npcs/NPC-S2-WORKER-WALK.png", "npc.s2-worker.walk", "npc-s2-worker-walk", 0.92),
     ("npcs/NPC-S2-RESEARCHER-WALK.png", "npc.s2-researcher.walk", "npc-s2-researcher-walk", 0.87),
     # Stage 1 (S1W01-S1W03, codex_prompts_stage1_walks_flees.md): the Pressed Recruit wears

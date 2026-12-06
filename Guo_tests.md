@@ -2497,3 +2497,27 @@ Open `http://localhost:5173/`. The title shows **v0.31.2**.
 4. **Storm looters flee** (`http://localhost:5173/?stage=storm&difficulty=medium&beat=10`): capture Mara while looters are still standing (or bring a looter to low Health so its nerve breaks). Every looter that runs away moves its legs: Brawler, Hook Looter and Breaker walk off, the Snatcher runs off, the Feinter and Caller step through two poses. None slides on one frozen pose, and none disappears.
 5. **Stage 4 road crew flee** (`http://localhost:5173/?stage=4&difficulty=medium&beat=13`): capture Kael while some of his crew are still up: they walk off with their legs alternating, as before.
 6. **Nothing else changed:** walk around with a few enemies in Stage 3 (`?stage=3&difficulty=medium&beat=2`) and Stage 2: their walks and flee runs look as before.
+
+## Missing walking pictures MW01–MW04 imported (0.31.2, 2026-12-06)
+
+What's new: Kael walks with his jacket tied round the waist in Burdened Resolve (MW01), Garran walks in his wrestler's guard after a hero takes the Hookstaff (MW02), and the Rainstep Feinter and the Crew Caller have real six-pose walks, also used when they flee (MW03, MW04). The Glasshouse Runner runs toward the hero on her new run cycle (MW05 v2; v1 repeated one stride).
+
+### Get and start the build
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+(Before the merge, use `claude/missing-walks-1796541008` instead of `main` in the checkout and pull lines.)
+
+### Test steps
+
+1. **Kael** (`http://localhost:5173/?stage=4&difficulty=medium&beat=13`): bring Kael into his last phase (Burdened Resolve, jacket tied round his waist). When he walks, the jacket stays tied round the waist (it never jumps back onto his shoulders) and his legs alternate.
+2. **Garran** (`http://localhost:5173/?stage=3&difficulty=medium`, play to Garran): take his Hookstaff (hit him until he drops it, then pick it up with **J**). He walks toward you in a guard with empty hands, legs alternating, no gliding.
+3. **Feinter and Caller** (`http://localhost:5173/?stage=storm&difficulty=medium`): the Rainstep Feinter (two batons) and the Crew Caller (walking stick) walk in with six-step walks, legs alternating. Capture Mara while they are still up: they walk off the same way.
+4. **Glasshouse Runner** (`http://localhost:5173/?stage=2&difficulty=medium`, the glasshouse rooms): she runs toward you with her legs alternating (no gliding), the same size as when she stands.

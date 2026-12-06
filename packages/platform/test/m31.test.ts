@@ -126,6 +126,11 @@ describe('M31a Stage 4 art', () => {
       capture: 0,
     };
     expect(pick.fighter(kael, 0, boss as never)!.sheet).toBe('enemy.kael.sheet.resolve');
+    // Guo 2026-12-06 (MW01): in Burdened Resolve he walks with the jacket tied round the waist.
+    kael.state = MoveState.Walk;
+    const steps = [0, 7, 14, 21, 28, 35].map((t) => pick.fighter(kael, t, boss as never)!);
+    expect(steps.every((c) => c.sheet === 'enemy.kael.sheet.resolve-walk')).toBe(true);
+    expect(new Set(steps.map((c) => c.cell)).size).toBe(6);
   });
 
   test("Kael's capture plays the CAPTURE sheet; a rival at the floor stands on HIT 5", () => {
@@ -157,6 +162,24 @@ describe('M31a Stage 4 art', () => {
       const walk = [0, 5, 10, 15, 20, 25].map((t) => pick.fighter(w, t)!);
       expect(walk.every((c) => c.sheet === `enemy.${id}.sheet.walk`)).toBe(true);
       expect(new Set(walk.map((c) => c.cell)).size).toBe(6);
+    }
+  });
+
+  test('the walks added for lesson T1 are used (MW02 to MW05)', () => {
+    // Garran without the Hookstaff (item 0), the Rainstep Feinter and the Crew Caller.
+    for (const [id, sheet] of [
+      ['garran', 'disarmed-walk'],
+      ['rainfeinter', 'walk'],
+      ['caller', 'walk'],
+      ['glassrunner', 'run'],
+    ] as const) {
+      const f = enemy(id, MoveState.Walk);
+      const steps = [0, 7, 14, 21, 28, 35].map((t) => pick.fighter(f, t)!);
+      expect(
+        steps.every((c) => c.sheet === `enemy.${id}.sheet.${sheet}`),
+        id,
+      ).toBe(true);
+      expect(new Set(steps.map((c) => c.cell)).size, id).toBe(6);
     }
   });
 
