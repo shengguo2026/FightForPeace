@@ -112,7 +112,7 @@ ENEMIES: dict[str, tuple[str, str, str, list[str], int]] = {
         "enemies/rovan",
         "ENM-ROVAN",
         "IDLE",
-        ["IDLE", "WALK", "SABER", "POLE", "LASTSTAND-A", "LASTSTAND-B", "HIT", "CAPTURE", "WITHDRAW"],
+        ["IDLE", "WALK", "SABER", "SABER-IDLE", "SABER-WALK", "POLE", "LASTSTAND-A", "LASTSTAND-B", "HIT", "CAPTURE", "WITHDRAW"],
         318,
     ),
     "merchant": ("enemies/merchant", "ENM-MERCHANT", "IDLE", ["IDLE", "DISGUISE-WALK", "ATTACK", "HIT", "WALK", "FLEE"], 300),

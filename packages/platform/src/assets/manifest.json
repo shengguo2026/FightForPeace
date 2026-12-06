@@ -14420,6 +14420,110 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.rovan.sheet.saber-idle": {
+      "url": "art/rovan-saber-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 120,
+            "y0": 36,
+            "x1": 247,
+            "foot": 357
+          },
+          {
+            "x0": 100,
+            "y0": 37,
+            "x1": 259,
+            "foot": 358
+          },
+          {
+            "x0": 107,
+            "y0": 38,
+            "x1": 267,
+            "foot": 357
+          },
+          {
+            "x0": 74,
+            "y0": 37,
+            "x1": 303,
+            "foot": 357
+          },
+          {
+            "x0": 66,
+            "y0": 38,
+            "x1": 274,
+            "foot": 357
+          },
+          {
+            "x0": 91,
+            "y0": 39,
+            "x1": 240,
+            "foot": 357
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "enemies/rovan/ENM-ROVAN-SABER-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.rovan.sheet.saber-walk": {
+      "url": "art/rovan-saber-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 14,
+            "x1": 305,
+            "foot": 371
+          },
+          {
+            "x0": 106,
+            "y0": 18,
+            "x1": 253,
+            "foot": 372
+          },
+          {
+            "x0": 121,
+            "y0": 10,
+            "x1": 261,
+            "foot": 371
+          },
+          {
+            "x0": 60,
+            "y0": 18,
+            "x1": 315,
+            "foot": 368
+          },
+          {
+            "x0": 101,
+            "y0": 19,
+            "x1": 280,
+            "foot": 370
+          },
+          {
+            "x0": 103,
+            "y0": 10,
+            "x1": 306,
+            "foot": 368
+          }
+        ],
+        "scale": 0.89
+      },
+      "provenance": {
+        "source": "enemies/rovan/ENM-ROVAN-SABER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.rovan.sheet.walk": {
       "url": "art/rovan-walk.webp",
       "sheet": {

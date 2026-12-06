@@ -2629,3 +2629,16 @@ Same commands as above (`git pull` on the branch first if you already have it). 
 6. **Evidence:** when Rovan drops his weapons, the saber and the hooked pole lie on the ground once each, labelled *Evidence: nobody may take it*; the boss bar says *dropped as evidence, nobody may take it*.
 7. **Known art limit:** in *Convoy Weapon Control* Rovan's idle and walk pictures still show the hooked pole in his hand although he fights with the saber (every delivered idle and walk picture includes it); a redraw is listed for the M33 picture review.
 8. **Second retest** (after Guo's second findings): in *Reserve Wagon Passage* the two horses step while the wagon rolls (two frames, a walk at the wagon's slow pace) and stand still while it waits; Liang keeps his size when hit; Qiao Lan stands a little shorter than Sheng.
+
+### M32a follow-up: Rovan without the pole in Convoy Weapon Control (2026-12-06)
+
+```
+cd C:\AI\Claude\FightForPeace
+git checkout main
+git pull
+pnpm install
+pnpm dev
+```
+
+1. *M32 Lab: Rovan, Convoy Weapon Control* (or *Rovan, Mounted Road-Cutter* until he is off the horse): in the saber phase Rovan stands and walks with the saber only, his left hand empty, no hooked pole; he keeps the same size as in his other poses. In the mounted phase and the Last Stand nothing changed.
+
