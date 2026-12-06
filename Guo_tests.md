@@ -2464,3 +2464,36 @@ Open `http://localhost:5173/`. Every title shows **v0.31.2** in the corner.
 12. **Wi-Fi aids (two PCs, both on 0.31.2):** host a lobby, pick Stage 4. The host sees three aid rows; the guest sees them read-only with *Being ready means you agree to them*. Both press Ready, then the host turns an aid on: both Ready marks clear. Ready again: the run starts with the aid (the results say Assisted on both PCs).
 13. **Last line:** with narration on (Settings), the last line of *A Road Chosen Freely* is spoken to the end before the results appear, with video on and with video off.
 14. **Languages:** switch to 中文 and Deutsch and repeat steps 1, 2, 6 and 8: subtitles, the Guide chapter, Museum names and descriptions are translated, with no cut-off text.
+
+## M31c playtest fix: retreating enemies walk with their legs (0.31.2, Guo's finding of 2026-12-06)
+
+What's fixed:
+
+- **Chen Yue's and Soren's withdrawal (a code bug, not a missing picture):** their walk pictures were there, but while they withdrew the game played their withdrawal sheet (turn, kneel, bandage, help someone up) and then held its last pose while they slid away. Now they turn for a moment and then walk off on their walk cycle with the legs alternating.
+- **Storm looters fleeing:** the Pass Brawler, Hook Looter and Timber Breaker slid off on one held pose; they now walk off on their walk cycle. The Relief Snatcher now runs off on its run cycle (before it had no flee picture). The Rainstep Feinter and Crew Caller step through their two walk poses until their new walk sheets arrive.
+- **Pictures still missing** (prompts in `FightForPeace/codex_prompts_missing_walking.md` in the Pictures repo): Kael's walk in Burdened Resolve (MW01), Garran's walk without the Hookstaff (MW02), the Rainstep Feinter's and Crew Caller's walks (MW03, MW04) and the Glasshouse Runner's run (MW05); flee runs for the Storm looters and the Stage 4 road crew are optional (MW06–MW14). Kael's and Garran's new walks are used automatically once they are imported.
+- New lesson T1 in `lessons_learned.md`.
+
+### Get and start the build
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+(Before the merge, use `claude/project-thread-r50vca` instead of `main` in the checkout and pull lines.)
+
+### Test steps
+
+Open `http://localhost:5173/`. The title shows **v0.31.2**.
+
+1. **Chen Yue** (`http://localhost:5173/?stage=4&difficulty=medium&beat=6`): fight Chen Yue until she stops at her Resolve floor and withdraws. She turns for a moment, then walks off with her legs alternating step by step (no kneeling or bandaging pose while she slides).
+2. **Soren** (`http://localhost:5173/?stage=4&difficulty=medium&beat=3`): the same for Soren Beck: a short turn, then a real walk off the screen.
+3. **Lab check** (`http://localhost:5173/?lab`, **F1**, Arena list): *M31 Lab: Chen Yue's Hold* and *M31 Lab: Soren's Line*, **Restart**: same as steps 1 and 2.
+4. **Storm looters flee** (`http://localhost:5173/?stage=storm&difficulty=medium&beat=10`): capture Mara while looters are still standing (or bring a looter to low Health so its nerve breaks). Every looter that runs away moves its legs: Brawler, Hook Looter and Breaker walk off, the Snatcher runs off, the Feinter and Caller step through two poses. None slides on one frozen pose, and none disappears.
+5. **Stage 4 road crew flee** (`http://localhost:5173/?stage=4&difficulty=medium&beat=13`): capture Kael while some of his crew are still up: they walk off with their legs alternating, as before.
+6. **Nothing else changed:** walk around with a few enemies in Stage 3 (`?stage=3&difficulty=medium&beat=2`) and Stage 2: their walks and flee runs look as before.

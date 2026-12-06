@@ -799,6 +799,9 @@ const STORM_HIT = new Set([
  * guard dropped, never knocked out). Their WITHDRAW sheet plays once as they leave.
  */
 const RIVALS = new Set(['soren', 'chenyue']);
+/** Frames of the rival's turn (WITHDRAW 0) before it walks off, and its walk rate. */
+const RIVAL_TURN_FRAMES = 18;
+const RIVAL_WALK_FPS = 12;
 /**
  * M27: the Stage 3 roles have a HIT sheet instead of REACT and EXIT (0 light, 1 heavy,
  * 2 launched, 3 down, 4 get-up, 5 surrender or flee) and a six-pose flee run. The Mounted
@@ -1266,19 +1269,27 @@ export class SpritePicker {
                   ? 'scorched-walk'
                   : idle.sheet === 'unbound-idle-walk'
                     ? 'unbound-walk'
-                    : idle.sheet === 'on-foot' ||
-                        idle.sheet === 'idle-walk' ||
-                        // M31a: the Stage 4 cast's separate WALK sheets.
-                        idle.sheet === 'idle' ||
-                        idle.sheet === 'resolve'
-                      ? 'walk'
-                      : idle.sheet === 'foot'
-                        ? this.has(`${base}.foot-walk`)
-                          ? 'foot-walk'
-                          : 'walk'
-                        : idle.sheet === 'idle-run' && this.has(`${base}.run`)
-                          ? 'run'
-                          : null;
+                    : // Guo 2026-12-06: Kael in Burdened Resolve (jacket tied round the
+                      // waist) and Garran without the Hookstaff, once their walks arrive
+                      // (codex_prompts_missing_walking.md); until then the WALK sheet and
+                      // the DEFENSE guard poses.
+                      idle.sheet === 'resolve' && this.has(`${base}.resolve-walk`)
+                      ? 'resolve-walk'
+                      : idle.sheet === 'defense' && this.has(`${base}.disarmed-walk`)
+                        ? 'disarmed-walk'
+                        : idle.sheet === 'on-foot' ||
+                            idle.sheet === 'idle-walk' ||
+                            // M31a: the Stage 4 cast's separate WALK sheets.
+                            idle.sheet === 'idle' ||
+                            idle.sheet === 'resolve'
+                          ? 'walk'
+                          : idle.sheet === 'foot'
+                            ? this.has(`${base}.foot-walk`)
+                              ? 'foot-walk'
+                              : 'walk'
+                            : idle.sheet === 'idle-run' && this.has(`${base}.run`)
+                              ? 'run'
+                              : null;
           const ownMeta = own ? this.has(`${base}.${own}`) : undefined;
           if (own && ownMeta) return s(own, loop(ownMeta, frame, 9));
         }
@@ -1373,19 +1384,31 @@ export class SpritePicker {
         if (react === 'hit') return s(react, 4);
         return s(react, f.stateFrame < f.stun / 2 ? 4 : 5);
       case MoveState.Flee: {
-        // M31a: a rival's withdrawal plays the WITHDRAW sheet once and holds its last cell.
-        if (RIVALS.has(art) && this.has(`${base}.withdraw`))
-          return s('withdraw', Math.min(5, Math.floor(f.stateFrame / 24)));
+        // M31a: a rival withdraws. Guo 2026-12-06: the whole WITHDRAW sheet (turning, then
+        // kneeling to treat or shield someone) played while she slid off and its last pose
+        // was held, so the legs never moved. The sim moves the rival from the first frame,
+        // so only its turn (WITHDRAW 0) plays; then it walks off on its WALK cycle.
+        if (RIVALS.has(art)) {
+          const walk = this.has(`${base}.walk`);
+          if (walk && f.stateFrame >= RIVAL_TURN_FRAMES)
+            return s('walk', loop(walk, frame, RIVAL_WALK_FPS));
+          if (this.has(`${base}.withdraw`)) return s('withdraw', 0);
+        }
         // M22: a six-pose flee run where delivered (drawn facing right like every cell).
         const run = this.has(`${base}.flee`) ?? this.has(`${base}.foot-flee`);
         if (run) return s(this.has(`${base}.flee`) ? 'flee' : 'foot-flee', loop(run, frame, 12));
         const cell = loop(undefined, frame, 8, exit.flee);
         // M31a: the Stage 4 crew have no flee sheet: they hurry off on their walk cycle.
+        // Guo 2026-12-06: so do the Storm roles (before, they held IDLE-WALK 2 and slid);
+        // the Relief Snatcher runs on its RUN cycle, and a kit with neither steps through
+        // the walk poses of its idle sheet.
         const walk = this.has(`${base}.walk`);
+        const runCycle = this.has(`${base}.run`);
         return (
           s(exitSheet, cell, !FLEE_DRAWN_RIGHT.has(art)) ??
-          s('idle-walk', 2) ??
-          (walk ? s('walk', loop(walk, frame, 12)) : null)
+          (walk ? s('walk', loop(walk, frame, 12)) : null) ??
+          (runCycle ? s('run', loop(runCycle, frame, 12)) : null) ??
+          s(idle.sheet, loop(undefined, frame, 8, idle.walk))
         );
       }
       case MoveState.Surrender:

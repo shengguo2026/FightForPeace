@@ -144,10 +144,42 @@ describe('M31a Stage 4 art', () => {
         cell: 5,
         drawnLeft: false,
       });
+      // Guo 2026-12-06: the rival turns (WITHDRAW 0), then walks off with its legs
+      // alternating (WALK cycle), never holding one WITHDRAW pose while it moves.
       const w = enemy(id, MoveState.Flee);
+      w.stateFrame = 0;
+      expect(pick.fighter(w, 0)).toEqual({
+        sheet: `enemy.${id}.sheet.withdraw`,
+        cell: 0,
+        drawnLeft: false,
+      });
       w.stateFrame = 200;
-      expect(pick.fighter(w, 0)!.sheet).toBe(`enemy.${id}.sheet.withdraw`);
+      const walk = [0, 5, 10, 15, 20, 25].map((t) => pick.fighter(w, t)!);
+      expect(walk.every((c) => c.sheet === `enemy.${id}.sheet.walk`)).toBe(true);
+      expect(new Set(walk.map((c) => c.cell)).size).toBe(6);
     }
+  });
+
+  test('every enemy kit steps through a cycle while it walks or flees, never one held pose', () => {
+    // Guo 2026-12-06 (lesson T1): the Storm roles slid off on IDLE-WALK 2, the Snatcher had
+    // no flee pose, and the rivals held a WITHDRAW pose while they moved.
+    const held: string[] = [];
+    for (const kit of ENEMIES) {
+      // The M24 Lab kits without art of their own draw as placeholder boxes.
+      if (pick.fighter(enemy(kit.id, MoveState.Idle), 0) === null) continue;
+      for (const state of [MoveState.Walk, MoveState.Flee]) {
+        const f = enemy(kit.id, state);
+        f.stateFrame = 200;
+        const cells = new Set<string>();
+        for (let t = 0; t < 60; t += 2) {
+          const s = pick.fighter(f, t);
+          expect(s, `${kit.id} state ${state}`).not.toBeNull();
+          cells.add(`${s!.sheet}#${s!.cell}`);
+        }
+        if (cells.size < 2) held.push(`${kit.id} state ${state}: ${[...cells].join(' ')}`);
+      }
+    }
+    expect(held).toEqual([]);
   });
 
   test('the Bike Pursuer rides its mounted sheets until it dismounts', () => {
