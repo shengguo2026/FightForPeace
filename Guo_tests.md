@@ -2521,3 +2521,34 @@ pnpm dev
 2. **Garran** (`http://localhost:5173/?stage=3&difficulty=medium`, play to Garran): take his Hookstaff (hit him until he drops it, then pick it up with **J**). He walks toward you in a guard with empty hands, legs alternating, no gliding.
 3. **Feinter and Caller** (`http://localhost:5173/?stage=storm&difficulty=medium`): the Rainstep Feinter (two batons) and the Crew Caller (walking stick) walk in with six-step walks, legs alternating. Capture Mara while they are still up: they walk off the same way.
 4. **Glasshouse Runner** (`http://localhost:5173/?stage=2&difficulty=medium`, the glasshouse rooms): she runs toward you with her legs alternating (no gliding), the same size as when she stands.
+
+## Saves in your user folder, safe across releases (0.31.2, 2026-12-06)
+
+What's new: the portable release no longer keeps its saves inside the game folder. The local game server now saves profiles, settings, controls and progress to **`%LOCALAPPDATA%\FightForPeace\saves`** (for example `C:\Users\ABC\AppData\Local\FightForPeace\saves`), so a new release unzipped into a new `FightForPeace-<version>` folder finds your progress. On the first start, the game copies the saves of the most recently played older `FightForPeace-*` folder next to it (or of its own `saves` folder) into the new place, once; the old files stay as a backup and a `MIGRATED-FROM.txt` note says where they came from. The console window and `logs\server.log` print the save folder at every start; the environment variable `FFP_SAVES_DIR` picks another folder. `pnpm dev` is unchanged (it saves in the browser).
+
+### Get and build the release
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm release
+explorer release
+```
+
+(Before the merge, use `claude/project-thread-cpjhy6` instead of `main` in the checkout and pull lines.)
+
+### Test steps
+
+Use a test folder, for example `C:\Games`, and an older release zip you already have (for example `FightForPeace-0.31.2.zip` from an earlier `pnpm release`, or the GitHub release) that has a played profile in its `saves` folder. If you have no older zip, step 1 can be done with the new zip: start it once, then move the folder `%LOCALAPPDATA%\FightForPeace\saves` into the game folder as `saves`, delete `%LOCALAPPDATA%\FightForPeace`, and rename the game folder to `FightForPeace-0.31.1`.
+
+1. **Old saves exist:** unzip the old release to `C:\Games\FightForPeace-<old version>`, start it with `start.bat`, play until Continue appears in the village, close the console window. Check that `C:\Games\FightForPeace-<old version>\saves` has `.json` files.
+2. **First start of the new version:** unzip `release\FightForPeace-0.31.2.zip` (the one you just built) into `C:\Games` next to the old folder and double-click its `start.bat`. The console shows *Copied the saves from C:\Games\FightForPeace-<old version>\saves to C:\Users\<you>\AppData\Local\FightForPeace\saves* and *Saves: C:\Users\<you>\AppData\Local\FightForPeace\saves*.
+3. **Progress kept:** in the browser your profile is there and Continue works. The village corner says *Saves: your user folder*; Settings > Profile Data says *your user folder on this computer (Windows: %LOCALAPPDATA%\FightForPeace\saves)*.
+4. **New place on disk:** press **Win+R**, type `%LOCALAPPDATA%\FightForPeace\saves`, Enter: the profile `.json` files and `MIGRATED-FROM.txt` are there. The old folder's `saves` is still there, untouched.
+5. **Saving goes to the new place:** play a little further (reach a new checkpoint), close the console. The files in `%LOCALAPPDATA%\FightForPeace\saves` have a new time; the new game folder has no `saves` folder.
+6. **Next release:** delete the new game folder entirely, unzip the same zip again (as if it were the next release) and start it. No *Copied the saves* line this time; your profile and Continue are still there.
+7. **Only once:** in Settings > Profile Data delete your profiles, close and start again: they do not come back from the old folder.
+8. **Languages:** switch to 中文 and Deutsch: the village corner and Settings > Profile Data show the new save place without cut-off text.
