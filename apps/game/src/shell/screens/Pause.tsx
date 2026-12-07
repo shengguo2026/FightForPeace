@@ -17,6 +17,7 @@ type Item =
   | 'objective'
   | 'restart'
   | 'suspend'
+  | 'takePlace'
   | 'village'
   | 'secrets'
   | 'guide'
@@ -340,6 +341,12 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
             </>
           ) : null}
           {run ? item('restart', t('pause.restart'), () => ask('restart')) : null}
+          {shell.net.reassignOffered()
+            ? item('takePlace', t('m32c.takePlace'), () => {
+                shell.net.takePlace();
+                shell.resume();
+              })
+            : null}
           {run && shell.screen.value === 'game' && shell.suspendOffered()
             ? item('suspend', t('m32c.suspend'), () => shell.suspendRun())
             : null}

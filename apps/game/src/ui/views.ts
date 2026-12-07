@@ -64,6 +64,7 @@ import {
   type StageResults,
   type World,
   lockCount,
+  stage5Ledgers,
 } from '@ffp/sim';
 import {
   ACTION_NAMES,
@@ -841,6 +842,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     notice,
     ...(pip ? { pip } : {}),
     ...(run.remix ? { remix: true } : {}),
+    ...stage5LedgerStrip(world),
   };
   const prev = lab.stage.value;
   if (JSON.stringify(prev) !== JSON.stringify(next)) lab.stage.value = next;
@@ -927,6 +929,34 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     epilogueIds: [...r.epilogue],
   };
   lab.results.value = view;
+}
+
+/** M32c: the Stage 5 ledger strip of the HUD (icon states and the screen-reader text). */
+function stage5LedgerStrip(world: World): Pick<StageHudView, 'ledgers'> {
+  const run = world.run;
+  const def = run ? STAGES[run.stage] : undefined;
+  if (!run || def?.id !== 'stage5') return {};
+  const l = stage5Ledgers(run, def);
+  if (!l) return {};
+  const reserve = l.reserve.some((c) => c.state === 'lost' || c.state === 'contested')
+    ? 1
+    : l.reserve.some((c) => c.state === 'recovered')
+      ? 2
+      : 0;
+  const warning = !l.warning ? 0 : l.perimeter === 'strained' ? 1 : 2;
+  const committed = l.anchors.filter((a) => a.state === 'committed').length;
+  const evidence =
+    l.anchors.length > 0 && committed === l.anchors.length
+      ? 2
+      : l.anchors.some((a) => a.state !== 'identified')
+        ? 1
+        : 0;
+  const text = t('m32c.ledgerAnnounce', {
+    reserve: t(`m32c.ledgerState.reserve.${reserve}` as TextId),
+    warning: t(`m32c.ledgerState.warning.${warning}` as TextId),
+    evidence: t(`m32c.ledgerState.evidence.${evidence}` as TextId),
+  });
+  return { ledgers: { reserve, warning, evidence, text } };
 }
 
 /** M31b: per world, the Stage 4 story moments already captioned and the one on screen. */

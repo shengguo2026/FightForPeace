@@ -24,6 +24,8 @@ export interface Volumes {
   voice: number;
   ambience: number;
   interface: number;
+  /** M32c (Stage 5 §18.3): the warning bells, on their own level (absent: the effects level). */
+  bell?: number;
 }
 
 /**
@@ -45,7 +47,7 @@ export class AudioEngine {
   readonly mixer = new SfxMixer();
   private ctx: AudioContext | null = null;
   private buses: Record<
-    'master' | 'music' | 'duck' | 'sfx' | 'voice' | 'ambience' | 'ui',
+    'master' | 'music' | 'duck' | 'sfx' | 'voice' | 'ambience' | 'ui' | 'bell',
     GainNode
   > | null = null;
   private buffers = new Map<string, Promise<AudioBuffer | null>>();
@@ -96,6 +98,7 @@ export class AudioEngine {
           voice: g(),
           ambience: g(),
           ui: g(),
+          bell: g(),
         };
         b.master.connect(this.ctx.destination);
         b.duck.connect(b.master);
@@ -104,6 +107,7 @@ export class AudioEngine {
         b.sfx.connect(b.master);
         b.voice.connect(b.master);
         b.ui.connect(b.master);
+        b.bell.connect(b.master);
         this.buses = b;
         this.applyVolumes();
       }
@@ -137,6 +141,7 @@ export class AudioEngine {
     set(b.voice, this.volumes.voice);
     set(b.ambience, this.volumes.ambience);
     set(b.ui, this.volumes.interface);
+    set(b.bell, this.volumes.bell ?? this.volumes.effects);
   }
 
   /** The video soundtrack level (cinematic clips carry their own ambience). */
@@ -265,11 +270,16 @@ export class AudioEngine {
   }
 
   /** A sound through the priority mix (returns whether it plays). */
-  sfx(id: string, category: SfxCategory, opts: { distance?: number; own?: boolean } = {}): boolean {
+  sfx(
+    id: string,
+    category: SfxCategory,
+    opts: { distance?: number; own?: boolean; bell?: boolean } = {},
+  ): boolean {
     if (!this.ctx || !this.buses || this.ctx.state !== 'running') return false;
     const now = performance.now();
     const ms = 400;
-    const d = this.mixer.trigger({ id, category, ms, ...opts }, now);
+    const { bell: _bell, ...mix } = opts;
+    const d = this.mixer.trigger({ id, category, ms, ...mix }, now);
     if (!d.play) return false;
     if (d.steal !== undefined) {
       try {
@@ -282,8 +292,9 @@ export class AudioEngine {
     if (d.duck) this.duck(d.duck.gain, d.duck.ms);
     this.played.push(`sfx:${id}`);
     const ctx = this.ctx;
-    const bus =
-      category === 'ui'
+    const bus = opts.bell
+      ? this.buses.bell
+      : category === 'ui'
         ? this.buses.ui
         : category === 'ambience'
           ? this.buses.ambience

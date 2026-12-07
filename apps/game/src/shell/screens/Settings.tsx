@@ -233,7 +233,8 @@ export function AudioPanel({ shell }: { shell: Shell }) {
       | 'volumeEffects'
       | 'volumeVoice'
       | 'volumeAmbience'
-      | 'volumeInterface',
+      | 'volumeInterface'
+      | 'volumeBell',
     label: TextId,
     first = false,
   ) => (
@@ -255,6 +256,7 @@ export function AudioPanel({ shell }: { shell: Shell }) {
       {volume('volumeVoice', 'settings.volumeVoice')}
       {volume('volumeAmbience', 'settings.volumeAmbience')}
       {volume('volumeInterface', 'settings.volumeInterface')}
+      {volume('volumeBell', 'm32c.volumeBell')}
       <Hint id="settings.audioHint" />
       <NowPlaying />
     </>

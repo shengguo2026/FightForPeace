@@ -6,7 +6,14 @@ import {
   type SfxCategory,
 } from '@ffp/platform';
 import { BranchOutcome, RiderState, RunEvent, type Pursuit } from '@ffp/sim';
+import { signal } from '@preact/signals';
 import { audio } from './audio';
+
+/**
+ * M32c (Stage 5 §18.3): the caption of the last meaningful Stage 5 sound (the bell, the
+ * reserve, Rovan's withdrawal...): its stinger key and when it played (ms).
+ */
+export const soundCaption = signal<{ key: string; at: number } | null>(null);
 
 const RUN_SOUNDS: Partial<Record<number, string>> = {
   [RunEvent.Checkpoint]: 'sfx.run.checkpoint',
@@ -202,7 +209,19 @@ export function playStage5Stingers(
 ): void {
   for (const e of events) {
     const id = stage5Stinger(e, beat);
-    if (id) audio.sfx(id, 'ui');
+    // The warning stinger carries the near bell: it plays on the Bell level (§18.3).
+    if (id) {
+      audio.sfx(id, 'ui', id === STAGE5_STINGERS.warning ? { bell: true } : {});
+      caption(id);
+    }
   }
-  if (dismounts > 0) audio.sfx(STAGE5_STINGERS.dismount, 'ui');
+  if (dismounts > 0) {
+    audio.sfx(STAGE5_STINGERS.dismount, 'ui');
+    caption(STAGE5_STINGERS.dismount);
+  }
+}
+
+function caption(id: string): void {
+  const key = Object.entries(STAGE5_STINGERS).find(([, v]) => v === id)?.[0];
+  if (key) soundCaption.value = { key, at: performance.now() };
 }

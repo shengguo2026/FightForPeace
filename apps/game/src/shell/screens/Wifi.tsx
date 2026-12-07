@@ -311,7 +311,7 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
             <span class="ffp-hint">{t('net.difficultyHost')}</span>
           </p>
         )}
-        {lobby.stage === 'stage4' ? (
+        {lobby.stage === 'stage4' || lobby.stage === 'stage5' ? (
           <NetAids aids={lobby.aids ?? 0} host={host} shell={shell} />
         ) : null}
         <p class="ffp-hint">
@@ -410,6 +410,20 @@ export function NetOverlay({ shell }: { shell: Shell }) {
             ? t('net.partnerGrace', { n: other + 1 })
             : t('net.partnerProxy', { n: other + 1 })}
         </span>
+        {v.reassign === 'offer' ? (
+          <div style={{ pointerEvents: 'auto', marginTop: '6px' }}>
+            <Button
+              label={t('m32c.takePlace')}
+              detail={t('m32c.takePlaceHint')}
+              testId="net-take-place"
+              onPress={() => net.takePlace()}
+            />
+          </div>
+        ) : v.reassign !== 'none' ? (
+          <div class="ffp-hint" data-testid={`net-reassign-${v.reassign}`}>
+            {t(v.reassign === 'active' ? 'm32c.reassignActive' : 'm32c.reassignPending')}
+          </div>
+        ) : null}
         {v.standby ? (
           <div class="ffp-hint" data-testid="net-standby">
             {t('net.rejoinHere', {

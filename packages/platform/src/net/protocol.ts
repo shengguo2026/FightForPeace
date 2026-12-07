@@ -15,7 +15,7 @@ import manifest from '../assets/manifest.json';
  * player (`absent`), authority migration (`promoted`), and the way back (`rejoin`,
  * `back`). Bump NET_PROTOCOL whenever a message changes.
  */
-export const NET_PROTOCOL = 3;
+export const NET_PROTOCOL = 4;
 
 /** What two copies of the game compare before readiness (spec §18.2). */
 export interface Compat {

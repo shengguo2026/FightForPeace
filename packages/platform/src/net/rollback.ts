@@ -65,6 +65,8 @@ export type NetLogEvent =
   | 'credit'
   | 'link-down'
   | 'link-up'
+  | 'reassign'
+  | 'reassign-end'
   | 'end';
 
 export interface NetLogEntry {
@@ -125,6 +127,11 @@ export interface NetStats {
   maxRollback: number;
 }
 
+/** M32c: whether the absence's hero is driven by the present player on frame `f`. */
+function reassigned(a: Absence, f: number): boolean {
+  return a.reassign !== undefined && f >= a.reassign && f < a.handover && f >= a.from && f < a.to;
+}
+
 /** One stretch of frames in which a player is missing (their hero follows the proxy). */
 interface Absence {
   from: number;
@@ -132,6 +139,11 @@ interface Absence {
   to: number;
   /** From this frame on, control is being handed back: guarded neutral only. */
   handover: number;
+  /**
+   * M32c Historical Role Reassignment: from this frame until the hand-back the present
+   * player's own input drives the absent hero and their own hero rests (Infinity: never).
+   */
+  reassign?: number;
 }
 
 /**
@@ -221,6 +233,8 @@ export class RollbackSession<S> {
   private lastDelayReview: number;
   private lastAbsentNotice = -Infinity;
   private pendingBack: number | null = null;
+  /** M32c: the present player accepted the reassignment; it starts at a safe moment. */
+  private pendingReassign = false;
   private readonly courtesy: number;
 
   constructor(private readonly o: RollbackOptions<S>) {
@@ -345,6 +359,11 @@ export class RollbackSession<S> {
 
   private resolve(slot: number, f: number): FrameInput {
     const a = this.absenceAt(slot, f);
+    const mate = slot === 0 ? 1 : 0;
+    // M32c: under reassignment the present player drives the absent hero; theirs rests.
+    if (a && reassigned(a, f)) return this.inputs[mate].get(f) ?? this.predict(mate, f);
+    const b = this.absenceAt(mate, f);
+    if (b && reassigned(b, f)) return IDLE;
     if (a) return this.o.hooks.proxy(slot, f - a.from, f >= a.handover);
     const i = this.inputs[slot]!.get(f);
     if (i) return i;
@@ -391,6 +410,7 @@ export class RollbackSession<S> {
     // Holds and countdowns show the last frame both games agree on.
     if (this.phase === 'hold' || this.phase === 'countdown') this.rewindToConfirmed();
     this.maybeHandBack(now);
+    this.maybeReassign();
     const want = steps > 0 ? steps + this.catchUp(this.o.hooks.frame()) : 0;
     if (want > 0 && this.phase === 'run') this.reviewFrames += 1;
     for (let i = 0; i < want; i += 1) {
@@ -647,14 +667,67 @@ export class RollbackSession<S> {
     if (this.pendingBack === null) this.pendingBack = now;
   }
 
+  // --- M32c Historical Role Reassignment -------------------------------------------------
+
+  /**
+   * The present player takes the absent partner's hero (Stage 5 §19.2): accepted now, it
+   * starts at that hero's next safe actionable moment and ends with the hand-back. Only the
+   * authority, with the partner missing, can take it.
+   */
+  requestReassign(): boolean {
+    if (!this.authority || !this.partnerAbsent || this.reassigning) return false;
+    this.pendingReassign = true;
+    return true;
+  }
+
+  /** Whether the reassignment was accepted and waits for the safe moment. */
+  get reassignPending(): boolean {
+    return this.pendingReassign;
+  }
+
+  /** Whether the present player drives the absent partner's hero now. */
+  get reassigning(): boolean {
+    const list = this.absences[this.other];
+    const a = list[list.length - 1];
+    return !!a && reassigned(a, this.o.hooks.frame());
+  }
+
+  /** Frames the current reassignment has lasted (0: none). */
+  reassignFrames(): number {
+    const list = this.absences[this.other];
+    const a = list[list.length - 1];
+    const f = this.o.hooks.frame();
+    return a && reassigned(a, f) ? f - a.reassign! : 0;
+  }
+
+  private maybeReassign(): void {
+    if (!this.pendingReassign) return;
+    if (!this.authority || !this.partnerAbsent) {
+      this.pendingReassign = false;
+      return;
+    }
+    // A hold waits: the reassignment starts once play runs again.
+    if (this.phase !== 'run') return;
+    const p = this.other;
+    if (!this.o.hooks.actionable(p)) return;
+    this.pendingReassign = false;
+    const a = this.absences[p][this.absences[p].length - 1]!;
+    // Never earlier than a frame that is already settled.
+    const f = Math.max(this.o.hooks.frame(), this.confirmed + 1);
+    a.reassign = f;
+    this.record('reassign', p, f);
+  }
+
   private maybeHandBack(now: number): void {
     if (this.pendingBack === null || !this.authority || !this.partnerAbsent) return;
     if (this.phase !== 'run' && this.phase !== 'countdown') return;
     const p = this.other;
     if (!this.o.hooks.actionable(p) && now - this.pendingBack < RETURN_WAIT_MS) return;
     this.pendingBack = null;
+    this.pendingReassign = false;
     const s = this.o.hooks.frame();
     const a = this.absences[p][this.absences[p].length - 1]!;
+    if (a.reassign !== undefined && a.reassign < s) this.record('reassign-end', p, s);
     const control = s + RETURN_LEAD + this.delay;
     a.to = control;
     a.handover = s;

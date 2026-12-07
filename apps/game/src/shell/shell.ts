@@ -1362,7 +1362,7 @@ export class Shell {
         timeFrames: results.stats.frames,
         labels: this.runLabels(
           results.cheatAssisted,
-          !!this.continued.value || (results.startBeat > 0 && !practice),
+          !!this.continued.value || (results.startBeat > 0 && !practice) || this.net.overLimit,
           practice,
           heroes,
         ),
@@ -1523,6 +1523,7 @@ export function applyPresentation(s: Profile['settings']): void {
     voice: s.volumeVoice / 100,
     ambience: s.volumeAmbience / 100,
     interface: s.volumeInterface / 100,
+    bell: s.volumeBell / 100,
   });
   presentation.reducedFlashing = s.reducedFlashing;
   presentation.reducedShake = s.reducedShake;

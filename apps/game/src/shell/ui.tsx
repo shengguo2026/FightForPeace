@@ -24,6 +24,7 @@ export const SHELL_CSS = `
 .ffp-choice .ffp-value { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .ffp-scope { display: inline-block; font-size: 0.7em; padding: 1px 8px; border-radius: 99px; border: 1px solid currentColor; opacity: 0.8; margin-left: 10px; }
 .ffp-hint { font-size: 0.85em; opacity: 0.75; }
+.ffp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .ffp-table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; }
 .ffp-table th, .ffp-table td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
 .ffp-table th { font-weight: 600; white-space: nowrap; }
