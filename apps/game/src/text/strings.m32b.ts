@@ -105,6 +105,7 @@ export const M32B_EN = {
   'm25.case.qiao-mallet': 'Qiao Lan’s mallet',
   'm25.case.warning-component': 'The original warning catch',
   'secrets.notApplicable': 'Not Applicable in This Stage',
+  'm32b.case.seal': 'Collected: hold Interact to seal it before you go on',
 
   // Rewards (§15.3).
   'reward.emblem.warning-bell': 'Warning Bell',
@@ -250,6 +251,7 @@ export const M32B_ZH = {
   'm25.case.qiao-mallet': '乔岚的木槌',
   'm25.case.warning-component': '原警钟机括',
   'secrets.notApplicable': '本关不适用',
+  'm32b.case.seal': '已收集：按住互动键封存后才能继续',
   'reward.emblem.warning-bell': '警钟',
   'reward.title.keeper-of-the-first-warning': '初警守望者',
   'm21.whatsNew.two-defenders.title': '两位守卫者',
@@ -452,6 +454,7 @@ export const M32B_DE = {
   'm25.case.qiao-mallet': 'Qiao Lans Holzhammer',
   'm25.case.warning-component': 'Die ursprüngliche Warnmechanik',
   'secrets.notApplicable': 'In dieser Stage nicht anwendbar',
+  'm32b.case.seal': 'Eingesammelt: Interaktion halten und versiegeln, bevor es weitergeht',
   'reward.emblem.warning-bell': 'Warnglocke',
   'reward.title.keeper-of-the-first-warning': 'Hüter der ersten Warnung',
   'm21.whatsNew.two-defenders.title': 'Zwei Verteidiger',

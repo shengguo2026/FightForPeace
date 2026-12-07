@@ -137,6 +137,8 @@ NPCS = {
     "reserve": (None, "NPC-S5-RESERVE-WALK", None, 290),
     "evacuees": (None, "NPC-S5-EVACUEES-WALK", None, 290),
     "clerks": (None, "NPC-S5-CLERKS-WALK", "NPC-S5-CLERKS-STATES", 290),
+    # M32b (Guo 2026-12-07): the three People groups' Secure / Strained poses.
+    "people": (None, None, "NPC-S5-PEOPLE-STATES", 290),
 }
 PROPS3 = ["WEAPONS", "FOOD", "EVIDENCE", "ENTRANCE", "RESERVE", "STOREHOUSE", "GATE"]
 VEH2 = ["WAGON", "HORSES"]
