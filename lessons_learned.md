@@ -1,6 +1,6 @@
 # Lessons learned (Stages 1–3, M0–M26)
 
-This file records every step we missed or had to correct compared with the original plan, so the prompt files and specs for Stages 4–8, the Curated Missions and the other modes don't repeat them. Read it, then run the **pre-flight checklist** at the end before writing any new stage's prompt files.
+This file records every step we missed or had to correct compared with the original plan, so the prompt files and specs for Stages 4–8, the Curated Missions and the other modes don't repeat them. Read it, then run the **pre-flight checklist** (after section M) before writing any new stage's prompt files.
 
 Each lesson has four parts: **what happened**, **where it was caught**, **the fix**, and **the rule** to follow from now on.
 
@@ -378,7 +378,9 @@ M27 put every Stage 3 weapon, bandit role, Garran Voss, the quarry scenery and t
 - **Rule now:** draw code asks `this.art.has(sheet)`, never `this.textures.exists(sheet)` directly, for hero and enemy sheets, so a sheet that is not loaded yet starts loading and holds the simulation instead of silently drawing a greybox.
 - **Online games load everything first:** holding one computer's simulation cost resyncs, and so did a sheet decoded mid-match or during a rejoin on CI (the main thread stalls, the other computer runs on). Online, the Wi-Fi screen loads every sheet, and Host and Connect stay disabled ("Loading art…") until they are in (`onlineArt.ts`), before any link exists; matches do not hold for art.
 
+---
 
+## Pre-flight checklist: before writing any new stage's prompt files
 
 Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4 starts only after its spec readiness review.
 
@@ -421,6 +423,10 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 23. The stage's sound effects are coded recipes in `packages/platform/src/media/` (one per sound the stage plays, its own Lab group), Guo has listened to them in the Lab, and the prompt files list no sound effects for an outside generator (J1).
 24. Life recovery items are taken by walking over them and every other item only with the Grab button (T3); the spec names any approved exception, and the systems milestone has a test for both halves of the rule.
 25. Every new weapon **and every new mount** (horse, motorbike, boat or any other ride) of the stage, mission or mode is prompted for **every hero the hero picker can offer**, not only for the heroes the story uses there: the **four main heroes in their two outfits each** (the Stage 3 outfit and the base outfit of Stages 1 and 2) and **every other hero (historical, guest or unlockable, such as Lin Lan) in their one outfit**. Store preview outfits are not included. Weapons get stance/attack sheets and an armed walk; mounts get the mount, ride, mounted attack and dismount sheets. The coverage matrix shows the full heroes × outfits × weapons and mounts grid, and a hero added later gets the sheets for every earlier weapon and mount in the same prompt file that adds them (U1).
+
+**Phase A of every milestone (the core systems or curated DLC part, as M32a was)**
+
+26. The **Phase A scale check** (lesson W2, eight steps) is done before the Phase A pull request is opened, and its result table is in the PR description. No Phase A art import is merged without it.
 
 ## N · Found while building the Stage 3 journey (M28)
 
@@ -633,5 +639,43 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 - **What happened:** the Stage 5 importer fitted Sheng Guo, Liang Zhen and each raider once from idle cell 0 and gave every sheet that scale, trusting the prompts' "same scale on every sheet". The generator did not keep it: Sheng's attack sheets came out about 25 % larger than his idle, Liang's staff and hook sheets 20 % smaller, the raiders' attack and hit sheets 10 to 15 % larger. Guo saw everyone grow when moving or hit and shrink with a weapon, and the Grain Bun drew at the 0.6 default, as big as a head.
 - **Caught:** Guo's Lab test of 0.32.0 (2026-12-06).
 - **Fix:** `fit_head_scale.py` takes key prefixes (`hero.liang-zhen.`, `enemy.rovan.`); every Stage 5 sheet was measured (head size, and standing height for walks) and checked by eye in strips beside idle; 87 scales went into `size_fixes.py`. The Stage 5 props got `PROP_SCALE` entries.
-- **Rule:** an art import is not done until every new character's sheets were measured against its idle with `fit_head_scale.py` and looked at side by side; never assume a batch keeps one size. Every new pickup gets a `PROP_SCALE` entry.
+- **Rule:** (now part of the Phase A scale check, W2) an art import is not done until every new character's sheets were measured against its idle with `fit_head_scale.py` and looked at side by side; never assume a batch keeps one size. Every new pickup gets a `PROP_SCALE` entry.
 
+## W · Character and item scale: the recurring problem, and the Phase A scale check (2026-12-06)
+
+Scale went wrong in every stage so far, each time after a new batch of art was imported, and each time Guo found it in a play test after the merge. The lessons are spread over B1, B2, B5, B6 and V4; this section puts them together and adds one fixed check for **Phase A** of every milestone. Future milestones are split into three phases, and Phase A builds the core of the stage or the curated DLC (systems, Lab rooms and the first import of its art, as M32a did). That is where new characters and props first get a draw size, so that is where the check runs.
+
+| When | What Guo saw | Cause | Lesson |
+| --- | --- | --- | --- |
+| M7, M11 (Stage 1–2) | heroes shrank with a weapon and grew when attacking | the generator does not keep "about 400 px tall" | B1 |
+| M10 | the handwheel on the floor twice as wide as in the hands | every floor prop drawn at one shared size | B2 |
+| 2026-11-18 (Stage 3) | heroes still grew when a fight started | scale taken from standing height, which a crouch, lean or raised arm changes | B5 |
+| 2026-11-18 | a boss looked smaller whenever he jumped | a crouch cell held for over a second | B6 |
+| M32a, first Lab test (Stage 5) | everyone grew when moving or hit and shrank with a weapon; the Grain Bun as big as a head | one scale per character taken from idle and trusted for the whole batch; no `PROP_SCALE` entry, so the 0.6 default | V4 |
+| M32a, second Lab test | Liang Zhen still grew when hit; Qiao Lan a head taller than the heroes | the HURT sheet stood 1.09 × idle after the first round of fixes; Qiao's reference cell was a crouch | W1 |
+| M33 art review | the Short Restraint Baton drawn at about 85 % of a figure's height | the prop sheet set it, and the prop sheet sets the size of every floor and hand sprite | B2, W1 |
+
+### W1 · The second M32a test found what the first round of measuring missed
+
+- **What happened:** after the 87 head-size scales of V4, Guo's second Lab test still found two errors. Liang Zhen's HURT sheet stood 1.09 × his idle height, so he still grew when hit; the first round had not listed the sheet. Qiao Lan's scale had been fitted from her pose 0, which is a crouch, so her standing poses and run drew a head taller than the heroes. On the art side, the Reedwater prop sheet (#007) drew the Short Restraint Baton at about 85 % of the scale figure's height; since every floor sprite and hand sheet copies the prop sheet, a wrong length there would have spread to every later picture.
+- **Caught:** Guo's second Lab test of 0.32.0 (2026-12-06) and Claude's review of Reedwater #007 (M33).
+- **Fix:** `size_fixes.py` gives `hero.liang-zhen.sheet.hurt` 0.93 and `npc.s5-qiao.sheet` / `npc.s5-qiao.walk` 0.72 / 0.75, which puts Qiao's standing poses at about 0.9 of Sheng's idle height. The baton was shortened at review to about 40 % of the figure, its in-hand size on the heroes' baton sheets (`APPROVED_VARIANTS.md`, #007).
+- **Rule:** three gaps in the old checks are closed by the Phase A scale check below:
+  - the head measure points at sheets, but a sheet it does not report is not proven right: hit, knockdown and thrown poses tilt the head, so **every** new sheet is looked at in a strip, not only the reported ones;
+  - the reference cell for a character's scale must be a **standing, upright** cell (never a crouch, guard, kneel or lean), and the character's height is then checked **against a main hero**, not only against its own idle;
+  - a prop's size is fixed on the **prop sheet** first: before any hand or floor picture is prompted, its length relative to a figure matches its in-hand size (B2).
+
+### W2 · The Phase A scale check
+
+- **Why Phase A:** every scale error so far was made when a new batch of art got its draw size (the import) and found only by Guo after the merge. Phase A is where that import happens, so the check moves the finding to before the pull request.
+- **When:** in Phase A of every milestone that imports or wires new character sheets or new pickups (stage, curated DLC, mission, mode or Remix). Also in a later phase that imports more of them; it then covers only the new keys. Pre-flight item 26.
+- **The check, in this order** (all from the repository root):
+  1. **List what is new.** Every new character key prefix (`hero.<id>.`, `hero.<id>.s3.` for the second outfit, `enemy.<id>.`, `npc.<id>.`) and every new pickup id (weapons, tools, food, drink, evidence). Write the list into the Phase A plan.
+  2. **Pick the reference cell.** For each new character, name the cell its scale comes from: standing, upright, full body, facing like idle. If idle cell 0 is a crouch, guard, kneel or lean (Qiao Lan), name another standing cell and say so in a comment in the importer. Give each character its target height against Mountain's idle (adult hero or enemy about 1.0, a smaller adult about 0.9, a child or a large boss by the spec), and note the target in the importer comment.
+  3. **Measure.** Install `numpy pillow opencv-python-headless` and run `python3 tools/art/fit_head_scale.py <every prefix from step 1>`. Every sheet it reports is a candidate, not a verdict (profile heads read about 10 % small).
+  4. **Look at every new sheet in a strip.** For each sheet, put idle (reference cell) and every cell of the sheet side by side at their draw scale on one ground line. Pass: the head is the same size within ±3 %, and walks and runs stand as tall as idle within ±3 %. Look hardest at the sheets that went wrong before: attack, move (walk, run, dash, jump), hit, hurt, knockdown, and every weapon stance and armed walk. A sheet whose cells differ from each other cannot be fixed with one scale and goes back for a redraw (B5).
+  5. **Line the cast up.** One picture with the idle of every new character at its draw scale beside Mountain's idle (and the other main heroes when the stage has them), on one ground line. Each stands at the target from step 2.
+  6. **Props.** Every new pickup id has an entry in `PROP_SCALE` (`apps/game/src/scenes/StageScene.ts`); none falls back to the 0.6 default. A weapon or tool on the floor is as long as it is in a hero's hand on the hero sheets (B2); food and drink sit at hand size, like the existing 0.26–0.32 entries. If the prop sheet itself shows the wrong length, the prop sheet is fixed before the hand and floor pictures are prompted.
+  7. **Record.** Every confirmed scale goes into `tools/art/size_fixes.py` with a one-line comment (sheet, measured ratio, date), never only into the manifest (B5). Re-run the importer and step 3 once: nothing new is reported, or each reported sheet has a note why it is right.
+  8. **Prove it in the game.** In the Lab, take one screenshot per new character with Mountain standing next to it in idle, walk, attack, hit and holding each weapon, and one with every new prop on the floor next to a hero. Add the same as a numbered step to the milestone's section in `Guo_tests.md` ("nobody grows or shrinks between idle, walk, attack and hit; every prop on the floor is as big as in the hand").
+- **Result in the PR:** the Phase A pull request carries a short table: sheets measured, sheets changed (old → new scale), the cast line-up and the prop screenshots, and any sheet sent back for a redraw.
