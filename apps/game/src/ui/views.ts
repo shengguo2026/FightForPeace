@@ -971,7 +971,8 @@ const CAPTION = new WeakMap<World, { seen: string[]; key: string; at: number }>(
 function stage4Caption(world: World): string {
   const run = world.run;
   const j = run?.journey;
-  if (!run || !j) return '';
+  // M32c: a Mission Remix tells no canonical story over the fight (S5-1).
+  if (!run || !j || run.remix) return '';
   const def = STAGES[run.stage]!;
   if (def.id !== 'stage4' && def.id !== 'stage5') return '';
   const flags = [

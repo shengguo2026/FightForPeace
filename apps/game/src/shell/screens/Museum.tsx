@@ -71,8 +71,8 @@ const BEST = {
   rescueStrained: 0,
   branchAnnex: 1,
   branchRecord: 1,
-  branchLedger: true,
-  branchWarning: true,
+  branchLedger: 1,
+  branchWarning: 1,
 };
 
 /**

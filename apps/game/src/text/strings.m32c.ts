@@ -391,7 +391,7 @@ export const M32C_ZH = {
   'museum.cinema.stage5.lifted-clear.name': '第五关：扶离险境',
   'museum.cinema.stage5.lifted-clear.desc': '在仓库平台，盛国扶起梁震，继续前行。',
   'museum.cinema.stage5.custody.name': '第五关：断路者落网',
-  'museum.cinema.stage5.custody.desc': '天刚亮，受损的警门前，罗万·凯斯被缚，伤口已包扎。',
+  'museum.cinema.stage5.custody.desc': '天刚亮，受损的警门前，罗万·凯斯被缚，已得到救治。',
   'museum.cinema.stage5.reckoning.name': '第五关：审判留下的',
   'museum.cinema.stage5.reckoning.desc': '清算之月：哀悼、货栈、证据、提议、裁决与离去。',
   'museum.cinema.stage5.both-truths.name': '第五关结局：两个真相',

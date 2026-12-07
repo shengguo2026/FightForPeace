@@ -177,6 +177,7 @@ export interface FfpDebugHook {
     diagnostics(): string[];
     /** M21: records a completed stage on the active profile (opens the next one). */
     completeStage(stage: string): void;
+    authenticate(stage: string): void;
     /** M21: the Move Preview state, or null. */
     preview(): { mode: string; landed: boolean[]; current: number; plays: number } | null;
     /** M21: the running stage's id, or null. */
