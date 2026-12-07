@@ -730,6 +730,7 @@ function restartStage(world: World): void {
   const fresh = newRun(run.stage, run.difficulty, 0);
   fresh.assist = run.assist;
   if (run.aids) fresh.aids = run.aids;
+  if (run.remix) fresh.remix = true;
   // M32b: the heroes the run started with return (a hand-over is undone by the restart).
   const picks = run.journey?.s5?.picks;
   if (picks && fresh.journey?.s5) {
@@ -764,8 +765,10 @@ export function setupStage(
   beat = 0,
   assist = false,
   aids = 0,
+  remix = false,
 ): void {
   world.run = newRun(stage, difficulty, beat);
+  if (remix) world.run.remix = true;
   // M31b: Guided Road Control is the pursuit's steering assistance.
   world.run.assist = assist || (aids & Aid.Road) !== 0;
   if (aids) world.run.aids = aids;

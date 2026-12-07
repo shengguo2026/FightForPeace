@@ -25,6 +25,13 @@ import {
   STAGE4_BRIEF_STILLS,
   STAGE4_ENDING,
   STAGE4_INTRO,
+  STAGE5_AFTER_BRIEF,
+  STAGE5_BRIEF_STILLS,
+  STAGE5_ENDING,
+  STAGE5_INTRO,
+  S5_REMIX_ENDING,
+  S5_REMIX_OPENING,
+  isStageRemix,
   type StoryState,
   campaignList,
 } from '@ffp/platform';
@@ -475,18 +482,30 @@ export function IntroScreen({ shell }: { shell: Shell }) {
   void locale.value;
   const s = shell.active.value?.settings;
   const intro = shell.stagePick.value.stage;
-  if (intro === 'stage2' || intro === 'stage3' || intro === 'storm' || intro === 'stage4')
+  // M32c: Stage 5 opens with Records under Lamplight (a Remix with its Remix card, S5-1).
+  const remix = isStageRemix(shell.stageMission());
+  if (
+    intro === 'stage2' ||
+    intro === 'stage3' ||
+    intro === 'storm' ||
+    intro === 'stage4' ||
+    intro === 'stage5'
+  )
     return (
       <Chapters
         shell={shell}
         defs={
-          intro === 'stage4'
-            ? STAGE4_INTRO
-            : intro === 'storm'
-              ? STORM_INTRO
-              : intro === 'stage3'
-                ? STAGE3_INTRO
-                : STAGE2_INTRO
+          intro === 'stage5'
+            ? remix
+              ? [S5_REMIX_OPENING]
+              : STAGE5_INTRO
+            : intro === 'stage4'
+              ? STAGE4_INTRO
+              : intro === 'storm'
+                ? STORM_INTRO
+                : intro === 'stage3'
+                  ? STAGE3_INTRO
+                  : STAGE2_INTRO
         }
         testId="intro"
         onDone={() => shell.go('briefing')}
@@ -506,6 +525,22 @@ export function IntroScreen({ shell }: { shell: Shell }) {
 }
 
 /**
+ * M32c: Stage 5's Two Defenders after the briefing (the transition into the corroborated
+ * past, §5.1), then readiness. A Remix has no reconstruction chapter (S5-1).
+ */
+export function ReconstructionScreen({ shell }: { shell: Shell }) {
+  void locale.value;
+  return (
+    <Chapters
+      shell={shell}
+      defs={STAGE5_AFTER_BRIEF}
+      testId="reconstruction"
+      onDone={() => shell.go('ready')}
+    />
+  );
+}
+
+/**
  * The ending cinematic over the finished stage (M13), chosen by the run's outcome. M22:
  * Stage 2's Community Recovery and Justice and Mystery Coda chapters, after its epilogue.
  */
@@ -519,17 +554,22 @@ export function EndingScreen({ shell }: { shell: Shell }) {
       {state.stage === 'stage2' ||
       state.stage === 'stage3' ||
       state.stage === 'storm' ||
-      state.stage === 'stage4' ? (
+      state.stage === 'stage4' ||
+      state.stage === 'stage5' ? (
         <Chapters
           shell={shell}
           defs={
-            state.stage === 'stage4'
-              ? STAGE4_ENDING
-              : state.stage === 'storm'
-                ? STORM_ENDING
-                : state.stage === 'stage3'
-                  ? STAGE3_ENDING
-                  : STAGE2_ENDING
+            state.stage === 'stage5'
+              ? state.remix
+                ? [S5_REMIX_ENDING]
+                : STAGE5_ENDING
+              : state.stage === 'stage4'
+                ? STAGE4_ENDING
+                : state.stage === 'storm'
+                  ? STORM_ENDING
+                  : state.stage === 'stage3'
+                    ? STAGE3_ENDING
+                    : STAGE2_ENDING
           }
           state={state}
           testId="ending"
@@ -637,9 +677,11 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
         : stage === 'stage2'
           ? STAGE2_BRIEF_STILLS[at]!
           : 's1-brief-01';
-  // M32b: Stage 5 over the Ledger Annex and the old trade entrance (its stills come in M32c).
+  // M32c (§18.1): Stage 5's two-layer briefing: the present orientation over the four
+  // contradictions, then the historical deployment over the old village before dawn.
   const s5 = stage === 'stage5';
-  const bgUrl = s5 ? `art/bg-s5-${at < 3 ? 'ledgerannex' : 'tradeentrance'}-far.webp` : ART(bg);
+  const remix = isStageRemix(shell.stageMission());
+  const bgUrl = s5 ? ART(STAGE5_BRIEF_STILLS[at]!) : ART(bg);
   return (
     <Screen bg={bgUrl} testId="briefing">
       <div
@@ -659,6 +701,12 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
       />
       {!done ? (
         <div style={{ position: 'absolute', bottom: '60px', left: '30%', right: '4%' }}>
+          {s5 ? (
+            <div class="ffp-hint" data-testid="briefing-layer" style={{ marginBottom: '6px' }}>
+              {t(at < 2 ? 'm32c.brief.present' : 'm32c.brief.historical')}
+              {remix ? ` · ${t('m32c.remixBanner')}` : ''}
+            </div>
+          ) : null}
           <div class="ffp-caption" data-testid="briefing-line" style={{ textAlign: 'left' }}>
             {speaker ? <b>{t('speaker.elder')}: </b> : null}
             {t(briefKey(stage, BRIEF[line]!))}
@@ -699,6 +747,22 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
                           : 'brief.objective',
               )}
             </p>
+            {s5 ? (
+              <>
+                <p class="ffp-hint" data-testid="briefing-responsibilities">
+                  {remix ? t('m32c.remixBanner') : t('m32c.brief.responsibilities')}
+                </p>
+                <div class="ffp-row" style={{ gap: '8px' }} data-testid="briefing-heroes">
+                  {heroes.map((h) => (
+                    <img
+                      src={ART(`select-${h}`)}
+                      alt={heroName(h)}
+                      style={{ height: '150px', objectFit: 'contain' }}
+                    />
+                  ))}
+                </div>
+              </>
+            ) : null}
             <h3>{t('play.loadout')}</h3>
             {heroes.map((h, slot) => (
               <Loadout heroId={h} slot={slot} shell={shell} />
@@ -712,10 +776,22 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
             ))}
             <Button
               label={t('common.next')}
-              onPress={() => shell.go('ready')}
+              onPress={() => shell.go(s5 && !remix ? 'reconstruction' : 'ready')}
               autofocus
               testId="briefing-continue"
             />
+            {s5 ? (
+              <Button
+                label={t('guide.bell.title')}
+                detail={t('m32c.guideDetail')}
+                testId="briefing-guide-bell"
+                onPress={() => {
+                  shell.guideChapter.value = 'bell';
+                  shell.guideFrom.value = 'briefing';
+                  shell.go('guide');
+                }}
+              />
+            ) : null}
             {stage === 'stage4' ? (
               <Button
                 label={t('guide.chain.title')}
@@ -761,6 +837,8 @@ export function ReadyScreen({ shell }: { shell: Shell }) {
   // M30: a mission played as a stage file (Storm over Qinglan) has its briefing again.
   const back = () =>
     shell.go(shell.missionPick.value && !shell.stageMission() ? 'heroes' : 'briefing');
+  // M32c: a Mission Remix shows its banner before the run starts.
+  const remixRun = isStageRemix(shell.stageMission());
   useNav(back, (e) => {
     const slot = Math.max(0, slotFor(shell, e));
     if (e.confirm) mark(slot);
@@ -782,6 +860,11 @@ export function ReadyScreen({ shell }: { shell: Shell }) {
             {t('common.player', { n: slot + 1 })} · {heroName(h)} {ready[slot] ? '✓' : ''}
           </p>
         ))}
+        {remixRun ? (
+          <p data-testid="ready-remix" style={{ color: '#9fd3ff' }}>
+            {t('m32c.remixBanner')}
+          </p>
+        ) : null}
         {shell.draftCheats() ? (
           <p data-testid="ready-cheat" style={{ color: '#ffb36b' }}>
             {t('hud.cheatAssisted')}

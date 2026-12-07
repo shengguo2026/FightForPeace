@@ -5,6 +5,7 @@ import { HudClusters } from './screens/Hud';
 import { PauseMenu } from './screens/Pause';
 import {
   BriefingScreen,
+  ReconstructionScreen,
   HeroesScreen,
   IntroScreen,
   EndingScreen,
@@ -94,6 +95,8 @@ export function ShellRoot({ shell, state }: { shell: Shell; state: LabState }) {
         return <IntroScreen shell={shell} />;
       case 'briefing':
         return <BriefingScreen shell={shell} />;
+      case 'reconstruction':
+        return <ReconstructionScreen shell={shell} />;
       case 'ready':
         return <ReadyScreen shell={shell} />;
       case 'settings':

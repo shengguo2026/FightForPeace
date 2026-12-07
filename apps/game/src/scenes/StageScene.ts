@@ -80,6 +80,7 @@ import {
   DismountWatch,
   playEventSounds,
   playStage4Stingers,
+  playStage5Stingers,
   playStormStingers,
 } from '../media/sounds';
 import { audio } from '../media/audio';
@@ -524,6 +525,14 @@ export class StageScene extends Phaser.Scene {
     // rival withdraws, seals ready, branch, and a hero's safe dismount on the broken road).
     if (snap.run && STAGES[snap.run.stage]?.id === 'stage4')
       playStage4Stingers(
+        events,
+        STAGES[snap.run.stage]?.beats[snap.run.beat]?.id ?? '',
+        this.dismounts.update(snap.generation, snap.pursuit),
+      );
+    // M32c: the Stage 5 stingers (checkpoint, reserve secured, Warning Raised, cleared, branch,
+    // Rovan withdraws, evidence committed, a dismount on the relay road).
+    if (snap.run && STAGES[snap.run.stage]?.id === 'stage5')
+      playStage5Stingers(
         events,
         STAGES[snap.run.stage]?.beats[snap.run.beat]?.id ?? '',
         this.dismounts.update(snap.generation, snap.pursuit),
@@ -1814,6 +1823,9 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
       // M31a: the Stage 4 Lab rooms (Stage 4 is played in the Stage 3 outfit). M31b: and
       // every arena of the Stage 4 journey.
       id.startsWith('lab-m31') ||
-      id.startsWith('s4-'))
+      id.startsWith('s4-') ||
+      // M32c (S5-5): the modern heroes play the Stage 5 Remix in the Stage 3 outfit (young
+      // Sheng and Liang have one outfit, so it changes nothing for them).
+      id.startsWith('s5-'))
   );
 }

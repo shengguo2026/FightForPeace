@@ -57524,6 +57524,13 @@
         "tool": "Codex image generation"
       }
     },
+    "story.stage5.keyart": {
+      "url": "art/shell/keyart-s5.webp",
+      "provenance": {
+        "source": "ui/KEYART-S5-TITLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "story.stage5.l01": {
       "url": "art/shell/s5-l01.webp",
       "provenance": {

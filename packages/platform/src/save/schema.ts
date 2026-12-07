@@ -97,6 +97,8 @@ export interface CheckpointRecord {
   loadout?: string[][];
   /** M31b: the run's Assisted aids (Aid bits of the simulation; absent: none). */
   aids?: number;
+  /** M32c: the Mission Mode package the run was started as (Canonical Replay, Remix). */
+  mission?: string;
 }
 
 export interface CheckpointCheats {
@@ -420,6 +422,9 @@ export function normalizeProfile(raw: unknown): Profile {
                   )
               : [],
             ...(num(cp.aids, 0) > 0 ? { aids: clamp(Math.round(num(cp.aids, 0)), 0, 7) } : {}),
+            ...(typeof cp.mission === 'string' && /^[a-z]+\.[a-z0-9-]+$/.test(cp.mission)
+              ? { mission: cp.mission }
+              : {}),
           }
         : null,
     missions: record(raw.missions, (v) =>

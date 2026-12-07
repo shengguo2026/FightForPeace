@@ -77,6 +77,8 @@ import {
   STAGE4_STORY_SHOTS,
   S4_MOMENTS,
   SQ_MOMENTS,
+  STAGE5_MOMENTS,
+  STAGE5_MOMENT_TRIGGERS,
 } from '@ffp/platform';
 import type { GameSession } from '../game';
 import {
@@ -831,7 +833,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   };
   notices[RunEvent.Rescued] = t('m28.rescued');
   const notice = age < NOTICE_FRAMES ? (notices[e.kind] ?? '') : '';
-  const pip = storyPip(world);
+  const pip = stage5Pip(world) ?? storyPip(world);
   const next: StageHudView = { active: true, prompts, story, notice, ...(pip ? { pip } : {}) };
   const prev = lab.stage.value;
   if (JSON.stringify(prev) !== JSON.stringify(next)) lab.stage.value = next;
@@ -1076,6 +1078,59 @@ function storyPip(world: World): { shot: string; ms: number } | null {
   const ms = Math.round(((world.frame - s.at) * 1000) / 60);
   if (!shot || 'motif' in shot || ms >= shot.ms) return null;
   return { shot: s.shot, ms };
+}
+
+/** M32c: per world, the Stage 5 moments already shown and the one on screen (from its frame). */
+const PIP5 = new WeakMap<World, { seen: Set<string>; cine: string; at: number }>();
+
+/** M32c: which Stage 5 moments the run has reached (by its record and the beat it is in). */
+function stage5Reached(world: World): string[] {
+  const run = world.run!;
+  const def = STAGES[run.stage]!;
+  const s5 = run.journey?.s5;
+  const beat = def.beats[run.beat]?.id ?? '';
+  const boss = world.encounter?.boss;
+  return STAGE5_MOMENT_TRIGGERS.filter((t) => {
+    const on = t.on;
+    if ('enter' in on) return on.enter === beat;
+    if (on.flag === 'warning') return (s5?.warning ?? 0) > 0;
+    if (on.flag === 'injury') return (s5?.injured ?? 0) > 0;
+    return beat === 'road-cutter' && (boss?.capture ?? 0) > 0;
+  }).map((t) => t.cine);
+}
+
+/**
+ * M32c (plan decision 4): Stage 5's in-stage chapters as a picture-in-picture over the fight
+ * (the fight never stops, so co-op and Wi-Fi stay in step): *The Weight That Did Not Match*,
+ * *False Colours*, *The Empty Post*, *Lifted Clear* (inside the protected transition's hold)
+ * and *The Road-Cutter in Custody*. A multi-shot moment plays its shots in turn. A world
+ * restored from a continue does not replay what it already holds; a Remix shows none (its
+ * chapters are Remix cards).
+ */
+function stage5Pip(world: World): { shot: string; ms: number } | null {
+  const run = world.run;
+  if (!run || run.remix || STAGES[run.stage]?.id !== 'stage5') return null;
+  const reached = stage5Reached(world);
+  let s = PIP5.get(world);
+  if (!s) {
+    const fresh = run.beat === 0 && world.frame < 120;
+    PIP5.set(world, (s = { seen: new Set(fresh ? [] : reached), cine: '', at: 0 }));
+  }
+  const added = reached.find((c) => !s.seen.has(c));
+  if (added) {
+    s.seen.add(added);
+    s.cine = added;
+    s.at = world.frame;
+  }
+  const cine = STAGE5_MOMENTS.find((c) => c.id === s.cine);
+  if (!cine) return null;
+  let ms = Math.round(((world.frame - s.at) * 1000) / 60);
+  for (const shot of cine.shots) {
+    if ('motif' in shot) continue;
+    if (ms < shot.ms) return { shot: shot.id, ms };
+    ms -= shot.ms;
+  }
+  return null;
 }
 
 /** M28 results lines: each rescue's condition, the research record, horses, Garran. */

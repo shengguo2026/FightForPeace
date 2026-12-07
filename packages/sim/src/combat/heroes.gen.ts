@@ -99726,7 +99726,8 @@ export const MISSIONS_DATA: MissionsDef = {
         "list": [
           "young-sheng-guo",
           "liang-zhen"
-        ]
+        ],
+        "soloPick": true
       },
       "difficulties": [
         "easy",
@@ -99735,10 +99736,11 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M32",
+      "status": "available",
+      "milestone": null,
       "arena": null,
-      "stage": null,
+      "stage": "stage5",
+      "rules": null,
       "lab": false
     },
     {
@@ -99776,6 +99778,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": "M38",
       "arena": null,
       "stage": null,
+      "rules": null,
       "lab": false
     },
     {
@@ -99796,7 +99799,10 @@ export const MISSIONS_DATA: MissionsDef = {
       ],
       "heroes": {
         "rule": "any",
-        "list": []
+        "list": [
+          "young-sheng-guo",
+          "liang-zhen"
+        ]
       },
       "difficulties": [
         "easy",
@@ -99805,10 +99811,11 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M32",
+      "status": "available",
+      "milestone": null,
       "arena": null,
-      "stage": null,
+      "stage": "stage5",
+      "rules": "remix",
       "lab": false
     },
     {
@@ -99842,6 +99849,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": "M38",
       "arena": null,
       "stage": null,
+      "rules": null,
       "lab": false
     },
     {
@@ -99880,6 +99888,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": null,
       "arena": null,
       "stage": "storm",
+      "rules": null,
       "lab": false
     },
     {
@@ -99918,6 +99927,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": "M33",
       "arena": null,
       "stage": null,
+      "rules": null,
       "lab": false
     },
     {
@@ -99956,6 +99966,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": "M34",
       "arena": null,
       "stage": null,
+      "rules": null,
       "lab": false
     },
     {
@@ -99994,6 +100005,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": "M37",
       "arena": null,
       "stage": null,
+      "rules": null,
       "lab": false
     },
     {
@@ -100027,6 +100039,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": "M41",
       "arena": null,
       "stage": null,
+      "rules": null,
       "lab": false
     },
     {
@@ -100060,6 +100073,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": "M41",
       "arena": null,
       "stage": null,
+      "rules": null,
       "lab": false
     },
     {
@@ -100094,6 +100108,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": null,
       "arena": "lab-m25-objectives",
       "stage": null,
+      "rules": null,
       "lab": true
     },
     {
@@ -100125,6 +100140,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": null,
       "arena": "lab-m25-objectives",
       "stage": null,
+      "rules": null,
       "lab": true
     },
     {
@@ -100161,6 +100177,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": null,
       "arena": "lab-m25-objectives",
       "stage": null,
+      "rules": null,
       "lab": true
     },
     {
@@ -100189,6 +100206,7 @@ export const MISSIONS_DATA: MissionsDef = {
       "milestone": null,
       "arena": "lab-m25-objectives",
       "stage": null,
+      "rules": null,
       "lab": true
     }
   ],

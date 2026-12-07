@@ -2,6 +2,7 @@ import {
   ACHIEVEMENTS,
   S3_PREPARED_ROUTE,
   S4_MOMENTS,
+  STAGE5_MOMENTS,
   SQ_MOMENTS,
   STORE,
   type Settlement,
@@ -46,6 +47,7 @@ export function StageHud({ state }: { state: LabState }) {
               ...S3_PREPARED_ROUTE.shots,
               ...SQ_MOMENTS.shots,
               ...S4_MOMENTS.shots,
+              ...STAGE5_MOMENTS.flatMap((c) => c.shots),
             ].find((x) => !('motif' in x) && x.id === hud.pip!.shot);
             return shot && !('motif' in shot) ? <StoryPip shot={shot} ms={hud.pip.ms} /> : null;
           })()

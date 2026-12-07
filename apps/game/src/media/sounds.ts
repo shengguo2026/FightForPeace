@@ -1,5 +1,6 @@
 import {
   STAGE4_STINGERS,
+  STAGE5_STINGERS,
   STORM_STINGERS,
   type PresentationEvent,
   type SfxCategory,
@@ -167,4 +168,41 @@ export function playStage4Stingers(
     if (id) audio.sfx(id, 'ui');
   }
   if (dismounts > 0) audio.sfx(STAGE4_STINGERS.dismount, 'ui');
+}
+
+/**
+ * M32c: the Stage 5 stinger of a run event (presentation only): checkpoint (Reserve Secured
+ * at the wagon passage), Warning Raised (Qiao's run, the story moment of *Hold the Old Gate*),
+ * arena cleared, branch complete, Rovan withdraws and the evidence committed.
+ */
+export function stage5Stinger(e: PresentationEvent, beat: string): string | null {
+  if (e.kind !== 'run') return null;
+  switch (e.event) {
+    case RunEvent.Checkpoint:
+      return beat === 'wagon-passage' ? STAGE5_STINGERS.reserve : STAGE5_STINGERS.checkpoint;
+    case RunEvent.ExitOpen:
+      return STAGE5_STINGERS.cleared;
+    case RunEvent.BranchEnd:
+      return e.detail === BranchOutcome.Completed ? STAGE5_STINGERS.branch : null;
+    case RunEvent.Story:
+      if (e.detail === 2) return STAGE5_STINGERS.withdraws;
+      return beat === 'old-gate' ? STAGE5_STINGERS.warning : null;
+    case RunEvent.EvidenceReady:
+      return STAGE5_STINGERS.committed;
+    default:
+      return null;
+  }
+}
+
+/** M32c: plays the Stage 5 stingers of the events and of new dismounts on the relay road. */
+export function playStage5Stingers(
+  events: readonly PresentationEvent[],
+  beat: string,
+  dismounts: number,
+): void {
+  for (const e of events) {
+    const id = stage5Stinger(e, beat);
+    if (id) audio.sfx(id, 'ui');
+  }
+  if (dismounts > 0) audio.sfx(STAGE5_STINGERS.dismount, 'ui');
 }

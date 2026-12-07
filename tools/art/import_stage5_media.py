@@ -200,6 +200,8 @@ def main() -> None:
             im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
             im.save(out / f"{name}.webp", "WEBP", quality=quality, method=6)
             print(f"art/shell/{name}.webp {(out / f'{name}.webp').stat().st_size // 1024} KB")
+        # The Remix cards (S5-1) stand on the key art: a manifest id for the cinematic player.
+        assets["story.stage5.keyart"] = prov({"url": "art/shell/keyart-s5.webp"}, "ui/KEYART-S5-TITLE.png")
         bell(base / "props/PROP-S5-MARKS.png", out / "artifact-warning-bell.webp")
         print(f"art/shell/artifact-warning-bell.webp {(out / 'artifact-warning-bell.webp').stat().st_size // 1024} KB")
     manifest["assets"] = dict(sorted(assets.items()))

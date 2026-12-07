@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "rulesVersion": "m32b",
+  "rulesVersion": "m32c",
   "seed": 91,
   "options": {
     "pursuit": "perimeter-pursuit",
