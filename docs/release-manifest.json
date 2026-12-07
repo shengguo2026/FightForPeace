@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 3,
   "rulesHash": 4239944766,
-  "contentHash": 587152750,
+  "contentHash": 2954745782,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-recipes": 2092680865,
@@ -1120,6 +1120,7 @@
     "npc.s5-evacuees.walk": "npcs/NPC-S5-EVACUEES-WALK_v2.png",
     "npc.s5-oren.sheet": "npcs/NPC-S5-OREN.png",
     "npc.s5-oren.walk": "npcs/NPC-S5-OREN-WALK_v2.png",
+    "npc.s5-people.states": "npcs/NPC-S5-PEOPLE-STATES.png",
     "npc.s5-qiao.sheet": "npcs/NPC-S5-QIAO-WARNING.png",
     "npc.s5-qiao.walk": "npcs/NPC-S5-QIAO-RUN_v2.png",
     "npc.s5-reserve.walk": "npcs/NPC-S5-RESERVE-WALK_v2.png",
