@@ -36,6 +36,9 @@ PICTURES = [
     # M32b: the Stage 5 historical heroes' HUD portraits.
     ("heroes/sheng/HERO-SHG-PORTRAIT.png", "portrait-young-sheng-guo", 384, 88),
     ("heroes/liang/HERO-LZ-PORTRAIT.png", "portrait-liang-zhen", 384, 88),
+    # M32b fix (Guo 2026-12-07): their hero-screen pictures.
+    ("heroes/sheng/HERO-SHG-SELECT.png", "select-young-sheng-guo", 512, 88),
+    ("heroes/liang/HERO-LZ-SELECT.png", "select-liang-zhen", 512, 88),
     ("heroes/wind/HERO-WND-SELECT.png", "select-wind", 512, 88),
     ("heroes/fire/HERO-FIR-SELECT.png", "select-fire", 512, 88),
     ("elder/ELDER-PORTRAIT.png", "elder-portrait", 512, 88),

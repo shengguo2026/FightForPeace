@@ -302,11 +302,21 @@ export class ObjectivesView {
       label(d.x, d.z - 104, say(`m25.case.${d.id}`), '#ffffff', 18);
       // Guo 2026-12-01: a disturbed Stage 4 case read "Disturbed" twice (state and outcome);
       // its state line names what to do instead (hold Interact to recover, then seal).
+      // Guo 2026-12-07 (M32b): a Stage 5 evidence anchor holds the exit until it is sealed
+      // (authenticated); collected, it says so instead of reading as done.
+      const toSeal =
+        d.required && (c.state === CaseState.Collected || c.state === CaseState.Recovered);
       label(
         d.x,
         d.z - 82,
-        say(s4 && c.state === CaseState.Disturbed ? 'm25.hold.4' : `m25.case.state.${c.state}`),
-        disturbed ? '#ffb3a3' : '#dddddd',
+        say(
+          toSeal
+            ? 'm32b.case.seal'
+            : s4 && c.state === CaseState.Disturbed
+              ? 'm25.hold.4'
+              : `m25.case.state.${c.state}`,
+        ),
+        disturbed ? '#ffb3a3' : toSeal ? '#ffe7a3' : '#dddddd',
         16,
       );
       // M30: the bridge anchor names its own outcomes (Secure, Stabilized, Threatened);
@@ -320,7 +330,7 @@ export class ObjectivesView {
           disturbed ? '#ffb3a3' : '#cfe0ff',
           16,
         );
-      else if (c.state !== CaseState.Present && !disturbed)
+      else if (c.state !== CaseState.Present && !disturbed && !toSeal)
         label(
           d.x,
           d.z - 60,

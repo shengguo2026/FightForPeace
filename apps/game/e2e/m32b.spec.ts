@@ -74,3 +74,30 @@ test('Stage 5: What’s New, the briefing, the Ledger Annex and the results in t
   await page.screenshot({ path: 'test-results/m32b-results.png' });
   expect(errors).toEqual([]);
 });
+
+test('the Ledger Annex: the receipts are collected, then sealed, before the exit opens', async ({
+  page,
+}) => {
+  await page.goto('/?stage=5&difficulty=easy&beat=1');
+  await page.waitForFunction(() => window.__ffp && window.__ffp.frame() > 30);
+  const state = () =>
+    page.evaluate(
+      () => (window.__ffp!.objectives() as { cases: { state: number }[] }).cases[0]!.state,
+    );
+  await page.evaluate(() => window.__ffp!.placeAt(0, 1400, 770));
+  await page.keyboard.down('KeyJ');
+  await expect.poll(state).toBe(1);
+  await page.keyboard.up('KeyJ');
+  // Collected is not enough: the anchor holds the exit until it is sealed (Guo 2026-12-07).
+  await page.keyboard.down('KeyD');
+  await page.waitForTimeout(3000);
+  await page.keyboard.up('KeyD');
+  expect(await page.evaluate(() => window.__ffp!.run()?.beat)).toBe(0);
+  await page.evaluate(() => window.__ffp!.placeAt(0, 1400, 770));
+  await page.keyboard.down('KeyJ');
+  await expect.poll(state, { timeout: 20_000 }).toBe(2);
+  await page.keyboard.up('KeyJ');
+  await page.keyboard.down('KeyD');
+  await page.waitForFunction(() => window.__ffp!.run()?.beat === 1, null, { timeout: 60_000 });
+  await page.keyboard.up('KeyD');
+});
