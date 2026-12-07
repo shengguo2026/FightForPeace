@@ -101,6 +101,20 @@ export interface CheckpointRecord {
   mission?: string;
 }
 
+/**
+ * M32c Suspend Stage: a whole running world (the simulation snapshot: state format, rules
+ * version, frame, hash and the world's JSON) and what the shell needs to resume it.
+ */
+export interface SuspendRecord {
+  stage: string;
+  difficulty: string;
+  heroes: string[];
+  savedAt: number;
+  /** The Mission Mode package the run was started as (Canonical Replay), if any. */
+  mission?: string;
+  snapshot: { format: number; rules: string; frame: number; hash: number; world: string };
+}
+
 export interface CheckpointCheats {
   hero: string[][];
   session: string[];
@@ -206,6 +220,8 @@ export interface Profile {
   /** The heroes picked last, per player slot. */
   lastHeroes: string[];
   checkpoint: CheckpointRecord | null;
+  /** M32c: the one Suspend Stage record (absent: none). */
+  suspended?: SuspendRecord;
   missions: Record<string, MissionRecord>;
   /** Story decisions by stable ID, e.g. `story.stage3.kael-reunion` → `meet_now`. */
   storyChoices: Record<string, string>;
@@ -357,6 +373,31 @@ function record<T>(raw: unknown, each: (v: unknown) => T | undefined): Record<st
   return out;
 }
 
+/** M32c: a stored suspend record, or null when it is missing or damaged. */
+function normalizeSuspend(raw: unknown): SuspendRecord | null {
+  if (!isObj(raw) || typeof raw.stage !== 'string' || !isObj(raw.snapshot)) return null;
+  const s = raw.snapshot;
+  if (typeof s.world !== 'string' || typeof s.rules !== 'string') return null;
+  return {
+    stage: raw.stage,
+    difficulty: str(raw.difficulty, 'medium'),
+    heroes: Array.isArray(raw.heroes)
+      ? raw.heroes.filter((h): h is string => typeof h === 'string').slice(0, 2)
+      : [],
+    savedAt: num(raw.savedAt, 0),
+    ...(typeof raw.mission === 'string' && /^[a-z]+\.[a-z0-9-]+$/.test(raw.mission)
+      ? { mission: raw.mission }
+      : {}),
+    snapshot: {
+      format: num(s.format, 0),
+      rules: s.rules,
+      frame: num(s.frame, 0),
+      hash: num(s.hash, 0),
+      world: s.world,
+    },
+  };
+}
+
 /**
  * Checks a current-version profile and fills fields a newer minor build may have added
  * with defaults. Throws when the profile is not usable (no id or name).
@@ -427,6 +468,7 @@ export function normalizeProfile(raw: unknown): Profile {
               : {}),
           }
         : null,
+    ...(normalizeSuspend(raw.suspended) ? { suspended: normalizeSuspend(raw.suspended)! } : {}),
     missions: record(raw.missions, (v) =>
       isObj(v)
         ? {

@@ -16,6 +16,7 @@ type Item =
   | 'access'
   | 'objective'
   | 'restart'
+  | 'suspend'
   | 'village'
   | 'secrets'
   | 'guide'
@@ -113,6 +114,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
     switch (focused) {
       case 'resume':
         return <PromptText text={t('prompt.paused')} ctx={ctx} />;
+      case 'suspend':
+        return <p data-testid="pause-detail-suspend">{t('m32c.suspendHint')}</p>;
       case 'moves':
         return hero ? (
           <div
@@ -337,6 +340,9 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
             </>
           ) : null}
           {run ? item('restart', t('pause.restart'), () => ask('restart')) : null}
+          {run && shell.screen.value === 'game' && shell.suspendOffered()
+            ? item('suspend', t('m32c.suspend'), () => shell.suspendRun())
+            : null}
           {shell.fromShell.value ? item('village', t('pause.village'), () => ask('village')) : null}
         </Panel>
         <Panel style={{ flex: 1 }} testId="pause-detail">

@@ -16,6 +16,7 @@ const registry = new AssetRegistry();
 import { itemName } from './Store';
 
 type Item =
+  | 'resume'
   | 'continue'
   | 'play'
   | 'missions'
@@ -34,9 +35,17 @@ export function VillageScreen({ shell }: { shell: Shell }) {
   void locale.value;
   const p = shell.active.value;
   const cp = p?.checkpoint ?? null;
-  const [focused, setFocused] = useState<Item>(cp ? 'continue' : 'play');
+  const [focused, setFocused] = useState<Item>(
+    p?.suspended ? 'resume' : cp ? 'continue' : 'play',
+  );
   useNav();
   const detail: Record<Item, string> = {
+    resume: p?.suspended
+      ? t('m32c.resumeDetail', {
+          stage: stageName(p.suspended.stage),
+          difficulty: difficultyName(p.suspended.difficulty),
+        })
+      : '',
     continue: cp
       ? t('menu.continueDetail', {
           stage: stageName(cp.stage),
@@ -145,6 +154,9 @@ export function VillageScreen({ shell }: { shell: Shell }) {
           >
             {t('title.logo')}
           </h1>
+          {p?.suspended
+            ? item('resume', t('m32c.resume'), 2, () => shell.resumeSuspended(), 'icons-hud')
+            : null}
           {cp
             ? item('continue', t('menu.continue'), 2, () => shell.continueRun(), 'icons-hud')
             : null}

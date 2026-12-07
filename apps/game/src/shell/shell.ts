@@ -53,8 +53,14 @@ import {
   type MissionPackageDef,
   Result,
   objectiveGrade,
+  restoreWorld,
+  snapshotWorld,
+  RunPhase,
 } from '@ffp/sim';
 import {
+  canSuspend,
+  suspendStage,
+  takeSuspended,
   DOSSIER,
   MUSEUM,
   contentIdOf,
@@ -1114,6 +1120,84 @@ export class Shell {
     this.cheatConsent.value = [];
     presentation.outfitTint = [];
     this.go('village');
+  }
+
+  // --- M32c Suspend Stage -------------------------------------------------------------------
+
+  /** Whether the pause menu offers Suspend Stage for the running world. */
+  suspendOffered(): boolean {
+    const run = this.session.world.run;
+    const joined = this.session.devices.slots.filter((s) => s.joined).length;
+    return canSuspend({
+      stage: run ? STAGES[run.stage]?.id : undefined,
+      locked: run?.phase === RunPhase.Locked,
+      complete: run?.phase === RunPhase.Complete,
+      players: joined,
+      net: this.net.status.value !== 'idle',
+      guest: !!this.active.value?.guest,
+    });
+  }
+
+  /** Suspend Stage: the whole world into the profile's one suspend record, then the village. */
+  suspendRun(): void {
+    if (!this.suspendOffered()) return;
+    const world = this.session.world;
+    const run = world.run!;
+    const mission = this.stageMission()?.id;
+    this.update((p) =>
+      suspendStage(p, {
+        stage: STAGES[run.stage]!.id,
+        difficulty: DIFFICULTIES[run.difficulty]?.id ?? 'medium',
+        heroes: [HEROES[world.playerHero[0] ?? 0]?.id ?? 'young-sheng-guo'],
+        savedAt: Date.now(),
+        ...(mission ? { mission } : {}),
+        snapshot: snapshotWorld(world),
+      }),
+    );
+    this.returnToVillage();
+    this.showToast(t('m32c.suspended'));
+  }
+
+  /**
+   * Resumes the suspended run: the record is consumed first (never resumed twice); a record of
+   * other rules or a damaged one is discarded with a notice.
+   */
+  resumeSuspended(): void {
+    let rec = null as ReturnType<typeof takeSuspended>;
+    this.update((p) => void (rec = takeSuspended(p)));
+    if (!rec) return;
+    const r = rec as NonNullable<typeof rec>;
+    let world;
+    try {
+      world = restoreWorld(r.snapshot);
+    } catch {
+      this.showToast(t('m32c.suspendInvalid'));
+      return;
+    }
+    const m = r.mission ? missionPackage(r.mission) : undefined;
+    this.missionPick.value = m?.stage ? { id: m.id, difficulty: r.difficulty } : null;
+    this.fromShell.value = true;
+    this.mode.value = 'solo';
+    this.partner.value = null;
+    const device = this.session.devices.slots[0]?.device ?? 'kb:p1';
+    this.session.devices.assignPlayers([device, null]);
+    this.stagePick.value = { stage: r.stage, difficulty: r.difficulty };
+    this.heroPicks.value = [
+      { cursor: Math.max(0, HERO_ROSTER.indexOf(r.heroes[0] ?? 'mountain')), confirmed: true },
+    ];
+    const beat = world.run?.beat ?? 0;
+    this.startStage({
+      stage: r.stage,
+      difficulty: r.difficulty,
+      beat,
+      heroes: r.heroes.slice(0, 1),
+      players: 1,
+      savedAt: r.savedAt,
+    });
+    // The exact world replaces the fresh start: not a Continue (nothing was lost).
+    this.session.replaceWorld(world);
+    this.continued.value = null;
+    this.fromCheckpoint = (world.run?.startBeat ?? 0) > 0;
   }
 
   /** Restart from Checkpoint (pause menu, after every player agreed). */
