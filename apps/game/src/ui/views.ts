@@ -956,7 +956,16 @@ function stage5LedgerStrip(world: World): Pick<StageHudView, 'ledgers'> {
     warning: t(`m32c.ledgerState.warning.${warning}` as TextId),
     evidence: t(`m32c.ledgerState.evidence.${evidence}` as TextId),
   });
-  return { ledgers: { reserve, warning, evidence, text } };
+  const label = (id: 'reserve' | 'warning' | 'evidence', v: number): [string, string] => [
+    t(`m32c.ledgerName.${id}` as TextId),
+    t(`m32c.ledgerShort.${id}.${v}` as TextId),
+  ];
+  const labels = {
+    reserve: label('reserve', reserve),
+    warning: label('warning', warning),
+    evidence: label('evidence', evidence),
+  };
+  return { ledgers: { reserve, warning, evidence, text, labels } };
 }
 
 /** M31b: per world, the Stage 4 story moments already captioned and the one on screen. */

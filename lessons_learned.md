@@ -743,3 +743,18 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - M32c adds no character sheet, walk or world prop: the new art is stills, a title clip, Museum renders, Store previews, icons and portraits, all shown in menus or the HUD. No draw size was set or changed, so the scale check is a single look at the HUD ledger strip (Guo_tests M32c step 6).
 
+
+## Z · Found in Guo's M32c test
+
+### Z1 · Every playable character needs a sheet for every weapon, every armed walk and every mount it can reach
+
+- **What happened:** the Stage 5 prompt list gave young Sheng Guo and Liang Zhen only their Stage 5 kit ("playable only in Stage 5 and Free Practice, so they need no sheets for earlier weapons or bikes"). But M32c's Free Practice opens every Combat Lab room, so after a Stage 5 clear they picked up the Hiking Staff, Wooden Cudgel and the rest, and the game drew the weapon picture over their idle pose (Guo's screenshot, 2026-12-07).
+- **Caught:** Guo's M32c test, Academy Free Practice.
+- **Fix:** `FightForPeace/codex_prompts_stage5_historical_weapons.md` in the Pictures repository (74 sheets: every Stage 1 to 4 and Storm weapon with its armed walk, the two rescue sheets, the six motorbike sheets, for each of the two); Lin Lan's Reedwater list (Batch B11, already holding the older weapons, horse and motorbike) gains the three Stage 5 tools with their walks (#278 to #283); the Stage 5 Fire Bucket, until then drawn over every hero's pose, gets a sheet and a walk for every hero and outfit (Batch H3 of the same file, 22 sheets).
+- **Rule:** when a character becomes playable, its prompt list holds, for every weapon of every stage and Curated Mission, the weapon sheet and the armed walk, and every mount family (motorbike and horse, each with all its sheets). "They only appear in one stage" is not a reason to skip: Free Practice, Remix, Random Operations and later modes reach every weapon. The coverage matrix lists each weapon and mount by name with ✓ or the batch that adds it, and the milestone that opens a new mode for a character checks that matrix first. A new weapon or tool (even one that never hits anyone, like the Fire Bucket), in turn, adds a sheet and walk for every playable character in every playable outfit (six heroes and Lin Lan as of M33).
+
+### Z2 · Cut sprite-sheet icons by each icon's own box, not by a fixed grid square
+
+- **What happened:** the HUD ledger strip cut 120 px squares from the 768 × 512 icon sheet; the icons are about 110 px wide with 5 px gaps, so each square showed a sliver of its neighbour (the thin bar between the first two icons in Guo's screenshot).
+- **Fix:** every icon has its measured box (from the alpha channel), scaled so its longer side is 36 px.
+- **Rule:** when the game cuts icons from an AI-made sheet, measure each icon's alpha box at import and store those boxes; never assume an even grid.

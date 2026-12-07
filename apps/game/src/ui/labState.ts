@@ -276,7 +276,14 @@ export interface StageHudView {
    * M32c (Stage 5 §18.3): the ledger strip: each ledger's icon state (0 steady, 1 under
    * threat, 2 secured) and the sentence announced to a screen reader when one changes.
    */
-  ledgers?: { reserve: number; warning: number; evidence: number; text: string };
+  ledgers?: {
+    reserve: number;
+    warning: number;
+    evidence: number;
+    text: string;
+    /** M32c follow-up: the short label under each icon (name, then state). */
+    labels: Record<'reserve' | 'warning' | 'evidence', [string, string]>;
+  };
 }
 
 /** M9 results screen. */
