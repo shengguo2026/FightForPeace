@@ -1736,6 +1736,398 @@
         "tool": "Codex image generation"
       }
     },
+    "bg.stage5.ledgerannex.far": {
+      "url": "art/bg-s5-ledgerannex-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-LEDGERANNEX-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.ledgerannex.fg": {
+      "url": "art/bg-s5-ledgerannex-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 755,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-LEDGERANNEX-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.ledgerannex.floor": {
+      "url": "art/bg-s5-ledgerannex-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-LEDGERANNEX-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.ledgerannex.mid": {
+      "url": "art/bg-s5-ledgerannex-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 267,
+        "bottom": 714,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-LEDGERANNEX-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.relayroad.far": {
+      "url": "art/bg-s5-relayroad-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-RELAYROAD-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.relayroad.fg": {
+      "url": "art/bg-s5-relayroad-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-RELAYROAD-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.relayroad.floor": {
+      "url": "art/bg-s5-relayroad-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-RELAYROAD-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.relayroad.mid": {
+      "url": "art/bg-s5-relayroad-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 298,
+        "bottom": 741,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-RELAYROAD-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.reserve.far": {
+      "url": "art/bg-s5-reserve-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-RESERVE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.reserve.fg": {
+      "url": "art/bg-s5-reserve-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 758,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-RESERVE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.reserve.floor": {
+      "url": "art/bg-s5-reserve-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-RESERVE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.reserve.mid": {
+      "url": "art/bg-s5-reserve-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 285,
+        "bottom": 710,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-RESERVE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.storehouse.far": {
+      "url": "art/bg-s5-storehouse-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-STOREHOUSE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.storehouse.fg": {
+      "url": "art/bg-s5-storehouse-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 760,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-STOREHOUSE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.storehouse.floor": {
+      "url": "art/bg-s5-storehouse-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-STOREHOUSE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.storehouse.mid": {
+      "url": "art/bg-s5-storehouse-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 261,
+        "bottom": 725,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-STOREHOUSE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.tradeentrance.far": {
+      "url": "art/bg-s5-tradeentrance-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-TRADEENTRANCE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.tradeentrance.fg": {
+      "url": "art/bg-s5-tradeentrance-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 760,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-TRADEENTRANCE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.tradeentrance.floor": {
+      "url": "art/bg-s5-tradeentrance-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-TRADEENTRANCE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.tradeentrance.mid": {
+      "url": "art/bg-s5-tradeentrance-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 319,
+        "bottom": 694,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-TRADEENTRANCE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.warninggate.far": {
+      "url": "art/bg-s5-warninggate-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-WARNINGGATE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.warninggate.fg": {
+      "url": "art/bg-s5-warninggate-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-WARNINGGATE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.warninggate.floor": {
+      "url": "art/bg-s5-warninggate-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-WARNINGGATE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.warninggate.mid": {
+      "url": "art/bg-s5-warninggate-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 268,
+        "bottom": 742,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-WARNINGGATE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.workshop.far": {
+      "url": "art/bg-s5-workshop-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-WORKSHOP-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.workshop.fg": {
+      "url": "art/bg-s5-workshop-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 750,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-WORKSHOP-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.workshop.floor": {
+      "url": "art/bg-s5-workshop-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-WORKSHOP-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.stage5.workshop.mid": {
+      "url": "art/bg-s5-workshop-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 320,
+        "bottom": 715,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage5/ENV-WORKSHOP-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
     "bg.storm.runoff.far": {
       "url": "art/bg-sq-runoff-far.webp",
       "layer": {

@@ -17,6 +17,7 @@ import {
   STAGE4_BEAT_MUSIC,
   STAGE4_RIVAL_MUSIC,
   STAGE4_ROOM_AREA,
+  STAGE5_MUSIC_STANDIN,
 } from '@ffp/platform';
 import {
   ARENAS,
@@ -215,6 +216,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'stage3') return beat ? stage3Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'storm') return beat ? stormMusic(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage4') return beat ? stage4Music(c, beat.id) : null;
+  // M32b: Stage 5 plays the Stage 4 cues as stand-ins until its own score (M32c).
+  if (STAGES[run.stage]?.id === 'stage5')
+    return beat ? stage4Music(c, STAGE5_MUSIC_STANDIN[beat.id] ?? 'seals-gate') : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;

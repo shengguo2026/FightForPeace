@@ -56,6 +56,7 @@ import {
   STORM_ROOM_AREA,
   stormBackdrop,
   STAGE4_ROOM_AREA,
+  STAGE5_ROOM_AREA,
   enemyMountCell,
   heroMountCell,
   raiderHorseCell,
@@ -1782,6 +1783,8 @@ function stage2AreaOf(
   if (STORM_ROOM_AREA[id]) return stormBackdrop(STORM_ROOM_AREA[id]);
   // M31c: a Stage 4 arena, the broken-road corridor or an M31 Lab room of the same places.
   if (STAGE4_ROOM_AREA[id]) return `stage4.${STAGE4_ROOM_AREA[id]}`;
+  // M32b: a Stage 5 arena, the relay ride or an M32 Lab room of the same places.
+  if (STAGE5_ROOM_AREA[id]) return `stage5.${STAGE5_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 

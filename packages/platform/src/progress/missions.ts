@@ -369,6 +369,12 @@ export const MISSION_REWARDS: Readonly<
     { id: 'emblem.verified-passage', rank: 'A', kind: 'emblem', unbroken: true },
     { id: 'title.keeper-of-the-chain', rank: 'S', kind: 'title', unbroken: true },
   ],
+  // M32b (Stage 5 spec §15.3): the text-free warning-bell emblem at the first A, Keeper of the
+  // First Warning at the first S; never Cheat-Assisted, never a continued run.
+  'story.stage5.bell-before-dawn': [
+    { id: 'emblem.warning-bell', rank: 'A', kind: 'emblem', unbroken: true },
+    { id: 'title.keeper-of-the-first-warning', rank: 'S', kind: 'title', unbroken: true },
+  ],
 };
 
 /**

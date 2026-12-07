@@ -95,5 +95,6 @@ export function actionIndex(f: Fighter, id: string): number {
 
 /** Heroes still in the fight (not defeated). */
 export function livingHeroes(world: World): Fighter[] {
-  return world.bodies.filter((b) => b.team === 'hero' && !b.ko);
+  // M32b: a Field Protector supporter is out of the fight (never a target, never counted).
+  return world.bodies.filter((b) => b.team === 'hero' && !b.ko && !b.ext?.support);
 }

@@ -846,15 +846,17 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'stage4'
-        ? t('m31b.resultsTitle')
-        : r.stage === 'storm'
-          ? t('m30.resultsTitle')
-          : r.stage === 'stage3'
-            ? t('m28.resultsTitle')
-            : stage2
-              ? t('m20.resultsTitle')
-              : t('run.resultsTitle'),
+      r.stage === 'stage5'
+        ? t('m32b.resultsTitle')
+        : r.stage === 'stage4'
+          ? t('m31b.resultsTitle')
+          : r.stage === 'storm'
+            ? t('m30.resultsTitle')
+            : r.stage === 'stage3'
+              ? t('m28.resultsTitle')
+              : stage2
+                ? t('m20.resultsTitle')
+                : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
@@ -863,13 +865,15 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
       // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
       label:
-        r.stage === 'stage4'
-          ? dt(`m31b.grade.${g.id}`, g.id)
-          : r.stage === 'storm'
-            ? dt(`m30.grade.${g.id}`, g.id)
-            : r.stage === 'stage3'
-              ? dt(`m28.grade.${g.id}`, g.id)
-              : dt(`grade.${g.id}`, g.id),
+        r.stage === 'stage5'
+          ? dt(`m32b.grade.${g.id}`, g.id)
+          : r.stage === 'stage4'
+            ? dt(`m31b.grade.${g.id}`, g.id)
+            : r.stage === 'storm'
+              ? dt(`m30.grade.${g.id}`, g.id)
+              : r.stage === 'stage3'
+                ? dt(`m28.grade.${g.id}`, g.id)
+                : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
@@ -891,17 +895,24 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'stage4'
-        ? t('m31b.closingLine')
-        : r.stage === 'storm'
-          ? t('m30.sponsorHook')
-          : r.stage === 'stage3'
-            ? t('m28.sponsorHook')
-            : stage2
-              ? t('m20.sponsorHook')
-              : t('run.sponsorHook'),
+      r.stage === 'stage5'
+        ? t('m32b.closingLine')
+        : r.stage === 'stage4'
+          ? t('m31b.closingLine')
+          : r.stage === 'storm'
+            ? t('m30.sponsorHook')
+            : r.stage === 'stage3'
+              ? t('m28.sponsorHook')
+              : stage2
+                ? t('m20.sponsorHook')
+                : t('run.sponsorHook'),
     ],
-    sections: r.stage === 'stage4' ? stage4Sections(r) : stage2Sections(r),
+    sections:
+      r.stage === 'stage5'
+        ? stage5Sections(r)
+        : r.stage === 'stage4'
+          ? stage4Sections(r)
+          : stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
     epilogueIds: [...r.epilogue],
   };
@@ -922,11 +933,14 @@ function stage4Caption(world: World): string {
   const j = run?.journey;
   if (!run || !j) return '';
   const def = STAGES[run.stage]!;
-  if (def.id !== 'stage4') return '';
+  if (def.id !== 'stage4' && def.id !== 'stage5') return '';
   const flags = [
     ...j.story.map((b) => def.beats[b]?.story ?? ''),
     ...j.storyClear.map((b) => def.beats[b]?.storyClear ?? ''),
     ...(j.withdrawals ?? []).map((b) => def.beats[b]?.withdraw ?? ''),
+    // M32b: Qiao's run to the bell and the injury's hand-over, as the run records them.
+    ...(j.s5?.warning ? ['qiao'] : []),
+    ...(j.s5?.injured ? [handoffKey(world)] : []),
   ].filter((f) => f !== '');
   let s = CAPTION.get(world);
   if (!s) {
@@ -940,7 +954,93 @@ function stage4Caption(world: World): string {
     s.at = world.frame;
   }
   if (!s.key || world.frame - s.at >= STORY_FRAMES) return '';
-  return t(`m31b.story.${s.key}` as TextId);
+  return t(`${def.id === 'stage5' ? 'm32b' : 'm31b'}.story.${s.key}` as TextId);
+}
+
+/**
+ * M32b (Stage 5 §9.2–§9.3): the hand-over announcement after the Broken Wagon: co-op (Liang
+ * becomes the Field Protector), solo Liang (control passes to Sheng) or solo Sheng (Sheng
+ * fights on while Liang braces the wagon).
+ */
+function handoffKey(world: World): string {
+  const s5 = world.run?.journey?.s5;
+  if (!s5) return '';
+  if (s5.supporter >= 0) return 'handoff-coop';
+  const liang = HEROES.findIndex((h) => h.id === 'liang-zhen');
+  return s5.picks[0] === liang ? 'handoff-liang' : 'handoff-sheng';
+}
+
+/**
+ * M32b: the Stage 5 results in three parts (spec §19.3): the Fixed Historical Outcome (the
+ * same text in every run), Player Performance (the ledgers, the ride and the wagon, the
+ * branches and their bonus, Rovan) and Run Integrity (Standard, Assisted, Cheat-Assisted,
+ * Continued, the hand-over).
+ */
+function stage5Sections(r: StageResults): { title: string; lines: string[] }[] {
+  const j = r.journey;
+  const l = j?.stage5;
+  const def = STAGES.find((s) => s.id === r.stage)!;
+  const out: { title: string; lines: string[] }[] = [];
+  out.push({
+    title: t('m32b.section.fact'),
+    lines: [t('m32b.fact.qiao'), t('m32b.fact.liang'), t('m32b.fact.rovan'), t('m32b.fact.oren')],
+  });
+  const perf: string[] = [];
+  if (l) {
+    perf.push(
+      ...(j?.rescues ?? []).map(
+        (x) =>
+          `${t(`m25.unit.${x.id}` as TextId)}: ${t(`objective.ladder.people.${x.stateId}` as TextId)}` +
+          (x.branch ? ` · ${t('m28.branchRescue')}` : ''),
+      ),
+    );
+    perf.push(
+      t('m32b.reserveLine', {
+        list: l.reserve
+          .map(
+            (c) =>
+              `${t(`m32b.reserve.${c.id}` as TextId)} ${t(`m32b.reserveState.${c.state}` as TextId)}`,
+          )
+          .join(', '),
+      }),
+    );
+    perf.push(t('m32b.warningLine', { state: t(`m32b.perimeter.${l.perimeter}` as TextId) }));
+    perf.push(
+      t('m32b.anchorsLine', { n: l.anchors.filter((a) => a.state === 'committed').length }),
+    );
+    perf.push(t('m32b.collateralLine', { n: l.incidents }));
+    perf.push(
+      t('m32b.transportLine', { n: l.dismounts, state: t(`m32b.wagon.${l.wagon}` as TextId) }),
+    );
+  }
+  const cap = r.capture;
+  if (cap) perf.push(t(`m32b.capture.${cap.route === 1 ? 'resolve' : 'forced'}` as TextId));
+  for (const b of r.branches) {
+    const key = `stage.${r.stage}.branch.${b.id}`;
+    const name = dt(key, def.beats[b.beat]?.branch?.name ?? b.id);
+    perf.push(`${name}: ${t(`m20.outcome.${b.outcome}` as TextId)}`);
+  }
+  if (l && l.bonus > 0) perf.push(t('m32b.bonusLine', { n: l.bonus }));
+  out.push({ title: t('m32b.section.performance'), lines: perf });
+  out.push({
+    title: t('m32b.section.integrity'),
+    lines: [
+      r.cheatAssisted
+        ? t('m31b.recordCheat')
+        : (r.aids ?? []).length > 0
+          ? t('m31b.recordAssisted', {
+              aids: (r.aids ?? []).map((a) => t(`m31b.aid.${a}` as TextId)).join(', '),
+            })
+          : r.standard
+            ? t('m31b.recordStandard')
+            : t('m31b.recordOpen'),
+      r.continuesUsed > 0 ? t('m32b.continued', { n: r.continuesUsed }) : t('m32b.unbroken'),
+      ...(l?.injured
+        ? [t(l.supporter >= 0 ? 'm32b.integrity.supporter' : 'm32b.integrity.handover')]
+        : []),
+    ],
+  });
+  return out;
 }
 
 /** M28: per world, the story moments already seen and the one on screen (from its frame). */
@@ -1075,7 +1175,7 @@ function stage4Sections(r: StageResults): { title: string; lines: string[] }[] {
 
 /** M20 results lines: Preservation, Civil-Protection Response and Marek's capture. */
 function stage2Lines(r: StageResults): string[] {
-  if (r.stage === 'stage4') return [];
+  if (r.stage === 'stage4' || r.stage === 'stage5') return [];
   if (r.journey && r.stage === 'storm') return stormLines(r);
   if (r.journey) return stage3Lines(r);
   const out: string[] = [];

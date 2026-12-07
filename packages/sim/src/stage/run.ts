@@ -25,6 +25,23 @@ import {
   setupObjectives,
 } from '../objectives/state';
 import { caseOutcome } from '../objectives/results';
+import {
+  bossNow,
+  clearStage5,
+  copyStage5,
+  enterStage5,
+  keepsStage5,
+  leaveStage5,
+  mergeStage5,
+  newStage5,
+  peopleUnits,
+  stage5BranchMet,
+  stage5Ledgers,
+  stage5Measure,
+  reserveBand,
+  stepStage5,
+  type Stage5Ledgers,
+} from './stage5';
 import { VIEW_WIDTH } from '../enemies/director';
 import {
   CORRIDORS,
@@ -173,7 +190,7 @@ export function installHeroFactory(f: HeroFactory): void {
 }
 
 /** M28: an empty journey record (M31b: with its withdrawal list when the stage has rivals). */
-export function newJourney(def?: StageDef): RunJourney {
+export function newJourney(def?: StageDef, picks: readonly number[] = []): RunJourney {
   const j: RunJourney = {
     rescues: [],
     cases: [],
@@ -183,6 +200,8 @@ export function newJourney(def?: StageDef): RunJourney {
     redirects: 0,
   };
   if (def?.beats.some((b) => b.withdraw)) j.withdrawals = [];
+  // M32b: Stage 5's ledgers and transition facts (absent elsewhere: hashes unchanged).
+  if (def && keepsStage5(def)) j.s5 = newStage5(picks);
   return j;
 }
 
@@ -197,6 +216,7 @@ function copyJourney(j: RunJourney): RunJourney {
     redirects: j.redirects,
     ...(j.brake !== undefined ? { brake: j.brake } : {}),
     ...(j.withdrawals ? { withdrawals: [...j.withdrawals] } : {}),
+    ...(j.s5 ? { s5: copyStage5(j.s5) } : {}),
   };
 }
 
@@ -260,7 +280,8 @@ export function isDowned(f: Fighter): boolean {
 
 /** The heroes' centre x (fixed point), living heroes first; 0 without heroes. */
 function centreX(world: World): number {
-  const all = heroes(world);
+  // M32b: a Field Protector supporter stays at its post; the fighter leads.
+  const all = heroes(world).filter((h) => !h.ext?.support);
   const up = all.filter((h) => !h.ko);
   const list = up.length > 0 ? up : all;
   if (list.length === 0) return 0;
@@ -323,6 +344,11 @@ export function enterBeat(world: World, n: number, record = true): void {
     // M28: the last arena beat's objectives and shared scenery stay behind.
     delete world.objectives;
     delete world.shared;
+    // M32b: the last arena's story actors and fires stay behind (body ids are reused).
+    if (world.m32) {
+      world.m32.actors = [];
+      world.m32.burning = [];
+    }
   }
   const layout: StageLayout | null = beat.layout === 'mill' ? LAB_LAYOUT : null;
   world.environment = layout ? createEnvironment(layout) : emptyEnvironment();
@@ -401,6 +427,8 @@ function enterArena(world: World, beat: BeatDef): void {
   }
   setupDevices(world);
   setupObjectives(world, beat.arena);
+  // M32b: the arena's M32 systems, with the run record's injury, carry and supporter.
+  enterStage5(world);
   const o = world.objectives;
   const defs = objectiveDefs(world);
   const j = run.journey;
@@ -519,6 +547,7 @@ function leaveBeat(world: World): number {
     return -1;
   }
   recordObjectives(world, true);
+  leaveStage5(world);
   for (const h of heroes(world)) {
     const item = h.item !== 0 ? world.items.find((i) => i.id === h.item) : undefined;
     run.carry[h.slot] =
@@ -559,6 +588,8 @@ export function branchMet(world: World, beat: BeatDef): boolean {
   // M28: every protected person of the arena freed (on the way to, or at, shelter).
   if (b.units && (world.objectives?.units ?? []).some((u) => u.phase === UnitPhase.Captive))
     return false;
+  // M32b: every case of the arena taken and the named structures standing.
+  if (!stage5BranchMet(world, beat)) return false;
   const assets = world.greenhouse?.assets ?? [];
   return b.assets.every((name) => {
     const a = assets.find((x) => x.name === name);
@@ -609,6 +640,25 @@ function takeCheckpoint(world: World): void {
     ...records(run),
   };
   if (run.journey) run.checkpoint.journey = copyJourney(run.journey);
+}
+
+/**
+ * M32b (Stage 5 plan decision 5, review 17 check 5): the transition snapshot. At the
+ * injury's first frame the run's checkpoint becomes this beat with Rovan's values now: a
+ * defeat after the injury restores here (his values resumed, the Broken Wagon spent, the
+ * injury and the hand-over kept), never the checkpoint before it.
+ */
+function takeSnapshot(world: World): void {
+  takeCheckpoint(world);
+  const s5 = world.run!.checkpoint!.journey?.s5;
+  if (s5) s5.snapshot = bossNow(world);
+}
+
+/** M32b: every required evidence anchor of the arena is Authenticated (sealed). */
+function anchorsSealed(world: World): boolean {
+  const o = world.objectives;
+  const defs = objectiveDefs(world);
+  return !o || o.cases.every((c, i) => !defs?.cases[i]?.required || c.state === CaseState.Sealed);
 }
 
 /** M20: copies of the stage records a checkpoint keeps. */
@@ -663,6 +713,9 @@ export function restoreCheckpoint(world: World): void {
       back.withdrawals ??= [];
       for (const b of now.withdrawals) if (!back.withdrawals.includes(b)) back.withdrawals.push(b);
     }
+    // M32b: the injury, the warning and the support actions used never reverse.
+    if (now.s5 && back.s5) back.s5 = mergeStage5(back.s5, now.s5);
+    else if (now.s5) back.s5 = copyStage5(now.s5);
     run.journey = back;
   }
   run.capture = null;
@@ -677,6 +730,14 @@ function restartStage(world: World): void {
   const fresh = newRun(run.stage, run.difficulty, 0);
   fresh.assist = run.assist;
   if (run.aids) fresh.aids = run.aids;
+  // M32b: the heroes the run started with return (a hand-over is undone by the restart).
+  const picks = run.journey?.s5?.picks;
+  if (picks && fresh.journey?.s5) {
+    fresh.journey.s5.picks = [...picks];
+    picks.forEach((h, slot) => {
+      if (world.playerHero[slot] !== undefined) world.playerHero[slot] = h;
+    });
+  }
   world.run = fresh;
   rebuildHeroes(world, 100, [0, 0]);
   enterBeat(world, 0, false);
@@ -708,6 +769,7 @@ export function setupStage(
   // M31b: Guided Road Control is the pursuit's steering assistance.
   world.run.assist = assist || (aids & Aid.Road) !== 0;
   if (aids) world.run.aids = aids;
+  if (world.run.journey?.s5) world.run.journey.s5.picks = [...world.playerHero];
   world.dummy.refill = false;
   enterBeat(world, beat, false);
   // The start (or the practice beat) is the implicit first checkpoint, never announced.
@@ -811,6 +873,9 @@ export function exitOpen(world: World): boolean {
     // M31b (Stage 4 §7.4): a breach is recovered before the heroes move on.
     if (o.cases.some((c, i) => c.state === CaseState.Disturbed && defs?.cases[i]?.commit))
       return false;
+    // M32b (Stage 5 §7.4): an evidence anchor is Authenticated before the heroes move on.
+    if (o.cases.some((c, i) => c.state !== CaseState.Sealed && defs?.cases[i]?.required))
+      return false;
   }
   return true;
 }
@@ -857,6 +922,8 @@ function clearLock(world: World, beat: BeatDef): void {
   const brake = world.shared?.movers.filter((m) => m.trigger && m.cycles > 0) ?? [];
   if (j && boss && brake.length > 0)
     j.brake = brake.some((m) => m.done > 0 || (m.released ?? 0) > 0 || m.phase !== 0) ? 2 : 1;
+  // M32b: Qiao's warning runs at the clear when no gate channel started it.
+  if (room) clearStage5(world);
   if (j && beat.storyClear && !j.storyClear.includes(run.beat)) {
     j.storyClear.push(run.beat);
     event(world, RunEvent.Story, 1);
@@ -919,6 +986,8 @@ export function stepRunLate(world: World): void {
   }
   stepWorkers(world);
   recordObjectives(world, false);
+  // M32b: the injury's first frame writes the transition snapshot (review 17 check 5).
+  if (stepStage5(world)) takeSnapshot(world);
   countOutcomes(world);
   if (run.phase === RunPhase.Defeat || run.phase === RunPhase.Complete) return;
   for (const h of all)
@@ -927,7 +996,9 @@ export function stepRunLate(world: World): void {
       run.stats.downs += 1;
       if (all.length >= 2) event(world, RunEvent.Downed, h.slot);
     }
-  if (all.length > 0 && all.every(isDowned)) {
+  // M32b: a Field Protector supporter is out of the fight: the fighters decide the defeat.
+  const fighters = all.filter((h) => !h.ext?.support);
+  if (fighters.length > 0 && fighters.every(isDowned)) {
     run.phase = RunPhase.Defeat;
     run.phaseFrame = world.frame;
   }
@@ -963,7 +1034,10 @@ function countOutcomes(world: World): void {
     if (e.team !== 'enemy' || !profileOf(e) || run.counted.includes(e.id)) continue;
     // M31b (review 15 check 4): a Resolve-limited rival's withdrawal is never an outcome
     // (no score, no Credits, no defeat); the run records it and its story moment plays.
-    if (e.state === MoveState.Flee && profileOf(e)?.rival) {
+    // M32b: a boss's withdrawal (Rovan, his carried record kept) is no outcome either.
+    const withdrew =
+      e.state === MoveState.Flee && !!profileOf(e)?.boss && world.m32?.carried?.kit === e.hero;
+    if (e.state === MoveState.Flee && (profileOf(e)?.rival || withdrew)) {
       run.counted.push(e.id);
       const j = run.journey;
       if (j?.withdrawals && !j.withdrawals.includes(run.beat)) {
@@ -1005,7 +1079,7 @@ function targets(world: World, f: Fighter): Target[] {
     if (w.state === WorkerState.Bound)
       out.push({ kind: ChannelKind.Worker, target: i, need: r.workerFrames, x: w.x, z: w.z });
   });
-  if (run.evidence === 1 && beat.evidence)
+  if (run.evidence === 1 && beat.evidence && anchorsSealed(world))
     out.push({
       kind: ChannelKind.Evidence,
       target: 0,
@@ -1209,6 +1283,8 @@ export interface JourneyResult {
   /** M31b (Stage 4): the chain of custody and the rivals' withdrawal moments reached. */
   custody?: CustodyResult;
   withdrawals?: string[];
+  /** M32b (Stage 5): the ledgers, the transport and Rovan facts, the branch bonus. */
+  stage5?: Stage5Ledgers;
 }
 
 export interface PreservationResult {
@@ -1315,7 +1391,7 @@ function measure(
     case 'people': {
       const list = journeyRescues(run, def).filter((r) => !r.branch);
       const total = def.beats.reduce(
-        (n, b) => n + (isArenaBeat(b) && !b.branch ? testimonyUnits(b).length : 0),
+        (n, b) => n + (isArenaBeat(b) && !b.branch ? peopleUnits(b).length : 0),
         0,
       );
       const got = list.reduce((n, r) => n + r.share, 0);
@@ -1340,6 +1416,12 @@ function measure(
       const pct = Math.max(0, time - 20 * run.continuesUsed);
       return { pct, value: clock(s.frames) };
     }
+    // --- M32b (Stage 5 §15.1) ---
+    case 'reserve':
+    case 'collateral':
+    case 'transport':
+    case 'boss':
+      return stage5Measure(c.measure, run, def)!;
   }
 }
 
@@ -1363,11 +1445,6 @@ export function routeShare(run: StageRun, def: StageDef): number {
     ? 10
     : 0;
   return Math.min(100, anchor + brake + Math.min(30, bonus * 10) + relay);
-}
-
-/** M31b: the protected people of an arena beat (testimony ladder), as authored. */
-function testimonyUnits(b: BeatDef) {
-  return (ARENAS[b.arena]?.objectives?.units ?? []).filter((u) => u.ladder === 'testimony');
 }
 
 /** M31b: the convoy recorder's state by the case outcome (never collected: Lost). */
@@ -1587,6 +1664,15 @@ export function epilogueCards(run: StageRun, def: StageDef): string[] {
           .map((r) => `${card.id}.${r.id}.${r.stateId}`);
       case 'recorder':
         return [`${card.id}.${custodyOf(run, def).recorder}`];
+      // --- M32b (Stage 5) ---
+      case 'reserve': {
+        const l = stage5Ledgers(run, def);
+        return l ? [`${card.id}.${reserveBand(l)}`] : [];
+      }
+      case 'perimeter': {
+        const l = stage5Ledgers(run, def);
+        return l ? [`${card.id}.${l.perimeter}`] : [];
+      }
       default:
         return [card.id];
     }
@@ -1703,6 +1789,7 @@ export function stageResults(world: World): StageResults | null {
                 withdrawals: run.journey.withdrawals.map((b) => def.beats[b]!.withdraw),
               }
             : {}),
+          ...(run.journey.s5 ? { stage5: stage5Ledgers(run, def)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),

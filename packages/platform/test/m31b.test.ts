@@ -123,7 +123,7 @@ const ach = (id: string) => ACHIEVEMENTS.find((a) => a.id === `ach.stage4.${id}`
 
 describe('M31b campaign', () => {
   test('Stage 4 opens after Stage 3 with its What’s New cards; any clear completes it', () => {
-    expect(CAMPAIGN.map((c) => c.id)).toEqual(['stage1', 'stage2', 'stage3', 'stage4']);
+    expect(CAMPAIGN.map((c) => c.id).slice(0, 4)).toEqual(['stage1', 'stage2', 'stage3', 'stage4']);
     expect(contentIdOf('stage4')).toBe(STAGE4);
     const p = createProfile('Guo', 'en');
     completeStage(p, 'stage1', null, 1);

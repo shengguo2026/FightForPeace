@@ -1055,3 +1055,41 @@ corridors:
       - { at: 7800, min: medium, riders: [{ from: behind, lane: 1 }] }
       - { at: 7800, min: extreme, riders: [{ from: ahead, lane: 2 }] }
       - { at: 10000, min: ultimate, riders: [{ from: behind, lane: 0 }, { from: ahead, lane: 2 }] }
+
+  # --- M32b · Stage 5 journey: the Reserve Relay Ride (Stage 5 spec §12.1) --------------------
+  # Appended after the Relay Test Ride (corridor indices are encoded; lesson G1). The village
+  # horses over the relay road to the communal reserve: carts, the relay gate, two ride
+  # checkpoints and Mounted Raiders; one active lane solo. A horse at zero Stability withdraws
+  # safely and its hero finishes on foot (each one a forced dismount for Transport Control).
+  - id: s5-relay-ride
+    name: The Reserve Relay Ride
+    goal: Ride the relay road to the communal reserve
+    mount: village-horse
+    start: 300
+    finish: 11400
+    length: 12200
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 2400, top: 640, bottom: 980 }
+      - { at: 3000, top: 690, bottom: 950 }
+      - { at: 5600, top: 690, bottom: 950 }
+      - { at: 6200, top: 640, bottom: 920 }
+      - { at: 8600, top: 640, bottom: 920 }
+      - { at: 9200, top: 640, bottom: 980 }
+      - { at: 12200, top: 640, bottom: 980 }
+    obstacles:
+      - { at: 1800, z: 810, kind: barrier }
+      - { at: 3400, z: 720, kind: barrier }
+      - { at: 3400, z: 900, kind: barrier }
+      - { at: 5000, z: 780, kind: gate }
+      - { at: 7000, z: 700, kind: barrier }
+      - { at: 7000, z: 870, kind: barrier }
+      - { at: 9800, z: 900, kind: barrier }
+    equipment: []
+    checkpoints: [4400, 8400]
+    waves:
+      - { at: 2200, min: easy, riders: [{ from: behind, lane: 2 }] }
+      - { at: 4800, min: easy, riders: [{ from: ahead, lane: 0 }] }
+      - { at: 7800, min: medium, riders: [{ from: behind, lane: 1 }] }
+      - { at: 7800, min: extreme, riders: [{ from: ahead, lane: 2 }] }
+      - { at: 10000, min: ultimate, riders: [{ from: behind, lane: 0 }] }

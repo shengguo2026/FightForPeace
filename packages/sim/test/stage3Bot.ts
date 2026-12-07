@@ -63,7 +63,8 @@ function unstick(w: World, slot: number, input: FrameInput): FrameInput {
     s.side = h.z < fx(810) ? 1 : -1;
     // M31c (Stage 4 only, the Stage 3 tables keep their bot): blocked while walking only in
     // depth (a barrier between the bot and an enemy beyond it), it steps around sideways.
-    const s4 = w.run ? STAGES[w.run.stage]?.id === 'stage4' : false;
+    // M32b: Stage 5 uses the Stage 4 habits.
+    const s4 = w.run ? ['stage4', 'stage5'].includes(STAGES[w.run.stage]?.id ?? '') : false;
     const mounted = w.bodies.some(
       (e) =>
         e.team === 'enemy' && !e.ko && e.ext?.rider && e.ext.rider.phase !== PassPhase.Dismounted,
@@ -118,6 +119,14 @@ function riders(w: World, slot: number): FrameInput | null {
   let best = still[0]!;
   const far = (e: (typeof still)[number]) => Math.abs(e.x - h.x) + Math.abs(e.z - h.z);
   for (const e of still) if (far(e) < far(best)) best = e;
+  // M32b (Stage 5 only): a pass that pushed the bot behind a rider resting at the edge
+  // leaves it there; it strikes from where it stands instead of walking into the horse.
+  const s5 = w.run ? STAGES[w.run.stage]?.id === 'stage5' : false;
+  if (s5 && Math.abs(best.x - h.x) < fx(120) && Math.abs(best.z - h.z) < fx(30)) {
+    const side = best.x >= h.x ? 1 : -1;
+    if (h.facing !== side) return { ...IDLE, moveX: side as FrameInput['moveX'] };
+    return { ...IDLE, pressed: w.frame % 8 === 0 ? ActionBit.Attack : 0 };
+  }
   // Stand on the floor side of a rider resting at the edge, facing it.
   const inward = best.x < (w.bounds.minX + w.bounds.maxX) / 2 ? 1 : -1;
   const spotX = best.x + inward * fx(85);
@@ -165,7 +174,7 @@ function stage3Inner(
   const o = w.objectives;
   const defs = objectiveDefs(w);
   // Stage 4 only: the Stage 3 balance table keeps its bot (lesson O1 sweeps).
-  const s4 = w.run ? STAGES[w.run.stage]?.id === 'stage4' : false;
+  const s4 = w.run ? ['stage4', 'stage5'].includes(STAGES[w.run.stage]?.id ?? '') : false;
   const ride = s4 && h && !h.ko ? riders(w, slot) : null;
   if (ride) return ride;
   if (!h || h.ko || !o || !defs) return stageBotInput(w, slot, style);

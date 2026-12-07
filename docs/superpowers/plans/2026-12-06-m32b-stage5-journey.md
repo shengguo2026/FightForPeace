@@ -174,12 +174,33 @@ reassignment, Academy Free Practice access, and acceptance (§21, §22).
 
 ## Tasks
 
-- [ ] Plan (this file).
-- [ ] Data: arenas, stage, corridor, ledgers, campaign, achievements, rewards, cheats list.
-- [ ] Sim: ledger measures and grade, transition snapshot, Rovan's carry on the route, story
+- [x] Plan (this file).
+- [x] Data: arenas, stage, corridor, ledgers, campaign, achievements, rewards, cheats list.
+- [x] Sim: ledger measures and grade, transition snapshot, Rovan's carry on the route, story
       events, one-fighter lineups, results, epilogue.
-- [ ] Shell: briefing with hero pick, captions, handoff announcement, results in three parts,
-      Suspend Stage, Assisted records.
-- [ ] Backdrops (`tools/art/import_stage5_backdrops.py`).
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m32b`, version 0.32.1, README, lessons, `Guo_tests.md` M32b.
+- [x] Shell: briefing with hero pick, captions, handoff announcement, results in three parts,
+      Assisted records. (Suspend Stage moved to M32c, see Built as.)
+- [x] Backdrops (`tools/art/import_stage5_backdrops.py`).
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m32b`, version 0.32.1, README, lessons, `Guo_tests.md` M32b.
+
+## Built as (differences from the decisions above)
+
+- **Hero pick:** solo picks young Sheng Guo or Liang Zhen on the hero screen before the
+  briefing (the stage roster rule), not on the briefing itself; co-op takes both in roster
+  order.
+- **Liang's injury:** the transition is told by a caption (`m32b.story.handoff-*`) over the
+  fight; there is no separate Liang story actor. The stills come in M32c.
+- **Stand-ins until M32c:** Stage 5 uses Stage 4's title screen and plays the Stage 4 cues
+  for the matching beats (`STAGE5_MUSIC_STANDIN`).
+- **Suspend Stage (decision 16)** is not built in M32b. It needs a profile record of a whole
+  world plus a resume path through Play, which is more than a journey milestone should carry
+  untested; it moves to M32c with the other run-flow work.
+- **Bot coverage:** `m32b-journey.test.ts` runs Medium only (solo Sheng, solo Liang, co-op),
+  as Stage 4 did; the bot does not clear Ultimate within three hours of game time, so Hard and
+  above are covered by Guo's manual runs.
+- **HUD portraits:** the two historical heroes' portraits were added to the shell art
+  (`tools/art/import_shell_art.py`); M32a had left the HUD picture empty for them.
+- **Balance:** the per-beat probe moved one False Colours guard to Hard, the Reserve's second
+  merchant to Medium, put a Grain Bun in the Last Approach and split the Interception into the
+  raiders first and Rovan second; every structure stands in the back row (lesson O1).

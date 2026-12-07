@@ -33,6 +33,9 @@ PICTURES = [
     # M16: the Stage 2 twins.
     ("heroes/wind/HERO-WND-PORTRAIT.png", "portrait-wind", 384, 88),
     ("heroes/fire/HERO-FIR-PORTRAIT.png", "portrait-fire", 384, 88),
+    # M32b: the Stage 5 historical heroes' HUD portraits.
+    ("heroes/sheng/HERO-SHG-PORTRAIT.png", "portrait-young-sheng-guo", 384, 88),
+    ("heroes/liang/HERO-LZ-PORTRAIT.png", "portrait-liang-zhen", 384, 88),
     ("heroes/wind/HERO-WND-SELECT.png", "select-wind", 512, 88),
     ("heroes/fire/HERO-FIR-SELECT.png", "select-fire", 512, 88),
     ("elder/ELDER-PORTRAIT.png", "elder-portrait", 512, 88),

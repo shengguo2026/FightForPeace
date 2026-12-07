@@ -547,6 +547,8 @@ describe('mounted system (M17)', () => {
       's4-broken-road',
       // M32a: the Stage 5 relay test ride.
       'relay-test-ride',
+      // M32b: the Stage 5 journey's Reserve Relay Ride.
+      's5-relay-ride',
     ]);
   });
 

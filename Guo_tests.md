@@ -2642,3 +2642,56 @@ pnpm dev
 
 1. *M32 Lab: Rovan, Convoy Weapon Control* (or *Rovan, Mounted Road-Cutter* until he is off the horse): in the saber phase Rovan stands and walks with the saber only, his left hand empty, no hooked pole; he keeps the same size as in his other poses. In the mounted phase and the Last Stand nothing changed.
 
+
+## M32b · Stage 5 journey (0.32.1)
+
+Stage 5 · *The Bell Before Dawn* is playable after Stage 4: fifteen beats from the Ledger Annex to the warning gate, the Reserve Relay Ride, two optional branches (*The Ledger Holds*, *The Warning Endures*), five checkpoints and Rovan Kest, taken into custody alive. Solo you pick young **Sheng Guo** or **Liang Zhen** on the hero screen; co-op plays both (Player 1 Sheng, Player 2 Liang).
+
+- **Four ledgers:** people (Du Shan's porters, Fang Ru's reserve staff, Tan Xiu's evacuees), the communal reserve (grain, seed, medicine, tools, strongbox), the warning (Qiao Lan, the old gate) and the evidence (four anchors). Only a hostile action you can see changes one.
+- **The Broken Wagon** (beat 12, *Storehouse Interception*) injures Liang exactly once: solo Liang hands the fight to Sheng, solo Sheng fights on, in co-op Liang's player becomes the **Field Protector** (four support actions, each once).
+- **Results in three parts:** Fixed historical outcome, Player performance (six grades), Run integrity. The branch bonus adds leaderboard points but never changes the rank.
+- **Achievements** all need an unbroken run (no continue). Rank A gives the emblem *Warning Bell*, rank S the title *Keeper of the First Warning*.
+- **Not built yet:** the stills, the *Warning Remembered* music and the Stage 5 title screen (M32c; until then Stage 5 plays the Stage 4 cues and title), and *Suspend Stage* (moved to M32c).
+- **Scale check (lesson W2):** not needed for M32b. It imports only the seven Stage 5 backdrops (environment layers, no characters, no pickups) and the two HUD portraits of Sheng and Liang; no new character sheet or pickup gets a draw size.
+
+### Get and start the build
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+(Before the merge, use `claude/project-thread-v6zobz` instead of `main` in the checkout and pull lines.)
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`.
+
+### Test steps
+
+Open `http://localhost:5173/`. Every title shows **v0.32.1** in the corner. For a direct start of one beat, open `http://localhost:5173/?stage=5&difficulty=medium&beat=N` (N from 1 to 15; to play Liang, press **F2**, set *Player 1 hero* to `liang-zhen`, **F2** again, then **Restart**).
+
+1. **Unlock:** with Stage 4 not complete, **Play → Solo → Stage**: *The Bell Before Dawn* is shown locked. Complete Stage 4 (or use a save that has it): Stage 5 can be picked.
+2. **Hero pick:** Solo offers only young Sheng Guo and Liang Zhen for Stage 5. The HUD shows his portrait (not an empty box).
+3. **What's New and the briefing:** six cards, starting with *Two defenders* and ending with *Rovan Kest, the Road-Cutter*. The briefing starts with the emergency purchase order over the Ledger Annex picture; its objective names Rovan Kest.
+4. **The Ledger Annex** (beat 1): no fight. The opening caption shows, the top bar reads **Stage 5 · Beat 1/15**. Pick up *Su Yan's receipts* with **J** and seal them; the exit opens only then.
+5. **Old Gate** (beat 4, `beat=4`): Wagon Guards try to work the gate (a warning bar). When the fight is over, Qiao Lan runs to the bell platform whatever you did (caption *Qiao Lan runs for the bell platform*). Bring Du Shan's porters home.
+6. **Reserve Relay Ride** (beat 5): ride the village horse to the reserve; mounted raiders come at you. If the horse's Stability runs out, the hero gets off safely and finishes on foot.
+7. **Grain, Seed and Medicine** (beat 6) and **branch 1:** leave by the upper half of the exit to reach *The Ledger Holds* (Su Yan's clerks, the annex fire: put it out with a Fire Bucket). Leave by the lower half on another run: the branch is skipped.
+8. **Buckets against Torches** (beat 8): the Torch Saboteurs set the storehouse or the tool shed alight; put the fire out with a **Fire Bucket**. The Communal Stew appears after it.
+9. **Wagon Passage and the riders** (beats 9 and 10): ride the supply wagon on the platform; it can be damaged but never breaks. Knock the mounted raiders off their horses.
+10. **Storehouse Interception** (beat 12, `beat=12`): the raiders first, then Rovan rides in. Below about half his Health he pulls the wagon pin; at 35 % he withdraws. The Broken Wagon injures Liang exactly once: as solo Liang, Sheng takes over (caption *Sheng Guo pulls him clear*); as solo Sheng, you fight on; in co-op Liang's player becomes the Field Protector.
+11. **Checkpoint after the injury:** after the injury, lose on purpose and **Continue**: you are back in beat 12 after the injury; it does not happen again and Liang does not come back.
+12. **Field Protector** (co-op, from beat 12): Player 2 uses a direction plus **Num 4**: Up *Warn the Lane*, forward *Brace the Gate*, Down *Redirect the Debris*, back *Hand Over a Provision*. Each works once per run, also after a Continue.
+13. **Branch 2** (after beat 12, upper half of the exit): *The Warning Endures*, Qiao's workshop: save her mallet and the original warning catch.
+14. **The Road-Cutter Stopped** (beat 15, `beat=15`): Rovan in his Last Stand; take him into custody (a Resolve break or the forced capture), then seal the route records. The evidence text names all four anchors.
+15. **Results:** the epilogue cards play (Skip works), then *The Bell Before Dawn* with six grades (Combat mastery, People protection, Reserve stewardship, Infrastructure discipline, Transport control, Boss discipline) and three sections: *Fixed historical outcome* (Qiao, Liang, Rovan, Oren), *Player performance* (reserve, warning, anchors, property, transport, capture, branch bonus) and *Run integrity* (continues, hand-over or Field Protector).
+16. **Unbroken:** finish once with a continue: no Stage 5 achievement and no emblem or title. Finish without one: *The Bell Before Dawn* achievement unlocks.
+17. **Not applicable cheat:** in the Village Guide's *Secrets* page with Stage 5 picked, **SAFEPASSAGE** says *Not Applicable in This Stage*.
+18. **Backdrops:** each act shows its own Stage 5 picture (Ledger Annex, Trade Entrance, Relay Road, Reserve, Storehouse, Qiao's workshop, Warning Gate), not a Stage 4 one.
+19. **Languages:** switch to 中文 and Deutsch: the beats read e.g. 对不上的重量 / *Das Gewicht, das nicht stimmte*, the people 杜山, 方茹, 谭秀, 苏妍; the briefing, captions, epilogue and results have no English left over and no cut-off text.
+20. **Earlier stages unchanged:** Stage 4 (`?stage=4&difficulty=medium&beat=4`) and the M32 Lab rooms play as in 0.32.0.
+
+Write down any beat that is too hard or too easy (the bot clears Medium solo and co-op; Hard and above need your runs), anything a ledger shows that you did not cause, and any text that is missing or wrong.

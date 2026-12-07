@@ -638,6 +638,63 @@ achievements:
     aids: [grapple]
     rule: { kind: clear, content: story.stage4.weight-of-inheritance, coop: true }
 
+  # --- M32b · the eight Stage 5 achievements (Stage 5 spec §15.2) ----------------------------
+  # Credit rewards are candidates. No achievement needs co-op. Each is earned only by an
+  # eligible run: never Cheat-Assisted, never Continued (`unbroken`, §15.3). Each Assisted aid
+  # disables exactly the achievement plan decision 12 names (`aids`).
+  - id: ach.stage5.bell-before-dawn
+    group: story
+    name: The Bell Before Dawn
+    credits: 150
+    unbroken: true
+    rule: { kind: clear, content: story.stage5.bell-before-dawn }
+  - id: ach.stage5.ledger-holds
+    group: discovery
+    name: The Ledger Holds
+    credits: 150
+    unbroken: true
+    rule: { kind: branch, content: story.stage5.bell-before-dawn, branch: ledger-holds }
+  - id: ach.stage5.warning-endures
+    group: discovery
+    name: The Warning Endures
+    credits: 150
+    unbroken: true
+    rule: { kind: branch, content: story.stage5.bell-before-dawn, branch: warning-endures }
+  - id: ach.stage5.memory-defended
+    group: discovery
+    name: Memory Defended
+    credits: 250
+    unbroken: true
+    rule: { kind: branches, content: story.stage5.bell-before-dawn, count: 2 }
+  - id: ach.stage5.every-evacuee-safe
+    group: stageMastery
+    name: Every Evacuee Safe
+    credits: 300
+    unbroken: true
+    aids: [protection]
+    rule: { kind: people, content: story.stage5.bell-before-dawn }
+  - id: ach.stage5.reserve-for-tomorrow
+    group: stageMastery
+    name: Reserve for Tomorrow
+    credits: 250
+    unbroken: true
+    aids: [protection]
+    rule: { kind: reserve, content: story.stage5.bell-before-dawn }
+  - id: ach.stage5.steady-through-the-alarm
+    group: combatTechnique
+    name: Steady Through the Alarm
+    credits: 200
+    unbroken: true
+    aids: [road]
+    rule: { kind: alarm, content: story.stage5.bell-before-dawn }
+  - id: ach.stage5.road-cutter-bound
+    group: combatTechnique
+    name: The Road-Cutter Bound
+    credits: 250
+    unbroken: true
+    aids: [grapple]
+    rule: { kind: bound, content: story.stage5.bell-before-dawn }
+
 # One representative Academy route (spec §14.2): every lesson runs Demonstration, Guided
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,
 # recipe (the hero's recipe id), guard, exact, counter, special, ultimate. `frames` is a
@@ -909,6 +966,17 @@ campaign:
     content: story.stage4.weight-of-inheritance
     opens: { complete: stage3 }
     whatsNew: [chain, people, tools, bikes, rivals, kael]
+    titleScreen:
+      clip: cine.stage4.title-loop
+      still: story.stage4.title-loop
+      menuBg: menu-bg-s4
+      music: { cue: mus.stage4.records-in-transit, state: title }
+  # M32b: Stage 5 opens after Stage 4. Its own title loop, still, menu picture and music come
+  # with M32c (§17, §20); until then it keeps Stage 4's title screen.
+  - id: stage5
+    content: story.stage5.bell-before-dawn
+    opens: { complete: stage4 }
+    whatsNew: [two-defenders, ledgers, warning, reserve-wagon, field-protector, rovan]
     titleScreen:
       clip: cine.stage4.title-loop
       still: story.stage4.title-loop
