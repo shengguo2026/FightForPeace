@@ -94876,7 +94876,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "id": "collection.warning-catch",
       "section": "collection",
       "stage": "stage5",
-      "asset": "warning-bell",
+      "asset": "warning-catch",
       "unlock": {
         "kind": "branch",
         "branch": "warning-endures"

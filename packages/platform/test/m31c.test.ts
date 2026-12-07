@@ -160,7 +160,7 @@ describe('M31c Museum, Store, Academy and dossier', () => {
     ]);
   });
 
-  test('Wi-Fi protocol 3 carries the shared aids', () => {
-    expect(NET_PROTOCOL).toBe(3);
+  test('Wi-Fi protocol 3 (4 since M32c) carries the shared aids', () => {
+    expect(NET_PROTOCOL).toBeGreaterThanOrEqual(3);
   });
 });
