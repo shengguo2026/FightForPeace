@@ -262,6 +262,18 @@ export const M32C_EN = {
   'm32c.ledgerState.evidence.0': 'identified',
   'm32c.ledgerState.evidence.1': 'authenticated',
   'm32c.ledgerState.evidence.2': 'committed',
+  'm32c.ledgerName.reserve': 'Reserve',
+  'm32c.ledgerShort.reserve.0': 'Steady',
+  'm32c.ledgerShort.reserve.1': 'Threatened',
+  'm32c.ledgerShort.reserve.2': 'Recovered',
+  'm32c.ledgerName.warning': 'Warning',
+  'm32c.ledgerShort.warning.0': 'Silent',
+  'm32c.ledgerShort.warning.1': 'Raised',
+  'm32c.ledgerShort.warning.2': 'Held',
+  'm32c.ledgerName.evidence': 'Evidence',
+  'm32c.ledgerShort.evidence.0': 'Found',
+  'm32c.ledgerShort.evidence.1': 'Verified',
+  'm32c.ledgerShort.evidence.2': 'Committed',
   'm32c.caption.checkpoint': 'checkpoint chime',
   'm32c.caption.warning': 'the warning bell rings',
   'm32c.caption.cleared': 'all clear',
@@ -403,7 +415,8 @@ export const M32C_ZH = {
   'museum.collection.qiao-mallet.name': '乔岚的木槌',
   'museum.collection.qiao-mallet.desc': '一把磨旧的木工槌，箍着铜环，从她的作坊里带了出来。',
   'museum.collection.warning-catch.name': '原来的警报机括',
-  'museum.collection.warning-catch.desc': '警门的铁木机括，割断的绳子已经换过。关键时刻，它守住了。',
+  'museum.collection.warning-catch.desc':
+    '警门的铁木机括，割断的绳子已经换过。关键时刻，它守住了。',
 
   'dossier.page.road-cutter-routes.name': '断路者的路线',
   'dossier.page.road-cutter-routes':
@@ -434,7 +447,8 @@ export const M32C_ZH = {
   'm32c.chron.oren.name': '奥伦·雷尔的罪责',
   'm32c.chron.oren': '收据、兵器、证词和路线证明奥伦为武装闯入开了门。罪责只属于他自己。',
   'm32c.chron.exile.name': '家族的放逐',
-  'm32c.chron.exile': '他的家人随他一同被放逐。记录中没有任何一样牵涉他们：他们背负的罪名是继承来的，并未得到证明。',
+  'm32c.chron.exile':
+    '他的家人随他一同被放逐。记录中没有任何一样牵涉他们：他们背负的罪名是继承来的，并未得到证明。',
   'm32c.chron.rovan.name': '罗万·凯斯',
   'm32c.chron.rovan': '被击败并活捉，随后移交地区当局，判刑三十年。',
   'm32c.chron.depot.name': '山中货栈',
@@ -467,6 +481,18 @@ export const M32C_ZH = {
   'm32c.ledgerState.evidence.0': '已发现',
   'm32c.ledgerState.evidence.1': '已认证',
   'm32c.ledgerState.evidence.2': '已确认',
+  'm32c.ledgerName.reserve': '储备',
+  'm32c.ledgerShort.reserve.0': '平稳',
+  'm32c.ledgerShort.reserve.1': '受威胁',
+  'm32c.ledgerShort.reserve.2': '已收回',
+  'm32c.ledgerName.warning': '警报',
+  'm32c.ledgerShort.warning.0': '未响',
+  'm32c.ledgerShort.warning.1': '已响',
+  'm32c.ledgerShort.warning.2': '门守住',
+  'm32c.ledgerName.evidence': '证据',
+  'm32c.ledgerShort.evidence.0': '已发现',
+  'm32c.ledgerShort.evidence.1': '已认证',
+  'm32c.ledgerShort.evidence.2': '已确认',
   'm32c.caption.checkpoint': '存档点提示音',
   'm32c.caption.warning': '警钟响起',
   'm32c.caption.cleared': '已肃清',
@@ -504,11 +530,13 @@ export const M32C_DE = {
   'm22.chapter.remix-ending': 'Nicht-kanonischer Remix',
   'm22.chapter.title-loop': 'Das Warntor vor dem Morgengrauen',
 
-  's5.line.o01a': 'Diese Kiste wurde vor vierzig Jahren versiegelt. Seitdem hat niemand nach ihr gefragt.',
+  's5.line.o01a':
+    'Diese Kiste wurde vor vierzig Jahren versiegelt. Seitdem hat niemand nach ihr gefragt.',
   's5.line.o01b': 'Ich habe einmal gefragt. Man sagte mir, die Sache sei erledigt.',
   's5.line.recordsa':
     'Ein Bestellschein, ein Vorratsbuch, ein Händlersiegel, ein Wagengewicht. Nichts davon passt zusammen.',
-  's5.line.recordsb': 'Dann hat jemand sie stimmig aussehen lassen, der wusste, dass sie falsch waren.',
+  's5.line.recordsb':
+    'Dann hat jemand sie stimmig aussehen lassen, der wusste, dass sie falsch waren.',
   's5.line.briefa':
     'Was folgt, ist eine Rekonstruktion aus den versiegelten Akten, den Aussagen und den Beweisen.',
   's5.line.briefb':
@@ -516,7 +544,8 @@ export const M32C_DE = {
   's5.line.t01a': 'Ein Konvoi um diese Stunde, mit einer Eilbestellung. Wer hat unterschrieben?',
   's5.line.t01b': 'Oren. Genau das stört mich. Komm, zum Wiegeplatz.',
   's5.line.l01a': 'Im Buch steht Getreide. Die Waage sagt, dieser Wagen trägt etwas Schwereres.',
-  's5.line.l01b': 'Waagen gehen in der Feuchte falsch, junger Mann. Unterschreib und lass sie durch.',
+  's5.line.l01b':
+    'Waagen gehen in der Feuchte falsch, junger Mann. Unterschreib und lass sie durch.',
   's5.line.evidencea': 'Knüppel und Säbel in der Seitenwand, und darunter eine Wegekarte.',
   's5.line.evidenceb': 'Lasst alles genau so liegen. Das ist der Beweis.',
   's5.line.q01': 'Qiao Lan fand die Warnsperre durchtrennt, und die Fackeln schon auf der Straße.',
@@ -527,7 +556,8 @@ export const M32C_DE = {
   's5.line.r01b': 'Die Geflüchteten sind durch. Bring es zu Ende. Lass ihn nicht auf die Straße.',
   's5.line.c01a': 'Du verbindest die Hand des Mannes, der dein Dorf anzünden wollte?',
   's5.line.c01b': 'Du wirst für das geradestehen, was du getan hast, lebend und vor allen.',
-  's5.line.i01': 'Die Bücher des Nebenhauses kamen aus dem Rauch. Die gefälschte Bestellung bleibt nicht verborgen.',
+  's5.line.i01':
+    'Die Bücher des Nebenhauses kamen aus dem Rauch. Die gefälschte Bestellung bleibt nicht verborgen.',
   's5.line.i02': 'Ihr Schlägel und die Sperre, die sie gehalten hat. Sie gehören jetzt dem Dorf.',
   's5.line.m01':
     'Die Verletzten wurden versorgt. Das Dorf trauerte um Qiao Lan, seine einzige gefallene Verteidigerin.',
@@ -539,17 +569,20 @@ export const M32C_DE = {
   's5.line.m05a': 'Richtet Oren für das, was Oren getan hat. Hört die anderen einzeln an.',
   's5.line.m05b': 'Meine Frau starb an jener Glocke. Ich bitte um dasselbe.',
   's5.line.m06a': 'Der ganze Haushalt verlässt das Tal. Damit ist die Sache beendet.',
-  's5.line.m06b': 'Das Dorf hatte Angst und trauerte, und Zhao Heng wollte nicht noch einmal hinsehen.',
+  's5.line.m06b':
+    'Das Dorf hatte Angst und trauerte, und Zhao Heng wollte nicht noch einmal hinsehen.',
   's5.line.m07':
     'Sie gingen mit Vorräten und sicherem Geleit, und ohne Anhörung für die, die nichts getan hatten.',
   's5.line.p01a': 'Oren aufzuhalten war richtig. Deinen Vater mit ihm fortzuschicken war falsch.',
   's5.line.p01b': 'Und du hast es nicht verhindert.',
   's5.line.p02a': 'Die Akte ist vollständig. Sie ist mit beiden Wahrheiten versiegelt.',
   's5.line.p02b': 'Nicht genug. Aber weniger als das hätte es nie sein dürfen.',
-  's5.line.p03': 'Die Glocke am wiederaufgebauten Tor läutet noch immer zur Warnung, jedes Jahr im Morgengrauen.',
+  's5.line.p03':
+    'Die Glocke am wiederaufgebauten Tor läutet noch immer zur Warnung, jedes Jahr im Morgengrauen.',
   's5.line.remix-opening':
     'Ein nicht-kanonischer Remix von Die Glocke vor dem Morgengrauen: dieselbe Nacht, beliebige Helden, außerhalb der Akte.',
-  's5.line.remix-ending': 'Der Remix endet hier. Die kanonische Akte jener Nacht bleibt, wie sie war.',
+  's5.line.remix-ending':
+    'Der Remix endet hier. Die kanonische Akte jener Nacht bleibt, wie sie war.',
 
   'music.stage5.1': 'Records under Lamplight',
   'music.stage5.2': 'Before the Bell',
@@ -682,7 +715,8 @@ export const M32C_DE = {
   'm32c.chron.rovan':
     'Besiegt und lebend gefasst, dann der regionalen Behörde übergeben und zu dreißig Jahren verurteilt.',
   'm32c.chron.depot.name': 'Das Berglager',
-  'm32c.chron.depot': 'Mit den geraubten Gütern gefunden. Wer es finanzierte, steht nicht in den Akten.',
+  'm32c.chron.depot':
+    'Mit den geraubten Gütern gefunden. Wer es finanzierte, steht nicht in den Akten.',
   'm32c.chron.stage4.name': 'Die Spur des Vermittlers',
   'm32c.chron.stage4':
     'Wie die Güter damals wanderten, passt zur Spur des Vermittlers aus Stage 4: dieselbe Art Straße, dasselbe Schweigen.',
@@ -715,6 +749,18 @@ export const M32C_DE = {
   'm32c.ledgerState.evidence.0': 'erkannt',
   'm32c.ledgerState.evidence.1': 'beglaubigt',
   'm32c.ledgerState.evidence.2': 'festgehalten',
+  'm32c.ledgerName.reserve': 'Vorrat',
+  'm32c.ledgerShort.reserve.0': 'Ruhig',
+  'm32c.ledgerShort.reserve.1': 'Bedroht',
+  'm32c.ledgerShort.reserve.2': 'Geborgen',
+  'm32c.ledgerName.warning': 'Warnung',
+  'm32c.ledgerShort.warning.0': 'Still',
+  'm32c.ledgerShort.warning.1': 'Geläutet',
+  'm32c.ledgerShort.warning.2': 'Gehalten',
+  'm32c.ledgerName.evidence': 'Beweise',
+  'm32c.ledgerShort.evidence.0': 'Gefunden',
+  'm32c.ledgerShort.evidence.1': 'Geprüft',
+  'm32c.ledgerShort.evidence.2': 'Gesichert',
   'm32c.caption.checkpoint': 'Kontrollpunkt-Signal',
   'm32c.caption.warning': 'die Warnglocke läutet',
   'm32c.caption.cleared': 'alles frei',

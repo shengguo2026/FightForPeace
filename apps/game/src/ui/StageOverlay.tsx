@@ -211,8 +211,8 @@ function LedgerStrip({ l }: { l: NonNullable<StageHudView['ledgers']> }) {
         right: '16px',
         top: '150px',
         display: 'flex',
-        gap: '8px',
-        alignItems: 'center',
+        gap: '4px',
+        alignItems: 'flex-start',
       }}
     >
       {(['reserve', 'warning', 'evidence'] as const).map((id) => {
@@ -220,19 +220,41 @@ function LedgerStrip({ l }: { l: NonNullable<StageHudView['ledgers']> }) {
         // the next icon), scaled so its longer side is 36 px.
         const [x, y, w, h] = LEDGER_ICONS[id][l[id]]!;
         const k = 36 / Math.max(w, h);
+        const [name, state] = l.labels[id];
         return (
-          <span
+          <div
+            key={id}
             aria-hidden="true"
-            data-testid={`hud-ledger-${id}`}
-            data-state={l[id]}
             style={{
-              width: `${w * k}px`,
-              height: `${h * k}px`,
-              backgroundImage: `url(${ART('icons-ledgers-s5')})`,
-              backgroundSize: `${768 * k}px ${512 * k}px`,
-              backgroundPosition: `${-x * k}px ${-y * k}px`,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              width: '64px',
+              textAlign: 'center',
+              lineHeight: 1.15,
+              textShadow: '0 1px 2px #000',
             }}
-          />
+          >
+            <span
+              data-testid={`hud-ledger-${id}`}
+              data-state={l[id]}
+              style={{
+                width: `${w * k}px`,
+                height: `${h * k}px`,
+                margin: `${(36 - h * k) / 2}px 0`,
+                backgroundImage: `url(${ART('icons-ledgers-s5')})`,
+                backgroundSize: `${768 * k}px ${512 * k}px`,
+                backgroundPosition: `${-x * k}px ${-y * k}px`,
+              }}
+            />
+            <span style={{ fontSize: '11px', color: '#e8dcc0', marginTop: '3px' }}>{name}</span>
+            <span
+              data-testid={`hud-ledger-${id}-state`}
+              style={{ fontSize: '11px', color: l[id] === 1 ? '#f0a070' : '#cfe8c8' }}
+            >
+              {state}
+            </span>
+          </div>
         );
       })}
       <span class="ffp-sr" role="status" aria-live="polite" data-testid="hud-ledger-live">
