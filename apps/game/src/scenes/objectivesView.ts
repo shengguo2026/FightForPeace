@@ -42,6 +42,46 @@ const S3_POSES: Record<string, { safe: [number, number, number] }> = {
  */
 const S4_PEOPLE = new Set(['archivist', 'travelers', 'waystation', 'annex']);
 /**
+ * M32b (Guo 2026-12-07): the Stage 5 People groups. Du Shan's, Fang Ru's and Tan Xiu's
+ * groups share NPC-S5-PEOPLE-STATES (3 x 2: each group's Secure, then Strained pose); Su
+ * Yan's clerks have their own states sheet (0 Secure, 2 Strained, 4 Cleared). Each walks on
+ * its own walk sheet. Bound or under pressure shows Strained; safe and unhurt shows Secure
+ * (the clerks Cleared).
+ */
+const S5_PEOPLE: Record<
+  string,
+  { sheet: string; walk: string; secure: number; strained: number; cleared: number }
+> = {
+  'du-shan-workers': {
+    sheet: 'npc.s5-people.states',
+    walk: 'npc.s5-workers.walk',
+    secure: 0,
+    strained: 1,
+    cleared: 0,
+  },
+  'fang-ru-staff': {
+    sheet: 'npc.s5-people.states',
+    walk: 'npc.s5-reserve.walk',
+    secure: 2,
+    strained: 3,
+    cleared: 2,
+  },
+  'tan-xiu-evacuees': {
+    sheet: 'npc.s5-people.states',
+    walk: 'npc.s5-evacuees.walk',
+    secure: 4,
+    strained: 5,
+    cleared: 4,
+  },
+  'su-yan-clerks': {
+    sheet: 'npc.s5-clerks.states',
+    walk: 'npc.s5-clerks.walk',
+    secure: 0,
+    strained: 2,
+    cleared: 4,
+  },
+};
+/**
  * M31a: the Stage 4 evidence pictures (prop.s4-evidence: 0 originals Secure, 1 Disturbed,
  * 2 Recovered; 3 recorder Intact, 4 Damaged, 5 Lost) by case outcome.
  */
@@ -76,6 +116,44 @@ export class ObjectivesView {
     private readonly assets?: AssetRegistry,
   ) {}
 
+  /** M32b: draws a Stage 5 People group (S5_PEOPLE); false when there is no art. */
+  private person5(
+    i: number,
+    p: (typeof S5_PEOPLE)[string],
+    phase: number,
+    cond: number,
+    x: number,
+    z: number,
+    toLeft: boolean,
+    frame: number,
+  ): boolean {
+    if (!this.assets) return false;
+    const walking = phase === UnitPhase.Moving && this.scene.textures.exists(p.walk);
+    const sheet = walking ? p.walk : p.sheet;
+    const meta = this.assets.sheet(sheet)?.sheet;
+    if (!meta || !this.scene.textures.exists(sheet)) return false;
+    const cell = walking
+      ? Math.floor(frame / 9) % meta.cells.length
+      : phase === UnitPhase.Captive || cond > 0
+        ? p.strained
+        : phase === UnitPhase.Safe
+          ? p.cleared
+          : p.secure;
+    let sp = this.people.get(i);
+    if (!sp) {
+      sp = this.scene.add.sprite(x, z, sheet, cell);
+      this.people.set(i, sp);
+    }
+    sp.setVisible(true);
+    sp.setTexture(sheet, cell);
+    sp.setOrigin(0.5, meta.ground / meta.cell);
+    sp.setScale(0.95 * (meta.scale ?? 1));
+    sp.setPosition(x, z);
+    sp.setDepth(1 + z / 2000);
+    sp.setFlipX(phase === UnitPhase.Moving && toLeft);
+    return true;
+  }
+
   /** M28: draws a Stage 3 person on their own sheet; false when there is no art for them. */
   private person(
     i: number,
@@ -87,6 +165,8 @@ export class ObjectivesView {
     toLeft: boolean,
     frame: number,
   ): boolean {
+    const s5 = S5_PEOPLE[id];
+    if (s5) return this.person5(i, s5, phase, cond, x, z, toLeft, frame);
     const s4 = S4_PEOPLE.has(id);
     const poses = s4 ? { safe: [4, 4, 4] as [number, number, number] } : S3_POSES[id];
     if (!poses || !this.assets) return false;

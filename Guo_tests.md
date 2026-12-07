@@ -2711,3 +2711,4 @@ pnpm dev
 
 1. **Hero screen:** Play → Solo → Stage 5: the hero screen shows the full pictures of young Sheng Guo and Liang Zhen (no broken image).
 2. **Ledger Annex** (`?stage=5&difficulty=easy&beat=1`): collect *Su Yan's receipts* with **J**: the label now reads *Collected: hold Interact to seal it before you go on* (yellow). Stand at the case and hold **J** again until it reads *Sealed*; then walk right: the next beat starts. Every evidence anchor (False Colours, Road-Cutter) works the same way.
+3. **Protected people** (`beat=4`, `beat=6`, `beat=7`, `beat=11`): Du Shan's porters (with their cart), Fang Ru's reserve staff (with sacks), Su Yan's clerks (with ledgers) and Tan Xiu with the children and the old neighbour are drawn as people, not as purple boxes: calm when Secure, crouched and shielding when bound or Strained, walking on their own walk pictures on the way to safety.

@@ -53032,6 +53032,59 @@
         "edits": "75 %"
       }
     },
+    "npc.s5-people.states": {
+      "url": "art/npc-s5-people-states.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 67,
+            "y0": 107,
+            "x1": 317,
+            "foot": 355
+          },
+          {
+            "x0": 63,
+            "y0": 157,
+            "x1": 320,
+            "foot": 355
+          },
+          {
+            "x0": 67,
+            "y0": 107,
+            "x1": 316,
+            "foot": 355
+          },
+          {
+            "x0": 61,
+            "y0": 163,
+            "x1": 322,
+            "foot": 355
+          },
+          {
+            "x0": 63,
+            "y0": 107,
+            "x1": 322,
+            "foot": 355
+          },
+          {
+            "x0": 63,
+            "y0": 166,
+            "x1": 322,
+            "foot": 355
+          }
+        ],
+        "scale": 1.169
+      },
+      "provenance": {
+        "source": "npcs/NPC-S5-PEOPLE-STATES.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
     "npc.s5-qiao.sheet": {
       "url": "art/npc-s5-qiao-sheet.webp",
       "sheet": {
