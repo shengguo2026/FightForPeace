@@ -278,7 +278,7 @@ export class AudioEngine {
     if (!this.ctx || !this.buses || this.ctx.state !== 'running') return false;
     const now = performance.now();
     const ms = 400;
-    const { bell: _bell, ...mix } = opts;
+    const mix = { distance: opts.distance, own: opts.own };
     const d = this.mixer.trigger({ id, category, ms, ...mix }, now);
     if (!d.play) return false;
     if (d.steal !== undefined) {

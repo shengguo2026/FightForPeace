@@ -702,3 +702,44 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Caught:** the M32b determinism test.
 - **Fix:** both worlds take the input computed once from the original.
 - **Rule:** a determinism test computes each frame's input once and steps every copy with it; it never asks a bot with memory for the copy's input.
+
+## Y · Found while finishing Stage 5 (M32c)
+
+### Y1 · Story state for a cinematic condition must be a number, not a boolean
+
+- **What happened:** the Museum plays every chapter with a "best outcome" story state. For Stage 5 it set `branchLedger: true`; the insert's condition is `atLeast: 1`, and `holds` only compares numbers, so the inserts silently never showed in the Museum.
+- **Caught:** writing the M32c platform test for the inserts (it used the shell's numeric state and passed, which made the Museum's boolean stand out on review).
+- **Fix:** the Museum uses `1`, as the shell does.
+- **Rule:** story-state flags that a `when` condition reads are `0`/`1`; a test resolves each conditional shot with the exact state object the screen passes.
+
+### Y2 · A Remix must gate every story surface, not only the chapters
+
+- **What happened:** the Remix replaced the chapters and skipped the picture-in-picture moments, but the M32b story captions over the fight still told the canonical night (*young Sheng Guo and Liang Zhen at the Ledger Annex*) with Mountain on screen.
+- **Caught:** the first screenshot of the Remix HUD in `apps/game/e2e/m32c.spec.ts`.
+- **Fix:** `stage4Caption` (which serves Stages 4 and 5) returns nothing for a Remix run.
+- **Rule:** a non-canonical mode lists every place canon text can appear (chapters, moments, captions, results facts, epilogue cards, Guide) and checks each one with a screenshot.
+
+### Y3 · Regenerate after every data edit, not once per session
+
+- **What happened:** `progression.yaml` was edited again (the warning catch's asset) after `pnpm gen:heroes` had run; the committed `heroes.gen.ts` was stale and the full test run failed on the generated-file check.
+- **Caught:** the full `vitest run`.
+- **Fix:** run `pnpm gen:heroes` after the last YAML edit, before committing.
+- **Rule:** any commit that touches `packages/data/**/*.yaml` runs `pnpm gen:heroes` immediately before `git add`.
+
+### Y4 · `isVisible()` does not wait; use it only after the screen is known to have settled
+
+- **What happened:** the Stage 5 browser test skipped What's New with `if (await whatsNew.isVisible())`, which returned false before the screen rendered, so the test then waited for the intro behind What's New and timed out.
+- **Caught:** the first run of `apps/game/e2e/m32c.spec.ts`.
+- **Fix:** a fresh profile always sees What's New, so the test expects it.
+- **Rule:** in Playwright, branch on `isVisible()` only after waiting for something that proves the screen has settled; otherwise assert the screen the test knows will come.
+
+### Y5 · An RGBA sheet previewed as RGB shows colours that are not there
+
+- **What happened:** a quick preview of `icons-ledgers-s5.webp` converted RGBA straight to RGB and showed coloured blotches around every icon; it looked like a bad import.
+- **Caught:** comparing with the source composited over grey: the blotches are the RGB values of fully transparent pixels.
+- **Rule:** preview transparent art composited over a flat background, never with `convert('RGB')`.
+
+### Y6 · Phase A scale check (lesson W2) for a media milestone
+
+- M32c adds no character sheet, walk or world prop: the new art is stills, a title clip, Museum renders, Store previews, icons and portraits, all shown in menus or the HUD. No draw size was set or changed, so the scale check is a single look at the HUD ledger strip (Guo_tests M32c step 6).
+

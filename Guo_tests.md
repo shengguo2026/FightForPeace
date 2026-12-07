@@ -2712,3 +2712,53 @@ pnpm dev
 1. **Hero screen:** Play → Solo → Stage 5: the hero screen shows the full pictures of young Sheng Guo and Liang Zhen (no broken image).
 2. **Ledger Annex** (`?stage=5&difficulty=easy&beat=1`): collect *Su Yan's receipts* with **J**: the label now reads *Collected: hold Interact to seal it before you go on* (yellow). Stand at the case and hold **J** again until it reads *Sealed*; then walk right: the next beat starts. Every evidence anchor (False Colours, Road-Cutter) works the same way.
 3. **Protected people** (`beat=4`, `beat=6`, `beat=7`, `beat=11`): Du Shan's porters (with their cart), Fang Ru's reserve staff (with sacks), Su Yan's clerks (with ledgers) and Tan Xiu with the children and the old neighbour are drawn as people, not as purple boxes: calm when Secure, crouched and shielding when bound or Strained, walking on their own walk pictures on the way to safety.
+
+## M32c · Stage 5 Chronicle, Remix and media (0.32.2)
+
+Stage 5 is complete: every story picture (37, in nine chapters), the F01 title loop with its sound, the *Warning Remembered* score and stingers, the Chronicle record and *Mission Remix* with any hero, the Guide chapter *Answer the Bell*, the Museum (pictures, chapters, music, four pieces) and the new **Campaign Chronicle**, the road-cutter dossier page, four Coming-soon outfits, the Warning Bell emblem and achievement icons in Records, Free Practice with the historical heroes, **Suspend Stage**, Stage 5 over Wi-Fi with **Take Sheng's place**, a **Warning bells** volume, the HUD ledger strip and sound captions, all in English, Chinese and German.
+
+- **Scale check (lesson W2):** M32c draws no new character or world prop. It adds stills, the title clip, Museum renders (bell, ledger, mallet, catch), outfit previews, icons and portraits: all in menus or the HUD, none on the stage floor. So no draw size changed. Still look at step 6 once (the HUD ledger icons sit beside the Remix banner, not over a hero).
+- **Deferred (delivered, not shown yet):** the three expression sheets (young Sheng, Liang, Rovan). The *Answer the Bell* Academy lessons stay with M35.
+
+### Get and start the build
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+(Before the merge, use `claude/project-thread-249xzl` instead of `main` in the checkout and pull lines.)
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`.
+
+### Test steps
+
+Open `http://localhost:5173/`. Every title shows **v0.32.2** in the corner. Use a profile that has Stage 4 complete.
+
+1. **Opening chapter:** Play → Solo → Stage 5 → (What's New the first time) → *Records under Lamplight* plays: the elder, Wen Shuyi and Kael at the archive box, then the four documents, with subtitles and the quiet *Records under Lamplight* music.
+2. **Two-layer briefing:** the first two lines say *The present · the sealed records* over the documents picture, the next three *The reconstruction · the night of the bell* over the old village. The summary shows both heroes' pictures and *Historical circumstances may change active responsibilities*.
+3. **Answer the Bell:** press the *Answer the Bell* button on the briefing: the Guide opens on that chapter. Before your first Stage 5 clear it never mentions the injury or the Field Protector. **Esc** returns to the briefing.
+4. **Two Defenders:** after the briefing, the chapter *Two Defenders* plays (the reconstruction label, then young Sheng and Liang in the lane), then the ready screen.
+5. **Score in play:** each act has its own music (*Before the Bell*, *False Colours at the Gate*, *The Bell Carries*, *Timber and Duty*, Rovan's four parts). Checkpoints, Qiao's warning (with the near bell), a thrown rider, Rovan's withdrawal and committed evidence each play a short sting and show a caption in brackets at the bottom.
+6. **HUD ledger strip:** three icons at the top right (reserve, warning, evidence). They change when a reserve item is threatened or recovered, when the warning is raised and when evidence is committed.
+7. **In-stage pictures:** at *The Weight That Did Not Match* (beat 2), *Hold the Old Gate* (beat 4: Qiao's warning, the empty post, respect at the gate), the injury (beat 12) and Rovan's custody (beat 15) a small picture with subtitles plays over the fight; the fight keeps running.
+8. **Suspend Stage:** in Stage 5, between fights, press **Esc** → *Suspend Stage*. You are back in the village; *Resume Stage* is the first menu item. Press it: you are exactly where you left (same beat, same health). Go back to the village: *Resume Stage* is gone (it works once). During a locked fight the pause menu does not offer it.
+9. **Ending chapters:** finish Stage 5 (or `?stage=5&difficulty=easy&beat=15`). After the epilogue cards: *What Judgment Left Behind* (with *The Ledger Holds* and *The Warning Endures* pictures first only if you completed those branches), then *Both Truths*, ending on the bell at the rebuilt gate.
+10. **Record Authenticated:** the results list *Record Authenticated: The Bell Before Dawn* and *Opened: Remix: The Bell Before Dawn*.
+11. **Title screen:** back in the village, the F01 warning-gate loop plays **with its sound** (the menu music rests). Settings → Accessibility → Cinematics → *Still pictures with subtitles*: the Stage 5 menu picture shows and *Before the Bell* plays instead.
+12. **Mission Remix:** Missions → Remix → *Remix: The Bell Before Dawn*: the card shows *Non-canonical Remix* over the Stage 5 key art. Play solo with **Mountain** (or any hero): a short Remix card instead of the chapters, the banner in the briefing, the ready screen, the HUD and the results. Nobody is injured; Mountain wears his Stage 3 outfit and can pick up the Village Gate Staff and the other Stage 5 weapons. No Credits and no Stage 5 achievement after it; Records lists it as a Remix run.
+13. **Canonical Replay:** Missions → Chronicles → *The Bell Before Dawn*: solo offers Sheng or Liang only; co-op takes both.
+14. **Museum:** Pictures (key art, the scenes, the three portraits), Cinema (ten entries including the title loop), Music (seven cues), Collection: *The First Warning Bell* and *The Trade Ledger* after any clear; *Qiao Lan's Mallet* and *The Original Warning Catch* only after *The Warning Endures*; the ledger note says preserved after *The Ledger Holds*; with both branches in one run every piece adds *Memory Defended*.
+15. **Campaign Chronicle:** Museum → *Campaign Chronicle*: three groups (present investigation, the reconstructed night, across the campaign), each entry labelled *Confirmed*, *Corroborated*, *Unresolved* or *Locked*. Oren's guilt and the family's exile are separate entries. Investigation → *The Road-Cutter Routes* page.
+16. **Store and Records:** Store → Wardrobe: four Coming-soon outfits for Sheng and Liang with their pictures. Records: the Warning Bell emblem picture and the Stage 5 achievement icons (grey until earned).
+17. **Free Practice:** Academy → Free Practice → Hero: young Sheng Guo and Liang Zhen are offered (after a Stage 5 clear).
+18. **Warning bells volume:** Settings → Audio → *Warning bells*: at 0 the warning sting at the old gate is silent while the music and effects stay.
+19. **Wi-Fi with two PCs:** host Stage 5 (Assisted aids shared as in Stage 4). In *Road-Cutter's Last Stand* (beat 15) with the Liang player in Field Protector support, close Sheng's game: after the grace the Liang player's notice offers **Take Sheng's place**. Click it: at the next safe moment the Liang player controls Sheng and Liang rests. Reopen the other game and rejoin: Sheng goes back to his player. If Sheng's player is away more than a minute, the finished run is archived as Continued.
+20. **Languages:** 中文 and Deutsch: chapter titles (灯下的记录 / *Akten im Lampenlicht*), subtitles, the Guide (应钟而行 / *Dem Ruf der Glocke folgen*), Museum, Chronicle, Suspend and Remix texts have no English left over and nothing is cut off.
+21. **Earlier stages unchanged:** Stage 4 and its title loop still play as in 0.32.1 (the village shows the Stage 5 title only after a Stage 5 clear).
+
+Write down any picture that shows at the wrong moment, a sting that is too loud or missing, any Remix rule that does not hold, and any text that is missing or wrong.
