@@ -167,7 +167,14 @@ function SoundCaption() {
     <div
       class="ffp-caption"
       data-testid="sound-caption"
-      style={{ ...box, position: 'absolute', left: '50%', bottom: '18%', transform: 'translateX(-50%)', fontSize: '16px' }}
+      style={{
+        ...box,
+        position: 'absolute',
+        left: '50%',
+        bottom: '18%',
+        transform: 'translateX(-50%)',
+        fontSize: '16px',
+      }}
     >
       [{t(`m32c.caption.${c.key}` as TextId)}]
     </div>
@@ -176,30 +183,51 @@ function SoundCaption() {
 
 /**
  * M32c: the Stage 5 ledger strip (UI-S5-LEDGERS, cut by CSS from the 768 × 512 sheet: each
- * icon a 120 px square) and a polite live region that announces a ledger change.
+ * icon its own box) and a polite live region that announces a ledger change.
  */
 const LEDGER_ICONS = {
-  reserve: [[412, 30], [525, 30], [645, 30]],
-  warning: [[15, 187], [142, 187], [262, 187]],
-  evidence: [[412, 187], [525, 187], [640, 187]],
+  reserve: [
+    [411, 38, 109, 116],
+    [525, 21, 110, 132],
+    [640, 29, 113, 133],
+  ],
+  warning: [
+    [16, 190, 119, 114],
+    [140, 190, 118, 114],
+    [262, 190, 120, 114],
+  ],
+  evidence: [
+    [405, 187, 117, 123],
+    [522, 186, 115, 124],
+    [640, 187, 114, 124],
+  ],
 } as const;
 function LedgerStrip({ l }: { l: NonNullable<StageHudView['ledgers']> }) {
-  const k = 36 / 120;
   return (
     <div
       data-testid="hud-ledgers"
-      style={{ position: 'absolute', right: '16px', top: '150px', display: 'flex', gap: '6px' }}
+      style={{
+        position: 'absolute',
+        right: '16px',
+        top: '150px',
+        display: 'flex',
+        gap: '8px',
+        alignItems: 'center',
+      }}
     >
       {(['reserve', 'warning', 'evidence'] as const).map((id) => {
-        const [x, y] = LEDGER_ICONS[id][l[id]]!;
+        // Each icon's exact box on the sheet (M32c finding: a 120 px square showed the edge of
+        // the next icon), scaled so its longer side is 36 px.
+        const [x, y, w, h] = LEDGER_ICONS[id][l[id]]!;
+        const k = 36 / Math.max(w, h);
         return (
           <span
             aria-hidden="true"
             data-testid={`hud-ledger-${id}`}
             data-state={l[id]}
             style={{
-              width: '36px',
-              height: '36px',
+              width: `${w * k}px`,
+              height: `${h * k}px`,
               backgroundImage: `url(${ART('icons-ledgers-s5')})`,
               backgroundSize: `${768 * k}px ${512 * k}px`,
               backgroundPosition: `${-x * k}px ${-y * k}px`,
