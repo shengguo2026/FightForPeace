@@ -1076,6 +1076,21 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
     w.u32(j.withdrawals.length);
     for (const b of j.withdrawals) w.u32(b);
   }
+  // M32b: Stage 5's record (absent before Stage 5: nothing written).
+  const s5 = j.s5;
+  if (s5) {
+    w.u8(0x32);
+    for (const v of [s5.warning, s5.gate, s5.incidents, s5.wagon, s5.injured, s5.supporter])
+      w.i32(v);
+    w.u32(s5.supportUsed);
+    w.u32(s5.bound);
+    w.u32(s5.picks.length);
+    for (const h of s5.picks) w.i32(h);
+    for (const b of [s5.carried, s5.snapshot]) {
+      w.u8(b ? 1 : 0);
+      if (b) for (const v of [b.kit, b.health, b.defense, b.resolve, b.phase, b.breaks]) w.i32(v);
+    }
+  }
 }
 
 function encodeRecords(

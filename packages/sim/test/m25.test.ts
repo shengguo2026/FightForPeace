@@ -75,7 +75,9 @@ describe('M25 data', () => {
     // M30 appends Storm over Qinglan's (encounters/storm.yaml).
     expect(
       after.every((a) =>
-        /^(lab-m27-|lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.)/.test(a.id),
+        /^(lab-m27-|lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.|s5-|stage5\.)/.test(
+          a.id,
+        ),
       ),
     ).toBe(true);
     const d = def();

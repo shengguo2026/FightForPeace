@@ -773,6 +773,8 @@ export interface CaseDef {
   start?: 'present' | 'collected';
   /** M31b: the stage exit waits while it is Disturbed (Stage 4 §7.4). */
   commit?: boolean;
+  /** M32b: a mandatory evidence anchor; the exit waits until it is sealed (Stage 5 §7.4). */
+  required?: boolean;
 }
 
 /** A hostile channel against a unit (`unit`) or a case, by index in the arena's list. */
@@ -880,6 +882,10 @@ export interface BranchDef {
   assets: readonly string[];
   /** Worst allowed asset state (AssetState): 1 damaged, 2 critical. */
   keep: number;
+  /** M32b: every case of the beat's arena must be sealed. */
+  cases?: boolean;
+  /** M32b: these named arena structures must not be Broken. */
+  holds?: readonly string[];
 }
 
 export interface StageRules {
@@ -924,6 +930,10 @@ export interface StageDef {
    * per completed branch), preservation (by the stage's Preservation grade).
    */
   epilogue: readonly EpilogueCardDef[];
+  /** M32b (Stage 5 §14.3): leaderboard bonus points per completed branch (never the rank). */
+  branchBonus?: number;
+  /** M32b (Stage 5 §18.4): cheat codes that do not apply in this stage. */
+  notApplicable?: readonly string[];
 }
 
 export interface EpilogueCardDef {
@@ -939,7 +949,10 @@ export interface EpilogueCardDef {
     // M31b: the originals' outcome, each protected group by condition, the recorder.
     | 'custody'
     | 'people'
-    | 'recorder';
+    | 'recorder'
+    // M32b (Stage 5): the reserve's band and the perimeter's state.
+    | 'reserve'
+    | 'perimeter';
 }
 
 export interface GradeCategoryDef {
@@ -961,7 +974,12 @@ export interface GradeCategoryDef {
     // M31b (Stage 4 §15).
     | 'custody'
     | 'people'
-    | 'control';
+    | 'control'
+    // M32b (Stage 5 §15.1).
+    | 'reserve'
+    | 'collateral'
+    | 'transport'
+    | 'boss';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -1112,6 +1130,8 @@ export interface AchievementDef {
   narrative: boolean;
   /** M31b: Assisted aids that disable it (Stage 4 §15, §18.2). */
   aids: readonly ('protection' | 'road' | 'grapple')[];
+  /** M32b: never earned by a run that used a continue (Stage 5 §15.3). */
+  unbroken?: boolean;
   rule: {
     kind:
       | 'clear'
@@ -1131,7 +1151,12 @@ export interface AchievementDef {
       | 'brake'
       // M31b Stage 4: no breach, no disruption.
       | 'chain'
-      | 'testimony';
+      | 'testimony'
+      // M32b Stage 5.
+      | 'people'
+      | 'reserve'
+      | 'alarm'
+      | 'bound';
     content: string | null;
     rank: string | null;
     difficulty: string | null;

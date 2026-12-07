@@ -186,6 +186,8 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
     if (pr.achievements[a.id] !== undefined) continue;
     if (suppressed && !a.narrative) continue;
     if (aidBlocked(a, report)) continue;
+    // M32b (Stage 5 §15.3): a Continued run earns no competitive achievement.
+    if (a.unbroken && r.continuesUsed > 0) continue;
     if (!achievementMet(p, a, report)) continue;
     pr.achievements[a.id] = now;
     out.achievements.push(a.id);
@@ -355,6 +357,28 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
     case 'testimony':
       // Safe Testimony: no protected group disrupted, branches included.
       return !!r.journey?.custody && r.journey.custody.disruptions === 0;
+    // --- M32b Stage 5 rules (spec §15.2) ---
+    case 'people': {
+      // Every Evacuee Safe: every tracked People group Secure and Cleared.
+      const spine = (r.journey?.rescues ?? []).filter((x) => !x.branch);
+      return !!r.journey?.stage5 && spine.length >= 3 && spine.every((x) => x.state === 0);
+    }
+    case 'reserve':
+      // Reserve for Tomorrow: every avoidable reserve category secured.
+      return (
+        !!r.journey?.stage5 &&
+        r.journey.stage5.reserve.every((c) => c.state === 'secured' || c.state === 'recovered')
+      );
+    case 'alarm':
+      // Steady Through the Alarm: no forced ride dismount, the supply wagon never Critical.
+      return (
+        !!r.journey?.stage5 &&
+        r.journey.stage5.dismounts === 0 &&
+        r.journey.stage5.wagon !== 'critical'
+      );
+    case 'bound':
+      // The Road-Cutter Bound: custody after an Exact Block and a Counter in his encounter.
+      return !!r.capture && (r.journey?.stage5?.bound ?? 0) === 3;
     default:
       return false;
   }

@@ -5,7 +5,7 @@ import { AID_IDS, DIFFICULTIES, HEROES, STAGES, defaultLoadout, equipMove, SLOTS
 import { moveInputText } from '../../text/en';
 import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
 import { PLAYER_COLORS, PromptText } from '../../ui/InputPrompt';
-import { HERO_ROSTER, type Shell } from '../shell';
+import { AID_STAGES, HERO_ROSTER, type Shell } from '../shell';
 import { useNav } from '../hooks';
 import type { NavEvent } from '../nav';
 import { ART, Button, Choice, Panel, Screen } from '../ui';
@@ -273,7 +273,7 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
           autofocus
         />
         <p class="ffp-hint">{t('play.continues', { n: continues })}</p>
-        {pick.stage === 'stage4' && !shell.net.active ? <AidChoices shell={shell} /> : null}
+        {AID_STAGES.includes(pick.stage) && !shell.net.active ? <AidChoices shell={shell} /> : null}
         <Button label={t('common.next')} onPress={() => shell.stageDone()} testId="stage-next" />
         <Button label={t('common.back')} onPress={() => shell.go('lobby')} />
       </Panel>
@@ -554,6 +554,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
 const BRIEF = [1, 2, 3, 4, 5] as const;
 /** The briefing lines of a stage (M21: Stage 2 has its own). */
 function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
+  if (stage === 'stage5') return `m32b.brief.${n}`;
   if (stage === 'stage4') return `m31b.brief.${n}`;
   if (stage === 'storm') return `m30.brief.${n}`;
   if (stage === 'stage3') return `m28.brief.${n}`;
@@ -636,8 +637,11 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
         : stage === 'stage2'
           ? STAGE2_BRIEF_STILLS[at]!
           : 's1-brief-01';
+  // M32b: Stage 5 over the Ledger Annex and the old trade entrance (its stills come in M32c).
+  const s5 = stage === 'stage5';
+  const bgUrl = s5 ? `art/bg-s5-${at < 3 ? 'ledgerannex' : 'tradeentrance'}-far.webp` : ART(bg);
   return (
-    <Screen bg={ART(bg)} testId="briefing">
+    <Screen bg={bgUrl} testId="briefing">
       <div
         aria-hidden="true"
         style={{
@@ -684,13 +688,15 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
               {t(
                 storm
                   ? 'm30.brief.objective'
-                  : stage === 'stage4'
-                    ? 'm31b.brief.objective'
-                    : stage === 'stage3'
-                      ? 'm28.brief.objective'
-                      : stage === 'stage2'
-                        ? 'm21.brief.stage2.objective'
-                        : 'brief.objective',
+                  : s5
+                    ? 'm32b.brief.objective'
+                    : stage === 'stage4'
+                      ? 'm31b.brief.objective'
+                      : stage === 'stage3'
+                        ? 'm28.brief.objective'
+                        : stage === 'stage2'
+                          ? 'm21.brief.stage2.objective'
+                          : 'brief.objective',
               )}
             </p>
             <h3>{t('play.loadout')}</h3>

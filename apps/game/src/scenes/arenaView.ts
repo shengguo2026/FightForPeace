@@ -147,7 +147,8 @@ export class ArenaView {
       if (
         !l.id.startsWith('bg.stage2.') &&
         !l.id.startsWith('bg.stage3.') &&
-        !l.id.startsWith('bg.stage4.')
+        !l.id.startsWith('bg.stage4.') &&
+        !l.id.startsWith('bg.stage5.')
       )
         this.scene.load.image(l.id, l.url);
   }

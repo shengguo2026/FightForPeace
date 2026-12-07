@@ -111,6 +111,27 @@ function fire(world: World, trigger: string): void {
   if (a.injury && a.injury.trigger === trigger) injury(world);
 }
 
+/** M32b: starts the listeners of a story trigger (Qiao's `gate`). */
+export function fireTrigger(world: World, trigger: string): void {
+  fire(world, trigger);
+}
+
+/**
+ * M32b (Stage 5 plan decision 4): a hostile channel against a structure began its tell. The
+ * first one against a `gate` starts Qiao's warning (the `gate` trigger).
+ */
+export function structureChannelStart(world: World, index: number): void {
+  const b = namedBreakable(world, index);
+  if (b && (b.tags ?? []).includes('gate')) fire(world, 'gate');
+}
+
+/** M32b: a completed hostile channel against a `gate` strains the Stage 5 perimeter. */
+export function structureChannelDone(world: World, index: number): void {
+  const b = namedBreakable(world, index);
+  const s5 = world.run?.journey?.s5;
+  if (b && s5 && (b.tags ?? []).includes('gate')) s5.gate += 1;
+}
+
 /** A triggered mover ended its run (the Broken Wagon): its listeners start. */
 export function moverFinished(world: World, m: Mover): void {
   if (world.m32 && m.trigger) fire(world, m.trigger);

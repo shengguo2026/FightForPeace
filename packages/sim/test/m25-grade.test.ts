@@ -102,7 +102,8 @@ describe('M25: Stage 1 and Stage 2 grades on the shared module', () => {
     // M28: Stage 3 grades no Cheat-Assisted run (spec §22.2).
     // M30: neither does Storm over Qinglan (spec §17).
     // M31b: nor Stage 4 (spec §15).
-    for (const s of STAGES.filter((x) => !['stage3', 'storm', 'stage4'].includes(x.id)))
+    // M32b: nor Stage 5.
+    for (const s of STAGES.filter((x) => !['stage3', 'storm', 'stage4', 'stage5'].includes(x.id)))
       expect(s.grade.cheat).toBe('grade');
   });
 

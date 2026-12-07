@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import {
   CHEATS,
+  STAGES,
   PRESETS,
   cheatDef,
   lookupCode,
@@ -217,6 +218,14 @@ export function SecretsScreen({ shell }: { shell: Shell }) {
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState('');
   const marked = shell.session.world.cheats.marked;
+  // M32b (Stage 5 §18.4): a code the stage lists as not applicable says so.
+  const na = STAGES.find((s) => s.id === shell.stagePick.value.stage)?.notApplicable ?? [];
+  const detail = (c: CheatDef) =>
+    na.includes(c.code)
+      ? t('secrets.notApplicable')
+      : c.active
+        ? t(`cheat.${c.code}.desc` as TextId)
+        : t('secrets.noEffect');
   const back = () => shell.go(from);
   useNav(back);
 
@@ -348,9 +357,7 @@ export function SecretsScreen({ shell }: { shell: Shell }) {
                   return (
                     <Button
                       label={t(`cheat.${c.code}.name` as TextId)}
-                      detail={
-                        c.active ? t(`cheat.${c.code}.desc` as TextId) : t('secrets.noEffect')
-                      }
+                      detail={detail(c)}
                       mark={mark(on, c.code)}
                       testId={`secrets-p${slot + 1}-${c.code}`}
                       onPress={() => toggle(slot, c.code)}
@@ -367,7 +374,7 @@ export function SecretsScreen({ shell }: { shell: Shell }) {
               return (
                 <Button
                   label={t(`cheat.${c.code}.name` as TextId)}
-                  detail={c.active ? t(`cheat.${c.code}.desc` as TextId) : t('secrets.noEffect')}
+                  detail={detail(c)}
                   mark={mark(on, c.code)}
                   testId={`secrets-s-${c.code}`}
                   onPress={() => toggle(null, c.code)}

@@ -679,3 +679,26 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
   7. **Record.** Every confirmed scale goes into `tools/art/size_fixes.py` with a one-line comment (sheet, measured ratio, date), never only into the manifest (B5). Re-run the importer and step 3 once: nothing new is reported, or each reported sheet has a note why it is right.
   8. **Prove it in the game.** In the Lab, take one screenshot per new character with Mountain standing next to it in idle, walk, attack, hit and holding each weapon, and one with every new prop on the floor next to a hero. Add the same as a numbered step to the milestone's section in `Guo_tests.md` ("nobody grows or shrinks between idle, walk, attack and hit; every prop on the floor is as big as in the hand").
 - **Result in the PR:** the Phase A pull request carries a short table: sheets measured, sheets changed (old → new scale), the cast line-up and the prop screenshots, and any sheet sent back for a redraw.
+
+## X · Found while building the Stage 5 journey (M32b)
+
+### X1 · Per-arena state that names fighters by id must be cleared when the beat changes
+
+- **What happened:** the M32 story actors (Qiao Lan's run) are kept in `world.m32.actors` by fighter id. In the Lab every room is a fresh world, so nothing ever cleared them. On the journey the next beat reused id 401 for an ordinary raider, and the stale actor record froze him in place for the rest of the run.
+- **Caught:** the per-beat probe (lesson R1) of the first Stage 5 build.
+- **Fix:** `enterBeat` clears the M32 actors and the burning structures on a journey run before the next arena is set up.
+- **Rule:** any system first built for the Lab that keeps fighter ids or structure indices must say who clears it when a journey moves to the next beat, and the journey test must cross at least one beat after that system ran.
+
+### X2 · A test that feeds `world.playerHero.length` inputs turns a solo run into co-op
+
+- **What happened:** `world.playerHero` always has two entries (slot 1 is the hero a second player would join with), and a second player joins on their first input. A test helper that sent one input per `playerHero` entry made every "solo" run a co-op run, so the injury became a Field Protector hand-over instead of the solo hand-over.
+- **Caught:** the first run of `packages/sim/test/m32b.test.ts`.
+- **Fix:** the test keeps how many players it started with and sends that many inputs.
+- **Rule:** test helpers count players from the test's own hero list, never from `playerHero` or from the hero bodies at the start (the second body only appears after its first input).
+
+### X3 · The stage bot remembers per world, so a snapshot copy must be fed the same inputs
+
+- **What happened:** the snapshot test stepped the original world and its restored copy with `stage3BotInput` each. The bot keeps its unstick memory in a `WeakMap` keyed by the world object, so the copy started without it, the inputs differed after a few frames and the hashes parted, although the simulation was deterministic.
+- **Caught:** the M32b determinism test.
+- **Fix:** both worlds take the input computed once from the original.
+- **Rule:** a determinism test computes each frame's input once and steps every copy with it; it never asks a bot with memory for the copy's input.

@@ -74,6 +74,9 @@ import { setFacingMode } from '@ffp/sim';
 import type { StartInfo, StoryState, RunMode, RunCanon } from '@ffp/platform';
 import { applyHubLab, type HubLabPreset } from './hubLab';
 
+/** M31b/M32b: story stages whose stage screen offers the three Assisted aids (§18.3). */
+export const AID_STAGES: readonly string[] = ['stage4', 'stage5'];
+
 /**
  * M10 game shell: which screen is open, the profiles and their saves, and the play flow
  * `mode → lobby → stage and difficulty → heroes → intro → briefing → readiness → game`
@@ -602,7 +605,13 @@ export class Shell {
   /** M26: the picked mission's hero rule for the lobby's player count (null: Story Mode). */
   missionHeroRule(): { fixed: string[] | null; eligible: string[] } | null {
     const m = this.missionPick.value ? missionPackage(this.missionPick.value.id) : undefined;
-    return m ? missionHeroes(m, Math.max(1, this.lobby.value.length)) : null;
+    if (m) return missionHeroes(m, Math.max(1, this.lobby.value.length));
+    // M32b (Stage 5 §4): a story stage with a locked roster. Solo picks one of its heroes at
+    // the briefing; co-op assigns them in roster order (Sheng Guo, then Liang Zhen).
+    const roster = STAGES.find((s) => s.id === this.stagePick.value.stage)?.roster ?? [];
+    if (this.missionPick.value || roster.length === 0) return null;
+    const players = Math.max(1, this.lobby.value.length);
+    return { fixed: players >= 2 ? [...roster].slice(0, players) : null, eligible: [...roster] };
   }
 
   confirmHero(slot: number): boolean {
@@ -830,9 +839,9 @@ export class Shell {
     this.go('game');
   }
 
-  /** M31b: the aids a new run of `stage` starts with (Stage 4, local play only). */
+  /** M31b: the aids a new run of `stage` starts with (Stages 4 and 5, local play only). */
   aidsFor(stage: string): number {
-    return stage === 'stage4' && !this.net.active ? this.stageAids.value : 0;
+    return AID_STAGES.includes(stage) && !this.net.active ? this.stageAids.value : 0;
   }
 
   /** M31b: turns one Assisted aid on or off for the next Stage 4 run. */

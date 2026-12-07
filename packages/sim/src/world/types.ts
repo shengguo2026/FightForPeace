@@ -1193,6 +1193,46 @@ export interface RunJourney {
   brake?: number;
   /** M31b: beats in which a Resolve-limited rival withdrew (Stage 4 only). */
   withdrawals?: number[];
+  /** M32b: Stage 5's ledgers and transition facts (absent on every other stage). */
+  s5?: RunStage5;
+}
+
+/** M32b: a boss's values carried between beats (Rovan Kest; mirrors the M32 record). */
+export interface RunBoss {
+  kit: number;
+  health: number;
+  defense: number;
+  resolve: number;
+  phase: number;
+  breaks: number;
+}
+
+/**
+ * M32b (Stage 5 plan decisions 3–7, review 17 checks 4–5, 8): the run facts the results,
+ * checkpoints and the transition snapshot need. Encoded only on Stage 5 (lesson P2).
+ */
+export interface RunStage5 {
+  /** Qiao's warning was raised (a story flag, never a player action). */
+  warning: number;
+  /** Completed gate channels in Hold the Old Gate (perimeter: 0 Contained, else Strained). */
+  gate: number;
+  /** Hero-caused property incident clusters over the stage (Infrastructure Discipline). */
+  incidents: number;
+  /** The supply wagon's worst state (0 Intact, 1 Damaged, 2 Critical). */
+  wagon: number;
+  /** The injury happened (once per run). */
+  injured: number;
+  /** Co-op: the supporter's slot (-1: none) and the support actions it used (bits). */
+  supporter: number;
+  supportUsed: number;
+  /** The heroes the run started with, per slot (a restart returns to them). */
+  picks: number[];
+  /** Exact Block (1) and Counter (2) in Rovan's encounters. */
+  bound: number;
+  /** Rovan's carried record after his withdrawal (the next arena resumes him from it). */
+  carried: RunBoss | null;
+  /** The transition snapshot's Rovan (set only in the snapshot's checkpoint copy). */
+  snapshot: RunBoss | null;
 }
 
 /**

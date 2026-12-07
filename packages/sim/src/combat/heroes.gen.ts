@@ -84151,6 +84151,2208 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ]
     },
     "grade": null
+  },
+  {
+    "id": "s5-ledger-annex",
+    "name": "The Ledger Annex",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 400,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 800,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2300,
+          "z": 680,
+          "hw": 60,
+          "hd": 24,
+          "h": 140,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1900,
+          "z": 660,
+          "hw": 90,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "su-yan-receipts",
+          "outcome": "anchor5",
+          "required": true,
+          "x": 1400,
+          "z": 760,
+          "collect": 60,
+          "seal": 120,
+          "recover": 60
+        }
+      ],
+      "channels": []
+    },
+    "grade": null
+  },
+  {
+    "id": "s5-weight-mismatch",
+    "name": "The Weight That Did Not Match",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 2000,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 700,
+          "z": 900
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 1100,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 680,
+          "hw": 40,
+          "hd": 30,
+          "h": 80,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "s5-false-colours",
+    "name": "False Colours Fall",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 2000,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "work-axe",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "warm-tea",
+          "x": 1000,
+          "z": 940
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 1100,
+          "z": 700,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2400,
+          "z": 700,
+          "hw": 70,
+          "hd": 30,
+          "h": 120,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "timber"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2650,
+          "z": 670,
+          "hw": 80,
+          "hd": 26,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "concealed-weapons",
+          "outcome": "anchor5",
+          "required": true,
+          "x": 1500,
+          "z": 700,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        },
+        {
+          "id": "brann-testimony",
+          "outcome": "anchor5",
+          "required": true,
+          "x": 1800,
+          "z": 940,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": []
+    },
+    "grade": null
+  },
+  {
+    "id": "s5-old-gate",
+    "name": "Hold the Old Gate",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2100,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2350,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "fieldcaptain",
+            "x": 2700,
+            "z": 820,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "work-axe",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "sesame-cake",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2300,
+          "z": 680,
+          "hw": 90,
+          "hd": 30,
+          "h": 220,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "gate"
+          ],
+          "property": 1,
+          "cluster": 1,
+          "name": "old-gate"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [
+        {
+          "id": "du-shan-workers",
+          "ladder": "people",
+          "x": 1900,
+          "z": 900,
+          "hw": 260,
+          "hd": 150,
+          "free": 45,
+          "cheer": 30,
+          "speed": 3,
+          "route": [
+            {
+              "x": 1200,
+              "z": 920,
+              "wait": true
+            },
+            {
+              "x": 500,
+              "z": 920,
+              "wait": false
+            }
+          ],
+          "grace": 3600
+        }
+      ],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "gate",
+          "x": 2200,
+          "z": 740,
+          "tell": 300,
+          "start": 480,
+          "cooldown": 420,
+          "kits": [
+            "guard"
+          ]
+        },
+        {
+          "unit": true,
+          "target": 0,
+          "kind": "shove",
+          "x": 2050,
+          "z": 940,
+          "tell": 220,
+          "start": 600,
+          "cooldown": 360,
+          "kits": [
+            "merchant"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "actors": [
+      {
+        "kit": "qiao",
+        "x": 2700,
+        "z": 960,
+        "speed": 5,
+        "trigger": "gate",
+        "route": [
+          {
+            "x": 2780,
+            "z": 700
+          },
+          {
+            "x": 2820,
+            "z": 640
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s5-reserve",
+    "name": "Grain, Seed and Medicine",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2350,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2500,
+            "z": 800,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 1,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 1000,
+          "z": 940
+        },
+        {
+          "weapon": "warm-tea",
+          "x": 1100,
+          "z": 700,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2600,
+          "z": 680,
+          "hw": 100,
+          "hd": 30,
+          "h": 180,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 2250,
+          "z": 680,
+          "hw": 40,
+          "hd": 30,
+          "h": 80,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [
+        {
+          "id": "fang-ru-staff",
+          "ladder": "people",
+          "x": 1900,
+          "z": 940,
+          "hw": 260,
+          "hd": 150,
+          "free": 45,
+          "cheer": 30,
+          "speed": 3,
+          "route": [
+            {
+              "x": 1300,
+              "z": 960,
+              "wait": true
+            },
+            {
+              "x": 520,
+              "z": 960,
+              "wait": false
+            }
+          ],
+          "grace": 3600
+        }
+      ],
+      "cases": [
+        {
+          "id": "grain",
+          "outcome": "reserve",
+          "start": "collected",
+          "x": 1400,
+          "z": 700,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        },
+        {
+          "id": "seed",
+          "outcome": "reserve",
+          "start": "collected",
+          "x": 1600,
+          "z": 800,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        },
+        {
+          "id": "medicine",
+          "outcome": "reserve",
+          "start": "collected",
+          "x": 1500,
+          "z": 900,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": [
+        {
+          "unit": false,
+          "target": 0,
+          "kind": "carry",
+          "x": 1480,
+          "z": 700,
+          "tell": 240,
+          "start": 420,
+          "cooldown": 360,
+          "kits": [
+            "guard"
+          ]
+        },
+        {
+          "unit": false,
+          "target": 1,
+          "kind": "carry",
+          "x": 1680,
+          "z": 800,
+          "tell": 240,
+          "start": 900,
+          "cooldown": 360,
+          "kits": [
+            "guard"
+          ]
+        },
+        {
+          "unit": true,
+          "target": 0,
+          "kind": "shove",
+          "x": 2050,
+          "z": 960,
+          "tell": 220,
+          "start": 600,
+          "cooldown": 360,
+          "kits": [
+            "merchant"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s5-ledger-holds",
+    "name": "The Ledger Holds",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "torch",
+            "x": 2300,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "fire-bucket",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "fire-bucket",
+          "x": 760,
+          "z": 920
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2100,
+          "z": 680,
+          "hw": 110,
+          "hd": 30,
+          "h": 190,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "annex-burn",
+          "burn": 420
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [
+        {
+          "id": "su-yan-clerks",
+          "ladder": "people",
+          "x": 2000,
+          "z": 900,
+          "hw": 260,
+          "hd": 150,
+          "free": 45,
+          "cheer": 30,
+          "speed": 3,
+          "route": [
+            {
+              "x": 1300,
+              "z": 920,
+              "wait": true
+            },
+            {
+              "x": 520,
+              "z": 920,
+              "wait": false
+            }
+          ],
+          "grace": 3600
+        }
+      ],
+      "cases": [
+        {
+          "id": "annex-ledgers",
+          "outcome": "anchor5",
+          "optional": true,
+          "x": 1700,
+          "z": 720,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "torch",
+          "x": 2000,
+          "z": 720,
+          "tell": 240,
+          "start": 300,
+          "cooldown": 360,
+          "kits": [
+            "torch"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "torch",
+          "x": 2200,
+          "z": 740,
+          "tell": 240,
+          "start": 900,
+          "cooldown": 360,
+          "kits": [
+            "torch"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s5-buckets",
+    "name": "Buckets against Torches",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "torch",
+            "x": 2200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2900,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 3000,
+            "z": 800,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 3100,
+            "z": 940,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "fieldcaptain",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "fire-bucket",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "fire-bucket",
+          "x": 700,
+          "z": 920
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 1000,
+          "z": 940,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1900,
+          "z": 680,
+          "hw": 120,
+          "hd": 30,
+          "h": 200,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "storehouse",
+          "burn": 360
+        },
+        {
+          "x": 2750,
+          "z": 680,
+          "hw": 90,
+          "hd": 30,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 2,
+          "name": "tool-shed",
+          "burn": 360
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "tools",
+          "outcome": "reserve",
+          "start": "collected",
+          "x": 1500,
+          "z": 820,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        },
+        {
+          "id": "strongbox",
+          "outcome": "reserve",
+          "start": "collected",
+          "x": 1300,
+          "z": 940,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "torch",
+          "x": 1800,
+          "z": 720,
+          "tell": 240,
+          "start": 240,
+          "cooldown": 360,
+          "kits": [
+            "torch"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 1,
+          "kind": "torch",
+          "x": 2650,
+          "z": 730,
+          "tell": 240,
+          "start": 600,
+          "cooldown": 360,
+          "kits": [
+            "torch"
+          ]
+        },
+        {
+          "unit": false,
+          "target": 1,
+          "kind": "carry",
+          "x": 1380,
+          "z": 940,
+          "tell": 240,
+          "start": 900,
+          "cooldown": 360,
+          "kits": [
+            "guard"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s5-wagon-passage",
+    "name": "Reserve Wagon Passage",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 1900,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "veteran",
+            "x": 3500,
+            "z": 820,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "communal-stew",
+          "x": 500,
+          "z": 940
+        },
+        {
+          "weapon": "wagon-hook",
+          "x": 700,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 600,
+          "z": 820,
+          "hw": 110,
+          "hd": 40,
+          "h": 120,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 2,
+          "cluster": 0,
+          "name": "supply-wagon",
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [
+        {
+          "x0": 400,
+          "x1": 3400,
+          "z": 820,
+          "hw": 140,
+          "hd": 70,
+          "speed": 1.5,
+          "wait": 240
+        }
+      ],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "wagon",
+          "x": 900,
+          "z": 900,
+          "tell": 300,
+          "start": 300,
+          "cooldown": 420,
+          "kits": [
+            "guard",
+            "veteran"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s5-riders",
+    "name": "Riders at the Platforms",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "raidrider",
+            "x": 3100,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "raidrider",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "veteran",
+            "x": 2800,
+            "z": 760,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "wagon-hook",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "sesame-cake",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "s5-storehouse-line",
+    "name": "The Storehouse Line",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2100,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2350,
+            "z": 900,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "veteran",
+            "x": 2500,
+            "z": 800,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "fieldcaptain",
+            "x": 2650,
+            "z": 920,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "warm-tea",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2500,
+          "z": 680,
+          "hw": 110,
+          "hd": 30,
+          "h": 190,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [
+        {
+          "id": "tan-xiu-evacuees",
+          "ladder": "people",
+          "x": 1900,
+          "z": 940,
+          "hw": 260,
+          "hd": 150,
+          "free": 45,
+          "cheer": 30,
+          "speed": 3,
+          "route": [
+            {
+              "x": 1300,
+              "z": 960,
+              "wait": true
+            },
+            {
+              "x": 520,
+              "z": 960,
+              "wait": false
+            }
+          ],
+          "grace": 3600
+        }
+      ],
+      "cases": [],
+      "channels": [
+        {
+          "unit": true,
+          "target": 0,
+          "kind": "shove",
+          "x": 2050,
+          "z": 960,
+          "tell": 220,
+          "start": 540,
+          "cooldown": 360,
+          "kits": [
+            "guard"
+          ]
+        }
+      ]
+    },
+    "grade": null
+  },
+  {
+    "id": "s5-interception",
+    "name": "Storehouse Interception",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [
+      {
+        "kind": "broken-wagon",
+        "x": 2900,
+        "z": 680,
+        "count": 1
+      }
+    ],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "guard",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rovan",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "resume": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "wagon-hook",
+          "x": 900,
+          "z": 760
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 500,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 2900,
+          "z0": 700,
+          "x1": 600,
+          "z1": 700,
+          "hw": 110,
+          "hd": 50,
+          "h": 140,
+          "start": 0,
+          "rest": 0,
+          "warn": 120,
+          "active": 150,
+          "damage": 0,
+          "redirect": "",
+          "cycles": 1,
+          "tags": [
+            "wagon"
+          ],
+          "trigger": "broken-wagon",
+          "harmless": true
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "support": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "injury": {
+      "trigger": "broken-wagon",
+      "injured": "liang-zhen",
+      "successor": "young-sheng-guo",
+      "protect": 180
+    }
+  },
+  {
+    "id": "s5-warning-endures",
+    "name": "The Warning Endures",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "merchant",
+            "x": 2300,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 680,
+          "hw": 70,
+          "hd": 30,
+          "h": 170,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "warning-cabinet"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "qiao-mallet",
+          "outcome": "anchor5",
+          "optional": true,
+          "x": 1500,
+          "z": 720,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        },
+        {
+          "id": "warning-component",
+          "outcome": "anchor5",
+          "optional": true,
+          "x": 1800,
+          "z": 900,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "breakable": 0,
+          "kind": "loot",
+          "x": 2100,
+          "z": 740,
+          "tell": 280,
+          "start": 420,
+          "cooldown": 420,
+          "kits": [
+            "merchant"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "support": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "s5-last-approach",
+    "name": "The Last Approach",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "guard",
+            "x": 2100,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "merchant",
+            "x": 2350,
+            "z": 900,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "torch",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "veteran",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "fieldcaptain",
+            "x": 2650,
+            "z": 920,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "work-axe",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "grain-bun",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2400,
+          "z": 700,
+          "hw": 70,
+          "hd": 30,
+          "h": 120,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "timber"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 2800,
+          "z0": 860,
+          "x1": 300,
+          "z1": 860,
+          "hw": 50,
+          "hd": 50,
+          "h": 70,
+          "start": 420,
+          "rest": 540,
+          "warn": 90,
+          "active": 110,
+          "damage": 30,
+          "redirect": "debris",
+          "cycles": 0,
+          "tags": [
+            "debris"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "support": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "s5-road-cutter",
+    "name": "The Road-Cutter Stopped",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rovan",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2,
+            "resume": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "warm-tea",
+          "x": 400,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "route-records",
+          "outcome": "anchor5",
+          "required": true,
+          "x": 2400,
+          "z": 900,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": []
+    },
+    "grade": null,
+    "support": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "stage5.ledger-annex",
+    "name": "The Ledger Annex",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.weight-mismatch",
+    "name": "The Weight That Did Not Match",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.false-colours",
+    "name": "False Colours Fall",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.old-gate",
+    "name": "Hold the Old Gate",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.relay-ride",
+    "name": "The Reserve Relay Ride",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 1920,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.reserve",
+    "name": "Grain, Seed and Medicine",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.ledger-holds",
+    "name": "The Ledger Holds",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.buckets",
+    "name": "Buckets against Torches",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.wagon-passage",
+    "name": "Reserve Wagon Passage",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.riders",
+    "name": "Riders at the Platforms",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.storehouse-line",
+    "name": "The Storehouse Line",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.interception",
+    "name": "Storehouse Interception",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.warning-endures",
+    "name": "The Warning Endures",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.last-approach",
+    "name": "The Last Approach",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage5.road-cutter",
+    "name": "The Road-Cutter Stopped",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -87184,6 +89386,648 @@ export const STAGE_DATA: readonly StageDef[] = [
         "by": ""
       }
     ]
+  },
+  {
+    "id": "stage5",
+    "name": "The Bell Before Dawn",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "young-sheng-guo",
+      "liang-zhen"
+    ],
+    "guests": [],
+    "timePar": [
+      1800,
+      2400,
+      3000
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "combat",
+          "measure": "combat",
+          "weight": 30,
+          "allowance": 3
+        },
+        {
+          "id": "people",
+          "measure": "people",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "reserve",
+          "measure": "reserve",
+          "weight": 20,
+          "allowance": 3
+        },
+        {
+          "id": "infrastructure",
+          "measure": "collateral",
+          "weight": 10,
+          "allowance": 3
+        },
+        {
+          "id": "transport",
+          "measure": "transport",
+          "weight": 10,
+          "allowance": 3
+        },
+        {
+          "id": "boss",
+          "measure": "boss",
+          "weight": 5,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": []
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 1500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [
+      {
+        "id": "ledger-annex",
+        "name": "The Ledger Annex",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 400,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Compare the order, the ledger, the seal and the weight",
+        "base": 212,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 198,
+        "story": "opening",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "weight-mismatch",
+        "name": "The Weight That Did Not Match",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop the infiltrators in the annex yard",
+        "base": 213,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 199,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          2
+        ]
+      },
+      {
+        "id": "false-colours",
+        "name": "False Colours Fall",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Unmask the false merchants and authenticate what they hid",
+        "base": 214,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 200,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          3
+        ]
+      },
+      {
+        "id": "old-gate",
+        "name": "Hold the Old Gate",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Bring Du Shan's workers back and hold the old gate",
+        "base": 215,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 201,
+        "story": "",
+        "storyClear": "warning",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          4
+        ]
+      },
+      {
+        "id": "relay-ride",
+        "name": "The Reserve Relay Ride",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 1920,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Ride the relay road to the communal reserve",
+        "base": 216,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "s5-relay-ride",
+        "room": "",
+        "arena": -1,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          5
+        ]
+      },
+      {
+        "id": "reserve",
+        "name": "Grain, Seed and Medicine",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Keep the reserve and bring Fang Ru's staff to safety",
+        "base": 217,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 202,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": "ledger-holds",
+        "name": "The Ledger Holds",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Bring Su Yan's clerks out and keep the annex ledgers",
+        "base": 218,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 203,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": {
+          "id": "ledger-holds",
+          "name": "The Ledger Holds",
+          "artifact": "annex-ledgers",
+          "artifactName": "Annex Ledgers",
+          "workers": false,
+          "clue": false,
+          "units": true,
+          "assets": [],
+          "keep": 1,
+          "cases": true,
+          "holds": [
+            "annex-burn"
+          ]
+        },
+        "next": [
+          7
+        ]
+      },
+      {
+        "id": "buckets",
+        "name": "Buckets against Torches",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Put out the torches and keep the tools and the strongbox",
+        "base": 219,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 204,
+        "story": "",
+        "storyClear": "stew",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          8
+        ]
+      },
+      {
+        "id": "wagon-passage",
+        "name": "Reserve Wagon Passage",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "See the supply wagon across the platforms",
+        "base": 220,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 205,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          9
+        ]
+      },
+      {
+        "id": "riders",
+        "name": "Riders at the Platforms",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Bring the mounted raiders down",
+        "base": 221,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 206,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          10
+        ]
+      },
+      {
+        "id": "storehouse-line",
+        "name": "The Storehouse Line",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Lead Tan Xiu's evacuees off the platforms",
+        "base": 222,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 207,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          11
+        ]
+      },
+      {
+        "id": "interception",
+        "name": "Storehouse Interception",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop Rovan Kest at the storehouse",
+        "base": 223,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 208,
+        "story": "rovan",
+        "storyClear": "",
+        "withdraw": "rovan-withdraws",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          12,
+          13
+        ]
+      },
+      {
+        "id": "warning-endures",
+        "name": "The Warning Endures",
+        "area": "mill",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Keep Qiao's workshop: the cabinet, the mallet and the warning component",
+        "base": 224,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 209,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": {
+          "id": "warning-endures",
+          "name": "The Warning Endures",
+          "artifact": "qiao-mallet",
+          "artifactName": "Qiao Lan's Mallet",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1,
+          "cases": true,
+          "holds": [
+            "warning-cabinet"
+          ]
+        },
+        "next": [
+          13
+        ]
+      },
+      {
+        "id": "last-approach",
+        "name": "The Last Approach",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the road to the warning gate",
+        "base": 225,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 210,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          14
+        ]
+      },
+      {
+        "id": "road-cutter",
+        "name": "The Road-Cutter Stopped",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Take Rovan Kest into custody alive and authenticate the route records",
+        "base": 226,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 2300,
+          "z": 760,
+          "text": "The four anchors side by side: Su Yan's receipts, the concealed weapons, Brann Holt's testimony and the route records. Oren's order commits only now."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 211,
+        "story": "last-stand",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": []
+      }
+    ],
+    "epilogue": [
+      {
+        "id": "capture",
+        "by": "capture"
+      },
+      {
+        "id": "people",
+        "by": "people"
+      },
+      {
+        "id": "reserve",
+        "by": "reserve"
+      },
+      {
+        "id": "perimeter",
+        "by": "perimeter"
+      },
+      {
+        "id": "anchors",
+        "by": ""
+      },
+      {
+        "id": "branch",
+        "by": "branches"
+      },
+      {
+        "id": "brann",
+        "by": ""
+      },
+      {
+        "id": "oren",
+        "by": ""
+      },
+      {
+        "id": "reckoning",
+        "by": ""
+      },
+      {
+        "id": "present",
+        "by": ""
+      },
+      {
+        "id": "stage6",
+        "by": ""
+      }
+    ],
+    "branchBonus": 5,
+    "notApplicable": [
+      "SAFEPASSAGE"
+    ]
   }
 ];
 
@@ -89117,6 +91961,246 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "branch": null,
         "entry": null
       }
+    },
+    {
+      "id": "ach.stage5.bell-before-dawn",
+      "group": "story",
+      "name": "The Bell Before Dawn",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "clear",
+        "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage5.ledger-holds",
+      "group": "discovery",
+      "name": "The Ledger Holds",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "ledger-holds",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage5.warning-endures",
+      "group": "discovery",
+      "name": "The Warning Endures",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "warning-endures",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage5.memory-defended",
+      "group": "discovery",
+      "name": "Memory Defended",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branches",
+        "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage5.every-evacuee-safe",
+      "group": "stageMastery",
+      "name": "Every Evacuee Safe",
+      "credits": 300,
+      "narrative": false,
+      "aids": [
+        "protection"
+      ],
+      "unbroken": true,
+      "rule": {
+        "kind": "people",
+        "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage5.reserve-for-tomorrow",
+      "group": "stageMastery",
+      "name": "Reserve for Tomorrow",
+      "credits": 250,
+      "narrative": false,
+      "aids": [
+        "protection"
+      ],
+      "unbroken": true,
+      "rule": {
+        "kind": "reserve",
+        "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage5.steady-through-the-alarm",
+      "group": "combatTechnique",
+      "name": "Steady Through the Alarm",
+      "credits": 200,
+      "narrative": false,
+      "aids": [
+        "road"
+      ],
+      "unbroken": true,
+      "rule": {
+        "kind": "alarm",
+        "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage5.road-cutter-bound",
+      "group": "combatTechnique",
+      "name": "The Road-Cutter Bound",
+      "credits": 250,
+      "narrative": false,
+      "aids": [
+        "grapple"
+      ],
+      "unbroken": true,
+      "rule": {
+        "kind": "bound",
+        "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
     }
   ],
   "academy": [
@@ -90090,6 +93174,28 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "bikes",
         "rivals",
         "kael"
+      ],
+      "titleScreen": {
+        "clip": "cine.stage4.title-loop",
+        "still": "story.stage4.title-loop",
+        "menuBg": "menu-bg-s4",
+        "music": {
+          "cue": "mus.stage4.records-in-transit",
+          "state": "title"
+        }
+      }
+    },
+    {
+      "id": "stage5",
+      "content": "story.stage5.bell-before-dawn",
+      "opens": "stage4",
+      "whatsNew": [
+        "two-defenders",
+        "ledgers",
+        "warning",
+        "reserve-wagon",
+        "field-protector",
+        "rovan"
       ],
       "titleScreen": {
         "clip": "cine.stage4.title-loop",
@@ -94510,6 +97616,171 @@ export const MOUNTED_DATA: MountedDef | null = {
           ]
         }
       ]
+    },
+    {
+      "id": "s5-relay-ride",
+      "name": "The Reserve Relay Ride",
+      "goal": "Ride the relay road to the communal reserve",
+      "mount": 4,
+      "start": 76800,
+      "finish": 2918400,
+      "length": 3123200,
+      "road": [
+        {
+          "at": 0,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 614400,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 768000,
+          "top": 176640,
+          "bottom": 243200
+        },
+        {
+          "at": 1433600,
+          "top": 176640,
+          "bottom": 243200
+        },
+        {
+          "at": 1587200,
+          "top": 163840,
+          "bottom": 235520
+        },
+        {
+          "at": 2201600,
+          "top": 163840,
+          "bottom": 235520
+        },
+        {
+          "at": 2355200,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 3123200,
+          "top": 163840,
+          "bottom": 250880
+        }
+      ],
+      "obstacles": [
+        {
+          "at": 460800,
+          "z": 207360,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 870400,
+          "z": 184320,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 870400,
+          "z": 230400,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 1280000,
+          "z": 199680,
+          "kind": 1,
+          "hw": 10240,
+          "hd": 10240
+        },
+        {
+          "at": 1792000,
+          "z": 179200,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 1792000,
+          "z": 222720,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 2508800,
+          "z": 230400,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        }
+      ],
+      "equipment": [],
+      "checkpoints": [
+        1126400,
+        2150400
+      ],
+      "boss": null,
+      "waves": [
+        {
+          "at": 563200,
+          "min": 0,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "at": 1228800,
+          "min": 0,
+          "target": -1,
+          "riders": [
+            {
+              "from": 1,
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "at": 1996800,
+          "min": 1,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "at": 1996800,
+          "min": 3,
+          "target": -1,
+          "riders": [
+            {
+              "from": 1,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "at": 2560000,
+          "min": 4,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 0
+            }
+          ]
+        }
+      ]
     }
   ]
 };
@@ -96352,6 +99623,21 @@ export const OBJECTIVES_DATA: ObjectivesDef = {
           "share": 60
         }
       ]
+    },
+    {
+      "id": "people",
+      "states": [
+        {
+          "id": "secure",
+          "at": 0,
+          "share": 100
+        },
+        {
+          "id": "strained",
+          "at": 1,
+          "share": 60
+        }
+      ]
     }
   ],
   "outcomes": [
@@ -96389,6 +99675,20 @@ export const OBJECTIVES_DATA: ObjectivesDef = {
       "recovered": 50,
       "disturbed": 50,
       "missing": 0
+    },
+    {
+      "id": "reserve",
+      "documented": 100,
+      "recovered": 70,
+      "disturbed": 30,
+      "missing": 0
+    },
+    {
+      "id": "anchor5",
+      "documented": 100,
+      "recovered": 100,
+      "disturbed": 100,
+      "missing": 100
     }
   ]
 };

@@ -1880,6 +1880,11 @@ const ArenaObjectives = T.Object(
              * checkpoint.
              */
             commit: T.Optional(T.Boolean()),
+            /**
+             * M32b (Stage 5 §7.4): a mandatory evidence anchor. The exit waits until it is
+             * sealed (Authenticated), so it can never be missed.
+             */
+            required: T.Optional(T.Boolean()),
           },
           { additionalProperties: false },
         ),
@@ -2096,7 +2101,8 @@ export const ArenaSchema = T.Object(
            * food to eat it when it would help; food picked up with Interact is eaten at once).
            */
           food: T.Optional(T.Literal('stage')),
-          waves: Waves,
+          // M32b: an arena beat may have no enemies (Stage 5's Ledger Annex).
+          waves: T.Array(Waves.items),
           substitutions: T.Optional(Substitutions),
           /** M19: finite reserve for Replace the Line (kit ids). */
           reserve: T.Optional(T.Array(KitId, { maxItems: 4 })),
@@ -2254,6 +2260,12 @@ export const StageSchema = T.Object(
                 T.Literal('custody'),
                 T.Literal('people'),
                 T.Literal('control'),
+                // M32b (Stage 5 §15.1): reserve stewardship, infrastructure discipline,
+                // transport control and boss discipline.
+                T.Literal('reserve'),
+                T.Literal('collateral'),
+                T.Literal('transport'),
+                T.Literal('boss'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -2413,6 +2425,10 @@ export const StageSchema = T.Object(
                 units: T.Optional(T.Boolean()),
                 assets: T.Optional(T.Array(KitId, { maxItems: 4 })),
                 keep: T.Optional(T.Union([T.Literal('damaged'), T.Literal('critical')])),
+                // M32b (Stage 5 §14): every case of the beat's arena sealed, and these
+                // named arena structures never Broken.
+                cases: T.Optional(T.Boolean()),
+                holds: T.Optional(T.Array(KitId, { maxItems: 4 })),
               },
               { additionalProperties: false },
             ),
@@ -2442,14 +2458,24 @@ export const StageSchema = T.Object(
                 T.Literal('custody'),
                 T.Literal('people'),
                 T.Literal('recorder'),
+                // M32b (Stage 5): the reserve's band and the perimeter's state.
+                T.Literal('reserve'),
+                T.Literal('perimeter'),
               ]),
             ),
           },
           { additionalProperties: false },
         ),
-        { maxItems: 16 },
+        { maxItems: 20 },
       ),
     ),
+    /**
+     * M32b (Stage 5 §14.3, §15.1): leaderboard bonus points per completed branch, shown
+     * beside the grade and kept in the Run Archive, never in the rank. Default 0.
+     */
+    branchBonus: T.Optional(T.Integer({ minimum: 0, maximum: 50 })),
+    /** M32b (Stage 5 §18.4): cheat codes that show "Not Applicable in This Stage". */
+    notApplicable: T.Optional(T.Array(T.String({ pattern: '^[A-Z]+$' }), { maxItems: 12 })),
   },
   { additionalProperties: false },
 );
@@ -2739,6 +2765,8 @@ export function loadStage(
             units: b.branch.units ?? false,
             assets: b.branch.assets ?? [],
             keep: b.branch.keep === 'critical' ? 2 : 1,
+            ...(b.branch.cases ? { cases: true } : {}),
+            ...(b.branch.holds?.length ? { holds: [...b.branch.holds] } : {}),
           }
         : null,
       next: (b.next ?? (bi + 1 < d.beats.length ? [d.beats[bi + 1]!.id] : [])).map((id) => {
@@ -2812,6 +2840,8 @@ export function loadStage(
       },
       beats,
       epilogue: (d.epilogue ?? []).map((e) => ({ id: e.id, by: e.by ?? '' })),
+      ...(d.branchBonus ? { branchBonus: d.branchBonus } : {}),
+      ...(d.notApplicable?.length ? { notApplicable: [...d.notApplicable] } : {}),
     },
     arenas: convertArenas(arenas, kits, file, true),
   };
@@ -3479,6 +3509,11 @@ const ProgressionYaml = T.Object(
               maxItems: 3,
             }),
           ),
+          /**
+           * M32b (Stage 5 §15.3): never earned by a run that used a continue (the Continued
+           * boundary); default false.
+           */
+          unbroken: T.Optional(T.Boolean()),
           rule: T.Object(
             {
               kind: T.Union(
@@ -3505,6 +3540,13 @@ const ProgressionYaml = T.Object(
                   // disruption (Safe Testimony).
                   'chain',
                   'testimony',
+                  // M32b Stage 5 rules (spec §15.2): every People group Secure, every
+                  // reserve category secured, no forced ride dismount and the wagon never
+                  // Critical, Rovan bound after an Exact Block and a Counter.
+                  'people',
+                  'reserve',
+                  'alarm',
+                  'bound',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),
@@ -3800,6 +3842,7 @@ export function loadProgression(
       credits: a.credits,
       narrative: a.narrative ?? false,
       aids: [...(a.aids ?? [])],
+      ...(a.unbroken ? { unbroken: true } : {}),
       rule: {
         kind: a.rule.kind,
         content: a.rule.content ?? null,

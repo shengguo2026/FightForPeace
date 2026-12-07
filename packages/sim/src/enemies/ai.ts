@@ -866,6 +866,14 @@ function bossObjective(world: World, f: Fighter, prof: EnemyProfile): boolean {
   if (!phase?.device || !enc || f.threat > 0) return false;
   const dev = enc.devices.find((d) => d.kind === phase.device && d.active);
   if (!dev) return false;
+  // M32b: a device whose triggered one-shot loads are all spent is never worked again (a
+  // resumed Rovan after the transition snapshot: the Broken Wagon ran once).
+  const loads = world.shared?.movers.filter((m) => m.trigger === dev.kind) ?? [];
+  if (
+    loads.length > 0 &&
+    loads.every((m) => m.cycles > 0 && m.done + (m.released ?? 0) >= m.cycles)
+  )
+    return false;
   // M32: a device worked only below a Health line (Rovan's Broken Wagon pin at 55 %).
   if (phase.deviceBelow && f.health * 100 > phase.deviceBelow * f.maxHealth) return false;
   if (f.aiStep % (AI.objectiveEvery + 1) !== AI.objectiveEvery) return false;

@@ -445,8 +445,9 @@ describe('M32a determinism and registry order', () => {
       ids.map((a) => a.startsWith('s4-') || a.startsWith('stage4.')).lastIndexOf(true),
     );
     const c = CORRIDORS.map((x) => x.id);
-    expect(c.at(-1)).toBe('relay-test-ride');
-    expect(RULES_VERSION).toBe('m32');
+    // M32b appends the Stage 5 journey's Reserve Relay Ride after it.
+    expect(c.filter((x) => x !== 's5-relay-ride').at(-1)).toBe('relay-test-ride');
+    expect(RULES_VERSION).toBe('m32b');
   });
 
   test('two runs of a room hash the same; a snapshot round trip continues identically', () => {

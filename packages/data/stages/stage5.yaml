@@ -1,0 +1,255 @@
+# Stage 5 · The Bell Before Dawn (Stage 5 spec §5–§7, §12–§15, §19, §24; plan
+# docs/superpowers/plans/2026-12-06-m32b-stage5-journey.md). Five acts, eight mandatory
+# encounters, the Reserve Relay Ride, two optional branches and Rovan Kest; fifteen beats.
+#
+#   1 Ledger Before Dawn          The Ledger Annex (Su Yan's receipts; no enemies; the run's
+#                                 start is the first checkpoint), The Weight That Did Not
+#                                 Match (CP1 Ledger Discovery)
+#   2 Old Trade Entrance          False Colours Fall (the concealed weapons, Brann's
+#                                 testimony), Hold the Old Gate (Du Shan; Qiao's warning)
+#   3 Relay Road and Reserve      the ride (CP2 Warning Raised), Grain, Seed and Medicine (Fang
+#                                 Ru), optional The Ledger Holds (Su Yan's clerks), Buckets
+#                                 against Torches
+#   4 Storehouse Platforms        the Reserve Wagon Passage (CP3 Reserve Secured), Riders at the
+#                                 Platforms, The Storehouse Line (Tan Xiu), Storehouse
+#                                 Interception (CP4; Rovan, the Broken Wagon, the injury and the
+#                                 transition snapshot)
+#   5 Warning Gate                optional The Warning Endures (Qiao's workshop), The Last
+#                                 Approach, The Road-Cutter Stopped (CP5 Measured Hand Stand;
+#                                 Rovan's custody and the final evidence comparison)
+#
+# Arena beats run an arena of encounters/stage5.yaml; `width` equals the arena's. Branches are
+# chosen by the exit lane (upper half: the branch). Story moments are captions over the fight
+# until the stills arrive (M32c); none is an objective. Every number is a Combat Lab candidate.
+id: stage5
+name: 'The Bell Before Dawn'
+roster: [young-sheng-guo, liang-zhen]
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds (first clear about 40 minutes); shown, never graded (§15.1).
+timePar: [1800, 2400, 3000]
+# Spec §15.1 on the shared M25 module: Combat Mastery 30, People Protection 25, Reserve
+# Stewardship 20, Infrastructure Discipline 10, Transport Control 10, Boss Discipline 5. No
+# speed category. Fixed history never enters a measure. A Cheat-Assisted run has no grade.
+grade:
+  categories:
+    - { id: combat, measure: combat, weight: 30 }
+    - { id: people, measure: people, weight: 25 }
+    - { id: reserve, measure: reserve, weight: 20 }
+    - { id: infrastructure, measure: collateral, weight: 10 }
+    - { id: transport, measure: transport, weight: 10 }
+    - { id: boss, measure: boss, weight: 5 }
+  ranks: { S: 90, A: 75, B: 60 }
+  cheat: none
+# Each completed branch: leaderboard bonus points beside the grade (never in the rank).
+branchBonus: 5
+# Spec §18.4: Safe Passage has nothing to do here.
+notApplicable: [SAFEPASSAGE]
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 1500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+# The Bell Before Dawn's ending (spec §5, §19.3) told by the epilogue cards in a fixed order:
+# Rovan's custody and treatment, each People group by its condition, the reserve, the
+# perimeter, the four anchors committed, each completed branch, Brann's testimony, Oren's
+# guilt, the Month of Reckoning, the present return and the road to Stage 6. Only the inserts
+# vary with the run, never a fact. Text: epilogue.stage5.<card>.
+epilogue:
+  - { id: capture, by: capture }
+  - { id: people, by: people }
+  - { id: reserve, by: reserve }
+  - { id: perimeter, by: perimeter }
+  - { id: anchors }
+  - { id: branch, by: branches }
+  - { id: brann }
+  - { id: oren }
+  - { id: reckoning }
+  - { id: present }
+  - { id: stage6 }
+beats:
+  # --- Act 1 · Ledger Before Dawn ----------------------------------------------------------
+  - id: ledger-annex
+    name: 'The Ledger Annex'
+    area: courtyard
+    width: 2880
+    heroX: 400
+    segment: 1
+    arena: s5-ledger-annex
+    story: opening
+    objective: 'Compare the order, the ledger, the seal and the weight'
+
+  - id: weight-mismatch
+    name: 'The Weight That Did Not Match'
+    area: courtyard
+    width: 2880
+    segment: 1
+    checkpoint: true
+    arena: s5-weight-mismatch
+    objective: 'Stop the infiltrators in the annex yard'
+
+  # --- Act 2 · Old Trade Entrance ----------------------------------------------------------
+  - id: false-colours
+    name: 'False Colours Fall'
+    area: courtyard
+    width: 2880
+    segment: 2
+    arena: s5-false-colours
+    objective: 'Unmask the false merchants and authenticate what they hid'
+
+  - id: old-gate
+    name: 'Hold the Old Gate'
+    area: courtyard
+    width: 2880
+    segment: 2
+    arena: s5-old-gate
+    storyClear: warning
+    objective: "Bring Du Shan's workers back and hold the old gate"
+
+  # --- Act 3 · Relay Road and Communal Reserve ---------------------------------------------
+  - id: relay-ride
+    name: 'The Reserve Relay Ride'
+    area: fields
+    width: 1920
+    segment: 3
+    checkpoint: true
+    corridor: s5-relay-ride
+    objective: 'Ride the relay road to the communal reserve'
+
+  - id: reserve
+    name: 'Grain, Seed and Medicine'
+    area: fields
+    width: 2880
+    segment: 3
+    arena: s5-reserve
+    objective: "Keep the reserve and bring Fang Ru's staff to safety"
+    next: [ledger-holds, buckets]
+
+  - id: ledger-holds
+    name: 'The Ledger Holds'
+    area: courtyard
+    width: 2880
+    segment: 3
+    arena: s5-ledger-holds
+    objective: "Bring Su Yan's clerks out and keep the annex ledgers"
+    branch:
+      id: ledger-holds
+      name: 'The Ledger Holds'
+      artifact: annex-ledgers
+      artifactName: 'Annex Ledgers'
+      units: true
+      cases: true
+      holds: [annex-burn]
+    next: [buckets]
+
+  - id: buckets
+    name: 'Buckets against Torches'
+    area: fields
+    width: 3360
+    segment: 3
+    arena: s5-buckets
+    storyClear: stew
+    objective: 'Put out the torches and keep the tools and the strongbox'
+
+  # --- Act 4 · Storehouse Platforms --------------------------------------------------------
+  - id: wagon-passage
+    name: 'Reserve Wagon Passage'
+    area: fields
+    width: 3840
+    segment: 4
+    checkpoint: true
+    arena: s5-wagon-passage
+    objective: 'See the supply wagon across the platforms'
+
+  - id: riders
+    name: 'Riders at the Platforms'
+    area: fields
+    width: 3360
+    segment: 4
+    arena: s5-riders
+    objective: 'Bring the mounted raiders down'
+
+  - id: storehouse-line
+    name: 'The Storehouse Line'
+    area: fields
+    width: 2880
+    segment: 4
+    arena: s5-storehouse-line
+    objective: "Lead Tan Xiu's evacuees off the platforms"
+
+  - id: interception
+    name: 'Storehouse Interception'
+    area: fields
+    width: 3360
+    heroX: 600
+    segment: 4
+    checkpoint: true
+    arena: s5-interception
+    story: rovan
+    withdraw: rovan-withdraws
+    objective: 'Stop Rovan Kest at the storehouse'
+    next: [warning-endures, last-approach]
+
+  # --- Act 5 · Warning Gate ----------------------------------------------------------------
+  - id: warning-endures
+    name: 'The Warning Endures'
+    area: mill
+    width: 2880
+    segment: 5
+    arena: s5-warning-endures
+    objective: "Keep Qiao's workshop: the cabinet, the mallet and the warning component"
+    branch:
+      id: warning-endures
+      name: 'The Warning Endures'
+      artifact: qiao-mallet
+      artifactName: "Qiao Lan's Mallet"
+      cases: true
+      holds: [warning-cabinet]
+    next: [last-approach]
+
+  - id: last-approach
+    name: 'The Last Approach'
+    area: courtyard
+    width: 2880
+    segment: 5
+    arena: s5-last-approach
+    objective: 'Clear the road to the warning gate'
+
+  - id: road-cutter
+    name: 'The Road-Cutter Stopped'
+    area: courtyard
+    width: 2880
+    heroX: 500
+    segment: 5
+    checkpoint: true
+    arena: s5-road-cutter
+    story: last-stand
+    objective: 'Take Rovan Kest into custody alive and authenticate the route records'
+    # Appears when Rovan is in custody; examining it ends the stage (the final comparison).
+    evidence:
+      x: 2300
+      z: 760
+      text: "The four anchors side by side: Su Yan's receipts, the concealed weapons, Brann Holt's testimony and the route records. Oren's order commits only now."

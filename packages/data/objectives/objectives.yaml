@@ -19,6 +19,14 @@ ladders:
     states:
       - { id: protected, at: 0, share: 100 }
       - { id: disrupted, at: 1, share: 60 }
+  # M32b Stage 5 §7.1 People Ledger (the trade-entrance workers, the reserve staff, the
+  # storehouse evacuees; Su Yan's clerks in the branch): Secure until one designated warned
+  # action completes (Strained). Cleared is the unit's Safe phase, not a ladder state. The
+  # unit's grace closes every other action, so a group is never worse than Strained.
+  - id: people
+    states:
+      - { id: secure, at: 0, share: 100 }
+      - { id: strained, at: 1, share: 60 }
 
 # Evidence outcomes: a sealed case nothing disturbed is Documented; one disturbed and then
 # recovered is Recovered; one still disturbed at the end is Disturbed; never collected is
@@ -39,3 +47,12 @@ outcomes:
   # M31 Stage 4 §7.3 convoy recorder: sealed undisturbed is Intact, disturbed (recovered or
   # not) is Damaged, never collected is Lost. It never gates the mandatory route.
   - { id: recorder, documented: 100, recovered: 50, disturbed: 50, missing: 0 }
+  # M32b Stage 5 §7.2 Emergency Reserve: the five categories start Protected in the heroes'
+  # care (`start: collected`); a completed raider action makes one Contested (Disturbed); a
+  # hero's hold secures it (sealed undisturbed: Secured 100; sealed after a recovery: 70);
+  # one left Contested at the exit is an avoidable loss (30), never a hold on the exit.
+  - { id: reserve, documented: 100, recovered: 70, disturbed: 30, missing: 0 }
+  # M32b Stage 5 §7.4 Historical Evidence: the four anchors (Identified when examined,
+  # Authenticated by the comparison hold, Committed by the final comparison). They cannot be
+  # lost, disturbed or missed and grant no grade points.
+  - { id: anchor5, documented: 100, recovered: 100, disturbed: 100, missing: 100 }

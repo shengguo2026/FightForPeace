@@ -18,7 +18,14 @@ import { Intervention } from '../world/stage';
 import { RobotState } from '../shared/state';
 import { Aid, MoveState, type Fighter, type World } from '../world/types';
 import { fx } from '../math/fixed';
-import { channelAgainst, namedBreakable, protecting, structureDone } from '../shared/m32';
+import {
+  channelAgainst,
+  namedBreakable,
+  protecting,
+  structureChannelDone,
+  structureChannelStart,
+  structureDone,
+} from '../shared/m32';
 import {
   CaseState,
   ChannelPhase,
@@ -106,6 +113,7 @@ function complete(world: World, i: number): void {
   // again after its cooldown while the structure stands.
   if (d.breakable !== undefined) {
     channelAgainst(world, d.breakable, actor);
+    structureChannelDone(world, d.breakable);
     objectiveLog(world, ObjEvent.ChannelDone, i, d.breakable);
     if (!structureDone(world, d.breakable)) {
       c.phase = ChannelPhase.Idle;
@@ -244,6 +252,7 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
     c.phase = ChannelPhase.Working;
     c.progress = 0;
     objectiveLog(world, ObjEvent.ChannelStart, i, f.id);
+    if (d.breakable !== undefined) structureChannelStart(world, d.breakable);
   }
   f.vx = 0;
   f.vz = 0;
