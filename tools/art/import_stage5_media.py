@@ -105,6 +105,8 @@ SHELL = [
 # is object 9 of the marks sheet (#009, bottom row, first object). The sheet is a free layout
 # on light grey, not a grid, so the bell is cut by its box and the grey keyed out.
 BELL_BOX = (0.0, 0.56, 0.30, 0.96)  # fractions of the sheet: left, top, right, bottom
+# The Original Warning Catch is object 11 of the same sheet (the iron catch with its pulley).
+CATCH_BOX = (0.43, 0.56, 0.67, 0.95)
 
 
 def title_clip(src: Path, name: str) -> dict:
@@ -122,9 +124,9 @@ def title_clip(src: Path, name: str) -> dict:
     return {"mp4": f"media/cine/{name}.mp4", "ms": ms, "w": w, "h": h, "audio": audio}
 
 
-def bell(src: Path, out: Path) -> None:
+def bell(src: Path, out: Path, box: tuple = BELL_BOX) -> None:
     im = Image.open(src).convert("RGBA")
-    l, t, r, b = BELL_BOX
+    l, t, r, b = box
     im = im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height)))
     # Key out the flat light-grey background from the edges (flood fill: the grey stones under
     # the frame stay).
@@ -204,6 +206,8 @@ def main() -> None:
         assets["story.stage5.keyart"] = prov({"url": "art/shell/keyart-s5.webp"}, "ui/KEYART-S5-TITLE.png")
         bell(base / "props/PROP-S5-MARKS.png", out / "artifact-warning-bell.webp")
         print(f"art/shell/artifact-warning-bell.webp {(out / 'artifact-warning-bell.webp').stat().st_size // 1024} KB")
+        bell(base / "props/PROP-S5-MARKS.png", out / "artifact-warning-catch.webp", CATCH_BOX)
+        print(f"art/shell/artifact-warning-catch.webp {(out / 'artifact-warning-catch.webp').stat().st_size // 1024} KB")
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")

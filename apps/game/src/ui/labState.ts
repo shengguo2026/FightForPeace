@@ -270,11 +270,15 @@ export interface StageHudView {
    * time into it (ms of game time, so pausing holds it).
    */
   pip?: { shot: string; ms: number };
+  /** M32c: the run is a Non-canonical Remix (the banner in the HUD title). */
+  remix?: boolean;
 }
 
 /** M9 results screen. */
 export interface ResultsView {
   title: string;
+  /** M32c: a Non-canonical Remix run (the results banner). */
+  remix?: boolean;
   difficulty: string;
   /** Beat the run started from (0 = the whole stage). */
   startBeat: number;

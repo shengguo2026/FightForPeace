@@ -18,6 +18,7 @@ export * from './save/store';
 export * from './progress/economy';
 export * from './progress/campaign';
 export * from './progress/missions';
+export * from './progress/chronicle';
 export * from './save/migrate3';
 export * from './net/protocol';
 export * from './net/transport';

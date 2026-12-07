@@ -1,3 +1,4 @@
+import { signal } from '@preact/signals';
 import {
   GARRAN_CUE,
   JACKAL_CUE,
@@ -205,6 +206,9 @@ function stage4Music(c: MusicContext, beatId: string): { cue: string; state: str
  * phases and surrender are the four states of Keeper of the Gate, and the results open
  * River Returned with the delivered victory stinger. M22: Stage 2 runs play its score.
  */
+/** M32c: true while the village title loop plays with its own sound (F01). */
+export const titleLoopSound = signal(false);
+
 export function musicFor(c: MusicContext): { cue: string; state: string } | null {
   const cine = activeCinematic.value;
   if (cine) return cine.video ? null : (cine.music ?? null);
@@ -212,7 +216,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (QUIET.has(screen)) return null;
   // M21: the Museum's Music page plays the chosen cue and state.
   if (screen === 'museum' && museumListen.value) return museumListen.value;
-  if (screen !== 'game') return c.title;
+  // M32c: the F01 title loop carries its own approved sound, so the title music rests while
+  // it plays (with video off its still and Before the Bell play instead).
+  if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
   if (!run) return null;
   const beat = STAGES[run.stage]?.beats[run.beat];

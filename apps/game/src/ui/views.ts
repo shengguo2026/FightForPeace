@@ -834,7 +834,14 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   notices[RunEvent.Rescued] = t('m28.rescued');
   const notice = age < NOTICE_FRAMES ? (notices[e.kind] ?? '') : '';
   const pip = stage5Pip(world) ?? storyPip(world);
-  const next: StageHudView = { active: true, prompts, story, notice, ...(pip ? { pip } : {}) };
+  const next: StageHudView = {
+    active: true,
+    prompts,
+    story,
+    notice,
+    ...(pip ? { pip } : {}),
+    ...(run.remix ? { remix: true } : {}),
+  };
   const prev = lab.stage.value;
   if (JSON.stringify(prev) !== JSON.stringify(next)) lab.stage.value = next;
   const done = run.phase === RunPhase.Complete && world.frame - run.phaseFrame >= RESULTS_DELAY;
@@ -891,6 +898,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     standard: r.standard,
     cheatAssisted: r.cheatAssisted,
     cheatCodes: r.cheatCodes,
+    ...(world.run?.remix ? { remix: true } : {}),
     lines: [
       t('results.line1', { time: clock(st.frames), n: r.continuesUsed }),
       t('results.line2', { defeated: st.defeated, surrendered: st.surrendered, fled: st.fled }),

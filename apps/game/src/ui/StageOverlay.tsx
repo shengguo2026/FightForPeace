@@ -41,6 +41,21 @@ export function StageHud({ state }: { state: LabState }) {
       }}
       data-testid="stage-hud"
     >
+      {hud.remix ? (
+        <div
+          data-testid="hud-remix"
+          style={{
+            ...box,
+            position: 'absolute',
+            right: '16px',
+            top: '110px',
+            color: '#ffd27a',
+            fontSize: '16px',
+          }}
+        >
+          {t('m32c.remixBanner')}
+        </div>
+      ) : null}
       {hud.pip
         ? (() => {
             const shot = [
@@ -315,6 +330,11 @@ export function ResultsOverlay({
           {t('results.score', { n: r.score.toLocaleString() })} ·{' '}
           {r.standard ? t('results.standard') : t('results.open')}
         </div>
+        {r.remix ? (
+          <div data-testid="results-remix" style={{ color: '#ffd27a', fontSize: '17px' }}>
+            {t('m32c.remixBanner')}
+          </div>
+        ) : null}
         {r.cheatAssisted ? (
           <div data-testid="results-cheat" style={{ color: '#ffb36b', fontSize: '17px' }}>
             {t('results.cheatAssisted', { codes: r.cheatCodes.join(', ') })}

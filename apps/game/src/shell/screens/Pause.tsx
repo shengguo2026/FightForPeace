@@ -264,6 +264,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
                 shell.guideFrom.value = shell.screen.value;
                 // M31c: a Stage 4 run opens the Guide on Protect the Chain.
                 if (stage?.id === 'stage4') shell.guideChapter.value = 'chain';
+                // M32c: a Stage 5 run opens it on Answer the Bell.
+                if (stage?.id === 'stage5') shell.guideChapter.value = 'bell';
                 shell.go('guide');
               })
             : null}

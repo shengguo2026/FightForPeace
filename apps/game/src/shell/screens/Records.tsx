@@ -18,7 +18,46 @@ import { PersonalPaths, contentName } from './MissionHub';
 /** M31c: each emblem's picture (the Storm emblem is the default). */
 const EMBLEM_ART: Record<string, string> = {
   'emblem.verified-passage': 'badge-verified-passage',
+  'emblem.warning-bell': 'badge-warning-bell',
 };
+
+/**
+ * M32c: the Stage 5 achievements show their own icons, cut from the two 3 × 2 icon sheets
+ * (UI-S5-ACHIEVEMENTS A and B) by CSS: [sheet, column, row].
+ */
+const ACH_ICON: Record<string, readonly [string, number, number]> = {
+  'ach.stage5.bell-before-dawn': ['icons-ach-s5-a', 0, 0],
+  'ach.stage5.ledger-holds': ['icons-ach-s5-a', 1, 0],
+  'ach.stage5.warning-endures': ['icons-ach-s5-a', 2, 0],
+  'ach.stage5.memory-defended': ['icons-ach-s5-a', 0, 1],
+  'ach.stage5.every-evacuee-safe': ['icons-ach-s5-a', 1, 1],
+  'ach.stage5.reserve-for-tomorrow': ['icons-ach-s5-a', 2, 1],
+  'ach.stage5.steady-through-the-alarm': ['icons-ach-s5-b', 1, 1],
+  'ach.stage5.road-cutter-bound': ['icons-ach-s5-b', 1, 0],
+};
+
+function AchIcon({ id, got }: { id: string; got: boolean }) {
+  const icon = ACH_ICON[id];
+  if (!icon) return null;
+  const [sheet, col, row] = icon;
+  return (
+    <span
+      data-testid="record-achievement-icon"
+      aria-hidden="true"
+      style={{
+        display: 'inline-block',
+        width: '32px',
+        height: '32px',
+        verticalAlign: 'middle',
+        marginRight: '6px',
+        backgroundImage: `url(${ART(sheet)})`,
+        backgroundSize: '300% 200%',
+        backgroundPosition: `${col * 50}% ${row * 100}%`,
+        filter: got ? 'none' : 'grayscale(1) opacity(0.5)',
+      }}
+    />
+  );
+}
 
 /** Collection and Records: the mission record per content ID and the recent runs. */
 export function RecordsScreen({ shell }: { shell: Shell }) {
@@ -117,6 +156,7 @@ export function RecordsScreen({ shell }: { shell: Shell }) {
                   data-earned={got ? 'yes' : 'no'}
                 >
                   {got ? '✓ ' : '○ '}
+                  <AchIcon id={a.id} got={got} />
                   <b>{dt(`${a.id}.name`, a.name)}</b> · {t(`achgroup.${a.group}` as TextId)} ·{' '}
                   {t('records.achCredits', { n: a.credits })}
                   {!got && prog ? ` · ${prog.n}/${prog.of}` : ''}

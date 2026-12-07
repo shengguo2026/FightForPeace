@@ -1,5 +1,6 @@
 import { can } from '../../system/probe';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { titleLoopSound } from '../../media/director';
 import { locale, difficultyName, stageName, t } from '../../text/i18n';
 import type { Shell } from '../shell';
 import { useNav } from '../hooks';
@@ -86,6 +87,17 @@ export function VillageScreen({ shell }: { shell: Shell }) {
   const screen = titleScreenFor(p ?? null);
   const titleLoop = registry.video(screen.clip);
   const menuBg = screen.menuBg;
+  // M32c: F01 plays with its approved sound at the music volume (the title music rests).
+  const sounding =
+    !!titleLoop?.video.audio &&
+    can('videoCinematics') &&
+    p?.settings.cinematics !== 'stills' &&
+    !p?.settings.reducedFlashing;
+  useEffect(() => {
+    titleLoopSound.value = sounding;
+    return () => void (titleLoopSound.value = false);
+  }, [sounding]);
+  const volume = p ? (p.settings.volumeMaster / 100) * (p.settings.volumeMusic / 100) : 0;
   return (
     <Screen bg={ART(menuBg)} dim align="start" testId="village">
       {titleLoop &&
@@ -98,7 +110,10 @@ export function VillageScreen({ shell }: { shell: Shell }) {
           data-clip={screen.clip}
           aria-hidden="true"
           autoplay
-          muted
+          muted={!sounding}
+          ref={(v) => {
+            if (v) v.volume = Math.max(0, Math.min(1, volume));
+          }}
           loop
           playsInline
           poster={ART(menuBg)}

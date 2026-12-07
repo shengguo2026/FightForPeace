@@ -286,6 +286,12 @@ export const STAGE5_TITLE_LOOP = {
   still: 'story.stage5.title-loop',
 };
 
+/** F01 in Museum Cinema: the warning-gate loop with its sound (its still with video off). */
+export const S5_F01: CinematicDef = {
+  id: 'cine.stage5.title-loop',
+  shots: [{ id: 'f01', clip: STAGE5_TITLE_LOOP.clip, still: STAGE5_TITLE_LOOP.still, ms: 7936, cues: [] }],
+};
+
 /**
  * The two-layer briefing (§18.1): the present orientation over the four contradictions (lines
  * 1–2), then the historical deployment over the old village before dawn (lines 3–5).

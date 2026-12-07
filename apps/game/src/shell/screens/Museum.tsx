@@ -15,7 +15,11 @@ import {
   STORM_MUSIC,
   STAGE4_CHAPTERS,
   STAGE4_MUSIC,
+  STAGE5_CHAPTERS,
+  STAGE5_MUSIC,
+  S5_F01,
   dossierView,
+  chronicleView,
   museumState,
   openDossierPage,
   markViewed,
@@ -34,7 +38,7 @@ import { ART, Button, Panel, Screen } from '../ui';
 export const museumListen = signal<{ cue: string; state: string } | null>(null);
 
 /** Music entries reuse the score's localized cue titles (the cue's `title`). */
-const SCORE = [...STAGE1_MUSIC, ...STAGE2_MUSIC, ...STAGE3_MUSIC, ...STORM_MUSIC, ...STAGE4_MUSIC];
+const SCORE = [...STAGE1_MUSIC, ...STAGE2_MUSIC, ...STAGE3_MUSIC, ...STORM_MUSIC, ...STAGE4_MUSIC, ...STAGE5_MUSIC];
 
 /** The localized name of a Museum entry. */
 export function entryName(e: MuseumEntryDef): string {
@@ -52,6 +56,8 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(STAGE3_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STORM_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE4_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(STAGE5_CHAPTERS.map((c) => [c.id, c])),
+  [S5_F01.id]: S5_F01,
 };
 
 /** The ending as the best outcome (the Museum shows the whole story). */
@@ -65,6 +71,8 @@ const BEST = {
   rescueStrained: 0,
   branchAnnex: 1,
   branchRecord: 1,
+  branchLedger: true,
+  branchWarning: true,
 };
 
 /**
@@ -108,9 +116,10 @@ export function MuseumScreen({ shell }: { shell: Shell }) {
         />
       );
   }
-  const entries = !section || section === 'investigation' ? [] : museumSection(p, section);
+  const special = (sec: MuseumSection | null) => sec === 'investigation' || sec === 'chronicle';
+  const entries = !section || special(section) ? [] : museumSection(p, section);
   const fresh = (sec: MuseumSection) =>
-    sec === 'investigation'
+    special(sec)
       ? 0
       : museumSection(p, sec).filter((x) => x.state === 'unlocked' && !x.viewed).length;
   const sel = MUSEUM.find((m) => m.id === open);
@@ -142,7 +151,7 @@ export function MuseumScreen({ shell }: { shell: Shell }) {
                 />
               ))
             : null}
-          {section && section !== 'investigation' && entries.length === 0 ? (
+          {section && !special(section) && entries.length === 0 ? (
             <p data-testid="museum-empty">{t('m21.museumEmpty')}</p>
           ) : null}
           {entries.map(({ def, state, viewed }, i) =>
@@ -170,7 +179,7 @@ export function MuseumScreen({ shell }: { shell: Shell }) {
               label={t('m21.allSections')}
               onPress={toSections}
               testId="museum-sections"
-              autofocus={section === 'investigation'}
+              autofocus={special(section)}
             />
           ) : (
             <Button label={t('common.back')} onPress={leave} testId="museum-back" />
@@ -189,6 +198,8 @@ export function MuseumScreen({ shell }: { shell: Shell }) {
         >
           {section === 'investigation' ? (
             <Investigation shell={shell} />
+          ) : section === 'chronicle' ? (
+            <Chronicle shell={shell} />
           ) : section && sel && sel.section === section ? (
             <EntryDetail e={sel} play={(c) => setCinema(c)} shell={shell} />
           ) : (
@@ -207,6 +218,14 @@ const FOLIO_PAGES = ['collection.qinglan-rescue-bell', 'collection.gao-wen-trail
  * were completed in one eligible run (the People and Proof Preserved achievement).
  */
 const PEOPLE_AND_PROOF = 'ach.stage4.people-and-proof';
+/** M32c: the Stage 5 pieces whose notes read Memory Defended after both branches in one run. */
+const MEMORY_DEFENDED = 'ach.stage5.memory-defended';
+const STAGE5_PIECES = [
+  'collection.warning-bell',
+  'collection.trade-ledger',
+  'collection.qiao-mallet',
+  'collection.warning-catch',
+];
 
 function EntryDetail({
   e,
@@ -293,6 +312,19 @@ function EntryDetail({
                 : t('m28.folioPartial')}
             </p>
           ) : null}
+          {e.id === 'collection.trade-ledger' ? (
+            <p class="ffp-hint" data-testid="museum-ledger-edition">
+              {shell.active.value?.progress.achievements['ach.stage5.ledger-holds'] !== undefined
+                ? t('m32c.ledgerPreserved')
+                : t('m32c.ledgerScorched')}
+            </p>
+          ) : null}
+          {STAGE5_PIECES.includes(e.id) &&
+          shell.active.value?.progress.achievements[MEMORY_DEFENDED] !== undefined ? (
+            <p class="ffp-hint" data-testid="museum-memory-defended">
+              {t('m32c.memoryDefended')}
+            </p>
+          ) : null}
           {e.id === 'collection.road-guardian-token' ? (
             <p class="ffp-hint" data-testid="museum-token-edition">
               {shell.active.value?.progress.achievements[PEOPLE_AND_PROOF] !== undefined
@@ -302,6 +334,42 @@ function EntryDetail({
           ) : null}
         </>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * M32c Campaign Chronicle: the present and the reconstructed timelines of Stage 5, each entry
+ * labelled Confirmed, Corroborated or Unresolved; Stage 6 is a locked entry with a clue.
+ */
+function Chronicle({ shell }: { shell: Shell }) {
+  const list = chronicleView(shell.active.value!);
+  if (list.length === 0) return <p data-testid="chronicle-empty">{t('m32c.chron.empty')}</p>;
+  return (
+    <div data-testid="chronicle">
+      {(['present', 'reconstructed', 'link'] as const).map((tl) => (
+        <>
+          <h2 style={{ marginTop: tl === 'present' ? 0 : undefined }}>
+            {t(`m32c.chron.timeline.${tl}` as TextId)}
+          </h2>
+          {list
+            .filter((e) => e.timeline === tl)
+            .map((e) => (
+              <div
+                class="ffp-panel"
+                style={{ padding: '8px 12px', margin: '6px 0' }}
+                data-testid={`chronicle-${e.id}`}
+                data-label={e.label}
+              >
+                <span class="ffp-scope" style={{ marginLeft: 0 }}>
+                  {t(`m32c.label.${e.label}` as TextId)}
+                </span>{' '}
+                <b>{t(`m32c.chron.${e.id}.name` as TextId)}</b>
+                <div class="ffp-hint">{t(`m32c.chron.${e.id}` as TextId)}</div>
+              </div>
+            ))}
+        </>
+      ))}
     </div>
   );
 }

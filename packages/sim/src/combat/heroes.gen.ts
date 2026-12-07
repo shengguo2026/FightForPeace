@@ -90681,6 +90681,70 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "requires": null,
       "mastery": 0,
       "soon": true
+    },
+    {
+      "id": "store.wardrobe.young-sheng-guo.civic-defender",
+      "group": "wardrobe",
+      "hero": "young-sheng-guo",
+      "kind": "outfit",
+      "action": null,
+      "name": "Historical Civic-Defender Interpretation",
+      "tint": "#6b5a3e",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage5",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.young-sheng-guo.archive-commemoration",
+      "group": "wardrobe",
+      "hero": "young-sheng-guo",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Archive Commemoration Attire",
+      "tint": "#8a7a5c",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage5",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.liang-zhen.civic-defender",
+      "group": "wardrobe",
+      "hero": "liang-zhen",
+      "kind": "outfit",
+      "action": null,
+      "name": "Historical Civic-Defender Interpretation",
+      "tint": "#5c6b4a",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage5",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.liang-zhen.archive-commemoration",
+      "group": "wardrobe",
+      "hero": "liang-zhen",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Archive Commemoration Attire",
+      "tint": "#7d6f8c",
+      "price": 800,
+      "band": "medium",
+      "reveal": null,
+      "revealStage": "stage5",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
     }
   ],
   "achievements": [
@@ -93198,11 +93262,11 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "rovan"
       ],
       "titleScreen": {
-        "clip": "cine.stage4.title-loop",
-        "still": "story.stage4.title-loop",
-        "menuBg": "menu-bg-s4",
+        "clip": "cine.stage5.title-loop",
+        "still": "story.stage5.title-loop",
+        "menuBg": "menu-bg-s5",
         "music": {
-          "cue": "mus.stage4.records-in-transit",
+          "cue": "mus.stage5.before-the-bell",
           "state": "title"
         }
       }
@@ -94437,6 +94501,386 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "kind": "branch",
         "branch": "record-survives"
       }
+    },
+    {
+      "id": "picture.keyart-s5",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "keyart-s5",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-o01",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-o01",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-records",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-records",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-brief",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-brief",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-t01",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-t01",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-l01",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-l01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-evidence",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-evidence",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-q01",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-q01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-q03",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-q03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-c01",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-c01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-m01",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-m01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-m05",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-m05",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-m07",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-m07",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s5-p03",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "s5-p03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.portrait-young-sheng-guo",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "portrait-young-sheng-guo",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.portrait-liang-zhen",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "portrait-liang-zhen",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.portrait-rovan",
+      "section": "picture",
+      "stage": "stage5",
+      "asset": "portrait-rovan",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.title-loop",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.title-loop",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.lamplight",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.lamplight",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.two-defenders",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.two-defenders",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.weight",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.weight",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.false-colours",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.false-colours",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.empty-post",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.empty-post",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.lifted-clear",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.lifted-clear",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.custody",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.custody",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.reckoning",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.reckoning",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage5.both-truths",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.stage5.both-truths",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage5.records-under-lamplight",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.stage5.records-under-lamplight:opening",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage5.before-the-bell",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.stage5.before-the-bell:title",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage5.false-colours-at-the-gate",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.stage5.false-colours-at-the-gate:reveal",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage5.the-bell-carries",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.stage5.the-bell-carries:combat",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage5.timber-and-duty",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.stage5.timber-and-duty:combat",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage5.rovan",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.stage5.rovan:mounted",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage5.what-judgment-left-behind",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.stage5.what-judgment-left-behind:ending",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.warning-bell",
+      "section": "collection",
+      "stage": "stage5",
+      "asset": "warning-bell",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.trade-ledger",
+      "section": "collection",
+      "stage": "stage5",
+      "asset": "trade-ledger",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.qiao-mallet",
+      "section": "collection",
+      "stage": "stage5",
+      "asset": "qiao-mallet",
+      "unlock": {
+        "kind": "branch",
+        "branch": "warning-endures"
+      }
+    },
+    {
+      "id": "collection.warning-catch",
+      "section": "collection",
+      "stage": "stage5",
+      "asset": "warning-bell",
+      "unlock": {
+        "kind": "branch",
+        "branch": "warning-endures"
+      }
     }
   ],
   "dossier": [
@@ -94564,6 +95008,46 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "id": "theory.brokered-histories",
       "kind": "theory",
       "stage": "stage4",
+      "asset": null,
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "page.road-cutter-routes",
+      "kind": "page",
+      "stage": "stage5",
+      "asset": "s5-evidence",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "fact.road-cutter-routes",
+      "kind": "fact",
+      "stage": "stage5",
+      "asset": null,
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "fact.mountain-depot",
+      "kind": "fact",
+      "stage": "stage5",
+      "asset": null,
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "theory.old-pattern",
+      "kind": "theory",
+      "stage": "stage5",
       "asset": null,
       "unlock": {
         "kind": "complete",

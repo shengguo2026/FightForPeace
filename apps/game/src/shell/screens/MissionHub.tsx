@@ -17,6 +17,7 @@ import {
   pinRun,
   replayTarget,
   stageOfContent,
+  isStageRemix,
   type MissionState,
   type Profile,
   type RunArchiveEntry,
@@ -233,7 +234,9 @@ export function MissionScreen({ shell }: { shell: Shell }) {
   const legacy = hasLegacy(p, m);
   return (
     <Screen
-      bg={ART(m.stage === 'storm' ? 'keyart-sq-card' : 'menu-bg')}
+      bg={ART(
+        m.stage === 'storm' ? 'keyart-sq-card' : m.stage === 'stage5' ? 'keyart-s5' : 'menu-bg',
+      )}
       dim
       align="start"
       testId="mission-card"
@@ -250,6 +253,11 @@ export function MissionScreen({ shell }: { shell: Shell }) {
           <span data-testid="card-state">{stateText(s)}</span>
           {legacy ? <span data-testid="card-legacy"> · {t('m26.state.legacy')}</span> : null}
         </p>
+        {isStageRemix(m) ? (
+          <p data-testid="card-remix" style={{ color: '#ffd27a' }}>
+            {t('m32c.remixBanner')}
+          </p>
+        ) : null}
         <p class="ffp-hint" data-testid="card-era">
           {t('m26.after', { stage: stageName(m.after) })}
           {locked ? '' : ` · ${missionText(m.id, 'era')}`}
