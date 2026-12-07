@@ -51,11 +51,17 @@ test('Stage 5: What’s New, the briefing, the Ledger Annex and the results in t
   await expect(page.getByTestId('whats-new')).toBeVisible();
   await expect(page.getByTestId('whats-new')).toContainText('Two defenders');
   for (let i = 0; i < 6; i += 1) await page.getByTestId('whats-new-next').click();
+  // M32c: Records under Lamplight plays before the briefing.
+  await expect(page.getByTestId('intro')).toBeVisible();
+  await page.getByTestId('intro-skip-all').click();
   await expect(page.getByTestId('briefing')).toBeVisible();
   await expect(page.getByTestId('briefing')).toContainText('emergency purchase order');
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('briefing-objective')).toContainText('Rovan Kest');
   await page.getByTestId('briefing-continue').click();
+  // M32c: Two Defenders plays after the briefing.
+  await expect(page.getByTestId('reconstruction')).toBeVisible();
+  await page.getByTestId('reconstruction-skip-all').click();
   await page.keyboard.press('KeyT');
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'game');
   await page.waitForFunction(() => window.__ffp!.run()?.beatId === 'ledger-annex');
@@ -66,6 +72,9 @@ test('Stage 5: What’s New, the briefing, the Ledger Annex and the results in t
   await expect(page.getByTestId('epilogue')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('epilogue-card')).toBeVisible();
   await page.getByTestId('epilogue-skip').click();
+  // M32c: What Judgment Left Behind and Both Truths follow the epilogue cards.
+  await expect(page.getByTestId('ending')).toBeVisible({ timeout: 30_000 });
+  await page.getByTestId('ending-skip-all').click();
   await expect(page.getByTestId('results')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('results')).toContainText('The Bell Before Dawn');
   await expect(page.getByTestId('results-grade')).toHaveCount(6);

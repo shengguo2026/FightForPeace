@@ -16,6 +16,8 @@ type Item =
   | 'access'
   | 'objective'
   | 'restart'
+  | 'suspend'
+  | 'takePlace'
   | 'village'
   | 'secrets'
   | 'guide'
@@ -113,6 +115,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
     switch (focused) {
       case 'resume':
         return <PromptText text={t('prompt.paused')} ctx={ctx} />;
+      case 'suspend':
+        return <p data-testid="pause-detail-suspend">{t('m32c.suspendHint')}</p>;
       case 'moves':
         return hero ? (
           <div
@@ -264,6 +268,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
                 shell.guideFrom.value = shell.screen.value;
                 // M31c: a Stage 4 run opens the Guide on Protect the Chain.
                 if (stage?.id === 'stage4') shell.guideChapter.value = 'chain';
+                // M32c: a Stage 5 run opens it on Answer the Bell.
+                if (stage?.id === 'stage5') shell.guideChapter.value = 'bell';
                 shell.go('guide');
               })
             : null}
@@ -335,6 +341,15 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
             </>
           ) : null}
           {run ? item('restart', t('pause.restart'), () => ask('restart')) : null}
+          {shell.net.reassignOffered()
+            ? item('takePlace', t('m32c.takePlace'), () => {
+                shell.net.takePlace();
+                shell.resume();
+              })
+            : null}
+          {run && shell.screen.value === 'game' && shell.suspendOffered()
+            ? item('suspend', t('m32c.suspend'), () => shell.suspendRun())
+            : null}
           {shell.fromShell.value ? item('village', t('pause.village'), () => ask('village')) : null}
         </Panel>
         <Panel style={{ flex: 1 }} testId="pause-detail">

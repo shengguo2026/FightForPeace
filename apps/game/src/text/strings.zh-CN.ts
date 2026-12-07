@@ -19,6 +19,7 @@ import { M30_ZH } from './strings.m30';
 import { M31_ZH } from './strings.m31';
 import { M31B_ZH } from './strings.m31b';
 import { M32B_ZH } from './strings.m32b';
+import { M32C_ZH } from './strings.m32c';
 import { M31C_ZH } from './strings.m31c';
 import { M32_ZH } from './strings.m32';
 import { MOVES_ZH } from './strings.moves';
@@ -630,6 +631,7 @@ export const ZH_CN: Catalog = {
   ...M31_ZH,
   ...M31B_ZH,
   ...M32B_ZH,
+  ...M32C_ZH,
   ...M31C_ZH,
   ...M32_ZH,
   ...MOVES_ZH,

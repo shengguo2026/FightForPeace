@@ -12,6 +12,8 @@ import {
   missionPackage,
   missionOfStage,
   completeMissionStage,
+  authenticateStoryChronicle,
+  isStageRemix,
   grantRankRewards,
   recordMissionRun,
   replayTarget,
@@ -51,8 +53,14 @@ import {
   type MissionPackageDef,
   Result,
   objectiveGrade,
+  restoreWorld,
+  snapshotWorld,
+  RunPhase,
 } from '@ffp/sim';
 import {
+  canSuspend,
+  suspendStage,
+  takeSuspended,
   DOSSIER,
   MUSEUM,
   contentIdOf,
@@ -92,6 +100,8 @@ export type Screen =
   | 'heroes'
   | 'intro'
   | 'briefing'
+  // M32c: Stage 5's Two Defenders after the briefing.
+  | 'reconstruction'
   | 'ready'
   | 'game'
   | 'lab'
@@ -668,7 +678,9 @@ export class Shell {
     else
       this.openWhatsNew(
         stage,
-        stage === 'stage2' || stage === 'stage3' || stage === 'stage4' ? 'intro' : 'briefing',
+        stage === 'stage2' || stage === 'stage3' || stage === 'stage4' || stage === 'stage5'
+          ? 'intro'
+          : 'briefing',
       );
   }
 
@@ -831,10 +843,13 @@ export class Shell {
     }
     const stageId = from?.stage ?? pick.stage;
     const aids = from ? (from.aids ?? 0) : this.aidsFor(stageId);
+    // M32c: a Mission Remix of a stage file runs with its rule flag (any heroes, no injury).
+    const remix = isStageRemix(this.stageMission());
     this.session.startStage(stageId, from?.difficulty ?? pick.difficulty, from?.beat ?? 0, heroes, {
       loadouts: this.loadoutsFor(heroes),
       cheats,
       ...(aids ? { aids } : {}),
+      ...(remix ? { remix: true } : {}),
     });
     this.go('game');
   }
@@ -1060,7 +1075,9 @@ export class Shell {
   continueRun(): void {
     const cp = this.active.value?.checkpoint;
     if (!cp) return;
-    this.missionPick.value = null;
+    // M32c: a Canonical Replay or Remix checkpoint continues as that package.
+    const m = cp.mission ? missionPackage(cp.mission) : undefined;
+    this.missionPick.value = m?.stage ? { id: m.id, difficulty: cp.difficulty } : null;
     this.missionRun = null;
     this.fromShell.value = true;
     this.mode.value = cp.players > 1 ? 'coop' : 'solo';
@@ -1105,6 +1122,84 @@ export class Shell {
     this.go('village');
   }
 
+  // --- M32c Suspend Stage -------------------------------------------------------------------
+
+  /** Whether the pause menu offers Suspend Stage for the running world. */
+  suspendOffered(): boolean {
+    const run = this.session.world.run;
+    const joined = this.session.devices.slots.filter((s) => s.joined).length;
+    return canSuspend({
+      stage: run ? STAGES[run.stage]?.id : undefined,
+      locked: run?.phase === RunPhase.Locked,
+      complete: run?.phase === RunPhase.Complete,
+      players: joined,
+      net: this.net.status.value !== 'idle',
+      guest: !!this.active.value?.guest,
+    });
+  }
+
+  /** Suspend Stage: the whole world into the profile's one suspend record, then the village. */
+  suspendRun(): void {
+    if (!this.suspendOffered()) return;
+    const world = this.session.world;
+    const run = world.run!;
+    const mission = this.stageMission()?.id;
+    this.update((p) =>
+      suspendStage(p, {
+        stage: STAGES[run.stage]!.id,
+        difficulty: DIFFICULTIES[run.difficulty]?.id ?? 'medium',
+        heroes: [HEROES[world.playerHero[0] ?? 0]?.id ?? 'young-sheng-guo'],
+        savedAt: Date.now(),
+        ...(mission ? { mission } : {}),
+        snapshot: snapshotWorld(world),
+      }),
+    );
+    this.returnToVillage();
+    this.showToast(t('m32c.suspended'));
+  }
+
+  /**
+   * Resumes the suspended run: the record is consumed first (never resumed twice); a record of
+   * other rules or a damaged one is discarded with a notice.
+   */
+  resumeSuspended(): void {
+    let rec = null as ReturnType<typeof takeSuspended>;
+    this.update((p) => void (rec = takeSuspended(p)));
+    if (!rec) return;
+    const r = rec as NonNullable<typeof rec>;
+    let world;
+    try {
+      world = restoreWorld(r.snapshot);
+    } catch {
+      this.showToast(t('m32c.suspendInvalid'));
+      return;
+    }
+    const m = r.mission ? missionPackage(r.mission) : undefined;
+    this.missionPick.value = m?.stage ? { id: m.id, difficulty: r.difficulty } : null;
+    this.fromShell.value = true;
+    this.mode.value = 'solo';
+    this.partner.value = null;
+    const device = this.session.devices.slots[0]?.device ?? 'kb:p1';
+    this.session.devices.assignPlayers([device, null]);
+    this.stagePick.value = { stage: r.stage, difficulty: r.difficulty };
+    this.heroPicks.value = [
+      { cursor: Math.max(0, HERO_ROSTER.indexOf(r.heroes[0] ?? 'mountain')), confirmed: true },
+    ];
+    const beat = world.run?.beat ?? 0;
+    this.startStage({
+      stage: r.stage,
+      difficulty: r.difficulty,
+      beat,
+      heroes: r.heroes.slice(0, 1),
+      players: 1,
+      savedAt: r.savedAt,
+    });
+    // The exact world replaces the fresh start: not a Continue (nothing was lost).
+    this.session.replaceWorld(world);
+    this.continued.value = null;
+    this.fromCheckpoint = (world.run?.startBeat ?? 0) > 0;
+  }
+
   /** Restart from Checkpoint (pause menu, after every player agreed). */
   restartFromCheckpoint(): void {
     const run = this.session.world.run;
@@ -1126,6 +1221,7 @@ export class Shell {
       cheats: c.marked
         ? { hero: c.hero, session: c.session, marked: true, firstBeat: c.firstBeat }
         : undefined,
+      ...(run.remix ? { remix: true } : {}),
     });
     this.session.devices.flush();
   }
@@ -1166,6 +1262,8 @@ export class Shell {
               cheats: this.worldCheats(),
               loadout: heroes.map((h, slot) => equippedTechniques(this.profileOf(slot), h)),
               ...(run.aids ? { aids: run.aids } : {}),
+              // M32c: a Canonical Replay or Remix continues as that package.
+              ...(this.stageMission() ? { mission: this.missionPick.value!.id } : {}),
             }),
         );
       }
@@ -1215,6 +1313,21 @@ export class Shell {
           branchRecord: done('record-survives'),
         };
       }
+      // M32c: Stage 5's What Judgment Left Behind and Both Truths follow its epilogue cards
+      // (story state: the two optional branches completed, for the I01 and I02 inserts); a
+      // Mission Remix shows its Remix card instead (S5-1).
+      if (!this.net.active && stage.id === 'stage5') {
+        const done = (id: string) =>
+          results.branches.some((b) => b.id === id && b.outcome === BranchOutcome.Completed)
+            ? 1
+            : 0;
+        this.chapters.value = {
+          stage: 'stage5',
+          remix: run.remix ? 1 : 0,
+          branchLedger: done('ledger-holds'),
+          branchWarning: done('warning-endures'),
+        };
+      }
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).
       if (!this.net.active && stage.id === 'stage3')
@@ -1231,10 +1344,12 @@ export class Shell {
       // a later beat, a Cheat-Assisted, Continued or Open Loadout run never masquerades as
       // a competitive score).
       const practice = !runCompletesStage(results.startBeat, this.fromCheckpoint);
-      // M30: a Curated Mission played as a stage file is archived as that package.
-      const pkg = missionOfStage(stage.id);
+      // M30: a Curated Mission played as a stage file is archived as that package. M32c: so
+      // are a story stage's Canonical Replay and Remix (the package the run was started as).
+      const pkg = this.stageMission() ?? missionOfStage(stage.id);
+      const remix = isStageRemix(pkg);
       const archived = {
-        contentId: contentIdOf(stage.id),
+        contentId: pkg?.id ?? contentIdOf(stage.id),
         packageVersion: pkg?.version ?? 1,
         mode: (pkg ? pkg.family : 'story') as RunMode,
         canon: (pkg ? pkg.canon : 'canonical') as RunCanon,
@@ -1247,7 +1362,7 @@ export class Shell {
         timeFrames: results.stats.frames,
         labels: this.runLabels(
           results.cheatAssisted,
-          !!this.continued.value || (results.startBeat > 0 && !practice),
+          !!this.continued.value || (results.startBeat > 0 && !practice) || this.net.overLimit,
           practice,
           heroes,
         ),
@@ -1262,7 +1377,7 @@ export class Shell {
         }
         recordClear(
           x,
-          contentIdOf(stage.id),
+          pkg?.id ?? contentIdOf(stage.id),
           {
             grade: results.overall,
             timeFrames: results.stats.frames,
@@ -1281,6 +1396,10 @@ export class Shell {
         // (never the campaign's stage completion).
         if (pkg) {
           const c = completeMissionStage(x, pkg, results);
+          // M32c: a Canonical Replay earns the story stage's emblem and title like Story Mode;
+          // a Remix never does (its records stay under the Remix ID).
+          if (pkg.family === 'chronicle')
+            c.rewards.push(...grantRankRewards(x, contentIdOf(stage.id), results));
           if (x.id === p.id)
             this.completion.value = {
               first: c.first,
@@ -1293,6 +1412,10 @@ export class Shell {
         // M31b: a story stage's emblem and title (Stage 4: Verified Passage, Keeper of the
         // Chain), granted once by the first eligible A and S.
         c.unlocked.push(...grantRankRewards(x, contentIdOf(stage.id), results));
+        // M32c (plan decision 1): the first Stage 5 clear authenticates The Bell Before Dawn
+        // and opens its Remix at once (Record Authenticated on the results).
+        const auth = authenticateStoryChronicle(x, stage.id);
+        if (auth) c.unlocked.push(`chronicle:${auth.chronicle}`, ...auth.opened.map((o) => `opened:${o}`));
         if (x.id === p.id) this.completion.value = c;
       };
       this.update((x) => {
@@ -1304,7 +1427,9 @@ export class Shell {
           complete(x);
           record(x);
         }, 1);
-      this.settle(results, heroes);
+      // M32c: a Mission Remix pays no Credits and earns no Stage 5 achievement (S5-1).
+      if (!remix) this.settle(results, heroes);
+      else this.settlement.value = [];
     }
   }
 
@@ -1355,6 +1480,11 @@ export class Shell {
     for (const id of c.unlocked)
       if (/^(emblem|title)\./.test(id))
         out.push(t('m30.rewardEarned', { name: t(`reward.${id}` as TextId) }));
+    // M32c: the Chronicle this clear authenticated, and the Remix it opened.
+    for (const id of c.unlocked)
+      if (id.startsWith('chronicle:')) out.push(t('m32c.authenticated'));
+      else if (id.startsWith('opened:'))
+        out.push(t('m32c.remixOpened', { name: t(`mission.${id.slice(7)}.name` as TextId) }));
     return out;
   }
 
@@ -1393,6 +1523,7 @@ export function applyPresentation(s: Profile['settings']): void {
     voice: s.volumeVoice / 100,
     ambience: s.volumeAmbience / 100,
     interface: s.volumeInterface / 100,
+    bell: s.volumeBell / 100,
   });
   presentation.reducedFlashing = s.reducedFlashing;
   presentation.reducedShake = s.reducedShake;

@@ -2,6 +2,7 @@ import {
   ACHIEVEMENTS,
   S3_PREPARED_ROUTE,
   S4_MOMENTS,
+  STAGE5_MOMENTS,
   SQ_MOMENTS,
   STORE,
   type Settlement,
@@ -12,6 +13,9 @@ import { useState } from 'preact/hooks';
 import { dt, heroName, t, type TextId } from '../text/i18n';
 import { PLAYER_COLORS, PromptText } from './InputPrompt';
 import type { LabState } from './labState';
+import { ART } from '../shell/ui';
+import { soundCaption } from '../media/sounds';
+import type { StageHudView } from './labState';
 
 const box = {
   background: 'rgba(10,12,16,0.82)',
@@ -40,12 +44,30 @@ export function StageHud({ state }: { state: LabState }) {
       }}
       data-testid="stage-hud"
     >
+      {hud.ledgers ? <LedgerStrip l={hud.ledgers} /> : null}
+      <SoundCaption />
+      {hud.remix ? (
+        <div
+          data-testid="hud-remix"
+          style={{
+            ...box,
+            position: 'absolute',
+            right: '16px',
+            top: '110px',
+            color: '#ffd27a',
+            fontSize: '16px',
+          }}
+        >
+          {t('m32c.remixBanner')}
+        </div>
+      ) : null}
       {hud.pip
         ? (() => {
             const shot = [
               ...S3_PREPARED_ROUTE.shots,
               ...SQ_MOMENTS.shots,
               ...S4_MOMENTS.shots,
+              ...STAGE5_MOMENTS.flatMap((c) => c.shots),
             ].find((x) => !('motif' in x) && x.id === hud.pip!.shot);
             return shot && !('motif' in shot) ? <StoryPip shot={shot} ms={hud.pip.ms} /> : null;
           })()
@@ -133,6 +155,65 @@ const GRADE_COLORS: Record<string, string> = {
  * The hold prompts sit just above the control hint bar, whose height grows when the hints
  * of two players wrap onto several lines (co-op), so a prompt is never hidden behind it.
  */
+/** M32c: the caption of a meaningful Stage 5 sound, for 2.5 s after it played. */
+function SoundCaption() {
+  const c = soundCaption.value;
+  const [, tick] = useState(0);
+  if (!c) return null;
+  const left = 2500 - (performance.now() - c.at);
+  if (left <= 0) return null;
+  setTimeout(() => tick((n) => n + 1), left + 20);
+  return (
+    <div
+      class="ffp-caption"
+      data-testid="sound-caption"
+      style={{ ...box, position: 'absolute', left: '50%', bottom: '18%', transform: 'translateX(-50%)', fontSize: '16px' }}
+    >
+      [{t(`m32c.caption.${c.key}` as TextId)}]
+    </div>
+  );
+}
+
+/**
+ * M32c: the Stage 5 ledger strip (UI-S5-LEDGERS, cut by CSS from the 768 × 512 sheet: each
+ * icon a 120 px square) and a polite live region that announces a ledger change.
+ */
+const LEDGER_ICONS = {
+  reserve: [[412, 30], [525, 30], [645, 30]],
+  warning: [[15, 187], [142, 187], [262, 187]],
+  evidence: [[412, 187], [525, 187], [640, 187]],
+} as const;
+function LedgerStrip({ l }: { l: NonNullable<StageHudView['ledgers']> }) {
+  const k = 36 / 120;
+  return (
+    <div
+      data-testid="hud-ledgers"
+      style={{ position: 'absolute', right: '16px', top: '150px', display: 'flex', gap: '6px' }}
+    >
+      {(['reserve', 'warning', 'evidence'] as const).map((id) => {
+        const [x, y] = LEDGER_ICONS[id][l[id]]!;
+        return (
+          <span
+            aria-hidden="true"
+            data-testid={`hud-ledger-${id}`}
+            data-state={l[id]}
+            style={{
+              width: '36px',
+              height: '36px',
+              backgroundImage: `url(${ART('icons-ledgers-s5')})`,
+              backgroundSize: `${768 * k}px ${512 * k}px`,
+              backgroundPosition: `${-x * k}px ${-y * k}px`,
+            }}
+          />
+        );
+      })}
+      <span class="ffp-sr" role="status" aria-live="polite" data-testid="hud-ledger-live">
+        {l.text}
+      </span>
+    </div>
+  );
+}
+
 function promptBottom(): number {
   let bar = 0;
   for (const el of document.querySelectorAll('[data-testid^="hint-p"]'))
@@ -313,6 +394,11 @@ export function ResultsOverlay({
           {t('results.score', { n: r.score.toLocaleString() })} ·{' '}
           {r.standard ? t('results.standard') : t('results.open')}
         </div>
+        {r.remix ? (
+          <div data-testid="results-remix" style={{ color: '#ffd27a', fontSize: '17px' }}>
+            {t('m32c.remixBanner')}
+          </div>
+        ) : null}
         {r.cheatAssisted ? (
           <div data-testid="results-cheat" style={{ color: '#ffb36b', fontSize: '17px' }}>
             {t('results.cheatAssisted', { codes: r.cheatCodes.join(', ') })}

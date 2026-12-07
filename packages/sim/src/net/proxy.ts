@@ -13,6 +13,7 @@ import { heroOf } from '../world/world';
  *   finishes what it was doing and holds Guard in place: guarded neutral.
  * - After it, the proxy follows the partner, guards against attacks it can see coming and
  *   uses conservative basic attacks on an enemy right in front of it.
+ * - M32c: a hero in Field Protector Support stays idle (no support action is ever chosen).
  * - It never spends meter (no Specials, Ultimates or team attacks), never dashes, grabs,
  *   picks up, uses or throws anything (no Interact) and makes no route, story or other
  *   player-owned choice. The hero keeps its real Health and Defense and gets no
@@ -49,7 +50,8 @@ export function proxyInput(
   handover = false,
 ): FrameInput {
   const h = heroOf(world, slot);
-  if (!h || h.ko) return IDLE;
+  // M32c (Stage 5 §19.2): the proxy never uses a Field Protector's support actions.
+  if (!h || h.ko || h.ext?.support) return IDLE;
   if (handover || absentFrames < PROXY_GRACE_FRAMES) return GUARD;
   let best: Fighter | null = null;
   let bestD = 0;

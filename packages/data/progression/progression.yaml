@@ -368,6 +368,46 @@ store:
     reveal: { open: stage4 }
     soon: true
 
+  # --- M32c · Stage 5 (Stage 5 spec §24; plan decision 11) ------------------------------
+  # The Historical Civic-Defender Interpretation and the Village Archive Commemoration Attire
+  # for young Sheng Guo and Liang Zhen, as Coming-soon previews without a price.
+  - id: store.wardrobe.young-sheng-guo.civic-defender
+    group: wardrobe
+    hero: young-sheng-guo
+    kind: outfit
+    name: Historical Civic-Defender Interpretation
+    tint: '#6b5a3e'
+    band: medium
+    reveal: { open: stage5 }
+    soon: true
+  - id: store.wardrobe.young-sheng-guo.archive-commemoration
+    group: wardrobe
+    hero: young-sheng-guo
+    kind: outfit
+    name: Village Archive Commemoration Attire
+    tint: '#8a7a5c'
+    band: medium
+    reveal: { open: stage5 }
+    soon: true
+  - id: store.wardrobe.liang-zhen.civic-defender
+    group: wardrobe
+    hero: liang-zhen
+    kind: outfit
+    name: Historical Civic-Defender Interpretation
+    tint: '#5c6b4a'
+    band: medium
+    reveal: { open: stage5 }
+    soon: true
+  - id: store.wardrobe.liang-zhen.archive-commemoration
+    group: wardrobe
+    hero: liang-zhen
+    kind: outfit
+    name: Village Archive Commemoration Attire
+    tint: '#7d6f8c'
+    band: medium
+    reveal: { open: stage5 }
+    soon: true
+
 # Achievement foundation: data-defined tracks by group, keyed by content ID. Only
 # `narrative` achievements can be earned in a Cheat-Assisted run, and then without Credits.
 achievements:
@@ -971,17 +1011,17 @@ campaign:
       still: story.stage4.title-loop
       menuBg: menu-bg-s4
       music: { cue: mus.stage4.records-in-transit, state: title }
-  # M32b: Stage 5 opens after Stage 4. Its own title loop, still, menu picture and music come
-  # with M32c (§17, §20); until then it keeps Stage 4's title screen.
+  # M32b: Stage 5 opens after Stage 4. M32c: its title screen is the F01 warning-gate loop
+  # with its approved sound, the Stage 5 menu picture and Before the Bell.
   - id: stage5
     content: story.stage5.bell-before-dawn
     opens: { complete: stage4 }
     whatsNew: [two-defenders, ledgers, warning, reserve-wagon, field-protector, rovan]
     titleScreen:
-      clip: cine.stage4.title-loop
-      still: story.stage4.title-loop
-      menuBg: menu-bg-s4
-      music: { cue: mus.stage4.records-in-transit, state: title }
+      clip: cine.stage5.title-loop
+      still: story.stage5.title-loop
+      menuBg: menu-bg-s5
+      music: { cue: mus.stage5.before-the-bell, state: title }
 
 # --- M21 Village Museum and Archive (Stage 2 spec §14.2, F&D §9.1) ------------------------
 # Every entry has a stable ID, a section, the stage whose pages it belongs to (pages of a
@@ -1625,6 +1665,48 @@ museum:
       unlock: { branch: record-survives },
     }
 
+  # M32c (plan decision 9): Stage 5 pictures, the nine chapters and F01, the Warning
+  # Remembered cues and the collection (the bell and the scorched ledger on any clear; The
+  # Ledger Holds upgrades the ledger, The Warning Endures adds the mallet and the catch).
+  - { id: picture.keyart-s5, section: picture, stage: stage5, asset: keyart-s5, unlock: always }
+  - { id: picture.s5-o01, section: picture, stage: stage5, asset: s5-o01, unlock: start }
+  - { id: picture.s5-records, section: picture, stage: stage5, asset: s5-records, unlock: start }
+  - { id: picture.s5-brief, section: picture, stage: stage5, asset: s5-brief, unlock: start }
+  - { id: picture.s5-t01, section: picture, stage: stage5, asset: s5-t01, unlock: start }
+  - { id: picture.s5-l01, section: picture, stage: stage5, asset: s5-l01, unlock: complete }
+  - { id: picture.s5-evidence, section: picture, stage: stage5, asset: s5-evidence, unlock: complete }
+  - { id: picture.s5-q01, section: picture, stage: stage5, asset: s5-q01, unlock: complete }
+  - { id: picture.s5-q03, section: picture, stage: stage5, asset: s5-q03, unlock: complete }
+  - { id: picture.s5-c01, section: picture, stage: stage5, asset: s5-c01, unlock: complete }
+  - { id: picture.s5-m01, section: picture, stage: stage5, asset: s5-m01, unlock: complete }
+  - { id: picture.s5-m05, section: picture, stage: stage5, asset: s5-m05, unlock: complete }
+  - { id: picture.s5-m07, section: picture, stage: stage5, asset: s5-m07, unlock: complete }
+  - { id: picture.s5-p03, section: picture, stage: stage5, asset: s5-p03, unlock: complete }
+  - { id: picture.portrait-young-sheng-guo, section: picture, stage: stage5, asset: portrait-young-sheng-guo, unlock: start }
+  - { id: picture.portrait-liang-zhen, section: picture, stage: stage5, asset: portrait-liang-zhen, unlock: start }
+  - { id: picture.portrait-rovan, section: picture, stage: stage5, asset: portrait-rovan, unlock: complete }
+  - { id: cinema.stage5.title-loop, section: cinema, stage: stage5, asset: cine.stage5.title-loop, unlock: complete }
+  - { id: cinema.stage5.lamplight, section: cinema, stage: stage5, asset: cine.stage5.lamplight, unlock: start }
+  - { id: cinema.stage5.two-defenders, section: cinema, stage: stage5, asset: cine.stage5.two-defenders, unlock: start }
+  - { id: cinema.stage5.weight, section: cinema, stage: stage5, asset: cine.stage5.weight, unlock: complete }
+  - { id: cinema.stage5.false-colours, section: cinema, stage: stage5, asset: cine.stage5.false-colours, unlock: complete }
+  - { id: cinema.stage5.empty-post, section: cinema, stage: stage5, asset: cine.stage5.empty-post, unlock: complete }
+  - { id: cinema.stage5.lifted-clear, section: cinema, stage: stage5, asset: cine.stage5.lifted-clear, unlock: complete }
+  - { id: cinema.stage5.custody, section: cinema, stage: stage5, asset: cine.stage5.custody, unlock: complete }
+  - { id: cinema.stage5.reckoning, section: cinema, stage: stage5, asset: cine.stage5.reckoning, unlock: complete }
+  - { id: cinema.stage5.both-truths, section: cinema, stage: stage5, asset: cine.stage5.both-truths, unlock: complete }
+  - { id: music.stage5.records-under-lamplight, section: music, stage: stage5, asset: 'mus.stage5.records-under-lamplight:opening', unlock: always }
+  - { id: music.stage5.before-the-bell, section: music, stage: stage5, asset: 'mus.stage5.before-the-bell:title', unlock: start }
+  - { id: music.stage5.false-colours-at-the-gate, section: music, stage: stage5, asset: 'mus.stage5.false-colours-at-the-gate:reveal', unlock: start }
+  - { id: music.stage5.the-bell-carries, section: music, stage: stage5, asset: 'mus.stage5.the-bell-carries:combat', unlock: start }
+  - { id: music.stage5.timber-and-duty, section: music, stage: stage5, asset: 'mus.stage5.timber-and-duty:combat', unlock: start }
+  - { id: music.stage5.rovan, section: music, stage: stage5, asset: 'mus.stage5.rovan:mounted', unlock: complete }
+  - { id: music.stage5.what-judgment-left-behind, section: music, stage: stage5, asset: 'mus.stage5.what-judgment-left-behind:ending', unlock: complete }
+  - { id: collection.warning-bell, section: collection, stage: stage5, asset: warning-bell, unlock: complete }
+  - { id: collection.trade-ledger, section: collection, stage: stage5, asset: trade-ledger, unlock: complete }
+  - { id: collection.qiao-mallet, section: collection, stage: stage5, asset: qiao-mallet, unlock: { branch: warning-endures } }
+  - { id: collection.warning-catch, section: collection, stage: stage5, asset: warning-catch, unlock: { branch: warning-endures } }
+
 # Sponsor Dossier (Investigation): confirmed facts and the current theory (the newest
 # unlocked theory replaces the older ones). No empty slots, no counts (F&D §9.1).
 dossier:
@@ -1646,6 +1728,12 @@ dossier:
   - { id: fact.broker-trail, kind: fact, stage: stage4, unlock: complete }
   - { id: fact.altered-instructions, kind: fact, stage: stage4, unlock: complete }
   - { id: theory.brokered-histories, kind: theory, stage: stage4, unlock: complete }
+  # M32c (spec §24.3 dossier.stage5.road_cutter_routes): Rovan's routes and the mountain
+  # depot as facts; the modern sponsor is never named.
+  - { id: page.road-cutter-routes, kind: page, stage: stage5, asset: s5-evidence, unlock: complete }
+  - { id: fact.road-cutter-routes, kind: fact, stage: stage5, unlock: complete }
+  - { id: fact.mountain-depot, kind: fact, stage: stage5, unlock: complete }
+  - { id: theory.old-pattern, kind: theory, stage: stage5, unlock: complete }
 
 # Formula research (Stage 2 spec §14.4): four milestones; Stage 2 completes the first and
 # records inputs for the second. Fictional and non-actionable text only.

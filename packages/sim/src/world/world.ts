@@ -167,6 +167,11 @@ export interface WorldOptions {
   steeringAssist?: boolean;
   /** M31b (Stage 4 §18.2): Assisted aids of a stage run (Aid bits). */
   aids?: number;
+  /**
+   * M32c (Stage 5 §24.1): a Mission Remix run of a stage: its locked roster is open to any
+   * unique heroes and the story's injury event never happens.
+   */
+  remix?: boolean;
   /** M18: a greenhouse room id (ROOMS); the world becomes that greenhouse test room. */
   greenhouse?: string;
 }
@@ -368,7 +373,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
   const stage = options.stage !== undefined ? stageIndex(options.stage) : -1;
   const heroes = [0, 1].map((i) => {
     const pick = options.heroes?.[i] ?? DEFAULT_HEROES[i]!;
-    return heroIndex(stage >= 0 ? stageHero(stage, i, pick) : pick);
+    return heroIndex(stage >= 0 && !options.remix ? stageHero(stage, i, pick) : pick);
   });
   const playerLoadout = heroes.map((h, slot) => {
     const loadout = defaultLoadout(kitOf({ team: 'hero', hero: h }));
@@ -440,6 +445,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
       options.beat ?? 0,
       options.steeringAssist ?? false,
       options.aids ?? 0,
+      options.remix ?? false,
     );
     if (options.cheats) {
       setCheats(world, options.cheats.hero, options.cheats.session);
@@ -558,7 +564,8 @@ export function setFacingMode(world: World, slot: number, mode: FacingMode): voi
  */
 export function setHero(world: World, slot: number, id: string): void {
   // A stage with a locked roster keeps its heroes.
-  if (world.run && stageHero(world.run.stage, slot, id) !== id) return;
+  // M32c: a Remix run takes any unique heroes.
+  if (world.run && !world.run.remix && stageHero(world.run.stage, slot, id) !== id) return;
   const hero = heroIndex(id);
   if (world.playerHero[slot] === hero) return;
   world.playerHero[slot] = hero;
@@ -1040,7 +1047,8 @@ function encodeRun(w: ByteWriter, world: World): void {
     for (const v of [c.route, c.gunLost, c.gunAmmo, c.scorch, c.scorchStops, c.intercept]) w.i32(v);
   }
   // M31b: the Assisted aids ride in the high bits (0 before Stage 4: hashes unchanged).
-  w.u8((r.assist ? 1 : 0) | ((r.aids ?? 0) << 1));
+  // M32c: a Remix run sets the top bit (never written otherwise).
+  w.u8((r.assist ? 1 : 0) | ((r.aids ?? 0) << 1) | (r.remix ? 0x80 : 0));
   w.u8(r.resume);
   w.u8(cp ? 1 : 0);
   if (cp) encodeRecords(w, cp);

@@ -1,3 +1,4 @@
+import { signal } from '@preact/signals';
 import {
   GARRAN_CUE,
   JACKAL_CUE,
@@ -17,7 +18,11 @@ import {
   STAGE4_BEAT_MUSIC,
   STAGE4_RIVAL_MUSIC,
   STAGE4_ROOM_AREA,
-  STAGE5_MUSIC_STANDIN,
+  ROVAN_CUE,
+  ROVAN_PHASE_STATES,
+  STAGE5_AMBIENCE,
+  STAGE5_BEAT_MUSIC,
+  STAGE5_ROOM_AREA,
 } from '@ffp/platform';
 import {
   ARENAS,
@@ -201,6 +206,9 @@ function stage4Music(c: MusicContext, beatId: string): { cue: string; state: str
  * phases and surrender are the four states of Keeper of the Gate, and the results open
  * River Returned with the delivered victory stinger. M22: Stage 2 runs play its score.
  */
+/** M32c: true while the village title loop plays with its own sound (F01). */
+export const titleLoopSound = signal(false);
+
 export function musicFor(c: MusicContext): { cue: string; state: string } | null {
   const cine = activeCinematic.value;
   if (cine) return cine.video ? null : (cine.music ?? null);
@@ -208,7 +216,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (QUIET.has(screen)) return null;
   // M21: the Museum's Music page plays the chosen cue and state.
   if (screen === 'museum' && museumListen.value) return museumListen.value;
-  if (screen !== 'game') return c.title;
+  // M32c: the F01 title loop carries its own approved sound, so the title music rests while
+  // it plays (with video off its still and Before the Bell play instead).
+  if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
   if (!run) return null;
   const beat = STAGES[run.stage]?.beats[run.beat];
@@ -216,9 +226,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'stage3') return beat ? stage3Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'storm') return beat ? stormMusic(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage4') return beat ? stage4Music(c, beat.id) : null;
-  // M32b: Stage 5 plays the Stage 4 cues as stand-ins until its own score (M32c).
-  if (STAGES[run.stage]?.id === 'stage5')
-    return beat ? stage4Music(c, STAGE5_MUSIC_STANDIN[beat.id] ?? 'seals-gate') : null;
+  // M32c: Stage 5's Warning Remembered.
+  if (STAGES[run.stage]?.id === 'stage5') return beat ? stage5Music(c, beat.id) : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;
@@ -232,6 +241,41 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   return { cue: m.cue, state: run.phase === RunPhase.Locked ? m.combat : m.explore };
 }
 
+/** M32c: the Stage 5 area of the arena or relay-road corridor the world is in (null: none). */
+export function stage5Area(world: World): string | null {
+  const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
+  const corridor = world.pursuit ? CORRIDORS[world.pursuit.corridor]?.id : undefined;
+  const id = corridor ?? arena;
+  return id ? (STAGE5_ROOM_AREA[id] ?? null) : null;
+}
+
+/**
+ * M32c: Stage 5's *Warning Remembered* (plan decision 6). Wherever Rovan fights, his cue
+ * follows his phase (Mounted Road-Cutter, Convoy Weapon Control, Last Stand) and his capture;
+ * the relay road rides *The Bell Carries*; elsewhere each beat has an explore and a combat cue,
+ * and the low loop while a hostile action is under way. The results play *What Judgment Left
+ * Behind*.
+ */
+function stage5Music(c: MusicContext, beatId: string): { cue: string; state: string } | null {
+  const w = c.world;
+  const run = w.run!;
+  if (c.results) return { cue: 'mus.stage5.what-judgment-left-behind', state: 'ending' };
+  const boss = w.encounter?.boss;
+  if (boss) {
+    const body = w.bodies.find((b) => b.id === boss.id);
+    if (boss.capture > 0 || body?.state === MoveState.Surrender)
+      return { cue: ROVAN_CUE, state: 'capture' };
+    if (body && body.health > 0)
+      return { cue: ROVAN_CUE, state: ROVAN_PHASE_STATES[boss.phase] ?? 'last-stand' };
+  }
+  const m = STAGE5_BEAT_MUSIC[beatId];
+  if (!m) return null;
+  if (w.pursuit !== null) return m.combat;
+  if (run.phase !== RunPhase.Locked) return m.explore;
+  const danger = w.objectives?.channels.some((x) => x.phase === ChannelPhase.Working) ?? false;
+  return danger && m.danger ? m.danger : m.combat;
+}
+
 /** M22: the ambience bed now: the Stage 2 area's in a run or a Lab room, else none. */
 export function ambienceFor(c: MusicContext): string | null {
   if (activeCinematic.value || c.results) return null;
@@ -243,6 +287,8 @@ export function ambienceFor(c: MusicContext): string | null {
   if (sq) return STORM_AMBIENCE[sq] ?? null;
   const s4 = stage4Area(c.world);
   if (s4) return STAGE4_AMBIENCE[s4] ?? null;
+  const s5 = stage5Area(c.world);
+  if (s5) return STAGE5_AMBIENCE[s5] ?? null;
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

@@ -1670,12 +1670,23 @@ export const MissionsSchema = T.Object(
           players: T.Array(T.Union([T.Literal(1), T.Literal(2)]), { minItems: 1, maxItems: 2 }),
           heroes: T.Union([
             T.Literal('any'),
+            // M32c: any unique pickable heroes plus these (the Stage 5 Remix: the historical
+            // heroes, S5-2).
+            T.Object(
+              { any: T.Array(CastId, { minItems: 1, maxItems: 8 }) },
+              { additionalProperties: false },
+            ),
             T.Object(
               { pool: T.Array(CastId, { minItems: 1, maxItems: 16 }) },
               { additionalProperties: false },
             ),
             T.Object(
-              { fixed: T.Array(CastId, { minItems: 1, maxItems: 4 }) },
+              {
+                fixed: T.Array(CastId, { minItems: 1, maxItems: 4 }),
+                // M32c (Stage 5 §4): solo picks any one of the fixed heroes; co-op takes them
+                // in order.
+                soloPick: T.Optional(T.Boolean()),
+              },
               { additionalProperties: false },
             ),
           ]),
@@ -1686,7 +1697,14 @@ export const MissionsSchema = T.Object(
           launch: T.Optional(
             T.Union([
               T.Object({ arena: KitId }, { additionalProperties: false }),
-              T.Object({ stage: KitId }, { additionalProperties: false }),
+              T.Object(
+                {
+                  stage: KitId,
+                  // M32c: the run's rule flag (a Mission Remix of the stage).
+                  rules: T.Optional(T.Literal('remix')),
+                },
+                { additionalProperties: false },
+              ),
             ]),
           ),
           lab: T.Optional(T.Boolean()),
@@ -1766,7 +1784,8 @@ export function loadMissions(
       else if ('stage' in m.launch && !stageIds.includes(m.launch.stage))
         at(`launches unknown stage "${m.launch.stage}"`);
       if (typeof m.heroes === 'object') {
-        const list = 'pool' in m.heroes ? m.heroes.pool : m.heroes.fixed;
+        const list =
+          'pool' in m.heroes ? m.heroes.pool : 'any' in m.heroes ? m.heroes.any : m.heroes.fixed;
         for (const h of list) if (!heroIds.includes(h)) at(`unknown hero "${h}"`);
         if ('fixed' in m.heroes && m.heroes.fixed.length < Math.max(...m.players))
           at('fixed heroes cover every player');
@@ -1803,14 +1822,21 @@ export function loadMissions(
       heroes:
         m.heroes === 'any'
           ? { rule: 'any', list: [] }
-          : 'pool' in m.heroes
-            ? { rule: 'pool', list: [...m.heroes.pool] }
-            : { rule: 'fixed', list: [...m.heroes.fixed] },
+          : 'any' in m.heroes
+            ? { rule: 'any', list: [...m.heroes.any] }
+            : 'pool' in m.heroes
+              ? { rule: 'pool', list: [...m.heroes.pool] }
+              : {
+                  rule: 'fixed',
+                  list: [...m.heroes.fixed],
+                  ...(m.heroes.soloPick ? { soloPick: true } : {}),
+                },
       difficulties: [...m.difficulties],
       status: m.status,
       milestone: m.milestone ?? null,
       arena: m.launch && 'arena' in m.launch ? m.launch.arena : null,
       stage: m.launch && 'stage' in m.launch ? m.launch.stage : null,
+      rules: m.launch && 'stage' in m.launch ? (m.launch.rules ?? null) : null,
       lab: m.lab ?? false,
     })),
     storyChoices: d.storyChoices.map((c) => ({

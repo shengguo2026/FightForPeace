@@ -1,5 +1,6 @@
 import { can } from '../../system/probe';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { titleLoopSound } from '../../media/director';
 import { locale, difficultyName, stageName, t } from '../../text/i18n';
 import type { Shell } from '../shell';
 import { useNav } from '../hooks';
@@ -15,6 +16,7 @@ const registry = new AssetRegistry();
 import { itemName } from './Store';
 
 type Item =
+  | 'resume'
   | 'continue'
   | 'play'
   | 'missions'
@@ -33,9 +35,17 @@ export function VillageScreen({ shell }: { shell: Shell }) {
   void locale.value;
   const p = shell.active.value;
   const cp = p?.checkpoint ?? null;
-  const [focused, setFocused] = useState<Item>(cp ? 'continue' : 'play');
+  const [focused, setFocused] = useState<Item>(
+    p?.suspended ? 'resume' : cp ? 'continue' : 'play',
+  );
   useNav();
   const detail: Record<Item, string> = {
+    resume: p?.suspended
+      ? t('m32c.resumeDetail', {
+          stage: stageName(p.suspended.stage),
+          difficulty: difficultyName(p.suspended.difficulty),
+        })
+      : '',
     continue: cp
       ? t('menu.continueDetail', {
           stage: stageName(cp.stage),
@@ -86,6 +96,17 @@ export function VillageScreen({ shell }: { shell: Shell }) {
   const screen = titleScreenFor(p ?? null);
   const titleLoop = registry.video(screen.clip);
   const menuBg = screen.menuBg;
+  // M32c: F01 plays with its approved sound at the music volume (the title music rests).
+  const sounding =
+    !!titleLoop?.video.audio &&
+    can('videoCinematics') &&
+    p?.settings.cinematics !== 'stills' &&
+    !p?.settings.reducedFlashing;
+  useEffect(() => {
+    titleLoopSound.value = sounding;
+    return () => void (titleLoopSound.value = false);
+  }, [sounding]);
+  const volume = p ? (p.settings.volumeMaster / 100) * (p.settings.volumeMusic / 100) : 0;
   return (
     <Screen bg={ART(menuBg)} dim align="start" testId="village">
       {titleLoop &&
@@ -98,7 +119,10 @@ export function VillageScreen({ shell }: { shell: Shell }) {
           data-clip={screen.clip}
           aria-hidden="true"
           autoplay
-          muted
+          muted={!sounding}
+          ref={(v) => {
+            if (v) v.volume = Math.max(0, Math.min(1, volume));
+          }}
           loop
           playsInline
           poster={ART(menuBg)}
@@ -130,6 +154,9 @@ export function VillageScreen({ shell }: { shell: Shell }) {
           >
             {t('title.logo')}
           </h1>
+          {p?.suspended
+            ? item('resume', t('m32c.resume'), 2, () => shell.resumeSuspended(), 'icons-hud')
+            : null}
           {cp
             ? item('continue', t('menu.continue'), 2, () => shell.continueRun(), 'icons-hud')
             : null}

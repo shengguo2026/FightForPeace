@@ -31,6 +31,8 @@ export const MUSEUM_SECTIONS = [
   'sound',
   'collection',
   'investigation',
+  // M32c: the Campaign Chronicle (Stage 5's two timelines with their evidence labels).
+  'chronicle',
 ] as const;
 export type MuseumSection = (typeof MUSEUM_SECTIONS)[number];
 
@@ -258,4 +260,16 @@ export function researchView(p: Profile): {
   // The research shows once its first stage is open (it is a Stage 2 thread).
   const first = RESEARCH.milestones.find((m) => m.stage)?.stage;
   return { milestones, inputs, shown: !first || stageOpen(p, first) };
+}
+
+/** M32c (Stage 5 S5-2): the historical heroes of Stage 5. */
+export const HISTORICAL_HEROES: readonly string[] = ['young-sheng-guo', 'liang-zhen'];
+
+/**
+ * M32c: the heroes Free Practice offers: the pickable roster, and the historical heroes once
+ * Stage 5 was completed on this profile (Cheat-Assisted included: access is narrative).
+ */
+export function practiceHeroes(p: Profile | null, base: readonly string[]): string[] {
+  const extra = p && stageCompleted(p, 'stage5') ? HISTORICAL_HEROES : [];
+  return [...base, ...extra.filter((h) => !base.includes(h))];
 }

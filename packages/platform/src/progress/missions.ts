@@ -93,12 +93,19 @@ export function missionHeroes(
 ): { fixed: string[] | null; eligible: string[] } {
   const r = m.heroes;
   if (r.rule === 'fixed') {
+    // M32c (Stage 5 §4): `soloPick` lets one player pick any one of the fixed heroes.
+    if (r.soloPick && players === 1)
+      return { fixed: null, eligible: r.list.filter((h) => ROSTER.includes(h)) };
     const fixed = r.list.slice(0, players);
     return { fixed, eligible: fixed.filter((h) => ROSTER.includes(h)) };
   }
   if (r.rule === 'pool') return { fixed: null, eligible: r.list.filter((h) => ROSTER.includes(h)) };
   // M32a: 'any' offers the pickable heroes (historical heroes come through a stage roster).
-  return { fixed: null, eligible: [...PICKABLE_HEROES] };
+  // M32c: plus the package's own list (the Stage 5 Remix adds young Sheng and Liang, S5-2).
+  return {
+    fixed: null,
+    eligible: [...PICKABLE_HEROES, ...r.list.filter((h) => ROSTER.includes(h))],
+  };
 }
 
 /** Why the package cannot be launched with `players` players (null: it can). */
@@ -347,7 +354,41 @@ export function personalPaths(p: Profile): { def: StoryChoiceDef; option: string
 
 /** M30: the package a stage file launches (null: the stage is not a mission's). */
 export function missionOfStage(stage: string): MissionPackageDef | null {
+  // M32c: a story stage's Chronicle and Remix launch the stage file too; a run of the stage
+  // itself is Story Mode (the shell names the package it started).
+  if (CAMPAIGN.some((c) => c.id === stage)) return null;
   return MISSION_PACKAGES.find((m) => m.stage === stage) ?? null;
+}
+
+/**
+ * M32c (plan decision 1): the Chronicle a story stage's first clear authenticates (Stage 5:
+ * *The Bell Before Dawn*), or null.
+ */
+export function chronicleOfStage(stage: string): MissionPackageDef | null {
+  return (
+    MISSION_PACKAGES.find((m) => m.family === 'chronicle' && m.stage === stage && !m.lab) ?? null
+  );
+}
+
+/**
+ * M32c: a full Story Mode clear (Cheat-Assisted included: access is narrative) authenticates
+ * the stage's Chronicle once and opens its Remix at once. Idempotent: returns what it opened
+ * now (empty when already authenticated or the stage has no Chronicle).
+ */
+export function authenticateStoryChronicle(
+  p: Profile,
+  stage: string,
+  now = Date.now(),
+): { chronicle: string; opened: string[] } | null {
+  const c = chronicleOfStage(stage);
+  if (!c || chronicleAuthenticated(p, c.id)) return null;
+  p.chronicles[c.id] = now;
+  return { chronicle: c.id, opened: gatedBy(c.id).map((g) => g.id) };
+}
+
+/** M32c: is the package a Mission Remix of a stage file (its run carries the Remix rule)? */
+export function isStageRemix(m: MissionPackageDef | null | undefined): boolean {
+  return !!m && m.stage !== null && m.rules === 'remix';
 }
 
 /**

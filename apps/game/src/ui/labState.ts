@@ -270,11 +270,20 @@ export interface StageHudView {
    * time into it (ms of game time, so pausing holds it).
    */
   pip?: { shot: string; ms: number };
+  /** M32c: the run is a Non-canonical Remix (the banner in the HUD title). */
+  remix?: boolean;
+  /**
+   * M32c (Stage 5 §18.3): the ledger strip: each ledger's icon state (0 steady, 1 under
+   * threat, 2 secured) and the sentence announced to a screen reader when one changes.
+   */
+  ledgers?: { reserve: number; warning: number; evidence: number; text: string };
 }
 
 /** M9 results screen. */
 export interface ResultsView {
   title: string;
+  /** M32c: a Non-canonical Remix run (the results banner). */
+  remix?: boolean;
   difficulty: string;
   /** Beat the run started from (0 = the whole stage). */
   startBeat: number;

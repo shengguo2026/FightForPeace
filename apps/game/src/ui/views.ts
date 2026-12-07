@@ -64,6 +64,7 @@ import {
   type StageResults,
   type World,
   lockCount,
+  stage5Ledgers,
 } from '@ffp/sim';
 import {
   ACTION_NAMES,
@@ -77,6 +78,8 @@ import {
   STAGE4_STORY_SHOTS,
   S4_MOMENTS,
   SQ_MOMENTS,
+  STAGE5_MOMENTS,
+  STAGE5_MOMENT_TRIGGERS,
 } from '@ffp/platform';
 import type { GameSession } from '../game';
 import {
@@ -831,8 +834,16 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   };
   notices[RunEvent.Rescued] = t('m28.rescued');
   const notice = age < NOTICE_FRAMES ? (notices[e.kind] ?? '') : '';
-  const pip = storyPip(world);
-  const next: StageHudView = { active: true, prompts, story, notice, ...(pip ? { pip } : {}) };
+  const pip = stage5Pip(world) ?? storyPip(world);
+  const next: StageHudView = {
+    active: true,
+    prompts,
+    story,
+    notice,
+    ...(pip ? { pip } : {}),
+    ...(run.remix ? { remix: true } : {}),
+    ...stage5LedgerStrip(world),
+  };
   const prev = lab.stage.value;
   if (JSON.stringify(prev) !== JSON.stringify(next)) lab.stage.value = next;
   const done = run.phase === RunPhase.Complete && world.frame - run.phaseFrame >= RESULTS_DELAY;
@@ -889,6 +900,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     standard: r.standard,
     cheatAssisted: r.cheatAssisted,
     cheatCodes: r.cheatCodes,
+    ...(world.run?.remix ? { remix: true } : {}),
     lines: [
       t('results.line1', { time: clock(st.frames), n: r.continuesUsed }),
       t('results.line2', { defeated: st.defeated, surrendered: st.surrendered, fled: st.fled }),
@@ -919,6 +931,34 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   lab.results.value = view;
 }
 
+/** M32c: the Stage 5 ledger strip of the HUD (icon states and the screen-reader text). */
+function stage5LedgerStrip(world: World): Pick<StageHudView, 'ledgers'> {
+  const run = world.run;
+  const def = run ? STAGES[run.stage] : undefined;
+  if (!run || def?.id !== 'stage5') return {};
+  const l = stage5Ledgers(run, def);
+  if (!l) return {};
+  const reserve = l.reserve.some((c) => c.state === 'lost' || c.state === 'contested')
+    ? 1
+    : l.reserve.some((c) => c.state === 'recovered')
+      ? 2
+      : 0;
+  const warning = !l.warning ? 0 : l.perimeter === 'strained' ? 1 : 2;
+  const committed = l.anchors.filter((a) => a.state === 'committed').length;
+  const evidence =
+    l.anchors.length > 0 && committed === l.anchors.length
+      ? 2
+      : l.anchors.some((a) => a.state !== 'identified')
+        ? 1
+        : 0;
+  const text = t('m32c.ledgerAnnounce', {
+    reserve: t(`m32c.ledgerState.reserve.${reserve}` as TextId),
+    warning: t(`m32c.ledgerState.warning.${warning}` as TextId),
+    evidence: t(`m32c.ledgerState.evidence.${evidence}` as TextId),
+  });
+  return { ledgers: { reserve, warning, evidence, text } };
+}
+
 /** M31b: per world, the Stage 4 story moments already captioned and the one on screen. */
 const CAPTION = new WeakMap<World, { seen: string[]; key: string; at: number }>();
 
@@ -931,7 +971,8 @@ const CAPTION = new WeakMap<World, { seen: string[]; key: string; at: number }>(
 function stage4Caption(world: World): string {
   const run = world.run;
   const j = run?.journey;
-  if (!run || !j) return '';
+  // M32c: a Mission Remix tells no canonical story over the fight (S5-1).
+  if (!run || !j || run.remix) return '';
   const def = STAGES[run.stage]!;
   if (def.id !== 'stage4' && def.id !== 'stage5') return '';
   const flags = [
@@ -1076,6 +1117,59 @@ function storyPip(world: World): { shot: string; ms: number } | null {
   const ms = Math.round(((world.frame - s.at) * 1000) / 60);
   if (!shot || 'motif' in shot || ms >= shot.ms) return null;
   return { shot: s.shot, ms };
+}
+
+/** M32c: per world, the Stage 5 moments already shown and the one on screen (from its frame). */
+const PIP5 = new WeakMap<World, { seen: Set<string>; cine: string; at: number }>();
+
+/** M32c: which Stage 5 moments the run has reached (by its record and the beat it is in). */
+function stage5Reached(world: World): string[] {
+  const run = world.run!;
+  const def = STAGES[run.stage]!;
+  const s5 = run.journey?.s5;
+  const beat = def.beats[run.beat]?.id ?? '';
+  const boss = world.encounter?.boss;
+  return STAGE5_MOMENT_TRIGGERS.filter((t) => {
+    const on = t.on;
+    if ('enter' in on) return on.enter === beat;
+    if (on.flag === 'warning') return (s5?.warning ?? 0) > 0;
+    if (on.flag === 'injury') return (s5?.injured ?? 0) > 0;
+    return beat === 'road-cutter' && (boss?.capture ?? 0) > 0;
+  }).map((t) => t.cine);
+}
+
+/**
+ * M32c (plan decision 4): Stage 5's in-stage chapters as a picture-in-picture over the fight
+ * (the fight never stops, so co-op and Wi-Fi stay in step): *The Weight That Did Not Match*,
+ * *False Colours*, *The Empty Post*, *Lifted Clear* (inside the protected transition's hold)
+ * and *The Road-Cutter in Custody*. A multi-shot moment plays its shots in turn. A world
+ * restored from a continue does not replay what it already holds; a Remix shows none (its
+ * chapters are Remix cards).
+ */
+function stage5Pip(world: World): { shot: string; ms: number } | null {
+  const run = world.run;
+  if (!run || run.remix || STAGES[run.stage]?.id !== 'stage5') return null;
+  const reached = stage5Reached(world);
+  let s = PIP5.get(world);
+  if (!s) {
+    const fresh = run.beat === 0 && world.frame < 120;
+    PIP5.set(world, (s = { seen: new Set(fresh ? [] : reached), cine: '', at: 0 }));
+  }
+  const added = reached.find((c) => !s.seen.has(c));
+  if (added) {
+    s.seen.add(added);
+    s.cine = added;
+    s.at = world.frame;
+  }
+  const cine = STAGE5_MOMENTS.find((c) => c.id === s.cine);
+  if (!cine) return null;
+  let ms = Math.round(((world.frame - s.at) * 1000) / 60);
+  for (const shot of cine.shots) {
+    if ('motif' in shot) continue;
+    if (ms < shot.ms) return { shot: shot.id, ms };
+    ms -= shot.ms;
+  }
+  return null;
 }
 
 /** M28 results lines: each rescue's condition, the research record, horses, Garran. */

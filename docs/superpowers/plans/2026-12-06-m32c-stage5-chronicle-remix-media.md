@@ -125,24 +125,32 @@ acceptance against §21.
 
 ## Tasks
 
-- [ ] Plan (this file).
-- [ ] Hub: Chronicle authentication by the Story clear, `soloPick`, both packages available,
+- [x] Plan (this file).
+- [x] Hub: Chronicle authentication by the Story clear, `soloPick`, both packages available,
       Remix rule flag and its four changes, banners, Remix cards, separate records.
-- [ ] Import stills, F01, shell art, Museum and Store pictures (`tools/art/import_stage5_media.py`).
-- [ ] Build the score and stingers (`tools/audio/build_stage5_score.py`); music direction,
+- [x] Import stills, F01, shell art, Museum and Store pictures (`tools/art/import_stage5_media.py`).
+- [x] Build the score and stingers (`tools/audio/build_stage5_score.py`); music direction,
       ducking, Bell volume.
-- [ ] Chapters, branch inserts, the transition chapter, title screen, two-layer briefing.
-- [ ] Guide, Museum, dossier, Campaign Chronicle, Store previews, Records, Academy Free
+- [x] Chapters, branch inserts, the transition chapter, title screen, two-layer briefing.
+- [x] Guide, Museum, dossier, Campaign Chronicle, Store previews, Records, Academy Free
       Practice access.
-- [ ] Wi-Fi: Stage 5 story, Historical Role Reassignment (protocol 4).
-- [ ] Strings EN/ZH-CN/DE: lines with stable ids `s5.line.*` in
+- [x] Wi-Fi: Stage 5 story, Historical Role Reassignment (protocol 4).
+- [x] Strings EN/ZH-CN/DE: lines with stable ids `s5.line.*` in
       `apps/game/src/text/strings.m32c.ts`; no line names the modern sponsor (test).
-- [ ] Tests: `packages/platform/test/m32c.test.ts` (authentication, Remix records and rules,
+- [x] Tests: `packages/platform/test/m32c.test.ts` (authentication, Remix records and rules,
       Museum, Chronicle labels, Store, Free Practice access), `packages/sim/test/m32c-remix.test.ts`
       (no injury, everyone fights the last stand, modern heroes with the Stage 5 weapons,
       determinism), `packages/sim/test/m32c-paths.test.ts` (complete paths, progression with
       the stall detector, every beat on every difficulty: lesson O1, F2),
       `tests/lint/m32c-text.test.ts`, `apps/game/e2e/m32c.spec.ts` (chapters, Remix from the
       Hub, German and Chinese sweeps with no fallback text, gamepad-only menus: F1, F3, F4).
-- [ ] Acceptance record `docs/review/18-stage5-acceptance.md`.
-- [ ] Version 0.32.2, release manifest, README, roadmap, lessons, `Guo_tests.md` M32c.
+- [x] Acceptance record `docs/review/18-stage5-acceptance.md`.
+- [x] Version 0.32.2, release manifest, README, roadmap, lessons, `Guo_tests.md` M32c.
+
+## Built as (M32c, 0.32.2)
+
+- All tasks above are done; acceptance in `docs/review/18-stage5-acceptance.md`, manual steps in `Guo_tests.md` (M32c).
+- **Suspend Stage** is solo and local only (not Wi-Fi, not a guest, not inside a locked fight); one record per profile, consumed on Resume, validated by format, rules and hash.
+- **Reassignment** is offered both from the Wi-Fi partner notice and the pause menu (*Take Sheng's place*), only to the authority with the partner absent in *Road-Cutter's Last Stand*.
+- A Remix gates the M32b story captions as well as chapters and moments (lesson Y2).
+- Deferred: speaker expressions are not shown in the subtitles; *Answer the Bell* practice lessons move to M35; Replay and Remix over Wi-Fi; a fire-density setting.

@@ -40,10 +40,12 @@ packages:
     gate: { stage: stage5 }
     objective: record
     players: [1, 2]
-    heroes: { fixed: [young-sheng-guo, liang-zhen] }
+    # M32c: Canonical Replay (spec §18.1): solo picks either hero, co-op takes both. The first
+    # Story Mode clear of Stage 5 authenticates it (Cheat-Assisted included).
+    heroes: { fixed: [young-sheng-guo, liang-zhen], soloPick: true }
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M32
+    status: available
+    launch: { stage: stage5 }
   - id: chronicle.road-between
     version: 1
     family: chronicle
@@ -68,10 +70,12 @@ packages:
     gate: { chronicle: chronicle.bell-before-dawn }
     objective: record
     players: [1, 2]
-    heroes: any
+    # M32c (S5-1, S5-2): any unique unlocked heroes, the historical heroes included; nobody is
+    # injured (the `remix` rule flag).
+    heroes: { any: [young-sheng-guo, liang-zhen] }
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M32
+    status: available
+    launch: { stage: stage5, rules: remix }
   - id: remix.road-between
     version: 1
     family: remix

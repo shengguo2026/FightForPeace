@@ -9,7 +9,7 @@ import {
   supersededCodes,
   type CheatDef,
 } from '@ffp/sim';
-import { stageOpen } from '@ffp/platform';
+import { stageCompleted, stageOpen } from '@ffp/platform';
 import { PromptText } from '../../ui/InputPrompt';
 import { PLAYER_COLORS } from '../../ui/InputPrompt';
 import { heroName, locale, t, type TextId } from '../../text/i18n';
@@ -80,6 +80,15 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['m31c.card.escape', '{action:Guard}'],
     ],
   },
+  // M32c (Stage 5 §18.2): Answer the Bell, from the briefing, pause and Help once Stage 5 is
+  // open. Before the first clear it never spoils the injury; after it, the full context.
+  {
+    id: 'bell',
+    cards: [
+      ['guide.card.hold', '{action:Interact}'],
+      ['guide.card.pickup', '{action:Interact}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -114,9 +123,18 @@ export function GuideScreen({ shell }: { shell: Shell }) {
   const ctx = ctx0(shell);
   const q = query.trim().toLowerCase();
   const me = shell.active.value;
-  const shown = CHAPTERS.filter((c) => c.id !== 'chain' || (!!me && stageOpen(me, 'stage4')));
+  const shown = CHAPTERS.filter(
+    (c) =>
+      (c.id !== 'chain' || (!!me && stageOpen(me, 'stage4'))) &&
+      (c.id !== 'bell' || (!!me && stageOpen(me, 'stage5'))),
+  );
+  // Answer the Bell adds the full context once Stage 5 was completed.
+  const text = (id: string) =>
+    id === 'bell' && !!me && stageCompleted(me, 'stage5')
+      ? `${body(id)}\n${t('m32c.guideAfter')}`
+      : body(id);
   const list = shown.filter(
-    (c) => !q || title(c.id).toLowerCase().includes(q) || body(c.id).toLowerCase().includes(q),
+    (c) => !q || title(c.id).toLowerCase().includes(q) || text(c.id).toLowerCase().includes(q),
   );
   const cur = shown.find((c) => c.id === chapter) ?? shown[0]!;
   return (
@@ -152,7 +170,7 @@ export function GuideScreen({ shell }: { shell: Shell }) {
           <h2 style={{ marginTop: 0 }} data-testid="guide-title">
             {title(cur.id)}
           </h2>
-          {body(cur.id)
+          {text(cur.id)
             .split('\n')
             .map((para) => (
               <p>{ctx ? <PromptText text={para} ctx={ctx} /> : para}</p>

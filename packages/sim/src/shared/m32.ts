@@ -316,6 +316,8 @@ export function injury(world: World): void {
   const s = ensureM32(world);
   const a = arenaOf(world);
   if (s.injured || !a?.injury) return;
+  // M32c (S5-1): in a Mission Remix nobody is injured; the Broken Wagon stays a warned hazard.
+  if (world.run?.remix) return;
   s.injured = true;
   const inj = a.injury;
   const heroes = livingHeroes(world).sort((p, q) => p.slot - q.slot);

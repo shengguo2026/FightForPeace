@@ -1377,6 +1377,12 @@ export interface StageRun {
    * ride in the high bits of the encoded `assist` byte (lesson P2).
    */
   aids?: number;
+  /**
+   * M32c (Stage 5 §24.1, S5-1): a Mission Remix run. Any unique heroes; nobody is injured, so
+   * there is no hand-over, cache, supporter or one-fighter lineup. Encoded as the top bit of
+   * the `assist` byte, written only for a Remix run (every recorded hash stays).
+   */
+  remix?: boolean;
   /** M20: the phase the beat continues in once the fade ends (Walk, or a room's Locked). */
   resume: number;
   /** M28: the journey record (stages with arena beats only). */

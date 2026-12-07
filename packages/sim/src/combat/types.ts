@@ -1689,8 +1689,15 @@ export interface MissionPackageDef {
   gate: { stage: string | null; chronicle: string | null };
   objective: string;
   players: readonly number[];
-  /** any (unique heroes), pool (these heroes), fixed (solo the first, co-op the first two). */
-  heroes: { rule: 'any' | 'pool' | 'fixed' | string; list: readonly string[] };
+  /**
+   * any (unique pickable heroes, plus `list`), pool (these heroes), fixed (solo the first,
+   * co-op the first two; M32c `soloPick`: solo picks any one of them).
+   */
+  heroes: {
+    rule: 'any' | 'pool' | 'fixed' | string;
+    list: readonly string[];
+    soloPick?: boolean;
+  };
   difficulties: readonly string[];
   status: 'available' | 'planned' | string;
   milestone: string | null;
@@ -1698,6 +1705,8 @@ export interface MissionPackageDef {
   arena: string | null;
   /** M30: the stage file a journey mission launches (Storm over Qinglan), or null. */
   stage: string | null;
+  /** M32c: the run's rule flag ('remix': a Mission Remix of the stage), or null. */
+  rules: string | null;
   /** A test package shown only in the M26 Lab profiles. */
   lab: boolean;
 }

@@ -31,6 +31,7 @@ import {
   cheatRegistryHash,
   heroOf,
   rulesHash,
+  STAGES,
 } from '@ffp/sim';
 import type { NetDriver } from '../game';
 import type { Shell } from '../shell/shell';
@@ -54,6 +55,9 @@ interface RoomInfo {
 }
 
 /** What the in-game overlay shows (refreshed once per render frame). */
+/** M32c: the proxy or reassignment time a Stage 5 run allows (60 s at 60 fps). */
+export const REASSIGN_LIMIT_FRAMES = 3600;
+
 export interface NetView {
   phase: NetPhase;
   hold: { kind: HoldKind; by: number } | null;
@@ -83,6 +87,12 @@ export interface NetView {
   rejoining: boolean;
   /** The room the partner can rejoin through after this computer took over. */
   standby: RoomInfo | null;
+  /**
+   * M32c Historical Role Reassignment (Stage 5 §19.2): 'offer' while the Sheng player is
+   * away during Road-Cutter's Last Stand and this player is Liang in support; 'pending'
+   * until the safe moment; 'active' while this player drives Sheng.
+   */
+  reassign: 'none' | 'offer' | 'pending' | 'active';
 }
 
 const now = () => performance.now();
@@ -121,6 +131,11 @@ export class NetPlay {
   private lastAttempt = 0;
   /** M15: the room this computer opened after taking authority over (and its link). */
   private standby: { info: RoomInfo; transport: Transport } | null = null;
+  /**
+   * M32c: a Stage 5 partner was proxied or reassigned longer than allowed (60 s): the run is
+   * archived as Continued.
+   */
+  overLimit = false;
   private standbyOpening = false;
   private start: StartInfo | null = null;
   private guestHello: { loadouts: Record<string, LoadoutChange[]>; facing: FacingMode } | null =
@@ -560,7 +575,7 @@ export class NetPlay {
       stage: l.stage,
       difficulty: l.difficulty,
       heroes,
-      ...(l.stage === 'stage4' && l.aids ? { aids: l.aids } : {}),
+      ...((l.stage === 'stage4' || l.stage === 'stage5') && l.aids ? { aids: l.aids } : {}),
       loadouts: [
         loadoutChanges(this.shell.active.value, heroes[0]!),
         this.guestHello?.loadouts[heroes[1]!] ?? [],
@@ -596,6 +611,7 @@ export class NetPlay {
     // The room this link runs through belongs to the computer that opened it.
     lock.owner = this.role.value === 'host';
     this.lock = lock;
+    this.overLimit = false;
     this.generation = lock.generation;
     session.net = this.driver(lock);
     this.status.value = 'playing';
@@ -806,6 +822,28 @@ export class NetPlay {
     };
   }
 
+  /**
+   * M32c: whether this player may take the absent Sheng player's place now: Stage 5's
+   * Road-Cutter's Last Stand, this game has authority, the partner is missing and plays
+   * young Sheng Guo, and this player's Liang is in Field Protector Support.
+   */
+  reassignOffered(): boolean {
+    const lock = this.lock;
+    const w = this.shell.session.world;
+    if (!lock || !lock.authority || !lock.partnerAbsent || lock.reassigning) return false;
+    const stage = w.run ? STAGES[w.run.stage] : undefined;
+    if (stage?.id !== 'stage5' || stage.beats[w.run!.beat]?.id !== 'road-cutter') return false;
+    const partner = heroOf(w, 1 - lock.slot);
+    const mine = heroOf(w, lock.slot);
+    return HEROES[partner?.hero ?? -1]?.id === 'young-sheng-guo' && !!mine?.ext?.support;
+  }
+
+  /** M32c: Take Sheng's place (accepted; control passes at the next safe moment). */
+  takePlace(): void {
+    if (this.reassignOffered()) this.lock?.requestReassign();
+    this.refreshView();
+  }
+
   refreshView(): void {
     const lock = this.lock;
     if (!lock) return;
@@ -838,7 +876,21 @@ export class NetPlay {
       linkDown: !lock.linkUp,
       rejoining: lock.rejoining,
       standby: lock.authority && this.standby ? this.standby.info : null,
+      reassign: lock.reassigning
+        ? 'active'
+        : lock.reassignPending
+          ? 'pending'
+          : this.reassignOffered()
+            ? 'offer'
+            : 'none',
     };
+    const w = this.shell.session.world;
+    if (
+      w.run &&
+      STAGES[w.run.stage]?.id === 'stage5' &&
+      ((absent ?? 0) > REASSIGN_LIMIT_FRAMES || lock.reassignFrames() > REASSIGN_LIMIT_FRAMES)
+    )
+      this.overLimit = true;
     const key = JSON.stringify(v);
     if (key === this.viewKey) return;
     this.viewKey = key;

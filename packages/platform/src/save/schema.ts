@@ -46,6 +46,8 @@ export interface ProfileSettings {
   /** M13: ambience and interface sounds, 0–100 (Profile scope). */
   volumeAmbience: number;
   volumeInterface: number;
+  /** M32c (Stage 5 §18.3): the warning bells' own level. */
+  volumeBell: number;
   /** M13: cinematics as video clips, or as their still artwork with the same subtitles. */
   cinematics: 'video' | 'stills';
   /** M13: cosmetic sparks and particles (impact cores, telegraphs and cues always stay). */
@@ -77,6 +79,7 @@ export const DEFAULT_SETTINGS: ProfileSettings = {
   volumeVoice: 80,
   volumeAmbience: 80,
   volumeInterface: 80,
+  volumeBell: 80,
   cinematics: 'video',
   particles: 'full',
   voiceLanguage: 'text',
@@ -97,6 +100,22 @@ export interface CheckpointRecord {
   loadout?: string[][];
   /** M31b: the run's Assisted aids (Aid bits of the simulation; absent: none). */
   aids?: number;
+  /** M32c: the Mission Mode package the run was started as (Canonical Replay, Remix). */
+  mission?: string;
+}
+
+/**
+ * M32c Suspend Stage: a whole running world (the simulation snapshot: state format, rules
+ * version, frame, hash and the world's JSON) and what the shell needs to resume it.
+ */
+export interface SuspendRecord {
+  stage: string;
+  difficulty: string;
+  heroes: string[];
+  savedAt: number;
+  /** The Mission Mode package the run was started as (Canonical Replay), if any. */
+  mission?: string;
+  snapshot: { format: number; rules: string; frame: number; hash: number; world: string };
 }
 
 export interface CheckpointCheats {
@@ -204,6 +223,8 @@ export interface Profile {
   /** The heroes picked last, per player slot. */
   lastHeroes: string[];
   checkpoint: CheckpointRecord | null;
+  /** M32c: the one Suspend Stage record (absent: none). */
+  suspended?: SuspendRecord;
   missions: Record<string, MissionRecord>;
   /** Story decisions by stable ID, e.g. `story.stage3.kael-reunion` → `meet_now`. */
   storyChoices: Record<string, string>;
@@ -319,6 +340,7 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
     volumeVoice: vol('volumeVoice'),
     volumeAmbience: vol('volumeAmbience'),
     volumeInterface: vol('volumeInterface'),
+    volumeBell: vol('volumeBell'),
     cinematics: pick(r.cinematics, ['video', 'stills'] as const, d.cinematics),
     particles: pick(r.particles, ['full', 'reduced', 'off'] as const, d.particles),
     voiceLanguage: pick(
@@ -353,6 +375,31 @@ function record<T>(raw: unknown, each: (v: unknown) => T | undefined): Record<st
     if (val !== undefined) out[k] = val;
   }
   return out;
+}
+
+/** M32c: a stored suspend record, or null when it is missing or damaged. */
+function normalizeSuspend(raw: unknown): SuspendRecord | null {
+  if (!isObj(raw) || typeof raw.stage !== 'string' || !isObj(raw.snapshot)) return null;
+  const s = raw.snapshot;
+  if (typeof s.world !== 'string' || typeof s.rules !== 'string') return null;
+  return {
+    stage: raw.stage,
+    difficulty: str(raw.difficulty, 'medium'),
+    heroes: Array.isArray(raw.heroes)
+      ? raw.heroes.filter((h): h is string => typeof h === 'string').slice(0, 2)
+      : [],
+    savedAt: num(raw.savedAt, 0),
+    ...(typeof raw.mission === 'string' && /^[a-z]+\.[a-z0-9-]+$/.test(raw.mission)
+      ? { mission: raw.mission }
+      : {}),
+    snapshot: {
+      format: num(s.format, 0),
+      rules: s.rules,
+      frame: num(s.frame, 0),
+      hash: num(s.hash, 0),
+      world: s.world,
+    },
+  };
 }
 
 /**
@@ -420,8 +467,12 @@ export function normalizeProfile(raw: unknown): Profile {
                   )
               : [],
             ...(num(cp.aids, 0) > 0 ? { aids: clamp(Math.round(num(cp.aids, 0)), 0, 7) } : {}),
+            ...(typeof cp.mission === 'string' && /^[a-z]+\.[a-z0-9-]+$/.test(cp.mission)
+              ? { mission: cp.mission }
+              : {}),
           }
         : null,
+    ...(normalizeSuspend(raw.suspended) ? { suspended: normalizeSuspend(raw.suspended)! } : {}),
     missions: record(raw.missions, (v) =>
       isObj(v)
         ? {

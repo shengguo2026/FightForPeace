@@ -819,10 +819,11 @@ describe('M25 objectives and arena grades', () => {
 
 describe('M26 missions.yaml', () => {
   const source = readFileSync(join(__dirname, '../missions/missions.yaml'), 'utf8');
-  const heroes = ['mountain', 'river', 'wind', 'fire'];
+  // M32c: the Stage 5 packages name the historical heroes and launch stage5.
+  const heroes = ['mountain', 'river', 'wind', 'fire', 'young-sheng-guo', 'liang-zhen'];
   const arenas = ['lab-m25-objectives'];
   // M30: Storm over Qinglan launches its stage file.
-  const stages = ['stage1', 'stage2', 'stage3', 'storm'];
+  const stages = ['stage1', 'stage2', 'stage3', 'storm', 'stage5'];
   const ok = () =>
     loadMissions(source, ['stage1', 'stage2'], heroes, arenas, 'missions.yaml', stages);
 

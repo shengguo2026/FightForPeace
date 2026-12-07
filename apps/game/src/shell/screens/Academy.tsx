@@ -8,6 +8,7 @@ import {
   renameCombo,
   stageCompleted,
   stageOpen,
+  practiceHeroes,
 } from '@ffp/platform';
 import type { PromptContext } from '@ffp/platform';
 import { PromptText } from '../../ui/InputPrompt';
@@ -341,7 +342,10 @@ export function PracticeSetupScreen({ shell }: { shell: Shell }) {
         <Choice
           label={t('academy.hero')}
           value={set.hero}
-          options={PICKER_ROSTER.map((h) => ({ value: h as string, label: heroName(h) }))}
+          options={practiceHeroes(shell.active.value, PICKER_ROSTER).map((h) => ({
+            value: h,
+            label: heroName(h),
+          }))}
           onChange={(hero) => (shell.practice.value = { ...set, hero, trial: [] })}
           autofocus
         />

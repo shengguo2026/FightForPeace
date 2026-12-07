@@ -1,11 +1,19 @@
 import {
   STAGE4_STINGERS,
+  STAGE5_STINGERS,
   STORM_STINGERS,
   type PresentationEvent,
   type SfxCategory,
 } from '@ffp/platform';
 import { BranchOutcome, RiderState, RunEvent, type Pursuit } from '@ffp/sim';
+import { signal } from '@preact/signals';
 import { audio } from './audio';
+
+/**
+ * M32c (Stage 5 §18.3): the caption of the last meaningful Stage 5 sound (the bell, the
+ * reserve, Rovan's withdrawal...): its stinger key and when it played (ms).
+ */
+export const soundCaption = signal<{ key: string; at: number } | null>(null);
 
 const RUN_SOUNDS: Partial<Record<number, string>> = {
   [RunEvent.Checkpoint]: 'sfx.run.checkpoint',
@@ -167,4 +175,53 @@ export function playStage4Stingers(
     if (id) audio.sfx(id, 'ui');
   }
   if (dismounts > 0) audio.sfx(STAGE4_STINGERS.dismount, 'ui');
+}
+
+/**
+ * M32c: the Stage 5 stinger of a run event (presentation only): checkpoint (Reserve Secured
+ * at the wagon passage), Warning Raised (Qiao's run, the story moment of *Hold the Old Gate*),
+ * arena cleared, branch complete, Rovan withdraws and the evidence committed.
+ */
+export function stage5Stinger(e: PresentationEvent, beat: string): string | null {
+  if (e.kind !== 'run') return null;
+  switch (e.event) {
+    case RunEvent.Checkpoint:
+      return beat === 'wagon-passage' ? STAGE5_STINGERS.reserve : STAGE5_STINGERS.checkpoint;
+    case RunEvent.ExitOpen:
+      return STAGE5_STINGERS.cleared;
+    case RunEvent.BranchEnd:
+      return e.detail === BranchOutcome.Completed ? STAGE5_STINGERS.branch : null;
+    case RunEvent.Story:
+      if (e.detail === 2) return STAGE5_STINGERS.withdraws;
+      return beat === 'old-gate' ? STAGE5_STINGERS.warning : null;
+    case RunEvent.EvidenceReady:
+      return STAGE5_STINGERS.committed;
+    default:
+      return null;
+  }
+}
+
+/** M32c: plays the Stage 5 stingers of the events and of new dismounts on the relay road. */
+export function playStage5Stingers(
+  events: readonly PresentationEvent[],
+  beat: string,
+  dismounts: number,
+): void {
+  for (const e of events) {
+    const id = stage5Stinger(e, beat);
+    // The warning stinger carries the near bell: it plays on the Bell level (§18.3).
+    if (id) {
+      audio.sfx(id, 'ui', id === STAGE5_STINGERS.warning ? { bell: true } : {});
+      caption(id);
+    }
+  }
+  if (dismounts > 0) {
+    audio.sfx(STAGE5_STINGERS.dismount, 'ui');
+    caption(STAGE5_STINGERS.dismount);
+  }
+}
+
+function caption(id: string): void {
+  const key = Object.entries(STAGE5_STINGERS).find(([, v]) => v === id)?.[0];
+  if (key) soundCaption.value = { key, at: performance.now() };
 }

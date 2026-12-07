@@ -35,7 +35,7 @@ import {
   lockCount,
   Result,
 } from '@ffp/sim';
-import { completeStage, type QualityGovernor } from '@ffp/platform';
+import { authenticateStoryChronicle, completeStage, type QualityGovernor } from '@ffp/platform';
 import type { GameSession } from './game';
 import type { LabState } from './ui/labState';
 import type { Shell } from './shell/shell';
@@ -170,6 +170,8 @@ export function installDebugHook(
       diagnostics: () => [...textDiagnostics()],
       // M21 test hooks.
       completeStage: (stage) => shell.update((p) => void completeStage(p, stage, null)),
+      // M32c: the Story clear's Chronicle authentication (opens the stage's Remix).
+      authenticate: (stage) => shell.update((p) => void authenticateStoryChronicle(p, stage)),
       preview: () => {
         const v = shell.academy.preview.value;
         return v

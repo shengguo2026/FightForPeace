@@ -3164,6 +3164,21 @@
         "edits": "audio track removed; 960 px H.264 CRF 30"
       }
     },
+    "cine.stage5.title-loop": {
+      "url": "media/cine/s5-title-loop.mp4",
+      "video": {
+        "mp4": "media/cine/s5-title-loop.mp4",
+        "ms": 7936,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/stage5/F01-warning-gate-title-loop-v1.mp4",
+        "tool": "Google Flow stills, sound by Guo",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s"
+      }
+    },
     "cine.storm.w01": {
       "url": "media/cine/sq-w01.mp4",
       "video": {
@@ -50572,6 +50587,314 @@
         "edits": "32 bars from 92.067 s, the bar before blended into the last bar; +0.7 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.stage5.before-the-bell.brief": {
+      "url": "media/music/s5-before-the-bell-brief.mp3",
+      "audio": {
+        "ms": 19226
+      },
+      "provenance": {
+        "source": "music/stage5/01_Before the Bell.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "6 bars from 148.445 s, the bar before blended into the last bar; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.before-the-bell.explore": {
+      "url": "media/music/s5-before-the-bell-explore.mp3",
+      "audio": {
+        "ms": 51432
+      },
+      "provenance": {
+        "source": "music/stage5/01_Before the Bell.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 60.616 s, the bar before blended into the last bar; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.before-the-bell.title": {
+      "url": "media/music/s5-before-the-bell-title.mp3",
+      "audio": {
+        "ms": 25600
+      },
+      "provenance": {
+        "source": "music/stage5/01_Before the Bell.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 4.017 s, the bar before blended into the last bar; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.false-colours-at-the-gate.reveal": {
+      "url": "media/music/s5-false-colours-at-the-gate-reveal.mp3",
+      "audio": {
+        "ms": 25000
+      },
+      "provenance": {
+        "source": "music/stage5/02_The Bell Carries.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +1.1 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.records-under-lamplight.bed": {
+      "url": "media/music/s5-records-under-lamplight-bed.mp3",
+      "audio": {
+        "ms": 8998
+      },
+      "provenance": {
+        "source": "music/stage5/05_What Judgment Left Behind.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "3 bars from 4.563 s, the bar before blended into the last bar; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.records-under-lamplight.opening": {
+      "url": "media/music/s5-records-under-lamplight-opening.mp3",
+      "audio": {
+        "ms": 17000
+      },
+      "provenance": {
+        "source": "music/stage5/05_What Judgment Left Behind.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.rovan.capture": {
+      "url": "media/music/s5-rovan-capture.mp3",
+      "audio": {
+        "ms": 29995
+      },
+      "provenance": {
+        "source": "music/stage5/04D_Capture.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.rovan.last-stand": {
+      "url": "media/music/s5-rovan-last-stand.mp3",
+      "audio": {
+        "ms": 46080
+      },
+      "provenance": {
+        "source": "music/stage5/04C_Last Stand.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 120.419 s, the bar before blended into the last bar; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.rovan.mounted": {
+      "url": "media/music/s5-rovan-mounted.mp3",
+      "audio": {
+        "ms": 60941
+      },
+      "provenance": {
+        "source": "music/stage5/04A_Mounted Road-Cutter.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 24.067 s, the bar before blended into the last bar; +2.0 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.rovan.sting-capture": {
+      "url": "media/music/s5-rovan-sting-capture.mp3",
+      "audio": {
+        "ms": 3902
+      },
+      "provenance": {
+        "source": "music/stage5/04D_Capture.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 123 BPM from the onset at 23.243 s, faded out; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.rovan.sting-last-stand": {
+      "url": "media/music/s5-rovan-sting-last-stand.mp3",
+      "audio": {
+        "ms": 3902
+      },
+      "provenance": {
+        "source": "music/stage5/04C_Last Stand.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 123 BPM from the onset at 105.047 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.rovan.sting-weapons": {
+      "url": "media/music/s5-rovan-sting-weapons.mp3",
+      "audio": {
+        "ms": 3721
+      },
+      "provenance": {
+        "source": "music/stage5/04B_Convoy Weapon Control.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 129 BPM from the onset at 6.269 s, faded out; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.rovan.weapons": {
+      "url": "media/music/s5-rovan-weapons.mp3",
+      "audio": {
+        "ms": 59072
+      },
+      "provenance": {
+        "source": "music/stage5/04B_Convoy Weapon Control.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 20.352 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.sting.branch": {
+      "url": "media/music/s5-sting-branch.mp3",
+      "audio": {
+        "ms": 8136
+      },
+      "provenance": {
+        "source": "music/stage5/05_What Judgment Left Behind.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 59 BPM from the onset at 66.049 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.sting.checkpoint": {
+      "url": "media/music/s5-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 6316
+      },
+      "provenance": {
+        "source": "music/stage5/01_Before the Bell.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 76 BPM from the onset at 66.026 s, faded out; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.sting.cleared": {
+      "url": "media/music/s5-sting-cleared.mp3",
+      "audio": {
+        "ms": 5926
+      },
+      "provenance": {
+        "source": "music/stage5/02_The Bell Carries.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 81 BPM from the onset at 101.042 s, faded out; +1.1 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.sting.committed": {
+      "url": "media/music/s5-sting-committed.mp3",
+      "audio": {
+        "ms": 8136
+      },
+      "provenance": {
+        "source": "music/stage5/05_What Judgment Left Behind.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 59 BPM from the onset at 18.054 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.sting.dismount": {
+      "url": "media/music/s5-sting-dismount.mp3",
+      "audio": {
+        "ms": 5926
+      },
+      "provenance": {
+        "source": "music/stage5/02_The Bell Carries.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 81 BPM from the onset at 122.416 s, faded out; +1.1 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.sting.reserve": {
+      "url": "media/music/s5-sting-reserve.mp3",
+      "audio": {
+        "ms": 6316
+      },
+      "provenance": {
+        "source": "music/stage5/03_Timber and Duty.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 76 BPM from the onset at 57.632 s, faded out; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.sting.warning": {
+      "url": "media/music/s5-sting-warning.mp3",
+      "audio": {
+        "ms": 5926
+      },
+      "provenance": {
+        "source": "music/stage5/02_The Bell Carries.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 81 BPM from the onset at 8.046 s, faded out; +1.1 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.sting.withdraws": {
+      "url": "media/music/s5-sting-withdraws.mp3",
+      "audio": {
+        "ms": 3902
+      },
+      "provenance": {
+        "source": "music/stage5/04A_Mounted Road-Cutter.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 123 BPM from the onset at 127.872 s, faded out; +2.0 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.the-bell-carries.combat": {
+      "url": "media/music/s5-the-bell-carries-combat.mp3",
+      "audio": {
+        "ms": 48019
+      },
+      "provenance": {
+        "source": "music/stage5/02_The Bell Carries.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 80.55 s, the bar before blended into the last bar; +1.1 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.the-bell-carries.low": {
+      "url": "media/music/s5-the-bell-carries-low.mp3",
+      "audio": {
+        "ms": 18019
+      },
+      "provenance": {
+        "source": "music/stage5/02_The Bell Carries.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "6 bars from 4.029 s, the bar before blended into the last bar; +1.1 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.the-bell-carries.ride": {
+      "url": "media/music/s5-the-bell-carries-ride.mp3",
+      "audio": {
+        "ms": 47996
+      },
+      "provenance": {
+        "source": "music/stage5/02_The Bell Carries.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 30.302 s, the bar before blended into the last bar; +1.1 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.timber-and-duty.combat": {
+      "url": "media/music/s5-timber-and-duty-combat.mp3",
+      "audio": {
+        "ms": 76812
+      },
+      "provenance": {
+        "source": "music/stage5/03_Timber and Duty.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 10.437 s, the bar before blended into the last bar; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.timber-and-duty.wagon": {
+      "url": "media/music/s5-timber-and-duty-wagon.mp3",
+      "audio": {
+        "ms": 51200
+      },
+      "provenance": {
+        "source": "music/stage5/03_Timber and Duty.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 60.047 s, the bar before blended into the last bar; +1.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.what-judgment-left-behind.ending": {
+      "url": "media/music/s5-what-judgment-left-behind-ending.mp3",
+      "audio": {
+        "ms": 23928
+      },
+      "provenance": {
+        "source": "music/stage5/05_What Judgment Left Behind.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 18.054 s, the bar before blended into the last bar; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage5.what-judgment-left-behind.reckoning": {
+      "url": "media/music/s5-what-judgment-left-behind-reckoning.mp3",
+      "audio": {
+        "ms": 103600
+      },
+      "provenance": {
+        "source": "music/stage5/05_What Judgment Left Behind.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.storm.guide-them-home.danger": {
       "url": "media/music/sq-guide-them-home-danger.mp3",
       "audio": {
@@ -57156,6 +57479,279 @@
       "url": "art/shell/s4-title-loop.webp",
       "provenance": {
         "source": "story/stage4/F01-changling-title-loop-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.brief": {
+      "url": "art/shell/s5-brief.webp",
+      "provenance": {
+        "source": "story/stage5/S5-BRIEF-old-village-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.c01": {
+      "url": "art/shell/s5-c01.webp",
+      "provenance": {
+        "source": "story/stage5/C01-the-road-cutter-in-custody-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.c01-end": {
+      "url": "art/shell/s5-c01-end.webp",
+      "provenance": {
+        "source": "story/stage5/C01-the-road-cutter-in-custody-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.evidence": {
+      "url": "art/shell/s5-evidence.webp",
+      "provenance": {
+        "source": "story/stage5/S5-EVIDENCE-the-convoy-weapons-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.insert-ledger": {
+      "url": "art/shell/s5-insert-ledger.webp",
+      "provenance": {
+        "source": "story/stage5/I01-the-ledger-holds-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.insert-warning": {
+      "url": "art/shell/s5-insert-warning.webp",
+      "provenance": {
+        "source": "story/stage5/I02-the-warning-endures-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.keyart": {
+      "url": "art/shell/keyart-s5.webp",
+      "provenance": {
+        "source": "ui/KEYART-S5-TITLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.l01": {
+      "url": "art/shell/s5-l01.webp",
+      "provenance": {
+        "source": "story/stage5/L01-the-weight-that-did-not-match-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.l01-end": {
+      "url": "art/shell/s5-l01-end.webp",
+      "provenance": {
+        "source": "story/stage5/L01-the-weight-that-did-not-match-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m01": {
+      "url": "art/shell/s5-m01.webp",
+      "provenance": {
+        "source": "story/stage5/M01-treating-and-mourning-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m02": {
+      "url": "art/shell/s5-m02.webp",
+      "provenance": {
+        "source": "story/stage5/M02-the-mountain-depot-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m03": {
+      "url": "art/shell/s5-m03.webp",
+      "provenance": {
+        "source": "story/stage5/M03-the-evidence-compared-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m04": {
+      "url": "art/shell/s5-m04.webp",
+      "provenance": {
+        "source": "story/stage5/M04-the-guarded-outpost-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m05": {
+      "url": "art/shell/s5-m05.webp",
+      "provenance": {
+        "source": "story/stage5/M05-shengs-proposal-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m05-end": {
+      "url": "art/shell/s5-m05-end.webp",
+      "provenance": {
+        "source": "story/stage5/M05-shengs-proposal-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m06": {
+      "url": "art/shell/s5-m06.webp",
+      "provenance": {
+        "source": "story/stage5/M06-zhaos-ruling-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m06-end": {
+      "url": "art/shell/s5-m06-end.webp",
+      "provenance": {
+        "source": "story/stage5/M06-zhaos-ruling-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m07": {
+      "url": "art/shell/s5-m07.webp",
+      "provenance": {
+        "source": "story/stage5/M07-the-exile-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.m07-end": {
+      "url": "art/shell/s5-m07-end.webp",
+      "provenance": {
+        "source": "story/stage5/M07-the-exile-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.o01": {
+      "url": "art/shell/s5-o01.webp",
+      "provenance": {
+        "source": "story/stage5/O01-records-under-lamplight-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.o01-end": {
+      "url": "art/shell/s5-o01-end.webp",
+      "provenance": {
+        "source": "story/stage5/O01-records-under-lamplight-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.p01": {
+      "url": "art/shell/s5-p01.webp",
+      "provenance": {
+        "source": "story/stage5/P01-both-truths-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.p01-end": {
+      "url": "art/shell/s5-p01-end.webp",
+      "provenance": {
+        "source": "story/stage5/P01-both-truths-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.p02": {
+      "url": "art/shell/s5-p02.webp",
+      "provenance": {
+        "source": "story/stage5/P02-the-record-sealed-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.p02-end": {
+      "url": "art/shell/s5-p02-end.webp",
+      "provenance": {
+        "source": "story/stage5/P02-the-record-sealed-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.p03": {
+      "url": "art/shell/s5-p03.webp",
+      "provenance": {
+        "source": "story/stage5/P03-the-bell-today-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.p03-end": {
+      "url": "art/shell/s5-p03-end.webp",
+      "provenance": {
+        "source": "story/stage5/P03-the-bell-today-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.q01": {
+      "url": "art/shell/s5-q01.webp",
+      "provenance": {
+        "source": "story/stage5/Q01-qiao-sees-the-sabotage-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.q01-end": {
+      "url": "art/shell/s5-q01-end.webp",
+      "provenance": {
+        "source": "story/stage5/Q01-qiao-sees-the-sabotage-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.q02": {
+      "url": "art/shell/s5-q02.webp",
+      "provenance": {
+        "source": "story/stage5/Q02-the-empty-post-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.q02-end": {
+      "url": "art/shell/s5-q02-end.webp",
+      "provenance": {
+        "source": "story/stage5/Q02-the-empty-post-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.q03": {
+      "url": "art/shell/s5-q03.webp",
+      "provenance": {
+        "source": "story/stage5/Q03-respect-at-the-gate-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.q03-end": {
+      "url": "art/shell/s5-q03-end.webp",
+      "provenance": {
+        "source": "story/stage5/Q03-respect-at-the-gate-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.r01": {
+      "url": "art/shell/s5-r01.webp",
+      "provenance": {
+        "source": "story/stage5/R01-sheng-lifts-liang-clear-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.r01-end": {
+      "url": "art/shell/s5-r01-end.webp",
+      "provenance": {
+        "source": "story/stage5/R01-sheng-lifts-liang-clear-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.records": {
+      "url": "art/shell/s5-records.webp",
+      "provenance": {
+        "source": "story/stage5/S5-RECORDS-four-contradictions-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.t01": {
+      "url": "art/shell/s5-t01.webp",
+      "provenance": {
+        "source": "story/stage5/T01-two-defenders-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.t01-end": {
+      "url": "art/shell/s5-t01-end.webp",
+      "provenance": {
+        "source": "story/stage5/T01-two-defenders-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.stage5.title-loop": {
+      "url": "art/shell/s5-title-loop.webp",
+      "provenance": {
+        "source": "story/stage5/F01-warning-gate-title-loop-start-v1.png",
         "tool": "Codex image generation"
       }
     },
