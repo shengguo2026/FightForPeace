@@ -17,6 +17,42 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M32c follow-up (2026-12-08): young Sheng Guo's Free Practice kit (historical #001 to #031),
+    # drawn about 10 to 20 % larger than his idle. Attack sheets: head against idle cell 0
+    # (fit_head_scale.py), unmeasured ones at the batch median 0.87; one-handed walks: standing
+    # height against his plain walk; two-handed walks: head. Checked by eye in a strip beside idle.
+    "hero.young-sheng-guo.sheet.staff-a": 0.87,
+    "hero.young-sheng-guo.sheet.staff-b": 0.87,
+    "hero.young-sheng-guo.sheet.hike": 0.87,
+    "hero.young-sheng-guo.sheet.handwheel": 0.881,
+    "hero.young-sheng-guo.sheet.lance-a": 0.87,
+    "hero.young-sheng-guo.sheet.revolver": 0.87,
+    "hero.young-sheng-guo.sheet.heavy": 0.87,
+    "hero.young-sheng-guo.sheet.axe": 0.809,
+    "hero.young-sheng-guo.sheet.hammer": 0.866,
+    "hero.young-sheng-guo.sheet.hookpole": 0.881,
+    "hero.young-sheng-guo.sheet.cudgel": 0.873,
+    "hero.young-sheng-guo.sheet.utilhook": 0.809,
+    "hero.young-sheng-guo.sheet.tireiron": 0.809,
+    "hero.young-sheng-guo.sheet.hook-rescue": 0.851,
+    "hero.young-sheng-guo.sheet.rescue": 0.809,
+    "hero.young-sheng-guo.sheet.hookstaff": 0.881,
+    "hero.young-sheng-guo.sheet.baton": 0.87,
+    "hero.young-sheng-guo.sheet.revolver-walk": 0.917,
+    "hero.young-sheng-guo.sheet.cudgel-walk": 0.936,
+    "hero.young-sheng-guo.sheet.utilhook-walk": 0.919,
+    "hero.young-sheng-guo.sheet.tireiron-walk": 0.908,
+    "hero.young-sheng-guo.sheet.baton-walk": 0.956,
+    "hero.young-sheng-guo.sheet.staff-walk": 0.88,
+    "hero.young-sheng-guo.sheet.hike-walk": 0.881,
+    "hero.young-sheng-guo.sheet.handwheel-walk": 0.873,
+    "hero.young-sheng-guo.sheet.lance-walk": 0.88,
+    "hero.young-sheng-guo.sheet.heavy-walk": 0.809,
+    "hero.young-sheng-guo.sheet.axe-walk": 0.836,
+    "hero.young-sheng-guo.sheet.hammer-walk": 0.914,
+    "hero.young-sheng-guo.sheet.hookpole-walk": 0.881,
+    "hero.young-sheng-guo.sheet.hookstaff-walk": 0.88,
+
     # The Fire Warden's walks against his stances, compared head to head by eye beside idle
     # (Guo 2026-11-25: he shrank when he started walking with the hammer). His walk sheets
     # were drawn about 10 % smaller than his other sheets.

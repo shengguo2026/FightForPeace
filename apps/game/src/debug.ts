@@ -34,6 +34,7 @@ import {
   damageAsset,
   lockCount,
   Result,
+  dropHeld,
 } from '@ffp/sim';
 import { authenticateStoryChronicle, completeStage, type QualityGovernor } from '@ffp/platform';
 import type { GameSession } from './game';
@@ -273,7 +274,9 @@ export function installDebugHook(
     },
     giveItem: (slot, weapon) => {
       const h = heroOf(session.world, slot);
-      if (!h || h.item !== 0) return;
+      if (!h) return;
+      // Swaps: whatever the hero holds is put down first (the Lab hands out a Workstaff).
+      if (h.item !== 0) dropHeld(session.world, h);
       claim(session.world, h, spawnItem(session.world, weaponIndex(weapon), h.x, h.z));
     },
     armDummy: (weapon) => {

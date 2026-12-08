@@ -96,6 +96,47 @@ COMMON = {
     "wagon-injury": "WAGON-INJURY",
 }
 OPTIONAL = {"support", "wagon-injury"}
+# M32c follow-up (lessons_learned Z1, codex_prompts_stage5_historical_weapons.md): every
+# Stage 1 to 4 and Storm weapon with its walk, the rescue sheets, the Fire Bucket and the
+# motorbike, for Academy Free Practice. Drawn on white (`_white.png`) and cut out with
+# white_to_alpha.py into the plain names; a sheet that is not there yet is skipped (the
+# weapon is then drawn over the stance, as before).
+HISTORICAL_KIT = {
+    "staff-a": "WORKSTAFF-A",
+    "staff-b": "WORKSTAFF-B",
+    "staff-walk": "WORKSTAFF-WALK",
+    "hike": "HIKESTAFF",
+    "hike-walk": "HIKESTAFF-WALK",
+    "handwheel": "HANDWHEEL",
+    "handwheel-walk": "HANDWHEEL-WALK",
+    "lance-a": "LANCE",
+    "lance-walk": "LANCE-WALK",
+    "revolver": "REVOLVER",
+    "revolver-walk": "REVOLVER-WALK",
+    "heavy": "HEAVY",
+    "heavy-walk": "HEAVY-WALK",
+    "axe": "WOODAXE",
+    "axe-walk": "WOODAXE-WALK",
+    "hammer": "HAMMER",
+    "hammer-walk": "HAMMER-WALK",
+    "hookpole": "RESCUEHOOKPOLE",
+    "hookpole-walk": "RESCUEHOOKPOLE-WALK",
+    "cudgel": "CUDGEL",
+    "cudgel-walk": "CUDGEL-WALK",
+    "utilhook": "UTILHOOK",
+    "utilhook-walk": "UTILHOOK-WALK",
+    "tireiron": "TIREIRON",
+    "tireiron-walk": "TIREIRON-WALK",
+    "hook-rescue": "HOOK-RESCUE",
+    "rescue": "RESCUE",
+    "hookstaff": "HOOKSTAFF",
+    "hookstaff-walk": "HOOKSTAFF-WALK",
+    "baton": "BATON",
+    "baton-walk": "BATON-WALK",
+    "bucket": "BUCKET",
+    "bucket-walk": "BUCKET-WALK",
+}
+MOTORBIKE = ["RIDE", "ATTACK", "DEFENSE", "SPECIAL", "ULTIMATE", "STABILITY"]
 HORSE = ["RIDE", "GALLOP", "ATTACK", "DEFENSE", "SPECIAL", "ULTIMATE", "STABILITY"]
 
 MODERN = {
@@ -193,6 +234,21 @@ def main() -> None:
                 e = import_art.convert(p, f"{hero}-{action}")
                 e["sheet"]["scale"] = scale
                 assets[f"hero.{hero}.pose.{category}.{action}"] = prov(e, f"{folder}/{p.name}")
+            for key, suffix in HISTORICAL_KIT.items():
+                p = import_art.source(base, folder, f"{prefix}-{suffix}")
+                if p is None:
+                    continue
+                e = import_art.convert(p, f"{hero}-{key}")
+                e["sheet"]["scale"] = scale
+                assets[f"hero.{hero}.sheet.{key}"] = prov(e, f"{folder}/{p.name}")
+            for m in MOTORBIKE:
+                rel = f"{folder}/{prefix}-MOUNT-{m}.png"
+                if not (base / rel).exists():
+                    continue
+                key = f"mount-{m.lower()}"
+                assets[f"hero.{hero}.sheet.{key}"] = prov(
+                    import_stage2.grid_sheet(base / rel, f"{hero}-{key}", 2, 2, False), rel, edits="75 %"
+                )
             for m in HORSE:
                 rel = f"{folder}/{prefix}-HORSE-{m}.png"
                 if not (base / rel).exists():
