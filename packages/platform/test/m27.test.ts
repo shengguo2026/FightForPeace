@@ -83,6 +83,9 @@ describe('M27 art', () => {
   test('heroes hold the Stage 3 weapons in their own poses and walk with them', () => {
     for (const h of HEROES) {
       if (!reg.sheet(`hero.${h.id}.sheet.hike`)) continue;
+      // M30: the base outfit draws the base twins of the Stage 3 sheets (outfit matrix). The
+      // Stage 5 historical heroes wear one outfit only and draw their own sheets directly.
+      const base = reg.sheet(`hero.${h.id}.base.sheet.hike`) ? 'base.' : '';
       for (const [weapon, sheet] of [
         ['hiking-staff', 'hike'],
         ['wood-axe', 'axe'],
@@ -92,16 +95,15 @@ describe('M27 art', () => {
         const f = heroOf(w, 0)!;
         claim(w, f, spawnItem(w, weaponIndex(weapon), f.x, f.z));
         f.state = MoveState.Idle;
-        // M30: the base outfit draws the base twins of the Stage 3 sheets (outfit matrix).
-        expect(drawable(f)).toBe(`hero.${h.id}.base.sheet.${sheet}`);
+        expect(drawable(f)).toBe(`hero.${h.id}.${base}sheet.${sheet}`);
         f.state = MoveState.Walk;
-        expect(drawable(f, 10)).toBe(`hero.${h.id}.base.sheet.${sheet}-walk`);
+        expect(drawable(f, 10)).toBe(`hero.${h.id}.${base}sheet.${sheet}-walk`);
         expect(pick.heldProp(f)).toBeNull();
         kitOf(f)!.actions.forEach((a, i) => {
           if (!a.pose.startsWith('weapon.')) return;
           startAction(f, i);
           f.stateFrame = 1;
-          expect(drawable(f), a.id).toBe(`hero.${h.id}.base.sheet.${sheet}`);
+          expect(drawable(f), a.id).toBe(`hero.${h.id}.${base}sheet.${sheet}`);
         });
       }
     }

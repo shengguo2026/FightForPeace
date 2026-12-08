@@ -2762,3 +2762,33 @@ Open `http://localhost:5173/`. Every title shows **v0.32.2** in the corner. Use 
 21. **Earlier stages unchanged:** Stage 4 and its title loop still play as in 0.32.1 (the village shows the Stage 5 title only after a Stage 5 clear).
 
 Write down any picture that shows at the wrong moment, a sting that is too loud or missing, any Remix rule that does not hold, and any text that is missing or wrong.
+
+## M32c follow-up · young Sheng's weapon and motorbike sheets (0.32.2)
+
+Young Sheng Guo now has his own sheets for every weapon in the game, each armed walk, the rescue moves and all six motorbike poses (Codex #001–#037, lesson Z1). Before this, he fell back to the modern Sheng's sheets whenever he picked up anything other than his Stage 5 staff, axe and hook pole. Codex drew them on white; `tools/art/white_to_alpha.py` cuts them out, and `tools/art/size_fixes.py` matches each sheet to his idle height. Liang's set (#038–#074) and the Fire Bucket sheets (#075–#096) follow the same way when they arrive.
+
+- **Debug:** `__ffp.giveItem` now swaps: the item the hero holds is put down first.
+- **Scale check (lesson W2):** every new sheet is fitted to young Sheng's idle sheet: the head for attacks and two-handed walks, the standing height for one-handed walks. He should be the same size whatever he holds.
+
+### Get and start the build
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+(Before the merge, use `claude/project-thread-249xzl` instead of `main` in the checkout and pull lines.)
+
+### Test steps
+
+Open `http://localhost:5173/?lab`.
+
+1. **Pick young Sheng:** press **F2** → *Player 1 hero* → `young-sheng-guo`, then **F2** again to close. He stands with the Lab's Workstaff.
+2. **Change weapons:** open the browser console (**F12** → Console) and type, one at a time: `__ffp.giveItem(0,'hiking-staff')`, `'service-lance'`, `'six-round-sidearm'`, `'wood-axe'`, `'quarry-hammer'`, `'wooden-cudgel'`, `'road-baton'`, `'handwheel'`, `'tire-iron'`, `'utility-hook'`, `'quarry-hookstaff'`, `'rescue-hook-pole'`, `'support-gun'`. The label above his head names the weapon each time.
+3. **Each weapon:** walk with **A/D** and attack with **T**. It is the young Sheng in his Stage 5 clothes with every weapon (never the modern Sheng), the weapon matches the label, and he stays the same height as when idle.
+4. **Motorbike:** in the console, `__ffp.startPursuit('broken-road-track')`. Young Sheng rides in the same clothes; **T** attacks, **G** guards, and his special and ultimate show his own poses.
+5. **In play:** Academy → Free Practice → Hero: young Sheng Guo; pick up any weapon on the floor: the same as in step 3.

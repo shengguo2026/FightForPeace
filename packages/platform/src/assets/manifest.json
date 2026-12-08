@@ -48386,6 +48386,110 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.young-sheng-guo.sheet.axe": {
+      "url": "art/young-sheng-guo-axe.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 361,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 114,
+            "x1": 310,
+            "foot": 363
+          },
+          {
+            "x0": 57,
+            "y0": 48,
+            "x1": 273,
+            "foot": 361
+          },
+          {
+            "x0": 19,
+            "y0": 53,
+            "x1": 351,
+            "foot": 361
+          },
+          {
+            "x0": 67,
+            "y0": 36,
+            "x1": 280,
+            "foot": 360
+          },
+          {
+            "x0": 35,
+            "y0": 45,
+            "x1": 384,
+            "foot": 360
+          },
+          {
+            "x0": 0,
+            "y0": 45,
+            "x1": 370,
+            "foot": 360
+          }
+        ],
+        "scale": 0.809
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-WOODAXE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.axe-walk": {
+      "url": "art/young-sheng-guo-axe-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 31,
+            "x1": 308,
+            "foot": 360
+          },
+          {
+            "x0": 92,
+            "y0": 42,
+            "x1": 291,
+            "foot": 363
+          },
+          {
+            "x0": 109,
+            "y0": 15,
+            "x1": 278,
+            "foot": 364
+          },
+          {
+            "x0": 78,
+            "y0": 33,
+            "x1": 301,
+            "foot": 363
+          },
+          {
+            "x0": 91,
+            "y0": 42,
+            "x1": 294,
+            "foot": 362
+          },
+          {
+            "x0": 111,
+            "y0": 18,
+            "x1": 279,
+            "foot": 362
+          }
+        ],
+        "scale": 0.836
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-WOODAXE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.young-sheng-guo.sheet.back-throw": {
       "url": "art/young-sheng-guo-back-throw.webp",
       "sheet": {
@@ -48438,6 +48542,110 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.young-sheng-guo.sheet.baton": {
+      "url": "art/young-sheng-guo-baton.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 102,
+            "x1": 297,
+            "foot": 357
+          },
+          {
+            "x0": 51,
+            "y0": 56,
+            "x1": 261,
+            "foot": 357
+          },
+          {
+            "x0": 27,
+            "y0": 56,
+            "x1": 354,
+            "foot": 357
+          },
+          {
+            "x0": 67,
+            "y0": 6,
+            "x1": 274,
+            "foot": 335
+          },
+          {
+            "x0": 36,
+            "y0": 128,
+            "x1": 327,
+            "foot": 359
+          },
+          {
+            "x0": 3,
+            "y0": 54,
+            "x1": 365,
+            "foot": 359
+          }
+        ],
+        "scale": 0.87
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-BATON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.baton-walk": {
+      "url": "art/young-sheng-guo-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 41,
+            "x1": 312,
+            "foot": 363
+          },
+          {
+            "x0": 108,
+            "y0": 48,
+            "x1": 268,
+            "foot": 363
+          },
+          {
+            "x0": 117,
+            "y0": 32,
+            "x1": 246,
+            "foot": 362
+          },
+          {
+            "x0": 100,
+            "y0": 40,
+            "x1": 318,
+            "foot": 363
+          },
+          {
+            "x0": 104,
+            "y0": 48,
+            "x1": 269,
+            "foot": 363
+          },
+          {
+            "x0": 123,
+            "y0": 33,
+            "x1": 248,
+            "foot": 363
+          }
+        ],
+        "scale": 0.956
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.young-sheng-guo.sheet.breaker-pickup": {
       "url": "art/young-sheng-guo-breaker-pickup.webp",
       "sheet": {
@@ -48487,6 +48695,110 @@
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-BREAKER-PICKUP.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.cudgel": {
+      "url": "art/young-sheng-guo-cudgel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 132,
+            "x1": 290,
+            "foot": 363
+          },
+          {
+            "x0": 80,
+            "y0": 58,
+            "x1": 281,
+            "foot": 362
+          },
+          {
+            "x0": 86,
+            "y0": 30,
+            "x1": 317,
+            "foot": 362
+          },
+          {
+            "x0": 24,
+            "y0": 61,
+            "x1": 334,
+            "foot": 362
+          },
+          {
+            "x0": 55,
+            "y0": 53,
+            "x1": 309,
+            "foot": 363
+          },
+          {
+            "x0": 7,
+            "y0": 65,
+            "x1": 366,
+            "foot": 362
+          }
+        ],
+        "scale": 0.873
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-CUDGEL.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.cudgel-walk": {
+      "url": "art/young-sheng-guo-cudgel-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 34,
+            "x1": 291,
+            "foot": 363
+          },
+          {
+            "x0": 102,
+            "y0": 44,
+            "x1": 243,
+            "foot": 363
+          },
+          {
+            "x0": 117,
+            "y0": 24,
+            "x1": 247,
+            "foot": 362
+          },
+          {
+            "x0": 99,
+            "y0": 31,
+            "x1": 294,
+            "foot": 362
+          },
+          {
+            "x0": 100,
+            "y0": 42,
+            "x1": 270,
+            "foot": 362
+          },
+          {
+            "x0": 119,
+            "y0": 21,
+            "x1": 241,
+            "foot": 361
+          }
+        ],
+        "scale": 0.936
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-CUDGEL-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -48695,6 +49007,677 @@
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-GUARD.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hammer": {
+      "url": "art/young-sheng-guo-hammer.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 373,
+        "cells": [
+          {
+            "x0": 91,
+            "y0": 144,
+            "x1": 305,
+            "foot": 376
+          },
+          {
+            "x0": 64,
+            "y0": 81,
+            "x1": 299,
+            "foot": 373
+          },
+          {
+            "x0": 70,
+            "y0": 13,
+            "x1": 291,
+            "foot": 373
+          },
+          {
+            "x0": 47,
+            "y0": 109,
+            "x1": 275,
+            "foot": 365
+          },
+          {
+            "x0": 12,
+            "y0": 75,
+            "x1": 384,
+            "foot": 360
+          },
+          {
+            "x0": 0,
+            "y0": 74,
+            "x1": 369,
+            "foot": 360
+          }
+        ],
+        "scale": 0.866
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HAMMER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hammer-walk": {
+      "url": "art/young-sheng-guo-hammer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 24,
+            "x1": 291,
+            "foot": 359
+          },
+          {
+            "x0": 85,
+            "y0": 40,
+            "x1": 294,
+            "foot": 360
+          },
+          {
+            "x0": 106,
+            "y0": 13,
+            "x1": 291,
+            "foot": 358
+          },
+          {
+            "x0": 84,
+            "y0": 24,
+            "x1": 303,
+            "foot": 360
+          },
+          {
+            "x0": 92,
+            "y0": 39,
+            "x1": 298,
+            "foot": 360
+          },
+          {
+            "x0": 111,
+            "y0": 12,
+            "x1": 294,
+            "foot": 360
+          }
+        ],
+        "scale": 0.914
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HAMMER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.handwheel": {
+      "url": "art/young-sheng-guo-handwheel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 61,
+            "y0": 40,
+            "x1": 276,
+            "foot": 355
+          },
+          {
+            "x0": 43,
+            "y0": 43,
+            "x1": 293,
+            "foot": 355
+          },
+          {
+            "x0": 0,
+            "y0": 51,
+            "x1": 357,
+            "foot": 355
+          },
+          {
+            "x0": 57,
+            "y0": 24,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 36,
+            "y0": 51,
+            "x1": 290,
+            "foot": 356
+          },
+          null
+        ],
+        "scale": 0.881
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HANDWHEEL.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.handwheel-walk": {
+      "url": "art/young-sheng-guo-handwheel-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 33,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 47,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 26,
+            "x1": 280,
+            "foot": 355
+          },
+          {
+            "x0": 84,
+            "y0": 38,
+            "x1": 289,
+            "foot": 356
+          },
+          {
+            "x0": 102,
+            "y0": 46,
+            "x1": 281,
+            "foot": 357
+          },
+          {
+            "x0": 106,
+            "y0": 22,
+            "x1": 281,
+            "foot": 357
+          }
+        ],
+        "scale": 0.873
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HANDWHEEL-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.heavy": {
+      "url": "art/young-sheng-guo-heavy.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 51,
+            "y0": 42,
+            "x1": 324,
+            "foot": 366
+          },
+          {
+            "x0": 36,
+            "y0": 46,
+            "x1": 318,
+            "foot": 366
+          },
+          {
+            "x0": 11,
+            "y0": 48,
+            "x1": 347,
+            "foot": 366
+          },
+          {
+            "x0": 40,
+            "y0": 65,
+            "x1": 340,
+            "foot": 359
+          },
+          {
+            "x0": 55,
+            "y0": 116,
+            "x1": 384,
+            "foot": 359
+          },
+          {
+            "x0": 0,
+            "y0": 46,
+            "x1": 351,
+            "foot": 358
+          }
+        ],
+        "scale": 0.87
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HEAVY.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.heavy-walk": {
+      "url": "art/young-sheng-guo-heavy-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 72,
+            "y0": 36,
+            "x1": 321,
+            "foot": 366
+          },
+          {
+            "x0": 93,
+            "y0": 42,
+            "x1": 318,
+            "foot": 366
+          },
+          {
+            "x0": 96,
+            "y0": 27,
+            "x1": 309,
+            "foot": 366
+          },
+          {
+            "x0": 65,
+            "y0": 33,
+            "x1": 321,
+            "foot": 365
+          },
+          {
+            "x0": 84,
+            "y0": 40,
+            "x1": 319,
+            "foot": 365
+          },
+          {
+            "x0": 90,
+            "y0": 30,
+            "x1": 310,
+            "foot": 364
+          }
+        ],
+        "scale": 0.809
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HEAVY-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hike": {
+      "url": "art/young-sheng-guo-hike.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 129,
+            "x1": 334,
+            "foot": 375
+          },
+          {
+            "x0": 54,
+            "y0": 46,
+            "x1": 384,
+            "foot": 357
+          },
+          {
+            "x0": 0,
+            "y0": 59,
+            "x1": 366,
+            "foot": 357
+          },
+          {
+            "x0": 28,
+            "y0": 83,
+            "x1": 357,
+            "foot": 362
+          },
+          {
+            "x0": 37,
+            "y0": 31,
+            "x1": 384,
+            "foot": 362
+          },
+          {
+            "x0": 0,
+            "y0": 54,
+            "x1": 369,
+            "foot": 361
+          }
+        ],
+        "scale": 0.87
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HIKESTAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hike-walk": {
+      "url": "art/young-sheng-guo-hike-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 361,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 35,
+            "x1": 298,
+            "foot": 360
+          },
+          {
+            "x0": 95,
+            "y0": 47,
+            "x1": 296,
+            "foot": 360
+          },
+          {
+            "x0": 112,
+            "y0": 21,
+            "x1": 294,
+            "foot": 360
+          },
+          {
+            "x0": 96,
+            "y0": 37,
+            "x1": 299,
+            "foot": 362
+          },
+          {
+            "x0": 95,
+            "y0": 48,
+            "x1": 297,
+            "foot": 362
+          },
+          {
+            "x0": 113,
+            "y0": 22,
+            "x1": 295,
+            "foot": 361
+          }
+        ],
+        "scale": 0.881
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HIKESTAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hook-rescue": {
+      "url": "art/young-sheng-guo-hook-rescue.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 42,
+            "y0": 69,
+            "x1": 342,
+            "foot": 355
+          },
+          {
+            "x0": 57,
+            "y0": 51,
+            "x1": 315,
+            "foot": 356
+          },
+          {
+            "x0": 42,
+            "y0": 69,
+            "x1": 341,
+            "foot": 356
+          },
+          {
+            "x0": 41,
+            "y0": 18,
+            "x1": 318,
+            "foot": 352
+          },
+          {
+            "x0": 89,
+            "y0": 58,
+            "x1": 267,
+            "foot": 352
+          },
+          {
+            "x0": 48,
+            "y0": 52,
+            "x1": 270,
+            "foot": 358
+          }
+        ],
+        "scale": 0.851
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HOOK-RESCUE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hookpole": {
+      "url": "art/young-sheng-guo-hookpole.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 361,
+        "cells": [
+          {
+            "x0": 63,
+            "y0": 115,
+            "x1": 336,
+            "foot": 366
+          },
+          {
+            "x0": 42,
+            "y0": 51,
+            "x1": 304,
+            "foot": 360
+          },
+          {
+            "x0": 39,
+            "y0": 55,
+            "x1": 354,
+            "foot": 360
+          },
+          {
+            "x0": 24,
+            "y0": 63,
+            "x1": 361,
+            "foot": 361
+          },
+          {
+            "x0": 53,
+            "y0": 12,
+            "x1": 384,
+            "foot": 361
+          },
+          {
+            "x0": 0,
+            "y0": 63,
+            "x1": 366,
+            "foot": 362
+          }
+        ],
+        "scale": 0.881
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-RESCUEHOOKPOLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hookpole-walk": {
+      "url": "art/young-sheng-guo-hookpole-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 42,
+            "x1": 303,
+            "foot": 364
+          },
+          {
+            "x0": 88,
+            "y0": 48,
+            "x1": 299,
+            "foot": 364
+          },
+          {
+            "x0": 89,
+            "y0": 29,
+            "x1": 294,
+            "foot": 363
+          },
+          {
+            "x0": 82,
+            "y0": 38,
+            "x1": 310,
+            "foot": 360
+          },
+          {
+            "x0": 87,
+            "y0": 46,
+            "x1": 305,
+            "foot": 360
+          },
+          {
+            "x0": 91,
+            "y0": 26,
+            "x1": 297,
+            "foot": 360
+          }
+        ],
+        "scale": 0.881
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-RESCUEHOOKPOLE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hookstaff": {
+      "url": "art/young-sheng-guo-hookstaff.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 39,
+            "y0": 51,
+            "x1": 305,
+            "foot": 362
+          },
+          {
+            "x0": 5,
+            "y0": 91,
+            "x1": 384,
+            "foot": 360
+          },
+          {
+            "x0": 0,
+            "y0": 54,
+            "x1": 345,
+            "foot": 360
+          },
+          {
+            "x0": 39,
+            "y0": 60,
+            "x1": 334,
+            "foot": 355
+          },
+          {
+            "x0": 30,
+            "y0": 28,
+            "x1": 384,
+            "foot": 357
+          },
+          {
+            "x0": 0,
+            "y0": 63,
+            "x1": 372,
+            "foot": 355
+          }
+        ],
+        "scale": 0.881
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HOOKSTAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.hookstaff-walk": {
+      "url": "art/young-sheng-guo-hookstaff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 365,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 39,
+            "x1": 316,
+            "foot": 366
+          },
+          {
+            "x0": 70,
+            "y0": 53,
+            "x1": 309,
+            "foot": 365
+          },
+          {
+            "x0": 85,
+            "y0": 26,
+            "x1": 309,
+            "foot": 365
+          },
+          {
+            "x0": 77,
+            "y0": 35,
+            "x1": 320,
+            "foot": 363
+          },
+          {
+            "x0": 71,
+            "y0": 50,
+            "x1": 309,
+            "foot": 363
+          },
+          {
+            "x0": 79,
+            "y0": 23,
+            "x1": 310,
+            "foot": 363
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-HOOKSTAFF-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -49193,6 +50176,512 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.young-sheng-guo.sheet.lance-a": {
+      "url": "art/young-sheng-guo-lance-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 21,
+            "x1": 299,
+            "foot": 360
+          },
+          {
+            "x0": 4,
+            "y0": 100,
+            "x1": 345,
+            "foot": 360
+          },
+          {
+            "x0": 0,
+            "y0": 135,
+            "x1": 360,
+            "foot": 363
+          },
+          {
+            "x0": 24,
+            "y0": 87,
+            "x1": 344,
+            "foot": 362
+          },
+          {
+            "x0": 17,
+            "y0": 101,
+            "x1": 384,
+            "foot": 366
+          },
+          {
+            "x0": 0,
+            "y0": 62,
+            "x1": 341,
+            "foot": 366
+          }
+        ],
+        "scale": 0.87
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-LANCE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.lance-walk": {
+      "url": "art/young-sheng-guo-lance-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 48,
+            "y0": 45,
+            "x1": 352,
+            "foot": 360
+          },
+          {
+            "x0": 83,
+            "y0": 45,
+            "x1": 354,
+            "foot": 359
+          },
+          {
+            "x0": 88,
+            "y0": 21,
+            "x1": 351,
+            "foot": 358
+          },
+          {
+            "x0": 44,
+            "y0": 44,
+            "x1": 354,
+            "foot": 360
+          },
+          {
+            "x0": 71,
+            "y0": 46,
+            "x1": 354,
+            "foot": 360
+          },
+          {
+            "x0": 89,
+            "y0": 21,
+            "x1": 351,
+            "foot": 360
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-LANCE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.mount-attack": {
+      "url": "art/young-sheng-guo-mount-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 370,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 9,
+            "x1": 491,
+            "foot": 370
+          },
+          {
+            "x0": 92,
+            "y0": 15,
+            "x1": 483,
+            "foot": 370
+          },
+          {
+            "x0": 97,
+            "y0": 12,
+            "x1": 489,
+            "foot": 370
+          },
+          {
+            "x0": 93,
+            "y0": 18,
+            "x1": 486,
+            "foot": 372
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-MOUNT-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.young-sheng-guo.sheet.mount-defense": {
+      "url": "art/young-sheng-guo-mount-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 123,
+            "y0": 9,
+            "x1": 492,
+            "foot": 384
+          },
+          {
+            "x0": 97,
+            "y0": 15,
+            "x1": 463,
+            "foot": 363
+          },
+          {
+            "x0": 114,
+            "y0": 0,
+            "x1": 485,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 41,
+            "x1": 441,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-MOUNT-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.young-sheng-guo.sheet.mount-ride": {
+      "url": "art/young-sheng-guo-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 364,
+        "cells": [
+          {
+            "x0": 100,
+            "y0": 13,
+            "x1": 478,
+            "foot": 359
+          },
+          {
+            "x0": 129,
+            "y0": 14,
+            "x1": 406,
+            "foot": 364
+          },
+          {
+            "x0": 162,
+            "y0": 10,
+            "x1": 431,
+            "foot": 376
+          },
+          {
+            "x0": 81,
+            "y0": 18,
+            "x1": 458,
+            "foot": 362
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-MOUNT-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.young-sheng-guo.sheet.mount-special": {
+      "url": "art/young-sheng-guo-mount-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 36,
+            "x1": 514,
+            "foot": 355
+          },
+          {
+            "x0": 132,
+            "y0": 19,
+            "x1": 398,
+            "foot": 371
+          },
+          {
+            "x0": 98,
+            "y0": 11,
+            "x1": 515,
+            "foot": 363
+          },
+          {
+            "x0": 84,
+            "y0": 14,
+            "x1": 513,
+            "foot": 363
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-MOUNT-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.young-sheng-guo.sheet.mount-stability": {
+      "url": "art/young-sheng-guo-mount-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 358,
+        "cells": [
+          {
+            "x0": 125,
+            "y0": 21,
+            "x1": 482,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 22,
+            "x1": 464,
+            "foot": 357
+          },
+          {
+            "x0": 115,
+            "y0": 15,
+            "x1": 493,
+            "foot": 364
+          },
+          {
+            "x0": 101,
+            "y0": 18,
+            "x1": 468,
+            "foot": 358
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-MOUNT-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.young-sheng-guo.sheet.mount-ultimate": {
+      "url": "art/young-sheng-guo-mount-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 95,
+            "y0": 36,
+            "x1": 525,
+            "foot": 361
+          },
+          {
+            "x0": 70,
+            "y0": 11,
+            "x1": 501,
+            "foot": 361
+          },
+          {
+            "x0": 84,
+            "y0": 13,
+            "x1": 504,
+            "foot": 363
+          },
+          {
+            "x0": 70,
+            "y0": 10,
+            "x1": 501,
+            "foot": 363
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-MOUNT-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.young-sheng-guo.sheet.rescue": {
+      "url": "art/young-sheng-guo-rescue.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 91,
+            "x1": 283,
+            "foot": 369
+          },
+          {
+            "x0": 78,
+            "y0": 16,
+            "x1": 309,
+            "foot": 369
+          },
+          {
+            "x0": 55,
+            "y0": 30,
+            "x1": 285,
+            "foot": 369
+          },
+          {
+            "x0": 96,
+            "y0": 18,
+            "x1": 293,
+            "foot": 371
+          },
+          {
+            "x0": 23,
+            "y0": 19,
+            "x1": 300,
+            "foot": 372
+          },
+          {
+            "x0": 35,
+            "y0": 37,
+            "x1": 377,
+            "foot": 372
+          }
+        ],
+        "scale": 0.809
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-RESCUE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.revolver": {
+      "url": "art/young-sheng-guo-revolver.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 127,
+            "x1": 309,
+            "foot": 363
+          },
+          {
+            "x0": 51,
+            "y0": 48,
+            "x1": 298,
+            "foot": 362
+          },
+          {
+            "x0": 54,
+            "y0": 47,
+            "x1": 294,
+            "foot": 362
+          },
+          {
+            "x0": 52,
+            "y0": 48,
+            "x1": 293,
+            "foot": 363
+          },
+          {
+            "x0": 27,
+            "y0": 63,
+            "x1": 300,
+            "foot": 363
+          },
+          {
+            "x0": 8,
+            "y0": 70,
+            "x1": 363,
+            "foot": 363
+          }
+        ],
+        "scale": 0.87
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-REVOLVER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.revolver-walk": {
+      "url": "art/young-sheng-guo-revolver-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 368,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 32,
+            "x1": 284,
+            "foot": 368
+          },
+          {
+            "x0": 106,
+            "y0": 37,
+            "x1": 246,
+            "foot": 368
+          },
+          {
+            "x0": 112,
+            "y0": 25,
+            "x1": 247,
+            "foot": 368
+          },
+          {
+            "x0": 108,
+            "y0": 28,
+            "x1": 302,
+            "foot": 367
+          },
+          {
+            "x0": 118,
+            "y0": 33,
+            "x1": 240,
+            "foot": 367
+          },
+          {
+            "x0": 114,
+            "y0": 24,
+            "x1": 273,
+            "foot": 366
+          }
+        ],
+        "scale": 0.917
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-REVOLVER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.young-sheng-guo.sheet.run": {
       "url": "art/young-sheng-guo-run.webp",
       "sheet": {
@@ -49349,6 +50838,162 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.young-sheng-guo.sheet.staff-a": {
+      "url": "art/young-sheng-guo-staff-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 374,
+        "cells": [
+          {
+            "x0": 135,
+            "y0": 22,
+            "x1": 251,
+            "foot": 375
+          },
+          {
+            "x0": 69,
+            "y0": 42,
+            "x1": 302,
+            "foot": 374
+          },
+          {
+            "x0": 29,
+            "y0": 85,
+            "x1": 357,
+            "foot": 375
+          },
+          {
+            "x0": 21,
+            "y0": 98,
+            "x1": 383,
+            "foot": 363
+          },
+          {
+            "x0": 41,
+            "y0": 85,
+            "x1": 341,
+            "foot": 363
+          },
+          {
+            "x0": 36,
+            "y0": 34,
+            "x1": 334,
+            "foot": 363
+          }
+        ],
+        "scale": 0.87
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-WORKSTAFF-A.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.staff-b": {
+      "url": "art/young-sheng-guo-staff-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 60,
+            "y0": 27,
+            "x1": 289,
+            "foot": 369
+          },
+          {
+            "x0": 98,
+            "y0": 60,
+            "x1": 334,
+            "foot": 354
+          },
+          {
+            "x0": 29,
+            "y0": 114,
+            "x1": 345,
+            "foot": 368
+          },
+          {
+            "x0": 73,
+            "y0": 71,
+            "x1": 384,
+            "foot": 356
+          },
+          {
+            "x0": 0,
+            "y0": 108,
+            "x1": 374,
+            "foot": 353
+          },
+          {
+            "x0": 75,
+            "y0": 78,
+            "x1": 312,
+            "foot": 357
+          }
+        ],
+        "scale": 0.87
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-WORKSTAFF-B.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.staff-walk": {
+      "url": "art/young-sheng-guo-staff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 104,
+            "y0": 39,
+            "x1": 291,
+            "foot": 367
+          },
+          {
+            "x0": 78,
+            "y0": 46,
+            "x1": 265,
+            "foot": 367
+          },
+          {
+            "x0": 78,
+            "y0": 35,
+            "x1": 259,
+            "foot": 365
+          },
+          {
+            "x0": 96,
+            "y0": 42,
+            "x1": 291,
+            "foot": 366
+          },
+          {
+            "x0": 81,
+            "y0": 51,
+            "x1": 265,
+            "foot": 366
+          },
+          {
+            "x0": 78,
+            "y0": 35,
+            "x1": 261,
+            "foot": 366
+          }
+        ],
+        "scale": 0.88
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-WORKSTAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.young-sheng-guo.sheet.team-attack": {
       "url": "art/young-sheng-guo-team-attack.webp",
       "sheet": {
@@ -49398,6 +51043,214 @@
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-TEAM-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.tireiron": {
+      "url": "art/young-sheng-guo-tireiron.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 371,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 113,
+            "x1": 335,
+            "foot": 371
+          },
+          {
+            "x0": 59,
+            "y0": 52,
+            "x1": 284,
+            "foot": 371
+          },
+          {
+            "x0": 48,
+            "y0": 11,
+            "x1": 332,
+            "foot": 371
+          },
+          {
+            "x0": 32,
+            "y0": 52,
+            "x1": 339,
+            "foot": 360
+          },
+          {
+            "x0": 27,
+            "y0": 111,
+            "x1": 384,
+            "foot": 358
+          },
+          {
+            "x0": 0,
+            "y0": 54,
+            "x1": 373,
+            "foot": 357
+          }
+        ],
+        "scale": 0.809
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-TIREIRON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.tireiron-walk": {
+      "url": "art/young-sheng-guo-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 27,
+            "x1": 288,
+            "foot": 366
+          },
+          {
+            "x0": 102,
+            "y0": 38,
+            "x1": 228,
+            "foot": 366
+          },
+          {
+            "x0": 135,
+            "y0": 20,
+            "x1": 255,
+            "foot": 363
+          },
+          {
+            "x0": 99,
+            "y0": 27,
+            "x1": 309,
+            "foot": 366
+          },
+          {
+            "x0": 102,
+            "y0": 37,
+            "x1": 270,
+            "foot": 365
+          },
+          {
+            "x0": 128,
+            "y0": 21,
+            "x1": 287,
+            "foot": 363
+          }
+        ],
+        "scale": 0.908
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.utilhook": {
+      "url": "art/young-sheng-guo-utilhook.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 358,
+        "cells": [
+          {
+            "x0": 69,
+            "y0": 123,
+            "x1": 300,
+            "foot": 363
+          },
+          {
+            "x0": 45,
+            "y0": 54,
+            "x1": 261,
+            "foot": 358
+          },
+          {
+            "x0": 4,
+            "y0": 60,
+            "x1": 315,
+            "foot": 358
+          },
+          {
+            "x0": 67,
+            "y0": 45,
+            "x1": 292,
+            "foot": 355
+          },
+          {
+            "x0": 52,
+            "y0": 45,
+            "x1": 384,
+            "foot": 355
+          },
+          {
+            "x0": 0,
+            "y0": 55,
+            "x1": 346,
+            "foot": 355
+          }
+        ],
+        "scale": 0.809
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-UTILHOOK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.utilhook-walk": {
+      "url": "art/young-sheng-guo-utilhook-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 35,
+            "x1": 288,
+            "foot": 370
+          },
+          {
+            "x0": 100,
+            "y0": 40,
+            "x1": 239,
+            "foot": 370
+          },
+          {
+            "x0": 132,
+            "y0": 27,
+            "x1": 287,
+            "foot": 369
+          },
+          {
+            "x0": 89,
+            "y0": 33,
+            "x1": 305,
+            "foot": 368
+          },
+          {
+            "x0": 100,
+            "y0": 39,
+            "x1": 257,
+            "foot": 367
+          },
+          {
+            "x0": 135,
+            "y0": 26,
+            "x1": 270,
+            "foot": 366
+          }
+        ],
+        "scale": 0.919
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-UTILHOOK-WALK.png",
         "tool": "Codex image generation"
       }
     },
