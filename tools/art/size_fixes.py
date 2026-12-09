@@ -17,6 +17,29 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # Liang Zhen's Free Practice kit (historical #038 to #074, 2026-12-09), drawn close to his
+    # idle size. Attack sheets: head against idle cell 0 where it was more than 6 % off. Walks:
+    # standing height against his plain walk at its listed 0.909 (fit_head_scale reads the profile
+    # heads of walks about 5 to 10 % off either way, so it was not used for them). Checked by eye
+    # in a strip beside idle and the plain walk.
+    "hero.liang-zhen.sheet.heavy": 0.889,
+    "hero.liang-zhen.sheet.revolver": 0.956,
+    "hero.liang-zhen.sheet.utilhook": 0.956,
+    "hero.liang-zhen.sheet.hook-rescue": 0.956,
+    "hero.liang-zhen.sheet.axe-walk": 0.964,
+    "hero.liang-zhen.sheet.hammer-walk": 0.923,
+    "hero.liang-zhen.sheet.handwheel-walk": 0.92,
+    "hero.liang-zhen.sheet.heavy-walk": 0.912,
+    "hero.liang-zhen.sheet.hike-walk": 0.946,
+    "hero.liang-zhen.sheet.hookpole-walk": 0.946,
+    "hero.liang-zhen.sheet.hookstaff-walk": 0.989,
+    "hero.liang-zhen.sheet.lance-walk": 0.995,
+    "hero.liang-zhen.sheet.staff-walk": 0.982,
+    "hero.liang-zhen.sheet.cudgel-walk": 0.923,
+    "hero.liang-zhen.sheet.baton-walk": 0.952,
+    "hero.liang-zhen.sheet.revolver-walk": 0.912,
+    "hero.liang-zhen.sheet.utilhook-walk": 0.912,
+    "hero.liang-zhen.sheet.tireiron-walk": 0.912,
     # M32c follow-up (2026-12-08): young Sheng Guo's Free Practice kit (historical #001 to #031),
     # drawn about 10 to 20 % larger than his idle. Attack sheets: head against idle cell 0
     # (fit_head_scale.py), unmeasured ones at the batch median 0.87; one-handed walks: standing
