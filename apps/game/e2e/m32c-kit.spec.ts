@@ -100,3 +100,46 @@ test('Liang Zhen with the older weapons and on the motorbike', async ({ page }, 
   await page.screenshot({ path: `test-results/m32c-kit-lz-bike-${testInfo.project.name}.png` });
   expect(errors).toEqual([]);
 });
+
+test('every hero carries and empties the Fire Bucket with their own sheets', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await page.waitForFunction(() => (window.__ffp?.frame() ?? 0) > 10);
+  const waitFrames = async (n: number) => {
+    const f0 = await page.evaluate(() => window.__ffp!.frame());
+    await page.waitForFunction(([f, k]) => window.__ffp!.frame() > f + k, [f0, n] as const, {
+      timeout: 45_000,
+    });
+  };
+  for (const hero of ['mountain', 'river', 'wind', 'fire', 'young-sheng-guo', 'liang-zhen']) {
+    await page.keyboard.press('F2');
+    await page.getByTestId('set-hero-p1').selectOption(hero);
+    await page.keyboard.press('F2');
+    await page.evaluate(() => window.__ffp!.startArena(null, 'medium'));
+    await page.keyboard.press('F1');
+    await page.evaluate(() => window.__ffp!.placeAt(0, 300, 860));
+    await page.evaluate(() => window.__ffp!.giveItem(0, 'fire-bucket'));
+    await waitFrames(20);
+    await page.screenshot({
+      path: `test-results/m32c-bucket-${hero}-${testInfo.project.name}.png`,
+    });
+    await page.keyboard.down('d');
+    await waitFrames(12);
+    await page.screenshot({
+      path: `test-results/m32c-bucket-${hero}-walk-${testInfo.project.name}.png`,
+    });
+    await page.keyboard.up('d');
+    await waitFrames(20);
+    await page.keyboard.press('t');
+    await waitFrames(18);
+    await page.screenshot({
+      path: `test-results/m32c-bucket-${hero}-douse-${testInfo.project.name}.png`,
+    });
+    await page.keyboard.press('F1');
+  }
+  expect(errors).toEqual([]);
+});

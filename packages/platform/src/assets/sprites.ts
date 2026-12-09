@@ -56,6 +56,9 @@ const WEAPON_POSES: Record<
   string,
   { sheet: string; cells: Phased; fallback?: { sheet: string; cells: Phased } }
 > = {
+  // Fire Bucket (bucket: 0 lift, 1 ready, 2 wind-up, 3 douse, 4 tipped empty, 5 set down).
+  'bucket-douse': { sheet: 'bucket', cells: [2, 3, 4] },
+  'bucket-set-down': { sheet: 'bucket', cells: [5, 5, 5] },
   'staff-thrust': { sheet: 'staff-a', cells: [2, 3, 3] },
   'staff-sweep': { sheet: 'staff-a', cells: [2, 4, 4] },
   'staff-overhead': { sheet: 'staff-a', cells: [0, 5, 5] },
@@ -264,6 +267,8 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
   'work-axe': { sheet: 'waxe', cell: 1, walk: 'waxe-walk' },
   'raider-saber': { sheet: 'saber', cell: 1, walk: 'saber-walk' },
   'wagon-hook': { sheet: 'whook', cell: 1, walk: 'whook-walk' },
+  // Fire Bucket (Batch H3, lesson Z1): carried in both hands at the belt.
+  'fire-bucket': { sheet: 'bucket', cell: 1, walk: 'bucket-walk' },
 };
 
 /**
