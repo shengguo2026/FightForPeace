@@ -2792,3 +2792,14 @@ Open `http://localhost:5173/?lab`.
 3. **Each weapon:** walk with **A/D** and attack with **T**. It is the young Sheng in his Stage 5 clothes with every weapon (never the modern Sheng), the weapon matches the label, and he stays the same height as when idle.
 4. **Motorbike:** in the console, `__ffp.startPursuit('broken-road-track')`. Young Sheng rides in the same clothes; **T** attacks, **G** guards, and his special and ultimate show his own poses.
 5. **In play:** Academy → Free Practice → Hero: young Sheng Guo; pick up any weapon on the floor: the same as in step 3.
+
+## M32c follow-up · Liang Zhen's weapon and motorbike sheets (0.32.2)
+
+Liang now has his own sheets for every weapon, armed walk, the rescue moves and the six motorbike poses (Codex #038–#074), cut out and sized the same way as young Sheng's. His walks are fitted to his plain walk's standing height, and the attack sheets to his idle head.
+
+Use the build steps of the section above (on `main` after the merge).
+
+1. Open `http://localhost:5173/?lab`, press **F2** → *Player 1 hero* → `liang-zhen`, **F2** again.
+2. In the console (**F12**), give him each weapon with `__ffp.giveItem(0,'wood-axe')` and the other ids from the young Sheng section; walk with **A/D** and attack with **T**. Always Liang in his green jacket, the right weapon, the same size as when idle.
+3. `__ffp.startPursuit('broken-road-track')`: Liang rides the cream motorbike with his helmet; **T**, **G**, special and ultimate show his own poses.
+4. **Free Practice:** Academy → Free Practice → Hero: Liang Zhen; pick up weapons on the floor: the same as step 2.

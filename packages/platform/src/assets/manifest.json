@@ -25807,6 +25807,110 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.liang-zhen.sheet.axe": {
+      "url": "art/liang-zhen-axe.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 85,
+            "y0": 108,
+            "x1": 315,
+            "foot": 363
+          },
+          {
+            "x0": 37,
+            "y0": 48,
+            "x1": 384,
+            "foot": 362
+          },
+          {
+            "x0": 0,
+            "y0": 54,
+            "x1": 353,
+            "foot": 362
+          },
+          {
+            "x0": 50,
+            "y0": 34,
+            "x1": 282,
+            "foot": 357
+          },
+          {
+            "x0": 21,
+            "y0": 49,
+            "x1": 384,
+            "foot": 357
+          },
+          {
+            "x0": 0,
+            "y0": 49,
+            "x1": 375,
+            "foot": 357
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-WOODAXE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.axe-walk": {
+      "url": "art/liang-zhen-axe-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 63,
+            "y0": 45,
+            "x1": 319,
+            "foot": 359
+          },
+          {
+            "x0": 72,
+            "y0": 53,
+            "x1": 298,
+            "foot": 360
+          },
+          {
+            "x0": 77,
+            "y0": 27,
+            "x1": 294,
+            "foot": 360
+          },
+          {
+            "x0": 57,
+            "y0": 42,
+            "x1": 318,
+            "foot": 360
+          },
+          {
+            "x0": 66,
+            "y0": 53,
+            "x1": 300,
+            "foot": 360
+          },
+          {
+            "x0": 77,
+            "y0": 27,
+            "x1": 297,
+            "foot": 360
+          }
+        ],
+        "scale": 0.964
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-WOODAXE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.liang-zhen.sheet.back-throw": {
       "url": "art/liang-zhen-back-throw.webp",
       "sheet": {
@@ -25859,6 +25963,110 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.liang-zhen.sheet.baton": {
+      "url": "art/liang-zhen-baton.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 80,
+            "y0": 94,
+            "x1": 271,
+            "foot": 357
+          },
+          {
+            "x0": 42,
+            "y0": 52,
+            "x1": 270,
+            "foot": 355
+          },
+          {
+            "x0": 22,
+            "y0": 42,
+            "x1": 357,
+            "foot": 356
+          },
+          {
+            "x0": 63,
+            "y0": 19,
+            "x1": 291,
+            "foot": 332
+          },
+          {
+            "x0": 15,
+            "y0": 126,
+            "x1": 384,
+            "foot": 361
+          },
+          {
+            "x0": 0,
+            "y0": 57,
+            "x1": 348,
+            "foot": 360
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-BATON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.baton-walk": {
+      "url": "art/liang-zhen-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 39,
+            "x1": 286,
+            "foot": 359
+          },
+          {
+            "x0": 102,
+            "y0": 45,
+            "x1": 271,
+            "foot": 360
+          },
+          {
+            "x0": 114,
+            "y0": 33,
+            "x1": 274,
+            "foot": 360
+          },
+          {
+            "x0": 87,
+            "y0": 41,
+            "x1": 302,
+            "foot": 360
+          },
+          {
+            "x0": 100,
+            "y0": 43,
+            "x1": 264,
+            "foot": 360
+          },
+          {
+            "x0": 114,
+            "y0": 32,
+            "x1": 290,
+            "foot": 360
+          }
+        ],
+        "scale": 0.952
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-BATON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.liang-zhen.sheet.breaker-pickup": {
       "url": "art/liang-zhen-breaker-pickup.webp",
       "sheet": {
@@ -25908,6 +26116,110 @@
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-BREAKER-PICKUP.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.cudgel": {
+      "url": "art/liang-zhen-cudgel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 368,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 132,
+            "x1": 296,
+            "foot": 371
+          },
+          {
+            "x0": 73,
+            "y0": 59,
+            "x1": 286,
+            "foot": 368
+          },
+          {
+            "x0": 92,
+            "y0": 27,
+            "x1": 318,
+            "foot": 369
+          },
+          {
+            "x0": 24,
+            "y0": 63,
+            "x1": 332,
+            "foot": 360
+          },
+          {
+            "x0": 43,
+            "y0": 57,
+            "x1": 300,
+            "foot": 360
+          },
+          {
+            "x0": 12,
+            "y0": 65,
+            "x1": 358,
+            "foot": 360
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-CUDGEL.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.cudgel-walk": {
+      "url": "art/liang-zhen-cudgel-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 32,
+            "x1": 282,
+            "foot": 362
+          },
+          {
+            "x0": 93,
+            "y0": 33,
+            "x1": 245,
+            "foot": 362
+          },
+          {
+            "x0": 102,
+            "y0": 25,
+            "x1": 249,
+            "foot": 362
+          },
+          {
+            "x0": 87,
+            "y0": 33,
+            "x1": 300,
+            "foot": 361
+          },
+          {
+            "x0": 96,
+            "y0": 33,
+            "x1": 260,
+            "foot": 361
+          },
+          {
+            "x0": 120,
+            "y0": 24,
+            "x1": 249,
+            "foot": 362
+          }
+        ],
+        "scale": 0.923
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-CUDGEL-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -26116,6 +26428,677 @@
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-GUARD.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hammer": {
+      "url": "art/liang-zhen-hammer.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 370,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 134,
+            "x1": 310,
+            "foot": 377
+          },
+          {
+            "x0": 54,
+            "y0": 77,
+            "x1": 305,
+            "foot": 370
+          },
+          {
+            "x0": 69,
+            "y0": 19,
+            "x1": 287,
+            "foot": 371
+          },
+          {
+            "x0": 55,
+            "y0": 104,
+            "x1": 286,
+            "foot": 360
+          },
+          {
+            "x0": 13,
+            "y0": 78,
+            "x1": 384,
+            "foot": 359
+          },
+          {
+            "x0": 0,
+            "y0": 78,
+            "x1": 368,
+            "foot": 360
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HAMMER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hammer-walk": {
+      "url": "art/liang-zhen-hammer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 71,
+            "y0": 33,
+            "x1": 302,
+            "foot": 362
+          },
+          {
+            "x0": 91,
+            "y0": 51,
+            "x1": 299,
+            "foot": 362
+          },
+          {
+            "x0": 92,
+            "y0": 26,
+            "x1": 298,
+            "foot": 359
+          },
+          {
+            "x0": 66,
+            "y0": 33,
+            "x1": 306,
+            "foot": 365
+          },
+          {
+            "x0": 87,
+            "y0": 51,
+            "x1": 300,
+            "foot": 363
+          },
+          {
+            "x0": 80,
+            "y0": 24,
+            "x1": 300,
+            "foot": 360
+          }
+        ],
+        "scale": 0.923
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HAMMER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.handwheel": {
+      "url": "art/liang-zhen-handwheel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 48,
+            "x1": 280,
+            "foot": 355
+          },
+          {
+            "x0": 50,
+            "y0": 48,
+            "x1": 384,
+            "foot": 355
+          },
+          {
+            "x0": 0,
+            "y0": 60,
+            "x1": 362,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 23,
+            "x1": 326,
+            "foot": 348
+          },
+          {
+            "x0": 50,
+            "y0": 54,
+            "x1": 290,
+            "foot": 352
+          },
+          null
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HANDWHEEL.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.handwheel-walk": {
+      "url": "art/liang-zhen-handwheel-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 67,
+            "y0": 30,
+            "x1": 312,
+            "foot": 361
+          },
+          {
+            "x0": 96,
+            "y0": 43,
+            "x1": 290,
+            "foot": 361
+          },
+          {
+            "x0": 99,
+            "y0": 14,
+            "x1": 282,
+            "foot": 360
+          },
+          {
+            "x0": 62,
+            "y0": 31,
+            "x1": 315,
+            "foot": 362
+          },
+          {
+            "x0": 93,
+            "y0": 45,
+            "x1": 291,
+            "foot": 363
+          },
+          {
+            "x0": 83,
+            "y0": 12,
+            "x1": 282,
+            "foot": 362
+          }
+        ],
+        "scale": 0.92
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HANDWHEEL-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.heavy": {
+      "url": "art/liang-zhen-heavy.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 359,
+        "cells": [
+          {
+            "x0": 51,
+            "y0": 33,
+            "x1": 316,
+            "foot": 359
+          },
+          {
+            "x0": 39,
+            "y0": 33,
+            "x1": 314,
+            "foot": 366
+          },
+          {
+            "x0": 11,
+            "y0": 38,
+            "x1": 360,
+            "foot": 359
+          },
+          {
+            "x0": 27,
+            "y0": 64,
+            "x1": 362,
+            "foot": 355
+          },
+          {
+            "x0": 60,
+            "y0": 98,
+            "x1": 384,
+            "foot": 348
+          },
+          {
+            "x0": 0,
+            "y0": 40,
+            "x1": 357,
+            "foot": 350
+          }
+        ],
+        "scale": 0.889
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HEAVY.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.heavy-walk": {
+      "url": "art/liang-zhen-heavy-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 364,
+        "cells": [
+          {
+            "x0": 47,
+            "y0": 32,
+            "x1": 312,
+            "foot": 365
+          },
+          {
+            "x0": 66,
+            "y0": 32,
+            "x1": 312,
+            "foot": 364
+          },
+          {
+            "x0": 87,
+            "y0": 22,
+            "x1": 297,
+            "foot": 362
+          },
+          {
+            "x0": 48,
+            "y0": 31,
+            "x1": 320,
+            "foot": 365
+          },
+          {
+            "x0": 74,
+            "y0": 44,
+            "x1": 314,
+            "foot": 363
+          },
+          {
+            "x0": 75,
+            "y0": 24,
+            "x1": 300,
+            "foot": 360
+          }
+        ],
+        "scale": 0.912
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HEAVY-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hike": {
+      "url": "art/liang-zhen-hike.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 68,
+            "y0": 129,
+            "x1": 327,
+            "foot": 374
+          },
+          {
+            "x0": 53,
+            "y0": 51,
+            "x1": 384,
+            "foot": 354
+          },
+          {
+            "x0": 0,
+            "y0": 60,
+            "x1": 357,
+            "foot": 354
+          },
+          {
+            "x0": 28,
+            "y0": 90,
+            "x1": 354,
+            "foot": 357
+          },
+          {
+            "x0": 31,
+            "y0": 33,
+            "x1": 384,
+            "foot": 357
+          },
+          {
+            "x0": 0,
+            "y0": 66,
+            "x1": 368,
+            "foot": 358
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HIKESTAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hike-walk": {
+      "url": "art/liang-zhen-hike-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 89,
+            "y0": 43,
+            "x1": 294,
+            "foot": 363
+          },
+          {
+            "x0": 91,
+            "y0": 54,
+            "x1": 280,
+            "foot": 362
+          },
+          {
+            "x0": 89,
+            "y0": 32,
+            "x1": 275,
+            "foot": 359
+          },
+          {
+            "x0": 81,
+            "y0": 38,
+            "x1": 294,
+            "foot": 362
+          },
+          {
+            "x0": 93,
+            "y0": 48,
+            "x1": 286,
+            "foot": 360
+          },
+          {
+            "x0": 87,
+            "y0": 28,
+            "x1": 285,
+            "foot": 357
+          }
+        ],
+        "scale": 0.946
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HIKESTAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hook-rescue": {
+      "url": "art/liang-zhen-hook-rescue.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 36,
+            "y0": 65,
+            "x1": 355,
+            "foot": 358
+          },
+          {
+            "x0": 61,
+            "y0": 30,
+            "x1": 335,
+            "foot": 358
+          },
+          {
+            "x0": 28,
+            "y0": 63,
+            "x1": 353,
+            "foot": 358
+          },
+          {
+            "x0": 33,
+            "y0": 18,
+            "x1": 313,
+            "foot": 361
+          },
+          {
+            "x0": 75,
+            "y0": 57,
+            "x1": 271,
+            "foot": 360
+          },
+          {
+            "x0": 62,
+            "y0": 48,
+            "x1": 309,
+            "foot": 363
+          }
+        ],
+        "scale": 0.956
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HOOK-RESCUE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hookpole": {
+      "url": "art/liang-zhen-hookpole.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 352,
+        "cells": [
+          {
+            "x0": 60,
+            "y0": 126,
+            "x1": 328,
+            "foot": 359
+          },
+          {
+            "x0": 66,
+            "y0": 65,
+            "x1": 315,
+            "foot": 352
+          },
+          {
+            "x0": 42,
+            "y0": 69,
+            "x1": 361,
+            "foot": 352
+          },
+          {
+            "x0": 21,
+            "y0": 69,
+            "x1": 364,
+            "foot": 348
+          },
+          {
+            "x0": 56,
+            "y0": 18,
+            "x1": 384,
+            "foot": 348
+          },
+          {
+            "x0": 0,
+            "y0": 70,
+            "x1": 375,
+            "foot": 348
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-RESCUEHOOKPOLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hookpole-walk": {
+      "url": "art/liang-zhen-hookpole-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 365,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 44,
+            "x1": 324,
+            "foot": 366
+          },
+          {
+            "x0": 87,
+            "y0": 51,
+            "x1": 317,
+            "foot": 366
+          },
+          {
+            "x0": 91,
+            "y0": 34,
+            "x1": 306,
+            "foot": 365
+          },
+          {
+            "x0": 69,
+            "y0": 40,
+            "x1": 324,
+            "foot": 363
+          },
+          {
+            "x0": 93,
+            "y0": 48,
+            "x1": 320,
+            "foot": 362
+          },
+          {
+            "x0": 95,
+            "y0": 29,
+            "x1": 311,
+            "foot": 363
+          }
+        ],
+        "scale": 0.946
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-RESCUEHOOKPOLE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hookstaff": {
+      "url": "art/liang-zhen-hookstaff.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 43,
+            "y0": 55,
+            "x1": 384,
+            "foot": 357
+          },
+          {
+            "x0": 0,
+            "y0": 94,
+            "x1": 384,
+            "foot": 356
+          },
+          {
+            "x0": 0,
+            "y0": 62,
+            "x1": 349,
+            "foot": 357
+          },
+          {
+            "x0": 42,
+            "y0": 68,
+            "x1": 334,
+            "foot": 349
+          },
+          {
+            "x0": 11,
+            "y0": 24,
+            "x1": 384,
+            "foot": 350
+          },
+          {
+            "x0": 0,
+            "y0": 66,
+            "x1": 365,
+            "foot": 349
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HOOKSTAFF.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.hookstaff-walk": {
+      "url": "art/liang-zhen-hookstaff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 73,
+            "y0": 48,
+            "x1": 308,
+            "foot": 356
+          },
+          {
+            "x0": 76,
+            "y0": 53,
+            "x1": 303,
+            "foot": 356
+          },
+          {
+            "x0": 74,
+            "y0": 35,
+            "x1": 293,
+            "foot": 356
+          },
+          {
+            "x0": 77,
+            "y0": 49,
+            "x1": 308,
+            "foot": 356
+          },
+          {
+            "x0": 78,
+            "y0": 55,
+            "x1": 303,
+            "foot": 357
+          },
+          {
+            "x0": 75,
+            "y0": 33,
+            "x1": 293,
+            "foot": 357
+          }
+        ],
+        "scale": 0.989
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-HOOKSTAFF-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -26614,6 +27597,512 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.liang-zhen.sheet.lance-a": {
+      "url": "art/liang-zhen-lance-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 54,
+            "y0": 23,
+            "x1": 275,
+            "foot": 372
+          },
+          {
+            "x0": 6,
+            "y0": 109,
+            "x1": 384,
+            "foot": 369
+          },
+          {
+            "x0": 0,
+            "y0": 134,
+            "x1": 370,
+            "foot": 369
+          },
+          {
+            "x0": 17,
+            "y0": 99,
+            "x1": 347,
+            "foot": 362
+          },
+          {
+            "x0": 23,
+            "y0": 103,
+            "x1": 384,
+            "foot": 362
+          },
+          {
+            "x0": 0,
+            "y0": 62,
+            "x1": 365,
+            "foot": 362
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-LANCE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.lance-walk": {
+      "url": "art/liang-zhen-lance-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 362,
+        "cells": [
+          {
+            "x0": 48,
+            "y0": 56,
+            "x1": 333,
+            "foot": 363
+          },
+          {
+            "x0": 66,
+            "y0": 61,
+            "x1": 333,
+            "foot": 362
+          },
+          {
+            "x0": 78,
+            "y0": 45,
+            "x1": 343,
+            "foot": 362
+          },
+          {
+            "x0": 45,
+            "y0": 55,
+            "x1": 339,
+            "foot": 360
+          },
+          {
+            "x0": 73,
+            "y0": 61,
+            "x1": 336,
+            "foot": 359
+          },
+          {
+            "x0": 54,
+            "y0": 42,
+            "x1": 339,
+            "foot": 359
+          }
+        ],
+        "scale": 0.995
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-LANCE-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.mount-attack": {
+      "url": "art/liang-zhen-mount-attack.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 368,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 18,
+            "x1": 486,
+            "foot": 368
+          },
+          {
+            "x0": 105,
+            "y0": 18,
+            "x1": 486,
+            "foot": 368
+          },
+          {
+            "x0": 105,
+            "y0": 18,
+            "x1": 486,
+            "foot": 368
+          },
+          {
+            "x0": 102,
+            "y0": 22,
+            "x1": 476,
+            "foot": 369
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-MOUNT-ATTACK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.liang-zhen.sheet.mount-defense": {
+      "url": "art/liang-zhen-mount-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 120,
+            "y0": 7,
+            "x1": 505,
+            "foot": 384
+          },
+          {
+            "x0": 96,
+            "y0": 8,
+            "x1": 472,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 48,
+            "x1": 493,
+            "foot": 352
+          },
+          {
+            "x0": 116,
+            "y0": 43,
+            "x1": 452,
+            "foot": 352
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-MOUNT-DEFENSE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.liang-zhen.sheet.mount-ride": {
+      "url": "art/liang-zhen-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 365,
+        "cells": [
+          {
+            "x0": 113,
+            "y0": 21,
+            "x1": 497,
+            "foot": 364
+          },
+          {
+            "x0": 120,
+            "y0": 24,
+            "x1": 424,
+            "foot": 365
+          },
+          {
+            "x0": 156,
+            "y0": 15,
+            "x1": 431,
+            "foot": 372
+          },
+          {
+            "x0": 83,
+            "y0": 21,
+            "x1": 450,
+            "foot": 363
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-MOUNT-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.liang-zhen.sheet.mount-special": {
+      "url": "art/liang-zhen-mount-special.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 368,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 35,
+            "x1": 528,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 18,
+            "x1": 444,
+            "foot": 364
+          },
+          {
+            "x0": 90,
+            "y0": 13,
+            "x1": 531,
+            "foot": 368
+          },
+          {
+            "x0": 88,
+            "y0": 10,
+            "x1": 526,
+            "foot": 369
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-MOUNT-SPECIAL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.liang-zhen.sheet.mount-stability": {
+      "url": "art/liang-zhen-mount-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 119,
+            "y0": 16,
+            "x1": 498,
+            "foot": 360
+          },
+          {
+            "x0": 90,
+            "y0": 25,
+            "x1": 471,
+            "foot": 359
+          },
+          {
+            "x0": 106,
+            "y0": 8,
+            "x1": 496,
+            "foot": 360
+          },
+          {
+            "x0": 91,
+            "y0": 18,
+            "x1": 474,
+            "foot": 359
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-MOUNT-STABILITY.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.liang-zhen.sheet.mount-ultimate": {
+      "url": "art/liang-zhen-mount-ultimate.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 69,
+            "y0": 40,
+            "x1": 508,
+            "foot": 359
+          },
+          {
+            "x0": 69,
+            "y0": 10,
+            "x1": 508,
+            "foot": 359
+          },
+          {
+            "x0": 69,
+            "y0": 7,
+            "x1": 508,
+            "foot": 360
+          },
+          {
+            "x0": 69,
+            "y0": 5,
+            "x1": 508,
+            "foot": 360
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-MOUNT-ULTIMATE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "hero.liang-zhen.sheet.rescue": {
+      "url": "art/liang-zhen-rescue.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 90,
+            "x1": 287,
+            "foot": 365
+          },
+          {
+            "x0": 96,
+            "y0": 13,
+            "x1": 312,
+            "foot": 366
+          },
+          {
+            "x0": 48,
+            "y0": 31,
+            "x1": 315,
+            "foot": 365
+          },
+          {
+            "x0": 75,
+            "y0": 17,
+            "x1": 291,
+            "foot": 366
+          },
+          {
+            "x0": 20,
+            "y0": 17,
+            "x1": 316,
+            "foot": 366
+          },
+          {
+            "x0": 13,
+            "y0": 27,
+            "x1": 378,
+            "foot": 366
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-RESCUE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.revolver": {
+      "url": "art/liang-zhen-revolver.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 64,
+            "y0": 115,
+            "x1": 318,
+            "foot": 359
+          },
+          {
+            "x0": 48,
+            "y0": 39,
+            "x1": 316,
+            "foot": 360
+          },
+          {
+            "x0": 58,
+            "y0": 39,
+            "x1": 306,
+            "foot": 360
+          },
+          {
+            "x0": 49,
+            "y0": 38,
+            "x1": 313,
+            "foot": 360
+          },
+          {
+            "x0": 24,
+            "y0": 53,
+            "x1": 321,
+            "foot": 360
+          },
+          {
+            "x0": 11,
+            "y0": 66,
+            "x1": 366,
+            "foot": 360
+          }
+        ],
+        "scale": 0.956
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-REVOLVER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.revolver-walk": {
+      "url": "art/liang-zhen-revolver-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 363,
+        "cells": [
+          {
+            "x0": 64,
+            "y0": 30,
+            "x1": 297,
+            "foot": 363
+          },
+          {
+            "x0": 85,
+            "y0": 30,
+            "x1": 264,
+            "foot": 363
+          },
+          {
+            "x0": 95,
+            "y0": 21,
+            "x1": 297,
+            "foot": 361
+          },
+          {
+            "x0": 56,
+            "y0": 29,
+            "x1": 300,
+            "foot": 362
+          },
+          {
+            "x0": 78,
+            "y0": 29,
+            "x1": 268,
+            "foot": 363
+          },
+          {
+            "x0": 88,
+            "y0": 19,
+            "x1": 303,
+            "foot": 362
+          }
+        ],
+        "scale": 0.912
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-REVOLVER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.liang-zhen.sheet.run": {
       "url": "art/liang-zhen-run.webp",
       "sheet": {
@@ -26770,6 +28259,162 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.liang-zhen.sheet.staff-a": {
+      "url": "art/liang-zhen-staff-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 110,
+            "y0": 35,
+            "x1": 258,
+            "foot": 359
+          },
+          {
+            "x0": 66,
+            "y0": 53,
+            "x1": 290,
+            "foot": 359
+          },
+          {
+            "x0": 45,
+            "y0": 88,
+            "x1": 345,
+            "foot": 357
+          },
+          {
+            "x0": 27,
+            "y0": 103,
+            "x1": 363,
+            "foot": 360
+          },
+          {
+            "x0": 48,
+            "y0": 87,
+            "x1": 325,
+            "foot": 360
+          },
+          {
+            "x0": 34,
+            "y0": 29,
+            "x1": 330,
+            "foot": 360
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-WORKSTAFF-A.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.staff-b": {
+      "url": "art/liang-zhen-staff-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 12,
+            "x1": 290,
+            "foot": 373
+          },
+          {
+            "x0": 96,
+            "y0": 65,
+            "x1": 324,
+            "foot": 360
+          },
+          {
+            "x0": 35,
+            "y0": 124,
+            "x1": 337,
+            "foot": 373
+          },
+          {
+            "x0": 84,
+            "y0": 69,
+            "x1": 384,
+            "foot": 358
+          },
+          {
+            "x0": 0,
+            "y0": 111,
+            "x1": 369,
+            "foot": 357
+          },
+          {
+            "x0": 73,
+            "y0": 81,
+            "x1": 316,
+            "foot": 357
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-WORKSTAFF-B.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.staff-walk": {
+      "url": "art/liang-zhen-staff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 359,
+        "cells": [
+          {
+            "x0": 86,
+            "y0": 49,
+            "x1": 297,
+            "foot": 359
+          },
+          {
+            "x0": 88,
+            "y0": 58,
+            "x1": 277,
+            "foot": 359
+          },
+          {
+            "x0": 81,
+            "y0": 36,
+            "x1": 274,
+            "foot": 357
+          },
+          {
+            "x0": 85,
+            "y0": 49,
+            "x1": 302,
+            "foot": 360
+          },
+          {
+            "x0": 87,
+            "y0": 66,
+            "x1": 278,
+            "foot": 358
+          },
+          {
+            "x0": 81,
+            "y0": 33,
+            "x1": 275,
+            "foot": 356
+          }
+        ],
+        "scale": 0.982
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-WORKSTAFF-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.liang-zhen.sheet.support": {
       "url": "art/liang-zhen-support.webp",
       "sheet": {
@@ -26871,6 +28516,214 @@
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-TEAM-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.tireiron": {
+      "url": "art/liang-zhen-tireiron.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 116,
+            "x1": 332,
+            "foot": 371
+          },
+          {
+            "x0": 51,
+            "y0": 48,
+            "x1": 289,
+            "foot": 369
+          },
+          {
+            "x0": 42,
+            "y0": 9,
+            "x1": 329,
+            "foot": 371
+          },
+          {
+            "x0": 20,
+            "y0": 47,
+            "x1": 330,
+            "foot": 355
+          },
+          {
+            "x0": 9,
+            "y0": 103,
+            "x1": 384,
+            "foot": 357
+          },
+          {
+            "x0": 0,
+            "y0": 54,
+            "x1": 372,
+            "foot": 357
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-TIREIRON.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.tireiron-walk": {
+      "url": "art/liang-zhen-tireiron-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 32,
+            "x1": 312,
+            "foot": 366
+          },
+          {
+            "x0": 99,
+            "y0": 33,
+            "x1": 252,
+            "foot": 365
+          },
+          {
+            "x0": 129,
+            "y0": 27,
+            "x1": 249,
+            "foot": 366
+          },
+          {
+            "x0": 85,
+            "y0": 31,
+            "x1": 321,
+            "foot": 366
+          },
+          {
+            "x0": 101,
+            "y0": 33,
+            "x1": 281,
+            "foot": 364
+          },
+          {
+            "x0": 126,
+            "y0": 25,
+            "x1": 250,
+            "foot": 363
+          }
+        ],
+        "scale": 0.912
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-TIREIRON-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.utilhook": {
+      "url": "art/liang-zhen-utilhook.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 46,
+            "y0": 129,
+            "x1": 312,
+            "foot": 375
+          },
+          {
+            "x0": 51,
+            "y0": 58,
+            "x1": 276,
+            "foot": 369
+          },
+          {
+            "x0": 36,
+            "y0": 61,
+            "x1": 345,
+            "foot": 371
+          },
+          {
+            "x0": 49,
+            "y0": 57,
+            "x1": 283,
+            "foot": 365
+          },
+          {
+            "x0": 30,
+            "y0": 57,
+            "x1": 384,
+            "foot": 366
+          },
+          {
+            "x0": 0,
+            "y0": 60,
+            "x1": 355,
+            "foot": 366
+          }
+        ],
+        "scale": 0.956
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-UTILHOOK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.utilhook-walk": {
+      "url": "art/liang-zhen-utilhook-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 32,
+            "x1": 298,
+            "foot": 366
+          },
+          {
+            "x0": 93,
+            "y0": 33,
+            "x1": 237,
+            "foot": 366
+          },
+          {
+            "x0": 122,
+            "y0": 23,
+            "x1": 252,
+            "foot": 366
+          },
+          {
+            "x0": 69,
+            "y0": 32,
+            "x1": 310,
+            "foot": 366
+          },
+          {
+            "x0": 86,
+            "y0": 33,
+            "x1": 266,
+            "foot": 367
+          },
+          {
+            "x0": 115,
+            "y0": 23,
+            "x1": 248,
+            "foot": 367
+          }
+        ],
+        "scale": 0.912
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-UTILHOOK-WALK.png",
         "tool": "Codex image generation"
       }
     },
