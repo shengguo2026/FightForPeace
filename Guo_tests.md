@@ -2803,3 +2803,15 @@ Use the build steps of the section above (on `main` after the merge).
 2. In the console (**F12**), give him each weapon with `__ffp.giveItem(0,'wood-axe')` and the other ids from the young Sheng section; walk with **A/D** and attack with **T**. Always Liang in his green jacket, the right weapon, the same size as when idle.
 3. `__ffp.startPursuit('broken-road-track')`: Liang rides the cream motorbike with his helmet; **T**, **G**, special and ultimate show his own poses.
 4. **Free Practice:** Academy → Free Practice → Hero: Liang Zhen; pick up weapons on the floor: the same as step 2.
+
+## M32c follow-up · the Fire Bucket in every hero's hands (0.32.2)
+
+Every playable hero now carries, walks with and empties the Fire Bucket with their own sheets (Codex Batch H3, #075–#096, lesson Z1): the four modern heroes in both outfits, young Sheng and Liang. Before, the bucket had no hero sheet. Lin Lan's two bucket sheets are cut out and wait in the Pictures repo until she joins the game. The sheets are fitted to each hero's idle and walk height like the Raider Saber.
+
+Use the build steps of the young Sheng section above (on `main` after the merge).
+
+1. Open `http://localhost:5173/?lab`, press **F2** → *Player 1 hero* → `mountain`, **F2** again.
+2. In the console (**F12**): `__ffp.giveItem(0,'fire-bucket')`. He holds the wooden bucket at his belt in both hands.
+3. Walk with **A/D**: he carries it in front of him. Press **T**: he swings it back and empties it forward (no water is drawn, and the dummy takes no damage).
+4. Repeat for `river`, `wind`, `fire`, `young-sheng-guo` and `liang-zhen`. Each is the same size as when idle.
+5. **Stage 3 outfit:** play Stage 5 with a modern hero in the Stage 3 outfit and pick up a Fire Bucket: the hero stays in the Stage 3 outfit while carrying and emptying it.

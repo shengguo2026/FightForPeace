@@ -258,19 +258,23 @@ def main() -> None:
                 assets[f"hero.{hero}.sheet.{key}"] = prov(
                     import_stage2.grid_sheet(base / rel, f"{hero}-{key}", 2, 2, False), rel, edits="75 %"
                 )
-    if want("sabers"):
+    # The Raider Saber (M32a) and the Fire Bucket (Batch H3, lesson Z1) for the modern heroes,
+    # in both outfits, fitted to the idle and walk heights like the saber.
+    for part, weapon in (("sabers", "SABER"), ("buckets", "BUCKET")):
+        if not want(part):
+            continue
         for hero, (folder, prefix) in MODERN.items():
             idle = assets.get(f"hero.{hero}.s3.sheet.idle") or assets[f"hero.{hero}.sheet.idle"]
             stand = height(idle, 0) * idle["sheet"].get("scale", 1) * READY_HEIGHT
             walk = assets.get(f"hero.{hero}.s3.sheet.walk") or assets[f"hero.{hero}.sheet.walk"]
             stride = height(walk, 0) * walk["sheet"].get("scale", 1)
-            for twin, stem in (("sheet", f"{prefix}-SABER"), ("base.sheet", f"{prefix}-BASE-SABER")):
+            for twin, stem in (("sheet", f"{prefix}-{weapon}"), ("base.sheet", f"{prefix}-BASE-{weapon}")):
                 for suffix, cell, target in (("", 1, stand), ("-WALK", 0, stride)):
                     p = import_art.source(base, folder, f"{stem}{suffix}")
                     if p is None:
                         missing.append(f"{stem}{suffix}")
                         continue
-                    key = "saber" + suffix.lower()
+                    key = weapon.lower() + suffix.lower()
                     name = f"{hero}-{key}" if twin == "sheet" else f"{hero}-base-{key}"
                     e = import_art.convert(p, name)
                     e["sheet"]["scale"] = fit(e, cell, target)
