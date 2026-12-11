@@ -1,8 +1,8 @@
 # Fight for Peace - No Escape at Reedwater Product Content and Technical Specification
 
-**Version:** 1.0 approved design
+**Version:** 1.1 approved design (production decisions of 2026-12-06 added in §34)
 
-**Date:** 2026-11-02
+**Date:** 2026-11-02, updated 2026-12-11
 
 **Curated Mission title:** *No Escape at Reedwater* / *芦水渡口：无处可逃* / *Kein Entkommen in Schilfwasser*
 
@@ -716,3 +716,51 @@ The mission is done only when:
 - final media/provenance/localization/performance/balance are approved;
 - no Critical or High defect remains;
 - product review confirms the case still communicates lawful force in service of peace, without campaign-villain contamination or combat-engine change.
+
+## 34. Production decisions of 2026-12-06
+
+Review 17 (`docs/review/17-reedwater-production-readiness.md`) proposed twenty production decisions (RW-1 to RW-20). Guo accepted RW-1 and RW-3 to RW-20 as written on 2026-12-06 and chose to draw Lin Lan's sheets for every other weapon and mount now (RW-2). On 2026-12-11 the milestone split (RW-17) became three parts instead of two. The decisions are folded in here at the start of M33 and control where they are more specific than §1–§33. None changes the story, the canonical outcome, the five links, the Ledger, the civilian zones, the custody pipeline, the boss, the branches or the grade.
+
+### 34.1 Lin Lan
+
+- **Kit (RW-1).** Lin uses the Stage 5 hero contract: fifteen normals, three Specials and one Ultimate, with the names, Chinese and German of review 17 §3. Identity: circular footwork, redirection, short strikes and Qinna joint control ending in a controlled takedown or seated hold; lower raw damage than Mountain, high Resolve and guard pressure, strong at turning enemies away from protected space. No flips, no supernatural or water effects. Specials: `U` *Whirlpool Guard* (parry, no armour), `Forward + U` *Crossing Wake* (carry away from protected space, punishable), `Backward + U` *Reed Warden's Lock* (catch into a lock and controlled takedown). Ultimate `H` *Still Water, Open Passage*. Mounted moves: *Ripple Pass and Reed Kick*, *Ford Hop and Reed Lean*, *Wake Pass* (`U`), *Open Passage Ride* (`H`). Frame data is Combat Lab work in M33a. This answers §32's first item.
+- **Sheets (RW-2, Guo's decision).** Lin has her own sheet for every weapon and mount the four heroes have (Stages 1 to 5 and *Storm over Qinglan*), an armed walk for every carried weapon, the two rescue-action sheets, seven horse and six motorbike sheets, the Stage 5 tools and the Fire Bucket. Her unlock (§6.2 *UnlockedAssetsInstalled*) therefore opens every mode it names as soon as those sheets are imported; no stand-in sheet is drawn over her pose.
+- **Outfit (RW-18).** One outfit (wheat-gold dry-reed field jacket, charcoal-brown, reed-green sash, reed-leaf emblem), no Store family in M33. §6.2's "costumes" stay deferred.
+- **Two places (RW-20).** Two briefing stills, Lin at the map or the dispatcher Ruan Qiu when Lin is selected; coda shots show Lin only on the quay, which is true in both cases (§6.3).
+- **Stable ID (RW-11).** Hero `lin-lan`, in the package hero pool with the guest policy of §6.2.
+
+### 34.2 Tools, restraint and pickups
+
+- **Tools (RW-3).** The Mooring Hook is drawn to match the Quarry Hookstaff and the Short Restraint Baton to match the Folding Road Baton. The four heroes use their existing `HOOKSTAFF`, `HOOKSTAFF-WALK`, `BATON` and `BATON-WALK` sheets in both outfits for them; Lin has her own. Both tools keep their own move data (§15.2, §15.3). IDs `mooring-hook`, `restraint-baton`.
+- **Restraint (RW-4).** Each hero and outfit, and Lin, has one `RESTRAIN` sheet: kneel, control the wrist, strap, check, wave the Council officer in, stand. A held tool is set aside first (§11.3).
+- **Ordinary hostiles (RW-19).** Each band role's hit sheet ends with surrender (kneeling, hands open), group custody (seated, strapped) and standing to be led; they leave on their flee run or with the Council officer. No restraint interaction and no score for them (§20.3).
+- **Pickups (RW-5, lesson T3).** The four provisions (§19) are eaten by walking over them when they would help and stay on the ground otherwise. The two tools, the recovered permits and bags and the mooring lines are taken only with Grab. The *Secure Every Line* recovery (§13.2) stays a choice card, not a pickup. Provision IDs `fish-rice-bowl`, `citrus-barley-tea`, `peanut-sesame-crisp`, `reedwater-lunchbox`.
+
+### 34.3 People, names and looks
+
+- **Names (RW-8).** Relay lieutenant **Ivo Strand** (伊沃·斯特兰德), 34, former ferry signalman; winch lieutenant **Hu Dagang** (胡大刚), 47, former crane operator; bike captain **Nadia Sorel** (娜迪亚·索雷尔), 31, former courier rider. Council dispatcher **Ruan Qiu** (阮秋), 45. Witnesses **Peng Shou** (彭寿), 68, and **Ada Kerr**, 29. Civilians: market **Gu Fen** (顾芬) and **Tao Xiaoyu** (陶小雨), workers **Ma Kun** (马坤) and **Lu Qing** (卢青), passengers **He Ping** (何萍) with her toddler and **Grandpa Yu** (余老伯). German keeps the Latin names.
+- **Looks (RW-9).** Fixed by the approved anchor pictures (Pictures `codex_prompts_no_escape_at_reedwater.md`, Batch A1, `APPROVED_VARIANTS.md`). Lin's ID colour is wheat-gold. Cassian is older, heavier and long-coated (navy and rust, no zip jacket or scarf). The band shares one faded rust-orange armband with no symbol.
+- **Movement coverage (RW-14, lesson T1).** Every mover has a six-pose cycle: escape runs for the lieutenants, flee runs for the band roles, escorted custody walks for Cassian and the lieutenants, walks for the Council officer and medic, the six civilians and the two witnesses. Riderless bikes never move.
+
+### 34.4 Names of encounters, phases and states (RW-10)
+
+The English, Chinese and German names of the eight encounters, the two branches, Cassian's three phases, the Ledger, zone, custody, scenery and tool states and the three Museum pieces are those of review 17 §4. They are the localization keys' source text.
+
+### 34.5 Stable IDs and file names (RW-11, RW-13)
+
+- Branches `branch.reedwater.right_to_passage`, `branch.reedwater.secure_every_line`. Museum `museum.reedwater.toll_baton`, `museum.reedwater.returned_permits`, `museum.reedwater.mooring_line`; archive `archive.reedwater.civic_passage`. Cinematics `cine.reedwater.toll-at-dawn` and `cine.reedwater.passage-restored`.
+- Enemy IDs and Pictures folders are Reedwater-only (lesson T4): `tollenforcer`, `signalrunner`, `cargoctl`, `bikeint`, `ferryfeint`, `lockcpt`, `relaylt`, `winchlt`, `bikecpt`, `cassian`; hero folder `heroes/linlan` (`LIN`); the `-RW-` prefix for NPCs, props, UI, vehicles, plates and story shots.
+
+### 34.6 Media
+
+- **Pictures (RW-12).** 283 approved pictures on Pictures `main` (Batches A1–A4 and B1–B11, `APPROVED_VARIANTS.md`, "Use" column), plus Lin's Fire Bucket sheet and walk from `codex_prompts_stage5_historical_weapons.md` (Batch H3). *The Toll at Dawn* and *Passage Restored* are still sequences (four start/end pairs each), with three briefing backdrops, Cassian's entrance, the recovered-records close-up and five state inserts. Every scene with people is a still sequence (campaign decision 5); the §5.3 "generated video" is read as these stills.
+- **The one clip (RW-6).** **RW-F01**, the ferry crossing at first light without people (approved 2026-12-08, seamless 7.9 s loop with its own water sound), loops behind the Reedwater case page in the Mission Hub and behind the briefing menu. The title screen keeps the latest story stage's loop.
+- **Music (RW-7).** *River Without Tolls* was generated as four pieces and delivered as nine approved files (`music/reedwater/`): *Reedwater Before the Bell*; *Close the Crossing* in two parts (the second is *Lines Under Tension*, same key and tempo so they crossfade); *The Tollmaster's Last Run* both as one piece and as four parts (*Mounted Toll Run*, *Deck Counter-Control*, *The Last Tollgate*, *Custody*); *Passage Restored* (59 s). The four parts follow Cassian's phases and the custody; the one-piece version is the Museum track. Stingers are cut from these files. This answers §23's "five approved cues".
+- **No readable writing** in any picture: permits, receipts, the toll board, tablets and the map are blank shapes; the game draws their text (§22.4).
+
+### 34.7 Scope and milestones
+
+- **Academy and Guide (RW-15).** M33 builds the *Apprehension Operations* Guide card and its pause entry (§26.1). The *Reedwater Apprehension Drill* (§26.2) joins the M35 Academy curriculum; until then guest Lin is selectable in Reedwater and the Combat Lab only.
+- **Builder review (RW-16).** §3.1 and §33.1 are met by `docs/review/19-reedwater-builder-review.md` (the shared runtime is pinned at 0.32.2, rules `m32c`; Lin's guest-hero interface, the pickable-weapon, custody, protected-actor and mission-package interfaces are named there).
+- **Milestones (RW-17, changed 2026-12-11).** M33 is built in three parts, each testable on its own: **M33a** Reedwater systems in the Combat Lab (Lin Lan playable, the two tools, restraint and the custody pipeline, the band, the lieutenants, Cassian's three phases and bike Stability, the Ledger and the zones, and the Phase A scale check of lesson W2); **M33b** the mission (five links, branches, checkpoints, grade, results, achievements, stills, Hub, Museum, Guide, three languages); **M33c** Lin Lan everywhere her unlock reaches (her other weapon and mount sheets), the RW-F01 loop, the music and acceptance.
+- **Packages (§3.3).** The portable build always has the mission installed. *Unlocked - Assets Not Installed* is kept as a state in data and tested, without UI work, until a store build needs it.

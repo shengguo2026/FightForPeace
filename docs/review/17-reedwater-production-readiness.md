@@ -123,3 +123,5 @@ Every walk, run, flee and escorted-walk prompt carries the viewer-side swap bloc
 ## 7 · Decision
 
 Guo accepted RW-1 and RW-3 to RW-20 as written on 2026-12-06. For RW-2 Guo chose to draw Lin's sheets for every other weapon and mount now, in the Reedwater picture file, so the topic is not forgotten (Batch B11). At the start of M33 the decisions are folded into the Reedwater specification as version 1.1 (new §34 *Production decisions*), the roadmap row M33 is split as in RW-17, and the M33a plan is written at the start of the milestone.
+
+**Update 2026-12-11 (start of M33).** The decisions are folded into the specification as version 1.1 (§34). RW-17 became three parts instead of two: M33a systems in the Combat Lab (with Lin Lan playable and the Phase A scale check of lesson W2), M33b the mission, M33c Lin Lan in every mode her unlock opens, the RW-F01 loop, the music and acceptance. The RW-16 builder review is `docs/review/19-reedwater-builder-review.md`; the plans are `docs/superpowers/plans/2026-12-11-m33a-reedwater-systems.md`, `-m33b-reedwater-mission.md` and `-m33c-lin-lan-everywhere-media.md`.
