@@ -95,4 +95,4 @@ The file names follow the Reedwater files (`codex_prompts_no_escape_at_reedwater
 
 ## 7 · Decision
 
-Open. Guo accepts or changes MR-1 to MR-20. At the start of M34 the decisions are folded into the specification as version 1.1 (a new §32 *Production decisions*), the roadmap row M34 is split as in MR-19, the builder review (MR-18) is written, and the M34a plan follows.
+**Accepted.** Guo approved all twenty recommendations, MR-1 to MR-20, unchanged on 2026-12-11. Guo makes the art first (Part A anchors, reviewed by Claude); implementation does not start until Guo starts M34. At the start of M34 the decisions are folded into the specification as version 1.1 (a new §32 *Production decisions*), the roadmap row M34 is split as in MR-19, the builder review (MR-18) is written, and the M34a plan follows.
