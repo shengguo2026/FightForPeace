@@ -47,14 +47,29 @@ jobs:
           if-no-files-found: warn
 
   # The browser tests run one job per browser, side by side: in one job the three browsers
-  # took over an hour and hit the job's time limit (M27).
+  # took over an hour and hit the job's time limit (M27). Chromium runs extra tests (online
+  # two-game and CPU-throttled perf tests) on software WebGL, so it is split in two shards
+  # that run in parallel (M33c); every test still runs in exactly one shard.
   e2e:
+    name: e2e (${{ matrix.browser }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        include:
+          - browser: chromium
+            shard: 1/2
+            tag: chromium-1
+          - browser: chromium
+            shard: 2/2
+            tag: chromium-2
+          - browser: firefox
+            shard: 1/1
+            tag: firefox
+          - browser: webkit
+            shard: 1/1
+            tag: webkit
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -65,13 +80,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Install Playwright browser
         run: pnpm --filter @ffp/game exec playwright install --with-deps ${{ matrix.browser }}
-      - name: End-to-end tests (${{ matrix.browser }})
-        run: pnpm --filter @ffp/game exec playwright test --project=${{ matrix.browser }}
+      - name: End-to-end tests (${{ matrix.browser }} shard ${{ matrix.shard }})
+        run: pnpm --filter @ffp/game exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }}
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: screenshots-${{ matrix.browser }}
+          name: screenshots-${{ matrix.tag }}
           path: |
             apps/game/test-results/**/*.png
             apps/game/test-results/*.json
@@ -80,7 +95,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-${{ matrix.browser }}
+          name: playwright-report-${{ matrix.tag }}
           path: apps/game/playwright-report
           if-no-files-found: ignore
 
