@@ -28,6 +28,15 @@ SIZE_FIX: dict[str, float] = {
     "hero.lin-lan.sheet.knockdown": 0.757,
     "hero.lin-lan.sheet.team-attack": 0.757,
     "enemy.bikecpt.sheet.attack": 0.762,
+    # M33c (fit_head_scale.py, 2026-12-13, Phase A scale check of Batch B11): Lin Lan's weapon
+    # sheets whose head read 6 % or more above her idle (wood axe 12 %, work axe 12 %, tire iron
+    # 14 %, revolver and saber 6 %), checked by eye in a strip beside idle. Her armed walks stand
+    # 277-297 px against her plain walk's 287 px and are not listed (profile heads, lesson B5).
+    "hero.lin-lan.sheet.axe": 0.716,
+    "hero.lin-lan.sheet.waxe": 0.716,
+    "hero.lin-lan.sheet.tireiron": 0.704,
+    "hero.lin-lan.sheet.revolver": 0.757,
+    "hero.lin-lan.sheet.saber": 0.757,
     # Liang Zhen's Free Practice kit (historical #038 to #074, 2026-12-09), drawn close to his
     # idle size. Attack sheets: head against idle cell 0 where it was more than 6 % off. Walks:
     # standing height against his plain walk at its listed 0.909 (fit_head_scale reads the profile
