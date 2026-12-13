@@ -2952,7 +2952,7 @@ Write down any beat that is too hard or too easy (especially the first two with 
 
 Same commands as above (`git pull origin claude/project-thread-k27s7s`, then `pnpm dev`).
 
-1. **Carried evidence:** in *The Right to Passage*, pick up the forged permits with **J**. The hero holds the permits bundle in hand while standing and walking (before, the handwheel carry pose showed a steering wheel).
+1. **Evidence is a collectable:** in *The Right to Passage*, walk into the forged permits bundle on the ground. It disappears at once and *Collected: Forged Toll Permits* shows over the hero, who holds nothing (no carrying, no throwing). The same goes for the seized luggage in *Relay Control* and the cut mooring line in *Winch Control*. The results' *This run* block lists *Evidence collected: …*.
 2. **Evidence labels:** the evidence points over the arena read *Toll permits*, *Toll receipts*, *Passengers' bags* (and *Mooring lines*, *Line spools* in *Secure Every Line*), also in Deutsch and 简体中文, instead of `m25.case.permits`.
 3. **Hero selection:** Lin Lan shows her full-body picture; in a run her HUD portrait shows too.
 4. **Readiness:** before Reedwater the *Ready?* screen is the command post over the ferry (the map table with Lin, or the dispatcher when you play Lin), not the Stage 1 village path with the elder. The button now says **Start** (it said *Start Stage 1* for every stage).

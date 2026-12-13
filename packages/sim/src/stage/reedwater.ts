@@ -20,6 +20,7 @@ import { weaponIndex } from '../combat/armory';
 import { ENEMIES } from '../combat/roster';
 import { ARENAS, profileOf } from '../enemies/data';
 import { setupM33 } from '../shared/m33';
+import { EVIDENCE_IDS } from '../shared/weapons';
 import { ensureM32 } from '../shared/m32state';
 import {
   ASSET_NAMES,
@@ -67,6 +68,7 @@ export function newReedwater(): RunReedwater {
     live: 0,
     deck: 0,
     custodyFrames: 0,
+    evidence: 0,
     recovery: [0, 0],
     card: [],
   };
@@ -327,6 +329,8 @@ export interface ReedwaterLedgers {
   guardians: boolean;
   /** Frames of protected custody (not active time). */
   custodyFrames: number;
+  /** Evidence collected on touch (weapon ids, in EVIDENCE_IDS order). */
+  evidence: string[];
   /** Leaderboard bonus points from completed branches (never in the rank). */
   bonus: number;
   /** Every cap the run met (its cause id), lowest rank first, then by id. */
@@ -370,6 +374,7 @@ export function reedwaterLedgers(run: StageRun, def: StageDef): ReedwaterLedgers
     recovery: [...rw.recovery],
     guardians: (rw.guardians & 3) === 3 && (rw.guardians & PARTNER_DEFENSE) !== 0,
     custodyFrames: rw.custodyFrames,
+    evidence: EVIDENCE_IDS.filter((_, i) => (rw.evidence & (1 << i)) !== 0),
     bonus: done * (def.branchBonus ?? 0),
     causes: [],
   };

@@ -1,13 +1,14 @@
 import { describe, expect, test } from 'vitest';
 import { ARENAS } from '../src/enemies/data';
 import { STAGES, restoreCheckpoint, stageResults } from '../src/stage/run';
-import { RunPhase, type World } from '../src/world/types';
+import { type FrameInput, ItemState, RunPhase, type World } from '../src/world/types';
+import { WEAPONS } from '../src/combat/armory';
 import { createWorld, hashWorld, step } from '../src/world/world';
 import { restoreWorld, snapshotWorld } from '../src/net/snapshot';
 import { Cheat } from '../src/cheats/cheats';
 import { HEROES } from '../src/combat/roster';
 import { LedgerState, ZoneState } from '../src/shared/m33state';
-import { KEY_TARGETS } from '../src/stage/reedwater';
+import { KEY_TARGETS, reedwaterLedgers } from '../src/stage/reedwater';
 import { reedwaterBotInput } from './reedwaterBot';
 
 /**
@@ -188,3 +189,27 @@ describe('checkpoints and snapshots', () => {
     expect(['interrupted', 'success', 'ready']).toContain(r.journey!.reedwater!.gate);
   });
 });
+
+describe('the evidence is a collectable (Guo 2026-12-13)', () => {
+  test('a hero who touches the forged permits collects them: gone, never held, recorded', () => {
+    const w = world(['mountain'], { beat: beatOf('toll-office') });
+    for (let i = 0; i < 5; i += 1) step(w, [IDLE]);
+    const item = w.items.find((it) => it.state === ItemState.Ground && isPermits(it.def));
+    expect(item).toBeDefined();
+    const hero = w.bodies.find((b) => b.team === 'hero')!;
+    hero.x = item!.x;
+    hero.z = item!.z;
+    step(w, [IDLE]);
+    const left = w.items.find((it) => it.id === item!.id);
+    expect(left === undefined || left.state === ItemState.Gone).toBe(true);
+    expect(hero.item).toBe(0);
+    expect(w.run!.journey!.rw!.evidence & 1).toBe(1);
+    expect(reedwaterLedgers(w.run!, RW)!.evidence).toEqual(['rw-permits']);
+  });
+});
+
+function isPermits(def: number): boolean {
+  return WEAPONS[def]?.id === 'rw-permits';
+}
+
+const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };

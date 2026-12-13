@@ -46,6 +46,7 @@ import {
   ROOMS,
   type Encounter,
   type Greenhouse,
+  SharedEvent,
 } from '@ffp/sim';
 import {
   AssetRegistry,
@@ -496,6 +497,7 @@ export class StageScene extends Phaser.Scene {
       this.drawHeldProp(f, p, snap.frame);
       this.label(f, p, top);
       this.weapon(f, p, top, time, snap.items);
+      this.collected(f, p, top, time, snap.shared);
       this.feedback(f, p, top, time);
       this.defense(f, p, top, time);
       this.grabCue(f, p, top, time, snap.escapeOpen.has(f.id));
@@ -1364,6 +1366,39 @@ export class StageScene extends Phaser.Scene {
       fontSize: '34px',
       fontStyle: 'bold',
       color: c.color,
+      stroke: '#000000',
+      strokeThickness: 6,
+    });
+    t.setOrigin(0.5, 1);
+    t.setDepth(13);
+    this.popups.push({ text: t, born: time + (CALLOUT_MS - POPUP_MS) });
+  }
+
+  /**
+   * M33b (Guo 2026-12-13): Reedwater evidence is collected on touch, never held; the hero who
+   * collected it shows "Collected: <name>" once over the head.
+   */
+  private lastCollect = '';
+  private collected(
+    f: Fighter,
+    p: Pos,
+    top: number,
+    time: number,
+    shared: SharedState | null | undefined,
+  ): void {
+    const l = shared?.log;
+    if (!l || l.kind !== SharedEvent.Collect || l.a !== f.id) return;
+    const key = `${l.frame}/${l.a}/${l.b}`;
+    if (key === this.lastCollect) return;
+    this.lastCollect = key;
+    const def = WEAPONS[l.b];
+    if (!def) return;
+    const name = dt(`weapon.${def.id}.name`, def.name);
+    const t = this.add.text(p.x, top - 150, tr('m33b.collected', { name }), {
+      fontFamily: 'system-ui, sans-serif',
+      fontSize: '30px',
+      fontStyle: 'bold',
+      color: '#9be8b0',
       stroke: '#000000',
       strokeThickness: 6,
     });

@@ -1130,6 +1130,7 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
       rw.live,
       rw.deck,
       rw.custodyFrames,
+      rw.evidence,
     ])
       w.i32(v);
     w.u32(rw.recovery.length);

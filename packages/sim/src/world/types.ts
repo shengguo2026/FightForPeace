@@ -1235,6 +1235,8 @@ export interface RunReedwater {
   deck: number;
   /** Frames of protected custody (Resolve broken to hand-off): not active time. */
   custodyFrames: number;
+  /** Evidence collected (bits by EVIDENCE_IDS: permits 1, luggage 2, mooring line 4). */
+  evidence: number;
   /** Secure Every Line's recovery card: each slot's choice (0 none, 1 Life, 2 Defense, 3 Momentum). */
   recovery: number[];
   /** The recovery card's offered items this beat (item ids by slot, three each; per arena). */

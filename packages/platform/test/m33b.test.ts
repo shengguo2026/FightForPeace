@@ -52,6 +52,7 @@ function ledgers(over: Partial<ReedwaterLedgers> = {}): ReedwaterLedgers {
     recovery: [0, 0],
     guardians: false,
     custodyFrames: 600,
+    evidence: [],
     bonus: 0,
     causes: [],
     ...over,

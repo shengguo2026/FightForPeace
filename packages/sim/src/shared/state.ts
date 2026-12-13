@@ -141,6 +141,8 @@ export const SharedEvent = {
   RobotActive: 23,
   RobotConsumed: 24,
   Refused: 25,
+  /** M33b (Guo 2026-12-13): Reedwater evidence collected on touch (a: hero, b: weapon). */
+  Collect: 26,
 } as const;
 
 export interface SharedLog {

@@ -133,6 +133,8 @@ export const M33B_EN = {
   'museum.cinema.reedwater.passage-restored.desc':
     'Cassian in live custody, the property returned, the barrier coming down and the ferry sailing again.',
   // Guo 2026-12-13: the Reedwater evidence points over the arena (objectivesView).
+  'm33b.evidenceLine': 'Evidence collected: {list}',
+  'm33b.collected': 'Collected: {name}',
   'm25.case.permits': 'Toll permits',
   'm25.case.receipts': 'Toll receipts',
   'm25.case.bags': 'Passengers’ bags',
@@ -300,6 +302,8 @@ export const M33B_ZH: Catalog = {
   'ach.reedwater.safe-passage.name': '人人平安过河',
   'ach.reedwater.last-gate.name': '最后一道闸门敞开',
   'ach.reedwater.guardians.name': '渡口守护者',
+  'm33b.evidenceLine': '已收集证物：{list}',
+  'm33b.collected': '已收集：{name}',
   'm25.case.permits': '通行许可',
   'm25.case.receipts': '收费收据',
   'm25.case.bags': '乘客的包裹',
@@ -487,6 +491,8 @@ export const M33B_DE: Catalog = {
   'ach.reedwater.safe-passage.name': 'Sichere Überfahrt für alle',
   'ach.reedwater.last-gate.name': 'Das letzte Tor bleibt offen',
   'ach.reedwater.guardians.name': 'Hüter der Überfahrt',
+  'm33b.evidenceLine': 'Beweismittel gesichert: {list}',
+  'm33b.collected': 'Gesichert: {name}',
   'm25.case.permits': 'Zollscheine',
   'm25.case.receipts': 'Zollquittungen',
   'm25.case.bags': 'Gepäck der Reisenden',

@@ -1,5 +1,11 @@
 import { setAside } from './custody';
-import { armBlast, detonate, eatProvision, walkOverFood } from '../shared/weapons';
+import {
+  armBlast,
+  collectEvidence,
+  detonate,
+  eatProvision,
+  walkOverFood,
+} from '../shared/weapons';
 import { fx } from '../math/fixed';
 import { Cheat, heroCheat } from '../cheats/cheats';
 import {
@@ -336,6 +342,7 @@ function bounceOff(world: World, item: Item): void {
  */
 export function stepItems(world: World): void {
   resolvePickups(world);
+  collectEvidence(world, ITEM.reachX, ITEM.reachZ);
   if (stageFood(world)) {
     const eaten = walkOverFood(world, ITEM.reachX, ITEM.reachZ);
     if (world.run) world.run.stats.food += eaten;

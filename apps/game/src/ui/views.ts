@@ -1066,6 +1066,12 @@ function reedwaterSections(r: StageResults): { title: string; lines: string[] }[
       perf.push(
         `${t(`m33b.zone.${z.id}` as TextId)}: ${t(z.disrupted ? 'm33b.zoneDisrupted' : 'm33b.zoneSafe')}`,
       );
+    if (l.evidence.length > 0)
+      perf.push(
+        t('m33b.evidenceLine', {
+          list: l.evidence.map((id) => dt(`weapon.${id}.name`, id)).join(', '),
+        }),
+      );
     perf.push(t('m33b.collateralLine', { n: l.incidents }));
     perf.push(t(`m33b.gate.${l.gate}` as TextId));
     l.recovery.forEach((c, slot) => {
