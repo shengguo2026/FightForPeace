@@ -16129,6 +16129,2425 @@ export const HERO_DATA: readonly HeroDef[] = [
         ]
       }
     ]
+  },
+  {
+    "id": "lin-lan",
+    "name": "Lin Lan",
+    "bodyWidth": 68,
+    "tags": [
+      "guardian",
+      "guest",
+      "warden"
+    ],
+    "access": "guest",
+    "guest": "reedwater",
+    "health": 1000,
+    "actions": [
+      {
+        "id": "ripple-palm",
+        "name": "Ripple Palm",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3
+        ],
+        "recovery": 9,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 24576,
+          "y": 38400,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 384,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 3,
+            "dir": 1,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 5,
+            "dir": 3,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 6,
+            "dir": 4,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.standing.ripple-palm"
+      },
+      {
+        "id": "reed-elbow",
+        "name": "Reed Elbow",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 23552,
+          "y": 35840,
+          "h": 25600,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 7,
+            "forward": 384,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 2,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 5,
+            "dir": 3,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 0,
+            "category": "special",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.standing.reed-elbow"
+      },
+      {
+        "id": "turning-tide",
+        "name": "Turning Tide",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 28672,
+          "y": 30720,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 58,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 22,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 29,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 10,
+            "forward": 256,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffStagger",
+          "wallBounce"
+        ],
+        "links": [
+          {
+            "kind": "ultimate",
+            "to": -1,
+            "dir": 0,
+            "category": "ultimate",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "dash",
+            "to": -1,
+            "dir": 1,
+            "category": "dashBridge",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 25
+          }
+        ],
+        "pose": "hero.lin-lan.pose.standing.turning-tide"
+      },
+      {
+        "id": "eddy-step",
+        "name": "Eddy Step",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 3840,
+          "w": 26624,
+          "y": 28160,
+          "h": 38400,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 13,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": 1280,
+            "depth": 256,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "guardPressure",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 1,
+            "category": "special",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.standing.eddy-step"
+      },
+      {
+        "id": "wrist-turn",
+        "name": "Wrist Turn",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 2,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 28160,
+          "y": 28160,
+          "h": 33280,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 1536,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 40,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": -768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 0,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 2,
+            "dir": 0,
+            "category": "chain",
+            "onHit": false,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": true,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.standing.wrist-turn"
+      },
+      {
+        "id": "heron-rise",
+        "name": "Heron Rise",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 3,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 23552,
+          "y": 28160,
+          "h": 48640,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 30,
+          "push": 384,
+          "lift": 3584,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 30,
+        "guardCost": 12,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": null,
+            "depth": -512,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffAirborne",
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.standing.heron-rise"
+      },
+      {
+        "id": "ferry-line-pull",
+        "name": "Ferry-Line Pull",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 11,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 28160,
+          "y": 30720,
+          "h": 33280,
+          "depth": 11264
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 18,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 768,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 11,
+            "forward": null,
+            "depth": 512,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffDown",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.standing.ferry-line-pull"
+      },
+      {
+        "id": "kingfisher-drop",
+        "name": "Kingfisher Drop",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          4
+        ],
+        "recovery": 8,
+        "landing": true,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 25088,
+          "y": -5120,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 512,
+          "lift": 0,
+          "airPop": 1792,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 8,
+            "dir": 1,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 9,
+            "dir": 5,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.aerial.kingfisher-drop"
+      },
+      {
+        "id": "spinning-reed",
+        "name": "Spinning Reed",
+        "category": "aerial",
+        "context": "air",
+        "dir": 1,
+        "startup": 8,
+        "active": [
+          6
+        ],
+        "recovery": 13,
+        "landing": true,
+        "blockstun": 22,
+        "hitbox": {
+          "x": -2560,
+          "w": 31744,
+          "y": -10240,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 768,
+          "airPop": -1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 25,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 9,
+            "to": 14,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": -1280
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "receiveAirborne",
+          "terminalKnockdown"
+        ],
+        "links": [
+          {
+            "kind": "ultimate",
+            "to": -1,
+            "dir": 0,
+            "category": "ultimate",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.aerial.spinning-reed"
+      },
+      {
+        "id": "wading-heron",
+        "name": "Wading Heron",
+        "category": "aerial",
+        "context": "air",
+        "dir": 5,
+        "startup": 7,
+        "active": [
+          5
+        ],
+        "recovery": 12,
+        "landing": true,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 0,
+          "w": 30720,
+          "y": -15360,
+          "h": 35840,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 15,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": null,
+            "depth": 1024,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 8,
+            "dir": 1,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.aerial.wading-heron"
+      },
+      {
+        "id": "settling-ripple",
+        "name": "Settling Ripple",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          4
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundExtension",
+          "receiveDown"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 11,
+            "dir": 1,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 12,
+            "dir": 2,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.ground.settling-ripple"
+      },
+      {
+        "id": "riverbank-hold",
+        "name": "Riverbank Hold",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 1,
+        "startup": 10,
+        "active": [
+          5,
+          1,
+          5
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 20480,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 20,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "receiveDown",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.ground.riverbank-hold"
+      },
+      {
+        "id": "rising-tide",
+        "name": "Rising Tide",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 26,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 14,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "handoffStagger",
+          "receiveDown",
+          "standRelease"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.ground.rising-tide"
+      },
+      {
+        "id": "current-glide",
+        "name": "Current Glide",
+        "category": "dash",
+        "context": "dash",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 3840,
+          "w": 26624,
+          "y": 25600,
+          "h": 43520,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 24,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 1792,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          },
+          {
+            "from": 9,
+            "to": 13,
+            "forward": 512,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 1,
+            "category": "special",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.dash.current-glide"
+      },
+      {
+        "id": "reedcutter-sweep",
+        "name": "Reed-Cutter Sweep",
+        "category": "low",
+        "context": "dashLow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 31232,
+          "y": 0,
+          "h": 15360,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 36,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 30,
+          "push": 512,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.low.reedcutter-sweep"
+      },
+      {
+        "id": "warden-counter",
+        "name": "Warden's Counter",
+        "category": "counter",
+        "context": "counter",
+        "dir": 0,
+        "startup": 3,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 32000,
+          "y": 28160,
+          "h": 40960,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 90,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 30,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 12,
+        "starterProration": 20,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 60,
+        "breakPower": 45,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "dash",
+            "to": -1,
+            "dir": 1,
+            "category": "dashBridge",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 25
+          }
+        ],
+        "pose": "hero.lin-lan.pose.counter.warden-counter"
+      },
+      {
+        "id": "whirlpool-guard",
+        "name": "Whirlpool Guard",
+        "category": "special",
+        "context": "special",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3,
+          2,
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 0,
+          "w": 34816,
+          "y": 15360,
+          "h": 56320,
+          "depth": 11776
+        },
+        "hurtbox": "standing",
+        "damage": 64,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 28,
+          "push": 1024,
+          "lift": 2560,
+          "airPop": 2048,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 25,
+        "guardCost": 24,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [
+          0
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          1,
+          6
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 32,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "handoffAirborne"
+        ],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.lin-lan.pose.special.whirlpool-guard"
+      },
+      {
+        "id": "crossing-wake",
+        "name": "Crossing Wake",
+        "category": "special",
+        "context": "special",
+        "dir": 1,
+        "startup": 12,
+        "active": [
+          8
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 30720,
+          "y": 25600,
+          "h": 43520,
+          "depth": 11264
+        },
+        "hurtbox": "standing",
+        "damage": 62,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 3328,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [
+          1
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 31,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 20,
+            "forward": 1536,
+            "depth": 512,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.lin-lan.pose.special.crossing-wake"
+      },
+      {
+        "id": "wardens-lock",
+        "name": "Reed Warden's Lock",
+        "category": "special",
+        "context": "special",
+        "dir": 2,
+        "startup": 4,
+        "active": [
+          8
+        ],
+        "recovery": 32,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 29440,
+          "y": 25600,
+          "h": 46080,
+          "depth": 10752
+        },
+        "hurtbox": "standing",
+        "damage": 28,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 30,
+          "push": 256,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [
+          2
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          1,
+          9
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 120,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": {
+          "to": 19,
+          "large": -1,
+          "unarmed": false
+        },
+        "tags": [],
+        "links": [],
+        "pose": "hero.lin-lan.pose.special.wardens-lock"
+      },
+      {
+        "id": "wardens-takedown",
+        "name": "Warden's Takedown",
+        "category": "special",
+        "context": "script",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3,
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 35840,
+          "y": 0,
+          "h": 56320,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 60,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1024,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.special.wardens-takedown"
+      },
+      {
+        "id": "still-water",
+        "name": "Still Water, Open Passage",
+        "category": "ultimate",
+        "context": "ultimate",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3,
+          3,
+          3,
+          4,
+          8
+        ],
+        "recovery": 40,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": -15360,
+          "w": 66560,
+          "y": 10240,
+          "h": 64000,
+          "depth": 17920
+        },
+        "hurtbox": "standing",
+        "damage": 240,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 4096,
+          "lift": 1536,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 40,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [
+          0
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 120,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.ultimate.still-water"
+      },
+      {
+        "id": "reed-clasp",
+        "name": "Reed Clasp",
+        "category": "grab",
+        "context": "grab",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          2
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 5120,
+          "w": 24576,
+          "y": 30720,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 0,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 6,
+            "forward": 512,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.lin-lan.pose.grab.reed-clasp"
+      },
+      {
+        "id": "joint-press",
+        "name": "Joint Press",
+        "category": "grabStrike",
+        "context": "grabExtension",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3
+        ],
+        "recovery": 10,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 20480,
+          "y": 25600,
+          "h": 30720,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 11,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.lin-lan.pose.grabStrike.joint-press"
+      },
+      {
+        "id": "open-water-release",
+        "name": "Open-Water Release",
+        "category": "grabStrike",
+        "context": "grabRelease",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 30720,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "handoffStagger"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.grabStrike.open-water-release"
+      },
+      {
+        "id": "mooring-turn",
+        "name": "Mooring Turn",
+        "category": "throw",
+        "context": "grabThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 25600,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 1536,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 40,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "bodyProjectile",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.throw.mooring-turn"
+      },
+      {
+        "id": "backwater-turn",
+        "name": "Backwater Turn",
+        "category": "throw",
+        "context": "grabThrow",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 25600,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 54,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 1792,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 40,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 27,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "bodyProjectile",
+          "terminalKnockdown",
+          "throwBack"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.throw.backwater-turn"
+      },
+      {
+        "id": "confluence-strike",
+        "name": "Confluence Strike",
+        "category": "team",
+        "context": "team",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 43520,
+          "y": 10240,
+          "h": 66560,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 140,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 2560,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 70,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "teamFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.lin-lan.pose.team.confluence-strike"
+      }
+    ],
+    "recipes": [
+      {
+        "id": "foundation",
+        "name": "Foundation",
+        "family": "foundation",
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              2
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "aerial-conversion",
+        "name": "Aerial conversion",
+        "family": "aerial",
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "jump": true,
+            "any": []
+          },
+          {
+            "jump": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              8
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "low-to-ground",
+        "name": "Low to ground",
+        "family": "ground",
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              14
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              10
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              11,
+              12
+            ]
+          }
+        ],
+        "counterHit": true
+      }
+    ],
+    "showcases": [
+      {
+        "id": "ripple-to-tide",
+        "name": "Ripple to Tide",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "elbow-into-whirlpool",
+        "name": "Elbow into Whirlpool Guard",
+        "meter": 50,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heron-relay",
+        "name": "Heron Relay",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": true,
+            "team": false,
+            "any": []
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -46178,6 +48597,4157 @@ export const ENEMY_DATA: readonly HeroDef[] = [
     ],
     "recipes": [],
     "art": "veteran"
+  },
+  {
+    "id": "bikecpt",
+    "name": "Nadia Sorel",
+    "bodyWidth": 64,
+    "tags": [],
+    "actions": [
+      {
+        "id": "nadia-swing",
+        "name": "Baton Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 15,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.bikecpt.pose.standing.nadia-swing"
+      },
+      {
+        "id": "nadia-backhand",
+        "name": "Backhand Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 17,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.bikecpt.pose.standing.nadia-backhand"
+      },
+      {
+        "id": "nadia-low-kick",
+        "name": "Low Kick",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 28,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.bikecpt.pose.low.nadia-low-kick"
+      },
+      {
+        "id": "nadia-check",
+        "name": "Shoulder Check",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 13,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.bikecpt.pose.standing.nadia-check"
+      }
+    ],
+    "recipes": [],
+    "art": "bikecpt"
+  },
+  {
+    "id": "bikeint",
+    "name": "Bike Interceptor",
+    "bodyWidth": 66,
+    "tags": [],
+    "actions": [
+      {
+        "id": "int-swing",
+        "name": "Baton Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.bikeint.pose.standing.int-swing"
+      },
+      {
+        "id": "int-backhand",
+        "name": "Backhand Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 13,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.bikeint.pose.standing.int-backhand"
+      },
+      {
+        "id": "int-barge",
+        "name": "Shoulder Barge",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.bikeint.pose.standing.int-barge"
+      },
+      {
+        "id": "int-low-kick",
+        "name": "Low Kick",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 26,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.bikeint.pose.low.int-low-kick"
+      }
+    ],
+    "recipes": [],
+    "art": "bikeint"
+  },
+  {
+    "id": "cargoctl",
+    "name": "Cargo Controller",
+    "bodyWidth": 82,
+    "tags": [],
+    "actions": [
+      {
+        "id": "cargo-hook-pull",
+        "name": "Cargo Hook Pull",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 10240,
+          "w": 43520,
+          "y": 20480,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 24,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 2560,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cargoctl.pose.standing.cargo-hook-pull"
+      },
+      {
+        "id": "rope-lash",
+        "name": "Rope Lash",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 40960,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 28,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cargoctl.pose.low.rope-lash"
+      },
+      {
+        "id": "cargo-ram",
+        "name": "Shoulder Ram",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 4,
+            "to": 18,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cargoctl.pose.standing.cargo-ram"
+      },
+      {
+        "id": "overhead-hook",
+        "name": "Overhead Hook",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 22,
+        "active": [
+          4
+        ],
+        "recovery": 26,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 38400,
+          "y": 25600,
+          "h": 51200,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 56,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1280,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 14,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 28,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cargoctl.pose.standing.overhead-hook"
+      },
+      {
+        "id": "winch-heave",
+        "name": "Winch Heave",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 30,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "objective"
+        ],
+        "links": [],
+        "pose": "enemy.cargoctl.pose.standing.winch-heave"
+      }
+    ],
+    "recipes": [],
+    "art": "cargoctl"
+  },
+  {
+    "id": "cassian",
+    "name": "Cassian Rook",
+    "bodyWidth": 78,
+    "tags": [],
+    "actions": [
+      {
+        "id": "cassian-check",
+        "name": "Baton Check",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 30720,
+          "h": 33280,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.standing.cassian-check"
+      },
+      {
+        "id": "cassian-crack",
+        "name": "Downward Crack",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 15,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 30720,
+          "h": 46080,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.standing.cassian-crack"
+      },
+      {
+        "id": "guard-drive",
+        "name": "Guard Drive",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 13,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 40960,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 24,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.standing.guard-drive"
+      },
+      {
+        "id": "cassian-backhand",
+        "name": "Backhand Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 30720,
+          "h": 33280,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.standing.cassian-backhand"
+      },
+      {
+        "id": "body-counter",
+        "name": "Body Counter",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 40960,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "impact"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.standing.body-counter"
+      },
+      {
+        "id": "toll-sweep",
+        "name": "Low Sweep",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 15,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 38400,
+          "y": 0,
+          "h": 20480,
+          "depth": 9728
+        },
+        "hurtbox": "low",
+        "damage": 40,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.low.toll-sweep"
+      },
+      {
+        "id": "toll-clinch",
+        "name": "Toll Clinch",
+        "category": "grab",
+        "context": "script",
+        "dir": 0,
+        "startup": 20,
+        "active": [
+          3
+        ],
+        "recovery": 32,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 25600,
+          "h": 43520,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": {
+          "hold": 40,
+          "escapeFrom": 14,
+          "escapeWindow": 12,
+          "restraint": 0
+        },
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 18,
+            "forward": 256,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "rescueInterruptible"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.grab.toll-clinch"
+      },
+      {
+        "id": "cassian-counter",
+        "name": "Tollmaster's Counter",
+        "category": "counter",
+        "context": "counter",
+        "dir": 0,
+        "startup": 4,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 29440,
+          "y": 20480,
+          "h": 46080,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 56,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 28,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.counter.cassian-counter"
+      },
+      {
+        "id": "deck-entry",
+        "name": "Deck Entry",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 24,
+        "active": [
+          3,
+          8,
+          3
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 10,
+            "to": 34,
+            "forward": 1536,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.standing.deck-entry"
+      },
+      {
+        "id": "winch-crank",
+        "name": "Pull the Emergency Gate",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 30,
+        "active": [
+          40
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "objective"
+        ],
+        "links": [],
+        "pose": "enemy.cassian.pose.standing.winch-crank"
+      }
+    ],
+    "recipes": [],
+    "art": "cassian"
+  },
+  {
+    "id": "ferryfeint",
+    "name": "Ferry Feinter",
+    "bodyWidth": 64,
+    "tags": [],
+    "actions": [
+      {
+        "id": "delayed-swing",
+        "name": "Delayed Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.ferryfeint.pose.standing.delayed-swing"
+      },
+      {
+        "id": "feint-jab",
+        "name": "Counter Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 38400,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.ferryfeint.pose.standing.feint-jab"
+      }
+    ],
+    "recipes": [],
+    "art": "ferryfeint"
+  },
+  {
+    "id": "lockcpt",
+    "name": "Lockdown Captain",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "palm-shove",
+        "name": "Palm Shove",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.lockcpt.pose.standing.palm-shove"
+      },
+      {
+        "id": "hook-punch",
+        "name": "Hook Punch",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.lockcpt.pose.standing.hook-punch"
+      },
+      {
+        "id": "captain-trip",
+        "name": "Trip",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 28,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.lockcpt.pose.low.captain-trip"
+      },
+      {
+        "id": "push-kick",
+        "name": "Push Kick",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.lockcpt.pose.standing.push-kick"
+      },
+      {
+        "id": "lockdown-order",
+        "name": "Two-Lane Order",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 40,
+        "active": [
+          1
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "command"
+        ],
+        "links": [],
+        "pose": "enemy.lockcpt.pose.standing.lockdown-order"
+      }
+    ],
+    "recipes": [],
+    "art": "lockcpt"
+  },
+  {
+    "id": "relaylt",
+    "name": "Ivo Strand",
+    "bodyWidth": 64,
+    "tags": [],
+    "actions": [
+      {
+        "id": "ivo-jab",
+        "name": "Quick Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 9,
+        "active": [
+          3
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 38400,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.relaylt.pose.standing.ivo-jab"
+      },
+      {
+        "id": "ivo-slap",
+        "name": "Head Slap",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.relaylt.pose.standing.ivo-slap"
+      },
+      {
+        "id": "ivo-low-kick",
+        "name": "Low Kick",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 28,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.relaylt.pose.low.ivo-low-kick"
+      },
+      {
+        "id": "relay-commit",
+        "name": "Relay Commit",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 30,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "objective"
+        ],
+        "links": [],
+        "pose": "enemy.relaylt.pose.standing.relay-commit"
+      }
+    ],
+    "recipes": [],
+    "art": "relaylt"
+  },
+  {
+    "id": "rw-ada",
+    "name": "Ada Kerr",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-ada-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-ada.pose.standing.rw-ada-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-ada"
+  },
+  {
+    "id": "rw-gufen",
+    "name": "Gu Fen",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-gufen-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-gufen.pose.standing.rw-gufen-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-gufen"
+  },
+  {
+    "id": "rw-heping",
+    "name": "He Ping",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-heping-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-heping.pose.standing.rw-heping-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-heping"
+  },
+  {
+    "id": "rw-luqing",
+    "name": "Lu Qing",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-luqing-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-luqing.pose.standing.rw-luqing-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-luqing"
+  },
+  {
+    "id": "rw-makun",
+    "name": "Ma Kun",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-makun-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-makun.pose.standing.rw-makun-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-makun"
+  },
+  {
+    "id": "rw-medic",
+    "name": "Council Medic",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-medic-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-medic.pose.standing.rw-medic-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-medic"
+  },
+  {
+    "id": "rw-officer",
+    "name": "Council Custody Officer",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-officer-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-officer.pose.standing.rw-officer-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-officer"
+  },
+  {
+    "id": "rw-peng",
+    "name": "Peng Shou",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-peng-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-peng.pose.standing.rw-peng-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-peng"
+  },
+  {
+    "id": "rw-steward",
+    "name": "Council Steward",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-steward-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-steward.pose.standing.rw-steward-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-steward"
+  },
+  {
+    "id": "rw-taoyu",
+    "name": "Tao Xiaoyu",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-taoyu-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-taoyu.pose.standing.rw-taoyu-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-taoyu"
+  },
+  {
+    "id": "rw-yubo",
+    "name": "Grandpa Yu",
+    "bodyWidth": 56,
+    "tags": [],
+    "actions": [
+      {
+        "id": "rw-yubo-wait",
+        "name": "Waiting",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 1,
+        "active": [
+          1
+        ],
+        "recovery": 1,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.rw-yubo.pose.standing.rw-yubo-wait"
+      }
+    ],
+    "recipes": [],
+    "art": "rw-yubo"
+  },
+  {
+    "id": "signalrunner",
+    "name": "Signal Runner",
+    "bodyWidth": 60,
+    "tags": [],
+    "actions": [
+      {
+        "id": "runner-slap",
+        "name": "Quick Slap",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 9,
+        "active": [
+          3
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 38400,
+          "h": 25600,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 22,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 14,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 11,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.signalrunner.pose.standing.runner-slap"
+      },
+      {
+        "id": "runner-kick",
+        "name": "Hit-and-Run Kick",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.signalrunner.pose.standing.runner-kick"
+      },
+      {
+        "id": "relay-signal",
+        "name": "Relay Signal",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 30,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "objective"
+        ],
+        "links": [],
+        "pose": "enemy.signalrunner.pose.standing.relay-signal"
+      }
+    ],
+    "recipes": [],
+    "art": "signalrunner"
+  },
+  {
+    "id": "tollenforcer",
+    "name": "Toll Enforcer",
+    "bodyWidth": 80,
+    "tags": [],
+    "actions": [
+      {
+        "id": "toll-crack",
+        "name": "Baton Crack",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.tollenforcer.pose.standing.toll-crack"
+      },
+      {
+        "id": "shield-shove",
+        "name": "Shield Shove",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.tollenforcer.pose.standing.shield-shove"
+      },
+      {
+        "id": "shield-bash",
+        "name": "Shield Bash",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.tollenforcer.pose.standing.shield-bash"
+      },
+      {
+        "id": "toll-low",
+        "name": "Low Baton Swing",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 30,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.tollenforcer.pose.low.toll-low"
+      }
+    ],
+    "recipes": [],
+    "art": "tollenforcer"
+  },
+  {
+    "id": "tollenforcer-elite",
+    "name": "Toll Enforcer Veteran",
+    "bodyWidth": 80,
+    "tags": [],
+    "actions": [
+      {
+        "id": "toll-crack",
+        "name": "Baton Crack",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 30720,
+          "h": 33280,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.tollenforcer-elite.pose.standing.toll-crack"
+      },
+      {
+        "id": "shield-shove",
+        "name": "Shield Shove",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.tollenforcer-elite.pose.standing.shield-shove"
+      },
+      {
+        "id": "shield-bash",
+        "name": "Shield Bash",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.tollenforcer-elite.pose.standing.shield-bash"
+      },
+      {
+        "id": "toll-low",
+        "name": "Low Baton Swing",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 30,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.tollenforcer-elite.pose.low.toll-low"
+      }
+    ],
+    "recipes": [],
+    "art": "tollenforcer"
+  },
+  {
+    "id": "winchlt",
+    "name": "Hu Dagang",
+    "bodyWidth": 86,
+    "tags": [],
+    "actions": [
+      {
+        "id": "crank-swing",
+        "name": "Crank Swing",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 38400,
+          "y": 30720,
+          "h": 33280,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.winchlt.pose.standing.crank-swing"
+      },
+      {
+        "id": "hu-barge",
+        "name": "Shoulder Barge",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 4,
+            "to": 18,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.winchlt.pose.standing.hu-barge"
+      },
+      {
+        "id": "crank-overhead",
+        "name": "Overhead Crank",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 22,
+        "active": [
+          4
+        ],
+        "recovery": 26,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 35840,
+          "y": 25600,
+          "h": 51200,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 60,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1280,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 14,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.winchlt.pose.standing.crank-overhead"
+      },
+      {
+        "id": "winch-commit",
+        "name": "Winch Commit",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 30,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "objective"
+        ],
+        "links": [],
+        "pose": "enemy.winchlt.pose.standing.winch-commit"
+      }
+    ],
+    "recipes": [],
+    "art": "winchlt"
   }
 ];
 
@@ -54809,6 +61379,1612 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "rival": null,
     "noncombatant": false,
     "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 560,
+    "walkX": 819,
+    "walkZ": 614,
+    "perception": 8,
+    "ring": 81920,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 20,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "nadia-swing",
+        "threat": 12,
+        "cooldown": 80,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "nadia-backhand",
+        "threat": 12,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "nadia-low-kick",
+        "threat": 10,
+        "cooldown": 120,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "nadia-check",
+        "threat": 12,
+        "cooldown": 140,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": {
+      "kind": 1,
+      "stability": 150,
+      "share": 60,
+      "speed": 4352,
+      "warn": 70,
+      "rest": 90,
+      "damage": 45,
+      "push": 2560,
+      "lane": 15360
+    },
+    "rival": null,
+    "noncombatant": false,
+    "custody": "key",
+    "resolve": 420,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 260,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 8,
+    "ring": 81920,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 4,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 20,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 22,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "int-swing",
+        "threat": 12,
+        "cooldown": 90,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "int-backhand",
+        "threat": 12,
+        "cooldown": 120,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "int-barge",
+        "threat": 12,
+        "cooldown": 150,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "int-low-kick",
+        "threat": 10,
+        "cooldown": 130,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 45,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": {
+      "kind": 1,
+      "stability": 110,
+      "share": 60,
+      "speed": 4096,
+      "warn": 70,
+      "rest": 100,
+      "damage": 40,
+      "push": 2560,
+      "lane": 15360
+    },
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 440,
+    "walkX": 563,
+    "walkZ": 461,
+    "perception": 6,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 4,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 20,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 20,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "cargo-hook-pull",
+        "threat": 14,
+        "cooldown": 120,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "rope-lash",
+        "threat": 10,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "cargo-ram",
+        "threat": 14,
+        "cooldown": 160,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "overhead-hook",
+        "threat": 20,
+        "cooldown": 240,
+        "minDifficulty": 2,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 40,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "boss",
+    "health": 2600,
+    "walkX": 717,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "boss",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": true,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 170,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": {
+      "kind": 1,
+      "stability": 200,
+      "share": 60,
+      "speed": 4352,
+      "warn": 80,
+      "rest": 100,
+      "damage": 55,
+      "push": 3072,
+      "lane": 17920
+    },
+    "rival": null,
+    "noncombatant": false,
+    "custody": "key",
+    "boss": {
+      "flinchCap": 3,
+      "budgets": {
+        "stun": 70,
+        "juggle": 70
+      },
+      "stagger": {
+        "telegraph": 30,
+        "duration": 300,
+        "reentry": 40
+      },
+      "transition": {
+        "grace": 180,
+        "carryCap": 120,
+        "shift": 100
+      },
+      "share": 40,
+      "surrender": 25,
+      "capture": true,
+      "phases": [
+        {
+          "name": "Mounted Toll Run",
+          "from": 100,
+          "resolve": 260,
+          "look": 1,
+          "weapon": "",
+          "counter": false,
+          "breaker": false,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "cassian-check",
+              "threat": 16,
+              "cooldown": 100,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "ride",
+          "barrier": {
+            "passes": 6,
+            "entry": "deck-entry"
+          }
+        },
+        {
+          "name": "Deck Counter-Control",
+          "from": 65,
+          "resolve": 320,
+          "look": 2,
+          "weapon": "",
+          "counter": true,
+          "breaker": false,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "tollbaton-flick",
+              "threat": 18,
+              "cooldown": 100,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "tollbaton-check",
+              "threat": 18,
+              "cooldown": 120,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "tollbaton-low",
+              "threat": 18,
+              "cooldown": 160,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "cassian-check",
+              "threat": 16,
+              "cooldown": 90,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 2,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "guard-drive",
+              "threat": 16,
+              "cooldown": 140,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "body-counter",
+              "threat": 20,
+              "cooldown": 200,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "toll-sweep",
+              "threat": 20,
+              "cooldown": 180,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "toll-clinch",
+              "threat": 28,
+              "cooldown": 300,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            }
+          ],
+          "armed": "toll-baton",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "none",
+          "withdraw": true
+        },
+        {
+          "name": "The Last Tollgate",
+          "from": 30,
+          "resolve": 340,
+          "look": 3,
+          "weapon": "",
+          "counter": true,
+          "breaker": true,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "emergency-gate",
+          "attacks": [
+            {
+              "action": "cassian-check",
+              "threat": 14,
+              "cooldown": 80,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "cassian-backhand",
+              "threat": 18,
+              "cooldown": 120,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "guard-drive",
+              "threat": 16,
+              "cooldown": 140,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "toll-sweep",
+              "threat": 20,
+              "cooldown": 180,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "toll-clinch",
+              "threat": 28,
+              "cooldown": 280,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "none",
+          "deviceBelow": 25
+        }
+      ]
+    }
+  },
+  {
+    "role": "elite",
+    "health": 320,
+    "walkX": 819,
+    "walkZ": 614,
+    "perception": 8,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 20,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 18,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "delayed-swing",
+        "threat": 16,
+        "cooldown": 100,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 8,
+        "feintDelay": 26
+      },
+      {
+        "action": "feint-jab",
+        "threat": 10,
+        "cooldown": 90,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 35,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "commander",
+    "health": 420,
+    "walkX": 666,
+    "walkZ": 512,
+    "perception": 8,
+    "ring": 87040,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 18,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "palm-shove",
+        "threat": 12,
+        "cooldown": 100,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "hook-punch",
+        "threat": 12,
+        "cooldown": 90,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "captain-trip",
+        "threat": 12,
+        "cooldown": 140,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "push-kick",
+        "threat": 14,
+        "cooldown": 150,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 35,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [
+      {
+        "kind": 1,
+        "action": "lockdown-order",
+        "threat": 18,
+        "cooldown": 600,
+        "minDifficulty": 0,
+        "frames": 300
+      }
+    ],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "flanker",
+    "health": 520,
+    "walkX": 922,
+    "walkZ": 666,
+    "perception": 8,
+    "ring": 81920,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 16,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "ivo-jab",
+        "threat": 10,
+        "cooldown": 70,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "ivo-slap",
+        "threat": 12,
+        "cooldown": 100,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "ivo-low-kick",
+        "threat": 10,
+        "cooldown": 120,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "key",
+    "resolve": 380,
+    "escape": {
+      "below": 35,
+      "asset": "relay",
+      "warn": 60
+    },
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 100,
+    "walkX": 768,
+    "walkZ": 512,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": true,
+    "boss": null
+  },
+  {
+    "role": "flanker",
+    "health": 200,
+    "walkX": 1152,
+    "walkZ": 768,
+    "perception": 8,
+    "ring": 87040,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 6,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 10,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 25,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "runner-slap",
+        "threat": 8,
+        "cooldown": 70,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "runner-kick",
+        "threat": 10,
+        "cooldown": 120,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 50,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 360,
+    "walkX": 640,
+    "walkZ": 512,
+    "perception": 6,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "toll-crack",
+        "threat": 12,
+        "cooldown": 80,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "shield-shove",
+        "threat": 10,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "shield-bash",
+        "threat": 14,
+        "cooldown": 160,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "toll-low",
+        "threat": 12,
+        "cooldown": 140,
+        "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [
+      {
+        "id": "crate-shield",
+        "name": "Crate-Lid Shield",
+        "guard": 140,
+        "benefit": 0,
+        "stagger": 50
+      }
+    ],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 400,
+    "walkX": 640,
+    "walkZ": 512,
+    "perception": 6,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "toll-crack",
+        "threat": 12,
+        "cooldown": 80,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "shield-shove",
+        "threat": 10,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "shield-bash",
+        "threat": 14,
+        "cooldown": 160,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "toll-low",
+        "threat": 12,
+        "cooldown": 140,
+        "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [
+      {
+        "id": "crate-shield",
+        "name": "Crate-Lid Shield",
+        "guard": 140,
+        "benefit": 0,
+        "stagger": 50
+      }
+    ],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 680,
+    "walkX": 563,
+    "walkZ": 461,
+    "perception": 6,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "crank-swing",
+        "threat": 14,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "hu-barge",
+        "threat": 14,
+        "cooldown": 150,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "crank-overhead",
+        "threat": 20,
+        "cooldown": 220,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "key",
+    "resolve": 480,
+    "escape": {
+      "below": 35,
+      "asset": "winch",
+      "warn": 70
+    },
+    "boss": null
   }
 ];
 
@@ -55042,7 +63218,33 @@ export const ENEMY_VARIANTS: Readonly<Record<string, readonly (readonly [string,
       "veteran-elite",
       4
     ]
-  ]
+  ],
+  "bikecpt": [],
+  "bikeint": [],
+  "cargoctl": [],
+  "cassian": [],
+  "ferryfeint": [],
+  "lockcpt": [],
+  "relaylt": [],
+  "rw-ada": [],
+  "rw-gufen": [],
+  "rw-heping": [],
+  "rw-luqing": [],
+  "rw-makun": [],
+  "rw-medic": [],
+  "rw-officer": [],
+  "rw-peng": [],
+  "rw-steward": [],
+  "rw-taoyu": [],
+  "rw-yubo": [],
+  "signalrunner": [],
+  "tollenforcer": [
+    [
+      "tollenforcer-elite",
+      2
+    ]
+  ],
+  "winchlt": []
 };
 
 export const WEAPON_DATA: readonly WeaponDef[] = [
@@ -70324,6 +78526,2398 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
         ]
       }
     ]
+  },
+  {
+    "id": "citrus-barley-tea",
+    "name": "Citrus Barley Tea",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 40,
+      "meter": 0,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "citrus-barley-tea-toss",
+        "name": "Citrus Barley Tea Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.citrus-barley-tea.pose.weaponThrow.citrus-barley-tea-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "fish-rice-bowl",
+    "name": "Fish and Rice Bowl",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 250,
+      "defense": 0,
+      "meter": 0,
+      "eat": 40
+    },
+    "actions": [
+      {
+        "id": "fish-rice-bowl-toss",
+        "name": "Fish and Rice Bowl Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.fish-rice-bowl.pose.weaponThrow.fish-rice-bowl-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "mooring-hook",
+    "name": "Mooring Hook",
+    "class": "temporaryMelee",
+    "hands": 2,
+    "debris": "none",
+    "melee": true,
+    "integrity": {
+      "deflect": 4,
+      "max": 150,
+      "worn": 100,
+      "critical": 40,
+      "hit": 5,
+      "guard": 3,
+      "clash": 8,
+      "throw": 20
+    },
+    "gripResistance": 45,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 10,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 3328,
+      "lift": 256,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [
+      "cargo"
+    ],
+    "bossOnly": false,
+    "art": {
+      "fire": "quarry-hookstaff",
+      "lin-lan": "quarry-hookstaff",
+      "mountain": "quarry-hookstaff",
+      "river": "quarry-hookstaff",
+      "wind": "quarry-hookstaff"
+    },
+    "never": [
+      "civilian",
+      "custody",
+      "boss",
+      "mount",
+      "ferry",
+      "protected"
+    ],
+    "pulls": [
+      "light-barrier",
+      "line",
+      "cargo"
+    ],
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "mooring-sweep",
+        "name": "Mooring Sweep",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          5
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 53760,
+          "y": 15360,
+          "h": 40960,
+          "depth": 10752
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 24,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 40,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "weapon.mooring-hook.pose.standing.mooring-sweep"
+      },
+      {
+        "id": "mooring-check",
+        "name": "Pole Check",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 56320,
+          "y": 35840,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 1536,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.mooring-hook.pose.standing.mooring-check"
+      },
+      {
+        "id": "mooring-pull",
+        "name": "Mooring Pull",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 2,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 15360,
+          "w": 51200,
+          "y": 15360,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 26,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 55,
+        "breakPower": 15,
+        "pull": 2560,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.mooring-hook.pose.standing.mooring-pull"
+      },
+      {
+        "id": "mooring-low",
+        "name": "Low Mooring Line",
+        "category": "low",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 12,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 3840,
+          "w": 51200,
+          "y": 0,
+          "h": 20480,
+          "depth": 10752
+        },
+        "hurtbox": "low",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 768,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 18,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "weapon.mooring-hook.pose.low.mooring-low"
+      },
+      {
+        "id": "mooring-air",
+        "name": "Falling Mooring Hook",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 12,
+        "landing": true,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 46080,
+          "y": -2560,
+          "h": 38400,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 1280,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 12,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.mooring-hook.pose.aerial.mooring-air"
+      },
+      {
+        "id": "mooring-ground",
+        "name": "Pinning Hook",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 2560,
+          "w": 46080,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "weapon.mooring-hook.pose.ground.mooring-ground"
+      },
+      {
+        "id": "mooring-throw",
+        "name": "Mooring Hook Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          1
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 33280,
+          "y": 30720,
+          "h": 10240,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 45,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1536,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.mooring-hook.pose.weaponThrow.mooring-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "peanut-sesame-crisp",
+    "name": "Peanut Sesame Crisp",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 0,
+      "meter": 40,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "peanut-sesame-crisp-toss",
+        "name": "Peanut Sesame Crisp Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.peanut-sesame-crisp.pose.weaponThrow.peanut-sesame-crisp-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "reedwater-lunchbox",
+    "name": "Reedwater Lunchbox",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 150,
+      "defense": 25,
+      "meter": 20,
+      "eat": 50
+    },
+    "actions": [
+      {
+        "id": "reedwater-lunchbox-toss",
+        "name": "Reedwater Lunchbox Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.reedwater-lunchbox.pose.weaponThrow.reedwater-lunchbox-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "restraint-baton",
+    "name": "Short Restraint Baton",
+    "class": "temporaryMelee",
+    "hands": 1,
+    "debris": "none",
+    "melee": true,
+    "integrity": {
+      "deflect": 4,
+      "max": 90,
+      "worn": 60,
+      "critical": 25,
+      "hit": 5,
+      "guard": 3,
+      "clash": 9,
+      "throw": 20
+    },
+    "gripResistance": 35,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": true,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 4096,
+      "lift": 768,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "art": {
+      "fire": "road-baton",
+      "lin-lan": "road-baton",
+      "mountain": "road-baton",
+      "river": "road-baton",
+      "wind": "road-baton"
+    },
+    "never": [
+      "civilian",
+      "custody",
+      "boss",
+      "mount",
+      "ferry",
+      "protected"
+    ],
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "restraint-flick",
+        "name": "Restraint Flick",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3
+        ],
+        "recovery": 11,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 35840,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 28,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 35,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "weapon.restraint-baton.pose.standing.restraint-flick"
+      },
+      {
+        "id": "restraint-check",
+        "name": "Side-Handle Check",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 28160,
+          "h": 28160,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 1536,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 24,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.restraint-baton.pose.standing.restraint-check"
+      },
+      {
+        "id": "restraint-jab",
+        "name": "Interrupting Tap",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 4,
+        "active": [
+          3
+        ],
+        "recovery": 11,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 32000,
+          "y": 38400,
+          "h": 17920,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 24,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 12,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.restraint-baton.pose.standing.restraint-jab"
+      },
+      {
+        "id": "restraint-low",
+        "name": "Knee Check",
+        "category": "low",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 28,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "weapon.restraint-baton.pose.low.restraint-low"
+      },
+      {
+        "id": "restraint-air",
+        "name": "Falling Check",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          4
+        ],
+        "recovery": 10,
+        "landing": true,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 30720,
+          "y": -2560,
+          "h": 38400,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 12,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.restraint-baton.pose.aerial.restraint-air"
+      },
+      {
+        "id": "restraint-ground",
+        "name": "Guard Pin",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 15,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 17920,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "weapon.restraint-baton.pose.ground.restraint-ground"
+      },
+      {
+        "id": "restraint-throw",
+        "name": "Short Restraint Baton Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 0,
+          "w": 17920,
+          "y": 30720,
+          "h": 12800,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 28,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1280,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.restraint-baton.pose.weaponThrow.restraint-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "rw-bag",
+    "name": "Seized Travel Bag",
+    "class": "recoverableThrown",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 40,
+      "worn": 30,
+      "critical": 10,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 30,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "rw-bag-toss",
+        "name": "Seized Travel Bag Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.rw-bag.pose.weaponThrow.rw-bag-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "rw-mooring-line",
+    "name": "Cut Mooring Line",
+    "class": "recoverableThrown",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 40,
+      "worn": 30,
+      "critical": 10,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 30,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "rw-mooring-line-toss",
+        "name": "Cut Mooring Line Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.rw-mooring-line.pose.weaponThrow.rw-mooring-line-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "rw-permits",
+    "name": "Forged Toll Permits",
+    "class": "recoverableThrown",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 40,
+      "worn": 30,
+      "critical": 10,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 30,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "rw-permits-toss",
+        "name": "Forged Toll Permits Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.rw-permits.pose.weaponThrow.rw-permits-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "toll-baton",
+    "name": "Toll Baton",
+    "class": "temporaryMelee",
+    "hands": 1,
+    "debris": "none",
+    "melee": true,
+    "integrity": {
+      "deflect": 4,
+      "max": 120,
+      "worn": 80,
+      "critical": 30,
+      "hit": 5,
+      "guard": 3,
+      "clash": 9,
+      "throw": 20
+    },
+    "gripResistance": 50,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 4096,
+      "lift": 768,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": true,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "tollbaton-flick",
+        "name": "Toll Flick",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 32000,
+          "y": 35840,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 30,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "weapon.toll-baton.pose.standing.tollbaton-flick"
+      },
+      {
+        "id": "tollbaton-check",
+        "name": "Toll Check",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 15,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 3840,
+          "w": 33280,
+          "y": 28160,
+          "h": 28160,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 1792,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.toll-baton.pose.standing.tollbaton-check"
+      },
+      {
+        "id": "tollbaton-jab",
+        "name": "Toll Jab",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 5,
+        "active": [
+          3
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 34560,
+          "y": 38400,
+          "h": 17920,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.toll-baton.pose.standing.tollbaton-jab"
+      },
+      {
+        "id": "tollbaton-low",
+        "name": "Toll Sweep",
+        "category": "low",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 15,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 33280,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 34,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "weapon.toll-baton.pose.low.tollbaton-low"
+      },
+      {
+        "id": "tollbaton-air",
+        "name": "Toll Drop",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          4
+        ],
+        "recovery": 10,
+        "landing": true,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": -2560,
+          "h": 38400,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 12,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.toll-baton.pose.aerial.tollbaton-air"
+      },
+      {
+        "id": "tollbaton-ground",
+        "name": "Toll Pin",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 9,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 35840,
+          "y": 0,
+          "h": 17920,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "weapon.toll-baton.pose.ground.tollbaton-ground"
+      },
+      {
+        "id": "tollbaton-throw",
+        "name": "Toll Baton Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 0,
+          "w": 17920,
+          "y": 30720,
+          "h": 12800,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1280,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.toll-baton.pose.weaponThrow.tollbaton-throw"
+      }
+    ],
+    "affinity": []
   }
 ];
 
@@ -86353,6 +96947,2271 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "scenery": null,
     "objectives": null,
     "grade": null
+  },
+  {
+    "id": "lab-m33-reed-warden",
+    "name": "M33 Lab: Reed Warden",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 1500,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 1900,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2300,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m33-arsenal",
+    "name": "M33 Lab: Custody Arsenal",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "relaylt",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2700,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "rw-permits",
+          "x": 1100,
+          "z": 980
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 760,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "light-barrier"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "light-barrier"
+        },
+        {
+          "x": 1800,
+          "z": 980,
+          "hw": 80,
+          "hd": 14,
+          "h": 40,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "line"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "mooring-line"
+        },
+        {
+          "x": 2200,
+          "z": 700,
+          "hw": 40,
+          "hd": 20,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "ring-buoy"
+        }
+      ],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 3000,
+          "z0": 860,
+          "x1": 400,
+          "z1": 860,
+          "hw": 80,
+          "hd": 60,
+          "h": 160,
+          "start": 300,
+          "rest": 400,
+          "warn": 100,
+          "active": 90,
+          "damage": 60,
+          "redirect": "cargo",
+          "cycles": 0,
+          "tags": [
+            "cargo"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "zones": [
+      {
+        "id": "market-stalls",
+        "kits": [
+          "rw-gufen",
+          "rw-yubo"
+        ],
+        "x": 1700,
+        "z": 960,
+        "start": 3000,
+        "speed": 2.5,
+        "route": [
+          {
+            "x": 1200,
+            "z": 980
+          },
+          {
+            "x": 300,
+            "z": 980
+          }
+        ],
+        "timeout": 1500
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-restraint",
+    "name": "M33 Lab: Restraint",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "relaylt",
+            "x": 1600,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-tollenforcer",
+    "name": "M33 Trial: Toll Enforcer",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2100,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "citrus-barley-tea",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "zone": 0,
+          "kind": "intimidate",
+          "x": 1600,
+          "z": 900,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 360,
+          "kits": [
+            "tollenforcer"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "zones": [
+      {
+        "id": "market-stalls",
+        "kits": [
+          "rw-gufen",
+          "rw-yubo"
+        ],
+        "x": 1700,
+        "z": 960,
+        "start": 240,
+        "speed": 2.5,
+        "route": [
+          {
+            "x": 1200,
+            "z": 980
+          },
+          {
+            "x": 300,
+            "z": 980
+          }
+        ],
+        "timeout": 1500
+      }
+    ]
+  },
+  {
+    "id": "lab-m33-signalrunner",
+    "name": "M33 Trial: Signal Runner",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "signalrunner",
+            "x": 2100,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 2500,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 0,
+          "kind": "relay",
+          "x": 2400,
+          "z": 740,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "signalrunner",
+            "relaylt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 0,
+        "x": 2500,
+        "z": 700
+      }
+    ]
+  },
+  {
+    "id": "lab-m33-cargoctl",
+    "name": "M33 Trial: Cargo Controller",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cargoctl",
+            "x": 2000,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2400,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 1,
+          "kind": "winch",
+          "x": 2400,
+          "z": 740,
+          "tell": 270,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "cargoctl",
+            "winchlt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 1,
+        "x": 2500,
+        "z": 700
+      }
+    ]
+  },
+  {
+    "id": "lab-m33-bikeint",
+    "name": "M33 Trial: Bike Interceptor",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "bikeint",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "bikeint",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m33-ferryfeint",
+    "name": "M33 Trial: Ferry Feinter",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "ferryfeint",
+            "x": 2100,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ferryfeint",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m33-lockcpt",
+    "name": "M33 Trial: Lockdown Captain",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "lockcpt",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2400,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2400,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1700,
+          "z": 820,
+          "hw": 70,
+          "hd": 20,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "light-barrier"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "lockdown-barrier"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m33-relay",
+    "name": "M33 Lab: The Relay",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "signalrunner",
+            "x": 2200,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 2600,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ],
+        "consequence": 0
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 0,
+          "kind": "relay",
+          "x": 2400,
+          "z": 740,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "signalrunner",
+            "relaylt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 0,
+        "x": 2500,
+        "z": 700
+      }
+    ]
+  },
+  {
+    "id": "lab-m33-relay-end",
+    "name": "M33 Lab: The Relay (II)",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2100,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ],
+        "consequence": 0
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "reedwater-lunchbox",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "assets": [
+      {
+        "id": 0,
+        "x": 2500,
+        "z": 700
+      }
+    ]
+  },
+  {
+    "id": "lab-m33-winch",
+    "name": "M33 Lab: The Winch",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cargoctl",
+            "x": 2200,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2600,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ],
+        "consequence": 1
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 760,
+          "hw": 70,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "winch-cover"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "winch-cover"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 1,
+          "kind": "winch",
+          "x": 2400,
+          "z": 740,
+          "tell": 270,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "cargoctl",
+            "winchlt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 1,
+        "x": 2500,
+        "z": 700
+      }
+    ]
+  },
+  {
+    "id": "lab-m33-winch-end",
+    "name": "M33 Lab: The Winch (II)",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2100,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ],
+        "consequence": 1
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "reedwater-lunchbox",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 760,
+          "hw": 70,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "winch-cover"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "winch-cover"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "assets": [
+      {
+        "id": 1,
+        "x": 2500,
+        "z": 700
+      }
+    ]
+  },
+  {
+    "id": "lab-m33-market",
+    "name": "M33 Lab: Market Zone",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2500,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "peanut-sesame-crisp",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "zone": 0,
+          "kind": "intimidate",
+          "x": 1600,
+          "z": 900,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 360,
+          "kits": [
+            "tollenforcer",
+            "lockcpt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "zones": [
+      {
+        "id": "market-stalls",
+        "kits": [
+          "rw-gufen",
+          "rw-yubo"
+        ],
+        "x": 1700,
+        "z": 960,
+        "start": 240,
+        "speed": 2.5,
+        "route": [
+          {
+            "x": 1200,
+            "z": 980
+          },
+          {
+            "x": 300,
+            "z": 980
+          }
+        ],
+        "timeout": 1500
+      }
+    ]
+  },
+  {
+    "id": "lab-m33-ivo",
+    "name": "M33 Lab: Ivo Strand",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "relaylt",
+            "x": 1900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 2600,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "rw-bag",
+          "x": 1200,
+          "z": 980
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 0,
+          "kind": "relay",
+          "x": 2400,
+          "z": 740,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "signalrunner",
+            "relaylt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 0,
+        "x": 2500,
+        "z": 700
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-hu",
+    "name": "M33 Lab: Hu Dagang",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "winchlt",
+            "x": 1900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2600,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "rw-mooring-line",
+          "x": 1200,
+          "z": 980
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 1,
+          "kind": "winch",
+          "x": 2400,
+          "z": 740,
+          "tell": 270,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "cargoctl",
+            "winchlt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 1,
+        "x": 2500,
+        "z": 700
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-nadia",
+    "name": "M33 Lab: Nadia Sorel",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "bikecpt",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "bikeint",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-crane-yard",
+    "name": "M33 Lab: Crane Yard and Loading Lanes",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "bikeint",
+            "x": 3400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "bikeint",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1600,
+          "z": 720,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "light-barrier"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "lane-barrier-a"
+        },
+        {
+          "x": 2400,
+          "z": 940,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "light-barrier"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "lane-barrier-b"
+        },
+        {
+          "x": 2000,
+          "z": 830,
+          "hw": 70,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 0,
+          "cluster": 0,
+          "name": "pallet-cover"
+        }
+      ],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 3400,
+          "z0": 760,
+          "x1": 500,
+          "z1": 760,
+          "hw": 90,
+          "hd": 60,
+          "h": 170,
+          "start": 240,
+          "rest": 360,
+          "warn": 100,
+          "active": 90,
+          "damage": 60,
+          "redirect": "cargo",
+          "cycles": 0,
+          "tags": [
+            "cargo"
+          ]
+        },
+        {
+          "x0": 500,
+          "z0": 920,
+          "x1": 3400,
+          "z1": 920,
+          "hw": 90,
+          "hd": 60,
+          "h": 170,
+          "start": 420,
+          "rest": 360,
+          "warn": 100,
+          "active": 90,
+          "damage": 60,
+          "redirect": "cargo",
+          "cycles": 0,
+          "tags": [
+            "cargo"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m33-cassian-ride",
+    "name": "M33 Lab: Cassian, Mounted Toll Run",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cassian",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "assets": [
+      {
+        "id": 2,
+        "x": 3000,
+        "z": 820
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-cassian-deck",
+    "name": "M33 Lab: Cassian, Deck Counter-Control",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cassian",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-cassian-gate",
+    "name": "M33 Lab: Cassian, The Last Tollgate",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [
+      {
+        "kind": "emergency-gate",
+        "x": 2300,
+        "z": 700,
+        "count": 1
+      }
+    ],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cassian",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1900,
+          "z": 700,
+          "hw": 110,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "gate"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "gate-arm"
+        },
+        {
+          "x": 1600,
+          "z": 900,
+          "hw": 60,
+          "hd": 30,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "gate"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "gate-cover"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-tollmaster",
+    "name": "M33 Lab: The Tollmaster Stopped (I)",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cassian",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "assets": [
+      {
+        "id": 2,
+        "x": 3000,
+        "z": 820
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-tollmaster-end",
+    "name": "M33 Lab: The Tollmaster Stopped (II)",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [
+      {
+        "kind": "emergency-gate",
+        "x": 2300,
+        "z": 700,
+        "count": 1
+      }
+    ],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cassian",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2,
+            "resume": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "reedwater-lunchbox",
+          "x": 600,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1900,
+          "z": 700,
+          "hw": 110,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "gate"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "gate-arm"
+        },
+        {
+          "x": 1600,
+          "z": 900,
+          "hw": 60,
+          "hd": 30,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "gate"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "gate-cover"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "lab-m33-toll-band",
+    "name": "M33 Lab: Toll Band",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2200,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "bikeint",
+            "x": 3500,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "ferryfeint",
+            "x": 2800,
+            "z": 900,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "lockcpt",
+            "x": 3000,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 3200,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 600,
+          "z": 940
+        },
+        {
+          "weapon": "citrus-barley-tea",
+          "x": 2000,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "zones": [
+      {
+        "id": "market-stalls",
+        "kits": [
+          "rw-gufen",
+          "rw-yubo"
+        ],
+        "x": 1700,
+        "z": 960,
+        "start": 240,
+        "speed": 2.5,
+        "route": [
+          {
+            "x": 1200,
+            "z": 980
+          },
+          {
+            "x": 300,
+            "z": 980
+          }
+        ],
+        "timeout": 1500
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
   }
 ];
 
@@ -95487,6 +108346,165 @@ export const MOUNTED_DATA: MountedDef | null = {
         "shift": 28160,
         "shiftFrames": 14
       }
+    },
+    {
+      "id": "rw-cassian-bike",
+      "name": "Cassian's Motorbike",
+      "plates": [
+        "RW-01",
+        "RW-01"
+      ],
+      "kind": 1,
+      "atZero": "dismount",
+      "fallback": 768,
+      "base": 2304,
+      "min": 1280,
+      "max": 3072,
+      "accel": 51,
+      "brake": 90,
+      "steer": 1536,
+      "laneDrift": 256,
+      "assistDrift": 768,
+      "stability": 200,
+      "recover": {
+        "delay": 150,
+        "every": 6,
+        "amount": 1
+      },
+      "wobble": 18,
+      "impact": {
+        "barrier": 20,
+        "gate": 25,
+        "push": 15360
+      },
+      "crash": 60,
+      "protect": 120,
+      "rescue": {
+        "window": 180,
+        "x": 56320,
+        "z": 35840,
+        "restore": 40
+      },
+      "tether": {
+        "soft": 153600,
+        "hard": 256000,
+        "slow": 768,
+        "assist": 512
+      },
+      "hop": {
+        "frames": 28,
+        "height": 17920,
+        "rampFrames": 44,
+        "rampHeight": 30720,
+        "shift": 28160,
+        "shiftFrames": 14
+      }
+    },
+    {
+      "id": "rw-interceptor-bike",
+      "name": "Interceptor Motorbike",
+      "plates": [
+        "RW-07",
+        "RW-09"
+      ],
+      "kind": 1,
+      "atZero": "dismount",
+      "fallback": 768,
+      "base": 2048,
+      "min": 1280,
+      "max": 2816,
+      "accel": 51,
+      "brake": 90,
+      "steer": 1536,
+      "laneDrift": 256,
+      "assistDrift": 768,
+      "stability": 110,
+      "recover": {
+        "delay": 150,
+        "every": 6,
+        "amount": 1
+      },
+      "wobble": 18,
+      "impact": {
+        "barrier": 20,
+        "gate": 25,
+        "push": 15360
+      },
+      "crash": 60,
+      "protect": 120,
+      "rescue": {
+        "window": 180,
+        "x": 56320,
+        "z": 35840,
+        "restore": 40
+      },
+      "tether": {
+        "soft": 153600,
+        "hard": 256000,
+        "slow": 768,
+        "assist": 512
+      },
+      "hop": {
+        "frames": 28,
+        "height": 17920,
+        "rampFrames": 44,
+        "rampHeight": 30720,
+        "shift": 28160,
+        "shiftFrames": 14
+      }
+    },
+    {
+      "id": "rw-captain-bike",
+      "name": "Captain's Motorbike",
+      "plates": [
+        "RW-03",
+        "RW-03"
+      ],
+      "kind": 1,
+      "atZero": "dismount",
+      "fallback": 768,
+      "base": 2304,
+      "min": 1280,
+      "max": 3072,
+      "accel": 51,
+      "brake": 90,
+      "steer": 1536,
+      "laneDrift": 256,
+      "assistDrift": 768,
+      "stability": 150,
+      "recover": {
+        "delay": 150,
+        "every": 6,
+        "amount": 1
+      },
+      "wobble": 18,
+      "impact": {
+        "barrier": 20,
+        "gate": 25,
+        "push": 15360
+      },
+      "crash": 60,
+      "protect": 120,
+      "rescue": {
+        "window": 180,
+        "x": 56320,
+        "z": 35840,
+        "restore": 40
+      },
+      "tether": {
+        "soft": 153600,
+        "hard": 256000,
+        "slow": 768,
+        "assist": 512
+      },
+      "hop": {
+        "frames": 28,
+        "height": 17920,
+        "rampFrames": 44,
+        "rampHeight": 30720,
+        "shift": 28160,
+        "shiftFrames": 14
+      }
     }
   ],
   "rider": {
@@ -96455,6 +109473,146 @@ export const MOUNTED_DATA: MountedDef | null = {
         "restore": 0,
         "seek": 0,
         "guard": 120,
+        "boost": 0,
+        "radius": 194560
+      }
+    ],
+    [
+      {
+        "id": "ripple-pass",
+        "name": "Ripple Pass",
+        "slot": 0,
+        "startup": 6,
+        "active": 3,
+        "recovery": 12,
+        "reachX": 33280,
+        "reachZ": 26880,
+        "near": 0,
+        "far": 0,
+        "damage": 30,
+        "stability": 34,
+        "meter": 55,
+        "miss": 0,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "reed-kick",
+        "name": "Reed Kick",
+        "slot": 1,
+        "startup": 9,
+        "active": 5,
+        "recovery": 17,
+        "reachX": 38400,
+        "reachZ": 0,
+        "near": 12800,
+        "far": 51200,
+        "damage": 38,
+        "stability": 40,
+        "meter": 65,
+        "miss": 28,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "ford-hop",
+        "name": "Ford Hop",
+        "slot": 2,
+        "startup": 0,
+        "active": 0,
+        "recovery": 3,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 0,
+        "stability": 0,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 2,
+        "evadeTo": 13,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "reed-lean",
+        "name": "Reed Lean",
+        "slot": 3,
+        "startup": 0,
+        "active": 12,
+        "recovery": 12,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 0,
+        "stability": 0,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 1,
+        "evadeTo": 12,
+        "restore": 16,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "wake-pass",
+        "name": "Wake Pass",
+        "slot": 4,
+        "startup": 14,
+        "active": 6,
+        "recovery": 20,
+        "reachX": 42240,
+        "reachZ": 28160,
+        "near": 0,
+        "far": 0,
+        "damage": 46,
+        "stability": 46,
+        "meter": 60,
+        "miss": 0,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 1,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "open-passage-ride",
+        "name": "Open Passage Ride",
+        "slot": 5,
+        "startup": 18,
+        "active": 26,
+        "recovery": 16,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 85,
+        "stability": 80,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 1,
+        "evadeTo": 62,
+        "restore": 0,
+        "seek": 0,
+        "guard": 130,
         "boost": 0,
         "radius": 194560
       }

@@ -32,6 +32,11 @@ const SAME_EVERYWHERE = [
   /^enemy\.(rovan|qiao)\.name$/, // M32a: Rovan Kest and Qiao Lan
   /^speaker\.(young-sheng-guo|liang-zhen|oren|zhaoheng|chenwei|rovan|suyan)$/, // M32c: Stage 5 people
   /^m32c\.chron\.rovan\.name$/, // M32c: Rovan Kest
+  // M33a: German keeps the Latin names of the Reedwater people (spec §34 RW-8).
+  /^hero\.lin-lan\.name$/,
+  /^enemy\.(cassian|relaylt|winchlt|bikecpt)\.name$/,
+  /^enemy\.rw-(gufen|taoyu|makun|luqing|heping|peng|ada)\.name$/,
+  /^arena\.lab-m33-(ivo|hu|nadia)\.name$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

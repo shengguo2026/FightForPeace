@@ -1,5 +1,7 @@
 import { fx } from '../math/fixed';
 import { stepHostileChannel } from '../objectives/channels';
+import { stepEscapeRun } from '../shared/m33';
+import { m33Hooks } from '../shared/m33state';
 import { directed } from '../movement/controller';
 import { ON_FOOT } from '../movement/profile';
 import {
@@ -272,6 +274,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   const target = updateTarget(world, f);
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
   if (world.objectives && stepHostileChannel(world, f, prof)) return;
+  // M33a: a lieutenant's warned escape run toward its asset.
+  if (world.m33 && stepEscapeRun(world, f, prof)) return;
   if (grenadeTurn(world, f)) return;
   if (planDefense(world, f, prof)) return;
   if (!target) return;
@@ -900,6 +904,8 @@ function completeObjective(world: World, f: Fighter): void {
   dev.progress = 0;
   // M27: the device releases the next load it triggers (Garran's winch cargo and cover).
   releaseTriggered(world, dev.kind);
+  // M33a: the emergency gate's success (the lane narrows, one cover appears).
+  if (world.m33) m33Hooks.deviceDone?.(world, f, dev.kind);
   // M30: a device whose triggered loads all run a fixed number of cycles (Mara's brake: one
   // wagon, one cycle) is spent once none is left to release; the boss stops working it.
   const loads = world.shared?.movers.filter((m) => m.trigger === dev.kind) ?? [];

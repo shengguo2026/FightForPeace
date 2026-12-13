@@ -1,0 +1,88 @@
+# Cargo Controller (Reedwater spec §10.2): a heavy man with a cargo hook and a rope coil; may
+# commit the winch (with Hu Dagang) or work a declared barrier, nothing else. Custody: group.
+# Sheets: IDLE (0 planted, 1 breathing, 2 rope, 3 hook swing, 4 glare, 5 planted), ATTACK
+# (0 planted, 1 hook pull, 2 rope lash, 3 shoulder ram, 4 overhead hook, 5 planted), WINCH,
+# HIT, WALK, FLEE. Medium+. M33a candidates.
+id: cargoctl
+name: Cargo Controller
+bodyWidth: 82
+actions:
+  - id: cargo-hook-pull
+    name: Cargo Hook Pull
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 40, w: 170, y: 80, h: 140, depth: 36 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 24 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    pull: 10
+
+  - id: rope-lash
+    name: Rope Lash
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 15, w: 160, y: 0, h: 70, depth: 36 }
+    damage: 28
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 12, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cargo-ram
+    name: Shoulder Ram
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 4, to: 18, forward: 3 }
+
+  - id: overhead-hook
+    name: Overhead Hook
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 4, recovery: 26, blockstun: 14 }
+    hitbox: { x: 20, w: 150, y: 100, h: 200, depth: 36 }
+    damage: 56
+    reaction: { kind: knockdown, hitstun: 30, push: 5, lift: 5 }
+    costs: { stun: 16, scale: 14, guard: 18 }
+    meter: 0
+    tags: [counterable]
+
+  - id: winch-heave
+    name: Winch Heave
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 1, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [objective]
+
+profile:
+  role: pressure
+  health: 440
+  walk: { x: 2.2, z: 1.8 }
+  perception: 6
+  ring: 300
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 20, shaken: 40 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: cargo-hook-pull, threat: 14, cooldown: 120 }
+    - { action: rope-lash, threat: 10, cooldown: 110 }
+    - { action: cargo-ram, threat: 14, cooldown: 160 }
+    - { action: overhead-hook, threat: 20, cooldown: 240, minDifficulty: hard }

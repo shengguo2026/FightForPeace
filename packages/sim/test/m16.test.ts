@@ -68,6 +68,7 @@ describe('the four-hero roster (spec §7)', () => {
       'fire',
       'young-sheng-guo',
       'liang-zhen',
+      'lin-lan',
     ]);
     for (const h of HEROES) expect(h.tags).toContain('guardian');
     expect(HEROES.filter((h) => h.tags.includes('twin')).map((h) => h.id)).toEqual([

@@ -2815,3 +2815,66 @@ Use the build steps of the young Sheng section above (on `main` after the merge)
 3. Walk with **A/D**: he carries it in front of him. Press **T**: he swings it back and empties it forward (no water is drawn, and the dummy takes no damage).
 4. Repeat for `river`, `wind`, `fire`, `young-sheng-guo` and `liang-zhen`. Each is the same size as when idle.
 5. **Stage 3 outfit:** play Stage 5 with a modern hero in the Stage 3 outfit and pick up a Fire Bucket: the hero stays in the Stage 3 outfit while carrying and emptying it.
+
+## M33a · No Escape at Reedwater systems in the Combat Lab (0.33.0)
+
+What's new: the first of three Reedwater milestones (M33a systems, M33b the mission, M33c Lin Lan everywhere and media). Everything *No Escape at Reedwater* needs is playable in the **Combat Lab** with the approved Reedwater art: the guest hero **Lin Lan** (*Reed Warden*) with her full kit; the **Custody Arsenal** (the **Mooring Hook** and the **Short Restraint Baton**, which never hit a civilian, a custody target, a boss, a bike, the ferry or protected property: they glance off); **live custody** (a key target whose Resolve breaks is controlled on the ground, a hero restrains them with **J**, the Council medic checks them, the officer documents and leads them away; Health 0 alone never ends it); the six band roles (**Toll Enforcer**, **Signal Runner**, **Cargo Controller**, **Bike Interceptor**, **Ferry Feinter**, **Lockdown Captain**) who surrender into group custody; the three lieutenants (**Ivo Strand**, **Hu Dagang**, **Nadia Sorel**) with their escape runs; **Cassian Rook** in three phases; the **Escape-Network Ledger** (relay, winch, motorbike: Active, Disabled or Used, written at the top right); the **Market Zone** evacuation; the Reedwater food, evidence and 29 coded sounds. No Reedwater mission yet (M33b). Lin Lan appears only in the Lab: the normal hero pickers still offer the four founders.
+
+### Get and start the build
+
+To test the branch before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin claude/project-thread-xz2y3c
+git checkout claude/project-thread-xz2y3c
+git pull origin claude/project-thread-xz2y3c
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+Every room opens from the Lab: `http://localhost:5173/?lab`, press **F1**, pick the room in the **Arena** list (all start with "M33") and press **Restart**. The M33 rooms offer all five difficulties. Pick the hero with **F2** (Lab settings): *Player 1 hero* `lin-lan` (any founder works too), **F2** again to close, then **Restart**. Keys: move **W A S D**, attack **T**, jump **Y** (Z on QWERTZ), guard **G**, grab / pick up / interact / restrain **J**, Special **U** (with **D** forward, **A** backward), Ultimate **H**, Team Attack **B**. Player 2 joins with **Num 4** (Interact Num 3).
+
+1. **Version:** the corner shows 0.33.0.
+2. **Lin Lan** (*M33 Lab: Reed Warden*, hero `lin-lan`): short open-hand strikes, circling steps, low sweeps; **U** *Whirlpool Guard* (forearm parry), **D + U** *Crossing Wake* (a long circling step), **A + U** *Reed Warden's Lock* (catches an attack into a joint lock and a controlled takedown), **H** *Still Water, Open Passage*. Every move shows its whole six-pose picture (wind-up, strike, return). Lin is a little shorter than Mountain (about 97 %) and keeps that size in every move.
+3. **Phase A scale check (screenshots, please):** in *M33 Lab: Reed Warden* with Player 2 `mountain`, take one screenshot each of Lin beside Mountain in idle, walk, attack and hit, and Lin holding each tool (step 4). In *M33 Trial: Toll Enforcer*, *Signal Runner*, *Cargo Controller*, *Bike Interceptor*, *Ferry Feinter*, *Lockdown Captain*, *Ivo Strand*, *Hu Dagang*, *Nadia Sorel* and *Cassian, Deck Counter-Control*, one screenshot of each new character beside Mountain in idle, walk, attack and hit. In *M33 Lab: Custody Arsenal*, one with the hook, the baton, the forged permits and a food item on the floor next to a hero. Cassian should stand a little taller than Mountain, Grandpa Yu and He Ping a little shorter, everyone else as tall as Mountain.
+4. **Custody Arsenal** (*M33 Lab: Custody Arsenal*): pick up the **Mooring Hook** (**J**): Lin holds it in her own hookstaff pose and walks with it; **T** sweeps and pulls. Hit the light barrier and the mooring line: the hook pulls them toward you instead of breaking them. Hit the ring buoy (protected): nothing breaks, a short glance. Drop it and pick up the **Short Restraint Baton**: quick flicks and checks. Then repeat with `mountain` (in his Stage 3 outfit, as in Stage 4): he uses his own hookstaff and baton pictures, the moves stay the tool's own.
+5. **Deny list:** with either tool, hit Ivo once he kneels at Resolve 0 (step 6), hit Gu Fen when the market evacuates, and hit Cassian in *Cassian, Deck Counter-Control*: the tool glances off every time (the hero recoils, no damage).
+6. **Live custody, solo** (*M33 Lab: Restraint*, hero `lin-lan`): wear Ivo Strand's Resolve down (any attacks). At Resolve 0 he kneels (*Resolve Broken*, then *Controlled* above his head). Waiting does nothing: the room never ends on its own. Walk next to him and press **J**: Lin kneels and straps his wrists (*Restrained*, four pictures); nothing can hit her while she does. Then the Council medic and officer walk in (*Assessment*, then *Documented*), and the officer leads him away on his escorted walk (*Handed Off*). Only then does the room continue.
+7. **Restraint with a tool:** the same room with the Mooring Hook in hand: pressing **J** next to the kneeling Ivo sets the hook down behind Lin (*Tool set aside*); nobody can pick it up until he has been handed off, then it can be taken again.
+8. **Live custody, co-op** (same room, Player 2 `mountain`): Player 1 restrains while Player 2 defends. Let the Toll Enforcer hit the restraining hero: the restraint breaks (Ivo stays *Controlled*), and Player 2 can finish it with **Num 3**.
+9. **Anchor:** knock Ivo out at the far edge of the room (or into a corner): when he is controlled he is moved to the open floor near the Council's spot, never left where nobody can reach him.
+10. **Group custody** (*M33 Trial: Toll Enforcer*): beat an enforcer: he kneels with open hands (*Surrendered*), sits strapped (*Group custody*), stands and leaves (*Leaving with the Council*). No **J** prompt and no score for him. On **Hard** the Veteran comes too.
+11. **Each band role** (one Trial room each): Toll Enforcer (shield, baton crack, shield shove and bash; scares civilians), Signal Runner (slaps and hit-and-run kicks; runs for the relay with the radio raised), Cargo Controller (hook pull, rope lash, shoulder ram, the winch), Bike Interceptor (rides warned lane passes on the bike; at Stability 0 he gets off safely, the bike is never crashed), Ferry Feinter (a held false start, then the delayed swing; a counter jab), Lockdown Captain (palm shove, trip, push kick; unfolds a barrier and whistles the two-lane order).
+12. **The Relay** (*M33 Lab: The Relay*): Ivo or the Signal Runner works the relay box (warning pose with the radio, then the commit). Hit him during it: the top right reads *Relay: Disabled* for good. Let it finish once (Restart): *Relay: Used*, then the next wave brings extra Toll Enforcers (two on Easy and Medium, three from Hard). *The Relay (II)* shows the second room with a carried *Used* relay.
+13. **The Winch** (*M33 Lab: The Winch* and *(II)*): the same with Hu Dagang or the Cargo Controller at the winch; a finished winch raises one new cover crate in the second room.
+14. **Market Zone** (*M33 Lab: Market Zone*): after a few seconds Gu Fen and Grandpa Yu start to leave the stalls (*Evacuating*, their walk cycles) and reach the left side (*Cleared*). A Toll Enforcer may scare them (*Evacuation disrupted*, once, their frightened pictures). If they are blocked for about 25 seconds they are moved to the exit without a disruption.
+15. **The lieutenants** (*Ivo Strand*, *Hu Dagang*, *Nadia Sorel*): each fights with his or her own moves. Below about a third of Health a lieutenant makes one warned **escape run** (*Escape run!*) toward the relay, the winch or the bike: hit him or her on the way and the run stops; if it arrives, that asset becomes *Used*. Each ends in live custody (step 6) with their own kneeling, seated and escorted-walk pictures. Nadia rides her bike first.
+16. **Crane Yard** (*M33 Lab: Crane Yard and Loading Lanes*): the cargo swings in with a warning; hit it with the Mooring Hook during the warning to send it back. Bikes use the lanes.
+17. **Cassian, Mounted Toll Run** (*Cassian, Mounted Toll Run*): he rides warned passes on his black bike (braking sweep, baton pass). Bring the bike's **Stability** to 0 first: he gets off safely, *Motorbike: Disabled*. Restart and avoid him for six passes: he reaches the barrier, *Motorbike: Used*, and opens the deck phase with one counterable *Deck Entry*.
+18. **Cassian, Deck Counter-Control:** baton checks and cracks, a body counter, a low sweep and the *Toll Clinch* (escape with **G**); he blocks and counters.
+19. **Cassian, The Last Tollgate:** below 25 % he makes exactly one attempt at the emergency gate (*Emergency gate!*, the bracing and dragging pictures). Hit him during it: *Gate attempt stopped* and he staggers. Restart and let it finish: *Gate closed: lane narrowed* and one cover appears. A Resolve break ends in live custody (step 6) with his seated, medic and escorted-walk pictures; he is never simply defeated.
+20. **The whole fight** (*The Tollmaster Stopped (I)*, then *(II)*): room I ends when he withdraws up the deck; room II starts him in *The Last Tollgate* with the Health he had.
+21. **Toll Band** (*M33 Lab: Toll Band*): try Easy, Medium, Extreme and Ultimate: more roles appear with the difficulty.
+22. **Food:** Fish and Rice Bowl (Health), Citrus Barley Tea (Defense), Peanut Sesame Crisp (Attack Bar), Reedwater Lunchbox (a little of all three); small pictures on the floor and in hand.
+23. **Sounds:** in the Lab sound panel pick the group **Reedwater · reedwater** and listen to the 29 new sounds (Lin's palm and lock, the hook and baton, the glance, the restraint strap and check, the hand-off, relay, winch, bike, barrier and gate warnings, ferry bell and horn, water, ropes, crane, the steward's whistle). The six warnings must sound clearly different from each other. In play they are not triggered yet (M33b).
+24. **Languages:** in Deutsch and 简体中文 Lin's name, moves, the band, the lieutenants, Cassian's phases (骑行闯卡 / 甲板反制 / 最后一道卡, *Die Zollflucht* / *Gegenwehr an Deck* / *Das letzte Zolltor*), the tools (系泊钩 / 短制伏棍, *Festmacherhaken* / *Kurzer Festnahmestab*), food, rooms and the Ledger, zone and custody words are translated. German keeps the people's Latin names.
+25. **Hero pickers:** Play, the Academy, Records, Preview and Wi-Fi still offer only the four founders; Lin Lan appears only in the Lab settings.
+26. **Earlier stages unchanged:** play a Stage 5 room and an M32 Lab room: nothing should feel different from 0.32.2.
+
+Write down anything that looks too big or too small, any pose that looks wrong (the Reedwater cast was fitted once from their idles; seven of Lin's sheets and Nadia's attack were scaled by head size), any sound that is wrong or too loud, and any room that is too hard or too easy.

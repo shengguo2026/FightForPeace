@@ -1,0 +1,113 @@
+# Mooring Hook (Reedwater spec §15.2, M33a plan decision 4): a long ash pole with a blunt,
+# rounded iron mooring hook and a rope wrap. A Custody Arsenal tool, never a loadout weapon:
+# long spacing, a hooked pull and a sweep, controlled Resolve pressure. Its pull moves light
+# barriers, lines and cargo (`pulls`); its deny list (`never`) stops every hit and pull on
+# civilians, custody targets, a boss, a mount, the ferry and protected property before damage
+# (the hook glances off, the §15.2 fallback). The four founders draw it with their Quarry
+# Hookstaff sheets (`art`, presentation only); Lin Lan draws her own HERO-LIN-HOOKSTAFF.
+# Sheet cells: 0 pick up, 1 ready, 2 long sweep, 3 hooked pull, 4 low line, 5 throw.
+# M33a Combat Lab candidates.
+id: mooring-hook
+name: Mooring Hook
+class: temporaryMelee
+hands: 2
+integrity: { max: 150, worn: 100, critical: 40, hit: 5, guard: 3, clash: 8, throw: 20, deflect: 4 }
+gripResistance: 45
+pickup: 10
+throw:
+  speed: 13
+  lift: 1
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+redirects: [cargo]
+art: { mountain: quarry-hookstaff, river: quarry-hookstaff, wind: quarry-hookstaff, fire: quarry-hookstaff, lin-lan: quarry-hookstaff }
+never: [civilian, custody, boss, mount, ferry, protected]
+pulls: [light-barrier, line, cargo]
+actions:
+  - id: mooring-sweep
+    name: Mooring Sweep
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 12, active: 5, recovery: 20, blockstun: 14 }
+    hitbox: { x: 10, w: 210, y: 60, h: 160, depth: 42 }
+    damage: 52
+    reaction: { kind: knockback, hitstun: 24, push: 10 }
+    costs: { stun: 14, scale: 12, starter: 15, guard: 16 }
+    meter: 4
+    clash: heavy
+    breakPower: 40
+    links:
+      - { to: mooring-check, category: chain, on: [hit, guard] }
+
+  - id: mooring-check
+    name: Pole Check
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 220, y: 140, h: 80, depth: 32 }
+    damage: 44
+    reaction: { kind: stagger, hitstun: 22, push: 6 }
+    costs: { stun: 12, scale: 10, guard: 18 }
+    meter: 4
+    clash: light
+
+  - id: mooring-pull
+    name: Mooring Pull
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 60, w: 200, y: 60, h: 140, depth: 36 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 26 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 4
+    clash: light
+    disarmPower: 55
+    pull: 10
+    note: The hook draws a line, a light barrier or a hostile in; never a person in custody.
+
+  - id: mooring-low
+    name: Low Mooring Line
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 12, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 15, w: 200, y: 0, h: 80, depth: 42 }
+    damage: 42
+    reaction: { kind: knockdown, hitstun: 30, push: 3, lift: 5 }
+    costs: { stun: 18, scale: 12, guard: 10 }
+    meter: 5
+    tags: [opensGroundWindow]
+
+  - id: mooring-air
+    name: Falling Mooring Hook
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 12, landing: true }
+    hitbox: { x: 10, w: 180, y: -10, h: 150, depth: 38 }
+    damage: 46
+    reaction: { kind: stagger, hitstun: 20, push: 5, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 12 }
+    meter: 4
+    clash: light
+
+  - id: mooring-ground
+    name: Pinning Hook
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 18 }
+    hitbox: { x: 10, w: 180, y: 0, h: 70, depth: 36 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: mooring-throw
+    name: Mooring Hook Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 12, active: 1, recovery: 16 }
+    hitbox: { x: 0, w: 130, y: 120, h: 40, depth: 30 }
+    damage: 45
+    reaction: { kind: knockdown, hitstun: 30, push: 6, lift: 5 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4

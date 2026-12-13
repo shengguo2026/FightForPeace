@@ -1,0 +1,506 @@
+# M33a *No Escape at Reedwater* systems in the Combat Lab (plan
+# docs/superpowers/plans/2026-12-11-m33a-reedwater-systems.md): Lin Lan, the Custody Arsenal
+# (Mooring Hook, Short Restraint Baton), live custody and restraint, one trial room per toll
+# band role, the Escape-Network Ledger (relay, winch, motorbike; second rooms prove the
+# reserved consequence), a civilian zone, the three lieutenants, the crane yard and loading
+# lanes, Cassian Rook's three phases and the full fight across two rooms. Loaded after the
+# frozen Stage 5 file (`STAGES_AFTER_M32`; arena indices are encoded, never insert before).
+# Trial rooms ignore the roles' difficulty gates; mixed rooms follow them. Pixels and frames
+# at 60 Hz; Combat Lab candidates.
+#
+# Scenery tags: `light-barrier`, `line`, `cargo` (the Mooring Hook pulls them); `hidden`
+# (absent until revealed: `winch-cover` by the winch's consequence, `gate` by Cassian's
+# emergency gate). Breakable `property` is the protect class (protected, expendable,
+# objective, required). Channels against an asset name their `authority`.
+arenas:
+  # --- Lin Lan and the Custody Arsenal ---------------------------------------------------
+  - id: lab-m33-reed-warden
+    name: 'M33 Lab: Reed Warden'
+    area: canal
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: fish-rice-bowl, x: 600, z: 940 }
+    waves:
+      - enemies:
+          - { kit: recruit, x: 1500, z: 800 }
+          - { kit: recruit, x: 1900, z: 900 }
+          - { kit: recruit, x: 2300, z: 760 }
+
+  - id: lab-m33-arsenal
+    name: 'M33 Lab: Custody Arsenal'
+    area: canal
+    width: 3360
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: rw-permits, x: 1100, z: 980 }
+      breakables:
+        - { id: light-barrier, x: 1500, z: 760, hw: 60, hd: 20, h: 120, thresholds: [40, 80, 120], tags: [light-barrier] }
+        - { id: mooring-line, x: 1800, z: 980, hw: 80, hd: 14, h: 40, thresholds: [40, 80, 120], tags: [line] }
+        - { id: ring-buoy, x: 2200, z: 700, hw: 40, hd: 20, h: 140, thresholds: [60, 120, 180], property: protected, cluster: 1 }
+      movers:
+        - { from: [3000, 860], to: [400, 860], size: [80, 60, 160], start: 300, rest: 400, warn: 100, active: 90, damage: 60, redirect: cargo, tags: [cargo] }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    zones:
+      - id: market-stalls
+        kits: [rw-gufen, rw-yubo]
+        x: 1700
+        z: 960
+        start: 3000
+        speed: 2.5
+        route:
+          - { x: 1200, z: 980 }
+          - { x: 300, z: 980 }
+        timeout: 1500
+    waves:
+      - enemies:
+          - { kit: relaylt, x: 2400, z: 820 }
+          - { kit: tollenforcer, x: 2700, z: 900, coop: true }
+
+  - id: lab-m33-restraint
+    name: 'M33 Lab: Restraint'
+    area: canal
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: relaylt, x: 1600, z: 820 }
+          - { kit: tollenforcer, x: 2300, z: 900, coop: true }
+
+  # --- One trial room per role ----------------------------------------------------------
+  - id: lab-m33-tollenforcer
+    name: 'M33 Trial: Toll Enforcer'
+    area: canal
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: citrus-barley-tea, x: 600, z: 940 }
+    zones:
+      - id: market-stalls
+        kits: [rw-gufen, rw-yubo]
+        x: 1700
+        z: 960
+        start: 240
+        speed: 2.5
+        route:
+          - { x: 1200, z: 980 }
+          - { x: 300, z: 980 }
+        timeout: 1500
+    objectives:
+      channels:
+        - { target: market-stalls, kind: intimidate, x: 1600, z: 900, tell: 240, cooldown: 360, kits: [tollenforcer] }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2100, z: 800 }
+          - { kit: tollenforcer, x: 2400, z: 900 }
+          - { kit: tollenforcer, x: 300, z: 860, coop: true }
+
+  - id: lab-m33-signalrunner
+    name: 'M33 Trial: Signal Runner'
+    area: canal
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+    assets:
+      - { id: relay, x: 2500, z: 700 }
+    objectives:
+      channels:
+        - { target: relay, kind: relay, x: 2400, z: 740, tell: 240, cooldown: 300, authority: [signalrunner, relaylt] }
+    waves:
+      - enemies:
+          - { kit: signalrunner, x: 2100, z: 800 }
+          - { kit: signalrunner, x: 2500, z: 920 }
+          - { kit: signalrunner, x: 300, z: 860, coop: true }
+
+  - id: lab-m33-cargoctl
+    name: 'M33 Trial: Cargo Controller'
+    area: sluice
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+    assets:
+      - { id: winch, x: 2500, z: 700 }
+    objectives:
+      channels:
+        - { target: winch, kind: winch, x: 2400, z: 740, tell: 270, cooldown: 300, authority: [cargoctl, winchlt] }
+    waves:
+      - enemies:
+          - { kit: cargoctl, x: 2000, z: 800 }
+          - { kit: cargoctl, x: 2400, z: 920, coop: true }
+
+  - id: lab-m33-bikeint
+    name: 'M33 Trial: Bike Interceptor'
+    area: sluice
+    width: 3360
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+    waves:
+      - enemies:
+          - { kit: bikeint, x: 2900, z: 820 }
+          - { kit: bikeint, x: 300, z: 720, coop: true }
+
+  - id: lab-m33-ferryfeint
+    name: 'M33 Trial: Ferry Feinter'
+    area: canal
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+    waves:
+      - enemies:
+          - { kit: ferryfeint, x: 2100, z: 800 }
+          - { kit: ferryfeint, x: 2400, z: 900, coop: true }
+
+  - id: lab-m33-lockcpt
+    name: 'M33 Trial: Lockdown Captain'
+    area: sluice
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+      breakables:
+        - { id: lockdown-barrier, x: 1700, z: 820, hw: 70, hd: 20, h: 140, thresholds: [60, 120, 180], tags: [light-barrier] }
+    waves:
+      - enemies:
+          - { kit: lockcpt, x: 2200, z: 820 }
+          - { kit: tollenforcer, x: 2400, z: 720 }
+          - { kit: tollenforcer, x: 2400, z: 940 }
+
+  # --- The Escape-Network Ledger: relay and winch (second rooms: the consequence) ----------
+  - id: lab-m33-relay
+    name: 'M33 Lab: The Relay'
+    area: canal
+    width: 3360
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+    assets:
+      - { id: relay, x: 2500, z: 700 }
+    objectives:
+      channels:
+        - { target: relay, kind: relay, x: 2400, z: 740, tell: 240, cooldown: 300, authority: [signalrunner, relaylt] }
+    waves:
+      - enemies:
+          - { kit: signalrunner, x: 2200, z: 800 }
+          - { kit: signalrunner, x: 2600, z: 920, coop: true }
+        next: 0
+      - enemies:
+          - { kit: tollenforcer, x: 2800, z: 820 }
+        consequence: relay
+
+  - id: lab-m33-relay-end
+    name: 'M33 Lab: The Relay (II)'
+    area: canal
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: reedwater-lunchbox, x: 600, z: 940 }
+    assets:
+      - { id: relay, x: 2500, z: 700 }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2100, z: 820 }
+        consequence: relay
+
+  - id: lab-m33-winch
+    name: 'M33 Lab: The Winch'
+    area: sluice
+    width: 3360
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+      breakables:
+        - { id: winch-cover, x: 1500, z: 760, hw: 70, hd: 30, h: 150, thresholds: [60, 120, 180], tags: [hidden, winch-cover] }
+    assets:
+      - { id: winch, x: 2500, z: 700 }
+    objectives:
+      channels:
+        - { target: winch, kind: winch, x: 2400, z: 740, tell: 270, cooldown: 300, authority: [cargoctl, winchlt] }
+    waves:
+      - enemies:
+          - { kit: cargoctl, x: 2200, z: 800 }
+          - { kit: cargoctl, x: 2600, z: 920, coop: true }
+        next: 0
+      - enemies:
+          - { kit: tollenforcer, x: 2800, z: 820 }
+        consequence: winch
+
+  - id: lab-m33-winch-end
+    name: 'M33 Lab: The Winch (II)'
+    area: sluice
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: reedwater-lunchbox, x: 600, z: 940 }
+      breakables:
+        - { id: winch-cover, x: 1500, z: 760, hw: 70, hd: 30, h: 150, thresholds: [60, 120, 180], tags: [hidden, winch-cover] }
+    assets:
+      - { id: winch, x: 2500, z: 700 }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2100, z: 820 }
+        consequence: winch
+
+  # --- A civilian zone ------------------------------------------------------------------
+  - id: lab-m33-market
+    name: 'M33 Lab: Market Zone'
+    area: canal
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: peanut-sesame-crisp, x: 600, z: 940 }
+    zones:
+      - id: market-stalls
+        kits: [rw-gufen, rw-yubo]
+        x: 1700
+        z: 960
+        start: 240
+        speed: 2.5
+        route:
+          - { x: 1200, z: 980 }
+          - { x: 300, z: 980 }
+        timeout: 1500
+    objectives:
+      channels:
+        - { target: market-stalls, kind: intimidate, x: 1600, z: 900, tell: 240, cooldown: 360, kits: [tollenforcer, lockcpt] }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2300, z: 820 }
+          - { kit: tollenforcer, x: 2500, z: 920, coop: true }
+
+  # --- The three lieutenants (live custody, escape runs) ------------------------------------
+  - id: lab-m33-ivo
+    name: 'M33 Lab: Ivo Strand'
+    area: canal
+    width: 3360
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: rw-bag, x: 1200, z: 980 }
+    assets:
+      - { id: relay, x: 2500, z: 700 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    objectives:
+      channels:
+        - { target: relay, kind: relay, x: 2400, z: 740, tell: 240, cooldown: 300, authority: [signalrunner, relaylt] }
+    waves:
+      - enemies:
+          - { kit: relaylt, x: 1900, z: 820 }
+          - { kit: signalrunner, x: 2600, z: 920, coop: true }
+
+  - id: lab-m33-hu
+    name: 'M33 Lab: Hu Dagang'
+    area: sluice
+    width: 3360
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: rw-mooring-line, x: 1200, z: 980 }
+    assets:
+      - { id: winch, x: 2500, z: 700 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    objectives:
+      channels:
+        - { target: winch, kind: winch, x: 2400, z: 740, tell: 270, cooldown: 300, authority: [cargoctl, winchlt] }
+    waves:
+      - enemies:
+          - { kit: winchlt, x: 1900, z: 820 }
+          - { kit: cargoctl, x: 2600, z: 920, coop: true }
+
+  - id: lab-m33-nadia
+    name: 'M33 Lab: Nadia Sorel'
+    area: sluice
+    width: 3360
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: bikecpt, x: 2900, z: 820 }
+          - { kit: bikeint, x: 300, z: 720, coop: true }
+
+  # --- The crane yard and the loading lanes ------------------------------------------------
+  - id: lab-m33-crane-yard
+    name: 'M33 Lab: Crane Yard and Loading Lanes'
+    area: sluice
+    width: 3840
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+      breakables:
+        - { id: lane-barrier-a, x: 1600, z: 720, hw: 60, hd: 20, h: 120, thresholds: [40, 80, 120], tags: [light-barrier] }
+        - { id: lane-barrier-b, x: 2400, z: 940, hw: 60, hd: 20, h: 120, thresholds: [40, 80, 120], tags: [light-barrier] }
+        - { id: pallet-cover, x: 2000, z: 830, hw: 70, hd: 30, h: 150, thresholds: [60, 120, 180] }
+      movers:
+        - { from: [3400, 760], to: [500, 760], size: [90, 60, 170], start: 240, rest: 360, warn: 100, active: 90, damage: 60, redirect: cargo, tags: [cargo] }
+        - { from: [500, 920], to: [3400, 920], size: [90, 60, 170], start: 420, rest: 360, warn: 100, active: 90, damage: 60, redirect: cargo, tags: [cargo] }
+    waves:
+      - enemies:
+          - { kit: bikeint, x: 3400, z: 820 }
+          - { kit: cargoctl, x: 2600, z: 900 }
+          - { kit: bikeint, x: 300, z: 720, coop: true }
+
+  # --- Cassian Rook: each phase on its own, then the full fight across two rooms ------------
+  - id: lab-m33-cassian-ride
+    name: 'M33 Lab: Cassian, Mounted Toll Run'
+    area: sluice
+    width: 3840
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: fish-rice-bowl, x: 600, z: 940 }
+    assets:
+      - { id: motorbike, x: 3000, z: 820 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: cassian, x: 3200, z: 820 }
+
+  - id: lab-m33-cassian-deck
+    name: 'M33 Lab: Cassian, Deck Counter-Control'
+    area: sluice
+    width: 2880
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: fish-rice-bowl, x: 600, z: 940 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: cassian, x: 2000, z: 820, phase: 1 }
+
+  - id: lab-m33-cassian-gate
+    name: 'M33 Lab: Cassian, The Last Tollgate'
+    area: sluice
+    width: 2880
+    food: stage
+    devices:
+      - { kind: emergency-gate, x: 2300, z: 700, count: 1 }
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: fish-rice-bowl, x: 600, z: 940 }
+      breakables:
+        - { id: gate-arm, x: 1900, z: 700, hw: 110, hd: 20, h: 150, thresholds: [80, 160, 240], tags: [hidden, gate] }
+        - { id: gate-cover, x: 1600, z: 900, hw: 60, hd: 30, h: 140, thresholds: [60, 120, 180], tags: [hidden, gate] }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: cassian, x: 2000, z: 820, phase: 2 }
+
+  - id: lab-m33-tollmaster
+    name: 'M33 Lab: The Tollmaster Stopped (I)'
+    area: sluice
+    width: 3840
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: fish-rice-bowl, x: 600, z: 940 }
+    assets:
+      - { id: motorbike, x: 3000, z: 820 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: cassian, x: 3200, z: 820 }
+
+  - id: lab-m33-tollmaster-end
+    name: 'M33 Lab: The Tollmaster Stopped (II)'
+    area: sluice
+    width: 2880
+    food: stage
+    devices:
+      - { kind: emergency-gate, x: 2300, z: 700, count: 1 }
+    scenery:
+      items:
+        - { weapon: reedwater-lunchbox, x: 600, z: 940 }
+      breakables:
+        - { id: gate-arm, x: 1900, z: 700, hw: 110, hd: 20, h: 150, thresholds: [80, 160, 240], tags: [hidden, gate] }
+        - { id: gate-cover, x: 1600, z: 900, hw: 60, hd: 30, h: 140, thresholds: [60, 120, 180], tags: [hidden, gate] }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: cassian, x: 2000, z: 820, phase: 2, resume: true }
+
+  # --- Every role the difficulty allows ----------------------------------------------------
+  - id: lab-m33-toll-band
+    name: 'M33 Lab: Toll Band'
+    area: canal
+    width: 3840
+    food: stage
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: fish-rice-bowl, x: 600, z: 940 }
+        - { weapon: citrus-barley-tea, x: 2000, z: 960 }
+    zones:
+      - id: market-stalls
+        kits: [rw-gufen, rw-yubo]
+        x: 1700
+        z: 960
+        start: 240
+        speed: 2.5
+        route:
+          - { x: 1200, z: 980 }
+          - { x: 300, z: 980 }
+        timeout: 1500
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2200, z: 780 }
+          - { kit: signalrunner, x: 2600, z: 900 }
+          - { kit: cargoctl, x: 2900, z: 820, minDifficulty: medium }
+        next: 1
+      - enemies:
+          - { kit: bikeint, x: 3500, z: 820, minDifficulty: medium }
+          - { kit: ferryfeint, x: 2800, z: 900, minDifficulty: extreme }
+          - { kit: lockcpt, x: 3000, z: 760, minDifficulty: ultimate }
+          - { kit: tollenforcer, x: 3200, z: 940, coop: true }

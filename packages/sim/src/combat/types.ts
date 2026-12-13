@@ -218,7 +218,9 @@ export interface HeroDef {
    * M32a: 'historical' heroes (young Sheng Guo, Liang Zhen) appear only in a stage
    * `roster:`, the Stage 5 Remix and Academy Free Practice after the Stage 5 clear.
    */
-  access?: 'historical';
+  access?: 'historical' | 'guest';
+  /** M33a: a guest hero's package (`access: guest`; Lin Lan: `reedwater`). */
+  guest?: string;
   /** M32a: Health maximum of a hero with its own (default HERO_HEALTH). */
   health?: number;
   actions: readonly ActionDef[];
@@ -326,6 +328,12 @@ export interface WeaponDef {
   as?: Readonly<Record<string, string>>;
   /** M32: never damages protected, objective or required property. */
   spares?: boolean;
+  /** M33a: hero id → the weapon whose sheets draw that hero with this one (presentation only). */
+  art?: Readonly<Record<string, string>>;
+  /** M33a: targets its hits and pulls never reach (the strike glances off before damage). */
+  never?: readonly ('civilian' | 'custody' | 'boss' | 'mount' | 'ferry' | 'protected')[];
+  /** M33a: scenery tags its strikes pull (the Mooring Hook). */
+  pulls?: readonly string[];
   /** Heavy weapon: what the holder cannot do, and its walk speed in percent (100 = normal). */
   restrict: { jump: boolean; grab: boolean; mount: boolean; carry: boolean; speed: number };
   /** Heat-limited bursts: heat per shot, the lock threshold, cooling per frame. */
@@ -515,6 +523,8 @@ export interface BossPhaseDef {
   withdraw?: boolean;
   /** M32: its device is worked only at or below this Health percent. */
   deviceBelow?: number;
+  /** M33a: a ride phase reaches the barrier after `passes` passes; `entry` opens the next phase once. */
+  barrier?: { passes: number; entry: string };
 }
 
 export interface BossDef {
@@ -589,6 +599,12 @@ export interface EnemyProfile {
   rival: { floor: number; withdraw: number } | null;
   /** Never a target and never fights (custody targets, bystanders). */
   noncombatant: boolean;
+  /** M33a: live custody ('key': lieutenants, Cassian) or group custody (band roles). */
+  custody?: 'key' | 'group';
+  /** M33a: a key lieutenant's Resolve. */
+  resolve?: number;
+  /** M33a: one warned escape run toward an asset below `below` % Health. */
+  escape?: { below: number; asset: 'relay' | 'winch'; warn: number };
 }
 
 /** M24 gear benefits. Numbers are data codes; never renumber. */
@@ -693,7 +709,12 @@ export interface ArenaDef {
   surge: { z0: number; z1: number; warn: number; active: number; damage: number } | null;
   /** Guo 2026-12-01: `stage` gives a Lab arena the stage-run food rules (walk-over food). */
   food?: 'stage';
-  waves: readonly { next: number; enemies: readonly ArenaEnemyDef[] }[];
+  waves: readonly {
+    next: number;
+    enemies: readonly ArenaEnemyDef[];
+    /** M33a: the Ledger asset (index) whose reserved consequence this wave consumes. */
+    consequence?: number;
+  }[];
   substitutions: readonly { from: string; to: string; minDifficulty: number; count: number }[];
   /** M19: the finite reserve the Signalman's Replace the Line draws from (kit ids). */
   reserve: readonly string[];
@@ -711,6 +732,24 @@ export interface ArenaDef {
   injury?: InjuryDef;
   /** M32: story actors. */
   actors?: readonly StoryActorDef[];
+  /** M33a: the Escape-Network Ledger's assets here (id = Asset index). */
+  assets?: readonly { id: number; x: number; z: number }[];
+  /** M33a: civilian zones. */
+  zones?: readonly ZoneDef[];
+  /** M33a: the custody anchor and the Council officer and medic kits. */
+  custody?: { anchor: { x: number; z: number }; officer: string; medic: string };
+}
+
+/** M33a civilian zone (Reedwater §10): two story actors evacuate along a route. */
+export interface ZoneDef {
+  id: string;
+  kits: readonly [string, string];
+  x: number;
+  z: number;
+  start: number;
+  speed: number;
+  route: readonly { x: number; z: number }[];
+  timeout: number;
 }
 
 // --- M25 objective and grade framework ---------------------------------------------------
@@ -783,6 +822,10 @@ export interface ChannelDef {
   target: number;
   /** M32: index of the arena breakable it works against (`target` is then -1). */
   breakable?: number;
+  /** M33a: the Ledger asset (Asset index) it commits; `kits` is then its authority. */
+  asset?: number;
+  /** M33a: the civilian zone (index) it intimidates. */
+  zone?: number;
   kind: string;
   x: number;
   z: number;

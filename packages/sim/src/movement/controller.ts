@@ -1,6 +1,7 @@
 import { heldSpeed, jumpRestricted } from '../shared/weapons';
 import { objectiveChanneling, objectiveInteract, stepObjectiveHold } from '../objectives/units';
 import { fxMul } from '../math/fixed';
+import { custodyInteract, restrainingHero, stepRestraining } from '../combat/custody';
 import { ActionBit, DirBit, OFFENSIVE_MASK } from '../input/bits';
 import { type Axis, type Fighter, type FrameInput, MoveState, type World } from '../world/types';
 import { bufferPress, takeBuffered } from '../combat/buffer';
@@ -135,7 +136,9 @@ export function stepHero(world: World, f: Fighter, input: FrameInput, p: Movemen
   // M9 hold to interact (free a worker, revive a partner, inspect a clue or the evidence).
   if (f.state === MoveState.Channel) {
     // M18: a greenhouse hold (repair, redirect, rack) or a stage interaction.
-    if (objectiveChanneling(world, f)) stepObjectiveHold(world, f, input);
+    // M33a: a restraint completes on its own (press, not hold).
+    if (world.m33 && restrainingHero(world, f)) stepRestraining(world, f);
+    else if (objectiveChanneling(world, f)) stepObjectiveHold(world, f, input);
     else if (greenhouseChanneling(world, f)) stepGreenhouseChannel(world, f, input);
     else stepChannel(world, f, input);
     tickDefense(world, f);
@@ -753,6 +756,8 @@ function startAttack(
     // held one, or pick one up), then the Directional Contextual Grab.
     f.targetId = 0;
     const neutral = input.moveX === 0 && input.moveZ === 0;
+    // M33a: restrain a controlled key target (a held tool is set aside first).
+    if (world.m33 && custodyInteract(world, f)) return;
     if (neutral && startChannel(world, f)) return;
     // M25: free a captive, collect, seal or recover an evidence case.
     if (neutral && objectiveInteract(world, f)) return;

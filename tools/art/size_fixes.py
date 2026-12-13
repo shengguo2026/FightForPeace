@@ -17,6 +17,17 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M33a Reedwater (fit_head_scale.py, 2026-12-13): Lin Lan's sheets whose head read 6 % or
+    # more above her idle (her riverbank hold 15 %), and the Bike Captain's attack. Not listed:
+    # her run and Cassian's walk (profile heads read small or large; standing height matches).
+    "hero.lin-lan.pose.ground.riverbank-hold": 0.7,  # 0.697 measured; 0.7 is the floor
+    "hero.lin-lan.pose.aerial.kingfisher-drop": 0.757,
+    "hero.lin-lan.pose.special.whirlpool-guard": 0.757,
+    "hero.lin-lan.pose.standing.turning-tide": 0.757,
+    "hero.lin-lan.sheet.baton": 0.757,
+    "hero.lin-lan.sheet.knockdown": 0.757,
+    "hero.lin-lan.sheet.team-attack": 0.757,
+    "enemy.bikecpt.sheet.attack": 0.762,
     # Liang Zhen's Free Practice kit (historical #038 to #074, 2026-12-09), drawn close to his
     # idle size. Attack sheets: head against idle cell 0 where it was more than 6 % off. Walks:
     # standing height against his plain walk at its listed 0.909 (fit_head_scale reads the profile

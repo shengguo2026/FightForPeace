@@ -63,6 +63,7 @@ import {
   type MountPick,
   type QualityLevel,
   SpritePicker,
+  m33View,
   heroDrawScale,
   workerFlip,
 } from '@ffp/platform';
@@ -72,6 +73,7 @@ import { PursuitView } from './pursuitView';
 import { GreenhouseView } from './greenhouseView';
 import { SharedView } from './sharedView';
 import { ObjectivesView } from './objectivesView';
+import { M33View } from './m33View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { onlineArt } from './onlineArt';
@@ -170,6 +172,18 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'warm-tea': 0.26,
   'sesame-cake': 0.26,
   'communal-stew': 0.3,
+  // M33a Reedwater: the Custody Arsenal (the baton about 40 % of a figure, PROP-RW-MARKS),
+  // Cassian's baton as evidence, the provisions and the protected evidence.
+  'mooring-hook': 0.7,
+  'restraint-baton': 0.4,
+  'toll-baton': 0.4,
+  'fish-rice-bowl': 0.3,
+  'citrus-barley-tea': 0.26,
+  'peanut-sesame-crisp': 0.26,
+  'reedwater-lunchbox': 0.3,
+  'rw-permits': 0.35,
+  'rw-bag': 0.4,
+  'rw-mooring-line': 0.5,
 };
 
 export const VIEW_WIDTH = 1920;
@@ -300,6 +314,7 @@ export class StageScene extends Phaser.Scene {
   private readonly greenhouse = new GreenhouseView(this);
   private readonly sharedView = new SharedView(this);
   private readonly objectivesView = new ObjectivesView(this, this.assets);
+  private readonly m33View = new M33View(this);
   /** M13: presentation events (stable ids) for sound and the effect layers. */
   private readonly tracker = new PresentationTracker();
   private readonly stage3Sounds = new Stage3SoundTracker();
@@ -363,6 +378,7 @@ export class StageScene extends Phaser.Scene {
     this.greenhouse.create();
     this.sharedView.create();
     this.objectivesView.create();
+    this.m33View.create();
     this.effects.create();
     this.opts.onReady?.();
   }
@@ -415,6 +431,9 @@ export class StageScene extends Phaser.Scene {
     // M27: the Stage 3 rooms and the horse corridors dress the heroes in the Stage 3
     // outfit, which their Stage 3 weapon and horse sheets are drawn in.
     this.picker.setOutfit(stage3Outfit(snap.encounter, snap.pursuit?.corridor) ? 's3' : 'base');
+    this.picker.setM33(
+      m33View(snap.m33, snap.frame, snap.objectives?.state, snap.objectives?.defs),
+    );
     const art = this.arena.hasStage2Backdrop();
     this.labFloor.setVisible(
       snap.encounter === null && snap.pursuit === null && snap.greenhouse === null,
@@ -436,6 +455,7 @@ export class StageScene extends Phaser.Scene {
     if (snap.pursuit) {
       this.sharedView.hide();
       this.objectivesView.hide();
+      this.m33View.hide();
       this.drawPursuit(snap, time);
       return;
     }
@@ -450,6 +470,8 @@ export class StageScene extends Phaser.Scene {
     this.sharedView.draw(snap.shared, current, snap.items, snap.frame, snap.environment.breakables);
     // M25 objectives (protected units, evidence cases, hostile channels, live grade).
     this.objectivesView.draw(snap.objectives, snap.frame);
+    // M33a Reedwater states (custody, zones, escapes, gate, Ledger).
+    this.m33View.draw(snap.m33, current, VIEW_WIDTH);
     this.drawItems(snap.items, snap.frame);
     this.drawRun(snap.run, current, snap.frame);
     this.drawNpcs(snap.greenhouse, snap.encounter, snap.frame);
@@ -1824,6 +1846,8 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
       // every arena of the Stage 4 journey.
       id.startsWith('lab-m31') ||
       id.startsWith('s4-') ||
+      // M33a: Reedwater is played in the Stage 3 outfit too (review 17 §6).
+      id.startsWith('lab-m33') ||
       // M32c (S5-5): the modern heroes play the Stage 5 Remix in the Stage 3 outfit (young
       // Sheng and Liang have one outfit, so it changes nothing for them).
       id.startsWith('s5-'))

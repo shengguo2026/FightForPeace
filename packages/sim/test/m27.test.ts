@@ -77,7 +77,7 @@ describe('M27 registry order and data', () => {
     const arenas = ARENAS.map((a) => a.id);
     // M28 appends Stage 3's arenas after the M27 rooms.
     const m27 = arenas.filter(
-      (a) => !/^(lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.|s5-|stage5\.)/.test(a),
+      (a) => !/^(lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.|s5-|stage5\.|lab-m33-)/.test(a),
     );
     expect(m27.slice(-14)[0]).toBe('lab-m27-ambusher');
     expect(m27.at(-1)).toBe('lab-m27-garran');
@@ -85,7 +85,7 @@ describe('M27 registry order and data', () => {
       arenas
         .slice(arenas.indexOf('lab-m27-garran') + 1)
         .every((a) =>
-          /^(lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.|s5-|stage5\.)/.test(a),
+          /^(lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.|s5-|stage5\.|lab-m33-)/.test(a),
         ),
     ).toBe(true);
   });

@@ -24,8 +24,11 @@ const FORBIDDEN = [
   /(Leertaste|Eingabetaste|Pfeiltaste|Umschalttaste)/, // German key names
 ];
 
-/** Story titles that contain a key name as an ordinary word (M26 Curated Mission). */
-const TITLES = ['No Escape at Reedwater'];
+/**
+ * Story titles and terms that contain a key name as an ordinary word (M26 Curated Mission;
+ * M33a: the Escape-Network Ledger and escape runs, spec §9).
+ */
+const TITLES = ['No Escape at Reedwater', 'Escape Network', 'Escape run'];
 
 const DIRS = ['Forward', 'Backward', 'Up', 'Down', 'Left', 'Right'];
 

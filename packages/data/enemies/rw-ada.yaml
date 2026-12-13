@@ -1,0 +1,29 @@
+# Ada Kerr (Reedwater spec §12, M33a plan decisions 5 and 11): a travelling seed trader (witness). A noncombatant
+# story actor: never a target, no Health, collision, grab or follow state; walks its route.
+# Sheets: NPC-RW-*-WALK (the walk), the cast, zone, witness and Council pose sheets.
+# M33a Lab candidate.
+id: rw-ada
+name: Ada Kerr
+bodyWidth: 56
+actions:
+  - id: rw-ada-wait
+    name: Waiting
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 1, active: 1, recovery: 1 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+profile:
+  role: pressure
+  health: 100
+  walk: { x: 3, z: 2 }
+  perception: 0
+  ring: 300
+  defense: { tier: basic, guard: { every: 9, of: 1 }, guardHold: 1 }
+  weapons: never
+  firearms: false
+  noncombatant: true
+  attacks: []

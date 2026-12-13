@@ -57,9 +57,10 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 
 /** M22: Stage 2 mounted hero sheets and the bikes are 2x2 grids (wide 576 px mounted cells). */
 // M27: the Stage 3 horse sheets and the Mounted Raider's bandit horse too; M31a: the Bike
-// Pursuer's mounted sheets and the convoy van states; M32a: the Stage 5 horses and wagon.
+// Pursuer's mounted sheets and the convoy van states; M32a: the Stage 5 horses and wagon;
+// M33a: the Reedwater bikes (Cassian, the Bike Interceptor and Nadia Sorel).
 const TWO_BY_TWO =
-  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan)\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
+  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian)\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {
@@ -84,7 +85,13 @@ test('character sheets share one ground line (aerial sheets are drawn in the air
     // River's walk (v3, v4) stands lower in its cells (375 of 384); the renderer stands every
     // sheet on its own ground line, so only feet touching the cell edge would be wrong.
     // M27: Mountain's S3 Brace Elbow stands on 380 (its feet 6 px above the source cell).
-    expect(s.sheet.ground, s.id).toBeLessThan(381);
+    // M33a: Cassian's HIT (seated, giving up) stands on 381, his MOUNT-ATTACK braking sweep
+    // on 382 (the bike's tyre at the cell edge).
+    const low: Record<string, number> = {
+      'enemy.cassian.sheet.hit': 382,
+      'enemy.cassian.sheet.mount-attack': 383,
+    };
+    expect(s.sheet.ground, s.id).toBeLessThan(low[s.id] ?? 381);
   }
 });
 
@@ -439,6 +446,9 @@ test('every enemy kit and variant has approved sheets', () => {
     .filter((k) => {
       // M32a: Qiao Lan (a story actor) is drawn with her people sheets.
       if (k.id === 'qiao') return !reg.sheet('npc.s5-qiao.sheet');
+      // M33a: the Reedwater civilians, witnesses and Council team (npc.rw-* sheets).
+      if (k.id.startsWith('rw-'))
+        return !reg.sheet(`npc.${k.id}.walk`) && !reg.sheet('npc.rw-council');
       const art = k.id === 'recruit' ? 'trainer' : (k.art ?? k.id);
       return !sheets.has(`enemy.${art}`);
     })

@@ -1,6 +1,7 @@
 import type { FighterExt, SharedState } from '../shared/state';
 import type { ObjectiveState } from '../objectives/state';
 import type { M32State } from '../shared/m32state';
+import type { M33State } from '../shared/m33state';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -1069,6 +1070,8 @@ export interface World {
   objectives?: ObjectiveState;
   /** M32 Stage 5 systems (carried boss, fire, sourced events, support, actors), when used. */
   m32?: M32State;
+  /** M33a Reedwater systems (custody, Ledger, zones, escape runs, the gate), when used. */
+  m33?: M33State;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

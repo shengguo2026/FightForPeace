@@ -1,0 +1,76 @@
+# Nadia Sorel, the bike captain (Reedwater spec §11.3, M33a plan decision 8): rides the
+# burgundy captain's bike in warned lanes with her own Stability, dismounts safely at zero and
+# fights on foot with the baton. She has no authority over Cassian's motorbike. Custody: key.
+# Sheets: RIDE, MOUNT-ATTACK, DISMOUNT (2 x 2), IDLE, ATTACK (0 guard, 1 baton swing,
+# 2 backhand, 3 low kick, 4 shoulder check, 5 guard), HIT-CUSTODY, WALK, RUN, CUSTODY-WALK.
+# M33a candidates.
+id: bikecpt
+name: Nadia Sorel
+bodyWidth: 64
+actions:
+  - id: nadia-swing
+    name: Baton Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 15, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: nadia-backhand
+    name: Backhand Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 17, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: nadia-low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 34 }
+    damage: 28
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: nadia-check
+    name: Shoulder Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 19, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 32
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 560
+  walk: { x: 3.2, z: 2.4 }
+  perception: 8
+  ring: 320
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 20 }
+  weapons: never
+  firearms: false
+  custody: key
+  resolve: 420
+  mount:
+    { kind: bike, stability: 150, share: 60, speed: 17, warn: 70, rest: 90, damage: 45, push: 10, lane: 60 }
+  attacks:
+    - { action: nadia-swing, threat: 12, cooldown: 80 }
+    - { action: nadia-backhand, threat: 12, cooldown: 110 }
+    - { action: nadia-low-kick, threat: 10, cooldown: 120 }
+    - { action: nadia-check, threat: 12, cooldown: 140 }

@@ -1,0 +1,76 @@
+# Hu Dagang, the winch lieutenant (Reedwater spec §11.3, M33a plan decision 8): a big, slow
+# dock worker with a crank handle. Custody: key. He may commit the cargo winch (authority);
+# below 35 % Health one warned escape run to it. Sheets: IDLE (0 planted, 1 breathing,
+# 2 slapping the handle, 3 glare, 4 neck roll, 5 planted), ATTACK (0 planted, 1 wide swing,
+# 2 shoulder barge, 3 bear-hug grab, 4 overhead swing, 5 planted), WINCH, HIT-CUSTODY, WALK,
+# RUN, CUSTODY-WALK_v2. M33a candidates.
+id: winchlt
+name: Hu Dagang
+bodyWidth: 86
+actions:
+  - id: crank-swing
+    name: Crank Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 150, y: 120, h: 130, depth: 36 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: hu-barge
+    name: Shoulder Barge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 4, to: 18, forward: 3 }
+
+  - id: crank-overhead
+    name: Overhead Crank
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 4, recovery: 26, blockstun: 14 }
+    hitbox: { x: 20, w: 140, y: 100, h: 200, depth: 36 }
+    damage: 60
+    reaction: { kind: knockdown, hitstun: 30, push: 5, lift: 5 }
+    costs: { stun: 16, scale: 14, guard: 20 }
+    meter: 0
+    tags: [counterable]
+
+  - id: winch-commit
+    name: Winch Commit
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 1, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [objective]
+
+profile:
+  role: pressure
+  health: 680
+  walk: { x: 2.2, z: 1.8 }
+  perception: 6
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
+  weapons: never
+  firearms: false
+  custody: key
+  resolve: 480
+  escape: { below: 35, asset: winch, warn: 70 }
+  attacks:
+    - { action: crank-swing, threat: 14, cooldown: 110 }
+    - { action: hu-barge, threat: 14, cooldown: 150 }
+    - { action: crank-overhead, threat: 20, cooldown: 220 }

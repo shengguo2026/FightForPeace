@@ -3,6 +3,7 @@ import { finalBlow } from '../enemies/stage2';
 import { type Fighter, MoveState, type World } from '../world/types';
 import { profileOf } from '../enemies/data';
 import { incomingDamage } from '../cheats/cheats';
+import { m33Hooks } from '../shared/m33state';
 
 /**
  * Fighters out of the fight (F&D §8, spec D.4): fleeing, surrendered and defeated
@@ -66,6 +67,8 @@ export function dealDamage(world: World, t: Fighter, dmg: number): number {
   }
   const before = t.health;
   t.health = Math.max(0, t.health - dmg);
+  // M33a: a key lieutenant's Resolve pays its Health loss.
+  if (world.m33) m33Hooks.damaged?.(world, t, before - t.health);
   if (t.health === 0 && world.encounter) {
     // M19: the boss's final blow decides the capture (Resolve surrender or forced).
     if (!t.ko && world.encounter.boss?.id === t.id) finalBlow(world, t);

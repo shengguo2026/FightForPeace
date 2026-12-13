@@ -22,7 +22,7 @@ import {
   routeAction,
 } from '@ffp/sim';
 import type { SfxCategory } from './mixer';
-import { STAGE3_SFX, STAGE5_SFX } from './codedSfx';
+import { REEDWATER_SFX, STAGE3_SFX, STAGE5_SFX } from './codedSfx';
 
 export interface Stage3Sound {
   id: string;
@@ -225,7 +225,9 @@ export interface Stage3Snapshot {
   boss: Stage3BossView | null;
 }
 
-const CATEGORY = new Map([...STAGE3_SFX, ...STAGE5_SFX].map((d) => [d.id, d.category]));
+const CATEGORY = new Map(
+  [...STAGE3_SFX, ...STAGE5_SFX, ...REEDWATER_SFX].map((d) => [d.id, d.category]),
+);
 
 /** The category a Stage 3 sound plays in (its recipe's), 'contact' when unknown. */
 export function stage3Category(id: string): SfxCategory {

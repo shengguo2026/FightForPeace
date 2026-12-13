@@ -184,7 +184,8 @@ describe('M32c Museum, dossier, Chronicle, Store and Academy', () => {
     expect(chronicleView(upTo(4))).toEqual([]);
     const v = chronicleView(upTo(5));
     expect(v.length).toBe(CHRONICLE.length);
-    for (const e of v) expect(['confirmed', 'corroborated', 'unresolved', 'locked']).toContain(e.label);
+    for (const e of v)
+      expect(['confirmed', 'corroborated', 'unresolved', 'locked']).toContain(e.label);
     // Oren's proven guilt and the exile's inherited blame are separate entries.
     expect(v.find((e) => e.id === 'oren')!.label).toBe('confirmed');
     expect(v.find((e) => e.id === 'exile')!.label).toBe('corroborated');

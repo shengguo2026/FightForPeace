@@ -6,6 +6,9 @@ import { ARENAS, DIFFICULTIES, livingHeroes, profileOf } from './data';
 import { VIEW_WIDTH } from './director';
 import { newBossState, resumeBoss, spawnEnemy, startPhase } from './boss';
 import { setupM32 } from '../shared/m32';
+import { setupM33, waveConsequence } from '../shared/m33';
+import { custodyPending } from '../shared/m33state';
+import { custodyOwed } from '../combat/custody';
 import { m32Hooks } from '../shared/m32state';
 import { PassPhase } from '../shared/state';
 
@@ -67,6 +70,7 @@ export function setupArena(world: World): void {
   if (p1) p1.x = fx(arena.heroX);
   updateView(world);
   setupM32(world);
+  setupM33(world);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */
@@ -194,6 +198,8 @@ function spawnWave(world: World, n: number): void {
       intercepted(world, f);
     }
   }
+  // M33a: a Pending Ledger asset's reserved consequence is consumed here, once.
+  if (world.m33) waveConsequence(world, wave.consequence);
 }
 
 /**
@@ -221,6 +227,8 @@ export function stepEncounter(world: World): void {
     return;
   }
   const left = fighting(world).length;
+  // M33a: an unfinished custody holds the waves and the result (nothing completes from Health).
+  if (custodyPending(world) || custodyOwed(world)) return;
   const boss = enc.boss ? world.bodies.find((b) => b.id === enc.boss!.id) : undefined;
   if (boss && !boss.ko) return;
   const wave = arena.waves[enc.wave];

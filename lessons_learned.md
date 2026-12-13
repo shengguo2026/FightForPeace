@@ -758,3 +758,22 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the HUD ledger strip cut 120 px squares from the 768 × 512 icon sheet; the icons are about 110 px wide with 5 px gaps, so each square showed a sliver of its neighbour (the thin bar between the first two icons in Guo's screenshot).
 - **Fix:** every icon has its measured box (from the alpha channel), scaled so its longer side is 36 px.
 - **Rule:** when the game cuts icons from an AI-made sheet, measure each icon's alpha box at import and store those boxes; never assume an even grid.
+
+## AA · Found while building M33a (Reedwater systems)
+
+### AA1 · A state that holds the room must be visible to the room on the frame it starts
+
+- **What happened:** a key target knocked to Health 0 passes through Launched and Down before it settles into Surrender, and only then does the custody step record it. The encounter ran first in the frame, found no fighting enemy and no unfinished custody, and cleared the room: the lieutenant lay on the floor while the room counted as won.
+- **Caught:** the M33a sim test *Health 0 alone never completes custody*.
+- **Fix:** `custodyOwed` holds the encounter while a key custody kit is down but not yet in custody, in addition to `custodyPending` for the unfinished records.
+- **Rule:** when a new system decides whether a room may end, check it against the order of the frame (encounter before AI before the new system's step) and against every in-between state (falling, launched, grabbed), not only the settled one.
+
+### AA2 · A tool drawn on another weapon's sheets needs that hero's cell order
+
+- **What happened:** the Mooring Hook draws on each hero's hookstaff sheet (`art`), but Lin Lan's HOOKSTAFF sheet orders its cells differently from the founders' (her cell 0 is the pick-up, 1 the ready stance), so one pose table would have shown her picking the hook up whenever she stood.
+- **Fix:** per-hero overrides (`HERO_WEAPON_POSES`, `HERO_STANCE`) before the shared table; the platform test checks every hero's idle, walk and every tool action.
+- **Rule:** before mapping a weapon to an existing sheet name, read each hero's prompt for that sheet: the same name does not promise the same cells.
+
+### AA3 · Phase A scale check for M33a (lesson W2)
+
+- Lin Lan fitted from idle cell 0 to 0.97 × Mountain (287 px), Cassian to 1.05 (311 px), Grandpa Yu and He Ping to 0.92 (272 px), everyone else to Mountain's 296 px. `fit_head_scale.py` over Lin, Cassian and the lieutenants put seven of Lin's sheets and Nadia's attack 6 to 15 % off by head size; their scales are in `size_fixes.py`. Profile walks and runs were left alone (lesson B5). The in-game screenshots are Guo_tests M33a step 3.
