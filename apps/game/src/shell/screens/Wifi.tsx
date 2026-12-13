@@ -269,10 +269,12 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
               <Choice
                 label={t('net.hero')}
                 value={p.hero ?? 'mountain'}
-                options={offered.filter((h) => h !== other?.hero).map((h) => ({
-                  value: h,
-                  label: heroName(h),
-                }))}
+                options={offered
+                  .filter((h) => h !== other?.hero)
+                  .map((h) => ({
+                    value: h,
+                    label: heroName(h),
+                  }))}
                 onChange={(h) => net.pickHero(h)}
                 testId="net-hero"
               />

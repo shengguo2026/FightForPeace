@@ -343,7 +343,11 @@ export function PracticeSetupScreen({ shell }: { shell: Shell }) {
         <Choice
           label={t('academy.hero')}
           value={set.hero}
-          options={practiceHeroes(shell.active.value, PICKER_ROSTER, guestFacts(shell.active.value)).map((h) => ({
+          options={practiceHeroes(
+            shell.active.value,
+            PICKER_ROSTER,
+            guestFacts(shell.active.value),
+          ).map((h) => ({
             value: h,
             label: heroName(h),
           }))}

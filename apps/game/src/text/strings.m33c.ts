@@ -21,7 +21,8 @@ export const M33C_EN = {
   'm33c.caption.custody': 'Custody documented',
   'm33c.caption.gate': 'Gate stopped',
   // Wi-Fi (§27).
-  'm33c.net.mission': 'Curated Mission: each player picks from the heroes their own profile has opened.',
+  'm33c.net.mission':
+    'Curated Mission: each player picks from the heroes their own profile has opened.',
 } as const;
 
 export const M33C_ZH: Catalog = {

@@ -754,7 +754,9 @@ export class Shell {
     this.lab.visible.value = false;
     this.stagePick.value = { stage: start.stage, difficulty: start.difficulty };
     // M33c (Reedwater §27): a Curated Mission over Wi-Fi records its run as the mission.
-    this.missionPick.value = start.mission ? { id: start.mission, difficulty: start.difficulty } : null;
+    this.missionPick.value = start.mission
+      ? { id: start.mission, difficulty: start.difficulty }
+      : null;
     const hub = this.session.devices;
     hub.assignPlayers([hub.slots[0]?.device ?? 'kb:p1', null]);
     hub.joinLocked = true;

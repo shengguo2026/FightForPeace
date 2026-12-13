@@ -11,7 +11,9 @@ const registry = new AssetRegistry();
  */
 export function loopMoves(shell: Shell): boolean {
   const p = shell.active.value;
-  return can('videoCinematics') && p?.settings.cinematics !== 'stills' && !p?.settings.reducedFlashing;
+  return (
+    can('videoCinematics') && p?.settings.cinematics !== 'stills' && !p?.settings.reducedFlashing
+  );
 }
 
 /** The backdrop picture under the loop (and instead of it under reduced motion). */

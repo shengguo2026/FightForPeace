@@ -238,7 +238,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   // M32c: the F01 title loop carries its own approved sound, so the title music rests while
   // it plays (with video off its still and Before the Bell play instead).
   // M33c (§34.6): Reedwater's case page, set-up and briefing play *Reedwater Before the Bell*.
-  if (screen !== 'game' && c.menuStage === 'reedwater' && MISSION_MENUS.has(screen)) return RW_BRIEF;
+  if (screen !== 'game' && c.menuStage === 'reedwater' && MISSION_MENUS.has(screen))
+    return RW_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
   if (!run) return null;
