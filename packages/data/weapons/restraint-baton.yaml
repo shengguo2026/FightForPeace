@@ -17,7 +17,7 @@ throw:
   speed: 16
   lift: 3
   responses: [blockable, exactDeflectable, strikeDeflectable]
-art: { mountain: road-baton, river: road-baton, wind: road-baton, fire: road-baton, lin-lan: road-baton }
+art: { mountain: road-baton, river: road-baton, wind: road-baton, fire: road-baton, lin-lan: road-baton, young-sheng-guo: road-baton, liang-zhen: road-baton }
 never: [civilian, custody, boss, mount, ferry, protected]
 actions:
   - id: restraint-flick

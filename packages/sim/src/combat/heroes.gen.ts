@@ -78809,10 +78809,12 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
     "bossOnly": false,
     "art": {
       "fire": "quarry-hookstaff",
+      "liang-zhen": "quarry-hookstaff",
       "lin-lan": "quarry-hookstaff",
       "mountain": "quarry-hookstaff",
       "river": "quarry-hookstaff",
-      "wind": "quarry-hookstaff"
+      "wind": "quarry-hookstaff",
+      "young-sheng-guo": "quarry-hookstaff"
     },
     "never": [
       "civilian",
@@ -79579,10 +79581,12 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
     "bossOnly": false,
     "art": {
       "fire": "road-baton",
+      "liang-zhen": "road-baton",
       "lin-lan": "road-baton",
       "mountain": "road-baton",
       "river": "road-baton",
-      "wind": "road-baton"
+      "wind": "road-baton",
+      "young-sheng-guo": "road-baton"
     },
     "never": [
       "civilian",

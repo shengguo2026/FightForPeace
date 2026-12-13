@@ -286,8 +286,9 @@ describe('M33a Reedwater art', () => {
     });
   });
 
-  test('every hero draws both tools with its hookstaff and baton sheets, in both outfits', () => {
-    for (const id of [...FOUNDERS, 'lin-lan'])
+  test('every playable hero draws both tools with its hookstaff and baton sheets, in both outfits', () => {
+    // Guo 2026-12-13: Sheng Guo and Liang Zhen held the hook as a bare prop (missing `art`).
+    for (const id of [...FOUNDERS, 'lin-lan', 'young-sheng-guo', 'liang-zhen'])
       for (const outfit of ['base', 's3'] as const) {
         pick.setOutfit(outfit);
         for (const [tool, sheet] of [

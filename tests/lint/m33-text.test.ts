@@ -13,9 +13,12 @@ test('every hostile channel kind in an M33 room has its label in all three langu
     for (const c of a.objectives?.channels ?? []) kinds.add(c.kind);
   expect(kinds.size).toBeGreaterThan(0);
   for (const k of kinds) {
-    const key = `m25.channel.${k}`;
-    expect(base[key], key).toBeTruthy();
-    for (const l of ['zh-CN', 'de'] as const) expect(CATALOGS[l]![key], `${l} ${key}`).toBeTruthy();
+    // The working line, and the spot's own words before and after (Guo 2026-12-13: "Done").
+    for (const key of ['', '.wait', '.done', '.closed'].map((x) => `m25.channel.${k}${x}`)) {
+      expect(base[key], key).toBeTruthy();
+      for (const l of ['zh-CN', 'de'] as const)
+        expect(CATALOGS[l]![key], `${l} ${key}`).toBeTruthy();
+    }
   }
 });
 

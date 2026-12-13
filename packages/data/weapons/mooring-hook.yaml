@@ -19,7 +19,7 @@ throw:
   lift: 1
   responses: [blockable, exactDeflectable, strikeDeflectable]
 redirects: [cargo]
-art: { mountain: quarry-hookstaff, river: quarry-hookstaff, wind: quarry-hookstaff, fire: quarry-hookstaff, lin-lan: quarry-hookstaff }
+art: { mountain: quarry-hookstaff, river: quarry-hookstaff, wind: quarry-hookstaff, fire: quarry-hookstaff, lin-lan: quarry-hookstaff, young-sheng-guo: quarry-hookstaff, liang-zhen: quarry-hookstaff }
 never: [civilian, custody, boss, mount, ferry, protected]
 pulls: [light-barrier, line, cargo]
 actions:
