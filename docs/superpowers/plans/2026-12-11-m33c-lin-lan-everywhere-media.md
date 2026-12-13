@@ -87,11 +87,11 @@ plays *River Without Tolls*; and the whole case is accepted against §30 and §3
 
 ## Tasks
 
-- [ ] Import B11 and the bucket sheets; armed kits; mounted kits; Phase A scale check for the new keys.
-- [ ] Unlock opens Free Practice, Curated Missions, Remixes and the Operations pool; the coverage test.
-- [ ] RW-F01 on the case page and briefing.
-- [ ] Score build, stingers and captions.
-- [ ] Wi-Fi co-op with Lin.
-- [ ] Acceptance review 20 against §30 and §33.2.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, version 0.33.2, README, lessons, `Guo_tests.md` M33c.
+- [x] Import B11 and the bucket sheets; armed kits; mounted kits; Phase A scale check for the new keys.
+- [x] Unlock opens Free Practice, Curated Missions, Remixes and the Operations pool; the coverage test.
+- [x] RW-F01 on the case page and briefing.
+- [x] Score build, stingers and captions.
+- [x] Wi-Fi co-op with Lin.
+- [x] Acceptance review 20 against §30 and §33.2.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, version 0.33.2, README, lessons, `Guo_tests.md` M33c (acceptance review filed as 21).

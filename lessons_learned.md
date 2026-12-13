@@ -815,3 +815,29 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** Storm and Stage 5 start their ending chapters from the last epilogue card (`onEpilogueDone`). Reedwater has no epilogue cards, so the results opened straight away and *Passage Restored* never played (the e2e test caught it).
 - **Fix:** Reedwater sets the ending itself, as Stage 1 does, so *Passage Restored* plays before the results.
 - **Rule:** a new stage's ending is wired through `chapters` only when it has epilogue cards; otherwise through `ending`. The e2e test of every stage checks that its ending chapter appears.
+
+## AC · Found while building M33c (Lin Lan everywhere, Reedwater media)
+
+### AC1 · A new hero's weapon sheets need the same Phase A pass as the first batch
+
+- **What happened:** Lin's new armed sheets came from the same prompts as Liang's and their cell orders matched, but `fit_head_scale.py` on `hero.lin-lan.` flagged the axe (head 1.12 × her idle head), the work axe (1.12), the tire iron (1.14) and the revolver and saber (1.06). The visual strip beside her idle confirmed it: the large-prop sheets were drawn with a smaller body, so a straight import at her base scale (0.802) made her head grow when she picked them up. Her armed walks stand 277–297 px against 287 and were left alone.
+- **Fix:** `tools/art/size_fixes.py` gained the five M33c entries (axe and work axe 0.716, tire iron 0.704, revolver and saber 0.757). After the fix the strip shows one head size across every sheet; the cell-border check found nothing on the 50 new keys.
+- **Rule:** import a new hero's sheets, run `fit_head_scale.py` on that hero's prefix, look at the strip for every value above 1.05, and record the fixes in `size_fixes.py` in the same commit (lesson W2 again: the same prompt does not guarantee the same body size).
+
+### AC2 · A later milestone that adds to an earlier mission's unlocks changes the earlier test
+
+- **What happened:** the four Reedwater score entries open with any clear, so M33b's test of the clear's unlock list and its count of Reedwater Museum entries failed.
+- **Fix:** both M33b expectations now list the M33c entries with a comment.
+- **Rule:** when a milestone adds Museum or reward entries to an existing mission, search the earlier milestone tests for the mission id and update them in the same commit.
+
+### AC3 · Captions go through the prompt-text lint
+
+- **What happened:** the first stinger captions said "Escape route closed"; `tests/lint/prompt-text.test.ts` reads every player-facing text file and rejects key names such as *Escape*.
+- **Fix:** "Getaway route closed" and "Getaway route used".
+- **Rule:** avoid the words Space, Enter, Shift, Esc and Escape in any player-facing text that is not a key prompt.
+
+### AC4 · A Curated Mission launched from the Hub ends on the stage results
+
+- **What happened:** the first M33c browser test waited for the Hub's `results-hub` button after the Reedwater clear, but a stage-file mission ends on the stage results, which offer *Play again* and *Return to Village* only.
+- **Fix:** the test returns to the village and opens Missions from the menu.
+- **Rule:** after `finishStage()` a browser test leaves through `results-village`, whatever screen launched the stage.
