@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import { ARENAS } from '../src/enemies/data';
 import { STAGES, restoreCheckpoint, stageResults } from '../src/stage/run';
-import { type FrameInput, ItemState, RunPhase, type World } from '../src/world/types';
+import { type FrameInput, ItemState, MoveState, RunPhase, type World } from '../src/world/types';
+import { kitOf } from '../src/combat/roster';
+import { enter } from '../src/combat/reactions';
+import { fx } from '../src/math/fixed';
 import { WEAPONS } from '../src/combat/armory';
 import { createWorld, hashWorld, step } from '../src/world/world';
 import { restoreWorld, snapshotWorld } from '../src/net/snapshot';
@@ -213,3 +216,18 @@ function isPermits(def: number): boolean {
 }
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
+
+describe('a fleeing enemy leaves the arena (Guo 2026-12-13)', () => {
+  test('a runner fleeing into the market crate stack steps round it and leaves', () => {
+    const w = world(['wind'], { beat: beatOf('market-evacuation') });
+    for (let i = 0; i < 2000 && !w.bodies.some((b) => kitOf(b)?.id === 'signalrunner'); i += 1)
+      step(w, [{ ...IDLE, moveX: 1 }]);
+    const r = w.bodies.find((b) => kitOf(b)?.id === 'signalrunner')!;
+    // Right in front of the crate (x 2600, z 940) on its line.
+    r.x = fx(2480);
+    r.z = fx(940);
+    enter(r, MoveState.Flee, 0);
+    for (let i = 0; i < 600 && w.bodies.includes(r); i += 1) step(w, [IDLE]);
+    expect(w.bodies.includes(r)).toBe(false);
+  });
+});
