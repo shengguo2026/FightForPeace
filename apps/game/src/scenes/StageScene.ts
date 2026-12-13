@@ -343,6 +343,8 @@ export class StageScene extends Phaser.Scene {
       const art = id === 'recruit' ? 'trainer' : (kit?.art ?? id);
       families.add(`enemy.${art}`);
     }
+    // M33a: a Reedwater room brings its people and props (M33b adds the mission's rooms).
+    if (def.id.includes('m33')) families.add('rw');
     this.art.request(...families);
   }
 
