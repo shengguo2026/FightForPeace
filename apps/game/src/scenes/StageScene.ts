@@ -883,7 +883,8 @@ export class StageScene extends Phaser.Scene {
     sp.setOrigin(0.5, meta.ground / meta.cell);
     // Sheets drawn at another figure size are corrected so the hero keeps one size, and a
     // hero drawn larger than the others is brought to their size (Wind, 2026-11-29).
-    const scale = (meta.scale ?? 1) * heroDrawScale(pick.sheet);
+    const scale =
+      (meta.scale ?? 1) * (meta.cellScale?.[pick.cell] ?? 1) * heroDrawScale(pick.sheet);
     sp.setScale(scale);
     sp.setPosition(p.x, p.z - p.y);
     sp.setDepth(this.depthAt(p.z));

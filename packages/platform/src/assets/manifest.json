@@ -6596,7 +6596,8 @@
             "foot": 373
           }
         ],
-        "scale": 0.847
+        "scale": 0.847,
+        "cellScale": [0.75, 0.75, 0.75, 0.79, 1, 1]
       },
       "provenance": {
         "source": "enemies/cassian/ENM-CASSIAN-CUSTODY.png",
@@ -6752,7 +6753,8 @@
             "foot": 361
           }
         ],
-        "scale": 0.847
+        "scale": 0.847,
+        "cellScale": [1, 1, 1, 0.83, 0.83, 0.877]
       },
       "provenance": {
         "source": "enemies/cassian/ENM-CASSIAN-HIT.png",
