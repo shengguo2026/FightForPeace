@@ -1,0 +1,220 @@
+# M33b · *No Escape at Reedwater* (Curated Mission `curated.no-escape-at-reedwater`; Reedwater spec
+# §8–§28, plan docs/superpowers/plans/2026-12-11-m33b-reedwater-mission.md). Five links, eight
+# mandatory encounters, Cassian Rook's toll run and deck fight, two optional branches; twelve
+# beats.
+#
+#   1 Ferry Market Entry    Market Toll Line (E1, the mission start), Market Evacuation (E2,
+#                           the market zone), optional The Right to Passage (the toll office)
+#   2 Ferry Warehouse       Warehouse Approach (E3, the relay channel), Relay Control (E4, Ivo
+#                           Strand)
+#   3 Crane Yard            Crane Yard Entry (E5, CP1: the workers zone, the winch channel),
+#                           Winch Control (E6, Hu Dagang), optional Secure Every Line (the line
+#                           store, CP2)
+#   4 Loading Platform      Loading Approach (E7, CP2: the passengers zone), Bike Captain (E8,
+#                           Nadia Sorel), the Mounted Toll Run (CP3; the Reedwater Lunchbox)
+#   5 Secured Ferry Deck    Deck Counter-Control and The Last Tollgate (CP4 with Cassian's exact
+#                           values); Cassian's custody and hand-off, then the recovered records
+#
+# Branches are optional exit lanes (upper half of the floor) after Market Evacuation and Winch
+# Control, and return to the next mandatory beat. A beat's exit waits for its civilians to
+# reach their boundary and for every custody (spec §8.3), so the deck waits for the
+# passengers. Story moments are stills over the fight (M33b decision 12).
+id: reedwater
+name: 'No Escape at Reedwater'
+roster: [mountain, river, wind, fire]
+guests: [lin-lan]
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds (first clear 30–40 minutes, spec §8.2); protected custody time and
+# branch time do not count (the Resource and Active-Time Efficiency measure).
+timePar: [1500, 2100, 2700]
+# Spec §20, decision 7: the Apprehension Grade. Live Apprehension and Escape-Network Control
+# 45, Civilian Safety and Collateral Restraint 25, Combat and Restraint Mastery 20, Resource
+# and Active-Time Efficiency 10. C is an authenticated clear (all four custody records).
+# The caps (§20.2) are order-independent, each with its own cause. A Cheat-Assisted run has
+# no grade.
+grade:
+  categories:
+    - { id: apprehension, measure: apprehension, weight: 45 }
+    - { id: civilian, measure: civilian, weight: 25 }
+    - { id: mastery, measure: mastery, weight: 20 }
+    - { id: resources, measure: resources, weight: 10 }
+  ranks: { S: 90, A: 75, B: 60 }
+  cheat: none
+  ledgerCaps:
+    # Two Used assets or two disrupted zones cap A; three of either cap B.
+    - { id: two-used, fact: used, min: 2, rank: A }
+    - { id: three-used, fact: used, min: 3, rank: B }
+    - { id: two-disrupted, fact: disrupted, min: 2, rank: A }
+    - { id: three-disrupted, fact: disrupted, min: 3, rank: B }
+    # Major avoidable protected damage (three incident clusters) caps B.
+    - { id: major-damage, fact: collateral, min: 3, rank: B }
+    # S also needs two Disabled assets, two undisrupted zones and S-band collateral (none).
+    - { id: few-disabled, fact: disabled, max: 1, rank: A }
+    - { id: few-undisrupted, fact: undisrupted, max: 1, rank: A }
+    - { id: collateral, fact: collateral, min: 1, rank: A }
+# Each completed branch: leaderboard bonus points beside the grade (never in the rank).
+branchBonus: 5
+# Spec §26.4: no mount of the heroes' own and no Safe Passage objective here.
+notApplicable: [STEADYRIDE, SAFEPASSAGE]
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 1500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+beats:
+  # --- Link 1 · Ferry Market Entry ----------------------------------------------------------
+  - id: market-toll-line
+    name: 'Market Toll Line'
+    area: canal
+    width: 2880
+    segment: 1
+    arena: rw-market-toll-line
+    story: toll-at-dawn
+    objective: 'Break the toll line across the market road'
+
+  - id: market-evacuation
+    name: 'Market Evacuation'
+    area: canal
+    width: 2880
+    segment: 1
+    arena: rw-market-evacuation
+    objective: 'See the market vendors and travellers to the Council line'
+    next: [toll-office, warehouse-approach]
+
+  - id: toll-office
+    name: 'The Right to Passage'
+    area: canal
+    width: 2880
+    segment: 1
+    arena: rw-toll-office
+    objective: 'Recover the permits, receipts and bags; walk the witnesses to the Council'
+    branch:
+      id: right-to-passage
+      name: 'The Right to Passage'
+      artifact: returned-permits
+      artifactName: 'The Returned Permits'
+      cases: true
+    next: [warehouse-approach]
+
+  # --- Link 2 · Ferry Warehouse -------------------------------------------------------------
+  - id: warehouse-approach
+    name: 'Warehouse Approach'
+    area: canal
+    width: 3360
+    segment: 2
+    arena: rw-warehouse-approach
+    objective: 'Clear the warehouse approach before the relay calls the band'
+
+  - id: relay-control
+    name: 'Relay Control'
+    area: canal
+    width: 3360
+    segment: 2
+    arena: rw-relay-control
+    objective: 'Take Ivo Strand into custody alive'
+
+  # --- Link 3 · Crane Yard ------------------------------------------------------------------
+  - id: crane-yard-entry
+    name: 'Crane Yard Entry'
+    area: sluice
+    width: 3360
+    segment: 3
+    checkpoint: true
+    arena: rw-crane-yard-entry
+    objective: 'Bring the dock workers out of the crane yard'
+
+  - id: winch-control
+    name: 'Winch Control'
+    area: sluice
+    width: 3360
+    segment: 3
+    arena: rw-winch-control
+    objective: 'Take Hu Dagang into custody alive'
+    next: [line-store, loading-approach]
+
+  - id: line-store
+    name: 'Secure Every Line'
+    area: sluice
+    width: 2880
+    segment: 3
+    checkpoint: true
+    arena: rw-line-store
+    objective: 'Secure the mooring lines and keep both safety cabinets standing'
+    branch:
+      id: secure-every-line
+      name: 'Secure Every Line'
+      artifact: emergency-mooring-line
+      artifactName: 'The Emergency Mooring Line'
+      cases: true
+      holds: [safety-cabinet-a, safety-cabinet-b]
+    next: [loading-approach]
+
+  # --- Link 4 · Loading Platform ------------------------------------------------------------
+  - id: loading-approach
+    name: 'Loading Approach'
+    area: sluice
+    width: 2880
+    segment: 4
+    checkpoint: true
+    arena: rw-loading-approach
+    objective: 'Bring the passengers off the loading platform'
+
+  - id: bike-captain
+    name: 'Bike Captain'
+    area: sluice
+    width: 2880
+    segment: 4
+    arena: rw-bike-captain
+    objective: 'Take Nadia Sorel into custody alive'
+
+  - id: toll-run
+    name: 'Mounted Toll Run'
+    area: sluice
+    width: 3840
+    heroX: 400
+    segment: 4
+    checkpoint: true
+    arena: rw-toll-run
+    story: cassian-entrance
+    withdraw: cassian-withdraws
+    objective: "Stop Cassian Rook's toll run before the ferry barrier"
+
+  # --- Link 5 · Secured Ferry Deck ------------------------------------------------------------
+  - id: ferry-deck
+    name: 'Secured Ferry Deck'
+    area: sluice
+    width: 2880
+    segment: 5
+    checkpoint: true
+    arena: rw-ferry-deck
+    storyClear: records
+    objective: 'Take Cassian Rook into custody alive and keep the deck open'
+    # Appears once Cassian is handed off; examining it ends the mission.
+    evidence:
+      x: 2300
+      z: 760
+      text: "The recovered toll records: every confiscated permit and every receipt, in Cassian's own hand."

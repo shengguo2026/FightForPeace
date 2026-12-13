@@ -416,7 +416,45 @@ export const MISSION_REWARDS: Readonly<
     { id: 'emblem.warning-bell', rank: 'A', kind: 'emblem', unbroken: true },
     { id: 'title.keeper-of-the-first-warning', rank: 'S', kind: 'title', unbroken: true },
   ],
+  // M33b (Reedwater §21, plan decision 10): the Open Passage emblem at the first A, Keeper of
+  // Safe Passage at the first S; never Cheat-Assisted.
+  'curated.no-escape-at-reedwater': [
+    { id: 'emblem.open-passage', rank: 'A', kind: 'emblem' },
+    { id: 'title.keeper-of-safe-passage', rank: 'S', kind: 'title' },
+  ],
 };
+
+/**
+ * M33b (Reedwater §6.2, review 19 check 2): the guest heroes a package's valid clear unlocks
+ * (Lin Lan for *No Escape at Reedwater*): every hero whose `guest` package is the stage the
+ * package launches.
+ */
+export function guestsOfPackage(m: MissionPackageDef): string[] {
+  return m.stage
+    ? HEROES.filter((h) => h.access === 'guest' && h.guest === m.stage).map((h) => h.id)
+    : [];
+}
+
+/** The profile fact a guest hero's unlock writes (`heroes.<id>.unlocked`). */
+export const unlockFact = (hero: string): string => `heroes.${hero}.unlocked`;
+
+/** Guest heroes whose unlock fact is on the profile (the GuestFacts `unlocked` list). */
+export function unlockedGuests(p: Profile): string[] {
+  return HEROES.filter(
+    (h) => h.access === 'guest' && (p.progress.progress[unlockFact(h.id)] ?? []).length > 0,
+  ).map((h) => h.id);
+}
+
+/**
+ * Writes a guest hero's unlock fact once (idempotent; a Cheat-Assisted clear included, it
+ * grants nothing else). Returns whether it was written now.
+ */
+export function unlockGuest(p: Profile, hero: string, now = Date.now()): boolean {
+  const key = unlockFact(hero);
+  if ((p.progress.progress[key] ?? []).length > 0) return false;
+  p.progress.progress[key] = [String(now)];
+  return true;
+}
 
 /**
  * The first eligible A and S of a mission or story stage grant its emblem and title once
@@ -459,6 +497,8 @@ export interface MissionCompletion {
   unlocked: string[];
   /** Emblem and title ids granted now (first A, first S; never Cheat-Assisted). */
   rewards: string[];
+  /** M33b: guest heroes whose unlock fact this clear wrote now (Lin Lan, once). */
+  heroes?: string[];
 }
 
 /**
@@ -483,9 +523,13 @@ export function completeMissionStage(
     if (u.kind !== 'mission' || u.mission !== m.id || p.museum.unlocked[e.id] !== undefined)
       continue;
     if (u.branch && !branches.includes(u.branch)) continue;
+    // M33b: the Reedwater archive opens with either branch.
+    if (u.anyBranch && !u.anyBranch.some((b) => branches.includes(b))) continue;
     p.museum.unlocked[e.id] = now;
     unlocked.push(e.id);
   }
   const rewards = grantRankRewards(p, m.id, results);
-  return { first, unlocked, rewards };
+  // M33b: every valid clear (Cheat-Assisted included) writes the guest's unlock fact once.
+  const heroes = guestsOfPackage(m).filter((h) => unlockGuest(p, h, now));
+  return { first, unlocked, rewards, ...(heroes.length > 0 ? { heroes } : {}) };
 }

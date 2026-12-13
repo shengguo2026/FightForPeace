@@ -1403,6 +1403,11 @@ const Waves = T.Array(
             phase: T.Optional(T.Integer({ minimum: 1, maximum: 5 })),
             /** M32: a boss resumes from the carried-boss record (fallback: `phase`). */
             resume: T.Optional(T.Boolean()),
+            /**
+             * M33b: the boss phases after which it withdraws in this arena (replacing the
+             * phases' own `withdraw` flags; empty: never here).
+             */
+            withdraw: T.Optional(T.Array(T.Integer({ minimum: 0, maximum: 5 }), { maxItems: 6 })),
           },
           { additionalProperties: false },
         ),
@@ -2472,6 +2477,13 @@ export const StageSchema = T.Object(
                 T.Literal('collateral'),
                 T.Literal('transport'),
                 T.Literal('boss'),
+                // M33b (Reedwater §20): live apprehension and escape-network control,
+                // civilian safety and collateral restraint, combat and restraint mastery,
+                // resource and active-time efficiency.
+                T.Literal('apprehension'),
+                T.Literal('civilian'),
+                T.Literal('mastery'),
+                T.Literal('resources'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -2522,6 +2534,31 @@ export const StageSchema = T.Object(
                   T.Literal('second-breach'),
                   T.Literal('protected-damage'),
                 ]),
+                rank: T.Union([T.Literal('A'), T.Literal('B'), T.Literal('C')]),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+        ),
+        /**
+         * M33b (Reedwater §20.2): caps on the run's Ledger, zone and collateral facts. Each
+         * is order-independent and names its own cause: the fact at least `min` (or at most
+         * `max`) caps the rank at `rank`.
+         */
+        ledgerCaps: T.Optional(
+          T.Array(
+            T.Object(
+              {
+                id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+                fact: T.Union([
+                  T.Literal('used'),
+                  T.Literal('disabled'),
+                  T.Literal('disrupted'),
+                  T.Literal('undisrupted'),
+                  T.Literal('collateral'),
+                ]),
+                min: T.Optional(T.Integer({ minimum: 0, maximum: 9 })),
+                max: T.Optional(T.Integer({ minimum: 0, maximum: 9 })),
                 rank: T.Union([T.Literal('A'), T.Literal('B'), T.Literal('C')]),
               },
               { additionalProperties: false },
@@ -2823,6 +2860,7 @@ function convertArenas(
         coop: e.coop ?? false,
         ...(e.phase ? { phase: e.phase } : {}),
         ...(e.resume ? { resume: true } : {}),
+        ...(e.withdraw ? { withdraw: [...e.withdraw] } : {}),
       })),
       ...(w.consequence ? { consequence: ASSET_IDS.indexOf(w.consequence) } : {}),
     })),
@@ -3072,6 +3110,9 @@ export function loadStage(
         cheat: d.grade.cheat ?? 'grade',
         conditionCaps: (d.grade.conditionCaps ?? []).map((c) => ({ ...c })),
         custodyCaps: (d.grade.custodyCaps ?? []).map((c) => ({ ...c })),
+        ...(d.grade.ledgerCaps?.length
+          ? { ledgerCaps: d.grade.ledgerCaps.map((c) => ({ ...c })) }
+          : {}),
       },
       score: {
         ...d.score,
@@ -3625,7 +3666,12 @@ const MuseumUnlock = T.Union([
   T.Object({ branch: KitId }, { additionalProperties: false }),
   // M30: unlocked by a Curated Mission's clear (and, with `branch`, its completed branch).
   T.Object(
-    { mission: T.String({ pattern: '^[a-z]+\\.[a-z0-9.-]+$' }), branch: T.Optional(KitId) },
+    {
+      mission: T.String({ pattern: '^[a-z]+\\.[a-z0-9.-]+$' }),
+      branch: T.Optional(KitId),
+      // M33b: any one of these completed branches (the Reedwater archive: either branch).
+      anyBranch: T.Optional(T.Array(KitId, { minItems: 2, maxItems: 4 })),
+    },
     { additionalProperties: false },
   ),
 ]);
@@ -3796,6 +3842,13 @@ const ProgressionYaml = T.Object(
                   'reserve',
                   'alarm',
                   'bound',
+                  // M33b Reedwater rules (spec §21): all three escape assets Disabled, every
+                  // zone undisrupted with S-band collateral, the gate interrupted with the deck
+                  // unharmed, a partner defended during a restraint (co-op).
+                  'routes',
+                  'passage',
+                  'gate',
+                  'guardians',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),
@@ -3977,9 +4030,16 @@ function unlockOf(u: Static<typeof MuseumUnlock>): {
   kind: string;
   branch: string | null;
   mission?: string;
+  anyBranch?: string[];
 } {
   if (typeof u === 'string') return { kind: u, branch: null };
-  if ('mission' in u) return { kind: 'mission', branch: u.branch ?? null, mission: u.mission };
+  if ('mission' in u)
+    return {
+      kind: 'mission',
+      branch: u.branch ?? null,
+      mission: u.mission,
+      ...(u.anyBranch ? { anyBranch: [...u.anyBranch] } : {}),
+    };
   return { kind: 'branch', branch: u.branch };
 }
 

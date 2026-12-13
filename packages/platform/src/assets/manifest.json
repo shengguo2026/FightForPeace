@@ -1,6 +1,398 @@
 {
   "version": 2,
   "assets": {
+    "bg.reedwater.craneyard.far": {
+      "url": "art/bg-rw-craneyard-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-CRANEYARD-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.craneyard.fg": {
+      "url": "art/bg-rw-craneyard-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 485,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-CRANEYARD-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.craneyard.floor": {
+      "url": "art/bg-rw-craneyard-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-CRANEYARD-FLOOR_v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.craneyard.mid": {
+      "url": "art/bg-rw-craneyard-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 292,
+        "bottom": 746,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-CRANEYARD-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.deck.far": {
+      "url": "art/bg-rw-deck-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-DECK-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.deck.fg": {
+      "url": "art/bg-rw-deck-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-DECK-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.deck.floor": {
+      "url": "art/bg-rw-deck-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-DECK-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.deck.mid": {
+      "url": "art/bg-rw-deck-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 265,
+        "bottom": 758,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-DECK-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.linestore.far": {
+      "url": "art/bg-rw-linestore-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-LINESTORE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.linestore.fg": {
+      "url": "art/bg-rw-linestore-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 383,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-LINESTORE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.linestore.floor": {
+      "url": "art/bg-rw-linestore-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-LINESTORE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.linestore.mid": {
+      "url": "art/bg-rw-linestore-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 301,
+        "bottom": 737,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-LINESTORE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.market.far": {
+      "url": "art/bg-rw-market-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-MARKET-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.market.fg": {
+      "url": "art/bg-rw-market-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 420,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-MARKET-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.market.floor": {
+      "url": "art/bg-rw-market-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-MARKET-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.market.mid": {
+      "url": "art/bg-rw-market-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 294,
+        "bottom": 751,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-MARKET-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.platform.far": {
+      "url": "art/bg-rw-platform-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-PLATFORM-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.platform.fg": {
+      "url": "art/bg-rw-platform-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 548,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-PLATFORM-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.platform.floor": {
+      "url": "art/bg-rw-platform-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-PLATFORM-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.platform.mid": {
+      "url": "art/bg-rw-platform-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 286,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-PLATFORM-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.tolloffice.far": {
+      "url": "art/bg-rw-tolloffice-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-TOLLOFFICE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.tolloffice.fg": {
+      "url": "art/bg-rw-tolloffice-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-TOLLOFFICE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.tolloffice.floor": {
+      "url": "art/bg-rw-tolloffice-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-TOLLOFFICE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.tolloffice.mid": {
+      "url": "art/bg-rw-tolloffice-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 356,
+        "bottom": 697,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-TOLLOFFICE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.warehouse.far": {
+      "url": "art/bg-rw-warehouse-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-WAREHOUSE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.warehouse.fg": {
+      "url": "art/bg-rw-warehouse-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-WAREHOUSE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.warehouse.floor": {
+      "url": "art/bg-rw-warehouse-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-WAREHOUSE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.warehouse.mid": {
+      "url": "art/bg-rw-warehouse-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 317,
+        "bottom": 725,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-WAREHOUSE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
     "bg.stage1.bridge.far": {
       "url": "art/bg-bridge-far.webp",
       "layer": {
@@ -69025,6 +69417,195 @@
             "foot": 264
           }
         ]
+      }
+    },
+    "story.reedwater.brief": {
+      "url": "art/shell/rw-brief.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-BRIEF-command-post-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.brief-dispatch": {
+      "url": "art/shell/rw-brief-dispatch.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-BRIEF-dispatcher-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.brief-lin": {
+      "url": "art/shell/rw-brief-lin.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-BRIEF-lin-at-the-map-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.cassian-entrance": {
+      "url": "art/shell/rw-cassian-entrance.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-CASSIAN-ENTRANCE-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i01": {
+      "url": "art/shell/rw-i01.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I01-every-route-closed-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i02": {
+      "url": "art/shell/rw-i02.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I02-a-route-was-used-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i03": {
+      "url": "art/shell/rw-i03.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I03-safe-passage-for-all-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i04": {
+      "url": "art/shell/rw-i04.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I04-the-right-to-passage-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i05": {
+      "url": "art/shell/rw-i05.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I05-secure-every-line-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.keyart": {
+      "url": "art/shell/keyart-rw-card.webp",
+      "provenance": {
+        "source": "ui/KEYART-RW-CARD.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr01": {
+      "url": "art/shell/rw-pr01.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR01-live-custody-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr01-end": {
+      "url": "art/shell/rw-pr01-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR01-live-custody-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr02": {
+      "url": "art/shell/rw-pr02.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR02-property-returned-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr02-end": {
+      "url": "art/shell/rw-pr02-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR02-property-returned-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr03": {
+      "url": "art/shell/rw-pr03.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR03-the-barrier-comes-down-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr03-end": {
+      "url": "art/shell/rw-pr03-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR03-the-barrier-comes-down-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr04": {
+      "url": "art/shell/rw-pr04.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR04-passage-restored-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr04-end": {
+      "url": "art/shell/rw-pr04-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR04-passage-restored-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.records": {
+      "url": "art/shell/rw-records.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-RECORDS-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td01": {
+      "url": "art/shell/rw-td01.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD01-ordinary-morning-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td01-end": {
+      "url": "art/shell/rw-td01-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD01-ordinary-morning-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td02": {
+      "url": "art/shell/rw-td02.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD02-the-toll-line-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td02-end": {
+      "url": "art/shell/rw-td02-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD02-the-toll-line-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td03": {
+      "url": "art/shell/rw-td03.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD03-the-escape-network-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td03-end": {
+      "url": "art/shell/rw-td03-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD03-the-escape-network-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td04": {
+      "url": "art/shell/rw-td04.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD04-authorization-reaches-lin-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td04-end": {
+      "url": "art/shell/rw-td04-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD04-authorization-reaches-lin-end-v1.png",
+        "tool": "Codex image generation"
       }
     },
     "story.stage1.end.01": {

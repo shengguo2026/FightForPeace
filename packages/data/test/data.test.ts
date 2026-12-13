@@ -367,7 +367,9 @@ const KITS = [
   'enforcer',
   'commander',
 ];
-const stage1 = () => readFileSync(stageFileList()[0]!, 'utf8');
+/** M33b: stage files sort by name (reedwater.yaml before stage1.yaml): pick by name. */
+const stageFile = (name: string) => stageFileList().find((f) => f.endsWith(`/${name}`))!;
+const stage1 = () => readFileSync(stageFile('stage1.yaml'), 'utf8');
 
 test('stage1.yaml compiles to eight beats with one arena per beat and per camera lock', () => {
   const { stage, arenas } = loadStage(stage1(), KITS, 100) as {
@@ -454,7 +456,7 @@ const S2_KITS = [
   'marek',
   'rider',
 ];
-const stage2 = () => readFileSync(stageFileList()[1]!, 'utf8');
+const stage2 = () => readFileSync(stageFile('stage2.yaml'), 'utf8');
 
 describe('Stage 2 journey (M20)', () => {
   test('stage2.yaml compiles to corridor and room beats with branches and an epilogue', () => {
@@ -498,7 +500,7 @@ describe('Stage 2 journey (M20)', () => {
     const write = (src: string) => {
       const f = join(dir, 'stage2.yaml');
       writeFileSync(f, src);
-      return [stageFileList()[0]!, f];
+      return [stageFile('stage1.yaml'), f];
     };
     const gen = (src: string) =>
       generate(heroFiles(), enemyFiles(), undefined, undefined, undefined, write(src));
@@ -822,10 +824,11 @@ describe('M25 objectives and arena grades', () => {
 describe('M26 missions.yaml', () => {
   const source = readFileSync(join(__dirname, '../missions/missions.yaml'), 'utf8');
   // M32c: the Stage 5 packages name the historical heroes and launch stage5.
-  const heroes = ['mountain', 'river', 'wind', 'fire', 'young-sheng-guo', 'liang-zhen'];
+  // M33b: Reedwater's pool names the guest Lin Lan.
+  const heroes = ['mountain', 'river', 'wind', 'fire', 'young-sheng-guo', 'liang-zhen', 'lin-lan'];
   const arenas = ['lab-m25-objectives'];
   // M30: Storm over Qinglan launches its stage file.
-  const stages = ['stage1', 'stage2', 'stage3', 'storm', 'stage5'];
+  const stages = ['stage1', 'stage2', 'stage3', 'storm', 'stage5', 'reedwater'];
   const ok = () =>
     loadMissions(source, ['stage1', 'stage2'], heroes, arenas, 'missions.yaml', stages);
 

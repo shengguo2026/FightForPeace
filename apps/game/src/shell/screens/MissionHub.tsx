@@ -235,7 +235,13 @@ export function MissionScreen({ shell }: { shell: Shell }) {
   return (
     <Screen
       bg={ART(
-        m.stage === 'storm' ? 'keyart-sq-card' : m.stage === 'stage5' ? 'keyart-s5' : 'menu-bg',
+        m.stage === 'storm'
+          ? 'keyart-sq-card'
+          : m.stage === 'reedwater'
+            ? 'keyart-rw-card'
+            : m.stage === 'stage5'
+              ? 'keyart-s5'
+              : 'menu-bg',
       )}
       dim
       align="start"

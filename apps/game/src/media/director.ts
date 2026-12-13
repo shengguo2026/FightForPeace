@@ -225,6 +225,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'stage2') return beat ? stage2Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage3') return beat ? stage3Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'storm') return beat ? stormMusic(c, beat.id) : null;
+  // M33b: Reedwater plays the Storm cues until its own score (M33c).
+  if (STAGES[run.stage]?.id === 'reedwater') return beat ? reedwaterMusic(c) : null;
   if (STAGES[run.stage]?.id === 'stage4') return beat ? stage4Music(c, beat.id) : null;
   // M32c: Stage 5's Warning Remembered.
   if (STAGES[run.stage]?.id === 'stage5') return beat ? stage5Music(c, beat.id) : null;
@@ -239,6 +241,29 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
     return { cue: m.cue, state: `phase${Math.min(3, boss.phase + 1)}` };
   }
   return { cue: m.cue, state: run.phase === RunPhase.Locked ? m.combat : m.explore };
+}
+
+/**
+ * M33b: until Reedwater's score arrives (M33c) the mission borrows Storm over Qinglan's
+ * cues: explore and combat on the route, the Storm Jackal for Cassian, Shelter Lights for
+ * the results.
+ */
+function reedwaterMusic(c: MusicContext): { cue: string; state: string } | null {
+  const w = c.world;
+  const run = w.run!;
+  if (c.results) return { cue: 'mus.storm.shelter-lights', state: 'ending' };
+  const boss = w.encounter?.boss;
+  if (boss) {
+    const body = w.bodies.find((b) => b.id === boss.id);
+    if (body && body.health > 0)
+      return { cue: 'mus.storm.the-storm-jackal', state: boss.phase === 0 ? 'hook' : 'clinch' };
+  }
+  if (run.phase !== RunPhase.Locked)
+    return { cue: 'mus.storm.road-beneath-the-runoff', state: 'explore' };
+  const danger = (w.m33?.zones ?? []).some((z) => z.state !== 2);
+  return danger
+    ? { cue: 'mus.storm.guide-them-home', state: 'danger' }
+    : { cue: 'mus.storm.road-beneath-the-runoff', state: 'combat' };
 }
 
 /** M32c: the Stage 5 area of the arena or relay-road corridor the world is in (null: none). */

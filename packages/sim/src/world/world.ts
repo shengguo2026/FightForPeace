@@ -1114,6 +1114,32 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
       if (b) for (const v of [b.kit, b.health, b.defense, b.resolve, b.phase, b.breaks]) w.i32(v);
     }
   }
+  // M33b: Reedwater's record (absent elsewhere: nothing written).
+  const rw = j.rw;
+  if (rw) {
+    w.u8(0x33);
+    w.u32(rw.ledger.length);
+    for (const v of rw.ledger) w.u8(v);
+    w.u32(rw.zones.length);
+    for (const z of rw.zones) for (const v of [z.beat, z.zone, z.state, z.disrupted]) w.i32(v);
+    for (const v of [
+      rw.custody,
+      rw.guardians,
+      rw.gate,
+      rw.incidents,
+      rw.live,
+      rw.deck,
+      rw.custodyFrames,
+    ])
+      w.i32(v);
+    w.u32(rw.recovery.length);
+    for (const v of rw.recovery) w.i32(v);
+    w.u32(rw.card.length);
+    for (const v of rw.card) w.i32(v);
+    const b = rw.carried;
+    w.u8(b ? 1 : 0);
+    if (b) for (const v of [b.kit, b.health, b.defense, b.resolve, b.phase, b.breaks]) w.i32(v);
+  }
 }
 
 function encodeRecords(

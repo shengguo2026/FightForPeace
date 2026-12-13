@@ -37,6 +37,9 @@ const SAME_EVERYWHERE = [
   /^enemy\.(cassian|relaylt|winchlt|bikecpt)\.name$/,
   /^enemy\.rw-(gufen|taoyu|makun|luqing|heping|peng|ada)\.name$/,
   /^arena\.lab-m33-(ivo|hu|nadia)\.name$/,
+  // M33b: the same people as speakers and in the custody results line.
+  /^speaker\.(lin-lan|ruanqiu|cassian|pengshou)$/,
+  /^m33b\.target\.(relaylt|winchlt|bikecpt|cassian)$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

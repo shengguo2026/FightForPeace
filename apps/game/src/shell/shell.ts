@@ -67,12 +67,13 @@ import {
   equippedTechniques,
   loadoutChanges,
   outfitTint,
+  reedwaterInserts,
   settleRun,
   type Settlement,
 } from '@ffp/platform';
 import type { GameSession } from '../game';
 import type { LabState } from '../ui/labState';
-import { setLocale, stageName, t, type TextId } from '../text/i18n';
+import { heroName, setLocale, stageName, t, type TextId } from '../text/i18n';
 import { presentation } from './presentation';
 import { audio } from '../media/audio';
 import { can } from '../system/probe';
@@ -1328,6 +1329,17 @@ export class Shell {
           branchWarning: done('warning-endures'),
         };
       }
+      // M33b: Reedwater's Passage Restored plays before the results (it has no epilogue
+      // cards; story state: up to two canon-safe inserts the run earned, `rwInsert.<id>`).
+      if (!this.net.active && stage.id === 'reedwater') {
+        const done = results.branches
+          .filter((b) => b.outcome === BranchOutcome.Completed)
+          .map((b) => b.id);
+        const state: Record<string, number | string> = { stage: 'reedwater' };
+        for (const id of reedwaterInserts(results.journey?.reedwater, done))
+          state[`rwInsert.${id}`] = 1;
+        this.ending.value = state as StoryState;
+      }
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).
       if (!this.net.active && stage.id === 'stage3')
@@ -1404,7 +1416,12 @@ export class Shell {
             this.completion.value = {
               first: c.first,
               opened: [],
-              unlocked: [...c.unlocked, ...c.rewards],
+              unlocked: [
+                ...c.unlocked,
+                ...c.rewards,
+                // M33b: Lin Lan's unlock fact (any valid clear, written once).
+                ...(c.heroes ?? []).map((h) => `hero:${h}`),
+              ],
             };
           return;
         }
@@ -1415,7 +1432,8 @@ export class Shell {
         // M32c (plan decision 1): the first Stage 5 clear authenticates The Bell Before Dawn
         // and opens its Remix at once (Record Authenticated on the results).
         const auth = authenticateStoryChronicle(x, stage.id);
-        if (auth) c.unlocked.push(`chronicle:${auth.chronicle}`, ...auth.opened.map((o) => `opened:${o}`));
+        if (auth)
+          c.unlocked.push(`chronicle:${auth.chronicle}`, ...auth.opened.map((o) => `opened:${o}`));
         if (x.id === p.id) this.completion.value = c;
       };
       this.update((x) => {
@@ -1480,6 +1498,9 @@ export class Shell {
     for (const id of c.unlocked)
       if (/^(emblem|title)\./.test(id))
         out.push(t('m30.rewardEarned', { name: t(`reward.${id}` as TextId) }));
+    // M33b: a guest hero this clear unlocked ("Lin Lan unlocked"); M33c opens her modes.
+    for (const id of c.unlocked)
+      if (id.startsWith('hero:')) out.push(t('m33b.heroUnlocked', { name: heroName(id.slice(5)) }));
     // M32c: the Chronicle this clear authenticated, and the Remix it opened.
     for (const id of c.unlocked)
       if (id.startsWith('chronicle:')) out.push(t('m32c.authenticated'));

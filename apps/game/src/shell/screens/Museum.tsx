@@ -17,6 +17,7 @@ import {
   STAGE4_MUSIC,
   STAGE5_CHAPTERS,
   STAGE5_MUSIC,
+  REEDWATER_CHAPTERS,
   S5_F01,
   dossierView,
   chronicleView,
@@ -38,7 +39,14 @@ import { ART, Button, Panel, Screen } from '../ui';
 export const museumListen = signal<{ cue: string; state: string } | null>(null);
 
 /** Music entries reuse the score's localized cue titles (the cue's `title`). */
-const SCORE = [...STAGE1_MUSIC, ...STAGE2_MUSIC, ...STAGE3_MUSIC, ...STORM_MUSIC, ...STAGE4_MUSIC, ...STAGE5_MUSIC];
+const SCORE = [
+  ...STAGE1_MUSIC,
+  ...STAGE2_MUSIC,
+  ...STAGE3_MUSIC,
+  ...STORM_MUSIC,
+  ...STAGE4_MUSIC,
+  ...STAGE5_MUSIC,
+];
 
 /** The localized name of a Museum entry. */
 export function entryName(e: MuseumEntryDef): string {
@@ -57,6 +65,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(STORM_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE4_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE5_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(REEDWATER_CHAPTERS.map((c) => [c.id, c])),
   [S5_F01.id]: S5_F01,
 };
 

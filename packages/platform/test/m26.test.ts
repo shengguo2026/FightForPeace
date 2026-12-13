@@ -120,7 +120,8 @@ test('story gates: locked before, Not installed after for planned content, open 
   const s3 = withStages('stage1', 'stage2', 'stage3');
   // M30: Storm over Qinglan is in this build.
   expect(missionState(s3, storm)).toBe('open');
-  expect(missionState(s3, pkg('curated.no-escape-at-reedwater'))).toBe('notInstalled');
+  // M33b: No Escape at Reedwater is in this build.
+  expect(missionState(s3, pkg('curated.no-escape-at-reedwater'))).toBe('open');
   expect(missionState(s3, pkg('curated.medicine-road'))).toBe('locked');
   expect(missionState(s3, pkg('curated.lab-sealed-case'))).toBe('open');
 });
@@ -159,7 +160,14 @@ test('hero eligibility: fixed participants, a pool, any unique hero', () => {
   const p = withStages('stage1', 'stage2', 'stage3');
   expect(launchBlock(p, pkg('curated.lab-sealed-case'), 2)).toBe('players');
   expect(launchBlock(p, pkg('curated.lab-sealed-case'), 1)).toBeNull();
-  expect(launchBlock(p, pkg('curated.no-escape-at-reedwater'), 1)).toBe('notInstalled');
+  expect(launchBlock(p, pkg('curated.no-escape-at-reedwater'), 1)).toBeNull();
+  expect(
+    launchBlock(
+      withStages('stage1', 'stage2', 'stage3', 'stage4', 'stage5'),
+      pkg('curated.medicine-road'),
+      1,
+    ),
+  ).toBe('notInstalled');
   expect(launchBlock(p, pkg('curated.storm-over-qinglan'), 1)).toBeNull();
 });
 

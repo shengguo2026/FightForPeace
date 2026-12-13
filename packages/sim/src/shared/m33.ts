@@ -19,13 +19,7 @@
  * - The tools' deny list (`never:`) and the Mooring Hook's pull (`pulls:`).
  */
 import { fx } from '../math/fixed';
-import {
-  BreakState,
-  type Breakable,
-  type Fighter,
-  MoveState,
-  type World,
-} from '../world/types';
+import { BreakState, type Breakable, type Fighter, MoveState, type World } from '../world/types';
 import { PropertyClass } from '../world/stage';
 import { WEAPONS } from '../combat/armory';
 import { ENEMIES } from '../combat/roster';
@@ -41,6 +35,7 @@ import { PassPhase } from './state';
 import { custodyHooks, stepCustody } from '../combat/custody';
 import {
   Asset,
+  CustodyState,
   LedgerState,
   EscapePhase,
   GateState,
@@ -195,6 +190,9 @@ custodyHooks.entered = (world, f) => {
  */
 export function waveConsequence(world: World, asset: number | undefined): void {
   if (asset === undefined || !world.m33) return;
+  // M33b (spec §9.3, plan decision 4): never during an evacuation or a custody; the reserved
+  // consequence waits for a safe frame of the same wave (stepM33 tries again).
+  if (assetState(world, asset) !== LedgerState.Pending || !consequenceSafe(world)) return;
   if (!ledgerMove(world, asset, LedgerState.Consumed)) return;
   const enc = world.encounter!;
   if (asset === Asset.Relay) {
@@ -210,6 +208,25 @@ export function waveConsequence(world: World, asset: number | undefined): void {
   }
 }
 
+/** No evacuation, restraint or unfinished key custody is running (a consequence may come). */
+function consequenceSafe(world: World): boolean {
+  const s = world.m33!;
+  if (s.zones.some((z) => z.state === ZoneState.Evacuating)) return false;
+  return !s.custody.some(
+    (c) => c.key && c.state !== CustodyState.HandedOff && c.state !== CustodyState.Combatant,
+  );
+}
+
+/** The current wave's consequence is reserved and still waits for a safe frame. */
+export function consequenceOwed(world: World): boolean {
+  const enc = world.encounter;
+  if (!world.m33 || !enc || enc.wave < 0) return false;
+  const asset = ARENAS[enc.arena]?.waves[enc.wave]?.consequence;
+  if (asset === undefined) return false;
+  const st = assetState(world, asset);
+  return st === LedgerState.Pending || st === LedgerState.Used;
+}
+
 // --- the frame -----------------------------------------------------------------------------
 
 /** One frame (after the encounter step): custody, Ledger, zones, escape runs, Cassian. */
@@ -221,6 +238,9 @@ export function stepM33(world: World): void {
   s.ledger.forEach((v, i) => {
     if (v === LedgerState.Used) ledgerMove(world, i, LedgerState.Pending);
   });
+  // M33b: a consequence the wave reserved comes on its first safe frame.
+  const enc = world.encounter;
+  if (enc && enc.wave >= 0) waveConsequence(world, ARENAS[enc.arena]?.waves[enc.wave]?.consequence);
   stepZones(world);
   stepEscapes(world);
   stepCassian(world);
@@ -308,7 +328,8 @@ function stepEscapes(world: World): void {
   const s = world.m33!;
   for (const f of world.bodies) {
     const esc = f.team === 'enemy' ? profileOf(f)?.escape : undefined;
-    if (!esc || f.ko || custodyRecord(world, f.id) || s.escapes.some((e) => e.id === f.id)) continue;
+    if (!esc || f.ko || custodyRecord(world, f.id) || s.escapes.some((e) => e.id === f.id))
+      continue;
     if (f.health * 100 > esc.below * f.maxHealth) continue;
     const asset = esc.asset === 'relay' ? Asset.Relay : Asset.Winch;
     if (!assetSpot(world, asset) || assetState(world, asset) !== LedgerState.Active) continue;
@@ -319,7 +340,13 @@ function stepEscapes(world: World): void {
     if (e.phase !== EscapePhase.Warn && e.phase !== EscapePhase.Run) continue;
     const f = world.bodies.find((b) => b.id === e.id);
     const moving = !!f && (f.state === MoveState.Idle || f.state === MoveState.Walk);
-    if (!f || f.ko || !moving || custodyRecord(world, f.id) || world.frame - e.since > ESCAPE_LIMIT) {
+    if (
+      !f ||
+      f.ko ||
+      !moving ||
+      custodyRecord(world, f.id) ||
+      world.frame - e.since > ESCAPE_LIMIT
+    ) {
       e.phase = EscapePhase.Interrupted;
       e.since = world.frame;
       m33Log(world, M33Event.EscapeStopped, e.id);

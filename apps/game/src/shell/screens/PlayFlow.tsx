@@ -31,6 +31,10 @@ import {
   STAGE5_INTRO,
   S5_REMIX_ENDING,
   S5_REMIX_OPENING,
+  REEDWATER_ENDING,
+  REEDWATER_INTRO,
+  reedwaterBriefSpeaker,
+  reedwaterBriefStills,
   isStageRemix,
   type StoryState,
   campaignList,
@@ -488,6 +492,7 @@ export function IntroScreen({ shell }: { shell: Shell }) {
     intro === 'stage2' ||
     intro === 'stage3' ||
     intro === 'storm' ||
+    intro === 'reedwater' ||
     intro === 'stage4' ||
     intro === 'stage5'
   )
@@ -503,9 +508,11 @@ export function IntroScreen({ shell }: { shell: Shell }) {
               ? STAGE4_INTRO
               : intro === 'storm'
                 ? STORM_INTRO
-                : intro === 'stage3'
-                  ? STAGE3_INTRO
-                  : STAGE2_INTRO
+                : intro === 'reedwater'
+                  ? REEDWATER_INTRO
+                  : intro === 'stage3'
+                    ? STAGE3_INTRO
+                    : STAGE2_INTRO
         }
         testId="intro"
         onDone={() => shell.go('briefing')}
@@ -554,6 +561,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
       {state.stage === 'stage2' ||
       state.stage === 'stage3' ||
       state.stage === 'storm' ||
+      state.stage === 'reedwater' ||
       state.stage === 'stage4' ||
       state.stage === 'stage5' ? (
         <Chapters
@@ -567,9 +575,11 @@ export function EndingScreen({ shell }: { shell: Shell }) {
                 ? STAGE4_ENDING
                 : state.stage === 'storm'
                   ? STORM_ENDING
-                  : state.stage === 'stage3'
-                    ? STAGE3_ENDING
-                    : STAGE2_ENDING
+                  : state.stage === 'reedwater'
+                    ? REEDWATER_ENDING
+                    : state.stage === 'stage3'
+                      ? STAGE3_ENDING
+                      : STAGE2_ENDING
           }
           state={state}
           testId="ending"
@@ -597,6 +607,7 @@ function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
   if (stage === 'stage5') return `m32b.brief.${n}`;
   if (stage === 'stage4') return `m31b.brief.${n}`;
   if (stage === 'storm') return `m30.brief.${n}`;
+  if (stage === 'reedwater') return `m33b.brief.${n}`;
   if (stage === 'stage3') return `m28.brief.${n}`;
   return stage === 'stage2' ? `m21.brief.stage2.${n}` : `brief.${n}`;
 }
@@ -681,7 +692,15 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   // contradictions, then the historical deployment over the old village before dawn.
   const s5 = stage === 'stage5';
   const remix = isStageRemix(shell.stageMission());
-  const bgUrl = s5 ? ART(STAGE5_BRIEF_STILLS[at]!) : ART(bg);
+  // M33b (§6.3): Reedwater's command post, then Lin at the map table, or the dispatcher
+  // Ruan Qiu when Lin is playing (no frame shows her twice); the speaker follows.
+  const rw = stage === 'reedwater';
+  const lin = heroes.includes('lin-lan');
+  const bgUrl = s5
+    ? ART(STAGE5_BRIEF_STILLS[at]!)
+    : rw
+      ? ART(reedwaterBriefStills(lin)[at]!)
+      : ART(bg);
   return (
     <Screen bg={bgUrl} testId="briefing">
       <div
@@ -694,6 +713,8 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
           height: '34vw',
           maxWidth: '520px',
           maxHeight: '520px',
+          // M33b: Reedwater's briefer is in the backdrop itself.
+          display: rw ? 'none' : undefined,
           backgroundImage: `url(${ART('elder-briefing')})`,
           backgroundSize: '300% 200%',
           backgroundPosition: `${(pose % 3) * 50}% ${Math.floor(pose / 3) * 100}%`,
@@ -708,7 +729,9 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
             </div>
           ) : null}
           <div class="ffp-caption" data-testid="briefing-line" style={{ textAlign: 'left' }}>
-            {speaker ? <b>{t('speaker.elder')}: </b> : null}
+            {speaker ? (
+              <b>{t((rw ? reedwaterBriefSpeaker(lin) : 'speaker.elder') as TextId)}: </b>
+            ) : null}
             {t(briefKey(stage, BRIEF[line]!))}
           </div>
           <div class="ffp-hint" style={{ marginTop: '8px' }}>
@@ -736,15 +759,17 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
               {t(
                 storm
                   ? 'm30.brief.objective'
-                  : s5
-                    ? 'm32b.brief.objective'
-                    : stage === 'stage4'
-                      ? 'm31b.brief.objective'
-                      : stage === 'stage3'
-                        ? 'm28.brief.objective'
-                        : stage === 'stage2'
-                          ? 'm21.brief.stage2.objective'
-                          : 'brief.objective',
+                  : rw
+                    ? 'm33b.brief.objective'
+                    : s5
+                      ? 'm32b.brief.objective'
+                      : stage === 'stage4'
+                        ? 'm31b.brief.objective'
+                        : stage === 'stage3'
+                          ? 'm28.brief.objective'
+                          : stage === 'stage2'
+                            ? 'm21.brief.stage2.objective'
+                            : 'brief.objective',
               )}
             </p>
             {s5 ? (

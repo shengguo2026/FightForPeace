@@ -801,3 +801,17 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** Liang Zhen's and Sheng Guo's HOOKSTAFF sheets (and Liang's BATON) were imported with the Stage 5 kit but never drawn until the Mooring Hook used them (AA6). In the throw and the long sweep the hook reaches past the cell border, so the grid cut showed a sliver of the neighbouring pose beside Liang's attack (Guo, M33a, 2026-12-13).
 - **Fix:** `repack_cells.py` gives every piece back to its own cell (Liang's hookstaff at 0.82, Sheng's at 0.84, Liang's baton at 1.0); the scales in `size_fixes.py` undo the shrink (1.235, 1.049), the `_fit` files are in Pictures and named in `import_art.APPROVED`. No cell of the three has a pixel on its border now.
 - **Rule:** when a milestone starts drawing an existing sheet for the first time, run the cell-border check on it (alpha on the outer column or row of any cell) as if it were new art.
+
+## AB · Found while building M33b (the Reedwater mission)
+
+### AB1 · A Lab enemy is tuned for a room; a stage beat needs its own probe
+
+- **What happened:** the Toll Enforcer's crate-lid shield takes every frontal strike (140 Guard, M24 gear), and the Lab rooms showed one or two of them at a time. In the stage the first two beats put two or three of them in front of the bot at once; the stage bot hits only from the front, so it lost all its Health in E1 and E2 even on Easy and never reached CP1. Two Bike Interceptors in a 3360-wide room were never stopped either.
+- **Fix:** E7 and E8 were narrowed to 2880 and E8's second interceptor became an enforcer; the Stage 5 "strike from where you stand" rider habit now applies to Reedwater's bikes. The whole-mission bot runs take `SAFEHEART` and `SOFTERBLOWS` (they prove the route, custody, zones, assets, checkpoints and results, not balance), and Guo's manual run measures the Enforcers.
+- **Rule:** before a Lab enemy fills a stage beat, run the per-beat probe without cheats at Easy and Medium and compare the Health the bot loses with an earlier stage's first beat; a gap of several times means either the bot needs a habit for that enemy or the beat needs fewer of them.
+
+### AB2 · A results screen with no epilogue cards cannot wait for them
+
+- **What happened:** Storm and Stage 5 start their ending chapters from the last epilogue card (`onEpilogueDone`). Reedwater has no epilogue cards, so the results opened straight away and *Passage Restored* never played (the e2e test caught it).
+- **Fix:** Reedwater sets the ending itself, as Stage 1 does, so *Passage Restored* plays before the results.
+- **Rule:** a new stage's ending is wired through `chapters` only when it has epilogue cards; otherwise through `ending`. The e2e test of every stage checks that its ending chapter appears.

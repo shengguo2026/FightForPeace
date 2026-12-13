@@ -57,6 +57,7 @@ import {
   stormBackdrop,
   STAGE4_ROOM_AREA,
   STAGE5_ROOM_AREA,
+  REEDWATER_ROOM_AREA,
   enemyMountCell,
   heroMountCell,
   raiderHorseCell,
@@ -1818,6 +1819,8 @@ function stage2AreaOf(
   if (STAGE4_ROOM_AREA[id]) return `stage4.${STAGE4_ROOM_AREA[id]}`;
   // M32b: a Stage 5 arena, the relay ride or an M32 Lab room of the same places.
   if (STAGE5_ROOM_AREA[id]) return `stage5.${STAGE5_ROOM_AREA[id]}`;
+  // M33b: a Reedwater arena or an M33 Lab room of the same places.
+  if (REEDWATER_ROOM_AREA[id]) return `reedwater.${REEDWATER_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 
