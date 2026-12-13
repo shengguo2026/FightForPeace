@@ -777,3 +777,15 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 ### AA3 · Phase A scale check for M33a (lesson W2)
 
 - Lin Lan fitted from idle cell 0 to 0.97 × Mountain (287 px), Cassian to 1.05 (311 px), Grandpa Yu and He Ping to 0.92 (272 px), everyone else to Mountain's 296 px. `fit_head_scale.py` over Lin, Cassian and the lieutenants put seven of Lin's sheets and Nadia's attack 6 to 15 % off by head size; their scales are in `size_fixes.py`. Profile walks and runs were left alone (lesson B5). The in-game screenshots are Guo_tests M33a step 3.
+
+### AA4 · A restrained body never slides on a still picture
+
+- **What happened:** the six band roles (Toll Enforcer and the rest) surrendered, sat strapped, then stood and "left with the Council" on their flee run. They have no restrained walk sheet (only the lieutenants and Cassian have CUSTODY-WALK), so the picker held the standing-to-be-led cell while the body slid off the screen: wrists strapped, legs not moving (Guo, M33a step 10, 2026-12-13).
+- **Fix:** group custody ends seated and strapped (`GroupSeated`) where they sat, until the room ends; no walk-off. `GroupLeaving` stays in the enum (encoded numbers never change) but is no longer entered. The sim test checks they stay put for ten seconds.
+- **Rule:** before a system moves a body across the floor, name the walking picture it will use for that exact state (hands free, hands strapped, carried, riding). No sheet for it means the body does not move: it stays, or it leaves off screen behind a cut. The same holds for Medicine Road (MR-15), which copies RW-19.
+
+### AA5 · Every floor marker says what it is and what to do
+
+- **What happened:** Cassian's emergency gate drew the generic winch ring (a yellow oval and a dark crank pip) with no words, and it stayed after Cassian was already in custody. Guo could not tell what it was for (M33a step 19). In the same build the Toll Enforcer's intimidation label showed the raw key `m25.channel.intimidate`, because channel labels are built from the kind and the new kinds had no lines.
+- **Fix:** the gate ring now carries "Emergency gate" and "Cassian may run here to close it: hit him while he works it" (then "Hit Cassian now to stop the gate!" while he works it), has no crank pip, and goes once he is down. The intimidate, relay and winch channel lines exist in all three languages, and `tests/lint/m33-text.test.ts` checks every channel kind in the M33 rooms and the gate words.
+- **Rule:** a ring, oval or marker on the floor is never shown bare: it carries its name and the player's action, and disappears with the thing it belongs to. A label key built from data (`prefix.${kind}`) gets a test that walks the data and checks the catalogue, because the `as TextId` cast hides a missing line from the compiler.

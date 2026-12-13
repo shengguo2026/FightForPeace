@@ -471,7 +471,7 @@ export class StageScene extends Phaser.Scene {
     // M25 objectives (protected units, evidence cases, hostile channels, live grade).
     this.objectivesView.draw(snap.objectives, snap.frame);
     // M33a Reedwater states (custody, zones, escapes, gate, Ledger).
-    this.m33View.draw(snap.m33, current, VIEW_WIDTH);
+    this.m33View.draw(snap.m33, current, VIEW_WIDTH, snap.encounter);
     this.drawItems(snap.items, snap.frame);
     this.drawRun(snap.run, current, snap.frame);
     this.drawNpcs(snap.greenhouse, snap.encounter, snap.frame);

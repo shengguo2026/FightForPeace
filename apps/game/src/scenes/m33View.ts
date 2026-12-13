@@ -4,6 +4,7 @@ import {
   CustodyState,
   EscapePhase,
   type Fighter,
+  type Encounter,
   GateState,
   type M33State,
   fxToPixels,
@@ -37,7 +38,12 @@ export class M33View {
     }
   }
 
-  draw(m33: M33State | null, bodies: readonly Fighter[], width: number): void {
+  draw(
+    m33: M33State | null,
+    bodies: readonly Fighter[],
+    width: number,
+    enc: Encounter | null = null,
+  ): void {
     this.words.begin();
     this.hud.begin();
     if (m33) {
@@ -52,14 +58,30 @@ export class M33View {
       for (const z of m33.zones) {
         const f = at(z.a);
         if (!f) continue;
-        over(f, `m33.zone.${z.state}`, '#a8e0ff');
-        if (z.disrupted)
-          this.words.put(px(f.x), px(f.z) - 360, t('m33.zone.disrupted'), 16, '#ffb3a3');
+        // Above the civilians' own name and role labels (Guo 2026-12-13: they overlapped).
+        const y = px(f.z) - px(f.y) - 390;
+        this.words.put(px(f.x), y, t(`m33.zone.${z.state}` as TextId), 18, '#a8e0ff');
+        if (z.disrupted) this.words.put(px(f.x), y - 24, t('m33.zone.disrupted'), 16, '#ffb3a3');
       }
       for (const e of m33.escapes) {
         const f = at(e.id);
         if (f && (e.phase === EscapePhase.Warn || e.phase === EscapePhase.Run))
           this.words.put(px(f.x), px(f.z) - px(f.y) - 360, t('m33.escape'), 20, '#ff9a6a');
+      }
+      // The emergency gate's floor ring says what it is and what to do (Guo 2026-12-13: the
+      // bare yellow oval gave no hint). Shown while the gate can still be worked.
+      const boss = enc?.boss ? at(enc.boss.id) : undefined;
+      for (const d of enc?.devices ?? []) {
+        if (d.kind !== 'emergency-gate' || !d.active || !boss || boss.ko) continue;
+        const commit = m33.gate === GateState.Commit;
+        this.words.put(px(d.x), px(d.z) - 50, t('m33.gate.spot'), 20, '#ffd27a');
+        this.words.put(
+          px(d.x),
+          px(d.z) + 44,
+          t(commit ? 'm33.gate.stop' : 'm33.gate.hint'),
+          17,
+          commit ? '#ff9a6a' : '#ffe7a3',
+        );
       }
       if (m33.gate !== GateState.Ready)
         this.hud.put(width / 2, 120, t(`m33.gate.${m33.gate}` as TextId), 22, '#ffd27a');

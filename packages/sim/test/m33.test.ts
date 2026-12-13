@@ -303,7 +303,7 @@ describe('M33a live custody (review 19 check 4)', () => {
     expect(o.channels[0]!.progress).toBe(before);
   });
 
-  test('ordinary hostiles surrender into group custody: no interaction, no score, then they leave', () => {
+  test('ordinary hostiles surrender into group custody: no interaction, no score, and they stay seated', () => {
     const w = lab('lab-m33-tollenforcer');
     arrive(w);
     const t = enemiesOf(w, 'tollenforcer')[0]!;
@@ -314,10 +314,17 @@ describe('M33a live custody (review 19 check 4)', () => {
     expect(c.state).toBe(CustodyState.GroupSurrender);
     restrain(w, t.id);
     expect(c.state).not.toBe(CustodyState.RestraintProtected);
-    idle(w, CUSTODY.surrender + CUSTODY.seated + 4);
-    expect(c.state).toBe(CustodyState.GroupLeaving);
+    idle(w, CUSTODY.surrender + 4);
+    expect(c.state).toBe(CustodyState.GroupSeated);
     expect(w.m33!.groups).toBe(1);
     expect(custodyPending(w)).toBe(false);
+    // Guo 2026-12-13: they stay where they sat (no legless slide off the screen).
+    const x = t.x;
+    idle(w, 600);
+    expect(c.state).toBe(CustodyState.GroupSeated);
+    expect(w.bodies.some((b) => b.id === t.id)).toBe(true);
+    expect(t.x).toBe(x);
+    expect(t.state).toBe(MoveState.Surrender);
   });
 });
 

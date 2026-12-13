@@ -679,12 +679,16 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       // M32a: the Broken Wagon's pin is the wagon itself (drawn by the stage); its winch
       // ring and crank pip read as an empty oval and a stray dot (Guo 2026-12-06).
       if (!d.active || d.kind === 'broken-wagon') continue;
+      // M33a: Cassian's emergency gate is his to work, never a hero's: no crank pip, and the
+      // ring goes once he is down (its words are drawn by the M33 view; Guo 2026-12-13).
+      const gate = d.kind === 'emergency-gate';
+      if (gate && boss?.ko) continue;
       const x = fxToPixels(d.x);
       const z = fxToPixels(d.z);
       // The winch spot on the floor and its cranks.
       w.lineStyle(6, 0xffb020, 0.9);
       w.strokeEllipse(x, z, 220, 50);
-      for (let i = 0; i < d.count; i += 1) {
+      for (let i = 0; i < (gate ? 0 : d.count); i += 1) {
         w.fillStyle(i < d.progress ? 0xffb020 : 0x333333, 1);
         w.lineStyle(3, 0x000000, 1);
         w.fillCircle(x - (d.count - 1) * 22 + i * 44, z - 330, 15);

@@ -13,7 +13,8 @@
  * key target is removed. Nothing completes custody from Health alone.
  *
  * Ordinary band roles (`custody: group`, RW-19) surrender at Health 0 (kneel, hands open),
- * sit in group custody and then leave on their flee run: no interaction and no score.
+ * then sit strapped in group custody where they are until the room ends: no interaction
+ * and no score.
  */
 import { fx } from '../math/fixed';
 import { type Fighter, ItemState, MoveState, type World } from '../world/types';
@@ -197,15 +198,14 @@ export function stepCustody(world: World): void {
         walkOut(world, c, f);
         break;
       case CustodyState.GroupSurrender:
-        if (t >= CUSTODY.surrender) setState(world, c, CustodyState.GroupSeated);
-        break;
-      case CustodyState.GroupSeated:
-        if (t >= CUSTODY.seated) {
-          setState(world, c, CustodyState.GroupLeaving);
+        if (t >= CUSTODY.surrender) {
+          // Seated and strapped, they stay where they are for the rest of the room: the
+          // band roles have no restrained walk, and a strapped body sliding off on the
+          // standing cell read as leaving without legs (Guo 2026-12-13, lesson AA4).
+          // `GroupLeaving` stays in the enum (encoded numbers never change) but is unused.
+          setState(world, c, CustodyState.GroupSeated);
           s.groups += 1;
-          // Its flee run off the screen (the AI's Flee walks to the nearer edge).
           f.ko = true;
-          enter(f, MoveState.Flee, 0);
         }
         break;
       default:

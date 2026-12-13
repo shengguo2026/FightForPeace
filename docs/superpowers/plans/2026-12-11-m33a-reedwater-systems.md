@@ -64,7 +64,8 @@ its records; M33c keeps Lin's other sheets, the loop and the music, as proposed.
    `ResolveBroken`). If the target's position becomes invalid it snaps to the arena's `custodyAnchor`.
 6. **Ordinary hostiles (RW-19).** A band role at Resolve 0 plays surrender (kneel, hands open), then group
    custody (seated, strapped) and leaves on its flee run or led by the officer: no Grab interaction, no score,
-   no re-entry.
+   no re-entry. *Changed 2026-12-13 (Guo, lesson AA4): they stay seated and strapped where they sat until
+   the room ends, because the band roles have no restrained walk.*
 7. **Six band roles** (`packages/data/enemies/`), Reedwater-only IDs that match their Pictures folders
    (lesson T4):
 

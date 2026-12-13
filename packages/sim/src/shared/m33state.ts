@@ -51,7 +51,7 @@ export const CustodyState = {
   Assessment: 4,
   DocumentedCustody: 5,
   HandedOff: 6,
-  /** Group custody (band roles, RW-19): surrendered, seated, then led off. */
+  /** Group custody (band roles, RW-19): surrendered, then seated for good (`GroupLeaving` unused). */
   GroupSurrender: 7,
   GroupSeated: 8,
   GroupLeaving: 9,
@@ -97,9 +97,8 @@ export const CUSTODY = {
   restraint: 90,
   assessment: 120,
   documentation: 90,
-  /** Group custody: surrender, then seated, then led off. */
+  /** Group custody: the surrender kneel, then seated and strapped for the rest of the room. */
   surrender: 60,
-  seated: 90,
 } as const;
 
 export interface CustodyRec {
