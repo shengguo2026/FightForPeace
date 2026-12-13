@@ -6,7 +6,10 @@ import {
   MISSIONS,
   PROFILES,
   STAGES,
+  heroOffered,
+  type GuestFacts,
   type MissionPackageDef,
+  type OfferMode,
   type StoryChoiceDef,
 } from '@ffp/sim';
 import type { Profile, RunArchiveEntry, RunCanon, RunLabel, RunMode } from '../save/schema';
@@ -83,13 +86,50 @@ export function missionState(p: Profile, m: MissionPackageDef): MissionState {
 const ROSTER = HEROES.map((h) => h.id);
 
 /**
+ * M33c (Reedwater §6.2, review 19 check 2): the guest facts of the local profiles: the guests
+ * any of them unlocked, and the guest packages this build has installed (a package whose
+ * content is available; the portable build always has Reedwater, §34.7).
+ */
+export function guestFacts(...profiles: readonly (Profile | null | undefined)[]): GuestFacts {
+  const unlocked = new Set<string>();
+  for (const p of profiles) if (p) for (const h of unlockedGuests(p)) unlocked.add(h);
+  return {
+    unlocked: [...unlocked],
+    installed: MISSION_PACKAGES.filter((m) => m.status === 'available' && m.stage).map(
+      (m) => m.stage!,
+    ),
+  };
+}
+
+/** M33c: the §6.2 offer mode of a package's hero picker. */
+export function offerModeOf(m: MissionPackageDef): OfferMode {
+  if (m.family === 'chronicle') return 'story';
+  if (m.family === 'remix') return 'remix';
+  if (m.family === 'operation') return 'random';
+  return 'curated';
+}
+
+/**
+ * M33c: the guest heroes a package offers on top of its list: an unlocked guest whose
+ * package is installed in every curated, remix and operation package, and a guest in its
+ * own package (Lin Lan in Reedwater). A Chronicle never offers one.
+ */
+export function guestsOffered(m: MissionPackageDef, facts: GuestFacts = {}): string[] {
+  const mode = m.stage && HEROES.some((h) => h.guest === m.stage) ? 'package' : offerModeOf(m);
+  const f = { ...facts, package: m.stage ?? undefined };
+  return HEROES.filter((h) => h.access === 'guest' && heroOffered(h, mode, f)).map((h) => h.id);
+}
+
+/**
  * Who may play the package with `players` players: `fixed` lists the historically correct
  * participants per seat (no choice); `eligible` the heroes the players choose from (each
- * hero once). Characters that are not playable yet never appear in `eligible`.
+ * hero once). Characters that are not playable yet never appear in `eligible`. M33c: a pool
+ * or `any` package also offers the guests `facts` open (guestsOffered).
  */
 export function missionHeroes(
   m: MissionPackageDef,
   players: number,
+  facts: GuestFacts = {},
 ): { fixed: string[] | null; eligible: string[] } {
   const r = m.heroes;
   if (r.rule === 'fixed') {
@@ -99,12 +139,17 @@ export function missionHeroes(
     const fixed = r.list.slice(0, players);
     return { fixed, eligible: fixed.filter((h) => ROSTER.includes(h)) };
   }
-  if (r.rule === 'pool') return { fixed: null, eligible: r.list.filter((h) => ROSTER.includes(h)) };
+  const withGuests = (list: string[]) => [
+    ...list,
+    ...guestsOffered(m, facts).filter((h) => !list.includes(h)),
+  ];
+  if (r.rule === 'pool')
+    return { fixed: null, eligible: withGuests(r.list.filter((h) => ROSTER.includes(h))) };
   // M32a: 'any' offers the pickable heroes (historical heroes come through a stage roster).
   // M32c: plus the package's own list (the Stage 5 Remix adds young Sheng and Liang, S5-2).
   return {
     fixed: null,
-    eligible: [...PICKABLE_HEROES, ...r.list.filter((h) => ROSTER.includes(h))],
+    eligible: withGuests([...PICKABLE_HEROES, ...r.list.filter((h) => ROSTER.includes(h))]),
   };
 }
 
@@ -113,11 +158,12 @@ export function launchBlock(
   p: Profile,
   m: MissionPackageDef,
   players: number,
+  facts: GuestFacts = guestFacts(p),
 ): 'locked' | 'notInstalled' | 'players' | 'heroes' | null {
   const s = missionState(p, m);
   if (s !== 'open') return s;
   if (!m.players.includes(players)) return 'players';
-  const h = missionHeroes(m, players);
+  const h = missionHeroes(m, players, facts);
   if (
     h.fixed ? h.fixed.length < players || h.eligible.length < players : h.eligible.length < players
   )
@@ -184,7 +230,16 @@ export function operationPool(p: Profile): OperationPool {
   const kits = new Set<string>();
   for (const a of arenas)
     for (const w of a.waves) for (const e of w.enemies) if (!isBoss(e.kit)) kits.add(e.kit);
-  return { stages, arenas: arenas.length, enemies: [...kits].sort(), heroes: [...PICKABLE_HEROES] };
+  // M33c (§6.2): an unlocked guest whose package is installed joins the pool (data only; the
+  // generator is M41).
+  const f = guestFacts(p);
+  const guests = HEROES.filter((h) => h.access === 'guest' && heroOffered(h, 'random', f));
+  return {
+    stages,
+    arenas: arenas.length,
+    enemies: [...kits].sort(),
+    heroes: [...PICKABLE_HEROES, ...guests.map((h) => h.id)],
+  };
 }
 
 // --- Run Archive (spec §7) --------------------------------------------------------------

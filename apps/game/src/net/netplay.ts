@@ -19,6 +19,7 @@ import {
   connectRoom,
   contentHash,
   loadoutChanges,
+  missionPackage,
   roomUrl,
 } from '@ffp/platform';
 import {
@@ -414,14 +415,32 @@ export class NetPlay {
     }
   }
 
-  /** M21, host only: the stage (one the host's profile has open); readiness is cleared. */
+  /**
+   * M21, host only: the stage (one the host's profile has open); readiness is cleared. M33c:
+   * or a Curated Mission played as a stage file (`curated.<id>`, open on the host's profile);
+   * a story stage never offers a guest hero (§6.2), so a guest hero picked for a mission is
+   * swapped for a free hero.
+   */
   setStage(stage: string): void {
     const l = this.lobby.value;
     if (!l || this.role.value !== 'host') return;
-    this.shell.stagePick.value = { ...this.shell.stagePick.value, stage };
+    const m = missionPackage(stage);
+    const id = m?.stage ?? stage;
+    this.shell.stagePick.value = { ...this.shell.stagePick.value, stage: id };
     this.setLobby(l, (n) => {
-      n.stage = stage;
+      n.stage = id;
+      if (m) n.mission = m.id;
+      else delete n.mission;
       n.players = n.players.map((p) => ({ ...p, ready: false }));
+      if (!m)
+        n.players = n.players.map((p, i) =>
+          p.hero && !PICKS.includes(p.hero)
+            ? {
+                ...p,
+                hero: PICKS.find((h) => h !== n.players[1 - i]?.hero && h !== p.hero) ?? 'mountain',
+              }
+            : p,
+        );
     });
   }
 
@@ -503,7 +522,10 @@ export class NetPlay {
       case 'pick': {
         const l = this.lobby.value;
         if (!host || !l || l.players.length < 2) return;
-        const hero = m.hero && m.hero !== l.players[0]?.hero ? m.hero : l.players[1]!.hero;
+        // M33c: a story stage never offers a guest hero (§6.2); in a Curated Mission the
+        // guest's own profile decides (its picker offers what its unlocks open).
+        const allowed = !!m.hero && (!!l.mission || PICKS.includes(m.hero));
+        const hero = allowed && m.hero !== l.players[0]?.hero ? m.hero : l.players[1]!.hero;
         this.setLobby(
           l,
           (n) => (n.players[1] = { ...n.players[1]!, hero, ready: m.ready && !!hero }),
@@ -576,6 +598,7 @@ export class NetPlay {
       difficulty: l.difficulty,
       heroes,
       ...((l.stage === 'stage4' || l.stage === 'stage5') && l.aids ? { aids: l.aids } : {}),
+      ...(l.mission ? { mission: l.mission } : {}),
       loadouts: [
         loadoutChanges(this.shell.active.value, heroes[0]!),
         this.guestHello?.loadouts[heroes[1]!] ?? [],

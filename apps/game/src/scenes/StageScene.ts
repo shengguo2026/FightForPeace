@@ -82,6 +82,7 @@ import { onlineArt } from './onlineArt';
 import { PresentationTracker, Stage3SoundTracker } from '@ffp/platform';
 import {
   DismountWatch,
+  ReedwaterStingWatch,
   playEventSounds,
   playStage4Stingers,
   playStage5Stingers,
@@ -312,6 +313,8 @@ export class StageScene extends Phaser.Scene {
   private readonly arena = new ArenaView(this, this.assets);
   /** M31c: heroes' safe dismounts on the broken road (the Stage 4 dismount stinger). */
   private readonly dismounts = new DismountWatch();
+  /** M33c: Reedwater's stingers from the M33 state (Ledger, zones, custody, gate). */
+  private readonly rwStings = new ReedwaterStingWatch();
   private readonly pursuit = new PursuitView(this);
   private readonly greenhouse = new GreenhouseView(this);
   private readonly sharedView = new SharedView(this);
@@ -564,6 +567,9 @@ export class StageScene extends Phaser.Scene {
         STAGES[snap.run.stage]?.beats[snap.run.beat]?.id ?? '',
         this.dismounts.update(snap.generation, snap.pursuit),
       );
+    // M33c: the Reedwater stingers (asset disabled or used, zone cleared, custody, gate).
+    if (snap.run && STAGES[snap.run.stage]?.id === 'reedwater')
+      this.rwStings.update(snap.generation, snap.m33);
     // M27: the Stage 3 recipes (weapons, bandits, Garran, quarry scenery, food, riders).
     const boss = snap.encounter?.boss;
     for (const snd of this.stage3Sounds.update({

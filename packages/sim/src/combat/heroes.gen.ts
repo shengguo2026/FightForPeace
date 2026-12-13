@@ -109951,6 +109951,50 @@ export const PROGRESSION_DATA: ProgressionDef = {
       }
     },
     {
+      "id": "music.reedwater.before-the-bell",
+      "section": "music",
+      "stage": "stage3",
+      "asset": "mus.reedwater.before-the-bell:brief",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
+      "id": "music.reedwater.close-the-crossing",
+      "section": "music",
+      "stage": "stage3",
+      "asset": "mus.reedwater.close-the-crossing:explore",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
+      "id": "music.reedwater.tollmasters-last-run",
+      "section": "music",
+      "stage": "stage3",
+      "asset": "mus.reedwater.tollmasters-last-run:full",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
+      "id": "music.reedwater.passage-restored",
+      "section": "music",
+      "stage": "stage3",
+      "asset": "mus.reedwater.passage-restored:coda",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
       "id": "picture.keyart-s4",
       "section": "picture",
       "stage": "stage4",

@@ -28,6 +28,7 @@ import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from 
 import type { Shell } from '../shell';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen, hoverFocus } from '../ui';
+import { RW_F01_STILL, ReedwaterLoop, loopMoves } from './MissionLoop';
 
 /**
  * M26 Archive-led Mission Hub (expanded game modes spec §5.1): four destinations with their
@@ -238,7 +239,9 @@ export function MissionScreen({ shell }: { shell: Shell }) {
         m.stage === 'storm'
           ? 'keyart-sq-card'
           : m.stage === 'reedwater'
-            ? 'keyart-rw-card'
+            ? loopMoves(shell)
+              ? 'keyart-rw-card'
+              : RW_F01_STILL
             : m.stage === 'stage5'
               ? 'keyart-s5'
               : 'menu-bg',
@@ -247,6 +250,7 @@ export function MissionScreen({ shell }: { shell: Shell }) {
       align="start"
       testId="mission-card"
     >
+      {m.stage === 'reedwater' ? <ReedwaterLoop shell={shell} /> : null}
       <Panel style={{ ...FRAME[m.family], width: '760px', maxHeight: '88vh', overflow: 'auto' }}>
         <div class="ffp-hint">{familyName(m.family)}</div>
         <h1 class="ffp-title" data-testid="card-title">
@@ -312,9 +316,17 @@ export function MissionSetupScreen({ shell }: { shell: Shell }) {
   const pick = shell.missionPick.value;
   const m = pick ? missionPackage(pick.id) : undefined;
   if (!pick || !m) return null;
-  const rule = missionHeroes(m, Math.max(1, shell.lobby.value.length));
+  // M33c: the pool the hero picker will offer (an unlocked guest included).
+  const rule = shell.missionHeroRule() ?? missionHeroes(m, Math.max(1, shell.lobby.value.length));
+  const rw = m.stage === 'reedwater';
   return (
-    <Screen bg={ART('menu-bg')} dim align="start" testId="stage-select">
+    <Screen
+      bg={ART(rw ? (loopMoves(shell) ? 'keyart-rw-card' : RW_F01_STILL) : 'menu-bg')}
+      dim
+      align="start"
+      testId="stage-select"
+    >
+      {rw ? <ReedwaterLoop shell={shell} /> : null}
       <Panel style={{ ...FRAME[m.family], width: '640px' }}>
         <h1 class="ffp-title">{t('m26.setup.title')}</h1>
         <p data-testid="setup-mission">

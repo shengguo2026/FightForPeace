@@ -1,0 +1,57 @@
+import { AssetRegistry, RW_F01 } from '@ffp/platform';
+import { can } from '../../system/probe';
+import type { Shell } from '../shell';
+
+const registry = new AssetRegistry();
+
+/**
+ * M33c (RW-6): whether the RW-F01 loop moves for this profile: video cinematics are
+ * possible and on, and reduced flashing is off (the reduced-motion setting); otherwise its
+ * start still stands behind the screen.
+ */
+export function loopMoves(shell: Shell): boolean {
+  const p = shell.active.value;
+  return can('videoCinematics') && p?.settings.cinematics !== 'stills' && !p?.settings.reducedFlashing;
+}
+
+/** The backdrop picture under the loop (and instead of it under reduced motion). */
+export const RW_F01_STILL = 'rw-f01-start';
+
+/**
+ * M33c (RW-6): the approved RW-F01 ferry-crossing loop behind the Reedwater case page and
+ * the mission's set-up, with its water and reed sound at the music volume (*Reedwater Before
+ * the Bell* plays under it). Nothing under reduced motion: the screen shows the start still.
+ */
+export function ReedwaterLoop({ shell }: { shell: Shell }) {
+  const clip = registry.video(RW_F01.clip);
+  const moves = loopMoves(shell);
+  const p = shell.active.value;
+  const volume = p ? (p.settings.volumeMaster / 100) * (p.settings.volumeMusic / 100) : 0;
+  const sounding = moves && !!clip?.video.audio;
+  if (!clip || !moves) return null;
+  return (
+    <video
+      key={clip.url}
+      data-testid="rw-f01-loop"
+      aria-hidden="true"
+      autoplay
+      muted={!sounding}
+      ref={(v) => {
+        if (v) v.volume = Math.max(0, Math.min(1, volume * 0.7));
+      }}
+      loop
+      playsInline
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        zIndex: -2,
+        pointerEvents: 'none',
+      }}
+    >
+      <source src={clip.video.mp4} type="video/mp4" />
+    </video>
+  );
+}

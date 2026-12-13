@@ -2856,6 +2856,21 @@
         "tool": "Codex image generation"
       }
     },
+    "cine.reedwater.f01": {
+      "url": "media/cine/rw-f01-loop.mp4",
+      "video": {
+        "mp4": "media/cine/rw-f01-loop.mp4",
+        "ms": 7875,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/reedwater/RW-F01-ferry-crossing-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+      }
+    },
     "cine.stage1.end.01": {
       "url": "media/cine/s1-end-01.webm",
       "video": {
@@ -63575,6 +63590,204 @@
         "tool": "Codex image generation"
       }
     },
+    "mus.reedwater.before-the-bell.brief": {
+      "url": "media/music/rw-before-the-bell-brief.mp3",
+      "audio": {
+        "ms": 46823
+      },
+      "provenance": {
+        "source": "music/reedwater/01_Reedwater Before the Bell.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 8.104 s, the bar before blended into the last bar; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.before-the-bell.intro": {
+      "url": "media/music/rw-before-the-bell-intro.mp3",
+      "audio": {
+        "ms": 70217
+      },
+      "provenance": {
+        "source": "music/reedwater/01_Reedwater Before the Bell.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.07 s, faded out; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.close-the-crossing.combat": {
+      "url": "media/music/rw-close-the-crossing-combat.mp3",
+      "audio": {
+        "ms": 61475
+      },
+      "provenance": {
+        "source": "music/reedwater/02_Close the Crossing_Part 1.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 60.07 s, the bar before blended into the last bar; +0.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.close-the-crossing.explore": {
+      "url": "media/music/rw-close-the-crossing-explore.mp3",
+      "audio": {
+        "ms": 31057
+      },
+      "provenance": {
+        "source": "music/reedwater/02_Close the Crossing_Part 1.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 12.109 s, the bar before blended into the last bar; +0.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.close-the-crossing.lines": {
+      "url": "media/music/rw-close-the-crossing-lines.mp3",
+      "audio": {
+        "ms": 31985
+      },
+      "provenance": {
+        "source": "music/reedwater/02_Close the Crossing_Part 2.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 12.063 s, the bar before blended into the last bar; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.close-the-crossing.lines-combat": {
+      "url": "media/music/rw-close-the-crossing-lines-combat.mp3",
+      "audio": {
+        "ms": 64006
+      },
+      "provenance": {
+        "source": "music/reedwater/02_Close the Crossing_Part 2.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 60.058 s, the bar before blended into the last bar; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.passage-restored.coda": {
+      "url": "media/music/rw-passage-restored-coda.mp3",
+      "audio": {
+        "ms": 59669
+      },
+      "provenance": {
+        "source": "music/reedwater/04_Passage Restored.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, whole; +0.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.passage-restored.ending": {
+      "url": "media/music/rw-passage-restored-ending.mp3",
+      "audio": {
+        "ms": 38917
+      },
+      "provenance": {
+        "source": "music/reedwater/04_Passage Restored.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 4.493 s, the bar before blended into the last bar; +0.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.sting.cleared": {
+      "url": "media/music/rw-sting-cleared.mp3",
+      "audio": {
+        "ms": 5854
+      },
+      "provenance": {
+        "source": "music/reedwater/01_Reedwater Before the Bell.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 82 BPM from the onset at 47.613 s, faded; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.sting.custody": {
+      "url": "media/music/rw-sting-custody.mp3",
+      "audio": {
+        "ms": 3609
+      },
+      "provenance": {
+        "source": "music/reedwater/03D_Custody.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 133 BPM from the onset at 23.696 s, faded; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.sting.disabled": {
+      "url": "media/music/rw-sting-disabled.mp3",
+      "audio": {
+        "ms": 3810
+      },
+      "provenance": {
+        "source": "music/reedwater/02_Close the Crossing_Part 1.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 126 BPM from the onset at 42.191 s, faded; +0.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.sting.gate": {
+      "url": "media/music/rw-sting-gate.mp3",
+      "audio": {
+        "ms": 4000
+      },
+      "provenance": {
+        "source": "music/reedwater/03C_The Last Tollgate.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 120 BPM from the onset at 41.494 s, faded; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.sting.used": {
+      "url": "media/music/rw-sting-used.mp3",
+      "audio": {
+        "ms": 3721
+      },
+      "provenance": {
+        "source": "music/reedwater/03B_Deck Counter-Control.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "two bars at 129 BPM from the onset at 35.213 s, faded; +0.4 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.tollmasters-last-run.custody": {
+      "url": "media/music/rw-tollmasters-last-run-custody.mp3",
+      "audio": {
+        "ms": 30000
+      },
+      "provenance": {
+        "source": "music/reedwater/03D_Custody.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 30 s, faded out over 3 s; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.tollmasters-last-run.deck": {
+      "url": "media/music/rw-tollmasters-last-run-deck.mp3",
+      "audio": {
+        "ms": 60000
+      },
+      "provenance": {
+        "source": "music/reedwater/03B_Deck Counter-Control.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.249 s, the bar before blended into the last bar; +0.4 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.tollmasters-last-run.full": {
+      "url": "media/music/rw-tollmasters-last-run-full.mp3",
+      "audio": {
+        "ms": 176171
+      },
+      "provenance": {
+        "source": "music/reedwater/03_Cassian_The Tollmaster's Last Run.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, whole; +0.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.tollmasters-last-run.gate": {
+      "url": "media/music/rw-tollmasters-last-run-gate.mp3",
+      "audio": {
+        "ms": 64006
+      },
+      "provenance": {
+        "source": "music/reedwater/03C_The Last Tollgate.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.492 s, the bar before blended into the last bar; +0.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.reedwater.tollmasters-last-run.ride": {
+      "url": "media/music/rw-tollmasters-last-run-ride.mp3",
+      "audio": {
+        "ms": 57318
+      },
+      "provenance": {
+        "source": "music/reedwater/03A_Mounted Toll Run.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.225 s, the bar before blended into the last bar; +2.0 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.stage1.river-returned.victory": {
       "url": "media/music/river-returned-victory.mp3",
       "audio": {
@@ -71923,6 +72136,13 @@
       "url": "art/shell/rw-cassian-entrance.webp",
       "provenance": {
         "source": "story/reedwater/RW-CASSIAN-ENTRANCE-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.f01-start": {
+      "url": "art/shell/rw-f01-start.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-F01-ferry-crossing-title-loop-start-v1.png",
         "tool": "Codex image generation"
       }
     },

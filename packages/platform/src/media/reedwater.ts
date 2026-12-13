@@ -1,12 +1,13 @@
 import type { CinematicDef, ShotDef, SubtitleCue } from './cinematic';
+import type { MusicCueDef } from './music';
 
 /**
  * M33b *No Escape at Reedwater* media (plan decisions 12–13): the area backdrop of every
  * Reedwater arena and of the M33 Lab rooms of the same places (environments/reedwater,
  * imported by `tools/art/import_reedwater_media.py` as `bg.reedwater.<area>.<layer>`), the
  * two still-sequence cinematics, the coda inserts, the briefing backdrops and the two
- * picture-in-picture moments over the fight. The F01 loop and the score are M33c (the Storm
- * cues play until then).
+ * picture-in-picture moments over the fight. M33c: the RW-F01 loop behind the case page and
+ * the briefing, and the nine-cue score with its five stingers (§23, §34.6).
  *
  * Guardrail: the area ids are the importer's, and the logical ids below are the Museum's
  * index; neither ever changes.
@@ -94,7 +95,7 @@ const still = (code: string, ms: number, cues: SubtitleCue[], when?: ShotDef['wh
  */
 export const RW_TOLL_AT_DAWN: CinematicDef = {
   id: 'cine.reedwater.toll-at-dawn',
-  music: { cue: 'mus.storm.rain-over-qinglan', state: 'intro' },
+  music: { cue: 'mus.reedwater.before-the-bell', state: 'intro' },
   shots: [
     scene('td01', 9000, two(9000, 4600, [l('td01a'), RW_NARRATOR], [l('td01b'), RW_NARRATOR])),
     scene('td02', 9000, two(9000, 4600, [l('td02a'), RW_CASSIAN], [l('td02b'), RW_PENG])),
@@ -114,7 +115,7 @@ export type ReedwaterInsert = (typeof RW_INSERTS)[number];
  */
 export const RW_PASSAGE_RESTORED: CinematicDef = {
   id: 'cine.reedwater.passage-restored',
-  music: { cue: 'mus.storm.shelter-lights', state: 'ending' },
+  music: { cue: 'mus.reedwater.passage-restored', state: 'coda' },
   shots: [
     ...RW_INSERTS.map((id) =>
       still(id, 6000, one(6000, l(id), RW_NARRATOR), [{ key: `rwInsert.${id}`, atLeast: 1 }]),
@@ -180,6 +181,148 @@ export function reedwaterInserts(
   if (branches.includes('right-to-passage')) out.push('i04');
   if (branches.includes('secure-every-line')) out.push('i05');
   return out.slice(0, 2);
+}
+
+/**
+ * M33c (RW-6): the approved RW-F01 ferry-crossing loop (7.9 s, seamless, with its water and
+ * reed sound) behind the Reedwater case page in the Mission Hub and behind the briefing; its
+ * start still under reduced motion or with video off. The title screen keeps the latest
+ * story stage's loop.
+ */
+export const RW_F01 = { clip: 'cine.reedwater.f01', still: 'story.reedwater.f01-start' } as const;
+
+const loop = (id: string, bars: number, bpm?: number) => ({
+  asset: `mus.reedwater.${id}`,
+  bars,
+  ...(bpm ? { bpm } : {}),
+});
+const once = (id: string, bars: number, bpm?: number) => ({ ...loop(id, bars, bpm), once: true });
+
+/**
+ * The Reedwater score (tools/audio/build_reedwater_score.py, §34.6). Bar counts and tempi are
+ * the built loops'. Links 1 and 2 play *Close the Crossing* part 1, links 3 and 4 part 2 (the
+ * same key, crossfaded on the beat change); Cassian's cue follows his three phases and his
+ * custody.
+ */
+export const REEDWATER_MUSIC: readonly MusicCueDef[] = [
+  {
+    id: 'mus.reedwater.before-the-bell',
+    title: 'music.reedwater.1',
+    bpm: 82,
+    beatsPerBar: 4,
+    states: {
+      brief: loop('before-the-bell.brief', 16),
+      intro: once('before-the-bell.intro', 24),
+    },
+  },
+  {
+    id: 'mus.reedwater.close-the-crossing',
+    title: 'music.reedwater.2',
+    bpm: 124,
+    beatsPerBar: 4,
+    states: {
+      explore: loop('close-the-crossing.explore', 16, 124),
+      combat: loop('close-the-crossing.combat', 32, 125),
+      lines: loop('close-the-crossing.lines', 16, 120),
+      'lines-combat': loop('close-the-crossing.lines-combat', 32, 120),
+    },
+  },
+  {
+    id: 'mus.reedwater.tollmasters-last-run',
+    title: 'music.reedwater.3',
+    bpm: 128,
+    beatsPerBar: 4,
+    states: {
+      ride: loop('tollmasters-last-run.ride', 32, 134),
+      deck: loop('tollmasters-last-run.deck', 32, 128),
+      gate: loop('tollmasters-last-run.gate', 32, 120),
+      custody: once('tollmasters-last-run.custody', 16, 132),
+      full: once('tollmasters-last-run.full', 96, 132),
+    },
+  },
+  {
+    id: 'mus.reedwater.passage-restored',
+    title: 'music.reedwater.4',
+    bpm: 74,
+    beatsPerBar: 4,
+    states: {
+      ending: loop('passage-restored.ending', 12),
+      coda: once('passage-restored.coda', 18),
+    },
+  },
+];
+export const CASSIAN_CUE = 'mus.reedwater.tollmasters-last-run';
+/** Cassian's phase (0 Mounted Toll Run, 1 Deck Counter-Control, 2 The Last Tollgate) → state. */
+export const CASSIAN_PHASE_STATES = ['ride', 'deck', 'gate'] as const;
+
+/** Beat id → the score's link: 1 and 2 play part 1, 3 and 4 part 2 (`lines`). */
+export const REEDWATER_BEAT_LINES: Readonly<Record<string, boolean>> = {
+  'market-toll-line': false,
+  'market-evacuation': false,
+  'toll-office': false,
+  'warehouse-approach': false,
+  'relay-control': false,
+  'crane-yard-entry': true,
+  'winch-control': true,
+  'line-store': true,
+  'loading-approach': true,
+  'bike-captain': true,
+  'toll-run': true,
+  'ferry-deck': true,
+};
+
+/** The five event stingers (§23, each with a caption; cut at a beat of its source). */
+export const REEDWATER_STINGERS = {
+  disabled: 'mus.reedwater.sting.disabled',
+  used: 'mus.reedwater.sting.used',
+  cleared: 'mus.reedwater.sting.cleared',
+  custody: 'mus.reedwater.sting.custody',
+  gate: 'mus.reedwater.sting.gate',
+} as const;
+export type ReedwaterStinger = keyof typeof REEDWATER_STINGERS;
+
+/** What the stinger watch reads of the M33 state each frame (presentation only). */
+export interface ReedwaterStingView {
+  ledger: readonly number[];
+  zones: readonly { state: number }[];
+  custody: readonly { id: number; key: boolean; state: number }[];
+  gate: number;
+}
+
+/**
+ * The stingers between two frames' views (pure): a Ledger asset Disabled (1) or Used (2), a
+ * civilian zone Cleared (2), a key custody reaching Documented Custody (5), and the emergency
+ * gate Interrupted (2). A view from another world (`prev` null) plays nothing.
+ */
+export function reedwaterStingers(
+  prev: ReedwaterStingView | null,
+  next: ReedwaterStingView,
+): ReedwaterStinger[] {
+  if (!prev) return [];
+  const out: ReedwaterStinger[] = [];
+  next.ledger.forEach((s, i) => {
+    if (s === prev.ledger[i]) return;
+    if (s === 1) out.push('disabled');
+    else if (s === 2) out.push('used');
+  });
+  next.zones.forEach((z, i) => {
+    if (z.state === 2 && prev.zones[i] && prev.zones[i]!.state !== 2) out.push('cleared');
+  });
+  for (const c of next.custody) {
+    if (!c.key || c.state < 5 || c.state > 6) continue;
+    const before = prev.custody.find((x) => x.id === c.id);
+    if (!before || before.state < 5) out.push('custody');
+  }
+  if (next.gate === 2 && prev.gate !== 2) out.push('gate');
+  return out;
+}
+
+/** Every stable score, stinger and loop id (the manifest test; never renamed). */
+export function reedwaterSoundIds(): string[] {
+  const ids = new Set<string>();
+  for (const c of REEDWATER_MUSIC) for (const st of Object.values(c.states)) ids.add(st.asset);
+  for (const s of Object.values(REEDWATER_STINGERS)) ids.add(s);
+  return [...ids].sort();
 }
 
 /** Every story still and backdrop layer the mission names (the manifest test). */
