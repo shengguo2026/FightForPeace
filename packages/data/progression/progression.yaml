@@ -735,6 +735,50 @@ achievements:
     aids: [grapple]
     rule: { kind: bound, content: story.stage5.bell-before-dawn }
 
+  # --- M33b · the eight No Escape at Reedwater achievements (Reedwater spec §21) ------------
+  # Credit rewards are candidates. Never Cheat-Assisted (no narrative one, §21). The co-op
+  # one (Guardians at the Crossing) is never required for S, Lin, the Museum or a solo clear.
+  - id: ach.reedwater.no-escape
+    group: story
+    name: No Escape at Reedwater
+    credits: 150
+    rule: { kind: clear, content: curated.no-escape-at-reedwater }
+  - id: ach.reedwater.right-to-passage
+    group: discovery
+    name: The Right to Passage
+    credits: 150
+    rule: { kind: branch, content: curated.no-escape-at-reedwater, branch: right-to-passage }
+  - id: ach.reedwater.secure-every-line
+    group: discovery
+    name: Secure Every Line
+    credits: 150
+    rule: { kind: branch, content: curated.no-escape-at-reedwater, branch: secure-every-line }
+  - id: ach.reedwater.stands-free
+    group: discovery
+    name: Reedwater Stands Free
+    credits: 250
+    rule: { kind: branches, content: curated.no-escape-at-reedwater, count: 2 }
+  - id: ach.reedwater.every-route-closed
+    group: stageMastery
+    name: Every Route Closed
+    credits: 300
+    rule: { kind: routes, content: curated.no-escape-at-reedwater }
+  - id: ach.reedwater.safe-passage
+    group: stageMastery
+    name: Safe Passage for All
+    credits: 250
+    rule: { kind: passage, content: curated.no-escape-at-reedwater }
+  - id: ach.reedwater.last-gate
+    group: combatTechnique
+    name: The Last Gate Stays Open
+    credits: 250
+    rule: { kind: gate, content: curated.no-escape-at-reedwater }
+  - id: ach.reedwater.guardians
+    group: coop
+    name: Guardians at the Crossing
+    credits: 200
+    rule: { kind: guardians, content: curated.no-escape-at-reedwater, coop: true }
+
 # One representative Academy route (spec §14.2): every lesson runs Demonstration, Guided
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,
 # recipe (the hero's recipe id), guard, exact, counter, special, ultimate. `frames` is a
@@ -1540,6 +1584,55 @@ museum:
       asset: 'storehouse-ledger',
       unlock: { mission: curated.storm-over-qinglan, branch: storehouse },
     }
+  # M33b: No Escape at Reedwater's Museum record (Reedwater spec §21), on the Stage 3 pages
+  # (the side story's chronicle place) and opened by the mission's clear; the artifacts by
+  # the completed branches, the Civic Passage Archive by either of them.
+  - {
+      id: collection.cassians-toll-baton,
+      section: collection,
+      stage: stage3,
+      asset: 'cassians-toll-baton',
+      unlock: { mission: curated.no-escape-at-reedwater },
+    }
+  - {
+      id: collection.returned-permits,
+      section: collection,
+      stage: stage3,
+      asset: 'returned-permits',
+      unlock: { mission: curated.no-escape-at-reedwater, branch: right-to-passage },
+    }
+  - {
+      id: collection.emergency-mooring-line,
+      section: collection,
+      stage: stage3,
+      asset: 'emergency-mooring-line',
+      unlock: { mission: curated.no-escape-at-reedwater, branch: secure-every-line },
+    }
+  - {
+      id: collection.reedwater-civic-passage-archive,
+      section: collection,
+      stage: stage3,
+      asset: 'reedwater-civic-passage-archive',
+      unlock:
+        {
+          mission: curated.no-escape-at-reedwater,
+          anyBranch: [right-to-passage, secure-every-line],
+        },
+    }
+  - {
+      id: cinema.reedwater.toll-at-dawn,
+      section: cinema,
+      stage: stage3,
+      asset: 'cine.reedwater.toll-at-dawn',
+      unlock: { mission: curated.no-escape-at-reedwater },
+    }
+  - {
+      id: cinema.reedwater.passage-restored,
+      section: cinema,
+      stage: stage3,
+      asset: 'cine.reedwater.passage-restored',
+      unlock: { mission: curated.no-escape-at-reedwater },
+    }
   # M31c: Stage 4 pictures, the three chapters of The Weight of Inheritance, the Burden of
   # Blood score, The Four Seals and the road-guardian training token (upgraded once both
   # branches were completed in one eligible run: People and Proof Preserved), and the
@@ -1674,7 +1767,13 @@ museum:
   - { id: picture.s5-brief, section: picture, stage: stage5, asset: s5-brief, unlock: start }
   - { id: picture.s5-t01, section: picture, stage: stage5, asset: s5-t01, unlock: start }
   - { id: picture.s5-l01, section: picture, stage: stage5, asset: s5-l01, unlock: complete }
-  - { id: picture.s5-evidence, section: picture, stage: stage5, asset: s5-evidence, unlock: complete }
+  - {
+      id: picture.s5-evidence,
+      section: picture,
+      stage: stage5,
+      asset: s5-evidence,
+      unlock: complete,
+    }
   - { id: picture.s5-q01, section: picture, stage: stage5, asset: s5-q01, unlock: complete }
   - { id: picture.s5-q03, section: picture, stage: stage5, asset: s5-q03, unlock: complete }
   - { id: picture.s5-c01, section: picture, stage: stage5, asset: s5-c01, unlock: complete }
@@ -1682,30 +1781,174 @@ museum:
   - { id: picture.s5-m05, section: picture, stage: stage5, asset: s5-m05, unlock: complete }
   - { id: picture.s5-m07, section: picture, stage: stage5, asset: s5-m07, unlock: complete }
   - { id: picture.s5-p03, section: picture, stage: stage5, asset: s5-p03, unlock: complete }
-  - { id: picture.portrait-young-sheng-guo, section: picture, stage: stage5, asset: portrait-young-sheng-guo, unlock: start }
-  - { id: picture.portrait-liang-zhen, section: picture, stage: stage5, asset: portrait-liang-zhen, unlock: start }
-  - { id: picture.portrait-rovan, section: picture, stage: stage5, asset: portrait-rovan, unlock: complete }
-  - { id: cinema.stage5.title-loop, section: cinema, stage: stage5, asset: cine.stage5.title-loop, unlock: complete }
-  - { id: cinema.stage5.lamplight, section: cinema, stage: stage5, asset: cine.stage5.lamplight, unlock: start }
-  - { id: cinema.stage5.two-defenders, section: cinema, stage: stage5, asset: cine.stage5.two-defenders, unlock: start }
-  - { id: cinema.stage5.weight, section: cinema, stage: stage5, asset: cine.stage5.weight, unlock: complete }
-  - { id: cinema.stage5.false-colours, section: cinema, stage: stage5, asset: cine.stage5.false-colours, unlock: complete }
-  - { id: cinema.stage5.empty-post, section: cinema, stage: stage5, asset: cine.stage5.empty-post, unlock: complete }
-  - { id: cinema.stage5.lifted-clear, section: cinema, stage: stage5, asset: cine.stage5.lifted-clear, unlock: complete }
-  - { id: cinema.stage5.custody, section: cinema, stage: stage5, asset: cine.stage5.custody, unlock: complete }
-  - { id: cinema.stage5.reckoning, section: cinema, stage: stage5, asset: cine.stage5.reckoning, unlock: complete }
-  - { id: cinema.stage5.both-truths, section: cinema, stage: stage5, asset: cine.stage5.both-truths, unlock: complete }
-  - { id: music.stage5.records-under-lamplight, section: music, stage: stage5, asset: 'mus.stage5.records-under-lamplight:opening', unlock: always }
-  - { id: music.stage5.before-the-bell, section: music, stage: stage5, asset: 'mus.stage5.before-the-bell:title', unlock: start }
-  - { id: music.stage5.false-colours-at-the-gate, section: music, stage: stage5, asset: 'mus.stage5.false-colours-at-the-gate:reveal', unlock: start }
-  - { id: music.stage5.the-bell-carries, section: music, stage: stage5, asset: 'mus.stage5.the-bell-carries:combat', unlock: start }
-  - { id: music.stage5.timber-and-duty, section: music, stage: stage5, asset: 'mus.stage5.timber-and-duty:combat', unlock: start }
-  - { id: music.stage5.rovan, section: music, stage: stage5, asset: 'mus.stage5.rovan:mounted', unlock: complete }
-  - { id: music.stage5.what-judgment-left-behind, section: music, stage: stage5, asset: 'mus.stage5.what-judgment-left-behind:ending', unlock: complete }
-  - { id: collection.warning-bell, section: collection, stage: stage5, asset: warning-bell, unlock: complete }
-  - { id: collection.trade-ledger, section: collection, stage: stage5, asset: trade-ledger, unlock: complete }
-  - { id: collection.qiao-mallet, section: collection, stage: stage5, asset: qiao-mallet, unlock: { branch: warning-endures } }
-  - { id: collection.warning-catch, section: collection, stage: stage5, asset: warning-catch, unlock: { branch: warning-endures } }
+  - {
+      id: picture.portrait-young-sheng-guo,
+      section: picture,
+      stage: stage5,
+      asset: portrait-young-sheng-guo,
+      unlock: start,
+    }
+  - {
+      id: picture.portrait-liang-zhen,
+      section: picture,
+      stage: stage5,
+      asset: portrait-liang-zhen,
+      unlock: start,
+    }
+  - {
+      id: picture.portrait-rovan,
+      section: picture,
+      stage: stage5,
+      asset: portrait-rovan,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage5.title-loop,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.title-loop,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage5.lamplight,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.lamplight,
+      unlock: start,
+    }
+  - {
+      id: cinema.stage5.two-defenders,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.two-defenders,
+      unlock: start,
+    }
+  - {
+      id: cinema.stage5.weight,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.weight,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage5.false-colours,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.false-colours,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage5.empty-post,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.empty-post,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage5.lifted-clear,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.lifted-clear,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage5.custody,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.custody,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage5.reckoning,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.reckoning,
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage5.both-truths,
+      section: cinema,
+      stage: stage5,
+      asset: cine.stage5.both-truths,
+      unlock: complete,
+    }
+  - {
+      id: music.stage5.records-under-lamplight,
+      section: music,
+      stage: stage5,
+      asset: 'mus.stage5.records-under-lamplight:opening',
+      unlock: always,
+    }
+  - {
+      id: music.stage5.before-the-bell,
+      section: music,
+      stage: stage5,
+      asset: 'mus.stage5.before-the-bell:title',
+      unlock: start,
+    }
+  - {
+      id: music.stage5.false-colours-at-the-gate,
+      section: music,
+      stage: stage5,
+      asset: 'mus.stage5.false-colours-at-the-gate:reveal',
+      unlock: start,
+    }
+  - {
+      id: music.stage5.the-bell-carries,
+      section: music,
+      stage: stage5,
+      asset: 'mus.stage5.the-bell-carries:combat',
+      unlock: start,
+    }
+  - {
+      id: music.stage5.timber-and-duty,
+      section: music,
+      stage: stage5,
+      asset: 'mus.stage5.timber-and-duty:combat',
+      unlock: start,
+    }
+  - {
+      id: music.stage5.rovan,
+      section: music,
+      stage: stage5,
+      asset: 'mus.stage5.rovan:mounted',
+      unlock: complete,
+    }
+  - {
+      id: music.stage5.what-judgment-left-behind,
+      section: music,
+      stage: stage5,
+      asset: 'mus.stage5.what-judgment-left-behind:ending',
+      unlock: complete,
+    }
+  - {
+      id: collection.warning-bell,
+      section: collection,
+      stage: stage5,
+      asset: warning-bell,
+      unlock: complete,
+    }
+  - {
+      id: collection.trade-ledger,
+      section: collection,
+      stage: stage5,
+      asset: trade-ledger,
+      unlock: complete,
+    }
+  - {
+      id: collection.qiao-mallet,
+      section: collection,
+      stage: stage5,
+      asset: qiao-mallet,
+      unlock: { branch: warning-endures },
+    }
+  - {
+      id: collection.warning-catch,
+      section: collection,
+      stage: stage5,
+      asset: warning-catch,
+      unlock: { branch: warning-endures },
+    }
 
 # Sponsor Dossier (Investigation): confirmed facts and the current theory (the newest
 # unlocked theory replaces the older ones). No empty slots, no counts (F&D §9.1).

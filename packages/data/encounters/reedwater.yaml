@@ -1,0 +1,673 @@
+# M33b · *No Escape at Reedwater*: the mission's encounters (Reedwater spec §8–§15, plan
+# docs/superpowers/plans/2026-12-11-m33b-reedwater-mission.md decisions 3–6). Each arena is one
+# arena beat of stages/reedwater.yaml. Loaded right before that stage file, after the M33 Lab
+# rooms (arena indices only ever append, lessons G1 and K1). Each arena stands on its Reedwater
+# backdrop by its `rw-` id (REEDWATER_ROOM_AREA in packages/platform/src/media/reedwater.ts).
+# Pixels and frames at 60 Hz; every number is a Combat Lab candidate.
+#
+# Ledger and zones (decisions 3 and 4):
+# - Relay: the channel is open in Warehouse Approach and Relay Control (authority: Signal
+#   Runners and Ivo). A Used relay's Enforcer group comes in Warehouse Approach's second wave
+#   when it was used there, else in Crane Yard Entry's first wave, never during an evacuation
+#   or a custody (the consequence waits for a safe frame).
+# - Winch: the channel is open in Crane Yard Entry and Winch Control (authority: Cargo
+#   Controllers and Hu). A Used winch's position and cover appear in Loading Approach.
+# - Motorbike: Cassian's Mounted Toll Run; a Used bike opens the deck with his entry.
+# - Zones: market (Market Evacuation), workers (Crane Yard Entry), passengers (Loading
+#   Approach). A beat's exit waits for its zone to be Cleared, so the deck waits for the
+#   passengers. The witnesses of The Right to Passage walk to the Council the same way.
+#
+# Population (decision 5, lesson O3), mandatory non-boss solo (lieutenants included):
+# Easy 17, Medium 23, Hard 26, Extreme 28, Ultimate 31. Co-op adds 5 / 7 / 9 / 9 / 10 ordinary
+# band members (about 35–40 %), never a lieutenant, specialist, asset or custody target. Ferry
+# Feinters from Extreme; the Lockdown Captain only on Ultimate, never on the deck.
+#
+# Tools and provisions (decision 6, spec §15.4 and §19): Medium solo two Mooring Hooks and two
+# Restraint Batons, co-op one more Baton, Easy one more Baton. Medium solo two of each common
+# provision (Life, Defense, Momentum); Easy and Medium co-op one more of each; Hard, Extreme
+# and Ultimate one, two and three fewer. The Reedwater Lunchbox once, in the safe transition
+# after Nadia's custody.
+arenas:
+  # --- Link 1 · Ferry Market Entry --------------------------------------------------------
+  # E1 Market Toll Line: the Enforcers' toll line across the market road. The first surrender
+  # opens the Apprehension Operations card in the Guide.
+  - id: rw-market-toll-line
+    name: 'Market Toll Line'
+    area: canal
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: restraint-baton, x: 760, z: 940 }
+        - { weapon: restraint-baton, x: 820, z: 860, coop: true }
+        - { weapon: fish-rice-bowl, x: 1000, z: 960, maxDifficulty: easy }
+      breakables:
+        - { x: 2300, z: 680, hw: 50, hd: 24, h: 110, thresholds: [40, 80, 120], tags: [crate] }
+        - {
+            id: tea-stall,
+            x: 1700,
+            z: 660,
+            hw: 90,
+            hd: 24,
+            h: 150,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2000, z: 780 }
+          - { kit: tollenforcer, x: 2300, z: 900 }
+          - { kit: tollenforcer, x: 2550, z: 820, minDifficulty: hard }
+          - { kit: tollenforcer, x: 300, z: 700, coop: true }
+
+  # E2 Market Evacuation: Gu Fen and Grandpa Yu leave the stalls for the Council's line while
+  # the Enforcers try to intimidate them (one completed intimidation disrupts the zone).
+  - id: rw-market-evacuation
+    name: 'Market Evacuation'
+    area: canal
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: fish-rice-bowl, x: 900, z: 960 }
+        - { weapon: restraint-baton, x: 700, z: 900, maxDifficulty: easy }
+      breakables:
+        - {
+            id: fish-stall,
+            x: 2100,
+            z: 660,
+            hw: 90,
+            hd: 24,
+            h: 150,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - { x: 2600, z: 940, hw: 40, hd: 30, h: 80, thresholds: [30, 60, 90], tags: [crate] }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    zones:
+      - id: market
+        kits: [rw-gufen, rw-yubo]
+        x: 1700
+        z: 960
+        start: 240
+        speed: 2.5
+        route:
+          - { x: 1200, z: 980 }
+          - { x: 260, z: 980 }
+        timeout: 1500
+    objectives:
+      channels:
+        - {
+            target: market,
+            kind: intimidate,
+            x: 1550,
+            z: 900,
+            tell: 240,
+            cooldown: 360,
+            kits: [tollenforcer],
+          }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2100, z: 800 }
+          - { kit: signalrunner, x: 2500, z: 900 }
+          - { kit: tollenforcer, x: 2400, z: 720, minDifficulty: medium }
+          - { kit: tollenforcer, x: 2700, z: 840, minDifficulty: ultimate }
+          - { kit: tollenforcer, x: 300, z: 700, coop: true }
+
+  # Branch · The Right to Passage: the toll office. The confiscated permits, the toll
+  # receipts and the travellers' bags (cases, taken before the exit); Peng Shou and Ada Kerr
+  # walk to the Council as witnesses.
+  - id: rw-toll-office
+    name: 'The Right to Passage'
+    area: canal
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: rw-permits, x: 1100, z: 980 }
+      breakables:
+        - {
+            id: office-ledger-shelf,
+            x: 2000,
+            z: 660,
+            hw: 100,
+            hd: 24,
+            h: 170,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    zones:
+      - id: witnesses
+        kits: [rw-peng, rw-ada]
+        x: 1500
+        z: 960
+        start: 300
+        speed: 2.5
+        route:
+          - { x: 900, z: 980 }
+          - { x: 260, z: 980 }
+        timeout: 1500
+    objectives:
+      cases:
+        - {
+            id: permits,
+            outcome: relief,
+            optional: true,
+            x: 1300,
+            z: 720,
+            collect: 60,
+            seal: 60,
+            recover: 60,
+          }
+        - {
+            id: receipts,
+            outcome: relief,
+            optional: true,
+            x: 1900,
+            z: 760,
+            collect: 60,
+            seal: 60,
+            recover: 60,
+          }
+        - {
+            id: bags,
+            outcome: relief,
+            optional: true,
+            x: 2400,
+            z: 940,
+            collect: 60,
+            seal: 60,
+            recover: 60,
+          }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2100, z: 800 }
+          - { kit: tollenforcer, x: 2400, z: 900 }
+          - { kit: tollenforcer, x: 300, z: 700, coop: true }
+
+  # --- Link 2 · Ferry Warehouse -------------------------------------------------------------
+  # E3 Warehouse Approach: the relay's channel is open. Used here, its Enforcer group comes in
+  # the second wave.
+  - id: rw-warehouse-approach
+    name: 'Warehouse Approach'
+    area: canal
+    width: 3360
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: citrus-barley-tea, x: 900, z: 960, maxDifficulty: easy }
+        - { weapon: fish-rice-bowl, x: 960, z: 700, coop: true }
+      breakables:
+        - {
+            id: warehouse-door,
+            x: 2900,
+            z: 660,
+            hw: 100,
+            hd: 24,
+            h: 180,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - { x: 1800, z: 940, hw: 50, hd: 30, h: 90, thresholds: [30, 60, 90], tags: [crate] }
+    assets:
+      - { id: relay, x: 3000, z: 700 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    objectives:
+      channels:
+        - {
+            target: relay,
+            kind: relay,
+            x: 2900,
+            z: 740,
+            tell: 240,
+            cooldown: 300,
+            authority: [signalrunner, relaylt],
+          }
+    waves:
+      - enemies:
+          - { kit: tollenforcer, x: 2200, z: 800 }
+          - { kit: signalrunner, x: 2600, z: 900 }
+          - { kit: signalrunner, x: 2800, z: 760, minDifficulty: medium }
+          - { kit: signalrunner, x: 300, z: 700, coop: true }
+          - { kit: tollenforcer, x: 300, z: 940, coop: true, minDifficulty: hard }
+        next: 0
+      - enemies:
+          - { kit: tollenforcer, x: 3000, z: 840, minDifficulty: hard }
+        consequence: relay
+
+  # E4 Relay Control: Ivo Strand at his relay (live custody; one warned escape run to it).
+  - id: rw-relay-control
+    name: 'Relay Control'
+    area: canal
+    width: 3360
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: restraint-baton, x: 700, z: 900 }
+        - { weapon: citrus-barley-tea, x: 1000, z: 960, maxDifficulty: extreme }
+        - { weapon: rw-bag, x: 1200, z: 980 }
+      breakables:
+        - {
+            id: relay-cabinet,
+            x: 2600,
+            z: 660,
+            hw: 80,
+            hd: 24,
+            h: 160,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    assets:
+      - { id: relay, x: 3000, z: 700 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    objectives:
+      channels:
+        - {
+            target: relay,
+            kind: relay,
+            x: 2900,
+            z: 740,
+            tell: 240,
+            cooldown: 300,
+            authority: [signalrunner, relaylt],
+          }
+    waves:
+      - enemies:
+          - { kit: relaylt, x: 2200, z: 820 }
+          - { kit: signalrunner, x: 2700, z: 920 }
+          - { kit: tollenforcer, x: 2500, z: 720, minDifficulty: medium }
+          - { kit: signalrunner, x: 300, z: 700, coop: true, minDifficulty: medium }
+
+  # --- Link 3 · Crane Yard ----------------------------------------------------------------
+  # E5 Crane Yard Entry: the workers' zone (Ma Kun and the Council steward), the winch
+  # channel, the cargo lanes; a relay Used in Relay Control sends its group here.
+  - id: rw-crane-yard-entry
+    name: 'Crane Yard Entry'
+    area: sluice
+    width: 3360
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: mooring-hook, x: 700, z: 780 }
+        - { weapon: peanut-sesame-crisp, x: 1000, z: 960, maxDifficulty: medium }
+        - { weapon: citrus-barley-tea, x: 1060, z: 700, coop: true }
+      breakables:
+        - {
+            id: lane-barrier,
+            x: 1500,
+            z: 720,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [light-barrier],
+          }
+        - {
+            id: crane-console,
+            x: 2300,
+            z: 660,
+            hw: 80,
+            hd: 24,
+            h: 170,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+      movers:
+        - {
+            from: [3200, 760],
+            to: [500, 760],
+            size: [90, 60, 170],
+            start: 600,
+            rest: 480,
+            warn: 100,
+            active: 90,
+            damage: 60,
+            redirect: cargo,
+            tags: [cargo],
+          }
+    assets:
+      - { id: winch, x: 3000, z: 700 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    zones:
+      - id: workers
+        kits: [rw-makun, rw-steward]
+        x: 2000
+        z: 960
+        start: 240
+        speed: 2.5
+        route:
+          - { x: 1400, z: 980 }
+          - { x: 260, z: 980 }
+        timeout: 1500
+    objectives:
+      channels:
+        - {
+            target: winch,
+            kind: winch,
+            x: 2900,
+            z: 740,
+            tell: 270,
+            cooldown: 300,
+            authority: [cargoctl, winchlt],
+          }
+        - {
+            target: workers,
+            kind: intimidate,
+            x: 1800,
+            z: 900,
+            tell: 240,
+            cooldown: 360,
+            kits: [tollenforcer],
+          }
+    waves:
+      - enemies:
+          - { kit: cargoctl, x: 2300, z: 800 }
+          - { kit: tollenforcer, x: 2600, z: 900 }
+          - { kit: cargoctl, x: 2800, z: 760, minDifficulty: medium }
+          - { kit: ferryfeint, x: 3000, z: 880, minDifficulty: extreme }
+          - { kit: cargoctl, x: 300, z: 700, coop: true }
+          - { kit: tollenforcer, x: 300, z: 940, coop: true, minDifficulty: ultimate }
+        consequence: relay
+
+  # E6 Winch Control: Hu Dagang at the winch house (live custody; one escape run to it).
+  - id: rw-winch-control
+    name: 'Winch Control'
+    area: sluice
+    width: 3360
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: fish-rice-bowl, x: 1000, z: 960, maxDifficulty: hard }
+        - { weapon: peanut-sesame-crisp, x: 1060, z: 700, maxDifficulty: easy }
+        - { weapon: rw-mooring-line, x: 1200, z: 980 }
+      breakables:
+        - {
+            id: winch-house,
+            x: 2500,
+            z: 660,
+            hw: 100,
+            hd: 24,
+            h: 180,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - { id: pallet-cover, x: 1800, z: 830, hw: 70, hd: 30, h: 150, thresholds: [60, 120, 180] }
+    assets:
+      - { id: winch, x: 3000, z: 700 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    objectives:
+      channels:
+        - {
+            target: winch,
+            kind: winch,
+            x: 2900,
+            z: 740,
+            tell: 270,
+            cooldown: 300,
+            authority: [cargoctl, winchlt],
+          }
+    waves:
+      - enemies:
+          - { kit: winchlt, x: 2200, z: 820 }
+          - { kit: cargoctl, x: 2700, z: 920 }
+          - { kit: cargoctl, x: 2600, z: 720, minDifficulty: medium }
+          - { kit: cargoctl, x: 2900, z: 820, minDifficulty: ultimate }
+          - { kit: cargoctl, x: 300, z: 700, coop: true, minDifficulty: medium }
+
+  # Branch · Secure Every Line: the line store. The emergency mooring lines (cases) and both
+  # safety cabinets standing against a bounded Controller group; once the goal is met the
+  # recovery card offers each hero one provision of its choice.
+  - id: rw-line-store
+    name: 'Secure Every Line'
+    area: sluice
+    width: 2880
+    heroX: 300
+    scenery:
+      breakables:
+        - {
+            id: safety-cabinet-a,
+            x: 1600,
+            z: 660,
+            hw: 70,
+            hd: 24,
+            h: 160,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            id: safety-cabinet-b,
+            x: 2300,
+            z: 660,
+            hw: 70,
+            hd: 24,
+            h: 160,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 2,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    objectives:
+      cases:
+        - {
+            id: mooring-lines,
+            outcome: relief,
+            optional: true,
+            x: 1300,
+            z: 940,
+            collect: 60,
+            seal: 60,
+            recover: 60,
+          }
+        - {
+            id: line-spools,
+            outcome: relief,
+            optional: true,
+            x: 2000,
+            z: 940,
+            collect: 60,
+            seal: 60,
+            recover: 60,
+          }
+    waves:
+      - enemies:
+          - { kit: cargoctl, x: 2100, z: 800 }
+          - { kit: cargoctl, x: 2500, z: 900 }
+          - { kit: cargoctl, x: 300, z: 700, coop: true }
+
+  # --- Link 4 · Loading Platform ------------------------------------------------------------
+  # E7 Loading Approach: the passengers' zone (He Ping and Tao Xiaoyu), Bike Interceptors on
+  # the loading lanes; a Used winch's position and cover are here.
+  - id: rw-loading-approach
+    name: 'Loading Approach'
+    area: sluice
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: citrus-barley-tea, x: 1000, z: 960 }
+        - { weapon: peanut-sesame-crisp, x: 1060, z: 700, coop: true }
+      breakables:
+        - {
+            id: winch-cover,
+            x: 1900,
+            z: 760,
+            hw: 70,
+            hd: 30,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [hidden, winch-cover],
+          }
+        - {
+            id: boarding-gate,
+            x: 2450,
+            z: 660,
+            hw: 100,
+            hd: 24,
+            h: 170,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    zones:
+      - id: passengers
+        kits: [rw-heping, rw-taoyu]
+        x: 2000
+        z: 960
+        start: 240
+        speed: 2.5
+        route:
+          - { x: 1400, z: 980 }
+          - { x: 260, z: 980 }
+        timeout: 1500
+    objectives:
+      channels:
+        - {
+            target: passengers,
+            kind: intimidate,
+            x: 1800,
+            z: 900,
+            tell: 240,
+            cooldown: 360,
+            kits: [tollenforcer, lockcpt],
+          }
+    waves:
+      - enemies:
+          - { kit: bikeint, x: 2700, z: 820 }
+          - { kit: tollenforcer, x: 2500, z: 900 }
+          - { kit: bikeint, x: 2750, z: 720, minDifficulty: medium }
+          - { kit: tollenforcer, x: 2400, z: 760, minDifficulty: hard }
+          - { kit: lockcpt, x: 2600, z: 820, minDifficulty: ultimate }
+          - { kit: bikeint, x: 300, z: 720, coop: true }
+        consequence: winch
+
+  # E8 Bike Captain: Nadia Sorel (live custody). The motorbike stays Active: it is Cassian's.
+  - id: rw-bike-captain
+    name: 'Bike Captain'
+    area: sluice
+    width: 2880
+    heroX: 300
+    scenery:
+      items:
+        - { weapon: peanut-sesame-crisp, x: 1000, z: 960 }
+      breakables:
+        - {
+            id: ticket-booth,
+            x: 2400,
+            z: 660,
+            hw: 80,
+            hd: 24,
+            h: 160,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: bikecpt, x: 2650, z: 820 }
+          - { kit: bikeint, x: 2600, z: 720 }
+          - { kit: tollenforcer, x: 2400, z: 940 }
+          - { kit: ferryfeint, x: 2300, z: 820, minDifficulty: extreme }
+          - { kit: bikeint, x: 300, z: 720, coop: true, minDifficulty: hard }
+
+  # Cassian, Mounted Toll Run: after the safe transition (the Reedwater Lunchbox), Cassian's
+  # lane passes. Stability 0 first disables the motorbike; reaching the barrier uses it. He
+  # dismounts and withdraws up the deck (his exact values ride to the deck: CP4).
+  - id: rw-toll-run
+    name: 'Mounted Toll Run'
+    area: sluice
+    width: 3840
+    heroX: 400
+    scenery:
+      items:
+        - { weapon: reedwater-lunchbox, x: 700, z: 940 }
+      breakables:
+        - {
+            id: ferry-barrier,
+            x: 3600,
+            z: 660,
+            hw: 100,
+            hd: 24,
+            h: 150,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    assets:
+      - { id: motorbike, x: 3300, z: 820 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: cassian, x: 3400, z: 820, withdraw: [0] }
+
+  # --- Link 5 · Secured Ferry Deck ------------------------------------------------------------
+  # Cassian, Deck Counter-Control and The Last Tollgate: he resumes from the toll run (a Used
+  # motorbike's counterable deck entry first), never withdraws again, makes one emergency-gate
+  # attempt, and ends in live custody. The deck's lifeboat rack and rail are protected.
+  - id: rw-ferry-deck
+    name: 'Secured Ferry Deck'
+    area: sluice
+    width: 2880
+    heroX: 300
+    devices:
+      - { kind: emergency-gate, x: 2300, z: 700, count: 1 }
+    scenery:
+      breakables:
+        - {
+            id: gate-arm,
+            x: 1900,
+            z: 700,
+            hw: 110,
+            hd: 20,
+            h: 150,
+            thresholds: [80, 160, 240],
+            tags: [hidden, gate],
+          }
+        - {
+            id: gate-cover,
+            x: 1600,
+            z: 900,
+            hw: 60,
+            hd: 30,
+            h: 140,
+            thresholds: [60, 120, 180],
+            tags: [hidden, gate],
+          }
+        - {
+            id: lifeboat-rack,
+            x: 2600,
+            z: 660,
+            hw: 90,
+            hd: 24,
+            h: 160,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            id: deck-rail,
+            x: 1200,
+            z: 660,
+            hw: 120,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 2,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rw-medic }
+    waves:
+      - enemies:
+          - { kit: cassian, x: 2000, z: 820, phase: 1, resume: true, withdraw: [] }

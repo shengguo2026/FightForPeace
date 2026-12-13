@@ -673,6 +673,11 @@ export interface ArenaEnemyDef {
   phase?: number;
   /** M32: a boss resumes from the carried-boss record (fallback: `phase`). */
   resume?: boolean;
+  /**
+   * M33b: the boss phases after which it withdraws in this arena, replacing its phases'
+   * own `withdraw` flags (an empty list: it never withdraws here).
+   */
+  withdraw?: readonly number[];
 }
 
 /** M32 story actor: a noncombatant kit that walks its route once its trigger fires. */
@@ -1022,7 +1027,12 @@ export interface GradeCategoryDef {
     | 'reserve'
     | 'collateral'
     | 'transport'
-    | 'boss';
+    | 'boss'
+    // M33b (Reedwater §20).
+    | 'apprehension'
+    | 'civilian'
+    | 'mastery'
+    | 'resources';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -1041,6 +1051,17 @@ export interface StageGradeDef {
   /** M31b (Stage 4 §15): chain-of-custody caps (absent before Stage 4). */
   custodyCaps?: readonly {
     id: 'breach-and-disruption' | 'second-breach' | 'protected-damage';
+    rank: string;
+  }[];
+  /**
+   * M33b (Reedwater §20.2): caps on the run's Ledger, zone and collateral facts, each with
+   * its own cause id: the fact at least `min`, or at most `max`, caps the rank at `rank`.
+   */
+  ledgerCaps?: readonly {
+    id: string;
+    fact: 'used' | 'disabled' | 'disrupted' | 'undisrupted' | 'collateral';
+    min?: number;
+    max?: number;
     rank: string;
   }[];
 }
@@ -1199,7 +1220,12 @@ export interface AchievementDef {
       | 'people'
       | 'reserve'
       | 'alarm'
-      | 'bound';
+      | 'bound'
+      // M33b No Escape at Reedwater.
+      | 'routes'
+      | 'passage'
+      | 'gate'
+      | 'guardians';
     content: string | null;
     rank: string | null;
     difficulty: string | null;
@@ -1340,6 +1366,8 @@ export interface UnlockDef {
   branch: string | null;
   /** M30: the Curated Mission package whose clear unlocks it (kind `mission`). */
   mission?: string;
+  /** M33b: any one of these completed branches of the mission unlocks it (kind `mission`). */
+  anyBranch?: readonly string[];
 }
 
 export interface CampaignStageDef {

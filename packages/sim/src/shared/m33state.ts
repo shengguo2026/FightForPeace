@@ -17,7 +17,12 @@ export const m33Hooks: {
   passDone: ((world: World, f: Fighter) => void) | null;
   /** A boss device completed its count (the emergency gate). */
   deviceDone: ((world: World, f: Fighter, kind: string) => void) | null;
-} = { damaged: null, passDone: null, deviceDone: null };
+  /**
+   * M33b: a wave entry of this kit is not spawned (a key target the run already handed off:
+   * a continue never reopens a custody).
+   */
+  skipSpawn: ((world: World, kit: string) => boolean) | null;
+} = { damaged: null, passDone: null, deviceDone: null, skipSpawn: null };
 
 /** Ledger assets (Reedwater §9). Numbers are encoded; never renumber. */
 export const Asset = { Relay: 0, Winch: 1, Motorbike: 2 } as const;

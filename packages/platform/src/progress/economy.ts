@@ -379,6 +379,27 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
     case 'bound':
       // The Road-Cutter Bound: custody after an Exact Block and a Counter in his encounter.
       return !!r.capture && (r.journey?.stage5?.bound ?? 0) === 3;
+    // --- M33b No Escape at Reedwater rules (spec §21) ---
+    case 'routes':
+      // Every Route Closed: the relay, the winch and the motorbike all Disabled.
+      return !!r.journey?.reedwater && r.journey.reedwater.disabled === 3;
+    case 'passage':
+      // Safe Passage for All: no zone disrupted and protected collateral in the S band.
+      return (
+        !!r.journey?.reedwater &&
+        r.journey.reedwater.disrupted === 0 &&
+        r.journey.reedwater.incidents === 0
+      );
+    case 'gate':
+      // The Last Gate Stays Open: the emergency gate interrupted, the deck unharmed.
+      return (
+        !!r.journey?.reedwater &&
+        r.journey.reedwater.gate === 'interrupted' &&
+        r.journey.reedwater.deck === 0
+      );
+    case 'guardians':
+      // Guardians at the Crossing: in co-op, a partner defended during a restraint.
+      return report.mode === 'coop' && !!r.journey?.reedwater?.guardians;
     default:
       return false;
   }

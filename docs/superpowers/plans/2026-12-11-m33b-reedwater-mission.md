@@ -148,13 +148,13 @@ files and stingers; acceptance against §30 and §33.2.
 
 ## Tasks
 
-- [ ] Stage file, encounters, load order, Hub package `available` with Lin in the pool.
-- [ ] Beats, branches, deck gate, consequences on the route, population and baselines.
-- [ ] Grade, caps and the 64-set test; results; achievements, rewards, the unlock fact.
-- [ ] Checkpoints and snapshot fields.
-- [ ] Media import (`tools/art/import_reedwater_media.py`): plates, layers, stills, UI and portraits.
-- [ ] Cinematics, briefing role substitution, inserts; Hub case page; Museum; Guide card and Lin's page.
-- [ ] Highlights profiles and cheats.
-- [ ] Bots, probe and sweep.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m33b`, version 0.33.1, README, lessons, `Guo_tests.md` M33b.
+- [x] Stage file, encounters, load order, Hub package `available` with Lin in the pool.
+- [x] Beats, branches, deck gate, consequences on the route, population and baselines.
+- [x] Grade, caps and the 64-set test; results; achievements, rewards, the unlock fact.
+- [x] Checkpoints and snapshot fields.
+- [x] Media import (`tools/art/import_reedwater_media.py`): plates, layers, stills, UI and portraits.
+- [x] Cinematics, briefing role substitution, inserts; Hub case page; Museum; Guide card and Lin's page.
+- [x] Highlights profiles and cheats.
+- [x] Bots, probe and sweep.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m33b`, version 0.33.1, README, lessons, `Guo_tests.md` M33b.

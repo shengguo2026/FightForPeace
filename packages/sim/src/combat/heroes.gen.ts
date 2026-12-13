@@ -99216,6 +99216,1989 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "officer": "rw-officer",
       "medic": "rw-medic"
     }
+  },
+  {
+    "id": "rw-market-toll-line",
+    "name": "Market Toll Line",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2000,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2550,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 300,
+            "z": 700,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 820,
+          "z": 860,
+          "coop": true
+        },
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 1000,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2300,
+          "z": 680,
+          "hw": 50,
+          "hd": 24,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1700,
+          "z": 660,
+          "hw": 90,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "tea-stall"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-market-evacuation",
+    "name": "Market Evacuation",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2100,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2400,
+            "z": 720,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2700,
+            "z": 840,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 300,
+            "z": 700,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 900,
+          "z": 960
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 700,
+          "z": 900,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2100,
+          "z": 660,
+          "hw": 90,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "fish-stall"
+        },
+        {
+          "x": 2600,
+          "z": 940,
+          "hw": 40,
+          "hd": 30,
+          "h": 80,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "zone": 0,
+          "kind": "intimidate",
+          "x": 1550,
+          "z": 900,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 360,
+          "kits": [
+            "tollenforcer"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "zones": [
+      {
+        "id": "market",
+        "kits": [
+          "rw-gufen",
+          "rw-yubo"
+        ],
+        "x": 1700,
+        "z": 960,
+        "start": 240,
+        "speed": 2.5,
+        "route": [
+          {
+            "x": 1200,
+            "z": 980
+          },
+          {
+            "x": 260,
+            "z": 980
+          }
+        ],
+        "timeout": 1500
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-toll-office",
+    "name": "The Right to Passage",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2100,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 300,
+            "z": 700,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "rw-permits",
+          "x": 1100,
+          "z": 980
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 660,
+          "hw": 100,
+          "hd": 24,
+          "h": 170,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "office-ledger-shelf"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "permits",
+          "outcome": "relief",
+          "optional": true,
+          "x": 1300,
+          "z": 720,
+          "collect": 60,
+          "seal": 60,
+          "recover": 60
+        },
+        {
+          "id": "receipts",
+          "outcome": "relief",
+          "optional": true,
+          "x": 1900,
+          "z": 760,
+          "collect": 60,
+          "seal": 60,
+          "recover": 60
+        },
+        {
+          "id": "bags",
+          "outcome": "relief",
+          "optional": true,
+          "x": 2400,
+          "z": 940,
+          "collect": 60,
+          "seal": 60,
+          "recover": 60
+        }
+      ],
+      "channels": []
+    },
+    "grade": null,
+    "zones": [
+      {
+        "id": "witnesses",
+        "kits": [
+          "rw-peng",
+          "rw-ada"
+        ],
+        "x": 1500,
+        "z": 960,
+        "start": 300,
+        "speed": 2.5,
+        "route": [
+          {
+            "x": 900,
+            "z": 980
+          },
+          {
+            "x": 260,
+            "z": 980
+          }
+        ],
+        "timeout": 1500
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-warehouse-approach",
+    "name": "Warehouse Approach",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 2200,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 2800,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 300,
+            "z": 700,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 300,
+            "z": 940,
+            "minDifficulty": 2,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "tollenforcer",
+            "x": 3000,
+            "z": 840,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ],
+        "consequence": 0
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "citrus-barley-tea",
+          "x": 900,
+          "z": 960,
+          "max": 0
+        },
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 960,
+          "z": 700,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2900,
+          "z": 660,
+          "hw": 100,
+          "hd": 24,
+          "h": 180,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "warehouse-door"
+        },
+        {
+          "x": 1800,
+          "z": 940,
+          "hw": 50,
+          "hd": 30,
+          "h": 90,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 0,
+          "kind": "relay",
+          "x": 2900,
+          "z": 740,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "signalrunner",
+            "relaylt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 0,
+        "x": 3000,
+        "z": 700
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-relay-control",
+    "name": "Relay Control",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "relaylt",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 2700,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2500,
+            "z": 720,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "signalrunner",
+            "x": 300,
+            "z": 700,
+            "minDifficulty": 1,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "restraint-baton",
+          "x": 700,
+          "z": 900
+        },
+        {
+          "weapon": "citrus-barley-tea",
+          "x": 1000,
+          "z": 960,
+          "max": 3
+        },
+        {
+          "weapon": "rw-bag",
+          "x": 1200,
+          "z": 980
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2600,
+          "z": 660,
+          "hw": 80,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "relay-cabinet"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 0,
+          "kind": "relay",
+          "x": 2900,
+          "z": 740,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "signalrunner",
+            "relaylt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 0,
+        "x": 3000,
+        "z": 700
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-crane-yard-entry",
+    "name": "Crane Yard Entry",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cargoctl",
+            "x": 2300,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2800,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "ferryfeint",
+            "x": 3000,
+            "z": 880,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 300,
+            "z": 700,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 300,
+            "z": 940,
+            "minDifficulty": 4,
+            "coop": true
+          }
+        ],
+        "consequence": 0
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "peanut-sesame-crisp",
+          "x": 1000,
+          "z": 960,
+          "max": 1
+        },
+        {
+          "weapon": "citrus-barley-tea",
+          "x": 1060,
+          "z": 700,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 720,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "light-barrier"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "lane-barrier"
+        },
+        {
+          "x": 2300,
+          "z": 660,
+          "hw": 80,
+          "hd": 24,
+          "h": 170,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "crane-console"
+        }
+      ],
+      "hazards": [],
+      "movers": [
+        {
+          "x0": 3200,
+          "z0": 760,
+          "x1": 500,
+          "z1": 760,
+          "hw": 90,
+          "hd": 60,
+          "h": 170,
+          "start": 600,
+          "rest": 480,
+          "warn": 100,
+          "active": 90,
+          "damage": 60,
+          "redirect": "cargo",
+          "cycles": 0,
+          "tags": [
+            "cargo"
+          ]
+        }
+      ],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 1,
+          "kind": "winch",
+          "x": 2900,
+          "z": 740,
+          "tell": 270,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "cargoctl",
+            "winchlt"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "zone": 0,
+          "kind": "intimidate",
+          "x": 1800,
+          "z": 900,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 360,
+          "kits": [
+            "tollenforcer"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 1,
+        "x": 3000,
+        "z": 700
+      }
+    ],
+    "zones": [
+      {
+        "id": "workers",
+        "kits": [
+          "rw-makun",
+          "rw-steward"
+        ],
+        "x": 2000,
+        "z": 960,
+        "start": 240,
+        "speed": 2.5,
+        "route": [
+          {
+            "x": 1400,
+            "z": 980
+          },
+          {
+            "x": 260,
+            "z": 980
+          }
+        ],
+        "timeout": 1500
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-winch-control",
+    "name": "Winch Control",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "winchlt",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2700,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2600,
+            "z": 720,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 300,
+            "z": 700,
+            "minDifficulty": 1,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "fish-rice-bowl",
+          "x": 1000,
+          "z": 960,
+          "max": 2
+        },
+        {
+          "weapon": "peanut-sesame-crisp",
+          "x": 1060,
+          "z": 700,
+          "max": 0
+        },
+        {
+          "weapon": "rw-mooring-line",
+          "x": 1200,
+          "z": 980
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2500,
+          "z": 660,
+          "hw": 100,
+          "hd": 24,
+          "h": 180,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "winch-house"
+        },
+        {
+          "x": 1800,
+          "z": 830,
+          "hw": 70,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 0,
+          "cluster": 0,
+          "name": "pallet-cover"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "asset": 1,
+          "kind": "winch",
+          "x": 2900,
+          "z": 740,
+          "tell": 270,
+          "start": 0,
+          "cooldown": 300,
+          "kits": [
+            "cargoctl",
+            "winchlt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "assets": [
+      {
+        "id": 1,
+        "x": 3000,
+        "z": 700
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-line-store",
+    "name": "Secure Every Line",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cargoctl",
+            "x": 2100,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cargoctl",
+            "x": 300,
+            "z": 700,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1600,
+          "z": 660,
+          "hw": 70,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "safety-cabinet-a"
+        },
+        {
+          "x": 2300,
+          "z": 660,
+          "hw": 70,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 2,
+          "name": "safety-cabinet-b"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "mooring-lines",
+          "outcome": "relief",
+          "optional": true,
+          "x": 1300,
+          "z": 940,
+          "collect": 60,
+          "seal": 60,
+          "recover": 60
+        },
+        {
+          "id": "line-spools",
+          "outcome": "relief",
+          "optional": true,
+          "x": 2000,
+          "z": 940,
+          "collect": 60,
+          "seal": 60,
+          "recover": 60
+        }
+      ],
+      "channels": []
+    },
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-loading-approach",
+    "name": "Loading Approach",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "bikeint",
+            "x": 2700,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "bikeint",
+            "x": 2750,
+            "z": 720,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2400,
+            "z": 760,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "lockcpt",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "bikeint",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ],
+        "consequence": 1
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "citrus-barley-tea",
+          "x": 1000,
+          "z": 960
+        },
+        {
+          "weapon": "peanut-sesame-crisp",
+          "x": 1060,
+          "z": 700,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1900,
+          "z": 760,
+          "hw": 70,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "winch-cover"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "winch-cover"
+        },
+        {
+          "x": 2450,
+          "z": 660,
+          "hw": 100,
+          "hd": 24,
+          "h": 170,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "boarding-gate"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "zone": 0,
+          "kind": "intimidate",
+          "x": 1800,
+          "z": 900,
+          "tell": 240,
+          "start": 0,
+          "cooldown": 360,
+          "kits": [
+            "tollenforcer",
+            "lockcpt"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "zones": [
+      {
+        "id": "passengers",
+        "kits": [
+          "rw-heping",
+          "rw-taoyu"
+        ],
+        "x": 2000,
+        "z": 960,
+        "start": 240,
+        "speed": 2.5,
+        "route": [
+          {
+            "x": 1400,
+            "z": 980
+          },
+          {
+            "x": 260,
+            "z": 980
+          }
+        ],
+        "timeout": 1500
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-bike-captain",
+    "name": "Bike Captain",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "bikecpt",
+            "x": 2650,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "bikeint",
+            "x": 2600,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "tollenforcer",
+            "x": 2400,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ferryfeint",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "bikeint",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 2,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "peanut-sesame-crisp",
+          "x": 1000,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2400,
+          "z": 660,
+          "hw": 80,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "ticket-booth"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-toll-run",
+    "name": "Mounted Toll Run",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 400,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cassian",
+            "x": 3400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "withdraw": [
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "reedwater-lunchbox",
+          "x": 700,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3600,
+          "z": 660,
+          "hw": 100,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "ferry-barrier"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "assets": [
+      {
+        "id": 2,
+        "x": 3300,
+        "z": 820
+      }
+    ],
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "rw-ferry-deck",
+    "name": "Secured Ferry Deck",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [
+      {
+        "kind": "emergency-gate",
+        "x": 2300,
+        "z": 700,
+        "count": 1
+      }
+    ],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cassian",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1,
+            "resume": true,
+            "withdraw": []
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1900,
+          "z": 700,
+          "hw": 110,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "gate"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "gate-arm"
+        },
+        {
+          "x": 1600,
+          "z": 900,
+          "hw": 60,
+          "hd": 30,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "hidden",
+            "gate"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "gate-cover"
+        },
+        {
+          "x": 2600,
+          "z": 660,
+          "hw": 90,
+          "hd": 24,
+          "h": 160,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "lifeboat-rack"
+        },
+        {
+          "x": 1200,
+          "z": 660,
+          "hw": 120,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 2,
+          "name": "deck-rail"
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rw-medic"
+    }
+  },
+  {
+    "id": "reedwater.market-toll-line",
+    "name": "Market Toll Line",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.market-evacuation",
+    "name": "Market Evacuation",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.toll-office",
+    "name": "The Right to Passage",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.warehouse-approach",
+    "name": "Warehouse Approach",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.relay-control",
+    "name": "Relay Control",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.crane-yard-entry",
+    "name": "Crane Yard Entry",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.winch-control",
+    "name": "Winch Control",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.line-store",
+    "name": "Secure Every Line",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.loading-approach",
+    "name": "Loading Approach",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.bike-captain",
+    "name": "Bike Captain",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.toll-run",
+    "name": "Mounted Toll Run",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "reedwater.ferry-deck",
+    "name": "Secured Ferry Deck",
+    "area": "sluice",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -102891,6 +104874,554 @@ export const STAGE_DATA: readonly StageDef[] = [
     "notApplicable": [
       "SAFEPASSAGE"
     ]
+  },
+  {
+    "id": "reedwater",
+    "name": "No Escape at Reedwater",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "mountain",
+      "river",
+      "wind",
+      "fire"
+    ],
+    "guests": [
+      "lin-lan"
+    ],
+    "timePar": [
+      1500,
+      2100,
+      2700
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "apprehension",
+          "measure": "apprehension",
+          "weight": 45,
+          "allowance": 3
+        },
+        {
+          "id": "civilian",
+          "measure": "civilian",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "mastery",
+          "measure": "mastery",
+          "weight": 20,
+          "allowance": 3
+        },
+        {
+          "id": "resources",
+          "measure": "resources",
+          "weight": 10,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": [],
+      "ledgerCaps": [
+        {
+          "id": "two-used",
+          "fact": "used",
+          "min": 2,
+          "rank": "A"
+        },
+        {
+          "id": "three-used",
+          "fact": "used",
+          "min": 3,
+          "rank": "B"
+        },
+        {
+          "id": "two-disrupted",
+          "fact": "disrupted",
+          "min": 2,
+          "rank": "A"
+        },
+        {
+          "id": "three-disrupted",
+          "fact": "disrupted",
+          "min": 3,
+          "rank": "B"
+        },
+        {
+          "id": "major-damage",
+          "fact": "collateral",
+          "min": 3,
+          "rank": "B"
+        },
+        {
+          "id": "few-disabled",
+          "fact": "disabled",
+          "max": 1,
+          "rank": "A"
+        },
+        {
+          "id": "few-undisrupted",
+          "fact": "undisrupted",
+          "max": 1,
+          "rank": "A"
+        },
+        {
+          "id": "collateral",
+          "fact": "collateral",
+          "min": 1,
+          "rank": "A"
+        }
+      ]
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 1500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [
+      {
+        "id": "market-toll-line",
+        "name": "Market Toll Line",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Break the toll line across the market road",
+        "base": 263,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 251,
+        "story": "toll-at-dawn",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "market-evacuation",
+        "name": "Market Evacuation",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "See the market vendors and travellers to the Council line",
+        "base": 264,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 252,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "toll-office",
+        "name": "The Right to Passage",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Recover the permits, receipts and bags; walk the witnesses to the Council",
+        "base": 265,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 253,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": {
+          "id": "right-to-passage",
+          "name": "The Right to Passage",
+          "artifact": "returned-permits",
+          "artifactName": "The Returned Permits",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1,
+          "cases": true
+        },
+        "next": [
+          3
+        ]
+      },
+      {
+        "id": "warehouse-approach",
+        "name": "Warehouse Approach",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the warehouse approach before the relay calls the band",
+        "base": 266,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 254,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          4
+        ]
+      },
+      {
+        "id": "relay-control",
+        "name": "Relay Control",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Take Ivo Strand into custody alive",
+        "base": 267,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 255,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          5
+        ]
+      },
+      {
+        "id": "crane-yard-entry",
+        "name": "Crane Yard Entry",
+        "area": "sluice",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Bring the dock workers out of the crane yard",
+        "base": 268,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 256,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          6
+        ]
+      },
+      {
+        "id": "winch-control",
+        "name": "Winch Control",
+        "area": "sluice",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Take Hu Dagang into custody alive",
+        "base": 269,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 257,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": "line-store",
+        "name": "Secure Every Line",
+        "area": "sluice",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Secure the mooring lines and keep both safety cabinets standing",
+        "base": 270,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 258,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": {
+          "id": "secure-every-line",
+          "name": "Secure Every Line",
+          "artifact": "emergency-mooring-line",
+          "artifactName": "The Emergency Mooring Line",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1,
+          "cases": true,
+          "holds": [
+            "safety-cabinet-a",
+            "safety-cabinet-b"
+          ]
+        },
+        "next": [
+          8
+        ]
+      },
+      {
+        "id": "loading-approach",
+        "name": "Loading Approach",
+        "area": "sluice",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Bring the passengers off the loading platform",
+        "base": 271,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 259,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          9
+        ]
+      },
+      {
+        "id": "bike-captain",
+        "name": "Bike Captain",
+        "area": "sluice",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Take Nadia Sorel into custody alive",
+        "base": 272,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 260,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          10
+        ]
+      },
+      {
+        "id": "toll-run",
+        "name": "Mounted Toll Run",
+        "area": "sluice",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 400,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop Cassian Rook's toll run before the ferry barrier",
+        "base": 273,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 261,
+        "story": "cassian-entrance",
+        "storyClear": "",
+        "withdraw": "cassian-withdraws",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          11
+        ]
+      },
+      {
+        "id": "ferry-deck",
+        "name": "Secured Ferry Deck",
+        "area": "sluice",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Take Cassian Rook into custody alive and keep the deck open",
+        "base": 274,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 2300,
+          "z": 760,
+          "text": "The recovered toll records: every confiscated permit and every receipt, in Cassian's own hand."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 262,
+        "story": "",
+        "storyClear": "records",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": []
+      }
+    ],
+    "epilogue": [],
+    "branchBonus": 5,
+    "notApplicable": [
+      "STEADYRIDE",
+      "SAFEPASSAGE"
+    ]
   }
 ];
 
@@ -105128,6 +107659,230 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "branch": null,
         "entry": null
       }
+    },
+    {
+      "id": "ach.reedwater.no-escape",
+      "group": "story",
+      "name": "No Escape at Reedwater",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "clear",
+        "content": "curated.no-escape-at-reedwater",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.reedwater.right-to-passage",
+      "group": "discovery",
+      "name": "The Right to Passage",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branch",
+        "content": "curated.no-escape-at-reedwater",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "right-to-passage",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.reedwater.secure-every-line",
+      "group": "discovery",
+      "name": "Secure Every Line",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branch",
+        "content": "curated.no-escape-at-reedwater",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "secure-every-line",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.reedwater.stands-free",
+      "group": "discovery",
+      "name": "Reedwater Stands Free",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branches",
+        "content": "curated.no-escape-at-reedwater",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.reedwater.every-route-closed",
+      "group": "stageMastery",
+      "name": "Every Route Closed",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "routes",
+        "content": "curated.no-escape-at-reedwater",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.reedwater.safe-passage",
+      "group": "stageMastery",
+      "name": "Safe Passage for All",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "passage",
+        "content": "curated.no-escape-at-reedwater",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.reedwater.last-gate",
+      "group": "combatTechnique",
+      "name": "The Last Gate Stays Open",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "gate",
+        "content": "curated.no-escape-at-reedwater",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.reedwater.guardians",
+      "group": "coop",
+      "name": "Guardians at the Crossing",
+      "credits": 200,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "guardians",
+        "content": "curated.no-escape-at-reedwater",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": true,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
     }
   ],
   "academy": [
@@ -107123,6 +109878,76 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "kind": "mission",
         "branch": "storehouse",
         "mission": "curated.storm-over-qinglan"
+      }
+    },
+    {
+      "id": "collection.cassians-toll-baton",
+      "section": "collection",
+      "stage": "stage3",
+      "asset": "cassians-toll-baton",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
+      "id": "collection.returned-permits",
+      "section": "collection",
+      "stage": "stage3",
+      "asset": "returned-permits",
+      "unlock": {
+        "kind": "mission",
+        "branch": "right-to-passage",
+        "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
+      "id": "collection.emergency-mooring-line",
+      "section": "collection",
+      "stage": "stage3",
+      "asset": "emergency-mooring-line",
+      "unlock": {
+        "kind": "mission",
+        "branch": "secure-every-line",
+        "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
+      "id": "collection.reedwater-civic-passage-archive",
+      "section": "collection",
+      "stage": "stage3",
+      "asset": "reedwater-civic-passage-archive",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.no-escape-at-reedwater",
+        "anyBranch": [
+          "right-to-passage",
+          "secure-every-line"
+        ]
+      }
+    },
+    {
+      "id": "cinema.reedwater.toll-at-dawn",
+      "section": "cinema",
+      "stage": "stage3",
+      "asset": "cine.reedwater.toll-at-dawn",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
+      "id": "cinema.reedwater.passage-restored",
+      "section": "cinema",
+      "stage": "stage3",
+      "asset": "cine.reedwater.passage-restored",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.no-escape-at-reedwater"
       }
     },
     {
@@ -113559,7 +116384,8 @@ export const MISSIONS_DATA: MissionsDef = {
           "mountain",
           "river",
           "wind",
-          "fire"
+          "fire",
+          "lin-lan"
         ]
       },
       "difficulties": [
@@ -113569,10 +116395,10 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M33",
+      "status": "available",
+      "milestone": null,
       "arena": null,
-      "stage": null,
+      "stage": "reedwater",
       "rules": null,
       "lab": false
     },

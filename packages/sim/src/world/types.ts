@@ -1198,6 +1198,49 @@ export interface RunJourney {
   withdrawals?: number[];
   /** M32b: Stage 5's ledgers and transition facts (absent on every other stage). */
   s5?: RunStage5;
+  /** M33b: Reedwater's Ledger, zones, custody and Cassian facts (absent elsewhere). */
+  rw?: RunReedwater;
+}
+
+/** M33b: a civilian zone of an arena beat as the run recorded it. */
+export interface RunZone {
+  beat: number;
+  zone: number;
+  /** ZoneState (Occupied, Evacuating, Cleared) and the one disruption bit. */
+  state: number;
+  disrupted: number;
+}
+
+/**
+ * M33b (Reedwater plan decisions 3, 4, 7, 10 and 11; spec §7): the mission facts the grade,
+ * results, achievements and checkpoints need. Encoded only on Reedwater (lesson P2).
+ */
+export interface RunReedwater {
+  /** The Escape-Network Ledger, one LedgerState per Asset (it never moves backwards). */
+  ledger: number[];
+  /** Every civilian zone reached (mandatory and branch beats). */
+  zones: RunZone[];
+  /** Key targets handed off (bits: Ivo 1, Hu 2, Nadia 4, Cassian 8). */
+  custody: number;
+  /** Heroes (bits by slot) who completed a restraint; partner defense during one (bit 4). */
+  guardians: number;
+  /** Cassian's carried record after the Mounted Toll Run (the deck resumes him from it). */
+  carried: RunBoss | null;
+  /** The emergency gate's worst-for-the-heroes outcome (GateState). */
+  gate: number;
+  /** Hero-caused protected-property incident clusters of the beats left behind. */
+  incidents: number;
+  /** Incident clusters of the current beat so far, and of the deck (the gate's beat). */
+  live: number;
+  deck: number;
+  /** Frames of protected custody (Resolve broken to hand-off): not active time. */
+  custodyFrames: number;
+  /** Evidence collected (bits by EVIDENCE_IDS: permits 1, luggage 2, mooring line 4). */
+  evidence: number;
+  /** Secure Every Line's recovery card: each slot's choice (0 none, 1 Life, 2 Defense, 3 Momentum). */
+  recovery: number[];
+  /** The recovery card's offered items this beat (item ids by slot, three each; per arena). */
+  card: number[];
 }
 
 /** M32b: a boss's values carried between beats (Rovan Kest; mirrors the M32 record). */

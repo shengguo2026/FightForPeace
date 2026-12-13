@@ -2888,3 +2888,75 @@ Write down anything that looks too big or too small, any pose that looks wrong (
 5. **Relay and winch rings** (*M33 Trial: Signal Runner*, *M33 Lab: The Relay*, *The Winch*, *Market Zone*): before anything happens the small ring reads *Relay box: stop anyone who works it* (*Winch: …*, *Market: …*); after a finished signal *Relay used: reinforcements called*, after you stop it *Relay disabled*. No bare "Done" any more.
 7. **Clean hook pictures:** with `liang-zhen` and `young-sheng-guo`, attack with the Mooring Hook (sweep, pull, throw) and the baton: no sliver of another pose next to them any more; their size matches their idle.
 6. **Lin's run:** double tap **D** and hold it, and take a short screen recording (Win + Alt + R with the Xbox Game Bar) instead of a screenshot: the Snipping Tool takes focus away, so the game pauses on whichever picture is showing. Tell me whether she still looks frozen.
+
+## M33b · No Escape at Reedwater, the mission (0.33.1)
+
+What's new: *No Escape at Reedwater* is playable from the **Hub** once Stage 3 is complete: twelve beats from the market toll line to the secured ferry deck, two optional branches (*The Right to Passage* after the market, *Secure Every Line* after the winch), four checkpoints, the **Escape-Network Ledger** carried through the whole run (relay, winch, motorbike), three civilian zones the exit waits for, live custody of **Ivo Strand**, **Hu Dagang**, **Nadia Sorel** and **Cassian Rook**, the *Apprehension Grade* with its caps and causes, eight achievements, the *Open Passage* emblem and *Keeper of Safe Passage* title, **Lin Lan unlocked** after any clear, the Museum record, the story as stills (*The Toll at Dawn*, *Passage Restored*) and the seven Reedwater backdrops. The music is still Storm over Qinglan's (the Reedwater score is M33c).
+
+### Get and start the build
+
+To test the branch before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin claude/project-thread-k27s7s
+git checkout claude/project-thread-k27s7s
+git pull origin claude/project-thread-k27s7s
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+Open `http://localhost:5173/`, use a profile that has completed Stage 3 (or `http://localhost:5173/?hublab=stage3`, which opens the Hub on a test profile at that point). Keys as in M33a: move **W A S D**, attack **T**, jump **Y**, guard **G**, interact / restrain **J**, Special **U**, Ultimate **H**. Player 2 joins with **Num 4** (Interact Num 3).
+
+1. **Version:** the corner shows 0.33.1.
+2. **Hub case:** Hub, **Curated**: *No Escape at Reedwater* is open with its own key art (the ferry crossing). Play solo with Mountain.
+3. **The Toll at Dawn:** four still scenes with subtitles (an ordinary morning, the toll line and Peng Shou's refusal, the relay, winch and motorbike, the authorization reaching Lin Lan). **Skip all** works.
+4. **Briefing:** the command post first, then **Lin Lan at the map table**; the speaker is *Lin Lan*. The objective names the four people to take alive. Start again with **Lin Lan** as your hero: the second picture is the dispatcher **Ruan Qiu** and she speaks instead (Lin is never shown twice).
+5. **Market Toll Line and Market Evacuation:** the market backdrop (stalls, crane and ferry). Toll Enforcers with crate shields: grab them (**J**) or hit them from behind, their shield takes frontal hits. In the evacuation Gu Fen and Grandpa Yu walk to the Council line; the exit opens only once they are *Cleared*. Please note how hard the Enforcers feel on Easy and Medium (the test bot could not beat them without help).
+6. **The Right to Passage** (take the upper exit lane after the market): the toll office. Recover the permits, receipts and bags, and Peng Shou and Ada Kerr walk to the Council; the run returns to the warehouse.
+7. **Warehouse and Relay Control:** stop whoever works the relay box (*Relay: Disabled* at the top right) or let it finish once (*Relay: Used*): the next safe wave brings extra Toll Enforcers. Bring Ivo Strand to Resolve 0 and restrain him with **J**; the medic and officer lead him away.
+8. **Checkpoint 1:** the crane yard begins with a checkpoint. Lose all Health once: you continue from the crane yard with the same Ledger (a Used relay stays Used).
+9. **Crane Yard and Winch Control:** the workers zone, the winch (Disabled or Used), Hu Dagang in custody.
+10. **Secure Every Line** (upper exit lane after the winch): secure the mooring lines and keep both safety cabinets standing. When the goal is met, three provisions appear per hero (fish bowl, barley tea, sesame crisp): take one, the other two disappear (your choice is on the results).
+11. **Loading Approach and Bike Captain:** the passengers zone (He Ping and Tao Xiaoyu), Bike Interceptors on warned lanes (bring their Stability to 0), Nadia Sorel in custody. If the winch was Used, cover appears here.
+12. **Mounted Toll Run:** a picture of Cassian's entrance appears over the fight. Bring his bike's Stability to 0 before six passes (*Motorbike: Disabled*), or let him reach the barrier (*Motorbike: Used*); he withdraws up the deck.
+13. **Secured Ferry Deck:** the deck backdrop. If the motorbike was Used he opens with his counterable deck entry. Below 25 % he tries the emergency gate once (hit him to stop it). Restrain him at Resolve 0: the recovered-records picture appears, then examine the evidence to end the mission.
+14. **Passage Restored:** up to two inserts first (every route closed or a route was used, safe passage for all, a branch), then Cassian in custody, the permits returned, the barrier coming down, the ferry sailing.
+15. **Results:** title *No Escape at Reedwater: Operation Complete*, four grades (Live apprehension, Civilian safety, Combat and restraint mastery, Resource and active-time efficiency), the three blocks (*Fixed outcome*, *This run* with each asset, zone, the gate, recovery choices and any *Rank cap* line with its cause, *Run integrity*), and **Lin Lan unlocked** on the first clear only.
+16. **Caps:** a run with two Used assets or two disrupted evacuations is at most A and names the cause; all three is at most B.
+17. **Rewards and achievements:** first A gives *Open Passage*, first S *Keeper of Safe Passage*, each once. A clear with a cheat (e.g. SAFEHEART) unlocks Lin Lan but gives no rank, Credits, achievement, emblem or title (the integrity block says so).
+18. **Museum** (Stage 3 pages): *Cassian's Toll Baton* and both cinemas after any clear; *The Returned Permits* and *The Emergency Mooring Line* after their branches; the *Reedwater Civic Passage Archive* after either branch.
+19. **Guide:** a new chapter *Apprehension Operations* once Stage 3 is complete.
+20. **Co-op** (Player 2 joins with Num 4, pick Lin Lan for one of you): one restrains while the other defends; the population is a little larger.
+21. **Languages:** in Deutsch and 简体中文 the case, briefing, subtitles, beats, results, caps, achievements, Museum and Guide are translated (German keeps the people's Latin names; Reedwater is *Schilfwasser* / 芦水渡口).
+22. **Earlier content unchanged:** play a Storm over Qinglan beat and an M33 Lab room: nothing should feel different from 0.33.0 (the M33 Lab rooms now draw the Reedwater backdrops).
+
+Write down any beat that is too hard or too easy (especially the first two with the Toll Enforcers), any picture that shows the wrong person or place, and any text that is wrong or cut off.
+
+### M33b fixes after Guo's playtest (2026-12-13)
+
+Same commands as above (`git pull origin claude/project-thread-k27s7s`, then `pnpm dev`).
+
+1. **Evidence is a collectable:** in *The Right to Passage*, walk into the forged permits bundle on the ground. It disappears at once and *Collected: Forged Toll Permits* shows over the hero, who holds nothing (no carrying, no throwing). The same goes for the seized luggage in *Relay Control* and the cut mooring line in *Winch Control*. The results' *This run* block lists *Evidence collected: …*.
+2. **Evidence labels:** the evidence points over the arena read *Toll permits*, *Toll receipts*, *Passengers' bags* (and *Mooring lines*, *Line spools* in *Secure Every Line*), also in Deutsch and 简体中文, instead of `m25.case.permits`.
+3. **Hero selection:** Lin Lan shows her full-body picture; in a run her HUD portrait shows too.
+4. **Readiness:** before Reedwater the *Ready?* screen is the command post over the ferry (the map table with Lin, or the dispatcher when you play Lin), not the Stage 1 village path with the elder. The button now says **Start** (it said *Start Stage 1* for every stage).
+5. **Cassian's size after his defeat:** on the deck, bring Cassian to Resolve 0 and restrain him. While he kneels, sits and is checked by the medic he stays the size he was standing (before, the seated pictures drew him about a third larger), and he is the same size again when he stands up and is walked off.
+6. **Fleeing runner:** in *Market Evacuation* (beat 2), beat the Signal Runner until he flees. He leaves the arena even when the crate stack at the right is in his way (he steps round it instead of running on the spot).
+7. **Hookstaff pictures (base outfit):** pick up the mooring hook with Mountain, River, Wind and Fire in Reedwater (they wear their own clothes there). Swing, thrust and throw it: no piece of the next pose shows beside the hero any more.
+8. **Other weapon pictures re-cut:** in Free Practice, give Liang Zhen and young Sheng Guo the wood axe, hammer, handwheel, support gun, hiking staff, rescue hook pole, lance, workstaff, tire iron and utility hook, and Fire the workstaff (both outfits). Use each attack and the throw: no piece of the next pose shows beside the hero, and the hero keeps the same size. Wind's Tailwind Chase (Stage 3 outfit) is clean too.

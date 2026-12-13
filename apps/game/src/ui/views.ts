@@ -80,6 +80,8 @@ import {
   SQ_MOMENTS,
   STAGE5_MOMENTS,
   STAGE5_MOMENT_TRIGGERS,
+  REEDWATER_MOMENTS,
+  REEDWATER_MOMENT_TRIGGERS,
 } from '@ffp/platform';
 import type { GameSession } from '../game';
 import {
@@ -834,7 +836,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   };
   notices[RunEvent.Rescued] = t('m28.rescued');
   const notice = age < NOTICE_FRAMES ? (notices[e.kind] ?? '') : '';
-  const pip = stage5Pip(world) ?? storyPip(world);
+  const pip = stage5Pip(world) ?? reedwaterPip(world) ?? storyPip(world);
   const next: StageHudView = {
     active: true,
     prompts,
@@ -857,17 +859,19 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'stage5'
-        ? t('m32b.resultsTitle')
-        : r.stage === 'stage4'
-          ? t('m31b.resultsTitle')
-          : r.stage === 'storm'
-            ? t('m30.resultsTitle')
-            : r.stage === 'stage3'
-              ? t('m28.resultsTitle')
-              : stage2
-                ? t('m20.resultsTitle')
-                : t('run.resultsTitle'),
+      r.stage === 'reedwater'
+        ? t('m33b.resultsTitle')
+        : r.stage === 'stage5'
+          ? t('m32b.resultsTitle')
+          : r.stage === 'stage4'
+            ? t('m31b.resultsTitle')
+            : r.stage === 'storm'
+              ? t('m30.resultsTitle')
+              : r.stage === 'stage3'
+                ? t('m28.resultsTitle')
+                : stage2
+                  ? t('m20.resultsTitle')
+                  : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
@@ -876,15 +880,17 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
       // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
       label:
-        r.stage === 'stage5'
-          ? dt(`m32b.grade.${g.id}`, g.id)
-          : r.stage === 'stage4'
-            ? dt(`m31b.grade.${g.id}`, g.id)
-            : r.stage === 'storm'
-              ? dt(`m30.grade.${g.id}`, g.id)
-              : r.stage === 'stage3'
-                ? dt(`m28.grade.${g.id}`, g.id)
-                : dt(`grade.${g.id}`, g.id),
+        r.stage === 'reedwater'
+          ? dt(`m33b.grade.${g.id}`, g.id)
+          : r.stage === 'stage5'
+            ? dt(`m32b.grade.${g.id}`, g.id)
+            : r.stage === 'stage4'
+              ? dt(`m31b.grade.${g.id}`, g.id)
+              : r.stage === 'storm'
+                ? dt(`m30.grade.${g.id}`, g.id)
+                : r.stage === 'stage3'
+                  ? dt(`m28.grade.${g.id}`, g.id)
+                  : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
@@ -907,24 +913,28 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'stage5'
-        ? t('m32b.closingLine')
-        : r.stage === 'stage4'
-          ? t('m31b.closingLine')
-          : r.stage === 'storm'
-            ? t('m30.sponsorHook')
-            : r.stage === 'stage3'
-              ? t('m28.sponsorHook')
-              : stage2
-                ? t('m20.sponsorHook')
-                : t('run.sponsorHook'),
+      r.stage === 'reedwater'
+        ? t('m33b.closingLine')
+        : r.stage === 'stage5'
+          ? t('m32b.closingLine')
+          : r.stage === 'stage4'
+            ? t('m31b.closingLine')
+            : r.stage === 'storm'
+              ? t('m30.sponsorHook')
+              : r.stage === 'stage3'
+                ? t('m28.sponsorHook')
+                : stage2
+                  ? t('m20.sponsorHook')
+                  : t('run.sponsorHook'),
     ],
     sections:
-      r.stage === 'stage5'
-        ? stage5Sections(r)
-        : r.stage === 'stage4'
-          ? stage4Sections(r)
-          : stage2Sections(r),
+      r.stage === 'reedwater'
+        ? reedwaterSections(r)
+        : r.stage === 'stage5'
+          ? stage5Sections(r)
+          : r.stage === 'stage4'
+            ? stage4Sections(r)
+            : stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
     epilogueIds: [...r.epilogue],
   };
@@ -1026,6 +1036,74 @@ function handoffKey(world: World): string {
  * branches and their bonus, Rovan) and Run Integrity (Standard, Assisted, Cheat-Assisted,
  * Continued, the hand-over).
  */
+/**
+ * M33b results (§28), three blocks as in Stage 5: the fixed outcome (four custody records,
+ * property returned, passage restored), the run (the three assets and any consumed
+ * consequence, the three zones, protected collateral, branches and per-hero recovery, the
+ * gate, the caps with their causes), and integrity. A Cheat-Assisted result says which
+ * access unlock persists (Lin Lan) and that nothing else does.
+ */
+function reedwaterSections(r: StageResults): { title: string; lines: string[] }[] {
+  const l = r.journey?.reedwater;
+  const def = STAGES.find((s) => s.id === r.stage)!;
+  const out: { title: string; lines: string[] }[] = [];
+  out.push({
+    title: t('m33b.section.fact'),
+    lines: [t('m33b.fact.custody'), t('m33b.fact.property'), t('m33b.fact.passage')],
+  });
+  const perf: string[] = [];
+  if (l) {
+    perf.push(
+      t('m33b.custodyLine', {
+        list: l.custody.map((id) => t(`m33b.target.${id}` as TextId)).join(', '),
+      }),
+    );
+    for (const a of l.assets)
+      perf.push(
+        `${t(`m33b.asset.${a.id}` as TextId)}: ${t(`m33b.assetState.${a.state}` as TextId)}`,
+      );
+    for (const z of l.zones)
+      perf.push(
+        `${t(`m33b.zone.${z.id}` as TextId)}: ${t(z.disrupted ? 'm33b.zoneDisrupted' : 'm33b.zoneSafe')}`,
+      );
+    if (l.evidence.length > 0)
+      perf.push(
+        t('m33b.evidenceLine', {
+          list: l.evidence.map((id) => dt(`weapon.${id}.name`, id)).join(', '),
+        }),
+      );
+    perf.push(t('m33b.collateralLine', { n: l.incidents }));
+    perf.push(t(`m33b.gate.${l.gate}` as TextId));
+    l.recovery.forEach((c, slot) => {
+      if (c > 0)
+        perf.push(
+          t('m33b.recoveryLine', { n: slot + 1, choice: t(`m33b.recovery.${c}` as TextId) }),
+        );
+    });
+    for (const c of l.causes)
+      perf.push(t('m33b.capLine', { cause: t(`m33b.cap.${c.slice(10)}` as TextId) }));
+  }
+  for (const b of r.branches) {
+    const key = `stage.${r.stage}.branch.${b.id}`;
+    const name = dt(key, def.beats[b.beat]?.branch?.name ?? b.id);
+    perf.push(`${name}: ${t(`m20.outcome.${b.outcome}` as TextId)}`);
+  }
+  if (l && l.bonus > 0) perf.push(t('m32b.bonusLine', { n: l.bonus }));
+  out.push({ title: t('m33b.section.performance'), lines: perf });
+  out.push({
+    title: t('m33b.section.integrity'),
+    lines: [
+      r.cheatAssisted
+        ? t('m33b.recordCheat')
+        : r.standard
+          ? t('m31b.recordStandard')
+          : t('m31b.recordOpen'),
+      r.continuesUsed > 0 ? t('m32b.continued', { n: r.continuesUsed }) : t('m32b.unbroken'),
+    ],
+  });
+  return out;
+}
+
 function stage5Sections(r: StageResults): { title: string; lines: string[] }[] {
   const j = r.journey;
   const l = j?.stage5;
@@ -1181,6 +1259,41 @@ function stage5Pip(world: World): { shot: string; ms: number } | null {
   return null;
 }
 
+/** M33b: per world, the Reedwater moments already shown and the one on screen. */
+const PIPRW = new WeakMap<World, { seen: Set<string>; cine: string; at: number }>();
+
+/**
+ * M33b: Cassian's entrance (entering the Toll Run) and the recovered records (Cassian
+ * handed off on the deck) as pictures-in-picture over the fight. A world restored from a
+ * continue does not replay what it already holds.
+ */
+function reedwaterPip(world: World): { shot: string; ms: number } | null {
+  const run = world.run;
+  if (!run || STAGES[run.stage]?.id !== 'reedwater') return null;
+  const beat = STAGES[run.stage]!.beats[run.beat]?.id ?? '';
+  const reached = REEDWATER_MOMENT_TRIGGERS.filter((x) =>
+    'enter' in x.on
+      ? x.on.enter === beat
+      : ((run.journey?.rw?.custody ?? 0) & 8) !== 0 && beat === 'ferry-deck',
+  ).map((x) => x.cine);
+  let s = PIPRW.get(world);
+  if (!s) {
+    const fresh = world.frame < 120;
+    PIPRW.set(world, (s = { seen: new Set(fresh ? [] : reached), cine: '', at: 0 }));
+  }
+  const added = reached.find((c) => !s.seen.has(c));
+  if (added) {
+    s.seen.add(added);
+    s.cine = added;
+    s.at = world.frame;
+  }
+  const cine = REEDWATER_MOMENTS.find((c) => c.id === s.cine);
+  const shot = cine?.shots[0];
+  if (!shot || 'motif' in shot) return null;
+  const ms = Math.round(((world.frame - s.at) * 1000) / 60);
+  return ms < shot.ms ? { shot: shot.id, ms } : null;
+}
+
 /** M28 results lines: each rescue's condition, the research record, horses, Garran. */
 function stage3Lines(r: StageResults): string[] {
   const j = r.journey;
@@ -1278,7 +1391,7 @@ function stage4Sections(r: StageResults): { title: string; lines: string[] }[] {
 
 /** M20 results lines: Preservation, Civil-Protection Response and Marek's capture. */
 function stage2Lines(r: StageResults): string[] {
-  if (r.stage === 'stage4' || r.stage === 'stage5') return [];
+  if (r.stage === 'stage4' || r.stage === 'stage5' || r.stage === 'reedwater') return [];
   if (r.journey && r.stage === 'storm') return stormLines(r);
   if (r.journey) return stage3Lines(r);
   const out: string[] = [];

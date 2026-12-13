@@ -3,7 +3,8 @@ import { stepHostileChannel } from '../objectives/channels';
 import { stepEscapeRun } from '../shared/m33';
 import { m33Hooks } from '../shared/m33state';
 import { directed } from '../movement/controller';
-import { ON_FOOT } from '../movement/profile';
+import { BODY_HALF_D, BODY_HALF_W, ON_FOOT } from '../movement/profile';
+import { solidAt } from '../combat/environment';
 import {
   AiMode,
   type Axis,
@@ -572,6 +573,20 @@ function stepFlee(world: World, f: Fighter, prof: EnemyProfile): void {
   const sx: Axis = left ? -1 : 1;
   [f.vx, f.vz] = directed(sx, 0, prof.walkX + fx(2), prof.walkZ, ON_FOOT.diagonal);
   f.facing = sx;
+  // Guo 2026-12-13 (M33b): a runner whose straight line to the edge is blocked by solid
+  // scenery (a crate stack) ran on the spot forever. Blocked, it steps round the obstacle
+  // in depth (away from its centre) instead of pushing into it. Reedwater only (its M33
+  // state): the earlier stages' runs and golden replays stay as recorded.
+  const ahead = { x: f.x + f.vx * 6, z: f.z, hw: BODY_HALF_W, hd: BODY_HALF_D };
+  const s = world.m33 ? solidAt(world, ahead, f.y) : null;
+  if (s) {
+    const sz: Axis = f.z >= s.z ? 1 : -1;
+    const room = sz === 1 ? world.bounds.maxZ - (s.z + s.hd) : s.z - s.hd - world.bounds.minZ;
+    const dz: Axis = room > BODY_HALF_D * 2 ? sz : sz === 1 ? -1 : 1;
+    f.vz = dz * prof.walkZ;
+    f.z += f.vz;
+    return;
+  }
   f.x += f.vx;
 }
 

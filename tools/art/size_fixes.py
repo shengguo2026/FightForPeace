@@ -246,9 +246,24 @@ SIZE_FIX: dict[str, float] = {
 }
 
 
+# Per-cell factors (on top of the sheet scale) for sheets whose cells were drawn at different
+# figure sizes, so one scale cannot fix them. Guo 2026-12-13 (M33b): Cassian grew when he sat
+# down after his defeat. Head against idle cell 0 (fit_head_scale.head_ratio per cell: custody
+# 0 to 3 read 1.36, 1.32, 1.1 (weak match), 1.26; hit 3 1.32 (weak), 5 1.14), checked by eye
+# in a strip beside idle: the kneeling and seated cells at these factors, the standing ones at 1.
+CELL_FIX: dict[str, list[float]] = {
+    "enemy.cassian.sheet.hit": [1, 1, 1, 0.83, 0.83, 0.877],
+    "enemy.cassian.sheet.custody": [0.75, 0.75, 0.75, 0.79, 1, 1],
+}
+
+
 def apply(assets: dict) -> None:
     """Sets the measured scale on every listed sheet present in the manifest assets."""
     for key, scale in SIZE_FIX.items():
         sheet = assets.get(key, {}).get("sheet")
         if sheet is not None:
             sheet["scale"] = scale
+    for key, cells in CELL_FIX.items():
+        sheet = assets.get(key, {}).get("sheet")
+        if sheet is not None:
+            sheet["cellScale"] = cells

@@ -46,6 +46,7 @@ import {
   ROOMS,
   type Encounter,
   type Greenhouse,
+  SharedEvent,
 } from '@ffp/sim';
 import {
   AssetRegistry,
@@ -57,6 +58,7 @@ import {
   stormBackdrop,
   STAGE4_ROOM_AREA,
   STAGE5_ROOM_AREA,
+  REEDWATER_ROOM_AREA,
   enemyMountCell,
   heroMountCell,
   raiderHorseCell,
@@ -495,6 +497,7 @@ export class StageScene extends Phaser.Scene {
       this.drawHeldProp(f, p, snap.frame);
       this.label(f, p, top);
       this.weapon(f, p, top, time, snap.items);
+      this.collected(f, p, top, time, snap.shared);
       this.feedback(f, p, top, time);
       this.defense(f, p, top, time);
       this.grabCue(f, p, top, time, snap.escapeOpen.has(f.id));
@@ -880,7 +883,8 @@ export class StageScene extends Phaser.Scene {
     sp.setOrigin(0.5, meta.ground / meta.cell);
     // Sheets drawn at another figure size are corrected so the hero keeps one size, and a
     // hero drawn larger than the others is brought to their size (Wind, 2026-11-29).
-    const scale = (meta.scale ?? 1) * heroDrawScale(pick.sheet);
+    const scale =
+      (meta.scale ?? 1) * (meta.cellScale?.[pick.cell] ?? 1) * heroDrawScale(pick.sheet);
     sp.setScale(scale);
     sp.setPosition(p.x, p.z - p.y);
     sp.setDepth(this.depthAt(p.z));
@@ -1371,6 +1375,39 @@ export class StageScene extends Phaser.Scene {
     this.popups.push({ text: t, born: time + (CALLOUT_MS - POPUP_MS) });
   }
 
+  /**
+   * M33b (Guo 2026-12-13): Reedwater evidence is collected on touch, never held; the hero who
+   * collected it shows "Collected: <name>" once over the head.
+   */
+  private lastCollect = '';
+  private collected(
+    f: Fighter,
+    p: Pos,
+    top: number,
+    time: number,
+    shared: SharedState | null | undefined,
+  ): void {
+    const l = shared?.log;
+    if (!l || l.kind !== SharedEvent.Collect || l.a !== f.id) return;
+    const key = `${l.frame}/${l.a}/${l.b}`;
+    if (key === this.lastCollect) return;
+    this.lastCollect = key;
+    const def = WEAPONS[l.b];
+    if (!def) return;
+    const name = dt(`weapon.${def.id}.name`, def.name);
+    const t = this.add.text(p.x, top - 150, tr('m33b.collected', { name }), {
+      fontFamily: 'system-ui, sans-serif',
+      fontSize: '30px',
+      fontStyle: 'bold',
+      color: '#9be8b0',
+      stroke: '#000000',
+      strokeThickness: 6,
+    });
+    t.setOrigin(0.5, 1);
+    t.setDepth(13);
+    this.popups.push({ text: t, born: time + (CALLOUT_MS - POPUP_MS) });
+  }
+
   private drawShadow(p: Pos): void {
     const g = this.gfx;
     const lift = Math.min(p.y / 200, 0.6);
@@ -1818,6 +1855,8 @@ function stage2AreaOf(
   if (STAGE4_ROOM_AREA[id]) return `stage4.${STAGE4_ROOM_AREA[id]}`;
   // M32b: a Stage 5 arena, the relay ride or an M32 Lab room of the same places.
   if (STAGE5_ROOM_AREA[id]) return `stage5.${STAGE5_ROOM_AREA[id]}`;
+  // M33b: a Reedwater arena or an M33 Lab room of the same places.
+  if (REEDWATER_ROOM_AREA[id]) return `reedwater.${REEDWATER_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 

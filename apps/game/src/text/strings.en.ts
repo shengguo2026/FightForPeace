@@ -23,6 +23,7 @@ import { M32C_EN } from './strings.m32c';
 import { M31C_EN } from './strings.m31c';
 import { M32_EN } from './strings.m32';
 import { M33_EN } from './strings.m33';
+import { M33B_EN } from './strings.m33b';
 import { MOVES_EN } from './strings.moves';
 import { LABELS_EN } from './strings.labels';
 
@@ -126,7 +127,7 @@ const SHELL = {
   'play.loadout': 'Loadout',
   'play.transcript': 'Transcript',
   'play.readyTitle': 'Ready?',
-  'play.start': 'Start Stage 1',
+  'play.start': 'Start',
   'play.readyHint': 'Every player confirms with {action:Attack}',
   'play.readyWaiting': 'Waiting for Player {n}',
 
@@ -352,6 +353,7 @@ export const EN = {
   ...M31C_EN,
   ...M32_EN,
   ...M33_EN,
+  ...M33B_EN,
   ...MOVES_EN,
   ...LABELS_EN,
   ...prefixed('prompt.', TEXT),

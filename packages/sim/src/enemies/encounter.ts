@@ -6,8 +6,8 @@ import { ARENAS, DIFFICULTIES, livingHeroes, profileOf } from './data';
 import { VIEW_WIDTH } from './director';
 import { newBossState, resumeBoss, spawnEnemy, startPhase } from './boss';
 import { setupM32 } from '../shared/m32';
-import { setupM33, waveConsequence } from '../shared/m33';
-import { custodyPending } from '../shared/m33state';
+import { consequenceOwed, setupM33, waveConsequence } from '../shared/m33';
+import { custodyPending, m33Hooks } from '../shared/m33state';
 import { custodyOwed } from '../combat/custody';
 import { m32Hooks } from '../shared/m32state';
 import { PassPhase } from '../shared/state';
@@ -176,6 +176,8 @@ function spawnWave(world: World, n: number): void {
   const used = new Map<string, number>();
   for (const e of wave.enemies) {
     if (e.minDifficulty > enc.difficulty || (e.coop && !coop)) continue;
+    // M33b: a key target the run already handed off never comes back (a continue).
+    if (m33Hooks.skipSpawn?.(world, e.kit)) continue;
     const kit = kitFor(world, e.kit, used);
     const f = spawnEnemy(world, kit, fx(e.x), fx(e.z));
     arrive(world, f);
@@ -229,6 +231,8 @@ export function stepEncounter(world: World): void {
   const left = fighting(world).length;
   // M33a: an unfinished custody holds the waves and the result (nothing completes from Health).
   if (custodyPending(world) || custodyOwed(world)) return;
+  // M33b: a reserved consequence of this wave comes before the result (a safe frame).
+  if (consequenceOwed(world)) return;
   const boss = enc.boss ? world.bodies.find((b) => b.id === enc.boss!.id) : undefined;
   if (boss && !boss.ko) return;
   const wave = arena.waves[enc.wave];

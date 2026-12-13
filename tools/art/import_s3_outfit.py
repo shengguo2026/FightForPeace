@@ -115,7 +115,9 @@ def main() -> None:
                 # The mounted 2 x 2 grids (bikes, horses): 75 %, no scale, like the originals.
                 twin = import_stage2.grid_sheet(twin_src, name, 2, 2, False)
             else:
-                twin = import_art.convert(twin_src, name)
+                # Guo 2026-12-13 (M33b): a twin of a widened sheet (the hookstaff) is widened
+                # too; on the plain grid a piece of the next pose showed beside the hero.
+                twin = import_art.convert(twin_src, name, wide="w" in sheet)
                 twin["sheet"]["scale"] = measured_scale(sheet, twin["sheet"])
             assets[f"hero.{hero}.{ns}.{rest}"] = import_stage2.provenance(
                 twin, f"heroes/{hero}/{twin_src.name}", edits="75 %" if grid == (2, 2) else None

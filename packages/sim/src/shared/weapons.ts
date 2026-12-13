@@ -111,6 +111,54 @@ export function eatProvision(world: World, f: Fighter): boolean {
   return true;
 }
 
+/**
+ * M33b (Guo 2026-12-13): the Reedwater evidence (forged permits, seized luggage, the
+ * emergency mooring line) is a collectable, not something to carry or throw: a hero who
+ * touches it collects it at once (it leaves the arena, nobody holds it) and a stage run
+ * records it (RunReedwater.evidence, one bit per entry of this list).
+ */
+export const EVIDENCE_IDS = ['rw-permits', 'rw-bag', 'rw-mooring-line'] as const;
+
+/** Collects every loose evidence item a standing hero touches. Returns how many. */
+export function collectEvidence(world: World, reachX: number, reachZ: number): number {
+  let got = 0;
+  for (const item of world.items) {
+    if (item.state !== ItemState.Ground && item.state !== ItemState.Held) continue;
+    const bit = (EVIDENCE_IDS as readonly string[]).indexOf(WEAPONS[item.def]?.id ?? '');
+    if (bit < 0) continue;
+    let best: Fighter | null = null;
+    if (item.state === ItemState.Held) {
+      // Picked up by Grab before the touch pass: collected from the hand at once.
+      best = world.bodies.find((f) => f.id === item.holder && f.team === 'hero') ?? null;
+      if (best) {
+        best.item = 0;
+        best.wkit = -1;
+      }
+    } else {
+      let bestD = 0;
+      for (const f of world.bodies) {
+        if (f.team !== 'hero' || f.health <= 0 || f.y > 0) continue;
+        const dx = Math.abs(item.x - f.x);
+        const dz = Math.abs(item.z - f.z);
+        if (dx > reachX || dz > reachZ) continue;
+        // Nearest first; the lower id breaks a tie (never input order).
+        if (best === null || dx + dz < bestD || (dx + dz === bestD && f.id < best.id)) {
+          best = f;
+          bestD = dx + dz;
+        }
+      }
+    }
+    if (!best) continue;
+    item.state = ItemState.Gone;
+    item.holder = 0;
+    const rw = world.run?.journey?.rw;
+    if (rw) rw.evidence |= 1 << bit;
+    sharedLog(world, SharedEvent.Collect, best.id, item.def);
+    got += 1;
+  }
+  return got;
+}
+
 type Provision = NonNullable<WeaponDef['provision']>;
 
 function feed(f: Fighter, p: Provision): void {

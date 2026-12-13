@@ -59,14 +59,14 @@ test('Stage 3 opens Storm over Qinglan and planned cases as Not installed; a loc
 }) => {
   const errors = await hub(page, 'stage3');
   await page.getByTestId('hub-family-curated').click();
-  // M30: Storm over Qinglan is in this build; the later cases are not yet.
+  // M30: Storm over Qinglan is in this build; M33b adds Reedwater; later cases are not yet.
   await expect(page.getByTestId('hub-entry-curated.storm-over-qinglan')).toHaveAttribute(
     'data-state',
     'open',
   );
   await expect(page.getByTestId('hub-entry-curated.no-escape-at-reedwater')).toHaveAttribute(
     'data-state',
-    'notInstalled',
+    'open',
   );
   await page.getByTestId('hub-entry-curated.medicine-road').click();
   await expect(page.getByTestId('mission-card')).toBeVisible();

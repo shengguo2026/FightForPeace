@@ -89,6 +89,16 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['guide.card.pickup', '{action:Interact}'],
     ],
   },
+  // M33b (Reedwater §26.1): Apprehension Operations, in the Guide and pause once No Escape at
+  // Reedwater is open (Stage 3 complete): restraint, custody, the Escape-Network Ledger and
+  // the evacuation zones.
+  {
+    id: 'apprehension',
+    cards: [
+      ['m33b.card.restrain', '{action:Interact}'],
+      ['guide.card.grab', '{action:Interact}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -126,7 +136,8 @@ export function GuideScreen({ shell }: { shell: Shell }) {
   const shown = CHAPTERS.filter(
     (c) =>
       (c.id !== 'chain' || (!!me && stageOpen(me, 'stage4'))) &&
-      (c.id !== 'bell' || (!!me && stageOpen(me, 'stage5'))),
+      (c.id !== 'bell' || (!!me && stageOpen(me, 'stage5'))) &&
+      (c.id !== 'apprehension' || (!!me && stageCompleted(me, 'stage3'))),
   );
   // Answer the Bell adds the full context once Stage 5 was completed.
   const text = (id: string) =>

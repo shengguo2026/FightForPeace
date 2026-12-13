@@ -125,9 +125,9 @@ describe('M33a Lin Lan: roster, guest access, kit', () => {
     );
     expect(heroOffered(lin, 'package', { package: 'reedwater' })).toBe(false);
     expect(heroOffered(lin, 'ordinary', { installed: ['reedwater'] })).toBe(false);
-    expect(
-      heroOffered(lin, 'ordinary', { installed: ['reedwater'], unlocked: ['lin-lan'] }),
-    ).toBe(true);
+    expect(heroOffered(lin, 'ordinary', { installed: ['reedwater'], unlocked: ['lin-lan'] })).toBe(
+      true,
+    );
   });
 
   test('every move of the Stage 5 hero contract exists with finite frame data', () => {
@@ -151,7 +151,10 @@ describe('M33a Lin Lan: roster, guest access, kit', () => {
       'backwater-turn',
       'confluence-strike',
     ])
-      expect(lin.actions.some((a) => a.id === id), id).toBe(true);
+      expect(
+        lin.actions.some((a) => a.id === id),
+        id,
+      ).toBe(true);
     for (const a of lin.actions) {
       const total = a.startup + a.active.reduce((x, y) => x + y, 0) + a.recovery;
       expect(Number.isFinite(total), a.id).toBe(true);
@@ -174,7 +177,10 @@ describe('M33a Custody Arsenal: two tools, art and the deny list', () => {
     for (const w of [hook, baton]) {
       expect(w.never).toEqual(['civilian', 'custody', 'boss', 'mount', 'ferry', 'protected']);
       for (const c of ['standing', 'aerial', 'ground'])
-        expect(w.actions.some((a) => a.category === c), `${w.id} ${c}`).toBe(true);
+        expect(
+          w.actions.some((a) => a.category === c),
+          `${w.id} ${c}`,
+        ).toBe(true);
     }
     expect(hook.pulls).toEqual(['light-barrier', 'line', 'cargo']);
   });
@@ -202,7 +208,13 @@ describe('M33a Custody Arsenal: two tools, art and the deny list', () => {
     const barrier = w.environment.breakables.find((b) => b.name === 'light-barrier')!;
     const a = WEAPONS[weaponIndex('mooring-hook')]!.actions[0]!;
     h.propHits = [];
-    const box = (b: typeof buoy) => ({ x0: b.x - fx(10), x1: b.x + fx(10), y0: 0, z: b.z, depth: fx(40) });
+    const box = (b: typeof buoy) => ({
+      x0: b.x - fx(10),
+      x1: b.x + fx(10),
+      y0: 0,
+      z: b.z,
+      depth: fx(40),
+    });
     strikeScenery(w, h, a, box(buoy));
     expect(buoy.state).toBe(BreakState.Intact);
     expect(buoy.power).toBe(0);
@@ -580,7 +592,7 @@ describe('M33a Cassian Rook', () => {
 
 describe('M33a determinism and the snapshot', () => {
   test('rules m33a; worlds without M33 systems have no m33 state', () => {
-    expect(RULES_VERSION).toBe('m33a');
+    expect(RULES_VERSION).toBe('m33b');
     const plain = createWorld(1, { arena: 'lab-m32-torch', heroes: ['mountain'] });
     arrive(plain);
     expect(plain.m33).toBeUndefined();

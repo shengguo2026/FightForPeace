@@ -23,6 +23,7 @@ import { M32C_ZH } from './strings.m32c';
 import { M31C_ZH } from './strings.m31c';
 import { M32_ZH } from './strings.m32';
 import { M33_ZH } from './strings.m33';
+import { M33B_ZH } from './strings.m33b';
 import { MOVES_ZH } from './strings.moves';
 import { LABELS_ZH } from './strings.labels';
 
@@ -353,7 +354,7 @@ const ZH_BASE: Catalog = {
   'play.loadout': '招式配置',
   'play.transcript': '对话记录',
   'play.readyTitle': '准备好了吗？',
-  'play.start': '开始第1关',
+  'play.start': '开始',
   'play.readyHint': '每位玩家按{action:Attack}确认',
   'play.readyWaiting': '等待玩家{n}',
   'speaker.elder': '长老',
@@ -636,5 +637,6 @@ export const ZH_CN: Catalog = {
   ...M31C_ZH,
   ...M32_ZH,
   ...M33_ZH,
+  ...M33B_ZH,
   ...MOVES_ZH,
 };

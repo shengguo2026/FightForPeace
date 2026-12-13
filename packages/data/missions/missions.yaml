@@ -113,10 +113,10 @@ packages:
     gate: { stage: stage3 }
     objective: apprehension
     players: [1, 2]
-    heroes: { pool: [mountain, river, wind, fire] }
+    heroes: { pool: [mountain, river, wind, fire, lin-lan] }
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M33
+    status: available
+    launch: { stage: reedwater }
   - id: curated.medicine-road
     version: 1
     family: curated

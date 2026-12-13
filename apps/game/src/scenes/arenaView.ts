@@ -148,7 +148,8 @@ export class ArenaView {
         !l.id.startsWith('bg.stage2.') &&
         !l.id.startsWith('bg.stage3.') &&
         !l.id.startsWith('bg.stage4.') &&
-        !l.id.startsWith('bg.stage5.')
+        !l.id.startsWith('bg.stage5.') &&
+        !l.id.startsWith('bg.reedwater.')
       )
         this.scene.load.image(l.id, l.url);
   }

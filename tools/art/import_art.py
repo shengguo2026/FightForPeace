@@ -379,6 +379,38 @@ def widen(img: Image.Image) -> tuple[Image.Image, int]:
     return Image.fromarray(out), w
 
 
+# Guo 2026-12-13 (M33b): sheets whose poses reach into the next cell (weapon sweeps, thrusts
+# and throws), found by scanning every hero sheet for poses crossing a cell border. Always
+# imported with wider cells (widen), whichever importer converts them.
+WIDE_NAMES = {
+    "fire-s3-staff-b",
+    "fire-staff-b",
+    "liang-zhen-axe",
+    "liang-zhen-hammer",
+    "liang-zhen-handwheel",
+    "liang-zhen-heavy",
+    "liang-zhen-hike",
+    "liang-zhen-hookpole",
+    "liang-zhen-lance-a",
+    "liang-zhen-staff-b",
+    "liang-zhen-tireiron",
+    "liang-zhen-utilhook",
+    "wind-s3-tailwind-chase",
+    "young-sheng-guo-axe",
+    "young-sheng-guo-hammer",
+    "young-sheng-guo-hike",
+    "young-sheng-guo-hookpole",
+    "young-sheng-guo-lance-a",
+    "young-sheng-guo-staff-b",
+    "young-sheng-guo-tireiron",
+    "young-sheng-guo-utilhook",
+    "mountain-base-hookstaff",
+    "river-base-hookstaff",
+    "wind-base-hookstaff",
+    "fire-base-hookstaff",
+}
+
+
 def convert(src: Path, name: str, wide: bool = False) -> dict:
     img = Image.open(src).convert("RGBA")
     if img.size != (1536, 1024):
@@ -387,7 +419,7 @@ def convert(src: Path, name: str, wide: bool = False) -> dict:
         img = refit(img, REFIT[name])
     img = img.resize((COLS * CELL, ROWS * CELL), Image.Resampling.LANCZOS)
     w = CELL
-    if wide:
+    if wide or name in WIDE_NAMES:
         img, w = widen(img)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / f"{name}.webp"

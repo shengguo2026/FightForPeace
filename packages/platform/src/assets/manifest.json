@@ -1,6 +1,398 @@
 {
   "version": 2,
   "assets": {
+    "bg.reedwater.craneyard.far": {
+      "url": "art/bg-rw-craneyard-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-CRANEYARD-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.craneyard.fg": {
+      "url": "art/bg-rw-craneyard-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 485,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-CRANEYARD-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.craneyard.floor": {
+      "url": "art/bg-rw-craneyard-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-CRANEYARD-FLOOR_v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.craneyard.mid": {
+      "url": "art/bg-rw-craneyard-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 292,
+        "bottom": 746,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-CRANEYARD-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.deck.far": {
+      "url": "art/bg-rw-deck-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-DECK-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.deck.fg": {
+      "url": "art/bg-rw-deck-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-DECK-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.deck.floor": {
+      "url": "art/bg-rw-deck-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-DECK-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.deck.mid": {
+      "url": "art/bg-rw-deck-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 265,
+        "bottom": 758,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-DECK-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.linestore.far": {
+      "url": "art/bg-rw-linestore-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-LINESTORE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.linestore.fg": {
+      "url": "art/bg-rw-linestore-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 383,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-LINESTORE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.linestore.floor": {
+      "url": "art/bg-rw-linestore-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-LINESTORE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.linestore.mid": {
+      "url": "art/bg-rw-linestore-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 301,
+        "bottom": 737,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-LINESTORE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.market.far": {
+      "url": "art/bg-rw-market-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-MARKET-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.market.fg": {
+      "url": "art/bg-rw-market-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 420,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-MARKET-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.market.floor": {
+      "url": "art/bg-rw-market-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-MARKET-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.market.mid": {
+      "url": "art/bg-rw-market-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 294,
+        "bottom": 751,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-MARKET-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.platform.far": {
+      "url": "art/bg-rw-platform-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-PLATFORM-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.platform.fg": {
+      "url": "art/bg-rw-platform-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 548,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-PLATFORM-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.platform.floor": {
+      "url": "art/bg-rw-platform-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-PLATFORM-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.platform.mid": {
+      "url": "art/bg-rw-platform-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 286,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-PLATFORM-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.tolloffice.far": {
+      "url": "art/bg-rw-tolloffice-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-TOLLOFFICE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.tolloffice.fg": {
+      "url": "art/bg-rw-tolloffice-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-TOLLOFFICE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.tolloffice.floor": {
+      "url": "art/bg-rw-tolloffice-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-TOLLOFFICE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.tolloffice.mid": {
+      "url": "art/bg-rw-tolloffice-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 356,
+        "bottom": 697,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-TOLLOFFICE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.warehouse.far": {
+      "url": "art/bg-rw-warehouse-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-WAREHOUSE-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.warehouse.fg": {
+      "url": "art/bg-rw-warehouse-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-WAREHOUSE-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.warehouse.floor": {
+      "url": "art/bg-rw-warehouse-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-WAREHOUSE-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.reedwater.warehouse.mid": {
+      "url": "art/bg-rw-warehouse-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 317,
+        "bottom": 725,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/reedwater/ENV-RW-WAREHOUSE-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
     "bg.stage1.bridge.far": {
       "url": "art/bg-bridge-far.webp",
       "layer": {
@@ -6204,7 +6596,8 @@
             "foot": 373
           }
         ],
-        "scale": 0.847
+        "scale": 0.847,
+        "cellScale": [0.75, 0.75, 0.75, 0.79, 1, 1]
       },
       "provenance": {
         "source": "enemies/cassian/ENM-CASSIAN-CUSTODY.png",
@@ -6360,7 +6753,8 @@
             "foot": 361
           }
         ],
-        "scale": 0.847
+        "scale": 0.847,
+        "cellScale": [1, 1, 1, 0.83, 0.83, 0.877]
       },
       "provenance": {
         "source": "enemies/cassian/ENM-CASSIAN-HIT.png",
@@ -22365,42 +22759,43 @@
         "ground": 353,
         "cells": [
           {
-            "x0": 57,
+            "x0": 169,
             "y0": 47,
-            "x1": 384,
+            "x1": 418,
             "foot": 358
           },
           {
-            "x0": 0,
+            "x0": 94,
             "y0": 86,
-            "x1": 342,
+            "x1": 454,
             "foot": 353
           },
           {
-            "x0": 5,
+            "x0": 117,
             "y0": 52,
-            "x1": 362,
+            "x1": 474,
             "foot": 354
           },
           {
-            "x0": 24,
+            "x0": 136,
             "y0": 56,
-            "x1": 322,
+            "x1": 434,
             "foot": 348
           },
           {
-            "x0": 19,
+            "x0": 131,
             "y0": 16,
-            "x1": 384,
-            "foot": 349
+            "x1": 393,
+            "foot": 348
           },
           {
-            "x0": 0,
+            "x0": 11,
             "y0": 36,
-            "x1": 371,
-            "foot": 347
+            "x1": 483,
+            "foot": 349
           }
         ],
+        "w": 608,
         "scale": 0.993
       },
       "provenance": {
@@ -25849,42 +26244,43 @@
         "ground": 346,
         "cells": [
           {
-            "x0": 63,
+            "x0": 119,
             "y0": 11,
-            "x1": 295,
+            "x1": 351,
             "foot": 366
           },
           {
-            "x0": 4,
+            "x0": 60,
             "y0": 60,
-            "x1": 364,
+            "x1": 420,
             "foot": 334
           },
           {
-            "x0": 36,
+            "x0": 92,
             "y0": 119,
-            "x1": 328,
+            "x1": 384,
             "foot": 370
           },
           {
-            "x0": 42,
+            "x0": 98,
             "y0": 51,
-            "x1": 384,
+            "x1": 318,
             "foot": 346
           },
           {
-            "x0": 0,
+            "x0": 15,
             "y0": 82,
-            "x1": 373,
+            "x1": 429,
             "foot": 344
           },
           {
-            "x0": 60,
+            "x0": 116,
             "y0": 142,
-            "x1": 344,
+            "x1": 400,
             "foot": 343
           }
         ],
+        "w": 496,
         "scale": 0.919
       },
       "provenance": {
@@ -28547,42 +28943,43 @@
         "ground": 345,
         "cells": [
           {
-            "x0": 73,
+            "x0": 121,
             "y0": 23,
-            "x1": 296,
+            "x1": 344,
             "foot": 365
           },
           {
-            "x0": 12,
+            "x0": 60,
             "y0": 70,
-            "x1": 365,
+            "x1": 413,
             "foot": 335
           },
           {
-            "x0": 34,
+            "x0": 82,
             "y0": 127,
-            "x1": 316,
+            "x1": 364,
             "foot": 367
           },
           {
-            "x0": 53,
+            "x0": 101,
             "y0": 60,
-            "x1": 384,
+            "x1": 317,
             "foot": 345
           },
           {
-            "x0": 0,
+            "x0": 13,
             "y0": 85,
-            "x1": 362,
-            "foot": 342
+            "x1": 410,
+            "foot": 345
           },
           {
-            "x0": 52,
+            "x0": 100,
             "y0": 144,
-            "x1": 331,
+            "x1": 379,
             "foot": 340
           }
         ],
+        "w": 480,
         "scale": 0.95
       }
     },
@@ -29877,42 +30274,43 @@
         "ground": 362,
         "cells": [
           {
-            "x0": 85,
+            "x0": 133,
             "y0": 108,
-            "x1": 315,
+            "x1": 363,
             "foot": 363
           },
           {
-            "x0": 37,
+            "x0": 85,
             "y0": 48,
-            "x1": 384,
+            "x1": 326,
             "foot": 362
           },
           {
-            "x0": 0,
+            "x0": 45,
             "y0": 54,
-            "x1": 353,
+            "x1": 401,
             "foot": 362
           },
           {
-            "x0": 50,
+            "x0": 98,
             "y0": 34,
-            "x1": 282,
+            "x1": 330,
             "foot": 357
           },
           {
-            "x0": 21,
+            "x0": 69,
             "y0": 49,
-            "x1": 384,
+            "x1": 303,
             "foot": 357
           },
           {
-            "x0": 0,
+            "x0": 14,
             "y0": 49,
-            "x1": 375,
+            "x1": 423,
             "foot": 357
           }
         ],
+        "w": 480,
         "scale": 1.013
       },
       "provenance": {
@@ -30605,42 +31003,43 @@
         "ground": 370,
         "cells": [
           {
-            "x0": 78,
+            "x0": 102,
             "y0": 134,
-            "x1": 310,
+            "x1": 334,
             "foot": 377
           },
           {
-            "x0": 54,
+            "x0": 78,
             "y0": 77,
-            "x1": 305,
+            "x1": 329,
             "foot": 370
           },
           {
-            "x0": 69,
+            "x0": 93,
             "y0": 19,
-            "x1": 287,
+            "x1": 311,
             "foot": 371
           },
           {
-            "x0": 55,
+            "x0": 79,
             "y0": 104,
-            "x1": 286,
+            "x1": 310,
             "foot": 360
           },
           {
-            "x0": 13,
+            "x0": 37,
             "y0": 78,
-            "x1": 384,
+            "x1": 357,
             "foot": 359
           },
           {
-            "x0": 0,
+            "x0": 15,
             "y0": 78,
-            "x1": 368,
+            "x1": 392,
             "foot": 360
           }
         ],
+        "w": 432,
         "scale": 1.013
       },
       "provenance": {
@@ -30709,37 +31108,38 @@
         "ground": 354,
         "cells": [
           {
-            "x0": 75,
+            "x0": 91,
             "y0": 48,
-            "x1": 280,
+            "x1": 296,
             "foot": 355
           },
           {
-            "x0": 50,
+            "x0": 66,
             "y0": 48,
-            "x1": 384,
+            "x1": 313,
             "foot": 355
           },
           {
-            "x0": 0,
+            "x0": 13,
             "y0": 60,
-            "x1": 362,
+            "x1": 378,
             "foot": 354
           },
           {
-            "x0": 48,
+            "x0": 64,
             "y0": 23,
-            "x1": 326,
+            "x1": 342,
             "foot": 348
           },
           {
-            "x0": 50,
+            "x0": 66,
             "y0": 54,
-            "x1": 290,
+            "x1": 306,
             "foot": 352
           },
           null
         ],
+        "w": 416,
         "scale": 1.013
       },
       "provenance": {
@@ -30808,42 +31208,43 @@
         "ground": 359,
         "cells": [
           {
-            "x0": 51,
+            "x0": 67,
             "y0": 33,
-            "x1": 316,
+            "x1": 332,
             "foot": 359
           },
           {
-            "x0": 39,
+            "x0": 55,
             "y0": 33,
-            "x1": 314,
+            "x1": 330,
             "foot": 366
           },
           {
-            "x0": 11,
+            "x0": 27,
             "y0": 38,
-            "x1": 360,
+            "x1": 376,
             "foot": 359
           },
           {
-            "x0": 27,
+            "x0": 43,
             "y0": 64,
-            "x1": 362,
+            "x1": 378,
             "foot": 355
           },
           {
-            "x0": 60,
+            "x0": 76,
             "y0": 98,
-            "x1": 384,
+            "x1": 307,
             "foot": 348
           },
           {
-            "x0": 0,
+            "x0": 13,
             "y0": 40,
-            "x1": 357,
+            "x1": 373,
             "foot": 350
           }
         ],
+        "w": 416,
         "scale": 0.889
       },
       "provenance": {
@@ -30912,42 +31313,43 @@
         "ground": 357,
         "cells": [
           {
-            "x0": 68,
+            "x0": 124,
             "y0": 129,
-            "x1": 327,
+            "x1": 383,
             "foot": 374
           },
           {
-            "x0": 53,
+            "x0": 109,
             "y0": 51,
-            "x1": 384,
+            "x1": 346,
             "foot": 354
           },
           {
-            "x0": 0,
+            "x0": 30,
             "y0": 60,
-            "x1": 357,
+            "x1": 413,
             "foot": 354
           },
           {
-            "x0": 28,
+            "x0": 84,
             "y0": 90,
-            "x1": 354,
+            "x1": 410,
             "foot": 357
           },
           {
-            "x0": 31,
+            "x0": 87,
             "y0": 33,
-            "x1": 384,
+            "x1": 336,
             "foot": 357
           },
           {
-            "x0": 0,
+            "x0": 8,
             "y0": 66,
-            "x1": 368,
+            "x1": 424,
             "foot": 358
           }
         ],
+        "w": 496,
         "scale": 1.013
       },
       "provenance": {
@@ -31068,42 +31470,43 @@
         "ground": 352,
         "cells": [
           {
-            "x0": 60,
+            "x0": 108,
             "y0": 126,
-            "x1": 328,
+            "x1": 376,
             "foot": 359
           },
           {
-            "x0": 66,
+            "x0": 114,
             "y0": 65,
-            "x1": 315,
+            "x1": 363,
             "foot": 352
           },
           {
-            "x0": 42,
+            "x0": 90,
             "y0": 69,
-            "x1": 361,
+            "x1": 409,
             "foot": 352
           },
           {
-            "x0": 21,
+            "x0": 69,
             "y0": 69,
-            "x1": 364,
+            "x1": 412,
             "foot": 348
           },
           {
-            "x0": 56,
+            "x0": 104,
             "y0": 18,
-            "x1": 384,
+            "x1": 365,
             "foot": 348
           },
           {
-            "x0": 0,
+            "x0": 13,
             "y0": 70,
-            "x1": 375,
+            "x1": 423,
             "foot": 348
           }
         ],
+        "w": 480,
         "scale": 1.013
       },
       "provenance": {
@@ -31771,42 +32174,43 @@
         "ground": 369,
         "cells": [
           {
-            "x0": 54,
+            "x0": 102,
             "y0": 23,
-            "x1": 275,
+            "x1": 323,
             "foot": 372
           },
           {
-            "x0": 6,
+            "x0": 54,
             "y0": 109,
-            "x1": 384,
+            "x1": 398,
             "foot": 369
           },
           {
-            "x0": 0,
+            "x0": 40,
             "y0": 134,
-            "x1": 370,
+            "x1": 418,
             "foot": 369
           },
           {
-            "x0": 17,
+            "x0": 65,
             "y0": 99,
-            "x1": 347,
+            "x1": 395,
             "foot": 362
           },
           {
-            "x0": 23,
+            "x0": 71,
             "y0": 103,
-            "x1": 384,
+            "x1": 378,
             "foot": 362
           },
           {
-            "x0": 0,
+            "x0": 15,
             "y0": 62,
-            "x1": 365,
+            "x1": 413,
             "foot": 362
           }
         ],
+        "w": 480,
         "scale": 1.013
       },
       "provenance": {
@@ -32485,42 +32889,43 @@
         "ground": 360,
         "cells": [
           {
-            "x0": 70,
+            "x0": 86,
             "y0": 12,
-            "x1": 290,
+            "x1": 306,
             "foot": 373
           },
           {
-            "x0": 96,
+            "x0": 112,
             "y0": 65,
-            "x1": 324,
+            "x1": 340,
             "foot": 360
           },
           {
-            "x0": 35,
+            "x0": 51,
             "y0": 124,
-            "x1": 337,
+            "x1": 353,
             "foot": 373
           },
           {
-            "x0": 84,
+            "x0": 100,
             "y0": 69,
-            "x1": 384,
+            "x1": 316,
             "foot": 358
           },
           {
-            "x0": 0,
+            "x0": 10,
             "y0": 111,
-            "x1": 369,
+            "x1": 385,
             "foot": 357
           },
           {
-            "x0": 73,
+            "x0": 89,
             "y0": 81,
-            "x1": 316,
+            "x1": 332,
             "foot": 357
           }
         ],
+        "w": 416,
         "scale": 1.013
       },
       "provenance": {
@@ -32693,42 +33098,43 @@
         "ground": 369,
         "cells": [
           {
-            "x0": 88,
+            "x0": 112,
             "y0": 116,
-            "x1": 332,
+            "x1": 356,
             "foot": 371
           },
           {
-            "x0": 51,
+            "x0": 75,
             "y0": 48,
-            "x1": 289,
+            "x1": 313,
             "foot": 369
           },
           {
-            "x0": 42,
+            "x0": 66,
             "y0": 9,
-            "x1": 329,
+            "x1": 353,
             "foot": 371
           },
           {
-            "x0": 20,
+            "x0": 44,
             "y0": 47,
-            "x1": 330,
+            "x1": 354,
             "foot": 355
           },
           {
-            "x0": 9,
+            "x0": 33,
             "y0": 103,
-            "x1": 384,
+            "x1": 341,
             "foot": 357
           },
           {
-            "x0": 0,
+            "x0": 9,
             "y0": 54,
-            "x1": 372,
+            "x1": 396,
             "foot": 357
           }
         ],
+        "w": 432,
         "scale": 1.013
       },
       "provenance": {
@@ -32797,42 +33203,43 @@
         "ground": 369,
         "cells": [
           {
-            "x0": 46,
+            "x0": 62,
             "y0": 129,
-            "x1": 312,
+            "x1": 328,
             "foot": 375
           },
           {
-            "x0": 51,
+            "x0": 67,
             "y0": 58,
-            "x1": 276,
+            "x1": 292,
             "foot": 369
           },
           {
-            "x0": 36,
+            "x0": 52,
             "y0": 61,
-            "x1": 345,
+            "x1": 361,
             "foot": 371
           },
           {
-            "x0": 49,
+            "x0": 65,
             "y0": 57,
-            "x1": 283,
+            "x1": 299,
             "foot": 365
           },
           {
-            "x0": 30,
+            "x0": 46,
             "y0": 57,
-            "x1": 384,
+            "x1": 298,
             "foot": 366
           },
           {
-            "x0": 0,
+            "x0": 9,
             "y0": 60,
-            "x1": 355,
+            "x1": 371,
             "foot": 366
           }
         ],
+        "w": 416,
         "scale": 0.956
       },
       "provenance": {
@@ -35865,42 +36272,43 @@
         "ground": 362,
         "cells": [
           {
-            "x0": 62,
+            "x0": 150,
             "y0": 44,
-            "x1": 314,
+            "x1": 402,
             "foot": 362
           },
           {
-            "x0": 10,
+            "x0": 98,
             "y0": 66,
-            "x1": 358,
+            "x1": 446,
             "foot": 362
           },
           {
-            "x0": 15,
+            "x0": 103,
             "y0": 49,
-            "x1": 354,
+            "x1": 442,
             "foot": 362
           },
           {
-            "x0": 34,
+            "x0": 122,
             "y0": 54,
-            "x1": 339,
+            "x1": 427,
             "foot": 358
           },
           {
-            "x0": 16,
+            "x0": 104,
             "y0": 18,
-            "x1": 384,
+            "x1": 386,
             "foot": 357
           },
           {
-            "x0": 0,
+            "x0": 14,
             "y0": 62,
-            "x1": 368,
-            "foot": 356
+            "x1": 456,
+            "foot": 357
           }
         ],
+        "w": 560,
         "scale": 0.943
       },
       "provenance": {
@@ -42704,42 +43112,43 @@
         "ground": 359,
         "cells": [
           {
-            "x0": 45,
+            "x0": 117,
             "y0": 29,
-            "x1": 319,
+            "x1": 391,
             "foot": 360
           },
           {
-            "x0": 0,
+            "x0": 72,
             "y0": 80,
-            "x1": 384,
+            "x1": 419,
             "foot": 359
           },
           {
-            "x0": 0,
+            "x0": 69,
             "y0": 45,
-            "x1": 357,
+            "x1": 429,
             "foot": 359
           },
           {
-            "x0": 31,
+            "x0": 103,
             "y0": 44,
-            "x1": 352,
+            "x1": 424,
             "foot": 351
           },
           {
-            "x0": 18,
+            "x0": 90,
             "y0": 23,
-            "x1": 384,
-            "foot": 351
+            "x1": 371,
+            "foot": 350
           },
           {
-            "x0": 0,
+            "x0": 15,
             "y0": 45,
-            "x1": 369,
-            "foot": 348
+            "x1": 441,
+            "foot": 351
           }
         ],
+        "w": 528,
         "scale": 0.874
       },
       "provenance": {
@@ -49692,42 +50101,43 @@
         "ground": 364,
         "cells": [
           {
-            "x0": 47,
+            "x0": 167,
             "y0": 37,
-            "x1": 384,
+            "x1": 432,
             "foot": 368
           },
           {
-            "x0": 0,
+            "x0": 90,
             "y0": 70,
-            "x1": 384,
+            "x1": 474,
             "foot": 364
           },
           {
-            "x0": 0,
+            "x0": 106,
             "y0": 44,
-            "x1": 331,
+            "x1": 451,
             "foot": 364
           },
           {
-            "x0": 31,
+            "x0": 151,
             "y0": 39,
-            "x1": 356,
+            "x1": 476,
             "foot": 354
           },
           {
-            "x0": 3,
+            "x0": 123,
             "y0": 12,
-            "x1": 384,
+            "x1": 388,
             "foot": 353
           },
           {
-            "x0": 0,
+            "x0": 9,
             "y0": 34,
-            "x1": 379,
-            "foot": 352
+            "x1": 499,
+            "foot": 353
           }
         ],
+        "w": 624,
         "scale": 1.0
       },
       "provenance": {
@@ -51197,32 +51607,33 @@
         "ground": 352,
         "cells": [
           {
-            "x0": 50,
+            "x0": 66,
             "y0": 40,
-            "x1": 384,
+            "x1": 310,
             "foot": 352
           },
           {
-            "x0": 0,
+            "x0": 11,
             "y0": 47,
-            "x1": 366,
+            "x1": 382,
             "foot": 291
           },
           {
-            "x0": 70,
+            "x0": 86,
             "y0": 45,
-            "x1": 345,
+            "x1": 361,
             "foot": 354
           },
           {
-            "x0": 72,
+            "x0": 88,
             "y0": 39,
-            "x1": 274,
+            "x1": 290,
             "foot": 306
           },
           null,
           null
         ],
+        "w": 416,
         "scale": 0.996
       },
       "provenance": {
@@ -57325,42 +57736,43 @@
         "ground": 361,
         "cells": [
           {
-            "x0": 87,
+            "x0": 119,
             "y0": 114,
-            "x1": 310,
+            "x1": 342,
             "foot": 363
           },
           {
-            "x0": 57,
+            "x0": 89,
             "y0": 48,
-            "x1": 273,
+            "x1": 305,
             "foot": 361
           },
           {
-            "x0": 19,
+            "x0": 51,
             "y0": 53,
-            "x1": 351,
+            "x1": 383,
             "foot": 361
+          },
+          {
+            "x0": 99,
+            "y0": 36,
+            "x1": 312,
+            "foot": 360
           },
           {
             "x0": 67,
-            "y0": 36,
-            "x1": 280,
+            "y0": 45,
+            "x1": 290,
             "foot": 360
           },
           {
-            "x0": 35,
+            "x0": 10,
             "y0": 45,
-            "x1": 384,
-            "foot": 360
-          },
-          {
-            "x0": 0,
-            "y0": 45,
-            "x1": 370,
+            "x1": 402,
             "foot": 360
           }
         ],
+        "w": 448,
         "scale": 0.809
       },
       "provenance": {
@@ -58053,42 +58465,43 @@
         "ground": 373,
         "cells": [
           {
-            "x0": 91,
+            "x0": 107,
             "y0": 144,
-            "x1": 305,
+            "x1": 321,
             "foot": 376
           },
           {
-            "x0": 64,
+            "x0": 80,
             "y0": 81,
-            "x1": 299,
+            "x1": 315,
             "foot": 373
           },
           {
-            "x0": 70,
+            "x0": 86,
             "y0": 13,
-            "x1": 291,
+            "x1": 307,
             "foot": 373
           },
           {
-            "x0": 47,
+            "x0": 63,
             "y0": 109,
-            "x1": 275,
+            "x1": 291,
             "foot": 365
           },
           {
-            "x0": 12,
+            "x0": 28,
             "y0": 75,
-            "x1": 384,
+            "x1": 358,
             "foot": 360
           },
           {
-            "x0": 0,
+            "x0": 12,
             "y0": 74,
-            "x1": 369,
+            "x1": 385,
             "foot": 360
           }
         ],
+        "w": 416,
         "scale": 0.866
       },
       "provenance": {
@@ -58360,42 +58773,43 @@
         "ground": 362,
         "cells": [
           {
-            "x0": 87,
+            "x0": 151,
             "y0": 129,
-            "x1": 334,
+            "x1": 398,
             "foot": 375
           },
           {
-            "x0": 54,
+            "x0": 118,
             "y0": 46,
-            "x1": 384,
+            "x1": 352,
             "foot": 357
           },
           {
-            "x0": 0,
+            "x0": 48,
             "y0": 59,
-            "x1": 366,
+            "x1": 430,
             "foot": 357
           },
           {
-            "x0": 28,
+            "x0": 92,
             "y0": 83,
-            "x1": 357,
+            "x1": 421,
             "foot": 362
           },
           {
-            "x0": 37,
+            "x0": 101,
             "y0": 31,
-            "x1": 384,
+            "x1": 349,
             "foot": 362
           },
           {
-            "x0": 0,
+            "x0": 13,
             "y0": 54,
-            "x1": 369,
-            "foot": 361
+            "x1": 433,
+            "foot": 362
           }
         ],
+        "w": 512,
         "scale": 0.87
       },
       "provenance": {
@@ -58516,42 +58930,43 @@
         "ground": 361,
         "cells": [
           {
-            "x0": 63,
+            "x0": 87,
             "y0": 115,
-            "x1": 336,
+            "x1": 360,
             "foot": 366
           },
           {
-            "x0": 42,
+            "x0": 66,
             "y0": 51,
-            "x1": 304,
+            "x1": 328,
             "foot": 360
           },
           {
-            "x0": 39,
+            "x0": 63,
             "y0": 55,
-            "x1": 354,
+            "x1": 378,
             "foot": 360
           },
           {
-            "x0": 24,
+            "x0": 48,
             "y0": 63,
-            "x1": 361,
+            "x1": 385,
             "foot": 361
           },
           {
-            "x0": 53,
+            "x0": 77,
             "y0": 12,
-            "x1": 384,
+            "x1": 332,
             "foot": 361
           },
           {
-            "x0": 0,
+            "x0": 8,
             "y0": 63,
-            "x1": 366,
+            "x1": 390,
             "foot": 362
           }
         ],
+        "w": 432,
         "scale": 0.881
       },
       "provenance": {
@@ -59219,42 +59634,43 @@
         "ground": 363,
         "cells": [
           {
-            "x0": 75,
+            "x0": 99,
             "y0": 21,
-            "x1": 299,
+            "x1": 323,
             "foot": 360
           },
           {
-            "x0": 4,
+            "x0": 28,
             "y0": 100,
-            "x1": 345,
+            "x1": 369,
             "foot": 360
-          },
-          {
-            "x0": 0,
-            "y0": 135,
-            "x1": 360,
-            "foot": 363
           },
           {
             "x0": 24,
+            "y0": 135,
+            "x1": 384,
+            "foot": 363
+          },
+          {
+            "x0": 48,
             "y0": 87,
-            "x1": 344,
+            "x1": 368,
             "foot": 362
           },
           {
-            "x0": 17,
+            "x0": 41,
             "y0": 101,
-            "x1": 384,
-            "foot": 366
+            "x1": 367,
+            "foot": 363
           },
           {
-            "x0": 0,
+            "x0": 14,
             "y0": 62,
-            "x1": 341,
+            "x1": 365,
             "foot": 366
           }
         ],
+        "w": 432,
         "scale": 0.87
       },
       "provenance": {
@@ -59933,42 +60349,43 @@
         "ground": 357,
         "cells": [
           {
-            "x0": 60,
+            "x0": 76,
             "y0": 27,
-            "x1": 289,
+            "x1": 305,
             "foot": 369
           },
           {
-            "x0": 98,
+            "x0": 114,
             "y0": 60,
-            "x1": 334,
+            "x1": 350,
             "foot": 354
           },
           {
-            "x0": 29,
+            "x0": 45,
             "y0": 114,
-            "x1": 345,
+            "x1": 361,
             "foot": 368
           },
           {
-            "x0": 73,
+            "x0": 89,
             "y0": 71,
-            "x1": 384,
+            "x1": 301,
             "foot": 356
           },
           {
-            "x0": 0,
+            "x0": 12,
             "y0": 108,
-            "x1": 374,
+            "x1": 390,
             "foot": 353
           },
           {
-            "x0": 75,
+            "x0": 91,
             "y0": 78,
-            "x1": 312,
+            "x1": 328,
             "foot": 357
           }
         ],
+        "w": 416,
         "scale": 0.87
       },
       "provenance": {
@@ -60089,42 +60506,43 @@
         "ground": 371,
         "cells": [
           {
-            "x0": 90,
+            "x0": 114,
             "y0": 113,
-            "x1": 335,
+            "x1": 359,
             "foot": 371
           },
           {
-            "x0": 59,
+            "x0": 83,
             "y0": 52,
-            "x1": 284,
+            "x1": 308,
             "foot": 371
           },
           {
-            "x0": 48,
+            "x0": 72,
             "y0": 11,
-            "x1": 332,
+            "x1": 356,
             "foot": 371
           },
           {
-            "x0": 32,
+            "x0": 56,
             "y0": 52,
-            "x1": 339,
+            "x1": 363,
             "foot": 360
           },
           {
-            "x0": 27,
+            "x0": 51,
             "y0": 111,
-            "x1": 384,
+            "x1": 340,
             "foot": 358
           },
           {
-            "x0": 0,
+            "x0": 11,
             "y0": 54,
-            "x1": 373,
+            "x1": 397,
             "foot": 357
           }
         ],
+        "w": 432,
         "scale": 0.809
       },
       "provenance": {
@@ -60193,42 +60611,43 @@
         "ground": 358,
         "cells": [
           {
-            "x0": 69,
+            "x0": 93,
             "y0": 123,
-            "x1": 300,
+            "x1": 324,
             "foot": 363
           },
           {
-            "x0": 45,
+            "x0": 69,
             "y0": 54,
-            "x1": 261,
+            "x1": 285,
             "foot": 358
           },
           {
-            "x0": 4,
+            "x0": 28,
             "y0": 60,
-            "x1": 315,
+            "x1": 339,
             "foot": 358
           },
           {
-            "x0": 67,
+            "x0": 91,
             "y0": 45,
-            "x1": 292,
+            "x1": 316,
             "foot": 355
           },
           {
-            "x0": 52,
+            "x0": 76,
             "y0": 45,
-            "x1": 384,
+            "x1": 273,
             "foot": 355
           },
           {
-            "x0": 0,
+            "x0": 14,
             "y0": 55,
-            "x1": 346,
+            "x1": 370,
             "foot": 355
           }
         ],
+        "w": 432,
         "scale": 0.809
       },
       "provenance": {
@@ -69025,6 +69444,195 @@
             "foot": 264
           }
         ]
+      }
+    },
+    "story.reedwater.brief": {
+      "url": "art/shell/rw-brief.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-BRIEF-command-post-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.brief-dispatch": {
+      "url": "art/shell/rw-brief-dispatch.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-BRIEF-dispatcher-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.brief-lin": {
+      "url": "art/shell/rw-brief-lin.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-BRIEF-lin-at-the-map-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.cassian-entrance": {
+      "url": "art/shell/rw-cassian-entrance.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-CASSIAN-ENTRANCE-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i01": {
+      "url": "art/shell/rw-i01.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I01-every-route-closed-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i02": {
+      "url": "art/shell/rw-i02.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I02-a-route-was-used-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i03": {
+      "url": "art/shell/rw-i03.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I03-safe-passage-for-all-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i04": {
+      "url": "art/shell/rw-i04.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I04-the-right-to-passage-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.i05": {
+      "url": "art/shell/rw-i05.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-I05-secure-every-line-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.keyart": {
+      "url": "art/shell/keyart-rw-card.webp",
+      "provenance": {
+        "source": "ui/KEYART-RW-CARD.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr01": {
+      "url": "art/shell/rw-pr01.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR01-live-custody-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr01-end": {
+      "url": "art/shell/rw-pr01-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR01-live-custody-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr02": {
+      "url": "art/shell/rw-pr02.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR02-property-returned-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr02-end": {
+      "url": "art/shell/rw-pr02-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR02-property-returned-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr03": {
+      "url": "art/shell/rw-pr03.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR03-the-barrier-comes-down-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr03-end": {
+      "url": "art/shell/rw-pr03-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR03-the-barrier-comes-down-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr04": {
+      "url": "art/shell/rw-pr04.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR04-passage-restored-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.pr04-end": {
+      "url": "art/shell/rw-pr04-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-PR04-passage-restored-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.records": {
+      "url": "art/shell/rw-records.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-RECORDS-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td01": {
+      "url": "art/shell/rw-td01.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD01-ordinary-morning-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td01-end": {
+      "url": "art/shell/rw-td01-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD01-ordinary-morning-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td02": {
+      "url": "art/shell/rw-td02.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD02-the-toll-line-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td02-end": {
+      "url": "art/shell/rw-td02-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD02-the-toll-line-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td03": {
+      "url": "art/shell/rw-td03.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD03-the-escape-network-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td03-end": {
+      "url": "art/shell/rw-td03-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD03-the-escape-network-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td04": {
+      "url": "art/shell/rw-td04.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD04-authorization-reaches-lin-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.reedwater.td04-end": {
+      "url": "art/shell/rw-td04-end.webp",
+      "provenance": {
+        "source": "story/reedwater/RW-TD04-authorization-reaches-lin-end-v1.png",
+        "tool": "Codex image generation"
       }
     },
     "story.stage1.end.01": {

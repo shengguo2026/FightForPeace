@@ -49,6 +49,12 @@ export interface SheetMeta {
    * Absent means 1.
    */
   scale?: number;
+  /**
+   * Guo 2026-12-13 (M33b): a per-cell factor on top of `scale` for a sheet whose cells were
+   * drawn at different figure sizes (Cassian's kneeling and seated custody cells). Absent or
+   * missing entries mean 1.
+   */
+  cellScale?: number[];
 }
 
 /** A background layer image (Stage areas): size, opaque rows and whether it tiles. */

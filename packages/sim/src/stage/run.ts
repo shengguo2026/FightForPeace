@@ -42,6 +42,21 @@ import {
   stepStage5,
   type Stage5Ledgers,
 } from './stage5';
+import {
+  copyReedwater,
+  enterReedwater,
+  installReedwaterHooks,
+  keepsReedwater,
+  leaveReedwater,
+  ledgerCaps,
+  mergeReedwater,
+  newReedwater,
+  reedwaterLedgers,
+  reedwaterMeasure,
+  stepReedwater,
+  type ReedwaterLedgers,
+} from './reedwater';
+import { custodyPending } from '../shared/m33state';
 import { VIEW_WIDTH } from '../enemies/director';
 import {
   CORRIDORS,
@@ -202,6 +217,8 @@ export function newJourney(def?: StageDef, picks: readonly number[] = []): RunJo
   if (def?.beats.some((b) => b.withdraw)) j.withdrawals = [];
   // M32b: Stage 5's ledgers and transition facts (absent elsewhere: hashes unchanged).
   if (def && keepsStage5(def)) j.s5 = newStage5(picks);
+  // M33b: Reedwater's Ledger, zones and custody (absent elsewhere: hashes unchanged).
+  if (def && keepsReedwater(def)) j.rw = newReedwater();
   return j;
 }
 
@@ -217,6 +234,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...(j.brake !== undefined ? { brake: j.brake } : {}),
     ...(j.withdrawals ? { withdrawals: [...j.withdrawals] } : {}),
     ...(j.s5 ? { s5: copyStage5(j.s5) } : {}),
+    ...(j.rw ? { rw: copyReedwater(j.rw) } : {}),
   };
 }
 
@@ -429,6 +447,8 @@ function enterArena(world: World, beat: BeatDef): void {
   setupObjectives(world, beat.arena);
   // M32b: the arena's M32 systems, with the run record's injury, carry and supporter.
   enterStage5(world);
+  // M33b: the arena's M33 systems, with the run record's Ledger, zones, custody and Cassian.
+  enterReedwater(world);
   const o = world.objectives;
   const defs = objectiveDefs(world);
   const j = run.journey;
@@ -548,6 +568,7 @@ function leaveBeat(world: World): number {
   }
   recordObjectives(world, true);
   leaveStage5(world);
+  leaveReedwater(world);
   for (const h of heroes(world)) {
     const item = h.item !== 0 ? world.items.find((i) => i.id === h.item) : undefined;
     run.carry[h.slot] =
@@ -716,6 +737,9 @@ export function restoreCheckpoint(world: World): void {
     // M32b: the injury, the warning and the support actions used never reverse.
     if (now.s5 && back.s5) back.s5 = mergeStage5(back.s5, now.s5);
     else if (now.s5) back.s5 = copyStage5(now.s5);
+    // M33b: nothing of Reedwater's record reopens, repeats or improves.
+    if (now.rw && back.rw) back.rw = mergeReedwater(back.rw, now.rw);
+    else if (now.rw) back.rw = copyReedwater(now.rw);
     run.journey = back;
   }
   run.capture = null;
@@ -880,6 +904,13 @@ export function exitOpen(world: World): boolean {
     if (o.cases.some((c, i) => c.state !== CaseState.Sealed && defs?.cases[i]?.required))
       return false;
   }
+  // M33b (Reedwater §8.3, §10.2): no beat starts across a custody or before the civilians
+  // reach their boundary (so the deck waits for the passengers).
+  const m = world.m33;
+  if (m && run.journey?.rw) {
+    if (custodyPending(world)) return false;
+    if (m.zones.some((z) => z.state !== 2)) return false;
+  }
   return true;
 }
 
@@ -991,6 +1022,7 @@ export function stepRunLate(world: World): void {
   recordObjectives(world, false);
   // M32b: the injury's first frame writes the transition snapshot (review 17 check 5).
   if (stepStage5(world)) takeSnapshot(world);
+  stepReedwater(world);
   countOutcomes(world);
   if (run.phase === RunPhase.Defeat || run.phase === RunPhase.Complete) return;
   for (const h of all)
@@ -1288,6 +1320,8 @@ export interface JourneyResult {
   withdrawals?: string[];
   /** M32b (Stage 5): the ledgers, the transport and Rovan facts, the branch bonus. */
   stage5?: Stage5Ledgers;
+  /** M33b (Reedwater): the Ledger, zones, custody, gate, collateral and the caps' causes. */
+  reedwater?: ReedwaterLedgers;
 }
 
 export interface PreservationResult {
@@ -1425,6 +1459,12 @@ function measure(
     case 'transport':
     case 'boss':
       return stage5Measure(c.measure, run, def)!;
+    // --- M33b (Reedwater §20) ---
+    case 'apprehension':
+    case 'civilian':
+    case 'mastery':
+    case 'resources':
+      return reedwaterMeasure(c.measure, run, def) ?? { pct: 0, value: '-' };
   }
 }
 
@@ -1742,6 +1782,11 @@ export function stageResults(world: World): StageResults | null {
       if (hit) conditions.push({ reason: `custody.${cap.id}`, rank: cap.rank });
     }
   }
+  // M33b (Reedwater §20.2): the Ledger caps, lowest rank first, each with its own cause.
+  if (g.ledgerCaps?.length) {
+    const l = reedwaterLedgers(run, def);
+    if (l) conditions.push(...ledgerCaps(l, def));
+  }
   const result = grade100(g, inputs, conditions, g.cheat === 'none' && world.cheats.marked);
   const grades: Grade[] = result.lines;
   const { points, overall, capped } = result;
@@ -1793,6 +1838,7 @@ export function stageResults(world: World): StageResults | null {
               }
             : {}),
           ...(run.journey.s5 ? { stage5: stage5Ledgers(run, def)! } : {}),
+          ...(run.journey.rw ? { reedwater: reedwaterLedgers(run, def)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),
@@ -1803,3 +1849,6 @@ export function stageResults(world: World): StageResults | null {
 export function stageNames(): { id: string; name: string; beats: string[] }[] {
   return STAGES.map((s) => ({ id: s.id, name: s.name, beats: s.beats.map((b) => b.name) }));
 }
+
+// M33b: the Reedwater module reads the current beat and its branch goal late-bound.
+installReedwaterHooks(beatOf, branchMet);

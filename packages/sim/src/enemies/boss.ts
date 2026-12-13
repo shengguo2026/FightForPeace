@@ -333,11 +333,24 @@ function stepShift(world: World, f: Fighter): void {
   if (!heroesSafe(world)) return;
   b.shift = 0;
   // M32: a withdrawing phase ends with the boss walking off (the carried-boss record).
-  if (profileOf(f)!.boss!.phases[b.phase]!.withdraw) {
+  if (withdrawsAfter(world, f, b.phase)) {
     withdrawBoss(world, f);
     return;
   }
   startPhase(world, f, b.phase + 1);
+}
+
+/**
+ * Does the boss withdraw after phase `n` here? M33b: the arena's wave entry for the boss may
+ * name the phases (`withdraw: [...]`), replacing the phases' own flags.
+ */
+function withdrawsAfter(world: World, f: Fighter, n: number): boolean {
+  const enc = world.encounter!;
+  const entry = ARENAS[enc.arena]?.waves
+    .flatMap((w) => w.enemies)
+    .find((e) => e.withdraw !== undefined);
+  if (entry?.withdraw) return entry.withdraw.includes(n);
+  return !!profileOf(f)!.boss!.phases[n]!.withdraw;
 }
 
 /**
