@@ -6,7 +6,7 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await page.waitForFunction(() => (window.__ffp?.frame() ?? 0) > 10);
-  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (175)');
+  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (205)');
   await page.getByTestId('sfx-sfx.hit.heavy').click();
   await page.getByTestId('sfx-group').selectOption('stage1');
   await page.getByTestId('sfx-sfx.run.river-restored').click();
@@ -14,6 +14,8 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
   await page.getByTestId('sfx-sfx.crush.blast').click();
   await page.getByTestId('sfx-group').selectOption('garran');
   await page.getByTestId('sfx-sfx.hookstaff.disarm').click();
+  await page.getByTestId('sfx-group').selectOption('reedwater');
+  await page.getByTestId('sfx-sfx.rw.lin-palm').click();
   // Headless Firefox and WebKit may keep Web Audio suspended (autoplay policy): the
   // sounds are then checked only where audio runs, as in the M13 audio test.
   const running = await page.evaluate(() => window.__ffp!.media.state().audioRunning);
@@ -26,6 +28,7 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
           'sfx:sfx.run.river-restored',
           'sfx:sfx.crush.blast',
           'sfx:sfx.hookstaff.disarm',
+          'sfx:sfx.rw.lin-palm',
         ]),
       );
   expect(errors).toEqual([]);
