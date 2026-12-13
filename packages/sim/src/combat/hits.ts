@@ -1,3 +1,5 @@
+import { deniedHit } from '../shared/m33';
+import { restraintShield } from './custody';
 import { fx } from '../math/fixed';
 import { ON_FOOT } from '../movement/profile';
 import { sharedIntercept, untargetable } from '../shared/fighters';
@@ -286,7 +288,14 @@ export function resolveHits(world: World): void {
       // A counter or deflect may have stopped this action part-way through the targets.
       if (runningAction(att) !== a) break;
       if (att.hitIds.includes(t.id) || !canHit(att, a, t)) continue;
+      // M33a: a solo restraining hero is protected for the restraint.
+      if (world.m33 && restraintShield(world, t)) continue;
       if (!overlaps(box, hurtbox(t))) continue;
+      // M33a: the held tool's deny list stops the hit before damage (it glances off).
+      if (world.m33 && deniedHit(world, att, t)) {
+        att.hitIds.push(t.id);
+        break;
+      }
       if (t.ext && sharedIntercept(world, att, a, t)) {
         // M24: a mounted rider's Stability or a gear piece took the strike.
         att.hitIds.push(t.id);

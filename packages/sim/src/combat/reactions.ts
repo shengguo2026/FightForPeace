@@ -2,6 +2,7 @@ import { fx } from '../math/fixed';
 import { Bounce, type Fighter, GroundTag, MoveState, Protect, type World } from '../world/types';
 import { GROUND_BOUNCE_COST, WALL_BOUNCE_COST, bandLift, juggleBand } from './context';
 import { stepRestraint } from './grabs';
+import { ENEMY_PROFILES as PROFILES } from './heroes.gen';
 
 /** Candidate reaction constants (frames, fixed point). */
 export const REACTION = {
@@ -110,7 +111,9 @@ export function stepReaction(world: World, f: Fighter): boolean {
         f.protectedRecovery = false;
         f.vx = 0;
         f.vz = 0;
-        enter(f, world.encounter?.boss?.id === f.id ? MoveState.Surrender : MoveState.Defeated, 0);
+        // M33a: custody kits kneel (live or group custody), never a defeat.
+        const kneel = world.encounter?.boss?.id === f.id || !!PROFILES[f.hero]?.custody;
+        enter(f, kneel && f.team === 'enemy' ? MoveState.Surrender : MoveState.Defeated, 0);
         return true;
       }
       if (f.stateFrame >= f.stun) {

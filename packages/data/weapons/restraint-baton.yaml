@@ -1,0 +1,107 @@
+# Short Restraint Baton (Reedwater spec §15.3, M33a plan decision 4): a short dark baton with
+# a side handle and a wrist strap. A Custody Arsenal tool, never a loadout weapon: short
+# reach, quick recovery, interruption, guard and Resolve emphasis, less Health damage than
+# the Quarry Hammer. The same deny list as the Mooring Hook. The four founders draw it with
+# their Folding Road Baton sheets (`art`, presentation only); Lin Lan draws HERO-LIN-BATON.
+# Sheet cells: 0 pick up, 1 ready, 2 standing strike, 3 airborne down strike, 4 low strike,
+# 5 throw. M33a Combat Lab candidates.
+id: restraint-baton
+name: Short Restraint Baton
+class: temporaryMelee
+hands: 1
+integrity: { max: 90, worn: 60, critical: 25, hit: 5, guard: 3, clash: 9, throw: 20, deflect: 4 }
+gripResistance: 35
+pickup: 6
+hazardDestructible: true
+throw:
+  speed: 16
+  lift: 3
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+art: { mountain: road-baton, river: road-baton, wind: road-baton, fire: road-baton, lin-lan: road-baton, young-sheng-guo: road-baton, liang-zhen: road-baton }
+never: [civilian, custody, boss, mount, ferry, protected]
+actions:
+  - id: restraint-flick
+    name: Restraint Flick
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 5, active: 3, recovery: 11 }
+    hitbox: { x: 20, w: 115, y: 140, h: 90, depth: 32 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 15, guard: 18 }
+    meter: 3
+    clash: light
+    disarmPower: 35
+    links:
+      - { to: restraint-check, category: chain, on: [hit, guard] }
+
+  - id: restraint-check
+    name: Side-Handle Check
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 7, active: 3, recovery: 14 }
+    hitbox: { x: 15, w: 120, y: 110, h: 110, depth: 34 }
+    damage: 32
+    reaction: { kind: knockback, hitstun: 20, push: 6 }
+    costs: { stun: 12, scale: 12, guard: 24 }
+    meter: 4
+    clash: light
+
+  - id: restraint-jab
+    name: Interrupting Tap
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 4, active: 3, recovery: 11 }
+    hitbox: { x: 20, w: 125, y: 150, h: 70, depth: 30 }
+    damage: 24
+    reaction: { kind: stagger, hitstun: 16, push: 4 }
+    costs: { stun: 10, scale: 10, guard: 14 }
+    meter: 3
+    clash: light
+
+  - id: restraint-low
+    name: Knee Check
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 7, active: 3, recovery: 14 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 34 }
+    damage: 28
+    reaction: { kind: knockdown, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 14, scale: 10 }
+    meter: 4
+    tags: [opensGroundWindow]
+
+  - id: restraint-air
+    name: Falling Check
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 6, active: 4, recovery: 10, landing: true }
+    hitbox: { x: 10, w: 120, y: -10, h: 150, depth: 34 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 18, push: 4, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 12 }
+    meter: 3
+    clash: light
+
+  - id: restraint-ground
+    name: Guard Pin
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 15 }
+    hitbox: { x: 10, w: 130, y: 0, h: 70, depth: 34 }
+    damage: 30
+    reaction: { kind: knockdown, hitstun: 26 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: restraint-throw
+    name: Short Restraint Baton Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 8, active: 1, recovery: 13 }
+    hitbox: { x: 0, w: 70, y: 120, h: 50, depth: 30 }
+    damage: 28
+    reaction: { kind: knockdown, hitstun: 26, push: 5, lift: 4 }
+    costs: { stun: 12, scale: 12 }
+    meter: 3

@@ -1,0 +1,218 @@
+# Cassian Rook, the Tollmaster (Reedwater spec §17, M33a plan decision 9): an older, heavy,
+# disciplined toll boss with a black toll baton. Live custody only (`custody: key`): his
+# Resolve surrender, a Stagger final blow or Health 0 puts him in ResolveBroken; the restraint,
+# medical assessment, documentation and hand-off follow. Health 0 never removes him.
+#
+# Mounted Toll Run (100 %): on his dark-navy motorbike (own Stability, warned lanes, one lane at
+# a time). Stability 0 first: the motorbike asset is Disabled and he dismounts safely into a
+# punish window. After `barrier.passes` passes with Stability left he reaches the ferry barrier:
+# the motorbike is Used, he steps off, and the next phase opens once with the counterable Deck
+# Entry (the asset Consumed). Never a crash, a river fall or a bike a hero can take.
+#
+# Deck Counter-Control (65 %): on foot with the toll baton (boss-only: a disarm leaves it at a
+# safe anchor as evidence): checks, guard pressure, body counters, low sweeps, clinches
+# (partner rescue) and Exact Block, Counter.
+#
+# At 30 % he withdraws up the deck to the barrier (the carried-boss record, M32a): the next
+# room resumes him there, nothing refills.
+#
+# The Last Tollgate (30 %): braced, empty-handed (the baton is set aside as evidence), and
+# exactly one emergency-gate attempt below 25 % (`deviceBelow`): the anticipation and commit
+# are readable; any interruption staggers him; success narrows a lane and adds one
+# destructible cover. No reinforcements after the deck fight starts. M33a candidates.
+id: cassian
+name: Cassian Rook
+bodyWidth: 78
+actions:
+  - id: cassian-check
+    name: Baton Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 16, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 120, h: 130, depth: 36 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cassian-crack
+    name: Downward Crack
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 120, h: 180, depth: 36 }
+    damage: 52
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 18 }
+    meter: 0
+    tags: [counterable]
+
+  - id: guard-drive
+    name: Guard Drive
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 160, depth: 38 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 20, push: 10 }
+    costs: { stun: 10, scale: 10, guard: 24 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cassian-backhand
+    name: Backhand Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 120, h: 130, depth: 36 }
+    damage: 46
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: body-counter
+    name: Body Counter
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 160, depth: 38 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 4 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable, impact]
+
+  - id: toll-sweep
+    name: Low Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 15, w: 150, y: 0, h: 80, depth: 38 }
+    damage: 40
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 12, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: toll-clinch
+    name: Toll Clinch
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 3, recovery: 32 }
+    hitbox: { x: 20, w: 110, y: 100, h: 170, depth: 40 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 40, escapeFrom: 14, escapeWindow: 12 }
+    moves:
+      - { from: 1, to: 18, forward: 1 }
+
+  - id: cassian-counter
+    name: Tollmaster's Counter
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 4, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 115, y: 80, h: 180, depth: 36 }
+    damage: 56
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 5 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [terminalKnockdown]
+
+  - id: deck-entry
+    name: Deck Entry
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 24, active: [3, 8, 3], recovery: 30, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 110, h: 150, depth: 38 }
+    damage: 50
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+    note: The counterable deck entry after the barrier stop (motorbike Used), once.
+    moves:
+      - { from: 10, to: 34, forward: 6 }
+
+  - id: winch-crank
+    name: Pull the Emergency Gate
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 40, recovery: 14 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [objective]
+    note: The emergency gate (anticipation = startup, commit = active); one attempt.
+
+profile:
+  role: boss
+  health: 2600
+  walk: { x: 2.8, z: 2 }
+  perception: 0
+  ring: 300
+  defense:
+    tier: boss
+    guard: { every: 3, of: 1 }
+    exact: true
+    guardHold: 24
+    cooldown: 170
+  weapons: never
+  firearms: false
+  custody: key
+  mount:
+    { kind: bike, stability: 200, share: 60, speed: 17, warn: 80, rest: 100, damage: 55, push: 12, lane: 70 }
+  attacks: []
+  boss:
+    flinchCap: 3
+    budgets: { stun: 70, juggle: 70 }
+    stagger: { telegraph: 30, duration: 300, reentry: 40 }
+    transition: { grace: 180, carryCap: 120, shift: 100 }
+    share: 40
+    surrender: 25
+    capture: true
+    phases:
+      - name: Mounted Toll Run
+        from: 100
+        resolve: 260
+        look: 1
+        require: ride
+        barrier: { passes: 6, entry: deck-entry }
+        attacks:
+          - { action: cassian-check, threat: 16, cooldown: 100 }
+      - name: Deck Counter-Control
+        from: 65
+        resolve: 320
+        look: 2
+        armed: toll-baton
+        counter: true
+        withdraw: true
+        attacks:
+          - { action: tollbaton-flick, threat: 18, cooldown: 100, when: armed }
+          - { action: tollbaton-check, threat: 18, cooldown: 120, when: armed }
+          - { action: tollbaton-low, threat: 18, cooldown: 160, when: armed }
+          - { action: cassian-check, threat: 16, cooldown: 90, when: unarmed }
+          - { action: guard-drive, threat: 16, cooldown: 140 }
+          - { action: body-counter, threat: 20, cooldown: 200, minDifficulty: medium }
+          - { action: toll-sweep, threat: 20, cooldown: 180 }
+          - { action: toll-clinch, threat: 28, cooldown: 300, minDifficulty: medium }
+      - name: The Last Tollgate
+        from: 30
+        resolve: 340
+        look: 3
+        counter: true
+        breaker: true
+        device: emergency-gate
+        deviceBelow: 25
+        attacks:
+          - { action: cassian-check, threat: 14, cooldown: 80 }
+          - { action: cassian-backhand, threat: 18, cooldown: 120 }
+          - { action: guard-drive, threat: 16, cooldown: 140 }
+          - { action: toll-sweep, threat: 20, cooldown: 180 }
+          - { action: toll-clinch, threat: 28, cooldown: 280, minDifficulty: medium }

@@ -8,12 +8,16 @@ import {
   PassPhase,
   WEAPONS,
   type ActionDef,
+  ChannelPhase,
+  CustodyState,
+  GateState,
   conditionOf,
   fx,
   kitOf,
   phaseOf,
 } from '@ffp/sim';
 import type { AssetRegistry, SheetMeta } from './registry';
+import type { M33State, ObjectiveState, ArenaObjectivesDef } from '@ffp/sim';
 
 /**
  * Sprite-sheet poses (M6 first real art). Every sheet is a 3x2 grid of square cells, cell
@@ -235,6 +239,44 @@ const WEAPON_POSES: Record<
   'whook-throw': { sheet: 'whook', cells: [5, 5, 5] },
   'redirecting-reach': { sheet: 'whook', cells: [1, 4, 4] },
   'levering-sweep': { sheet: 'whook', cells: [1, 4, 4] },
+  // M33a Custody Arsenal (presentation only, the weapon's `art`): the founders swing the
+  // Mooring Hook on their hookstaff sheets (0 ready, 1 low sweep, 2 thrust, 3 hook pull,
+  // 4 overhead guard, 5 release) and the Restraint Baton on their baton sheets (0 pick-up,
+  // 1 ready, 2 standing strike, 3 air, 4 low, 5 throw); the actions stay the tool's own.
+  'mooring-sweep': { sheet: 'hookstaff', cells: [0, 1, 1] },
+  'mooring-check': { sheet: 'hookstaff', cells: [0, 2, 2] },
+  'mooring-pull': { sheet: 'hookstaff', cells: [2, 3, 3] },
+  'mooring-low': { sheet: 'hookstaff', cells: [0, 1, 1] },
+  'mooring-air': { sheet: 'hookstaff', cells: [4, 2, 2] },
+  'mooring-ground': { sheet: 'hookstaff', cells: [4, 1, 1] },
+  'mooring-throw': { sheet: 'hookstaff', cells: [4, 4, 4] },
+  'restraint-flick': { sheet: 'baton', cells: [1, 2, 2] },
+  'restraint-check': { sheet: 'baton', cells: [1, 2, 1] },
+  'restraint-jab': { sheet: 'baton', cells: [1, 2, 2] },
+  'restraint-low': { sheet: 'baton', cells: [1, 4, 4] },
+  'restraint-air': { sheet: 'baton', cells: [3, 3, 3] },
+  'restraint-ground': { sheet: 'baton', cells: [4, 4, 4] },
+  'restraint-throw': { sheet: 'baton', cells: [5, 5, 5] },
+};
+
+/**
+ * M33a: a hero whose sheet for a weapon has another cell order. Lin Lan's HOOKSTAFF:
+ * 0 pick-up, 1 ready, 2 pull, 3 sweep, 4 air down strike, 5 throw.
+ */
+const HERO_WEAPON_POSES: Record<string, Record<string, (typeof WEAPON_POSES)[string]>> = {
+  'lin-lan': {
+    'mooring-sweep': { sheet: 'hookstaff', cells: [1, 3, 3] },
+    'mooring-check': { sheet: 'hookstaff', cells: [1, 3, 1] },
+    'mooring-pull': { sheet: 'hookstaff', cells: [1, 2, 2] },
+    'mooring-low': { sheet: 'hookstaff', cells: [1, 3, 3] },
+    'mooring-air': { sheet: 'hookstaff', cells: [4, 4, 4] },
+    'mooring-ground': { sheet: 'hookstaff', cells: [4, 4, 4] },
+    'mooring-throw': { sheet: 'hookstaff', cells: [5, 5, 5] },
+  },
+};
+/** M33a: Lin Lan holds the hookstaff ready in cell 1 (cell 0 is her pick-up). */
+const HERO_STANCE: Record<string, Record<string, { sheet: string; cell: number; walk: string }>> = {
+  'lin-lan': { 'quarry-hookstaff': { sheet: 'hookstaff', cell: 1, walk: 'hookstaff-walk' } },
 };
 
 /**
@@ -276,13 +318,19 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
  * Stage 5 weapon) the stance of the weapon its `as` maps that hero to.
  */
 function stanceOf(
-  weapon: { id: string; as?: Readonly<Record<string, string>> },
+  weapon: {
+    id: string;
+    as?: Readonly<Record<string, string>>;
+    art?: Readonly<Record<string, string>>;
+  },
   hero: string,
   has: (key: string) => boolean,
 ): { sheet: string; cell: number; walk: string } | undefined {
   const own = WEAPON_STANCE[weapon.id];
-  const mapped = weapon.as?.[hero];
-  if (mapped && !(own && has(own.sheet))) return WEAPON_STANCE[mapped] ?? own;
+  // M33a: `art` draws a tool on another weapon's sheets (presentation only).
+  const mapped = weapon.as?.[hero] ?? weapon.art?.[hero];
+  if (mapped && !(own && has(own.sheet)))
+    return HERO_STANCE[hero]?.[mapped] ?? WEAPON_STANCE[mapped] ?? own;
   return own;
 }
 
@@ -326,6 +374,8 @@ const FRONT_HAND: Record<string, { dx: number; dy: number }> = {
   // fists are up at the chest).
   'young-sheng-guo': { dx: 46, dy: 160 },
   'liang-zhen': { dx: 58, dy: 222 },
+  // M33a: Lin Lan's open-palm guard (HERO-LIN-IDLE 0).
+  'lin-lan': { dx: 62, dy: 200 },
 };
 const BACK_HAND_Y: Record<string, number> = {
   mountain: 150,
@@ -334,6 +384,7 @@ const BACK_HAND_Y: Record<string, number> = {
   fire: 172,
   'young-sheng-guo': 160,
   'liang-zhen': 170,
+  'lin-lan': 158,
 };
 const WALK_BACK_HAND_X = [-85, -68, -40, -88, -70, -42];
 const WALK_SWING = [0.3, 0.15, -0.1, 0.3, 0.15, -0.1];
@@ -361,6 +412,14 @@ const S5_FOOD_HELD: Record<string, HeldProp> = {
   'communal-stew': { sheet: 'prop.s5-food', cell: 3, ...FOOD_GRIP },
 };
 
+/** M33a: Reedwater provisions carried in hand (prop.rw-food: 0 bowl, 1 tea, 2 crisp, 5 box). */
+const RW_FOOD_HELD: Record<string, HeldProp> = {
+  'fish-rice-bowl': { sheet: 'prop.rw-food', cell: 0, ...FOOD_GRIP },
+  'citrus-barley-tea': { sheet: 'prop.rw-food', cell: 1, ...FOOD_GRIP },
+  'peanut-sesame-crisp': { sheet: 'prop.rw-food', cell: 2, ...FOOD_GRIP },
+  'reedwater-lunchbox': { sheet: 'prop.rw-food', cell: 5, ...FOOD_GRIP },
+};
+
 /** M31a: Stage 4 provisions carried in hand (prop.s4-food cells). */
 const S4_FOOD_HELD: Record<string, HeldProp> = {
   'noodle-box': { sheet: 'prop.s4-food', cell: 0, ...FOOD_GRIP },
@@ -370,6 +429,27 @@ const S4_FOOD_HELD: Record<string, HeldProp> = {
 };
 
 const S2_HELD: Record<string, HeldProp> = {
+  // M33a: the Custody Arsenal pictures (prop.rw-tools: 0 hook, 3 baton) for a hero without
+  // the hookstaff or baton sheets.
+  'mooring-hook': {
+    sheet: 'prop.rw-tools',
+    cell: 0,
+    scale: 0.75,
+    angle: -0.35,
+    dx: 40,
+    dy: 215,
+    walk: { dx: 30, dy: 160, angle: -0.2 },
+  },
+  'restraint-baton': {
+    sheet: 'prop.rw-tools',
+    cell: 3,
+    scale: 0.4,
+    angle: 1.3,
+    dx: -80,
+    dy: 150,
+    ox: 0.26,
+    oy: 0.4,
+  },
   // M31a: the Stage 4 tools while walking (prop.s4-weapons: 0 baton, 2 tire iron).
   // Gripped at the handle (ox, oy) and hanging from the back hand (backHandWalk).
   'road-baton': {
@@ -515,6 +595,17 @@ const HERO_POSES: Record<string, Record<string, Posed>> = {
   'young-sheng-guo': {
     'reversal-turn': { sheet: 'pose.special.measured-reversal', cells: [2, [3, 4], 5] },
     'two-defenders': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
+    'confluence-strike': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
+  },
+  // M33a Lin Lan: the Warden's Lock follow-up plays the rest of its sheet; her back throw is
+  // BACK-THROW; the team attack TEAM-ATTACK.
+  'lin-lan': {
+    'wardens-takedown': { sheet: 'pose.special.wardens-lock', cells: [2, [3, 4], 5] },
+    'backwater-turn': {
+      sheet: 'sheet.back-throw',
+      cells: [[1, 2], [3], [4, 5]],
+      fallback: { sheet: 'sheet.grab-throw', cells: [3, [3], 3] },
+    },
     'confluence-strike': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
   },
   'liang-zhen': {
@@ -901,6 +992,98 @@ const ENEMY_POSES: Record<
     'road-counter': { sheet: 'laststand-b', cells: [3, 4, 4] },
     'winch-crank': { sheet: 'pole', cells: [2, 2, 2] },
   },
+  // M33a Reedwater band (codex_prompts_no_escape_at_reedwater.md #139-#167). ATTACK: 0 shield
+  // up, 1 baton crack, 2 shield shove, 3 shield bash, 4 low swing, 5 shield up.
+  tollenforcer: {
+    'toll-crack': { sheet: 'attack', cells: [0, 1, 5] },
+    'shield-shove': { sheet: 'attack', cells: [0, 2, 5] },
+    'shield-bash': { sheet: 'attack', cells: [0, 3, 5] },
+    'toll-low': { sheet: 'attack', cells: [0, 4, 5] },
+  },
+  // ATTACK: 0 bouncing, 1 slap, 2 front kick, 3 duck, 4 side-step, 5 bouncing; SIGNAL:
+  // 0 radio raised (warning), 1 reaching, 2 pulling down (commit), 3 whistle, 4 knocked back.
+  signalrunner: {
+    'runner-slap': { sheet: 'attack', cells: [0, 1, 5] },
+    'runner-kick': { sheet: 'attack', cells: [0, 2, 5] },
+    'relay-signal': { sheet: 'signal', cells: [0, 2, 5] },
+  },
+  // ATTACK: 0 planted, 1 hook pull, 2 rope lash, 3 shoulder ram, 4 overhead hook, 5 planted;
+  // WINCH: 0 gripping (warning), 1 heaving, 2 commit, 3 hauling a rope, 4 knocked loose.
+  cargoctl: {
+    'cargo-hook-pull': { sheet: 'attack', cells: [0, 1, 5] },
+    'rope-lash': { sheet: 'attack', cells: [0, 2, 5] },
+    'cargo-ram': { sheet: 'attack', cells: [0, 3, 5] },
+    'overhead-hook': { sheet: 'attack', cells: [0, 4, 5] },
+    'winch-heave': { sheet: 'winch', cells: [0, [1, 2], 5] },
+  },
+  // ATTACK: 0 guard, 1 baton swing, 2 backhand, 3 shoulder barge, 4 low kick, 5 guard.
+  bikeint: {
+    'int-swing': { sheet: 'attack', cells: [0, 1, 5] },
+    'int-backhand': { sheet: 'attack', cells: [0, 2, 5] },
+    'int-barge': { sheet: 'attack', cells: [0, 3, 5] },
+    'int-low-kick': { sheet: 'attack', cells: [0, 4, 5] },
+  },
+  // ATTACK: 0 loose, 1 false start (the feint, held), 2 delayed swing, 3 depth step,
+  // 4 counter jab, 5 loose.
+  ferryfeint: {
+    'delayed-swing': { sheet: 'attack', cells: [1, 2, 5] },
+    'feint-jab': { sheet: 'attack', cells: [0, 4, 5] },
+  },
+  // ATTACK: 0 planted, 1 palm shove, 2 hook punch, 3 trip, 4 push kick, 5 planted; BARRIER:
+  // 0 panel off the back (warning), 1 unfolding, 2 set down, 3 the formation order.
+  lockcpt: {
+    'palm-shove': { sheet: 'attack', cells: [0, 1, 5] },
+    'hook-punch': { sheet: 'attack', cells: [0, 2, 5] },
+    'captain-trip': { sheet: 'attack', cells: [0, 3, 5] },
+    'push-kick': { sheet: 'attack', cells: [0, 4, 5] },
+    'lockdown-order': { sheet: 'barrier', cells: [0, [2, 3], 5] },
+  },
+  // Lieutenants. Ivo Strand: ATTACK 0 guard, 1 jab, 2 slap, 3 low kick, 4 side-step,
+  // 5 guard; RELAY 0 running up, 1 lever and radio (warning), 2 commit, 3 interrupted.
+  relaylt: {
+    'ivo-jab': { sheet: 'attack', cells: [0, 1, 5] },
+    'ivo-slap': { sheet: 'attack', cells: [0, 2, 5] },
+    'ivo-low-kick': { sheet: 'attack', cells: [0, 3, 5] },
+    'relay-commit': { sheet: 'relay', cells: [1, 2, 5] },
+  },
+  // Hu Dagang: ATTACK 0 planted, 1 wide crank swing, 2 shoulder barge, 3 bear hug,
+  // 4 overhead, 5 planted; WINCH 0 fitting the crank, 1 heaving (warning), 2 commit.
+  winchlt: {
+    'crank-swing': { sheet: 'attack', cells: [0, 1, 5] },
+    'hu-barge': { sheet: 'attack', cells: [0, 2, 5] },
+    'crank-overhead': { sheet: 'attack', cells: [0, 4, 5] },
+    'winch-commit': { sheet: 'winch', cells: [1, 2, 5] },
+  },
+  // Nadia Sorel on foot: ATTACK 0 guard, 1 swing, 2 backhand, 3 low kick, 4 shoulder check.
+  bikecpt: {
+    'nadia-swing': { sheet: 'attack', cells: [0, 1, 5] },
+    'nadia-backhand': { sheet: 'attack', cells: [0, 2, 5] },
+    'nadia-low-kick': { sheet: 'attack', cells: [0, 3, 5] },
+    'nadia-check': { sheet: 'attack', cells: [0, 4, 5] },
+  },
+  // Cassian Rook. ATTACK-A: 0 guard, 1 check, 2 crack, 3 guard drive, 4 backhand, 5 guard;
+  // ATTACK-B: 0 counter stance, 1 shoulder check, 2 elbow, 3 drop low, 4 low sweep, 5 failed
+  // counter; CLINCH: 0 grab, 1 clinch, 2 trip; RUN (the deck entry); LASTGATE: 0 braced,
+  // 1 dragging, 2 anticipation, 3 commit (the emergency gate).
+  cassian: {
+    'cassian-check': { sheet: 'attack-a', cells: [0, 1, 5] },
+    'cassian-crack': { sheet: 'attack-a', cells: [0, 2, 5] },
+    'guard-drive': { sheet: 'attack-a', cells: [0, 3, 5] },
+    'cassian-backhand': { sheet: 'attack-a', cells: [0, 4, 5] },
+    'body-counter': { sheet: 'attack-b', cells: [0, [1, 2], 5] },
+    'toll-sweep': { sheet: 'attack-b', cells: [3, 4, 4] },
+    'toll-clinch': { sheet: 'clinch', cells: [0, 1, 2] },
+    'cassian-counter': { sheet: 'attack-b', cells: [0, 2, 5] },
+    'deck-entry': { sheet: 'run', cells: [0, [1, 2, 3], 4] },
+    'winch-crank': { sheet: 'lastgate', cells: [[0, 1], 2, 3] },
+    'tollbaton-flick': { sheet: 'attack-a', cells: [0, 2, 5] },
+    'tollbaton-check': { sheet: 'attack-a', cells: [0, 1, 5] },
+    'tollbaton-jab': { sheet: 'attack-a', cells: [0, 3, 5] },
+    'tollbaton-low': { sheet: 'attack-b', cells: [3, 4, 4] },
+    'tollbaton-air': { sheet: 'attack-a', cells: [0, 2, 5] },
+    'tollbaton-ground': { sheet: 'attack-a', cells: [0, 2, 5] },
+    'tollbaton-throw': { sheet: 'attack-a', cells: [0, 4, 5] },
+  },
 };
 
 /**
@@ -915,6 +1098,17 @@ const S5_GUARD: Record<string, [string, number]> = {
   fieldcaptain: ['idle', 5],
   raidrider: ['foot', 5],
   rovan: ['idle', 4],
+  // M33a Reedwater: the guard of each ATTACK sheet (the Signal Runner ducks), Cassian's GUARD.
+  tollenforcer: ['attack', 0],
+  signalrunner: ['attack', 3],
+  cargoctl: ['attack', 0],
+  bikeint: ['attack', 0],
+  ferryfeint: ['attack', 0],
+  lockcpt: ['attack', 0],
+  relaylt: ['attack', 0],
+  winchlt: ['attack', 0],
+  bikecpt: ['attack', 0],
+  cassian: ['guard', 0],
 };
 
 /** Exit sheet cells: surrender (standing), kneeling, and the two flee-run cells (left). */
@@ -970,6 +1164,90 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   fieldcaptain: { sheet: 'idle', idle: [0, 1], walk: [0] },
   raidrider: { sheet: 'foot', idle: [0, 5], walk: [0] },
   rovan: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  // M33a Reedwater (separate WALK, FLEE or RUN cycles).
+  tollenforcer: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  signalrunner: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  cargoctl: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  bikeint: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  ferryfeint: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  lockcpt: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  relaylt: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  winchlt: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  bikecpt: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  cassian: { sheet: 'idle', idle: [0, 1], walk: [0] },
+};
+
+/**
+ * M33a: the custody, channel and zone facts the picker reads each frame (from world.m33 and
+ * the objectives; rendering only).
+ */
+export interface M33View {
+  /** Heroes restraining a custody target (fighter ids). */
+  restraining: ReadonlySet<number>;
+  /** Custody records by fighter id: state and the frames in it. */
+  custody: ReadonlyMap<number, { state: number; age: number }>;
+  /** Enemies working a hostile channel: true while still in its warning. */
+  working: ReadonlyMap<number, boolean>;
+  /** Civilians of a disrupted zone. */
+  disrupted: ReadonlySet<number>;
+  /** The emergency gate (GateState). */
+  gate: number;
+}
+
+/** Builds the M33 view of a frame (null when the room has no M33 state). */
+export function m33View(
+  m33: M33State | null | undefined,
+  frame: number,
+  objectives?: ObjectiveState | null,
+  defs?: ArenaObjectivesDef | null,
+): M33View | null {
+  if (!m33) return null;
+  const custody = new Map<number, { state: number; age: number }>();
+  const restraining = new Set<number>();
+  for (const c of m33.custody) {
+    custody.set(c.id, { state: c.state, age: frame - c.since });
+    if (c.state === CustodyState.RestraintProtected && c.by) restraining.add(c.by);
+  }
+  const working = new Map<number, boolean>();
+  objectives?.channels.forEach((c, i) => {
+    if (c.actor && c.phase === ChannelPhase.Working)
+      working.set(c.actor, c.progress < (defs?.channels[i]?.tell ?? 0));
+  });
+  const disrupted = new Set<number>();
+  for (const z of m33.zones) if (z.disrupted) for (const id of [z.a, z.b]) disrupted.add(id);
+  return { restraining, custody, working, disrupted, gate: m33.gate };
+}
+
+/** M33a: frames per RESTRAIN cell (the 90-frame restraint shows cells 0 to 3). */
+const RESTRAIN_CELL_FRAMES = 23;
+/** M33a: the Reedwater kits and their custody kind. */
+const RW_BAND = new Set([
+  'tollenforcer',
+  'signalrunner',
+  'cargoctl',
+  'bikeint',
+  'ferryfeint',
+  'lockcpt',
+]);
+const RW_LIEUTENANTS = new Set(['relaylt', 'winchlt', 'bikecpt']);
+const RW_RIDERS = new Set(['bikeint', 'bikecpt', 'cassian']);
+/** The sheet and the warning and commit cells of a kit working a channel. */
+const RW_CHANNEL: Record<string, [string, number, number]> = {
+  relaylt: ['relay', 1, 2],
+  signalrunner: ['signal', 0, 2],
+  cargoctl: ['winch', 0, 2],
+  winchlt: ['winch', 1, 2],
+  tollenforcer: ['intimidate', 0, 3],
+  lockcpt: ['barrier', 0, 3],
+};
+/** The civilians' cells on NPC-RW-ZONE-STATES and -DISRUPTED. */
+const RW_ZONE_CELL: Record<string, number> = {
+  gufen: 0,
+  taoyu: 1,
+  makun: 2,
+  luqing: 3,
+  heping: 4,
+  yubo: 5,
 };
 /**
  * M30: the Storm roles' HIT sheets (0 light, 1 heavy, 2 knocked down, 3 get-up,
@@ -1094,7 +1372,7 @@ const S3_NATIVE_WALKS = new Set([
  * M32a: the historical heroes (Stage 5) have one outfit: their sheets are drawn as they are
  * in every outfit setting (no base or S3 twins, every walk and run their own).
  */
-const ONE_OUTFIT = new Set(['young-sheng-guo', 'liang-zhen']);
+const ONE_OUTFIT = new Set(['young-sheng-guo', 'liang-zhen', 'lin-lan']);
 /** M32a: the six-pose move sheets of the historical heroes, by phase (startup, active, recovery). */
 const SIX_POSES: readonly [Cells, Cells, Cells] = [
   [0, 1],
@@ -1106,6 +1384,12 @@ export class SpritePicker {
   constructor(private readonly assets: AssetRegistry) {}
 
   private outfit: HeroOutfit = 'base';
+  private m33: M33View | null = null;
+
+  /** M33a: the custody, channel and zone view of this frame (null outside Reedwater rooms). */
+  setM33(view: M33View | null): void {
+    this.m33 = view;
+  }
 
   /**
    * The heroes' outfit (M27): 's3' dresses them in the Stage 3 outfit, which the Stage 3
@@ -1171,12 +1455,21 @@ export class SpritePicker {
     // M32a Field Protector Support: the supporter sits out the fight (SUPPORT 0, seated on a
     // crate, watching); a hero without the sheet stands in its idle.
     if (f.ext?.support) return s('support', 0) ?? s('idle', 0);
+    // M33a live custody: the restraining hero kneels through RESTRAIN (0 the wrist, 1 the
+    // strap, 2 wrapping, 3 checking) over the restraint.
+    if (f.state === MoveState.Channel && this.m33?.restraining.has(f.id))
+      return (
+        s('restrain', Math.min(3, Math.floor(f.stateFrame / RESTRAIN_CELL_FRAMES))) ??
+        s('breaker-pickup', 4)
+      );
     switch (f.state) {
       case MoveState.Attack: {
         const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
         if (!a) return s('idle', 0);
         const p = phase(f, a);
-        const wp = propOnly ? undefined : WEAPON_POSES[a.id];
+        const wp = propOnly
+          ? undefined
+          : (HERO_WEAPON_POSES[hero.id]?.[a.id] ?? WEAPON_POSES[a.id]);
         if (propOnly && a.pose.startsWith('weapon.')) return this.starter(hero.actions[0]!, p);
         // A hero without Stage 1 weapon sheets (the twins) swings with its neutral starter.
         // A weapon throw lets go on its first active frame (sim items.ts release): from then
@@ -1317,6 +1610,134 @@ export class SpritePicker {
     }
   }
 
+  /**
+   * M33a: the Reedwater cast where custody, a channel, a bike or the gate decides the pose;
+   * undefined lets the shared enemy poses decide. The civilians, witnesses and the Council
+   * team (noncombatant kits `rw-*`) walk on their WALK sheets and stand in their zone or
+   * Council poses.
+   */
+  private reedwater(
+    f: Fighter,
+    art: string,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+    boss?: BossView,
+  ): SpriteFrame | null | undefined {
+    if (art.startsWith('rw-')) {
+      const key = art.slice(3);
+      const walk = this.has(`npc.rw-${key}.walk`);
+      const at = (sheet: string, cell: number): SpriteFrame | null =>
+        this.has(sheet) ? { sheet, cell } : null;
+      const moving = f.state === MoveState.Walk || f.state === MoveState.Flee;
+      if (moving && walk) return { sheet: `npc.rw-${key}.walk`, cell: loop(walk, frame, 9) };
+      const zone = RW_ZONE_CELL[key];
+      if (zone !== undefined)
+        return (
+          at(
+            this.m33?.disrupted.has(f.id) ? 'npc.rw-zone-disrupted' : 'npc.rw-zone-states',
+            zone,
+          ) ?? (walk ? { sheet: `npc.rw-${key}.walk`, cell: 0 } : null)
+        );
+      // Council: 0 steward waving, 2 medic kneeling, 3 medic closing, 4 officer at the
+      // wrist, 5 officer with the tablet.
+      // The steward (no walk sheet) waves people through and sets a barrier while moving.
+      if (key === 'steward')
+        return at('npc.rw-council', moving ? loop(undefined, frame, 4, [0, 1]) : 0);
+      if (key === 'medic') return at('npc.rw-council', 2);
+      if (key === 'officer') return at('npc.rw-council', 5);
+      return walk ? { sheet: `npc.rw-${key}.walk`, cell: 0 } : null;
+    }
+    const band = RW_BAND.has(art);
+    const lieutenant = RW_LIEUTENANTS.has(art);
+    const cassian = art === 'cassian';
+    if (!band && !lieutenant && !cassian) return undefined;
+    // Live custody. Lieutenants' HIT (HIT-CUSTODY): 2 Resolve broken, 3 seated restrained,
+    // 4 medic check, 5 standing restrained, then CUSTODY-WALK. Cassian: HIT 4 Resolve broken
+    // kneeling, 5 seated; CUSTODY 0 seated restrained, 1 medic check, 4 standing, then
+    // CUSTODY-WALK. The band's group custody (HIT 3 kneeling, 4 seated restrained).
+    const c = this.m33?.custody.get(f.id);
+    if (c) {
+      const moving = f.state === MoveState.Walk || f.state === MoveState.Flee;
+      const walk = this.has(`enemy.${art}.sheet.custody-walk`);
+      switch (c.state) {
+        case CustodyState.ResolveBroken:
+        case CustodyState.ControlledIncapacitation:
+          return cassian ? s('hit', c.state === CustodyState.ResolveBroken ? 4 : 5) : s('hit', 2);
+        case CustodyState.RestraintProtected:
+          return cassian ? s('custody', 0) : s('hit', 3);
+        case CustodyState.Assessment:
+          return cassian ? s('custody', 1) : s('hit', 4);
+        case CustodyState.DocumentedCustody:
+          return cassian ? s('custody', 4) : s('hit', 5);
+        case CustodyState.HandedOff:
+          if (moving && walk) return s('custody-walk', loop(walk, frame, 9));
+          return cassian ? s('custody', 4) : s('hit', 5);
+        case CustodyState.GroupSurrender:
+          return s('hit', 3);
+        case CustodyState.GroupSeated:
+          return s('hit', 4);
+        case CustodyState.GroupLeaving:
+          return s('hit', 5);
+        default:
+          break;
+      }
+    }
+    // Working a hostile channel (relay, winch, intimidation, barrier): the warning, then the
+    // commit.
+    const ch = RW_CHANNEL[art];
+    const warn = this.m33?.working.get(f.id);
+    if (ch && warn !== undefined && (f.state === MoveState.Idle || f.state === MoveState.Walk))
+      return s(ch[0], warn ? ch[1] : ch[2]);
+    // On the bike (2 x 2: RIDE loop; MOUNT-ATTACK 0 warning, 1 strike or braking sweep,
+    // 2 pass, 3 upright or turn; DISMOUNT 0 the Disabled stall or wobble).
+    const rider = f.ext?.rider;
+    if (RW_RIDERS.has(art) && rider && rider.phase !== PassPhase.Dismounted) {
+      if (f.state === MoveState.Attack) {
+        const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
+        const p = a ? phase(f, a) : 1;
+        return s('mount-attack', p === 0 ? 0 : p === 2 ? 3 : 1);
+      }
+      if (rider.phase === PassPhase.Warn) return s('mount-attack', 0);
+      if (f.state === MoveState.Hitstun || f.state === MoveState.Recoil)
+        return s('mount-dismount', 0);
+      if (rider.phase === PassPhase.Pass)
+        return s('mount-ride', loop(undefined, frame, 8, [0, 1, 2, 3]));
+      return s(
+        'mount-ride',
+        f.state === MoveState.Walk ? loop(undefined, frame, 6, [0, 1, 2, 3]) : 0,
+      );
+    }
+    if (cassian && boss) {
+      // The emergency gate interrupted (LASTGATE 4), the stagger (GUARD 4), the phase shift
+      // (IDLE 3, the taunt).
+      if (this.m33?.gate === GateState.Interrupted && f.state === MoveState.Hitstun)
+        return s('lastgate', 4);
+      if (boss.shift > 0) return s('idle', 3);
+      if (boss.stagger > 0 && f.state !== MoveState.Launched && f.state !== MoveState.Down)
+        return s('guard', 4);
+      if (f.state === MoveState.Counter) return s('attack-b', 0);
+      if (f.state === MoveState.Blockstun) return s('guard', 2);
+    }
+    switch (f.state) {
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('hit', cassian ? 3 : 2);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return s('hit', cassian ? 2 : 1);
+      case MoveState.Surrender:
+        return s('hit', cassian ? 4 : band ? 3 : 2);
+      case MoveState.Flee: {
+        const run = this.has(`enemy.${art}.sheet.flee`) ?? this.has(`enemy.${art}.sheet.run`);
+        if (run)
+          return s(this.has(`enemy.${art}.sheet.flee`) ? 'flee' : 'run', loop(run, frame, 12));
+        return undefined;
+      }
+      default:
+        return undefined;
+    }
+  }
+
   private enemy(f: Fighter, frame: number, boss?: BossView): SpriteFrame | null {
     const kit = ENEMIES[f.hero];
     if (!kit) return null;
@@ -1382,6 +1803,9 @@ export class SpritePicker {
                               idle: [0, 1],
                               walk: [2, 3, 4, 5],
                             });
+    // M33a Reedwater: custody, channels, bikes and Cassian's gate (else the shared poses).
+    const rw = this.reedwater(f, art, s, frame, isBoss ? boss : undefined);
+    if (rw !== undefined) return rw;
     // M27: the Mounted Raider on its bandit horse (2 x 2 mounted sheets: ride = gallop,
     // steer into depth, hard halt, circling; attack = wind-up, strike, riding past low,
     // pointing) until its Stability runs out and it dismounts.
@@ -1741,7 +2165,11 @@ export class SpritePicker {
     if (weapon.id === 'handwheel' && !this.has(`${base}.handwheel`) && this.has('prop.handwheel'))
       return { sheet: 'prop.handwheel', cell: 1, scale: 0.3, angle: 0, dx: 55, dy: 185 };
     // M28: Stage 3 food is held in front of the chest on the plain poses.
-    const food = S3_FOOD_HELD[weapon.id] ?? S4_FOOD_HELD[weapon.id] ?? S5_FOOD_HELD[weapon.id];
+    const food =
+      S3_FOOD_HELD[weapon.id] ??
+      S4_FOOD_HELD[weapon.id] ??
+      S5_FOOD_HELD[weapon.id] ??
+      RW_FOOD_HELD[weapon.id];
     if (food && this.has(food.sheet)) {
       // Guo 2026-12-01: held in the lead fist (not floating at the chest), and swung in the
       // back hand while walking.
@@ -1758,7 +2186,10 @@ export class SpritePicker {
     const stance = stanceOf(weapon, hero.id, (k) => !!this.has(`${base}.${k}`));
     const walking = f.state === MoveState.Walk && !this.has(`${base}.${stance?.walk}`);
     if (stance && (walking || !this.has(`${base}.${stance.sheet}`))) {
-      const held = S2_HELD[weapon.id] ?? S2_HELD[weapon.as?.[hero.id] ?? ''];
+      const held =
+        S2_HELD[weapon.id] ??
+        S2_HELD[weapon.as?.[hero.id] ?? ''] ??
+        S2_HELD[weapon.art?.[hero.id] ?? ''];
       if (held && this.has(held.sheet))
         return held.ox === undefined
           ? held
@@ -1838,6 +2269,24 @@ export class SpritePicker {
     };
     const s5 = S5_ITEM[def.id];
     if (s5 && this.has(s5.sheet)) return s5;
+    // M33a Reedwater: the Custody Arsenal by condition (prop.rw-tools: 0 hook, 1 worn,
+    // 2 broken, 3 baton, 4 worn, 5 broken; Cassian's baton as evidence), the provisions
+    // (prop.rw-food: 0 bowl, 1 tea, 2 crisp, 5 closed box) and the protected evidence
+    // (prop.rw-protected: 4 mooring line, 5 permits and bags).
+    const RW_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'mooring-hook': { sheet: 'prop.rw-tools', cell: [0, 1, 2][cond]! },
+      'restraint-baton': { sheet: 'prop.rw-tools', cell: [3, 4, 5][cond]! },
+      'toll-baton': { sheet: 'prop.rw-tools', cell: 3 },
+      'fish-rice-bowl': { sheet: 'prop.rw-food', cell: 0 },
+      'citrus-barley-tea': { sheet: 'prop.rw-food', cell: 1 },
+      'peanut-sesame-crisp': { sheet: 'prop.rw-food', cell: 2 },
+      'reedwater-lunchbox': { sheet: 'prop.rw-food', cell: 5 },
+      'rw-permits': { sheet: 'prop.rw-protected', cell: 5 },
+      'rw-bag': { sheet: 'prop.rw-protected', cell: 5 },
+      'rw-mooring-line': { sheet: 'prop.rw-protected', cell: 4 },
+    };
+    const rw = RW_ITEM[def.id];
+    if (rw && this.has(rw.sheet)) return rw;
     return null;
   }
 }

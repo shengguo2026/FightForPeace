@@ -68,7 +68,7 @@ describe('M24 registry order and data (rule 2)', () => {
     const lab = ARENAS.findIndex((a) => a.id.startsWith('lab-m24-'));
     const after = ARENAS.slice(lab).filter(
       (a) =>
-        !/^(lab-m2[57]-|lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.|s5-|stage5\.)/.test(
+        !/^(lab-m2[57]-|lab-m31-|lab-m32-|s3-|stage3\.|sq-|storm\.|s4-|stage4\.|s5-|stage5\.|lab-m33-)/.test(
           a.id,
         ),
     );

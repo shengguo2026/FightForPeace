@@ -12,10 +12,72 @@ export const ENEMIES: readonly HeroDef[] = ENEMY_DATA;
  * Free Practice after the first Stage 5 clear, and the Combat Lab (the systems test bench).
  */
 export function pickable(h: HeroDef): boolean {
-  return h.access !== 'historical';
+  return h.access !== 'historical' && h.access !== 'guest';
 }
+
+/**
+ * M33a (Reedwater §6.2, review 19 check 2): where a hero is being offered. `lab` is the
+ * Combat Lab (the systems test bench: every hero); `package` a stage of the hero's own guest
+ * package (Reedwater); `story` and `challenge` never offer a guest; the other modes
+ * (`academy`, `curated`, `remix`, `random`, `wifi`, `ordinary`) offer an unlocked guest whose
+ * assets are installed.
+ */
+export type OfferMode =
+  | 'lab'
+  | 'package'
+  | 'story'
+  | 'challenge'
+  | 'academy'
+  | 'curated'
+  | 'remix'
+  | 'random'
+  | 'wifi'
+  | 'ordinary';
+
+/** The profile and install facts a guest hero's offer depends on (pure data). */
+export interface GuestFacts {
+  /** Heroes whose unlock fact (`heroes.<id>.unlocked`) is on the profile. */
+  unlocked?: readonly string[];
+  /** Content packages whose assets are installed and compatible. */
+  installed?: readonly string[];
+  /** The package being played (mode `package`). */
+  package?: string;
+}
+
+/** The four §6.2 states of a guest hero. Numbers are stable; never renumber. */
+export const GuestState = {
+  Unavailable: 0,
+  GuestAvailable: 1,
+  UnlockedAssetsInstalled: 2,
+  UnlockedAssetsNotInstalled: 3,
+} as const;
+
+/** A guest hero's §6.2 state from the facts (every other hero: GuestAvailable). */
+export function guestState(h: HeroDef, facts: GuestFacts): number {
+  if (h.access !== 'guest') return GuestState.GuestAvailable;
+  const installed = (facts.installed ?? []).includes(h.guest ?? '');
+  const unlocked = (facts.unlocked ?? []).includes(h.id);
+  if (unlocked)
+    return installed ? GuestState.UnlockedAssetsInstalled : GuestState.UnlockedAssetsNotInstalled;
+  return installed ? GuestState.GuestAvailable : GuestState.Unavailable;
+}
+
+/** Is `h` offered in `mode`? Every hero picker asks this instead of reading `access`. */
+export function heroOffered(h: HeroDef, mode: OfferMode, facts: GuestFacts = {}): boolean {
+  if (mode === 'lab') return true;
+  if (h.access === 'historical') return false;
+  if (h.access !== 'guest') return true;
+  if (mode === 'story' || mode === 'challenge') return false;
+  const state = guestState(h, facts);
+  if (mode === 'package')
+    return facts.package === h.guest && state !== GuestState.Unavailable;
+  return state === GuestState.UnlockedAssetsInstalled;
+}
+
 /** Ids of the heroes every ordinary picker offers, in roster order. */
-export const PICKABLE_HEROES: readonly string[] = HERO_DATA.filter(pickable).map((h) => h.id);
+export const PICKABLE_HEROES: readonly string[] = HERO_DATA.filter((h) =>
+  heroOffered(h, 'ordinary'),
+).map((h) => h.id);
 /** Health maximum of hero kit `hero` (M32a: a hero may have its own; default 1000). */
 export function heroHealth(hero: number): number {
   return HERO_DATA[hero]?.health ?? 1000;

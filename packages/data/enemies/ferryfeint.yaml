@@ -1,0 +1,47 @@
+# Ferry Feinter (Reedwater spec §10.2): M24 E8 delayed counter bait: every second baton swing
+# stops at its tell and follows after the delay (the freeze reads differently from an attack:
+# FERRYFEINT-ATTACK 1). Custody: group. Sheets: IDLE (0 loose, 1 sway, 2 half-step freeze,
+# 3 depth step, 4 beckon, 5 loose), ATTACK (0 loose, 1 false start, 2 delayed swing, 3 depth
+# step, 4 counter jab, 5 loose), HIT, WALK, FLEE. Extreme+. M33a candidates.
+id: ferryfeint
+name: Ferry Feinter
+bodyWidth: 64
+actions:
+  - id: delayed-swing
+    name: Delayed Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: feint-jab
+    name: Counter Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 14, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 150, h: 80, depth: 32 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: elite
+  health: 320
+  walk: { x: 3.2, z: 2.4 }
+  perception: 8
+  ring: 300
+  defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 18, shaken: 35 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: delayed-swing, threat: 16, cooldown: 100, feint: { at: 8, delay: 26 } }
+    - { action: feint-jab, threat: 10, cooldown: 90 }

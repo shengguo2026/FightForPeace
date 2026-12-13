@@ -129,6 +129,15 @@ describe('M17 data: bike, kits, Road Rider and corridor', () => {
         'Channel Ride',
         'Current Ride',
       ],
+      // M33a: Lin Lan, the Reedwater guest hero.
+      'lin-lan': [
+        'Ripple Pass',
+        'Reed Kick',
+        'Ford Hop',
+        'Reed Lean',
+        'Wake Pass',
+        'Open Passage Ride',
+      ],
     };
     HEROES.forEach((h, i) => {
       const kit = mountedKit(i);

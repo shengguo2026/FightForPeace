@@ -58,6 +58,7 @@ import {
   setupShowcase,
   showcaseOptions,
   type ShowcaseDef,
+  type M33State,
 } from '@ffp/sim';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
@@ -118,6 +119,8 @@ export interface RenderSnapshot {
   shared: SharedState | null;
   /** M25 objectives (units, cases, channels), the room's live grade and each hero's hold hint. */
   objectives: ObjectivesSnapshot | null;
+  /** M33a Reedwater state (custody, Ledger, zones, escapes, the gate), or null. */
+  m33: M33State | null;
 }
 
 export interface ObjectivesSnapshot {
@@ -300,7 +303,7 @@ export class GameSession {
               ...extra,
             })
           : arena
-            ? createWorld(seed, { arena, difficulty, ...extra })
+            ? createWorld(seed, { arena, difficulty, ...carryOver(this.world), ...extra })
             : this.labWorld();
     // The heroes carry over from the previous world unless the caller chose them.
     if (!extra.heroes)
@@ -470,6 +473,7 @@ export class GameSession {
       infiniteMeter: this.world.infiniteMeter,
       shared: this.world.shared ?? null,
       objectives: this.objectivesSnapshot(),
+      m33: this.world.m33 ?? null,
     };
   }
 
@@ -649,4 +653,17 @@ function cloneFighters(bodies: readonly Fighter[]): Fighter[] {
     loadout: [...b.loadout],
     ctx: { ...b.ctx, route: [...b.ctx.route] },
   }));
+}
+
+/**
+ * M33a: what an arena started from another arena carries over (the Lab's two-room proofs):
+ * a withdrawn boss's record (M32) and the Escape-Network Ledger (M33). A room that uses
+ * neither ignores them.
+ */
+function carryOver(prev: World): Pick<WorldOptions, 'carried' | 'ledger'> {
+  if (!prev.encounter) return {};
+  return {
+    ...(prev.m32?.carried ? { carried: { ...prev.m32.carried } } : {}),
+    ...(prev.m33 ? { ledger: [...prev.m33.ledger] } : {}),
+  };
 }

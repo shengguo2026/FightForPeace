@@ -1,3 +1,4 @@
+import { toolOnProp } from '../shared/m33';
 import { fx } from '../math/fixed';
 import { dealDamage } from './damage';
 import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
@@ -229,7 +230,8 @@ export function strikeScenery(
     if (Math.abs(box.z - b.z) > box.depth + b.hd) continue;
     // M32: a Fire Bucket puts a fire out and never damages; the work axe spares protected,
     // objective and required property.
-    if (douse(world, att, b) || spared(world, att, b)) {
+    // M33a: the tools' deny list spares protected property; the Mooring Hook pulls.
+    if (douse(world, att, b) || spared(world, att, b) || (world.m33 && toolOnProp(world, att, b))) {
       att.propHits.push(b.id);
       continue;
     }

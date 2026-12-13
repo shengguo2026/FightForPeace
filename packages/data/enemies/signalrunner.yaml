@@ -1,0 +1,62 @@
+# Signal Runner (Reedwater spec §10.2): fast and evasive; the only band role besides Ivo Strand
+# allowed to commit the reinforcement relay (the room's channel names her in its `authority`).
+# Her visible target line is the channel's tell; once the relay is Disabled or Used she has no
+# channel left and fights hit-and-run. Custody: group. Sheets: IDLE_v2 (0/1 bouncing, 2 radio,
+# 3 glance, 4 crouch, 5 bouncing), ATTACK (0 bouncing, 1 slap, 2 front kick, 3 duck, 4 side
+# step, 5 bouncing), SIGNAL, HIT, RUN, WALK_v2. Easy+. M33a candidates.
+id: signalrunner
+name: Signal Runner
+bodyWidth: 60
+actions:
+  - id: runner-slap
+    name: Quick Slap
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 14, blockstun: 14 }
+    hitbox: { x: 20, w: 100, y: 150, h: 100, depth: 32 }
+    damage: 22
+    reaction: { kind: stagger, hitstun: 14, push: 2 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: runner-kick
+    name: Hit-and-Run Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 16, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 1, to: 12, forward: 3 }
+
+  - id: relay-signal
+    name: Relay Signal
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 1, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [objective]
+
+profile:
+  role: flanker
+  health: 200
+  walk: { x: 4.5, z: 3 }
+  perception: 8
+  ring: 340
+  defense: { tier: basic, guard: { every: 6, of: 1 }, guardHold: 10 }
+  morale: { breakAt: 25, shaken: 50 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: runner-slap, threat: 8, cooldown: 70 }
+    - { action: runner-kick, threat: 10, cooldown: 120 }

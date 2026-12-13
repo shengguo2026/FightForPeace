@@ -1,6 +1,7 @@
 import { type Fighter, MoveState, type World } from '../world/types';
 import { difficultyOf, livingHeroes, profileOf } from './data';
 import { usage } from './director';
+import { restraintShield } from '../combat/custody';
 
 /**
  * Role-Aware Target Scoring with Commitment (F&D §8). Each enemy scores the valid heroes
@@ -28,6 +29,8 @@ export const TARGETING = {
 
 /** Is this hero a valid target (in the fight and inside the arena)? */
 export function validTarget(world: World, h: Fighter): boolean {
+  // M33a: a solo hero restraining a custody target is never a target.
+  if (world.m33 && restraintShield(world, h)) return false;
   return h.team === 'hero' && !h.ko && h.state !== MoveState.Defeated && !h.ext?.support;
 }
 

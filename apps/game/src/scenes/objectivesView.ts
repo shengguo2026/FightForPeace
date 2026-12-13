@@ -101,6 +101,9 @@ const EVENT_TEXT: readonly number[] = [1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13];
  * an enemy works it (or "paused by the robot"); the hold prompt over a hero; and a screen
  * panel with the room's live 100-point grade. Reads the simulation only.
  */
+/** Hostile-channel kinds whose spot has its own wait, done and closed words (M33a). */
+const OWN_SPOT_WORDS = new Set(['relay', 'winch', 'intimidate']);
+
 export class ObjectivesView {
   private g!: Phaser.GameObjects.Graphics;
   private words!: TextPool;
@@ -429,18 +432,21 @@ export class ObjectivesView {
       const working = c.phase === ChannelPhase.Working;
       g.lineStyle(3, working ? 0xff6b4a : 0xffb020, working ? 0.95 : 0.5);
       g.strokeEllipse(d.x, d.z, 70, 26);
+      // M33a: the Reedwater spots name themselves and their outcome (Guo 2026-12-13: a bare
+      // "Done" under the relay ring said nothing; lesson AA5).
+      const own = OWN_SPOT_WORDS.has(d.kind) ? `m25.channel.${d.kind}` : 'm25.channel';
       if (c.phase === ChannelPhase.Done || c.phase === ChannelPhase.Closed) {
         label(
           d.x,
           d.z + 26,
-          say(c.phase === ChannelPhase.Done ? 'm25.channel.done' : 'm25.channel.closed'),
+          say(c.phase === ChannelPhase.Done ? `${own}.done` : `${own}.closed`),
           '#999999',
           14,
         );
         return;
       }
       if (!working) {
-        label(d.x, d.z + 26, say('m25.channel.wait'), '#ffd27a', 14);
+        label(d.x, d.z + 26, say(`${own}.wait`), '#ffd27a', 14);
         return;
       }
       // The tell: what the enemy is doing and how far along it is.

@@ -1,0 +1,76 @@
+# Ivo Strand, the relay lieutenant (Reedwater spec §11.3, M33a plan decision 8): a nervous,
+# quick fighter in glasses with a radio. Custody: key (live capture: Resolve break, restraint,
+# assessment, documentation, hand-off). He may commit the reinforcement relay (authority);
+# below 35 % Health he makes one warned escape run to it (interruptible, never off the
+# screen). Sheets: IDLE (0 guard, 1 glasses, 2 radio, 3 glance, 4 bounce back, 5 guard),
+# ATTACK (0 guard, 1 jab, 2 slap, 3 low kick, 4 side-step, 5 guard), RELAY, HIT-CUSTODY
+# (0 high, 1 body, 2 Resolve broken, 3 seated restrained, 4 medical check, 5 standing
+# restrained), WALK, RUN, CUSTODY-WALK. M33a candidates.
+id: relaylt
+name: Ivo Strand
+bodyWidth: 64
+actions:
+  - id: ivo-jab
+    name: Quick Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 14, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 150, h: 90, depth: 32 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ivo-slap
+    name: Head Slap
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 16, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ivo-low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 34 }
+    damage: 28
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: relay-commit
+    name: Relay Commit
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 1, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [objective]
+
+profile:
+  role: flanker
+  health: 520
+  walk: { x: 3.6, z: 2.6 }
+  perception: 8
+  ring: 320
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 16 }
+  weapons: never
+  firearms: false
+  custody: key
+  resolve: 380
+  escape: { below: 35, asset: relay, warn: 60 }
+  attacks:
+    - { action: ivo-jab, threat: 10, cooldown: 70 }
+    - { action: ivo-slap, threat: 12, cooldown: 100 }
+    - { action: ivo-low-kick, threat: 10, cooldown: 120 }

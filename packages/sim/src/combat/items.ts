@@ -1,3 +1,4 @@
+import { setAside } from './custody';
 import { armBlast, detonate, eatProvision, walkOverFood } from '../shared/weapons';
 import { fx } from '../math/fixed';
 import { Cheat, heroCheat } from '../cheats/cheats';
@@ -67,6 +68,8 @@ export function pickupEligible(world: World, f: Fighter, item: Item): boolean {
   if (item.fuseAt !== undefined) return false;
   // M30: boss-only equipment on the ground is evidence (Mara's hook), never a pickup.
   if (WEAPONS[item.def]?.bossOnly) return false;
+  // M33a: a tool set aside for a restraint waits for the hand-off.
+  if (world.m33 && setAside(world, item.id)) return false;
   return item.reserveFor === 0 || item.reserveFor === f.id || world.frame >= item.reserveUntil;
 }
 

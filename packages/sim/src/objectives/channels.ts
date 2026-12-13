@@ -27,6 +27,14 @@ import {
   structureDone,
 } from '../shared/m32';
 import {
+  assetCommitted,
+  assetInterrupted,
+  m33TargetLocked,
+  zoneIntimidated,
+} from '../shared/m33';
+import { restraining } from '../shared/m33state';
+import { livingHeroes } from '../enemies/data';
+import {
   CaseState,
   ChannelPhase,
   type HostileChannel,
@@ -71,6 +79,8 @@ function targetLocked(world: World, i: number): boolean {
   const d = objectiveDefs(world)!.channels[i]!;
   // M32: a structure is done once Broken (or at its cap).
   if (d.breakable !== undefined) return structureDone(world, d.breakable);
+  // M33a: an asset no longer Active, or a zone disrupted or cleared.
+  if (d.asset !== undefined || d.zone !== undefined) return m33TargetLocked(world, d);
   return d.unit
     ? (o.units[d.target]?.locked ?? true)
     : (o.cases[d.target]?.state ?? CaseState.Sealed) === CaseState.Sealed;
@@ -109,6 +119,13 @@ function complete(world: World, i: number): void {
   const actor = c.actor;
   c.phase = ChannelPhase.Done;
   release(c);
+  // M33a: a committed asset is Used (its consequence reserved); a zone is disrupted once.
+  if (d.asset !== undefined || d.zone !== undefined) {
+    if (d.asset !== undefined) assetCommitted(world, d.asset);
+    else zoneIntimidated(world, d.zone!);
+    objectiveLog(world, ObjEvent.ChannelDone, i, actor);
+    return;
+  }
   // M32: against a structure, one state (and fire, when it burns); the channel is offered
   // again after its cooldown while the structure stands.
   if (d.breakable !== undefined) {
@@ -172,6 +189,8 @@ export function stepChannels(world: World): void {
   if (!o || !defs) return;
   // M32: the protected hand-over transition holds every channel's progress.
   if (protecting(world)) return;
+  // M33a: a restraint (the protected interval) holds every hostile channel.
+  if (world.m33 && restraining(world)) return;
   const paused = pausedChannel(world);
   o.channels.forEach((c, i) => {
     if (c.phase === ChannelPhase.Done || c.phase === ChannelPhase.Closed) return;
@@ -186,6 +205,8 @@ export function stepChannels(world: World): void {
       const ok = !!f && !f.ko && WORKING_STATES.includes(f.state) && !nonCombatant(f);
       if (!ok) {
         if (c.phase === ChannelPhase.Working) {
+          // M33a: an interrupted commit disables its asset for good.
+          if (d.asset !== undefined) assetInterrupted(world, d.asset);
           c.stops += 1;
           c.readyAt = world.frame + d.cooldown;
           objectiveLog(world, ObjEvent.ChannelStopped, i, c.actor);
@@ -208,6 +229,8 @@ export function stepChannels(world: World): void {
     }
     // Idle: offer it to the nearest free enemy (lowest id on a tie) not working another.
     if (world.frame < c.readyAt) return;
+    // M33a (§10.3): at most one Reedwater channel at a time solo, two in co-op.
+    if ((d.asset !== undefined || d.zone !== undefined) && reedwaterBusy(world)) return;
     const busy = new Set(o.channels.map((x) => x.actor));
     let best: Fighter | null = null;
     let bestD = 0;
@@ -242,7 +265,9 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
   const d = defs.channels[i]!;
   const c = o.channels[i]!;
   const tx =
-    d.breakable !== undefined
+    d.asset !== undefined || d.zone !== undefined
+      ? fx(d.x) + fx(60)
+      : d.breakable !== undefined
       ? (namedBreakable(world, d.breakable)?.x ?? fx(d.x))
       : d.unit
         ? o.units[d.target]!.x
@@ -259,6 +284,17 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
   f.state = MoveState.Idle;
   face(f, tx);
   return true;
+}
+
+/** Reedwater channels (assets, zones) in progress have reached the solo or co-op limit. */
+function reedwaterBusy(world: World): boolean {
+  const defs = objectiveDefs(world)!.channels;
+  const live = world.objectives!.channels.filter((c, i) => {
+    const d = defs[i]!;
+    const m33 = d.asset !== undefined || d.zone !== undefined;
+    return m33 && (c.phase === ChannelPhase.Approach || c.phase === ChannelPhase.Working);
+  }).length;
+  return live >= (livingHeroes(world).length >= 2 ? 2 : 1);
 }
 
 /** Share (0–1000) of a channel's tell done, for the HUD. */

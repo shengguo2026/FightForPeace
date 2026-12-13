@@ -416,7 +416,7 @@ function CodedSoundsPanel() {
         >
           {SFX_GROUPS.map((g) => (
             <option value={g.group}>
-              {g.stage === 0 ? 'all stages' : `Stage ${g.stage}`} · {g.group}
+              {g.label ?? (g.stage === 0 ? 'all stages' : `Stage ${g.stage}`)} · {g.group}
             </option>
           ))}
         </select>
@@ -473,12 +473,15 @@ function ArenaPanel({ state, actions }: { state: LabState; actions: LabActions }
     })),
     // M27: the Stage 3 rooms run at all five difficulties (the roles' gates need them);
     // M31a: and the Stage 4 rooms (the Convoy Breaker is Extreme, the Counter Grappler
-    // Ultimate); M32a: and the Stage 5 rooms.
+    // Ultimate); M32a: and the Stage 5 rooms; M33a: and the Reedwater rooms.
     ...arenaNames().map((a) => ({
       ...a,
       beats: [] as string[],
       allDifficulties:
-        a.id.startsWith('lab-m27-') || a.id.startsWith('lab-m31-') || a.id.startsWith('lab-m32-'),
+        a.id.startsWith('lab-m27-') ||
+        a.id.startsWith('lab-m31-') ||
+        a.id.startsWith('lab-m32-') ||
+        a.id.startsWith('lab-m33-'),
     })),
   ];
   const isPursuit = CORRIDORS.some((c) => c.id === pick.arena);

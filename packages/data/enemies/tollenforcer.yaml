@@ -1,0 +1,82 @@
+# Toll Enforcer (Reedwater spec §10.2, M33a plan decision 7): built from the M19 escort: a
+# rectangular crate-lid shield (finite gear, M24 E5) on the left forearm, a short toll baton,
+# guard and shove; one warned intimidation channel against a civilian zone (the Lab room
+# authors it). Heavy and stubborn, never cruel. Custody: group (surrender, seated, led off).
+# Sheets: IDLE_v2 (0 shield up, 1 tapping the rim, 2 planted, 3 shove feint, 4 glance, 5 shield
+# up), ATTACK (0 shield up, 1 baton crack, 2 shield shove, 3 shield bash, 4 low baton swing,
+# 5 shield up), INTIMIDATE, HIT (0 high, 1 body, 2 down, 3 surrender, 4 group custody,
+# 5 standing restrained), WALK, FLEE. Easy+. M33a candidates.
+id: tollenforcer
+name: Toll Enforcer
+bodyWidth: 80
+actions:
+  - id: toll-crack
+    name: Baton Crack
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shield-shove
+    name: Shield Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 26
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shield-bash
+    name: Shield Bash
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: toll-low
+    name: Low Baton Swing
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 34 }
+    damage: 30
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 12, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 360
+  walk: { x: 2.5, z: 2 }
+  perception: 6
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
+  weapons: never
+  firearms: false
+  custody: group
+  gear:
+    - { id: crate-shield, name: Crate-Lid Shield, guard: 140, benefit: front, stagger: 50 }
+  attacks:
+    - { action: toll-crack, threat: 12, cooldown: 80 }
+    - { action: shield-shove, threat: 10, cooldown: 110 }
+    - { action: shield-bash, threat: 14, cooldown: 160 }
+    - { action: toll-low, threat: 12, cooldown: 140, minDifficulty: medium }
+variants:
+  - id: tollenforcer-elite
+    name: Toll Enforcer Veteran
+    minDifficulty: hard
+    health: 400

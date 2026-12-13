@@ -16,6 +16,9 @@ export function familyOf(id: string): string {
   const p = id.split('.');
   if (p[0] === 'hero') return p[2] === 's3' ? `hero.${p[1]}.s3` : `hero.${p[1]}`;
   if (p[0] === 'enemy') return `enemy.${p[1]}`;
+  // M33a: the Reedwater people and props (28 sheets, a quarter more core pixels) load with
+  // the first Reedwater room, not at start (lesson M1; requested by StageScene.requestRoster).
+  if (p[1]?.startsWith('rw-')) return 'rw';
   return 'core';
 }
 

@@ -758,3 +758,46 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the HUD ledger strip cut 120 px squares from the 768 × 512 icon sheet; the icons are about 110 px wide with 5 px gaps, so each square showed a sliver of its neighbour (the thin bar between the first two icons in Guo's screenshot).
 - **Fix:** every icon has its measured box (from the alpha channel), scaled so its longer side is 36 px.
 - **Rule:** when the game cuts icons from an AI-made sheet, measure each icon's alpha box at import and store those boxes; never assume an even grid.
+
+## AA · Found while building M33a (Reedwater systems)
+
+### AA1 · A state that holds the room must be visible to the room on the frame it starts
+
+- **What happened:** a key target knocked to Health 0 passes through Launched and Down before it settles into Surrender, and only then does the custody step record it. The encounter ran first in the frame, found no fighting enemy and no unfinished custody, and cleared the room: the lieutenant lay on the floor while the room counted as won.
+- **Caught:** the M33a sim test *Health 0 alone never completes custody*.
+- **Fix:** `custodyOwed` holds the encounter while a key custody kit is down but not yet in custody, in addition to `custodyPending` for the unfinished records.
+- **Rule:** when a new system decides whether a room may end, check it against the order of the frame (encounter before AI before the new system's step) and against every in-between state (falling, launched, grabbed), not only the settled one.
+
+### AA2 · A tool drawn on another weapon's sheets needs that hero's cell order
+
+- **What happened:** the Mooring Hook draws on each hero's hookstaff sheet (`art`), but Lin Lan's HOOKSTAFF sheet orders its cells differently from the founders' (her cell 0 is the pick-up, 1 the ready stance), so one pose table would have shown her picking the hook up whenever she stood.
+- **Fix:** per-hero overrides (`HERO_WEAPON_POSES`, `HERO_STANCE`) before the shared table; the platform test checks every hero's idle, walk and every tool action.
+- **Rule:** before mapping a weapon to an existing sheet name, read each hero's prompt for that sheet: the same name does not promise the same cells.
+
+### AA3 · Phase A scale check for M33a (lesson W2)
+
+- Lin Lan fitted from idle cell 0 to 0.97 × Mountain (287 px), Cassian to 1.05 (311 px), Grandpa Yu and He Ping to 0.92 (272 px), everyone else to Mountain's 296 px. `fit_head_scale.py` over Lin, Cassian and the lieutenants put seven of Lin's sheets and Nadia's attack 6 to 15 % off by head size; their scales are in `size_fixes.py`. Profile walks and runs were left alone (lesson B5). The in-game screenshots are Guo_tests M33a step 3.
+
+### AA4 · A restrained body never slides on a still picture
+
+- **What happened:** the six band roles (Toll Enforcer and the rest) surrendered, sat strapped, then stood and "left with the Council" on their flee run. They have no restrained walk sheet (only the lieutenants and Cassian have CUSTODY-WALK), so the picker held the standing-to-be-led cell while the body slid off the screen: wrists strapped, legs not moving (Guo, M33a step 10, 2026-12-13).
+- **Fix:** group custody ends seated and strapped (`GroupSeated`) where they sat, until the room ends; no walk-off. `GroupLeaving` stays in the enum (encoded numbers never change) but is no longer entered. The sim test checks they stay put for ten seconds.
+- **Rule:** before a system moves a body across the floor, name the walking picture it will use for that exact state (hands free, hands strapped, carried, riding). No sheet for it means the body does not move: it stays, or it leaves off screen behind a cut. The same holds for Medicine Road (MR-15), which copies RW-19.
+
+### AA5 · Every floor marker says what it is and what to do
+
+- **What happened:** Cassian's emergency gate drew the generic winch ring (a yellow oval and a dark crank pip) with no words, and it stayed after Cassian was already in custody. Guo could not tell what it was for (M33a step 19). In the same build the Toll Enforcer's intimidation label showed the raw key `m25.channel.intimidate`, because channel labels are built from the kind and the new kinds had no lines.
+- **Fix:** the gate ring now carries "Emergency gate" and "Cassian may run here to close it: hit him while he works it" (then "Hit Cassian now to stop the gate!" while he works it), has no crank pip, and goes once he is down. The intimidate, relay and winch channel lines exist in all three languages, and `tests/lint/m33-text.test.ts` checks every channel kind in the M33 rooms and the gate words.
+- **Rule:** a ring, oval or marker on the floor is never shown bare: it carries its name and the player's action, and disappears with the thing it belongs to. A label key built from data (`prefix.${kind}`) gets a test that walks the data and checks the catalogue, because the `as TextId` cast hides a missing line from the compiler.
+
+### AA6 · A per-hero map lists every playable hero, not the ones the milestone is about
+
+- **What happened:** the Mooring Hook and the Restraint Baton draw on each hero's hookstaff and baton sheets through `art`, which listed the four founders and Lin Lan. Sheng Guo and Liang Zhen (the Stage 5 heroes, also playable in the Lab) have both sheets, but without an `art` entry they held the hook as a loose prop beside their plain idle (Guo, M33a, 2026-12-13). The relay ring in the same build was labelled only "Done".
+- **Fix:** `art` lists all seven playable heroes; the platform test walks founders, Lin Lan, Sheng Guo and Liang Zhen in both outfits. The relay, winch and market rings now say what they are before ("Relay box: stop anyone who works it") and what happened after ("Relay used: reinforcements called", "Relay disabled").
+- **Rule:** a table keyed by hero is checked against `PICKABLE_HEROES` plus every guest hero, never typed from the milestone's cast list.
+
+### AA7 · A sheet first used by a new tool gets the cell-border check again
+
+- **What happened:** Liang Zhen's and Sheng Guo's HOOKSTAFF sheets (and Liang's BATON) were imported with the Stage 5 kit but never drawn until the Mooring Hook used them (AA6). In the throw and the long sweep the hook reaches past the cell border, so the grid cut showed a sliver of the neighbouring pose beside Liang's attack (Guo, M33a, 2026-12-13).
+- **Fix:** `repack_cells.py` gives every piece back to its own cell (Liang's hookstaff at 0.82, Sheng's at 0.84, Liang's baton at 1.0); the scales in `size_fixes.py` undo the shrink (1.235, 1.049), the `_fit` files are in Pictures and named in `import_art.APPROVED`. No cell of the three has a pixel on its border now.
+- **Rule:** when a milestone starts drawing an existing sheet for the first time, run the cell-border check on it (alpha on the outer column or row of any cell) as if it were new art.

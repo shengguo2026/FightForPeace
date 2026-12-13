@@ -184,6 +184,69 @@ mounts:
     tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
     hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
 
+  # M33a (Reedwater §14.4, §18.2, plan decision 15): the toll band's motorbikes. Enemy-only
+  # rows of the catalogue (their numbers in play are the riders' profiles' `mount`); a rider
+  # is set down safely at zero Stability and the riderless bike is scenery that never moves.
+  # Never a crash, a river fall or a vehicle a hero can take. STEADYRIDE reports Not
+  # Applicable for them (§26.4).
+  - id: rw-cassian-bike
+    name: Cassian's Motorbike
+    plates: [RW-01, RW-01]
+    kind: bike
+    atZero: dismount
+    fallback: 3
+    speed: { base: 9, min: 5, max: 12, accel: 0.2, brake: 0.35 }
+    steer: 6
+    laneDrift: 1
+    assistDrift: 3
+    stability: 200
+    recover: { delay: 150, every: 6, amount: 1 }
+    wobble: 18
+    impact: { barrier: 20, gate: 25, push: 60 }
+    crash: 60
+    protect: 120
+    rescue: { window: 180, x: 220, z: 140, restore: 40 }
+    tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
+    hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
+  - id: rw-interceptor-bike
+    name: Interceptor Motorbike
+    plates: [RW-07, RW-09]
+    kind: bike
+    atZero: dismount
+    fallback: 3
+    speed: { base: 8, min: 5, max: 11, accel: 0.2, brake: 0.35 }
+    steer: 6
+    laneDrift: 1
+    assistDrift: 3
+    stability: 110
+    recover: { delay: 150, every: 6, amount: 1 }
+    wobble: 18
+    impact: { barrier: 20, gate: 25, push: 60 }
+    crash: 60
+    protect: 120
+    rescue: { window: 180, x: 220, z: 140, restore: 40 }
+    tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
+    hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
+  - id: rw-captain-bike
+    name: Captain's Motorbike
+    plates: [RW-03, RW-03]
+    kind: bike
+    atZero: dismount
+    fallback: 3
+    speed: { base: 9, min: 5, max: 12, accel: 0.2, brake: 0.35 }
+    steer: 6
+    laneDrift: 1
+    assistDrift: 3
+    stability: 150
+    recover: { delay: 150, every: 6, amount: 1 }
+    wobble: 18
+    impact: { barrier: 20, gate: 25, push: 60 }
+    crash: 60
+    protect: 120
+    rescue: { window: 180, x: 220, z: 140, restore: 40 }
+    tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
+    hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
+
 roadRider:
   id: road-rider
   name: Road Rider
@@ -703,6 +766,80 @@ heroes:
         stability: 80,
         guard: 120,
         evade: { from: 1, to: 64 },
+      }
+  # M33a (Reedwater §34.1, RW-1): Lin Lan's compact mounted mapping (Ripple Pass and Reed
+  # Kick, Ford Hop and Reed Lean, Wake Pass, Open Passage Ride). Her horse and motorbike
+  # sheets are imported in M33c; until then she rides drawn as in the Lab. Candidates.
+  lin-lan:
+    - {
+        id: ripple-pass,
+        name: Ripple Pass,
+        slot: neutral,
+        startup: 6,
+        active: 3,
+        recovery: 12,
+        reach: { x: 130, z: 105 },
+        damage: 30,
+        stability: 34,
+        meter: 55,
+      }
+    - {
+        id: reed-kick,
+        name: Reed Kick,
+        slot: directional,
+        startup: 9,
+        active: 5,
+        recovery: 17,
+        reach: { x: 150, near: 50, far: 200 },
+        damage: 38,
+        stability: 40,
+        meter: 65,
+        miss: 28,
+      }
+    - {
+        id: ford-hop,
+        name: Ford Hop,
+        slot: hop,
+        startup: 0,
+        active: 0,
+        recovery: 3,
+        evade: { from: 2, to: 13 },
+      }
+    - {
+        id: reed-lean,
+        name: Reed Lean,
+        slot: lean,
+        startup: 0,
+        active: 12,
+        recovery: 12,
+        evade: { from: 1, to: 12 },
+        restore: 16,
+      }
+    - {
+        id: wake-pass,
+        name: Wake Pass,
+        slot: special,
+        startup: 14,
+        active: 6,
+        recovery: 20,
+        reach: { x: 165, z: 110 },
+        damage: 46,
+        stability: 46,
+        meter: 60,
+        seek: threat,
+      }
+    - {
+        id: open-passage-ride,
+        name: Open Passage Ride,
+        slot: ultimate,
+        startup: 18,
+        active: 26,
+        recovery: 16,
+        radius: 760,
+        damage: 85,
+        stability: 80,
+        guard: 130,
+        evade: { from: 1, to: 62 },
       }
 
 # The greybox Guided Pursuit Corridor (Segment 1's teaching pursuit in miniature): the

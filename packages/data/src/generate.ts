@@ -405,6 +405,20 @@ const BossPhase = T.Object(
     withdraw: T.Optional(T.Boolean()),
     /** M32: the phase's device is worked only at or below this Health percent. */
     deviceBelow: T.Optional(T.Integer({ minimum: 1, maximum: 99 })),
+    /**
+     * M33a (Reedwater §18.2): a mounted phase that reaches the barrier after `passes` lane
+     * passes with Stability left (the motorbike asset Used); `entry` is the counterable deck
+     * entry the next phase opens with once.
+     */
+    barrier: T.Optional(
+      T.Object(
+        {
+          passes: T.Integer({ minimum: 1, maximum: 20 }),
+          entry: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+        },
+        { additionalProperties: false },
+      ),
+    ),
     /** M19: Scorched Claim, a bounded low-Health objective behaviour (no phase, no refill). */
     scorch: T.Optional(
       T.Object(
@@ -559,6 +573,28 @@ const Profile = T.Object(
     ),
     /** M24: never a target and never fights (custody targets, bystanders). */
     noncombatant: T.Optional(T.Boolean()),
+    /**
+     * M33a (Reedwater §11): 'key' targets (lieutenants, Cassian) go through the live-custody
+     * pipeline (Resolve break, restraint, assessment, documentation, handoff); 'group' band
+     * roles surrender and leave in group custody (RW-19). Health 0 never removes either.
+     */
+    custody: T.Optional(T.Union([T.Literal('key'), T.Literal('group')])),
+    /** M33a: a key target's Resolve (lieutenants; a boss uses its phases' Resolve). */
+    resolve: T.Optional(T.Integer({ minimum: 1, maximum: 10000 })),
+    /**
+     * M33a (Reedwater §30.3): one warned escape run toward an asset below `below` % Health
+     * (interruptible, never leaving the arena).
+     */
+    escape: T.Optional(
+      T.Object(
+        {
+          below: T.Integer({ minimum: 1, maximum: 99 }),
+          asset: T.Union([T.Literal('relay'), T.Literal('winch')]),
+          warn: T.Integer({ minimum: 10, maximum: 600 }),
+        },
+        { additionalProperties: false },
+      ),
+    ),
     weapons: T.Union([T.Literal('never'), T.Literal('opportunistic'), T.Literal('preferred')]),
     group: T.Optional(
       T.Object(
@@ -618,7 +654,12 @@ export const HeroSchema = T.Object(
      * stage `roster:`, the Stage 5 Remix and (after the first Stage 5 clear) Academy Free
      * Practice. Absent: an ordinary hero.
      */
-    access: T.Optional(T.Literal('historical')),
+    access: T.Optional(T.Union([T.Literal('historical'), T.Literal('guest')])),
+    /**
+     * M33a (Reedwater plan decision 2, review 19 check 2): the package a guest hero belongs
+     * to (`access: guest`); offered there in every state and elsewhere only once unlocked.
+     */
+    guest: T.Optional(T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
     /** M32a: the hero's Health maximum (default 1000, the founders' value). */
     health: T.Optional(T.Integer({ minimum: 100, maximum: 5000 })),
     actions: T.Array(Action, { minItems: 1, maxItems: 48 }),
@@ -757,6 +798,35 @@ export const WeaponSchema = T.Object(
     ),
     /** M32: its strikes never damage protected, objective or required property (work axe). */
     spares: T.Optional(T.Boolean()),
+    /**
+     * M33a (review 19 reading a): hero id -> the weapon whose *sheets* draw that hero with this
+     * one (presentation only: the actions stay this weapon's own, never encoded).
+     */
+    art: T.Optional(
+      T.Record(
+        T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+        T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+      ),
+    ),
+    /**
+     * M33a (Reedwater §15.2): targets its hits and pulls never reach; the strike stops before
+     * damage with the fallback reaction (the tool glances off).
+     */
+    never: T.Optional(
+      T.Array(
+        T.Union([
+          T.Literal('civilian'),
+          T.Literal('custody'),
+          T.Literal('boss'),
+          T.Literal('mount'),
+          T.Literal('ferry'),
+          T.Literal('protected'),
+        ]),
+        { maxItems: 6 },
+      ),
+    ),
+    /** M33a: scenery tags its strikes pull (the Mooring Hook: light barriers, lines, cargo). */
+    pulls: T.Optional(T.Array(T.String({ pattern: '^[a-z][a-z0-9-]*$' }), { maxItems: 8 })),
     /** Heavy weapon: what the holder cannot do and its walk speed (percent). */
     restrict: T.Optional(
       T.Object(
@@ -926,6 +996,8 @@ export function loadHero(
       problems.push(`"${a.id}": only aerial actions use landing recovery`);
   }
   if (kind === 'hero' && hero.profile) problems.push('only enemy kits have an AI profile');
+  if ((hero.access === 'guest') !== Boolean(hero.guest))
+    problems.push('a guest hero (and only one) names its package with `guest`');
   if (kind === 'enemy' && (hero.access || hero.health !== undefined))
     problems.push('access and health are hero fields (enemy kits use profile.health)');
   if (hero.variants && !hero.profile) problems.push('variants need a base profile');
@@ -1076,6 +1148,11 @@ function profileProblems(p: ProfileYaml, ids: ReadonlySet<string>): string[] {
       out.push(`phase "${ph.name}" requires a dismount but has no mount`);
   }
   if (p.rival && p.boss) out.push('a boss uses phases, not a rival floor');
+  if (p.custody === 'key' && !p.boss && !p.resolve) out.push('a key custody target needs resolve');
+  if (p.escape && p.custody !== 'key') out.push('only a key custody target makes an escape run');
+  for (const ph of p.boss?.phases ?? [])
+    if (ph.barrier && !ids.has(ph.barrier.entry))
+      out.push(`phase "${ph.name}" barrier entry "${ph.barrier.entry}" is not in the kit`);
   return out;
 }
 
@@ -1179,6 +1256,9 @@ export function compileProfile(p: ProfileYaml): unknown {
       : null,
     rival: p.rival ?? null,
     noncombatant: p.noncombatant ?? false,
+    ...(p.custody ? { custody: p.custody } : {}),
+    ...(p.resolve ? { resolve: p.resolve } : {}),
+    ...(p.escape ? { escape: { ...p.escape } } : {}),
     boss: p.boss
       ? {
           flinchCap: p.boss.flinchCap,
@@ -1213,6 +1293,7 @@ export function compileProfile(p: ProfileYaml): unknown {
             require: ph.require ?? 'none',
             ...(ph.withdraw ? { withdraw: true } : {}),
             ...(ph.deviceBelow ? { deviceBelow: ph.deviceBelow } : {}),
+            ...(ph.barrier ? { barrier: { ...ph.barrier } } : {}),
           })),
         }
       : null,
@@ -1284,7 +1365,12 @@ const Spot = T.Object({ x: T.Integer(), z: T.Integer() }, { additionalProperties
 const Devices = T.Array(
   T.Object(
     {
-      kind: T.Union([T.Literal('winch'), T.Literal('broken-wagon')]),
+      kind: T.Union([
+        T.Literal('winch'),
+        T.Literal('broken-wagon'),
+        /** M33a: Cassian's one emergency-gate attempt (The Last Tollgate). */
+        T.Literal('emergency-gate'),
+      ]),
       x: T.Integer(),
       z: T.Integer(),
       count: T.Integer({ minimum: 1, maximum: 20 }),
@@ -1323,6 +1409,11 @@ const Waves = T.Array(
         { minItems: 1, maxItems: 8 },
       ),
       next: T.Optional(T.Integer({ minimum: 0, maximum: 8 })),
+      /**
+       * M33a (Reedwater §9.3): the eligible point where a Used asset's reserved consequence
+       * is consumed (once) as this wave starts.
+       */
+      consequence: T.Optional(T.Union([T.Literal('relay'), T.Literal('winch')])),
     },
     { additionalProperties: false },
   ),
@@ -1935,6 +2026,11 @@ const ArenaObjectives = T.Object(
             cooldown: T.Integer({ minimum: 0, maximum: 3600 }),
             /** Enemy kits that may work it (empty: any enemy). */
             kits: T.Optional(T.Array(KitId, { maxItems: 8 })),
+            /**
+             * M33a (Reedwater §9.2): the only kits that may commit an escape asset (`target`
+             * names an arena asset); required there, and the channel's kits.
+             */
+            authority: T.Optional(T.Array(KitId, { minItems: 1, maxItems: 8 })),
           },
           { additionalProperties: false },
         ),
@@ -2016,6 +2112,10 @@ function objectiveProblems(
   for (const c of o?.channels ?? []) {
     if (!ids.includes(c.target) && !named.includes(c.target))
       out.push(`${id}: a channel targets unknown "${c.target}"`);
+    // M33a: an escape asset is committed only by its authority.
+    if (ASSET_IDS.includes(c.target as never) && !c.authority)
+      out.push(`${id}: the channel against asset "${c.target}" needs an authority list`);
+    if (c.authority && c.kits) out.push(`${id}: a channel has kits or an authority, not both`);
     if (c.x > width) out.push(`${id}: a channel lies outside the arena`);
   }
   if (g) {
@@ -2038,10 +2138,15 @@ function objectiveProblems(
   return out;
 }
 
+/** M33a: the Escape-Network Ledger's assets (Reedwater §9). Indices are encoded. */
+const ASSET_IDS = ['relay', 'winch', 'motorbike'] as const;
+
 function convertObjectives(
   o: Static<typeof ArenaObjectives>,
   kits: readonly string[],
   named: readonly string[] = [],
+  assets: readonly string[] = [],
+  zones: readonly string[] = [],
 ): unknown {
   const units = o.units ?? [];
   const cases = o.cases ?? [];
@@ -2065,17 +2170,22 @@ function convertObjectives(
       const kase = cases.findIndex((x) => x.id === c.target);
       // M32: a channel against a named breakable (torch saboteurs against structures).
       const breakable = unit < 0 && kase < 0 ? named.indexOf(c.target) : -1;
+      // M33a: a channel against an escape asset or a civilian zone.
+      const asset = unit < 0 && kase < 0 && breakable < 0 ? assets.indexOf(c.target) : -1;
+      const zone = unit < 0 && kase < 0 && breakable < 0 ? zones.indexOf(c.target) : -1;
       return {
         unit: unit >= 0,
         target: unit >= 0 ? unit : kase,
         ...(breakable >= 0 ? { breakable } : {}),
+        ...(asset >= 0 ? { asset: ASSET_IDS.indexOf(c.target as never) } : {}),
+        ...(zone >= 0 ? { zone } : {}),
         kind: c.kind,
         x: c.x,
         z: c.z,
         tell: c.tell,
         start: c.start ?? 0,
         cooldown: c.cooldown,
-        kits: (c.kits ?? []).filter((k) => kits.includes(k)),
+        kits: (c.authority ?? c.kits ?? []).filter((k) => kits.includes(k)),
       };
     }),
   };
@@ -2182,6 +2292,76 @@ export const ArenaSchema = T.Object(
                 { additionalProperties: false },
               ),
               { maxItems: 4 },
+            ),
+          ),
+          /**
+           * M33a (Reedwater §9): the Escape-Network Ledger's assets in this room; hostile
+           * channels name them as `target` with an `authority` list.
+           */
+          assets: T.Optional(
+            T.Array(
+              T.Object(
+                {
+                  id: T.Union([T.Literal('relay'), T.Literal('winch'), T.Literal('motorbike')]),
+                  x: T.Integer({ minimum: 0, maximum: 7680 }),
+                  z: T.Integer({ minimum: 0, maximum: 2000 }),
+                },
+                { additionalProperties: false },
+              ),
+              { maxItems: 3 },
+            ),
+          ),
+          /**
+           * M33a (Reedwater §10, review 19 reading b): civilian zones. Two story actors wait
+           * (Occupied), evacuate along `route` (`start` frames after the first wave) to the
+           * protected `boundary` (Cleared); `timeout` frames after the start they are snapped
+           * there without a disruption.
+           */
+          zones: T.Optional(
+            T.Array(
+              T.Object(
+                {
+                  id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+                  kits: T.Tuple([KitId, KitId]),
+                  x: T.Integer({ minimum: 0, maximum: 7680 }),
+                  z: T.Integer({ minimum: 0, maximum: 2000 }),
+                  start: T.Integer({ minimum: 0, maximum: 7200 }),
+                  speed: T.Number({ exclusiveMinimum: 0, maximum: 20 }),
+                  route: T.Array(
+                    T.Object(
+                      {
+                        x: T.Integer({ minimum: 0, maximum: 7680 }),
+                        z: T.Integer({ minimum: 0, maximum: 2000 }),
+                      },
+                      { additionalProperties: false },
+                    ),
+                    { minItems: 1, maxItems: 8 },
+                  ),
+                  timeout: T.Integer({ minimum: 60, maximum: 7200 }),
+                },
+                { additionalProperties: false },
+              ),
+              { maxItems: 3 },
+            ),
+          ),
+          /**
+           * M33a (Reedwater §11): the room's custody anchor (where a key target in custody is
+           * set if its place becomes invalid) and where the Council officer and medic enter.
+           */
+          custody: T.Optional(
+            T.Object(
+              {
+                anchor: T.Object(
+                  {
+                    x: T.Integer({ minimum: 0, maximum: 7680 }),
+                    z: T.Integer({ minimum: 0, maximum: 2000 }),
+                  },
+                  { additionalProperties: false },
+                ),
+                officer: KitId,
+                medic: KitId,
+              },
+              { additionalProperties: false },
             ),
           ),
         },
@@ -2584,7 +2764,23 @@ function convertArenas(
       if ((st.kind === 'cover') !== Boolean(st.cover))
         problems.push(`${a.id}: a cover station (and only one) has a cover`);
     const named = (sc?.breakables ?? []).map((b) => b.id ?? '');
-    problems.push(...objectiveProblems(a.id, a.width, a.objectives, a.grade, named));
+    // M33a: channels may also target the room's assets and civilian zones.
+    const assetIds = (a.assets ?? []).map((x) => x.id as string);
+    const zoneIds = (a.zones ?? []).map((z) => z.id);
+    problems.push(
+      ...objectiveProblems(a.id, a.width, a.objectives, a.grade, [
+        ...named,
+        ...assetIds,
+        ...zoneIds,
+      ]),
+    );
+    if (new Set(assetIds).size !== assetIds.length) problems.push(`${a.id}: an asset repeats`);
+    for (const z of a.zones ?? [])
+      for (const k of z.kits)
+        if (!kits.includes(k)) problems.push(`${a.id}: zone "${z.id}" names unknown kit "${k}"`);
+    if (a.custody)
+      for (const k of [a.custody.officer, a.custody.medic])
+        if (!kits.includes(k)) problems.push(`${a.id}: the custody team names unknown kit "${k}"`);
     for (const ac of a.actors ?? [])
       if (!kits.includes(ac.kit))
         problems.push(`${a.id}: a story actor names unknown kit "${ac.kit}"`);
@@ -2628,6 +2824,7 @@ function convertArenas(
         ...(e.phase ? { phase: e.phase } : {}),
         ...(e.resume ? { resume: true } : {}),
       })),
+      ...(w.consequence ? { consequence: ASSET_IDS.indexOf(w.consequence) } : {}),
     })),
     substitutions: (a.substitutions ?? []).map((s) => ({
       from: s.from,
@@ -2643,6 +2840,8 @@ function convertArenas(
           a.objectives,
           kits,
           (a.scenery?.breakables ?? []).map((b) => b.id ?? ''),
+          (a.assets ?? []).map((x) => x.id as string),
+          (a.zones ?? []).map((z) => z.id),
         )
       : null,
     grade: a.grade ? convertArenaGrade(a.grade) : null,
@@ -2669,6 +2868,24 @@ function convertArenas(
           })),
         }
       : {}),
+    ...(a.assets
+      ? { assets: a.assets.map((x) => ({ id: ASSET_IDS.indexOf(x.id), x: x.x, z: x.z })) }
+      : {}),
+    ...(a.zones
+      ? {
+          zones: a.zones.map((z) => ({
+            id: z.id,
+            kits: [...z.kits],
+            x: z.x,
+            z: z.z,
+            start: z.start,
+            speed: z.speed,
+            route: z.route.map((p) => ({ x: p.x, z: p.z })),
+            timeout: z.timeout,
+          })),
+        }
+      : {}),
+    ...(a.custody ? { custody: { ...a.custody, anchor: { ...a.custody.anchor } } } : {}),
   }));
 }
 
@@ -2988,6 +3205,7 @@ export function compileHero(hero: HeroYaml, kind: 'hero' | 'enemy' = 'hero'): un
     tags: [...(hero.tags ?? [])].sort(),
     // M32a: only historical heroes carry these (every earlier kit compiles as before).
     ...(hero.access ? { access: hero.access } : {}),
+    ...(hero.guest ? { guest: hero.guest } : {}),
     ...(hero.health !== undefined ? { health: hero.health } : {}),
     actions: hero.actions.map((a) =>
       compileAction(a, index, hero.actions, `${kind}.${hero.id}.pose.${a.category}.${a.id}`),
@@ -3141,6 +3359,11 @@ export function compileWeapon(w: WeaponYaml): unknown {
       ? { as: Object.fromEntries(Object.entries(w.as).sort(([a], [b]) => a.localeCompare(b))) }
       : {}),
     ...(w.spares ? { spares: true } : {}),
+    ...(w.art
+      ? { art: Object.fromEntries(Object.entries(w.art).sort(([a], [b]) => a.localeCompare(b))) }
+      : {}),
+    ...(w.never ? { never: [...w.never] } : {}),
+    ...(w.pulls ? { pulls: [...w.pulls] } : {}),
     restrict: {
       jump: w.restrict?.jump ?? false,
       grab: w.restrict?.grab ?? false,
@@ -4976,6 +5199,11 @@ export const FROZEN_STAGES = ['stage1.yaml', 'stage2.yaml'] as const;
 export const FROZEN_LATE_STAGES = ['stage3.yaml', 'storm.yaml'] as const;
 /** M32: stage files loaded after the M31 Lab rooms and before the M32 Lab rooms (frozen). */
 export const STAGES_AFTER_M31 = ['stage4.yaml'] as const;
+/**
+ * M33a: stage files loaded after the M32 Lab rooms and before the M33 Lab rooms (frozen);
+ * stage files added since (Reedwater onwards) load after the M33 rooms.
+ */
+export const STAGES_AFTER_M32 = ['stage5.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -5174,6 +5402,8 @@ const ROSTER_ORDER = [
   'fire.yaml',
   'young-sheng-guo.yaml',
   'liang-zhen.yaml',
+  // M33a (Reedwater plan decision 1): Lin Lan, the guest hero of No Escape at Reedwater.
+  'lin-lan.yaml',
 ];
 function order(file: string): number {
   const i = ROSTER_ORDER.indexOf(file);
@@ -5225,6 +5455,14 @@ export function generate(
       if (!heroIds.includes(hero)) problems.push(`${w.id}: as names unknown hero "${hero}"`);
       if (!weaponYaml.some((x) => x.id === other && x.id !== w.id))
         problems.push(`${w.id}: as names unknown weapon "${other}"`);
+    }
+  // M33a: `art` names a roster hero and another known weapon (its sheets only).
+  for (const w of weaponYaml)
+    for (const [hero, other] of Object.entries(w.art ?? {})) {
+      if (!heroIds.includes(hero)) problems.push(`${w.id}: art names unknown hero "${hero}"`);
+      if (!weaponYaml.some((x) => x.id === other && x.id !== w.id))
+        problems.push(`${w.id}: art names unknown weapon "${other}"`);
+      if (w.as?.[hero]) problems.push(`${w.id}: ${hero} has both as and art`);
     }
   for (const k of enemyYaml) {
     // M19: an armed profile spawns with its weapon; its attacks may use the weapon's actions.
@@ -5414,7 +5652,22 @@ export function generate(
         weaponYaml.map((w) => w.id),
       ),
     );
-  for (const f of newer) loadLate(f);
+  // M33a: Stage 5 stays right after the M32 rooms; the M33 Lab rooms follow it and later
+  // stage files (reedwater.yaml in M33b) load after those (append only, lesson G1).
+  const afterM32 = newer.filter((f) => STAGES_AFTER_M32.includes(basename(f) as never));
+  const newest = newer.filter((f) => !STAGES_AFTER_M32.includes(basename(f) as never));
+  for (const f of afterM32) loadLate(f);
+  const lab33 = encounters ? join(encounters, 'lab-m33.yaml') : null;
+  if (lab33 && existsSync(lab33))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab33, 'utf8'),
+        kitIds,
+        'lab-m33.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
+  for (const f of newest) loadLate(f);
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])
     if (a.injury && !(heroIds.includes(a.injury.injured) && heroIds.includes(a.injury.successor)))

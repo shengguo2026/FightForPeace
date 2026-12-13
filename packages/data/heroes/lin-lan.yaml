@@ -1,0 +1,469 @@
+# Lin Lan (林岚, 31), the Reed Warden: Reedwater spec §6, §34.1 (RW-1), review 17 §3. A
+# Council river warden from the ferry quarter. Circular footwork, redirection, short strikes
+# and Qinna joint control that ends in a controlled takedown or a seated hold; lower raw
+# damage than Mountain (about 0.85x), higher guard pressure (about 1.2x), strong at turning
+# enemies away from protected space. Never cruel: no flips, no supernatural or water effects.
+#
+# Guest hero (M33a plan decision 2, review 19 check 2): `access: guest` of the Reedwater
+# package. Offered in Reedwater and the Combat Lab (the systems test bench) in every state;
+# elsewhere only once her unlock fact is written (M33b) and her other sheets exist (M33c).
+# Story Mode and Chapter Challenge never offer her.
+#
+# Specials: `U` Whirlpool Guard (a circling forearm parry: a short catch window with no
+# armour, then a rising palm check), `Forward + U` Crossing Wake (a long circling step that
+# carries the target away along her lane; punishable on whiff), `Backward + U` Reed Warden's
+# Lock (catches an eligible strike into a wrist-and-elbow lock and a controlled takedown;
+# the failed catch keeps its long, visible recovery). Ultimate `H` Still Water, Open Passage
+# (a calm breath, a redirect, a palm and a circling sweep that separates everyone around her;
+# high Resolve pressure, moderate Health damage). Every number is an M33a Combat Lab
+# candidate (spec §32).
+id: lin-lan
+name: Lin Lan
+tags: [guest, warden, guardian]
+access: guest
+guest: reedwater
+health: 1000
+bodyWidth: 68
+actions:
+  - id: ripple-palm
+    name: Ripple Palm
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 5, active: 3, recovery: 9 }
+    hitbox: { x: 20, w: 96, y: 150, h: 90, depth: 32 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 18, push: 1.5 }
+    costs: { stun: 10, scale: 10, starter: 15, guard: 12 }
+    meter: 3
+    tags: [receiveStagger, grabAssistEligible]
+    links:
+      - { to: reed-elbow, category: chain, on: [hit, guard] }
+      - { to: eddy-step, category: chain, on: [hit, guard] }
+      - { to: heron-rise, category: chain, on: [hit, guard] }
+      - { to: ferry-line-pull, category: chain, on: [hit, guard] }
+
+  - id: reed-elbow
+    name: Reed Elbow
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 7, active: 3, recovery: 12 }
+    hitbox: { x: 20, w: 92, y: 140, h: 100, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 20, push: 2 }
+    costs: { stun: 12, scale: 10, guard: 14 }
+    meter: 4
+    tags: [grabAssistEligible]
+    moves:
+      - { from: 1, to: 7, forward: 1.5 }
+    links:
+      - { to: turning-tide, category: chain, on: [hit, guard] }
+      - { to: heron-rise, category: chain, on: [hit, guard] }
+      - { to: special, input: neutral, category: special, on: [hit, guard] }
+      - { to: grab, category: grab, on: [hit] }
+
+  # The finisher turns the target half a circle and sends it away from her lane.
+  - id: turning-tide
+    name: Turning Tide
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 10, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 112, y: 120, h: 140, depth: 40 }
+    damage: 58
+    reaction: { kind: knockback, hitstun: 26, push: 12 }
+    costs: { stun: 16, scale: 15, guard: 22 }
+    meter: 6
+    tags: [wallBounce, handoffStagger]
+    moves:
+      - { from: 1, to: 10, forward: 1 }
+    links:
+      - { to: ultimate, input: neutral, category: ultimate, on: [hit] }
+      - { to: dash, input: forward, category: dashBridge, on: [hit], premium: 25 }
+
+  # A circling step into the target's side: a palm that keeps her between it and the lane.
+  - id: eddy-step
+    name: Eddy Step
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 9, active: 4, recovery: 16 }
+    hitbox: { x: 15, w: 104, y: 110, h: 150, depth: 40 }
+    damage: 44
+    reaction: { kind: stagger, hitstun: 22, push: 3 }
+    costs: { stun: 13, scale: 12, guard: 18 }
+    meter: 5
+    tags: [receiveStagger, guardPressure]
+    moves:
+      - { from: 1, to: 12, forward: 5, depth: 1, depthFrom: input }
+    links:
+      - { to: grab, category: grab, on: [hit] }
+      - { to: reed-elbow, category: chain, on: [hit, guard] }
+      - { to: special, input: forward, category: special, on: [hit] }
+
+  # Retreating wrist turn: a whiff punish that turns the reaching arm aside.
+  - id: wrist-turn
+    name: Wrist Turn
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 7, active: 3, recovery: 13 }
+    hitbox: { x: 10, w: 110, y: 110, h: 130, depth: 32 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 20, push: 6 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 14 }
+    meter: 3
+    disarmPower: 40
+    tags: [receiveStagger, grabAssistEligible]
+    moves:
+      - { from: 1, to: 9, forward: -3 }
+    links:
+      - { to: ripple-palm, category: chain, on: [hit] }
+      - { to: turning-tide, category: chain, on: [punish] }
+
+  # Anti-air: a rising palm under the jumping attacker (a controlled launcher).
+  - id: heron-rise
+    name: Heron Rise
+    category: standing
+    input: { context: neutral, dir: up }
+    frames: { startup: 9, active: 4, recovery: 19 }
+    hitbox: { x: 15, w: 92, y: 110, h: 190, depth: 40 }
+    damage: 42
+    reaction: { kind: launch, hitstun: 30, push: 1.5, lift: 14 }
+    costs: { stun: 15, scale: 12, juggle: 30, guard: 12 }
+    meter: 5
+    tags: [handoffAirborne, receiveAirborne]
+    moves:
+      - { from: 1, to: 9, depth: -2, depthFrom: fixed }
+    links:
+      - { to: jump, input: neutral, category: jumpChase, on: [hit] }
+
+  # The heavy: both hands on the reaching arm, a hip turn and a pull past her.
+  - id: ferry-line-pull
+    name: Ferry-Line Pull
+    category: standing
+    input: { context: neutral, dir: down }
+    frames: { startup: 11, active: 5, recovery: 18 }
+    hitbox: { x: 15, w: 110, y: 120, h: 130, depth: 44 }
+    damage: 46
+    reaction: { kind: knockdown, hitstun: 30, push: 3, lift: 4 }
+    costs: { stun: 18, scale: 12, guard: 20 }
+    meter: 5
+    pull: 3
+    tags: [opensGroundWindow, handoffDown]
+    moves:
+      - { from: 1, to: 11, depth: 2, depthFrom: fixed }
+
+  - id: kingfisher-drop
+    name: Kingfisher Drop
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 5, active: 4, recovery: 8, landing: true }
+    hitbox: { x: 10, w: 98, y: -20, h: 140, depth: 36 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 18, push: 2, airPop: 7 }
+    costs: { stun: 10, scale: 10, juggle: 10 }
+    meter: 3
+    tags: [receiveAirborne]
+    links:
+      - { to: spinning-reed, category: air, on: [hit] }
+      - { to: wading-heron, category: air, on: [hit] }
+
+  - id: spinning-reed
+    name: Spinning Reed
+    category: aerial
+    input: { context: air, dir: forward }
+    frames: { startup: 8, active: 6, recovery: 13, landing: true }
+    hitbox: { x: -10, w: 124, y: -40, h: 140, depth: 40 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 26, push: 8, lift: 3, airPop: -6 }
+    costs: { stun: 16, scale: 15, juggle: 25 }
+    meter: 5
+    tags: [terminalKnockdown, receiveAirborne]
+    moves:
+      - { from: 9, to: 14, forward: 3, vy: -5 }
+    links:
+      - { to: ultimate, input: neutral, category: ultimate, on: [hit] }
+
+  - id: wading-heron
+    name: Wading Heron
+    category: aerial
+    input: { context: air, dir: vertical }
+    frames: { startup: 7, active: 5, recovery: 12, landing: true }
+    hitbox: { x: 0, w: 120, y: -60, h: 140, depth: 60 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 20, push: 3, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 15 }
+    meter: 4
+    tags: [receiveAirborne]
+    moves:
+      - { from: 1, to: 12, depth: 4, depthFrom: input }
+    links:
+      - { to: spinning-reed, category: air, on: [hit] }
+
+  # Ground route: one extension, then a seated hold or a rising release.
+  - id: settling-ripple
+    name: Settling Ripple
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 7, active: 4, recovery: 13 }
+    hitbox: { x: 10, w: 130, y: 0, h: 70, depth: 36 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 20 }
+    costs: { stun: 10, scale: 10 }
+    meter: 3
+    tags: [groundExtension, receiveDown]
+    note: Needs Ground-Opportunity Focus.
+    links:
+      - { to: riverbank-hold, category: chain, on: [hit] }
+      - { to: rising-tide, category: chain, on: [hit] }
+
+  # A seated wrist hold on the downed target, then she lets go: it ends the route.
+  - id: riverbank-hold
+    name: Riverbank Hold
+    category: ground
+    input: { context: groundFocus, dir: forward }
+    frames: { startup: 10, active: [5, 1, 5], recovery: 20 }
+    hitbox: { x: 10, w: 130, y: 0, h: 80, depth: 36 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 30 }
+    costs: { stun: 20, scale: 15 }
+    meter: 5
+    tags: [terminalKnockdown, groundFinisher, receiveDown]
+    note: Needs Ground-Opportunity Focus.
+
+  - id: rising-tide
+    name: Rising Tide
+    category: ground
+    input: { context: groundFocus, dir: backward }
+    frames: { startup: 10, active: 5, recovery: 18 }
+    hitbox: { x: 10, w: 130, y: 0, h: 150, depth: 36 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 26, push: 2 }
+    costs: { stun: 15, scale: 14 }
+    meter: 5
+    tags: [groundFinisher, standRelease, handoffStagger, receiveDown]
+    note: Needs Ground-Opportunity Focus.
+
+  - id: current-glide
+    name: Current Glide
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 8, active: 5, recovery: 18 }
+    hitbox: { x: 15, w: 104, y: 100, h: 170, depth: 38 }
+    damage: 44
+    reaction: { kind: stagger, hitstun: 24, push: 3 }
+    costs: { stun: 14, scale: 12, guard: 18 }
+    meter: 5
+    moves:
+      - { from: 1, to: 8, forward: 7 }
+      - { from: 9, to: 13, forward: 2 }
+    links:
+      - { to: grab, category: grab, on: [hit] }
+      - { to: special, input: forward, category: special, on: [hit] }
+
+  - id: reedcutter-sweep
+    name: Reed-Cutter Sweep
+    category: low
+    input: { context: dashLow, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 22 }
+    hitbox: { x: 0, w: 122, y: 0, h: 60, depth: 36 }
+    hurtbox: low
+    damage: 36
+    reaction: { kind: trip, hitstun: 30, push: 2, lift: 5 }
+    costs: { stun: 15, scale: 12 }
+    meter: 5
+    tags: [opensGroundWindow]
+    moves:
+      - { from: 1, to: 8, forward: 3 }
+
+  # Directional Counter: the wrist is turned and the attacker sent away.
+  - id: warden-counter
+    name: Warden's Counter
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 3, active: 4, recovery: 16 }
+    hitbox: { x: 10, w: 125, y: 110, h: 160, depth: 40 }
+    damage: 90
+    reaction: { kind: knockback, hitstun: 30, push: 10 }
+    costs: { stun: 16, scale: 12, starter: 20, guard: 20 }
+    meter: 5
+    disarmPower: 60
+    links:
+      - { to: dash, input: forward, category: dashBridge, on: [hit], premium: 25 }
+
+  # Starting Specials (U, Forward + U, Backward + U).
+  # Whirlpool Guard: a short catch window (no armour), then a rising palm check.
+  - id: whirlpool-guard
+    name: Whirlpool Guard
+    category: special
+    input: { context: special, dir: neutral }
+    frames: { startup: 6, active: [3, 2, 4], recovery: 22 }
+    hitbox: { x: 0, w: 136, y: 60, h: 220, depth: 46 }
+    damage: 64
+    reaction: { kind: launch, hitstun: 28, push: 4, lift: 10, airPop: 8 }
+    costs: { stun: 15, scale: 12, starter: 15, juggle: 25, guard: 24 }
+    meter: 6
+    invulnerable: { from: 1, to: 6 }
+    tags: [handoffAirborne]
+    links:
+      - { to: jump, input: neutral, category: jumpChase, on: [hit] }
+
+  # Crossing Wake: an unarmoured circling carry along her lane; a long recovery on a miss.
+  - id: crossing-wake
+    name: Crossing Wake
+    category: special
+    input: { context: special, dir: forward }
+    frames: { startup: 12, active: 8, recovery: 30 }
+    hitbox: { x: 10, w: 120, y: 100, h: 170, depth: 44 }
+    damage: 62
+    reaction: { kind: knockback, hitstun: 26, push: 13 }
+    costs: { stun: 15, scale: 12, starter: 15, guard: 20 }
+    meter: 6
+    moves:
+      - { from: 1, to: 20, forward: 6, depth: 2, depthFrom: input }
+
+  # Reed Warden's Lock: a catch window (invulnerable start); a confirmed catch locks the arm
+  # and takes the target down; a miss keeps the long, visible recovery.
+  - id: wardens-lock
+    name: "Reed Warden's Lock"
+    category: special
+    input: { context: special, dir: backward }
+    frames: { startup: 4, active: 8, recovery: 32 }
+    hitbox: { x: 10, w: 115, y: 100, h: 180, depth: 42 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 30, push: 1 }
+    costs: { stun: 12, scale: 10, starter: 15, guard: 14 }
+    meter: 5
+    disarmPower: 120
+    invulnerable: { from: 1, to: 9 }
+    convert: { to: wardens-takedown }
+
+  - id: wardens-takedown
+    name: "Warden's Takedown"
+    category: special
+    input: { context: script, dir: neutral }
+    frames: { startup: 5, active: [3, 4], recovery: 22 }
+    hitbox: { x: 0, w: 140, y: 0, h: 220, depth: 40 }
+    damage: 60
+    reaction: { kind: knockdown, hitstun: 30, push: 4, lift: 4 }
+    costs: { stun: 15, scale: 12 }
+    meter: 5
+    tags: [finalReaction, opensGroundWindow]
+
+  # Signature Ultimate: breath, redirect, palm, then the wide circling sweep.
+  - id: still-water
+    name: Still Water, Open Passage
+    category: ultimate
+    input: { context: ultimate, dir: neutral }
+    frames: { startup: 8, active: [3, 3, 3, 4, 8], recovery: 40 }
+    hitbox: { x: -60, w: 260, y: 40, h: 250, depth: 70 }
+    damage: 240
+    reaction: { kind: knockdown, hitstun: 30, push: 16, lift: 6 }
+    costs: { stun: 10, scale: 0, juggle: 10, guard: 40 }
+    meter: 0
+    tags: [finalReaction, terminalKnockdown]
+    moves:
+      - { from: 1, to: 8, forward: 3 }
+
+  # Grab kit (F&D §6.7 Short Branching Grab Route).
+  - id: reed-clasp
+    name: Reed Clasp
+    category: grab
+    input: { context: grab, dir: neutral }
+    frames: { startup: 6, active: 2, recovery: 22 }
+    hitbox: { x: 20, w: 96, y: 120, h: 140, depth: 40 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 0 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    moves:
+      - { from: 1, to: 6, forward: 2 }
+
+  - id: joint-press
+    name: Joint Press
+    category: grabStrike
+    input: { context: grabExtension, dir: neutral }
+    frames: { startup: 6, active: 3, recovery: 10 }
+    hitbox: { x: 20, w: 80, y: 100, h: 120, depth: 30 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 20 }
+    costs: { stun: 11, scale: 10, starter: 15 }
+    meter: 4
+
+  - id: open-water-release
+    name: Open-Water Release
+    category: grabStrike
+    input: { context: grabRelease, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 18 }
+    hitbox: { x: 20, w: 110, y: 120, h: 140, depth: 36 }
+    damage: 52
+    reaction: { kind: knockback, hitstun: 26, push: 10 }
+    costs: { stun: 15, scale: 12, starter: 15 }
+    meter: 5
+    tags: [handoffStagger]
+
+  - id: mooring-turn
+    name: Mooring Turn
+    category: throw
+    input: { context: grabThrow, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 20 }
+    hitbox: { x: 20, w: 100, y: 100, h: 160, depth: 36 }
+    damage: 50
+    bodyDamage: 40
+    reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 6 }
+    costs: { stun: 15, scale: 12, starter: 15 }
+    meter: 6
+    tags: [bodyProjectile, opensGroundWindow]
+
+  - id: backwater-turn
+    name: Backwater Turn
+    category: throw
+    input: { context: grabThrow, dir: backward }
+    frames: { startup: 10, active: 3, recovery: 22 }
+    hitbox: { x: 20, w: 100, y: 100, h: 160, depth: 36 }
+    damage: 54
+    bodyDamage: 40
+    reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 7 }
+    costs: { stun: 15, scale: 12, starter: 15 }
+    meter: 6
+    tags: [bodyProjectile, throwBack, terminalKnockdown]
+
+  # Team finisher part (coop/coop.yaml): the generic Confluence Strike with any partner
+  # (plan decision 3, drawn from HERO-LIN-TEAM-ATTACK).
+  - id: confluence-strike
+    name: Confluence Strike
+    category: team
+    input: { context: team, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 30 }
+    hitbox: { x: 0, w: 170, y: 40, h: 260, depth: 60 }
+    damage: 140
+    reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 10 }
+    costs: { stun: 10, scale: 10 }
+    meter: 0
+    tags: [teamFinisher, terminalKnockdown]
+
+# Academy representative recipes (spec §8.3 shape; the Reedwater drill joins the M35 Academy).
+recipes:
+  - id: foundation
+    name: Foundation
+    family: foundation
+    steps: [ripple-palm, reed-elbow, turning-tide]
+  - id: aerial-conversion
+    name: Aerial conversion
+    family: aerial
+    steps: [heron-rise, jump, kingfisher-drop, spinning-reed]
+  - id: low-to-ground
+    name: Low to ground
+    family: ground
+    steps: [reedcutter-sweep, settling-ripple, riverbank-hold|rising-tide]
+    setup: { counterHit: true }
+
+# M21 Move Preview showcases (CI replays every step).
+showcases:
+  - id: ripple-to-tide
+    name: Ripple to Tide
+    steps: [ripple-palm, reed-elbow, turning-tide]
+  - id: elbow-into-whirlpool
+    name: Elbow into Whirlpool Guard
+    meter: 50
+    steps: [ripple-palm, reed-elbow, whirlpool-guard]
+  - id: heron-relay
+    name: Heron Relay
+    steps: [ripple-palm, heron-rise, jump, kingfisher-drop, spinning-reed]

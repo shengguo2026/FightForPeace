@@ -1,0 +1,75 @@
+# Bike Interceptor (Reedwater spec §10.2): an M24 E6 rider on the olive interceptor bike in
+# warned lanes, with its own Stability; at zero a safe dismount (the bike settles on its side
+# stand, never a crash) into close combat with the baton. Custody: group. Sheets: RIDE and
+# MOUNT-ATTACK, DISMOUNT (2 x 2), IDLE, ATTACK (0 guard, 1 baton swing, 2 backhand, 3 barge,
+# 4 low kick, 5 guard), HIT, WALK, FLEE. Medium+. M33a candidates.
+id: bikeint
+name: Bike Interceptor
+bodyWidth: 66
+actions:
+  - id: int-swing
+    name: Baton Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 16, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: int-backhand
+    name: Backhand Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: int-barge
+    name: Shoulder Barge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: int-low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 34 }
+    damage: 26
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 260
+  walk: { x: 3, z: 2 }
+  perception: 8
+  ring: 320
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 22, shaken: 45 }
+  weapons: never
+  firearms: false
+  custody: group
+  mount:
+    { kind: bike, stability: 110, share: 60, speed: 16, warn: 70, rest: 100, damage: 40, push: 10, lane: 60 }
+  attacks:
+    - { action: int-swing, threat: 12, cooldown: 90 }
+    - { action: int-backhand, threat: 12, cooldown: 120 }
+    - { action: int-barge, threat: 12, cooldown: 150 }
+    - { action: int-low-kick, threat: 10, cooldown: 130 }

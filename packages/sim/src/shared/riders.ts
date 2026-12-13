@@ -13,6 +13,7 @@ import { hazardStrike, solidAt } from '../combat/environment';
 import { profileOf } from '../enemies/data';
 import { PassPhase, SharedEvent, extOf, sharedLog } from './state';
 import { warnBonus } from './m32';
+import { m33Hooks } from './m33state';
 
 /** Down frames of the safe dismount (then the ordinary get-up). */
 export const DISMOUNT_DOWN = 50;
@@ -113,6 +114,8 @@ export function stepRider(world: World, f: Fighter): boolean {
     r.phase = PassPhase.Rest;
     r.frame = 0;
     f.state = MoveState.Idle;
+    // M33a: Cassian's barrier counts his passes.
+    if (world.m33) m33Hooks.passDone?.(world, f);
   }
   return true;
 }

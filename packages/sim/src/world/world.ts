@@ -28,6 +28,9 @@ import { arenaLayout, newEncounter, setupArena, stepEncounter } from '../enemies
 import { encodeShared } from '../shared/state';
 import { type CarriedBoss, encodeM32, ensureM32, m32Hooks, protecting } from '../shared/m32state';
 import { holdAll, stepM32, storyActor } from '../shared/m32';
+import { encodeM33 } from '../shared/m33state';
+import { stepM33, zoneActor } from '../shared/m33';
+import { custodyActor } from '../combat/custody';
 import { encodeObjectives, setupObjectives } from '../objectives/state';
 import { stepObjectives } from '../objectives/results';
 import { setupSharedScenery } from '../shared/scenery';
@@ -152,6 +155,11 @@ export interface WorldOptions {
    * with `resume` starts him from it. Replays carry it as a world option.
    */
   carried?: CarriedBoss;
+  /**
+   * M33a: the Escape-Network Ledger carried from an earlier room (asset states by Asset
+   * index); used only by an arena with M33 systems. Replays carry it as a world option.
+   */
+  ledger?: readonly number[];
   /** M9: a stage id (STAGES); the world becomes a run through that stage's beats. */
   stage?: string;
   /** M9: practice from this beat (0 = the stage start). */
@@ -471,6 +479,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
     }
     setupArena(world);
     if (options.carried) ensureM32(world).carried = { ...options.carried };
+    if (options.ledger && world.m33) world.m33.ledger = [...options.ledger];
     // M25: the arena's protected units, evidence cases and hostile channels.
     setupObjectives(world, arena);
     return world;
@@ -633,6 +642,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   }
   stepEncounter(world);
   if (world.m32) stepM32(world);
+  // M33a: custody, the Ledger, zones, escape runs and Cassian's barrier and gate.
+  if (world.m33) stepM33(world);
   stepBoss(world);
   // Team Attack: invitations, confirmations and the atomic commit, before anyone moves.
   stepTeam(world, inputs);
@@ -655,6 +666,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
       if (enemyBreaker(world, f)) continue;
       // M32: a story actor walks its route (stepM32) instead of any AI.
       if (world.m32 && storyActor(world, f)) continue;
+      // M33a: civilians and the custody team walk (stepM33) instead of any AI.
+      if (world.m33 && (zoneActor(world, f) || custodyActor(world, f))) continue;
       if (!stepReaction(world, f)) stepEnemy(world, f);
     } else if (!stepReaction(world, f)) {
       stepTrainer(world, f);
@@ -978,6 +991,8 @@ export function encodeWorld(world: World): Uint8Array {
   encodeObjectives(w, world);
   // M32: Stage 5 systems state, only when present.
   encodeM32(w, world);
+  // M33a: Reedwater systems state, only when present.
+  encodeM33(w, world);
   return w.bytes();
 }
 
