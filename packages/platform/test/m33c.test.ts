@@ -103,7 +103,7 @@ describe('M33c Lin Lan everywhere (decision 5: the coverage check)', () => {
 
   test('both mounts: every slot and rider state resolves to a sheet of Lin’s own', () => {
     const ride = {
-      state: RiderState.Riding,
+      state: RiderState.Ride,
       critical: false,
       slot: -1,
       actionAge: 0,
@@ -162,7 +162,10 @@ describe('M33c Lin Lan everywhere (decision 5: the coverage check)', () => {
         'waxe',
         'whook',
         'bucket',
-      ].flatMap((k) => [k, k === 'staff-a' || k === 'staff-b' ? 'staff-walk' : `${k === 'lance-a' ? 'lance' : k}-walk`]),
+      ].flatMap((k) => [
+        k,
+        k === 'staff-a' || k === 'staff-b' ? 'staff-walk' : `${k === 'lance-a' ? 'lance' : k}-walk`,
+      ]),
       'hook-rescue',
       'rescue',
       ...['ride', 'gallop', 'attack', 'defense', 'special', 'ultimate', 'stability'].map(
