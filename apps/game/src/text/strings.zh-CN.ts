@@ -354,7 +354,7 @@ const ZH_BASE: Catalog = {
   'play.loadout': '招式配置',
   'play.transcript': '对话记录',
   'play.readyTitle': '准备好了吗？',
-  'play.start': '开始第1关',
+  'play.start': '开始',
   'play.readyHint': '每位玩家按{action:Attack}确认',
   'play.readyWaiting': '等待玩家{n}',
   'speaker.elder': '长老',

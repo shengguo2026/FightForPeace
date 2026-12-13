@@ -132,6 +132,12 @@ export const M33B_EN = {
   'museum.cinema.reedwater.passage-restored.name': 'No Escape at Reedwater: Passage Restored',
   'museum.cinema.reedwater.passage-restored.desc':
     'Cassian in live custody, the property returned, the barrier coming down and the ferry sailing again.',
+  // Guo 2026-12-13: the Reedwater evidence points over the arena (objectivesView).
+  'm25.case.permits': 'Toll permits',
+  'm25.case.receipts': 'Toll receipts',
+  'm25.case.bags': 'Passengers’ bags',
+  'm25.case.mooring-lines': 'Mooring lines',
+  'm25.case.line-spools': 'Line spools',
 } as const;
 
 export const M33B_ZH: Catalog = {
@@ -294,6 +300,11 @@ export const M33B_ZH: Catalog = {
   'ach.reedwater.safe-passage.name': '人人平安过河',
   'ach.reedwater.last-gate.name': '最后一道闸门敞开',
   'ach.reedwater.guardians.name': '渡口守护者',
+  'm25.case.permits': '通行许可',
+  'm25.case.receipts': '收费收据',
+  'm25.case.bags': '乘客的包裹',
+  'm25.case.mooring-lines': '系泊缆绳',
+  'm25.case.line-spools': '缆绳卷轴',
 };
 
 export const M33B_DE: Catalog = {
@@ -476,4 +487,9 @@ export const M33B_DE: Catalog = {
   'ach.reedwater.safe-passage.name': 'Sichere Überfahrt für alle',
   'ach.reedwater.last-gate.name': 'Das letzte Tor bleibt offen',
   'ach.reedwater.guardians.name': 'Hüter der Überfahrt',
+  'm25.case.permits': 'Zollscheine',
+  'm25.case.receipts': 'Zollquittungen',
+  'm25.case.bags': 'Gepäck der Reisenden',
+  'm25.case.mooring-lines': 'Festmacherleinen',
+  'm25.case.line-spools': 'Leinenrollen',
 };

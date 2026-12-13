@@ -871,8 +871,14 @@ export function ReadyScreen({ shell }: { shell: Shell }) {
     return true;
   });
   const waiting = ready.findIndex((r) => !r);
+  // Guo 2026-12-13 (M33b): Reedwater gets ready at its own command post (Lin at the map, or
+  // the dispatcher when Lin plays), not on the Stage 1 village path with the elder.
+  const bg =
+    shell.stagePick.value.stage === 'reedwater'
+      ? reedwaterBriefStills(shell.chosenHeroes().includes('lin-lan')).at(-1)!
+      : 's1-intro-06';
   return (
-    <Screen bg={ART('s1-intro-06')} dim testId="ready">
+    <Screen bg={ART(bg)} dim testId="ready">
       <Panel style={{ width: '620px', textAlign: 'center' }}>
         <h1 class="ffp-title">{t('play.readyTitle')}</h1>
         <p data-testid="ready-content">

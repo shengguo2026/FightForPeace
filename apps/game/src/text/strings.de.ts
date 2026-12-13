@@ -362,7 +362,7 @@ const DE_BASE: Catalog = {
   'play.loadout': 'Ausrüstung',
   'play.transcript': 'Mitschrift',
   'play.readyTitle': 'Bereit?',
-  'play.start': 'Stufe 1 starten',
+  'play.start': 'Starten',
   'play.readyHint': 'Jeder Spieler bestätigt mit {action:Attack}',
   'play.readyWaiting': 'Warte auf Spieler {n}',
   'speaker.elder': 'Ältester',

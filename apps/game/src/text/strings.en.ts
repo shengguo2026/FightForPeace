@@ -127,7 +127,7 @@ const SHELL = {
   'play.loadout': 'Loadout',
   'play.transcript': 'Transcript',
   'play.readyTitle': 'Ready?',
-  'play.start': 'Start Stage 1',
+  'play.start': 'Start',
   'play.readyHint': 'Every player confirms with {action:Attack}',
   'play.readyWaiting': 'Waiting for Player {n}',
 

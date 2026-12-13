@@ -283,7 +283,11 @@ const HERO_STANCE: Record<string, Record<string, { sheet: string; cell: number; 
  * M28: weapons no hero pose sheet shows: drawn in hand over the plain poses (heldProp).
  * Garran's Quarry Hookstaff was one until its hero sheets arrived (2026-11-25).
  */
-const PROP_ONLY = new Set<string>();
+/**
+ * Guo 2026-12-13 (M33b playtest): the Reedwater evidence (permits, bags, mooring line) is
+ * carried in hand over the plain poses, not in the handwheel carry.
+ */
+const PROP_ONLY = new Set<string>(['rw-permits', 'rw-bag', 'rw-mooring-line']);
 
 /** M22: the ready stance a hero holds a Stage 2 weapon in (idle and walking). */
 const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string }> = {
@@ -418,6 +422,13 @@ const RW_FOOD_HELD: Record<string, HeldProp> = {
   'citrus-barley-tea': { sheet: 'prop.rw-food', cell: 1, ...FOOD_GRIP },
   'peanut-sesame-crisp': { sheet: 'prop.rw-food', cell: 2, ...FOOD_GRIP },
   'reedwater-lunchbox': { sheet: 'prop.rw-food', cell: 5, ...FOOD_GRIP },
+};
+
+/** M33b: Reedwater evidence carried in hand (prop.rw-protected: 4 mooring line, 5 permits and bags). */
+const RW_EVIDENCE_HELD: Record<string, HeldProp> = {
+  'rw-permits': { sheet: 'prop.rw-protected', cell: 5, ...FOOD_GRIP, scale: 0.3 },
+  'rw-bag': { sheet: 'prop.rw-protected', cell: 5, ...FOOD_GRIP, scale: 0.3 },
+  'rw-mooring-line': { sheet: 'prop.rw-protected', cell: 4, ...FOOD_GRIP, scale: 0.3 },
 };
 
 /** M31a: Stage 4 provisions carried in hand (prop.s4-food cells). */
@@ -2169,7 +2180,8 @@ export class SpritePicker {
       S3_FOOD_HELD[weapon.id] ??
       S4_FOOD_HELD[weapon.id] ??
       S5_FOOD_HELD[weapon.id] ??
-      RW_FOOD_HELD[weapon.id];
+      RW_FOOD_HELD[weapon.id] ??
+      RW_EVIDENCE_HELD[weapon.id];
     if (food && this.has(food.sheet)) {
       // Guo 2026-12-01: held in the lead fist (not floating at the chest), and swung in the
       // back hand while walking.

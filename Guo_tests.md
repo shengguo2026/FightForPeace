@@ -2947,3 +2947,12 @@ Open `http://localhost:5173/`, use a profile that has completed Stage 3 (or `htt
 22. **Earlier content unchanged:** play a Storm over Qinglan beat and an M33 Lab room: nothing should feel different from 0.33.0 (the M33 Lab rooms now draw the Reedwater backdrops).
 
 Write down any beat that is too hard or too easy (especially the first two with the Toll Enforcers), any picture that shows the wrong person or place, and any text that is wrong or cut off.
+
+### M33b fixes after Guo's playtest (2026-12-13)
+
+Same commands as above (`git pull origin claude/project-thread-k27s7s`, then `pnpm dev`).
+
+1. **Carried evidence:** in *The Right to Passage*, pick up the forged permits with **J**. The hero holds the permits bundle in hand while standing and walking (before, the handwheel carry pose showed a steering wheel).
+2. **Evidence labels:** the evidence points over the arena read *Toll permits*, *Toll receipts*, *Passengers' bags* (and *Mooring lines*, *Line spools* in *Secure Every Line*), also in Deutsch and 简体中文, instead of `m25.case.permits`.
+3. **Hero selection:** Lin Lan shows her full-body picture; in a run her HUD portrait shows too.
+4. **Readiness:** before Reedwater the *Ready?* screen is the command post over the ferry (the map table with Lin, or the dispatcher when you play Lin), not the Stage 1 village path with the elder. The button now says **Start** (it said *Start Stage 1* for every stage).
