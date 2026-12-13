@@ -65,6 +65,12 @@ APPROVED = {
     "HERO-FIR-LANCE-A": "HERO-FIR-LANCE-A_v2_fit.png",
     "HERO-MTN-LANCE": "HERO-MTN-LANCE_v2_fit.png",
     "HERO-RIV-LANCE": "HERO-RIV-LANCE_v2.png",
+    # M33a (Guo 2026-12-13): the hook throw and the baton reach into the next cell; fitted
+    # into their cells by tools/art/repack_cells.py (Liang hookstaff 0.82, Sheng 0.84, Liang
+    # baton 1.0: pieces given back to their own cell).
+    "HERO-LZ-HOOKSTAFF": "HERO-LZ-HOOKSTAFF_fit.png",
+    "HERO-SHG-HOOKSTAFF": "HERO-SHG-HOOKSTAFF_fit.png",
+    "HERO-LZ-BATON": "HERO-LZ-BATON_fit.png",
 }
 
 HEROES = {

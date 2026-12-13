@@ -795,3 +795,9 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the Mooring Hook and the Restraint Baton draw on each hero's hookstaff and baton sheets through `art`, which listed the four founders and Lin Lan. Sheng Guo and Liang Zhen (the Stage 5 heroes, also playable in the Lab) have both sheets, but without an `art` entry they held the hook as a loose prop beside their plain idle (Guo, M33a, 2026-12-13). The relay ring in the same build was labelled only "Done".
 - **Fix:** `art` lists all seven playable heroes; the platform test walks founders, Lin Lan, Sheng Guo and Liang Zhen in both outfits. The relay, winch and market rings now say what they are before ("Relay box: stop anyone who works it") and what happened after ("Relay used: reinforcements called", "Relay disabled").
 - **Rule:** a table keyed by hero is checked against `PICKABLE_HEROES` plus every guest hero, never typed from the milestone's cast list.
+
+### AA7 · A sheet first used by a new tool gets the cell-border check again
+
+- **What happened:** Liang Zhen's and Sheng Guo's HOOKSTAFF sheets (and Liang's BATON) were imported with the Stage 5 kit but never drawn until the Mooring Hook used them (AA6). In the throw and the long sweep the hook reaches past the cell border, so the grid cut showed a sliver of the neighbouring pose beside Liang's attack (Guo, M33a, 2026-12-13).
+- **Fix:** `repack_cells.py` gives every piece back to its own cell (Liang's hookstaff at 0.82, Sheng's at 0.84, Liang's baton at 1.0); the scales in `size_fixes.py` undo the shrink (1.235, 1.049), the `_fit` files are in Pictures and named in `import_art.APPROVED`. No cell of the three has a pixel on its border now.
+- **Rule:** when a milestone starts drawing an existing sheet for the first time, run the cell-border check on it (alpha on the outer column or row of any cell) as if it were new art.

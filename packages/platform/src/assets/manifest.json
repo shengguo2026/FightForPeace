@@ -30059,20 +30059,20 @@
           {
             "x0": 15,
             "y0": 126,
-            "x1": 384,
+            "x1": 327,
             "foot": 361
           },
           {
-            "x0": 0,
+            "x0": 4,
             "y0": 57,
-            "x1": 348,
+            "x1": 375,
             "foot": 360
           }
         ],
         "scale": 1.013
       },
       "provenance": {
-        "source": "heroes/liang/HERO-LZ-BATON.png",
+        "source": "heroes/liang/HERO-LZ-BATON_fit.png",
         "tool": "Codex image generation"
       }
     },
@@ -31172,46 +31172,46 @@
         "ground": 356,
         "cells": [
           {
-            "x0": 43,
-            "y0": 55,
-            "x1": 384,
+            "x0": 70,
+            "y0": 109,
+            "x1": 280,
             "foot": 357
           },
           {
-            "x0": 0,
-            "y0": 94,
-            "x1": 384,
+            "x0": 30,
+            "y0": 141,
+            "x1": 309,
             "foot": 356
           },
           {
-            "x0": 0,
-            "y0": 62,
-            "x1": 349,
+            "x0": 28,
+            "y0": 115,
+            "x1": 321,
             "foot": 357
           },
           {
-            "x0": 42,
-            "y0": 68,
-            "x1": 334,
+            "x0": 69,
+            "y0": 118,
+            "x1": 309,
             "foot": 349
           },
           {
-            "x0": 11,
-            "y0": 24,
-            "x1": 384,
+            "x0": 43,
+            "y0": 82,
+            "x1": 264,
+            "foot": 349
+          },
+          {
+            "x0": 4,
+            "y0": 117,
+            "x1": 376,
             "foot": 350
-          },
-          {
-            "x0": 0,
-            "y0": 66,
-            "x1": 365,
-            "foot": 349
           }
         ],
-        "scale": 1.013
+        "scale": 1.235
       },
       "provenance": {
-        "source": "heroes/liang/HERO-LZ-HOOKSTAFF.png",
+        "source": "heroes/liang/HERO-LZ-HOOKSTAFF_fit.png",
         "tool": "Codex image generation"
       }
     },
@@ -58620,46 +58620,46 @@
         "ground": 360,
         "cells": [
           {
-            "x0": 39,
-            "y0": 51,
-            "x1": 305,
+            "x0": 63,
+            "y0": 100,
+            "x1": 287,
             "foot": 362
           },
           {
-            "x0": 5,
-            "y0": 91,
-            "x1": 384,
+            "x0": 35,
+            "y0": 134,
+            "x1": 318,
             "foot": 360
           },
           {
-            "x0": 0,
-            "y0": 54,
-            "x1": 345,
+            "x0": 29,
+            "y0": 103,
+            "x1": 321,
             "foot": 360
           },
           {
-            "x0": 39,
-            "y0": 60,
-            "x1": 334,
+            "x0": 63,
+            "y0": 107,
+            "x1": 312,
             "foot": 355
           },
           {
-            "x0": 30,
-            "y0": 28,
-            "x1": 384,
+            "x0": 56,
+            "y0": 81,
+            "x1": 269,
             "foot": 357
           },
           {
-            "x0": 0,
-            "y0": 63,
-            "x1": 372,
-            "foot": 355
+            "x0": 4,
+            "y0": 110,
+            "x1": 374,
+            "foot": 357
           }
         ],
-        "scale": 0.881
+        "scale": 1.049
       },
       "provenance": {
-        "source": "heroes/sheng/HERO-SHG-HOOKSTAFF.png",
+        "source": "heroes/sheng/HERO-SHG-HOOKSTAFF_fit.png",
         "tool": "Codex image generation"
       }
     },

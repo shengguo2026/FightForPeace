@@ -70,7 +70,10 @@ SIZE_FIX: dict[str, float] = {
     "hero.young-sheng-guo.sheet.tireiron": 0.809,
     "hero.young-sheng-guo.sheet.hook-rescue": 0.851,
     "hero.young-sheng-guo.sheet.rescue": 0.809,
-    "hero.young-sheng-guo.sheet.hookstaff": 0.881,
+    # Fitted into its cells at 0.84 (repack_cells.py, M33a): was 0.881.
+    "hero.young-sheng-guo.sheet.hookstaff": 1.049,
+    # Fitted into its cells at 0.82 (repack_cells.py, M33a): was 1.013.
+    "hero.liang-zhen.sheet.hookstaff": 1.235,
     "hero.young-sheng-guo.sheet.baton": 0.87,
     "hero.young-sheng-guo.sheet.revolver-walk": 0.917,
     "hero.young-sheng-guo.sheet.cudgel-walk": 0.936,
