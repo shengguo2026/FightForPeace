@@ -9,6 +9,7 @@ import {
   runCompletesStage,
   archiveRun,
   missionHeroes,
+  guestFacts,
   missionPackage,
   missionOfStage,
   completeMissionStage,
@@ -616,7 +617,13 @@ export class Shell {
   /** M26: the picked mission's hero rule for the lobby's player count (null: Story Mode). */
   missionHeroRule(): { fixed: string[] | null; eligible: string[] } | null {
     const m = this.missionPick.value ? missionPackage(this.missionPick.value.id) : undefined;
-    if (m) return missionHeroes(m, Math.max(1, this.lobby.value.length));
+    // M33c: an unlocked guest of either local profile joins the pool (§6.2).
+    if (m)
+      return missionHeroes(
+        m,
+        Math.max(1, this.lobby.value.length),
+        guestFacts(this.active.value, this.partner.value),
+      );
     // M32b (Stage 5 §4): a story stage with a locked roster. Solo picks one of its heroes at
     // the briefing; co-op assigns them in roster order (Sheng Guo, then Liang Zhen).
     const roster = STAGES.find((s) => s.id === this.stagePick.value.stage)?.roster ?? [];
@@ -746,6 +753,10 @@ export class Shell {
     this.cheatDraft.value = { hero: [[], []], session: [] };
     this.lab.visible.value = false;
     this.stagePick.value = { stage: start.stage, difficulty: start.difficulty };
+    // M33c (Reedwater §27): a Curated Mission over Wi-Fi records its run as the mission.
+    this.missionPick.value = start.mission
+      ? { id: start.mission, difficulty: start.difficulty }
+      : null;
     const hub = this.session.devices;
     hub.assignPlayers([hub.slots[0]?.device ?? 'kb:p1', null]);
     hub.joinLocked = true;
@@ -1500,7 +1511,10 @@ export class Shell {
         out.push(t('m30.rewardEarned', { name: t(`reward.${id}` as TextId) }));
     // M33b: a guest hero this clear unlocked ("Lin Lan unlocked"); M33c opens her modes.
     for (const id of c.unlocked)
-      if (id.startsWith('hero:')) out.push(t('m33b.heroUnlocked', { name: heroName(id.slice(5)) }));
+      if (id.startsWith('hero:')) {
+        out.push(t('m33b.heroUnlocked', { name: heroName(id.slice(5)) }));
+        out.push(t('m33c.heroModes', { name: heroName(id.slice(5)) }));
+      }
     // M32c: the Chronicle this clear authenticated, and the Remix it opened.
     for (const id of c.unlocked)
       if (id.startsWith('chronicle:')) out.push(t('m32c.authenticated'));

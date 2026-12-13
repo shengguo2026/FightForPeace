@@ -23,6 +23,9 @@ import {
   STAGE5_AMBIENCE,
   STAGE5_BEAT_MUSIC,
   STAGE5_ROOM_AREA,
+  CASSIAN_CUE,
+  CASSIAN_PHASE_STATES,
+  REEDWATER_BEAT_LINES,
 } from '@ffp/platform';
 import {
   ARENAS,
@@ -51,7 +54,23 @@ export interface MusicContext {
   paused: boolean;
   /** The village music: the title screen of the latest completed stage (Guo, 14 Nov). */
   title: { cue: string; state: string };
+  /**
+   * M33c: the stage file of the mission the menus are about (the Hub case page in focus, or
+   * the picked mission from its set-up to its briefing), if any.
+   */
+  menuStage?: string | null;
 }
+
+/** M33c: the menus of a mission, from its case page to its readiness screen. */
+const MISSION_MENUS: ReadonlySet<Screen> = new Set([
+  'mission',
+  'lobby',
+  'stage',
+  'heroes',
+  'briefing',
+  'ready',
+]);
+const RW_BRIEF = { cue: 'mus.reedwater.before-the-bell', state: 'brief' };
 
 /** Screens with no score of their own (the Lab and Academy drills stay quiet). */
 const QUIET: ReadonlySet<Screen> = new Set(['lab', 'lesson', 'practice', 'preview', 'boot']);
@@ -218,6 +237,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (screen === 'museum' && museumListen.value) return museumListen.value;
   // M32c: the F01 title loop carries its own approved sound, so the title music rests while
   // it plays (with video off its still and Before the Bell play instead).
+  // M33c (§34.6): Reedwater's case page, set-up and briefing play *Reedwater Before the Bell*.
+  if (screen !== 'game' && c.menuStage === 'reedwater' && MISSION_MENUS.has(screen))
+    return RW_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
   if (!run) return null;
@@ -225,8 +247,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'stage2') return beat ? stage2Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage3') return beat ? stage3Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'storm') return beat ? stormMusic(c, beat.id) : null;
-  // M33b: Reedwater plays the Storm cues until its own score (M33c).
-  if (STAGES[run.stage]?.id === 'reedwater') return beat ? reedwaterMusic(c) : null;
+  // M33c: Reedwater's own score.
+  if (STAGES[run.stage]?.id === 'reedwater') return beat ? reedwaterMusic(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage4') return beat ? stage4Music(c, beat.id) : null;
   // M32c: Stage 5's Warning Remembered.
   if (STAGES[run.stage]?.id === 'stage5') return beat ? stage5Music(c, beat.id) : null;
@@ -244,26 +266,34 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
 }
 
 /**
- * M33b: until Reedwater's score arrives (M33c) the mission borrows Storm over Qinglan's
- * cues: explore and combat on the route, the Storm Jackal for Cassian, Shelter Lights for
- * the results.
+ * M33c (§34.6): *No Escape at Reedwater*. Links 1 and 2 play *Close the Crossing* part 1 and
+ * links 3 and 4 part 2 (explore, and its combat state in a locked fight); wherever Cassian
+ * fights his cue follows his phase (*Mounted Toll Run*, *Deck Counter-Control*, *The Last
+ * Tollgate*) and his custody plays the 30-second *Custody* section; the results play
+ * *Passage Restored*.
  */
-function reedwaterMusic(c: MusicContext): { cue: string; state: string } | null {
+export function reedwaterMusic(
+  c: MusicContext,
+  beatId: string,
+): { cue: string; state: string } | null {
   const w = c.world;
   const run = w.run!;
-  if (c.results) return { cue: 'mus.storm.shelter-lights', state: 'ending' };
+  if (c.results) return { cue: 'mus.reedwater.passage-restored', state: 'ending' };
   const boss = w.encounter?.boss;
   if (boss) {
     const body = w.bodies.find((b) => b.id === boss.id);
-    if (body && body.health > 0)
-      return { cue: 'mus.storm.the-storm-jackal', state: boss.phase === 0 ? 'hook' : 'clinch' };
+    if (boss.capture > 0 || body?.state === MoveState.Surrender || (body && body.health <= 0))
+      return { cue: CASSIAN_CUE, state: 'custody' };
+    if (body) return { cue: CASSIAN_CUE, state: CASSIAN_PHASE_STATES[boss.phase] ?? 'gate' };
   }
-  if (run.phase !== RunPhase.Locked)
-    return { cue: 'mus.storm.road-beneath-the-runoff', state: 'explore' };
-  const danger = (w.m33?.zones ?? []).some((z) => z.state !== 2);
-  return danger
-    ? { cue: 'mus.storm.guide-them-home', state: 'danger' }
-    : { cue: 'mus.storm.road-beneath-the-runoff', state: 'combat' };
+  // After Cassian's hand-off the deck keeps his custody section until the records.
+  if (beatId === 'ferry-deck') return { cue: CASSIAN_CUE, state: 'custody' };
+  const lines = REEDWATER_BEAT_LINES[beatId] ?? false;
+  const fighting = run.phase === RunPhase.Locked || w.pursuit !== null;
+  return {
+    cue: 'mus.reedwater.close-the-crossing',
+    state: lines ? (fighting ? 'lines-combat' : 'lines') : fighting ? 'combat' : 'explore',
+  };
 }
 
 /** M32c: the Stage 5 area of the arena or relay-road corridor the world is in (null: none). */

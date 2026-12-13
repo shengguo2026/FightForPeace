@@ -1,12 +1,20 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { AID_IDS, DIFFICULTIES } from '@ffp/sim';
-import { campaignList } from '@ffp/platform';
+import {
+  MISSION_PACKAGES,
+  campaignList,
+  guestFacts,
+  missionHeroes,
+  missionPackage,
+  missionState,
+} from '@ffp/platform';
 import { difficultyName, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
 import { PLAYER_COLORS, PromptText } from '../../ui/InputPrompt';
 import { DEFAULT_ROOM_PORT } from '../../net/netplay';
 import { onlineArt } from '../../scenes/onlineArt';
 import { PICKER_ROSTER, type Shell } from '../shell';
 import { useNav } from '../hooks';
+import { missionName } from './MissionHub';
 import { ART, Button, Choice, Panel, Screen } from '../ui';
 
 const INPUT = {
@@ -224,6 +232,23 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
         .filter((c) => c.open)
         .map((c) => c.def.id)
     : ['stage1'];
+  // M33c (Reedwater §27): the Curated Missions played as a stage file that the host's
+  // profile has open (Storm over Qinglan, No Escape at Reedwater) join the stage choice.
+  const missions = own
+    ? MISSION_PACKAGES.filter(
+        (m) =>
+          m.family === 'curated' &&
+          !!m.stage &&
+          m.players.includes(2) &&
+          missionState(own, m) === 'open',
+      ).map((m) => m.id)
+    : [];
+  const lobbyMission = lobby.mission ? missionPackage(lobby.mission) : undefined;
+  // A story stage never offers a guest hero; a mission offers what this profile opens (§6.2).
+  const offered = lobbyMission
+    ? missionHeroes(lobbyMission, 2, guestFacts(own)).eligible
+    : PICKER_ROSTER;
+  const placeName = lobby.mission ? missionName(lobby.mission) : stageName(lobby.stage);
   const me = net.localSlot;
   const host = net.role.value === 'host';
   const card = (slot: number) => {
@@ -244,10 +269,12 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
               <Choice
                 label={t('net.hero')}
                 value={p.hero ?? 'mountain'}
-                options={PICKER_ROSTER.filter((h) => h !== other?.hero).map((h) => ({
-                  value: h,
-                  label: heroName(h),
-                }))}
+                options={offered
+                  .filter((h) => h !== other?.hero)
+                  .map((h) => ({
+                    value: h,
+                    label: heroName(h),
+                  }))}
                 onChange={(h) => net.pickHero(h)}
                 testId="net-hero"
               />
@@ -284,17 +311,20 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
         {card(1)}
       </div>
       <Panel style={{ width: '860px', marginTop: '14px' }}>
-        {host && stages.length > 1 ? (
+        {host && stages.length + missions.length > 1 ? (
           <Choice
             label={t('play.stage')}
-            value={lobby.stage}
-            options={stages.map((s) => ({ value: s, label: stageName(s) }))}
+            value={lobby.mission ?? lobby.stage}
+            options={[
+              ...stages.map((s) => ({ value: s, label: stageName(s) })),
+              ...missions.map((m) => ({ value: m, label: missionName(m) })),
+            ]}
             onChange={(v) => net.setStage(v)}
             testId="net-stage"
           />
         ) : (
           <p style={{ margin: '0 0 6px' }} data-testid="net-stage-name">
-            {stageName(lobby.stage)}
+            {placeName}
           </p>
         )}
         {host ? (
@@ -311,6 +341,11 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
             <span class="ffp-hint">{t('net.difficultyHost')}</span>
           </p>
         )}
+        {lobby.mission ? (
+          <p class="ffp-hint" data-testid="net-mission-hint">
+            {t('m33c.net.mission')}
+          </p>
+        ) : null}
         {lobby.stage === 'stage4' || lobby.stage === 'stage5' ? (
           <NetAids aids={lobby.aids ?? 0} host={host} shell={shell} />
         ) : null}

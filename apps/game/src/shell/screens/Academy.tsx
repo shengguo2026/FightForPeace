@@ -9,6 +9,7 @@ import {
   stageCompleted,
   stageOpen,
   practiceHeroes,
+  guestFacts,
 } from '@ffp/platform';
 import type { PromptContext } from '@ffp/platform';
 import { PromptText } from '../../ui/InputPrompt';
@@ -342,7 +343,11 @@ export function PracticeSetupScreen({ shell }: { shell: Shell }) {
         <Choice
           label={t('academy.hero')}
           value={set.hero}
-          options={practiceHeroes(shell.active.value, PICKER_ROSTER).map((h) => ({
+          options={practiceHeroes(
+            shell.active.value,
+            PICKER_ROSTER,
+            guestFacts(shell.active.value),
+          ).map((h) => ({
             value: h,
             label: heroName(h),
           }))}

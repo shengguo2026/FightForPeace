@@ -2960,3 +2960,55 @@ Same commands as above (`git pull origin claude/project-thread-k27s7s`, then `pn
 6. **Fleeing runner:** in *Market Evacuation* (beat 2), beat the Signal Runner until he flees. He leaves the arena even when the crate stack at the right is in his way (he steps round it instead of running on the spot).
 7. **Hookstaff pictures (base outfit):** pick up the mooring hook with Mountain, River, Wind and Fire in Reedwater (they wear their own clothes there). Swing, thrust and throw it: no piece of the next pose shows beside the hero any more.
 8. **Other weapon pictures re-cut:** in Free Practice, give Liang Zhen and young Sheng Guo the wood axe, hammer, handwheel, support gun, hiking staff, rescue hook pole, lance, workstaff, tire iron and utility hook, and Fire the workstaff (both outfits). Use each attack and the throw: no piece of the next pose shows beside the hero, and the hero keeps the same size. Wind's Tailwind Chase (Stage 3 outfit) is clean too.
+
+## M33c · Lin Lan everywhere and the Reedwater media (0.33.2)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-z0oowe
+git pull origin claude/project-thread-z0oowe
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+Open `http://localhost:5173/` with a profile that has completed Stage 3 (or `http://localhost:5173/?hublab=stage3`). Keys as in M33b. Turn the speakers on.
+
+1. **Version:** the corner shows 0.33.2.
+2. **Case page loop:** Hub, **Curated**, *No Escape at Reedwater*: the RW-F01 ferry crossing moves behind the case page with its water and reed sound, and *Reedwater Before the Bell* plays under it. Play solo: the set-up screen keeps the loop.
+3. **Still fallback:** in Settings set cinematics to *Stills* (or turn on reduced flashing): the case page shows the RW-F01 start picture instead, without movement.
+4. **Before the unlock:** *Storm over Qinglan* (Curated) does not list Lin Lan in its set-up; Academy Free Practice does not offer her.
+5. **Score in the mission:** play *No Escape at Reedwater*. *The Toll at Dawn* has the Reedwater intro; links 1 and 2 play *Close the Crossing* (calm while walking, fuller in a fight); links 3 and 4 play its line-securing sections; Cassian's three phases (ride, deck, gate) each have their own section and custody its own; *Passage Restored* and the results play the ending and coda.
+6. **Stingers with captions:** disabling an asset (*Getaway route closed*), letting one be used (*Getaway route used*), clearing a zone (*Civilians safe*), finishing a custody (*Custody documented*) and stopping the gate (*Gate stopped*) each play a short stinger once with its caption.
+7. **Unlock line:** the first clear's results show *Lin Lan unlocked* and the line that she can now be picked in Free Practice, Curated Missions, opened Remixes and over Wi-Fi, while Story Mode keeps its heroes.
+8. **Free Practice:** Academy, Free Practice: Lin Lan is in the hero list.
+9. **Curated and Remix:** *Storm over Qinglan* lists Lin Lan in its set-up; play a beat with her, including the switchback ride: she rides with her own pictures and her own six mounted moves. Any Remix you have opened (e.g. *The Bell Before Dawn* Remix) lists her too.
+10. **Story Mode never:** Story Mode and Chronicles do not offer her.
+11. **Weapons:** with Lin in Free Practice (or a Curated Mission) pick up every weapon you can find (staff, axe, hammer, lance, revolver, saber, tire iron, hook pole, gate staff, work axe, wagon hook, bucket…). She stands, walks and attacks with each in her own pictures, the weapon is never drawn on top of her empty-handed pose, and her head stays the same size as with empty hands (watch the axe, work axe, tire iron, revolver and saber).
+12. **Optional Lab screenshot:** `http://localhost:5173/?lab`, pick Lin Lan, give her the axe and the tire iron, take a screenshot beside her idle pose and send it if anything looks too big or too small.
+13. **Museum:** Music Hall lists four Reedwater tracks (*Reedwater Before the Bell*, *Close the Crossing*, *Cassian · The Tollmaster's Last Run*, *Passage Restored*) after any clear; each plays.
+14. **Wi-Fi (two PCs):** host a Wi-Fi game; the stage list now has *Storm over Qinglan* and *No Escape at Reedwater* beside the story stages; under a curated mission each player can pick Lin Lan if their own profile has her unlocked (a hint line says so); under a story stage she is not offered.
+15. **Local co-op:** if only Player 2's profile has Lin unlocked, a Curated Mission still offers her.
+16. **Languages:** in Deutsch and 简体中文 the unlock line, the five captions, the Music Hall titles and the Wi-Fi hint are translated.
+17. **Earlier content unchanged:** a Stage 5 beat and a Storm beat with a founder look and sound as before.
+
+Write down any weapon or mount picture of Lin that is the wrong size or shows a piece of another pose, any section of music that starts at the wrong moment, and any caption that is wrong.

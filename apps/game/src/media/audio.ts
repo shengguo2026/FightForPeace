@@ -11,6 +11,7 @@ import {
   STORM_MUSIC,
   STAGE4_MUSIC,
   STAGE5_MUSIC,
+  REEDWATER_MUSIC,
 } from '@ffp/platform';
 import { synthAmbience, synthMusic, synthSfx } from './synth';
 
@@ -43,6 +44,7 @@ export class AudioEngine {
     ...STORM_MUSIC,
     ...STAGE4_MUSIC,
     ...STAGE5_MUSIC,
+    ...REEDWATER_MUSIC,
   ]);
   readonly mixer = new SfxMixer();
   private ctx: AudioContext | null = null;

@@ -1633,6 +1633,36 @@ museum:
       asset: 'cine.reedwater.passage-restored',
       unlock: { mission: curated.no-escape-at-reedwater },
     }
+  # M33c: the Reedwater score (§34.6); Cassian's entry is the one-piece *The Tollmaster's
+  # Last Run*.
+  - {
+      id: music.reedwater.before-the-bell,
+      section: music,
+      stage: stage3,
+      asset: 'mus.reedwater.before-the-bell:brief',
+      unlock: { mission: curated.no-escape-at-reedwater },
+    }
+  - {
+      id: music.reedwater.close-the-crossing,
+      section: music,
+      stage: stage3,
+      asset: 'mus.reedwater.close-the-crossing:explore',
+      unlock: { mission: curated.no-escape-at-reedwater },
+    }
+  - {
+      id: music.reedwater.tollmasters-last-run,
+      section: music,
+      stage: stage3,
+      asset: 'mus.reedwater.tollmasters-last-run:full',
+      unlock: { mission: curated.no-escape-at-reedwater },
+    }
+  - {
+      id: music.reedwater.passage-restored,
+      section: music,
+      stage: stage3,
+      asset: 'mus.reedwater.passage-restored:coda',
+      unlock: { mission: curated.no-escape-at-reedwater },
+    }
   # M31c: Stage 4 pictures, the three chapters of The Weight of Inheritance, the Burden of
   # Blood score, The Four Seals and the road-guardian training token (upgraded once both
   # branches were completed in one eligible run: People and Proof Preserved), and the

@@ -1,4 +1,7 @@
 import {
+  REEDWATER_STINGERS,
+  reedwaterStingers,
+  type ReedwaterStingView,
   STAGE4_STINGERS,
   STAGE5_STINGERS,
   STORM_STINGERS,
@@ -224,4 +227,34 @@ export function playStage5Stingers(
 function caption(id: string): void {
   const key = Object.entries(STAGE5_STINGERS).find(([, v]) => v === id)?.[0];
   if (key) soundCaption.value = { key, at: performance.now() };
+}
+
+/**
+ * M33c (§23): Reedwater's five stingers from the M33 state between frames (a Ledger asset
+ * disabled or used, a zone cleared, a key custody documented, the gate interrupted), each
+ * with its caption (`m33c.caption.<role>`). Presentation only; a new world starts afresh.
+ */
+export class ReedwaterStingWatch {
+  private generation = -1;
+  private prev: ReedwaterStingView | null = null;
+
+  update(generation: number, m33: ReedwaterStingView | null | undefined): void {
+    if (!m33) {
+      this.prev = null;
+      return;
+    }
+    const next: ReedwaterStingView = {
+      ledger: [...m33.ledger],
+      zones: m33.zones.map((z) => ({ state: z.state })),
+      custody: m33.custody.map((c) => ({ id: c.id, key: c.key, state: c.state })),
+      gate: m33.gate,
+    };
+    const prev = generation === this.generation ? this.prev : null;
+    this.generation = generation;
+    this.prev = next;
+    for (const role of reedwaterStingers(prev, next)) {
+      audio.sfx(REEDWATER_STINGERS[role], 'ui');
+      soundCaption.value = { key: `rw.${role}`, at: performance.now() };
+    }
+  }
 }

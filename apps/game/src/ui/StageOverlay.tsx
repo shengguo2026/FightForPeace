@@ -157,7 +157,7 @@ const GRADE_COLORS: Record<string, string> = {
  * The hold prompts sit just above the control hint bar, whose height grows when the hints
  * of two players wrap onto several lines (co-op), so a prompt is never hidden behind it.
  */
-/** M32c: the caption of a meaningful Stage 5 sound, for 2.5 s after it played. */
+/** M32c: the caption of a meaningful Stage 5 sound (M33c: or Reedwater stinger), for 2.5 s. */
 function SoundCaption() {
   const c = soundCaption.value;
   const [, tick] = useState(0);
@@ -178,7 +178,11 @@ function SoundCaption() {
         fontSize: '16px',
       }}
     >
-      [{t(`m32c.caption.${c.key}` as TextId)}]
+      [
+      {c.key.startsWith('rw.')
+        ? t(`m33c.caption.${c.key.slice(3)}` as TextId)
+        : t(`m32c.caption.${c.key}` as TextId)}
+      ]
     </div>
   );
 }

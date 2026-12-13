@@ -1,6 +1,9 @@
 import {
   BranchOutcome,
+  HEROES,
   MISSIONS,
+  heroOffered,
+  type GuestFacts,
   PROGRESSION,
   type CampaignStageDef,
   type DossierEntryDef,
@@ -268,8 +271,16 @@ export const HISTORICAL_HEROES: readonly string[] = ['young-sheng-guo', 'liang-z
 /**
  * M32c: the heroes Free Practice offers: the pickable roster, and the historical heroes once
  * Stage 5 was completed on this profile (Cheat-Assisted included: access is narrative).
+ * M33c (Reedwater §6.2): and every guest hero `facts` open in the Academy (Lin Lan once her
+ * unlock fact is on the profile and the Reedwater package is installed).
  */
-export function practiceHeroes(p: Profile | null, base: readonly string[]): string[] {
+export function practiceHeroes(
+  p: Profile | null,
+  base: readonly string[],
+  facts: GuestFacts = {},
+): string[] {
   const extra = p && stageCompleted(p, 'stage5') ? HISTORICAL_HEROES : [];
-  return [...base, ...extra.filter((h) => !base.includes(h))];
+  const guests = HEROES.filter((h) => h.access === 'guest' && heroOffered(h, 'academy', facts));
+  const all = [...base, ...extra.filter((h) => !base.includes(h))];
+  return [...all, ...guests.map((h) => h.id).filter((h) => !all.includes(h))];
 }

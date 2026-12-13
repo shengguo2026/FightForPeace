@@ -163,6 +163,11 @@ describe('M33b mission completion', () => {
       'cinema.reedwater.passage-restored',
       'cinema.reedwater.toll-at-dawn',
       'collection.cassians-toll-baton',
+      // M33c: the four Reedwater score entries open with any clear too.
+      'music.reedwater.before-the-bell',
+      'music.reedwater.close-the-crossing',
+      'music.reedwater.passage-restored',
+      'music.reedwater.tollmasters-last-run',
     ]);
     const one = completeMissionStage(
       p,
@@ -187,7 +192,7 @@ describe('M33b mission completion', () => {
           e.id.includes('reedwater') ||
           (e.unlock.kind === 'mission' && (e.unlock as { mission?: string }).mission === ID),
       ).length,
-    ).toBe(6);
+    ).toBe(10); // M33c adds the four score entries
   });
 
   test("Lin Lan's unlock fact: written once by any valid clear, Cheat-Assisted included", () => {

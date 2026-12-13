@@ -87,6 +87,11 @@ export interface LobbyState {
    * their consent to the aids shown.
    */
   aids?: number;
+  /**
+   * M33c (Reedwater §27): the Curated Mission the stage belongs to (a mission played as a
+   * stage file: Storm over Qinglan, No Escape at Reedwater), absent for a story stage.
+   */
+  mission?: string;
   players: LobbyPlayer[];
 }
 
@@ -98,6 +103,8 @@ export interface StartInfo {
   heroes: string[];
   /** M31c: the Assisted aids both players agreed to in the lobby (absent = none). */
   aids?: number;
+  /** M33c: the Curated Mission both games record the run under (absent: a story stage). */
+  mission?: string;
   loadouts: LoadoutChange[][];
   facing: FacingMode[];
   /** Local input delay in frames (0 on a home network; raised up to MAX_DELAY if needed). */

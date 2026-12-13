@@ -3,7 +3,7 @@
 
 Usage (from the repository root, with the pictures repository checked out beside it):
 
-    python3 tools/art/import_reedwater_media.py ../pictures/FightForPeace [--only=stills,backdrops,shell]
+    python3 tools/art/import_reedwater_media.py ../pictures/FightForPeace [--only=f01,stills,backdrops,shell]
 
 What it does (APPROVED_VARIANTS.md "Use" files only; RW-TD02 start, RW-I02 and RW-I04 are v2):
   * stills: the start and end pictures of `cine.reedwater.toll-at-dawn` (TD01–TD04) and of
@@ -18,8 +18,10 @@ What it does (APPROVED_VARIANTS.md "Use" files only; RW-TD02 start, RW-I02 and R
   * shell: the Hub case card key art, the three Museum artifact renders (the Civic Passage
     Archive uses the recovered-records still) and the two achievement icon sheets.
 
-Not imported here (M33c): the F01 title loop, the nine music files and stingers, the Ledger,
-zone, custody and scenery icon sheets and the B10 portraits (the Hub case page).
+  * f01 (M33c): the RW-F01 ferry-crossing loop with its sound (`cine.reedwater.f01`) and its
+    start still (`story.reedwater.f01-start`).
+
+The nine music files and stingers are built by tools/audio/build_reedwater_score.py.
 
 Other manifest entries are kept. Requires Pillow.
 """
@@ -158,6 +160,25 @@ def main() -> None:
         assets["story.reedwater.keyart"] = prov(
             {"url": "art/shell/keyart-rw-card.webp"}, "ui/KEYART-RW-CARD.png"
         )
+    if want("f01"):
+        # M33c (RW-6): the approved RW-F01 ferry-crossing loop with its water and reed sound
+        # (seamless at approval), and its start still for reduced motion and video off.
+        import import_stage5_media  # noqa: PLC0415  (title_clip)
+
+        clip = story / "RW-F01-ferry-crossing-title-loop-v1.mp4"
+        still = story / "RW-F01-ferry-crossing-title-loop-start-v1.png"
+        if clip.exists() and still.exists():
+            assets["cine.reedwater.f01"] = prov(
+                {"url": "media/cine/rw-f01-loop.mp4", "video": import_stage5_media.title_clip(clip, "rw-f01-loop")},
+                f"story/reedwater/{clip.name}",
+                tool="Google Flow (Veo)",
+                edits="960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)",
+            )
+            assets["story.reedwater.f01-start"] = prov(
+                {"url": import_stage2.still(still, "rw-f01-start")}, f"story/reedwater/{still.name}"
+            )
+        else:
+            missing.append(clip.name)
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
