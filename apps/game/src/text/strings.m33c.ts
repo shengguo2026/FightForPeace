@@ -15,8 +15,8 @@ export const M33C_EN = {
   'music.reedwater.3': 'Cassian · The Tollmaster’s Last Run',
   'music.reedwater.4': 'Passage Restored',
   // Stinger captions (§23: every meaningful sound has a caption).
-  'm33c.caption.disabled': 'Escape route closed',
-  'm33c.caption.used': 'Escape route used',
+  'm33c.caption.disabled': 'Getaway route closed',
+  'm33c.caption.used': 'Getaway route used',
   'm33c.caption.cleared': 'Civilians safe',
   'm33c.caption.custody': 'Custody documented',
   'm33c.caption.gate': 'Gate stopped',
