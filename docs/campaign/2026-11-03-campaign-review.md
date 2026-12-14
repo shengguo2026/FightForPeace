@@ -107,6 +107,7 @@ The slice plus Stage 2 was estimated at about 106–114 weeks with a test round 
 **G7 · The Wayfarer Watch Chronicle is referenced but not designed (B, before Release 2).**
 Kael's first independent protection mission unlocks Kael for free-selection modes, starts Soren and Chen Yue's unlock path, and (in §8.7) triggers the invitation. No specification exists for it, and "the son's Chronicle" in §9.2 has no route, objectives or placement.
 *Recommendation:* specify one short Character Chronicle (working title *The Road Between*), set between Stages 4 and 7 and opening after Stage 6, with Kael, Soren and Chen Yue as the canonical trio protecting a mountain caravan. Its first clear unlocks Kael for free modes.
+*Note (2026-12-14, review 23 AC-22):* the roadmap later placed the Chronicle and these kits in M38 (Release 3); Release 2 ships without them, with no change of scope.
 
 **G8 · Playable kits are missing for the new heroes (B).**
 Sheng Guo and Liang Zhen have complete kits (15 named normals, Specials, Ultimates). Kael has only a boss kit (Stage 4) but becomes playable in Stages 7–8; Lin Lan, Soren and Chen Yue have styles but no move lists.

@@ -107,4 +107,4 @@ The file names follow lesson D4's pattern for a mode (`codex_prompts_<topic>.md`
 
 ## 8 · Decision
 
-Open: waiting for Guo's decision on AC-1 to AC-24.
+**Accepted.** Guo approved all twenty-four recommendations, AC-1 to AC-24, unchanged on 2026-12-14. Guo makes the art first (Part A anchors, reviewed by Claude); implementation starts after M34. The decisions are folded into the expanded game modes specification as §18 *Production decisions (M35)*, the roadmap row M35 is split into M35a, M35b and M35c (AC-24), the builder review (AC-23) is review 24, and the three plans are `docs/superpowers/plans/2026-12-14-m35a-academy-frame.md`, `…-m35b-academy-courses-and-drills.md` and `…-m35c-release-2.md`.
