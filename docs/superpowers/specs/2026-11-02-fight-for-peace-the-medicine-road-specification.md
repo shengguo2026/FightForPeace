@@ -1,9 +1,9 @@
 # Fight for Peace — The Medicine Road Specification
 
-**Version:** 1.0 approved  
-**Date:** 2026-11-02  
+**Version:** 1.1 approved (production decisions of 2026-12-11 added in §32)  
+**Date:** 2026-11-02, updated 2026-12-14  
 **Scope:** Curated Mission 2 — *The Medicine Road / 送药之路 / Die Medizinroute*  
-**Status:** Approved on 2026-11-02; fresh builder review passed; implementation planning has not begun  
+**Status:** Approved on 2026-11-02; production decisions MR-1 to MR-20 approved on 2026-12-11 (review 20) and added in §32; builder review 22 and the M34a to M34d plans written on 2026-12-14  
 **Depends on:** permanent Combat Constitution, shared game specification, Phase 4 expanded-game-modes specification, Stage 5 continuity, Curated Mission package contract  
 
 ## 1. Intent and interpretation
@@ -1028,3 +1028,59 @@ If a future document conflicts, the newest explicitly approved controlling speci
 The specification is ready for user approval when a fresh builder reviewer can plan the mission without a material product, narrative, system, or acceptance guess. Minor exact tuning and final production-media choices may remain deferred under Section 29.
 
 No implementation plan or product code is authorized by approval of this document alone.
+
+## 32. Production decisions of 2026-12-11
+
+Review 20 (`docs/review/20-medicine-road-production-readiness.md`) proposed twenty production decisions (MR-1 to MR-20). Guo accepted all of them unchanged on 2026-12-11. They are folded in here at the start of M34 and control where they are more specific than §1–§31. On 2026-12-14 the milestone split (MR-19) became four parts instead of three, ordered by the media that is ready (§32.7). None of the decisions changes the story, the canonical outcome, the five links, the eight encounters, the Ledger, the boss, the branches or the grade.
+
+### 32.1 Who can play (MR-1)
+
+- §6.3 is extended: Lin Lan is offered once she is unlocked (Reedwater), through the shared `heroOffered` rule, exactly as in *Storm over Qinglan*. The package's `heroes.pool` gains `lin-lan`.
+- §28.1 coverage becomes 5 solo heroes and 10 unique pairs.
+- Young Sheng Guo and Liang Zhen stay out of the mission. Because Academy Free Practice opens the M34 Combat Lab rooms (lesson Z1), they get the new carry and work sheets and their own `RESTRAIN` sheet.
+
+### 32.2 Carrying, work and the cases (MR-2, MR-3, MR-4)
+
+- Every playable look has three new sheets: `CARGO` (lift, carry, set down, hand over, hit while carrying, safe drop), `CARGO-WALK` (both hands on the case, only the legs alternate) and `WORK` (wheel wrench, cargo-frame lever, barrier heave, panel switch, signal). A carried case is never pasted beside a walking hero.
+- All six cases and the relief parcel share one shell (`PROP-MR-MARKS`: a nearly square white hard case with a top handle and two side handles and a seal tag on the latch). The category is the large side panel: medicine green with two leaves, diagnostic equipment blue with a ring and dot, emergency supplies orange with three bars, plus the game's icon over the case and over its carrier. The parcel is the same shell in a sand canvas cover. One carry sheet serves all seven.
+- **Pickup rule (lesson T3).** §9 and §16.2 are read as follows: the four provisions are eaten by walking over them when they help and left otherwise. The six cases, the parcel, the Tire Iron and the Baton are taken only with Grab (`J`). Cases and the parcel are never eaten, thrown as weapons or used as shields (§8.2).
+
+### 32.3 The clinic vehicle (MR-5, MR-6)
+
+- A compact cab-over light truck: cream-white body, leaf-green lower body, sky-blue roof, roll-up side hatch with case racks, rear doors with the black cargo-restraint frame, amber beacon, and the Council medical mark (one white leaf in a green circle). Never a red cross or red crescent. No smoke, fire or crash in any picture.
+- Sheets: model sheet, a four-frame drive loop, a states sheet (Roadworthy, Damaged, Stabilized, wheel jacked up) and a rear sheet (frame loose, frame fixed, hatch open, hatch closed).
+- **§8.1 and §18.3 clarified:** the designated vehicle-damage actions are disabled once the cargo-frame repair completes; the protected approach starts there, not at CP3. The final vehicle state is therefore always Roadworthy or Stabilized. The "unrepaired Damaged vehicle" A cap stays in the grade data, a test proves it unreachable, and results and inserts need only the two reachable endings.
+
+### 32.4 People, names, looks and IDs (MR-9 to MR-12, MR-15)
+
+- **Names.** Coordinator **Su Wanqing** (苏婉清), 49; mechanic and driver **Bai Jing** (白静), 38; beacon technician **Fang Guangming** (方光明), 63; nurse-in-charge **Shao Mei** (邵梅), 44; convoy medic **Deng Hao** (邓浩, Stage 3), who performs Luo's medical assessment. The Council officer is the Reedwater custody officer (reused art). Places: **Changling Upland Clinic** (长岭高地诊所, *Klinik im Changling-Hochland*) and **Pine Hollow Health Post** (松坳卫生站, *Gesundheitsposten Kiefernmulde*). German keeps the Chinese names in pinyin. Luo Jian, 46, is a former long-haul recovery-truck driver; his surname is shared with Luo Fen (Stage 3) by chance only.
+- **Looks.** As approved on the Part A anchors (Pictures `APPROVED_VARIANTS.md`, *The Medicine Road*): Luo Jian's model sheet and states (#001, #002), the gang lineup v2 (#003), the cast (#004), the marks (#005), the vehicles (#006) and the style frame (#007). The road gang shares hazard-yellow reflective tape round the right forearm. Season: late autumn on the upland Changling Trade Road.
+- **§12.1 renamed:** the *Road Blocker* role becomes **Roadblock Builder** (设卡手, *Sperrenbauer*), because Stage 4 already has a *Road Blocker*. The other five role names stay.
+- **IDs (lesson T4).** Kits `luojian` (boss `luo-jian`), `roadbuilder`, `harrier`, `casesnatch`, `ridgelook`, `towchain`, `gangdisp`. Folders `environments/medicineroad/`, `story/medicineroad/`, `music/medicineroad/`; the `-MR-` prefix for NPCs, props, UI, vehicles and story shots. Provisions `ginger-chicken-congee`, `salted-plum-drink`, `sesame-peanut-cake`, `clinic-route-lunchbox`. Objective items `medicine-case` (instances `case.medicine-1`, `case.medicine-2`, `case.diagnostic-1`, `case.diagnostic-2`, `case.supply-1`, `case.supply-2`) and `relief-parcel`. Branches `branch.medicine-road.beacon` and `branch.medicine-road.one-more-clinic`. Museum `museum.medicine-road.clinic-network`, `museum.medicine-road.beacon-lens`, `museum.medicine-road.route-token`. Cinematics `cine.medicine-road.before-the-long-road` and `cine.medicine-road.road-reaches-them`.
+- **Ordinary hostiles (MR-15).** Each role at Resolve 0 surrenders (kneeling, hands open) and sits in group custody (seated, strapped) where it sat until the room ends (lesson AA4); no restraint interaction and no score (§18.4). Only Luo Jian uses the custody pipeline (restraint, Deng Hao's assessment, handoff to the officer).
+
+### 32.5 Media (MR-7, MR-8, MR-13, MR-14, MR-16, MR-20)
+
+- **Pictures.** 199 pictures in `codex_prompts_medicine_road.md` on Pictures `main`: Part A anchors (#001–#027) and Batch B1 story stills (#028–#050) are approved; Batches B2–B9 follow. The approved "Use" file of each entry is the one imported.
+- **Story (MR-13).** Every scene is a still sequence. *Before the Long Road* is four start/end pairs (BL01–BL04); the acceptance shot BL03 shows the parked bikes beside the loaded truck, and the game lays the selected heroes' portraits and lines over it. Plus the briefing backdrop, Luo's demand still, *The Road Reaches Them* in four pairs (RR01–RR04) and five state inserts (I01 every seal intact, I02 a Scuffed seal accepted, I03 the truck Stabilized, I04 the beacon lit, I05 the parcel delivered). No still shows a playable hero; patients and staff are never shown ill or hurt (§22).
+- **Title loop (MR-7).** MR-F01, the empty forest switchbacks at first light, is the only clip. It loops behind the case page in the Mission Hub and behind the briefing menu.
+- **Music (MR-8).** The seven §21 cues come from the approved files in `music/medicineroad/`: M01 *Dawn Dispatch*; M02 parts 1 and 2 (*Wheels Along Changling*, *Blockade at the Bend*); M03 parts 1 and 2 (*Light in the Service Tunnel*, *Cases on the Viaduct*); M04A–M04D for *The Roadmaster's Demand* (three phases and the custody), with the short M04 as stinger material; M05 *The Road Reaches Them*. Key and tempo differences are fixed in the audio edit (lesson C4), not by new generations. The *Roads of Care* family joins `docs/production/campaign_music_direction.md`.
+- **Movement coverage (MR-14).** Walks and flee runs for all six roles; the Cargo Snatcher's run while carrying a case; Luo's walk with the baton, after the disarm and escorted in custody; walks for Bai Jing, Fang Guangming and Deng Hao; the truck's four-frame drive loop; the Harrier and Luo ride loops. Su Wanqing and Shao Mei appear only in stills and portraits; riderless bikes never move.
+- **Colourway (MR-16).** The first S records *Clinic Route Patrol* as a profile fact; the Wardrobe shows it as an earned **Coming soon** preview (four heroes and Lin) until the outfit DLC pipeline makes it wearable (campaign decision 6). §19.2 is read this way.
+- **Sound (MR-20).** Sound effects and the ambience beds (forest wind, tunnel hum, viaduct wind, clinic yard) are coded recipes (lesson J1).
+
+### 32.6 Academy, Guide and the builder review (MR-17, MR-18)
+
+- M34 builds the *Medical Escort Operations* Guide card and its pause entry (§25.1). The *Medicine Road Convoy Drill* (§25.2) joins the M35 Academy curriculum.
+- Builder review: `docs/review/22-medicine-road-builder-review.md` (review 20 called it review 21; that number went to the Reedwater acceptance).
+
+### 32.7 Milestones (MR-19, changed 2026-12-14)
+
+M34 is built in four parts. The order follows the Pictures batches: each part starts on art that is already on Pictures `main` or is the next batch in production.
+
+| Part | Version | Contents | Media it needs |
+|---|---|---|---|
+| **M34a** Mission frame | 0.34.0 | the Four-Part Ledger and the grade as tested data, the case page with MR-F01, the briefing, both still sequences and the inserts, the five music cues, the coded sounds, Lin in the pool, strings; the Phase A scale check on the A3 anchors | on `main`: Part A, B1, MR-F01, music |
+| **M34b** Convoy systems | 0.34.1 | the truck as a moving protected unit, the six cases and the parcel, repair, clearance and lighting holds, Bai Jing, carry and work for every playable look, bike persistence, provisions and tools in the Combat Lab | B2 (in production), B6 and Bai Jing's walk (#133) |
+| **M34c** Road gang and Luo Jian | 0.34.2 | the six roles and their marked actions against the convoy, Luo's three phases and custody, Fang Guangming and Deng Hao in the Combat Lab | B3, B4, the rest of B5 |
+| **M34d** The mission and acceptance | 0.34.3 | the five links, eight encounters, two branches, four checkpoints, grade, results, rewards, environments, Hub, Museum, Guide, Highlights, cheats; acceptance against §28 | B7, B8, B9 |
