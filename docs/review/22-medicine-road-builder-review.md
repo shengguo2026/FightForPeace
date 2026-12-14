@@ -255,4 +255,4 @@ provision values, rank thresholds and Credit amounts (§29) are YAML values with
 | §24 archive, Museum | records as data | | | Museum, archive |
 | §25 Guide, cheats | | | | Guide card, cheats |
 | §26 network | | | | Wi-Fi co-op |
-| §28 acceptance | | | | review 23 |
+| §28 acceptance | | | | acceptance review |

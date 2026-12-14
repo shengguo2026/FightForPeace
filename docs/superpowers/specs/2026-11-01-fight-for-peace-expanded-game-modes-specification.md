@@ -535,3 +535,42 @@ These production values may tune approved data without changing mode identity, c
 
 Phase 4 feature design is complete and this specification is approved. Implementation must follow this document together with the shared game specification and authoritative continuity files. If a conflict is discovered, the permanent Combat Constitution, locked Stage 1/Stage 2 story outcomes, `story_line.md` continuity rules, and the most recently approved explicit decision take precedence until the documents are reconciled.
 
+
+## 18. Production decisions (M35, 2026-12-14)
+
+Review 23 (`docs/review/23-academy-release2-production-readiness.md`) proposed twenty-four production decisions for the Academy curriculum and Release 2 (AC-1 to AC-24). Guo accepted all of them unchanged on 2026-12-14. They are folded in here at the start of M35 and control where they are more specific than §8, §15 and §16. None changes the Combat Constitution, a story outcome or the Reference versus Practice Contract (§9.1).
+
+### 18.1 Curriculum (AC-1 to AC-4, AC-10)
+
+- The Academy screen shows the seven courses of §8.1 in order; each lists the lessons of every open package, tagged with its package. Lesson ids never change, so no progress is lost. The four mount and weapon lessons tagged Specialization (Stage 2 bike, revolver, Stage 3 horse, Road Control) move to course 5.
+- The curriculum is the table of review 23 §3: 27 existing lessons and 42 new ones (ten core lessons, Stage 1 one, *Answer the Bell* six, Storm one, Reedwater three, Medicine Road five, *Stone and Current: Two Paths* five, Lin Lan one, ten Acquisition Challenges), 69 in all.
+- Each drill package opens with its content: Stage 1 at first launch, *Answer the Bell* when Stage 5 opens, each Curated Mission drill when its mission is open on the Hub.
+- Every lesson goal is read from records the room already keeps (§8.1's lessons never change the simulation); a missing record is added to the room, not to the lesson.
+- *Stone and Current: Two Paths / 石与流：两条路 / Stein und Strömung: Zwei Wege* is the modern course that Master Liang leads with Mountain Guardian and River Scout (`story_line.md` §8). The Stage 5 lesson *Stone and Current Foundations* keeps its name.
+
+### 18.2 Access, rewards and challenges (AC-5 to AC-8)
+
+- Lessons offer the heroes Free Practice offers. Hero-fixed lessons keep their hero; *Answer the Bell* 1 and 2 (Sheng, Liang) open with Stage 5. Before the Reedwater clear, guest Lin is offered only in the Reedwater drill and earns no Mastery there.
+- Curated Mission drills (Storm, Reedwater, Medicine Road) record learning states but pay no Credits; every other lesson keeps the Certified and Mastered payouts.
+- The placement assessment of §8.2 is not built while no lesson has a real prerequisite; no **Access Granted** state is stored until then.
+- Every Store technique has an **Acquisition Challenge** in course 7, generated from the Store list. Passing it grants ownership without Credits or Mastery; Cheat Practice never counts.
+
+### 18.3 People, place and media (AC-9, AC-11 to AC-18)
+
+- **Master Liang / 梁师傅 / Meister Liang**, about 75, is the Academy teacher: the look of the approved Pictures sheet `NPC-AC-LIANG-SHEET` (left-knee brace, walking staff in the right hand). He never fights and is never playable. Before the Stage 5 clear he is only "the village's old teacher"; his identity as Stage 5's Liang Zhen and the story of his knee open with that clear.
+- Core courses, *Two Paths*, Lin's lesson, the Acquisition Challenges and Free Practice take place in the **Academy training yard**; drill packages keep their own rooms; the Combat Lab keeps the mill corner.
+- The training enemy appears as the **Sparring Partner / 陪练员 / Sparringpartner** on its own art key; the Stage 1 Pressed Recruit keeps his look.
+- One clip (AC-F01, the empty yard) loops behind the Academy screens; *The Yard Opens* and *Two Paths* are still sequences. The *Stone and Current* music (two generations) plays in every lesson and the Academy menus; the Combat Lab stays silent.
+- Four achievements join the Academy group: *Seven Courses*, *Two Paths*, *Every Drill Answered*, *The Master's Nod*.
+- Ids and paths are those of review 23 AC-17; the Chinese name of the Academy is 武馆 everywhere.
+
+### 18.4 Release 2 (AC-19 to AC-22)
+
+- **Release 2** is the 0.35 portable zip: Stages 1–5 with the Stage 5 Chronicle and Remix, *Storm over Qinglan*, *No Escape at Reedwater*, *The Medicine Road*, Lin Lan and the full Academy.
+- §15 applies to Release 2 content, together with golden replays for Stage 4, Stage 5, both new missions and the Academy, a test that a Release 1 (0.30.0) profile loads with every record intact, and the pre-flight sweeps. Release requires zero Critical or High defects.
+- The release reports the zip size and warns when it grows more than 25 % over the last release.
+- The Wayfarer Watch Chronicle and Kael's, Soren's and Chen Yue's kits stay in M38 (Release 3).
+
+### 18.5 Milestone split (AC-23, AC-24)
+
+M35 is built as **M35a** Academy frame, **M35b** courses and drills (after M34) and **M35c** Release 2; review 24 is the builder review.

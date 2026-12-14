@@ -3,7 +3,7 @@
 Roadmap row M34d (Medicine Road spec §32.7). Spec:
 `docs/superpowers/specs/2026-11-02-fight-for-peace-the-medicine-road-specification.md` (1.1: §7, §11,
 §16.1, §17–§28, §32). Builder review: `docs/review/22-medicine-road-builder-review.md` (checks 6, 7, 10 and 11;
-its conditions are closed in review 23, the acceptance). Media from Pictures `main` (`APPROVED_VARIANTS.md`,
+its conditions are closed in the Medicine Road acceptance review (the next free review number; 23 and 24 are the Academy reviews)). Media from Pictures `main` (`APPROVED_VARIANTS.md`,
 *The Medicine Road*, "Use" column): the plates (#020–#027), Batch B7 environment layers (#152–#183), Batch B8
 portraits, UI, Museum and key art (#184–#194), Batch B9 colourway previews (#195–#199), plus everything M34a
 to M34c imported. Rules version `m34d`, version 0.34.3. Every golden replay keeps its hash.
@@ -70,7 +70,7 @@ Museum records, the Guide card, Highlights and cheats, and acceptance against §
 11. **Network (§26).** The mission over local Wi-Fi co-op with host authority for the Ledger, item ownership and
     holds; reconnect at a checkpoint; no new host-migration path.
 
-## Acceptance (§28, review 23)
+## Acceptance (§28, the acceptance review)
 
 - **Configurations (§28.1, §32.1).** Every solo hero (Mountain, River, Wind, Fire, Lin Lan) and every unique pair
   (10) complete every mandatory objective and both branches: a bot sweep at Medium with `SAFEHEART` and
@@ -81,7 +81,7 @@ Museum records, the Guide card, Highlights and cheats, and acceptance against §
 - **Negative proof (§28.3).** Tests that no case can be destroyed, eaten, thrown into unreachable space or lost;
   no vehicle state after the frame repair; no seal heals; no restore improves anything; no score from protected
   people, surrendered enemies or props; the mission is completable with every bike lost and every tool gone.
-- **Release gate (§28.4).** Review 23 records the result against every §28 line and closes the review 22
+- **Release gate (§28.4).** The acceptance review records the result against every §28 line and closes the review 22
   conditions.
 
 ## Tests
@@ -110,4 +110,4 @@ Museum records, the Guide card, Highlights and cheats, and acceptance against §
 - [ ] Environments (B7), key art, portraits and HUD icons (B8), previews (B9); music switching and ambience.
 - [ ] Guide card, Highlights, cheats; Wi-Fi co-op.
 - [ ] Strings EN/ZH-CN/DE.
-- [ ] Acceptance sweep; review 23; tests, rules `m34d`, version 0.34.3, README, lessons, `Guo_tests.md` M34d.
+- [ ] Acceptance sweep; the acceptance review; tests, rules `m34d`, version 0.34.3, README, lessons, `Guo_tests.md` M34d.
