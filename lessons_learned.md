@@ -842,9 +842,9 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** the test returns to the village and opens Missions from the menu.
 - **Rule:** after `finishStage()` a browser test leaves through `results-village`, whatever screen launched the stage.
 
-## AA · Found while making the Medicine Road art (M34)
+## AD · Found while making the Medicine Road art (M34)
 
-### AA1 · The pictures come from different tools, so every character's size is measured again at implementation
+### AD1 · The pictures come from different tools, so every character's size is measured again at implementation
 
 - **What happened:** the M34 sheets were made with two tools. Most came from Codex, which draws on the 1536 × 1024 grid with the idle sheet attached. Whenever Codex reached its limit, Guo made the sheet in Google Flow instead. Flow returns a 1376 × 768 picture on white, ignores the 400 px rule and the ground line, and draws each sheet at its own size. At review Claude keyed out the white and scaled each Flow sheet to the idle by eye: Luo Jian's sheets needed 1.14 to 1.24 (#089 to #095), and the Roadblock Builder's 1.22 to 1.23 (#100, #101). Flow also drew airborne poses on the ground line (#090), and Codex and Flow can both deliver the same sheet (#092 was replaced by the Codex version). Even within Codex, older and newer sheets of one character differ: Lin Lan's new M34 sheets stand about 403 px, her older ones about 470 px.
 - **Caught:** Claude's M34 art reviews (2026-12-15), raised by Guo.
