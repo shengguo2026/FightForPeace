@@ -1,10 +1,10 @@
 # Fight for Peace — Stage 6: The Price of Leverage Specification
 
-**Version:** 1.0 approved  
-**Date:** 2026-11-02  
+**Version:** 1.1 approved (production decisions of 2026-12-16 added in §35)  
+**Date:** 2026-11-02, updated 2026-12-16  
 **Stage:** 6 of 8  
-**Status:** Approved on 2026-11-02; fresh builder review passed; implementation planning has not begun  
-**Implementation planning:** Not started; remains a separate future activity  
+**Status:** Approved on 2026-11-02; production decisions S6-1 to S6-25 approved on 2026-12-16 (review 25) and added in §35; builder review 26 and the M36a to M36e plans written on 2026-12-16  
+**Implementation planning:** Done (§35.9); implementation starts when Guo starts M36a  
 
 ## 1. Intent and interpretation
 
@@ -938,3 +938,67 @@ The following remain production validation rather than open feature decisions:
 
 Production tuning may adjust values inside approved boundaries. It cannot add waves, change canon, create unavailable mechanics, weaken access guarantees, or reopen settled scope without explicit refinement.
 
+## 35. Production decisions of 2026-12-16
+
+Review 25 (`docs/review/25-stage6-production-readiness.md`) proposed twenty-five production decisions (S6-1 to S6-25). Guo accepted all of them unchanged on 2026-12-16. They are added here before M36 starts, and where they are more specific than §1–§34 they control. None of them changes the story, the canonical outcome, the six links, the nine encounters, the five ledgers, the pursuit, the robot support, the boss or the score categories.
+
+### 35.1 Who can play and what they wear (S6-1, S6-2)
+
+- §21 stands: the story stage and its Chapter Challenge offer the four village heroes only. Coverage stays at 4 solo heroes and 6 pairs (§33.1).
+- Lin Lan, young Sheng Guo and Liang Zhen are not offered in Stage 6. Academy Free Practice opens the M36 Combat Lab rooms (lesson Z1), so they still get the compact-automatic sheets (§35.2).
+- **§24.3 and §25.3 are read as follows (campaign decision 6).** Stage 6 is played in the Stage 3 outfit, and the base outfit can be selected. The Stage 6 default evolution, the *Infrastructure Emergency-Response Outfit* and the *Village Renewal Festival Attire* are **Coming soon** previews in the Wardrobe (three per hero, twelve pictures). The free default is recorded as unlocked at the first canonical clear and the two families at the first eligible clear, so the later outfit pipeline needs only data and art. Lin, Sheng and Liang get no Stage 6 families.
+
+### 35.2 Weapons (S6-3, S6-4, S6-14)
+
+- **Compact automatic.** Every playable look has two new sheets: `AUTO` (pickup, braced aim with the warned line, short burst, angled burst, empty stock strike, throwing the empty weapon) and `AUTO-WALK` (both hands hold it at low ready; only the legs alternate). That makes 22 sheets for eleven looks. Enemy Gunners use the same fictional model.
+- **Revolver.** This is the Stage 2 six-round sidearm (`six-round-sidearm`, the `REVOLVER` and `REVOLVER-WALK` sheets). **§17.1's downward aerial shot is removed.** Jumping with the revolver keeps its grip strike.
+- **Heavy gun and grenade.** The restricted heavy gun is the two-handed gun the `HEAVY` sheets already hold (poses 1–4, `HEAVY-WALK`). It is drawn with a heat shroud, and its floor sprite copies that sheet. The concussion grenade uses `HEAVY` poses 5 and 6 and the Stage 2 grenade body; it is recoloured slate grey with a pale blue band on the floor sprite only. No new hero sheet is needed.
+- **Pickup rule (lesson T3).** §25.2's "`J` interactions" is read as follows: the four provisions are eaten by walking over them when they help and are left otherwise. Firearms, the grenade and the heavy gun are taken only with Grab (`J`).
+
+### 35.3 Factions, people, names and IDs (S6-5 to S6-7, S6-11, S6-17, S6-18)
+
+- **Two groups.** Tomas's contract crew (Mercenary Strikers, Hijack Technicians, the courier and its escorts) wear mismatched dark workwear with a plain olive webbing band round the left upper arm. The retrieval team (Retrieval Shields, Gunners, the Recovery Specialist, the Systems Breacher, the Marshal) wear matching graphite-grey field uniforms with pale steel-blue shoulder yokes and no insignia. At the Recovery Terminal the team loads equipment and leaves the crew behind.
+- **The Marshal** is **Hollis Brandt** (霍利斯·布兰特), about 52. He is lean and very upright, with short silver hair combed back, and wears the team's graphite field jacket. He carries a compact dark-grey retrieval shield and a short black control baton in Phase 1, drops the shield in Phase 2, and throws down his earpiece at the withdrawal order in Phase 3.
+- **People and machines.** Solar lead **Tang Ruoxi** (唐若溪), 41; robot-bay supervisor **Yao Bin** (姚斌), 34; the support robot **Tieniu** (铁牛, *Eisenochse*, "Iron Ox" in the English Museum text only); the **Inspection Crawler**, **Compact Lifter** and **Service Carrier**; and the retired first robot, **Old Helper** (老帮手, *Alter Helfer*). Sheng Guo briefs. Deng Hao (Stage 3) assesses Brandt, and the Reedwater Council officer takes him into custody. German keeps Chinese names in pinyin.
+- **IDs (lesson T4).** Kits `brandt`, `striker`, `retshield`, `hijacktech`, `gunner`, `recspec`, `breacher`, `courier`; robot `tieniu`. Folders `environments/stage6/`, `story/stage6/`, `music/stage6/`, and the `-S6-` prefix for NPCs, props, UI and vehicles. Provisions `greenhouse-wrap`, `aquaponic-broth`, `fruit-gel`, `village-meal`. Assets `asset.bridge`, `asset.microgrid`, `asset.logistics`, `asset.robot-bay`, `asset.terminal`. Cargo `cargo.medical-pallet`, `cargo.civil-cases`. Loads `load.surveillance-1` to `-3`. Branches `branch.stage6.keep-the-current`, `branch.stage6.every-helping-hand`. Stations `station.stage6.cover`, `.lane`, `.gate`. Museum `museum.stage6.abandoned-instrument`, `.power-in-balance`, `.old-helper`, `.renewal-through-cooperation`. Cinematics `cine.stage6.morning-of-renewal`, `.line-is-cut`, `.leverage-retained`, `.title-loop`.
+- **Ordinary hostiles (§15).** Each role at Resolve 0 surrenders, sits in group custody (seated, never sliding; lesson AA4) and leaves on its flee run or with the Council officer. Only Brandt uses the custody pipeline (restraint, assessment, handoff).
+- **Load carriers (§14.1).** Mercenary Strikers carry the surveillance loads for the retrieval team (`STRIKER-CARRY`, `STRIKER-CARRY-WALK`). All three loads share one shell.
+
+### 35.4 Media (S6-8 to S6-10, S6-12, S6-13, S6-16, S6-21, S6-24, S6-25)
+
+- **Pictures.** `codex_prompts_stage6.md` on Pictures `main` lists 230 pictures: Part A anchors (#001–#029) and Batches B1–B12. The approved "Use" file of each entry is the one imported.
+- **§29.1 is replaced by stills (campaign decision 5).** *Morning of Renewal* is four start/end still pairs. The briefing uses a backdrop with no people. *The Line Is Cut* is three pairs (Tomas alone; no hero) plus the evidence insert, whose five blank documents are labelled by the game. *Leverage Retained* is four pairs plus eight condition inserts. No still shows a playable hero; the game lays the selected heroes' portraits and lines over them.
+- **Title loop.** **S6-F01**, the empty new bridge at first light, is the only clip. It has no people, vehicles or robots. It loops behind the Stage 6 entry on the stage select and behind the briefing menu.
+- **Music.** The §30 names stand. Cue 4 is renamed **Freight Spine** (货运主线, *Frachtachse*), because Stage 7 has *Freight Lines*. Five generations: M01 *Renewal in Motion*; M02 *Across the New Bridge* and *Current under Strain*; M03 *Freight Spine* and *Hands of Tomorrow* (same key and tempo); M04 *The Recovery Order* and *No One's Partner* (sections A–E with fallbacks); M05 *Leverage Retained*. Stingers are cut from these files. `docs/production/campaign_music_direction.md` is corrected to the §30 names and loses its mention of the Compact.
+- **Look.** Robots are low, rounded, non-humanoid machines in warm white with sage-green panels and amber lamps, with no faces or screens. Vehicles never crash, burn or explode. Documents and screens are blank, and the recurring authorization marker is a plain open triangle inside a ring. The season is early summer, and the light greys toward the Terminal.
+- **Movement coverage (lesson T1).** Every body that moves has a cycle: walks and flee runs for every role, the Shield's walk behind the shield, the courier's ride, dismount and walk, escort rides, carry walks, Brandt's three walks, walks for the district people, and drive loops for Tieniu, the three robots, the cart, the minibus and the response van.
+- **Sound (lesson J1).** Sound effects and the ambience beds (district, bridge wind and traffic, solar hum, logistics machinery, maintenance servos, terminal equipment) are coded recipes.
+
+### 35.5 Later milestones and the Academy (S6-19, S6-20)
+
+- M36 adds the package `academy.stage6` on the M35 course tags. The four §27.1 lessons open when Stage 6 opens, and the two §27.2 lessons open after the clear. They run in the M36 Lab rooms and pay Credits like the other stage packages.
+- §24.2's unlocks of *The Vanishing Survey* (M37) and the Stage 6 Chapter Challenge (M42) are recorded as profile facts. They are shown as "coming in a later update" until their milestones exist.
+
+### 35.6 Score and rank on the shared grade (builder review 26, check 14)
+
+§23 is built on the shared 100-point grade. Combat Mastery 35, Infrastructure Protection 30, Emergency Response 15, Tactical Discipline 10 and Hero and Team Resilience 10 are categories. The shown score is the grade points × 1,000. The thresholds are S 90, A 78, B 65 and C 50, and D is below 50. The two branches add up to 5,000 leaderboard points beside the grade, as Stage 5's branch bonus does; they never count toward the rank.
+
+### 35.7 Builder review
+
+`docs/review/26-stage6-builder-review.md` (S6-23).
+
+### 35.8 Milestones (S6-22)
+
+M36 is built in five parts. Guo makes every Stage 6 picture, the clip and the music before M36a starts. Each part takes the batches it imports.
+
+| Part | Version | Contents | Media it imports |
+|---|---|---|---|
+| **M36a** Stage 6 frame | 0.36.0 | the five ledgers, cargo, loads, robot record and score as tested data; stage select entry with S6-F01; the briefing and the three still sequences with every insert; the five music files and the cue map; coded sounds and ambience; strings; the Phase A scale check on the A3 anchors | Part A, B1, S6-F01, M01–M05 |
+| **M36b** District systems | 0.36.1 | the bridge corridors and civilians, warned device channels with local connection, the jammer, *Keep the Current*, the override rigs, carts, breakables and Collateral Care, the compact automatic, revolver and grenade, the cargo groups, provisions, the district people, all in the Combat Lab | B2, B5, B7, B8, B9 |
+| **M36c** The crew, the team, the pursuit and the robots | 0.36.2 | the six roles and the courier, formation safety, the pursuit and its Pressure Gates, the surveillance loads and carriers, the heavy gun and the disposal clamp, Tieniu and the three stations, *Every Helping Hand*, in the Combat Lab | B4, B6 |
+| **M36d** Hollis Brandt and the reveal | 0.36.3 | Brandt's three phases, weapon recovery and the disarm counter, the extraction attempt and *Leverage Reversed*, custody, the abandonment packet and Tomas's fixed escape | B3 |
+| **M36e** The stage and acceptance | 0.36.4 | the six links, nine encounters, two branches, seven checkpoints and the snapshot, results, rewards, previews, Museum, Chronicle, Guide, Academy package, cheats, network paths; acceptance against §33 | B10, B11, B12 |
+
+### 35.9 Plans
+
+`docs/superpowers/plans/2026-12-16-m36a-stage6-frame.md`, `-m36b-stage6-district-systems.md`, `-m36c-stage6-crew-team-and-robots.md`, `-m36d-stage6-brandt-and-the-reveal.md`, `-m36e-stage6-stage-and-acceptance.md`.
