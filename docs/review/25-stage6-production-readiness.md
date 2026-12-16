@@ -101,4 +101,4 @@ The file names follow D4 for a stage (`codex_prompts_stageN.md`). Every walk, ru
 
 ## 7 · Decision
 
-**Open.** Waiting for Guo's decisions on S6-1 to S6-25. Guo makes the art first (Part A anchors, reviewed by Claude); implementation does not start until Guo starts M36. At the start of M36 the decisions are folded into the specification as version 1.1 (a new §35 *Production decisions*), the roadmap row M36 is split as in S6-22, the builder review (S6-23) is written, and the M36a plan follows.
+**Accepted 2026-12-16.** Guo accepted all recommendations S6-1 to S6-25 as written. Guo makes the art first (Part A anchors, reviewed by Claude); implementation does not start until Guo starts M36. At the start of M36 the decisions are folded into the specification as version 1.1 (a new §35 *Production decisions*), the roadmap row M36 is split as in S6-22, the builder review (S6-23) is written, and the M36a plan follows.
