@@ -113,4 +113,4 @@ The file names follow lesson D4's pattern for a mission. Every walk, run, flee, 
 
 ## 7 · Decision
 
-**Open.** Waiting for Guo's decisions on VS-1 to VS-25. Guo makes the art first (Part A anchors, reviewed by Claude); implementation does not start until Guo starts M37. At the start of M37 the decisions are folded into the specification as version 1.1 (a new §34 *Production decisions*), the roadmap rows M37a to M37d (already in the roadmap) are adjusted to the decisions, the builder review (VS-23) is written, and the M37a plan follows.
+**Accepted.** Guo approved all twenty-five recommendations, VS-1 to VS-25, unchanged on 2026-12-19, including the Pry Bar in VS-3 (not the Tire Iron alternative) and the four sub-milestones M37a to M37d of VS-24 as they stand in the roadmap (about 10 weeks). Guo makes the art first (Part A anchors, reviewed by Claude); implementation does not start until Guo starts M37. At the start of M37 the decisions are folded into the specification as version 1.1 (a new §34 *Production decisions*), the builder review (VS-23, review 28) is written, and the M37a to M37d plans follow.
