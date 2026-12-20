@@ -322,7 +322,8 @@ describe('M34a the outcome enumeration (decision 3)', () => {
     expect(ranks.get('S')).toBeGreaterThan(0);
     expect(ranks.get('A')).toBeGreaterThan(0);
     expect([...inserts.keys()].sort()).toEqual(['i01', 'i01+i03', 'i02', 'i02+i03']);
-  });
+    // 3^6 x 9 x 4 x 2 records, each graded: about 5 s on a CI runner.
+  }, 60_000);
 
   test('exactly one incident of each kind keeps S; two of them lose it', () => {
     const one: Record<string, MedLedger> = {
