@@ -177,4 +177,4 @@ Every walk, run, flee, carry and escorted-walk prompt carries the viewer-side sw
 
 ## 8 · Decision
 
-**Pending.** Guo decides on RB-1 to RB-24. Guo makes all the media first (every picture, the RB-F01 clip and the four music cues, each reviewed and approved by Claude); implementation starts only after every M38 file is delivered and approved. At the start of M38 the decisions become spec 1.0, the builder review (RB-10, review 30) is written, and the M38a to M38d plans follow.
+**Accepted.** Guo approved all twenty-four recommendations, RB-1 to RB-24, unchanged on 2026-12-20, including the outline in §3, the kits in §4 and the four sub-milestones M38a to M38d of RB-18 (about 10 weeks). Guo makes all the media first (every picture in `codex_prompts_road_between.md` and `codex_prompts_road_between_heroes_everywhere.md`, the RB-F01 clip and the four music cues, each reviewed and approved by Claude); implementation does not start until every M38 media file is delivered and approved, and Guo then starts M38. At the start of M38 the decisions become spec 1.0, the builder review (RB-10, review 30) is written, and the M38a to M38d plans follow.
