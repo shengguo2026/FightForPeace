@@ -37,7 +37,8 @@ export type SfxGroup =
   | 'rescue'
   | 'food'
   | 'stage5'
-  | 'reedwater';
+  | 'reedwater'
+  | 'medicineroad';
 
 export interface SfxDef {
   /** Logical asset id (`sfx.horse.gallop`). */

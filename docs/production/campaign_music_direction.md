@@ -104,6 +104,20 @@ Segment-authored rain and runoff ambience remains separate from music. Decorativ
 
 Motorbike, relay, winch, crane cargo, barriers, restraint, ferry horn, ropes, water, and custody effects remain separate from music. Bells and horns cannot imitate objective or defensive warnings. Essential cues receive mixer priority, captions, and non-audio equivalents. Generated audio remains candidate material until edited, provenance-recorded, and verified for commercial use.
 
+## Curated Mission — The Medicine Road
+
+**Musical family:** **Roads of Care**
+
+**Palette:** Plucked and bowed acoustic strings, bamboo flute, warm low winds, hand percussion, wooden blocks and a subtle modern pulse. Travel rhythm may evoke wheels but never uses engine samples as percussion. No lyrics, generated voices, borrowed melody or artist imitation. The family expresses care carried over a long road, not conquest, and contains no sponsor motif.
+
+1. **Dawn Dispatch** (M01) — Hub case page, briefing and *Before the Long Road*.
+2. **Wheels Along Changling** · **Blockade at the Bend** (M02 parts 1 and 2) — Dispatch Yard and switchback travel, then the bend fights and the Harrier Run. Part 1 reads A major where A minor was asked; kept, since a shift cannot change the mode.
+3. **Light in the Service Tunnel** · **Cases on the Viaduct** (M03 parts 1 and 2) — the tunnel and the repairs, then the viaduct and the turnout siege.
+4. **The Roadmaster's Demand** (M04A–D) — Luo Jian's *Road Closure Run*, *Baton Interception* (half-time reading, 61 BPM) and *Cornered Leader*, then 30 s of custody. Shifted to share the D tonic without changing tempo (M04A −3, M04C +2, M04D −2 semitones; lesson C4).
+5. **The Road Reaches Them** (M05) — the coda, results and Museum.
+
+Five stingers under 3 s (checkpoint, repair, case recovered, branch, Luo dismounted) are cut from the ends of M02 and M03 and from M04, each with a caption. All files are levelled to −16 LUFS like the other scores (`tools/audio/build_medicineroad_score.py`). Truck, bike, case, seal, repair, barrier, sling, tow-chain and restraint sounds and the four ambience beds are coded and stay separate from the music; no music transient imitates a case, repair, barrier, sling or boss warning.
+
 ## Stage 5 — The Bell Before Dawn
 
 **Musical family:** **The Warning Remembered**

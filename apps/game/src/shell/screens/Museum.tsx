@@ -18,6 +18,7 @@ import {
   STAGE5_CHAPTERS,
   STAGE5_MUSIC,
   REEDWATER_MUSIC,
+  MEDICINE_ROAD_MUSIC,
   REEDWATER_CHAPTERS,
   S5_F01,
   dossierView,
@@ -48,6 +49,7 @@ const SCORE = [
   ...STAGE4_MUSIC,
   ...STAGE5_MUSIC,
   ...REEDWATER_MUSIC,
+  ...MEDICINE_ROAD_MUSIC,
 ];
 
 /** The localized name of a Museum entry. */

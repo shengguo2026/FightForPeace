@@ -20,7 +20,7 @@ import {
   type StageRun,
   lockCount,
 } from '@ffp/sim';
-import type { AssetRegistry, BossView, QualityLevel } from '@ffp/platform';
+import { plateFloor, type AssetRegistry, type BossView, type QualityLevel } from '@ffp/platform';
 import { ARENA_TEXT, STAGE_TEXT } from '../text/en';
 import { arenaName, dt, difficultyName, t, type TextId } from '../text/i18n';
 import { presentation } from '../shell/presentation';
@@ -85,8 +85,6 @@ const FLOOR_TOP = 620;
 const PARALLAX = { far: 0.25, mid: 0.55, floor: 1, fg: 1.2 } as const;
 /** Bottom of a middle layer's landmark sits this far below the floor's top edge. */
 const MID_BASE = FLOOR_TOP + 40;
-/** The plate's walkable floor begins at about this share of its height. */
-const PLATE_FLOOR = 0.62;
 
 interface Layer {
   obj: Phaser.GameObjects.TileSprite | Phaser.GameObjects.Image;
@@ -480,7 +478,8 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       const meta = this.assets.layer(id('plate'))!.layer;
       const scale = Math.max(VIEW_W / meta.w, VIEW_H / meta.h);
       // The plate's floor line meets the walkable band's top edge.
-      const y = FLOOR_TOP - meta.h * PLATE_FLOOR * scale;
+      // M34a: a plate may set its own floor line (the Medicine Road tunnel, `plateFloor`).
+      const y = FLOOR_TOP - meta.h * plateFloor(arena?.area) * scale;
       const img = this.scene.add.image(0, Math.min(0, y), id('plate')).setOrigin(0, 0);
       img.setScale(Math.max(scale, stageWidth / meta.w));
       img.setScrollFactor(1).setDepth(0.05);

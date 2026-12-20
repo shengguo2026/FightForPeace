@@ -1,7 +1,8 @@
 /**
  * The game's sound effects made in code (decided 2026-11-16: every sound effect is coded;
  * pictures, music cues and title loops are delivered files). One list for all stages:
- * the shared fight sounds, Stage 1, Stage 2, Stage 3, Stage 5 (M32a) and Reedwater (M33a). See sfxKit.ts for
+ * the shared fight sounds, Stage 1, Stage 2, Stage 3, Stage 5 (M32a), Reedwater (M33a) and
+ * The Medicine Road (M34a). See sfxKit.ts for
  * the rules.
  */
 import { renderRecipe, type Recipe, type SfxDef, type SfxGroup } from './sfxKit.ts';
@@ -9,6 +10,7 @@ import { STAGE12_RECIPES } from './stage12sfx.ts';
 import { STAGE3_RECIPES } from './stage3sfx.ts';
 import { STAGE5_RECIPES } from './stage5sfx.ts';
 import { REEDWATER_RECIPES } from './reedwatersfx.ts';
+import { MEDICINE_ROAD_RECIPES } from './medicineroadsfx.ts';
 
 export { SFX_RATE, SFX3_RATE, type SfxDef, type SfxGroup } from './sfxKit.ts';
 
@@ -30,6 +32,7 @@ export const SFX_GROUPS: readonly { group: SfxGroup; stage: 0 | 1 | 2 | 3 | 5; l
     { group: 'food', stage: 3 },
     { group: 'stage5', stage: 5 },
     { group: 'reedwater', stage: 0, label: 'Reedwater' },
+    { group: 'medicineroad', stage: 0, label: 'Medicine Road' },
   ];
 
 const def = ({ id, group, category, ms, use }: Recipe): SfxDef => ({
@@ -46,6 +49,7 @@ export const CODED_SFX: readonly SfxDef[] = [
   ...STAGE3_RECIPES,
   ...STAGE5_RECIPES,
   ...REEDWATER_RECIPES,
+  ...MEDICINE_ROAD_RECIPES,
 ].map(def);
 /** The Stage 3 sounds. */
 export const STAGE3_SFX: readonly SfxDef[] = STAGE3_RECIPES.map(def);
@@ -55,12 +59,17 @@ export const STAGE12_SFX: readonly SfxDef[] = STAGE12_RECIPES.map(def);
 export const STAGE5_SFX: readonly SfxDef[] = STAGE5_RECIPES.map(def);
 /** M33a: the Reedwater sounds. */
 export const REEDWATER_SFX: readonly SfxDef[] = REEDWATER_RECIPES.map(def);
+/** M34a: the Medicine Road sounds. */
+export const MEDICINE_ROAD_SFX: readonly SfxDef[] = MEDICINE_ROAD_RECIPES.map(def);
 
 const BY_ID = new Map(
-  [...STAGE12_RECIPES, ...STAGE3_RECIPES, ...STAGE5_RECIPES, ...REEDWATER_RECIPES].map((r) => [
-    r.id,
-    r,
-  ]),
+  [
+    ...STAGE12_RECIPES,
+    ...STAGE3_RECIPES,
+    ...STAGE5_RECIPES,
+    ...REEDWATER_RECIPES,
+    ...MEDICINE_ROAD_RECIPES,
+  ].map((r) => [r.id, r]),
 );
 
 /** The definition of a coded sound id, if it is one. */

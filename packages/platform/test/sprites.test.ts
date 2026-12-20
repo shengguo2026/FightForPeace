@@ -58,9 +58,10 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 /** M22: Stage 2 mounted hero sheets and the bikes are 2x2 grids (wide 576 px mounted cells). */
 // M27: the Stage 3 horse sheets and the Mounted Raider's bandit horse too; M31a: the Bike
 // Pursuer's mounted sheets and the convoy van states; M32a: the Stage 5 horses and wagon;
-// M33a: the Reedwater bikes (Cassian, the Bike Interceptor and Nadia Sorel).
+// M33a: the Reedwater bikes (Cassian, the Bike Interceptor and Nadia Sorel); M34a: Luo Jian's
+// and the Bike Harrier's rides and the clinic truck.
 const TWO_BY_TWO =
-  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian)\.sheet\.mount-|enemy\.marek\.sheet\.mounted)/;
+  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier)\.sheet\.mount-|enemy\.marek\.sheet\.mounted|vehicle\.)/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {
@@ -338,6 +339,8 @@ test('weapon sheets are drawn at the same figure size as the idle sheet', () => 
   expect(size('hero.river.pose.standing.reed-tap')).toBeLessThan(0.9);
   expect(size('hero.mountain.pose.ground.settling-palm')).toBeLessThan(0.8);
   for (const s of reg.sheets()) {
+    // M34a: a vehicle is fitted to the people beside it, not to a figure (lesson AD2).
+    if (s.id.startsWith('vehicle.')) continue;
     const k = s.sheet.scale ?? 1;
     // M27: Mountain's S3 Lockgate Press, drawn larger still than its original (0.71), is 0.7.
     expect(k, s.id).toBeGreaterThanOrEqual(0.7);

@@ -18,6 +18,9 @@ import {
   replayTarget,
   stageOfContent,
   isStageRemix,
+  MEDICINE_ROAD_ID,
+  MR_CARD_STILL,
+  MR_F01,
   type MissionState,
   type Profile,
   type RunArchiveEntry,
@@ -28,7 +31,13 @@ import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from 
 import type { Shell } from '../shell';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen, hoverFocus } from '../ui';
-import { RW_F01_STILL, ReedwaterLoop, loopMoves } from './MissionLoop';
+import {
+  MR_F01_STILL,
+  MissionTitleLoop,
+  RW_F01_STILL,
+  ReedwaterLoop,
+  loopMoves,
+} from './MissionLoop';
 
 /**
  * M26 Archive-led Mission Hub (expanded game modes spec §5.1): four destinations with their
@@ -194,7 +203,17 @@ function PackageFacts({ m }: { m: MissionPackageDef }) {
       ? t('m26.heroes.any')
       : h.rule === 'fixed'
         ? t('m26.heroes.fixed', { list: h.list.map(castName).join(', ') })
-        : t('m26.heroes.pool', { list: h.list.map(castName).join(', ') });
+        : t('m26.heroes.pool', {
+            // M34a: a guest from another package is offered only once unlocked, so the
+            // card names the package's own heroes (the picker adds her when she is offered).
+            list: h.list
+              .filter((id) => {
+                const def = HEROES.find((x) => x.id === id);
+                return !def || def.access !== 'guest' || def.guest === m.stage;
+              })
+              .map(castName)
+              .join(', '),
+          });
   return (
     <>
       <p data-testid="card-objective">{t(`m26.objective.${m.objective}` as TextId)}</p>
@@ -233,6 +252,8 @@ export function MissionScreen({ shell }: { shell: Shell }) {
       : t(`m26.block.${b}` as TextId);
   };
   const legacy = hasLegacy(p, m);
+  // M34a (plan decision 5): The Medicine Road's case page loops MR-F01 under M01.
+  const mr = m.id === MEDICINE_ROAD_ID;
   return (
     <Screen
       bg={ART(
@@ -244,13 +265,19 @@ export function MissionScreen({ shell }: { shell: Shell }) {
               : RW_F01_STILL
             : m.stage === 'stage5'
               ? 'keyart-s5'
-              : 'menu-bg',
+              : mr
+                ? // M34a: a still from BL04 until the key art (#194) arrives in M34d.
+                  loopMoves(shell)
+                  ? MR_CARD_STILL
+                  : MR_F01_STILL
+                : 'menu-bg',
       )}
       dim
       align="start"
       testId="mission-card"
     >
       {m.stage === 'reedwater' ? <ReedwaterLoop shell={shell} /> : null}
+      {mr ? <MissionTitleLoop shell={shell} loop={MR_F01} testId="mr-f01-loop" /> : null}
       <Panel style={{ ...FRAME[m.family], width: '760px', maxHeight: '88vh', overflow: 'auto' }}>
         <div class="ffp-hint">{familyName(m.family)}</div>
         <h1 class="ffp-title" data-testid="card-title">

@@ -1,0 +1,63 @@
+# M34a · The Medicine Road: the Four-Part Medical Delivery Ledger and the 100-point Medical
+# Escort Grade as data (spec §8, §18; review 22 check 7, builder reading c; M34a plan
+# decisions 1–3). The ledger's states and transitions are code
+# (packages/sim/src/objectives/medledger.ts); this file names what the code may not decide on
+# its own: the six cases, the two repairs, who may make each change (§8.5 authority) and the
+# grade's weights, thresholds and caps. Ids are stable (§32.4); append, never reorder.
+
+ledger:
+  # Exactly six marked cases (§8.2), two per category, in this order (encoded by index).
+  cases:
+    - { id: case.medicine-1, category: medicine }
+    - { id: case.medicine-2, category: medicine }
+    - { id: case.diagnostic-1, category: diagnostic }
+    - { id: case.diagnostic-2, category: diagnostic }
+    - { id: case.supply-1, category: supply }
+    - { id: case.supply-2, category: supply }
+  # The two authored repairs (§8.3), in this order (encoded by index). The cargo frame is
+  # the one whose completion switches the vehicle-damage action off (§32.3).
+  repairs: [wheel-assembly, cargo-frame]
+  # §8.5 authority: the sources that may make each change. A role id (§32.4 kits), `hero`
+  # (a hero's completed objective action) or `canon` (a fixed story event or fallback).
+  authority:
+    # Review 22 builder call: the Roadblock Builder's warned mallet strike is the only
+    # vehicle-impact action (§12.2 forbids the Harriers).
+    vehicle-damage: [roadbuilder]
+    # Both repairs done on a Damaged vehicle make it Stabilized (§8.1).
+    vehicle-stabilize: [canon]
+    # The Cargo Snatcher's removal channel (§12.3) and its warned escape consequence.
+    case-displace: [casesnatch]
+    case-scuff: [casesnatch]
+    case-recover: [hero]
+    # Hostile actions that may interrupt an unprotected repair (§8.3, §12.4).
+    repair-interrupt: [roadbuilder, harrier, casesnatch, ridgelook, towchain]
+    repair-complete: [hero]
+    # Route clearance (§8.4): a hero starts clearing; the Builder or the Tow-Chain Enforcer
+    # may set it back to Blocked; a hero reopens it, or the fixed fallback does.
+    obstruction-clear: [hero]
+    obstruction-interrupt: [roadbuilder, towchain]
+    obstruction-reopen: [hero]
+    obstruction-fallback: [hero, canon]
+
+grade:
+  # Rank thresholds on the 100-point total: S, A, B (§18.1; below B is C).
+  ranks: [90, 75, 60]
+  # §18: four components and their weights.
+  categories:
+    - { id: delivery, weight: 45 }
+    - { id: protection, weight: 20 }
+    - { id: mastery, weight: 25 }
+    - { id: efficiency, weight: 10 }
+  # Medical Delivery Integrity 45 = cargo and seals 20, vehicle 10, repairs 10, route 5.
+  delivery: { cargo: 20, vehicle: 10, repairs: 10, route: 5 }
+  # §18.3 caps: order-independent, each with its own cause. Fixed fallbacks cap nothing.
+  caps:
+    # S permits exactly one resolved delivery incident; repeated incidents cap A.
+    - { id: incidents, fact: incidents, min: 2, rank: A }
+    - { id: scuffed, fact: scuffed, min: 3, rank: A }
+    # Unreachable (§32.3): the vehicle-damage action is off once the frame is repaired, so no
+    # record ends Damaged. Kept as data; packages/sim/test/m34a.test.ts proves it.
+    - { id: damaged, fact: damaged, min: 1, rank: A }
+    - { id: zone, fact: zone, min: 1, rank: B }
+  # Active-time par in seconds for Efficiency (optional-branch time is not counted, §17).
+  timePar: [1500, 1900, 2400]

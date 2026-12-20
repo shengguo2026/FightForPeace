@@ -3056,3 +3056,53 @@ Open `http://localhost:5173/` with your usual profile. Reload the page (`Ctrl+F5
 9. **Wi-Fi (two PCs, optional):** host and join a game. The Wi-Fi screen still loads everything first (*Loading art…*), and the match starts without a loading screen.
 
 Write down any start where you still see grey boxes or an empty background, the mode and stage, and roughly how long the bar showed.
+
+## M34a · The Medicine Road frame (0.34.0)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-oqgllw
+git pull origin claude/project-thread-oqgllw
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+M34a is the frame only: the mission cannot be played yet (M34b to M34d). Turn the speakers on.
+
+1. **Version:** the corner shows 0.34.0.
+2. **Case page loop:** open `http://localhost:5173/?hublab=stage6` (Stage 5 complete), **Curated**, *The Medicine Road*: the MR-F01 forest switchbacks move behind the case page with their breeze, and *Dawn Dispatch* plays under it. **Play solo** is greyed out (the mission is not built yet).
+3. **Still fallback:** in Settings set cinematics to *Stills* (or turn on reduced flashing): the case page shows the MR-F01 start picture instead, without movement.
+4. **Hero list on the case page:** the four heroes are listed; Lin Lan is listed only on a profile that has her unlocked (clear Reedwater once); Sheng Guo and Liang Zhen are never listed.
+5. **Lab panel:** open `http://localhost:5173/?lab` and pick Mountain and Lin Lan (or any two heroes). The panel *Medicine Road stills · music* is on the Lab screen.
+6. **Before the Long Road:** press it. Four pictures with a slow pan and a cross-fade to their end picture: the six cases checked (Bai Jing, Su Wanqing), Su Wanqing on the remote villages, the bikes beside the truck with **the picked heroes' portraits and their own lines** (the speaking one lit), and the dawn departure; *Dawn Dispatch* plays. **Next** steps through; **Skip** ends it.
+7. **The Road Reaches Them:** pick each record in the *record* list and play it: Luo Jian assessed by Deng Hao, the cases received, then the inserts of that record (clean: *Every Seal Intact*; scuffed: the scratched seal accepted; stabilized: seals intact plus the bolted truck; branches: seals intact, the beacon and the parcel; everything: scratched seal, bolted truck, beacon and parcel), then distribution and the next route; *The Road Reaches Them* plays.
+8. **Luo's demand:** one picture with his two lines.
+9. **Briefing:** the desk with the route map; the five place names sit on the map (Dispatch Yard, Forest Switchbacks, Old Service Tunnel, Stone Viaduct, Changling Clinic), each paper tag reads its case (Medicine 1 and 2, Diagnostic 1 and 2, Supplies 1 and 2), and the manifest box lists 2 of each. Click to close.
+10. **Music list:** press each button once: *Dawn Dispatch* brief and intro; *Wheels Along Changling* travel and blockade; *Light in the Service Tunnel* tunnel and viaduct; *The Roadmaster's Demand* run, baton, cornered and custody (30 s, then silence); *The Road Reaches Them* ending and coda; the five stingers (each under 3 s). Listen for a wrong key between Luo's three phases and the custody (all on D), and for the baton section (it was measured at 61 BPM half-time). **stop** ends the music.
+11. **Ambience:** the four beds (clinic yard, forest wind, tunnel hum, viaduct wind) loop without a click.
+12. **Sounds:** in *Sound effects*, pick the group *Medicine Road* (29 sounds) and play them all. The five warnings (case taken, repair under attack, barrier, sling, Luo's horn) each sound different from each other.
+13. **Line-up picture (Phase A scale check):** open `docs/art/m34a-lineup.png`. Luo Jian stands a little taller than Mountain; the six roles and Bai Jing stand at Mountain's height; Mountain carrying the case stands at his own height. The clinic truck is about 1.75 people tall (driver's head at a person's size) and about 2.5 people long. The Luo and Harrier rides match the hero bike. Say if any of them looks wrong.
+14. **Languages:** in Deutsch and 简体中文 the subtitles, speaker names, briefing labels, tags and music titles are translated.
+15. **Earlier content unchanged:** a Reedwater beat and a Stage 5 beat look and sound as before.
+
+Write down any picture that is wrong or missing, any line that reads wrong, any music section in a wrong key or tempo, and any size in the line-up that looks off.

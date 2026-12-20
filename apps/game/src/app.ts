@@ -1,4 +1,5 @@
-import { tickMusic } from './media/director';
+import { labAmbience, labListen, tickMusic } from './media/director';
+import { activeCinematic } from './media/Cinematic';
 import { audio } from './media/audio';
 import * as Phaser from 'phaser';
 import { render, h } from 'preact';
@@ -178,6 +179,7 @@ export function startGame(): void {
       params.has('greenhouse')
     );
   const shell = new Shell(session, lab, __FFP_VERSION__);
+  let labAudio = false;
   // M14: key names (Space, Ctrl, Enter…) follow the interface language.
   effect(() => session.labels.setKeyNames(locale.value));
   shell.onQuality = (setting) => quality.set(setting);
@@ -386,6 +388,23 @@ export function startGame(): void {
     refreshArena(session, lab);
     refreshCoop(session, lab);
     refreshStage(session, lab);
+    // M34a: the Lab opened directly runs the score only once its Medicine Road panel has
+    // asked for music or a sequence (earlier Lab tests keep a silent mix).
+    if (!useShell && (labListen.value || labAmbience.value || activeCinematic.value))
+      labAudio = true;
+    if (!useShell && labAudio)
+      tickMusic(
+        {
+          screen: 'lab',
+          settingsFrom: 'lab',
+          world: session.world,
+          results: false,
+          ending: false,
+          paused: false,
+          title: titleScreenFor(shell.active.value).music,
+        },
+        now,
+      );
     if (useShell)
       tickMusic(
         {
@@ -396,10 +415,12 @@ export function startGame(): void {
           ending: shell.ending.value !== null,
           paused: menuPaused(lab),
           title: titleScreenFor(shell.active.value).music,
-          menuStage:
+          // M34a: a package with no stage file (Medicine Road) is named by its id.
+          menuStage: menuStageOf(
             shell.screen.value === 'mission'
-              ? (missionPackage(shell.missionFocus.value)?.stage ?? null)
-              : (shell.stageMission()?.stage ?? null),
+              ? missionPackage(shell.missionFocus.value)
+              : shell.stageMission(),
+          ),
         },
         now,
       );
@@ -419,4 +440,9 @@ export function startGame(): void {
     }
     requestAnimationFrame(tick);
   }
+}
+
+/** M33c/M34a: the stage file the menus are about, or a stage-less package's id. */
+function menuStageOf(m: { id: string; stage?: string | null } | null | undefined): string | null {
+  return m ? (m.stage ?? m.id) : null;
 }

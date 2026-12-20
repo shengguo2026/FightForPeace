@@ -56,6 +56,7 @@ import {
   stepReedwater,
   type ReedwaterLedgers,
 } from './reedwater';
+import { copyRunMedicine, mergeRunMedicine } from '../objectives/medledger';
 import { custodyPending } from '../shared/m33state';
 import { VIEW_WIDTH } from '../enemies/director';
 import {
@@ -235,6 +236,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...(j.withdrawals ? { withdrawals: [...j.withdrawals] } : {}),
     ...(j.s5 ? { s5: copyStage5(j.s5) } : {}),
     ...(j.rw ? { rw: copyReedwater(j.rw) } : {}),
+    ...(j.mr ? { mr: copyRunMedicine(j.mr) } : {}),
   };
 }
 
@@ -740,6 +742,9 @@ export function restoreCheckpoint(world: World): void {
     // M33b: nothing of Reedwater's record reopens, repeats or improves.
     if (now.rw && back.rw) back.rw = mergeReedwater(back.rw, now.rw);
     else if (now.rw) back.rw = copyReedwater(now.rw);
+    // M34a: the Medicine Road ledger never erases an incident or reopens a repair.
+    if (now.mr && back.mr) back.mr = mergeRunMedicine(back.mr, now.mr);
+    else if (now.mr) back.mr = copyRunMedicine(now.mr);
     run.journey = back;
   }
   run.capture = null;

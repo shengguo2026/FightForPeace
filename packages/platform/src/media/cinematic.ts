@@ -54,6 +54,11 @@ export interface ShotDef {
   ms: number;
   cues: readonly SubtitleCue[];
   when?: readonly Condition[];
+  /**
+   * M34a: heroes whose portraits the screen lays over the picture while their lines play
+   * (*Before the Long Road* BL03: no still shows a playable hero, §32.5).
+   */
+  portraits?: readonly string[];
 }
 
 /** A reference to a shared motif shot, with optional own conditions and cues. */

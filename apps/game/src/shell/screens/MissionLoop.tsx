@@ -1,4 +1,4 @@
-import { AssetRegistry, RW_F01 } from '@ffp/platform';
+import { AssetRegistry, RW_F01, type TitleLoopDef } from '@ffp/platform';
 import { can } from '../../system/probe';
 import type { Shell } from '../shell';
 
@@ -25,7 +25,27 @@ export const RW_F01_STILL = 'rw-f01-start';
  * the Bell* plays under it). Nothing under reduced motion: the screen shows the start still.
  */
 export function ReedwaterLoop({ shell }: { shell: Shell }) {
-  const clip = registry.video(RW_F01.clip);
+  return <MissionTitleLoop shell={shell} loop={RW_F01} testId="rw-f01-loop" />;
+}
+
+/** M34a: The Medicine Road's MR-F01 start still (reduced motion, video off). */
+export const MR_F01_STILL = 'mr-f01-start';
+
+/**
+ * A Curated Mission's approved title loop behind its case page (RW-F01 since M33c, MR-F01
+ * since M34a), with its own sound at the music volume; nothing under reduced motion or with
+ * video off, where the screen shows the loop's start still instead.
+ */
+export function MissionTitleLoop({
+  shell,
+  loop: def,
+  testId,
+}: {
+  shell: Shell;
+  loop: TitleLoopDef;
+  testId: string;
+}) {
+  const clip = registry.video(def.clip);
   const moves = loopMoves(shell);
   const p = shell.active.value;
   const volume = p ? (p.settings.volumeMaster / 100) * (p.settings.volumeMusic / 100) : 0;
@@ -34,7 +54,7 @@ export function ReedwaterLoop({ shell }: { shell: Shell }) {
   return (
     <video
       key={clip.url}
-      data-testid="rw-f01-loop"
+      data-testid={testId}
       aria-hidden="true"
       autoplay
       muted={!sounding}

@@ -71,6 +71,13 @@ const MISSION_MENUS: ReadonlySet<Screen> = new Set([
   'ready',
 ]);
 const RW_BRIEF = { cue: 'mus.reedwater.before-the-bell', state: 'brief' };
+/** M34a: *Dawn Dispatch* under the Medicine Road case page and briefing. */
+const MR_BRIEF = { cue: 'mus.medicine-road.dawn-dispatch', state: 'brief' };
+
+/** M34a: the cue and state the Lab's Medicine Road panel is listening to (null: quiet). */
+export const labListen = signal<{ cue: string; state: string } | null>(null);
+/** M34a: the ambience bed the Lab's Medicine Road panel is listening to. */
+export const labAmbience = signal<string | null>(null);
 
 /** Screens with no score of their own (the Lab and Academy drills stay quiet). */
 const QUIET: ReadonlySet<Screen> = new Set(['lab', 'lesson', 'practice', 'preview', 'boot']);
@@ -232,6 +239,7 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   const cine = activeCinematic.value;
   if (cine) return cine.video ? null : (cine.music ?? null);
   const screen = c.screen === 'settings' ? c.settingsFrom : c.screen;
+  if (screen === 'lab' && labListen.value) return labListen.value;
   if (QUIET.has(screen)) return null;
   // M21: the Museum's Music page plays the chosen cue and state.
   if (screen === 'museum' && museumListen.value) return museumListen.value;
@@ -240,6 +248,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   // M33c (§34.6): Reedwater's case page, set-up and briefing play *Reedwater Before the Bell*.
   if (screen !== 'game' && c.menuStage === 'reedwater' && MISSION_MENUS.has(screen))
     return RW_BRIEF;
+  if (screen !== 'game' && c.menuStage === 'medicine-road' && MISSION_MENUS.has(screen))
+    return MR_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
   if (!run) return null;
@@ -335,6 +345,7 @@ function stage5Music(c: MusicContext, beatId: string): { cue: string; state: str
 export function ambienceFor(c: MusicContext): string | null {
   if (activeCinematic.value || c.results) return null;
   const screen = c.screen === 'settings' ? c.settingsFrom : c.screen;
+  if (screen === 'lab' && labAmbience.value) return labAmbience.value;
   if (screen !== 'game' && screen !== 'lab') return null;
   const area = stage2Area(c.world);
   if (area) return STAGE2_AMBIENCE[area] ?? null;

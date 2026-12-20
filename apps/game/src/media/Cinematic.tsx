@@ -328,6 +328,38 @@ export function Cinematic({
           />
         </video>
       ) : null}
+      {shot.portraits?.length ? (
+        // M34a: the speaking heroes' portraits over the picture (BL03); the one whose line
+        // is on screen is lit.
+        <div
+          data-testid={`${testId}-portraits`}
+          style={{
+            position: 'absolute',
+            left: '32px',
+            bottom: '150px',
+            display: 'flex',
+            gap: '14px',
+            pointerEvents: 'none',
+          }}
+        >
+          {shot.portraits.map((h) => (
+            <img
+              src={`art/shell/portrait-${h}.webp`}
+              alt=""
+              data-testid={`${testId}-portrait-${h}`}
+              style={{
+                width: '150px',
+                height: '150px',
+                objectFit: 'cover',
+                borderRadius: '10px',
+                border: '3px solid rgba(255,255,255,0.8)',
+                background: '#222',
+                opacity: !sub || sub.cue.speaker === `speaker.${h}` ? 1 : 0.55,
+              }}
+            />
+          ))}
+        </div>
+      ) : null}
       <div
         style={{
           position: 'absolute',

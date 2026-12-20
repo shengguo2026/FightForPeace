@@ -26,6 +26,7 @@ import {
 } from '@ffp/platform';
 import { signal } from '@preact/signals';
 import { audio } from '../media/audio';
+import { MedicineRoadPanel, MedicineRoadScreen } from './MedicineRoadLab';
 import { LINK_TEXT, moveInputText, profileText } from '../text/en';
 import { dt, t as tx } from '../text/i18n';
 import { InputPrompt, PLAYER_COLORS, PromptText } from './InputPrompt';
@@ -1061,6 +1062,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
           <ArenaPanel state={state} actions={actions} />
           <HubLabPanel />
           <CodedSoundsPanel />
+          <MedicineRoadPanel players={players} />
           <CoopPanel state={state} actions={actions} />
           {state.settingsOpen.value ? <Settings state={state} actions={actions} /> : null}
           {state.moveListOpen.value ? <MoveList players={players} /> : null}
@@ -1076,6 +1078,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
           ) : null}
         </div>
       ) : null}
+      <MedicineRoadScreen players={players} />
       <GrabCues players={players} grab={state.grab.value} />
       <TeamCue state={state} />
       <HintBar players={players} riding={state.riding.value} />
