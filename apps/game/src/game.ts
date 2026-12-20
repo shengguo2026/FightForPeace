@@ -177,6 +177,10 @@ export class GameSession {
   private previous: Fighter[];
   private alpha = 0;
   private generation = 0;
+  /** Counts the worlds started (each start opens the loading screen's gate, loading.ts). */
+  get worldGeneration(): number {
+    return this.generation;
+  }
   /**
    * Test hooks (dev and e2e builds): run before every simulation step, so browser tests
    * press keys on exact simulation frames however slowly the browser renders. A hook

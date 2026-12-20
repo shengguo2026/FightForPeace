@@ -25,6 +25,7 @@ import { M32_EN } from './strings.m32';
 import { M33_EN } from './strings.m33';
 import { M33B_EN } from './strings.m33b';
 import { M33C_EN } from './strings.m33c';
+import { LOADING_EN } from './strings.loading';
 import { MOVES_EN } from './strings.moves';
 import { LABELS_EN } from './strings.labels';
 
@@ -356,6 +357,7 @@ export const EN = {
   ...M33_EN,
   ...M33B_EN,
   ...M33C_EN,
+  ...LOADING_EN,
   ...MOVES_EN,
   ...LABELS_EN,
   ...prefixed('prompt.', TEXT),
