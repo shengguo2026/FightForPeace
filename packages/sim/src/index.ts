@@ -77,6 +77,7 @@ export * from './shared/m33state';
 export * from './shared/m33';
 export * from './combat/custody';
 export * from './objectives/grade';
+export * from './objectives/medledger';
 export * from './objectives/state';
 export * from './objectives/channels';
 export * from './objectives/units';

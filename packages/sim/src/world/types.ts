@@ -6,6 +6,7 @@ import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
 import type { RngState } from '../math/rng';
+import type { RunMedicine } from '../objectives/medledger';
 
 export type Facing = 1 | -1;
 export type Axis = -1 | 0 | 1;
@@ -1200,6 +1201,8 @@ export interface RunJourney {
   s5?: RunStage5;
   /** M33b: Reedwater's Ledger, zones, custody and Cassian facts (absent elsewhere). */
   rw?: RunReedwater;
+  /** M34a: The Medicine Road's Four-Part Ledger (absent elsewhere; written from M34d). */
+  mr?: RunMedicine;
 }
 
 /** M33b: a civilian zone of an arena beat as the run recorded it. */

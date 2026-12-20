@@ -156,6 +156,8 @@ describe('M27 art', () => {
     for (const id of reg.ids()) {
       const m = /^hero\.([a-z]+)\.s3\.(.+)$/.exec(id);
       if (!m) continue;
+      // M34a: Mountain's carry is a Phase A anchor; its base-outfit twin arrives in M34b.
+      if (id === 'hero.mountain.s3.sheet.cargo') continue;
       n += 1;
       const orig = reg.sheet(`hero.${m[1]}.${m[2]}`)!.sheet;
       const twin = reg.sheet(id)!.sheet;

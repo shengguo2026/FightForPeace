@@ -17,6 +17,15 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M34a Medicine Road (Phase A scale check, 2026-12-20): the A3 ride sheets drew rider and
+    # bike about 12 % smaller than the hero bike sheet (`hero.mountain.s3.sheet.mount-ride`,
+    # 361-374 px tall drawn); Luo Jian's is set to 1.05 x and the Bike Harrier's to 1.0 x that
+    # height, which also brings both bikes to the hero bike's length (439 and 409 px against
+    # 448). Checked by eye in the line-up. The standing anchors needed no fix (fit from cell 0,
+    # the Cargo Snatcher from her standing cell 1); Mountain's carry stands 300 px against his
+    # idle's 298 px (+0.7 %) and fit_head_scale.py does not report it.
+    "enemy.luojian.sheet.mount-ride": 1.2,
+    "enemy.harrier.sheet.mount-ride": 1.136,
     # M33a Reedwater (fit_head_scale.py, 2026-12-13): Lin Lan's sheets whose head read 6 % or
     # more above her idle (her riverbank hold 15 %), and the Bike Captain's attack. Not listed:
     # her run and Cassian's walk (profile heads read small or large; standing height matches).

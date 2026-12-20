@@ -1730,6 +1730,144 @@ export function loadObjectives(source: string, file = 'objectives.yaml'): unknow
   };
 }
 
+// --- M34a The Medicine Road: the Four-Part Ledger and the Medical Escort Grade ----------
+
+/** The ledger changes the code knows (packages/sim/src/objectives/medledger.ts, §8). */
+export const MED_TRANSITIONS = [
+  'vehicle-damage',
+  'vehicle-stabilize',
+  'case-displace',
+  'case-scuff',
+  'case-recover',
+  'repair-interrupt',
+  'repair-complete',
+  'obstruction-clear',
+  'obstruction-interrupt',
+  'obstruction-reopen',
+  'obstruction-fallback',
+] as const;
+/** Who may make a ledger change: the §32.4 road-gang kits, a hero or a canon event. */
+const MED_SOURCES = [
+  'hero',
+  'canon',
+  'luojian',
+  'roadbuilder',
+  'harrier',
+  'casesnatch',
+  'ridgelook',
+  'towchain',
+  'gangdisp',
+] as const;
+const MedRank = T.Union(['S', 'A', 'B', 'C'].map((x) => T.Literal(x)));
+
+/** M34a: packages/data/missions/medicineroad.yaml (review 22 check 7). */
+export const MedicineRoadSchema = T.Object(
+  {
+    ledger: T.Object(
+      {
+        cases: T.Array(
+          T.Object(
+            {
+              id: T.String({ pattern: '^case\\.[a-z]+-[0-9]$' }),
+              category: T.Union(['medicine', 'diagnostic', 'supply'].map((x) => T.Literal(x))),
+            },
+            { additionalProperties: false },
+          ),
+          { minItems: 6, maxItems: 6 },
+        ),
+        repairs: T.Array(T.String({ pattern: '^[a-z-]+$' }), { minItems: 2, maxItems: 2 }),
+        authority: T.Record(
+          T.String(),
+          T.Array(T.Union(MED_SOURCES.map((x) => T.Literal(x))), { minItems: 1 }),
+        ),
+      },
+      { additionalProperties: false },
+    ),
+    grade: T.Object(
+      {
+        ranks: T.Array(T.Integer({ minimum: 1, maximum: 100 }), { minItems: 3, maxItems: 3 }),
+        categories: T.Array(
+          T.Object(
+            { id: T.String({ pattern: '^[a-z]+$' }), weight: T.Integer({ minimum: 1 }) },
+            { additionalProperties: false },
+          ),
+          { minItems: 1 },
+        ),
+        delivery: T.Object(
+          {
+            cargo: T.Integer({ minimum: 0 }),
+            vehicle: T.Integer({ minimum: 0 }),
+            repairs: T.Integer({ minimum: 0 }),
+            route: T.Integer({ minimum: 0 }),
+          },
+          { additionalProperties: false },
+        ),
+        caps: T.Array(
+          T.Object(
+            {
+              id: T.String({ pattern: '^[a-z]+$' }),
+              fact: T.Union(['incidents', 'scuffed', 'damaged', 'zone'].map((x) => T.Literal(x))),
+              min: T.Integer({ minimum: 1 }),
+              rank: MedRank,
+            },
+            { additionalProperties: false },
+          ),
+        ),
+        timePar: T.Array(T.Integer({ minimum: 1 }), { minItems: 3, maxItems: 3 }),
+      },
+      { additionalProperties: false },
+    ),
+  },
+  { additionalProperties: false },
+);
+
+/**
+ * M34a: validates medicineroad.yaml: six unique cases (two per category), every ledger change
+ * has an authority list and only known changes are listed, the weights make 100 and the
+ * delivery parts make the delivery weight, the thresholds fall S > A > B.
+ */
+export function loadMedicineRoad(source: string, file = 'medicineroad.yaml'): unknown {
+  const d = validate(MedicineRoadSchema, source, file) as Static<typeof MedicineRoadSchema>;
+  const problems: string[] = [];
+  const ids = d.ledger.cases.map((c) => c.id);
+  if (new Set(ids).size !== ids.length) problems.push('case ids repeat');
+  for (const cat of ['medicine', 'diagnostic', 'supply'])
+    if (d.ledger.cases.filter((c) => c.category === cat).length !== 2)
+      problems.push(`two cases of category "${cat}"`);
+  if (new Set(d.ledger.repairs).size !== 2) problems.push('the two repairs are different');
+  for (const k of Object.keys(d.ledger.authority))
+    if (!(MED_TRANSITIONS as readonly string[]).includes(k))
+      problems.push(`authority: unknown ledger change "${k}"`);
+  for (const k of MED_TRANSITIONS)
+    if (!d.ledger.authority[k]) problems.push(`authority: "${k}" has no list`);
+  const total = d.grade.categories.reduce((n, c) => n + c.weight, 0);
+  if (total !== 100) problems.push(`grade weights make ${total}, not 100`);
+  const delivery = d.grade.categories.find((c) => c.id === 'delivery');
+  const parts = d.grade.delivery;
+  if (!delivery) problems.push('grade: no delivery category');
+  else if (parts.cargo + parts.vehicle + parts.repairs + parts.route !== delivery.weight)
+    problems.push('grade: the delivery parts make the delivery weight');
+  const [s, a, b] = d.grade.ranks;
+  if (!(s! > a! && a! > b!)) problems.push('grade: thresholds fall S > A > B');
+  const p = d.grade.timePar;
+  if (!(p[0]! < p[1]! && p[1]! < p[2]!)) problems.push('grade: time par rises');
+  if (problems.length > 0) throw new HeroDataError(problems.map((x) => `${file}: ${x}`).join('\n'));
+  return {
+    ledger: {
+      cases: d.ledger.cases.map((c) => ({ ...c })),
+      repairs: [...d.ledger.repairs],
+      authority: Object.fromEntries(MED_TRANSITIONS.map((k) => [k, [...d.ledger.authority[k]!]])),
+    },
+    grade: {
+      ranks: [...d.grade.ranks],
+      categories: d.grade.categories.map((c) => ({ ...c })),
+      delivery: { ...d.grade.delivery },
+      caps: d.grade.caps.map((c) => ({ ...c })),
+      timePar: [...d.grade.timePar],
+    },
+  };
+}
+
 // --- M26 Mission Hub catalogue -----------------------------------------------------------
 
 const MissionStage = T.String({ pattern: '^stage[0-9]+$' });
@@ -5232,6 +5370,7 @@ const PROGRESSION_FILE = fileURLToPath(new URL('../progression/progression.yaml'
 const COOP_FILE = fileURLToPath(new URL('../coop/coop.yaml', import.meta.url));
 const OBJECTIVES_FILE = fileURLToPath(new URL('../objectives/objectives.yaml', import.meta.url));
 const MISSIONS_FILE = fileURLToPath(new URL('../missions/missions.yaml', import.meta.url));
+const MEDICINE_FILE = fileURLToPath(new URL('../missions/medicineroad.yaml', import.meta.url));
 const STAGES_DIR = fileURLToPath(new URL('../stages/', import.meta.url));
 
 /** Stage files (M9), in file-name order (stage1.yaml first). */
@@ -5485,6 +5624,7 @@ export function generate(
   greenhouseFile: string | null = encounters === ENCOUNTERS_DIR ? GREENHOUSE_FILE : null,
   objectivesFile: string | null = encounters === ENCOUNTERS_DIR ? OBJECTIVES_FILE : null,
   missionsFile: string | null = encounters === ENCOUNTERS_DIR ? MISSIONS_FILE : null,
+  medicineFile: string | null = encounters === ENCOUNTERS_DIR ? MEDICINE_FILE : null,
 ): string {
   const load = (f: string, kind: 'hero' | 'enemy') =>
     loadHero(readFileSync(f, 'utf8'), basename(f), kind);
@@ -5855,12 +5995,16 @@ export function generate(
         (stages as { id: string }[]).map((s) => s.id),
       )
     : { timeline: [], packages: [], storyChoices: [] };
+  // M34a: the Medicine Road ledger and grade.
+  const medicine = medicineFile
+    ? loadMedicineRoad(readFileSync(medicineFile, 'utf8'), basename(medicineFile))
+    : null;
   return `// GENERATED by packages/data/src/generate.ts from packages/data/heroes/*.yaml,
 // packages/data/enemies/*.yaml, packages/data/weapons/*.yaml,
 // packages/data/encounters/*.yaml, packages/data/stages/*.yaml, packages/data/coop/coop.yaml,
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
-// packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml and
-// packages/data/missions/missions.yaml. Do not edit by hand:
+// packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
+// packages/data/missions/missions.yaml and packages/data/missions/medicineroad.yaml. Do not edit by hand:
 // change the YAML and run \`pnpm gen:heroes\`.
 import type {
   ArenaDef,
@@ -5869,6 +6013,7 @@ import type {
   EnemyProfile,
   GreenhouseDef,
   HeroDef,
+  MedicineRoadDef,
   MissionsDef,
   MountedDef,
   ObjectivesDef,
@@ -5907,6 +6052,8 @@ export const GREENHOUSE_DATA: GreenhouseDef | null = ${JSON.stringify(greenhouse
 export const OBJECTIVES_DATA: ObjectivesDef = ${JSON.stringify(objectives, null, 2)};
 
 export const MISSIONS_DATA: MissionsDef = ${JSON.stringify(missions, null, 2)};
+
+export const MEDICINE_ROAD_DATA: MedicineRoadDef | null = ${JSON.stringify(medicine, null, 2)};
 `;
 }
 

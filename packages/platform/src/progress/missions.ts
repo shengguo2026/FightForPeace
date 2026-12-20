@@ -143,8 +143,15 @@ export function missionHeroes(
     ...list,
     ...guestsOffered(m, facts).filter((h) => !list.includes(h)),
   ];
-  if (r.rule === 'pool')
-    return { fixed: null, eligible: withGuests(r.list.filter((h) => ROSTER.includes(h))) };
+  // M34a (MR-1): a guest the list names from another package (Lin Lan in *The Medicine
+  // Road*) is offered only when the shared rule offers her (unlocked and installed).
+  const offered = guestsOffered(m, facts);
+  const listed = (h: string) => {
+    const def = HEROES.find((x) => x.id === h);
+    if (!def) return false;
+    return def.access !== 'guest' || def.guest === m.stage || offered.includes(h);
+  };
+  if (r.rule === 'pool') return { fixed: null, eligible: withGuests(r.list.filter(listed)) };
   // M32a: 'any' offers the pickable heroes (historical heroes come through a stage roster).
   // M32c: plus the package's own list (the Stage 5 Remix adds young Sheng and Liang, S5-2).
   return {

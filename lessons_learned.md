@@ -860,6 +860,13 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
   - a character whose sheets come from both tools;
   - a sheet that was replaced after review (a `_v2`, or a Codex sheet that replaced a Flow one).
 
+### AD2 · Vehicles are fitted by height, not by the length the spec asks
+
+- **What happened:** the spec asks for the clinic truck "about three adult heights long". The approved #018 drive sheet draws a short cab-over truck, so at 888 px long it stood 614 px, over twice a hero's height, and its driver's silhouette read half again a hero's size in the line-up. The A3 ride sheets of Luo Jian and the Bike Harrier also drew rider and bike about 12 % smaller than the hero bike sheet.
+- **Caught:** the M34a cast line-up (`docs/art/m34a-lineup.png`), before any of these sheets is in play.
+- **Fix:** the truck is fitted to 1.75 adult heights tall (518 px, about 750 px long); the two ride sheets got size fixes (1.2 and 1.136) that match the hero bike's rider and bike length.
+- **Rule:** fit a vehicle by the height of a person beside it (a door, a driver, a cab roof), then report the length it ends at, and check every mounted sheet against the hero mount of the same kind, not only against the standing idle.
+
 ## AE · Codex refused image prompts (Reedwater and Stage 6)
 
 ### AE1 · Prompts with weapons and fight moves were blocked by Codex's safety filter

@@ -2,8 +2,8 @@
 // packages/data/enemies/*.yaml, packages/data/weapons/*.yaml,
 // packages/data/encounters/*.yaml, packages/data/stages/*.yaml, packages/data/coop/coop.yaml,
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
-// packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml and
-// packages/data/missions/missions.yaml. Do not edit by hand:
+// packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
+// packages/data/missions/missions.yaml and packages/data/missions/medicineroad.yaml. Do not edit by hand:
 // change the YAML and run `pnpm gen:heroes`.
 import type {
   ArenaDef,
@@ -12,6 +12,7 @@ import type {
   EnemyProfile,
   GreenhouseDef,
   HeroDef,
+  MedicineRoadDef,
   MissionsDef,
   MountedDef,
   ObjectivesDef,
@@ -116468,7 +116469,8 @@ export const MISSIONS_DATA: MissionsDef = {
           "mountain",
           "river",
           "wind",
-          "fire"
+          "fire",
+          "lin-lan"
         ]
       },
       "difficulties": [
@@ -116737,4 +116739,142 @@ export const MISSIONS_DATA: MissionsDef = {
       ]
     }
   ]
+};
+
+export const MEDICINE_ROAD_DATA: MedicineRoadDef | null = {
+  "ledger": {
+    "cases": [
+      {
+        "id": "case.medicine-1",
+        "category": "medicine"
+      },
+      {
+        "id": "case.medicine-2",
+        "category": "medicine"
+      },
+      {
+        "id": "case.diagnostic-1",
+        "category": "diagnostic"
+      },
+      {
+        "id": "case.diagnostic-2",
+        "category": "diagnostic"
+      },
+      {
+        "id": "case.supply-1",
+        "category": "supply"
+      },
+      {
+        "id": "case.supply-2",
+        "category": "supply"
+      }
+    ],
+    "repairs": [
+      "wheel-assembly",
+      "cargo-frame"
+    ],
+    "authority": {
+      "vehicle-damage": [
+        "roadbuilder"
+      ],
+      "vehicle-stabilize": [
+        "canon"
+      ],
+      "case-displace": [
+        "casesnatch"
+      ],
+      "case-scuff": [
+        "casesnatch"
+      ],
+      "case-recover": [
+        "hero"
+      ],
+      "repair-interrupt": [
+        "roadbuilder",
+        "harrier",
+        "casesnatch",
+        "ridgelook",
+        "towchain"
+      ],
+      "repair-complete": [
+        "hero"
+      ],
+      "obstruction-clear": [
+        "hero"
+      ],
+      "obstruction-interrupt": [
+        "roadbuilder",
+        "towchain"
+      ],
+      "obstruction-reopen": [
+        "hero"
+      ],
+      "obstruction-fallback": [
+        "hero",
+        "canon"
+      ]
+    }
+  },
+  "grade": {
+    "ranks": [
+      90,
+      75,
+      60
+    ],
+    "categories": [
+      {
+        "id": "delivery",
+        "weight": 45
+      },
+      {
+        "id": "protection",
+        "weight": 20
+      },
+      {
+        "id": "mastery",
+        "weight": 25
+      },
+      {
+        "id": "efficiency",
+        "weight": 10
+      }
+    ],
+    "delivery": {
+      "cargo": 20,
+      "vehicle": 10,
+      "repairs": 10,
+      "route": 5
+    },
+    "caps": [
+      {
+        "id": "incidents",
+        "fact": "incidents",
+        "min": 2,
+        "rank": "A"
+      },
+      {
+        "id": "scuffed",
+        "fact": "scuffed",
+        "min": 3,
+        "rank": "A"
+      },
+      {
+        "id": "damaged",
+        "fact": "damaged",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "zone",
+        "fact": "zone",
+        "min": 1,
+        "rank": "B"
+      }
+    ],
+    "timePar": [
+      1500,
+      1900,
+      2400
+    ]
+  }
 };

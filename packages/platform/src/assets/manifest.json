@@ -2856,6 +2856,21 @@
         "tool": "Codex image generation"
       }
     },
+    "cine.medicine-road.f01": {
+      "url": "media/cine/mr-f01-loop.mp4",
+      "video": {
+        "mp4": "media/cine/mr-f01-loop.mp4",
+        "ms": 7978,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/medicineroad/MR-F01-forest-switchbacks-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+      }
+    },
     "cine.reedwater.f01": {
       "url": "media/cine/rw-f01-loop.mp4",
       "video": {
@@ -6410,6 +6425,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.casesnatch.sheet.idle": {
+      "url": "art/casesnatch-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 127,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 50,
+            "x1": 249,
+            "foot": 342
+          },
+          {
+            "x0": 130,
+            "y0": 63,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 96,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 51,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 138,
+            "x1": 285,
+            "foot": 354
+          }
+        ],
+        "scale": 1.014
+      },
+      "provenance": {
+        "source": "enemies/casesnatch/ENM-CASESNAT-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.cassian.sheet.attack-a": {
       "url": "art/cassian-attack-a.webp",
       "sheet": {
@@ -9675,6 +9742,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.gangdisp.sheet.idle": {
+      "url": "art/gangdisp-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 144,
+            "y0": 54,
+            "x1": 239,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 55,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 53,
+            "x1": 243,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 55,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 52,
+            "x1": 240,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/gangdisp/ENM-GANGDISP-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.garran.sheet.capture": {
       "url": "art/garran-capture.webp",
       "sheet": {
@@ -11098,6 +11217,48 @@
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.harrier.sheet.mount-ride": {
+      "url": "art/harrier-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 27,
+            "x1": 468,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 48,
+            "x1": 467,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 21,
+            "x1": 467,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 27,
+            "x1": 468,
+            "foot": 354
+          }
+        ],
+        "w": 576,
+        "scale": 1.136
+      },
+      "provenance": {
+        "source": "enemies/harrier/ENM-HARRIER-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "enemy.hooklooter.sheet.attack": {
@@ -12633,6 +12794,100 @@
             "foot": 355
           }
         ]
+      }
+    },
+    "enemy.luojian.sheet.idle": {
+      "url": "art/luojian-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 53,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 51,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 47,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 51,
+            "x1": 322,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 49,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 53,
+            "x1": 293,
+            "foot": 354
+          }
+        ],
+        "scale": 1.033
+      },
+      "provenance": {
+        "source": "enemies/luojian/ENM-LUO-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.luojian.sheet.mount-ride": {
+      "url": "art/luojian-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 27,
+            "x1": 471,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 51,
+            "x1": 471,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 24,
+            "x1": 471,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 28,
+            "x1": 471,
+            "foot": 354
+          }
+        ],
+        "w": 576,
+        "scale": 1.2
+      },
+      "provenance": {
+        "source": "enemies/luojian/ENM-LUO-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "enemy.mara.sheet.brake": {
@@ -17469,6 +17724,110 @@
         "edits": "75 %"
       }
     },
+    "enemy.ridgelook.sheet.idle": {
+      "url": "art/ridgelook-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 59,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 55,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 64,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 56,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 53,
+            "x1": 246,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/ridgelook/ENM-RIDGELK-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.roadbuilder.sheet.idle": {
+      "url": "art/roadbuilder-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 126,
+            "y0": 49,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 52,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 50,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 54,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 49,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 49,
+            "x1": 259,
+            "foot": 354
+          }
+        ],
+        "scale": 0.97
+      },
+      "provenance": {
+        "source": "enemies/roadbuilder/ENM-ROADBLD-IDLE_v2.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.rovan.sheet.capture": {
       "url": "art/rovan-capture.webp",
       "sheet": {
@@ -21117,6 +21476,58 @@
       },
       "provenance": {
         "source": "enemies/torch/ENM-TORCH-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.towchain.sheet.idle": {
+      "url": "art/towchain-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 125,
+            "y0": 48,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 48,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 47,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 55,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 48,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 48,
+            "x1": 259,
+            "foot": 354
+          }
+        ],
+        "scale": 0.967
+      },
+      "provenance": {
+        "source": "enemies/towchain/ENM-TOWCHAIN-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -40948,6 +41359,58 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-S3-BREAKER-PICKUP.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.s3.sheet.cargo": {
+      "url": "art/mountain-s3-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 114,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 54,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 91,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 53,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 63,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 108,
+            "x1": 320,
+            "foot": 354
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-CARGO.png",
         "tool": "Codex image generation"
       }
     },
@@ -63590,6 +64053,193 @@
         "tool": "Codex image generation"
       }
     },
+    "mus.medicine-road.dawn-dispatch.brief": {
+      "url": "media/music/mr-dawn-dispatch-brief.mp3",
+      "audio": {
+        "ms": 49238
+      },
+      "provenance": {
+        "source": "music/medicineroad/01_Dawn Dispatch.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 14.78 s, the bar before blended into the last bar; +0.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.dawn-dispatch.intro": {
+      "url": "media/music/mr-dawn-dispatch-intro.mp3",
+      "audio": {
+        "ms": 60000
+      },
+      "provenance": {
+        "source": "music/medicineroad/01_Dawn Dispatch.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 60 s, faded out over 3 s; +0.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.road-reaches-them.coda": {
+      "url": "media/music/mr-road-reaches-them-coda.mp3",
+      "audio": {
+        "ms": 101909
+      },
+      "provenance": {
+        "source": "music/medicineroad/05_The Road Reaches Them.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, whole; +0.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.road-reaches-them.ending": {
+      "url": "media/music/mr-road-reaches-them-ending.mp3",
+      "audio": {
+        "ms": 38928
+      },
+      "provenance": {
+        "source": "music/medicineroad/05_The Road Reaches Them.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 4.087 s, the bar before blended into the last bar; +0.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.roadmasters-demand.baton": {
+      "url": "media/music/mr-roadmasters-demand-baton.mp3",
+      "audio": {
+        "ms": 62914
+      },
+      "provenance": {
+        "source": "music/medicineroad/04B_Luo Jian_The Roadmaster's Demand.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 12.899 s, the bar before blended into the last bar; +0.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.roadmasters-demand.cornered": {
+      "url": "media/music/mr-roadmasters-demand-cornered.mp3",
+      "audio": {
+        "ms": 56866
+      },
+      "provenance": {
+        "source": "music/medicineroad/04C_Luo Jian_The Roadmaster's Demand.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "pitch +2 semitones (tempo kept); 32 bars from 12.063 s, the bar before blended into the last bar; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.roadmasters-demand.custody": {
+      "url": "media/music/mr-roadmasters-demand-custody.mp3",
+      "audio": {
+        "ms": 30000
+      },
+      "provenance": {
+        "source": "music/medicineroad/04D_Luo Jian_The Roadmaster's Demand.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "pitch -2 semitones (tempo kept); the first 30 s, faded out over 3 s; +2.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.roadmasters-demand.run": {
+      "url": "media/music/mr-roadmasters-demand-run.mp3",
+      "audio": {
+        "ms": 56564
+      },
+      "provenance": {
+        "source": "music/medicineroad/04A_Luo Jian_The Roadmaster's Demand.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "pitch -3 semitones (tempo kept); 32 bars from 12.225 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.service-tunnel.tunnel": {
+      "url": "media/music/mr-service-tunnel-tunnel.mp3",
+      "audio": {
+        "ms": 69834
+      },
+      "provenance": {
+        "source": "music/medicineroad/03_Light in the Service Tunnel Part 1.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.028 s, the bar before blended into the last bar; +0.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.service-tunnel.viaduct": {
+      "url": "media/music/mr-service-tunnel-viaduct.mp3",
+      "audio": {
+        "ms": 69811
+      },
+      "provenance": {
+        "source": "music/medicineroad/03_Light in the Service Tunnel Part 2.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.04 s, the bar before blended into the last bar; +2.0 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.sting.branch": {
+      "url": "media/music/mr-sting-branch.mp3",
+      "audio": {
+        "ms": 2182
+      },
+      "provenance": {
+        "source": "music/medicineroad/02_Wheels Along Changling Part 2.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 110 BPM from the onset at 108.53 s, under 3 s, faded; +0.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.sting.checkpoint": {
+      "url": "media/music/mr-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 2182
+      },
+      "provenance": {
+        "source": "music/medicineroad/02_Wheels Along Changling Part 1.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 110 BPM from the onset at 142.965 s, under 3 s, faded; +2.0 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.sting.dismount": {
+      "url": "media/music/mr-sting-dismount.mp3",
+      "audio": {
+        "ms": 2637
+      },
+      "provenance": {
+        "source": "music/medicineroad/04_Luo Jian_The Roadmaster's Demand.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 91 BPM from the onset at 26.331 s, under 3 s, faded; +0.4 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.sting.recovered": {
+      "url": "media/music/mr-sting-recovered.mp3",
+      "audio": {
+        "ms": 2182
+      },
+      "provenance": {
+        "source": "music/medicineroad/03_Light in the Service Tunnel Part 2.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 110 BPM from the onset at 112.396 s, under 3 s, faded; +2.0 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.sting.repair": {
+      "url": "media/music/mr-sting-repair.mp3",
+      "audio": {
+        "ms": 2182
+      },
+      "provenance": {
+        "source": "music/medicineroad/03_Light in the Service Tunnel Part 1.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 110 BPM from the onset at 162.575 s, under 3 s, faded; +0.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.wheels-along-changling.blockade": {
+      "url": "media/music/mr-wheels-along-changling-blockade.mp3",
+      "audio": {
+        "ms": 69822
+      },
+      "provenance": {
+        "source": "music/medicineroad/02_Wheels Along Changling Part 2.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.016 s, the bar before blended into the last bar; +0.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.medicine-road.wheels-along-changling.travel": {
+      "url": "media/music/mr-wheels-along-changling-travel.mp3",
+      "audio": {
+        "ms": 69822
+      },
+      "provenance": {
+        "source": "music/medicineroad/02_Wheels Along Changling Part 1.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.063 s, the bar before blended into the last bar; +2.0 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.reedwater.before-the-bell.brief": {
       "url": "media/music/rw-before-the-bell-brief.mp3",
       "audio": {
@@ -65051,6 +65701,59 @@
         "source": "music/storm/04A_The Storm Jackal_Recovery Hook.mp3",
         "tool": "Google Flow Music (Lyria)",
         "edits": "32 bars from 12.26 s, the bar before blended into the last bar; +1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "npc.mr-baijing": {
+      "url": "art/npc-mr-baijing.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 127,
+            "y0": 54,
+            "x1": 256,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 107,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 107,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 165,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 53,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 54,
+            "x1": 293,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "npcs/NPC-MR-BAIJING.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "npc.rw-ada.walk": {
@@ -72111,6 +72814,174 @@
         ]
       }
     },
+    "story.medicine-road.bl01": {
+      "url": "art/shell/mr-bl01.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BL01-six-cases-checked-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.bl01-end": {
+      "url": "art/shell/mr-bl01-end.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BL01-six-cases-checked-end-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.bl02": {
+      "url": "art/shell/mr-bl02.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BL02-remote-need-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.bl02-end": {
+      "url": "art/shell/mr-bl02-end.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BL02-remote-need-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.bl03": {
+      "url": "art/shell/mr-bl03.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BL03-bikes-ready-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.bl03-end": {
+      "url": "art/shell/mr-bl03-end.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BL03-bikes-ready-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.bl04": {
+      "url": "art/shell/mr-bl04.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BL04-dawn-departure-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.bl04-end": {
+      "url": "art/shell/mr-bl04-end.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BL04-dawn-departure-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.brief": {
+      "url": "art/shell/mr-brief.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-BRIEF-briefing-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.f01-start": {
+      "url": "art/shell/mr-f01-start.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-F01-forest-switchbacks-title-loop-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.i01": {
+      "url": "art/shell/mr-i01.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-I01-every-seal-intact-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.medicine-road.i02": {
+      "url": "art/shell/mr-i02.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-I02-scuffed-seal-accepted-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.medicine-road.i03": {
+      "url": "art/shell/mr-i03.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-I03-truck-stabilized-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.medicine-road.i04": {
+      "url": "art/shell/mr-i04.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-I04-beacon-lit-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.medicine-road.i05": {
+      "url": "art/shell/mr-i05.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-I05-parcel-delivered-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.medicine-road.luo-demand": {
+      "url": "art/shell/mr-luo-demand.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-LUO-DEMAND-luo-demand-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.rr01": {
+      "url": "art/shell/mr-rr01.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-RR01-luo-in-custody-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.rr01-end": {
+      "url": "art/shell/mr-rr01-end.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-RR01-luo-in-custody-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.rr02": {
+      "url": "art/shell/mr-rr02.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-RR02-cases-received-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.rr02-end": {
+      "url": "art/shell/mr-rr02-end.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-RR02-cases-received-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.rr03": {
+      "url": "art/shell/mr-rr03.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-RR03-distribution-begins-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.rr03-end": {
+      "url": "art/shell/mr-rr03-end.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-RR03-distribution-begins-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.medicine-road.rr04": {
+      "url": "art/shell/mr-rr04.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-RR04-another-route-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.medicine-road.rr04-end": {
+      "url": "art/shell/mr-rr04-end.webp",
+      "provenance": {
+        "source": "story/medicineroad/MR-RR04-another-route-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
     "story.reedwater.brief": {
       "url": "art/shell/rw-brief.webp",
       "provenance": {
@@ -73502,6 +74373,48 @@
       "provenance": {
         "source": "story/storm/W03-distress-call-end-v1.png",
         "tool": "Codex image generation"
+      }
+    },
+    "vehicle.mr-clinic-truck.drive": {
+      "url": "art/mr-clinic-truck-drive.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 33,
+            "y0": 16,
+            "x1": 543,
+            "foot": 369
+          },
+          {
+            "x0": 33,
+            "y0": 20,
+            "x1": 543,
+            "foot": 369
+          },
+          {
+            "x0": 33,
+            "y0": 13,
+            "x1": 543,
+            "foot": 369
+          },
+          {
+            "x0": 33,
+            "y0": 16,
+            "x1": 543,
+            "foot": 369
+          }
+        ],
+        "w": 576,
+        "scale": 1.455
+      },
+      "provenance": {
+        "source": "vehicles/VEH-MR-CLINIC-DRIVE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "vfx.breaker-team.sheet": {

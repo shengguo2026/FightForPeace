@@ -9,6 +9,7 @@ import {
   STAGE3_SFX,
   STAGE5_SFX,
   REEDWATER_SFX,
+  MEDICINE_ROAD_SFX,
   codedSfx,
   renderCodedSfx,
   renderStage3Sfx,
@@ -19,7 +20,11 @@ describe('Sound effects made in code', () => {
   it('has unique logical ids in the sfx.<family>.<variant> form', () => {
     const ids = CODED_SFX.map((d) => d.id);
     expect(CODED_SFX.length).toBe(
-      STAGE12_SFX.length + STAGE3_SFX.length + STAGE5_SFX.length + REEDWATER_SFX.length,
+      STAGE12_SFX.length +
+        STAGE3_SFX.length +
+        STAGE5_SFX.length +
+        REEDWATER_SFX.length +
+        MEDICINE_ROAD_SFX.length,
     );
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^sfx\.[a-z]+\.[a-z-]+$/);

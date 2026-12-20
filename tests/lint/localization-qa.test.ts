@@ -40,6 +40,9 @@ const SAME_EVERYWHERE = [
   // M33b: the same people as speakers and in the custody results line.
   /^speaker\.(lin-lan|ruanqiu|cassian|pengshou)$/,
   /^m33b\.target\.(relaylt|winchlt|bikecpt|cassian)$/,
+  // M34a: German keeps the Chinese names of the Medicine Road people in pinyin (§32.4).
+  /^speaker\.(suwanqing|baijing|shaomei|denghao|luojian|fangguangming)$/,
+  /^enemy\.luo-jian\.name$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

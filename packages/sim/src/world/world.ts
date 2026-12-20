@@ -32,6 +32,7 @@ import { encodeM33 } from '../shared/m33state';
 import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
 import { encodeObjectives, setupObjectives } from '../objectives/state';
+import { encodeRunMedicine } from '../objectives/medledger';
 import { stepObjectives } from '../objectives/results';
 import { setupSharedScenery } from '../shared/scenery';
 import { sharedHits, stepShared } from '../shared/step';
@@ -1141,6 +1142,8 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
     w.u8(b ? 1 : 0);
     if (b) for (const v of [b.kit, b.health, b.defense, b.resolve, b.phase, b.breaks]) w.i32(v);
   }
+  // M34a: The Medicine Road's ledger (absent elsewhere: nothing written; lesson P2).
+  if (j.mr) encodeRunMedicine(w, j.mr);
 }
 
 function encodeRecords(

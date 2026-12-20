@@ -12,6 +12,7 @@ import {
   STAGE4_MUSIC,
   STAGE5_MUSIC,
   REEDWATER_MUSIC,
+  MEDICINE_ROAD_MUSIC,
 } from '@ffp/platform';
 import { synthAmbience, synthMusic, synthSfx } from './synth';
 
@@ -45,6 +46,7 @@ export class AudioEngine {
     ...STAGE4_MUSIC,
     ...STAGE5_MUSIC,
     ...REEDWATER_MUSIC,
+    ...MEDICINE_ROAD_MUSIC,
   ]);
   readonly mixer = new SfxMixer();
   private ctx: AudioContext | null = null;
@@ -340,6 +342,26 @@ export class AudioEngine {
         if (this.line === src) this.line = null;
       };
       this.duck(0.55, buf.duration * 1000);
+    });
+    return true;
+  }
+
+  /**
+   * M34a: a delivered music file once on the music bus (the Lab's stinger list); returns
+   * false when audio is not running or the file is missing.
+   */
+  sting(asset: string): boolean {
+    if (!this.ctx || !this.buses || this.ctx.state !== 'running' || !this.assets.audio(asset))
+      return false;
+    const ctx = this.ctx;
+    const bus = this.buses.music;
+    this.played.push(`stinger:${asset}`);
+    void this.buffer(asset, (c) => c.createBuffer(1, 1, 22050)).then((buf) => {
+      if (!buf) return;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(bus);
+      src.start();
     });
     return true;
   }

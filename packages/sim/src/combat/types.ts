@@ -1794,3 +1794,36 @@ export interface MissionsDef {
   packages: readonly MissionPackageDef[];
   storyChoices: readonly StoryChoiceDef[];
 }
+
+// --- M34a The Medicine Road ledger and grade (medicineroad.yaml) --------------------------
+
+/** M34a: one of the six marked cases (§8.2) and its category. */
+export interface MedCaseDef {
+  id: string;
+  category: 'medicine' | 'diagnostic' | 'supply' | string;
+}
+
+/** M34a: a grade cap of §18.3 (a fact reaching `min` caps the rank). */
+export interface MedCapDef {
+  id: string;
+  fact: 'incidents' | 'scuffed' | 'damaged' | 'zone' | string;
+  min: number;
+  rank: string;
+}
+
+/** M34a: packages/data/missions/medicineroad.yaml (review 22 check 7). */
+export interface MedicineRoadDef {
+  ledger: {
+    cases: readonly MedCaseDef[];
+    repairs: readonly string[];
+    /** Ledger change → the sources that may make it (role ids, `hero`, `canon`). */
+    authority: Readonly<Record<string, readonly string[]>>;
+  };
+  grade: {
+    ranks: readonly number[];
+    categories: readonly { id: string; weight: number }[];
+    delivery: { cargo: number; vehicle: number; repairs: number; route: number };
+    caps: readonly MedCapDef[];
+    timePar: readonly number[];
+  };
+}

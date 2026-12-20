@@ -192,6 +192,27 @@ export function synthAmbience(ctx: BaseAudioContext, id: string): AudioBuffer {
       v = 0.35 * lp * (1 + 0.2 * cyc(2));
     } else if (kind === 'night-road') {
       v += 0.03 * (1 + 0.5 * cyc(1)) * Math.sin(2 * Math.PI * 38 * t);
+    } else if (kind === 'forest-wind') {
+      // M34a: wind through the pines of the switchbacks, swelling in slow gusts.
+      v = 0.3 * lp * (0.7 + 0.3 * cyc(1)) + 0.12 * lp2 * cyc(2);
+      const bird = (t * 0.5) % 1;
+      v += 0.012 * (bird > 0.6 && bird < 0.64 ? 1 : 0) * Math.sin(2 * Math.PI * 3100 * t);
+    } else if (kind === 'tunnel-hum') {
+      // M34a: the old service tunnel: a mains hum and a slow drip in the dark.
+      v =
+        0.15 * lp2 +
+        0.035 * Math.sin(2 * Math.PI * 50 * t) +
+        0.015 * Math.sin(2 * Math.PI * 150 * t);
+      const drip = (t * 0.75) % 1;
+      v += 0.04 * Math.exp(-drip * 80) * Math.sin(2 * Math.PI * 1700 * t);
+    } else if (kind === 'viaduct-wind') {
+      // M34a: open wind over the stone viaduct, higher and gustier than the forest.
+      v = 0.38 * (n - lp) * 0.25 * (0.6 + 0.4 * cyc(3)) + 0.2 * lp * (0.8 + 0.2 * cyc(1));
+    } else if (kind === 'clinic-yard') {
+      // M34a: the clinic yard: a quiet murmur, a door, distant hens.
+      v = 0.18 * lp2;
+      const k = (t * 0.5) % 1;
+      v += 0.02 * (k > 0.3 && k < 0.36 ? 1 : 0) * Math.sin(2 * Math.PI * (700 + 200 * cyc(6)) * t);
     } else if (kind === 'night-yard') {
       const chirp = (t * 3) % 1;
       v += 0.015 * (chirp < 0.08 ? 1 : 0) * Math.sin(2 * Math.PI * 4200 * t);
