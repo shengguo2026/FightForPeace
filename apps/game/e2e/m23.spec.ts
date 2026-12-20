@@ -263,6 +263,10 @@ async function padChoose(page: Page, testId: string) {
 }
 
 test('a Stage 2 cheat (STEADYRIDE) is chosen with the gamepad only', async ({ page }) => {
+  // About 2.7 min of the 3 min on Chromium CI before the loading screen (0.33.3), which now
+  // loads all of Stage 2's backdrops and enemies at the start: each D-pad tap waits for
+  // drawn frames, and CI draws WebGL in software.
+  test.setTimeout(300_000);
   await firstLaunch(page, 'en');
   await page.getByTestId('menu-play').click();
   await page.getByTestId('mode-solo').click();
@@ -278,6 +282,9 @@ test('a Stage 2 cheat (STEADYRIDE) is chosen with the gamepad only', async ({ pa
   await page.getByTestId('briefing-continue').click();
   await page.keyboard.press('KeyT');
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'game');
+  // The loading screen holds the run until Stage 2's pictures are in: wait until it runs.
+  const f0 = await page.evaluate(() => window.__ffp!.frame());
+  await page.waitForFunction((f) => window.__ffp!.frame() > f + 5, f0, { timeout: 120_000 });
   // From here on only the gamepad: South takes Player 1 over (Start on a new pad would
   // join Player 2), Start pauses, the D-pad and South choose.
   await page.evaluate((p) => window.__ffp!.fakePads([p]), pad());
