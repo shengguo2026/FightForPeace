@@ -52,13 +52,6 @@ import {
   AssetRegistry,
   type PlaceholderFamily,
   RENDER_SCALE,
-  STAGE2_ROOM_AREA,
-  STAGE3_ROOM_AREA,
-  STORM_ROOM_AREA,
-  stormBackdrop,
-  STAGE4_ROOM_AREA,
-  STAGE5_ROOM_AREA,
-  REEDWATER_ROOM_AREA,
   enemyMountCell,
   heroMountCell,
   raiderHorseCell,
@@ -78,6 +71,8 @@ import { ObjectivesView } from './objectivesView';
 import { M33View } from './m33View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
+import { artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
+import { LoadGate, loadingScreen } from './loading';
 import { onlineArt } from './onlineArt';
 import { PresentationTracker, Stage3SoundTracker } from '@ffp/platform';
 import {
@@ -258,6 +253,8 @@ export interface StageOptions {
   quality?: () => QualityLevel;
   /** Called once the sprite sheets have loaded and the stage is drawn. */
   onReady?: () => void;
+  /** The session's world counter (a new world holds until the scene has planned its art). */
+  generation?: () => number;
 }
 
 interface Popup {
@@ -286,6 +283,10 @@ export class StageScene extends Phaser.Scene {
   private readonly art = new ArtLoader(this, this.assets);
   /** The arena whose enemy roster was asked for ahead of its waves. */
   private rosterArena = -1;
+  /** The loading screen's gate (loading.ts): a new world waits for its planned pictures. */
+  private readonly gate = new LoadGate();
+  /** The world counter whose pictures were planned. */
+  private plannedGeneration = -1;
   /** Drawn above every body: hitboxes, projectiles, tethers. */
   private overlay!: Phaser.GameObjects.Graphics;
   private sprites = new Map<number, Phaser.GameObjects.Sprite>();
@@ -339,17 +340,7 @@ export class StageScene extends Phaser.Scene {
     this.rosterArena = arena;
     const def = ARENAS[arena];
     if (!def) return;
-    // Variants share their base kit's art, so the base ids cover every difficulty.
-    const ids = new Set<string>(def.substitutions.map((s) => s.to));
-    for (const w of def.waves) for (const e of w.enemies) ids.add(e.kit);
-    const families = new Set<string>();
-    for (const id of ids) {
-      const kit = ENEMIES.find((k) => k.id === id);
-      const art = id === 'recruit' ? 'trainer' : (kit?.art ?? id);
-      families.add(`enemy.${art}`);
-    }
-    // M33a: a Reedwater room brings its people and props (M33b adds the mission's rooms).
-    if (def.id.includes('m33')) families.add('rw');
+    const families = rosterFamilies(arena);
     this.art.request(...families);
   }
 
@@ -358,7 +349,28 @@ export class StageScene extends Phaser.Scene {
    * until they arrive (app.ts), so nobody acts as a greybox.
    */
   get artPending(): boolean {
-    return this.art.pending;
+    const generation = this.opts.generation?.();
+    if (generation !== undefined && generation !== this.plannedGeneration) return true;
+    return this.gate.hold || this.art.pending;
+  }
+
+  /**
+   * A new world: asks for every picture the run will draw (artPlan.ts) and opens the loading
+   * screen's gate until they are in.
+   */
+  private planWorld(snap: RenderSnapshot, time: number): void {
+    this.plannedGeneration = snap.generation;
+    // Files already on their way (asked for before this frame) count toward the bar too.
+    this.gate.open(time, this.load.list.size + this.load.inflight.size + this.load.queue.size);
+    const plan = artPlan({
+      run: snap.run ? { stage: snap.run.stage, beat: snap.run.beat } : null,
+      encounter: snap.encounter,
+      corridor: snap.pursuit?.corridor,
+      room: snap.greenhouse?.room,
+      heroes: heroIds(snap.current),
+    });
+    this.art.request(...plan.families);
+    for (const area of plan.areas) this.arena.requestArea(area);
   }
 
   /** Approved sprite sheets from the asset manifest (M6: the first real art). */
@@ -387,6 +399,11 @@ export class StageScene extends Phaser.Scene {
     this.objectivesView.create();
     this.m33View.create();
     this.effects.create();
+    // Loading screen progress: every file queued and downloaded while the gate is open
+    // (Phaser reports `filecomplete` only once its whole batch is in).
+    this.load.on(Phaser.Loader.Events.ADD, () => this.gate.added());
+    this.load.on(Phaser.Loader.Events.FILE_LOAD, () => this.gate.finished());
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, () => this.gate.finished());
     this.opts.onReady?.();
   }
 
@@ -404,6 +421,17 @@ export class StageScene extends Phaser.Scene {
   }
 
   override update(time: number): void {
+    this.drawFrame(time);
+    // The loading screen: shown while the run's pictures load (and the run is held).
+    const shown = this.gate.frame(time, {
+      loading: this.load.isLoading() || this.art.loadingAny || this.arena.backdropPending,
+      missing: this.art.pending || this.arena.backdropPending,
+    });
+    const value = shown === null ? null : Math.round(shown * 100) / 100;
+    if (loadingScreen.value !== value) loadingScreen.value = value;
+  }
+
+  private drawFrame(time: number): void {
     this.applyRenderScale(this.opts.quality?.() ?? 'high');
     this.art.beginFrame();
     if (onlineArt.wanted.value && !onlineArt.ready.value) {
@@ -411,6 +439,12 @@ export class StageScene extends Phaser.Scene {
       if (this.art.allReady) onlineArt.ready.value = true;
     }
     const snap = this.opts.getSnapshot();
+    const worldKey = `${snap.generation}`;
+    if (worldKey !== this.worldKey) {
+      this.worldKey = worldKey;
+      this.forgetWorld();
+      this.planWorld(snap, time);
+    }
     this.requestRoster(snap.encounter?.arena ?? -1);
     const { previous, current, alpha } = snap;
     const byId = new Map(previous.map((b) => [b.id, b]));
@@ -421,11 +455,6 @@ export class StageScene extends Phaser.Scene {
     g.clear();
     this.overlay.clear();
     const collision = this.opts.showCollision();
-    const worldKey = `${snap.generation}`;
-    if (worldKey !== this.worldKey) {
-      this.worldKey = worldKey;
-      this.forgetWorld();
-    }
     this.arena.update(
       snap.encounter,
       current,
@@ -1836,67 +1865,11 @@ function overProfile(tags: readonly string[]): string {
   return parts.join(' · ');
 }
 
-/**
- * M22: the Stage 2 area (backdrop art) of a greenhouse room or a pursuit corridor, as
- * `stage2.<area>`; M28: a Stage 3 arena or horse corridor as `stage3.<area>`.
- */
-function stage2AreaOf(
-  room: number | undefined,
-  corridor: number | undefined,
-  encounter: Encounter | null = null,
-): string | null {
-  const id =
-    room !== undefined
-      ? ROOMS[room]?.id
-      : corridor !== undefined
-        ? CORRIDORS[corridor]?.id
-        : encounter
-          ? ARENAS[encounter.arena]?.id
-          : undefined;
-  if (!id) return null;
-  if (STAGE2_ROOM_AREA[id]) return `stage2.${STAGE2_ROOM_AREA[id]}`;
-  // M30: a Storm over Qinglan arena (its own areas, the Stage 3 signal hut for the relay).
-  if (STORM_ROOM_AREA[id]) return stormBackdrop(STORM_ROOM_AREA[id]);
-  // M31c: a Stage 4 arena, the broken-road corridor or an M31 Lab room of the same places.
-  if (STAGE4_ROOM_AREA[id]) return `stage4.${STAGE4_ROOM_AREA[id]}`;
-  // M32b: a Stage 5 arena, the relay ride or an M32 Lab room of the same places.
-  if (STAGE5_ROOM_AREA[id]) return `stage5.${STAGE5_ROOM_AREA[id]}`;
-  // M33b: a Reedwater arena or an M33 Lab room of the same places.
-  if (REEDWATER_ROOM_AREA[id]) return `reedwater.${REEDWATER_ROOM_AREA[id]}`;
-  return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
-}
-
 /** M32a: a Stage 5 arena (the M32 Lab rooms and the village stage). */
 function stage5Arena(encounter: Encounter | null): boolean {
   const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';
   return encounter !== null && (id.startsWith('lab-m32') || id.startsWith('s5-'));
 }
 
-/** M27: whether the heroes wear the Stage 3 outfit (the M27 and M31 Lab rooms, horse and Council bike corridors). */
-export function stage3Outfit(encounter: Encounter | null, corridor?: number): boolean {
-  if (corridor !== undefined) {
-    const c = CORRIDORS[corridor];
-    // M31a: and the Council bike (Stage 4 is played in the Stage 3 outfit, spec §24.1).
-    return (
-      c !== undefined && (mountOf(c).id === 'mountain-horse' || mountOf(c).id === 'council-bike')
-    );
-  }
-  // M28: and every Stage 3 arena (the s3- encounters of the stage).
-  const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';
-  // M30: and every Storm over Qinglan arena (its hero sheets are drawn in that outfit).
-  return (
-    encounter !== null &&
-    (id.startsWith('lab-m27') ||
-      id.startsWith('s3-') ||
-      id.startsWith('sq-') ||
-      // M31a: the Stage 4 Lab rooms (Stage 4 is played in the Stage 3 outfit). M31b: and
-      // every arena of the Stage 4 journey.
-      id.startsWith('lab-m31') ||
-      id.startsWith('s4-') ||
-      // M33a: Reedwater is played in the Stage 3 outfit too (review 17 §6).
-      id.startsWith('lab-m33') ||
-      // M32c (S5-5): the modern heroes play the Stage 5 Remix in the Stage 3 outfit (young
-      // Sheng and Liang have one outfit, so it changes nothing for them).
-      id.startsWith('s5-'))
-  );
-}
+/** Kept here for older imports; the function lives in artPlan.ts. */
+export { stage3Outfit };

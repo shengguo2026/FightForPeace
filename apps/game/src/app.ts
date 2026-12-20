@@ -18,6 +18,7 @@ import { LabOverlay, type LabActions } from './ui/LabOverlay';
 import { PauseOverlay } from './ui/PauseOverlay';
 import { ResultsOverlay, StageHud, VersionTag } from './ui/StageOverlay';
 import { createLabState } from './ui/labState';
+import { LoadingScreen } from './ui/LoadingScreen';
 import { hubLabPreset } from './shell/hubLab';
 import {
   heldKeys,
@@ -62,6 +63,7 @@ export function startGame(): void {
     quality: () => quality.level,
     // The simulation starts once the core art has loaded; heroes and enemies load as drawn.
     onReady: () => requestAnimationFrame(tick),
+    generation: () => session.worldGeneration,
   });
   new Phaser.Game({
     // M14: Canvas 2D where the browser has no WebGL (capability gates, spec §2).
@@ -218,6 +220,8 @@ export function startGame(): void {
         },
       }),
       useShell ? h(ShellRoot, { shell, state: lab }) : null,
+      // The loading screen over every mode's start (not over the developer Lab).
+      h(LoadingScreen, { visible: () => shell.live && shell.screen.value !== 'lab' }),
       h(VersionTag, { version: __FFP_VERSION__ }),
     ),
     root,

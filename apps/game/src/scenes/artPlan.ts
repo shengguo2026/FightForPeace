@@ -1,0 +1,216 @@
+import {
+  ARENAS,
+  CORRIDORS,
+  ENEMIES,
+  HEROES,
+  ROOMS,
+  STAGES,
+  mountOf,
+  type Encounter,
+} from '@ffp/sim';
+import {
+  REEDWATER_ROOM_AREA,
+  STAGE2_ROOM_AREA,
+  STAGE3_ROOM_AREA,
+  STAGE4_ROOM_AREA,
+  STAGE5_ROOM_AREA,
+  STORM_ROOM_AREA,
+  stormBackdrop,
+} from '@ffp/platform';
+
+/**
+ * Stage loading screen (2026-12-20): the pictures a run will draw, worked out from the data
+ * when the run starts, so they all load behind the loading screen before the first frame
+ * is shown (lessons_learned.md M1 keeps the start of the game itself light: nothing here
+ * loads before a run starts).
+ *
+ * A stage run plans every beat it can still reach from the beat it starts at (branches
+ * included); a single arena, room or corridor (missions, Academy, Free Practice, Lab
+ * rooms) plans just that place. The plan names art families (artLoader.ts) and backdrop
+ * areas (`stage2.road`, `storm.tunnel`…, whose `bg.<area>.*` layers arenaView.ts draws).
+ */
+export interface ArtPlan {
+  families: string[];
+  areas: string[];
+}
+
+/** What the plan is made from (the render snapshot of the run's first frame). */
+export interface PlanInput {
+  /** STAGES index and the beat the run is on, for a stage run. */
+  run: { stage: number; beat: number } | null;
+  encounter: Encounter | null;
+  corridor?: number;
+  room?: number;
+  /** HEROES ids of the heroes on stage. */
+  heroes: readonly string[];
+}
+
+export function artPlan(input: PlanInput): ArtPlan {
+  const families = new Set<string>();
+  const areas = new Set<string>();
+  let s3 = false;
+  const arena = (index: number) => {
+    const def = ARENAS[index];
+    if (!def) return;
+    for (const f of rosterFamilies(index)) families.add(f);
+    const area = stage2AreaOf(undefined, undefined, { arena: index } as Encounter);
+    if (area) areas.add(area);
+    if (stage3Outfit({ arena: index } as Encounter)) s3 = true;
+  };
+  const corridor = (index: number) => {
+    const c = CORRIDORS[index];
+    if (!c) return;
+    for (const f of corridorFamilies(index)) families.add(f);
+    const area = stage2AreaOf(undefined, index);
+    if (area) areas.add(area);
+    if (stage3Outfit(null, index)) s3 = true;
+  };
+  const room = (index: number) => {
+    const r = ROOMS[index];
+    if (!r) return;
+    const area = stage2AreaOf(index, undefined);
+    if (area) areas.add(area);
+    if (r.arena >= 0) for (const f of rosterFamilies(r.arena)) families.add(f);
+  };
+  const stage = input.run ? STAGES[input.run.stage] : undefined;
+  if (stage && input.run) {
+    for (const i of reachableBeats(input.run.stage, input.run.beat)) {
+      const b = stage.beats[i]!;
+      if (b.corridor) corridor(CORRIDORS.findIndex((c) => c.id === b.corridor));
+      if (b.room) room(ROOMS.findIndex((r) => r.id === b.room));
+      for (const a of [b.arena, b.base, ...b.locks.map((l) => l.arena)]) if (a >= 0) arena(a);
+    }
+  } else if (input.corridor !== undefined) corridor(input.corridor);
+  else if (input.room !== undefined) room(input.room);
+  else if (input.encounter) arena(input.encounter.arena);
+  for (const h of input.heroes) {
+    // The Stage 3 outfit draws a pose it has no picture for from the base outfit's sheets.
+    families.add(`hero.${h}`);
+    if (s3) families.add(`hero.${h}.s3`);
+  }
+  return { families: [...families].sort(), areas: [...areas].sort() };
+}
+
+/** The art family of a sprite sheet id (artLoader.ts loads a family at once). */
+export function familyOf(id: string): string {
+  const p = id.split('.');
+  if (p[0] === 'hero') return p[2] === 's3' ? `hero.${p[1]}.s3` : `hero.${p[1]}`;
+  if (p[0] === 'enemy') return `enemy.${p[1]}`;
+  // M33a: the Reedwater people and props (28 sheets, a quarter more core pixels) load with
+  // the first Reedwater room, not at start (lesson M1; requested by StageScene.requestRoster).
+  if (p[1]?.startsWith('rw-')) return 'rw';
+  return 'core';
+}
+
+/** Beats a run on `beat` can still reach (itself, then every `next`, branches included). */
+export function reachableBeats(stage: number, beat: number): number[] {
+  const beats = STAGES[stage]?.beats ?? [];
+  const seen = new Set<number>();
+  const todo = [beat];
+  while (todo.length > 0) {
+    const i = todo.pop()!;
+    if (seen.has(i) || !beats[i]) continue;
+    seen.add(i);
+    todo.push(...beats[i]!.next);
+  }
+  return [...seen].sort((a, b) => a - b);
+}
+
+/** The enemy art (and Reedwater) families an arena's waves and substitutions draw. */
+export function rosterFamilies(arena: number): string[] {
+  const def = ARENAS[arena];
+  if (!def) return [];
+  // Variants share their base kit's art, so the base ids cover every difficulty.
+  const ids = new Set<string>(def.substitutions.map((s) => s.to));
+  for (const w of def.waves) for (const e of w.enemies) ids.add(e.kit);
+  const families = new Set<string>();
+  for (const id of ids) {
+    const kit = ENEMIES.find((k) => k.id === id);
+    const art = id === 'recruit' ? 'trainer' : (kit?.art ?? id);
+    families.add(`enemy.${art}`);
+  }
+  // M33a: a Reedwater room brings its people and props (M33b: and the mission's rooms).
+  if (def.id.includes('m33') || def.id.startsWith('rw-') || def.id.startsWith('reedwater.'))
+    families.add('rw');
+  return [...families];
+}
+
+/** The riders of a corridor: the road riders (or horse raiders) and Marek when he rides in. */
+export function corridorFamilies(corridor: number): string[] {
+  const c = CORRIDORS[corridor];
+  if (!c) return [];
+  const mount = mountOf(c).id;
+  const horse = mount === 'mountain-horse' || mount === 'village-horse';
+  const out = [
+    horse ? (mount === 'village-horse' ? 'enemy.raidrider' : 'enemy.rider3') : 'enemy.rider',
+  ];
+  if (c.boss) out.push('enemy.marek');
+  return out;
+}
+
+/** HEROES ids of the heroes in a list of bodies. */
+export function heroIds(bodies: readonly { team: string; hero: number }[]): string[] {
+  const ids = new Set<string>();
+  for (const b of bodies) if (b.team === 'hero') ids.add(HEROES[b.hero]?.id ?? '');
+  ids.delete('');
+  return [...ids];
+}
+
+/**
+ * M22: the Stage 2 area (backdrop art) of a greenhouse room or a pursuit corridor, as
+ * `stage2.<area>`; M28: a Stage 3 arena or horse corridor as `stage3.<area>`.
+ */
+export function stage2AreaOf(
+  room: number | undefined,
+  corridor: number | undefined,
+  encounter: Encounter | null = null,
+): string | null {
+  const id =
+    room !== undefined
+      ? ROOMS[room]?.id
+      : corridor !== undefined
+        ? CORRIDORS[corridor]?.id
+        : encounter
+          ? ARENAS[encounter.arena]?.id
+          : undefined;
+  if (!id) return null;
+  if (STAGE2_ROOM_AREA[id]) return `stage2.${STAGE2_ROOM_AREA[id]}`;
+  // M30: a Storm over Qinglan arena (its own areas, the Stage 3 signal hut for the relay).
+  if (STORM_ROOM_AREA[id]) return stormBackdrop(STORM_ROOM_AREA[id]);
+  // M31c: a Stage 4 arena, the broken-road corridor or an M31 Lab room of the same places.
+  if (STAGE4_ROOM_AREA[id]) return `stage4.${STAGE4_ROOM_AREA[id]}`;
+  // M32b: a Stage 5 arena, the relay ride or an M32 Lab room of the same places.
+  if (STAGE5_ROOM_AREA[id]) return `stage5.${STAGE5_ROOM_AREA[id]}`;
+  // M33b: a Reedwater arena or an M33 Lab room of the same places.
+  if (REEDWATER_ROOM_AREA[id]) return `reedwater.${REEDWATER_ROOM_AREA[id]}`;
+  return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
+}
+
+/** M27: whether the heroes wear the Stage 3 outfit (the M27 and M31 Lab rooms, horse and Council bike corridors). */
+export function stage3Outfit(encounter: Encounter | null, corridor?: number): boolean {
+  if (corridor !== undefined) {
+    const c = CORRIDORS[corridor];
+    // M31a: and the Council bike (Stage 4 is played in the Stage 3 outfit, spec §24.1).
+    return (
+      c !== undefined && (mountOf(c).id === 'mountain-horse' || mountOf(c).id === 'council-bike')
+    );
+  }
+  // M28: and every Stage 3 arena (the s3- encounters of the stage).
+  const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';
+  // M30: and every Storm over Qinglan arena (its hero sheets are drawn in that outfit).
+  return (
+    encounter !== null &&
+    (id.startsWith('lab-m27') ||
+      id.startsWith('s3-') ||
+      id.startsWith('sq-') ||
+      // M31a: the Stage 4 Lab rooms (Stage 4 is played in the Stage 3 outfit). M31b: and
+      // every arena of the Stage 4 journey.
+      id.startsWith('lab-m31') ||
+      id.startsWith('s4-') ||
+      // M33a: Reedwater is played in the Stage 3 outfit too (review 17 §6).
+      id.startsWith('lab-m33') ||
+      // M32c (S5-5): the modern heroes play the Stage 5 Remix in the Stage 3 outfit (young
+      // Sheng and Liang have one outfit, so it changes nothing for them).
+      id.startsWith('s5-'))
+  );
+}

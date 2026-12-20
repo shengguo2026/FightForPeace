@@ -1,5 +1,10 @@
 import * as Phaser from 'phaser';
 import type { AssetRegistry } from '@ffp/platform';
+import { familyOf } from './artPlan';
+
+export { familyOf };
+
+type Sheet = ReturnType<AssetRegistry['sheets']>[number];
 
 /**
  * Loads the sprite sheets a mode needs when it needs them (2026-11-22).
@@ -12,18 +17,6 @@ import type { AssetRegistry } from '@ffp/platform';
  * sheets is asked for; while a family that is being drawn is still loading, `pending` is
  * true and the game holds the simulation, so no fighter acts without its art.
  */
-export function familyOf(id: string): string {
-  const p = id.split('.');
-  if (p[0] === 'hero') return p[2] === 's3' ? `hero.${p[1]}.s3` : `hero.${p[1]}`;
-  if (p[0] === 'enemy') return `enemy.${p[1]}`;
-  // M33a: the Reedwater people and props (28 sheets, a quarter more core pixels) load with
-  // the first Reedwater room, not at start (lesson M1; requested by StageScene.requestRoster).
-  if (p[1]?.startsWith('rw-')) return 'rw';
-  return 'core';
-}
-
-type Sheet = ReturnType<AssetRegistry['sheets']>[number];
-
 export class ArtLoader {
   private readonly families = new Map<string, Sheet[]>();
   private readonly ready = new Set<string>();
@@ -57,6 +50,11 @@ export class ArtLoader {
   /** A family the current frame draws is still loading: hold the simulation. */
   get pending(): boolean {
     return this.waiting;
+  }
+
+  /** A family asked for has not finished loading yet. */
+  get loadingAny(): boolean {
+    return this.loading.size > 0;
   }
 
   /** Whether a family has finished loading (tests, the debug hook). */

@@ -3012,3 +3012,47 @@ Open `http://localhost:5173/` with a profile that has completed Stage 3 (or `htt
 17. **Earlier content unchanged:** a Stage 5 beat and a Storm beat with a founder look and sound as before.
 
 Write down any weapon or mount picture of Lin that is the wrong size or shows a piece of another pose, any section of music that starts at the wrong moment, and any caption that is wrong.
+
+## Loading screen before every run (0.33.3)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-0vazzr
+git pull origin claude/project-thread-0vazzr
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+Open `http://localhost:5173/` with your usual profile. Reload the page (`Ctrl+F5`) before each of steps 2 to 6, so the pictures are not already in memory.
+
+1. **Version:** the corner shows 0.33.3.
+2. **Story Mode:** Play, solo, pick Stage 3, go through the chapter, briefing and Ready screen, press **Start**. A dark screen with **Loading…**, a yellow bar and a percentage appears; the bar only moves forward. When it disappears, the stage appears complete at once: backdrop, your hero in their own pictures, no grey boxes, no empty background. Nothing moved while the bar showed (the hero starts where the stage puts them, no enemy has attacked yet).
+3. **Later beats:** play on into the second and third beat of Stage 3 (and a horse ride). The backdrop and the enemies appear with the beat, without a grey or empty moment and without the loading screen coming back.
+4. **Curated Mission:** Hub, Curated, *Storm over Qinglan* (or *No Escape at Reedwater*), solo, Start: the same loading screen, then the complete stage.
+5. **Other modes:** start a Mission Remix you have opened (and a Random Operation, if one is open), the Academy's Free Practice with a hero you have not used since the reload, and Stage 2 in local co-op with two heroes. Each start shows the same loading screen if the pictures take a moment, then the complete game screen.
+6. **Restart and Continue:** in a stage, open the pause menu and restart from the checkpoint; and from the village use Continue on a suspended run. If anything has to load, the same screen shows; otherwise the game appears straight away.
+7. **No flash when nothing loads:** restart the same stage right after finishing it (results, **Play again**): the pictures are already in memory, so the game appears without the loading screen flashing up.
+8. **Languages:** in Deutsch the screen reads *Wird geladen …*, in 简体中文 *正在载入…*.
+9. **Wi-Fi (two PCs, optional):** host and join a game. The Wi-Fi screen still loads everything first (*Loading art…*), and the match starts without a loading screen.
+
+Write down any start where you still see grey boxes or an empty background, the mode and stage, and roughly how long the bar showed.

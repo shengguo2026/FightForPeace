@@ -167,6 +167,16 @@ export class ArenaView {
     return this.s2area !== null && this.layers.length > 0;
   }
 
+  /** Backdrop layers are still loading (the loading screen waits for them). */
+  get backdropPending(): boolean {
+    return this.loading.size > 0;
+  }
+
+  /** Loads an area's layers ahead of its first use (the run's plan, artPlan.ts). */
+  requestArea(area: string): void {
+    this.ensureStage2(area);
+  }
+
   /**
    * M22: loads a Stage 2 area's layers on first use; the backdrop is rebuilt once they
    * arrive (until then the room's greybox shows).
