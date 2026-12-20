@@ -257,6 +257,8 @@ export function Cinematic({
         backgroundImage: still ? `url(${still})` : undefined,
         background: '#000',
         overflow: 'hidden',
+        // M34a: white captions wherever the sequence is shown (the Lab has no shell colours).
+        color: '#f4efe6',
       }}
     >
       {still ? (

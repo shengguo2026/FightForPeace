@@ -141,7 +141,11 @@ export function MedicineRoadScreen({ players }: { players: PlayerView[] }) {
   if (briefing.value) return <MedicineRoadBriefing onClose={() => void (briefing.value = false)} />;
   if (!p || !ctx) return null;
   return (
-    <div style={{ position: 'absolute', inset: 0, zIndex: 40, pointerEvents: 'auto' }}>
+    // The shell font and colours, with the captions on their dark band (subtitle background).
+    <div
+      class="ffp-shell ffp-subtitle-bg"
+      style={{ position: 'absolute', inset: 0, zIndex: 40, pointerEvents: 'auto' }}
+    >
       <Cinematic
         def={p.def}
         state={p.state}
