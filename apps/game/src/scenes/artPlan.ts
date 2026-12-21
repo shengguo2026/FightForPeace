@@ -87,13 +87,19 @@ export function artPlan(input: PlanInput): ArtPlan {
     // The Stage 3 outfit draws a pose it has no picture for from the base outfit's sheets.
     families.add(`hero.${h}`);
     if (s3) families.add(`hero.${h}.s3`);
+    if (families.has('mr')) families.add(`hero.${h}.mr`);
   }
   return { families: [...families].sort(), areas: [...areas].sort() };
 }
 
+const MR_HERO_SHEETS = new Set(['cargo', 'cargo-walk', 'work']);
+
 /** The art family of a sprite sheet id (artLoader.ts loads a family at once). */
 export function familyOf(id: string): string {
   const p = id.split('.');
+  // M34b: the Medicine Road carry and work sheets (up to six per hero) load with the first
+  // Medicine Road room or the first carry, not with the hero (lesson M1).
+  if (p[0] === 'hero' && MR_HERO_SHEETS.has(p[p.length - 1] ?? '')) return `hero.${p[1]}.mr`;
   if (p[0] === 'hero') return p[2] === 's3' ? `hero.${p[1]}.s3` : `hero.${p[1]}`;
   if (p[0] === 'enemy') return `enemy.${p[1]}`;
   // M33a: the Reedwater people and props (28 sheets, a quarter more core pixels) load with
