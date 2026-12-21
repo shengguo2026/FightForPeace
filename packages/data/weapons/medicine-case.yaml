@@ -1,0 +1,31 @@
+# Marked Medicine Case (Medicine Road spec §8.2, §32.2, §32.4; M34b plan decision 3): the six
+# marked cases share one shell (PROP-MR-MARKS: a nearly square white hard case, a top handle,
+# two side handles and the seal tag on the latch); the room names each instance
+# (case.medicine-1 … case.supply-2) and the panel and the overhead icon show its category. An
+# objective item: taken only with Grab, carried with both hands at walking pace, set down by
+# the throw input, never eaten, thrown, swung, used as a shield or a fragment. Its throw
+# action exists only because every item has one; the engine never runs it.
+id: medicine-case
+name: Medicine Case
+class: objective
+hands: 2
+objective: { ledger: case }
+integrity: { max: 1000, worn: 0, critical: 0, hit: 0, guard: 0, clash: 0, throw: 0 }
+gripResistance: 1000
+pickup: 10
+throw:
+  speed: 1
+  lift: 0
+  responses: []
+restrict: { jump: true, grab: true, mount: true, carry: true, speed: 70 }
+actions:
+  - id: medicine-case-set-down
+    name: Medicine Case Set Down
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 8, active: 1, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1, push: 0 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0

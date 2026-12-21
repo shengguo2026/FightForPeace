@@ -1,6 +1,7 @@
 import { fx } from '../math/fixed';
 import { stepHostileChannel } from '../objectives/channels';
 import { stepEscapeRun } from '../shared/m33';
+import { stepCaseCarrier } from '../shared/m34';
 import { m33Hooks } from '../shared/m33state';
 import { directed } from '../movement/controller';
 import { BODY_HALF_D, BODY_HALF_W, ON_FOOT } from '../movement/profile';
@@ -273,6 +274,8 @@ export function stepEnemy(world: World, f: Fighter): void {
     return;
   }
   const target = updateTarget(world, f);
+  // M34b: a hostile carrying a snatched case runs for the room edge.
+  if (world.m34 && stepCaseCarrier(world, f, prof)) return;
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
   if (world.objectives && stepHostileChannel(world, f, prof)) return;
   // M33a: a lieutenant's warned escape run toward its asset.

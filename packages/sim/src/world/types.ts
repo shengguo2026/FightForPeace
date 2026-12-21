@@ -2,6 +2,7 @@ import type { FighterExt, SharedState } from '../shared/state';
 import type { ObjectiveState } from '../objectives/state';
 import type { M32State } from '../shared/m32state';
 import type { M33State } from '../shared/m33state';
+import type { M34State } from '../shared/m34state';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -1073,6 +1074,8 @@ export interface World {
   m32?: M32State;
   /** M33a Reedwater systems (custody, Ledger, zones, escape runs, the gate), when used. */
   m33?: M33State;
+  /** M34b Medicine Road convoy systems (truck, cases, holds, bikes), when used. */
+  m34?: M34State;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

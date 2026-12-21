@@ -80923,6 +80923,722 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
       }
     ],
     "affinity": []
+  },
+  {
+    "id": "clinic-route-lunchbox",
+    "name": "Clinic Route Lunchbox",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 150,
+      "defense": 25,
+      "meter": 20,
+      "eat": 50
+    },
+    "actions": [
+      {
+        "id": "clinic-route-lunchbox-toss",
+        "name": "Clinic Route Lunchbox Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.clinic-route-lunchbox.pose.weaponThrow.clinic-route-lunchbox-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "ginger-chicken-congee",
+    "name": "Ginger Chicken Congee",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 250,
+      "defense": 0,
+      "meter": 0,
+      "eat": 40
+    },
+    "actions": [
+      {
+        "id": "ginger-chicken-congee-toss",
+        "name": "Ginger Chicken Congee Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.ginger-chicken-congee.pose.weaponThrow.ginger-chicken-congee-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "medicine-case",
+    "name": "Medicine Case",
+    "class": "objective",
+    "hands": 2,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 1000,
+      "worn": 0,
+      "critical": 0,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 1000,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 10,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 256,
+      "lift": 0,
+      "consumed": false,
+      "blockable": false,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": true,
+      "grab": true,
+      "mount": true,
+      "carry": true,
+      "speed": 70
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "objective": {
+      "ledger": "case"
+    },
+    "actions": [
+      {
+        "id": "medicine-case-set-down",
+        "name": "Medicine Case Set Down",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.medicine-case.pose.weaponThrow.medicine-case-set-down"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "relief-parcel",
+    "name": "Relief Parcel",
+    "class": "objective",
+    "hands": 2,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 1000,
+      "worn": 0,
+      "critical": 0,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 1000,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 10,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 256,
+      "lift": 0,
+      "consumed": false,
+      "blockable": false,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": true,
+      "grab": true,
+      "mount": true,
+      "carry": true,
+      "speed": 70
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "objective": {
+      "ledger": "none"
+    },
+    "actions": [
+      {
+        "id": "relief-parcel-set-down",
+        "name": "Relief Parcel Set Down",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.relief-parcel.pose.weaponThrow.relief-parcel-set-down"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "salted-plum-drink",
+    "name": "Salted Plum Electrolyte Drink",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 40,
+      "meter": 0,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "salted-plum-drink-toss",
+        "name": "Salted Plum Electrolyte Drink Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.salted-plum-drink.pose.weaponThrow.salted-plum-drink-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "sesame-peanut-cake",
+    "name": "Sesame-Peanut Energy Cake",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 0,
+      "meter": 40,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "sesame-peanut-cake-toss",
+        "name": "Sesame-Peanut Energy Cake Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.sesame-peanut-cake.pose.weaponThrow.sesame-peanut-cake-toss"
+      }
+    ],
+    "affinity": []
   }
 ];
 
@@ -101198,6 +101914,1155 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "reserve": [],
     "stage": true,
     "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m34-convoy-drive",
+    "name": "M34 Lab: Convoy Drive",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 7200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 3300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 4800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3500,
+            "z": 980,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 2000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3200,
+          "z": 690,
+          "hw": 70,
+          "hd": 24,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-viaduct-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 4300,
+          "z": 690,
+          "hw": 50,
+          "hd": 30,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-viaduct-1"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 4700,
+          "z": 960,
+          "hw": 70,
+          "hd": 16,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-viaduct-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 6000,
+          "z": 680,
+          "hw": 90,
+          "hd": 14,
+          "h": 100,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-viaduct-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 900,
+          "z": 740,
+          "secure": true
+        },
+        {
+          "x": 2400,
+          "z": 740,
+          "secure": true
+        },
+        {
+          "x": 3900,
+          "z": 760,
+          "secure": false
+        },
+        {
+          "x": 5400,
+          "z": 740,
+          "secure": true
+        },
+        {
+          "x": 6500,
+          "z": 740,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        },
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        },
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        },
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        }
+      ],
+      "start": 120,
+      "repairs": [],
+      "hatch": -120,
+      "cases": [],
+      "driver": true
+    }
+  },
+  {
+    "id": "lab-m34-six-cases",
+    "name": "M34 Lab: Six Cases",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 700,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2800,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3000,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 420,
+          "z": 700,
+          "hw": 50,
+          "hd": 30,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "timber-board",
+          "tags": [
+            "mr-yard-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2300,
+          "z": 690,
+          "hw": 70,
+          "hd": 30,
+          "h": 100,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2700,
+          "z": 960,
+          "hw": 70,
+          "hd": 16,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-3"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3150,
+          "z": 700,
+          "hw": 60,
+          "hd": 30,
+          "h": 160,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        },
+        {
+          "x": 260,
+          "z": 960,
+          "hw": 60,
+          "hd": 30,
+          "h": 170,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-5"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1460,
+          "z": 790,
+          "tell": 180,
+          "start": 240,
+          "cooldown": 300,
+          "kits": [
+            "recruit"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.diagnostic-2",
+        "case.supply-1",
+        "case.supply-2"
+      ],
+      "driver": false
+    },
+    "recovery": {
+      "x": 2950,
+      "z": 900
+    }
+  },
+  {
+    "id": "lab-m34-wheel-repair",
+    "name": "M34 Lab: Wheel Repair",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2700,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 900,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "roadbuilder",
+          "kind": "mallet",
+          "x": 1600,
+          "z": 790,
+          "tell": 180,
+          "start": 600,
+          "cooldown": 240,
+          "kits": [
+            "recruit"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        }
+      ],
+      "hatch": -120,
+      "cases": [],
+      "driver": true
+    }
+  },
+  {
+    "id": "lab-m34-cargo-frame",
+    "name": "M34 Lab: Cargo Frame",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2700,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "roadbuilder",
+          "kind": "mallet",
+          "x": 1600,
+          "z": 790,
+          "tell": 180,
+          "start": 180,
+          "cooldown": 240,
+          "kits": [
+            "recruit"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [
+        {
+          "id": "frame",
+          "dx": -340,
+          "need": 300
+        }
+      ],
+      "hatch": -120,
+      "cases": [],
+      "driver": true
+    }
+  },
+  {
+    "id": "lab-m34-road-clearance",
+    "name": "M34 Lab: Road Clearance",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 1300,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2900,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 1450,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2500,
+          "z": 690,
+          "hw": 80,
+          "hd": 14,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "timber-board",
+          "tags": [
+            "mr-forest-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2900,
+          "z": 960,
+          "hw": 50,
+          "hd": 30,
+          "h": 100,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-forest-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3400,
+          "z": 690,
+          "hw": 20,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-forest-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        },
+        {
+          "x": 3650,
+          "z": 940,
+          "hw": 90,
+          "hd": 40,
+          "h": 120,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-forest-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 700,
+          "z": 740,
+          "secure": true
+        },
+        {
+          "x": 3200,
+          "z": 740,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": "switchback-barrier"
+        }
+      ],
+      "start": 0,
+      "repairs": [],
+      "hatch": -120,
+      "cases": [],
+      "driver": true
+    },
+    "holds": [
+      {
+        "kind": "clear",
+        "id": "switchback-barrier",
+        "x": 2000,
+        "z": 860,
+        "need": 150,
+        "segments": 1,
+        "fallback": {
+          "x": 1700,
+          "z": 700,
+          "need": 240
+        }
+      }
+    ]
+  },
+  {
+    "id": "lab-m34-tunnel-lights",
+    "name": "M34 Lab: Tunnel Lights",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2400,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 690,
+          "hw": 60,
+          "hd": 30,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1900,
+          "z": 960,
+          "hw": 80,
+          "hd": 14,
+          "h": 100,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-1"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2300,
+          "z": 700,
+          "hw": 50,
+          "hd": 30,
+          "h": 100,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2650,
+          "z": 680,
+          "hw": 60,
+          "hd": 20,
+          "h": 170,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "lights",
+        "id": "lighting-panel",
+        "x": 900,
+        "z": 700,
+        "need": 120,
+        "segments": 1,
+        "fallback": null
+      }
+    ]
+  },
+  {
+    "id": "lab-m34-beacon-parcel",
+    "name": "M34 Lab: Beacon and Parcel",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 1800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3300,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "relief-parcel",
+          "x": 1500,
+          "z": 900
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2300,
+          "z": 690,
+          "hw": 80,
+          "hd": 24,
+          "h": 90,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2700,
+          "z": 960,
+          "hw": 70,
+          "hd": 30,
+          "h": 100,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-1"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3100,
+          "z": 690,
+          "hw": 30,
+          "hd": 30,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3450,
+          "z": 680,
+          "hw": 20,
+          "hd": 20,
+          "h": 200,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        },
+        {
+          "x": 4150,
+          "z": 660,
+          "hw": 90,
+          "hd": 14,
+          "h": 300,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "beacon",
+        "id": "emergency-beacon",
+        "x": 900,
+        "z": 700,
+        "need": 360,
+        "segments": 3,
+        "fallback": null
+      },
+      {
+        "kind": "deliver",
+        "id": "health-post-locker",
+        "x": 3900,
+        "z": 700,
+        "need": 60,
+        "segments": 1,
+        "fallback": null
+      }
+    ]
+  },
+  {
+    "id": "lab-m34-pantry",
+    "name": "M34 Lab: Medicine Road Pantry",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 900,
+          "z": 800
+        },
+        {
+          "weapon": "salted-plum-drink",
+          "x": 1100,
+          "z": 900
+        },
+        {
+          "weapon": "sesame-peanut-cake",
+          "x": 1300,
+          "z": 800
+        },
+        {
+          "weapon": "clinic-route-lunchbox",
+          "x": 1500,
+          "z": 900
+        },
+        {
+          "weapon": "tire-iron",
+          "x": 1800,
+          "z": 820
+        },
+        {
+          "weapon": "road-baton",
+          "x": 2300,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2300,
+          "z": 690,
+          "hw": 60,
+          "hd": 14,
+          "h": 170,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-5"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
     "objectives": null,
     "grade": null
   }

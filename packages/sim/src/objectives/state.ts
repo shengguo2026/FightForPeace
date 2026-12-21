@@ -26,7 +26,19 @@ export const CaseState = {
 /** Hostile-channel phases. Numbers are encoded; never renumber. */
 export const ChannelPhase = { Idle: 0, Approach: 1, Working: 2, Done: 3, Closed: 4 } as const;
 /** What a hero holds Interact for. Numbers are encoded; never renumber. */
-export const HoldKind = { None: 0, Free: 1, Collect: 2, Seal: 3, Recover: 4 } as const;
+export const HoldKind = {
+  None: 0,
+  Free: 1,
+  Collect: 2,
+  Seal: 3,
+  Recover: 4,
+  /** M34b (Medicine Road §8.3–§8.4, §17): the truck's repairs, clearance, lights, beacon, delivery. */
+  Repair: 5,
+  Clear: 6,
+  Lights: 7,
+  Beacon: 8,
+  Deliver: 9,
+} as const;
 
 /** Objective events for the HUD, captions and tests (the last one is kept). Never renumber. */
 export const ObjEvent = {

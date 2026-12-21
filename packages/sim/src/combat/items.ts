@@ -1,4 +1,5 @@
 import { setAside } from './custody';
+import { objectivePickup, objectiveTaken, setDown } from '../shared/m34';
 import {
   armBlast,
   collectEvidence,
@@ -76,6 +77,11 @@ export function pickupEligible(world: World, f: Fighter, item: Item): boolean {
   if (WEAPONS[item.def]?.bossOnly) return false;
   // M33a: a tool set aside for a restraint waits for the hand-off.
   if (world.m33 && setAside(world, item.id)) return false;
+  // M34b: objective items (cases, the parcel) go to heroes only, never from the rack.
+  const objective = objectivePickup(world, f, item);
+  if (objective === false) return false;
+  if (objective === undefined && WEAPONS[item.def]?.class === 'objective' && f.team !== 'hero')
+    return false;
   return item.reserveFor === 0 || item.reserveFor === f.id || world.frame >= item.reserveUntil;
 }
 
@@ -137,7 +143,10 @@ export function resolvePickups(world: World): void {
       return [reserved, Math.abs(item.x - f.x) + Math.abs(item.z - f.z), Math.abs(item.z - f.z)];
     };
     const parity = world.frame % 2 === 0 ? 1 : -1;
+    // M34b (§9): an objective item goes to the lower player index on the same input frame.
+    const objective = WEAPONS[item.def]?.class === 'objective';
     group.sort((p, q) => {
+      if (objective) return p.fighter.slot - q.fighter.slot || p.fighter.id - q.fighter.id;
       const a = score(p);
       const b = score(q);
       for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return a[i]! - b[i]!;
@@ -147,6 +156,8 @@ export function resolvePickups(world: World): void {
     const reclaim = item.reserveFor === win!.fighter.id && world.frame < item.reserveUntil;
     claim(world, win!.fighter, item);
     logWeapon(world, win!.fighter, reclaim ? WeaponEvent.Reclaim : WeaponEvent.Pickup, item.id);
+    // M34b: a hero's Grab on a Displaced case recovers it (locked for good).
+    if (objective && world.m34) objectiveTaken(world, win!.fighter, item);
     // M28: in a stage run, food is eaten the moment it is picked up, as the Stage 1 and 2
     // recovery food is (carrying a meal into a fight read as odd, Guo 2026-11-25).
     if (stageFood(world) && WEAPONS[item.def]!.provision && eatProvision(world, win!.fighter))
@@ -173,6 +184,18 @@ export function stepPickup(f: Fighter): boolean {
 export function weaponInteract(world: World, f: Fighter, input: FrameInput): void {
   const item = heldItem(world, f);
   if (!item) return;
+  // M34b: an objective item is never thrown: it is put down at the holder's feet.
+  if (WEAPONS[item.def]?.class === 'objective') {
+    if (world.m34) return setDown(world, f, 0);
+    letGo(f, item);
+    item.flight = Flight.Drop;
+    item.x = f.x;
+    item.z = f.z;
+    item.y = 0;
+    item.vx = 0;
+    item.vy = 0;
+    return;
+  }
   if (input.moveZ > 0 && input.moveX === 0) {
     letGo(f, item);
     item.flight = Flight.Drop;
@@ -425,6 +448,11 @@ export function tryDisarm(world: World, att: Fighter, a: ActionDef, t: Fighter):
   const item = heldItem(world, t);
   const def = heldDef(world, t);
   if (!item || !def || a.disarmPower < def.gripResistance) return;
+  // M34b: a case or the parcel is never knocked flying: it is set down at a legal spot.
+  if (def.class === 'objective') {
+    if (world.m34) setDown(world, t, 0);
+    return;
+  }
   if (item.integrity === 0) {
     breakItem(world, item, 0);
     return;

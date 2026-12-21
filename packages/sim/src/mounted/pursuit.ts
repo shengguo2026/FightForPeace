@@ -470,7 +470,16 @@ export function riderActionLength(r: HeroRider, a: MountedActionDef): number {
 export function stepPursuit(world: World, inputs: readonly FrameInput[]): void {
   const p = world.pursuit!;
   for (const f of world.bodies)
-    if (f.team === 'hero' && !p.riders.some((r) => r.slot === f.slot)) mount(world, f);
+    if (f.team === 'hero' && !p.riders.some((r) => r.slot === f.slot)) {
+      const r = mount(world, f);
+      // M34b (§10.1): a partner joining a later bike section brings their recorded bike.
+      const b = world.m34?.bikes[f.slot];
+      if (b && !b.available) {
+        r.state = RiderState.OnFoot;
+        r.stability = 0;
+        r.since = world.frame;
+      } else if (b) r.stability = b.stability;
+    }
   const heroes = new Map<number, Fighter>();
   for (const f of world.bodies) if (f.team === 'hero') heroes.set(f.slot, f);
   if (p.phase === PursuitPhase.Complete) {

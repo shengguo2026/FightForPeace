@@ -7,6 +7,7 @@ import { VIEW_WIDTH } from './director';
 import { newBossState, resumeBoss, spawnEnemy, startPhase } from './boss';
 import { setupM32 } from '../shared/m32';
 import { consequenceOwed, setupM33, waveConsequence } from '../shared/m33';
+import { setupM34 } from '../shared/m34';
 import { custodyPending, m33Hooks } from '../shared/m33state';
 import { custodyOwed } from '../combat/custody';
 import { m32Hooks } from '../shared/m32state';
@@ -71,6 +72,7 @@ export function setupArena(world: World): void {
   updateView(world);
   setupM32(world);
   setupM33(world);
+  setupM34(world);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */
