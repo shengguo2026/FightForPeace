@@ -17,6 +17,9 @@ import {
   phaseOf,
   HoldKind,
   Custody,
+  CUSTODY,
+  SharedEvent,
+  fxToPixels,
 } from '@ffp/sim';
 import type { AssetRegistry, SheetMeta } from './registry';
 import type { M33State, M34State, ObjectiveState, ArenaObjectivesDef } from '@ffp/sim';
@@ -1094,6 +1097,79 @@ const ENEMY_POSES: Record<
     'tollbaton-ground': { sheet: 'attack-a', cells: [0, 2, 5] },
     'tollbaton-throw': { sheet: 'attack-a', cells: [0, 4, 5] },
   },
+  // M34c *The Medicine Road* road gang. Roadblock Builder ATTACK: 0 tell, 1 overhead, 2 hip
+  // swing, 3 two-handed push, 4 low sweep, 5 recover (BUILD: the barrier channel).
+  roadbuilder: {
+    'mallet-overhead': { sheet: 'attack', cells: [0, 1, 5] },
+    'mallet-swing': { sheet: 'attack', cells: [0, 2, 5] },
+    'slat-shove': { sheet: 'attack', cells: [0, 3, 5] },
+    'mallet-low': { sheet: 'attack', cells: [0, 4, 5] },
+  },
+  // Bike Harrier on foot: 0 tell, 1 jab, 2 swing, 3 front kick, 4 hop back, 5 guard.
+  harrier: {
+    'harrier-jab': { sheet: 'attack', cells: [0, 1, 5] },
+    'harrier-swing': { sheet: 'attack', cells: [0, 2, 5] },
+    'harrier-kick': { sheet: 'attack', cells: [0, 3, 5] },
+    'harrier-hop': { sheet: 'attack', cells: [4, 4, 5] },
+  },
+  // Cargo Snatcher: 0 tell, 1 palm shove, 2 kick, 3 shoulder, 4 slide, 5 guard (SNATCH: the
+  // lift channel).
+  casesnatch: {
+    'snatch-palm': { sheet: 'attack', cells: [0, 1, 5] },
+    'snatch-kick': { sheet: 'attack', cells: [0, 2, 5] },
+    'snatch-shoulder': { sheet: 'attack', cells: [0, 3, 5] },
+  },
+  // Ridge Lookout: 0 tell, 1 swat, 2 shove, 3 front kick, 4 back off, 5 ready; SLING 0 load,
+  // 1 whirl (the aim), 2 release, 3 lower.
+  ridgelook: {
+    'ridge-sling': { sheet: 'sling', cells: [[0, 1, 1], 2, 3] },
+    'ridge-swat': { sheet: 'attack', cells: [0, 1, 5] },
+    'ridge-shove': { sheet: 'attack', cells: [0, 2, 5] },
+    'ridge-kick': { sheet: 'attack', cells: [0, 3, 5] },
+    'ridge-backoff': { sheet: 'attack', cells: [4, 4, 5] },
+  },
+  // Tow-Chain Enforcer: 0 tell, 1 hip loop, 2 shoulder charge, 3 shove, 4 low sweep, 5 stand
+  // (CHAIN: the haul channel).
+  towchain: {
+    'chain-loop': { sheet: 'attack', cells: [0, 1, 5] },
+    'chain-charge': { sheet: 'attack', cells: [0, 2, 5] },
+    'chain-shove': { sheet: 'attack', cells: [0, 3, 5] },
+    'chain-low': { sheet: 'attack', cells: [0, 4, 5] },
+  },
+  // Road-Gang Dispatcher: 0 tell, 1 jab, 2 cross, 3 push, 4 low kick, 5 ready; SIGNAL 0 whistle
+  // and raised arm (the warning), 1 blow and point, 3 sweeping arm, 4 off balance, 5 recover.
+  gangdisp: {
+    'disp-jab': { sheet: 'attack', cells: [0, 1, 5] },
+    'disp-cross': { sheet: 'attack', cells: [0, 2, 5] },
+    'disp-push': { sheet: 'attack', cells: [0, 3, 5] },
+    'disp-low-kick': { sheet: 'attack', cells: [0, 4, 5] },
+    'whistle-order': { sheet: 'signal', cells: [0, 1, 3] },
+    'signal-break': { sheet: 'signal', cells: [4, 4, 5] },
+  },
+  // Luo Jian. BATON-A: 0 tell, 1 downward check, 2 horizontal swing, 3 low sweep, 4 thrust,
+  // 5 guard; BATON-B: 0 hop, 1 airborne overhead, 2 landing crouch, 3 downward jab, 4 hook
+  // pull, 5 guard; FISTS-A: 0 guard, 1 jab, 2 right hook, 3 shoulder check, 4 uppercut,
+  // 5 guard; FISTS-B: 0 low kick, 1 push kick, 2 clinch, 3 hip throw, 4 foot trip, 5 guard.
+  luojian: {
+    'luo-check': { sheet: 'fists-a', cells: [0, 3, 5] },
+    'luo-jab': { sheet: 'fists-a', cells: [0, 1, 5] },
+    'luo-hook': { sheet: 'fists-a', cells: [0, 2, 5] },
+    'luo-uppercut': { sheet: 'fists-a', cells: [0, 4, 5] },
+    'luo-low-kick': { sheet: 'fists-b', cells: [5, 0, 5] },
+    'luo-push-kick': { sheet: 'fists-b', cells: [5, 1, 5] },
+    'luo-throw': { sheet: 'fists-b', cells: [2, 3, 5] },
+    'luo-counter': { sheet: 'fists-a', cells: [0, 2, 5] },
+    'baton-drop': { sheet: 'baton-b', cells: [0, 1, 2] },
+    'baton-pin': { sheet: 'baton-b', cells: [5, 3, 5] },
+    'baton-hook-turn': { sheet: 'baton-b', cells: [5, 4, 5] },
+    'luobaton-check': { sheet: 'baton-a', cells: [0, 1, 5] },
+    'luobaton-swing': { sheet: 'baton-a', cells: [0, 2, 5] },
+    'luobaton-thrust': { sheet: 'baton-a', cells: [0, 4, 5] },
+    'luobaton-low': { sheet: 'baton-a', cells: [0, 3, 5] },
+    'luobaton-air': { sheet: 'baton-b', cells: [0, 1, 2] },
+    'luobaton-ground': { sheet: 'baton-b', cells: [5, 3, 5] },
+    'luobaton-throw': { sheet: 'baton-a', cells: [0, 4, 5] },
+  },
 };
 
 /**
@@ -1119,6 +1195,13 @@ const S5_GUARD: Record<string, [string, number]> = {
   winchlt: ['attack', 0],
   bikecpt: ['attack', 0],
   cassian: ['guard', 0],
+  // M34c: the road gang (Luo Jian's guards are in medicineRoad()).
+  roadbuilder: ['build', 4],
+  harrier: ['attack', 5],
+  casesnatch: ['attack', 5],
+  ridgelook: ['attack', 5],
+  towchain: ['chain', 5],
+  gangdisp: ['attack', 5],
 };
 
 /** Exit sheet cells: surrender (standing), kneeling, and the two flee-run cells (left). */
@@ -1185,6 +1268,14 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   winchlt: { sheet: 'idle', idle: [0, 1], walk: [0] },
   bikecpt: { sheet: 'idle', idle: [0, 1], walk: [0] },
   cassian: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  // M34c The Medicine Road (separate WALK and FLEE cycles; the Cargo Snatcher waits crouched).
+  roadbuilder: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  harrier: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  casesnatch: { sheet: 'idle', idle: [1, 2], walk: [0] },
+  ridgelook: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  towchain: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  gangdisp: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  luojian: { sheet: 'idle', idle: [0, 1], walk: [0] },
 };
 
 /**
@@ -1196,6 +1287,8 @@ export interface M33View {
   restraining: ReadonlySet<number>;
   /** Custody records by fighter id: state and the frames in it. */
   custody: ReadonlyMap<number, { state: number; age: number }>;
+  /** M34c: the medic of each custody record (fighter id) and that record's state. */
+  medics: ReadonlyMap<number, { state: number; age: number }>;
   /** Enemies working a hostile channel: true while still in its warning. */
   working: ReadonlyMap<number, boolean>;
   /** Civilians of a disrupted zone. */
@@ -1213,9 +1306,11 @@ export function m33View(
 ): M33View | null {
   if (!m33) return null;
   const custody = new Map<number, { state: number; age: number }>();
+  const medics = new Map<number, { state: number; age: number }>();
   const restraining = new Set<number>();
   for (const c of m33.custody) {
     custody.set(c.id, { state: c.state, age: frame - c.since });
+    if (c.medic) medics.set(c.medic, { state: c.state, age: frame - c.since });
     if (c.state === CustodyState.RestraintProtected && c.by) restraining.add(c.by);
   }
   const working = new Map<number, boolean>();
@@ -1225,7 +1320,7 @@ export function m33View(
   });
   const disrupted = new Set<number>();
   for (const z of m33.zones) if (z.disrupted) for (const id of [z.a, z.b]) disrupted.add(id);
-  return { restraining, custody, working, disrupted, gate: m33.gate };
+  return { restraining, custody, medics, working, disrupted, gate: m33.gate };
 }
 
 /**
@@ -1238,6 +1333,76 @@ export function m33View(
 export interface M34View {
   work: ReadonlyMap<number, number>;
   cases: ReadonlyMap<number, number>;
+  /**
+   * M34c: a road-gang role working its channel: what it works on (the vehicle strike, the
+   * rack, the barrier, the loose scenery) and the share of its warning done (0 to 1).
+   */
+  gang: ReadonlyMap<number, { target: GangTarget; share: number }>;
+  /** M34c: Snatchers with a case in their arms. */
+  carrying: ReadonlySet<number>;
+}
+
+export type GangTarget = 'vehicle' | 'case' | 'obstruction' | 'loose';
+
+/**
+ * M34c: what a gang bike does this frame besides riding: about to strike a hero in its lane,
+ * or kicking a barrier (rooms with a mounted Harrier or Luo Jian; rendering only).
+ */
+export type RiderPose = 'strike' | 'kick';
+
+/** A pass shows its strike from this far before the hero to just past him (px). */
+const STRIKE_AHEAD = 300;
+const STRIKE_PAST = 120;
+/** Frames the barrier kick stays on screen. */
+const KICK_FRAMES = 18;
+
+export function gangRiders(
+  bodies: readonly Fighter[],
+  frame: number,
+  log?: { kind: number; frame: number; a: number } | null,
+): ReadonlyMap<number, RiderPose> {
+  const out = new Map<number, RiderPose>();
+  for (const f of bodies) {
+    const r = f.ext?.rider;
+    if (!r?.gang || r.phase !== PassPhase.Pass || r.gang.hold > 0) continue;
+    if (
+      log &&
+      log.kind === SharedEvent.BarrierKick &&
+      log.a === f.id &&
+      frame - log.frame < KICK_FRAMES
+    ) {
+      out.set(f.id, 'kick');
+      continue;
+    }
+    const near = bodies.some((h) => {
+      const ahead = fxToPixels(h.x - f.x) * r.dir;
+      return (
+        h.team === 'hero' &&
+        !h.ko &&
+        ahead < STRIKE_AHEAD &&
+        ahead > -STRIKE_PAST &&
+        Math.abs(fxToPixels(h.z - r.lane)) < 80
+      );
+    });
+    if (near) out.set(f.id, 'strike');
+  }
+  return out;
+}
+
+/**
+ * M34c: the safe dismount of a gang rider: the pictures with the bike (foot down, laying it
+ * down, standing up) while he is still where he left it. Afterwards the riderless bike is
+ * scenery (m34View.ts).
+ */
+export function gangDismounting(f: Fighter): boolean {
+  const r = f.ext?.rider;
+  return (
+    !!r?.gang &&
+    r.phase === PassPhase.Dismounted &&
+    (f.state === MoveState.Down || f.state === MoveState.GetUp) &&
+    f.x === r.gang.leftX &&
+    f.z === r.gang.leftZ
+  );
 }
 
 /** WORK cells by hold kind (the wheel repair turns the wrench between cells 0 and 1). */
@@ -1253,8 +1418,27 @@ export function m34View(
   bodies: readonly Fighter[],
   frame: number,
   frameRepair: (target: number) => boolean = () => false,
+  objectives?: ObjectiveState | null,
+  defs?: ArenaObjectivesDef | null,
 ): M34View | null {
   if (!m34) return null;
+  const gang = new Map<number, { target: GangTarget; share: number }>();
+  objectives?.channels.forEach((c, i) => {
+    const d = defs?.channels[i];
+    if (!d || !c.actor || c.phase !== ChannelPhase.Working) return;
+    const target: GangTarget | null = d.vehicle
+      ? 'vehicle'
+      : d.medcase
+        ? 'case'
+        : d.obstruction
+          ? 'obstruction'
+          : d.loose
+            ? 'loose'
+            : null;
+    if (target) gang.set(c.actor, { target, share: c.progress / Math.max(1, d.tell) });
+  });
+  const carrying = new Set<number>();
+  for (const k of m34.cases) if (k.carrier) carrying.add(k.carrier);
   const work = new Map<number, number>();
   for (const f of bodies) {
     if (f.team !== 'hero' || f.state !== MoveState.Channel) continue;
@@ -1282,8 +1466,18 @@ export function m34View(
       c?.custody === Custody.Displaced ? 1 : c?.custody === Custody.Recovered ? 2 : 0,
     );
   }
-  return { work, cases };
+  return { work, cases, gang, carrying };
 }
+
+/** M34c: the road gang (group custody, HIT 3 kneeling, 4 seated) and its riders. */
+const MR_BAND = new Set([
+  'roadbuilder',
+  'harrier',
+  'casesnatch',
+  'ridgelook',
+  'towchain',
+  'gangdisp',
+]);
 
 /** M33a: frames per RESTRAIN cell (the 90-frame restraint shows cells 0 to 3). */
 const RESTRAIN_CELL_FRAMES = 23;
@@ -1463,6 +1657,13 @@ export class SpritePicker {
   /** M34b: the hold and case view of this frame (null outside Medicine Road rooms). */
   setM34(view: M34View | null): void {
     this.m34 = view;
+  }
+
+  private riders: ReadonlyMap<number, RiderPose> = new Map();
+
+  /** M34c: the gang bikes' strikes and kicks of this frame. */
+  setRiders(view: ReadonlyMap<number, RiderPose>): void {
+    this.riders = view;
   }
 
   /**
@@ -1831,6 +2032,161 @@ export class SpritePicker {
     }
   }
 
+  /**
+   * M34c: *The Medicine Road* road gang, Luo Jian and Deng Hao where custody, a channel, a
+   * bike or the baton decides the pose; undefined lets the shared enemy poses decide.
+   */
+  private medicineRoad(
+    f: Fighter,
+    art: string,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+    boss?: BossView,
+  ): SpriteFrame | null | undefined {
+    const moving = f.state === MoveState.Walk || f.state === MoveState.Flee;
+    // Deng Hao (NPC-MR-DENGHAO: 0 kneeling at the pulse, 1 penlight, 2 bag open, 3 notepad,
+    // 4 gesture, 5 ready): he checks the seated leader, then writes the admission down.
+    if (art === 'mr-denghao') {
+      const walk = this.has('npc.mr-denghao.walk');
+      if (moving && walk) return { sheet: 'npc.mr-denghao.walk', cell: loop(walk, frame, 9) };
+      const c = this.m33?.medics.get(f.id);
+      const cell =
+        c?.state === CustodyState.Assessment
+          ? c.age < CUSTODY.assessment * 0.7
+            ? 0
+            : 1
+          : c?.state === CustodyState.DocumentedCustody
+            ? 3
+            : 5;
+      return this.has('npc.mr-denghao') ? { sheet: 'npc.mr-denghao', cell } : null;
+    }
+    const luo = art === 'luojian';
+    const band = MR_BAND.has(art);
+    if (!luo && !band) return undefined;
+    // Live custody. Luo: HIT 4 Resolve broken, 5 sitting, hands open; CUSTODY 0 seated and
+    // strapped, 1 assessed, 2 the admission, 3 getting up, 4 standing, 5 ready, then
+    // CUSTODY-WALK. The gang's group custody: HIT 3 kneeling, 4 seated; they never slide.
+    const c = this.m33?.custody.get(f.id);
+    if (c) {
+      const walk = this.has(`enemy.${art}.sheet.custody-walk`);
+      switch (c.state) {
+        case CustodyState.ResolveBroken:
+          return s('hit', 4);
+        case CustodyState.ControlledIncapacitation:
+          return s('hit', 5);
+        case CustodyState.RestraintProtected:
+          return s('custody', 0);
+        case CustodyState.Assessment:
+          return s('custody', c.age < CUSTODY.assessment / 2 ? 0 : 1);
+        case CustodyState.DocumentedCustody: {
+          const t = c.age / CUSTODY.documentation;
+          return s('custody', t < 0.6 ? 2 : t < 0.8 ? 3 : 4);
+        }
+        case CustodyState.HandedOff:
+          return moving && walk ? s('custody-walk', loop(walk, frame, 9)) : s('custody', 5);
+        case CustodyState.GroupSurrender:
+          return s('hit', 3);
+        case CustodyState.GroupSeated:
+          return s('hit', 4);
+        case CustodyState.GroupLeaving:
+          return s('hit', 5);
+        default:
+          break;
+      }
+    }
+    // A Snatcher with a case runs on her carry cycle; a role at its channel shows the warning,
+    // the work and the commit.
+    if (moving && this.m34?.carrying.has(f.id)) {
+      const run = this.has(`enemy.${art}.sheet.carry-run`);
+      if (run) return s('carry-run', loop(run, frame, 12));
+    }
+    const ch = this.m34?.gang.get(f.id);
+    if (ch && (f.state === MoveState.Idle || f.state === MoveState.Walk)) {
+      const t = ch.share;
+      if (ch.target === 'vehicle' && art === 'roadbuilder')
+        return s('attack', t < 0.35 ? 0 : t < 0.94 ? 1 : 2);
+      if (ch.target === 'obstruction' && art === 'roadbuilder')
+        return s('build', t < 0.3 ? 0 : t < 0.55 ? 1 : loop(undefined, frame, 4, [1, 2]));
+      if (ch.target === 'case' && art === 'casesnatch') return s('snatch', t < 0.7 ? 0 : 1);
+      if (ch.target === 'loose' && art === 'towchain')
+        return s('chain', t < 0.5 ? 0 : t < 0.7 ? 1 : loop(undefined, frame, 4, [2, 3]));
+    }
+    // The bikes (2 x 2: RIDE loop; MOUNT-ATTACK 0 the raised warning, 1 the passing strike,
+    // 2 the braking lean, 3 the barrier kick; DISMOUNT 0 foot down, 1 to 3 beside the bike).
+    const r = f.ext?.rider;
+    if (r?.gang && r.phase !== PassPhase.Dismounted) {
+      if (r.phase === PassPhase.Warn) return s('mount-attack', 0);
+      if (r.phase === PassPhase.Pass) {
+        if (r.gang.hold > 0 || r.gang.lean > 0) return s('mount-attack', 2);
+        const pose = this.riders.get(f.id);
+        if (pose) return s('mount-attack', pose === 'kick' ? 3 : 1);
+        return s('mount-ride', loop(undefined, frame, 8, [0, 1, 2, 3]));
+      }
+      return s('mount-ride', 0);
+    }
+    if (gangDismounting(f)) {
+      if (f.state === MoveState.GetUp) return s('mount-dismount', 3);
+      return s('mount-dismount', f.stateFrame < 12 ? 0 : f.stateFrame < 32 ? 1 : 2);
+    }
+    if (luo && boss) {
+      // The baton is in his hands in Baton Interception only; before it hangs on his belt.
+      const armed = f.item !== 0;
+      const bare = boss.phase >= 2 || (boss.phase === 1 && !armed);
+      const moved = f.state === MoveState.Launched || f.state === MoveState.Down;
+      if (boss.shift > 0) {
+        // Losing the baton (DISARM, six beats) leads into Cornered Leader; the first shift is
+        // the taunt of his IDLE sheet.
+        if (boss.phase >= 1) {
+          const n = Math.floor(
+            ((boss.shiftFrames - boss.shift) * 6) / Math.max(1, boss.shiftFrames),
+          );
+          return s('disarm', Math.max(0, Math.min(5, n)));
+        }
+        return s('idle', 3);
+      }
+      if (boss.stagger > 0 && !moved) return s('guard', 4);
+      switch (f.state) {
+        case MoveState.Idle:
+        case MoveState.Pickup:
+          if (bare) return s('fists-a', loop(undefined, frame, 3, [0, 5]));
+          break;
+        case MoveState.Walk: {
+          const walk = this.has(`enemy.${art}.sheet.walk-unarmed`);
+          if (bare && walk) return s('walk-unarmed', loop(walk, frame, 9));
+          break;
+        }
+        case MoveState.Guard:
+          return s('guard', bare ? 1 : 0);
+        case MoveState.Blockstun:
+          return s('guard', bare ? 2 : 0);
+        case MoveState.Counter:
+          if (f.action < 0) return s('fists-a', 0);
+          break;
+        case MoveState.Breaker:
+          return s('guard', 3);
+        case MoveState.GuardCrush:
+          return s('guard', f.stateFrame < f.stun / 2 ? 4 : 5);
+        case MoveState.CounterMiss:
+          return s('guard', 5);
+        default:
+          break;
+      }
+    }
+    switch (f.state) {
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return s('hit', luo ? 3 : 1);
+      case MoveState.Surrender:
+        return s('hit', luo ? 4 : 3);
+      default:
+        return undefined;
+    }
+  }
+
   private enemy(f: Fighter, frame: number, boss?: BossView): SpriteFrame | null {
     const kit = ENEMIES[f.hero];
     if (!kit) return null;
@@ -1899,6 +2255,9 @@ export class SpritePicker {
     // M33a Reedwater: custody, channels, bikes and Cassian's gate (else the shared poses).
     const rw = this.reedwater(f, art, s, frame, isBoss ? boss : undefined);
     if (rw !== undefined) return rw;
+    // M34c The Medicine Road: the road gang, Luo Jian and Deng Hao.
+    const mr = this.medicineRoad(f, art, s, frame, isBoss ? boss : undefined);
+    if (mr !== undefined) return mr;
     // M27: the Mounted Raider on its bandit horse (2 x 2 mounted sheets: ride = gallop,
     // steer into depth, hard halt, circling; attack = wind-up, strike, riding past low,
     // pointing) until its Stability runs out and it dismounts.
@@ -2394,6 +2753,8 @@ export class SpritePicker {
     const MR_ITEM: Partial<Record<string, SpriteFrame>> = {
       'medicine-case': { sheet: 'prop.mr-cases', cell: this.m34?.cases.get(item.id) ?? 0 },
       'relief-parcel': { sheet: 'prop.mr-cases', cell: 5 },
+      // M34c: Luo's baton at rest is evidence, strapped to its board (PROP-MR-BARRIERS 5).
+      'luo-baton': { sheet: 'prop.mr-barriers', cell: 5 },
       'ginger-chicken-congee': { sheet: 'prop.mr-food', cell: 0 },
       'salted-plum-drink': { sheet: 'prop.mr-food', cell: 1 },
       'sesame-peanut-cake': { sheet: 'prop.mr-food', cell: 2 },

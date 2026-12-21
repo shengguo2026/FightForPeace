@@ -26,6 +26,16 @@ SIZE_FIX: dict[str, float] = {
     # idle's 298 px (+0.7 %) and fit_head_scale.py does not report it.
     "enemy.luojian.sheet.mount-ride": 1.2,
     "enemy.harrier.sheet.mount-ride": 1.136,
+    # M34c (Phase A scale check of B3 and B4, 2026-12-21): the mounted attack sheets at the length
+    # of the ride sheets' bikes (Luo 336 px against 366, the Harrier 360 against 360; drawn 439 and
+    # 409 px). fit_head_scale.py: the Harrier's flee read 1.16 (part of it the profile helmet: set
+    # half way) and her hit 1.06. Reported but not listed, their standing height matches and only
+    # the profile head reads off: the walks of the Roadblock Builder (1.07), the Tow-Chain
+    # Enforcer (1.10) and the Cargo Snatcher (0.90).
+    "enemy.luojian.sheet.mount-attack": 1.307,
+    "enemy.harrier.sheet.mount-attack": 1.136,
+    "enemy.harrier.sheet.flee": 0.9,
+    "enemy.harrier.sheet.hit": 0.95,
     # M33a Reedwater (fit_head_scale.py, 2026-12-13): Lin Lan's sheets whose head read 6 % or
     # more above her idle (her riverbank hold 15 %), and the Bike Captain's attack. Not listed:
     # her run and Cassian's walk (profile heads read small or large; standing height matches).
@@ -272,6 +282,12 @@ SIZE_FIX: dict[str, float] = {
 CELL_FIX: dict[str, list[float]] = {
     "enemy.cassian.sheet.hit": [1, 1, 1, 0.83, 0.83, 0.877],
     "enemy.cassian.sheet.custody": [0.75, 0.75, 0.75, 0.79, 1, 1],
+    # M34c dismounts: from the ridden size (cell 0) to the on-foot size (cells 2 and 3).
+    "enemy.luojian.sheet.mount-dismount": [1.2, 1.1, 1, 1],
+    "enemy.harrier.sheet.mount-dismount": [1.136, 1.136, 1, 1],
+    # M34c riderless bikes: parked ones as long as the ridden ones, laid ones as long as in the
+    # dismount pictures (0 Harrier parked, 1 laid, 2 Luo parked, 3 laid, 4 Harrier taped).
+    "vehicle.mr-bikes": [1.25, 1.02, 1.28, 0.95, 1.25, 1],
 }
 
 

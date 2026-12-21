@@ -60,6 +60,7 @@ import {
   SpritePicker,
   m33View,
   m34View,
+  gangRiders,
   heroDrawScale,
   workerFlip,
 } from '@ffp/platform';
@@ -177,6 +178,8 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'mooring-hook': 0.7,
   'restraint-baton': 0.4,
   'toll-baton': 0.4,
+  // M34c: Luo's baton strapped to its evidence board.
+  'luo-baton': 0.5,
   'fish-rice-bowl': 0.3,
   'citrus-barley-tea': 0.26,
   'peanut-sesame-crisp': 0.26,
@@ -495,11 +498,19 @@ export class StageScene extends Phaser.Scene {
       m33View(snap.m33, snap.frame, snap.objectives?.state, snap.objectives?.defs),
     );
     this.picker.setM34(
-      m34View(snap.m34?.state, current, snap.frame, (i) => {
-        const a = snap.encounter ? ARENAS[snap.encounter.arena] : undefined;
-        return a?.convoy?.repairs[i]?.id === 'frame';
-      }),
+      m34View(
+        snap.m34?.state,
+        current,
+        snap.frame,
+        (i) => {
+          const a = snap.encounter ? ARENAS[snap.encounter.arena] : undefined;
+          return a?.convoy?.repairs[i]?.id === 'frame';
+        },
+        snap.objectives?.state,
+        snap.objectives?.defs,
+      ),
     );
+    this.picker.setRiders(gangRiders(current, snap.frame, snap.shared?.log));
     const art = this.arena.hasStage2Backdrop();
     this.labFloor.setVisible(
       snap.encounter === null && snap.pursuit === null && snap.greenhouse === null,

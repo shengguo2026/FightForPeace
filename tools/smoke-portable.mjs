@@ -86,15 +86,13 @@ async function browserCheck(name) {
     await id('menu-settings').click();
     await id('settings-system').click();
     await id('system-check').waitFor();
-    const caps = await page
-      .locator('[data-testid^="system-cap-"]')
-      .evaluateAll((rows) =>
-        rows.map((r) => ({
-          id: r.getAttribute('data-testid').slice('system-cap-'.length),
-          ok: r.getAttribute('data-ok') === 'true',
-          text: r.innerText.replace(/\s+/g, ' ').trim(),
-        })),
-      );
+    const caps = await page.locator('[data-testid^="system-cap-"]').evaluateAll((rows) =>
+      rows.map((r) => ({
+        id: r.getAttribute('data-testid').slice('system-cap-'.length),
+        ok: r.getAttribute('data-ok') === 'true',
+        text: r.innerText.replace(/\s+/g, ' ').trim(),
+      })),
+    );
     const browserLine = await id('system-browser').innerText();
     mkdirSync(join(REPO, 'release'), { recursive: true });
     writeFileSync(
