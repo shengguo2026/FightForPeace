@@ -63,6 +63,9 @@ import {
   bikeRecord,
   carryingObjective,
   holdSpots,
+  ARENAS,
+  fxToPixels,
+  m34ChannelSpot,
   m34Hint,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
@@ -73,6 +76,8 @@ export const INTERCEPT = 'marek-intercept';
 export const MAREK_ROOM = 'boss-marek';
 /** Frames the intercept's result stays on screen before Marek's room opens. */
 const CHAIN_FRAMES = 150;
+/** M34c Lab: the two rooms of *The Roadmaster Stopped*. */
+const ROADMASTER_ROOMS = ['lab-m34-roadmaster', 'lab-m34-roadmaster-end'] as const;
 /** M34b: the two bike sections the Lab chains (the second follows the first, §10.1). */
 const BIKE_SECTIONS = ['broken-road-track', 's4-broken-road'] as const;
 import {
@@ -138,6 +143,8 @@ export interface ObjectivesSnapshot {
   defs: ArenaObjectivesDef;
   grade: ObjectiveGrade | null;
   conditions: number[];
+  /** M34c: where each hostile channel is worked now (px): a truck or a barrier moves it. */
+  spots: readonly { x: number; z: number }[];
   hints: readonly { x: number; z: number; hint: number }[];
   /** A Lab checkpoint copy is held (the Restore button works). */
   checkpoint: boolean;
@@ -364,6 +371,7 @@ export class GameSession {
     if (!paused) this.alpha = alpha;
     this.chainIntercept();
     this.chainBikes();
+    this.chainRoadmaster();
     this.noteBeat();
     return {
       frame: this.world.frame,
@@ -434,6 +442,36 @@ export class GameSession {
     this.startArena(next, difficulty, 0, {
       bikes: bikeRecord(this.world),
       cheats: { hero: [cheats.hero[0] ?? 0, cheats.hero[1] ?? 0], session: cheats.session },
+    });
+  }
+
+  /** M34c Lab: the second room of *The Roadmaster Stopped* follows the first. */
+  private roadmasterAt: number | null = null;
+
+  /**
+   * M34c Lab: *The Roadmaster Stopped* plays Luo Jian's run on the road, then, once he has left
+   * his bike and drawn back, the clinic yard straight after it with his carried record (his
+   * Health goes on from there; nothing refills).
+   */
+  startRoadmaster(difficulty = 'medium'): void {
+    this.startArena(ROADMASTER_ROOMS[0], difficulty);
+    this.roadmasterAt = 0;
+  }
+
+  private chainRoadmaster(): void {
+    const w = this.world;
+    if (this.roadmasterAt === null || w.run) return;
+    const e = w.encounter;
+    if (!e || ARENAS[e.arena]?.id !== ROADMASTER_ROOMS[0]) {
+      this.roadmasterAt = null;
+      return;
+    }
+    if (!w.m32?.carried) return;
+    if (this.roadmasterAt === 0) this.roadmasterAt = w.frame;
+    if (w.frame - this.roadmasterAt < CHAIN_FRAMES) return;
+    this.roadmasterAt = null;
+    this.startArena(ROADMASTER_ROOMS[1], DIFFICULTIES[e.difficulty]?.id ?? 'medium', 0, {
+      cheats: { hero: [w.cheats.hero[0] ?? 0, w.cheats.hero[1] ?? 0], session: w.cheats.session },
     });
   }
 
@@ -569,6 +607,11 @@ export class GameSession {
       defs,
       grade: objectiveGrade(w),
       conditions: w.objectives.units.map((_, i) => unitCondition(w, i)),
+      spots: defs.channels.map((d) => {
+        if (!(d.vehicle || d.medcase || d.obstruction || d.loose)) return { x: d.x, z: d.z };
+        const s = m34ChannelSpot(w, d);
+        return { x: fxToPixels(s.x), z: fxToPixels(s.z) };
+      }),
       // In a stage run the interface prompt names the player's own Interact key (M28);
       // the floating hint over the hero is for the lab.
       hints: w.bodies

@@ -71,6 +71,7 @@ import { GreenhouseView } from './greenhouseView';
 import { SharedView } from './sharedView';
 import { ObjectivesView } from './objectivesView';
 import { M33View } from './m33View';
+import { M34GangView } from './m34gangView';
 import { M34View } from './m34View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
@@ -347,6 +348,12 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  private readonly m34GangView = new M34GangView(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   /** M13: presentation events (stable ids) for sound and the effect layers. */
   private readonly tracker = new PresentationTracker();
   private readonly stage3Sounds = new Stage3SoundTracker();
@@ -425,6 +432,7 @@ export class StageScene extends Phaser.Scene {
     this.objectivesView.create();
     this.m33View.create();
     this.m34View.create();
+    this.m34GangView.create();
     this.effects.create();
     // Loading screen progress: every file queued and downloaded while the gate is open
     // (Phaser reports `filecomplete` only once its whole batch is in).
@@ -534,6 +542,7 @@ export class StageScene extends Phaser.Scene {
       this.objectivesView.hide();
       this.m33View.hide();
       this.m34View.hide();
+      this.m34GangView.hide();
       this.drawPursuit(snap, time);
       return;
     }
@@ -557,6 +566,21 @@ export class StageScene extends Phaser.Scene {
       current,
       snap.frame,
       VIEW_WIDTH,
+    );
+    // M34c the road gang and Luo Jian (bikes, Fang, staff, lines, warnings).
+    this.m34GangView.draw(
+      {
+        arena: snap.encounter ? ARENAS[snap.encounter.arena] : undefined,
+        encounter: snap.encounter,
+        m33: snap.m33,
+        m34: snap.m34?.state ?? null,
+        objectives: snap.objectives?.state ?? null,
+        defs: snap.objectives?.defs ?? null,
+        spots: snap.objectives?.spots ?? null,
+        log: snap.shared?.log ?? null,
+      },
+      current,
+      snap.frame,
     );
     this.drawItems(snap.items, snap.frame);
     this.drawRun(snap.run, current, snap.frame);
@@ -866,6 +890,7 @@ export class StageScene extends Phaser.Scene {
   /** A new world (arena start, restart, back to the Lab): drop every per-id object. */
   private forgetWorld(): void {
     this.effects.clear();
+    this.m34GangView.forget();
     for (const map of [
       this.sprites,
       this.itemSprites,

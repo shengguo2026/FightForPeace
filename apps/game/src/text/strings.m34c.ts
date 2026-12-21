@@ -34,6 +34,7 @@ export const M34C_EN = {
   'm25.channel.hook.wait': 'Loose barrier: stop anyone who hooks it',
   'm25.channel.hook.done': 'The barrier was hauled',
   'm25.channel.hook.closed': 'Nothing left to haul',
+  'lab.m34.roadmaster': 'The Roadmaster Stopped',
   // Call-outs.
   'm34.event.rebuilt': 'The barrier is back up: clear it again',
   'm34.event.order': 'Order out: one of the gang moves now',
@@ -210,6 +211,7 @@ export const M34C_ZH: Catalog = {
   'm25.channel.hook.wait': '松动的路障：阻止钩它的人',
   'm25.channel.hook.done': '路障被拖走了',
   'm25.channel.hook.closed': '没有可拖的东西了',
+  'lab.m34.roadmaster': '路霸落网',
   'm34.event.rebuilt': '路障又立起来了：重新清理',
   'm34.event.order': '命令发出：一名帮众立即行动',
   'm34.event.hauled': '一道路障被拖到路中',
@@ -273,6 +275,7 @@ export const M34C_DE: Catalog = {
   'm25.channel.hook.wait': 'Lose Sperre: haltet jeden auf, der sie einhakt',
   'm25.channel.hook.done': 'Die Sperre wurde weggezogen',
   'm25.channel.hook.closed': 'Nichts mehr zum Ziehen',
+  'lab.m34.roadmaster': 'Der Straßenherr gestellt',
   'm34.event.rebuilt': 'Die Sperre steht wieder: noch einmal räumen',
   'm34.event.order': 'Befehl ist raus: einer aus der Bande greift jetzt an',
   'm34.event.hauled': 'Eine Sperre wurde in den Weg gezogen',

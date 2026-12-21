@@ -437,16 +437,18 @@ export class ObjectivesView {
 
     defs.channels.forEach((d, i) => {
       const c = state.channels[i]!;
+      // M34c: a spot at the truck or at a loose barrier moves with it.
+      const at = o.spots?.[i] ?? d;
       const working = c.phase === ChannelPhase.Working;
       g.lineStyle(3, working ? 0xff6b4a : 0xffb020, working ? 0.95 : 0.5);
-      g.strokeEllipse(d.x, d.z, 70, 26);
+      g.strokeEllipse(at.x, at.z, 70, 26);
       // M33a: the Reedwater spots name themselves and their outcome (Guo 2026-12-13: a bare
       // "Done" under the relay ring said nothing; lesson AA5).
       const own = OWN_SPOT_WORDS.has(d.kind) ? `m25.channel.${d.kind}` : 'm25.channel';
       if (c.phase === ChannelPhase.Done || c.phase === ChannelPhase.Closed) {
         label(
-          d.x,
-          d.z + 26,
+          at.x,
+          at.z + 26,
           say(c.phase === ChannelPhase.Done ? `${own}.done` : `${own}.closed`),
           '#999999',
           14,
@@ -454,19 +456,19 @@ export class ObjectivesView {
         return;
       }
       if (!working) {
-        label(d.x, d.z + 26, say(`${own}.wait`), '#ffd27a', 14);
+        label(at.x, at.z + 26, say(`${own}.wait`), '#ffd27a', 14);
         return;
       }
       // The tell: what the enemy is doing and how far along it is.
       const share = Math.min(1, c.progress / d.tell);
       const pulse = c.paused ? 0.9 : 0.6 + 0.4 * Math.abs(Math.sin(frame / 6));
       g.fillStyle(0x000000, 0.75);
-      g.fillRect(d.x - 90, d.z + 22, 180, 14);
+      g.fillRect(at.x - 90, at.z + 22, 180, 14);
       g.fillStyle(c.paused ? 0x8fb8ff : 0xff6b4a, pulse);
-      g.fillRect(d.x - 90, d.z + 22, 180 * share, 14);
+      g.fillRect(at.x - 90, at.z + 22, 180 * share, 14);
       label(
-        d.x,
-        d.z + 52,
+        at.x,
+        at.z + 52,
         say(c.paused ? 'm25.channel.paused' : `m25.channel.${d.kind}`),
         c.paused ? '#cfe0ff' : '#ffb3a3',
         18,

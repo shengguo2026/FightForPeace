@@ -242,6 +242,8 @@ export interface FfpDebugHook {
   m34(): DebugM34 | null;
   /** M34b Lab: the hold form of the Medicine Road rooms (0 hold, 1 toggle, 2 reduced). */
   setHoldForm(form: number): void;
+  /** M34c Lab: Luo's run on the road, then the clinic yard with his carried record. */
+  startRoadmaster(difficulty?: string): void;
   /** M34b Lab: rides the two bike sections back to back (the bike record carries over). */
   startBikeSections(difficulty?: string): void;
   /** M25: the objective state and the room's live grade (null without objectives). */
@@ -271,6 +273,7 @@ export interface DebugM34 {
   parcel: number;
   bikes: { available: boolean; stability: number }[];
   form: number;
+  fang: number | null;
   log: { kind: number; frame: number };
 }
 

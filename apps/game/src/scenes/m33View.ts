@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import {
+  ARENAS,
   ASSET_NAMES,
   CustodyState,
   EscapePhase,
@@ -85,6 +86,12 @@ export class M33View {
       }
       if (m33.gate !== GateState.Ready)
         this.hud.put(width / 2, 120, t(`m33.gate.${m33.gate}` as TextId), 22, '#ffd27a');
+      // The Medicine Road rooms use the custody rules, but the Ledger is Reedwater's.
+      if (enc && ARENAS[enc.arena]?.id.startsWith('lab-m34-')) {
+        this.words.end();
+        this.hud.end();
+        return;
+      }
       this.hud.put(width - 20, 150, t('m33.ledger'), 18, '#ffffff', 1);
       ASSET_NAMES.forEach((_, i) => {
         const v = m33.ledger[i] ?? 0;

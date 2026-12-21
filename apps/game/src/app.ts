@@ -58,6 +58,10 @@ export function startGame(): void {
     session.startBikeSections(lab.arenaPick.value.difficulty);
     lab.defenseOpen.value = false;
   };
+  mrLabHooks.startRoadmaster = () => {
+    session.startRoadmaster(lab.arenaPick.value.difficulty);
+    lab.defenseOpen.value = false;
+  };
   // Browsers driven by automated tests send focus events of their own; the M8 focus test
   // turns the focus pause back on. Players' browsers never set navigator.webdriver.
   if (devBuild && navigator.webdriver) session.devices.pauseOnFocusLoss = false;
