@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
-test.describe.configure({ timeout: 120_000 });
+// Generous: GitHub runners differ in speed by up to 1.7 times (lessons_learned.md AD10).
+test.describe.configure({ timeout: 240_000 });
 
 async function startPursuit(page: Page, query = '') {
   await page.goto(`/?pursuit=perimeter-pursuit${query}`);
@@ -43,7 +44,7 @@ test('co-op: Player 2 joins on the second bike; both reach the Response Record',
   await page.evaluate(() => window.__ffp!.rideTo(29000));
   await page.keyboard.down('KeyD');
   await page.waitForFunction(() => window.__ffp!.pursuit()!.phase === 2, null, {
-    timeout: 30_000,
+    timeout: 90_000,
   });
   await page.keyboard.up('KeyD');
   const done = await page.evaluate(() => window.__ffp!.pursuit()!);

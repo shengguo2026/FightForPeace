@@ -4,7 +4,8 @@ import type { DebugNet } from '../src/global';
 // Two copies of the game in two browser contexts play Stage 1 together through the dev
 // server's LAN room (the guest joins 127.0.0.1, as a second computer joins the host's
 // address). Every wait is on game state, never on wall-clock time: CI browsers are slow.
-test.describe.configure({ timeout: 240_000 });
+// Generous: GitHub runners differ in speed by up to 1.7 times (lessons_learned.md AD10).
+test.describe.configure({ timeout: 480_000 });
 
 // Each test opens two contexts; they are closed after it so no hidden game keeps rendering.
 const open: BrowserContext[] = [];

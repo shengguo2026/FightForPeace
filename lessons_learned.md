@@ -914,6 +914,12 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** the floor of a convoy room starts in front of the truck's line (`setupM34`); a test walks a hero up against it in every convoy room.
 - **Rule:** large scenery stands at the back edge of the walkable floor, or the floor is made narrower there.
 
+### AD10 · GitHub runners differ in speed by up to 1.7 times
+
+- **Seen:** `e2e (chromium 1/2)` failed on PR 120 while every other job was green. The same 75 tests of the other shard took 2,046 s on one runner and 3,292 s on another, on the same commit. The two-game online tests (M12, M15) normally used 230 of their 300 seconds, so a slow runner pushed them over.
+- **Fix:** longer limits for the M12, M15 and M17 tests and `test.slow()` for the M2 pose test. No assertion changed.
+- **Rule:** a test's time limit is at least twice its normal time on CI. When a job fails on time limits, compare the per-test times with an earlier green log first: all tests slower by one factor means the runner, a few tests slower means the code.
+
 ## AE · Codex refused image prompts (Reedwater and Stage 6)
 
 ### AE1 · Prompts with weapons and fight moves were blocked by Codex's safety filter
