@@ -284,7 +284,7 @@ export class M34GangView {
     const c = s.m33?.custody.find((r) => r.id === luo.id);
     if (!c || c.state === CustodyState.Combatant) {
       if (frame - this.phase.at < LINE && boss.phase <= 2)
-        this.say(x, y - 90, `m34c.line.luo.${boss.phase}` as TextId);
+        this.say(x, y - 90, `m34c.line.luo.${boss.phase}` as TextId, 'speaker.luojian');
       return;
     }
     if (c.state === CustodyState.ControlledIncapacitation) {
@@ -299,9 +299,17 @@ export class M34GangView {
       this.say(px(medic.x), px(medic.z) - 400, 'm34c.line.deng.fit');
   }
 
-  /** A spoken line. */
-  private say(x: number, y: number, key: TextId): void {
-    this.words.put(x, y, t(key), 20, '#ffffff');
+  /**
+   * A spoken line, kept inside the picture. With a speaker it carries their name (Luo opens the
+   * fight from far down the road, outside the picture).
+   */
+  private say(x: number, y: number, key: TextId, speaker?: TextId): void {
+    const text = speaker ? `${t(speaker)}: ${t(key)}` : t(key);
+    const v = this.scene.cameras.main.worldView;
+    // Half the line's width: Chinese characters are as wide as they are tall, Latin about half.
+    const half = [...text].reduce((n, c) => n + (c > '\u2e80' ? 11 : 6), 24);
+    const inside = Math.max(v.left + half, Math.min(v.right - half, x));
+    this.words.put(inside, y, text, 22, '#ffffff');
   }
 }
 

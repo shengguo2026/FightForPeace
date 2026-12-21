@@ -40,8 +40,15 @@ const TOMAS_LINE: Partial<Record<number, string>> = {
 };
 
 /** The caption of an M19 encounter event (empty for events without one). */
-function eventCaption(kind: number, a: number, b: number): string {
-  void a;
+function eventCaption(kind: number, b: number, boss: string): string {
+  // M34c: the capture named Marek in every later leader's fight; it names the leader now.
+  if (boss && boss !== 'marek') {
+    if (kind === EncEvent.Capture)
+      return t(b === 2 ? 'm34c.captured' : 'm34c.captured.resolve', {
+        name: dt(`enemy.${boss}.name`, ENEMIES.find((k) => k.id === boss)?.name ?? ''),
+      });
+    if (kind === EncEvent.Disarmed && b === 0 && boss === 'luojian') return t('m34c.baton.down');
+  }
   switch (kind) {
     case EncEvent.Call:
       return t(`m19.call.${b}` as TextId);
@@ -650,7 +657,9 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
     const e = enc.event;
     const age = frame - e.frame;
     let text = '';
-    if (e.kind !== EncEvent.None && age < CAPTION_FRAMES) text = eventCaption(e.kind, e.a, e.b);
+    const leader = enc.boss ? bodies.find((x) => x.id === enc.boss!.id) : undefined;
+    if (e.kind !== EncEvent.None && age < CAPTION_FRAMES)
+      text = eventCaption(e.kind, e.b, leader ? (ENEMIES[leader.hero]?.id ?? '') : '');
     this.caption.setText(text);
     // The warned reserve entry: an arrow at that edge until the enemy steps in.
     if (enc.entryKit >= 0) {

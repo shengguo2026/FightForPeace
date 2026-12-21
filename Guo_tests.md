@@ -3159,3 +3159,58 @@ M34b builds the convoy systems in the Lab only; the road gang is M34c and the pl
 16. **Earlier content unchanged:** a Reedwater room and a Stage 5 beat play as before.
 
 Write down any ring without a label, any picture that is missing or at the wrong size, and any hold that resets or does not finish.
+
+## M34c · The Medicine Road gang and Luo Jian in the Combat Lab (0.34.2)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-0oh9mv
+git pull origin claude/project-thread-0oh9mv
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+M34c builds the road gang and Luo Jian in the Lab only; the playable mission is M34d. Open `http://localhost:5173/?lab`, pick the room in the Lab's **Arena** list, press **Restart**, and press F1 to hide the panels. Interact is your Grab key (J on the default keyboard). In the Lab you are always on foot; riding against Luo Jian comes with M34d.
+
+1. **Version:** the corner shows 0.34.2.
+2. **Sizes (scale check):** in each *M34 Trial* room stand beside the enemy. Nobody should look like a giant or a child next to Mountain, and nobody should change size between standing, walking, attacking, being hit and lying down. The parked bikes are as big as the ridden ones.
+3. **Trial: Roadblock Builder:** she walks to the truck and raises her mallet (*Swinging a mallet at the truck*). Hit her: it stops. Leave her alone: the truck becomes *Damaged* and shows it.
+4. **Trial: Bike Harrier:** the lane she will ride glows red. Step out of it and hit her as she passes: the blue Stability bar drops. At zero she lays the bike down safely, the bike stays on the road, and she fights on foot. Sometimes she brakes in front of you (*Braking feint: strike now*).
+5. **Trial: Cargo Snatcher, and Snatch on the Road:** a Snatcher kneels at the rack (*Lifting a case from the rack*), then runs with the case in her arms. Hit her: the case drops *Intact*. Let one get away: the case turns up at the recovery point, *Scuffed*. Alone, you never face two snatches at the same time.
+6. **Trial: Ridge Lookout, and Lookout over the Repair:** a red line shows each sling shot before it flies. While you repair the wheel alone she holds her fire. She never shoots at the truck, the cases or Bai Jing.
+7. **Trial: Tow-Chain Enforcer:** he hooks a loose barrier (a dashed line runs from him to it) and hauls it into your way. It stops short of you. He never pulls you, a case or the truck.
+8. **Trial: Road-Gang Dispatcher:** he raises the whistle (*Whistle order: hit him to stop it*). If he finishes, one Harrier or Snatcher who is already in the room acts at once; nobody new appears. Hit him in time: no order.
+9. **Barrier and Panel:** start clearing the barrier, then walk away: she puts it back up (*The barrier is back up: clear it again*). Finish the cargo-frame repair: she no longer strikes the truck.
+10. **Surrender:** defeated gang members kneel with open hands, then stay seated where they are. Some may run off instead while friends are still fighting.
+11. **Harrier Lanes:** two riders. A barrier in a lane is kicked away or stops the bike.
+12. **The Beacon:** Fang Guangming walks in and says his line. Hold Interact at *Restart the beacon*: he works the lens beside you in three steps and nods when it is lit. Let an enemy come close: he crouches in cover. Nothing can hit him. Doctor Shao and the orderly wave when the light is on.
+13. **Luo Jian, Road Closure Run:** he speaks, then rides. Stand behind a road barrier so that he rides into it (*He hit the barrier: Stability lost*), and strike during his braking feints. At zero Stability he steps off the bike, and the bike stays there.
+14. **Luo Jian, Baton Interception:** he fights with the folding baton. Disarm him, or bring his Health down: he loses the baton and it stays on the ground; nobody can take it.
+15. **Luo Jian, Cornered Leader:** he boxes, checks, kicks low and throws. When his Health is gone he sits down with open hands and says *Enough. I am done.* Nothing is finished yet: stand beside him and use Interact. Your hero restrains him, Deng Hao checks his pulse and eyes, Luo admits he acted alone for the money, and the Council officer leads him out. Only then the room is cleared, and the screen says *CAPTURED: Luo Jian* (not Marek).
+16. **The Roadmaster Stopped:** press **The Roadmaster Stopped** in the Lab's *Medicine Road* panel. Get him off the bike: he draws back, and after two or three seconds the clinic yard starts by itself with his Health and Resolve as they were.
+17. **Road Gang:** play it on Medium, then on Ultimate (all six roles appear only there). It should be busy but fair: alone, only one of them works on the convoy at a time.
+18. **Co-op:** join Player 2 in *Cornered Leader*. While one restrains Luo Jian, the other guards; a hit on the restraining hero stops the restraint and you can start again.
+19. **Languages:** in Deutsch and 简体中文 the room names, enemy names, moves, Luo's lines and phases, and every ring and call-out are translated.
+20. **Earlier content unchanged:** a Reedwater room and the M34b rooms play as before.
+
+Write down any ring without a label, any picture at the wrong size, any text that shows a key such as `m34c.…`, and any attack that hits without a warning.

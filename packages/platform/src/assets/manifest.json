@@ -14266,7 +14266,7 @@
           }
         ],
         "w": 576,
-        "scale": 1.307
+        "scale": 1.29
       },
       "provenance": {
         "source": "enemies/luojian/ENM-LUO-MOUNT-ATTACK.png",
@@ -79373,7 +79373,7 @@
           },
           null
         ],
-        "cellScale": [1.25, 1.02, 1.28, 0.95, 1.25, 1]
+        "cellScale": [1.1, 1.02, 1.2, 0.95, 1.1, 1]
       },
       "provenance": {
         "source": "vehicles/VEH-MR-BIKES.png",

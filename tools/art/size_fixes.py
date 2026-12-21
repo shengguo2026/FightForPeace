@@ -32,7 +32,7 @@ SIZE_FIX: dict[str, float] = {
     # half way) and her hit 1.06. Reported but not listed, their standing height matches and only
     # the profile head reads off: the walks of the Roadblock Builder (1.07), the Tow-Chain
     # Enforcer (1.10) and the Cargo Snatcher (0.90).
-    "enemy.luojian.sheet.mount-attack": 1.307,
+    "enemy.luojian.sheet.mount-attack": 1.29,
     "enemy.harrier.sheet.mount-attack": 1.136,
     "enemy.harrier.sheet.flee": 0.9,
     "enemy.harrier.sheet.hit": 0.95,
@@ -285,9 +285,9 @@ CELL_FIX: dict[str, list[float]] = {
     # M34c dismounts: from the ridden size (cell 0) to the on-foot size (cells 2 and 3).
     "enemy.luojian.sheet.mount-dismount": [1.2, 1.1, 1, 1],
     "enemy.harrier.sheet.mount-dismount": [1.136, 1.136, 1, 1],
-    # M34c riderless bikes: parked ones as long as the ridden ones, laid ones as long as in the
+    # M34c riderless bikes: parked ones with the wheels of the ridden ones, laid ones as long as in the
     # dismount pictures (0 Harrier parked, 1 laid, 2 Luo parked, 3 laid, 4 Harrier taped).
-    "vehicle.mr-bikes": [1.25, 1.02, 1.28, 0.95, 1.25, 1],
+    "vehicle.mr-bikes": [1.1, 1.02, 1.2, 0.95, 1.1, 1],
 }
 
 

@@ -2753,8 +2753,8 @@ export class SpritePicker {
     const MR_ITEM: Partial<Record<string, SpriteFrame>> = {
       'medicine-case': { sheet: 'prop.mr-cases', cell: this.m34?.cases.get(item.id) ?? 0 },
       'relief-parcel': { sheet: 'prop.mr-cases', cell: 5 },
-      // M34c: Luo's baton at rest is evidence, strapped to its board (PROP-MR-BARRIERS 5).
-      'luo-baton': { sheet: 'prop.mr-barriers', cell: 5 },
+      // M34c: Luo's folding baton on the ground (evidence: nobody may take it).
+      'luo-baton': { sheet: 'prop.s4-weapons', cell: 0 },
       'ginger-chicken-congee': { sheet: 'prop.mr-food', cell: 0 },
       'salted-plum-drink': { sheet: 'prop.mr-food', cell: 1 },
       'sesame-peanut-cake': { sheet: 'prop.mr-food', cell: 2 },

@@ -853,7 +853,7 @@ arenas:
     scenery:
       items:
         - { weapon: tire-iron, x: 760, z: 940 }
-        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
       breakables:
         - {
             x: 1500,
@@ -901,7 +901,7 @@ arenas:
     scenery:
       items:
         - { weapon: tire-iron, x: 760, z: 940 }
-        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
     custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
     waves:
       - enemies:
@@ -916,7 +916,7 @@ arenas:
     scenery:
       items:
         - { weapon: tire-iron, x: 760, z: 940 }
-        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
     custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
     waves:
       - enemies:
@@ -931,7 +931,7 @@ arenas:
     scenery:
       items:
         - { weapon: tire-iron, x: 760, z: 940 }
-        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
       breakables:
         - {
             x: 1500,
@@ -979,7 +979,7 @@ arenas:
     scenery:
       items:
         - { weapon: tire-iron, x: 760, z: 940 }
-        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
     custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
     waves:
       - enemies:
@@ -1014,7 +1014,7 @@ arenas:
     scenery:
       items:
         - { weapon: tire-iron, x: 760, z: 940 }
-        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
       breakables:
         - {
             x: 2200,

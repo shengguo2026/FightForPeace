@@ -881,6 +881,19 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** the speed is truncated to a whole fixed-point step (`Math.trunc(fx(leg.speed))`).
 - **Rule:** any data value that may be a decimal is truncated or rounded the moment it becomes fixed point, and every new room is run headless (the scenes test) before it is looked at.
 
+### AD5 · A new leader reuses old event captions, so look at every one of them on screen
+
+- **What happened:** when Luo Jian was defeated in the Lab, the screen said *MAREK CAPTURED*. The capture caption was written for the first boss in M19 and every later leader who ends through the same event showed it. The Dispatcher's order showed the raw key `m19.call.4`, because the caption is built from a number and only 1 to 3 had a text.
+- **Caught:** the M34c screenshots of every fight's end, before the pull request. No test read those captions.
+- **Fix:** the caption names the leader who was captured, and the fourth order has its text in three languages.
+- **Rule:** when a new enemy or boss uses an existing event, play it to its end and read every caption. A text key built from a number gets a text for each number the rules can send.
+
+### AD6 · A vehicle without its rider is fitted by its wheels
+
+- **What happened:** the parked bikes were fitted to the length of the ridden ones and stood clearly too big: the ridden picture is cropped by its cell, so its length was not the bike's length.
+- **Fix:** parked and ridden bikes are compared by the wheel (`vehicle.mr-bikes` in `tools/art/size_fixes.py`).
+- **Rule:** compare two pictures of one vehicle by a part that is whole in both, such as a wheel.
+
 ## AE · Codex refused image prompts (Reedwater and Stage 6)
 
 ### AE1 · Prompts with weapons and fight moves were blocked by Codex's safety filter

@@ -110050,8 +110050,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "weapon": "ginger-chicken-congee",
-          "x": 640,
-          "z": 760
+          "x": 900,
+          "z": 720
         }
       ],
       "surfaces": [],
@@ -110170,8 +110170,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "weapon": "ginger-chicken-congee",
-          "x": 640,
-          "z": 760
+          "x": 900,
+          "z": 720
         }
       ],
       "surfaces": [],
@@ -110241,8 +110241,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "weapon": "ginger-chicken-congee",
-          "x": 640,
-          "z": 760
+          "x": 900,
+          "z": 720
         }
       ],
       "surfaces": [],
@@ -110305,8 +110305,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "weapon": "ginger-chicken-congee",
-          "x": 640,
-          "z": 760
+          "x": 900,
+          "z": 720
         }
       ],
       "surfaces": [],
@@ -110427,8 +110427,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "weapon": "ginger-chicken-congee",
-          "x": 640,
-          "z": 760
+          "x": 900,
+          "z": 720
         }
       ],
       "surfaces": [],
@@ -110541,8 +110541,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "weapon": "ginger-chicken-congee",
-          "x": 640,
-          "z": 760
+          "x": 900,
+          "z": 720
         }
       ],
       "surfaces": [],

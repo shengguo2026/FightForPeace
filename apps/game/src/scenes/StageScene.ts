@@ -179,8 +179,8 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'mooring-hook': 0.7,
   'restraint-baton': 0.4,
   'toll-baton': 0.4,
-  // M34c: Luo's baton strapped to its evidence board.
-  'luo-baton': 0.5,
+  // M34c: Luo's folding baton on the ground.
+  'luo-baton': 0.4,
   'fish-rice-bowl': 0.3,
   'citrus-barley-tea': 0.26,
   'peanut-sesame-crisp': 0.26,

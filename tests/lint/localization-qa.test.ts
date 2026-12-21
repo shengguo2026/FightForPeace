@@ -43,6 +43,7 @@ const SAME_EVERYWHERE = [
   // M34a: German keeps the Chinese names of the Medicine Road people in pinyin (§32.4).
   /^speaker\.(suwanqing|baijing|shaomei|denghao|luojian|fangguangming)$/,
   /^enemy\.luo-jian\.name$/,
+  /^enemy\.(luojian|mr-denghao)\.name$/, // M34c: the kits of the same people
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */
