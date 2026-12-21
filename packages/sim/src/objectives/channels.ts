@@ -40,6 +40,7 @@ import {
   m34TargetLocked,
   repairWindow,
 } from '../shared/m34';
+import { gangBusy, gangChannel } from '../shared/m34gang';
 import { livingHeroes } from '../enemies/data';
 import {
   CaseState,
@@ -89,7 +90,7 @@ function targetLocked(world: World, i: number): boolean {
   // M33a: an asset no longer Active, or a zone disrupted or cleared.
   if (d.asset !== undefined || d.zone !== undefined) return m33TargetLocked(world, d);
   // M34b: the truck once Damaged or its frame repaired (§32.3); no Secured case left.
-  if (d.vehicle || d.medcase) return m34TargetLocked(world, d);
+  if (gangChannel(d)) return m34TargetLocked(world, d);
   return d.unit
     ? (o.units[d.target]?.locked ?? true)
     : (o.cases[d.target]?.state ?? CaseState.Sealed) === CaseState.Sealed;
@@ -129,10 +130,11 @@ function complete(world: World, i: number): void {
   c.phase = ChannelPhase.Done;
   release(c);
   // M34b: the warned vehicle impact (Damaged) or the snatch (Displaced, in the actor's hands).
-  if (d.vehicle || d.medcase) {
+  // M34c: a barrier rebuilt or a loose one hauled; both may come again after the cooldown.
+  if (gangChannel(d)) {
     m34ChannelDone(world, d, actor);
     objectiveLog(world, ObjEvent.ChannelDone, i, actor);
-    if (d.medcase && !m34TargetLocked(world, d)) {
+    if (!d.vehicle && !m34TargetLocked(world, d)) {
       c.phase = ChannelPhase.Idle;
       c.progress = 0;
       c.readyAt = world.frame + d.cooldown;
@@ -253,6 +255,8 @@ export function stepChannels(world: World): void {
     if (world.frame < c.readyAt) return;
     // M34b: the truck-impact action only at a parked, waiting or regrouping truck.
     if (world.m34 && !m34ChannelReady(world, d)) return;
+    // M34c (§8.5): at most one road-gang channel at a time solo, two staggered in co-op.
+    if (gangChannel(d) && gangBusy(world, d)) return;
     // M33a (§10.3): at most one Reedwater channel at a time solo, two in co-op.
     if ((d.asset !== undefined || d.zone !== undefined) && reedwaterBusy(world)) return;
     const busy = new Set(o.channels.map((x) => x.actor));
@@ -289,7 +293,7 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
   const d = defs.channels[i]!;
   const c = o.channels[i]!;
   // M34b: against the truck or its rack the spot rides with the truck.
-  const med = d.vehicle || d.medcase ? m34ChannelSpot(world, d) : null;
+  const med = gangChannel(d) ? m34ChannelSpot(world, d) : null;
   const tx = med
     ? med.x
     : d.asset !== undefined || d.zone !== undefined

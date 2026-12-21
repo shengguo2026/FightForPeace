@@ -1,0 +1,101 @@
+# Road-Gang Dispatcher (Medicine Road spec §12.6, M34c plan decision 1): one visible whistle and
+# hand signal (`commands: order`) sends one existing Harrier into its next lane pass or one
+# existing Snatcher to the rack at once. Any hit before the signal is given cancels it. No
+# spawn, no reinforcement, never two orders at a time. Replaces a support slot. Custody: group.
+# Sheets: IDLE, ATTACK (0 tell, 1 jab, 2 cross, 3 push, 4 low kick, 5 ready), SIGNAL (0 whistle
+# and raised arm, 1 blowing and pointing, 2 arms crossed, 3 sweeping signal, 4 off balance,
+# 5 recover), HIT, WALK, FLEE. Ultimate. M34c candidates.
+id: gangdisp
+name: Road-Gang Dispatcher
+bodyWidth: 62
+actions:
+  - id: disp-jab
+    name: Dispatcher Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 15, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 150, h: 80, depth: 32 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: disp-cross
+    name: Cross
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: disp-push
+    name: Two-Hand Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 19, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 24
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: disp-low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 34 }
+    damage: 26
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: whistle-order
+    name: Whistle Order
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 54, active: 2, recovery: 22 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [command]
+
+  - id: signal-break
+    name: Signal Broken
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 2, active: 1, recovery: 44 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    note: The vulnerable failure after an interrupted order.
+
+profile:
+  role: commander
+  health: 280
+  walk: { x: 3, z: 2.2 }
+  perception: 6
+  ring: 520
+  defense: { tier: elite, guard: { every: 3, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 18, shaken: 36 }
+  weapons: never
+  firearms: false
+  custody: group
+  commands:
+    - { kind: order, action: whistle-order, threat: 14, cooldown: 480, frames: 1 }
+  attacks:
+    - { action: disp-jab, threat: 10, cooldown: 80 }
+    - { action: disp-cross, threat: 12, cooldown: 110 }
+    - { action: disp-push, threat: 10, cooldown: 130 }
+    - { action: disp-low-kick, threat: 12, cooldown: 140 }

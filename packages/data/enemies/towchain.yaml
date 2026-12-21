@@ -1,0 +1,86 @@
+# Tow-Chain Enforcer (Medicine Road spec §12.5, M34c plan decision 1): a heavy with a padded
+# tow chain. One warned channel (`target: loose`) drags the nearest scenery whose tag is on
+# `pulls` toward the heroes; `never` names everything the hook refuses (heroes, civilians,
+# cases, vehicles, bikes, bosses, structures). It also resets a barrier that is Being Cleared.
+# Replaces an ordinary slot, never adds one. Custody: group. Sheets: IDLE, ATTACK (0 tell,
+# 1 chain loop at the hip, 2 shoulder charge, 3 shove, 4 low chain sweep, 5 stand), CHAIN
+# (0 warning, 1 throwing the hook low, 2 hauling, 3 heavy haul, 4 off balance, 5 coiling), HIT,
+# WALK, FLEE. Extreme+. M34c candidates.
+id: towchain
+name: Tow-Chain Enforcer
+bodyWidth: 84
+actions:
+  - id: chain-loop
+    name: Chain Loop
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 150, y: 110, h: 130, depth: 36 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: chain-charge
+    name: Shoulder Charge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 5, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 22, push: 11 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 8, to: 20, forward: 5 }
+
+  - id: chain-shove
+    name: Heavy Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 26
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: chain-low
+    name: Low Chain Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 17, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 15, w: 160, y: 0, h: 80, depth: 38 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: elite
+  health: 340
+  walk: { x: 2.6, z: 2 }
+  perception: 8
+  ring: 300
+  defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 12, shaken: 24 }
+  weapons: never
+  firearms: false
+  custody: group
+  pulls: [loose-barrier, cargo-obstacle]
+  never: [hero, civilian, case, vehicle, bike, boss, structure]
+  attacks:
+    - { action: chain-loop, threat: 14, cooldown: 110 }
+    - { action: chain-shove, threat: 10, cooldown: 110 }
+    - { action: chain-charge, threat: 14, cooldown: 170 }
+    - { action: chain-low, threat: 14, cooldown: 160 }
+variants:
+  - id: towchain-master
+    name: Tow-Chain Foreman
+    minDifficulty: ultimate
+    health: 340
+    defense: { tier: elite, guard: { every: 2, of: 1 }, exact: true, guardHold: 24 }

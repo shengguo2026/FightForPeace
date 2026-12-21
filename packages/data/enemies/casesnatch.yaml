@@ -1,0 +1,69 @@
+# Cargo Snatcher (Medicine Road spec §12.3, M34c plan decision 1): a quick thief who works one
+# warned channel at the truck's rack (`target: case`), then runs for the nearer road edge with
+# one case in both arms. Interrupted (any hit, a surrender, fleeing), the case is set down at a
+# legal spot with its seal Intact; at the edge it goes to the recovery node, Scuffed. Never uses
+# a case as a shield and never touches a Recovered one. Custody: group.
+# Sheets: IDLE (0 crouched, 1 standing), ATTACK (0 tell, 1 palm shove, 2 kick, 3 shoulder,
+# 4 back step, 5 guard), SNATCH (0 warning, 1 lifting, 2 lifted, 3 knocked off balance,
+# 4 stepping back, 5 recover), CARRY-RUN, HIT, WALK, FLEE. Medium+. M34c candidates.
+id: casesnatch
+name: Cargo Snatcher
+bodyWidth: 60
+actions:
+  - id: snatch-palm
+    name: Palm Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 16, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 24
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: snatch-kick
+    name: Quick Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 17, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: snatch-shoulder
+    name: Shoulder Slip
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: flanker
+  health: 260
+  walk: { x: 3.4, z: 2.5 }
+  perception: 7
+  ring: 320
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 18 }
+  morale: { breakAt: 22, shaken: 42 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: snatch-palm, threat: 10, cooldown: 90 }
+    - { action: snatch-kick, threat: 12, cooldown: 110 }
+    - { action: snatch-shoulder, threat: 12, cooldown: 150 }
+variants:
+  - id: casesnatch-elite
+    name: Quick-Hand Snatcher
+    minDifficulty: hard
+    health: 280
+    defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 18 }

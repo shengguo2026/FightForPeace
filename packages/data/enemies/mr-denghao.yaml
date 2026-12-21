@@ -1,0 +1,29 @@
+# Deng Hao (Medicine Road spec §15.5, §32.4, M34c plan decision 4): the clinic medic who walks in
+# after Luo Jian's restraint and assesses him. A noncombatant story actor: never a target, no
+# Health, collision, grab or follow state. Sheets: NPC-MR-DENGHAO (0 kneeling pulse check,
+# 1 penlight, 2 open bag, 3 notepad, 4 gesture, 5 ready), NPC-MR-DENGHAO-WALK. M34c candidate.
+id: mr-denghao
+name: Deng Hao
+bodyWidth: 56
+actions:
+  - id: mr-denghao-wait
+    name: Waiting
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 1, active: 1, recovery: 1 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+profile:
+  role: pressure
+  health: 100
+  walk: { x: 3, z: 2 }
+  perception: 0
+  ring: 300
+  defense: { tier: basic, guard: { every: 9, of: 1 }, guardHold: 1 }
+  weapons: never
+  firearms: false
+  noncombatant: true
+  attacks: []

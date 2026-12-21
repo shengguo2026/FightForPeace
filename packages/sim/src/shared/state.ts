@@ -143,6 +143,11 @@ export const SharedEvent = {
   Refused: 25,
   /** M33b (Guo 2026-12-13): Reedwater evidence collected on touch (a: hero, b: weapon). */
   Collect: 26,
+  /** M34c road-gang bikes: a braking feint, a lane change, a kicked barrier, a crash into one. */
+  Brake: 27,
+  LaneShift: 28,
+  BarrierKick: 29,
+  BarrierCrash: 30,
 } as const;
 
 export interface SharedLog {
@@ -179,6 +184,20 @@ export interface MountedRiderState {
   lane: number;
   dir: number;
   hitIds: number[];
+  /**
+   * M34c (road-gang bikes only; absent on every other mount): passes begun, frames left of a
+   * braking feint, frames left of a lane change's lean, what this pass still has to do
+   * (1 brake, 2 lane change), the lane it changes to, and where the riderless bike was left.
+   */
+  gang?: {
+    passes: number;
+    hold: number;
+    lean: number;
+    todo: number;
+    to: number;
+    leftX: number;
+    leftZ: number;
+  };
 }
 
 /** Co-op supporter (Stage 5 §9.3): authored one-shot actions, each used or not. */
@@ -205,6 +224,8 @@ export interface FighterExt {
   heat: number;
   heatLock: number;
   support: SupportState | null;
+  /** M34c: projectiles left (the Ridge Lookout's bag); absent without a finite bag. */
+  pellets?: number;
 }
 
 export function newShared(): SharedState {
@@ -315,6 +336,9 @@ export function encodeShared(w: ByteWriter, world: World): void {
       for (const v of [r.stability, r.max, r.phase, r.frame, r.lane, r.dir]) w.i32(v);
       w.u32(r.hitIds.length);
       for (const id of r.hitIds) w.u32(id);
+      const g = r.gang;
+      if (g)
+        for (const v of [g.passes, g.hold, g.lean, g.todo, g.to, g.leftX, g.leftZ]) w.i32(v);
     }
     w.i32(e.floorAt);
     w.u8(e.disguised ? 1 : 0);
@@ -328,6 +352,7 @@ export function encodeShared(w: ByteWriter, world: World): void {
       w.u32(e.support.used);
       w.u32(e.support.count);
     }
+    if (e.pellets !== undefined) w.i32(e.pellets);
   }
   const items = world.items.filter((i: Item) => i.fuseAt !== undefined).sort((a, b) => a.id - b.id);
   w.u32(items.length);
