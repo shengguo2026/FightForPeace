@@ -1,6 +1,5 @@
 import { createWorld, hashWorld, step } from '../src/world/world';
 import { ARENAS } from '../src/enemies/data';
-import { HoldForm } from '../src/shared/m34state';
 import { botInput } from './arenaBot';
 
 /**
@@ -32,7 +31,7 @@ test.each(CASES)(
   '%s at %s (co-op %s, %s, hold form %s) runs 30 s deterministically',
   (arena, difficulty, coop, heroes, form) => {
     const run = () => {
-      const w = createWorld(34, { arena, difficulty, heroes: [...heroes], holdForm: form as HoldForm });
+      const w = createWorld(34, { arena, difficulty, heroes: [...heroes], holdForm: form });
       for (let i = 0; i < 1800 && w.encounter!.result === 0; i += 1)
         step(w, coop ? [botInput(w, 0), botInput(w, 1)] : [botInput(w)]);
       return w;

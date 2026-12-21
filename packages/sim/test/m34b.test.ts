@@ -217,7 +217,7 @@ describe('objective items', () => {
     // Walking pace only: no dash or jump, attacks do nothing.
     const x0 = h.x;
     for (let i = 0; i < 30; i += 1) step(w, [{ ...IDLE, moveX: 1, held: ActionBit.Attack, pressed: ActionBit.Attack | ActionBit.Jump }]);
-    expect(h.state).not.toBe(MoveState.Jump);
+    expect(h.state).not.toBe(MoveState.Air);
     expect(carryingObjective(w, h)).toBe(true);
     expect(h.x - x0).toBeGreaterThan(0);
     expect(h.x - x0).toBeLessThan(fx(30 * 6));
