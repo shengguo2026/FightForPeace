@@ -108939,6 +108939,1775 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     },
     "objectives": null,
     "grade": null
+  },
+  {
+    "id": "lab-m34-roadbuilder",
+    "name": "M34 Trial: Roadblock Builder",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "roadbuilder",
+          "kind": "mallet",
+          "x": 1600,
+          "z": 790,
+          "tell": 200,
+          "start": 300,
+          "cooldown": 360,
+          "kits": [
+            "roadbuilder"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [],
+      "hatch": -120,
+      "cases": [],
+      "driver": true
+    }
+  },
+  {
+    "id": "lab-m34-harrier",
+    "name": "M34 Trial: Bike Harrier",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 300,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "cast": {
+      "bikes": [
+        {
+          "x": 1700,
+          "z": 690,
+          "cell": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "lab-m34-casesnatch",
+    "name": "M34 Trial: Cargo Snatcher",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "casesnatch",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1460,
+          "z": 790,
+          "tell": 180,
+          "start": 240,
+          "cooldown": 360,
+          "kits": [
+            "casesnatch"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.supply-1"
+      ],
+      "driver": true
+    },
+    "recovery": {
+      "x": 2950,
+      "z": 900
+    }
+  },
+  {
+    "id": "lab-m34-ridgelook",
+    "name": "M34 Trial: Ridge Lookout",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "ridgelook",
+            "x": 2200,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2500,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m34-towchain",
+    "name": "M34 Trial: Tow-Chain Enforcer",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "towchain",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "towchain",
+            "x": 2500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 700,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2400,
+          "z": 960,
+          "hw": 70,
+          "hd": 16,
+          "h": 100,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-3",
+            "cargo-obstacle"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "loose": true,
+          "role": "towchain",
+          "kind": "hook",
+          "x": 2000,
+          "z": 730,
+          "tell": 150,
+          "start": 180,
+          "cooldown": 420,
+          "kits": [
+            "towchain"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "holds": [
+      {
+        "kind": "clear",
+        "id": "switchback-barrier",
+        "x": 1800,
+        "z": 860,
+        "need": 240,
+        "segments": 1,
+        "fallback": {
+          "x": 1500,
+          "z": 700,
+          "need": 300
+        }
+      }
+    ]
+  },
+  {
+    "id": "lab-m34-gangdisp",
+    "name": "M34 Trial: Road-Gang Dispatcher",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "gangdisp",
+            "x": 2500,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2200,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 2900,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1460,
+          "z": 790,
+          "tell": 180,
+          "start": 240,
+          "cooldown": 900,
+          "kits": [
+            "casesnatch"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.supply-1"
+      ],
+      "driver": true
+    },
+    "recovery": {
+      "x": 2950,
+      "z": 900
+    }
+  },
+  {
+    "id": "lab-m34-snatch",
+    "name": "M34 Lab: Snatch on the Road",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "casesnatch",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1460,
+          "z": 790,
+          "tell": 180,
+          "start": 240,
+          "cooldown": 300,
+          "kits": [
+            "casesnatch"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1420,
+          "z": 800,
+          "tell": 180,
+          "start": 420,
+          "cooldown": 300,
+          "kits": [
+            "casesnatch"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.supply-1"
+      ],
+      "driver": true
+    },
+    "recovery": {
+      "x": 2950,
+      "z": 900
+    }
+  },
+  {
+    "id": "lab-m34-barrier-panel",
+    "name": "M34 Lab: Barrier and Panel",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2800,
+            "z": 940,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "roadbuilder",
+          "kind": "mallet",
+          "x": 1200,
+          "z": 790,
+          "tell": 200,
+          "start": 300,
+          "cooldown": 360,
+          "kits": [
+            "roadbuilder"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "obstruction": true,
+          "role": "roadbuilder",
+          "kind": "barricade",
+          "x": 2100,
+          "z": 890,
+          "tell": 150,
+          "start": 60,
+          "cooldown": 420,
+          "kits": [
+            "roadbuilder"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1100,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [
+        {
+          "id": "frame",
+          "dx": -340,
+          "need": 300
+        }
+      ],
+      "hatch": -120,
+      "cases": [],
+      "driver": true
+    },
+    "holds": [
+      {
+        "kind": "clear",
+        "id": "switchback-barrier",
+        "x": 2100,
+        "z": 860,
+        "need": 240,
+        "segments": 1,
+        "fallback": {
+          "x": 1900,
+          "z": 700,
+          "need": 300
+        }
+      }
+    ]
+  },
+  {
+    "id": "lab-m34-lookout-repair",
+    "name": "M34 Lab: Lookout over the Repair",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "ridgelook",
+            "x": 2300,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2500,
+            "z": 920,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2400,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 300
+        }
+      ],
+      "hatch": -120,
+      "cases": [],
+      "driver": true
+    }
+  },
+  {
+    "id": "lab-m34-harrier-lanes",
+    "name": "M34 Lab: Harrier Lanes",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 3400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 3500,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1900,
+          "z": 900,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "cast": {
+      "bikes": [
+        {
+          "x": 1500,
+          "z": 680,
+          "cell": 0
+        },
+        {
+          "x": 2300,
+          "z": 680,
+          "cell": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "lab-m34-fang-beacon",
+    "name": "M34 Lab: The Beacon",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "ridgelook",
+            "x": 2200,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2400,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "gangdisp",
+            "x": 3100,
+            "z": 900,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 3050,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "beacon",
+        "id": "emergency-beacon",
+        "x": 1000,
+        "z": 700,
+        "need": 360,
+        "segments": 3,
+        "fallback": null
+      }
+    ],
+    "cast": {
+      "fang": {
+        "x": 300,
+        "z": 760
+      },
+      "staff": {
+        "x": 420,
+        "z": 680
+      }
+    }
+  },
+  {
+    "id": "lab-m34-luo-ride",
+    "name": "M34 Lab: Luo Jian, Road Closure Run",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "luojian",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 640,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 740,
+          "hw": 90,
+          "hd": 22,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-3",
+            "road-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2100,
+          "z": 900,
+          "hw": 90,
+          "hd": 22,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-3",
+            "road-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2600,
+          "z": 780,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    }
+  },
+  {
+    "id": "lab-m34-luo-baton",
+    "name": "M34 Lab: Luo Jian, Baton Interception",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "luojian",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 640,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "cast": {
+      "bikes": [
+        {
+          "x": 2400,
+          "z": 690,
+          "cell": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "lab-m34-luo-cornered",
+    "name": "M34 Lab: Luo Jian, Cornered Leader",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "luojian",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 640,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    }
+  },
+  {
+    "id": "lab-m34-roadmaster",
+    "name": "M34 Lab: The Roadmaster Stopped (I)",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "luojian",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "withdraw": [
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 640,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 740,
+          "hw": 90,
+          "hd": 22,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-3",
+            "road-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2100,
+          "z": 900,
+          "hw": 90,
+          "hd": 22,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-3",
+            "road-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2600,
+          "z": 780,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    }
+  },
+  {
+    "id": "lab-m34-roadmaster-end",
+    "name": "M34 Lab: The Roadmaster Stopped (II)",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "luojian",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1,
+            "resume": true,
+            "withdraw": []
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 640,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "cast": {
+      "staff": {
+        "x": 420,
+        "z": 680
+      }
+    }
+  },
+  {
+    "id": "lab-m34-road-gang",
+    "name": "M34 Lab: Road Gang",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2800,
+            "z": 920,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 3000,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 3500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "towchain",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "gangdisp",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 3300,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 640,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 700,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3100,
+          "z": 960,
+          "hw": 70,
+          "hd": 16,
+          "h": 100,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-3",
+            "cargo-obstacle"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "roadbuilder",
+          "kind": "mallet",
+          "x": 1600,
+          "z": 790,
+          "tell": 200,
+          "start": 600,
+          "cooldown": 600,
+          "kits": [
+            "roadbuilder"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1460,
+          "z": 790,
+          "tell": 180,
+          "start": 300,
+          "cooldown": 480,
+          "kits": [
+            "casesnatch"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "obstruction": true,
+          "role": "roadbuilder",
+          "kind": "barricade",
+          "x": 2500,
+          "z": 890,
+          "tell": 150,
+          "start": 300,
+          "cooldown": 600,
+          "kits": [
+            "roadbuilder"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "loose": true,
+          "role": "towchain",
+          "kind": "hook",
+          "x": 2200,
+          "z": 730,
+          "tell": 150,
+          "start": 400,
+          "cooldown": 600,
+          "kits": [
+            "towchain"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        },
+        {
+          "id": "frame",
+          "dx": -340,
+          "need": 300
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.supply-1"
+      ],
+      "driver": true
+    },
+    "holds": [
+      {
+        "kind": "clear",
+        "id": "switchback-barrier",
+        "x": 2500,
+        "z": 860,
+        "need": 240,
+        "segments": 1,
+        "fallback": {
+          "x": 2300,
+          "z": 700,
+          "need": 300
+        }
+      }
+    ],
+    "recovery": {
+      "x": 2950,
+      "z": 900
+    }
   }
 ];
 

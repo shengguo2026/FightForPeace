@@ -3,21 +3,21 @@
 # Health 0 puts him in ResolveBroken; restraint, Deng Hao's assessment, the documentation and
 # the officer's hand-off follow. Health 0 alone never completes it. No scripted defeat, no
 # armour, no rage, no reinforcements.
-# 
+#
 # Road Closure Run (100 %, `require: ride`): on `mr-luo-bike` (own Stability): warned lanes with
 # one lane change toward the hero, braking feints, barrier kicks (a tagged loose barrier in his
 # lane is kicked ahead of him) and slow turns. A solid tagged barrier that stops his pass costs
 # him Stability (`crash`), so heroes on foot redirect him by standing behind one. Zero Stability:
 # the safe dismount into a punish window. Never needs a hero bike.
-# 
+#
 # Baton Interception (68 %): the reinforced folding baton (`luo-baton`, boss-only). At least one
 # full decision cycle (`minCycles`) before a disarm or the Health threshold can end it; a hero
 # who eats or picks something up close by draws the thrust (healing interruption); the hook turn
 # redirects. The disarmed baton stays at a safe anchor as evidence.
-# 
+#
 # Cornered Leader (35 %): boxing, shoulder checks, low kicks and a short throw, Exact Blocks and
 # one Combo Breaker (`breakers: 1`). No objective threat; a partner can always rescue.
-# 
+#
 # Sheets: see packages/platform/src/assets/sprites.ts. Scale 1.05. M34c candidates.
 id: luojian
 name: Luo Jian
@@ -178,7 +178,21 @@ profile:
   firearms: false
   custody: key
   mount:
-    { kind: bike, stability: 180, share: 60, speed: 15, warn: 80, rest: 130, damage: 50, push: 12, lane: 66, brake: { every: 3, gap: 280, hold: 50 }, shift: { every: 2, lead: 30 }, kick: 130, crash: 45 }
+    {
+      kind: bike,
+      stability: 180,
+      share: 60,
+      speed: 15,
+      warn: 80,
+      rest: 130,
+      damage: 50,
+      push: 12,
+      lane: 66,
+      brake: { every: 3, gap: 280, hold: 50 },
+      shift: { every: 2, lead: 30 },
+      kick: 130,
+      crash: 45,
+    }
   attacks: []
   boss:
     flinchCap: 3
@@ -210,7 +224,13 @@ profile:
           - { action: luobaton-low, threat: 18, cooldown: 160, when: armed }
           - { action: baton-pin, threat: 16, cooldown: 190, when: armed }
           - { action: baton-drop, threat: 22, cooldown: 260, when: armed, minDifficulty: medium }
-          - { action: baton-hook-turn, threat: 26, cooldown: 320, when: armed, minDifficulty: medium }
+          - {
+              action: baton-hook-turn,
+              threat: 26,
+              cooldown: 320,
+              when: armed,
+              minDifficulty: medium,
+            }
           - { action: luo-check, threat: 16, cooldown: 120 }
       - name: Cornered Leader
         from: 35

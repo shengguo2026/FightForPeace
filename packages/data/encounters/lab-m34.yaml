@@ -6,7 +6,7 @@
 # Medicine Road panel (a pursuit is not an arena). Loaded right after the frozen Reedwater
 # stage file (`STAGES_AFTER_M33`; arena indices are encoded, never insert before).
 #
-# The road gang is M34c: here Lab dummies (recruits) work the channels for the role the
+# The road gang's own rooms (M34c) follow at the end; in the M34b rooms Lab dummies (recruits) work the channels for the role the
 # Ledger's authority names (`role:`): the Roadblock Builder's warned mallet strike on the truck
 # (`target: vehicle`) and the Cargo Snatcher's lift (`target: case`). Pixels and frames at
 # 60 Hz; Combat Lab candidates (truck 0.6 x a hero's walk, regroup 900 px, zone 600 px).
@@ -475,3 +475,621 @@ arenas:
       - enemies:
           - { kit: recruit, x: 2500, z: 820 }
           - { kit: recruit, x: 2700, z: 940, coop: true }
+
+  # ============================================================================================
+  # M34c: the road gang and Luo Jian (plan docs/superpowers/plans/2026-12-14-m34c-medicine-road-
+  # gang-and-luo.md). The real roles work the channels now. Tags the rules read besides the art:
+  # `loose-barrier` and `cargo-obstacle` (the hook drags them, Luo's bike kicks them),
+  # `road-barrier` (stops Luo's bike and costs him Stability). `cast`: story figures that are
+  # never a target. Appended after the M34b rooms.
+  # --- Trials: one role each ------------------------------------------------------------------
+  - id: lab-m34-roadbuilder
+    name: 'M34 Trial: Roadblock Builder'
+    area: bridge
+    width: 2880
+    heroX: 600
+    food: stage
+    convoy:
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      driver: true
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 200,
+            start: 300,
+            cooldown: 360,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+    waves:
+      - enemies:
+          - { kit: roadbuilder, x: 2300, z: 820 }
+          - { kit: roadbuilder, x: 2600, z: 940, coop: true }
+
+  - id: lab-m34-harrier
+    name: 'M34 Trial: Bike Harrier'
+    area: bridge
+    width: 3360
+    heroX: 600
+    food: stage
+    cast:
+      bikes: [{ x: 1700, z: 690, cell: 0 }]
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    waves:
+      - enemies:
+          - { kit: harrier, x: 2900, z: 820 }
+          - { kit: harrier, x: 300, z: 720, coop: true }
+
+  - id: lab-m34-casesnatch
+    name: 'M34 Trial: Cargo Snatcher'
+    area: courtyard
+    width: 3360
+    heroX: 600
+    food: stage
+    convoy:
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      cases: [case.medicine-1, case.medicine-2, case.diagnostic-1, case.supply-1]
+      driver: true
+    recovery: { x: 2950, z: 900 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 240,
+            cooldown: 360,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+    waves:
+      - enemies:
+          - { kit: casesnatch, x: 2300, z: 820 }
+          - { kit: casesnatch, x: 2600, z: 940, coop: true }
+
+  - id: lab-m34-ridgelook
+    name: 'M34 Trial: Ridge Lookout'
+    area: bridge
+    width: 2880
+    heroX: 600
+    food: stage
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    waves:
+      - enemies:
+          - { kit: ridgelook, x: 2200, z: 800 }
+          - { kit: ridgelook, x: 2500, z: 920, coop: true }
+
+  - id: lab-m34-towchain
+    name: 'M34 Trial: Tow-Chain Enforcer'
+    area: bridge
+    width: 2880
+    heroX: 600
+    food: stage
+    holds:
+      - {
+          kind: clear,
+          id: switchback-barrier,
+          x: 1800,
+          z: 860,
+          need: 240,
+          fallback: { x: 1500, z: 700, need: 300 },
+        }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+      breakables:
+        - {
+            x: 2000,
+            z: 700,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+        - {
+            x: 2400,
+            z: 960,
+            hw: 70,
+            hd: 16,
+            h: 100,
+            thresholds: [60, 120, 180],
+            tags: [mr-yard-3, cargo-obstacle],
+            property: expendable,
+          }
+    objectives:
+      channels:
+        - {
+            target: loose,
+            kind: hook,
+            x: 2000,
+            z: 730,
+            tell: 150,
+            start: 180,
+            cooldown: 420,
+            kits: [towchain],
+            role: towchain,
+          }
+    waves:
+      - enemies:
+          - { kit: towchain, x: 2200, z: 820 }
+          - { kit: towchain, x: 2500, z: 940, coop: true }
+
+  - id: lab-m34-gangdisp
+    name: 'M34 Trial: Road-Gang Dispatcher'
+    area: bridge
+    width: 3360
+    heroX: 600
+    food: stage
+    convoy:
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      cases: [case.medicine-1, case.medicine-2, case.diagnostic-1, case.supply-1]
+      driver: true
+    recovery: { x: 2950, z: 900 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 240,
+            cooldown: 900,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+    waves:
+      - enemies:
+          - { kit: gangdisp, x: 2500, z: 800 }
+          - { kit: casesnatch, x: 2200, z: 920 }
+          - { kit: harrier, x: 2900, z: 860 }
+          - { kit: casesnatch, x: 2700, z: 760, coop: true }
+
+  # --- The gang against the convoy systems ------------------------------------------------------
+  - id: lab-m34-snatch
+    name: 'M34 Lab: Snatch on the Road'
+    area: courtyard
+    width: 3360
+    heroX: 600
+    food: stage
+    convoy:
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      cases: [case.medicine-1, case.medicine-2, case.diagnostic-1, case.supply-1]
+      driver: true
+    recovery: { x: 2950, z: 900 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 240,
+            cooldown: 300,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+        - {
+            target: case,
+            kind: snatch,
+            x: 1420,
+            z: 800,
+            tell: 180,
+            start: 420,
+            cooldown: 300,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+    waves:
+      - enemies:
+          - { kit: casesnatch, x: 2200, z: 820 }
+          - { kit: casesnatch, x: 2500, z: 940 }
+
+  - id: lab-m34-barrier-panel
+    name: 'M34 Lab: Barrier and Panel'
+    area: bridge
+    width: 3360
+    heroX: 600
+    food: stage
+    holds:
+      - {
+          kind: clear,
+          id: switchback-barrier,
+          x: 2100,
+          z: 860,
+          need: 240,
+          fallback: { x: 1900, z: 700, need: 300 },
+        }
+    convoy:
+      anchors:
+        - { x: 1100, z: 730, secure: true }
+      repairs:
+        - { id: frame, dx: -340, need: 300 }
+      driver: true
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1200,
+            z: 790,
+            tell: 200,
+            start: 300,
+            cooldown: 360,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+        - {
+            target: obstruction,
+            kind: barricade,
+            x: 2100,
+            z: 890,
+            tell: 150,
+            start: 60,
+            cooldown: 420,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+    waves:
+      - enemies:
+          - { kit: roadbuilder, x: 2500, z: 820 }
+          - { kit: roadbuilder, x: 2800, z: 940, minDifficulty: hard }
+          - { kit: roadbuilder, x: 2700, z: 760, coop: true }
+
+  - id: lab-m34-lookout-repair
+    name: 'M34 Lab: Lookout over the Repair'
+    area: bridge
+    width: 2880
+    heroX: 600
+    food: stage
+    convoy:
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      repairs:
+        - { id: wheel, dx: -220, need: 300 }
+      driver: true
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    waves:
+      - enemies:
+          - { kit: ridgelook, x: 2300, z: 800 }
+          - { kit: ridgelook, x: 2500, z: 920, minDifficulty: hard }
+          - { kit: ridgelook, x: 2400, z: 760, coop: true }
+
+  - id: lab-m34-harrier-lanes
+    name: 'M34 Lab: Harrier Lanes'
+    area: bridge
+    width: 3840
+    heroX: 600
+    food: stage
+    cast:
+      bikes: [{ x: 1500, z: 680, cell: 0 }, { x: 2300, z: 680, cell: 4 }]
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+      breakables:
+        - {
+            x: 1900,
+            z: 900,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+    waves:
+      - enemies:
+          - { kit: harrier, x: 3400, z: 820 }
+          - { kit: harrier, x: 3500, z: 720 }
+
+  - id: lab-m34-fang-beacon
+    name: 'M34 Lab: The Beacon'
+    area: courtyard
+    width: 3360
+    heroX: 600
+    food: stage
+    holds:
+      - { kind: beacon, id: emergency-beacon, x: 1000, z: 700, need: 360, segments: 3 }
+    cast:
+      fang: { x: 300, z: 760 }
+      staff: { x: 420, z: 680 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    waves:
+      - enemies:
+          - { kit: ridgelook, x: 2200, z: 800 }
+          - { kit: casesnatch, x: 2400, z: 920 }
+        next: 0
+      - enemies:
+          - { kit: roadbuilder, x: 3000, z: 820 }
+          - { kit: gangdisp, x: 3100, z: 900, minDifficulty: ultimate }
+          - { kit: casesnatch, x: 3050, z: 760, coop: true }
+
+  # --- Luo Jian: each phase, then the fight across two rooms -------------------------------------
+  - id: lab-m34-luo-ride
+    name: 'M34 Lab: Luo Jian, Road Closure Run'
+    area: bridge
+    width: 3840
+    heroX: 600
+    food: stage
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+      breakables:
+        - {
+            x: 1500,
+            z: 740,
+            hw: 90,
+            hd: 22,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-3, road-barrier],
+            property: expendable,
+          }
+        - {
+            x: 2100,
+            z: 900,
+            hw: 90,
+            hd: 22,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-3, road-barrier],
+            property: expendable,
+          }
+        - {
+            x: 2600,
+            z: 780,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: luojian, x: 3200, z: 820 }
+
+  - id: lab-m34-luo-baton
+    name: 'M34 Lab: Luo Jian, Baton Interception'
+    area: bridge
+    width: 2880
+    heroX: 600
+    food: stage
+    cast:
+      bikes: [{ x: 2400, z: 690, cell: 3 }]
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: luojian, x: 2000, z: 820, phase: 1 }
+
+  - id: lab-m34-luo-cornered
+    name: 'M34 Lab: Luo Jian, Cornered Leader'
+    area: courtyard
+    width: 2880
+    heroX: 600
+    food: stage
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: luojian, x: 2000, z: 820, phase: 2 }
+
+  - id: lab-m34-roadmaster
+    name: 'M34 Lab: The Roadmaster Stopped (I)'
+    area: bridge
+    width: 3840
+    heroX: 600
+    food: stage
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+      breakables:
+        - {
+            x: 1500,
+            z: 740,
+            hw: 90,
+            hd: 22,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-3, road-barrier],
+            property: expendable,
+          }
+        - {
+            x: 2100,
+            z: 900,
+            hw: 90,
+            hd: 22,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-3, road-barrier],
+            property: expendable,
+          }
+        - {
+            x: 2600,
+            z: 780,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: luojian, x: 3200, z: 820, withdraw: [0] }
+
+  - id: lab-m34-roadmaster-end
+    name: 'M34 Lab: The Roadmaster Stopped (II)'
+    area: courtyard
+    width: 2880
+    heroX: 600
+    food: stage
+    cast:
+      staff: { x: 420, z: 680 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: luojian, x: 2000, z: 820, phase: 1, resume: true, withdraw: [] }
+
+  # --- Every role the difficulty allows, against the convoy ---------------------------------------
+  - id: lab-m34-road-gang
+    name: 'M34 Lab: Road Gang'
+    area: bridge
+    width: 3840
+    heroX: 600
+    food: stage
+    holds:
+      - {
+          kind: clear,
+          id: switchback-barrier,
+          x: 2500,
+          z: 860,
+          need: 240,
+          fallback: { x: 2300, z: 700, need: 300 },
+        }
+    convoy:
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      cases: [case.medicine-1, case.medicine-2, case.diagnostic-1, case.supply-1]
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+        - { id: frame, dx: -340, need: 300 }
+      driver: true
+    recovery: { x: 2950, z: 900 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 640, z: 760 }
+      breakables:
+        - {
+            x: 2200,
+            z: 700,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+        - {
+            x: 3100,
+            z: 960,
+            hw: 70,
+            hd: 16,
+            h: 100,
+            thresholds: [60, 120, 180],
+            tags: [mr-yard-3, cargo-obstacle],
+            property: expendable,
+          }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 200,
+            start: 600,
+            cooldown: 600,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 300,
+            cooldown: 480,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+        - {
+            target: obstruction,
+            kind: barricade,
+            x: 2500,
+            z: 890,
+            tell: 150,
+            start: 300,
+            cooldown: 600,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+        - {
+            target: loose,
+            kind: hook,
+            x: 2200,
+            z: 730,
+            tell: 150,
+            start: 400,
+            cooldown: 600,
+            kits: [towchain],
+            role: towchain,
+          }
+    waves:
+      - enemies:
+          - { kit: roadbuilder, x: 2500, z: 820 }
+          - { kit: casesnatch, x: 2800, z: 920, minDifficulty: medium }
+          - { kit: ridgelook, x: 3000, z: 760, minDifficulty: medium }
+        next: 1
+      - enemies:
+          - { kit: harrier, x: 3500, z: 820 }
+          - { kit: towchain, x: 3000, z: 900, minDifficulty: extreme }
+          - { kit: gangdisp, x: 3200, z: 760, minDifficulty: ultimate }
+          - { kit: roadbuilder, x: 3300, z: 940, coop: true }

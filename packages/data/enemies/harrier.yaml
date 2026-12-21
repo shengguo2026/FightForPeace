@@ -68,13 +68,30 @@ profile:
   walk: { x: 3.2, z: 2.4 }
   perception: 7
   ring: 320
-  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 20, evade: { every: 4, of: 1, action: harrier-hop } }
+  defense:
+    {
+      tier: basic,
+      guard: { every: 4, of: 1 },
+      guardHold: 20,
+      evade: { every: 4, of: 1, action: harrier-hop },
+    }
   morale: { breakAt: 20, shaken: 40 }
   weapons: never
   firearms: false
   custody: group
   mount:
-    { kind: bike, stability: 100, share: 60, speed: 15, warn: 75, rest: 110, damage: 36, push: 10, lane: 60, brake: { every: 3, gap: 260, hold: 45 } }
+    {
+      kind: bike,
+      stability: 100,
+      share: 60,
+      speed: 15,
+      warn: 75,
+      rest: 110,
+      damage: 36,
+      push: 10,
+      lane: 60,
+      brake: { every: 3, gap: 260, hold: 45 },
+    }
   attacks:
     - { action: harrier-jab, threat: 10, cooldown: 80 }
     - { action: harrier-swing, threat: 12, cooldown: 120 }
@@ -84,4 +101,10 @@ variants:
     name: Lane Harrier
     minDifficulty: hard
     health: 280
-    defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 20, evade: { every: 3, of: 1, action: harrier-hop } }
+    defense:
+      {
+        tier: specialist,
+        guard: { every: 3, of: 1 },
+        guardHold: 20,
+        evade: { every: 3, of: 1, action: harrier-hop },
+      }
