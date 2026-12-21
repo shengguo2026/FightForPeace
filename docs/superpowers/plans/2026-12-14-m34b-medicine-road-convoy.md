@@ -151,11 +151,11 @@ All at the five difficulties, with any of the seven playable heroes, solo and co
 
 ## Tasks
 
-- [ ] Engine: convoy module; `objective` item class; holds 5–9 with pause, protected window and fallback; bike
+- [x] Engine: convoy module; `objective` item class; holds 5–9 with pause, protected window and fallback; bike
       record.
-- [ ] Data: truck, cases, parcel, provisions, tools, tagged objects; registry order.
-- [ ] Lab rooms (`lab-m34.yaml`), all five difficulties.
-- [ ] Art import (`import_medicineroad.py`), hero carry and work mappings, Sheng's and Liang's restraint, Bai
+- [x] Data: truck, cases, parcel, provisions, tools, tagged objects; registry order.
+- [x] Lab rooms (`lab-m34.yaml`), all five difficulties.
+- [x] Art import (`import_medicineroad.py`), hero carry and work mappings, Sheng's and Liang's restraint, Bai
       Jing, the truck; Phase A scale check.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m34b`, version 0.34.1, README, lessons, `Guo_tests.md` M34b.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m34b`, version 0.34.1, README, lessons, `Guo_tests.md` M34b.

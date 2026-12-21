@@ -59,6 +59,7 @@ import {
   type QualityLevel,
   SpritePicker,
   m33View,
+  m34View,
   heroDrawScale,
   workerFlip,
 } from '@ffp/platform';
@@ -69,6 +70,7 @@ import { GreenhouseView } from './greenhouseView';
 import { SharedView } from './sharedView';
 import { ObjectivesView } from './objectivesView';
 import { M33View } from './m33View';
+import { M34View } from './m34View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
@@ -182,6 +184,21 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'rw-permits': 0.35,
   'rw-bag': 0.4,
   'rw-mooring-line': 0.5,
+  // M34b Medicine Road: the cases and the parcel (an arm's length), the provisions.
+  'medicine-case': 0.38,
+  'relief-parcel': 0.38,
+  'ginger-chicken-congee': 0.3,
+  'salted-plum-drink': 0.26,
+  'sesame-peanut-cake': 0.26,
+  'clinic-route-lunchbox': 0.3,
+};
+
+/** M34b: the broken cell of a Medicine Road prop (PROP-MR-YARD 0 crate -> 1 broken crate). */
+const MR_BROKEN: Record<string, number> = {
+  'yard-0': 1,
+  'yard-5': 1,
+  'forest-0': 1,
+  'viaduct-0': 0,
 };
 
 export const VIEW_WIDTH = 1920;
@@ -321,6 +338,12 @@ export class StageScene extends Phaser.Scene {
   private readonly sharedView = new SharedView(this);
   private readonly objectivesView = new ObjectivesView(this, this.assets);
   private readonly m33View = new M33View(this);
+  private readonly m34View = new M34View(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   /** M13: presentation events (stable ids) for sound and the effect layers. */
   private readonly tracker = new PresentationTracker();
   private readonly stage3Sounds = new Stage3SoundTracker();
@@ -398,6 +421,7 @@ export class StageScene extends Phaser.Scene {
     this.sharedView.create();
     this.objectivesView.create();
     this.m33View.create();
+    this.m34View.create();
     this.effects.create();
     // Loading screen progress: every file queued and downloaded while the gate is open
     // (Phaser reports `filecomplete` only once its whole batch is in).
@@ -470,6 +494,12 @@ export class StageScene extends Phaser.Scene {
     this.picker.setM33(
       m33View(snap.m33, snap.frame, snap.objectives?.state, snap.objectives?.defs),
     );
+    this.picker.setM34(
+      m34View(snap.m34?.state, current, snap.frame, (i) => {
+        const a = snap.encounter ? ARENAS[snap.encounter.arena] : undefined;
+        return a?.convoy?.repairs[i]?.id === 'frame';
+      }),
+    );
     const art = this.arena.hasStage2Backdrop();
     this.labFloor.setVisible(
       snap.encounter === null && snap.pursuit === null && snap.greenhouse === null,
@@ -492,6 +522,7 @@ export class StageScene extends Phaser.Scene {
       this.sharedView.hide();
       this.objectivesView.hide();
       this.m33View.hide();
+      this.m34View.hide();
       this.drawPursuit(snap, time);
       return;
     }
@@ -508,6 +539,14 @@ export class StageScene extends Phaser.Scene {
     this.objectivesView.draw(snap.objectives, snap.frame);
     // M33a Reedwater states (custody, zones, escapes, gate, Ledger).
     this.m33View.draw(snap.m33, current, VIEW_WIDTH, snap.encounter);
+    // M34b Medicine Road (truck, Bai Jing, holds, darkness, Ledger).
+    this.m34View.draw(
+      snap.m34,
+      snap.encounter ? ARENAS[snap.encounter.arena] : undefined,
+      current,
+      snap.frame,
+      VIEW_WIDTH,
+    );
     this.drawItems(snap.items, snap.frame);
     this.drawRun(snap.run, current, snap.frame);
     this.drawNpcs(snap.greenhouse, snap.encounter, snap.frame);
@@ -1287,6 +1326,20 @@ export class StageScene extends Phaser.Scene {
       const height = b.state === BreakState.Broken ? h! * 0.45 : h!;
       // M27 quarry scenery: the scaffold by state (intact, cracked brace, leaning,
       // collapsed), the timber barrier (splintered once broken) and loose stone.
+      // M34b Medicine Road props: a `mr-<sheet>-<cell>` tag names the PROP-MR sheet and cell
+      // (a broken crate or timber barrier shows its broken cell).
+      const mr = b.tags?.map((t) => /^mr-([a-z]+)-([0-5])$/.exec(t)).find((m) => m);
+      if (mr) {
+        const sheetId = `prop.mr-${mr[1]}`;
+        const cell = Number(mr[2]);
+        const broken =
+          b.state === BreakState.Broken ? (MR_BROKEN[`${mr[1]}-${cell}`] ?? cell) : cell;
+        if (!place(b.id, sheetId, broken, x!, z! + hd!, height) || collision) {
+          g.fillStyle(0x8b5a2b, collision ? 0.35 : 1);
+          g.fillRect(x! - hw!, z! - height, hw! * 2, height);
+        }
+        continue;
+      }
       const [sheet, cell] = b.tags?.includes('scaffold')
         ? ['prop.s3-scaffold', b.state]
         : b.tags?.includes('timber')

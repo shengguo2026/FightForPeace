@@ -1,0 +1,28 @@
+# Supplementary Relief Parcel (Medicine Road spec §17.2, §32.2): the case shell in a sand canvas
+# cover, carried along the guarded footpath to the Pine Hollow Health Post locker. Separate
+# from the six-case manifest (ledger: none); never opened, destroyed, eaten or used as a
+# shield. Its throw action exists only because every item has one; the engine never runs it.
+id: relief-parcel
+name: Relief Parcel
+class: objective
+hands: 2
+objective: { ledger: none }
+integrity: { max: 1000, worn: 0, critical: 0, hit: 0, guard: 0, clash: 0, throw: 0 }
+gripResistance: 1000
+pickup: 10
+throw:
+  speed: 1
+  lift: 0
+  responses: []
+restrict: { jump: true, grab: true, mount: true, carry: true, speed: 70 }
+actions:
+  - id: relief-parcel-set-down
+    name: Relief Parcel Set Down
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 8, active: 1, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1, push: 0 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0

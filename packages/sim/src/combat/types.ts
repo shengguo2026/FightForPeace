@@ -266,7 +266,9 @@ export type WeaponClass =
   | 'firearm'
   | 'guardModifier'
   /** M24: a carried provision (picked up, carried, eaten or thrown, handed over by a drop). */
-  | 'provision';
+  | 'provision'
+  /** M34b: an objective item (medicine cases, the relief parcel): carried, never a weapon. */
+  | 'objective';
 
 /**
  * A weapon (spec §11.1, F&D §7.1): Authored Weapon-Lifecycle Profile plus its Weapon Core.
@@ -350,6 +352,8 @@ export interface WeaponDef {
   } | null;
   /** Provision: what eating it restores (Health, Defense %, Attack meter) and its frames. */
   provision: { health: number; defense: number; meter: number; eat: number } | null;
+  /** M34b: an objective item's Ledger part (a marked case, or none: the relief parcel). */
+  objective?: { ledger: 'case' | 'none' };
 }
 
 /** Category-tuned cancel timing (frames): early buffer before contact, window after it. */
@@ -743,6 +747,34 @@ export interface ArenaDef {
   zones?: readonly ZoneDef[];
   /** M33a: the custody anchor and the Council officer and medic kits. */
   custody?: { anchor: { x: number; z: number }; officer: string; medic: string };
+  /** M34b: the clinic truck (Medicine Road §10.2). */
+  convoy?: ConvoyDef;
+  /** M34b: hero hold targets other than the truck's repairs (§8.4, §17). */
+  holds?: readonly MedHoldDef[];
+  /** M34b: where a case whose carrier left the room is found (§8.2). */
+  recovery?: { x: number; z: number };
+}
+
+/** M34b: the clinic truck's route, repairs, rack and driver (pixels and frames). */
+export interface ConvoyDef {
+  anchors: readonly { x: number; z: number; secure: boolean }[];
+  legs: readonly { speed: number; regroup: number; zone: number; obstruction: string }[];
+  start: number;
+  repairs: readonly { id: 'wheel' | 'frame'; dx: number; need: number }[];
+  hatch: number;
+  cases: readonly string[];
+  driver: boolean;
+}
+
+/** M34b: a hero hold target (clearance with its fixed fallback, lights, beacon, delivery). */
+export interface MedHoldDef {
+  kind: 'clear' | 'lights' | 'beacon' | 'deliver';
+  id: string;
+  x: number;
+  z: number;
+  need: number;
+  segments: number;
+  fallback: { x: number; z: number; need: number } | null;
 }
 
 /** M33a civilian zone (Reedwater §10): two story actors evacuate along a route. */
@@ -831,6 +863,12 @@ export interface ChannelDef {
   asset?: number;
   /** M33a: the civilian zone (index) it intimidates. */
   zone?: number;
+  /** M34b: against the clinic truck (the warned vehicle-impact action). */
+  vehicle?: boolean;
+  /** M34b: against a marked case in the truck's rack (the snatch). */
+  medcase?: boolean;
+  /** M34b: the road-gang role it acts for (the Ledger's authority source). */
+  role?: string;
   kind: string;
   x: number;
   z: number;

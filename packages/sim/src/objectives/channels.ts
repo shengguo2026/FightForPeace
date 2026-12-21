@@ -33,6 +33,13 @@ import {
   zoneIntimidated,
 } from '../shared/m33';
 import { restraining } from '../shared/m33state';
+import {
+  m34ChannelDone,
+  m34ChannelReady,
+  m34ChannelSpot,
+  m34TargetLocked,
+  repairWindow,
+} from '../shared/m34';
 import { livingHeroes } from '../enemies/data';
 import {
   CaseState,
@@ -81,6 +88,8 @@ function targetLocked(world: World, i: number): boolean {
   if (d.breakable !== undefined) return structureDone(world, d.breakable);
   // M33a: an asset no longer Active, or a zone disrupted or cleared.
   if (d.asset !== undefined || d.zone !== undefined) return m33TargetLocked(world, d);
+  // M34b: the truck once Damaged or its frame repaired (§32.3); no Secured case left.
+  if (d.vehicle || d.medcase) return m34TargetLocked(world, d);
   return d.unit
     ? (o.units[d.target]?.locked ?? true)
     : (o.cases[d.target]?.state ?? CaseState.Sealed) === CaseState.Sealed;
@@ -119,6 +128,17 @@ function complete(world: World, i: number): void {
   const actor = c.actor;
   c.phase = ChannelPhase.Done;
   release(c);
+  // M34b: the warned vehicle impact (Damaged) or the snatch (Displaced, in the actor's hands).
+  if (d.vehicle || d.medcase) {
+    m34ChannelDone(world, d, actor);
+    objectiveLog(world, ObjEvent.ChannelDone, i, actor);
+    if (d.medcase && !m34TargetLocked(world, d)) {
+      c.phase = ChannelPhase.Idle;
+      c.progress = 0;
+      c.readyAt = world.frame + d.cooldown;
+    }
+    return;
+  }
   // M33a: a committed asset is Used (its consequence reserved); a zone is disrupted once.
   if (d.asset !== undefined || d.zone !== undefined) {
     if (d.asset !== undefined) assetCommitted(world, d.asset);
@@ -191,6 +211,8 @@ export function stepChannels(world: World): void {
   if (protecting(world)) return;
   // M33a: a restraint (the protected interval) holds every hostile channel.
   if (world.m33 && restraining(world)) return;
+  // M34b: the solo protected repair window holds every hostile channel too (§8.3).
+  if (world.m34 && repairWindow(world)) return;
   const paused = pausedChannel(world);
   o.channels.forEach((c, i) => {
     if (c.phase === ChannelPhase.Done || c.phase === ChannelPhase.Closed) return;
@@ -229,6 +251,8 @@ export function stepChannels(world: World): void {
     }
     // Idle: offer it to the nearest free enemy (lowest id on a tie) not working another.
     if (world.frame < c.readyAt) return;
+    // M34b: the truck-impact action only at a parked, waiting or regrouping truck.
+    if (world.m34 && !m34ChannelReady(world, d)) return;
     // M33a (§10.3): at most one Reedwater channel at a time solo, two in co-op.
     if ((d.asset !== undefined || d.zone !== undefined) && reedwaterBusy(world)) return;
     const busy = new Set(o.channels.map((x) => x.actor));
@@ -264,8 +288,11 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
   const defs = objectiveDefs(world)!;
   const d = defs.channels[i]!;
   const c = o.channels[i]!;
-  const tx =
-    d.asset !== undefined || d.zone !== undefined
+  // M34b: against the truck or its rack the spot rides with the truck.
+  const med = d.vehicle || d.medcase ? m34ChannelSpot(world, d) : null;
+  const tx = med
+    ? med.x
+    : d.asset !== undefined || d.zone !== undefined
       ? fx(d.x) + fx(60)
       : d.breakable !== undefined
       ? (namedBreakable(world, d.breakable)?.x ?? fx(d.x))
@@ -273,7 +300,9 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
         ? o.units[d.target]!.x
         : fx(defs.cases[d.target]!.x);
   if (c.phase === ChannelPhase.Approach) {
-    if (!walkTo(f, prof, fx(d.x), fx(d.z), SPOT_X, SPOT_Z)) return true;
+    const sx = med ? med.x + fx(f.x >= med.x ? 70 : -70) : fx(d.x);
+    const sz = med ? med.z : fx(d.z);
+    if (!walkTo(f, prof, sx, sz, SPOT_X, SPOT_Z)) return true;
     c.phase = ChannelPhase.Working;
     c.progress = 0;
     objectiveLog(world, ObjEvent.ChannelStart, i, f.id);

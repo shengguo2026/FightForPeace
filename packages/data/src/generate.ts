@@ -729,6 +729,12 @@ export const WeaponSchema = T.Object(
       T.Literal('guardModifier'),
       /** M24: a carried provision (eaten with Interact, thrown with a direction). */
       T.Literal('provision'),
+      /**
+       * M34b (Medicine Road §8.2, §32.2, plan decision 3): an objective item (the medicine
+       * cases, the relief parcel). Grab-only, carried with both hands, set down by the throw
+       * input; never eaten, thrown as a weapon, swung, used as a shield or a fragment.
+       */
+      T.Literal('objective'),
     ]),
     hands: T.Union([T.Literal(1), T.Literal(2)]),
     /** improvisedDebris: light (throw only, consumed), long (a shared strike and a throw), heavy. */
@@ -863,6 +869,16 @@ export const WeaponSchema = T.Object(
           stun: T.Integer({ minimum: 1, maximum: 120 }),
           push: T.Number({ minimum: 0, maximum: 60 }),
         },
+        { additionalProperties: false },
+      ),
+    ),
+    /**
+     * M34b: an objective item's Ledger part: `case` (one of the six marked cases, its
+     * instance id chosen by the room) or `none` (the relief parcel, §17.2).
+     */
+    objective: T.Optional(
+      T.Object(
+        { ledger: T.Union([T.Literal('case'), T.Literal('none')]) },
         { additionalProperties: false },
       ),
     ),
@@ -2174,6 +2190,12 @@ const ArenaObjectives = T.Object(
              * names an arena asset); required there, and the channel's kits.
              */
             authority: T.Optional(T.Array(KitId, { minItems: 1, maxItems: 8 })),
+            /**
+             * M34b (Medicine Road §8.5): the road-gang role a channel against the clinic truck
+             * (`target: vehicle`) or a marked case (`target: case`) acts for; the Ledger's
+             * authority list must name it. In the M34b Lab a dummy kit works it.
+             */
+            role: T.Optional(ObjId),
           },
           { additionalProperties: false },
         ),
@@ -2316,12 +2338,17 @@ function convertObjectives(
       // M33a: a channel against an escape asset or a civilian zone.
       const asset = unit < 0 && kase < 0 && breakable < 0 ? assets.indexOf(c.target) : -1;
       const zone = unit < 0 && kase < 0 && breakable < 0 ? zones.indexOf(c.target) : -1;
+      // M34b: a channel against the clinic truck or a marked case, for a road-gang role.
+      const med = unit < 0 && kase < 0 && breakable < 0 && asset < 0 && zone < 0;
       return {
         unit: unit >= 0,
         target: unit >= 0 ? unit : kase,
         ...(breakable >= 0 ? { breakable } : {}),
         ...(asset >= 0 ? { asset: ASSET_IDS.indexOf(c.target as never) } : {}),
         ...(zone >= 0 ? { zone } : {}),
+        ...(med && c.target === 'vehicle' ? { vehicle: true } : {}),
+        ...(med && c.target === 'case' ? { medcase: true } : {}),
+        ...(c.role ? { role: c.role } : {}),
         kind: c.kind,
         x: c.x,
         z: c.z,
@@ -2504,6 +2531,111 @@ export const ArenaSchema = T.Object(
                 officer: KitId,
                 medic: KitId,
               },
+              { additionalProperties: false },
+            ),
+          ),
+          /**
+           * M34b (Medicine Road §10.2, review 22 check 3, plan decision 1): the clinic truck.
+           * It starts parked at the first anchor, drives each leg to the next anchor at the
+           * leg's speed (px per frame, no physics) `start` frames after the room starts,
+           * waits while a hostile is inside the leg's `zone` (half width, px) and slows, then
+           * stops, while every hero is farther behind than `regroup` px. A leg with an
+           * `obstruction` (a `clear` hold) waits until it is Reopened. `repairs` are hold
+           * targets on its body (x offset from its centre), `hatch` the side hatch where a
+           * carried case is set in the rack, `cases` the marked cases racked at the start.
+           * `driver` puts Bai Jing in the cab (plan decision 8).
+           */
+          convoy: T.Optional(
+            T.Object(
+              {
+                anchors: T.Array(
+                  T.Object(
+                    {
+                      x: PxI,
+                      z: T.Integer({ minimum: 0, maximum: 2000 }),
+                      secure: T.Optional(T.Boolean()),
+                    },
+                    { additionalProperties: false },
+                  ),
+                  { minItems: 1, maxItems: 8 },
+                ),
+                legs: T.Optional(
+                  T.Array(
+                    T.Object(
+                      {
+                        speed: T.Number({ exclusiveMinimum: 0, maximum: 20 }),
+                        regroup: T.Integer({ minimum: 100, maximum: 4000 }),
+                        zone: T.Integer({ minimum: 0, maximum: 2000 }),
+                        obstruction: T.Optional(T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
+                      },
+                      { additionalProperties: false },
+                    ),
+                    { maxItems: 7 },
+                  ),
+                ),
+                start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+                repairs: T.Optional(
+                  T.Array(
+                    T.Object(
+                      {
+                        id: T.Union([T.Literal('wheel'), T.Literal('frame')]),
+                        dx: T.Integer({ minimum: -600, maximum: 600 }),
+                        need: T.Integer({ minimum: 30, maximum: 1200 }),
+                      },
+                      { additionalProperties: false },
+                    ),
+                    { maxItems: 2 },
+                  ),
+                ),
+                hatch: T.Optional(T.Integer({ minimum: -600, maximum: 600 })),
+                cases: T.Optional(
+                  T.Array(T.String({ pattern: '^case\\.[a-z]+-[12]$' }), { maxItems: 6 }),
+                ),
+                driver: T.Optional(T.Boolean()),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+          /**
+           * M34b (§8.4, §17, plan decision 5): hero hold targets other than the truck's
+           * repairs: `clear` (an obstruction, with its fixed `fallback` fitting), `lights`
+           * (the tunnel panel), `beacon` (in `segments`), `deliver` (the parcel at a locker).
+           */
+          holds: T.Optional(
+            T.Array(
+              T.Object(
+                {
+                  kind: T.Union([
+                    T.Literal('clear'),
+                    T.Literal('lights'),
+                    T.Literal('beacon'),
+                    T.Literal('deliver'),
+                  ]),
+                  id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+                  x: PxI,
+                  z: T.Integer({ minimum: 0, maximum: 2000 }),
+                  need: T.Integer({ minimum: 30, maximum: 1200 }),
+                  segments: T.Optional(T.Integer({ minimum: 1, maximum: 6 })),
+                  fallback: T.Optional(
+                    T.Object(
+                      {
+                        x: PxI,
+                        z: T.Integer({ minimum: 0, maximum: 2000 }),
+                        need: T.Integer({ minimum: 30, maximum: 1200 }),
+                      },
+                      { additionalProperties: false },
+                    ),
+                  ),
+                },
+                { additionalProperties: false },
+              ),
+              { maxItems: 8 },
+            ),
+          ),
+          /** M34b (§8.2): where a case whose carrier left the room is found (Scuffed). */
+          recovery: T.Optional(
+            T.Object(
+              { x: PxI, z: T.Integer({ minimum: 0, maximum: 2000 }) },
               { additionalProperties: false },
             ),
           ),
@@ -2942,13 +3074,17 @@ function convertArenas(
     // M33a: channels may also target the room's assets and civilian zones.
     const assetIds = (a.assets ?? []).map((x) => x.id as string);
     const zoneIds = (a.zones ?? []).map((z) => z.id);
+    // M34b: and, with a clinic truck, the truck itself and its marked cases.
+    const medIds = a.convoy ? ['vehicle', 'case'] : [];
     problems.push(
       ...objectiveProblems(a.id, a.width, a.objectives, a.grade, [
         ...named,
         ...assetIds,
         ...zoneIds,
+        ...medIds,
       ]),
     );
+    problems.push(...medicineRoadProblems(a));
     if (new Set(assetIds).size !== assetIds.length) problems.push(`${a.id}: an asset repeats`);
     for (const z of a.zones ?? [])
       for (const k of z.kits)
@@ -3062,7 +3198,82 @@ function convertArenas(
         }
       : {}),
     ...(a.custody ? { custody: { ...a.custody, anchor: { ...a.custody.anchor } } } : {}),
+    ...(a.convoy ? { convoy: convertConvoy(a.convoy) } : {}),
+    ...(a.holds
+      ? {
+          holds: a.holds.map((h) => ({
+            kind: h.kind,
+            id: h.id,
+            x: h.x,
+            z: h.z,
+            need: h.need,
+            segments: h.segments ?? 1,
+            fallback: h.fallback ? { ...h.fallback } : null,
+          })),
+        }
+      : {}),
+    ...(a.recovery ? { recovery: { ...a.recovery } } : {}),
   }));
+}
+
+/** M34b: the clinic truck of an arena in simulation shape (pixels and frames). */
+function convertConvoy(c: NonNullable<ArenaYaml['convoy']>): unknown {
+  const legs = c.legs ?? [];
+  return {
+    anchors: c.anchors.map((p) => ({ x: p.x, z: p.z, secure: p.secure ?? false })),
+    legs: legs.map((l) => ({
+      speed: l.speed,
+      regroup: l.regroup,
+      zone: l.zone,
+      obstruction: l.obstruction ?? '',
+    })),
+    start: c.start ?? 0,
+    repairs: (c.repairs ?? []).map((r) => ({ ...r })),
+    hatch: c.hatch ?? -120,
+    cases: [...(c.cases ?? [])],
+    driver: c.driver ?? false,
+  };
+}
+
+/** M34b: checks a room's clinic truck, its holds and its recovery node among themselves. */
+function medicineRoadProblems(a: ArenaYaml): string[] {
+  const out: string[] = [];
+  const c = a.convoy;
+  const holds = a.holds ?? [];
+  const holdIds = holds.map((h) => h.id);
+  if (new Set(holdIds).size !== holdIds.length) out.push(`${a.id}: a hold id repeats`);
+  for (const h of holds) {
+    if (h.x > a.width || (h.fallback && h.fallback.x > a.width))
+      out.push(`${a.id}: hold "${h.id}" lies outside the arena`);
+    if (h.fallback && h.kind !== 'clear')
+      out.push(`${a.id}: only a clearance hold has a fixed fallback`);
+    if (h.kind === 'clear' && !h.fallback)
+      out.push(`${a.id}: clearance "${h.id}" needs its fixed fallback (§8.4)`);
+    if (h.segments && h.kind !== 'beacon') out.push(`${a.id}: only the beacon hold has segments`);
+  }
+  for (const ch of a.objectives?.channels ?? []) {
+    const med = !!a.convoy && (ch.target === 'vehicle' || ch.target === 'case');
+    if (med && !ch.role) out.push(`${a.id}: a channel against the ${ch.target} needs a role`);
+    if (!med && ch.role) out.push(`${a.id}: only a channel against the truck or a case has a role`);
+  }
+  if (!c) {
+    if (a.recovery) out.push(`${a.id}: a recovery node needs the clinic truck`);
+    return out;
+  }
+  for (const p of c.anchors)
+    if (p.x > a.width) out.push(`${a.id}: a convoy anchor leaves the arena`);
+  const legs = c.legs ?? [];
+  if (legs.length !== c.anchors.length - 1)
+    out.push(`${a.id}: the convoy has one leg between each pair of anchors`);
+  for (const l of legs)
+    if (l.obstruction && !holds.some((h) => h.id === l.obstruction && h.kind === 'clear'))
+      out.push(`${a.id}: a convoy leg names unknown obstruction "${l.obstruction}"`);
+  const repairs = (c.repairs ?? []).map((r) => r.id);
+  if (new Set(repairs).size !== repairs.length) out.push(`${a.id}: a repair repeats`);
+  const cases = c.cases ?? [];
+  if (new Set(cases).size !== cases.length) out.push(`${a.id}: a case repeats`);
+  if (cases.length > 0 && !a.recovery) out.push(`${a.id}: cases need a recovery node`);
+  return out;
 }
 
 const VIEW_W = 1920;
@@ -3464,6 +3675,11 @@ export function loadWeapon(
   if (w.fire && w.class !== 'firearm') problems.push('only firearms have a fire cost');
   if ((w.class === 'provision') !== Boolean(w.provision))
     problems.push('a provision (and only a provision) has a provision block');
+  // M34b: an objective item (and only one) has an objective block; it is never a weapon.
+  if ((w.class === 'objective') !== Boolean(w.objective))
+    problems.push('an objective item (and only one) has an objective block');
+  if (w.class === 'objective' && (w.never || w.pulls || w.opens || w.redirects || w.guard))
+    problems.push('an objective item has no tool rules');
   if (w.heat && w.class !== 'firearm') problems.push('only firearms have heat');
   if (w.blast && w.class !== 'recoverableThrown')
     problems.push('only recoverableThrown items have a blast');
@@ -3563,6 +3779,7 @@ export function compileWeapon(w: WeaponYaml): unknown {
         }
       : null,
     provision: w.provision ?? null,
+    ...(w.objective ? { objective: { ...w.objective } } : {}),
     actions: w.actions.map((a) => compileAction(a, index, w.actions, pose(a))),
     affinity: Object.entries(w.affinity ?? {})
       .sort(([a], [b]) => a.localeCompare(b))
@@ -5403,6 +5620,11 @@ export const STAGES_AFTER_M31 = ['stage4.yaml'] as const;
  * stage files added since (Reedwater onwards) load after the M33 rooms.
  */
 export const STAGES_AFTER_M32 = ['stage5.yaml'] as const;
+/**
+ * M34b: stage files loaded after the M33 Lab rooms and before the M34 Lab rooms (frozen);
+ * stage files added since (the Medicine Road onwards) load after the M34 rooms.
+ */
+export const STAGES_AFTER_M33 = ['reedwater.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -5457,6 +5679,18 @@ export const FROZEN_WEAPONS = [
   'wagon-hook.yaml',
   'warm-tea.yaml',
   'work-axe.yaml',
+  // M33a Reedwater tools, evidence and provisions (frozen by M34b in their order: later
+  // files, the Medicine Road cases and provisions first, append after them).
+  'citrus-barley-tea.yaml',
+  'fish-rice-bowl.yaml',
+  'mooring-hook.yaml',
+  'peanut-sesame-crisp.yaml',
+  'reedwater-lunchbox.yaml',
+  'restraint-baton.yaml',
+  'rw-bag.yaml',
+  'rw-mooring-line.yaml',
+  'rw-permits.yaml',
+  'toll-baton.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -5867,7 +6101,22 @@ export function generate(
         weaponYaml.map((w) => w.id),
       ),
     );
-  for (const f of newest) loadLate(f);
+  // M34b: Reedwater stays right after the M33 rooms; the M34 Lab rooms follow it and later
+  // stage files (medicineroad.yaml in M34d) load after those (append only, lesson G1).
+  const afterM33 = newest.filter((f) => STAGES_AFTER_M33.includes(basename(f) as never));
+  const newest34 = newest.filter((f) => !STAGES_AFTER_M33.includes(basename(f) as never));
+  for (const f of afterM33) loadLate(f);
+  const lab34 = encounters ? join(encounters, 'lab-m34.yaml') : null;
+  if (lab34 && existsSync(lab34))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab34, 'utf8'),
+        kitIds,
+        'lab-m34.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
+  for (const f of newest34) loadLate(f);
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])
     if (a.injury && !(heroIds.includes(a.injury.injured) && heroIds.includes(a.injury.successor)))

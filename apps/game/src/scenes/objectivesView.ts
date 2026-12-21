@@ -102,7 +102,7 @@ const EVENT_TEXT: readonly number[] = [1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13];
  * panel with the room's live 100-point grade. Reads the simulation only.
  */
 /** Hostile-channel kinds whose spot has its own wait, done and closed words (M33a). */
-const OWN_SPOT_WORDS = new Set(['relay', 'winch', 'intimidate']);
+const OWN_SPOT_WORDS = new Set(['relay', 'winch', 'intimidate', 'snatch', 'mallet']);
 
 export class ObjectivesView {
   private g!: Phaser.GameObjects.Graphics;

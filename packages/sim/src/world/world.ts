@@ -29,6 +29,8 @@ import { encodeShared } from '../shared/state';
 import { type CarriedBoss, encodeM32, ensureM32, m32Hooks, protecting } from '../shared/m32state';
 import { holdAll, stepM32, storyActor } from '../shared/m32';
 import { encodeM33 } from '../shared/m33state';
+import { type BikeRec, encodeM34 } from '../shared/m34state';
+import { applyBikes, stepM34 } from '../shared/m34';
 import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
 import { encodeObjectives, setupObjectives } from '../objectives/state';
@@ -161,6 +163,16 @@ export interface WorldOptions {
    * index); used only by an arena with M33 systems. Replays carry it as a world option.
    */
   ledger?: readonly number[];
+  /**
+   * M34b (Medicine Road §9): the hold form of the room's holds (HoldForm: 0 hold, 1 toggle,
+   * 2 reduced input). Replays carry it as a world option.
+   */
+  holdForm?: number;
+  /**
+   * M34b (§10.1): the bike record of the last mounted section; a pursuit starts its riders
+   * from it (exact Stability, a lost bike stays lost). Replays carry it as a world option.
+   */
+  bikes?: readonly BikeRec[];
   /** M9: a stage id (STAGES); the world becomes a run through that stage's beats. */
   stage?: string;
   /** M9: practice from this beat (0 = the stage start). */
@@ -429,6 +441,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
     const diff = options.difficulty === undefined ? MEDIUM : difficultyIndex(options.difficulty);
     if (options.cheats) setCheats(world, options.cheats.hero, options.cheats.session);
     setupPursuit(world, corridorIndex(options.pursuit), diff, options.steeringAssist ?? false);
+    if (options.bikes) applyBikes(world, options.bikes);
     return world;
   }
   if (options.greenhouse !== undefined) {
@@ -481,6 +494,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
     setupArena(world);
     if (options.carried) ensureM32(world).carried = { ...options.carried };
     if (options.ledger && world.m33) world.m33.ledger = [...options.ledger];
+    if (options.holdForm !== undefined && world.m34) world.m34.form = options.holdForm;
     // M25: the arena's protected units, evidence cases and hostile channels.
     setupObjectives(world, arena);
     return world;
@@ -645,6 +659,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   if (world.m32) stepM32(world);
   // M33a: custody, the Ledger, zones, escape runs and Cassian's barrier and gate.
   if (world.m33) stepM33(world);
+  // M34b: the clinic truck, Bai Jing, the rack, case carriers and hold interruptions.
+  if (world.m34) stepM34(world);
   stepBoss(world);
   // Team Attack: invitations, confirmations and the atomic commit, before anyone moves.
   stepTeam(world, inputs);
@@ -994,6 +1010,8 @@ export function encodeWorld(world: World): Uint8Array {
   encodeM32(w, world);
   // M33a: Reedwater systems state, only when present.
   encodeM33(w, world);
+  // M34b: Medicine Road convoy state, only when present.
+  encodeM34(w, world);
   return w.bytes();
 }
 

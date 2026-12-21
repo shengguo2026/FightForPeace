@@ -238,6 +238,12 @@ export interface FfpDebugHook {
   setHealth(slot: number, health: number): void;
   /** M7: the encounter's state (null in the Lab). */
   encounter(): DebugEncounter | null;
+  /** M34b: the Medicine Road state of the room (truck, cases, holds, Ledger), or null. */
+  m34(): DebugM34 | null;
+  /** M34b Lab: the hold form of the Medicine Road rooms (0 hold, 1 toggle, 2 reduced). */
+  setHoldForm(form: number): void;
+  /** M34b Lab: rides the two bike sections back to back (the bike record carries over). */
+  startBikeSections(difficulty?: string): void;
   /** M25: the objective state and the room's live grade (null without objectives). */
   objectives(): DebugObjectives | null;
   /** M25 Lab: take or restore the test room's checkpoint copy. */
@@ -253,6 +259,19 @@ export interface FfpDebugHook {
   focusPaused(): boolean;
   /** M8: e2e builds start with the focus pause off (headless focus noise); this sets it. */
   pauseOnFocusLoss(on: boolean): void;
+}
+
+export interface DebugM34 {
+  truck: { x: number; z: number; state: number; anchor: number } | null;
+  bai: number | null;
+  vehicle: number;
+  cases: { custody: number; seal: number; racked: boolean; carrier: number }[];
+  targets: { kind: number; progress: number; state: number }[];
+  lights: boolean;
+  parcel: number;
+  bikes: { available: boolean; stability: number }[];
+  form: number;
+  log: { kind: number; frame: number };
 }
 
 export interface DebugCoop {

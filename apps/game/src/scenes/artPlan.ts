@@ -87,18 +87,27 @@ export function artPlan(input: PlanInput): ArtPlan {
     // The Stage 3 outfit draws a pose it has no picture for from the base outfit's sheets.
     families.add(`hero.${h}`);
     if (s3) families.add(`hero.${h}.s3`);
+    if (families.has('mr')) families.add(`hero.${h}.mr`);
   }
   return { families: [...families].sort(), areas: [...areas].sort() };
 }
 
+const MR_HERO_SHEETS = new Set(['cargo', 'cargo-walk', 'work']);
+
 /** The art family of a sprite sheet id (artLoader.ts loads a family at once). */
 export function familyOf(id: string): string {
   const p = id.split('.');
+  // M34b: the Medicine Road carry and work sheets (up to six per hero) load with the first
+  // Medicine Road room or the first carry, not with the hero (lesson M1).
+  if (p[0] === 'hero' && MR_HERO_SHEETS.has(p[p.length - 1] ?? '')) return `hero.${p[1]}.mr`;
   if (p[0] === 'hero') return p[2] === 's3' ? `hero.${p[1]}.s3` : `hero.${p[1]}`;
   if (p[0] === 'enemy') return `enemy.${p[1]}`;
   // M33a: the Reedwater people and props (28 sheets, a quarter more core pixels) load with
   // the first Reedwater room, not at start (lesson M1; requested by StageScene.requestRoster).
   if (p[1]?.startsWith('rw-')) return 'rw';
+  // M34b: the Medicine Road truck, Bai Jing, props and effects load with the first Medicine
+  // Road room (the B2 hero carry and work sheets load with their hero).
+  if (p[1]?.startsWith('mr-')) return 'mr';
   return 'core';
 }
 
@@ -132,6 +141,13 @@ export function rosterFamilies(arena: number): string[] {
   // M33a: a Reedwater room brings its people and props (M33b: and the mission's rooms).
   if (def.id.includes('m33') || def.id.startsWith('rw-') || def.id.startsWith('reedwater.'))
     families.add('rw');
+  // M34b: a Medicine Road room brings its truck, people and props.
+  if (
+    def.id.startsWith('lab-m34') ||
+    def.id.startsWith('mr-') ||
+    def.id.startsWith('medicineroad.')
+  )
+    families.add('mr');
   return [...families];
 }
 
@@ -186,6 +202,15 @@ export function stage2AreaOf(
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 
+/** M34b Lab: the outfit the Medicine Road panel picked for the lab-m34 rooms. */
+let labOutfit: 's3' | 'base' = 's3';
+export function setLabOutfit(o: 's3' | 'base'): void {
+  labOutfit = o;
+}
+export function getLabOutfit(): 's3' | 'base' {
+  return labOutfit;
+}
+
 /** M27: whether the heroes wear the Stage 3 outfit (the M27 and M31 Lab rooms, horse and Council bike corridors). */
 export function stage3Outfit(encounter: Encounter | null, corridor?: number): boolean {
   if (corridor !== undefined) {
@@ -209,6 +234,9 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
       id.startsWith('s4-') ||
       // M33a: Reedwater is played in the Stage 3 outfit too (review 17 §6).
       id.startsWith('lab-m33') ||
+      // M34b: the Medicine Road is played in the Stage 3 outfit (the Lab's Medicine Road
+      // panel can switch the founders to their base outfit, M34 outfit check).
+      (id.startsWith('lab-m34') && labOutfit === 's3') ||
       // M32c (S5-5): the modern heroes play the Stage 5 Remix in the Stage 3 outfit (young
       // Sheng and Liang have one outfit, so it changes nothing for them).
       id.startsWith('s5-'))

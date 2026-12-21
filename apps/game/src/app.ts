@@ -16,6 +16,7 @@ import { capabilities, perf } from './system/probe';
 import { EQUIP_TEXT } from './text/en';
 import { StageScene, VIEW_HEIGHT, VIEW_WIDTH } from './scenes/StageScene';
 import { LabOverlay, type LabActions } from './ui/LabOverlay';
+import { mrLabHooks } from './ui/MedicineRoadLab';
 import { PauseOverlay } from './ui/PauseOverlay';
 import { ResultsOverlay, StageHud, VersionTag } from './ui/StageOverlay';
 import { createLabState } from './ui/labState';
@@ -51,6 +52,12 @@ export function startGame(): void {
   const lab = createLabState(true);
   if (import.meta.env.MODE === 'e2e') lab.trainer.value = { ...lab.trainer.value, attackers: 0 };
   const session = new GameSession(1, lab.trainer.value);
+  // M34b: the Lab's Medicine Road panel (hold form, Two Bike Sections).
+  mrLabHooks.setHoldForm = (form) => void (session.labHoldForm = form);
+  mrLabHooks.startBikes = () => {
+    session.startBikeSections(lab.arenaPick.value.difficulty);
+    lab.defenseOpen.value = false;
+  };
   // Browsers driven by automated tests send focus events of their own; the M8 focus test
   // turns the focus pause back on. Players' browsers never set navigator.webdriver.
   if (devBuild && navigator.webdriver) session.devices.pauseOnFocusLoss = false;

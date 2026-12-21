@@ -2,6 +2,7 @@ import { heldSpeed, jumpRestricted } from '../shared/weapons';
 import { objectiveChanneling, objectiveInteract, stepObjectiveHold } from '../objectives/units';
 import { fxMul } from '../math/fixed';
 import { custodyInteract, restrainingHero, stepRestraining } from '../combat/custody';
+import { carryingObjective, m34Holding, m34Interact, stepM34Hold } from '../shared/m34';
 import { ActionBit, DirBit, OFFENSIVE_MASK } from '../input/bits';
 import { type Axis, type Fighter, type FrameInput, MoveState, type World } from '../world/types';
 import { bufferPress, takeBuffered } from '../combat/buffer';
@@ -138,6 +139,8 @@ export function stepHero(world: World, f: Fighter, input: FrameInput, p: Movemen
     // M18: a greenhouse hold (repair, redirect, rack) or a stage interaction.
     // M33a: a restraint completes on its own (press, not hold).
     if (world.m33 && restrainingHero(world, f)) stepRestraining(world, f);
+    // M34b: the Medicine Road holds (repair, clear, lights, beacon, deliver, the rack).
+    else if (world.m34 && m34Holding(world, f)) stepM34Hold(world, f, input);
     else if (objectiveChanneling(world, f)) stepObjectiveHold(world, f, input);
     else if (greenhouseChanneling(world, f)) stepGreenhouseChannel(world, f, input);
     else stepChannel(world, f, input);
@@ -254,7 +257,18 @@ function stepHeroFrame(world: World, f: Fighter, frameInput: FrameInput, p: Move
       f.bridged = false;
     }
     const action = takeBuffered(f, frame, p.bufferFrames);
-    if (action === ActionBit.Jump && f.bridged) {
+    // M34b (§32.2, plan decision 3): carrying a case or the parcel the hero only walks;
+    // Interact sets it down, racks it or delivers it. Nothing else starts (no dash either).
+    const carrying = world.m34 !== undefined && f.item !== 0 && carryingObjective(world, f);
+    if (carrying && action !== 0 && action !== ActionBit.Interact) {
+      f.verdictTo = action === ActionBit.Jump ? VerdictTo.Jump : f.verdictTo;
+      f.verdictReject = Reject.Restricted;
+      f.verdictFrame = frame;
+    } else if (carrying && action === ActionBit.Interact) {
+      m34Interact(world, f, input);
+    } else if (carrying) {
+      // No dash or run while carrying.
+    } else if (action === ActionBit.Jump && f.bridged) {
       // A bridged dash only leads into the hero's authored dash follow-ups.
       f.verdictTo = VerdictTo.Jump;
       f.verdictReject = Reject.Unlinked;
@@ -280,8 +294,10 @@ function stepHeroFrame(world: World, f: Fighter, frameInput: FrameInput, p: Move
     }
   }
 
-  // 2b. Guard: committed directional guard, its pivot, and the counter chord.
-  if (stepGuard(world, f, input, guardPressed)) return;
+  // 2b. Guard: committed directional guard, its pivot, and the counter chord (M34b: never
+  // with both hands on a case).
+  const loaded = world.m34 !== undefined && f.item !== 0 && carryingObjective(world, f);
+  if (!loaded && stepGuard(world, f, input, guardPressed)) return;
 
   // 3. Move according to the (possibly new) state.
   if (moved) return;
@@ -758,6 +774,8 @@ function startAttack(
     const neutral = input.moveX === 0 && input.moveZ === 0;
     // M33a: restrain a controlled key target (a held tool is set aside first).
     if (world.m33 && custodyInteract(world, f)) return;
+    // M34b: a Medicine Road hold in reach (with empty hands or a tool in them).
+    if (neutral && world.m34 && m34Interact(world, f, input)) return;
     if (neutral && startChannel(world, f)) return;
     // M25: free a captive, collect, seal or recover an evidence case.
     if (neutral && objectiveInteract(world, f)) return;
