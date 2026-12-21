@@ -1,4 +1,5 @@
-import { createWorld, hashWorld, step } from '../src/world/world';
+import { fx } from '../src/math/fixed';
+import { createWorld, hashWorld, heroOf, step } from '../src/world/world';
 import { ARENAS } from '../src/enemies/data';
 import { botInput } from './arenaBot';
 
@@ -43,3 +44,23 @@ test.each(CASES)(
     expect(a.frame).toBeGreaterThan(300);
   },
 );
+
+test('nobody can stand behind the clinic truck in any convoy room', () => {
+  // Guo 2026-12-21: the fight went on out of sight behind the truck.
+  const rooms = ARENAS.filter((a) => a.convoy);
+  expect(rooms.length).toBeGreaterThanOrEqual(12);
+  for (const a of rooms) {
+    const w = createWorld(5, { arena: a.id, heroes: ['mountain'], difficulty: 'ultimate' });
+    for (let i = 0; i < 400; i += 1) {
+      const h = heroOf(w, 0)!;
+      h.health = Math.max(h.health, 500);
+      step(w, [{ moveX: 0, moveZ: -1, pressed: 0, held: 0, dirPressed: 0 }]);
+      for (const f of w.bodies)
+        expect(f.z, `${a.id} body ${f.id} frame ${i}`).toBeGreaterThan(w.m34!.truck!.z);
+    }
+    // Every hold and every channel of the room can still be reached from the floor.
+    for (const h of a.holds ?? [])
+      for (const z of [h.z, h.fallback?.z ?? h.z])
+        expect(fx(z), `${a.id} ${h.id}`).toBeGreaterThanOrEqual(w.bounds.minZ - fx(50));
+  }
+});

@@ -136,6 +136,9 @@ const S2_WORKERS: Partial<
 /** M32a: sprite keys of the platform art, apart from the movers' and the scenery's ids. */
 const PLATFORM_ART = 900_000;
 
+/** M34c: a medicine case on its rack tray under the truck (three fit side by side). */
+const RACKED_CASE = 0.72;
+/** Loose items' draw scales by weapon id. */
 const PROP_SCALE: Partial<Record<string, number>> = {
   handwheel: 0.3,
   workstaff: 0.9,
@@ -188,9 +191,10 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'rw-permits': 0.35,
   'rw-bag': 0.4,
   'rw-mooring-line': 0.5,
-  // M34b Medicine Road: the cases and the parcel (an arm's length), the provisions.
-  'medicine-case': 0.38,
-  'relief-parcel': 0.38,
+  // M34b Medicine Road: the cases and the parcel as big as in the arms of the CARGO sheets (Guo
+  // 2026-12-21: a dropped case was less than half its size in the hands), the provisions.
+  'medicine-case': 1,
+  'relief-parcel': 0.9,
   'ginger-chicken-congee': 0.3,
   'salted-plum-drink': 0.26,
   'sesame-peanut-cake': 0.26,
@@ -1254,7 +1258,9 @@ export class StageScene extends Phaser.Scene {
       const cell = meta.cells[pick.cell];
       sp.setOrigin(0.5, cell ? cell.foot / meta.cell : 1);
       // Each prop is drawn at the size the heroes' weapon poses show it in hand.
-      sp.setScale(PROP_SCALE[WEAPONS[item.def]?.id ?? ''] ?? 0.6);
+      // A secured case (cell 0) stands on its rack tray, drawn wider than the case itself.
+      const racked = pick.sheet === 'prop.mr-cases' && pick.cell === 0;
+      sp.setScale(racked ? RACKED_CASE : (PROP_SCALE[WEAPONS[item.def]?.id ?? ''] ?? 0.6));
       sp.setPosition(x, z - y);
       sp.setDepth(this.depthAt(z));
       const flying = item.state === ItemState.Flying;

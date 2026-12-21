@@ -894,6 +894,23 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** parked and ridden bikes are compared by the wheel (`vehicle.mr-bikes` in `tools/art/size_fixes.py`).
 - **Rule:** compare two pictures of one vehicle by a part that is whole in both, such as a wheel.
 
+### AD7 · The head-size tool is silent when it finds no sure head
+
+- **What happened:** Luo Jian grew 15 % each time he was hit (Guo's M34c test). `fit_head_scale.py` had said every sheet was within tolerance, because it only judges cells where it is sure of the head, and on his HIT sheet (tilted, grimacing) it was sure of none.
+- **Fix:** the sheet is scaled to 0.9 after comparing it by eye with his idle and fists; the other six gang HIT sheets were compared the same way and match.
+- **Rule:** "nothing reported" is not "measured". Every HIT sheet is laid beside the idle in one strip and looked at, and a test keeps each reeling figure below its idle height (`packages/platform/test/m34c.test.ts`).
+
+### AD8 · A loose item is as big as in the picture that holds it
+
+- **What happened:** a dropped medicine case was drawn at 38 % while the carry pictures show it at full size (Guo's M34c test).
+- **Rule:** the ground scale of an item is taken from the sheet in which a figure holds it, and one screenshot shows both.
+
+### AD9 · Nothing taller than a figure may stand in front of the fighting floor
+
+- **What happened:** fighters could walk behind the clinic truck and the fight went on out of sight (Guo's M34c test).
+- **Fix:** the floor of a convoy room starts in front of the truck's line (`setupM34`); a test walks a hero up against it in every convoy room.
+- **Rule:** large scenery stands at the back edge of the walkable floor, or the floor is made narrower there.
+
 ## AE · Codex refused image prompts (Reedwater and Stage 6)
 
 ### AE1 · Prompts with weapons and fight moves were blocked by Codex's safety filter

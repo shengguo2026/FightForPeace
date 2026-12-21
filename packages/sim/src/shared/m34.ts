@@ -86,8 +86,10 @@ const ROAD_TOOLS: ReadonlySet<string> = new Set(['tire-iron']);
 /** A carrier is at the room edge this close to it. */
 const EDGE = fx(60);
 /** The rack's slots relative to the side hatch: three across, two rows (px). */
-const RACK_X = [-44, 0, 44] as const;
-const RACK_Y = [96, 56] as const;
+const RACK_X = [-88, 0, 88] as const;
+const RACK_Y = [84, 6] as const;
+/** The walkable floor of a convoy room starts this far in front of the truck's line (px). */
+const TRUCK_FRONT = 6;
 /** Bai Jing's walking pace (px per frame) and her offset beside a repair (px). */
 const BAI_SPEED = fx(2);
 const BAI_BESIDE = 70;
@@ -126,6 +128,10 @@ export function setupM34(world: World, form = HoldForm.Hold): void {
   if (fang) s.fang = fang;
   const c = a.convoy;
   if (c) {
+    // Nobody can walk behind the truck: it is taller than a figure and hid the whole fight
+    // (Guo 2026-12-21). The floor of a convoy room starts in front of the truck's line.
+    const line = fx(Math.max(...c.anchors.map((p) => p.z)) + TRUCK_FRONT);
+    world.bounds = { ...world.bounds, minZ: Math.max(world.bounds.minZ, line) };
     s.truck = newTruck(c, world.frame);
     if (c.driver)
       s.bai = { x: s.truck.x, z: s.truck.z, mode: BaiMode.Cab, since: world.frame, facing: 1 };
@@ -689,7 +695,14 @@ function secured(world: World, ledger: number): boolean {
  */
 export function m34ChannelReady(
   world: World,
-  d: { vehicle?: boolean; obstruction?: boolean; loose?: boolean; x: number; z: number; role?: string },
+  d: {
+    vehicle?: boolean;
+    obstruction?: boolean;
+    loose?: boolean;
+    x: number;
+    z: number;
+    role?: string;
+  },
 ): boolean {
   if (d.obstruction) return openClearance(world) !== undefined;
   if (d.loose) return looseTarget(world, d) !== undefined;
@@ -740,7 +753,8 @@ export function m34ChannelDone(
   if (!s || !d.role) return;
   if (d.obstruction) {
     const c = openClearance(world);
-    if (!c || !write(world, { kind: 'obstruction-interrupt', obstruction: c.ledger }, d.role)) return;
+    if (!c || !write(world, { kind: 'obstruction-interrupt', obstruction: c.ledger }, d.role))
+      return;
     const t = s.targets[c.target]!;
     t.state = 0;
     t.progress = 0;

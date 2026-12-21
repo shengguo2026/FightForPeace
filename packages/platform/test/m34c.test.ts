@@ -316,3 +316,16 @@ test('one height for each character across its sheets (lesson B5)', () => {
   const fang = height('npc.mr-fang', 5);
   expect(Math.abs(height('npc.mr-fang.walk', 0) / fang - 1)).toBeLessThan(0.05);
 });
+
+test('nobody grows when hit: every reeling figure stands no taller than his idle', () => {
+  // Guo 2026-12-21: Luo Jian's HIT sheet was drawn 15 % too large and he grew when struck. A
+  // figure thrown back or doubled over is lower than one standing straight.
+  for (const id of ['luojian', 'harrier', 'ridgelook', 'towchain', 'gangdisp']) {
+    const idle = height(`enemy.${id}.sheet.idle`, 0);
+    for (const cell of [0, 1]) {
+      const k = height(`enemy.${id}.sheet.hit`, cell) / idle;
+      expect(k, `${id} hit ${cell}`).toBeLessThan(0.98);
+      expect(k, `${id} hit ${cell}`).toBeGreaterThan(0.84);
+    }
+  }
+});

@@ -33,6 +33,9 @@ SIZE_FIX: dict[str, float] = {
     # the profile head reads off: the walks of the Roadblock Builder (1.07), the Tow-Chain
     # Enforcer (1.10) and the Cargo Snatcher (0.90).
     "enemy.luojian.sheet.mount-attack": 1.29,
+    # Guo 2026-12-21: Luo Jian grew when he was hit. His HIT sheet is drawn 15 % larger than his
+    # idle (head and boots); fit_head_scale.py finds no sure head on it, so it stayed silent.
+    "enemy.luojian.sheet.hit": 0.9,
     "enemy.harrier.sheet.mount-attack": 1.136,
     "enemy.harrier.sheet.flee": 0.9,
     "enemy.harrier.sheet.hit": 0.95,

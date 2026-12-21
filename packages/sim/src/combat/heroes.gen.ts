@@ -108525,7 +108525,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "segments": 1,
         "fallback": {
           "x": 1700,
-          "z": 700,
+          "z": 780,
           "need": 240
         }
       }
@@ -109731,7 +109731,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "segments": 1,
         "fallback": {
           "x": 1900,
-          "z": 700,
+          "z": 780,
           "need": 300
         }
       }
@@ -110542,14 +110542,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         {
           "weapon": "ginger-chicken-congee",
           "x": 900,
-          "z": 720
+          "z": 780
         }
       ],
       "surfaces": [],
       "breakables": [
         {
           "x": 2200,
-          "z": 700,
+          "z": 800,
           "hw": 80,
           "hd": 20,
           "h": 110,
@@ -110699,7 +110699,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "segments": 1,
         "fallback": {
           "x": 2300,
-          "z": 700,
+          "z": 780,
           "need": 300
         }
       }

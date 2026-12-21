@@ -263,7 +263,7 @@ arenas:
         x: 2000
         z: 860
         need: 150
-        fallback: { x: 1700, z: 700, need: 240 }
+        fallback: { x: 1700, z: 780, need: 240 }
     scenery:
       items:
         - { weapon: tire-iron, x: 1450, z: 940 }
@@ -730,7 +730,7 @@ arenas:
           x: 2100,
           z: 860,
           need: 240,
-          fallback: { x: 1900, z: 700, need: 300 },
+          fallback: { x: 1900, z: 780, need: 300 },
         }
     convoy:
       anchors:
@@ -999,7 +999,7 @@ arenas:
           x: 2500,
           z: 860,
           need: 240,
-          fallback: { x: 2300, z: 700, need: 300 },
+          fallback: { x: 2300, z: 780, need: 300 },
         }
     convoy:
       anchors:
@@ -1014,11 +1014,11 @@ arenas:
     scenery:
       items:
         - { weapon: tire-iron, x: 760, z: 940 }
-        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 780 }
       breakables:
         - {
             x: 2200,
-            z: 700,
+            z: 800,
             hw: 80,
             hd: 20,
             h: 110,

@@ -460,7 +460,7 @@ describe('road clearance, lights, beacon, parcel', () => {
     const v = lab('lab-m34-road-clearance');
     arrive(v);
     quiet(v);
-    put(v, 0, fx(1700), fx(700));
+    put(v, 0, fx(1700), fx(780));
     holdFor(v, 245);
     idle(v, 2);
     expect(v.m34!.targets[0]!.state).toBe(2);
