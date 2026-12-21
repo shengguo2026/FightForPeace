@@ -25499,6 +25499,110 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.s3.sheet.cargo": {
+      "url": "art/fire-s3-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 117,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 52,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 92,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 52,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 70,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 123,
+            "x1": 320,
+            "foot": 354
+          }
+        ],
+        "scale": 1.01
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.s3.sheet.cargo-walk": {
+      "url": "art/fire-s3-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 85,
+            "y0": 55,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 65,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 52,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 55,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 65,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 52,
+            "x1": 258,
+            "foot": 354
+          }
+        ],
+        "scale": 1.02
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-CARGO-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.fire.s3.sheet.dash": {
       "url": "art/fire-s3-dash.webp",
       "sheet": {
@@ -26865,6 +26969,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.s3.sheet.work": {
+      "url": "art/fire-s3-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 104,
+            "y0": 114,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 120,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 66,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 76,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 60,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 52,
+            "x1": 276,
+            "foot": 354
+          }
+        ],
+        "scale": 1.01
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-WORK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.fire.sheet.axe": {
       "url": "art/fire-axe.webp",
       "sheet": {
@@ -27221,6 +27377,110 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BUCKET-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.sheet.cargo": {
+      "url": "art/fire-base-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 119,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 51,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 88,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 51,
+            "x1": 298,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 71,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 112,
+            "x1": 321,
+            "foot": 354
+          }
+        ],
+        "scale": 1.003
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.sheet.cargo-walk": {
+      "url": "art/fire-base-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 55,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 63,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 51,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 55,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 63,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 51,
+            "x1": 269,
+            "foot": 354
+          }
+        ],
+        "scale": 1.017
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-CARGO-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -29703,6 +29963,58 @@
         "scale": 0.915
       }
     },
+    "hero.fire.sheet.work": {
+      "url": "art/fire-base-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 111,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 111,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 61,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 73,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 51,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 61,
+            "x1": 282,
+            "foot": 354
+          }
+        ],
+        "scale": 1.038
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-WORK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.liang-zhen.pose.aerial.crossing-current": {
       "url": "art/liang-zhen-crossing-current.webp",
       "sheet": {
@@ -31105,6 +31417,110 @@
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-BUCKET-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.cargo": {
+      "url": "art/liang-zhen-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 112,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 54,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 91,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 54,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 75,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 117,
+            "x1": 318,
+            "foot": 354
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.cargo-walk": {
+      "url": "art/liang-zhen-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 60,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 64,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 54,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 60,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 64,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 54,
+            "x1": 285,
+            "foot": 354
+          }
+        ],
+        "scale": 1.034
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-CARGO-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -32994,6 +33410,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.liang-zhen.sheet.restrain": {
+      "url": "art/liang-zhen-restrain.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 118,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 54,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 54,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 54,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 54,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 54,
+            "x1": 261,
+            "foot": 354
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-RESTRAIN.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.liang-zhen.sheet.revolver": {
       "url": "art/liang-zhen-revolver.webp",
       "sheet": {
@@ -34190,6 +34658,58 @@
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-WITHDRAW-VICTORY.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.work": {
+      "url": "art/liang-zhen-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 107,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 112,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 64,
+            "y0": 67,
+            "x1": 319,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 76,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 64,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 54,
+            "x1": 272,
+            "foot": 354
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-WORK.png",
         "tool": "Codex image generation"
       }
     },
@@ -35594,6 +36114,110 @@
       },
       "provenance": {
         "source": "heroes/linlan/HERO-LIN-BUCKET-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.lin-lan.sheet.cargo": {
+      "url": "art/lin-lan-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 119,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 51,
+            "x1": 256,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 100,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 51,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 71,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 124,
+            "x1": 308,
+            "foot": 354
+          }
+        ],
+        "scale": 0.948
+      },
+      "provenance": {
+        "source": "heroes/linlan/HERO-LIN-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.lin-lan.sheet.cargo-walk": {
+      "url": "art/lin-lan-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 55,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 63,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 151,
+            "y0": 51,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 55,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 63,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 51,
+            "x1": 278,
+            "foot": 354
+          }
+        ],
+        "scale": 0.96
+      },
+      "provenance": {
+        "source": "heroes/linlan/HERO-LIN-CARGO-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -38621,6 +39245,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.lin-lan.sheet.work": {
+      "url": "art/lin-lan-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 106,
+            "y0": 98,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 109,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 60,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 73,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 51,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 51,
+            "x1": 278,
+            "foot": 354
+          }
+        ],
+        "scale": 0.948
+      },
+      "provenance": {
+        "source": "heroes/linlan/HERO-LIN-WORK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.base.sheet.axe": {
       "url": "art/mountain-base-axe.webp",
       "sheet": {
@@ -41407,10 +42083,62 @@
             "foot": 354
           }
         ],
-        "scale": 0.993
+        "scale": 0.986
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.s3.sheet.cargo-walk": {
+      "url": "art/mountain-s3-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 54,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 54,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 54,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 54,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 0.986
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-CARGO-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -42727,6 +43455,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.s3.sheet.work": {
+      "url": "art/mountain-s3-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 120,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 126,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 82,
+            "y0": 65,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 69,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 54,
+            "x1": 271,
+            "foot": 354
+          }
+        ],
+        "scale": 0.986
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-WORK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.sheet.axe": {
       "url": "art/mountain-axe.webp",
       "sheet": {
@@ -43080,6 +43860,110 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BUCKET-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.sheet.cargo": {
+      "url": "art/mountain-base-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 95,
+            "y0": 111,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 266,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 92,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 54,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 61,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 118,
+            "x1": 311,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.sheet.cargo-walk": {
+      "url": "art/mountain-base-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 57,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 62,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 118,
+            "y0": 54,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 57,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 62,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-CARGO-WALK_v2.png",
         "tool": "Codex image generation"
       }
     },
@@ -45511,6 +46395,58 @@
           }
         ],
         "scale": 0.95
+      }
+    },
+    "hero.mountain.sheet.work": {
+      "url": "art/mountain-base-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 117,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 117,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 61,
+            "x1": 308,
+            "foot": 354
+          },
+          {
+            "x0": 82,
+            "y0": 61,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 54,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-WORK.png",
+        "tool": "Codex image generation"
       }
     },
     "hero.river.base.sheet.axe": {
@@ -48353,6 +49289,110 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.river.s3.sheet.cargo": {
+      "url": "art/river-s3-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 114,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 87,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 54,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 69,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 114,
+            "x1": 306,
+            "foot": 354
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.s3.sheet.cargo-walk": {
+      "url": "art/river-s3-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 54,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 54,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 54,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 1.013
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-CARGO-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.river.s3.sheet.dash": {
       "url": "art/river-s3-dash.webp",
       "sheet": {
@@ -49718,6 +50758,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.river.s3.sheet.work": {
+      "url": "art/river-s3-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 111,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 116,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 55,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 84,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 58,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 46,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-WORK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.river.sheet.axe": {
       "url": "art/river-axe.webp",
       "sheet": {
@@ -50071,6 +51163,110 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-BUCKET-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.sheet.cargo": {
+      "url": "art/river-base-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 114,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 51,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 93,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 51,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 65,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 124,
+            "x1": 303,
+            "foot": 354
+          }
+        ],
+        "scale": 1.0
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.river.sheet.cargo-walk": {
+      "url": "art/river-base-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 57,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 62,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 51,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 57,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 62,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 51,
+            "x1": 269,
+            "foot": 354
+          }
+        ],
+        "scale": 1.02
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-CARGO-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -52500,6 +53696,58 @@
           }
         ],
         "scale": 0.88
+      }
+    },
+    "hero.river.sheet.work": {
+      "url": "art/river-base-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 103,
+            "y0": 110,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 114,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 62,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 72,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 61,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 51,
+            "x1": 267,
+            "foot": 354
+          }
+        ],
+        "scale": 1.0
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-WORK.png",
+        "tool": "Codex image generation"
       }
     },
     "hero.wind.base.sheet.axe": {
@@ -55424,6 +56672,110 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.wind.s3.sheet.cargo": {
+      "url": "art/wind-s3-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 117,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 95,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 54,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 65,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 117,
+            "x1": 310,
+            "foot": 354
+          }
+        ],
+        "scale": 1.133
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.s3.sheet.cargo-walk": {
+      "url": "art/wind-s3-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 57,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 62,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 57,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 62,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 1.145
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-CARGO-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.wind.s3.sheet.dash": {
       "url": "art/wind-s3-dash.webp",
       "sheet": {
@@ -56789,6 +58141,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.wind.s3.sheet.work": {
+      "url": "art/wind-s3-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 114,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 120,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 65,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 72,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 61,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 266,
+            "foot": 354
+          }
+        ],
+        "scale": 1.133
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-WORK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.wind.sheet.axe": {
       "url": "art/wind-axe.webp",
       "sheet": {
@@ -57193,6 +58597,110 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-BUCKET-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.sheet.cargo": {
+      "url": "art/wind-base-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 119,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 90,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 54,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 118,
+            "y0": 71,
+            "x1": 266,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 124,
+            "x1": 306,
+            "foot": 354
+          }
+        ],
+        "scale": 1.15
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.sheet.cargo-walk": {
+      "url": "art/wind-base-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 57,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 62,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 57,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 62,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          }
+        ],
+        "scale": 1.162
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-CARGO-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -59669,6 +61177,58 @@
         ]
       }
     },
+    "hero.wind.sheet.work": {
+      "url": "art/wind-base-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 97,
+            "y0": 114,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 120,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 65,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 65,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 57,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 54,
+            "x1": 270,
+            "foot": 354
+          }
+        ],
+        "scale": 1.15
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-WORK.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.young-sheng-guo.pose.aerial.courtyard-turn": {
       "url": "art/young-sheng-guo-courtyard-turn.webp",
       "sheet": {
@@ -61071,6 +62631,110 @@
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-BUCKET-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.cargo": {
+      "url": "art/young-sheng-guo-cargo.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 110,
+            "y0": 117,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 54,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 102,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 54,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 75,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 129,
+            "x1": 304,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-CARGO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.cargo-walk": {
+      "url": "art/young-sheng-guo-cargo-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 60,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 64,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 60,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 64,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 271,
+            "foot": 354
+          }
+        ],
+        "scale": 1.007
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-CARGO-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -62958,6 +64622,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.young-sheng-guo.sheet.restrain": {
+      "url": "art/young-sheng-guo-restrain.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 132,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 54,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 54,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 140,
+            "y0": 54,
+            "x1": 244,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-RESTRAIN.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.young-sheng-guo.sheet.revolver": {
       "url": "art/young-sheng-guo-revolver.webp",
       "sheet": {
@@ -64050,6 +65766,58 @@
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-WITHDRAW-VICTORY.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.work": {
+      "url": "art/young-sheng-guo-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 106,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 118,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 68,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 70,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 54,
+            "x1": 269,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-WORK.png",
         "tool": "Codex image generation"
       }
     },
@@ -65752,6 +67520,59 @@
       },
       "provenance": {
         "source": "npcs/NPC-MR-BAIJING.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "npc.mr-baijing.walk": {
+      "url": "art/npc-mr-baijing-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 54,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 61,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 50,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 54,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 61,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 50,
+            "x1": 260,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "npcs/NPC-MR-BAIJING-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }
@@ -69569,6 +71390,526 @@
             "foot": 356
           }
         ]
+      }
+    },
+    "prop.mr-barriers": {
+      "url": "art/prop-mr-barriers.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 43,
+            "y0": 112,
+            "x1": 341,
+            "foot": 354
+          },
+          {
+            "x0": 32,
+            "y0": 115,
+            "x1": 351,
+            "foot": 354
+          },
+          {
+            "x0": 26,
+            "y0": 101,
+            "x1": 358,
+            "foot": 354
+          },
+          {
+            "x0": 67,
+            "y0": 105,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 83,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 141,
+            "y0": 91,
+            "x1": 243,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-BARRIERS.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-branch": {
+      "url": "art/prop-mr-branch.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 132,
+            "y0": 92,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 92,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 92,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 92,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 52,
+            "y0": 92,
+            "x1": 331,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 92,
+            "x1": 335,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-BRANCH.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-cases": {
+      "url": "art/prop-mr-cases.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 129,
+            "y0": 253,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 151,
+            "y0": 261,
+            "x1": 233,
+            "foot": 354
+          },
+          {
+            "x0": 145,
+            "y0": 261,
+            "x1": 238,
+            "foot": 354
+          },
+          {
+            "x0": 39,
+            "y0": 60,
+            "x1": 345,
+            "foot": 324
+          },
+          {
+            "x0": 36,
+            "y0": 62,
+            "x1": 347,
+            "foot": 322
+          },
+          {
+            "x0": 143,
+            "y0": 269,
+            "x1": 240,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-CASES.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-clinic": {
+      "url": "art/prop-mr-clinic.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 40,
+            "y0": 105,
+            "x1": 343,
+            "foot": 354
+          },
+          {
+            "x0": 30,
+            "y0": 168,
+            "x1": 354,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 111,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 72,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 68,
+            "y0": 87,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 40,
+            "y0": 80,
+            "x1": 343,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-CLINIC.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-food": {
+      "url": "art/prop-mr-food.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 347,
+        "cells": [
+          {
+            "x0": 36,
+            "y0": 94,
+            "x1": 348,
+            "foot": 347
+          },
+          {
+            "x0": 133,
+            "y0": 37,
+            "x1": 250,
+            "foot": 347
+          },
+          {
+            "x0": 36,
+            "y0": 138,
+            "x1": 348,
+            "foot": 347
+          },
+          {
+            "x0": 36,
+            "y0": 132,
+            "x1": 348,
+            "foot": 347
+          },
+          {
+            "x0": 36,
+            "y0": 132,
+            "x1": 348,
+            "foot": 347
+          },
+          {
+            "x0": 36,
+            "y0": 69,
+            "x1": 348,
+            "foot": 347
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-FOOD.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-forest": {
+      "url": "art/prop-mr-forest.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 49,
+            "y0": 103,
+            "x1": 335,
+            "foot": 354
+          },
+          {
+            "x0": 21,
+            "y0": 124,
+            "x1": 363,
+            "foot": 353
+          },
+          {
+            "x0": 45,
+            "y0": 137,
+            "x1": 339,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 80,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 15,
+            "y0": 99,
+            "x1": 368,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 309,
+            "x1": 234,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-FOREST.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-tunnel": {
+      "url": "art/prop-mr-tunnel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 56,
+            "y0": 99,
+            "x1": 328,
+            "foot": 354
+          },
+          {
+            "x0": 38,
+            "y0": 96,
+            "x1": 346,
+            "foot": 353
+          },
+          {
+            "x0": 57,
+            "y0": 107,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 67,
+            "y0": 67,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 84,
+            "x1": 298,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 84,
+            "x1": 297,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-TUNNEL.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-vfx": {
+      "url": "art/prop-mr-vfx.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 320,
+        "cells": [
+          {
+            "x0": 36,
+            "y0": 139,
+            "x1": 348,
+            "foot": 244
+          },
+          {
+            "x0": 38,
+            "y0": 37,
+            "x1": 345,
+            "foot": 347
+          },
+          {
+            "x0": 166,
+            "y0": 173,
+            "x1": 218,
+            "foot": 211
+          },
+          {
+            "x0": 36,
+            "y0": 63,
+            "x1": 348,
+            "foot": 320
+          },
+          {
+            "x0": 90,
+            "y0": 37,
+            "x1": 293,
+            "foot": 347
+          },
+          {
+            "x0": 36,
+            "y0": 67,
+            "x1": 348,
+            "foot": 316
+          }
+        ]
+      },
+      "provenance": {
+        "source": "vfx/VFX-MR-SHEET.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-viaduct": {
+      "url": "art/prop-mr-viaduct.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 15,
+            "y0": 150,
+            "x1": 369,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 108,
+            "x1": 321,
+            "foot": 354
+          },
+          {
+            "x0": 29,
+            "y0": 97,
+            "x1": 354,
+            "foot": 354
+          },
+          {
+            "x0": 26,
+            "y0": 90,
+            "x1": 358,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 273,
+            "x1": 245,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 288,
+            "x1": 234,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-VIADUCT.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "prop.mr-yard": {
+      "url": "art/prop-mr-yard.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 48,
+            "y0": 96,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 34,
+            "y0": 97,
+            "x1": 350,
+            "foot": 354
+          },
+          {
+            "x0": 40,
+            "y0": 98,
+            "x1": 343,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 91,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 23,
+            "y0": 87,
+            "x1": 360,
+            "foot": 354
+          },
+          {
+            "x0": 46,
+            "y0": 89,
+            "x1": 338,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-MR-YARD.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "prop.rw-bikes": {
@@ -74375,6 +76716,47 @@
         "tool": "Codex image generation"
       }
     },
+    "vehicle.mr-bikes": {
+      "url": "art/vehicle-mr-bikes.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 28,
+            "y0": 77,
+            "x1": 576,
+            "foot": 354
+          },
+          {
+            "x0": 0,
+            "y0": 93,
+            "x1": 555,
+            "foot": 354
+          },
+          {
+            "x0": 7,
+            "y0": 78,
+            "x1": 576,
+            "foot": 354
+          },
+          {
+            "x0": 0,
+            "y0": 79,
+            "x1": 165,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "vehicles/VEH-MR-BIKES.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
     "vehicle.mr-clinic-truck.drive": {
       "url": "art/mr-clinic-truck-drive.webp",
       "sheet": {
@@ -74413,6 +76795,90 @@
       },
       "provenance": {
         "source": "vehicles/VEH-MR-CLINIC-DRIVE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "vehicle.mr-clinic-truck.rear": {
+      "url": "art/vehicle-mr-clinic-truck-rear.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 32,
+            "y0": 48,
+            "x1": 543,
+            "foot": 369
+          },
+          {
+            "x0": 36,
+            "y0": 48,
+            "x1": 540,
+            "foot": 369
+          },
+          {
+            "x0": 49,
+            "y0": 42,
+            "x1": 527,
+            "foot": 369
+          },
+          {
+            "x0": 49,
+            "y0": 42,
+            "x1": 527,
+            "foot": 369
+          }
+        ],
+        "w": 576,
+        "scale": 1.455
+      },
+      "provenance": {
+        "source": "vehicles/VEH-MR-CLINIC-REAR.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "vehicle.mr-clinic-truck.states": {
+      "url": "art/vehicle-mr-clinic-truck-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 369,
+        "cells": [
+          {
+            "x0": 28,
+            "y0": 9,
+            "x1": 546,
+            "foot": 369
+          },
+          {
+            "x0": 28,
+            "y0": 11,
+            "x1": 546,
+            "foot": 369
+          },
+          {
+            "x0": 29,
+            "y0": 21,
+            "x1": 546,
+            "foot": 369
+          },
+          {
+            "x0": 14,
+            "y0": 26,
+            "x1": 545,
+            "foot": 369
+          }
+        ],
+        "w": 576,
+        "scale": 1.455
+      },
+      "provenance": {
+        "source": "vehicles/VEH-MR-CLINIC-STATES.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }

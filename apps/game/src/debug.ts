@@ -469,6 +469,33 @@ export function installDebugHook(
       };
     },
     m25Action: (kind) => session.m25Action(kind),
+    m34: () => {
+      const s = session.world.m34;
+      if (!s) return null;
+      return {
+        truck: s.truck
+          ? { x: s.truck.x / 256, z: s.truck.z / 256, state: s.truck.state, anchor: s.truck.anchor }
+          : null,
+        bai: s.bai?.mode ?? null,
+        vehicle: s.ledger.vehicle,
+        cases: s.cases
+          .filter((k) => k.ledger >= 0)
+          .map((k) => ({
+            custody: s.ledger.cases[k.ledger]!.custody,
+            seal: s.ledger.cases[k.ledger]!.seal,
+            racked: k.racked,
+            carrier: k.carrier,
+          })),
+        targets: s.targets.map((t) => ({ kind: t.kind, progress: t.progress, state: t.state })),
+        lights: s.lights,
+        parcel: s.parcel,
+        bikes: s.bikes.map((b) => ({ available: b.available, stability: b.stability })),
+        form: s.form,
+        log: { kind: s.log.kind, frame: s.log.frame },
+      };
+    },
+    setHoldForm: (form) => void (session.labHoldForm = form),
+    startBikeSections: (difficulty = 'medium') => session.startBikeSections(difficulty),
     encounter: () => {
       const w = session.world;
       const enc = w.encounter;

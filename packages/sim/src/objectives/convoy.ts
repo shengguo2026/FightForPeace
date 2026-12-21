@@ -117,9 +117,7 @@ export function stepTruck(
   t.x = dir > 0 ? Math.min(tx, t.x + t.speed) : Math.max(tx, t.x - t.speed);
   const span = to.x - from.x;
   t.z =
-    span === 0
-      ? fx(to.z)
-      : fx(from.z) + Math.trunc(((t.x - fx(from.x)) * (to.z - from.z)) / span);
+    span === 0 ? fx(to.z) : fx(from.z) + Math.trunc(((t.x - fx(from.x)) * (to.z - from.z)) / span);
   if (t.x !== tx) return;
   t.z = fx(to.z);
   t.anchor += 1;

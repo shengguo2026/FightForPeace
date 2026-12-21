@@ -26,17 +26,24 @@
  */
 import { fx } from '../math/fixed';
 import { ActionBit } from '../input/bits';
-import { type Fighter, type FrameInput, type Item, ItemState, MoveState, type World } from '../world/types';
+import {
+  type Fighter,
+  type FrameInput,
+  type Item,
+  ItemState,
+  MoveState,
+  type World,
+} from '../world/types';
 import type { ConvoyDef, EnemyProfile } from '../combat/types';
 import { WEAPONS } from '../combat/armory';
 import { ENEMIES } from '../combat/roster';
-import { enter, inReaction } from '../combat/reactions';
+import { inReaction } from '../combat/reactions';
 import { claim, heldItem, spawnItem } from '../combat/held';
 import { correctedRest, validRest } from '../combat/environment';
 import { ARENAS } from '../enemies/data';
 import { walkTo } from '../enemies/ai';
 import { HoldKind } from '../objectives/state';
-import { HOOK_TOOLS, OBJECTIVE_REACH_X, OBJECTIVE_REACH_Z } from '../objectives/units';
+import { OBJECTIVE_REACH_X, OBJECTIVE_REACH_Z } from '../objectives/units';
 import {
   Custody,
   FRAME,
@@ -243,7 +250,7 @@ function syncRack(world: World): void {
     item.state = ItemState.Ground;
     item.holder = 0;
     item.x = s.truck.x + fx(c.hatch + RACK_X[slot % 3]!);
-    item.z = s.truck.z - fx(4);
+    item.z = s.truck.z + fx(6);
     item.y = fx(RACK_Y[Math.min(1, Math.trunc(slot / 3))]!);
     slot += 1;
   }
@@ -639,7 +646,10 @@ export function stepCaseCarrier(world: World, f: Fighter, prof: EnemyProfile): b
 // --- the road-gang channels against the truck and the cases ----------------------------------
 
 /** A channel against the truck or a case can no longer do anything (it closes). */
-export function m34TargetLocked(world: World, d: { vehicle?: boolean; medcase?: boolean }): boolean {
+export function m34TargetLocked(
+  world: World,
+  d: { vehicle?: boolean; medcase?: boolean },
+): boolean {
   const s = world.m34;
   if (!s) return true;
   if (d.vehicle)
@@ -663,7 +673,10 @@ export function m34ChannelReady(world: World, d: { vehicle?: boolean }): boolean
 }
 
 /** Where a channel against the truck or the cases is worked (follows the truck). */
-export function m34ChannelSpot(world: World, d: { vehicle?: boolean; medcase?: boolean; x: number; z: number }): { x: number; z: number } {
+export function m34ChannelSpot(
+  world: World,
+  d: { vehicle?: boolean; medcase?: boolean; x: number; z: number },
+): { x: number; z: number } {
   const t = world.m34?.truck;
   const c = convoyOf(world);
   if (!t || !c) return { x: fx(d.x), z: fx(d.z) };
@@ -711,7 +724,11 @@ function stepBai(world: World, c: ConvoyDef, s: M34State): void {
   // The repair she goes to: the first open one (Interrupted or Ready).
   const open = c.repairs.findIndex((_, i) => s.targets[i]!.state !== 2);
   const done = c.repairs.findIndex(
-    (_, i) => s.targets[i]!.state === 2 && world.frame - s.log.frame < BAI_CHEER && s.log.kind === M34Event.HoldDone && s.log.a === i,
+    (_, i) =>
+      s.targets[i]!.state === 2 &&
+      world.frame - s.log.frame < BAI_CHEER &&
+      s.log.kind === M34Event.HoldDone &&
+      s.log.a === i,
   );
   if (moving) {
     // In the cab while the truck rolls (no body ever slides beside it).
@@ -721,10 +738,7 @@ function stepBai(world: World, c: ConvoyDef, s: M34State): void {
     return;
   }
   const working = s.hold.some((h) => h.target >= 0 && h.target < c.repairs.length);
-  const goal =
-    open >= 0
-      ? { x: t.x + fx(c.repairs[open]!.dx + BAI_BESIDE), z: t.z + fx(60) }
-      : cab;
+  const goal = open >= 0 ? { x: t.x + fx(c.repairs[open]!.dx + BAI_BESIDE), z: t.z + fx(60) } : cab;
   if (b.mode === BaiMode.Cab) {
     if (open < 0 && done < 0) return;
     // The short cut: she appears at the cab door climbing down.
@@ -745,7 +759,15 @@ function stepBai(world: World, c: ConvoyDef, s: M34State): void {
     baiMode(world, b, BaiMode.Cheer);
     return;
   }
-  if (world.bodies.some((e) => e.team === 'enemy' && !e.ko && Math.abs(e.x - b.x) <= fx(BAI_SHELTER) && Math.abs(e.z - b.z) <= fx(200))) {
+  if (
+    world.bodies.some(
+      (e) =>
+        e.team === 'enemy' &&
+        !e.ko &&
+        Math.abs(e.x - b.x) <= fx(BAI_SHELTER) &&
+        Math.abs(e.z - b.z) <= fx(200),
+    )
+  ) {
     baiMode(world, b, BaiMode.Shelter);
     return;
   }
@@ -782,12 +804,14 @@ export function bikeRecord(world: World, before: readonly BikeRec[] = []): BikeR
   const out: BikeRec[] = [];
   for (const r of p.riders) {
     const was = before[r.slot];
-    const lost = (was && !was.available) || r.state === 6 /* RiderState.OnFoot */ || r.stability <= 0;
+    const lost =
+      (was && !was.available) || r.state === 6 /* RiderState.OnFoot */ || r.stability <= 0;
     out[r.slot] = lost
       ? { available: false, stability: 0, parkedAt: -1 }
       : { available: true, stability: r.stability, parkedAt: 0 };
   }
-  for (let i = 0; i < out.length; i += 1) out[i] ??= before[i] ?? { available: true, stability: 0, parkedAt: -1 };
+  for (let i = 0; i < out.length; i += 1)
+    out[i] ??= before[i] ?? { available: true, stability: 0, parkedAt: -1 };
   return out;
 }
 
@@ -830,7 +854,10 @@ export function refusesUse(def: number): boolean {
 }
 
 /** The case's ledger custody and seal (for the Lab and the renderer). */
-export function caseState(world: World, ledger: number): { custody: number; seal: number; locked: boolean } | null {
+export function caseState(
+  world: World,
+  ledger: number,
+): { custody: number; seal: number; locked: boolean } | null {
   const c = world.m34?.ledger.cases[ledger];
   return c ? { custody: c.custody, seal: c.seal, locked: c.locked } : null;
 }

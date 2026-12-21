@@ -104,7 +104,9 @@ describe('M34b data and registry', () => {
     expect(RULES_VERSION).toBe('m34b');
     const ids = ARENAS.map((a) => a.id);
     const first = ids.indexOf('lab-m34-convoy-drive');
-    expect(first).toBeGreaterThan(ids.findLastIndex((id) => id.startsWith('rw-') || id.startsWith('reedwater.')));
+    expect(first).toBeGreaterThan(
+      ids.findLastIndex((id) => id.startsWith('rw-') || id.startsWith('reedwater.')),
+    );
     expect(ids.slice(first, first + 8)).toEqual([
       'lab-m34-convoy-drive',
       'lab-m34-six-cases',
@@ -122,7 +124,12 @@ describe('M34b data and registry', () => {
     }
     expect(WEAPONS[weaponIndex('medicine-case')]!.objective?.ledger).toBe('case');
     expect(WEAPONS[weaponIndex('relief-parcel')]!.objective?.ledger).toBe('none');
-    for (const id of ['ginger-chicken-congee', 'salted-plum-drink', 'sesame-peanut-cake', 'clinic-route-lunchbox'])
+    for (const id of [
+      'ginger-chicken-congee',
+      'salted-plum-drink',
+      'sesame-peanut-cake',
+      'clinic-route-lunchbox',
+    ])
       expect(WEAPONS[weaponIndex(id)]!.class).toBe('provision');
     // An ordinary weapon is not an objective item.
     expect(refusesUse(weaponIndex('tire-iron'))).toBe(false);
@@ -216,7 +223,10 @@ describe('objective items', () => {
     expect(carryingObjective(w, h)).toBe(true);
     // Walking pace only: no dash or jump, attacks do nothing.
     const x0 = h.x;
-    for (let i = 0; i < 30; i += 1) step(w, [{ ...IDLE, moveX: 1, held: ActionBit.Attack, pressed: ActionBit.Attack | ActionBit.Jump }]);
+    for (let i = 0; i < 30; i += 1)
+      step(w, [
+        { ...IDLE, moveX: 1, held: ActionBit.Attack, pressed: ActionBit.Attack | ActionBit.Jump },
+      ]);
     expect(h.state).not.toBe(MoveState.Air);
     expect(carryingObjective(w, h)).toBe(true);
     expect(h.x - x0).toBeGreaterThan(0);
@@ -322,7 +332,11 @@ describe('the snatch', () => {
     const w = lab('lab-m34-six-cases');
     const { carrier, ledger } = snatch(w);
     const f = w.bodies.find((b) => b.id === carrier)!;
-    for (let i = 0; i < 2000 && w.m34!.cases.find((c) => c.ledger === ledger)!.carrier !== 0; i += 1) {
+    for (
+      let i = 0;
+      i < 2000 && w.m34!.cases.find((c) => c.ledger === ledger)!.carrier !== 0;
+      i += 1
+    ) {
       put(w, 0, fx(1500), fx(700));
       idle(w, 1);
     }

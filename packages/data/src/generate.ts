@@ -2550,7 +2550,11 @@ export const ArenaSchema = T.Object(
               {
                 anchors: T.Array(
                   T.Object(
-                    { x: PxI, z: T.Integer({ minimum: 0, maximum: 2000 }), secure: T.Optional(T.Boolean()) },
+                    {
+                      x: PxI,
+                      z: T.Integer({ minimum: 0, maximum: 2000 }),
+                      secure: T.Optional(T.Boolean()),
+                    },
                     { additionalProperties: false },
                   ),
                   { minItems: 1, maxItems: 8 },
@@ -3256,7 +3260,8 @@ function medicineRoadProblems(a: ArenaYaml): string[] {
     if (a.recovery) out.push(`${a.id}: a recovery node needs the clinic truck`);
     return out;
   }
-  for (const p of c.anchors) if (p.x > a.width) out.push(`${a.id}: a convoy anchor leaves the arena`);
+  for (const p of c.anchors)
+    if (p.x > a.width) out.push(`${a.id}: a convoy anchor leaves the arena`);
   const legs = c.legs ?? [];
   if (legs.length !== c.anchors.length - 1)
     out.push(`${a.id}: the convoy has one leg between each pair of anchors`);

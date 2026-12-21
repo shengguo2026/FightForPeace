@@ -59,7 +59,12 @@ import {
   showcaseOptions,
   type ShowcaseDef,
   type M33State,
+  bikeRecord,
+  carryingObjective,
+  holdSpots,
+  m34Hint,
 } from '@ffp/sim';
+import type { M34Snapshot } from './scenes/m34View';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 /** M19: Marek's mounted intercept and the greenhouse room it leads into. */
@@ -67,6 +72,8 @@ export const INTERCEPT = 'marek-intercept';
 export const MAREK_ROOM = 'boss-marek';
 /** Frames the intercept's result stays on screen before Marek's room opens. */
 const CHAIN_FRAMES = 150;
+/** M34b: the two bike sections the Lab chains (the second follows the first, §10.1). */
+const BIKE_SECTIONS = ['broken-road-track', 's4-broken-road'] as const;
 import {
   DEFAULT_GAMEPAD,
   DEFAULT_KEYBOARD_P1,
@@ -121,6 +128,8 @@ export interface RenderSnapshot {
   objectives: ObjectivesSnapshot | null;
   /** M33a Reedwater state (custody, Ledger, zones, escapes, the gate), or null. */
   m33: M33State | null;
+  /** M34b Medicine Road state (truck, cases, holds, Ledger) with its hold spots, or null. */
+  m34: M34Snapshot | null;
 }
 
 export interface ObjectivesSnapshot {
@@ -278,7 +287,7 @@ export class GameSession {
     beat = 0,
     extra: Pick<
       WorldOptions,
-      'loadouts' | 'cheats' | 'heroes' | 'steeringAssist' | 'intercept' | 'aids'
+      'loadouts' | 'cheats' | 'heroes' | 'steeringAssist' | 'intercept' | 'aids' | 'bikes'
     > = {},
     seed = this.seed,
   ): void {
@@ -307,7 +316,13 @@ export class GameSession {
               ...extra,
             })
           : arena
-            ? createWorld(seed, { arena, difficulty, ...carryOver(this.world), ...extra })
+            ? createWorld(seed, {
+                arena,
+                difficulty,
+                holdForm: this.labHoldForm,
+                ...carryOver(this.world),
+                ...extra,
+              })
             : this.labWorld();
     // The heroes carry over from the previous world unless the caller chose them.
     if (!extra.heroes)
@@ -347,6 +362,7 @@ export class GameSession {
     }
     if (!paused) this.alpha = alpha;
     this.chainIntercept();
+    this.chainBikes();
     this.noteBeat();
     return {
       frame: this.world.frame,
@@ -383,6 +399,39 @@ export class GameSession {
     const cheats = this.world.cheats;
     this.startArena(MAREK_ROOM, difficulty, 0, {
       intercept: p.marek,
+      cheats: { hero: [cheats.hero[0] ?? 0, cheats.hero[1] ?? 0], session: cheats.session },
+    });
+  }
+
+  /** M34b Lab: the hold form of the Medicine Road rooms (HoldForm: 0 hold, 1 toggle, 2 reduced). */
+  labHoldForm = 0;
+  /** M34b Lab: the second bike section follows the first (Two Bike Sections). */
+  private bikeChain: string | null = null;
+
+  /**
+   * M34b Lab (§10.1): *Two Bike Sections* rides the Broken-Road Test Track, then the Stage 4
+   * Broken Road straight after it, each hero's bike carried over with its exact Stability
+   * (a bike at zero is lost for the run and its rider finishes on foot).
+   */
+  startBikeSections(difficulty = 'medium'): void {
+    this.bikeChain = BIKE_SECTIONS[1];
+    this.startArena(BIKE_SECTIONS[0], difficulty);
+  }
+
+  private chainBikes(): void {
+    const next = this.bikeChain;
+    const p = this.world.pursuit;
+    if (!next || this.world.run) return;
+    if (!p || CORRIDORS[p.corridor]?.id !== BIKE_SECTIONS[0]) {
+      this.bikeChain = null;
+      return;
+    }
+    if (p.phase !== PursuitPhase.Complete || this.world.frame - p.phaseFrame < CHAIN_FRAMES) return;
+    this.bikeChain = null;
+    const difficulty = DIFFICULTIES[p.difficulty]?.id ?? 'medium';
+    const cheats = this.world.cheats;
+    this.startArena(next, difficulty, 0, {
+      bikes: bikeRecord(this.world),
       cheats: { hero: [cheats.hero[0] ?? 0, cheats.hero[1] ?? 0], session: cheats.session },
     });
   }
@@ -478,6 +527,25 @@ export class GameSession {
       shared: this.world.shared ?? null,
       objectives: this.objectivesSnapshot(),
       m33: this.world.m33 ?? null,
+      m34: this.m34Snapshot(),
+    };
+  }
+
+  /** M34b: the Medicine Road state, its hold spots and the Lab hints over each hero. */
+  private m34Snapshot(): M34Snapshot | null {
+    const w = this.world;
+    if (!w.m34 || !w.encounter) return null;
+    return {
+      state: w.m34,
+      spots: holdSpots(w),
+      hints: w.bodies
+        .filter((f) => f.team === 'hero' && !f.ko && !w.run)
+        .map((f) => ({
+          x: f.x,
+          z: f.z,
+          hint: f.state === MoveState.Channel ? 0 : m34Hint(w, f),
+          carrying: carryingObjective(w, f),
+        })),
     };
   }
 

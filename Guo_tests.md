@@ -3106,3 +3106,56 @@ M34a is the frame only: the mission cannot be played yet (M34b to M34d). Turn th
 15. **Earlier content unchanged:** a Reedwater beat and a Stage 5 beat look and sound as before.
 
 Write down any picture that is wrong or missing, any line that reads wrong, any music section in a wrong key or tempo, and any size in the line-up that looks off.
+
+## M34b · The Medicine Road convoy in the Combat Lab (0.34.1)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-tjc8ai
+git pull origin claude/project-thread-tjc8ai
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+M34b builds the convoy systems in the Lab only; the road gang is M34c and the playable mission M34d. The Lab's dummies stand in for the road gang. Open `http://localhost:5173/?lab`, pick the room in the Lab's **Arena** list and press **Restart**. Interact is your Grab key (J on the default keyboard).
+
+1. **Version:** the corner shows 0.34.1.
+2. **Convoy Drive:** walk beside the clinic truck. After two seconds it drives to the next anchor and stops there, then goes on. Stand far behind it: it stops and shows *Waiting for the escort*. Walk a dummy (or let one walk) near it: it stops and shows *Stopped: road not clear*. It never pushes you. Bai Jing stays in the cab while it drives. The truck rolls on its drive pictures and stands on its condition picture when parked.
+3. **Six Cases:** the six cases sit in the rack beside the truck and cannot be picked up. The Ledger panel (upper right) lists all six as *Secured · Intact*. Wait for a dummy to work the rack spot (*Lifting a case from the rack*): it runs off with a case (*Case snatched!*, that case *Displaced*).
+   - Hit it before it reaches the room edge: it drops the case (*Case dropped, seal intact*). Grab the case: *Recovered*.
+   - Let another one reach the edge: the case appears at the right end of the room, *Scuffed*.
+4. **Carrying:** with a case in your hands you only walk (no run, dash, jump, attack, guard). Your hero holds it on the carry pictures and walks with the carry walk. Press Interact away from the truck: you set it down in front of you. Stand at the ring by the side hatch (*Side hatch: rack the case*) and press Interact: the case goes back into the rack. Get hit while carrying: the case is set down on the floor beside you.
+5. **Wheel Repair:** stand in the ring behind the truck (*Repair the truck*) and hold Interact. Your hero kneels with the cross wrench, and Bai Jing climbs down and works beside you. Let go halfway: the bar keeps its progress. Let a dummy hit you during the hold: the hold pauses (*Paused*), the Ledger counts one interruption, and holding again continues from where it stopped. When the bar is full the panel says *Completed*. Pick up the Tire Iron first in a fresh try: the hold takes half as long.
+6. **Cargo Frame:** wait for the dummy's mallet swing at the truck (*Swinging a mallet at the truck*); the truck becomes *Damaged* and shows its damaged picture. Hold Interact at the frame ring (your hero uses the lever): *Completed*, and the truck becomes *Stabilized*. No later swing can damage it.
+7. **Road Clearance:** the truck stops at the barrier (*Stopped: road not clear*). Hold Interact in *Clear the road* (your hero heaves at the barrier): the barrier shows *Being Cleared*, then *Reopened*, and the truck drives on. In a fresh try, use the winch post ring instead (*Winch post: clear by hand (slower)*): it takes longer and needs no tool.
+8. **Tunnel Lights:** the room is dark. Hold Interact at the *Tunnel lights panel*: the room brightens.
+9. **Beacon and Parcel:** hold Interact at *Restart the beacon*: the bar fills in three segments and the beacon lights. Pick up the relief parcel, carry it to the health-post locker (*Deliver the parcel*) and hold Interact: the locker opens with the parcel inside.
+10. **Hold forms:** in the Lab's *Medicine Road* panel set **Hold form** to *Toggle*, restart a hold room: one press starts the hold, a second press stops it. Set *Reduced input*: one press runs the hold to the end on its own.
+11. **Outfit:** set **Outfit** to *Base*: the founders carry and work in their base clothes; back to *Stage 3*. Try each of the seven heroes (Mountain, River, Wind, Fire, Lin Lan, Sheng Guo, Liang Zhen): each carries and works on its own pictures at its own height.
+12. **Two Bike Sections:** press **Two Bike Sections** in the panel. You ride the Broken-Road Test Track; when it ends the Broken Road starts with each bike at the Stability it ended with. In co-op, let one bike reach zero in the first section: that hero starts the second section on foot.
+13. **Pantry:** pick up each of the four provisions (congee, plum drink, sesame-peanut cake, lunchbox); each shows its own picture and heals or fills as named.
+14. **Co-op:** join Player 2 in Six Cases and both press Interact at the same dropped case: Player 1 gets it.
+15. **Languages:** in Deutsch and 简体中文 the room names, ring labels, drive states, Ledger panel and call-outs are translated.
+16. **Earlier content unchanged:** a Reedwater room and a Stage 5 beat play as before.
+
+Write down any ring without a label, any picture that is missing or at the wrong size, and any hold that resets or does not finish.

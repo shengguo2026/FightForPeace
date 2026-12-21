@@ -17,11 +17,21 @@ import { labAmbience, labListen } from '../media/director';
 import { MedicineRoadBriefing } from '../shell/screens/MedicineRoadBriefing';
 import { t, type TextId } from '../text/i18n';
 import type { PlayerView } from './labState';
+import { setLabOutfit } from '../scenes/artPlan';
 
 /** The record the coda is played with, the open sequence, and the briefing preview. */
 const record = signal(MR_LAB_RECORDS[0]!.id);
 const playing = signal<{ def: CinematicDef; state?: StoryState } | null>(null);
 const briefing = signal(false);
+/** M34b: the hold form and outfit of the lab-m34 rooms. */
+const holdForm = signal(0);
+const outfit = signal<'s3' | 'base'>('s3');
+
+/** M34b: what the panel asks of the game session (set by app.ts). */
+export const mrLabHooks: { setHoldForm: (form: number) => void; startBikes: () => void } = {
+  setHoldForm: () => {},
+  startBikes: () => {},
+};
 
 const blurred = (run: () => void) => (e: Event) => {
   (e.target as HTMLElement).blur();
@@ -63,7 +73,40 @@ export function MedicineRoadPanel({ players }: { players: PlayerView[] }) {
         pointerEvents: 'auto',
       }}
     >
-      <div>Medicine Road stills · music</div>
+      <div>{t('lab.m34.title')} · convoy (M34b)</div>
+      <label style={{ display: 'block', margin: '2px 0' }}>
+        {t('lab.m34.form')}{' '}
+        <select
+          data-testid="mr-hold-form"
+          value={String(holdForm.value)}
+          onChange={(e) => {
+            const el = e.target as HTMLSelectElement;
+            holdForm.value = Number(el.value);
+            mrLabHooks.setHoldForm(holdForm.value);
+            el.blur();
+          }}
+        >
+          {[0, 1, 2].map((f) => (
+            <option value={String(f)}>{t(`lab.m34.form.${f}` as TextId)}</option>
+          ))}
+        </select>{' '}
+        {t('lab.m34.outfit')}{' '}
+        <select
+          data-testid="mr-outfit"
+          value={outfit.value}
+          onChange={(e) => {
+            const el = e.target as HTMLSelectElement;
+            outfit.value = el.value === 'base' ? 'base' : 's3';
+            setLabOutfit(outfit.value);
+            el.blur();
+          }}
+        >
+          <option value="s3">{t('lab.m34.outfit.s3')}</option>
+          <option value="base">{t('lab.m34.outfit.base')}</option>
+        </select>
+      </label>
+      <div>{button(t('lab.m34.bikes'), 'mr-bikes', () => mrLabHooks.startBikes())}</div>
+      <div style={{ marginTop: '4px' }}>Medicine Road stills · music</div>
       <label style={{ display: 'block', margin: '2px 0' }}>
         record{' '}
         <select

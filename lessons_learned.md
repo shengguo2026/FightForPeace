@@ -867,6 +867,20 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** the truck is fitted to 1.75 adult heights tall (518 px, about 750 px long); the two ride sheets got size fixes (1.2 and 1.136) that match the hero bike's rider and bike length.
 - **Rule:** fit a vehicle by the height of a person beside it (a door, a driver, a cab roof), then report the length it ends at, and check every mounted sheet against the hero mount of the same kind, not only against the standing idle.
 
+### AD3 · Each new hero sheet is fitted from its own standing cell, not given the idle's scale
+
+- **What happened:** M34a gave Mountain's carry sheet the scale of his Stage 3 idle. That only works while both sheets are drawn at the same size. The B2 carry, carry-walk and work sheets stand 394 to 403 px, Lin Lan's older sheets about 470 px, and Wind's idle is drawn smaller than the others, so one shared scale would have put Lin's carry about 15 % short and Wind's about 13 % tall.
+- **Caught:** the M34b import (`tools/art/import_medicineroad.py --only=m34b`), by measuring every new cell against the drawn idle before writing the test.
+- **Fix:** each sheet is fitted from a standing cell (carry stance, walk cell 0, the all-clear signal, standing back after a restraint) to the drawn height of its own outfit's idle. `packages/platform/test/m34b.test.ts` checks every standing cell of every look within 3 %.
+- **Rule:** fit every new hero sheet from one of its own standing cells to the drawn idle height of the same outfit, and test the standing cells, not only the reference cell.
+
+### AD4 · Decimal YAML values must become whole numbers before they meet fixed point
+
+- **What happened:** the convoy legs give the truck's speed as 1.8 px per frame. `fx(1.8)` is 460.8, which the simulation used as a position step, and the state encoder threw "i32 out of range" a few seconds into the convoy room.
+- **Caught:** `packages/sim/test/m34b-scenes.test.ts` (every room run headless for 30 s), before any browser run.
+- **Fix:** the speed is truncated to a whole fixed-point step (`Math.trunc(fx(leg.speed))`).
+- **Rule:** any data value that may be a decimal is truncated or rounded the moment it becomes fixed point, and every new room is run headless (the scenes test) before it is looked at.
+
 ## AE · Codex refused image prompts (Reedwater and Stage 6)
 
 ### AE1 · Prompts with weapons and fight moves were blocked by Codex's safety filter

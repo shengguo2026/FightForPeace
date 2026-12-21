@@ -52,3 +52,37 @@ test('no Medicine Road line shows anyone ill or hurt, or names a key', () => {
       expect(v, k).not.toMatch(/\b(Space|Enter|Shift|Esc|Escape)\b|\bpress\b/i);
     }
 });
+
+test('M34b: every Lab room, hold, channel spot, drive state and Ledger word is written', async () => {
+  const { ARENAS, HoldKind } = await import('../../packages/sim/src/index');
+  const { M34B_DE, M34B_EN, M34B_ZH } = await import('../../apps/game/src/text/strings.m34b');
+  const en = Object.keys(M34B_EN).sort();
+  expect(Object.keys(M34B_ZH).sort()).toEqual(en);
+  expect(Object.keys(M34B_DE).sort()).toEqual(en);
+  const kinds: Record<string, number> = {
+    clear: HoldKind.Clear,
+    lights: HoldKind.Lights,
+    beacon: HoldKind.Beacon,
+    deliver: HoldKind.Deliver,
+  };
+  const keys = new Set<string>(['m34.hold.fallback', 'm34.hold.rack', 'm34.carry']);
+  for (const a of ARENAS.filter((x) => x.id.startsWith('lab-m34-'))) {
+    keys.add(`arena.${a.id}.name`);
+    if (a.convoy?.repairs.length)
+      keys.add(`m34.hold.${HoldKind.Repair}`).add(`m34.hint.${HoldKind.Repair}`);
+    for (const r of a.convoy?.repairs ?? []) keys.add(`m34.repair.${r.id}`);
+    for (const h of a.holds ?? [])
+      keys.add(`m34.hold.${kinds[h.kind]}`).add(`m34.hint.${kinds[h.kind]}`);
+    for (const c of a.objectives?.channels ?? [])
+      for (const s of ['', '.wait', '.done', '.closed']) keys.add(`m25.channel.${c.kind}${s}`);
+  }
+  for (const d of [0, 1, 2, 3]) keys.add(`m34.drive.${d}`);
+  for (const k of keys)
+    for (const cat of [baseCatalog(), CATALOGS['zh-CN']!, CATALOGS.de!])
+      expect(cat[k], k).toBeTruthy();
+  for (const cat of [M34B_EN, M34B_ZH, M34B_DE] as Record<string, string>[])
+    for (const [k, v] of Object.entries(cat)) {
+      expect(v, k).not.toMatch(/blood|bleed|wound|dying|血|伤口|垂死|Blut|Wunde|sterbend/i);
+      expect(v, k).not.toMatch(/\b(Space|Enter|Shift|Esc|Escape)\b|\bpress\b/i);
+    }
+});

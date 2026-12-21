@@ -15,9 +15,11 @@ import {
   fx,
   kitOf,
   phaseOf,
+  HoldKind,
+  Custody,
 } from '@ffp/sim';
 import type { AssetRegistry, SheetMeta } from './registry';
-import type { M33State, ObjectiveState, ArenaObjectivesDef } from '@ffp/sim';
+import type { M33State, M34State, ObjectiveState, ArenaObjectivesDef } from '@ffp/sim';
 
 /**
  * Sprite-sheet poses (M6 first real art). Every sheet is a 3x2 grid of square cells, cell
@@ -418,6 +420,14 @@ const RW_FOOD_HELD: Record<string, HeldProp> = {
   'citrus-barley-tea': { sheet: 'prop.rw-food', cell: 1, ...FOOD_GRIP },
   'peanut-sesame-crisp': { sheet: 'prop.rw-food', cell: 2, ...FOOD_GRIP },
   'reedwater-lunchbox': { sheet: 'prop.rw-food', cell: 5, ...FOOD_GRIP },
+};
+
+/** M34b: Medicine Road provisions carried in hand (prop.mr-food: 0 congee, 1 drink, 2 cakes, 5 box). */
+const MR_FOOD_HELD: Record<string, HeldProp> = {
+  'ginger-chicken-congee': { sheet: 'prop.mr-food', cell: 0, ...FOOD_GRIP },
+  'salted-plum-drink': { sheet: 'prop.mr-food', cell: 1, ...FOOD_GRIP },
+  'sesame-peanut-cake': { sheet: 'prop.mr-food', cell: 2, ...FOOD_GRIP },
+  'clinic-route-lunchbox': { sheet: 'prop.mr-food', cell: 5, ...FOOD_GRIP },
 };
 
 /** M31a: Stage 4 provisions carried in hand (prop.s4-food cells). */
@@ -1218,6 +1228,63 @@ export function m33View(
   return { restraining, custody, working, disrupted, gate: m33.gate };
 }
 
+/**
+ * M34b: the Medicine Road view of a frame. `work` maps a hero working a hold to its pose:
+ * a WORK cell (0–1 the cross wrench, 2 the frame lever, 3 the barrier heave, 4 the panel
+ * switch, 5 the all-clear signal) or a CARGO cell plus 10 (12 setting a case in the rack,
+ * 13 handing the parcel over). `cases` maps a case or parcel item id to its PROP-MR-CASES
+ * cell (0 secured, 1 displaced, 2 recovered, 5 the parcel).
+ */
+export interface M34View {
+  work: ReadonlyMap<number, number>;
+  cases: ReadonlyMap<number, number>;
+}
+
+/** WORK cells by hold kind (the wheel repair turns the wrench between cells 0 and 1). */
+const WORK_OF: Partial<Record<number, number>> = {
+  [HoldKind.Clear]: 3,
+  [HoldKind.Lights]: 4,
+  [HoldKind.Beacon]: 4,
+};
+
+/** Builds the M34 view of a frame (null when the room has no M34 state). */
+export function m34View(
+  m34: M34State | null | undefined,
+  bodies: readonly Fighter[],
+  frame: number,
+  frameRepair: (target: number) => boolean = () => false,
+): M34View | null {
+  if (!m34) return null;
+  const work = new Map<number, number>();
+  for (const f of bodies) {
+    if (f.team !== 'hero' || f.state !== MoveState.Channel) continue;
+    const h = m34.hold[f.slot];
+    if (!h || h.target === -1) continue;
+    if (h.target === -2) {
+      work.set(f.id, 12);
+      continue;
+    }
+    const kind = m34.targets[h.target]?.kind ?? HoldKind.None;
+    if (kind === HoldKind.Repair)
+      work.set(f.id, frameRepair(h.target) ? 2 : Math.floor(frame / 12) % 2);
+    else if (kind === HoldKind.Deliver) work.set(f.id, 13);
+    else work.set(f.id, WORK_OF[kind] ?? 5);
+  }
+  const cases = new Map<number, number>();
+  for (const k of m34.cases) {
+    if (k.ledger < 0) {
+      cases.set(k.item, 5);
+      continue;
+    }
+    const c = m34.ledger.cases[k.ledger];
+    cases.set(
+      k.item,
+      c?.custody === Custody.Displaced ? 1 : c?.custody === Custody.Recovered ? 2 : 0,
+    );
+  }
+  return { work, cases };
+}
+
 /** M33a: frames per RESTRAIN cell (the 90-frame restraint shows cells 0 to 3). */
 const RESTRAIN_CELL_FRAMES = 23;
 /** M33a: the Reedwater kits and their custody kind. */
@@ -1391,6 +1458,13 @@ export class SpritePicker {
     this.m33 = view;
   }
 
+  private m34: M34View | null = null;
+
+  /** M34b: the hold and case view of this frame (null outside Medicine Road rooms). */
+  setM34(view: M34View | null): void {
+    this.m34 = view;
+  }
+
   /**
    * The heroes' outfit (M27): 's3' dresses them in the Stage 3 outfit, which the Stage 3
    * weapon and horse sheets are drawn in. A hero sheet with an S3 redraw
@@ -1462,6 +1536,25 @@ export class SpritePicker {
         s('restrain', Math.min(3, Math.floor(f.stateFrame / RESTRAIN_CELL_FRAMES))) ??
         s('breaker-pickup', 4)
       );
+    // M34b: a Medicine Road hold (WORK by kind; the rack and the locker on CARGO).
+    const work = f.state === MoveState.Channel ? this.m34?.work.get(f.id) : undefined;
+    if (work !== undefined)
+      return (
+        (work >= 10 ? s('cargo', work - 10) : s('work', work)) ??
+        s('breaker-pickup', 4) ??
+        s('idle', 0)
+      );
+    // M34b: a case or the relief parcel in both hands (CARGO: 0 lift, 1 carry stance;
+    // CARGO-WALK: the six-cell carry walk at walking pace).
+    if (weapon?.class === 'objective') {
+      if (f.state === MoveState.Pickup) return s('cargo', 0) ?? s('idle', 0);
+      if (f.state === MoveState.Walk)
+        return (
+          s('cargo-walk', loop(meta('cargo-walk'), frame, 10)) ??
+          s('walk', loop(meta('walk'), frame, 10))
+        );
+      if (f.state === MoveState.Idle) return s('cargo', 1) ?? s('idle', 0);
+    }
     switch (f.state) {
       case MoveState.Attack: {
         const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
@@ -2160,6 +2253,13 @@ export class SpritePicker {
     const weapon = f.wkit >= 0 ? WEAPONS[f.wkit] : undefined;
     if (f.team !== 'hero' || !hero || !weapon) return null;
     const base = `hero.${hero.id}.sheet`;
+    // M34b: the CARGO sheets draw the case in both hands; a hero without them holds the
+    // picture of the case (or the parcel) in front of the chest.
+    if (weapon.class === 'objective') {
+      if (this.has(`${base}.cargo`) || !this.has('prop.mr-cases')) return null;
+      const cell = weapon.objective?.ledger === 'none' ? 5 : 0;
+      return { sheet: 'prop.mr-cases', cell, scale: 0.3, angle: 0, dx: 50, dy: 190 };
+    }
     if (weapon.id === 'workstaff' && !this.has(`${base}.staff-a`) && this.has('prop.workstaff'))
       return { sheet: 'prop.workstaff', cell: 1, scale: 0.9, angle: 0.5, dx: 30, dy: 170 };
     if (weapon.id === 'handwheel' && !this.has(`${base}.handwheel`) && this.has('prop.handwheel'))
@@ -2169,7 +2269,8 @@ export class SpritePicker {
       S3_FOOD_HELD[weapon.id] ??
       S4_FOOD_HELD[weapon.id] ??
       S5_FOOD_HELD[weapon.id] ??
-      RW_FOOD_HELD[weapon.id];
+      RW_FOOD_HELD[weapon.id] ??
+      MR_FOOD_HELD[weapon.id];
     if (food && this.has(food.sheet)) {
       // Guo 2026-12-01: held in the lead fist (not floating at the chest), and swung in the
       // back hand while walking.
@@ -2287,6 +2388,19 @@ export class SpritePicker {
     };
     const rw = RW_ITEM[def.id];
     if (rw && this.has(rw.sheet)) return rw;
+    // M34b Medicine Road: the cases by custody and the parcel (PROP-MR-CASES: 0 secured, 1
+    // displaced, 2 recovered, 5 the parcel) and the provisions (PROP-MR-FOOD: 0 congee,
+    // 1 plum drink, 2 cakes, 5 the closed lunchbox).
+    const MR_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'medicine-case': { sheet: 'prop.mr-cases', cell: this.m34?.cases.get(item.id) ?? 0 },
+      'relief-parcel': { sheet: 'prop.mr-cases', cell: 5 },
+      'ginger-chicken-congee': { sheet: 'prop.mr-food', cell: 0 },
+      'salted-plum-drink': { sheet: 'prop.mr-food', cell: 1 },
+      'sesame-peanut-cake': { sheet: 'prop.mr-food', cell: 2 },
+      'clinic-route-lunchbox': { sheet: 'prop.mr-food', cell: 5 },
+    };
+    const mr = MR_ITEM[def.id];
+    if (mr && this.has(mr.sheet)) return mr;
     return null;
   }
 }

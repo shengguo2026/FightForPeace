@@ -38,10 +38,47 @@ arenas:
       items:
         - { weapon: ginger-chicken-congee, x: 2000, z: 940 }
       breakables:
-        - { x: 3200, z: 690, hw: 70, hd: 24, h: 130, thresholds: [60, 120, 180], tags: [mr-viaduct-0], property: expendable }
-        - { x: 4300, z: 690, hw: 50, hd: 30, h: 120, thresholds: [40, 80, 120], tags: [mr-viaduct-1], property: expendable }
-        - { x: 4700, z: 960, hw: 70, hd: 16, h: 110, thresholds: [40, 80, 120], tags: [mr-viaduct-2], property: expendable }
-        - { x: 6000, z: 680, hw: 90, hd: 14, h: 100, thresholds: [400, 800, 1200], tags: [mr-viaduct-3], property: protected, unbreakable: true }
+        - {
+            x: 3200,
+            z: 690,
+            hw: 70,
+            hd: 24,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-viaduct-0],
+            property: expendable,
+          }
+        - {
+            x: 4300,
+            z: 690,
+            hw: 50,
+            hd: 30,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [mr-viaduct-1],
+            property: expendable,
+          }
+        - {
+            x: 4700,
+            z: 960,
+            hw: 70,
+            hd: 16,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-viaduct-2],
+            property: expendable,
+          }
+        - {
+            x: 6000,
+            z: 680,
+            hw: 90,
+            hd: 14,
+            h: 100,
+            thresholds: [400, 800, 1200],
+            tags: [mr-viaduct-3],
+            property: protected,
+            unbreakable: true,
+          }
     waves:
       - enemies:
           - { kit: recruit, x: 3300, z: 900 }
@@ -60,18 +97,82 @@ arenas:
         - { x: 1500, z: 730, secure: true }
       hatch: -40
       cases:
-        [case.medicine-1, case.medicine-2, case.diagnostic-1, case.diagnostic-2, case.supply-1, case.supply-2]
+        [
+          case.medicine-1,
+          case.medicine-2,
+          case.diagnostic-1,
+          case.diagnostic-2,
+          case.supply-1,
+          case.supply-2,
+        ]
     recovery: { x: 2950, z: 900 }
     scenery:
       breakables:
-        - { x: 420, z: 700, hw: 50, hd: 30, h: 110, thresholds: [40, 80, 120], tags: [mr-yard-0], property: expendable, fragment: timber-board }
-        - { x: 2300, z: 690, hw: 70, hd: 30, h: 100, thresholds: [60, 120, 180], tags: [mr-yard-2], property: expendable }
-        - { x: 2700, z: 960, hw: 70, hd: 16, h: 110, thresholds: [40, 80, 120], tags: [mr-yard-3], property: expendable }
-        - { x: 3150, z: 700, hw: 60, hd: 30, h: 160, thresholds: [400, 800, 1200], tags: [mr-yard-4], property: protected, unbreakable: true }
-        - { x: 260, z: 960, hw: 60, hd: 30, h: 170, thresholds: [60, 120, 180], tags: [mr-yard-5], property: expendable }
+        - {
+            x: 420,
+            z: 700,
+            hw: 50,
+            hd: 30,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-yard-0],
+            property: expendable,
+            fragment: timber-board,
+          }
+        - {
+            x: 2300,
+            z: 690,
+            hw: 70,
+            hd: 30,
+            h: 100,
+            thresholds: [60, 120, 180],
+            tags: [mr-yard-2],
+            property: expendable,
+          }
+        - {
+            x: 2700,
+            z: 960,
+            hw: 70,
+            hd: 16,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-yard-3],
+            property: expendable,
+          }
+        - {
+            x: 3150,
+            z: 700,
+            hw: 60,
+            hd: 30,
+            h: 160,
+            thresholds: [400, 800, 1200],
+            tags: [mr-yard-4],
+            property: protected,
+            unbreakable: true,
+          }
+        - {
+            x: 260,
+            z: 960,
+            hw: 60,
+            hd: 30,
+            h: 170,
+            thresholds: [60, 120, 180],
+            tags: [mr-yard-5],
+            property: expendable,
+          }
     objectives:
       channels:
-        - { target: case, kind: snatch, x: 1460, z: 790, tell: 180, start: 240, cooldown: 300, kits: [recruit], role: casesnatch }
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 240,
+            cooldown: 300,
+            kits: [recruit],
+            role: casesnatch,
+          }
     waves:
       - enemies:
           - { kit: recruit, x: 2400, z: 820 }
@@ -96,7 +197,17 @@ arenas:
         - { weapon: tire-iron, x: 900, z: 940 }
     objectives:
       channels:
-        - { target: vehicle, kind: mallet, x: 1600, z: 790, tell: 180, start: 600, cooldown: 240, kits: [recruit], role: roadbuilder }
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 600,
+            cooldown: 240,
+            kits: [recruit],
+            role: roadbuilder,
+          }
     waves:
       - enemies:
           - { kit: recruit, x: 2500, z: 820 }
@@ -116,7 +227,17 @@ arenas:
       driver: true
     objectives:
       channels:
-        - { target: vehicle, kind: mallet, x: 1600, z: 790, tell: 180, start: 180, cooldown: 240, kits: [recruit], role: roadbuilder }
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 180,
+            cooldown: 240,
+            kits: [recruit],
+            role: roadbuilder,
+          }
     waves:
       - enemies:
           - { kit: recruit, x: 2500, z: 820 }
@@ -147,10 +268,49 @@ arenas:
       items:
         - { weapon: tire-iron, x: 1450, z: 940 }
       breakables:
-        - { x: 2500, z: 690, hw: 80, hd: 14, h: 110, thresholds: [40, 80, 120], tags: [mr-forest-0], property: expendable, fragment: timber-board }
-        - { x: 2900, z: 960, hw: 50, hd: 30, h: 100, thresholds: [60, 120, 180], tags: [mr-forest-2], property: expendable }
-        - { x: 3400, z: 690, hw: 20, hd: 20, h: 150, thresholds: [400, 800, 1200], tags: [mr-forest-3], property: protected, unbreakable: true }
-        - { x: 3650, z: 940, hw: 90, hd: 40, h: 120, thresholds: [400, 800, 1200], tags: [mr-forest-4], property: protected, unbreakable: true }
+        - {
+            x: 2500,
+            z: 690,
+            hw: 80,
+            hd: 14,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-forest-0],
+            property: expendable,
+            fragment: timber-board,
+          }
+        - {
+            x: 2900,
+            z: 960,
+            hw: 50,
+            hd: 30,
+            h: 100,
+            thresholds: [60, 120, 180],
+            tags: [mr-forest-2],
+            property: expendable,
+          }
+        - {
+            x: 3400,
+            z: 690,
+            hw: 20,
+            hd: 20,
+            h: 150,
+            thresholds: [400, 800, 1200],
+            tags: [mr-forest-3],
+            property: protected,
+            unbreakable: true,
+          }
+        - {
+            x: 3650,
+            z: 940,
+            hw: 90,
+            hd: 40,
+            h: 120,
+            thresholds: [400, 800, 1200],
+            tags: [mr-forest-4],
+            property: protected,
+            unbreakable: true,
+          }
     waves:
       - enemies:
           - { kit: recruit, x: 2600, z: 820 }
@@ -167,10 +327,47 @@ arenas:
       - { kind: lights, id: lighting-panel, x: 900, z: 700, need: 120 }
     scenery:
       breakables:
-        - { x: 1500, z: 690, hw: 60, hd: 30, h: 130, thresholds: [60, 120, 180], tags: [mr-tunnel-0], property: expendable }
-        - { x: 1900, z: 960, hw: 80, hd: 14, h: 100, thresholds: [40, 80, 120], tags: [mr-tunnel-1], property: expendable }
-        - { x: 2300, z: 700, hw: 50, hd: 30, h: 100, thresholds: [40, 80, 120], tags: [mr-tunnel-2], property: expendable }
-        - { x: 2650, z: 680, hw: 60, hd: 20, h: 170, thresholds: [400, 800, 1200], tags: [mr-tunnel-3], property: protected, unbreakable: true }
+        - {
+            x: 1500,
+            z: 690,
+            hw: 60,
+            hd: 30,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-tunnel-0],
+            property: expendable,
+          }
+        - {
+            x: 1900,
+            z: 960,
+            hw: 80,
+            hd: 14,
+            h: 100,
+            thresholds: [40, 80, 120],
+            tags: [mr-tunnel-1],
+            property: expendable,
+          }
+        - {
+            x: 2300,
+            z: 700,
+            hw: 50,
+            hd: 30,
+            h: 100,
+            thresholds: [40, 80, 120],
+            tags: [mr-tunnel-2],
+            property: expendable,
+          }
+        - {
+            x: 2650,
+            z: 680,
+            hw: 60,
+            hd: 20,
+            h: 170,
+            thresholds: [400, 800, 1200],
+            tags: [mr-tunnel-3],
+            property: protected,
+            unbreakable: true,
+          }
     waves:
       - enemies:
           - { kit: recruit, x: 2000, z: 820 }
@@ -190,11 +387,58 @@ arenas:
       items:
         - { weapon: relief-parcel, x: 1500, z: 900 }
       breakables:
-        - { x: 2300, z: 690, hw: 80, hd: 24, h: 90, thresholds: [40, 80, 120], tags: [mr-clinic-0], property: expendable }
-        - { x: 2700, z: 960, hw: 70, hd: 30, h: 100, thresholds: [40, 80, 120], tags: [mr-clinic-1], property: expendable }
-        - { x: 3100, z: 690, hw: 30, hd: 30, h: 120, thresholds: [40, 80, 120], tags: [mr-clinic-2], property: expendable }
-        - { x: 3450, z: 680, hw: 20, hd: 20, h: 200, thresholds: [400, 800, 1200], tags: [mr-clinic-3], property: protected, unbreakable: true }
-        - { x: 4150, z: 660, hw: 90, hd: 14, h: 300, thresholds: [400, 800, 1200], tags: [mr-clinic-4], property: protected, unbreakable: true }
+        - {
+            x: 2300,
+            z: 690,
+            hw: 80,
+            hd: 24,
+            h: 90,
+            thresholds: [40, 80, 120],
+            tags: [mr-clinic-0],
+            property: expendable,
+          }
+        - {
+            x: 2700,
+            z: 960,
+            hw: 70,
+            hd: 30,
+            h: 100,
+            thresholds: [40, 80, 120],
+            tags: [mr-clinic-1],
+            property: expendable,
+          }
+        - {
+            x: 3100,
+            z: 690,
+            hw: 30,
+            hd: 30,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [mr-clinic-2],
+            property: expendable,
+          }
+        - {
+            x: 3450,
+            z: 680,
+            hw: 20,
+            hd: 20,
+            h: 200,
+            thresholds: [400, 800, 1200],
+            tags: [mr-clinic-3],
+            property: protected,
+            unbreakable: true,
+          }
+        - {
+            x: 4150,
+            z: 660,
+            hw: 90,
+            hd: 14,
+            h: 300,
+            thresholds: [400, 800, 1200],
+            tags: [mr-clinic-4],
+            property: protected,
+            unbreakable: true,
+          }
     waves:
       - enemies:
           - { kit: recruit, x: 1800, z: 820 }
@@ -216,7 +460,17 @@ arenas:
         - { weapon: tire-iron, x: 1800, z: 820 }
         - { weapon: road-baton, x: 2300, z: 760 }
       breakables:
-        - { x: 2300, z: 690, hw: 60, hd: 14, h: 170, thresholds: [400, 800, 1200], tags: [mr-barriers-5], property: protected, unbreakable: true }
+        - {
+            x: 2300,
+            z: 690,
+            hw: 60,
+            hd: 14,
+            h: 170,
+            thresholds: [400, 800, 1200],
+            tags: [mr-barriers-5],
+            property: protected,
+            unbreakable: true,
+          }
     waves:
       - enemies:
           - { kit: recruit, x: 2000, z: 820 }

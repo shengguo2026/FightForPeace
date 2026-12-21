@@ -23,6 +23,19 @@ APPROVED_VARIANTS.md):
   * Mountain's cargo carry (#019, `hero.mountain.s3.sheet.cargo`) at the scale of his Stage 3
     idle, so the check can hold it against his idle (must be 1.0 +/- 3 %).
 
+M34b (`--only=m34b`, plan docs/superpowers/plans/2026-12-14-m34b-medicine-road-convoy.md):
+  * B2 hero sheets #051 to #084: CARGO, CARGO-WALK and WORK for every look (the founders' Stage
+    3 outfit as `hero.<id>.s3.sheet.<key>`, their base outfit as the plain `hero.<id>.sheet.<key>`;
+    Lin Lan, Young Sheng Guo and Liang Zhen as `hero.<id>.sheet.<key>`) and RESTRAIN for Young
+    Sheng Guo and Liang Zhen. Each sheet is fitted from a standing cell (carry stance 1, walk 0,
+    the all-clear signal 5, standing back 5) to the drawn height of its outfit's idle, so every
+    sheet stands within 3 % of it (lesson B5; Lin Lan's older sheets stand about 470 px, her B2
+    sheets 403 px).
+  * Bai Jing's walk (#133, `npc.mr-baijing.walk`) at her idle scale.
+  * The clinic truck's states and rear (#139, #140; 2 x 2) at the drive sheet's scale, and
+    the road bikes (#141, 2 x 2).
+  * The Medicine Road props (#142 to #150, `prop.mr-<name>`, 3 x 2) and effects (#151).
+
 --lineup writes the cast line-up picture at draw scale (Mountain, Luo, six roles, Bai Jing,
 Mountain carrying, the truck; a 296 px guide line).
 
@@ -129,6 +142,90 @@ def import_anchors(base: Path, assets: dict) -> list[str]:
     return missing
 
 
+# M34b: (hero id, folder, file prefix, founder with two outfits).
+B2_HEROES = [
+    ("mountain", "mountain", "HERO-MTN", True),
+    ("river", "river", "HERO-RIV", True),
+    ("wind", "wind", "HERO-WND", True),
+    ("fire", "fire", "HERO-FIR", True),
+    ("lin-lan", "linlan", "HERO-LIN", False),
+    ("young-sheng-guo", "sheng", "HERO-SHG", False),
+    ("liang-zhen", "liang", "HERO-LZ", False),
+]
+# (sheet key, file suffix, the standing cell it is fitted from).
+B2_SHEETS = [("cargo", "CARGO", 1), ("cargo-walk", "CARGO-WALK", 0), ("work", "WORK", 5)]
+# The approved redo of a sheet, where there is one (APPROVED_VARIANTS.md).
+B2_APPROVED = {"HERO-MTN-BASE-CARGO-WALK": "HERO-MTN-BASE-CARGO-WALK_v2.png"}
+MR_PROPS = ["CASES", "FOOD", "BARRIERS", "YARD", "FOREST", "TUNNEL", "VIADUCT", "CLINIC", "BRANCH"]
+
+
+def stand_height(assets: dict, key: str) -> float:
+    e = assets[key]
+    return height(e, 0) * e["sheet"].get("scale", 1)
+
+
+def import_m34b(base: Path, assets: dict) -> list[str]:
+    prov = import_stage2.provenance
+    missing: list[str] = []
+    for hero, folder, prefix, founder in B2_HEROES:
+        looks = (
+            [("s3.sheet", "", f"hero.{hero}.s3.sheet.idle"), ("sheet", "-BASE", f"hero.{hero}.sheet.idle")]
+            if founder
+            else [("sheet", "", f"hero.{hero}.sheet.idle")]
+        )
+        sheets = list(B2_SHEETS)
+        if hero in ("young-sheng-guo", "liang-zhen"):
+            sheets.append(("restrain", "RESTRAIN", 5))
+        for twin, look, idle_key in looks:
+            target = stand_height(assets, idle_key)
+            for key, suffix, cell in sheets:
+                stem = f"{prefix}{look}-{suffix}"
+                rel = f"heroes/{folder}/{B2_APPROVED.get(stem, stem + '.png')}"
+                if not (base / rel).exists():
+                    missing.append(rel)
+                    continue
+                outfit = "s3" if twin.startswith("s3") else ("base" if founder else "")
+                name = f"{hero}-{outfit}-{key}".replace("--", "-")
+                e = import_art.convert(base / rel, name.strip("-"))
+                e["sheet"]["scale"] = fit(e, cell, target)
+                assets[f"hero.{hero}.{twin}.{key}"] = prov(e, rel)
+    # Bai Jing's walk at her idle's scale.
+    rel = "npcs/NPC-MR-BAIJING-WALK.png"
+    if (base / rel).exists():
+        e = import_stage2.grid_sheet(base / rel, "npc-mr-baijing-walk", 3, 2, False, clear=16)
+        e["sheet"]["scale"] = fit(e, 0, stand_height(assets, "npc.mr-baijing"))
+        assets["npc.mr-baijing.walk"] = prov(e, rel, edits="75 %")
+    else:
+        missing.append(rel)
+    # The truck's states and rear at the drive sheet's scale (one truck, one size).
+    truck_scale = assets[TRUCK[0]]["sheet"].get("scale", 1)
+    for key, rel in (
+        ("vehicle.mr-clinic-truck.states", "vehicles/VEH-MR-CLINIC-STATES.png"),
+        ("vehicle.mr-clinic-truck.rear", "vehicles/VEH-MR-CLINIC-REAR.png"),
+        ("vehicle.mr-bikes", "vehicles/VEH-MR-BIKES.png"),
+    ):
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        e = import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 2, 2, False)
+        if key.startswith("vehicle.mr-clinic"):
+            e["sheet"]["scale"] = truck_scale
+        assets[key] = prov(e, rel, edits="75 %")
+    for p in MR_PROPS:
+        rel = f"props/PROP-MR-{p}.png"
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        key = f"prop.mr-{p.lower()}"
+        assets[key] = prov(import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 3, 2, False), rel, edits="75 %")
+    rel = "vfx/VFX-MR-SHEET.png"
+    if (base / rel).exists():
+        assets["prop.mr-vfx"] = prov(import_stage2.grid_sheet(base / rel, "prop-mr-vfx", 3, 2, False), rel, edits="75 %")
+    else:
+        missing.append(rel)
+    return missing
+
+
 def drawn(assets: dict, key: str, cell: int = 0) -> Image.Image:
     """One cell of a sheet cropped to its figure, at draw scale."""
     e = assets[key]
@@ -204,7 +301,10 @@ def main() -> None:
     base = Path(args[0]).resolve()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assets = manifest["assets"]
-    missing = import_anchors(base, assets)
+    only = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--only=")), None)
+    missing = import_anchors(base, assets) if only in (None, "anchors") else []
+    if only in (None, "m34b"):
+        missing += import_m34b(base, assets)
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
