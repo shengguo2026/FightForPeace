@@ -3213,10 +3213,11 @@ M34c builds the road gang and Luo Jian in the Lab only; the playable mission is 
 19. **Languages:** in Deutsch and 简体中文 the room names, enemy names, moves, Luo's lines and phases, and every ring and call-out are translated.
 20. **Earlier content unchanged:** a Reedwater room and the M34b rooms play as before.
 
-**Fixed after Guo's first look (2026-12-21):** check these three again.
+**Fixed after Guo's first look (2026-12-21):** check these again.
 
 21. **Case size:** in *Trial: Cargo Snatcher* hit the Snatcher while she runs with the case. The case on the ground is as big as it is in her arms and in yours. The cases on the truck's rack are larger too.
 22. **Truck:** in any room with the clinic truck, walk up against the truck and fight there. You and the enemies stay in front of it; nobody can go behind it.
 23. **Luo Jian when hit:** hit him in *Cornered Leader* and *Baton Interception*. He keeps his size when he reels, falls, kneels and sits.
+24. **Cargo Snatcher's size:** watch her as she crouches at the rack, lifts the case and runs with it: she keeps her size. The same holds for every gang member who runs away.
 
 Write down any ring without a label, any picture at the wrong size, any text that shows a key such as `m34c.…`, and any attack that hits without a warning.

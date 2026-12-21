@@ -900,6 +900,9 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** the sheet is scaled to 0.9 after comparing it by eye with his idle and fists; the other six gang HIT sheets were compared the same way and match.
 - **Rule:** "nothing reported" is not "measured". Every HIT sheet is laid beside the idle in one strip and looked at, and a test keeps each reeling figure below its idle height (`packages/platform/test/m34c.test.ts`).
 
+- **Again the same evening:** the Cargo Snatcher grew when she crouched for a case. Measuring her head found her SNATCH sheet 18 % and her carrying run 13 % too large, and every role's FLEE sheet 13 to 20 %: the importer fits each sheet to the standing height, but a leaning runner is lower than a standing figure.
+- **Rule:** sheets without a standing cell (crouch, run, snatch, fall) are never fitted by height; they are fitted by the head, and the finding is applied to every character with that kind of sheet, not only to the one that was reported.
+
 ### AD8 · A loose item is as big as in the picture that holds it
 
 - **What happened:** a dropped medicine case was drawn at 38 % while the carry pictures show it at full size (Guo's M34c test).

@@ -320,7 +320,7 @@ test('one height for each character across its sheets (lesson B5)', () => {
 test('nobody grows when hit: every reeling figure stands no taller than his idle', () => {
   // Guo 2026-12-21: Luo Jian's HIT sheet was drawn 15 % too large and he grew when struck. A
   // figure thrown back or doubled over is lower than one standing straight.
-  for (const id of ['luojian', 'harrier', 'ridgelook', 'towchain', 'gangdisp']) {
+  for (const id of ['luojian', 'roadbuilder', 'harrier', 'ridgelook', 'towchain', 'gangdisp']) {
     const idle = height(`enemy.${id}.sheet.idle`, 0);
     for (const cell of [0, 1]) {
       const k = height(`enemy.${id}.sheet.hit`, cell) / idle;
@@ -328,4 +328,22 @@ test('nobody grows when hit: every reeling figure stands no taller than his idle
       expect(k, `${id} hit ${cell}`).toBeGreaterThan(0.84);
     }
   }
+});
+
+test('nobody grows when running away or snatching a case', () => {
+  // Guo 2026-12-21: the Cargo Snatcher grew when she crouched for a case. A leaning runner is
+  // clearly lower than a standing figure; the importer had fitted both to one height. Her idle
+  // cell 0 is a crouch, so she is compared with her standing cell 1.
+  for (const id of ROLES) {
+    const stand = height(`enemy.${id}.sheet.idle`, id === 'casesnatch' ? 1 : 0);
+    for (let cell = 0; cell < 6; cell += 1) {
+      const k = height(`enemy.${id}.sheet.flee`, cell) / stand;
+      expect(k, `${id} flee ${cell}`).toBeLessThan(0.93);
+      expect(k, `${id} flee ${cell}`).toBeGreaterThan(0.8);
+    }
+  }
+  const stand = height('enemy.casesnatch.sheet.idle', 1);
+  expect(height('enemy.casesnatch.sheet.snatch', 0) / stand).toBeLessThan(0.75);
+  for (let cell = 0; cell < 6; cell += 1)
+    expect(height('enemy.casesnatch.sheet.carry-run', cell) / stand, `${cell}`).toBeLessThan(0.97);
 });

@@ -36,8 +36,19 @@ SIZE_FIX: dict[str, float] = {
     # Guo 2026-12-21: Luo Jian grew when he was hit. His HIT sheet is drawn 15 % larger than his
     # idle (head and boots); fit_head_scale.py finds no sure head on it, so it stayed silent.
     "enemy.luojian.sheet.hit": 0.9,
+    # Guo 2026-12-21: the Cargo Snatcher grew when she crouched for a case. Measured by the head
+    # against a standing cell: her SNATCH 1.18, CARRY-RUN 1.13, and every FLEE sheet 1.13 to 1.20
+    # (the importer had fitted the leaning runners to standing height); the Builder's HIT 1.14.
+    "enemy.casesnatch.sheet.snatch": 0.872,
+    "enemy.casesnatch.sheet.carry-run": 0.902,
+    "enemy.casesnatch.sheet.flee": 0.882,
+    "enemy.roadbuilder.sheet.flee": 0.834,
+    "enemy.roadbuilder.sheet.hit": 0.921,
+    "enemy.harrier.sheet.flee": 0.855,
+    "enemy.ridgelook.sheet.flee": 0.849,
+    "enemy.towchain.sheet.flee": 0.861,
+    "enemy.gangdisp.sheet.flee": 0.849,
     "enemy.harrier.sheet.mount-attack": 1.136,
-    "enemy.harrier.sheet.flee": 0.9,
     "enemy.harrier.sheet.hit": 0.95,
     # M33a Reedwater (fit_head_scale.py, 2026-12-13): Lin Lan's sheets whose head read 6 % or
     # more above her idle (her riverbank hold 15 %), and the Bike Captain's attack. Not listed:

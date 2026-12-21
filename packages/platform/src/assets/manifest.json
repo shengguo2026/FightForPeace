@@ -6522,7 +6522,7 @@
             "foot": 332
           }
         ],
-        "scale": 1.014
+        "scale": 0.902
       },
       "provenance": {
         "source": "enemies/casesnatch/ENM-CASESNAT-CARRY-RUN.png",
@@ -6574,7 +6574,7 @@
             "foot": 334
           }
         ],
-        "scale": 1.014
+        "scale": 0.882
       },
       "provenance": {
         "source": "enemies/casesnatch/ENM-CASESNAT-FLEE.png",
@@ -6730,7 +6730,7 @@
             "foot": 354
           }
         ],
-        "scale": 1.014
+        "scale": 0.872
       },
       "provenance": {
         "source": "enemies/casesnatch/ENM-CASESNAT-SNATCH.png",
@@ -10151,7 +10151,7 @@
             "foot": 332
           }
         ],
-        "scale": 0.987
+        "scale": 0.849
       },
       "provenance": {
         "source": "enemies/gangdisp/ENM-GANGDISP-FLEE.png",
@@ -11888,7 +11888,7 @@
             "foot": 329
           }
         ],
-        "scale": 0.9
+        "scale": 0.855
       },
       "provenance": {
         "source": "enemies/harrier/ENM-HARRIER-FLEE.png",
@@ -19393,7 +19393,7 @@
             "foot": 317
           }
         ],
-        "scale": 0.987
+        "scale": 0.849
       },
       "provenance": {
         "source": "enemies/ridgelook/ENM-RIDGELK-FLEE.png",
@@ -19757,7 +19757,7 @@
             "foot": 324
           }
         ],
-        "scale": 0.97
+        "scale": 0.834
       },
       "provenance": {
         "source": "enemies/roadbuilder/ENM-ROADBLD-FLEE.png",
@@ -19809,7 +19809,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.97
+        "scale": 0.921
       },
       "provenance": {
         "source": "enemies/roadbuilder/ENM-ROADBLD-HIT.png",
@@ -23720,7 +23720,7 @@
             "foot": 330
           }
         ],
-        "scale": 0.967
+        "scale": 0.861
       },
       "provenance": {
         "source": "enemies/towchain/ENM-TOWCHAIN-FLEE.png",
