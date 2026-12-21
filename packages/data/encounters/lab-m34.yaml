@@ -457,8 +457,8 @@ arenas:
         - { weapon: salted-plum-drink, x: 1100, z: 900 }
         - { weapon: sesame-peanut-cake, x: 1300, z: 800 }
         - { weapon: clinic-route-lunchbox, x: 1500, z: 900 }
-        - { weapon: tire-iron, x: 1800, z: 820 }
-        - { weapon: road-baton, x: 2300, z: 760 }
+        - { weapon: tire-iron, x: 600, z: 820 }
+        - { weapon: road-baton, x: 700, z: 940 }
       breakables:
         - {
             x: 2300,
@@ -473,5 +473,5 @@ arenas:
           }
     waves:
       - enemies:
-          - { kit: recruit, x: 2000, z: 820 }
-          - { kit: recruit, x: 2500, z: 940, coop: true }
+          - { kit: recruit, x: 2500, z: 820 }
+          - { kit: recruit, x: 2700, z: 940, coop: true }

@@ -32,6 +32,8 @@ export interface M34Snapshot {
   spots: readonly M34Spot[];
   /** Lab hints over each hero: the hold an Interact would start, and carrying. */
   hints: readonly { x: number; z: number; hint: number; carrying: boolean }[];
+  /** The relief parcel while it lies loose on the floor (px), else null. */
+  parcel: { x: number; z: number } | null;
 }
 
 /** Picture heights on screen (px): one adult is 296 px. */
@@ -276,7 +278,16 @@ export class M34View {
           const sx = x - 90 + (180 * i) / segments;
           g.lineBetween(sx, z + 24, sx, z + 40);
         }
-        label(x, z + 56, sp.fallback ? 'm34.hold.fallback' : `m34.hold.${tg.kind}`, '#ffe7a3', 16);
+        // The locker asks for the parcel until a hero brings it (Guo 2026-12-21: the bare
+        // "Deliver the parcel" ring did not say where the parcel was).
+        const bring = tg.kind === HoldKind.Deliver && !m.hints.some((h) => h.carrying);
+        label(
+          x,
+          z + 56,
+          sp.fallback ? 'm34.hold.fallback' : bring ? 'm34.hold.9.bring' : `m34.hold.${tg.kind}`,
+          '#ffe7a3',
+          16,
+        );
         if (!working && tg.kind === HoldKind.Repair && tg.progress > 0 && tg.state === 1)
           label(x, z + 78, 'm34.hold.paused', '#ffb3a3', 14);
       }
@@ -287,6 +298,11 @@ export class M34View {
         g.lineStyle(3, 0xa8e0ff, 0.9);
         g.strokeEllipse(hx, hz, 120, 36);
         label(hx, hz + 34, 'm34.hold.rack', '#a8e0ff', 16);
+      }
+      if (m.parcel) {
+        label(px(m.parcel.x), px(m.parcel.z) - 90, 'm34.parcel.here', '#a8e0ff', 16);
+        g.lineStyle(2, 0xa8e0ff, 0.8);
+        g.strokeEllipse(px(m.parcel.x), px(m.parcel.z), 110, 32);
       }
       // --- the hero hints (Lab) --------------------------------------------------------------
       for (const h of m.hints) {

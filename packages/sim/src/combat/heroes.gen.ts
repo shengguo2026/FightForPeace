@@ -102985,14 +102985,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "enemies": [
           {
             "kit": "recruit",
-            "x": 2000,
+            "x": 2500,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
             "kit": "recruit",
-            "x": 2500,
+            "x": 2700,
             "z": 940,
             "minDifficulty": 0,
             "coop": true
@@ -103027,13 +103027,13 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "weapon": "tire-iron",
-          "x": 1800,
+          "x": 600,
           "z": 820
         },
         {
           "weapon": "road-baton",
-          "x": 2300,
-          "z": 760
+          "x": 700,
+          "z": 940
         }
       ],
       "surfaces": [],

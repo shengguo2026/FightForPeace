@@ -14,6 +14,7 @@ import {
   becomeSupporter,
   claimCache,
   handOver,
+  ItemState,
   MoveState,
   type TrainerSettings,
   type RecipeDef,
@@ -546,6 +547,13 @@ export class GameSession {
           hint: f.state === MoveState.Channel ? 0 : m34Hint(w, f),
           carrying: carryingObjective(w, f),
         })),
+      parcel: (() => {
+        const k = w.m34.cases.find((c) => c.ledger < 0);
+        const it = k ? w.items.find((i) => i.id === k.item) : undefined;
+        return it && it.state === ItemState.Ground && w.m34.parcel === 0
+          ? { x: it.x, z: it.z }
+          : null;
+      })(),
     };
   }
 
