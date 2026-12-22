@@ -224,21 +224,31 @@ async function padChoose(page: Page, testId: string) {
   throw new Error(`the D-pad never reached ${testId} (trail: ${trail.join(' ')})`);
 }
 
-/** Presses one D-pad direction until `testId` has the focus, then South (A). */
-async function padAlong(page: Page, testId: string, dir: string) {
+/**
+ * Opens the curated family and walks its entries to `testId`, then presses South (A).
+ * DpadRight lands on whichever entry sits level with the family button, which depends on
+ * the browser's text metrics (Firefox lands lower than Chromium), so this searches up from
+ * there first and, if the focus leaves the list, comes back and searches down.
+ */
+async function padToEntry(page: Page, testId: string) {
+  const focused = () =>
+    page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.testid ?? '');
   const trail: string[] = [];
-  for (let i = 0; i < 12; i += 1) {
-    const f = await page.evaluate(
-      () => (document.activeElement as HTMLElement | null)?.dataset.testid ?? '',
-    );
-    trail.push(f);
-    if (f === testId) {
-      await tap(page, 'South');
-      return;
+  for (const dir of ['DpadUp', 'DpadDown']) {
+    await padChoose(page, 'hub-family-curated');
+    await tap(page, 'DpadRight');
+    for (let i = 0; i < 12; i += 1) {
+      const f = await focused();
+      trail.push(f);
+      if (f === testId) {
+        await tap(page, 'South');
+        return;
+      }
+      if (!f.startsWith('hub-entry-curated.')) break;
+      await tap(page, dir);
     }
-    await tap(page, dir);
   }
-  throw new Error(`${dir} never reached ${testId} (trail: ${trail.join(' ')})`);
+  throw new Error(`the D-pad never reached ${testId} (trail: ${trail.join(' ')})`);
 }
 
 test('gamepad only: the Mission Hub to the Medicine Road set-up', async ({ page }) => {
@@ -248,9 +258,7 @@ test('gamepad only: the Mission Hub to the Medicine Road set-up', async ({ page 
   await padChoose(page, 'menu-missions');
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'missions');
   // The family list picks its family on focus; the entries stand to its right.
-  await padChoose(page, 'hub-family-curated');
-  await tap(page, 'DpadRight');
-  await padAlong(page, 'hub-entry-curated.medicine-road', 'DpadDown');
+  await padToEntry(page, 'hub-entry-curated.medicine-road');
   await expect(page.getByTestId('mission-card')).toBeVisible();
   await padChoose(page, 'card-play-solo');
   await expect(page.getByTestId('lobby-ready-p1')).toBeVisible();
