@@ -13,6 +13,7 @@ import {
   STAGE5_MUSIC,
   REEDWATER_MUSIC,
   MEDICINE_ROAD_MUSIC,
+  ACADEMY_MUSIC,
 } from '@ffp/platform';
 import { synthAmbience, synthMusic, synthSfx } from './synth';
 
@@ -47,6 +48,7 @@ export class AudioEngine {
     ...STAGE5_MUSIC,
     ...REEDWATER_MUSIC,
     ...MEDICINE_ROAD_MUSIC,
+    ...ACADEMY_MUSIC,
   ]);
   readonly mixer = new SfxMixer();
   private ctx: AudioContext | null = null;

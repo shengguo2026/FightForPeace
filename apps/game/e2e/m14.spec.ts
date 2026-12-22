@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { skipYardOpens } from './academy';
 
 /**
  * M14 slice hardening in the browser: capability gates and the System check, the
@@ -50,6 +51,8 @@ async function sweep(page: Page, check: (name: string) => Promise<void>) {
     ['guide', 'guide'],
   ] as const) {
     await page.getByTestId(`menu-${item}`).click();
+    // M35a: the Academy's first visit plays The Yard Opens first.
+    if (item === 'academy') await skipYardOpens(page);
     await page.waitForFunction((s) => window.__ffp!.shell.screen() === s, screen);
     await check(screen);
     await page.keyboard.press('Escape');

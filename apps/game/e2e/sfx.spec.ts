@@ -2,11 +2,14 @@ import { expect, test } from '@playwright/test';
 
 /** Sound effects made in code: the Lab panel plays them through the game mix. */
 test('the Lab plays the coded sound effects of every stage', async ({ page }) => {
+  // The Lab draws its world on software WebGL in CI while the panel lists 239 sounds; a slow
+  // runner took 27 s of the default 30 s (and over it twice), so this test gets 90 s.
+  test.setTimeout(90_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await page.waitForFunction(() => (window.__ffp?.frame() ?? 0) > 10);
-  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (234)');
+  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (239)');
   await page.getByTestId('sfx-sfx.hit.heavy').click();
   await page.getByTestId('sfx-group').selectOption('stage1');
   await page.getByTestId('sfx-sfx.run.river-restored').click();

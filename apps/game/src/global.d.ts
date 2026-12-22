@@ -169,7 +169,17 @@ export interface FfpDebugHook {
     grantCredits(n: number): void;
     /** Ends the running stage as if the evidence had been secured. */
     finishStage(): void;
-    lesson(): { lesson: string; phase: string; met: string[]; done: number; count: number } | null;
+    lesson(): {
+      lesson: string;
+      phase: string;
+      met: string[];
+      done: number;
+      count: number;
+      /** M35a: a yard lesson (Master Liang teaches it). */
+      yard: boolean;
+    } | null;
+    /** M35a: the practice place on screen (the training yard, the mill corner), or null. */
+    place(): string | null;
     lastCombo(): { steps: string[]; hits: number } | null;
     cheats(): { hero: string[][]; session: string[]; marked: boolean };
     pilotActive(): boolean;

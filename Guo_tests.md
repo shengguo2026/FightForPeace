@@ -3280,3 +3280,57 @@ Write down where the bot-tested route still traps you (a spot you cannot reach, 
 **Fixed after Guo's first look (2026-12-22):** check this again.
 
 19. **Luo Jian into custody:** in *The Roadmaster Stopped*, beat Luo until he sits down with open hands, then restrain him with Interact. He keeps his size when he goes from sitting with open hands to sitting restrained, and when he reels or kneels after a hit.
+
+## M35a · Academy frame (0.35.0)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-g7d1ue
+git pull origin claude/project-thread-g7d1ue
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+Open `http://localhost:5173/` with your own profile. Keys as before: move **W A S D**, attack **T**, jump **Y**, guard **G**, Interact / grab **J**, Special **U**, Ultimate **H**. Turn the speakers on.
+
+1. **Version:** the corner shows 0.35.0.
+2. **The Yard Opens:** open the **Academy** from the village. The first time, a short still sequence plays: Master Liang opens the empty yard before sunrise, with two subtitle lines. Skip works. Open the Academy a second time: it does not play again. The **The Yard Opens** entry near the bottom plays it again.
+3. **The loop:** behind the Academy, Free Practice set-up and My Combos, the yard loop moves (water in the channel, the willow, mist), with *The Training Yard* playing. With reduced flashing on, or cinematics set to still pictures, the start picture stands instead.
+4. **Courses:** the Academy lists seven sections in this order: *Orientation and Controls*, *Combat Foundations*, *Defense and Survival*, *Conversion and Combo Grammar*, *Resources, Equipment and Environments*, *Hero and Co-op Specialization*, *Mastery and Freestyle*. Each lesson shows its package under its name (*First Steps*, *Stage 2*, …). A section with nothing open yet says what opens it, or that its lessons come later.
+5. **Resources:** with Stage 2 to 4 open, the two mounted lessons, the revolver lesson and *Road Control* sit under *Resources, Equipment and Environments*. Your earlier lesson states (Certified, Mastered) are all still there.
+6. **Detail panel:** move the focus over a lesson. The right panel shows the course and its description, the package, the hero rule ("Taken with any hero you can practise with" or the fixed hero) and "In the training yard" or "In the drill's own room".
+7. **Gamepad:** with a controller, move through all seven sections with the D-pad and start a lesson with A. Nothing needs the mouse.
+8. **The yard:** start *Move, jump and dash* or *Your first chain*. The lesson stands in the new training yard: the pavilion on the left, stone flags and sand, the wall and the willow. No barrels, hazards or weapons on the floor.
+9. **Master Liang:** at the start of the lesson he walks slowly with his staff from the pavilion to his spot at the left edge, then stands and teaches; his pose changes with the phase (watch, explain, at ease, the Stone stance, a nod at the end). He never gets in the way and nothing hits him.
+10. **His lines:** the lesson panel shows his face and one line per phase ("Watch first…", "Now you…", "On your own now…", "Good. Once more…", "That is the lesson…"). After a timed attempt runs out he looks encouraging and says "Again. No hurry…". Stage drill lessons (Stage 2 to 4, Kael) show no speaker.
+11. **Sparring Partner:** the training opponent in the yard, Free Practice and the Lab is the new Sparring Partner with the padded helmet and the padded stick (not the Pressed Recruit any more). He reacts, kneels and jogs away with his own pictures. In Stage 1 the Pressed Recruit still looks like himself.
+12. **Line-up check:** open `docs/art/m35a-lineup.png`. The partner stands at Mountain's height in every sheet (the attack's raised stick reaches higher), the recruit keeps his own size, and Master Liang is a little shorter than Mountain, the same in his teaching and walking pictures.
+13. **Music:** the Demonstration plays the quiet zither part of *The Training Yard*; Guided Practice and Free Practice play *Practice Rhythm* low, the Independent Trial its main section and the Mastery Goal its fuller section. The changes wait for a phrase end. Short stingers play for Practised, Certified and Mastered, and a soft one when a timed attempt runs out. Both pieces came in C major (F was asked) and about 99 and 104 BPM (76 and 100 asked); they still match each other. Tell me if they should be shifted to F.
+14. **Sounds:** a soft practice-bell tap plays when a phase changes. In the Lab's sound list there is an *Academy* group with five sounds.
+15. **Master Liang's story:** before you have completed Stage 5, the Academy's intro panel calls him only "the village's old teacher". After the Stage 5 clear it tells who he is, and the Museum's collection shows *Liang Zhen, Stone-and-Current Master*.
+16. **Languages:** in 简体中文 the Academy is called 武馆 everywhere (village menu, Guide, Records, Store). In Deutsch the course names, package tags, his lines and the yard sequence are translated.
+17. **Earlier content unchanged:** the Combat Lab still uses the mill corner and stays silent; a Stage 2 drill lesson still opens its own room.
+
+Not in this milestone: the 42 new lessons, the drill packages' own goals, *Two Paths* playback, the Academy achievements and Guide chapter (M35b); Release 2 (M35c).
+
+Write down any text that shows a key such as `academy.…` or `m35.…`, any picture at the wrong size, and any place where Master Liang overlaps the fight.

@@ -120498,6 +120498,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
     {
       "id": "academy.first-steps",
       "name": "First Steps",
+      "credits": true,
+      "guestOnly": false,
       "lessons": [
         {
           "id": "academy.first-steps.move",
@@ -120508,6 +120510,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
           "drill": null,
           "guided": [
             "walk",
@@ -120542,6 +120547,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
           "drill": null,
           "guided": [
             "recipe"
@@ -120570,6 +120578,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": true,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
           "drill": null,
           "guided": [
             "guard"
@@ -120598,6 +120609,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 100,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
           "drill": null,
           "guided": [
             "special"
@@ -120623,6 +120637,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
     {
       "id": "academy.stage2",
       "name": "Stage 2 Academy",
+      "credits": true,
+      "guestOnly": false,
       "lessons": [
         {
           "id": "academy.stage2.wind",
@@ -120633,6 +120649,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": "wind",
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
           "drill": null,
           "guided": [
             "recipe"
@@ -120661,6 +120680,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": "fire",
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
           "drill": null,
           "guided": [
             "recipe"
@@ -120689,6 +120711,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": "wind",
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -120722,6 +120747,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 100,
           "hero": "wind",
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -120748,13 +120776,16 @@ export const PROGRESSION_DATA: ProgressionDef = {
         },
         {
           "id": "academy.stage2.mounted",
-          "course": "specialization",
+          "course": "resources",
           "name": "Mounted Stability and protection",
           "demo": null,
           "recipe": null,
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": "perimeter-pursuit",
@@ -120781,13 +120812,16 @@ export const PROGRESSION_DATA: ProgressionDef = {
         },
         {
           "id": "academy.stage2.revolver",
-          "course": "specialization",
+          "course": "resources",
           "name": "The deliberate revolver",
           "demo": null,
           "recipe": null,
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": "trial-marauder",
             "corridor": null,
@@ -120821,6 +120855,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": "beat-filtration",
             "corridor": null,
@@ -120854,6 +120891,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": "boss-marek",
             "corridor": null,
@@ -120887,6 +120927,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": "greenhouse-test-room",
             "corridor": null,
@@ -120920,6 +120963,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": "trial-claimhand",
             "corridor": null,
@@ -120953,6 +120999,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": "trial-signalman",
             "corridor": null,
@@ -120986,6 +121035,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": "trial-saboteur",
             "corridor": null,
@@ -121015,16 +121067,21 @@ export const PROGRESSION_DATA: ProgressionDef = {
     {
       "id": "academy.stage3",
       "name": "Stage 3 Academy",
+      "credits": true,
+      "guestOnly": false,
       "lessons": [
         {
           "id": "academy.stage3.mounted",
-          "course": "specialization",
+          "course": "resources",
           "name": "The mountain horse on the switchbacks",
           "demo": null,
           "recipe": null,
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": "s3-switchback-ride",
@@ -121058,6 +121115,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -121091,6 +121151,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -121124,6 +121187,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -121157,6 +121223,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -121186,6 +121255,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
     {
       "id": "academy.stage4",
       "name": "Stage 4 Academy",
+      "credits": true,
+      "guestOnly": false,
       "lessons": [
         {
           "id": "academy.stage4.convoy-interruption",
@@ -121196,6 +121267,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -121222,13 +121296,16 @@ export const PROGRESSION_DATA: ProgressionDef = {
         },
         {
           "id": "academy.stage4.road-control",
-          "course": "specialization",
+          "course": "resources",
           "name": "Road Control",
           "demo": null,
           "recipe": null,
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": "broken-road-track",
@@ -121262,6 +121339,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -121291,6 +121371,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
     {
       "id": "academy.kael-matchup",
       "name": "Kael Matchup Lab",
+      "credits": true,
+      "guestOnly": false,
       "lessons": [
         {
           "id": "academy.kael-matchup.pursuit",
@@ -121301,6 +121383,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -121334,6 +121419,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -121367,6 +121455,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "trainer": false,
           "meter": 0,
           "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
           "drill": {
             "room": null,
             "corridor": null,
@@ -123298,6 +123389,16 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "unlock": {
         "kind": "branch",
         "branch": "warning-endures"
+      }
+    },
+    {
+      "id": "collection.academy-master-liang",
+      "section": "collection",
+      "stage": "stage5",
+      "asset": "academy-master-liang",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
       }
     }
   ],

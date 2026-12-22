@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openAcademy } from './academy';
 
 test.describe.configure({ timeout: 150_000 });
 
@@ -159,7 +160,7 @@ test('Stage 2 outfits and the twins’ techniques in the Store, with a Preview',
 
 test('Move Preview loops a showcase with the step highlight, then Try it', async ({ page }) => {
   await open(page);
-  await page.getByTestId('menu-academy').click();
+  await openAcademy(page);
   await page.getByTestId('academy-movelist').click();
   await expect(page.getByTestId('movelist')).toBeVisible();
   const hero = page.getByTestId('movelist-hero');
@@ -187,12 +188,14 @@ test('Move Preview loops a showcase with the step highlight, then Try it', async
 
 test("a Stage 2 Academy lesson and What's New from the Academy", async ({ page }) => {
   await open(page);
-  await page.getByTestId('menu-academy').click();
-  await expect(page.getByTestId('academy-stage2-locked')).toBeVisible();
+  await openAcademy(page);
+  // M35a: a closed package's lessons stay hidden (the course view shows what is open).
+  await expect(page.getByTestId('academy-course-orientation')).toBeVisible();
+  await expect(page.getByTestId('lesson-handoff')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('village')).toBeVisible();
   await page.evaluate(() => window.__ffp!.shell.completeStage('stage1'));
-  await page.getByTestId('menu-academy').click();
+  await openAcademy(page);
   await page.getByTestId('academy-whats-new').click();
   await expect(page.getByTestId('whats-new')).toBeVisible();
   await page.getByTestId('whats-new-skip').click();
@@ -217,13 +220,13 @@ test("a Stage 2 Academy lesson and What's New from the Academy", async ({ page }
 
 test('the Lab panels do not follow the player into a lesson', async ({ page }) => {
   await open(page);
-  await page.getByTestId('menu-academy').click();
+  await openAcademy(page);
   await page.getByTestId('academy-lab').click();
   await expect(page.getByText('Lab · F1 hide · F2 settings')).toBeVisible();
   await page.keyboard.press('Escape');
   await page.getByTestId('pause-village').click();
   await page.getByTestId('pause-confirm-yes').click();
-  await page.getByTestId('menu-academy').click();
+  await openAcademy(page);
   await page.getByTestId('lesson-move').click();
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'lesson');
   await expect(page.getByText('Lab · F1 hide · F2 settings')).toHaveCount(0);

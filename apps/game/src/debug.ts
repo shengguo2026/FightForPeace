@@ -156,6 +156,7 @@ export function installDebugHook(
         r.phaseFrame = session.world.frame;
       },
       lesson: () => (shell.academy.lesson.value ? { ...shell.academy.lesson.value } : null),
+      place: () => session.place,
       lastCombo: () =>
         shell.academy.lastCombo.value ? { ...shell.academy.lastCombo.value } : null,
       cheats: () => {

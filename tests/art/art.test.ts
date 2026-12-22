@@ -19,7 +19,8 @@ test('every manifest sheet and layer ships with the game, and every shipped file
   const files = readdirSync(`${PUBLIC}art`, { withFileTypes: true })
     .filter((f) => f.isFile())
     .map((f) => `art/${f.name}`);
-  expect(files.sort()).toEqual([...urls].sort());
+  // M35a: the Pressed Recruit's own key shares the training kit's pictures (AC-12).
+  expect(files.sort()).toEqual([...new Set(urls)].sort());
 });
 
 test('M10 shell art: every image the menus name ships, and nothing else', () => {

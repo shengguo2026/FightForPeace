@@ -2,6 +2,7 @@ import { signal } from '@preact/signals';
 import {
   ActionBit,
   HEROES,
+  PICKABLE_HEROES,
   METER,
   cheatMask,
   heroOf,
@@ -34,14 +35,23 @@ import {
   ACADEMY_ROUTES,
   STORE,
   stageOpen,
+  stageCompleted,
   advanceLesson,
   itemDef,
   saveCombo,
   techniqueSlot,
+  guestFacts,
+  lessonHeroes,
+  lessonStateCap,
+  paysCredits,
+  routeOfLesson,
+  ACADEMY_STINGERS,
+  lessonStinger,
   type LessonState,
   type MyCombo,
 } from '@ffp/platform';
 import type { Shell } from '../shell/shell';
+import { audio } from '../media/audio';
 
 /**
  * M11 Academy runner: lessons (Demonstration, Guided Practice, Independent Trial and the
@@ -64,6 +74,13 @@ export interface LessonView {
   timeouts: number;
   /** The demonstration finished a playback (it loops until the player takes over). */
   demoPlays: number;
+  /**
+   * M35a: the world frame Master Liang began his walk from the pavilion (the lesson's start);
+   * ARRIVED once a fresh yard replaced that world (he is at his spot already).
+   */
+  since: number;
+  /** M35a: the lesson stands in the training yard (Master Liang teaches it). */
+  yard: boolean;
 }
 
 /** A finished combo in Free Practice, ready to save. */
@@ -108,6 +125,9 @@ export interface PracticeView {
   /** The played-back combo was performed by the player. */
   performed: number;
 }
+
+/** M35a: Master Liang is at his spot (a fresh yard after the lesson's first). */
+export const ARRIVED = -100000;
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 
@@ -187,7 +207,7 @@ export class Academy {
     const def = lessonDef(id);
     if (!def) return;
     this.def = def;
-    this.hero = def.hero ?? this.shell.practice.value.hero;
+    this.hero = this.heroFor(def);
     this.toPractice = false;
     this.lessonWorld();
     const view: LessonView = {
@@ -201,6 +221,8 @@ export class Academy {
       left: null,
       timeouts: 0,
       demoPlays: 0,
+      since: this.shell.session.world.frame,
+      yard: this.inYard(def),
     };
     this.lesson.value = view;
     this.install((w) => this.lessonStep(w));
@@ -209,16 +231,59 @@ export class Academy {
   }
 
   /**
-   * The lesson after the current one in route order (M21 fix: "Next lesson"). The Stage 2
-   * route counts only once Stage 2 is open; null after the last open lesson.
+   * M35a (AC-5): the heroes a lesson may be taken with on Player 1's profile (a fixed hero, a
+   * short list, or every hero Free Practice offers, plus a guest package's guest).
+   */
+  heroesOf(def: LessonDef): string[] {
+    const me = this.shell.active.value;
+    return lessonHeroes(
+      me,
+      def,
+      routeOfLesson(def.id, ACADEMY_ROUTES),
+      PICKABLE_HEROES,
+      guestFacts(me),
+    );
+  }
+
+  /** The hero a lesson starts with: the picked hero when the lesson offers it, else its first. */
+  heroFor(def: LessonDef): string {
+    const list = this.heroesOf(def);
+    const picked = this.shell.practice.value.hero;
+    return list.includes(picked) ? picked : (list[0] ?? picked);
+  }
+
+  /** M35a (plan decision 7): a lesson without a drill stands in the training yard. */
+  inYard(def: LessonDef): boolean {
+    return !def.drill && (def.place ?? 'yard') === 'yard';
+  }
+
+  /** Whether a package is open on Player 1's profile (the stage gates of the course screen). */
+  packageOpen(routeId: string): boolean {
+    const me = this.shell.active.value;
+    switch (routeId) {
+      case 'academy.stage2':
+        return !!me && stageOpen(me, 'stage2');
+      case 'academy.stage3':
+        return !!me && stageOpen(me, 'stage3');
+      case 'academy.stage4':
+        return !!me && stageOpen(me, 'stage4');
+      case 'academy.kael-matchup':
+        return !!me && stageCompleted(me, 'stage4');
+      default:
+        return true;
+    }
+  }
+
+  /**
+   * The lesson after the current one in route order (M21 fix: "Next lesson"). A package
+   * counts only once it is open; null after the last open lesson.
    */
   nextLessonId(): string | null {
     const cur = this.lesson.value?.lesson;
     if (!cur) return null;
-    const me = this.shell.active.value;
-    const open = ACADEMY_ROUTES.filter(
-      (r) => r.id !== 'academy.stage2' || (!!me && stageOpen(me, 'stage2')),
-    ).flatMap((r) => [...r.lessons]);
+    const open = ACADEMY_ROUTES.filter((r) => this.packageOpen(r.id)).flatMap((r) => [
+      ...r.lessons,
+    ]);
     const i = open.findIndex((l) => l.id === cur);
     return i >= 0 ? (open[i + 1]?.id ?? null) : null;
   }
@@ -236,7 +301,13 @@ export class Academy {
     const v = this.lesson.value;
     if (!v || !this.def) return;
     this.lessonWorld();
-    this.lesson.value = { ...v, met: [], done: 0, left: null };
+    this.lesson.value = {
+      ...v,
+      met: [],
+      done: 0,
+      left: null,
+      since: ARRIVED,
+    };
     if (v.phase === 'demo') this.startDemo();
   }
 
@@ -279,6 +350,8 @@ export class Academy {
       this.tracker = newTracker(s.world, 0);
       return;
     }
+    // M35a: the training yard (no weapons on the floor) unless the lesson keeps the mill.
+    const mill = def.place === 'mill';
     this.shell.session.startPractice({
       hero: this.hero,
       loadout: this.shell.loadoutsFor([this.hero]),
@@ -286,6 +359,8 @@ export class Academy {
         ? { attackers: 1, pattern: -1, interval: 70, approach: true, arm: -1 }
         : { attackers: 0 },
       meter: def.meter,
+      place: mill ? 'mill' : 'yard',
+      armory: mill,
     });
     this.tracker = newTracker(this.shell.session.world, 0);
   }
@@ -354,7 +429,9 @@ export class Academy {
             met: [],
             done: 0,
             count: 1,
+            since: ARRIVED,
           };
+          this.bell();
           return;
         }
         if (this.pilotState.done) {
@@ -365,12 +442,13 @@ export class Academy {
             this.lessonWorld();
             this.startDemo();
             next.demoPlays += 1;
+            next.since = ARRIVED;
           }
         }
         break;
       }
       case 'guided': {
-        if (stepGuided(world, 0, this.tracker, def.guided, def.recipe)) {
+        if (stepGuided(world, 0, this.tracker, def.guided, def.recipe, def.technique ?? null)) {
           this.award('practiced');
           this.tracker = newTracker(world, 0);
           Object.assign(next, {
@@ -386,7 +464,7 @@ export class Academy {
       case 'trial':
       case 'mastery': {
         const phase = v.phase === 'trial' ? def.trial : def.mastery;
-        const r = stepPhase(world, 0, this.tracker, phase, def.recipe);
+        const r = stepPhase(world, 0, this.tracker, phase, def.recipe, def.technique ?? null);
         if (r === 'complete') {
           if (v.phase === 'trial') {
             this.award('certified');
@@ -410,7 +488,12 @@ export class Academy {
           }
           break;
         }
-        if (r === 'timeout') next.timeouts += 1;
+        if (r === 'timeout') {
+          next.timeouts += 1;
+          // M35a: the try-again tone and the short encouraging cue, never a buzzer.
+          audio.sfx('sfx.ac.retry', 'ui');
+          audio.sting(ACADEMY_STINGERS.retry);
+        }
         next.met = [...this.tracker.met];
         next.done = this.tracker.done;
         next.left =
@@ -425,11 +508,25 @@ export class Academy {
     if (JSON.stringify(next) !== JSON.stringify(v)) this.lesson.value = next;
   }
 
-  /** Raises the lesson state on Player 1's profile and announces the Credits. */
+  /** M35a: the practice-bell tap of a phase change. */
+  private bell(): void {
+    audio.sfx('sfx.ac.bell', 'ui');
+  }
+
+  /**
+   * Raises the lesson state on Player 1's profile and announces the Credits. M35a: a guest
+   * hero before her unlock is held at Certified (AC-5); a drill package with `credits: false`
+   * records the state and pays nothing (AC-6); each state plays its stinger.
+   */
   private award(state: LessonState): void {
     const id = this.def!.id;
     const p = this.shell.active.value;
     if (!p) return;
+    if (state !== 'practiced') this.bell();
+    if (state === 'mastered' && lessonStateCap(p, this.hero) !== 'mastered') {
+      this.shell.announceLessonHeld(this.hero);
+      return;
+    }
     let credits = 0;
     if (p.guest) {
       // A Guest keeps lesson states for the session only and earns nothing.
@@ -437,8 +534,12 @@ export class Academy {
         ...p,
         progress: { ...p.progress, academy: { ...p.progress.academy, [id]: state } },
       };
-    } else this.shell.update((x) => (credits = advanceLesson(x, id, state).credits));
-    this.shell.announceLesson(state, credits);
+    } else
+      this.shell.update(
+        (x) => (credits = advanceLesson(x, id, state, Date.now(), this.hero).credits),
+      );
+    audio.sting(ACADEMY_STINGERS[lessonStinger(state)]);
+    this.shell.announceLesson(state, credits, paysCredits(routeOfLesson(id, ACADEMY_ROUTES)));
   }
 
   // --- Free Practice and My Combos --------------------------------------------------------
@@ -520,6 +621,7 @@ export class Academy {
       loadout: [loadout],
       cheats,
       trainer: { attackers: 0 },
+      place: 'yard',
     });
     this.recOpen = false;
     this.recRoute = [];

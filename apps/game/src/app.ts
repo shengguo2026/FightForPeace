@@ -9,6 +9,7 @@ import {
   missionPackage,
   rebind,
   titleScreenFor,
+  type AcademyPhase,
 } from '@ffp/platform';
 import { CORRIDORS, Cheat, ROOMS, HEROES, STAGES, equip, heroOf, stageResults } from '@ffp/sim';
 import { GameSession, MAX_STEPS_PER_FRAME } from './game';
@@ -68,8 +69,11 @@ export function startGame(): void {
   // M8 Fixed Simulation with Independent Adaptive Presentation: only drawing adapts.
   const quality = new QualityGovernor();
 
+  // M35a: the yard lesson Master Liang teaches (set once the shell exists).
+  let yardLesson: (() => { phase: AcademyPhase; since: number } | null) | null = null;
   const stage = new StageScene({
     getSnapshot: () => session.snapshot(),
+    yardLesson: () => yardLesson?.() ?? null,
     showCollision: () => lab.showCollision.value,
     showLabels: () => lab.visible.value,
     quality: () => quality.level,
@@ -190,6 +194,12 @@ export function startGame(): void {
       params.has('greenhouse')
     );
   const shell = new Shell(session, lab, __FFP_VERSION__);
+  yardLesson = () => {
+    const v = shell.academy.lesson.value;
+    return v && v.yard && shell.screen.value === 'lesson'
+      ? { phase: v.phase, since: v.since }
+      : null;
+  };
   let labAudio = false;
   // M14: key names (Space, Ctrl, Enter…) follow the interface language.
   effect(() => session.labels.setKeyNames(locale.value));
@@ -432,6 +442,7 @@ export function startGame(): void {
               ? missionPackage(shell.missionFocus.value)
               : shell.stageMission(),
           ),
+          lessonPhase: shell.academy.lesson.value?.phase ?? null,
         },
         now,
       );

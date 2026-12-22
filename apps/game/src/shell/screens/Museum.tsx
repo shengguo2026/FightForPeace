@@ -21,6 +21,8 @@ import {
   MEDICINE_ROAD_MUSIC,
   REEDWATER_CHAPTERS,
   MEDICINE_ROAD_CHAPTERS,
+  ACADEMY_MUSIC,
+  ACADEMY_CHAPTERS,
   S5_F01,
   dossierView,
   chronicleView,
@@ -51,6 +53,7 @@ const SCORE = [
   ...STAGE5_MUSIC,
   ...REEDWATER_MUSIC,
   ...MEDICINE_ROAD_MUSIC,
+  ...ACADEMY_MUSIC,
 ];
 
 /** The localized name of a Museum entry. */
@@ -72,6 +75,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(STAGE5_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(REEDWATER_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(MEDICINE_ROAD_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(ACADEMY_CHAPTERS.map((c) => [c.id, c])),
   [S5_F01.id]: S5_F01,
 };
 

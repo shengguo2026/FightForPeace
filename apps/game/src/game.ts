@@ -136,7 +136,12 @@ export interface RenderSnapshot {
   m33: M33State | null;
   /** M34b Medicine Road state (truck, cases, holds, Ledger) with its hold spots, or null. */
   m34: M34Snapshot | null;
+  /** M35a: the practice place (the Academy's training yard or the Lab's mill corner), or null. */
+  place: PracticePlace | null;
 }
+
+/** M35a (AC-11): where Free Practice and a lesson without a drill stand. */
+export type PracticePlace = 'yard' | 'mill';
 
 export interface ObjectivesSnapshot {
   state: ObjectiveState;
@@ -236,9 +241,19 @@ export class GameSession {
     this.generation += 1;
   }
 
+  /** M35a: the place the current practice world stands in (presentation; null: elsewhere). */
+  private practicePlace: { place: PracticePlace; generation: number } | null = null;
+  /** M35a: the place of the world on screen: the training yard, the mill corner, or null. */
+  get place(): PracticePlace | null {
+    const p = this.practicePlace;
+    return p && p.generation === this.generation ? p.place : null;
+  }
+
   /**
-   * M11 Academy and Free Practice: the Lab's mill corner with one training enemy in front
-   * of Player 1, the hero and loadout picked, and (Cheat Practice only) cheats.
+   * M11 Academy and Free Practice: one training enemy in front of Player 1, the hero and
+   * loadout picked, and (Cheat Practice only) cheats. M35a (AC-11, plan decision 7): in the
+   * training yard by default (no hazards, breakables or scenery; the floor's weapons only
+   * with `armory`); `place: 'mill'` keeps the Lab's mill corner with its scenery and weapons.
    */
   startPractice(options: {
     hero: string;
@@ -246,11 +261,14 @@ export class GameSession {
     cheats?: WorldOptions['cheats'];
     trainer?: Partial<TrainerSettings>;
     meter?: number;
+    place?: PracticePlace;
+    armory?: boolean;
   }): void {
+    const place = options.place ?? 'yard';
     this.world = createWorld(this.seed, {
       dummies: 1,
-      armory: true,
-      environment: true,
+      armory: place === 'mill' || (options.armory ?? true),
+      environment: place === 'mill',
       heroes: [options.hero],
       loadouts: options.loadout,
       cheats: options.cheats,
@@ -262,6 +280,7 @@ export class GameSession {
     if (h && options.meter) h.meter = Math.trunc((METER.max * options.meter) / 100);
     this.previous = cloneFighters(this.world.bodies);
     this.generation += 1;
+    this.practicePlace = { place, generation: this.generation };
   }
 
   /**
@@ -567,6 +586,7 @@ export class GameSession {
       objectives: this.objectivesSnapshot(),
       m33: this.world.m33 ?? null,
       m34: this.m34Snapshot(),
+      place: this.place,
     };
   }
 

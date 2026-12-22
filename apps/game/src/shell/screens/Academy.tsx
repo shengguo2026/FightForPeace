@@ -1,13 +1,31 @@
 import { useState } from 'preact/hooks';
-import { CHEATS, HEROES, type ActionDef, type LessonGoal, type RecipeStep } from '@ffp/sim';
+import {
+  CHEATS,
+  HEROES,
+  type AcademyRouteDef,
+  type ActionDef,
+  type LessonDef,
+  type LessonGoal,
+  type RecipeStep,
+} from '@ffp/sim';
 import {
   ACADEMY_ROUTES,
+  AC_F01,
+  AC_F01_STILL,
+  AC_THE_YARD_OPENS,
+  LIANG_EXPRESSION,
   MY_COMBOS_CAP,
   STORE,
+  YARD_OPENS_SEEN,
+  academyCourses,
   deleteCombo,
+  guestBeforeUnlock,
+  liangLine,
+  packageTag,
+  paysCredits,
   renameCombo,
-  stageCompleted,
-  stageOpen,
+  routeOfLesson,
+  storyRevealed,
   practiceHeroes,
   guestFacts,
 } from '@ffp/platform';
@@ -15,11 +33,13 @@ import type { PromptContext } from '@ffp/platform';
 import { PromptText } from '../../ui/InputPrompt';
 import { moveInputText } from '../../text/en';
 import { dt, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
-import { lessonDef } from '../../academy/runner';
+import { lessonDef, type LessonView } from '../../academy/runner';
 import type { Shell } from '../shell';
 import { PICKER_ROSTER } from '../shell';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen } from '../ui';
+import { Chapters } from './PlayFlow';
+import { MissionTitleLoop } from './MissionLoop';
 
 /** Player 1's prompt context (current bindings and device). */
 export function ctx0(shell: Shell): PromptContext | undefined {
@@ -79,30 +99,91 @@ const STATE_KEY: Record<string, TextId> = {
   mastered: 'academy.state.mastered',
 };
 
-/** The Academy: the First Steps route, Free Practice, My Combos and the Training Lab. */
+/** M35a: the guests who saw *The Yard Opens* this session (guests see it every session). */
+let guestSawYard = false;
+
+/** M35a: whether *The Yard Opens* plays on this Academy visit (the first of a profile). */
+function yardOpensDue(shell: Shell): boolean {
+  const p = shell.active.value;
+  if (!p) return false;
+  if (p.guest) return !guestSawYard;
+  return !p.campaign.whatsNewSeen.includes(YARD_OPENS_SEEN);
+}
+
+/** M35a: a package tag (`First Steps`, `Stage 2`, …), falling back to the route's own name. */
+export function packageName(route: AcademyRouteDef): string {
+  return dt(`academy.package.${packageTag(route)}`, route.name);
+}
+
+/** M35a: the course screen's backdrop: the AC-F01 loop over its start still. */
+export function AcademyLoop({ shell }: { shell: Shell }) {
+  return <MissionTitleLoop shell={shell} loop={AC_F01} testId="ac-f01-loop" />;
+}
+
+/** M35a (AC-5): the lesson hero rule shown in the detail panel. */
+function heroRule(shell: Shell, def: LessonDef): string {
+  const me = shell.active.value;
+  if (def.hero) return t('academy.heroRule.fixed', { hero: heroName(def.hero) });
+  if (def.heroes && def.heroes.length > 0)
+    return t('academy.heroRule.list', { heroes: def.heroes.map(heroName).join(', ') });
+  const guest = shell.academy.heroesOf(def).find((h) => guestBeforeUnlock(me, h));
+  return guest ? t('academy.heroRule.guest', { hero: heroName(guest) }) : t('academy.heroRule.any');
+}
+
+/**
+ * The Academy (M35a, AC-1): seven course sections in spec order, built from each lesson's
+ * course; inside a section the lessons follow package order with a package tag. A closed
+ * package's lessons stay hidden, and a course with no open lesson says what opens it. Free
+ * Practice, My Combos, the Move List and the Training Lab follow; *The Yard Opens* plays on
+ * the first visit and can be watched again from its entry.
+ */
 export function AcademyScreen({ shell }: { shell: Shell }) {
   void locale.value;
+  const [film, setFilm] = useState(() => yardOpensDue(shell));
+  const me = shell.active.value;
+  if (film)
+    return (
+      <Chapters
+        shell={shell}
+        defs={[AC_THE_YARD_OPENS]}
+        testId="yard-opens"
+        onDone={() => {
+          if (me?.guest) guestSawYard = true;
+          else if (me && !me.campaign.whatsNewSeen.includes(YARD_OPENS_SEEN))
+            shell.update((x) => {
+              if (!x.campaign.whatsNewSeen.includes(YARD_OPENS_SEEN))
+                x.campaign.whatsNewSeen.push(YARD_OPENS_SEEN);
+            });
+          setFilm(false);
+        }}
+      />
+    );
+  return <AcademyCourses shell={shell} watch={() => setFilm(true)} />;
+}
+
+/** The course screen itself (its own component, so its navigation layer sits under a film). */
+function AcademyCourses({ shell, watch }: { shell: Shell; watch: () => void }) {
   useNav(() => shell.go('village'));
   const set = shell.practice.value;
-  const heroOptions = PICKER_ROSTER.map((h) => ({ value: h as string, label: heroName(h) }));
+  const me = shell.active.value;
+  const heroOptions = practiceHeroes(me, PICKER_ROSTER, guestFacts(me)).map((h) => ({
+    value: h,
+    label: heroName(h),
+  }));
   const [focus, setFocus] = useState<string | null>(null);
   const def = focus ? lessonDef(focus) : undefined;
-  const me = shell.active.value;
-  const stage2 = !!me && stageOpen(me, 'stage2');
-  // M28: the Stage 3 drills open with Stage 3.
-  const stage3 = !!me && stageOpen(me, 'stage3');
-  // M31c: the Stage 4 drills open with Stage 4; the Kael Matchup Lab with its first clear.
-  const stage4 = !!me && stageOpen(me, 'stage4');
-  const kaelLab = !!me && stageCompleted(me, 'stage4');
-  const locked = (id: string) =>
-    (id === 'academy.stage2' && !stage2) ||
-    (id === 'academy.stage3' && !stage3) ||
-    (id === 'academy.stage4' && !stage4) ||
-    (id === 'academy.kael-matchup' && !kaelLab);
+  const route = def ? routeOfLesson(def.id, ACADEMY_ROUTES) : undefined;
+  const stage2 = shell.academy.packageOpen('academy.stage2');
+  const stage3 = shell.academy.packageOpen('academy.stage3');
+  const open = (r: AcademyRouteDef) => shell.academy.packageOpen(r.id);
+  const sections = academyCourses(ACADEMY_ROUTES);
+  const revealed = storyRevealed(me, 'stage5');
+  let first = true;
   return (
-    <Screen bg={ART('menu-bg')} dim align="start" testId="academy">
+    <Screen bg={ART(AC_F01_STILL)} dim align="start" testId="academy">
+      <AcademyLoop shell={shell} />
       <div class="ffp-row" style={{ width: '88vw', alignItems: 'flex-start' }}>
-        <Panel style={{ width: '520px', maxHeight: '88vh', overflow: 'auto' }}>
+        <Panel style={{ width: '560px', maxHeight: '88vh', overflow: 'auto' }}>
           <h1 class="ffp-title">{t('academy.title')}</h1>
           <Choice
             label={t('academy.hero')}
@@ -111,36 +192,70 @@ export function AcademyScreen({ shell }: { shell: Shell }) {
             testId="academy-hero"
             onChange={(hero) => (shell.practice.value = { ...set, hero, trial: [] })}
           />
-          {ACADEMY_ROUTES.map((r) => (
-            <>
-              <h2 style={{ margin: '12px 0 4px' }}>{dt(`${r.id}.name`, r.name)}</h2>
-              {locked(r.id) ? (
-                <p class="ffp-hint" data-testid={`academy-${r.id.split('.').pop()}-locked`}>
-                  {r.id === 'academy.kael-matchup'
-                    ? t('m31c.kaelLabLocked')
-                    : t('m21.academyLocked')}
-                </p>
-              ) : null}
-              {(locked(r.id) ? [] : r.lessons).map((l, i) => (
-                <Button
-                  label={`${i + 1}. ${dt(`${l.id}.name`, l.name)}`}
-                  detail={l.hero ? heroName(l.hero) : undefined}
-                  mark={t(STATE_KEY[shell.academy.stateOf(l.id)]!)}
-                  testId={`lesson-${l.id.split('.').pop()}`}
-                  autofocus={i === 0}
-                  onFocus={() => setFocus(l.id)}
-                  onPress={() => shell.academy.startLesson(l.id)}
-                />
-              ))}
-            </>
-          ))}
+          {sections.map((sec) => {
+            const shown = sec.lessons.filter((x) => open(x.route));
+            const closed = sec.lessons.find((x) => !open(x.route));
+            return (
+              <div data-testid={`academy-course-${sec.course}`} data-count={shown.length}>
+                <h2 style={{ margin: '12px 0 4px' }}>
+                  {t(`academy.courseName.${sec.course}` as TextId)}
+                </h2>
+                {shown.length === 0 ? (
+                  <p class="ffp-hint" data-testid={`academy-course-${sec.course}-empty`}>
+                    {closed
+                      ? t('academy.courseOpens', { name: packageName(closed.route) })
+                      : t('academy.courseLater')}
+                  </p>
+                ) : null}
+                {shown.map(({ lesson: l, route: r }) => {
+                  const auto = first;
+                  first = false;
+                  return (
+                    <Button
+                      label={dt(`${l.id}.name`, l.name)}
+                      detail={`${packageName(r)}${l.hero ? ` · ${heroName(l.hero)}` : ''}`}
+                      mark={t(STATE_KEY[shell.academy.stateOf(l.id)]!)}
+                      testId={`lesson-${l.id.split('.').pop()}`}
+                      autofocus={auto}
+                      onFocus={() => setFocus(l.id)}
+                      onPress={() => shell.academy.startLesson(l.id)}
+                    />
+                  );
+                })}
+              </div>
+            );
+          })}
           <h2 style={{ margin: '12px 0 4px' }}>{t('academy.more')}</h2>
+          <Button
+            label={t('academy.practice')}
+            detail={t('academy.practiceDetail')}
+            testId="academy-practice"
+            onFocus={() => setFocus(null)}
+            onPress={() => shell.go('practiceSetup')}
+          />
+          <Button
+            label={t('academy.combos')}
+            detail={t('academy.combosDetail', {
+              n: shell.active.value?.progress.combos.length ?? 0,
+              max: MY_COMBOS_CAP,
+            })}
+            testId="academy-combos"
+            onFocus={() => setFocus(null)}
+            onPress={() => shell.go('combos')}
+          />
           <Button
             label={t('m21.moveList')}
             detail={t('m21.moveListDetail')}
             testId="academy-movelist"
             onFocus={() => setFocus(null)}
             onPress={() => shell.go('movelist')}
+          />
+          <Button
+            label={t('academy.yardOpens')}
+            detail={t('academy.yardOpensDetail')}
+            testId="academy-yard-opens"
+            onFocus={() => setFocus(null)}
+            onPress={watch}
           />
           {stage2 ? (
             <Button
@@ -161,23 +276,6 @@ export function AcademyScreen({ shell }: { shell: Shell }) {
             />
           ) : null}
           <Button
-            label={t('academy.practice')}
-            detail={t('academy.practiceDetail')}
-            testId="academy-practice"
-            onFocus={() => setFocus(null)}
-            onPress={() => shell.go('practiceSetup')}
-          />
-          <Button
-            label={t('academy.combos')}
-            detail={t('academy.combosDetail', {
-              n: shell.active.value?.progress.combos.length ?? 0,
-              max: MY_COMBOS_CAP,
-            })}
-            testId="academy-combos"
-            onFocus={() => setFocus(null)}
-            onPress={() => shell.go('combos')}
-          />
-          <Button
             label={t('academy.lab')}
             detail={t('menu.academyDetail')}
             testId="academy-lab"
@@ -190,18 +288,46 @@ export function AcademyScreen({ shell }: { shell: Shell }) {
           {def ? (
             <>
               <h2 style={{ marginTop: 0 }}>{dt(`${def.id}.name`, def.name)}</h2>
-              <p>{t(`academy.course.${def.course}` as TextId)}</p>
-              {def.hero ? <p data-testid="lesson-hero">{heroName(def.hero)}</p> : null}
+              <p data-testid="lesson-course">
+                <b>{t(`academy.courseName.${def.course}` as TextId)}</b>
+                {' · '}
+                {t(`academy.course.${def.course}` as TextId)}
+              </p>
+              {route ? (
+                <p class="ffp-hint" data-testid="lesson-package">
+                  {t('academy.packageLabel', { name: packageName(route) })}
+                </p>
+              ) : null}
+              <p data-testid="lesson-hero">{heroRule(shell, def)}</p>
+              {!def.hero ? (
+                <p class="ffp-hint" data-testid="lesson-hero-picked">
+                  {t('academy.heroRule.picked', { hero: heroName(shell.academy.heroFor(def)) })}
+                </p>
+              ) : null}
+              <p class="ffp-hint" data-testid="lesson-place">
+                {shell.academy.inYard(def) ? t('academy.placeYard') : t('academy.placeRoom')}
+              </p>
               {def.drill && ctx0(shell) ? (
                 <p data-testid="lesson-drill">
                   <PromptText text={t(GOAL_KEY[def.guided[0]!])} ctx={ctx0(shell)!} />
                 </p>
               ) : null}
               <p class="ffp-hint">{t('academy.phases')}</p>
-              <p class="ffp-hint">{t('academy.rewards', { certified: 100, mastered: 150 })}</p>
+              {paysCredits(route) ? (
+                <p class="ffp-hint">{t('academy.rewards', { certified: 100, mastered: 150 })}</p>
+              ) : (
+                <p class="ffp-hint" data-testid="lesson-no-credits">
+                  {t('academy.noCredits')}
+                </p>
+              )}
             </>
           ) : (
-            <p>{t('academy.intro')}</p>
+            <>
+              <p>{t('academy.intro')}</p>
+              <p class="ffp-hint" data-testid="academy-liang">
+                {revealed ? t('academy.liang.full') : t('academy.liang.short')}
+              </p>
+            </>
           )}
         </Panel>
       </div>
@@ -235,6 +361,15 @@ const GOAL_KEY: Record<LessonGoal, TextId> = {
   interrupt: 'm31c.goal.interrupt',
   escape: 'm31c.goal.escape',
   breaker: 'm31c.goal.breaker',
+  depth: 'm35.goal.depth',
+  pickup: 'm35.goal.pickup',
+  eat: 'm35.goal.eat',
+  aerial: 'm35.goal.aerial',
+  low: 'm35.goal.low',
+  ground: 'm35.goal.ground',
+  throw: 'm35.goal.throw',
+  weaponHit: 'm35.goal.weaponHit',
+  technique: 'm35.goal.technique',
 };
 
 const PHASE_KEY: Record<string, TextId> = {
@@ -244,6 +379,41 @@ const PHASE_KEY: Record<string, TextId> = {
   mastery: 'lesson.phase.mastery',
   done: 'lesson.phase.done',
 };
+
+/**
+ * M35a (AC-9): Master Liang in the lesson panel of a yard lesson: his face (the expression of
+ * the phase, or the encouraging one after a missed attempt) and one line per phase. Drill
+ * packages show no speaker.
+ */
+function LiangSays({ phase, retry }: { phase: LessonView['phase']; retry: boolean }) {
+  const mood = retry && (phase === 'trial' || phase === 'mastery') ? 'retry' : phase;
+  const cell = LIANG_EXPRESSION[mood];
+  return (
+    <div
+      style={{ display: 'flex', gap: '10px', alignItems: 'center', margin: '6px 0' }}
+      data-testid="lesson-liang"
+      data-mood={mood}
+    >
+      <div
+        aria-hidden="true"
+        style={{
+          width: '72px',
+          height: '72px',
+          flex: '0 0 72px',
+          borderRadius: '8px',
+          backgroundImage: `url(${ART('expressions-ac-liang')})`,
+          backgroundSize: '300% 200%',
+          backgroundPosition: `${(cell % 3) * 50}% ${Math.floor(cell / 3) * 100}%`,
+          backgroundColor: 'rgba(0,0,0,0.25)',
+        }}
+      />
+      <div>
+        <div class="ffp-hint">{t('academy.liang.name')}</div>
+        <div data-testid="lesson-liang-line">{t(liangLine(mood) as TextId)}</div>
+      </div>
+    </div>
+  );
+}
 
 /** The lesson panel over live practice: phase, goals and the inputs for this player. */
 export function LessonHud({ shell }: { shell: Shell }) {
@@ -276,6 +446,7 @@ export function LessonHud({ shell }: { shell: Shell }) {
             {t(PHASE_KEY[v.phase]!)}
           </span>
         </div>
+        {v.yard ? <LiangSays phase={v.phase} retry={v.timeouts > 0} /> : null}
         {v.phase === 'demo' ? (
           <p style={{ margin: '6px 0' }} data-testid="lesson-demo">
             <PromptText text={t('lesson.demoHint')} ctx={ctx} />
@@ -337,7 +508,8 @@ export function PracticeSetupScreen({ shell }: { shell: Shell }) {
     list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
   const kit = HEROES.find((h) => h.id === set.hero)!;
   return (
-    <Screen bg={ART('menu-bg')} dim align="start" testId="practice-setup">
+    <Screen bg={ART(AC_F01_STILL)} dim align="start" testId="practice-setup">
+      <AcademyLoop shell={shell} />
       <Panel style={{ width: '760px', maxHeight: '88vh', overflow: 'auto' }}>
         <h1 class="ffp-title">{t('academy.practice')}</h1>
         <Choice
@@ -462,7 +634,8 @@ export function CombosScreen({ shell }: { shell: Shell }) {
   const [renaming, setRenaming] = useState<string | null>(null);
   const [name, setName] = useState('');
   return (
-    <Screen bg={ART('menu-bg')} dim align="start" testId="combos">
+    <Screen bg={ART(AC_F01_STILL)} dim align="start" testId="combos">
+      <AcademyLoop shell={shell} />
       <Panel style={{ width: '820px', maxHeight: '88vh', overflow: 'auto' }}>
         <h1 class="ffp-title">{t('academy.combos')}</h1>
         <p class="ffp-hint">{t('combos.hint', { n: combos.length, max: MY_COMBOS_CAP })}</p>

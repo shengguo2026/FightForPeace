@@ -155,7 +155,9 @@ export class ArenaView {
         !l.id.startsWith('bg.stage4.') &&
         !l.id.startsWith('bg.stage5.') &&
         !l.id.startsWith('bg.reedwater.') &&
-        !l.id.startsWith('bg.medicineroad.')
+        !l.id.startsWith('bg.medicineroad.') &&
+        // M35a: the training yard loads with the Academy (artPlan YARD_AREA).
+        !l.id.startsWith('bg.academy.')
       )
         this.scene.load.image(l.id, l.url);
   }

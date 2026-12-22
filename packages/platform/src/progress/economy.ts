@@ -12,6 +12,7 @@ import {
 import type { Profile } from '../save/schema';
 import type { LessonState, ProgressRecord, StageRecord } from '../save/progress';
 import { stageCompleted, stageOfContent, stageOpen } from './campaign';
+import { lessonStateCap, paysCredits, routeOfLesson } from './academy';
 
 export { contentIdOf } from './campaign';
 
@@ -458,20 +459,28 @@ export function lessonState(p: Profile, lessonId: string): LessonState {
  * A lesson reached `state` (Practiced after guided work, Certified after the trial,
  * Mastered after the mastery goal). States only rise; certification and mastery pay their
  * Credits once. Cheat Practice never calls this.
+ *
+ * M35a: a package with `credits: false` (the Curated Mission drills, AC-6) records the state
+ * and checks achievements but pays nothing; with `hero`, a guest hero before her unlock is
+ * held at Certified (AC-5, review 24 check 4).
  */
 export function advanceLesson(
   p: Profile,
   lessonId: string,
   state: LessonState,
   now = Date.now(),
+  hero?: string,
 ): AcademyAward {
   const pr = p.progress;
   const before = lessonState(p, lessonId);
   const out: AcademyAward = { state: before, credits: 0, achievements: [] };
+  if (state === 'mastered' && lessonStateCap(p, hero) !== 'mastered') return out;
   if (LESSON_ORDER.indexOf(state) <= LESSON_ORDER.indexOf(before)) return out;
   pr.academy[lessonId] = state;
   out.state = state;
+  const pays = paysCredits(routeOfLesson(lessonId, P.academy));
   for (const s of ['certified', 'mastered'] as const) {
+    if (!pays) break;
     if (LESSON_ORDER.indexOf(state) < LESSON_ORDER.indexOf(s)) continue;
     const key = `academy:${lessonId}:${s}`;
     if (pr.claimed.includes(key)) continue;

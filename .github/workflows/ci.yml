@@ -80,8 +80,25 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Install Playwright browser
         run: pnpm --filter @ffp/game exec playwright install --with-deps ${{ matrix.browser }}
+      # One dev server for both test steps: the two-game step then starts on a warm server.
+      - name: Start the dev server
+        working-directory: apps/game
+        run: |
+          nohup pnpm exec vite --port 4317 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:4317 > /dev/null && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/vite.log"; exit 1
       - name: End-to-end tests (${{ matrix.browser }} shard ${{ matrix.shard }})
-        run: pnpm --filter @ffp/game exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }}
+        env:
+          E2E_REUSE: '1'
+        run: pnpm --filter @ffp/game exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }} --grep-invert @two-games
+      # M35a: the two-game tests (M12, M15) run after the rest with one worker, so no other
+      # test shares the runner's memory with the two games (lessons_learned.md AG4).
+      - name: Two-game tests (${{ matrix.browser }} shard ${{ matrix.shard }})
+        if: success() || failure()
+        env:
+          E2E_REUSE: '1'
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/two-games
+        run: pnpm --filter @ffp/game exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }} --grep @two-games --workers=1 --pass-with-no-tests
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

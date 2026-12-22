@@ -806,6 +806,14 @@ achievements:
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,
 # recipe (the hero's recipe id), guard, exact, counter, special, ultimate. `frames` is a
 # time limit (0 = none); `count` how many times the goal must be met.
+# M35a (review 23 AC-1, review 24 reading a): a route is a package (its gate, its tag and the
+# storage of its lessons); the Academy screen shows the lessons by their `course`, in the
+# seven course sections of spec §8.1. The mount and weapon lessons are course 5
+# (`resources`). A lesson without a drill runs in the training yard (`place: mill` keeps the
+# Lab's mill corner); `hero` fixes its hero, `heroes` names a short list, `technique` is the
+# action the `technique` goal reads. A route's `credits: false` pays no Credits (AC-6) and
+# `guestOnly: true` offers a guest hero before the unlock (AC-5). M35a core goals: depth,
+# pickup, eat, aerial, low, ground, throw, weaponHit, technique.
 academy:
   - id: academy.first-steps
     name: First Steps
@@ -882,14 +890,14 @@ academy:
         trial: { goals: [teamFinisher], count: 1, frames: 0 }
         mastery: { goals: [teamFinisher], count: 1, frames: 900 }
       - id: academy.stage2.mounted
-        course: specialization
+        course: resources
         name: Mounted Stability and protection
         drill: { corridor: perimeter-pursuit }
         guided: [pursuitControl]
         trial: { goals: [pursuitControl], count: 2, frames: 0 }
         mastery: { goals: [pursuitSave], count: 1, frames: 0 }
       - id: academy.stage2.revolver
-        course: specialization
+        course: resources
         name: The deliberate revolver
         drill: { room: trial-marauder }
         guided: [firearmShot]
@@ -944,7 +952,7 @@ academy:
     name: Stage 3 Academy
     lessons:
       - id: academy.stage3.mounted
-        course: specialization
+        course: resources
         name: The mountain horse on the switchbacks
         drill: { corridor: s3-switchback-ride }
         guided: [pursuitControl]
@@ -995,7 +1003,7 @@ academy:
         trial: { goals: [interrupt], count: 2, frames: 0 }
         mastery: { goals: [interrupt], count: 3, frames: 3600 }
       - id: academy.stage4.road-control
-        course: specialization
+        course: resources
         name: Road Control
         drill: { corridor: broken-road-track }
         guided: [pursuitControl]
@@ -2054,6 +2062,15 @@ museum:
       stage: stage5,
       asset: warning-catch,
       unlock: { branch: warning-endures },
+    }
+  # M35a (AC-9 spoiler rule): Master Liang's record opens with the Stage 5 clear, when the
+  # Academy's old teacher is revealed as Liang Zhen.
+  - {
+      id: collection.academy-master-liang,
+      section: collection,
+      stage: stage5,
+      asset: academy-master-liang,
+      unlock: complete,
     }
 
 # Sponsor Dossier (Investigation): confirmed facts and the current theory (the newest

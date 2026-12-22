@@ -1204,9 +1204,30 @@ const S5_GUARD: Record<string, [string, number]> = {
   gangdisp: ['attack', 5],
 };
 
+/**
+ * M35a (AC-12, review 24 check 6): the art key an enemy kit draws. The Pressed Recruit draws
+ * `enemy.recruit.*` (the importer writes his sheets there and under the old `trainer` key);
+ * the training kit (`trainer`: the Sparring Partner of the Academy and the Lab dummies) draws
+ * `enemy.sparring.*`, falling back to the recruit's sheets while the partner's are missing;
+ * every other kit its own art (M19 variants their base kit's).
+ */
+export function enemyArt(
+  kit: string,
+  art: string | null | undefined,
+  has: (sheet: string) => boolean = () => true,
+): string {
+  if (kit === 'recruit') return 'recruit';
+  if (kit === 'trainer') return has('enemy.sparring.sheet.idle-walk') ? 'sparring' : 'recruit';
+  return art ?? kit;
+}
+
 /** Exit sheet cells: surrender (standing), kneeling, and the two flee-run cells (left). */
 const EXIT_CELLS: Record<string, { surrender: number; kneel: number; flee: [number, number] }> = {
   trainer: { surrender: 0, kneel: 2, flee: [3, 4] },
+  recruit: { surrender: 0, kneel: 2, flee: [3, 4] },
+  // M35a: the Sparring Partner hesitates (0), sets the stick down (1), kneels laughing (2) and
+  // jogs away (3, 4), in the recruit's cell order.
+  sparring: { surrender: 0, kneel: 2, flee: [3, 4] },
   commander: { surrender: 0, kneel: 1, flee: [2, 3] },
   // M19: hesitate, back away, surrender (kneel), surrendered (sit), flee (two cells).
   claimhand: { surrender: 2, kneel: 3, flee: [4, 5] },
@@ -2190,8 +2211,9 @@ export class SpritePicker {
   private enemy(f: Fighter, frame: number, boss?: BossView): SpriteFrame | null {
     const kit = ENEMIES[f.hero];
     if (!kit) return null;
-    // The Pressed Recruit wears the training dummy's sheets; M19 variants their base kit's.
-    const art = kit.id === 'recruit' ? 'trainer' : (kit.art ?? kit.id);
+    // M35a (AC-12): the Pressed Recruit draws his own sheets, the training kit the Sparring
+    // Partner's (the recruit's until the partner's are approved); M19 variants their base kit's.
+    const art = enemyArt(kit.id, kit.art, (id) => !!this.has(id));
     const base = `enemy.${art}.sheet`;
     const s = (key: string, cell: number, drawnLeft = false): SpriteFrame | null =>
       this.has(`${base}.${key}`) ? { sheet: `${base}.${key}`, cell, drawnLeft } : null;

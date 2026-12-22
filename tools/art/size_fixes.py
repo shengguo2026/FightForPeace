@@ -17,6 +17,12 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M35a Academy (Phase A scale check, 2026-12-22): no fix. The Sparring Partner is fitted from
+    # idle cell 0 to 296 px (scale 0.987; react, exit and flee stand 296-298 px, the attack's raised
+    # stick reaches 340 px with the head at the idle height) and fit_head_scale.py finds every
+    # sheet within tolerance. Master Liang's teaching sheet stands 287 px (0.97 x) and his walk
+    # 287 px at the same scale (1.000 x); the Pressed Recruit keeps his own 301 px. Line-up:
+    # docs/art/m35a-lineup.png.
     # M34a Medicine Road (Phase A scale check, 2026-12-20): the A3 ride sheets drew rider and
     # bike about 12 % smaller than the hero bike sheet (`hero.mountain.s3.sheet.mount-ride`,
     # 361-374 px tall drawn); Luo Jian's is set to 1.05 x and the Bike Harrier's to 1.0 x that
