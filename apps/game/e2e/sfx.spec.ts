@@ -2,6 +2,9 @@ import { expect, test } from '@playwright/test';
 
 /** Sound effects made in code: the Lab panel plays them through the game mix. */
 test('the Lab plays the coded sound effects of every stage', async ({ page }) => {
+  // The Lab draws its world on software WebGL in CI while the panel lists 239 sounds; a slow
+  // runner took 27 s of the default 30 s (and over it twice), so this test gets 90 s.
+  test.setTimeout(90_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');

@@ -81,7 +81,14 @@ jobs:
       - name: Install Playwright browser
         run: pnpm --filter @ffp/game exec playwright install --with-deps ${{ matrix.browser }}
       - name: End-to-end tests (${{ matrix.browser }} shard ${{ matrix.shard }})
-        run: pnpm --filter @ffp/game exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }}
+        run: pnpm --filter @ffp/game exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }} --grep-invert @two-games
+      # M35a: the two-game tests (M12, M15) run after the rest with one worker, so no other
+      # test shares the runner's memory with the two games (lessons_learned.md AG4).
+      - name: Two-game tests (${{ matrix.browser }} shard ${{ matrix.shard }})
+        if: success() || failure()
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/two-games
+        run: pnpm --filter @ffp/game exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }} --grep @two-games --workers=1 --pass-with-no-tests
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
