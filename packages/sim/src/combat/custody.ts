@@ -142,7 +142,8 @@ export function admitCustody(world: World): void {
     const kind = custodyKind(f);
     if (!kind) continue;
     const grounded = f.y === 0 && f.state !== MoveState.Grabbed && f.state !== MoveState.Launched;
-    const broken = kind === 'key' && !!profileOf(f)?.resolve && !f.ko && resolveLeft(world, f) === 0;
+    const broken =
+      kind === 'key' && !!profileOf(f)?.resolve && !f.ko && resolveLeft(world, f) === 0;
     const down = f.ko && (f.state === MoveState.Surrender || f.state === MoveState.Defeated);
     if ((broken && grounded) || down) enterCustody(world, f, kind === 'key');
   }
@@ -167,7 +168,8 @@ export function stepCustody(world: World): void {
     if (f.state === MoveState.Defeated) enter(f, MoveState.Surrender, 0);
     switch (c.state) {
       case CustodyState.ResolveBroken:
-        if (f.y === 0 && t >= CUSTODY.settle) setState(world, c, CustodyState.ControlledIncapacitation);
+        if (f.y === 0 && t >= CUSTODY.settle)
+          setState(world, c, CustodyState.ControlledIncapacitation);
         break;
       case CustodyState.ControlledIncapacitation:
         snapIfInvalid(world, f);
@@ -216,8 +218,7 @@ export function stepCustody(world: World): void {
 
 /** A target whose place became invalid (scenery, a hazard, the edge) moves to the anchor. */
 function snapIfInvalid(world: World, f: Fighter): void {
-  const inside =
-    f.x >= world.bounds.minX && f.x <= world.bounds.maxX && validRest(world, f.x, f.z);
+  const inside = f.x >= world.bounds.minX && f.x <= world.bounds.maxX && validRest(world, f.x, f.z);
   if (inside) return;
   const a = ARENAS[world.encounter!.arena]?.custody?.anchor;
   if (!a) return;
@@ -386,5 +387,9 @@ function walkOut(world: World, c: CustodyRec, t: Fighter): void {
 /** Every key target in the room has been handed off (tests, the Lab). */
 export function custodyDone(world: World): boolean {
   const s = world.m33;
-  return !!s && s.custody.some((c) => c.key) && s.custody.every((c) => !c.key || c.state === CustodyState.HandedOff);
+  return (
+    !!s &&
+    s.custody.some((c) => c.key) &&
+    s.custody.every((c) => !c.key || c.state === CustodyState.HandedOff)
+  );
 }

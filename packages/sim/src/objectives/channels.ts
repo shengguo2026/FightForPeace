@@ -26,12 +26,7 @@ import {
   structureChannelStart,
   structureDone,
 } from '../shared/m32';
-import {
-  assetCommitted,
-  assetInterrupted,
-  m33TargetLocked,
-  zoneIntimidated,
-} from '../shared/m33';
+import { assetCommitted, assetInterrupted, m33TargetLocked, zoneIntimidated } from '../shared/m33';
 import { restraining } from '../shared/m33state';
 import {
   m34ChannelDone,
@@ -299,10 +294,10 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
     : d.asset !== undefined || d.zone !== undefined
       ? fx(d.x) + fx(60)
       : d.breakable !== undefined
-      ? (namedBreakable(world, d.breakable)?.x ?? fx(d.x))
-      : d.unit
-        ? o.units[d.target]!.x
-        : fx(defs.cases[d.target]!.x);
+        ? (namedBreakable(world, d.breakable)?.x ?? fx(d.x))
+        : d.unit
+          ? o.units[d.target]!.x
+          : fx(defs.cases[d.target]!.x);
   if (c.phase === ChannelPhase.Approach) {
     const sx = med ? med.x + fx(f.x >= med.x ? 70 : -70) : fx(d.x);
     const sz = med ? med.z : fx(d.z);

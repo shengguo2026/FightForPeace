@@ -118,13 +118,16 @@ const ROLES = ['roadbuilder', 'harrier', 'casesnatch', 'ridgelook', 'towchain', 
 
 describe('M34c data and registry', () => {
   test('rules m34c; the seven kits load after every older kit; the rooms follow the pantry', () => {
-    expect(RULES_VERSION).toBe('m34c');
+    expect(RULES_VERSION).toBe('m34d');
     const ids = ENEMIES.map((k) => k.id);
     const last33 = ids.indexOf('winchlt');
     for (const id of [...ROLES, 'luojian', 'mr-denghao'])
       expect(ids.indexOf(id), id).toBeGreaterThan(last33);
     const rooms = ARENAS.map((a) => a.id);
-    expect(rooms.slice(rooms.indexOf('lab-m34-pantry') + 1)).toEqual([
+    // M34d: the Medicine Road's own arenas follow the Lab rooms (append only, lesson G1).
+    const end = rooms.indexOf('mr-dispatch-test');
+    expect(end).toBeGreaterThan(rooms.indexOf('lab-m34-road-gang'));
+    expect(rooms.slice(rooms.indexOf('lab-m34-pantry') + 1, end)).toEqual([
       ...ROLES.map((r) => `lab-m34-${r}`),
       'lab-m34-snatch',
       'lab-m34-barrier-panel',

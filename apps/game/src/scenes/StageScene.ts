@@ -82,6 +82,7 @@ import { PresentationTracker, Stage3SoundTracker } from '@ffp/platform';
 import {
   DismountWatch,
   ReedwaterStingWatch,
+  MedicineStingWatch,
   playEventSounds,
   playStage4Stingers,
   playStage5Stingers,
@@ -341,6 +342,7 @@ export class StageScene extends Phaser.Scene {
   private readonly dismounts = new DismountWatch();
   /** M33c: Reedwater's stingers from the M33 state (Ledger, zones, custody, gate). */
   private readonly rwStings = new ReedwaterStingWatch();
+  private readonly mrStings = new MedicineStingWatch();
   private readonly pursuit = new PursuitView(this);
   private readonly greenhouse = new GreenhouseView(this);
   private readonly sharedView = new SharedView(this);
@@ -677,6 +679,11 @@ export class StageScene extends Phaser.Scene {
     // M33c: the Reedwater stingers (asset disabled or used, zone cleared, custody, gate).
     if (snap.run && STAGES[snap.run.stage]?.id === 'reedwater')
       this.rwStings.update(snap.generation, snap.m33);
+    // M34d: the Medicine Road stingers (checkpoint, repair, recovery, branch, dismount).
+    this.mrStings.update(
+      snap.generation,
+      snap.run && STAGES[snap.run.stage]?.id === 'medicineroad' ? snap.run : null,
+    );
     // M27: the Stage 3 recipes (weapons, bandits, Garran, quarry scenery, food, riders).
     const boss = snap.encounter?.boss;
     for (const snd of this.stage3Sounds.update({

@@ -1,0 +1,915 @@
+# M34d · *The Medicine Road*: the mission's encounters (Medicine Road spec §7, §11, §13, §16.1,
+# §17; plan docs/superpowers/plans/2026-12-14-m34d-medicine-road-mission.md, decisions 2–4).
+# Each arena is one arena beat of stages/medicineroad.yaml. Loaded right before that stage
+# file, after the M34 Lab rooms (arena indices only ever append, lessons G1 and K1). Each arena
+# stands on its Medicine Road backdrop by its `mr-` id (MEDICINE_ROAD_ROOM_AREA in
+# packages/platform/src/media/medicineroad.ts). Pixels and frames at 60 Hz; every number is a
+# Combat Lab candidate.
+#
+# The convoy (M34b) and the road gang (M34c) on the route:
+# - The clinic truck carries all six marked cases in its rack in every convoy beat; the run
+#   record (`RunMedicine`) is the authority for their custody, seals and locks, for the two
+#   repairs and the vehicle, and for every route obstruction (spec §8, §23.3).
+# - Only the listed roles run channels: at most one at a time solo, two staggered in co-op
+#   (§8.5). The Dispatch Test has no snatch and no vehicle strike: no case can be lost before
+#   the clearance tutorial is done (§7.1).
+# - The vehicle-impact strike (the Roadblock Builder's mallet, M34c decision 2) is offered on
+#   First Bend and the Turnout Repair Siege; the cargo-frame repair removes it (§32.3).
+#
+# Active-hostile envelopes (§11.1; waves arrive one after another, so the cap is each wave's
+# size): solo Easy 3, Medium 4, Hard 5, Extreme 5, Ultimate 6; co-op adds two. Extreme
+# replaces a Viaduct slot with the Tow-Chain Enforcer; Ultimate keeps it and replaces a Turnout
+# support slot with the Dispatcher. Every beat was probed without cheats at Easy and Medium
+# before the gang filled it (lesson AB1; packages/sim/test/m34d-sweep.test.ts).
+#
+# Provisions (decision 4, §16.1): Medium solo three Ginger-Chicken Congees, two Salted-Plum
+# Drinks and two Sesame-Peanut Cakes; co-op one more of each; Easy one more of each; Hard,
+# Extreme and Ultimate one, two and three fewer common items (the Hard+ cuts take the
+# `maxDifficulty` items). One Clinic-Route Lunchbox per active hero before Luo, in the clinic
+# approach's rest cache. All in lockers, rest caches, cupboards and route containers, never in
+# the manifest (the rack holds only the six cases).
+arenas:
+  # --- Link 1 · Council Medical Dispatch Yard ------------------------------------------------
+  # E1 Dispatch Test: the Roadblock Builders' barrier across the yard gate. Clearance taught
+  # with and without the Tire Iron and by the fixed fallback; the truck waits at the yard.
+  - id: mr-dispatch-test
+    name: 'Dispatch Test'
+    area: courtyard
+    width: 3360
+    heroX: 500
+    convoy:
+      anchors:
+        - { x: 900, z: 730, secure: true }
+        - { x: 2900, z: 730, secure: true }
+      legs:
+        - { speed: 1.8, regroup: 900, zone: 600, obstruction: yard-gate-barrier }
+      start: 60
+      hatch: -40
+      cases:
+        [
+          case.medicine-1,
+          case.medicine-2,
+          case.diagnostic-1,
+          case.diagnostic-2,
+          case.supply-1,
+          case.supply-2,
+        ]
+      driver: true
+    recovery: { x: 3000, z: 900 }
+    holds:
+      - kind: clear
+        id: yard-gate-barrier
+        x: 2100
+        z: 860
+        need: 150
+        fallback: { x: 1850, z: 780, need: 240 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 1500, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 300, z: 960, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 420,
+            z: 700,
+            hw: 50,
+            hd: 30,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-yard-0],
+            property: expendable,
+            fragment: timber-board,
+          }
+        - {
+            x: 2500,
+            z: 690,
+            hw: 70,
+            hd: 30,
+            h: 100,
+            thresholds: [60, 120, 180],
+            tags: [mr-yard-2],
+            property: expendable,
+          }
+        - {
+            x: 3200,
+            z: 700,
+            hw: 60,
+            hd: 30,
+            h: 160,
+            thresholds: [400, 800, 1200],
+            tags: [mr-yard-4],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: obstruction,
+            kind: barricade,
+            x: 2100,
+            z: 890,
+            tell: 150,
+            start: 240,
+            cooldown: 600,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+    waves:
+      - enemies:
+          - { kit: roadbuilder, x: 2400, z: 820 }
+          - { kit: roadbuilder, x: 2700, z: 940, minDifficulty: medium }
+          - { kit: roadbuilder, x: 2600, z: 760, coop: true }
+        next: 0
+      - enemies:
+          - { kit: roadbuilder, x: 3000, z: 860, minDifficulty: hard }
+          - { kit: roadbuilder, x: 3100, z: 760, coop: true }
+
+  # --- Link 2 · Forest Switchbacks -------------------------------------------------------------
+  # E2 First Bend: the truck drives the first bend; Builders block the road behind a barrier and
+  # strike at the truck while it waits, Harriers press the heroes in lanes.
+  - id: mr-first-bend
+    name: 'First Bend'
+    area: bridge
+    width: 5760
+    heroX: 500
+    convoy:
+      anchors:
+        - { x: 800, z: 740, secure: true }
+        - { x: 2700, z: 740 }
+        - { x: 5100, z: 740, secure: true }
+      legs:
+        - { speed: 1.8, regroup: 900, zone: 600 }
+        - { speed: 1.8, regroup: 900, zone: 600, obstruction: bend-barrier }
+      start: 120
+      hatch: -40
+      cases:
+        [
+          case.medicine-1,
+          case.medicine-2,
+          case.diagnostic-1,
+          case.diagnostic-2,
+          case.supply-1,
+          case.supply-2,
+        ]
+      driver: true
+    recovery: { x: 5400, z: 900 }
+    holds:
+      - kind: clear
+        id: bend-barrier
+        x: 3500
+        z: 860
+        need: 150
+        fallback: { x: 3250, z: 780, need: 240 }
+    scenery:
+      items:
+        - { weapon: salted-plum-drink, x: 1600, z: 960 }
+        - { weapon: ginger-chicken-congee, x: 2300, z: 960, maxDifficulty: extreme }
+        - { weapon: ginger-chicken-congee, x: 2380, z: 960, coop: true }
+      breakables:
+        - {
+            x: 1900,
+            z: 690,
+            hw: 80,
+            hd: 14,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-forest-0],
+            property: expendable,
+            fragment: timber-board,
+          }
+        - {
+            x: 3000,
+            z: 710,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+        - {
+            x: 4300,
+            z: 710,
+            hw: 50,
+            hd: 30,
+            h: 100,
+            thresholds: [60, 120, 180],
+            tags: [mr-forest-2],
+            property: expendable,
+          }
+        - {
+            x: 5500,
+            z: 690,
+            hw: 20,
+            hd: 20,
+            h: 150,
+            thresholds: [400, 800, 1200],
+            tags: [mr-forest-3],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: obstruction,
+            kind: barricade,
+            x: 3500,
+            z: 890,
+            tell: 150,
+            start: 600,
+            cooldown: 600,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 900,
+            z: 790,
+            tell: 200,
+            start: 900,
+            cooldown: 900,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+    waves:
+      - enemies:
+          - { kit: roadbuilder, x: 3300, z: 820 }
+          - { kit: harrier, x: 3800, z: 900 }
+          - { kit: roadbuilder, x: 3600, z: 940, minDifficulty: medium }
+          - { kit: harrier, x: 4000, z: 760, minDifficulty: hard }
+          - { kit: roadbuilder, x: 3700, z: 760, coop: true }
+          - { kit: harrier, x: 4100, z: 860, coop: true }
+        next: 1
+      - enemies:
+          - { kit: harrier, x: 5400, z: 820 }
+          - { kit: roadbuilder, x: 5300, z: 940, minDifficulty: extreme }
+          - { kit: harrier, x: 5500, z: 760, minDifficulty: ultimate }
+
+  # E3 Cedar Rest Raid: the truck rests at Cedar Rest; the first Cargo Snatcher lifts a case
+  # from the rack under the Ridge Lookout's warned shots. A carrier who reaches the road's end
+  # leaves the case at the recovery node (Scuffed).
+  - id: mr-cedar-rest
+    name: 'Cedar Rest Raid'
+    area: bridge
+    width: 3360
+    heroX: 600
+    convoy:
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      cases:
+        [
+          case.medicine-1,
+          case.medicine-2,
+          case.diagnostic-1,
+          case.diagnostic-2,
+          case.supply-1,
+          case.supply-2,
+        ]
+      driver: true
+    recovery: { x: 2950, z: 900 }
+    scenery:
+      items:
+        - { weapon: sesame-peanut-cake, x: 700, z: 960 }
+        - { weapon: salted-plum-drink, x: 760, z: 960, coop: true }
+        - { weapon: sesame-peanut-cake, x: 820, z: 960, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 2500,
+            z: 690,
+            hw: 80,
+            hd: 14,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-forest-0],
+            property: expendable,
+          }
+        - {
+            x: 3200,
+            z: 710,
+            hw: 90,
+            hd: 40,
+            h: 120,
+            thresholds: [400, 800, 1200],
+            tags: [mr-forest-4],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 300,
+            cooldown: 600,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+    waves:
+      - enemies:
+          - { kit: casesnatch, x: 2300, z: 820 }
+          - { kit: roadbuilder, x: 2600, z: 940 }
+          - { kit: ridgelook, x: 2900, z: 760, minDifficulty: medium }
+          - { kit: roadbuilder, x: 2700, z: 860, minDifficulty: hard }
+          - { kit: roadbuilder, x: 2500, z: 760, coop: true }
+          - { kit: harrier, x: 3000, z: 900, coop: true }
+        next: 1
+      - enemies:
+          - { kit: harrier, x: 3200, z: 820, minDifficulty: hard }
+          - { kit: ridgelook, x: 3100, z: 940, minDifficulty: extreme }
+
+  # --- Link 3 · Old Service Tunnel --------------------------------------------------------------
+  # E5 Tunnel Breakdown: the wheel assembly fails in the dark tunnel. Bai Jing climbs out with
+  # the wrench; the heroes restore the lights (mandatory) and hold the wheel repair while the
+  # Lookout and a controlled snatch press. The first authored Tire Iron lies by the panel.
+  - id: mr-tunnel-breakdown
+    name: 'Tunnel Breakdown'
+    area: canal
+    width: 3360
+    heroX: 500
+    convoy:
+      anchors:
+        - { x: 1700, z: 730, secure: true }
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      hatch: -40
+      cases:
+        [
+          case.medicine-1,
+          case.medicine-2,
+          case.diagnostic-1,
+          case.diagnostic-2,
+          case.supply-1,
+          case.supply-2,
+        ]
+      driver: true
+    holds:
+      - { kind: lights, id: lighting-panel, x: 900, z: 770, need: 120 }
+    recovery: { x: 3000, z: 900 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 1000, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 600, z: 960, maxDifficulty: hard }
+        - { weapon: salted-plum-drink, x: 660, z: 960, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 2400,
+            z: 690,
+            hw: 60,
+            hd: 30,
+            h: 120,
+            thresholds: [60, 120, 180],
+            tags: [mr-tunnel-0],
+            property: expendable,
+          }
+        - {
+            x: 2800,
+            z: 710,
+            hw: 70,
+            hd: 16,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-tunnel-1],
+            property: expendable,
+          }
+        - {
+            x: 3150,
+            z: 690,
+            hw: 50,
+            hd: 30,
+            h: 160,
+            thresholds: [400, 800, 1200],
+            tags: [mr-tunnel-3],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1660,
+            z: 790,
+            tell: 180,
+            start: 900,
+            cooldown: 900,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+    waves:
+      - enemies:
+          - { kit: roadbuilder, x: 2400, z: 820 }
+          - { kit: ridgelook, x: 2800, z: 760 }
+          - { kit: casesnatch, x: 2600, z: 940, minDifficulty: medium }
+          - { kit: roadbuilder, x: 2700, z: 860, minDifficulty: hard }
+          - { kit: roadbuilder, x: 2500, z: 760, coop: true }
+          - { kit: casesnatch, x: 2900, z: 900, coop: true }
+        next: 1
+      - enemies:
+          - { kit: ridgelook, x: 3100, z: 820, minDifficulty: hard }
+          - { kit: roadbuilder, x: 3200, z: 940, minDifficulty: extreme }
+
+  # Optional Beacon Beyond the Tunnel (§17.1): a side alcove after the lights; the heroes defend
+  # Fang Guangming through the three beacon segments. Declining it closes the alcove at CP2.
+  - id: mr-beacon
+    name: 'Beacon Beyond the Tunnel'
+    area: courtyard
+    width: 3360
+    heroX: 600
+    holds:
+      - { kind: beacon, id: emergency-beacon, x: 1000, z: 700, need: 360, segments: 3 }
+    cast:
+      fang: { x: 300, z: 760 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: sesame-peanut-cake, x: 520, z: 960, maxDifficulty: medium }
+    waves:
+      - enemies:
+          - { kit: ridgelook, x: 2200, z: 800 }
+          - { kit: casesnatch, x: 2400, z: 920 }
+          - { kit: roadbuilder, x: 2600, z: 760, coop: true }
+        next: 0
+      - enemies:
+          - { kit: roadbuilder, x: 3000, z: 820 }
+          - { kit: ridgelook, x: 3100, z: 760, minDifficulty: hard }
+          - { kit: gangdisp, x: 3100, z: 900, minDifficulty: ultimate }
+          - { kit: casesnatch, x: 3050, z: 760, coop: true }
+
+  # E6 Tunnel Exit Blockade: mixed clearance after the repair; the truck rolls out once the
+  # exit barricade is Reopened.
+  - id: mr-tunnel-exit
+    name: 'Tunnel Exit Blockade'
+    area: canal
+    width: 3840
+    heroX: 500
+    convoy:
+      anchors:
+        - { x: 800, z: 730, secure: true }
+        - { x: 3300, z: 730, secure: true }
+      legs:
+        - { speed: 1.8, regroup: 900, zone: 600, obstruction: tunnel-exit-barricade }
+      start: 120
+      hatch: -40
+      cases:
+        [
+          case.medicine-1,
+          case.medicine-2,
+          case.diagnostic-1,
+          case.diagnostic-2,
+          case.supply-1,
+          case.supply-2,
+        ]
+      driver: true
+    recovery: { x: 3500, z: 900 }
+    holds:
+      - kind: clear
+        id: tunnel-exit-barricade
+        x: 2500
+        z: 860
+        need: 150
+        fallback: { x: 2250, z: 780, need: 240 }
+    scenery:
+      items:
+        - { weapon: salted-plum-drink, x: 1500, z: 960, maxDifficulty: extreme }
+      breakables:
+        - {
+            x: 2100,
+            z: 710,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+        - {
+            x: 3000,
+            z: 690,
+            hw: 70,
+            hd: 16,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-tunnel-2],
+            property: expendable,
+          }
+        - {
+            x: 3650,
+            z: 700,
+            hw: 50,
+            hd: 30,
+            h: 160,
+            thresholds: [400, 800, 1200],
+            tags: [mr-tunnel-3],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: obstruction,
+            kind: barricade,
+            x: 2500,
+            z: 890,
+            tell: 150,
+            start: 300,
+            cooldown: 600,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+    waves:
+      - enemies:
+          - { kit: roadbuilder, x: 2700, z: 820 }
+          - { kit: harrier, x: 3100, z: 900 }
+          - { kit: ridgelook, x: 3200, z: 760, minDifficulty: medium }
+          - { kit: roadbuilder, x: 2900, z: 940, minDifficulty: hard }
+          - { kit: roadbuilder, x: 2800, z: 760, coop: true }
+          - { kit: harrier, x: 3300, z: 860, coop: true }
+        next: 1
+      - enemies:
+          - { kit: harrier, x: 3600, z: 820, minDifficulty: hard }
+          - { kit: roadbuilder, x: 3500, z: 940, minDifficulty: extreme }
+
+  # --- Link 4 · Stone Viaduct and Service Turnout --------------------------------------------------
+  # E7 Viaduct Seizure: the strongest snatch of the route, two staggered channels on the open
+  # deck; the recovery node at the deck's far end. On Extreme+ the Tow-Chain Enforcer takes a
+  # Snatcher slot and hauls the loose barriers.
+  - id: mr-viaduct-seizure
+    name: 'Viaduct Seizure'
+    area: bridge
+    width: 3840
+    heroX: 600
+    convoy:
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      cases:
+        [
+          case.medicine-1,
+          case.medicine-2,
+          case.diagnostic-1,
+          case.diagnostic-2,
+          case.supply-1,
+          case.supply-2,
+        ]
+      driver: true
+    recovery: { x: 3400, z: 900 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 700, z: 960, maxDifficulty: ultimate }
+        - { weapon: sesame-peanut-cake, x: 820, z: 960, coop: true }
+      breakables:
+        - {
+            x: 2200,
+            z: 710,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+        - {
+            x: 2800,
+            z: 690,
+            hw: 70,
+            hd: 24,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-viaduct-0],
+            property: expendable,
+          }
+        - {
+            x: 3100,
+            z: 710,
+            hw: 70,
+            hd: 16,
+            h: 100,
+            thresholds: [60, 120, 180],
+            tags: [mr-yard-3, cargo-obstacle],
+            property: expendable,
+          }
+        - {
+            x: 3700,
+            z: 680,
+            hw: 90,
+            hd: 14,
+            h: 100,
+            thresholds: [400, 800, 1200],
+            tags: [mr-viaduct-3],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 300,
+            cooldown: 480,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+        - {
+            target: case,
+            kind: snatch,
+            x: 1420,
+            z: 800,
+            tell: 180,
+            start: 540,
+            cooldown: 480,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+        - {
+            target: loose,
+            kind: hook,
+            x: 2200,
+            z: 730,
+            tell: 150,
+            start: 400,
+            cooldown: 600,
+            kits: [towchain],
+            role: towchain,
+          }
+    substitutions:
+      - { from: casesnatch, to: towchain, minDifficulty: extreme, count: 1 }
+    waves:
+      - enemies:
+          - { kit: casesnatch, x: 2300, z: 820 }
+          - { kit: roadbuilder, x: 2600, z: 940 }
+          - { kit: casesnatch, x: 2500, z: 760, minDifficulty: medium }
+          - { kit: ridgelook, x: 2900, z: 860, minDifficulty: hard }
+          - { kit: roadbuilder, x: 2700, z: 760, coop: true }
+          - { kit: casesnatch, x: 2800, z: 900, coop: true }
+        next: 1
+      - enemies:
+          - { kit: harrier, x: 3600, z: 820, minDifficulty: hard }
+          - { kit: casesnatch, x: 3500, z: 940, minDifficulty: extreme }
+          - { kit: roadbuilder, x: 3400, z: 760, minDifficulty: ultimate }
+
+  # E8 Turnout Repair Siege: the cargo-restraint frame repair in the service turnout under
+  # mixed pressure; the Builder's mallet strike is offered until the frame is Completed. The
+  # emergency Baton rack stands by the shed. On Ultimate the Dispatcher takes a support slot.
+  - id: mr-turnout-siege
+    name: 'Turnout Repair Siege'
+    area: bridge
+    width: 3360
+    heroX: 600
+    convoy:
+      anchors:
+        - { x: 1300, z: 730, secure: true }
+      repairs:
+        - { id: frame, dx: -340, need: 300 }
+      hatch: -40
+      cases:
+        [
+          case.medicine-1,
+          case.medicine-2,
+          case.diagnostic-1,
+          case.diagnostic-2,
+          case.supply-1,
+          case.supply-2,
+        ]
+      driver: true
+    recovery: { x: 2950, z: 900 }
+    scenery:
+      items:
+        - { weapon: road-baton, x: 640, z: 700 }
+        - { weapon: road-baton, x: 700, z: 700, coop: true }
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: salted-plum-drink, x: 500, z: 960 }
+        - { weapon: ginger-chicken-congee, x: 560, z: 960, coop: true }
+      breakables:
+        - {
+            x: 380,
+            z: 690,
+            hw: 60,
+            hd: 30,
+            h: 170,
+            thresholds: [400, 800, 1200],
+            tags: [mr-barriers-5],
+            property: objective,
+            unbreakable: true,
+          }
+        - {
+            x: 2300,
+            z: 690,
+            hw: 50,
+            hd: 30,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [mr-viaduct-1],
+            property: expendable,
+          }
+        - {
+            x: 2700,
+            z: 710,
+            hw: 70,
+            hd: 16,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [mr-viaduct-2],
+            property: expendable,
+          }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1400,
+            z: 790,
+            tell: 200,
+            start: 600,
+            cooldown: 600,
+            kits: [roadbuilder],
+            role: roadbuilder,
+          }
+        - {
+            target: case,
+            kind: snatch,
+            x: 1260,
+            z: 790,
+            tell: 180,
+            start: 900,
+            cooldown: 720,
+            kits: [casesnatch],
+            role: casesnatch,
+          }
+    substitutions:
+      - { from: ridgelook, to: gangdisp, minDifficulty: ultimate, count: 1 }
+    waves:
+      - enemies:
+          - { kit: roadbuilder, x: 2300, z: 820 }
+          - { kit: ridgelook, x: 2700, z: 760 }
+          - { kit: casesnatch, x: 2500, z: 940, minDifficulty: medium }
+          - { kit: harrier, x: 2900, z: 860, minDifficulty: hard }
+          - { kit: roadbuilder, x: 2600, z: 760, coop: true }
+          - { kit: ridgelook, x: 2800, z: 900, coop: true }
+        next: 1
+      - enemies:
+          - { kit: roadbuilder, x: 3100, z: 820, minDifficulty: hard }
+          - { kit: casesnatch, x: 3200, z: 940, minDifficulty: extreme }
+          - { kit: harrier, x: 3200, z: 760, minDifficulty: ultimate }
+
+  # Optional One More Clinic (§17.2): the relief parcel carried along the footpath to the Pine
+  # Hollow health-post locker (the Deliver hold). Declining it at CP3 records Council delivery.
+  - id: mr-one-more-clinic
+    name: 'One More Clinic'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    holds:
+      - { kind: deliver, id: health-post-locker, x: 3400, z: 700, need: 60 }
+    scenery:
+      items:
+        - { weapon: relief-parcel, x: 900, z: 880 }
+        - { weapon: sesame-peanut-cake, x: 600, z: 960, maxDifficulty: hard }
+      breakables:
+        - {
+            x: 2000,
+            z: 690,
+            hw: 80,
+            hd: 24,
+            h: 90,
+            thresholds: [40, 80, 120],
+            tags: [mr-clinic-0],
+            property: expendable,
+          }
+        - {
+            x: 2600,
+            z: 710,
+            hw: 70,
+            hd: 30,
+            h: 100,
+            thresholds: [40, 80, 120],
+            tags: [mr-clinic-1],
+            property: expendable,
+          }
+        - {
+            x: 3650,
+            z: 690,
+            hw: 50,
+            hd: 30,
+            h: 140,
+            thresholds: [400, 800, 1200],
+            tags: [mr-clinic-4],
+            property: protected,
+            unbreakable: true,
+          }
+    waves:
+      - enemies:
+          - { kit: harrier, x: 2200, z: 820 }
+          - { kit: roadbuilder, x: 2500, z: 940 }
+          - { kit: ridgelook, x: 2800, z: 760, minDifficulty: hard }
+          - { kit: roadbuilder, x: 2400, z: 760, coop: true }
+        next: 0
+      - enemies:
+          - { kit: harrier, x: 3300, z: 820 }
+          - { kit: casesnatch, x: 3200, z: 940, minDifficulty: medium }
+          - { kit: harrier, x: 3400, z: 760, coop: true }
+
+  # --- Link 5 · Remote Clinic Approach -----------------------------------------------------------
+  # Road Closure Run (Luo Jian, phase 1 of the boss graph): Luo rides his bike at the heroes and
+  # kicks barriers into the road; the heroes redirect him into the tagged road barriers on foot
+  # (the approved on-foot fallback, §10.3, §15.2; the bikes are staged at the anchor). At zero
+  # Stability he dismounts safely and draws back: CP4 holds his exact values.
+  - id: mr-road-closure
+    name: 'Road Closure Run'
+    area: bridge
+    width: 3840
+    heroX: 600
+    cast:
+      bikes: [{ x: 420, z: 690, cell: 0 }]
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: clinic-route-lunchbox, x: 900, z: 960 }
+        - { weapon: clinic-route-lunchbox, x: 980, z: 960, coop: true }
+      breakables:
+        - {
+            x: 1500,
+            z: 740,
+            hw: 90,
+            hd: 22,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-3, road-barrier],
+            property: expendable,
+          }
+        - {
+            x: 2100,
+            z: 900,
+            hw: 90,
+            hd: 22,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-3, road-barrier],
+            property: expendable,
+          }
+        - {
+            x: 2600,
+            z: 780,
+            hw: 80,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-0, loose-barrier],
+            property: expendable,
+          }
+        - {
+            x: 3100,
+            z: 900,
+            hw: 90,
+            hd: 22,
+            h: 130,
+            thresholds: [60, 120, 180],
+            tags: [mr-barriers-3, road-barrier],
+            property: expendable,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: luojian, x: 3200, z: 820, withdraw: [0] }
+
+  # Baton Interception and Cornered Leader (phases 2 and 3) at the clinic gate, from the carried
+  # record (nothing refills); then the live restraint, Deng Hao's assessment, the officer's
+  # walk-out, and the cases handed to Shao Mei at the clinic door (the evidence point, which
+  # ends the mission).
+  - id: mr-clinic-gate
+    name: 'The Roadmaster Stopped'
+    area: courtyard
+    width: 2880
+    heroX: 600
+    cast:
+      staff: { x: 2500, z: 680 }
+      bikes: [{ x: 300, z: 690, cell: 3 }]
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 960, maxDifficulty: medium }
+        - { weapon: salted-plum-drink, x: 960, z: 960, maxDifficulty: easy }
+        - { weapon: sesame-peanut-cake, x: 1020, z: 960, coop: true }
+      breakables:
+        - {
+            x: 2750,
+            z: 690,
+            hw: 60,
+            hd: 30,
+            h: 150,
+            thresholds: [400, 800, 1200],
+            tags: [mr-clinic-3],
+            property: protected,
+            unbreakable: true,
+          }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: luojian, x: 2000, z: 820, phase: 1, resume: true, withdraw: [] }

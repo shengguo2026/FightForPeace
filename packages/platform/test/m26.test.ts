@@ -163,11 +163,19 @@ test('hero eligibility: fixed participants, a pool, any unique hero', () => {
   expect(launchBlock(p, pkg('curated.no-escape-at-reedwater'), 1)).toBeNull();
   expect(
     launchBlock(
+      withStages('stage1', 'stage2', 'stage3', 'stage4', 'stage5', 'stage6'),
+      pkg('curated.vanishing-survey'),
+      1,
+    ),
+  ).toBe('notInstalled');
+  // M34d installs The Medicine Road.
+  expect(
+    launchBlock(
       withStages('stage1', 'stage2', 'stage3', 'stage4', 'stage5'),
       pkg('curated.medicine-road'),
       1,
     ),
-  ).toBe('notInstalled');
+  ).toBeNull();
   expect(launchBlock(p, pkg('curated.storm-over-qinglan'), 1)).toBeNull();
 });
 

@@ -35,8 +35,8 @@ export const MR_F01: TitleLoopDef = {
   clip: 'cine.medicine-road.f01',
   still: 'story.medicine-road.f01-start',
 };
-/** The Hub card's still until the key art (#194) arrives in M34d: BL04, the dawn departure. */
-export const MR_CARD_STILL = 'mr-bl04';
+/** The Hub card's key art (KEYART-MR-CARD, #194; M34a showed BL04 until it arrived). */
+export const MR_CARD_STILL = 'keyart-mr-card';
 
 const NARRATOR = 'speaker.narrator';
 const SU = 'speaker.suwanqing';
@@ -329,6 +329,54 @@ export const MEDICINE_ROAD_STINGERS = {
 } as const;
 export type MedicineRoadStinger = keyof typeof MEDICINE_ROAD_STINGERS;
 
+/** M34d: what the stingers compare between frames (presentation only). */
+export interface MedicineStingView {
+  /** The beat of the latest checkpoint (-1: none yet). */
+  checkpoint: number;
+  /** Repairs Completed on the run's Ledger. */
+  repairs: number;
+  /** Cases Recovered on the run's Ledger. */
+  recovered: number;
+  /** Branches completed. */
+  branches: number;
+  /** Luo Jian has dismounted (his second phase reached). */
+  dismount: boolean;
+}
+
+/**
+ * M34d (§21): the stingers between two frames' views (pure): a checkpoint, a repair, a
+ * recovery, a branch and Luo's dismount. A view from another world (`prev` null) plays nothing.
+ */
+export function medicineRoadStingers(
+  prev: MedicineStingView | null,
+  next: MedicineStingView,
+): MedicineRoadStinger[] {
+  if (!prev) return [];
+  const out: MedicineRoadStinger[] = [];
+  if (next.checkpoint !== prev.checkpoint && next.checkpoint >= 0) out.push('checkpoint');
+  if (next.repairs > prev.repairs) out.push('repair');
+  if (next.recovered > prev.recovered) out.push('recovered');
+  if (next.branches > prev.branches) out.push('branch');
+  if (next.dismount && !prev.dismount) out.push('dismount');
+  return out;
+}
+
+/** M34d: the score's cue and state for a beat of the route (§21, plan decision 9). */
+export const MEDICINE_ROAD_BEAT_MUSIC: Readonly<Record<string, { cue: string; state: string }>> = {
+  'dispatch-test': { cue: 'mus.medicine-road.wheels-along-changling', state: 'travel' },
+  'first-bend': { cue: 'mus.medicine-road.wheels-along-changling', state: 'travel' },
+  'cedar-rest': { cue: 'mus.medicine-road.wheels-along-changling', state: 'travel' },
+  'harrier-run': { cue: 'mus.medicine-road.wheels-along-changling', state: 'blockade' },
+  'tunnel-breakdown': { cue: 'mus.medicine-road.service-tunnel', state: 'tunnel' },
+  beacon: { cue: 'mus.medicine-road.service-tunnel', state: 'tunnel' },
+  'tunnel-exit': { cue: 'mus.medicine-road.service-tunnel', state: 'tunnel' },
+  'viaduct-seizure': { cue: 'mus.medicine-road.service-tunnel', state: 'viaduct' },
+  'turnout-siege': { cue: 'mus.medicine-road.service-tunnel', state: 'viaduct' },
+  'one-more-clinic': { cue: 'mus.medicine-road.service-tunnel', state: 'viaduct' },
+  'road-closure': { cue: LUO_CUE, state: 'run' },
+  'clinic-gate': { cue: LUO_CUE, state: 'baton' },
+};
+
 /** Every stable score, stinger and loop id (the manifest test; never renamed). */
 export function medicineRoadSoundIds(): string[] {
   const ids = new Set<string>();
@@ -347,6 +395,47 @@ export function medicineRoadMediaIds(): string[] {
     c.shots.flatMap((s) => ('motif' in s ? [] : [s.still, ...(s.end ? [s.end] : [])])),
   );
   return [...new Set([...shots, 'story.medicine-road.brief', MR_F01.still])];
+}
+
+// --- the route's places (M34d, plan decision 9) ----------------------------------------------
+
+/**
+ * The B7 backdrop area of each Medicine Road arena and of the Harrier Run corridor
+ * (`bg.medicineroad.<area>.<layer>`, imported by tools/art/import_medicineroad_media.py from
+ * environments/medicineroad): the five links, the two branch places and the turnout apart
+ * from the viaduct.
+ */
+export const MEDICINE_ROAD_ROOM_AREA: Readonly<Record<string, string>> = {
+  'mr-dispatch-test': 'yard',
+  'mr-first-bend': 'switchbacks',
+  'mr-cedar-rest': 'switchbacks',
+  'mr-harrier-run': 'switchbacks',
+  'mr-tunnel-breakdown': 'tunnel',
+  'mr-beacon': 'beacon',
+  'mr-tunnel-exit': 'tunnel',
+  'mr-viaduct-seizure': 'viaduct',
+  'mr-turnout-siege': 'turnout',
+  'mr-one-more-clinic': 'footpath',
+  'mr-road-closure': 'clinic',
+  'mr-clinic-gate': 'clinic',
+};
+
+/** The ambience bed of an area (the branch places and the turnout share their link's). */
+export function medicineRoadAmbience(area: string | undefined): string | null {
+  const link: Record<string, string> = {
+    beacon: 'tunnel',
+    turnout: 'viaduct',
+    footpath: 'switchbacks',
+  };
+  return area ? (MEDICINE_ROAD_AMBIENCE[link[area] ?? area] ?? null) : null;
+}
+
+/** Every B7 backdrop layer id the route draws (the manifest test). */
+export function medicineRoadLayerIds(): string[] {
+  const areas = [...new Set(Object.values(MEDICINE_ROAD_ROOM_AREA))];
+  return areas.flatMap((a) =>
+    ['far', 'mid', 'floor', 'fg'].map((x) => `bg.medicineroad.${a}.${x}`),
+  );
 }
 
 // --- plates (plan decision 11) -----------------------------------------------------------------

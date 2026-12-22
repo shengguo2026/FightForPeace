@@ -24,6 +24,11 @@ import {
   STAGE5_BEAT_MUSIC,
   STAGE5_ROOM_AREA,
   CASSIAN_CUE,
+  LUO_CUE,
+  LUO_PHASE_STATES,
+  MEDICINE_ROAD_BEAT_MUSIC,
+  MEDICINE_ROAD_ROOM_AREA,
+  medicineRoadAmbience,
   CASSIAN_PHASE_STATES,
   REEDWATER_BEAT_LINES,
 } from '@ffp/platform';
@@ -248,7 +253,11 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   // M33c (§34.6): Reedwater's case page, set-up and briefing play *Reedwater Before the Bell*.
   if (screen !== 'game' && c.menuStage === 'reedwater' && MISSION_MENUS.has(screen))
     return RW_BRIEF;
-  if (screen !== 'game' && c.menuStage === 'medicine-road' && MISSION_MENUS.has(screen))
+  if (
+    screen !== 'game' &&
+    (c.menuStage === 'medicine-road' || c.menuStage === 'medicineroad') &&
+    MISSION_MENUS.has(screen)
+  )
     return MR_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
@@ -259,6 +268,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'storm') return beat ? stormMusic(c, beat.id) : null;
   // M33c: Reedwater's own score.
   if (STAGES[run.stage]?.id === 'reedwater') return beat ? reedwaterMusic(c, beat.id) : null;
+  // M34d: The Medicine Road's *Roads of Care*.
+  if (STAGES[run.stage]?.id === 'medicineroad') return beat ? medicineRoadMusic(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage4') return beat ? stage4Music(c, beat.id) : null;
   // M32c: Stage 5's Warning Remembered.
   if (STAGES[run.stage]?.id === 'stage5') return beat ? stage5Music(c, beat.id) : null;
@@ -304,6 +315,42 @@ export function reedwaterMusic(
     cue: 'mus.reedwater.close-the-crossing',
     state: lines ? (fighting ? 'lines-combat' : 'lines') : fighting ? 'combat' : 'explore',
   };
+}
+
+/**
+ * M34d (§21, plan decision 9): *The Medicine Road*. Each link has its cue and state
+ * (`MEDICINE_ROAD_BEAT_MUSIC`); the Yard and Switchbacks play *Wheels Along Changling*'s
+ * blockade state in a locked fight; wherever Luo Jian fights his cue follows his three phases
+ * and his custody plays its section; the results play *The Road Reaches Them*.
+ */
+export function medicineRoadMusic(
+  c: MusicContext,
+  beatId: string,
+): { cue: string; state: string } | null {
+  const w = c.world;
+  const run = w.run!;
+  if (c.results) return { cue: 'mus.medicine-road.road-reaches-them', state: 'ending' };
+  const boss = w.encounter?.boss;
+  if (boss) {
+    const body = w.bodies.find((b) => b.id === boss.id);
+    if (boss.capture > 0 || body?.state === MoveState.Surrender || (body && body.health <= 0))
+      return { cue: LUO_CUE, state: 'custody' };
+    if (body) return { cue: LUO_CUE, state: LUO_PHASE_STATES[boss.phase] ?? 'run' };
+  }
+  const m = MEDICINE_ROAD_BEAT_MUSIC[beatId];
+  if (!m) return null;
+  const fighting = run.phase === RunPhase.Locked || w.pursuit !== null;
+  if (m.cue === 'mus.medicine-road.wheels-along-changling' && fighting)
+    return { cue: m.cue, state: 'blockade' };
+  return m;
+}
+
+/** M34d: the Medicine Road area of the arena or corridor the world is in (null: none). */
+export function medicineRoadArea(world: World): string | null {
+  const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
+  const corridor = world.pursuit ? CORRIDORS[world.pursuit.corridor]?.id : undefined;
+  const id = corridor ?? arena;
+  return id ? (MEDICINE_ROAD_ROOM_AREA[id] ?? null) : null;
 }
 
 /** M32c: the Stage 5 area of the arena or relay-road corridor the world is in (null: none). */
@@ -355,6 +402,9 @@ export function ambienceFor(c: MusicContext): string | null {
   if (s4) return STAGE4_AMBIENCE[s4] ?? null;
   const s5 = stage5Area(c.world);
   if (s5) return STAGE5_AMBIENCE[s5] ?? null;
+  // M34d: the Medicine Road's beds by link.
+  const mr = medicineRoadArea(c.world);
+  if (mr) return medicineRoadAmbience(mr);
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

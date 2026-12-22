@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * M34a *The Medicine Road* frame in the browser: the Hub case page loops MR-F01 and cannot be
- * launched yet; the Lab's *Medicine Road* panel plays both still sequences to the end with
+ * M34a *The Medicine Road* frame in the browser: the Hub case page loops MR-F01 (since M34d
+ * it launches the mission); the Lab's *Medicine Road* panel plays both still sequences to the end with
  * tap to advance and skip, and opens the briefing with its drawn labels. The headless parts
  * are packages/sim/test/m34a.test.ts and packages/platform/test/m34a.test.ts.
  */
 test.describe.configure({ timeout: 180_000 });
 
-test('the case page loops MR-F01 and cannot launch', async ({ page }) => {
+test('the case page loops MR-F01 and launches (M34d)', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/?hublab=stage6');
@@ -17,7 +17,8 @@ test('the case page loops MR-F01 and cannot launch', async ({ page }) => {
   await page.getByTestId('hub-entry-curated.medicine-road').click();
   await expect(page.getByTestId('mission-card')).toBeVisible();
   await expect(page.getByTestId('mr-f01-loop')).toHaveCount(1);
-  await expect(page.getByTestId('card-play-solo')).toBeDisabled();
+  // M34d opens the mission: the card launches it now.
+  await expect(page.getByTestId('card-play-solo')).toBeEnabled();
   await page.screenshot({ path: 'test-results/m34a-case.png' });
   expect(errors).toEqual([]);
 });

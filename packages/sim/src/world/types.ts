@@ -1212,6 +1212,35 @@ export interface RunJourney {
   rw?: RunReedwater;
   /** M34a: The Medicine Road's Four-Part Ledger (absent elsewhere; written from M34d). */
   mr?: RunMedicine;
+  /** M34d: The Medicine Road's route facts beside the Ledger (absent elsewhere). */
+  mrd?: RunMedRoad;
+}
+
+/**
+ * M34d (Medicine Road plan decisions 3–6 and 10; spec §10, §17, §22, §23): what the run keeps
+ * beside the Four-Part Ledger for the grade, the results, the checkpoints and the Highlights.
+ * Encoded only on The Medicine Road (lesson P2).
+ */
+export interface RunMedRoad {
+  /** Per player slot: the bike record (§10.1); empty until the Harrier Run ends. */
+  bikes: { available: boolean; stability: number; parkedAt: number }[];
+  /** Frames spent in optional branch beats (not active time, §17). */
+  branchFrames: number;
+  /** Hero-caused protected-property incident clusters of the beats left behind. */
+  incidents: number;
+  /** Incident clusters of the current beat so far. */
+  live: number;
+  /** Luo Jian's carried record after the Road Closure Run (CP4 holds his exact values). */
+  carried: RunBoss | null;
+  /** The beacon was lit (1) and the relief parcel delivered (1) in this run. */
+  beacon: number;
+  parcel: number;
+  /** Per slot, four counters: repairs and clearances completed, cases recovered, cases racked. */
+  work: number[];
+  /** Luo's phases reached (bits 0–2) and his hand-off (bit 3). */
+  luo: number;
+  /** Highlight candidates (§22): at most three, one per family (HIGHLIGHT_FAMILIES index). */
+  highlights: { family: number; beat: number; frame: number }[];
 }
 
 /** M33b: a civilian zone of an arena beat as the run recorded it. */

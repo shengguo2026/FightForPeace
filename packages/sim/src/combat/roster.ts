@@ -69,8 +69,7 @@ export function heroOffered(h: HeroDef, mode: OfferMode, facts: GuestFacts = {})
   if (h.access !== 'guest') return true;
   if (mode === 'story' || mode === 'challenge') return false;
   const state = guestState(h, facts);
-  if (mode === 'package')
-    return facts.package === h.guest && state !== GuestState.Unavailable;
+  if (mode === 'package') return facts.package === h.guest && state !== GuestState.Unavailable;
   return state === GuestState.UnlockedAssetsInstalled;
 }
 

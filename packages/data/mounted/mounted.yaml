@@ -1272,3 +1272,46 @@ corridors:
       - { at: 7800, min: medium, riders: [{ from: behind, lane: 1 }] }
       - { at: 7800, min: extreme, riders: [{ from: ahead, lane: 2 }] }
       - { at: 10000, min: ultimate, riders: [{ from: behind, lane: 0 }] }
+
+  # --- M34d · The Medicine Road: Harrier Run (Medicine Road spec §10, §11 E4) -----------------
+  # Appended after the Reserve Relay Ride (corridor indices are encoded; lesson G1). One
+  # stage-local mid-class motorbike per active hero (the Council bike) over the forest
+  # switchbacks; Bike Harriers press in lanes as Road Riders (drawn with the Harrier's mounted
+  # sheets). At zero Stability a hero is set down safely and finishes on foot (the on-foot
+  # fallback); that bike is lost for the run (§10.1). The bike record carries into the rest of
+  # the run (Luo's mounted phase is played on foot with the bikes staged at the anchor).
+  - id: mr-harrier-run
+    name: Harrier Run
+    goal: Ride the switchbacks ahead of the Bike Harriers
+    mount: council-bike
+    start: 300
+    finish: 10600
+    length: 11400
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 2600, top: 640, bottom: 980 }
+      - { at: 3200, top: 700, bottom: 940 }
+      - { at: 5000, top: 700, bottom: 940 }
+      - { at: 5600, top: 640, bottom: 920 }
+      - { at: 7400, top: 640, bottom: 920 }
+      - { at: 8000, top: 660, bottom: 980 }
+      - { at: 11400, top: 660, bottom: 980 }
+    obstacles:
+      - { at: 1800, z: 810, kind: barrier }
+      - { at: 2900, z: 720, kind: barrier }
+      - { at: 2900, z: 900, kind: barrier }
+      - { at: 4200, z: 820, kind: ramp }
+      - { at: 6200, z: 700, kind: barrier }
+      - { at: 6200, z: 860, kind: barrier }
+      - { at: 8800, z: 900, kind: ramp }
+      - { at: 9600, z: 760, kind: barrier }
+    equipment: []
+    checkpoints: [4600, 8200]
+    waves:
+      - { at: 2200, min: easy, riders: [{ from: behind, lane: 2 }] }
+      - { at: 4800, min: easy, riders: [{ from: ahead, lane: 0 }] }
+      - { at: 4800, min: medium, riders: [{ from: behind, lane: 2 }] }
+      - { at: 7600, min: easy, riders: [{ from: behind, lane: 1 }] }
+      - { at: 7600, min: hard, riders: [{ from: ahead, lane: 2 }] }
+      - { at: 9400, min: extreme, riders: [{ from: behind, lane: 0 }] }
+      - { at: 9400, min: ultimate, riders: [{ from: ahead, lane: 1 }] }

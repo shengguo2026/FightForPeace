@@ -19,13 +19,15 @@ import { PersonalPaths, contentName } from './MissionHub';
 const EMBLEM_ART: Record<string, string> = {
   'emblem.verified-passage': 'badge-verified-passage',
   'emblem.warning-bell': 'badge-warning-bell',
+  // M34d: the text-free Six-Case Convoy emblem (UI-BADGE-SIX-CASE).
+  'emblem.six-case-convoy': 'badge-six-case',
 };
 
 /**
  * M32c: the Stage 5 achievements show their own icons, cut from the two 3 × 2 icon sheets
  * (UI-S5-ACHIEVEMENTS A and B) by CSS: [sheet, column, row].
  */
-const ACH_ICON: Record<string, readonly [string, number, number]> = {
+const ACH_ICON: Record<string, readonly [string, number, number, number?, number?]> = {
   'ach.stage5.bell-before-dawn': ['icons-ach-s5-a', 0, 0],
   'ach.stage5.ledger-holds': ['icons-ach-s5-a', 1, 0],
   'ach.stage5.warning-endures': ['icons-ach-s5-a', 2, 0],
@@ -34,12 +36,17 @@ const ACH_ICON: Record<string, readonly [string, number, number]> = {
   'ach.stage5.reserve-for-tomorrow': ['icons-ach-s5-a', 2, 1],
   'ach.stage5.steady-through-the-alarm': ['icons-ach-s5-b', 1, 1],
   'ach.stage5.road-cutter-bound': ['icons-ach-s5-b', 1, 0],
+  // M34d: the four Medicine Road achievements on one 2 × 2 sheet (UI-MR-ACH).
+  'ach.medicine-road.delivery-arrives': ['icons-ach-mr', 0, 0, 2, 2],
+  'ach.medicine-road.care-every-road': ['icons-ach-mr', 1, 0, 2, 2],
+  'ach.medicine-road.every-seal-intact': ['icons-ach-mr', 0, 1, 2, 2],
+  'ach.medicine-road.guardian': ['icons-ach-mr', 1, 1, 2, 2],
 };
 
 function AchIcon({ id, got }: { id: string; got: boolean }) {
   const icon = ACH_ICON[id];
   if (!icon) return null;
-  const [sheet, col, row] = icon;
+  const [sheet, col, row, cols = 3, rows = 2] = icon;
   return (
     <span
       data-testid="record-achievement-icon"
@@ -51,8 +58,8 @@ function AchIcon({ id, got }: { id: string; got: boolean }) {
         verticalAlign: 'middle',
         marginRight: '6px',
         backgroundImage: `url(${ART(sheet)})`,
-        backgroundSize: '300% 200%',
-        backgroundPosition: `${col * 50}% ${row * 100}%`,
+        backgroundSize: `${cols * 100}% ${rows * 100}%`,
+        backgroundPosition: `${(col * 100) / (cols - 1)}% ${(row * 100) / (rows - 1)}%`,
         filter: got ? 'none' : 'grayscale(1) opacity(0.5)',
       }}
     />

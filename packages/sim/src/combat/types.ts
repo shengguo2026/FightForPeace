@@ -1101,7 +1101,12 @@ export interface GradeCategoryDef {
     | 'apprehension'
     | 'civilian'
     | 'mastery'
-    | 'resources';
+    | 'resources'
+    // M34d (Medicine Road §18).
+    | 'delivery'
+    | 'protection'
+    | 'nonlethal'
+    | 'escort';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -1294,7 +1299,9 @@ export interface AchievementDef {
       | 'routes'
       | 'passage'
       | 'gate'
-      | 'guardians';
+      | 'guardians'
+      // M34d The Medicine Road.
+      | 'seals';
     content: string | null;
     rank: string | null;
     difficulty: string | null;

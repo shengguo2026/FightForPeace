@@ -419,11 +419,14 @@ function efficiencyShare(m: MedMeasures): number {
 }
 
 /**
- * The 100-point Medical Escort Grade (§18) on the shared M25 `grade100`: Medical Delivery
- * Integrity 45, Protection and Collateral 20, Combat and Nonlethal Mastery 25, Efficiency
- * 10; thresholds S 90, A 75, B 60; the §18.3 caps; Cheat-Assisted gets no grade.
+ * M34d: the four category inputs of the grade (share 0–100 and the value shown), in the
+ * order of the mission data: Medical Delivery Integrity, Protection and Collateral, Combat
+ * and Nonlethal Mastery, Efficiency. The stage results measure each category with these.
  */
-export function medicineGrade(l: MedLedger, m: MedMeasures): GradeOutcome {
+export function medicineInputs(
+  l: MedLedger,
+  m: MedMeasures,
+): { id: string; weight: number; share: number; value: string }[] {
   const g = MEDICINE_ROAD.grade;
   const d = deliveryPoints(l);
   const sub = d.cargo + d.vehicle + d.repairs + d.route;
@@ -431,32 +434,36 @@ export function medicineGrade(l: MedLedger, m: MedMeasures): GradeOutcome {
   // The share whose truncated points give exactly the delivery subtotal.
   const deliveryShare = Math.min(100, Math.ceil((sub * 100) / weight('delivery')));
   const protection = Math.max(0, collateralShare(m.collateral) - (m.majorZone ? 50 : 0));
-  const f = medFacts(l);
+  return [
+    { id: 'delivery', weight: weight('delivery'), share: deliveryShare, value: `${sub}` },
+    {
+      id: 'protection',
+      weight: weight('protection'),
+      share: protection,
+      value: `${m.collateral}`,
+    },
+    {
+      id: 'mastery',
+      weight: weight('mastery'),
+      share: Math.max(0, Math.min(100, m.mastery)),
+      value: `${m.mastery}%`,
+    },
+    {
+      id: 'efficiency',
+      weight: weight('efficiency'),
+      share: efficiencyShare(m),
+      value: `${Math.max(0, m.seconds - m.branchSeconds)}`,
+    },
+  ];
+}
+
+/**
+ * The 100-point Medical Escort Grade (§18) on the shared M25 `grade100`: Medical Delivery
+ * Integrity 45, Protection and Collateral 20, Combat and Nonlethal Mastery 25, Efficiency
+ * 10; thresholds S 90, A 75, B 60; the §18.3 caps; Cheat-Assisted gets no grade.
+ */
+export function medicineGrade(l: MedLedger, m: MedMeasures): GradeOutcome {
+  const g = MEDICINE_ROAD.grade;
   const rules: GradeRules = { ranks: g.ranks, caps: [] };
-  return grade100(
-    rules,
-    [
-      { id: 'delivery', weight: weight('delivery'), share: deliveryShare, value: `${sub}` },
-      {
-        id: 'protection',
-        weight: weight('protection'),
-        share: protection,
-        value: `${m.collateral}`,
-      },
-      {
-        id: 'mastery',
-        weight: weight('mastery'),
-        share: Math.max(0, Math.min(100, m.mastery)),
-        value: `${m.mastery}%`,
-      },
-      {
-        id: 'efficiency',
-        weight: weight('efficiency'),
-        share: efficiencyShare(m),
-        value: `${Math.max(0, m.seconds - m.branchSeconds)}`,
-      },
-    ],
-    medicineCaps(f, m.majorZone),
-    m.cheat,
-  );
+  return grade100(rules, medicineInputs(l, m), medicineCaps(medFacts(l), m.majorZone), m.cheat);
 }

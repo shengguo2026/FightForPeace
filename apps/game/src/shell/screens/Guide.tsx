@@ -99,6 +99,15 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['guide.card.grab', '{action:Interact}'],
     ],
   },
+  // M34d (Medicine Road §25): Medical Escort Operations, in the Guide and pause once The
+  // Medicine Road is open (Stage 5 complete): cases, the rack, repairs, barriers, the truck.
+  {
+    id: 'escort',
+    cards: [
+      ['m34d.card.hold', '{action:Interact}'],
+      ['m34d.card.rack', '{action:Interact}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -137,7 +146,8 @@ export function GuideScreen({ shell }: { shell: Shell }) {
     (c) =>
       (c.id !== 'chain' || (!!me && stageOpen(me, 'stage4'))) &&
       (c.id !== 'bell' || (!!me && stageOpen(me, 'stage5'))) &&
-      (c.id !== 'apprehension' || (!!me && stageCompleted(me, 'stage3'))),
+      (c.id !== 'apprehension' || (!!me && stageCompleted(me, 'stage3'))) &&
+      (c.id !== 'escort' || (!!me && stageCompleted(me, 'stage5'))),
   );
   // Answer the Bell adds the full context once Stage 5 was completed.
   const text = (id: string) =>

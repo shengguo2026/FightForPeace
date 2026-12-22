@@ -20,6 +20,7 @@ import {
   REEDWATER_MUSIC,
   MEDICINE_ROAD_MUSIC,
   REEDWATER_CHAPTERS,
+  MEDICINE_ROAD_CHAPTERS,
   S5_F01,
   dossierView,
   chronicleView,
@@ -70,6 +71,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(STAGE4_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE5_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(REEDWATER_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(MEDICINE_ROAD_CHAPTERS.map((c) => [c.id, c])),
   [S5_F01.id]: S5_F01,
 };
 

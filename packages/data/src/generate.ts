@@ -2872,6 +2872,12 @@ export const StageSchema = T.Object(
                 T.Literal('civilian'),
                 T.Literal('mastery'),
                 T.Literal('resources'),
+                // M34d (Medicine Road §18): Medical Delivery Integrity, Protection and
+                // Collateral, Combat and Nonlethal Mastery, Efficiency (escort time).
+                T.Literal('delivery'),
+                T.Literal('protection'),
+                T.Literal('nonlethal'),
+                T.Literal('escort'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -4335,6 +4341,9 @@ const ProgressionYaml = T.Object(
                   'passage',
                   'gate',
                   'guardians',
+                  // M34d Medicine Road rule (spec §19.3): all six seals Intact, both repairs
+                  // Completed, the truck Roadworthy or Stabilized.
+                  'seals',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),

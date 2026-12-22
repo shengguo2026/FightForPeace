@@ -946,3 +946,33 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
   - After a refusal, start a **new Codex chat** for the next prompt, because the refusal seems to make the rest of the same chat stricter.
   - Expect firearm aim and throw poses to stay at risk whatever the wording. In Stage 6 these are #089 (Brandt's revolver and grenade), #116 and #117 (the Gunner aiming) and #209 (weapon icons). Plan these for Flow on green from the start if Codex refuses once.
 
+
+## AF · Found while building the Medicine Road route (M34d)
+
+### AF1 · The truck line moves the floor, so everything placed behind it is out of reach
+
+- **What happened:** the bot sweep stalled at the tunnel-lights hold (z 700) and at loose barriers in the lower lane. The truck line raises the floor's top edge to the highest route anchor plus 6, which put the hold behind it, and breakables at z 900 to 960 closed pockets that a hero could enter and not leave.
+- **Fix:** the hold moved to z 770; the convoy rooms' breakables moved to the back edge (z 710); a test checks every hold, recovery node and convoy-room breakable against the floor.
+- **Rule:** in a convoy room, place holds, recovery nodes and pickups after computing the truck line, and keep breakables at the back edge. A full-route bot sweep finds what a room test misses.
+
+### AF2 · The bot proves the route only when it plays like a careful player
+
+- **What happened:** the sweep failed for reasons that were the bot's, not the game's: it counted riders resting at the far edge as a fight and never left; a carrier walking back to the hatch was held by the co-op camera leash while the partner fought; a hero on a branch walked into the exit lane and declined the branch.
+- **Fix:** a fight only counts enemies within 900 px; a partner who carries or holds is followed; on an open branch the bot keeps clear of the exit until the goal is met; at a two-way exit it steers to the lane it wants.
+- **Rule:** when a sweep fails, first replay the failing seed with a frame log (position, state, targets) before changing data. Change the data only when a human could not get through either.
+
+### AF3 · A second input in a test joins a second player
+
+- **What happened:** a solo test passed two inputs per frame, and the world joined Player 2 mid-run.
+- **Rule:** test harnesses send exactly one input per hero.
+
+### AF4 · A cast to `TextId` hides a missing chapter title
+
+- **What happened:** the intro and ending titles come from `m22.chapter.<last part of the cinematic id>`. The keys for the two Medicine Road chapters were missing, and the typecheck passed because the key is built with a cast. The browser test that reads `intro-chapter` caught it.
+- **Rule:** every new cinematic adds its `m22.chapter.*` key in three languages, and the stage's browser test checks the intro and ending titles.
+
+### AF5 · A Lab panel stays on screen when its rooms become a stage
+
+- **What happened:** the M34b Ledger panel and the Reedwater Ledger list (Winch, Motorbike) both drew over the new convoy strip in the route's first room.
+- **Fix:** both panels skip `mr-` rooms; the strip has its own dark backing.
+- **Rule:** screenshot the first beat of every new stage and compare it with the HUD plan before review.

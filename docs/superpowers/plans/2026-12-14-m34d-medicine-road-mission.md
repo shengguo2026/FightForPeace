@@ -102,12 +102,32 @@ Museum records, the Guide card, Highlights and cheats, and acceptance against §
 
 ## Tasks
 
-- [ ] Stage file and beats; Hub launch and routing (P3); registry order check.
-- [ ] Route with convoy legs, compositions, envelopes, per-beat probes.
-- [ ] Both branches; provisions per profile.
-- [ ] CP1–CP4 and the snapshot; restore invariants.
-- [ ] Live grade, results, coda inserts; achievements, rewards, colourway preview; Museum.
-- [ ] Environments (B7), key art, portraits and HUD icons (B8), previews (B9); music switching and ambience.
-- [ ] Guide card, Highlights, cheats; Wi-Fi co-op.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Acceptance sweep; the acceptance review; tests, rules `m34d`, version 0.34.3, README, lessons, `Guo_tests.md` M34d.
+- [x] Stage file and beats; Hub launch and routing (P3); registry order check.
+- [x] Route with convoy legs, compositions, envelopes, per-beat probes.
+- [x] Both branches; provisions per profile.
+- [x] CP1–CP4 and the snapshot; restore invariants.
+- [x] Live grade, results, coda inserts; achievements, rewards, colourway preview; Museum.
+- [x] Environments (B7), key art, portraits and HUD icons (B8), previews (B9); music switching and ambience.
+- [x] Guide card, Highlights, cheats; Wi-Fi co-op.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Acceptance sweep; the acceptance review; tests, rules `m34d`, version 0.34.3, README, lessons, `Guo_tests.md` M34d.
+
+## As built (M34d)
+
+- **Route.** 12 arenas in `packages/data/encounters/medicineroad.yaml` and the `mr-harrier-run` corridor, appended
+  after the Lab rooms and the earlier corridors (no golden replay moved). Branch beats: `tunnel-breakdown` → [5, 6]
+  and `turnout-siege` → [9, 10]; the upper exit lane takes the branch.
+- **Run record.** The run Ledger `journey.mr` plus the new `journey.mrd` (bikes, branch time, incidents, beacon,
+  parcel, per-player work, Luo's phases and hand-off, Highlights), encoded only when present (tag 0x3d).
+  `packages/sim/src/stage/medicineroad.ts` holds the enter, step and leave hooks the stage engine calls.
+- **Deviation.** *Road Closure Run* is an arena with Luo mounted and the heroes on foot (the two bikes stand parked);
+  the bike record drives only the Harrier Run corridor. Recorded in review 40, check 6.
+- **Not done here.** Separate per-beat probes without cheats (the sweep uses the safety cheats, AB1); a
+  Wi-Fi-specific test (the stage runs on the existing lockstep, every new state is in the snapshot); the
+  Clinic Route Patrol colourway as a Store item (a Wardrobe preview reward line now); Bike Harrier art in the
+  corridor (existing pursuit riders). The cheats keep their earlier rules; no new M34d cheat behaviour was added.
+- **Tests.** `packages/sim/test/m34d.test.ts`, `m34d-sweep.test.ts` (5 heroes, 10 pairs, 5 difficulties),
+  `tests/media/m34d.test.ts` (platform routing, rewards, achievements and every B7/B8/B9 file; it lives in
+  `tests/media` so it can check the files on disk), `apps/game/e2e/m34d.spec.ts` (Hub to results with the dev
+  finish instead of playing to Luo).
+- **Acceptance.** `docs/review/40-medicine-road-acceptance.md`.

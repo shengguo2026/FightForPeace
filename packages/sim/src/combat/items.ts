@@ -1,12 +1,6 @@
 import { setAside } from './custody';
 import { objectivePickup, objectiveTaken, setDown } from '../shared/m34';
-import {
-  armBlast,
-  collectEvidence,
-  detonate,
-  eatProvision,
-  walkOverFood,
-} from '../shared/weapons';
+import { armBlast, collectEvidence, detonate, eatProvision, walkOverFood } from '../shared/weapons';
 import { fx } from '../math/fixed';
 import { Cheat, heroCheat } from '../cheats/cheats';
 import {

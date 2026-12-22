@@ -337,8 +337,7 @@ export function encodeShared(w: ByteWriter, world: World): void {
       w.u32(r.hitIds.length);
       for (const id of r.hitIds) w.u32(id);
       const g = r.gang;
-      if (g)
-        for (const v of [g.passes, g.hold, g.lean, g.todo, g.to, g.leftX, g.leftZ]) w.i32(v);
+      if (g) for (const v of [g.passes, g.hold, g.lean, g.todo, g.to, g.leftX, g.leftZ]) w.i32(v);
     }
     w.i32(e.floorAt);
     w.u8(e.disguised ? 1 : 0);

@@ -33,6 +33,8 @@ import {
   S5_REMIX_OPENING,
   REEDWATER_ENDING,
   REEDWATER_INTRO,
+  MR_ROAD_REACHES_THEM,
+  beforeTheLongRoad,
   reedwaterBriefSpeaker,
   reedwaterBriefStills,
   isStageRemix,
@@ -493,6 +495,7 @@ export function IntroScreen({ shell }: { shell: Shell }) {
     intro === 'stage3' ||
     intro === 'storm' ||
     intro === 'reedwater' ||
+    intro === 'medicineroad' ||
     intro === 'stage4' ||
     intro === 'stage5'
   )
@@ -510,9 +513,12 @@ export function IntroScreen({ shell }: { shell: Shell }) {
                 ? STORM_INTRO
                 : intro === 'reedwater'
                   ? REEDWATER_INTRO
-                  : intro === 'stage3'
-                    ? STAGE3_INTRO
-                    : STAGE2_INTRO
+                  : intro === 'medicineroad'
+                    ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
+                      [beforeTheLongRoad(shell.chosenHeroes())]
+                    : intro === 'stage3'
+                      ? STAGE3_INTRO
+                      : STAGE2_INTRO
         }
         testId="intro"
         onDone={() => shell.go('briefing')}
@@ -562,6 +568,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
       state.stage === 'stage3' ||
       state.stage === 'storm' ||
       state.stage === 'reedwater' ||
+      state.stage === 'medicineroad' ||
       state.stage === 'stage4' ||
       state.stage === 'stage5' ? (
         <Chapters
@@ -577,9 +584,11 @@ export function EndingScreen({ shell }: { shell: Shell }) {
                   ? STORM_ENDING
                   : state.stage === 'reedwater'
                     ? REEDWATER_ENDING
-                    : state.stage === 'stage3'
-                      ? STAGE3_ENDING
-                      : STAGE2_ENDING
+                    : state.stage === 'medicineroad'
+                      ? [MR_ROAD_REACHES_THEM]
+                      : state.stage === 'stage3'
+                        ? STAGE3_ENDING
+                        : STAGE2_ENDING
           }
           state={state}
           testId="ending"
@@ -608,6 +617,7 @@ function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
   if (stage === 'stage4') return `m31b.brief.${n}`;
   if (stage === 'storm') return `m30.brief.${n}`;
   if (stage === 'reedwater') return `m33b.brief.${n}`;
+  if (stage === 'medicineroad') return `m34d.brief.${n}`;
   if (stage === 'stage3') return `m28.brief.${n}`;
   return stage === 'stage2' ? `m21.brief.stage2.${n}` : `brief.${n}`;
 }
@@ -695,12 +705,16 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   // M33b (§6.3): Reedwater's command post, then Lin at the map table, or the dispatcher
   // Ruan Qiu when Lin is playing (no frame shows her twice); the speaker follows.
   const rw = stage === 'reedwater';
+  // M34d: the Medicine Road briefing over the route map (MR-BRIEF), Su Wanqing at dispatch.
+  const mr = stage === 'medicineroad';
   const lin = heroes.includes('lin-lan');
   const bgUrl = s5
     ? ART(STAGE5_BRIEF_STILLS[at]!)
     : rw
       ? ART(reedwaterBriefStills(lin)[at]!)
-      : ART(bg);
+      : mr
+        ? ART('mr-brief')
+        : ART(bg);
   return (
     <Screen bg={bgUrl} testId="briefing">
       <div
@@ -714,7 +728,7 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
           maxWidth: '520px',
           maxHeight: '520px',
           // M33b: Reedwater's briefer is in the backdrop itself.
-          display: rw ? 'none' : undefined,
+          display: rw || mr ? 'none' : undefined,
           backgroundImage: `url(${ART('elder-briefing')})`,
           backgroundSize: '300% 200%',
           backgroundPosition: `${(pose % 3) * 50}% ${Math.floor(pose / 3) * 100}%`,
@@ -730,7 +744,16 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
           ) : null}
           <div class="ffp-caption" data-testid="briefing-line" style={{ textAlign: 'left' }}>
             {speaker ? (
-              <b>{t((rw ? reedwaterBriefSpeaker(lin) : 'speaker.elder') as TextId)}: </b>
+              <b>
+                {t(
+                  (rw
+                    ? reedwaterBriefSpeaker(lin)
+                    : mr
+                      ? 'speaker.suwanqing'
+                      : 'speaker.elder') as TextId,
+                )}
+                :{' '}
+              </b>
             ) : null}
             {t(briefKey(stage, BRIEF[line]!))}
           </div>
@@ -761,15 +784,17 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
                   ? 'm30.brief.objective'
                   : rw
                     ? 'm33b.brief.objective'
-                    : s5
-                      ? 'm32b.brief.objective'
-                      : stage === 'stage4'
-                        ? 'm31b.brief.objective'
-                        : stage === 'stage3'
-                          ? 'm28.brief.objective'
-                          : stage === 'stage2'
-                            ? 'm21.brief.stage2.objective'
-                            : 'brief.objective',
+                    : mr
+                      ? 'm34d.brief.objective'
+                      : s5
+                        ? 'm32b.brief.objective'
+                        : stage === 'stage4'
+                          ? 'm31b.brief.objective'
+                          : stage === 'stage3'
+                            ? 'm28.brief.objective'
+                            : stage === 'stage2'
+                              ? 'm21.brief.stage2.objective'
+                              : 'brief.objective',
               )}
             </p>
             {s5 ? (
@@ -812,6 +837,17 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
                 testId="briefing-guide-bell"
                 onPress={() => {
                   shell.guideChapter.value = 'bell';
+                  shell.guideFrom.value = 'briefing';
+                  shell.go('guide');
+                }}
+              />
+            ) : null}
+            {mr ? (
+              <Button
+                label={t('guide.escort.title')}
+                testId="briefing-guide-escort"
+                onPress={() => {
+                  shell.guideChapter.value = 'escort';
                   shell.guideFrom.value = 'briefing';
                   shell.go('guide');
                 }}
@@ -876,7 +912,9 @@ export function ReadyScreen({ shell }: { shell: Shell }) {
   const bg =
     shell.stagePick.value.stage === 'reedwater'
       ? reedwaterBriefStills(shell.chosenHeroes().includes('lin-lan')).at(-1)!
-      : 's1-intro-06';
+      : shell.stagePick.value.stage === 'medicineroad'
+        ? 'mr-bl04'
+        : 's1-intro-06';
   return (
     <Screen bg={ART(bg)} dim testId="ready">
       <Panel style={{ width: '620px', textAlign: 'center' }}>

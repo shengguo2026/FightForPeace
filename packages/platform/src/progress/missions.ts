@@ -461,7 +461,15 @@ export function isStageRemix(m: MissionPackageDef | null | undefined): boolean {
 export const MISSION_REWARDS: Readonly<
   Record<
     string,
-    readonly { id: string; rank: 'A' | 'S'; kind: 'emblem' | 'title'; unbroken?: boolean }[]
+    readonly {
+      id: string;
+      /** The rank it needs; 'clear' any valid clear (M34d: the first Ultimate title). */
+      rank: 'A' | 'S' | 'clear';
+      kind: 'emblem' | 'title' | 'fact';
+      unbroken?: boolean;
+      /** M34d: only a clear at Ultimate. */
+      ultimate?: boolean;
+    }[]
   >
 > = {
   'curated.storm-over-qinglan': [
@@ -484,7 +492,18 @@ export const MISSION_REWARDS: Readonly<
     { id: 'emblem.open-passage', rank: 'A', kind: 'emblem' },
     { id: 'title.keeper-of-safe-passage', rank: 'S', kind: 'title' },
   ],
+  // M34d (Medicine Road §19, plan decision 7): the Six-Case Convoy emblem at the first A, the
+  // Clinic Route Patrol fact (the Wardrobe "Coming soon" colourway preview) at the first S, and
+  // the Road of Care title at the first Ultimate clear; never Cheat-Assisted.
+  'curated.medicine-road': [
+    { id: 'emblem.six-case-convoy', rank: 'A', kind: 'emblem' },
+    { id: 'fact.clinic-route-patrol', rank: 'S', kind: 'fact' },
+    { id: 'title.road-of-care', rank: 'clear', kind: 'title', ultimate: true },
+  ],
 };
+
+/** M34d: the Ultimate difficulty's index (the first-Ultimate reward). */
+const ULTIMATE = 4;
 
 /**
  * M33b (Reedwater §6.2, review 19 check 2): the guest heroes a package's valid clear unlocks
@@ -529,8 +548,9 @@ export function grantRankRewards(p: Profile, id: string, results: StageResults):
   const rank = results.overall;
   const got = p.progress.progress[`rewards:${id}`] ?? [];
   for (const r of MISSION_REWARDS[id] ?? []) {
-    const ok = rank === 'S' || (r.rank === 'A' && rank === 'A');
+    const ok = r.rank === 'clear' || rank === 'S' || (r.rank === 'A' && rank === 'A');
     if (!ok || got.includes(r.id)) continue;
+    if (r.ultimate && results.difficulty !== ULTIMATE) continue;
     if (r.unbroken && results.continuesUsed > 0) continue;
     got.push(r.id);
     rewards.push(r.id);
@@ -545,11 +565,19 @@ export function missionRewards(p: Profile, id: string): string[] {
 }
 
 /** Every emblem and title the profile holds (Records). */
-export function profileRewards(p: Profile): { id: string; kind: 'emblem' | 'title' }[] {
+export function profileRewards(p: Profile): { id: string; kind: 'emblem' | 'title' | 'fact' }[] {
   return Object.entries(MISSION_REWARDS).flatMap(([id, list]) => {
     const got = missionRewards(p, id);
     return list.filter((r) => got.includes(r.id)).map((r) => ({ id: r.id, kind: r.kind }));
   });
+}
+
+/**
+ * M34d (§19, §32.5): the Clinic Route Patrol colourway shows as a Wardrobe "Coming soon"
+ * preview once the first S of *The Medicine Road* wrote its fact (never wearable yet).
+ */
+export function clinicPatrolPreview(p: Profile): boolean {
+  return missionRewards(p, 'curated.medicine-road').includes('fact.clinic-route-patrol');
 }
 
 export interface MissionCompletion {

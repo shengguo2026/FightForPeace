@@ -1,6 +1,9 @@
 import {
   REEDWATER_STINGERS,
   reedwaterStingers,
+  medicineRoadStingers,
+  MEDICINE_ROAD_STINGERS,
+  type MedicineStingView,
   type ReedwaterStingView,
   STAGE4_STINGERS,
   STAGE5_STINGERS,
@@ -8,7 +11,16 @@ import {
   type PresentationEvent,
   type SfxCategory,
 } from '@ffp/platform';
-import { BranchOutcome, RiderState, RunEvent, type Pursuit } from '@ffp/sim';
+import {
+  BranchOutcome,
+  Custody,
+  RepairState,
+  RiderState,
+  RunEvent,
+  unpackMedLedger,
+  type Pursuit,
+  type StageRun,
+} from '@ffp/sim';
 import { signal } from '@preact/signals';
 import { audio } from './audio';
 
@@ -255,6 +267,39 @@ export class ReedwaterStingWatch {
     for (const role of reedwaterStingers(prev, next)) {
       audio.sfx(REEDWATER_STINGERS[role], 'ui');
       soundCaption.value = { key: `rw.${role}`, at: performance.now() };
+    }
+  }
+}
+
+/**
+ * M34d (§21): the Medicine Road's five stingers from the run between frames (a checkpoint, a
+ * repair Completed, a case Recovered, a branch done, Luo Jian's dismount), each with its
+ * caption (`mr.caption.<role>`). Presentation only; a new world starts afresh.
+ */
+export class MedicineStingWatch {
+  private generation = -1;
+  private prev: MedicineStingView | null = null;
+
+  update(generation: number, run: StageRun | null | undefined): void {
+    const j = run?.journey;
+    if (!run || !j?.mr || !j.mrd) {
+      this.prev = null;
+      return;
+    }
+    const l = unpackMedLedger(j.mr);
+    const next: MedicineStingView = {
+      checkpoint: run.checkpoint?.beat ?? -1,
+      repairs: l.repairs.filter((r) => r.state === RepairState.Completed).length,
+      recovered: l.cases.filter((c) => c.custody === Custody.Recovered).length,
+      branches: run.branches.filter((b) => b === BranchOutcome.Completed).length,
+      dismount: (j.mrd.luo & 2) !== 0,
+    };
+    const prev = generation === this.generation ? this.prev : null;
+    this.generation = generation;
+    this.prev = next;
+    for (const role of medicineRoadStingers(prev, next)) {
+      audio.sfx(MEDICINE_ROAD_STINGERS[role], 'ui');
+      soundCaption.value = { key: `mr.${role}`, at: performance.now() };
     }
   }
 }

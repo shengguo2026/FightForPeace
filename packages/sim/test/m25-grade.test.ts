@@ -104,7 +104,7 @@ describe('M25: Stage 1 and Stage 2 grades on the shared module', () => {
     // M31b: nor Stage 4 (spec §15).
     // M32b: nor Stage 5. M33b: nor No Escape at Reedwater (spec §21).
     for (const s of STAGES.filter(
-      (x) => !['stage3', 'storm', 'stage4', 'stage5', 'reedwater'].includes(x.id),
+      (x) => !['stage3', 'storm', 'stage4', 'stage5', 'reedwater', 'medicineroad'].includes(x.id),
     ))
       expect(s.grade.cheat).toBe('grade');
   });

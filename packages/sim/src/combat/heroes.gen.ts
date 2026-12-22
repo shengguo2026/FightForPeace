@@ -110708,6 +110708,2503 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "x": 2950,
       "z": 900
     }
+  },
+  {
+    "id": "mr-dispatch-test",
+    "name": "Dispatch Test",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2700,
+            "z": 940,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2600,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 3000,
+            "z": 860,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 3100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 1500,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 300,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 420,
+          "z": 700,
+          "hw": 50,
+          "hd": 30,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "timber-board",
+          "tags": [
+            "mr-yard-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2500,
+          "z": 690,
+          "hw": 70,
+          "hd": 30,
+          "h": 100,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3200,
+          "z": 700,
+          "hw": 60,
+          "hd": 30,
+          "h": 160,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "obstruction": true,
+          "role": "roadbuilder",
+          "kind": "barricade",
+          "x": 2100,
+          "z": 890,
+          "tell": 150,
+          "start": 240,
+          "cooldown": 600,
+          "kits": [
+            "roadbuilder"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 900,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 2900,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": "yard-gate-barrier"
+        }
+      ],
+      "start": 60,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.diagnostic-2",
+        "case.supply-1",
+        "case.supply-2"
+      ],
+      "driver": true
+    },
+    "holds": [
+      {
+        "kind": "clear",
+        "id": "yard-gate-barrier",
+        "x": 2100,
+        "z": 860,
+        "need": 150,
+        "segments": 1,
+        "fallback": {
+          "x": 1850,
+          "z": 780,
+          "need": 240
+        }
+      }
+    ],
+    "recovery": {
+      "x": 3000,
+      "z": 900
+    }
+  },
+  {
+    "id": "mr-first-bend",
+    "name": "First Bend",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 5760,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 3300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 3800,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 3600,
+            "z": 940,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 4000,
+            "z": 760,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 3700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "harrier",
+            "x": 4100,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 5400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 5300,
+            "z": 940,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 5500,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "salted-plum-drink",
+          "x": 1600,
+          "z": 960
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 2300,
+          "z": 960,
+          "max": 3
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 2380,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1900,
+          "z": 690,
+          "hw": 80,
+          "hd": 14,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "timber-board",
+          "tags": [
+            "mr-forest-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3000,
+          "z": 710,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 4300,
+          "z": 710,
+          "hw": 50,
+          "hd": 30,
+          "h": 100,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-forest-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 5500,
+          "z": 690,
+          "hw": 20,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-forest-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "obstruction": true,
+          "role": "roadbuilder",
+          "kind": "barricade",
+          "x": 3500,
+          "z": 890,
+          "tell": 150,
+          "start": 600,
+          "cooldown": 600,
+          "kits": [
+            "roadbuilder"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "roadbuilder",
+          "kind": "mallet",
+          "x": 900,
+          "z": 790,
+          "tell": 200,
+          "start": 900,
+          "cooldown": 900,
+          "kits": [
+            "roadbuilder"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 800,
+          "z": 740,
+          "secure": true
+        },
+        {
+          "x": 2700,
+          "z": 740,
+          "secure": false
+        },
+        {
+          "x": 5100,
+          "z": 740,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        },
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": "bend-barrier"
+        }
+      ],
+      "start": 120,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.diagnostic-2",
+        "case.supply-1",
+        "case.supply-2"
+      ],
+      "driver": true
+    },
+    "holds": [
+      {
+        "kind": "clear",
+        "id": "bend-barrier",
+        "x": 3500,
+        "z": 860,
+        "need": 150,
+        "segments": 1,
+        "fallback": {
+          "x": 3250,
+          "z": 780,
+          "need": 240
+        }
+      }
+    ],
+    "recovery": {
+      "x": 5400,
+      "z": 900
+    }
+  },
+  {
+    "id": "mr-cedar-rest",
+    "name": "Cedar Rest Raid",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "casesnatch",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2900,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2700,
+            "z": 860,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "harrier",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 3100,
+            "z": 940,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "sesame-peanut-cake",
+          "x": 700,
+          "z": 960
+        },
+        {
+          "weapon": "salted-plum-drink",
+          "x": 760,
+          "z": 960,
+          "coop": true
+        },
+        {
+          "weapon": "sesame-peanut-cake",
+          "x": 820,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2500,
+          "z": 690,
+          "hw": 80,
+          "hd": 14,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-forest-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3200,
+          "z": 710,
+          "hw": 90,
+          "hd": 40,
+          "h": 120,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-forest-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1460,
+          "z": 790,
+          "tell": 180,
+          "start": 300,
+          "cooldown": 600,
+          "kits": [
+            "casesnatch"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.diagnostic-2",
+        "case.supply-1",
+        "case.supply-2"
+      ],
+      "driver": true
+    },
+    "recovery": {
+      "x": 2950,
+      "z": 900
+    }
+  },
+  {
+    "id": "mr-tunnel-breakdown",
+    "name": "Tunnel Breakdown",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2800,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2700,
+            "z": 860,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2900,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "ridgelook",
+            "x": 3100,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 3200,
+            "z": 940,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 1000,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 600,
+          "z": 960,
+          "max": 2
+        },
+        {
+          "weapon": "salted-plum-drink",
+          "x": 660,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2400,
+          "z": 690,
+          "hw": 60,
+          "hd": 30,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2800,
+          "z": 710,
+          "hw": 70,
+          "hd": 16,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-1"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3150,
+          "z": 690,
+          "hw": 50,
+          "hd": 30,
+          "h": 160,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1660,
+          "z": 790,
+          "tell": 180,
+          "start": 900,
+          "cooldown": 900,
+          "kits": [
+            "casesnatch"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1700,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.diagnostic-2",
+        "case.supply-1",
+        "case.supply-2"
+      ],
+      "driver": true
+    },
+    "holds": [
+      {
+        "kind": "lights",
+        "id": "lighting-panel",
+        "x": 900,
+        "z": 770,
+        "need": 120,
+        "segments": 1,
+        "fallback": null
+      }
+    ],
+    "recovery": {
+      "x": 3000,
+      "z": 900
+    }
+  },
+  {
+    "id": "mr-beacon",
+    "name": "Beacon Beyond the Tunnel",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "ridgelook",
+            "x": 2200,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2400,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2600,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 3100,
+            "z": 760,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "gangdisp",
+            "x": 3100,
+            "z": 900,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 3050,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "sesame-peanut-cake",
+          "x": 520,
+          "z": 960,
+          "max": 1
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "beacon",
+        "id": "emergency-beacon",
+        "x": 1000,
+        "z": 700,
+        "need": 360,
+        "segments": 3,
+        "fallback": null
+      }
+    ],
+    "cast": {
+      "fang": {
+        "x": 300,
+        "z": 760
+      }
+    }
+  },
+  {
+    "id": "mr-tunnel-exit",
+    "name": "Tunnel Exit Blockade",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 2700,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 3100,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2900,
+            "z": 940,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2800,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "harrier",
+            "x": 3300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 3600,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 3500,
+            "z": 940,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "salted-plum-drink",
+          "x": 1500,
+          "z": 960,
+          "max": 3
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2100,
+          "z": 710,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3000,
+          "z": 690,
+          "hw": 70,
+          "hd": 16,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3650,
+          "z": 700,
+          "hw": 50,
+          "hd": 30,
+          "h": 160,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-tunnel-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "obstruction": true,
+          "role": "roadbuilder",
+          "kind": "barricade",
+          "x": 2500,
+          "z": 890,
+          "tell": 150,
+          "start": 300,
+          "cooldown": 600,
+          "kits": [
+            "roadbuilder"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 800,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 3300,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.8,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": "tunnel-exit-barricade"
+        }
+      ],
+      "start": 120,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.diagnostic-2",
+        "case.supply-1",
+        "case.supply-2"
+      ],
+      "driver": true
+    },
+    "holds": [
+      {
+        "kind": "clear",
+        "id": "tunnel-exit-barricade",
+        "x": 2500,
+        "z": 860,
+        "need": 150,
+        "segments": 1,
+        "fallback": {
+          "x": 2250,
+          "z": 780,
+          "need": 240
+        }
+      }
+    ],
+    "recovery": {
+      "x": 3500,
+      "z": 900
+    }
+  },
+  {
+    "id": "mr-viaduct-seizure",
+    "name": "Viaduct Seizure",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "casesnatch",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2900,
+            "z": 860,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2800,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 3600,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 3500,
+            "z": 940,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 3400,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "from": "casesnatch",
+        "to": "towchain",
+        "minDifficulty": 3,
+        "count": 1
+      }
+    ],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 700,
+          "z": 960,
+          "max": 4
+        },
+        {
+          "weapon": "sesame-peanut-cake",
+          "x": 820,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 710,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2800,
+          "z": 690,
+          "hw": 70,
+          "hd": 24,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-viaduct-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3100,
+          "z": 710,
+          "hw": 70,
+          "hd": 16,
+          "h": 100,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-yard-3",
+            "cargo-obstacle"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3700,
+          "z": 680,
+          "hw": 90,
+          "hd": 14,
+          "h": 100,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-viaduct-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1460,
+          "z": 790,
+          "tell": 180,
+          "start": 300,
+          "cooldown": 480,
+          "kits": [
+            "casesnatch"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1420,
+          "z": 800,
+          "tell": 180,
+          "start": 540,
+          "cooldown": 480,
+          "kits": [
+            "casesnatch"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "loose": true,
+          "role": "towchain",
+          "kind": "hook",
+          "x": 2200,
+          "z": 730,
+          "tell": 150,
+          "start": 400,
+          "cooldown": 600,
+          "kits": [
+            "towchain"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1500,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.diagnostic-2",
+        "case.supply-1",
+        "case.supply-2"
+      ],
+      "driver": true
+    },
+    "recovery": {
+      "x": 3400,
+      "z": 900
+    }
+  },
+  {
+    "id": "mr-turnout-siege",
+    "name": "Turnout Repair Siege",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 1,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 2500,
+            "z": 940,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 2900,
+            "z": 860,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2600,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2800,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "roadbuilder",
+            "x": 3100,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 3200,
+            "z": 940,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "from": "ridgelook",
+        "to": "gangdisp",
+        "minDifficulty": 4,
+        "count": 1
+      }
+    ],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "road-baton",
+          "x": 640,
+          "z": 700
+        },
+        {
+          "weapon": "road-baton",
+          "x": 700,
+          "z": 700,
+          "coop": true
+        },
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "salted-plum-drink",
+          "x": 500,
+          "z": 960
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 560,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 380,
+          "z": 690,
+          "hw": 60,
+          "hd": 30,
+          "h": 170,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-5"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "unbreakable": true
+        },
+        {
+          "x": 2300,
+          "z": 690,
+          "hw": 50,
+          "hd": 30,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-viaduct-1"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2700,
+          "z": 710,
+          "hw": 70,
+          "hd": 16,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-viaduct-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "roadbuilder",
+          "kind": "mallet",
+          "x": 1400,
+          "z": 790,
+          "tell": 200,
+          "start": 600,
+          "cooldown": 600,
+          "kits": [
+            "roadbuilder"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "casesnatch",
+          "kind": "snatch",
+          "x": 1260,
+          "z": 790,
+          "tell": 180,
+          "start": 900,
+          "cooldown": 720,
+          "kits": [
+            "casesnatch"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1300,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [],
+      "start": 0,
+      "repairs": [
+        {
+          "id": "frame",
+          "dx": -340,
+          "need": 300
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "case.medicine-1",
+        "case.medicine-2",
+        "case.diagnostic-1",
+        "case.diagnostic-2",
+        "case.supply-1",
+        "case.supply-2"
+      ],
+      "driver": true
+    },
+    "recovery": {
+      "x": 2950,
+      "z": 900
+    }
+  },
+  {
+    "id": "mr-one-more-clinic",
+    "name": "One More Clinic",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "ridgelook",
+            "x": 2800,
+            "z": 760,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "roadbuilder",
+            "x": 2400,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "harrier",
+            "x": 3300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "casesnatch",
+            "x": 3200,
+            "z": 940,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "harrier",
+            "x": 3400,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "relief-parcel",
+          "x": 900,
+          "z": 880
+        },
+        {
+          "weapon": "sesame-peanut-cake",
+          "x": 600,
+          "z": 960,
+          "max": 2
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 690,
+          "hw": 80,
+          "hd": 24,
+          "h": 90,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2600,
+          "z": 710,
+          "hw": 70,
+          "hd": 30,
+          "h": 100,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-1"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3650,
+          "z": 690,
+          "hw": 50,
+          "hd": 30,
+          "h": 140,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "deliver",
+        "id": "health-post-locker",
+        "x": 3400,
+        "z": 700,
+        "need": 60,
+        "segments": 1,
+        "fallback": null
+      }
+    ]
+  },
+  {
+    "id": "mr-road-closure",
+    "name": "Road Closure Run",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "luojian",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "withdraw": [
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "clinic-route-lunchbox",
+          "x": 900,
+          "z": 960
+        },
+        {
+          "weapon": "clinic-route-lunchbox",
+          "x": 980,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 740,
+          "hw": 90,
+          "hd": 22,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-3",
+            "road-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2100,
+          "z": 900,
+          "hw": 90,
+          "hd": 22,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-3",
+            "road-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2600,
+          "z": 780,
+          "hw": 80,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-0",
+            "loose-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3100,
+          "z": 900,
+          "hw": 90,
+          "hd": 22,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-barriers-3",
+            "road-barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "cast": {
+      "bikes": [
+        {
+          "x": 420,
+          "z": 690,
+          "cell": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "mr-clinic-gate",
+    "name": "The Roadmaster Stopped",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "luojian",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1,
+            "resume": true,
+            "withdraw": []
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 900,
+          "z": 960,
+          "max": 1
+        },
+        {
+          "weapon": "salted-plum-drink",
+          "x": 960,
+          "z": 960,
+          "max": 0
+        },
+        {
+          "weapon": "sesame-peanut-cake",
+          "x": 1020,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2750,
+          "z": 690,
+          "hw": 60,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "cast": {
+      "staff": {
+        "x": 2500,
+        "z": 680
+      },
+      "bikes": [
+        {
+          "x": 300,
+          "z": 690,
+          "cell": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "medicineroad.dispatch-test",
+    "name": "Dispatch Test",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.first-bend",
+    "name": "First Bend",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 5760,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.cedar-rest",
+    "name": "Cedar Rest Raid",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.harrier-run",
+    "name": "Harrier Run",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 1920,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.tunnel-breakdown",
+    "name": "Tunnel Breakdown",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.beacon",
+    "name": "Beacon Beyond the Tunnel",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.tunnel-exit",
+    "name": "Tunnel Exit Blockade",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.viaduct-seizure",
+    "name": "Viaduct Seizure",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.turnout-siege",
+    "name": "Turnout Repair Siege",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.one-more-clinic",
+    "name": "One More Clinic",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.road-closure",
+    "name": "Road Closure Run",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "medicineroad.clinic-gate",
+    "name": "The Roadmaster Stopped",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -114931,6 +117428,497 @@ export const STAGE_DATA: readonly StageDef[] = [
       "STEADYRIDE",
       "SAFEPASSAGE"
     ]
+  },
+  {
+    "id": "medicineroad",
+    "name": "The Medicine Road",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "mountain",
+      "river",
+      "wind",
+      "fire"
+    ],
+    "guests": [
+      "lin-lan"
+    ],
+    "timePar": [
+      1500,
+      1900,
+      2400
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "delivery",
+          "measure": "delivery",
+          "weight": 45,
+          "allowance": 3
+        },
+        {
+          "id": "protection",
+          "measure": "protection",
+          "weight": 20,
+          "allowance": 3
+        },
+        {
+          "id": "mastery",
+          "measure": "nonlethal",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "efficiency",
+          "measure": "escort",
+          "weight": 10,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": []
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 1500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [
+      {
+        "id": "dispatch-test",
+        "name": "Dispatch Test",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the yard gate for the clinic truck",
+        "base": 311,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 300,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "first-bend",
+        "name": "First Bend",
+        "area": "bridge",
+        "backdrop": "layers",
+        "width": 5760,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Escort the truck round the first bend",
+        "base": 312,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 301,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          2
+        ]
+      },
+      {
+        "id": "cedar-rest",
+        "name": "Cedar Rest Raid",
+        "area": "bridge",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Keep every case in the rack at Cedar Rest",
+        "base": 313,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 302,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          3
+        ]
+      },
+      {
+        "id": "harrier-run",
+        "name": "Harrier Run",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 1920,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Ride the switchbacks ahead of the Bike Harriers",
+        "base": 314,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "mr-harrier-run",
+        "room": "",
+        "arena": -1,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          4
+        ]
+      },
+      {
+        "id": "tunnel-breakdown",
+        "name": "Tunnel Breakdown",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Restore the lights and repair the wheel with Bai Jing",
+        "base": 315,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 303,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": "beacon",
+        "name": "Beacon Beyond the Tunnel",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Defend Fang Guangming until the emergency beacon is lit",
+        "base": 316,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 304,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": {
+          "id": "beacon",
+          "name": "Beacon Beyond the Tunnel",
+          "artifact": "beacon-lens",
+          "artifactName": "The Beacon Lens",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          6
+        ]
+      },
+      {
+        "id": "tunnel-exit",
+        "name": "Tunnel Exit Blockade",
+        "area": "canal",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Reopen the tunnel exit for the truck",
+        "base": 317,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 305,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          7
+        ]
+      },
+      {
+        "id": "viaduct-seizure",
+        "name": "Viaduct Seizure",
+        "area": "bridge",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop the Cargo Snatchers on the viaduct",
+        "base": 318,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 306,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          8
+        ]
+      },
+      {
+        "id": "turnout-siege",
+        "name": "Turnout Repair Siege",
+        "area": "bridge",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Repair the cargo frame in the service turnout",
+        "base": 319,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 307,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          9,
+          10
+        ]
+      },
+      {
+        "id": "one-more-clinic",
+        "name": "One More Clinic",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Carry the relief parcel to the Pine Hollow locker",
+        "base": 320,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 308,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": {
+          "id": "one-more-clinic",
+          "name": "One More Clinic",
+          "artifact": "route-token",
+          "artifactName": "The Route Token",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          10
+        ]
+      },
+      {
+        "id": "road-closure",
+        "name": "Road Closure Run",
+        "area": "bridge",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop Luo Jian's road closure run",
+        "base": 321,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 309,
+        "story": "luo-demand",
+        "storyClear": "",
+        "withdraw": "luo-dismounts",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          11
+        ]
+      },
+      {
+        "id": "clinic-gate",
+        "name": "The Roadmaster Stopped",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 2880,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Take Luo Jian into custody alive and deliver the cases",
+        "base": 322,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 2300,
+          "z": 760,
+          "text": "The clinic door: Shao Mei signs for the six cases."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 310,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": []
+      }
+    ],
+    "epilogue": [],
+    "branchBonus": 5,
+    "notApplicable": [
+      "SAFEPASSAGE"
+    ]
   }
 ];
 
@@ -117392,6 +120380,118 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "branch": null,
         "entry": null
       }
+    },
+    {
+      "id": "ach.medicine-road.delivery-arrives",
+      "group": "story",
+      "name": "The Delivery Arrives",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "clear",
+        "content": "curated.medicine-road",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.medicine-road.care-every-road",
+      "group": "discovery",
+      "name": "Care Reaches Every Road",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branches",
+        "content": "curated.medicine-road",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.medicine-road.every-seal-intact",
+      "group": "stageMastery",
+      "name": "Every Seal Intact",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "seals",
+        "content": "curated.medicine-road",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.medicine-road.guardian",
+      "group": "stageMastery",
+      "name": "Guardian of the Medicine Road",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "clear",
+        "content": "curated.medicine-road",
+        "rank": "S",
+        "difficulty": "hard",
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
     }
   ],
   "academy": [
@@ -119501,6 +122601,83 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "kind": "mission",
         "branch": null,
         "mission": "curated.no-escape-at-reedwater"
+      }
+    },
+    {
+      "id": "collection.medicine-road-clinic-network",
+      "section": "collection",
+      "stage": "stage5",
+      "asset": "medicine-road-clinic-network",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.medicine-road"
+      }
+    },
+    {
+      "id": "collection.medicine-road-beacon-lens",
+      "section": "collection",
+      "stage": "stage5",
+      "asset": "medicine-road-beacon-lens",
+      "unlock": {
+        "kind": "mission",
+        "branch": "beacon",
+        "mission": "curated.medicine-road"
+      }
+    },
+    {
+      "id": "collection.medicine-road-route-token",
+      "section": "collection",
+      "stage": "stage5",
+      "asset": "medicine-road-route-token",
+      "unlock": {
+        "kind": "mission",
+        "branch": "one-more-clinic",
+        "mission": "curated.medicine-road"
+      }
+    },
+    {
+      "id": "cinema.medicine-road.before-the-long-road",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.medicine-road.before-the-long-road",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.medicine-road"
+      }
+    },
+    {
+      "id": "cinema.medicine-road.road-reaches-them",
+      "section": "cinema",
+      "stage": "stage5",
+      "asset": "cine.medicine-road.road-reaches-them",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.medicine-road"
+      }
+    },
+    {
+      "id": "music.medicine-road.dawn-dispatch",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.medicine-road.dawn-dispatch:intro",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.medicine-road"
+      }
+    },
+    {
+      "id": "music.medicine-road.roadmasters-demand",
+      "section": "music",
+      "stage": "stage5",
+      "asset": "mus.medicine-road.roadmasters-demand:run",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.medicine-road"
       }
     },
     {
@@ -123911,6 +127088,200 @@ export const MOUNTED_DATA: MountedDef | null = {
           ]
         }
       ]
+    },
+    {
+      "id": "mr-harrier-run",
+      "name": "Harrier Run",
+      "goal": "Ride the switchbacks ahead of the Bike Harriers",
+      "mount": 3,
+      "start": 76800,
+      "finish": 2713600,
+      "length": 2918400,
+      "road": [
+        {
+          "at": 0,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 665600,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 819200,
+          "top": 179200,
+          "bottom": 240640
+        },
+        {
+          "at": 1280000,
+          "top": 179200,
+          "bottom": 240640
+        },
+        {
+          "at": 1433600,
+          "top": 163840,
+          "bottom": 235520
+        },
+        {
+          "at": 1894400,
+          "top": 163840,
+          "bottom": 235520
+        },
+        {
+          "at": 2048000,
+          "top": 168960,
+          "bottom": 250880
+        },
+        {
+          "at": 2918400,
+          "top": 168960,
+          "bottom": 250880
+        }
+      ],
+      "obstacles": [
+        {
+          "at": 460800,
+          "z": 207360,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 742400,
+          "z": 184320,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 742400,
+          "z": 230400,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 1075200,
+          "z": 209920,
+          "kind": 2,
+          "hw": 20480,
+          "hd": 14080
+        },
+        {
+          "at": 1587200,
+          "z": 179200,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 1587200,
+          "z": 220160,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 2252800,
+          "z": 230400,
+          "kind": 2,
+          "hw": 20480,
+          "hd": 14080
+        },
+        {
+          "at": 2457600,
+          "z": 194560,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        }
+      ],
+      "equipment": [],
+      "checkpoints": [
+        1177600,
+        2099200
+      ],
+      "boss": null,
+      "waves": [
+        {
+          "at": 563200,
+          "min": 0,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "at": 1228800,
+          "min": 0,
+          "target": -1,
+          "riders": [
+            {
+              "from": 1,
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "at": 1228800,
+          "min": 1,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "at": 1945600,
+          "min": 0,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "at": 1945600,
+          "min": 2,
+          "target": -1,
+          "riders": [
+            {
+              "from": 1,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "at": 2406400,
+          "min": 3,
+          "target": -1,
+          "riders": [
+            {
+              "from": 0,
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "at": 2406400,
+          "min": 4,
+          "target": -1,
+          "riders": [
+            {
+              "from": 1,
+              "lane": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 };
@@ -126094,10 +129465,10 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M34",
+      "status": "available",
+      "milestone": null,
       "arena": null,
-      "stage": null,
+      "stage": "medicineroad",
       "rules": null,
       "lab": false
     },

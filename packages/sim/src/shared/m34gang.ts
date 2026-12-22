@@ -126,7 +126,11 @@ export function clearanceSpot(world: World, d: { x: number; z: number }) {
 /** May this hook drag this scenery (§12.5)? Structures never; only tags on `pulls`. */
 export function mayHaul(prof: EnemyProfile | undefined, b: Breakable): boolean {
   if (!prof?.pulls || b.state === BreakState.Broken) return false;
-  if (b.unbreakable || b.property === PropertyClass.Protected || b.property === PropertyClass.Required)
+  if (
+    b.unbreakable ||
+    b.property === PropertyClass.Protected ||
+    b.property === PropertyClass.Required
+  )
     return false;
   return (b.tags ?? []).some((t) => prof.pulls!.includes(t));
 }
@@ -157,10 +161,16 @@ export function looseTarget(
 }
 
 /** The haul: the barrier slides toward the nearest hero and stops short (it never hits anyone). */
-export function haul(world: World, d: { x: number; z: number; role?: string }, actor: number): void {
+export function haul(
+  world: World,
+  d: { x: number; z: number; role?: string },
+  actor: number,
+): void {
   const b = looseTarget(world, d);
   const h = b
-    ? livingHeroes(world).sort((p, q) => Math.abs(p.x - b.x) - Math.abs(q.x - b.x) || p.id - q.id)[0]
+    ? livingHeroes(world).sort(
+        (p, q) => Math.abs(p.x - b.x) - Math.abs(q.x - b.x) || p.id - q.id,
+      )[0]
     : undefined;
   if (!b || !h) return;
   const dir = h.x >= b.x ? 1 : -1;

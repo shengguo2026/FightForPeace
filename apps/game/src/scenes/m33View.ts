@@ -87,7 +87,7 @@ export class M33View {
       if (m33.gate !== GateState.Ready)
         this.hud.put(width / 2, 120, t(`m33.gate.${m33.gate}` as TextId), 22, '#ffd27a');
       // The Medicine Road rooms use the custody rules, but the Ledger is Reedwater's.
-      if (enc && ARENAS[enc.arena]?.id.startsWith('lab-m34-')) {
+      if (enc && /^(lab-m34-|mr-)/.test(ARENAS[enc.arena]?.id ?? '')) {
         this.words.end();
         this.hud.end();
         return;

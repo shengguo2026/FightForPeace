@@ -57,6 +57,24 @@ import {
   type ReedwaterLedgers,
 } from './reedwater';
 import { copyRunMedicine, mergeRunMedicine } from '../objectives/medledger';
+import { isObjective } from '../shared/m34';
+import {
+  enterMedicine,
+  enterMedicineCorridor,
+  keepsMedicine,
+  leaveMedicine,
+  leaveMedicineCorridor,
+  medicineBranchMet,
+  medicineExitOpen,
+  medicineMeasure,
+  medicineResult,
+  medicineRunCaps,
+  mergeMedRoad,
+  newMedicineJourney,
+  stepMedicine,
+  withMedicine,
+  type MedicineResult,
+} from './medicineroad';
 import { custodyPending } from '../shared/m33state';
 import { VIEW_WIDTH } from '../enemies/director';
 import {
@@ -220,6 +238,8 @@ export function newJourney(def?: StageDef, picks: readonly number[] = []): RunJo
   if (def && keepsStage5(def)) j.s5 = newStage5(picks);
   // M33b: Reedwater's Ledger, zones and custody (absent elsewhere: hashes unchanged).
   if (def && keepsReedwater(def)) j.rw = newReedwater();
+  // M34d: the Medicine Road's run ledger and record (absent elsewhere: hashes unchanged).
+  if (def && keepsMedicine(def)) Object.assign(j, newMedicineJourney(def));
   return j;
 }
 
@@ -236,7 +256,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...(j.withdrawals ? { withdrawals: [...j.withdrawals] } : {}),
     ...(j.s5 ? { s5: copyStage5(j.s5) } : {}),
     ...(j.rw ? { rw: copyReedwater(j.rw) } : {}),
-    ...(j.mr ? { mr: copyRunMedicine(j.mr) } : {}),
+    ...withMedicine(j),
   };
 }
 
@@ -369,6 +389,8 @@ export function enterBeat(world: World, n: number, record = true): void {
       world.m32.actors = [];
       world.m32.burning = [];
     }
+    // M34d: the last arena's convoy, gang and truck stay behind.
+    delete world.m34;
   }
   const layout: StageLayout | null = beat.layout === 'mill' ? LAB_LAYOUT : null;
   world.environment = layout ? createEnvironment(layout) : emptyEnvironment();
@@ -385,6 +407,8 @@ export function enterBeat(world: World, n: number, record = true): void {
   if (checkpoint) takeCheckpoint(world);
   if (isCorridorBeat(beat)) {
     setupPursuit(world, corridorIndex(beat.corridor), run.difficulty, run.assist);
+    // M34d: each hero's bike from the Medicine Road record.
+    enterMedicineCorridor(world);
   } else if (isRoomBeat(beat)) {
     setupGreenhouse(world, roomIndex(beat.room), run.difficulty);
     for (const h of heroes(world)) placeHero(world, h, beat);
@@ -451,6 +475,8 @@ function enterArena(world: World, beat: BeatDef): void {
   enterStage5(world);
   // M33b: the arena's M33 systems, with the run record's Ledger, zones, custody and Cassian.
   enterReedwater(world);
+  // M34d: the convoy and gang systems, with the run record's Ledger, bikes and Luo.
+  if (run.journey?.mr) enterMedicine(world, STAGES[run.stage]!);
   const o = world.objectives;
   const defs = objectiveDefs(world);
   const j = run.journey;
@@ -565,16 +591,18 @@ function leaveBeat(world: World): number {
       });
       if (CORRIDORS[p.corridor]?.boss) run.intercept = p.marek === 3 ? 0 : p.marek;
       if (run.journey) run.journey.breaks += p.record.crashes;
+      leaveMedicineCorridor(world);
     }
     return -1;
   }
   recordObjectives(world, true);
   leaveStage5(world);
   leaveReedwater(world);
+  leaveMedicine(world);
   for (const h of heroes(world)) {
     const item = h.item !== 0 ? world.items.find((i) => i.id === h.item) : undefined;
     run.carry[h.slot] =
-      item && WEAPONS[item.def]?.id !== GREENHOUSE?.grenade.weapon
+      item && WEAPONS[item.def]?.id !== GREENHOUSE?.grenade.weapon && !isObjective(item.def)
         ? { def: item.def, integrity: item.integrity, ammo: item.ammo }
         : null;
   }
@@ -613,6 +641,8 @@ export function branchMet(world: World, beat: BeatDef): boolean {
     return false;
   // M32b: every case of the arena taken and the named structures standing.
   if (!stage5BranchMet(world, beat)) return false;
+  // M34d: the beacon lit, the parcel delivered.
+  if (!medicineBranchMet(world)) return false;
   const assets = world.greenhouse?.assets ?? [];
   return b.assets.every((name) => {
     const a = assets.find((x) => x.name === name);
@@ -745,6 +775,9 @@ export function restoreCheckpoint(world: World): void {
     // M34a: the Medicine Road ledger never erases an incident or reopens a repair.
     if (now.mr && back.mr) back.mr = mergeRunMedicine(back.mr, now.mr);
     else if (now.mr) back.mr = copyRunMedicine(now.mr);
+    // M34d: bikes, incidents and Luo's phases never reverse; his carried values come back.
+    if (now.mrd && back.mrd) back.mrd = mergeMedRoad(back.mrd, now.mrd);
+    else if (now.mrd) back.mrd = mergeMedRoad(now.mrd, now.mrd);
     run.journey = back;
   }
   run.capture = null;
@@ -916,6 +949,9 @@ export function exitOpen(world: World): boolean {
     if (custodyPending(world)) return false;
     if (m.zones.some((z) => z.state !== 2)) return false;
   }
+  // M34d (Medicine Road §7): repairs, clearances and lights done, the truck parked, and no
+  // case left Displaced.
+  if (!medicineExitOpen(world)) return false;
   return true;
 }
 
@@ -1028,6 +1064,7 @@ export function stepRunLate(world: World): void {
   // M32b: the injury's first frame writes the transition snapshot (review 17 check 5).
   if (stepStage5(world)) takeSnapshot(world);
   stepReedwater(world);
+  stepMedicine(world, STAGES[run.stage]!);
   countOutcomes(world);
   if (run.phase === RunPhase.Defeat || run.phase === RunPhase.Complete) return;
   for (const h of all)
@@ -1327,6 +1364,8 @@ export interface JourneyResult {
   stage5?: Stage5Ledgers;
   /** M33b (Reedwater): the Ledger, zones, custody, gate, collateral and the caps' causes. */
   reedwater?: ReedwaterLedgers;
+  /** M34d (Medicine Road §24.1): the Delivery Report, Protective Duty and attribution. */
+  medicine?: MedicineResult;
 }
 
 export interface PreservationResult {
@@ -1470,6 +1509,12 @@ function measure(
     case 'mastery':
     case 'resources':
       return reedwaterMeasure(c.measure, run, def) ?? { pct: 0, value: '-' };
+    // --- M34d (Medicine Road §18) ---
+    case 'delivery':
+    case 'protection':
+    case 'nonlethal':
+    case 'escort':
+      return medicineMeasure(c.measure, run) ?? { pct: 0, value: '-' };
   }
 }
 
@@ -1792,6 +1837,8 @@ export function stageResults(world: World): StageResults | null {
     const l = reedwaterLedgers(run, def);
     if (l) conditions.push(...ledgerCaps(l, def));
   }
+  // M34d (Medicine Road §18.3): the Ledger's caps, each with its cause.
+  if (run.journey?.mr) conditions.push(...medicineRunCaps(run));
   const result = grade100(g, inputs, conditions, g.cheat === 'none' && world.cheats.marked);
   const grades: Grade[] = result.lines;
   const { points, overall, capped } = result;
@@ -1844,6 +1891,7 @@ export function stageResults(world: World): StageResults | null {
             : {}),
           ...(run.journey.s5 ? { stage5: stage5Ledgers(run, def)! } : {}),
           ...(run.journey.rw ? { reedwater: reedwaterLedgers(run, def)! } : {}),
+          ...(run.journey.mrd ? { medicine: medicineResult(run, def, heroes(world).length)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),
