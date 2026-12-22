@@ -20,6 +20,13 @@ import { Stage6Briefing } from '../shell/screens/Stage6Briefing';
 import { t, type TextId } from '../text/i18n';
 import type { PlayerView } from './labState';
 
+/** M36b: the solar yard's pressure toggle (true: the attackers prepared it, the jammer stands). */
+const yardPrepared = signal(true);
+/** M36b: set by app.ts (the session's `labYardDenied`; takes effect when the room restarts). */
+export const s6LabHooks: { setYardDenied: (denied: boolean) => void } = {
+  setYardDenied: () => {},
+};
+
 /** The record the ending is played with, the open sequence, and the briefing preview. */
 const record = signal(S6_LAB_RECORDS[0]!.id);
 const playing = signal<{ def: CinematicDef; state?: StoryState } | null>(null);
@@ -65,6 +72,20 @@ export function Stage6Panel() {
         pointerEvents: 'auto',
       }}
     >
+      <label style={{ display: 'block', margin: '2px 0' }}>
+        <input
+          type="checkbox"
+          data-testid="s6-yard"
+          checked={yardPrepared.value}
+          onChange={(e) => {
+            const el = e.target as HTMLInputElement;
+            yardPrepared.value = el.checked;
+            s6LabHooks.setYardDenied(!el.checked);
+            el.blur();
+          }}
+        />{' '}
+        {t('lab.m36.yard' as TextId)}
+      </label>
       <div>{t('s6.lab.stills' as TextId)}</div>
       <label style={{ display: 'block', margin: '2px 0' }}>
         {t('s6.lab.record' as TextId)}{' '}

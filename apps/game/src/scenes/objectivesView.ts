@@ -110,6 +110,14 @@ const OWN_SPOT_WORDS = new Set([
   'mallet',
   'barricade',
   'hook',
+  // M36b: the Stage 6 device channels and the Cargo Breach.
+  's6-hijack',
+  's6-overload',
+  's6-relay',
+  's6-sabotage',
+  's6-override',
+  's6-record',
+  's6-breach',
 ]);
 
 export class ObjectivesView {
@@ -440,8 +448,11 @@ export class ObjectivesView {
       // M34c: a spot at the truck or at a loose barrier moves with it.
       const at = o.spots?.[i] ?? d;
       const working = c.phase === ChannelPhase.Working;
-      g.lineStyle(3, working ? 0xff6b4a : 0xffb020, working ? 0.95 : 0.5);
-      g.strokeEllipse(at.x, at.z, 70, 26);
+      // M36b: while the jammer stands the floor ring (the marker) hides; the words stay.
+      if (!o.markersHidden) {
+        g.lineStyle(3, working ? 0xff6b4a : 0xffb020, working ? 0.95 : 0.5);
+        g.strokeEllipse(at.x, at.z, 70, 26);
+      }
       // M33a: the Reedwater spots name themselves and their outcome (Guo 2026-12-13: a bare
       // "Done" under the relay ring said nothing; lesson AA5).
       const own = OWN_SPOT_WORDS.has(d.kind) ? `m25.channel.${d.kind}` : 'm25.channel';

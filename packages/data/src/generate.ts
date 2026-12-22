@@ -2245,10 +2245,7 @@ const District = T.Object(
     ),
     jammer: T.Optional(BreakableName),
     current: T.Optional(
-      T.Object(
-        { team: T.Integer({ minimum: 0, maximum: 8 }) },
-        { additionalProperties: false },
-      ),
+      T.Object({ team: T.Integer({ minimum: 0, maximum: 8 }) }, { additionalProperties: false }),
     ),
     cargo: T.Optional(
       T.Array(
@@ -4162,7 +4159,9 @@ export function loadWeapon(
         v.input.context !== shot.input.context ||
         v.ammo !== shot.ammo
       )
-        problems.push(`"${v.id}": an angled shot is the shot's input up or down and spends as much`);
+        problems.push(
+          `"${v.id}": an angled shot is the shot's input up or down and spends as much`,
+        );
     for (const e of empty)
       if (
         shot &&

@@ -184,7 +184,9 @@ function SoundCaption() {
         ? t(`m33c.caption.${c.key.slice(3)}` as TextId)
         : c.key.startsWith('mr.')
           ? t(`mr.caption.${c.key.slice(3)}` as TextId)
-          : t(`m32c.caption.${c.key}` as TextId)}
+          : c.key.startsWith('s6.')
+            ? t(`s6.sfx.${c.key.slice(3)}` as TextId)
+            : t(`m32c.caption.${c.key}` as TextId)}
       ]
     </div>
   );

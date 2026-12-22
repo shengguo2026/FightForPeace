@@ -12,13 +12,7 @@ import { describe, expect, test } from 'vitest';
 import { fx } from '../src/math/fixed';
 import { ActionBit } from '../src/input/bits';
 import { Cheat } from '../src/cheats/cheats';
-import {
-  BreakState,
-  type FrameInput,
-  ItemState,
-  MoveState,
-  type World,
-} from '../src/world/types';
+import { BreakState, type FrameInput, MoveState, type World } from '../src/world/types';
 import { createWorld, hashWorld, heroOf, step } from '../src/world/world';
 import { ARENAS } from '../src/enemies/data';
 import { WEAPONS, weaponIndex } from '../src/combat/armory';
@@ -151,7 +145,13 @@ describe('M36b data and registry', () => {
         expect(half.provision![k]).toBe(Math.trunc(whole.provision![k] / 2));
     }
     expect(WEAPONS[weaponIndex('village-meal')]!.provision!.pantry).toBe(false);
-    for (const id of ['barrier-post', 'polymer-panel', 'restraint-bar', 'cart-door', 'tool-case-lid'])
+    for (const id of [
+      'barrier-post',
+      'polymer-panel',
+      'restraint-bar',
+      'cart-door',
+      'tool-case-lid',
+    ])
       expect(weaponIndex(id)).toBeGreaterThanOrEqual(0);
   });
 
@@ -182,7 +182,6 @@ describe('Open the Crossing: the three corridors', () => {
     // The later corridors wait for their own waves.
     expect(s.corridors[1]!.phase).toBe(CorridorPhase.Held);
     idle(w, 60);
-    const x = s.corridors[0]!.x;
     // A hostile steps into the zone: the corridor waits, and goes on once it leaves.
     const e = w.bodies.find((b) => b.team === 'enemy' && !b.ko)!;
     e.x = s.corridors[0]!.x + fx(300);

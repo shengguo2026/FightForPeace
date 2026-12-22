@@ -13,6 +13,10 @@ import {
 } from '@ffp/platform';
 import {
   BranchOutcome,
+  type Fighter,
+  M36Event,
+  type M36State,
+  kitOf,
   Custody,
   RepairState,
   RiderState,
@@ -300,6 +304,60 @@ export class MedicineStingWatch {
     for (const role of medicineRoadStingers(prev, next)) {
       audio.sfx(MEDICINE_ROAD_STINGERS[role], 'ui');
       soundCaption.value = { key: `mr.${role}`, at: performance.now() };
+    }
+  }
+}
+
+/** M36b: the district events' sounds (STAGE6_RECIPES) with their captions (`s6.sfx.<id>`). */
+const M36_SOUNDS: Partial<Record<number, [string, SfxCategory]>> = {
+  [M36Event.DeviceStart]: ['channel-start', 'critical'],
+  [M36Event.DeviceDone]: ['override-progress', 'confirm'],
+  [M36Event.RigBroken]: ['override-lock', 'confirm'],
+  [M36Event.CargoPosition]: ['aim-warn', 'critical'],
+  [M36Event.CargoBreach]: ['breach-warn', 'critical'],
+  [M36Event.CartMoved]: ['cart-motor', 'debris'],
+  [M36Event.CartBraked]: ['cart-brake', 'debris'],
+  // Keep the Current (§10.2): every step has a sound as well as its shape and colour.
+  [M36Event.StepDone]: ['override-lock', 'confirm'],
+  [M36Event.Stabilized]: ['gate-power', 'confirm'],
+  [M36Event.JammerBroken]: ['override-lock', 'confirm'],
+};
+
+/**
+ * M36b: the Stage 6 district's sounds from the M36 log between frames, and the compact
+ * automatic's burst (or empty click) as it fires. Presentation only; a new world starts afresh.
+ */
+export class M36SoundWatch {
+  private generation = -1;
+  private lastLog = -1;
+  private readonly fired = new Map<number, number>();
+
+  update(generation: number, s: M36State | null, bodies: readonly Fighter[], frame: number): void {
+    if (generation !== this.generation) {
+      this.generation = generation;
+      this.lastLog = s?.log.frame ?? -1;
+      this.fired.clear();
+      return;
+    }
+    if (s && s.log.frame !== this.lastLog) {
+      this.lastLog = s.log.frame;
+      const snd = M36_SOUNDS[s.log.kind];
+      if (snd) {
+        audio.sfx(`sfx.leverage.${snd[0]}`, snd[1]);
+        if (snd[1] !== 'debris')
+          soundCaption.value = { key: `s6.${snd[0]}`, at: performance.now() };
+      }
+    }
+    for (const f of bodies) {
+      if (f.action < 0) continue;
+      const a = kitOf(f)?.actions[f.action];
+      if (!a || !a.id.startsWith('auto-')) continue;
+      const at = a.id === 'auto-stock' ? 0 : a.startup;
+      const start = frame - f.stateFrame;
+      if (f.stateFrame !== at || this.fired.get(f.id) === start) continue;
+      this.fired.set(f.id, start);
+      if (a.id.startsWith('auto-burst')) audio.sfx('sfx.leverage.auto-burst', 'weapon');
+      else if (a.id === 'auto-stock') audio.sfx('sfx.leverage.auto-empty', 'weapon');
     }
   }
 }

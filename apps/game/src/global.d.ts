@@ -48,6 +48,8 @@ export interface DebugItem {
   x: number;
   z: number;
   reserveFor: number;
+  /** M36b: the exact rounds left in a firearm (0 for anything else). */
+  ammo: number;
 }
 
 export interface DebugScenery {
@@ -256,6 +258,10 @@ export interface FfpDebugHook {
   m34(): DebugM34 | null;
   /** M34b Lab: the hold form of the Medicine Road rooms (0 hold, 1 toggle, 2 reduced). */
   setHoldForm(form: number): void;
+  /** M36b: the Stage 6 district state of the room (corridors, carts, jammer, record), or null. */
+  m36(): DebugM36 | null;
+  /** M36b Lab: the solar yard's pressure toggle (true: no jammer; on the next room start). */
+  setYardDenied(denied: boolean): void;
   /** M34c Lab: Luo's run on the road, then the clinic yard with his carried record. */
   startRoadmaster(difficulty?: string): void;
   /** M34b Lab: rides the two bike sections back to back (the bike record carries over). */
@@ -275,6 +281,26 @@ export interface FfpDebugHook {
   focusPaused(): boolean;
   /** M8: e2e builds start with the focus pause off (headless focus noise); this sets it. */
   pauseOnFocusLoss(on: boolean): void;
+}
+
+/** M36b: the Stage 6 district systems as the debug hook reports them. */
+export interface DebugM36 {
+  corridors: { phase: number; x: number }[];
+  people: number[];
+  carts: { pusher: number; braked: boolean; door: boolean; damaged: boolean }[];
+  jammer: boolean;
+  team: boolean;
+  result: number;
+  shots: number;
+  completed: number[][];
+  cargo: {
+    state: number;
+    position: boolean;
+    breached: boolean;
+    cause: number;
+    interruptions: number;
+  }[];
+  log: { kind: number; frame: number };
 }
 
 export interface DebugM34 {

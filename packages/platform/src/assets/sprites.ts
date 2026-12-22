@@ -101,6 +101,13 @@ const WEAPON_POSES: Record<
   'lance-ground': { sheet: 'lance-b', cells: [5, 5, 5], fallback: LANCE_A_REACH },
   'lance-dash': { sheet: 'lance-b', cells: [0, 0, 0], fallback: LANCE_A_REACH },
   'lance-throw': { sheet: 'lance-a', cells: [5, 5, 5] },
+  // M36b compact automatic (auto: 0 pick-up, 1 braced aim, 2 short burst, 3 angled-up burst,
+  // 4 stock strike, 5 throw); the downward burst is the braced aim's burst, held low.
+  'auto-burst': { sheet: 'auto', cells: [1, 2, 1] },
+  'auto-burst-up': { sheet: 'auto', cells: [1, 3, 1] },
+  'auto-burst-down': { sheet: 'auto', cells: [1, 2, 1] },
+  'auto-stock': { sheet: 'auto', cells: [1, 4, 4] },
+  'auto-throw': { sheet: 'auto', cells: [5, 5, 5] },
   // Six-round sidearm (revolver: 0 pick-up, 1 aim, 2 recoil, 3 ready, 4 whip, 5 throw).
   'sidearm-shot': { sheet: 'revolver', cells: [1, 2, 3] },
   'sidearm-whip': { sheet: 'revolver', cells: [3, 4, 4] },
@@ -294,6 +301,8 @@ const PROP_ONLY = new Set<string>();
 const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string }> = {
   'service-lance': { sheet: 'lance-a', cell: 1, walk: 'lance-walk' },
   'six-round-sidearm': { sheet: 'revolver', cell: 3, walk: 'revolver-walk' },
+  // M36b: the compact automatic held braced (cell 1) and its armed walk (lesson A2).
+  'compact-auto': { sheet: 'auto', cell: 1, walk: 'auto-walk' },
   'support-gun': { sheet: 'heavy', cell: 0, walk: 'heavy-walk' },
   // M27 Stage 3 weapons.
   'hiking-staff': { sheet: 'hike', cell: 1, walk: 'hike-walk' },
@@ -2751,6 +2760,27 @@ export class SpritePicker {
     };
     const s5 = S5_ITEM[def.id];
     if (s5 && this.has(s5.sheet)) return s5;
+    // M36b Stage 6: the district provisions (prop.s6-food: 0 wrap, 1 broth, 2 gel, 3 meal,
+    // 4 the halved portions) and the safe throwables lifted out of their broken props
+    // (prop.s6-throwables: 0 barrier post, 1 polymer panel, 2 restraint bar, 3 tool-case lid,
+    // 4 cart door).
+    const S6_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'greenhouse-wrap': { sheet: 'prop.s6-food', cell: 0 },
+      'aquaponic-broth': { sheet: 'prop.s6-food', cell: 1 },
+      'fruit-gel': { sheet: 'prop.s6-food', cell: 2 },
+      'village-meal': { sheet: 'prop.s6-food', cell: 3 },
+      'greenhouse-wrap-half': { sheet: 'prop.s6-food', cell: 4 },
+      'aquaponic-broth-half': { sheet: 'prop.s6-food', cell: 1 },
+      'fruit-gel-half': { sheet: 'prop.s6-food', cell: 2 },
+      'village-meal-half': { sheet: 'prop.s6-food', cell: 3 },
+      'barrier-post': { sheet: 'prop.s6-throwables', cell: 0 },
+      'polymer-panel': { sheet: 'prop.s6-throwables', cell: 1 },
+      'restraint-bar': { sheet: 'prop.s6-throwables', cell: 2 },
+      'tool-case-lid': { sheet: 'prop.s6-throwables', cell: 3 },
+      'cart-door': { sheet: 'prop.s6-throwables', cell: 4 },
+    };
+    const s6 = S6_ITEM[def.id];
+    if (s6 && this.has(s6.sheet)) return s6;
     // M33a Reedwater: the Custody Arsenal by condition (prop.rw-tools: 0 hook, 1 worn,
     // 2 broken, 3 baton, 4 worn, 5 broken; Cassian's baton as evidence), the provisions
     // (prop.rw-food: 0 bowl, 1 tea, 2 crisp, 5 closed box) and the protected evidence

@@ -47,14 +47,8 @@ import { nonCombatant } from '../combat/damage';
 import { ENEMIES } from '../combat/roster';
 import { ARENAS, livingHeroes } from '../enemies/data';
 import { walkTo } from '../enemies/ai';
-import { HoldKind, ChannelPhase, objectiveDefs } from '../objectives/state';
-import {
-  CargoState,
-  Optional,
-  S6,
-  applyCargo,
-  applyS6Ledger,
-} from '../objectives/s6ledger';
+import { ChannelPhase, objectiveDefs } from '../objectives/state';
+import { CargoState, Optional, S6, applyCargo, applyS6Ledger } from '../objectives/s6ledger';
 import { BODY_HALF_W } from '../movement/profile';
 import {
   CorridorPhase,
@@ -329,8 +323,8 @@ export function m36Busy(world: World, i: number): boolean {
   const defs = objectiveDefs(world)!.channels;
   const d = defs[i]!;
   const dist = districtOf(world)!;
-  const running = world.objectives!.channels
-    .map((c, k) => ({ c, d: defs[k]! }))
+  const running = world
+    .objectives!.channels.map((c, k) => ({ c, d: defs[k]! }))
     .filter(({ c, d: e }) => districtChannel(e) && live(c.phase));
   const limit = livingHeroes(world).length >= 2 ? 2 : 1;
   if (running.length >= limit) return true;
@@ -402,7 +396,11 @@ export function m36ChannelStart(world: World, d: ChannelDef, actor: number): voi
   }
   const g = districtOf(world)?.cargo[d.cargo!];
   if (!g || !d.role || s.record.cargo[g.group]?.position) return;
-  const r = applyCargo(s.record.cargo, { kind: 'cargo-position', cargo: g.group, held: true }, d.role);
+  const r = applyCargo(
+    s.record.cargo,
+    { kind: 'cargo-position', cargo: g.group, held: true },
+    d.role,
+  );
   if (r.ok) {
     s.record.cargo = r.cargo;
     m36Log(world, M36Event.CargoPosition, d.cargo!, actor);
@@ -416,7 +414,11 @@ export function m36ChannelDone(world: World, d: ChannelDef, actor: number): void
   if (d.device !== undefined) {
     const dev = dist.devices[d.device]!;
     const asset = deviceAsset(dev.id);
-    const r = applyS6Ledger(s.record.ledger, { kind: 'complete', asset, channel: dev.id }, 'channel');
+    const r = applyS6Ledger(
+      s.record.ledger,
+      { kind: 'complete', asset, channel: dev.id },
+      'channel',
+    );
     if (r.ok) {
       s.record.ledger = r.ledger;
       m36Log(world, M36Event.DeviceDone, d.device, asset);
@@ -426,7 +428,11 @@ export function m36ChannelDone(world: World, d: ChannelDef, actor: number): void
   const g = dist.cargo[d.cargo!]!;
   const f = world.bodies.find((b) => b.id === actor);
   const cause = f ? Math.max(0, f.hero) : 0;
-  const r = applyCargo(s.record.cargo, { kind: 'cargo-breach', cargo: g.group, cause }, d.role ?? '');
+  const r = applyCargo(
+    s.record.cargo,
+    { kind: 'cargo-breach', cargo: g.group, cause },
+    d.role ?? '',
+  );
   if (!r.ok) return;
   s.record.cargo = r.cargo;
   s.shots += 1;
@@ -601,8 +607,8 @@ export function m36WaveNext(world: World, next: number): number {
 
 // --- carts ----------------------------------------------------------------------------------
 
-/** The cart (index) a hero stands beside, within reach of its side, or -1. */
-function cartInReach(world: World, f: Fighter): number {
+/** The cart (index) a hero stands beside, within reach of its side, or -1 (the Lab hint too). */
+export function cartInReach(world: World, f: Fighter): number {
   const d = districtOf(world);
   if (!d) return -1;
   return d.carts.findIndex((c) => {

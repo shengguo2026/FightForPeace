@@ -100,11 +100,14 @@ export function artPlan(input: PlanInput): ArtPlan {
     families.add(`hero.${h}`);
     if (s3) families.add(`hero.${h}.s3`);
     if (families.has('mr')) families.add(`hero.${h}.mr`);
+    if (families.has('s6')) families.add(`hero.${h}.s6`);
   }
   return { families: [...families].sort(), areas: [...areas].sort() };
 }
 
 const MR_HERO_SHEETS = new Set(['cargo', 'cargo-walk', 'work']);
+/** M36b: the compact automatic's two sheets per look load with the Stage 6 rooms. */
+const S6_HERO_SHEETS = new Set(['auto', 'auto-walk']);
 
 /** The art family of a sprite sheet id (artLoader.ts loads a family at once). */
 export function familyOf(id: string): string {
@@ -112,6 +115,7 @@ export function familyOf(id: string): string {
   // M34b: the Medicine Road carry and work sheets (up to six per hero) load with the first
   // Medicine Road room or the first carry, not with the hero (lesson M1).
   if (p[0] === 'hero' && MR_HERO_SHEETS.has(p[p.length - 1] ?? '')) return `hero.${p[1]}.mr`;
+  if (p[0] === 'hero' && S6_HERO_SHEETS.has(p[p.length - 1] ?? '')) return `hero.${p[1]}.s6`;
   if (p[0] === 'hero') return p[2] === 's3' ? `hero.${p[1]}.s3` : `hero.${p[1]}`;
   if (p[0] === 'enemy') return `enemy.${p[1]}`;
   // M33a: the Reedwater people and props (28 sheets, a quarter more core pixels) load with
@@ -120,6 +124,8 @@ export function familyOf(id: string): string {
   // M34b: the Medicine Road truck, Bai Jing, props and effects load with the first Medicine
   // Road room (the B2 hero carry and work sheets load with their hero).
   if (p[1]?.startsWith('mr-')) return 'mr';
+  // M36b: the Stage 6 district (people, vehicles, props, effects) loads with its rooms.
+  if (p[1]?.startsWith('s6-')) return 's6';
   // M35a: Master Liang's yard sheets load with the training yard.
   if (p[1]?.startsWith('ac-')) return 'ac';
   return 'core';
@@ -162,6 +168,9 @@ export function rosterFamilies(arena: number): string[] {
     def.id.startsWith('medicineroad.')
   )
     families.add('mr');
+  // M36b: a Stage 6 room brings the district's people, vehicles, props and the automatic.
+  if (def.id.startsWith('lab-m36') || def.id.startsWith('s6-') || def.id.startsWith('stage6.'))
+    families.add('s6');
   return [...families];
 }
 
