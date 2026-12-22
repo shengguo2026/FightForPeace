@@ -88,14 +88,40 @@ replay keeps its hash.
 - `apps/game/e2e/m35b.spec.ts`: *Two Paths* with its still sequence; one lesson from each package from the course
   screen; an acquisition challenge passed and the technique owned in the Store.
 
+## As built (deviations from the decisions above)
+
+- **Lesson count.** 33 authored lessons plus one Acquisition Challenge per Store technique (10 today), so 43 new
+  lessons and 70 in all. The bot test drives the 43 new ones with every hero each offers; the 27 M35a lessons
+  keep their own M11 to M31c tests (several Stage 2 to 4 drills need stage state the bot does not set up).
+- **Storm Rescue Drill** is two lessons, *Stabilize and shelter* (`sq-clinic`) and *Turn the debris*
+  (`sq-runoff`, the Hook Pole lent by the lesson: `loan: rescue-hook-pole`), because no single Storm room has
+  both the clinic people and the runoff debris.
+- **Rooms.** *Rescue each other* uses `lab-m32-two-defenders` (in `lab-m32-support` the second defender cannot
+  move). Its goal is a handoff the partner takes, so it works for every pair, not only the twins.
+- **Counts.** Where a room offers one event only (the raiders' interrupt, the gate, the case recovery, the
+  dismount, the debris), the trial and mastery ask for it once.
+- **Every phase in a fresh room**, and a knocked-out hero (or partner) restarts the room after two seconds with
+  the goals already met kept: a drill's one-time events (a broken board, a restrained leader, the gate) come
+  back, and a lesson can always be finished.
+- **The demonstration partner** (`packages/sim/src/academy/partner.ts`) takes Player 2's seat in a partner lesson
+  unless a second player has joined; it is a lesson pilot like M21's, never in the simulation rules.
+- **Two Paths' lessons** are named as in review 23 AC-10 (*Rooting against pressure*, *Redirect the advance*,
+  *From Stone to Current*, *Protect your partner*, *Rebuild the principle*). *Every Drill Answered* pays no Credits
+  (the drills it counts pay none either); the other three pay 150, 150 and 300.
+- **Evacuation** counts a market zone cleared without an intimidation disrupting it; the zone's people walk out on
+  their own, so a cleared zone alone would be met by standing still.
+- **Media.** Every approved Academy picture was already imported by M35a (`tools/art/import_academy.py`, Phase A
+  line-up `docs/art/m35a-lineup.png`); M35b only cuts the achievement sheet (`icons-ach-ac`, 2 x 2) by CSS.
+- **Museum.** Both Academy still sequences are Cinema entries, open from the start (no spoiler).
+
 ## Tasks
 
-- [ ] Routes and gates; core lessons; conversion tags per kit.
-- [ ] *Two Paths* and its still sequence.
-- [ ] Stage 1, *Answer the Bell*, Storm, Reedwater, Medicine Road packages with their goals and rooms.
-- [ ] Lin's lesson.
-- [ ] Generated Acquisition Challenges and `grantTechnique`.
-- [ ] Four achievements.
-- [ ] Remaining Academy media and their Phase A check.
-- [ ] Guide chapter; `story_line.md` course name.
-- [ ] Tests, rules `m35b`, version 0.35.1, README, lessons, `Guo_tests.md` M35b.
+- [x] Routes and gates; core lessons; conversion tags per kit.
+- [x] *Two Paths* and its still sequence.
+- [x] Stage 1, *Answer the Bell*, Storm, Reedwater, Medicine Road packages with their goals and rooms.
+- [x] Lin's lesson.
+- [x] Generated Acquisition Challenges and `grantTechnique`.
+- [x] Four achievements.
+- [x] Remaining Academy media and their Phase A check (nothing left to import, see above).
+- [x] Guide chapter; `story_line.md` course name.
+- [x] Tests, rules `m35b`, version 0.35.1, README, lessons, `Guo_tests.md` M35b.

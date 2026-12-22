@@ -82,7 +82,8 @@ test('The Yard Opens once, the loop, and the Academy by course', async ({ page }
   for (const [i, c] of COURSES.entries())
     await expect(sections.nth(i)).toHaveAttribute('data-testid', `academy-course-${c}`);
   await expect(page.getByTestId('academy-course-orientation')).toContainText('Orientation');
-  await expect(page.getByTestId('academy-course-mastery-empty')).toBeVisible();
+  // M35b: every course has an open lesson from the start (Two Paths' exam in Mastery).
+  await expect(page.locator('[data-testid$="-empty"]')).toHaveCount(0);
   await expect(page.getByTestId('ac-f01-loop')).toHaveCount(1);
   // The detail panel: course, package, hero rule and the yard.
   await page.getByTestId('lesson-move').focus();

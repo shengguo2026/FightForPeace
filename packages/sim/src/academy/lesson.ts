@@ -10,11 +10,15 @@ import {
   GunLost,
   ItemState,
   MoveState,
+  type Fighter,
   type World,
 } from '../world/types';
 import { heroOf } from '../world/world';
-import { SharedEvent } from '../shared/state';
-import { WeaponEvent } from '../world/types';
+import { PassPhase, SharedEvent } from '../shared/state';
+import { WeaponEvent, EnvEvent } from '../world/types';
+import { CustodyState, GateState, M33Event, ZoneState } from '../shared/m33state';
+import { M34Event } from '../shared/m34state';
+import { HoldKind, UnitPhase } from '../objectives/state';
 
 /**
  * M11 Academy lesson goals, read from the world state every simulation step (the lesson
@@ -41,7 +45,15 @@ export interface LessonTracker {
   startZ?: number;
   /** M35a: held weapons' integrity as last seen (weaponHit goal). */
   integrity?: Record<number, number>;
+  /**
+   * M35b: per enemy (body id), the frame each hero last hit it (hero body id -> frame), for
+   * the cooperative redirect.
+   */
+  struck?: Record<number, Record<number, number>>;
 }
+
+/** M35b: a cooperative redirect counts when both heroes hit the enemy within this window. */
+export const COOP_REDIRECT_WINDOW = 180;
 
 /** M21 drill counters read from the drill room's records (never changed by a lesson). */
 export function drillCounters(world: World): Record<string, number> {
@@ -63,6 +75,31 @@ export function drillCounters(world: World): Record<string, number> {
     interrupt: (world.objectives?.channels ?? []).reduce((n, c) => n + c.stops, 0),
     // M35a: food eaten on a stage run (the Stage 1 and 2 walk-over meals keep no log).
     eat: world.run?.stats.food ?? 0,
+    // M35b package goals (review 24 check 3), each from a record the room already keeps.
+    // Tagged handoffs a partner claimed (any pair; `reciprocal` counts only the twins' routes).
+    handoff: world.coop.handoffs,
+    // Storm: a protected person freed from the hazard (stabilized) and brought to shelter.
+    stabilize: world.objectives?.units.filter((u) => u.phase !== UnitPhase.Captive).length ?? 0,
+    shelter: world.objectives?.units.filter((u) => u.locked).length ?? 0,
+    // Reedwater: civilian zones Cleared, key targets restrained, the emergency gate stopped.
+    // A market zone's people reached safety without an intimidation disrupting them.
+    evacuate:
+      world.m33?.zones.filter((z) => z.state === ZoneState.Cleared && !z.disrupted).length ?? 0,
+    restrain:
+      world.m33?.custody.filter(
+        (c) =>
+          c.key && c.state >= CustodyState.RestraintProtected && c.state <= CustodyState.HandedOff,
+      ).length ?? 0,
+    gateInterrupt: world.m33?.gate === GateState.Interrupted ? 1 : 0,
+    // Medicine Road: barriers cleared and repairs completed (the M34 hold targets).
+    barrierClear:
+      world.m34?.targets.filter((t) => t.kind === HoldKind.Clear && t.state === 2).length ?? 0,
+    repairGuard:
+      world.m34?.targets.filter((t) => t.kind === HoldKind.Repair && t.state === 2).length ?? 0,
+    // A mounted hostile brought down to zero Stability: the safe dismount (riders.ts).
+    safeDismount: world.bodies.filter(
+      (b) => b.team === 'enemy' && b.ext?.rider?.phase === PassPhase.Dismounted,
+    ).length,
   };
 }
 
@@ -70,6 +107,15 @@ export function drillCounters(world: World): Record<string, number> {
 export const WALK_GOAL = fx(300);
 /** M35a: a hero has to move this far into (or out of) the depth lanes for the depth goal. */
 export const DEPTH_GOAL = fx(120);
+
+/**
+ * M35b: the same attempt carried into a rebuilt room (the hero was knocked out): the goals
+ * already met and the attempts done stay; every counter starts again from the new world.
+ */
+export function rebaseTracker(t: LessonTracker, world: World, slot = 0): void {
+  const { met, done } = t;
+  Object.assign(t, newTracker(world, slot), { met, done });
+}
 
 export function newTracker(world: World, slot = 0): LessonTracker {
   const h = heroOf(world, slot);
@@ -155,6 +201,9 @@ export function goalsNow(
   const log = world.shared?.log;
   if (log && log.kind === SharedEvent.Eat && just(log.frame) && log.a === h.id) out.push('eat');
   if (just(h.grabFrame) && h.grabEvent === GrabEvent.Throw) out.push('throw');
+  // M35b: the environment's log (Stage 1's mill): an enemy driven into a surface, a fragment
+  // this hero broke loose, the cog guarded; a redirect when both heroes struck that enemy.
+  packageEvents(world, h, t, just, out);
   // M31c: a Grab Escape out of an enemy hold (Break the Hold, Kael's Chain Control) and a
   // Combo Breaker.
   if (just(h.grabFrame) && h.grabEvent === GrabEvent.Escape) out.push('escape');
@@ -193,6 +242,47 @@ export function goalsNow(
     t.seenRoute[i] = route.length;
   });
   return out;
+}
+
+/** M35b: the package goals read from this step's event logs (environment, shared, M33, M34). */
+function packageEvents(
+  world: World,
+  h: Fighter,
+  t: LessonTracker,
+  just: (frame: number) => boolean,
+  out: LessonGoal[],
+): void {
+  // Who last struck each enemy, by hero (cooperative redirect).
+  const struck = (t.struck ??= {});
+  for (const e of world.bodies) {
+    if (e.team !== 'enemy' || e.lastHitBy === 0 || !just(e.lastHitFrame)) continue;
+    (struck[e.id] ??= {})[e.lastHitBy] = e.lastHitFrame;
+  }
+  const env = world.environment.log;
+  if (just(env.frame)) {
+    const target = world.bodies.find((b) => b.id === env.target);
+    if (env.kind === EnvEvent.Impact && target?.team === 'enemy') {
+      out.push('impact');
+      const by = struck[target.id] ?? {};
+      const heroes = world.bodies.filter((b) => b.team === 'hero');
+      if (
+        heroes.length >= 2 &&
+        heroes.every((x) => world.frame - (by[x.id] ?? -100000) <= COOP_REDIRECT_WINDOW)
+      )
+        out.push('coopRedirect');
+    }
+    if (env.kind === EnvEvent.Fragment && env.target === h.id) out.push('fragment');
+    if (env.kind === EnvEvent.HazardGuard && env.target === h.id) out.push('hazardGuard');
+  }
+  const shared = world.shared?.log;
+  if (shared && shared.kind === SharedEvent.Redirect && just(shared.frame) && shared.b === h.id)
+    out.push('debrisRedirect');
+  const m33 = world.m33?.log;
+  if (m33 && m33.kind === M33Event.Pull && just(m33.frame) && m33.a === h.id)
+    out.push('hookControl');
+  const m34 = world.m34?.log;
+  if (m34 && m34.kind === M34Event.Recovered && just(m34.frame) && m34.b === h.id)
+    out.push('caseRecover');
 }
 
 /** Guided practice: every goal met once, in any order. Returns true when complete. */

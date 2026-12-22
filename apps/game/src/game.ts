@@ -263,16 +263,23 @@ export class GameSession {
     meter?: number;
     place?: PracticePlace;
     armory?: boolean;
+    /** M35b: a lesson's training dummies (two for the two-partner defense lesson). */
+    dummies?: number;
+    /** M35b: the demonstration partner's hero (Player 2's seat) in a partner lesson. */
+    partner?: string;
+    /** M35b: the dummy takes counter-hits (a recipe that opens with a counter-trip). */
+    counterHit?: boolean;
   }): void {
     const place = options.place ?? 'yard';
     this.world = createWorld(this.seed, {
-      dummies: 1,
+      dummies: options.dummies ?? 1,
       armory: place === 'mill' || (options.armory ?? true),
       environment: place === 'mill',
-      heroes: [options.hero],
+      heroes: options.partner ? [options.hero, options.partner] : [options.hero],
       loadouts: options.loadout,
       cheats: options.cheats,
       trainer: { ...this.trainer, ...options.trainer },
+      ...(options.counterHit ? { counterHit: true } : {}),
     });
     const h = heroOf(this.world, 0);
     const d = this.world.bodies.find((b) => b.team === 'enemy');

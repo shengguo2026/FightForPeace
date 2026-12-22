@@ -3334,3 +3334,54 @@ Open `http://localhost:5173/` with your own profile. Keys as before: move **W A 
 Not in this milestone: the 42 new lessons, the drill packages' own goals, *Two Paths* playback, the Academy achievements and Guide chapter (M35b); Release 2 (M35c).
 
 Write down any text that shows a key such as `academy.…` or `m35.…`, any picture at the wrong size, and any place where Master Liang overlaps the fight.
+
+## M35b · Academy courses and drills (0.35.1)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-7yxp59
+git pull origin claude/project-thread-7yxp59
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+Open `http://localhost:5173/` with your own profile. Keys as before: move **W A S D**, attack **T**, jump **Y**, guard **G**, Interact / grab **J**, Special **U**, Ultimate **H**. Turn the speakers on.
+
+1. **Version:** the corner shows 0.35.1.
+2. **Every course has lessons:** open the **Academy**. All seven courses now list lessons from the start: the new *Core* lessons (depth lanes, pick up and eat, aerial/low/ground, grab and throw, weapons, Counter and Combo Breaker, two at once, launch, low to ground, cancel into a Special), *Stone and Current: Two Paths*, *Stage 1* (the working mill) and the *Acquisition* challenges. Your earlier lesson states are still there.
+3. **Two Paths:** start *Rooting against pressure*. The first time, the *Two Paths* still sequence plays (Master Liang with Mountain Guardian and River Scout, two subtitle lines), then the lesson starts. Start another Two Paths lesson: no film. The **Two Paths** entry near the bottom plays it again.
+4. **Core lesson:** take *Into the depth lanes* and *Pick up and eat* through Guided Practice and the Independent Trial. In *Pick up and eat* three meals lie behind you and weapons lie on the floor. The goal lines are readable and show your keys.
+5. **Two at once:** in *Two at once* two Sparring Partners attack you.
+6. **Partner lesson:** start *Protect your partner* alone. After your first input a partner hero (the River Scout beside the Mountain Guardian) appears on the far side of the Sparring Partner and fights with you; when you stagger the partner with your chain's last hit, the partner takes the handoff. With a second keyboard player or a gamepad joined, Player 2 plays the partner instead.
+7. **Mill lesson:** *The working mill* stands in the Lab's mill corner: knock the partner into a pillar, break a board, guard the hazard, and both heroes strike before the knock.
+8. **Phases start fresh:** after Guided Practice the room starts again for the Trial (a broken board is whole again). If you are knocked out in a lesson, you get back up after two seconds and the goals you already met stay met.
+9. **Acquisition Challenge:** with a technique you do not own yet (for example *Acquisition Challenge: Skybreak Column*), the panel says the technique becomes yours and that no Credits are paid. Pass the trial (the technique three times within 30 seconds): a message says the technique is yours; the Store shows it as owned and lets you equip it; your Credits did not go down. A technique you had already bought shows its challenge as Certified.
+10. **Stage packages:** with Stage 5 reached, *Answer the Bell* opens (six lessons in their own rooms). Nothing in its lesson names gives away who Master Liang is.
+11. **Mission drills:** with *Storm over Qinglan*, *No Escape at Reedwater* and *The Medicine Road* open in the Hub, their drills appear (Storm: *Stabilize and shelter*, *Turn the debris*; Reedwater: *Protect the market*, *Restraint and the Mooring Hook*, *The bike and the gate*; Medicine Road: five lessons). Each says "No Credits" and pays nothing when Certified or Mastered.
+12. **Lin Lan:** after Lin Lan is unlocked, *Circle and restrain* opens with her.
+13. **Achievements:** Records shows four new Academy achievements with their icons: *Seven Courses*, *Two Paths*, *Every Drill Answered*, *The Master's Nod*. Certify one lesson in every course: *Seven Courses* is awarded.
+14. **Museum:** the Cinema lists *The Academy: The Yard Opens* and *The Academy: Two Paths*, and both play.
+15. **Guide:** the Guide chapter is now *The Academy and My Combos* and explains courses, packages, no-Credits drills and Acquisition Challenges.
+16. **Languages:** in 简体中文 and Deutsch every new lesson name, goal line, package name, achievement and the Guide chapter are translated; Chinese still says 武馆.
+
+Write down any text that shows a key such as `m35b.…` or `academy.…`, any lesson you could not finish with a hero it offers, and any place where the partner gets in your way.

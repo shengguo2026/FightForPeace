@@ -144,8 +144,15 @@ describe('lesson heroes (AC-5, review 24 check 4)', () => {
 });
 
 describe('No Credits (AC-6, review 24 check 5)', () => {
-  test('every current package pays; a credits: false package records states and achievements', () => {
-    for (const r of ROUTES) expect(paysCredits(r), r.id).toBe(true);
+  test('the paying packages pay; a credits: false package records states and achievements', () => {
+    // M35b: the mission drills and the Acquisition Challenges pay none; every other package does.
+    const unpaid = [
+      'academy.storm',
+      'academy.reedwater',
+      'academy.medicine-road',
+      'academy.acquisition',
+    ];
+    for (const r of ROUTES) expect(paysCredits(r), r.id).toBe(!unpaid.includes(r.id));
     const route = ROUTES.find((r) => r.id === 'academy.first-steps')!;
     const was = route.credits;
     (route as { credits?: boolean }).credits = false;

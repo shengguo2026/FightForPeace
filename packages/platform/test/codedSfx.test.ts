@@ -121,7 +121,9 @@ describe('Sound effects made in code', () => {
       expect(Math.abs(x[0]!)).toBeLessThan(1e-3);
       expect(Math.abs(x[x.length - 1]!)).toBeLessThan(1e-3);
     }
-  });
+    // Renders every coded sound in full: on a busy CI runner (the M35b lesson bots run in the
+    // other workers) it takes a little over the default 5 s.
+  }, 30_000);
 
   it('is deterministic for an id and silent for other ids', () => {
     const a = renderStage3Sfx('sfx.revolver.shot')!;

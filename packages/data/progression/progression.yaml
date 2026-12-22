@@ -452,6 +452,28 @@ achievements:
     name: First Lesson
     credits: 100
     rule: { kind: academy, state: certified, count: 1 }
+  # --- M35b · the four Academy achievements (review 23 AC-16; icons UI-AC-ACH) ---------------
+  # Every Drill pays nothing: the drills of mission packages pay no Credits (AC-6).
+  - id: ach.academy.seven-courses
+    group: academy
+    name: Seven Courses
+    credits: 150
+    rule: { kind: academy, state: certified, scope: courses }
+  - id: ach.academy.two-paths
+    group: academy
+    name: Two Paths
+    credits: 150
+    rule: { kind: academy, state: certified, scope: route, academyRoute: academy.two-paths }
+  - id: ach.academy.every-drill
+    group: academy
+    name: Every Drill Answered
+    credits: 0
+    rule: { kind: academy, state: certified, scope: drills }
+  - id: ach.academy.masters-nod
+    group: academy
+    name: The Master's Nod
+    credits: 300
+    rule: { kind: academy, state: mastered, scope: open }
 
   # --- M21 · the twelve Stage 2 achievements (Stage 2 spec §14.1) -------------------------
   # Only the clear is narrative (earned in Cheat-Assisted play, without Credits).
@@ -853,6 +875,7 @@ academy:
   # answers your part of the route) and reads its goal from the room's own records.
   - id: academy.stage2
     name: Stage 2 Academy
+    opens: { stage: stage2 }
     lessons:
       - id: academy.stage2.wind
         course: specialization
@@ -950,6 +973,7 @@ academy:
   # Drills open a Stage 3 arena or an M27 Combat Lab room (`arena`) on Easy.
   - id: academy.stage3
     name: Stage 3 Academy
+    opens: { stage: stage3 }
     lessons:
       - id: academy.stage3.mounted
         course: resources
@@ -994,6 +1018,7 @@ academy:
   # power.
   - id: academy.stage4
     name: Stage 4 Academy
+    opens: { stage: stage4 }
     lessons:
       - id: academy.stage4.convoy-interruption
         course: defense
@@ -1018,6 +1043,7 @@ academy:
         mastery: { goals: [escape], count: 3, frames: 2400 }
   - id: academy.kael-matchup
     name: Kael Matchup Lab
+    opens: { complete: stage4 }
     lessons:
       - id: academy.kael-matchup.pursuit
         course: mastery
@@ -1040,6 +1066,322 @@ academy:
         guided: [exact]
         trial: { goals: [exact], count: 2, frames: 0 }
         mastery: { goals: [breaker], count: 1, frames: 0 }
+
+  # --- M35b · Academy courses and drills (plan docs/superpowers/plans/2026-12-14-m35b-academy-
+  # courses-and-drills.md; review 23 AC-2, AC-3, AC-8, AC-10; review 24 checks 3, 5 and 8). Every
+  # package names when it opens (`opens`); goal counts and time limits are candidates. A drill
+  # lesson starts each phase in a fresh room (a key target restrained or a barrier cleared in
+  # Guided Practice is there again for the Trial). `partner: true` brings a second hero: Player 2
+  # in same-device co-op, else the demonstration partner, who fights beside you and takes the
+  # handoffs you open. Lesson ids end in a segment used once across the Academy.
+  - id: academy.core
+    name: Core Curriculum
+    opens: start
+    lessons:
+      - id: academy.core.depth
+        course: orientation
+        name: Into the depth lanes
+        guided: [depth, walk]
+        trial: { goals: [depth], count: 2, frames: 0 }
+        mastery: { goals: [depth], count: 3, frames: 600 }
+      - id: academy.core.pickup
+        course: orientation
+        name: Pick up and eat
+        armory: true
+        provisions: true
+        guided: [eat, pickup]
+        trial: { goals: [pickup], count: 2, frames: 0 }
+        mastery: { goals: [eat, pickup], count: 1, frames: 900 }
+      - id: academy.core.four-heights
+        course: foundations
+        name: Aerial, low and ground
+        guided: [aerial, low, ground]
+        trial: { goals: [aerial, low, ground], count: 1, frames: 0 }
+        mastery: { goals: [aerial, low, ground], count: 1, frames: 720 }
+      - id: academy.core.grab-throw
+        course: foundations
+        name: Grab and throw
+        guided: [throw]
+        trial: { goals: [throw], count: 2, frames: 0 }
+        mastery: { goals: [throw], count: 3, frames: 900 }
+      - id: academy.core.weapon
+        course: foundations
+        name: Basic weapons
+        armory: true
+        guided: [pickup, weaponHit]
+        trial: { goals: [weaponHit], count: 3, frames: 0 }
+        mastery: { goals: [weaponHit], count: 5, frames: 1200 }
+      - id: academy.core.counter-breaker
+        course: defense
+        name: Counter and Combo Breaker
+        trainer: true
+        guided: [counter, breaker]
+        trial: { goals: [counter], count: 2, frames: 0 }
+        mastery: { goals: [breaker], count: 1, frames: 0 }
+      - id: academy.core.two-at-once
+        course: defense
+        name: Two at once
+        trainer: true
+        attackers: 2
+        guided: [guard, dash]
+        trial: { goals: [exact], count: 2, frames: 0 }
+        mastery: { goals: [exact], count: 3, frames: 1800 }
+      - id: academy.core.launch
+        course: conversion
+        name: Launch and pursue
+        demo: aerial-conversion
+        recipe: aerial-conversion
+        guided: [recipe]
+        trial: { goals: [recipe], count: 2, frames: 0 }
+        mastery: { goals: [recipe], count: 3, frames: 1200 }
+      - id: academy.core.low-ground
+        course: conversion
+        name: Low to ground
+        demo: low-to-ground
+        recipe: low-to-ground
+        guided: [recipe]
+        trial: { goals: [recipe], count: 2, frames: 0 }
+        mastery: { goals: [recipe], count: 3, frames: 1200 }
+      - id: academy.core.cancel
+        course: conversion
+        name: Cancel into a Special
+        demo: cancel-route
+        recipe: cancel-route
+        meter: 50
+        guided: [recipe]
+        trial: { goals: [recipe], count: 2, frames: 0 }
+        mastery: { goals: [recipe], count: 3, frames: 1200 }
+
+  # Stone and Current: Two Paths (AC-10): Master Liang's specialization course in the yard,
+  # opened by the Two Paths still sequence the first time.
+  - id: academy.two-paths
+    name: 'Stone and Current: Two Paths'
+    opens: start
+    lessons:
+      - id: academy.two-paths.rooting
+        course: specialization
+        name: Rooting against pressure
+        hero: mountain
+        trainer: true
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 2, frames: 0 }
+        mastery: { goals: [exact], count: 3, frames: 1800 }
+      - id: academy.two-paths.redirect
+        course: specialization
+        name: Redirect the advance
+        hero: river
+        trainer: true
+        guided: [counter, dash]
+        trial: { goals: [counter], count: 2, frames: 0 }
+        mastery: { goals: [counter, dash], count: 2, frames: 1800 }
+      - id: academy.two-paths.stone-to-current
+        course: specialization
+        name: From Stone to Current
+        heroes: [mountain, river]
+        trainer: true
+        recipe: foundation
+        guided: [guard, dash, recipe]
+        trial: { goals: [guard, dash, recipe], count: 1, frames: 0 }
+        mastery: { goals: [guard, dash, recipe], count: 2, frames: 1800 }
+      - id: academy.two-paths.protect-partner
+        course: specialization
+        name: Protect your partner
+        heroes: [mountain, river]
+        partner: true
+        guided: [handoff]
+        trial: { goals: [handoff], count: 2, frames: 0 }
+        mastery: { goals: [handoff], count: 3, frames: 2400 }
+      - id: academy.two-paths.rebuild
+        course: mastery
+        name: Rebuild the principle
+        heroes: [mountain, river]
+        trainer: true
+        recipe: foundation
+        guided: [exact, counter, recipe]
+        trial: { goals: [exact, counter, recipe], count: 1, frames: 0 }
+        mastery: { goals: [exact, counter, recipe], count: 1, frames: 1800 }
+
+  # Stage 1 environmental exercise (game spec §14.2) in the Lab's mill corner: the pillar, the
+  # sluice boards and their fragment, the cog, and a redirect with your partner.
+  - id: academy.stage1
+    name: Stage 1 Academy
+    opens: start
+    lessons:
+      - id: academy.stage1.mill
+        course: resources
+        name: The working mill
+        place: mill
+        partner: true
+        guided: [impact, fragment, hazardGuard, coopRedirect]
+        trial: { goals: [impact, fragment, hazardGuard, coopRedirect], count: 1, frames: 0 }
+        mastery: { goals: [impact, fragment, hazardGuard, coopRedirect], count: 1, frames: 3600 }
+
+  # Answer the Bell (Stage 5 §18.2): opens with Stage 5; lessons 1 and 2 are fixed to the two
+  # defenders (a lesson-only exception, like guest Lin's drill).
+  - id: academy.stage5
+    name: Answer the Bell
+    opens: { stage: stage5 }
+    lessons:
+      - id: academy.stage5.measured-hand
+        course: specialization
+        name: The measured hand
+        hero: young-sheng-guo
+        demo: foundation
+        recipe: foundation
+        guided: [recipe]
+        trial: { goals: [recipe], count: 3, frames: 0 }
+        mastery: { goals: [recipe], count: 3, frames: 900 }
+      - id: academy.stage5.stone-current-foundations
+        course: specialization
+        name: Stone and Current foundations
+        hero: liang-zhen
+        demo: foundation
+        recipe: foundation
+        guided: [recipe]
+        trial: { goals: [recipe], count: 3, frames: 0 }
+        mastery: { goals: [recipe], count: 3, frames: 900 }
+      - id: academy.stage5.protect-first
+        course: defense
+        name: Protect first
+        drill: { arena: lab-m32-raiders }
+        guided: [interrupt, guard]
+        trial: { goals: [interrupt], count: 1, frames: 0 }
+        mastery: { goals: [interrupt, guard], count: 1, frames: 2400 }
+      - id: academy.stage5.ride-defend
+        course: resources
+        name: Ride and defend
+        drill: { arena: lab-m32-wagon }
+        guided: [safeDismount, guard]
+        trial: { goals: [safeDismount], count: 1, frames: 0 }
+        mastery: { goals: [safeDismount], count: 1, frames: 2400 }
+      - id: academy.stage5.reciprocal-rescue
+        course: specialization
+        name: Rescue each other
+        drill: { arena: lab-m32-two-defenders }
+        partner: true
+        guided: [handoff]
+        trial: { goals: [handoff], count: 1, frames: 0 }
+        mastery: { goals: [handoff], count: 1, frames: 1800 }
+      - id: academy.stage5.binding
+        course: mastery
+        name: 'Binding: Exact Block and Combo Breaker'
+        drill: { arena: lab-m32-rovan-last-stand }
+        guided: [exact, breaker]
+        trial: { goals: [exact], count: 2, frames: 0 }
+        mastery: { goals: [breaker], count: 1, frames: 0 }
+
+  # Storm Rescue Drill (Storm §23.2): opens with the mission on the Hub; no Credits. Two lessons
+  # because no one Storm arena has both the protected teacher and the rolling debris.
+  - id: academy.storm
+    name: Storm Rescue Drill
+    opens: { mission: curated.storm-over-qinglan }
+    credits: false
+    lessons:
+      - id: academy.storm.rescue-drill
+        course: resources
+        name: Stabilize and shelter
+        drill: { arena: sq-clinic }
+        guided: [interrupt, stabilize, shelter]
+        trial: { goals: [interrupt, stabilize, shelter], count: 1, frames: 0 }
+        mastery: { goals: [interrupt, stabilize, shelter], count: 1, frames: 5400 }
+      - id: academy.storm.debris
+        course: resources
+        name: Turn the debris
+        drill: { arena: sq-runoff }
+        loan: rescue-hook-pole
+        guided: [debrisRedirect]
+        trial: { goals: [debrisRedirect], count: 1, frames: 0 }
+        mastery: { goals: [debrisRedirect], count: 1, frames: 1800 }
+
+  # Reedwater Apprehension Drill (Reedwater §26.2): no Credits; guest Lin may take it before her
+  # unlock (Certified at most).
+  - id: academy.reedwater
+    name: Reedwater Apprehension Drill
+    opens: { mission: curated.no-escape-at-reedwater }
+    credits: false
+    guestOnly: true
+    lessons:
+      - id: academy.reedwater.assets
+        course: defense
+        name: Protect the market
+        drill: { arena: lab-m33-market }
+        guided: [interrupt, evacuate]
+        trial: { goals: [interrupt, evacuate], count: 1, frames: 0 }
+        mastery: { goals: [interrupt, evacuate], count: 1, frames: 3600 }
+      - id: academy.reedwater.restraint
+        course: resources
+        name: Restraint and the Mooring Hook
+        drill: { arena: lab-m33-arsenal }
+        guided: [restrain, hookControl]
+        trial: { goals: [restrain], count: 1, frames: 0 }
+        mastery: { goals: [restrain, hookControl], count: 1, frames: 3600 }
+      - id: academy.reedwater.bike-gate
+        course: mastery
+        name: The bike and the gate
+        drill: { arena: lab-m33-cassian-gate }
+        guided: [gateInterrupt]
+        trial: { goals: [gateInterrupt], count: 1, frames: 0 }
+        mastery: { goals: [gateInterrupt], count: 1, frames: 3600 }
+
+  # Medicine Road Convoy Drill (Medicine Road §25.2): no Credits, no mission rank or gate. The
+  # Lab rooms never lose a case (a snatched case goes to the recovery node).
+  - id: academy.medicine-road
+    name: Medicine Road Convoy Drill
+    opens: { mission: curated.medicine-road }
+    credits: false
+    lessons:
+      - id: academy.medicine-road.barrier
+        course: resources
+        name: Clear the barrier
+        drill: { arena: lab-m34-road-clearance }
+        guided: [barrierClear]
+        trial: { goals: [barrierClear], count: 1, frames: 0 }
+        mastery: { goals: [barrierClear], count: 1, frames: 2400 }
+      - id: academy.medicine-road.snatch
+        course: defense
+        name: Stop the snatch
+        drill: { arena: lab-m34-snatch }
+        guided: [interrupt, caseRecover]
+        trial: { goals: [interrupt], count: 1, frames: 0 }
+        mastery: { goals: [interrupt, caseRecover], count: 1, frames: 3600 }
+      - id: academy.medicine-road.mechanic
+        course: defense
+        name: Guard the mechanic
+        drill: { arena: lab-m34-wheel-repair }
+        guided: [repairGuard]
+        trial: { goals: [repairGuard], count: 1, frames: 0 }
+        mastery: { goals: [repairGuard], count: 1, frames: 3600 }
+      - id: academy.medicine-road.ride-finish
+        course: resources
+        name: Ride, then finish on foot
+        drill: { arena: lab-m34-harrier }
+        guided: [safeDismount]
+        trial: { goals: [safeDismount], count: 1, frames: 0 }
+        mastery: { goals: [safeDismount], count: 1, frames: 1800 }
+      - id: academy.medicine-road.together
+        course: specialization
+        name: Repair and defend together
+        drill: { arena: lab-m34-wheel-repair }
+        partner: true
+        guided: [repairGuard, handoff]
+        trial: { goals: [repairGuard], count: 1, frames: 0 }
+        mastery: { goals: [repairGuard, handoff], count: 1, frames: 3600 }
+
+  # Lin Lan (AC-5): opens with her unlock; her circular redirect and a restraint.
+  - id: academy.lin-lan
+    name: 'Lin Lan: the circle'
+    opens: { hero: lin-lan }
+    lessons:
+      - id: academy.lin-lan.circle-restrain
+        course: specialization
+        name: Circle and restrain
+        hero: lin-lan
+        meter: 50
+        drill: { arena: lab-m33-restraint }
+        recipe: cancel-route
+        guided: [recipe, restrain]
+        trial: { goals: [recipe, restrain], count: 1, frames: 0 }
+        mastery: { goals: [recipe, restrain], count: 1, frames: 3600 }
 
 # --- M21 campaign layer (roadmap Stage 2 decision 2) --------------------------------------
 # The stage list in Story Mode order. A stage opens when the stage it names was completed
@@ -2062,6 +2404,21 @@ museum:
       stage: stage5,
       asset: warning-catch,
       unlock: { branch: warning-endures },
+    }
+  # M35b (AC-14): both Academy still sequences in the Cinema (no spoiler: shown from the start).
+  - {
+      id: cinema.academy.the-yard-opens,
+      section: cinema,
+      stage: stage1,
+      asset: 'cine.academy.the-yard-opens',
+      unlock: always,
+    }
+  - {
+      id: cinema.academy.two-paths,
+      section: cinema,
+      stage: stage1,
+      asset: 'cine.academy.two-paths',
+      unlock: always,
     }
   # M35a (AC-9 spoiler rule): Master Liang's record opens with the Stage 5 clear, when the
   # Academy's old teacher is revealed as Liang Zhen.

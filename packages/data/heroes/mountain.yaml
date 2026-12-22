@@ -456,12 +456,21 @@ recipes:
   - id: aerial-conversion
     name: Aerial conversion
     family: aerial
+    tags: [launch]
     steps: [high-bank-lift, jump, rafter-palm, stonefall-knee]
   - id: low-to-ground
     name: Low to ground
     family: ground
+    tags: [low-ground]
     steps: [faultline-reap, settling-palm, lockgate-press|foundation-rise]
     setup: { counterHit: true }
+  # M35b (plan decision 2): the cancel route of the conversion course, the hero's
+  # Special-cancel showcase (shoulder-gatebreaker) as a recipe (the lesson gives 50 % meter).
+  - id: cancel-route
+    name: 'Shoulder into Gatebreaker'
+    family: cancel
+    tags: [cancel]
+    steps: [masons-touch, stone-shoulder, gatebreaker-advance]
 
 # M21 Move Preview showcases (roadmap decision 4): authored freestyle chains that show a
 # correct input chain (starter, route moves, finisher). Steps name actions; "jump" is the
