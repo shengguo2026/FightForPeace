@@ -1031,6 +1031,13 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
             top: '8px',
             left: '8px',
             right: '8px',
+            // M36a: the panels wrap below the window on a 720 px high screen (Guo could not see
+            // *Stage 6 stills*); the overlay scrolls with the mouse wheel over any panel, and
+            // its end clears the controls line at the bottom.
+            maxHeight: 'calc(100% - 16px)',
+            overflowY: 'auto',
+            paddingBottom: '72px',
+            boxSizing: 'border-box',
             display: 'flex',
             flexWrap: 'wrap',
             gap: '8px',
