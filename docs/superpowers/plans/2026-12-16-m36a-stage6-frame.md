@@ -34,6 +34,30 @@ M36a takes everything that needs no new system in the arena:
 0. **Runtime check (review 26 C0).** Before any code, check every row of review 26 §1 against `main` at 0.35.2.
    Check the M34 convoy, bike record, hold kinds and objective items, and the M35 course tags, by name. Write any
    changed name or contract here as decision 0a, 0b, … in the first commit.
+   **Runtime check results (2026-12-22, `main` at 0.35.2).** Every row of review 26 §1 exists by
+   name, with these differences:
+   - **0a.** The M34b hold kinds (`HoldKind` Repair 5 … Deliver 9) and the objective items live in
+     `packages/sim/src/shared/m34.ts` and `shared/m34state.ts`, not under `objectives/`.
+   - **0b.** The bike record is `BikeRec` in `packages/sim/src/shared/m34state.ts`.
+   - **0c.** The M35 course packages are the `academy:` block of `progression.yaml`; Station
+     records already carry a `retry` flag; Suspend Stage covers `SUSPEND_STAGES = ['stage5']`
+     (`packages/platform/src/progress/suspend.ts`); Stage 6 joins it in M36e.
+   - **0d.** There is no difficulty lock in the game, so the two §24.2 difficulty steps are
+     recorded as facts (`packages/platform/src/progress/stage6.ts`) for the system that adds one.
+   - **0e.** `lab-m36.yaml` loads after `medicineroad.yaml` and before `stage6.yaml`, so the M36b–d
+     Lab rooms come before the M36e stage arenas; while it has no arenas (`arenas: []`) the
+     generator skips it. `STAGES_AFTER_M34 = ['medicineroad.yaml']` freezes the Medicine Road's
+     place in the order beside `STAGES_AFTER_M35 = ['stage6.yaml']`.
+   - **0f.** A ledger completion is a warned hostile channel that finished (the authority lists
+     name the enemy channels on each asset), so 0 completions is `Protected`, 1 `Functional`, 2 or
+     3 `EmergencyBypass`. The stage's `status: planned` lives in `stage6.yaml` and on its campaign
+     entry; the stage select shows a planned stage and refuses to launch it.
+   - **0g.** The coded sounds use the family `sfx.leverage.*` (the id lint allows letters only).
+     The score is levelled to −16 LUFS like every other score (the files came at −18 from
+     approval), and nothing is pitch-shifted at the build (M02 was shifted at approval).
+   - **0h.** There is no `UI-S6-MENU-BG`; `menu-bg-s6` is the S6-F01 start still until the B12
+     key art (`KEYART-S6-TITLE`) is imported in M36e.
+
 1. **The five ledgers as data (review 26 check 3, reading a).**
    - `packages/sim/src/objectives/s6ledger.ts`: five assets (`asset.bridge`, `.microgrid`, `.logistics`,
      `.robot-bay`, `.terminal`), each a count of completed designated actions (0–3) mapped to `Protected`,
@@ -200,16 +224,16 @@ M36a takes everything that needs no new system in the arena:
 
 ## Tasks
 
-- [ ] Runtime check (C0) and decisions 0a….
-- [ ] Ledger module, ladders, authority lists, run record bits.
-- [ ] Cargo, load, pressure and robot records; `RetryAvailable`.
-- [ ] Grade with five categories, the fourth threshold and `D`, branch bonus; the outcome enumeration test.
-- [ ] `stage6.yaml` frame, roster, `STAGES_AFTER_M35`, `lab-m36.yaml`; picker test.
-- [ ] Stage select entry with S6-F01 and M01; briefing backdrop with drawn map and priorities.
-- [ ] The three still sequences, the evidence insert, the condition inserts; the Lab stills entry.
-- [ ] Score build script, cue map, stingers; music direction document corrected.
-- [ ] `stage6sfx.ts`, ambience beds, captions, Lab sound group.
-- [ ] Unlock facts.
-- [ ] Phase A scale check on the eleven A3 anchors; line-up picture.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m36a`, version 0.36.0, README, lessons, `Guo_tests.md` M36a.
+- [x] Runtime check (C0) and decisions 0a….
+- [x] Ledger module, ladders, authority lists, run record bits.
+- [x] Cargo, load, pressure and robot records; `RetryAvailable`.
+- [x] Grade with five categories, the fourth threshold and `D`, branch bonus; the outcome enumeration test.
+- [x] `stage6.yaml` frame, roster, `STAGES_AFTER_M35`, `lab-m36.yaml`; picker test.
+- [x] Stage select entry with S6-F01 and M01; briefing backdrop with drawn map and priorities.
+- [x] The three still sequences, the evidence insert, the condition inserts; the Lab stills entry.
+- [x] Score build script, cue map, stingers; music direction document corrected.
+- [x] `stage6sfx.ts`, ambience beds, captions, Lab sound group.
+- [x] Unlock facts.
+- [x] Phase A scale check on the eleven A3 anchors; line-up picture.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m36a`, version 0.36.0, README, lessons, `Guo_tests.md` M36a.

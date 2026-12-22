@@ -156,6 +156,8 @@ describe('M27 art', () => {
     for (const id of reg.ids()) {
       const m = /^hero\.([a-z]+)\.s3\.(.+)$/.exec(id);
       if (!m) continue;
+      // M36a: Mountain's compact automatic is a Phase A anchor; its base twin comes with M36b.
+      if (id === 'hero.mountain.s3.sheet.auto') continue;
       n += 1;
       const orig = reg.sheet(`hero.${m[1]}.${m[2]}`)!.sheet;
       const twin = reg.sheet(id)!.sheet;

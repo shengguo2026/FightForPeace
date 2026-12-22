@@ -72,7 +72,8 @@ const CONTENT: [label: string, start: Partial<StartInfo>, bot: Bot][] = [
 
 describe('M35c Wi-Fi readiness between two 0.35.2 builds', () => {
   it('two copies of this build are compatible; another game version is refused', () => {
-    expect(VERSION).toBe('0.35.2');
+    // Pinned to 0.35.2 at Release 2; later builds keep the same rule.
+    expect(VERSION).toMatch(/^0\.\d+\.\d+$/);
     expect(checkCompat(build(), build())).toBeNull();
     expect(checkCompat(build(), { ...build(), game: '0.35.1' })).toBe('game');
     expect(checkCompat(build(), { ...build(), content: build().content + 1 })).toBe('content');

@@ -12,6 +12,7 @@ import { STAGE5_RECIPES } from './stage5sfx.ts';
 import { REEDWATER_RECIPES } from './reedwatersfx.ts';
 import { MEDICINE_ROAD_RECIPES } from './medicineroadsfx.ts';
 import { ACADEMY_RECIPES } from './academysfx.ts';
+import { STAGE6_RECIPES } from './stage6sfx.ts';
 
 export { SFX_RATE, SFX3_RATE, type SfxDef, type SfxGroup } from './sfxKit.ts';
 
@@ -35,6 +36,8 @@ export const SFX_GROUPS: readonly { group: SfxGroup; stage: 0 | 1 | 2 | 3 | 5; l
     { group: 'reedwater', stage: 0, label: 'Reedwater' },
     { group: 'medicineroad', stage: 0, label: 'Medicine Road' },
     { group: 'academy', stage: 0, label: 'Academy' },
+    // M36a: labelled like a package group until the stage is playable (M36e).
+    { group: 'stage6', stage: 0, label: 'Stage 6' },
   ];
 
 const def = ({ id, group, category, ms, use }: Recipe): SfxDef => ({
@@ -53,6 +56,7 @@ export const CODED_SFX: readonly SfxDef[] = [
   ...REEDWATER_RECIPES,
   ...MEDICINE_ROAD_RECIPES,
   ...ACADEMY_RECIPES,
+  ...STAGE6_RECIPES,
 ].map(def);
 /** The Stage 3 sounds. */
 export const STAGE3_SFX: readonly SfxDef[] = STAGE3_RECIPES.map(def);
@@ -66,6 +70,8 @@ export const REEDWATER_SFX: readonly SfxDef[] = REEDWATER_RECIPES.map(def);
 export const MEDICINE_ROAD_SFX: readonly SfxDef[] = MEDICINE_ROAD_RECIPES.map(def);
 /** M35a: the Academy sounds. */
 export const ACADEMY_SFX: readonly SfxDef[] = ACADEMY_RECIPES.map(def);
+/** M36a: the Stage 6 sounds. */
+export const STAGE6_SFX: readonly SfxDef[] = STAGE6_RECIPES.map(def);
 
 const BY_ID = new Map(
   [
@@ -75,6 +81,7 @@ const BY_ID = new Map(
     ...REEDWATER_RECIPES,
     ...MEDICINE_ROAD_RECIPES,
     ...ACADEMY_RECIPES,
+    ...STAGE6_RECIPES,
   ].map((r) => [r.id, r]),
 );
 

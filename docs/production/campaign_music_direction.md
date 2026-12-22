@@ -151,13 +151,18 @@ These are the spec §17.2 names (review 14, S5-4, decided 2026-11-30); they are 
 
 **Palette:** The village motif with restrained electronic pulse, mechanical percussion, bridge resonance, solar-grid rhythm, and distorted fragments of Tomas's motif.
 
-1. **Bridge of a New Village** — transformed infrastructure and civic life.
-2. **Signals in the Service Grid** — suspicion and early system interference.
-3. **The Bargain Tightens** — Tomas's operation and increasing pressure.
-4. **Systems under Siege** — bridge, microgrid, robot facility, and protection combat.
-5. **Extraction Order** — Compact withdrawal and abandonment reveal.
-6. **The Recovery Marshal** — extraction-focused boss family.
-7. **What the Pawn Preserved** — recovery, Tomas's escape, and retained leverage.
+These are the spec §30 names (review 25, S6-10, decided 2026-12-16), with cue 4 renamed *Freight Spine* because Stage 7 has *Freight Lines* (S6-6). They are made from five generations (`music/stage6/` in the Pictures repository) and built by `tools/audio/build_stage6_score.py` (M36a).
+
+1. **Renewal in Motion** (M01) — the stage select, the briefing and *Morning of Renewal*.
+2. **Across the New Bridge** (M02 part 1) — the district walk, the bridge, *Open the Crossing* and *Hold the Bridge Controls*.
+3. **Current under Strain** (M02 part 2, after the dip at 2:30–2:50) — the pursuit, the Solar Service Yard, *False Maintenance* and *Keep the Current*.
+4. **Freight Spine** (M03 part 1, E minor) — the concourse, *Break the Hijack* and *Secure the Freight Spine*.
+5. **Hands of Tomorrow** (M03 part 2, A minor, the same tempo) — the robot bay, *Clear the Evacuation Line*, *Every Helping Hand* and *Hold the Service Gate*.
+6. **The Recovery Order** (M04 sections A–C) — the apron and Terminal, *Break the Extraction Line*, *Preserve the Record*, and Hollis Brandt's first two phases.
+7. **No One's Partner** (M04 sections D–E) — the withdrawal order and Brandt's third phase, then 30 s of custody under *The Line Is Cut*.
+8. **Leverage Retained** (M05) — the ending, results and Museum.
+
+Seven stingers under 3 s (checkpoint, corridor open, pressure gate, branch done, robot intervention, load intercepted, shield broken) are cut from M02, M03 and M04, each with a caption. All files are levelled to −16 LUFS like the other scores; none is pitch-shifted at the build (M02 was shifted to its E centre at approval). Weapon, empty, shield, channel, override, robot, bike and gate sounds and the six ambience beds (district, bridge wind and traffic, solar hum, logistics machinery, maintenance servos, terminal equipment) are coded and stay separate from the music; the channel, aim, breach, extraction and robot-confirmation warnings are distinct from each other and from any music transient. The music names no sponsor: the sponsor motif is at most a faint colour here.
 
 ## Stage 7 — The Hidden Ledger
 

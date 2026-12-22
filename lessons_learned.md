@@ -1057,3 +1057,24 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the first balance assertions (Medium and Ultimate cost more Health than Easy, per line-up) failed for Stage 4 and the Stage 5 pair, by a few per cent. A direct check showed that the difficulty does add enemies and Health there; the bot's guard habits simply absorb it, and four habits per beat leave a lot of noise.
 - **Fix:** the per-line-up assertion stays for the two Curated Missions (tuned with this harness); Stage 4 and Stage 5 are measured, tabled in review 41 and left to Guo's manual runs, and the aggregate over all Release 2 content must cost Health from Easy to Hard and at Ultimate.
 - **Rule:** a balance assertion holds what the harness can measure; a flat curve is a finding for the person who tunes the values, not a test to loosen until it passes.
+
+## AJ · Found while framing Stage 6 (M36a)
+
+### AJ1 · A stage that is shown before it is built needs its own state
+
+- **What happened:** M36a must show Stage 6 on the stage select (loop, music, briefing preview) months before the stage can be played, and nothing in the campaign data could say "visible but not launchable".
+- **Fix:** `status: planned` on the stage file and its campaign entry; the stage select draws the entry, disables **Next** and says it is coming in a later update, and `Shell.stageDone` refuses a planned stage too, so no other path can launch it.
+- **Rule:** when content is shown ahead of its milestone, mark it in the data and guard the launch in the model, not only the button.
+
+### AJ2 · A placeholder that matches a sponsor name is still caught by the lint
+
+- **What happened:** the "names no sponsor" line lint (`/Compact/`) failed on the robot *Compact Lifter*, an approved name.
+- **Fix:** the lint looks for the sponsor's names, not a common word: `Compact(?! Lifter)`, `Meridian`, `Damon`.
+- **Rule:** a spoiler lint lists the exact names it guards, and an approved name that collides is excepted by name in the test, never by weakening the whole check.
+
+### AJ3 · A fit by length tells the height, and the height can disagree with the spec
+
+- **What happened:** Tieniu is asked "knee-high, about one adult height long" (S6-12), but the approved drive sheet is 1.76:1, so at one adult height long it stands between knee and hip (168 px with its cover panels).
+- **Fix:** fitted by length (the spec's harder number) and the difference written into `size_fixes.py` and Guo's test steps, before M36c imports its other sheets at the same scale.
+- **Rule:** the Phase A check reports a proportion the art cannot meet; the person who approved the art decides, before the batch built on it is imported.
+

@@ -7,6 +7,7 @@ import {
   ProfileStore,
   WriterLock,
   completeStage,
+  campaignStage,
   runCompletesStage,
   archiveRun,
   missionHeroes,
@@ -566,6 +567,9 @@ export class Shell {
   }
 
   stageDone(): void {
+    // M36a: a planned stage (Stage 6 until M36e) cannot launch.
+    if (!this.missionPick.value && campaignStage(this.stagePick.value.stage)?.status === 'planned')
+      return;
     const players = this.lobby.value.length;
     const last = this.active.value?.lastHeroes ?? [];
     const picks: HeroPick[] = [];

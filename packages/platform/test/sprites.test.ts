@@ -65,7 +65,7 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 // M33a: the Reedwater bikes (Cassian, the Bike Interceptor and Nadia Sorel); M34a: Luo Jian's
 // and the Bike Harrier's rides and the clinic truck. (M34c: the riderless bikes are a 3x2 sheet.)
 const TWO_BY_TWO =
-  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier)\.sheet\.mount-|enemy\.marek\.sheet\.mounted|vehicle\.(?!mr-bikes))/;
+  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier)\.sheet\.mount-|enemy\.marek\.sheet\.mounted|vehicle\.(?!mr-bikes)|robot\.tieniu\.drive$)/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {
@@ -86,7 +86,9 @@ test('character sheets share one ground line (aerial sheets are drawn in the air
     if (s.id.startsWith('prop.') || s.id.startsWith('vfx.') || s.id.includes('.pose.aerial.'))
       continue;
     // The twins' sheets were drawn a few pixels higher (Rising Cast stands on 317).
-    expect(s.sheet.ground, s.id).toBeGreaterThan(310);
+    // M36a: Tieniu's approved v2 drive sheet (2 x 2) stands its tracks on 302.
+    const high: Record<string, number> = { 'robot.tieniu.drive': 300 };
+    expect(s.sheet.ground, s.id).toBeGreaterThan(high[s.id] ?? 310);
     // River's walk (v3, v4) stands lower in its cells (375 of 384); the renderer stands every
     // sheet on its own ground line, so only feet touching the cell edge would be wrong.
     // M27: Mountain's S3 Brace Elbow stands on 380 (its feet 6 px above the source cell).

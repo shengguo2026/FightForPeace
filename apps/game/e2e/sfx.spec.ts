@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test';
 
 /** Sound effects made in code: the Lab panel plays them through the game mix. */
 test('the Lab plays the coded sound effects of every stage', async ({ page }) => {
-  // The Lab draws its world on software WebGL in CI while the panel lists 239 sounds; a slow
+  // The Lab draws its world on software WebGL in CI while the panel lists 268 sounds (M36a: 29 for Stage 6); a slow
   // runner took 27 s of the default 30 s (and over it twice), so this test gets 90 s.
   test.setTimeout(90_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await page.waitForFunction(() => (window.__ffp?.frame() ?? 0) > 10);
-  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (239)');
+  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (268)');
   await page.getByTestId('sfx-sfx.hit.heavy').click();
   await page.getByTestId('sfx-group').selectOption('stage1');
   await page.getByTestId('sfx-sfx.run.river-restored').click();
@@ -21,6 +21,8 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
   await page.getByTestId('sfx-sfx.rw.lin-palm').click();
   await page.getByTestId('sfx-group').selectOption('medicineroad');
   await page.getByTestId('sfx-sfx.mr.case-recovered').click();
+  await page.getByTestId('sfx-group').selectOption('stage6');
+  await page.getByTestId('sfx-sfx.leverage.robot-confirm').click();
   // Headless Firefox and WebKit may keep Web Audio suspended (autoplay policy): the
   // sounds are then checked only where audio runs, as in the M13 audio test.
   const running = await page.evaluate(() => window.__ffp!.media.state().audioRunning);
@@ -35,6 +37,7 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
           'sfx:sfx.hookstaff.disarm',
           'sfx:sfx.mr.case-recovered',
           'sfx:sfx.rw.lin-palm',
+          'sfx:sfx.leverage.robot-confirm',
         ]),
       );
   expect(errors).toEqual([]);

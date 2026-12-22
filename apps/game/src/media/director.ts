@@ -69,6 +69,8 @@ export interface MusicContext {
   menuStage?: string | null;
   /** M35a: the phase of the Academy lesson on screen (its Practice Rhythm state), if any. */
   lessonPhase?: AcademyPhase | null;
+  /** M36a: the stage picked on the Story Mode stage select. */
+  storyStage?: string | null;
 }
 
 /** M35a (plan decision 10): the Academy's menus play *The Training Yard* part 1. */
@@ -86,6 +88,11 @@ const MISSION_MENUS: ReadonlySet<Screen> = new Set([
 const RW_BRIEF = { cue: 'mus.reedwater.before-the-bell', state: 'brief' };
 /** M34a: *Dawn Dispatch* under the Medicine Road case page and briefing. */
 const MR_BRIEF = { cue: 'mus.medicine-road.dawn-dispatch', state: 'brief' };
+/** M36a: *Renewal in Motion* behind the Stage 6 entry on the stage select, and its briefing. */
+const S6_TITLE = { cue: 'mus.stage6.renewal-in-motion', state: 'title' };
+const S6_BRIEF = { cue: 'mus.stage6.renewal-in-motion', state: 'brief' };
+/** M36a: the Stage 6 briefing preview is open on the stage select. */
+export const stage6Preview = signal(false);
 
 /** M34a: the cue and state the Lab's Medicine Road panel is listening to (null: quiet). */
 export const labListen = signal<{ cue: string; state: string } | null>(null);
@@ -266,6 +273,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   // M32c: the F01 title loop carries its own approved sound, so the title music rests while
   // it plays (with video off its still and Before the Bell play instead).
   // M33c (§34.6): Reedwater's case page, set-up and briefing play *Reedwater Before the Bell*.
+  if (screen === 'stage' && c.storyStage === 'stage6')
+    return stage6Preview.value ? S6_BRIEF : S6_TITLE;
   if (screen !== 'game' && c.menuStage === 'reedwater' && MISSION_MENUS.has(screen))
     return RW_BRIEF;
   if (

@@ -35,7 +35,8 @@ describe('M35c the Release 2 manifest', () => {
     expect(manifest.release).toMatch(/^Release 2: Stages 1-5/);
     for (const m of ['Storm over Qinglan', 'No Escape at Reedwater', 'The Medicine Road'])
       expect(manifest.release).toContain(m);
-    expect(manifest.game).toBe('0.35.2');
+    // Pinned to 0.35.2 at Release 2; later milestones keep its name and content.
+    expect(manifest.game).toMatch(/^0\.\d+\.\d+$/);
     expect(manifest.rulesVersion).toBe(RULES_VERSION);
   });
 

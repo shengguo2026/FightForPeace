@@ -227,7 +227,10 @@ export type S6LoadEvent =
   | { kind: 'load-pickup' | 'load-drop' | 'load-resume' | 'load-vehicle'; load: number }
   | { kind: 'load-recover' };
 
-const newLoad = (): S6Load => ({ state: LoadState.SecuredOnApron, history: [LoadState.SecuredOnApron] });
+const newLoad = (): S6Load => ({
+  state: LoadState.SecuredOnApron,
+  history: [LoadState.SecuredOnApron],
+});
 
 /** The legal steps (§14.1): from → to, by kind. */
 const LOAD_STEPS: Readonly<Record<string, readonly [number, number][]>> = {
@@ -251,7 +254,8 @@ export function applyLoad(
   if (!s6Writer(e.kind, role)) return { ok: false, reason: 'source' };
   const n = list.map((x) => ({ state: x.state, history: [...x.history] }));
   if (e.kind === 'load-recover') {
-    if (n.some((x) => x.state === LoadState.RecoveredAfterCombat)) return { ok: false, reason: 'written' };
+    if (n.some((x) => x.state === LoadState.RecoveredAfterCombat))
+      return { ok: false, reason: 'written' };
     for (const x of n)
       if (x.state !== LoadState.SecuredOnApron) {
         x.state = LoadState.RecoveredAfterCombat;
@@ -285,8 +289,7 @@ export interface S6Pressure {
 export const PressureAction = { Hit: 1, Escort: 2, Fallback: 3 } as const;
 
 export type S6PressureEvent =
-  | { kind: 'gate'; gate: number; by: number; action: number }
-  | { kind: 'yard-seal' };
+  { kind: 'gate'; gate: number; by: number; action: number } | { kind: 'yard-seal' };
 
 const newPressure = (): S6Pressure => ({
   count: 0,
@@ -362,7 +365,8 @@ export function applyRobot(
   const r = n[e.station];
   if (!r) return { ok: false, reason: 'target' };
   const busy = n.some(
-    (x, i) => i !== e.station && (x.state === RobotState.Approaching || x.state === RobotState.Active),
+    (x, i) =>
+      i !== e.station && (x.state === RobotState.Approaching || x.state === RobotState.Active),
   );
   switch (e.kind) {
     case 'robot-request':
@@ -638,10 +642,30 @@ export function stage6Inputs(
   const onApron = r.loads.filter((x) => x.state === LoadState.SecuredOnApron).length;
   const secured = r.cargo.filter((c) => c.state === CargoState.Secured).length;
   return [
-    { id: 'combat', weight: weight('combat'), share: clamp(m.combat), value: `${clamp(m.combat)}%` },
-    { id: 'infrastructure', weight: weight('infrastructure'), share: infraShare, value: `${infra}` },
-    { id: 'response', weight: weight('response'), share: response, value: `${onApron}/${r.loads.length}` },
-    { id: 'discipline', weight: weight('discipline'), share: discipline, value: `${secured}/${r.cargo.length}` },
+    {
+      id: 'combat',
+      weight: weight('combat'),
+      share: clamp(m.combat),
+      value: `${clamp(m.combat)}%`,
+    },
+    {
+      id: 'infrastructure',
+      weight: weight('infrastructure'),
+      share: infraShare,
+      value: `${infra}`,
+    },
+    {
+      id: 'response',
+      weight: weight('response'),
+      share: response,
+      value: `${onApron}/${r.loads.length}`,
+    },
+    {
+      id: 'discipline',
+      weight: weight('discipline'),
+      share: discipline,
+      value: `${secured}/${r.cargo.length}`,
+    },
     {
       id: 'resilience',
       weight: weight('resilience'),

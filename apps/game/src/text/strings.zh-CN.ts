@@ -29,6 +29,7 @@ import { M34_ZH } from './strings.m34';
 import { M34B_ZH } from './strings.m34b';
 import { M34C_ZH } from './strings.m34c';
 import { M34D_ZH } from './strings.m34d';
+import { M36_ZH } from './strings.m36';
 import { M35_ZH } from './strings.m35';
 import { M35B_ZH } from './strings.m35b';
 import { LOADING_ZH } from './strings.loading';
@@ -653,6 +654,7 @@ export const ZH_CN: Catalog = {
   ...M34D_ZH,
   ...M35_ZH,
   ...M35B_ZH,
+  ...M36_ZH,
   ...LOADING_ZH,
   ...MOVES_ZH,
 };
