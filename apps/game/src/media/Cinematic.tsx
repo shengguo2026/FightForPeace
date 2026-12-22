@@ -1,6 +1,7 @@
 import { can } from '../system/probe';
 import { signal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
 import {
   AssetRegistry,
   type CinematicDef,
@@ -117,6 +118,7 @@ export function Cinematic({
   voice,
   title,
   onSkipAll,
+  overlay,
 }: {
   def: CinematicDef;
   state?: StoryState;
@@ -131,6 +133,11 @@ export function Cinematic({
   title?: string;
   /** M22: skips every remaining chapter of a sequence. */
   onSkipAll?: () => void;
+  /**
+   * M36a: labels the game draws over a shot's picture (the five blank documents of the Stage 6
+   * evidence insert), by shot id; nothing for other shots.
+   */
+  overlay?: (shotId: string) => ComponentChildren;
 }) {
   const player = useMemo(
     () => new CinematicPlayer<Locale>(resolveCinematic(def, MOTIFS, state)),
@@ -330,6 +337,7 @@ export function Cinematic({
           />
         </video>
       ) : null}
+      {overlay ? overlay(shot.id) : null}
       {shot.portraits?.length ? (
         // M34a: the speaking heroes' portraits over the picture (BL03); the one whose line
         // is on screen is lit.
@@ -346,7 +354,7 @@ export function Cinematic({
         >
           {shot.portraits.map((h) => (
             <img
-              src={`art/shell/portrait-${h}.webp`}
+              src={h === 'elder' ? 'art/shell/elder-portrait.webp' : `art/shell/portrait-${h}.webp`}
               alt=""
               data-testid={`${testId}-portrait-${h}`}
               style={{

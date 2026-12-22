@@ -36,6 +36,7 @@ import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
 import { encodeObjectives, setupObjectives } from '../objectives/state';
 import { encodeRunMedicine } from '../objectives/medledger';
+import { encodeRunStage6 } from '../objectives/s6ledger';
 import { stepObjectives } from '../objectives/results';
 import { setupSharedScenery } from '../shared/scenery';
 import { sharedHits, stepShared } from '../shared/step';
@@ -1165,6 +1166,8 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
   if (j.mr) encodeRunMedicine(w, j.mr);
   // M34d: the Medicine Road's run record (absent elsewhere: nothing written).
   if (j.mrd) encodeMedRoad(w, j.mrd);
+  // M36a: Stage 6's ledger and records (absent elsewhere: nothing written; lesson P2).
+  if (j.s6) encodeRunStage6(w, j.s6);
 }
 
 function encodeRecords(

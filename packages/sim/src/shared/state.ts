@@ -82,6 +82,8 @@ export const RobotState = {
   Cooldown: 3,
   Active: 4,
   Consumed: 5,
+  /** M36a (Stage 6 §13): the cooldown after a first disruption ended; one retry is open. */
+  RetryAvailable: 6,
 } as const;
 
 export interface Station {

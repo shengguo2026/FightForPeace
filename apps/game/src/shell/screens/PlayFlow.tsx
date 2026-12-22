@@ -40,7 +40,12 @@ import {
   isStageRemix,
   type StoryState,
   campaignList,
+  campaignStage,
+  S6_F01,
 } from '@ffp/platform';
+import { stage6Preview } from '../../media/director';
+import { MissionTitleLoop } from './MissionLoop';
+import { Stage6Briefing } from './Stage6Briefing';
 import { Cinematic } from '../../media/Cinematic';
 import { MissionSetupScreen, missionName } from './MissionHub';
 import { promptContext } from '../../ui/views';
@@ -260,8 +265,25 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
   useLayoutEffect(() => {
     if (!open.includes(pick.stage)) shell.setStagePick({ stage: open[0]! });
   }, [pick.stage, open.join()]);
+  // M36a: a planned stage (Stage 6 until M36e) shows with its title loop and briefing preview
+  // but cannot launch.
+  const planned = campaignStage(pick.stage)?.status === 'planned';
+  const preview = planned && stage6Preview.value;
+  useLayoutEffect(() => {
+    if (!planned) stage6Preview.value = false;
+    return () => {
+      stage6Preview.value = false;
+    };
+  }, [planned]);
   return (
-    <Screen bg={ART('s1-intro-01')} dim align="start" testId="stage-select">
+    <Screen
+      bg={ART(planned ? 's6-title-loop' : 's1-intro-01')}
+      dim
+      align="start"
+      testId="stage-select"
+    >
+      {planned ? <MissionTitleLoop shell={shell} loop={S6_F01} testId="s6-f01-loop" /> : null}
+      {preview ? <Stage6Briefing onClose={() => (stage6Preview.value = false)} /> : null}
       <Panel style={{ width: '640px' }}>
         <h1 class="ffp-title">{t('play.stageTitle')}</h1>
         <Choice
@@ -285,9 +307,30 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
           testId="stage-difficulty"
           autofocus
         />
-        <p class="ffp-hint">{t('play.continues', { n: continues })}</p>
+        {planned ? (
+          <>
+            <p class="ffp-hint" data-testid="stage-planned">
+              {t('s6.planned' as TextId)}
+            </p>
+            <p class="ffp-hint">{t('s6.planned.note' as TextId)}</p>
+            <Button
+              label={t('s6.preview' as TextId)}
+              onPress={() => (stage6Preview.value = true)}
+              testId="s6-preview"
+            />
+          </>
+        ) : (
+          <p class="ffp-hint">{t('play.continues', { n: continues })}</p>
+        )}
         {AID_STAGES.includes(pick.stage) && !shell.net.active ? <AidChoices shell={shell} /> : null}
-        <Button label={t('common.next')} onPress={() => shell.stageDone()} testId="stage-next" />
+        <Button
+          label={t('common.next')}
+          onPress={() => {
+            if (!planned) shell.stageDone();
+          }}
+          disabled={planned}
+          testId="stage-next"
+        />
         <Button label={t('common.back')} onPress={() => shell.go('lobby')} />
       </Panel>
     </Screen>

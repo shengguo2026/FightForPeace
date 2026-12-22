@@ -22,7 +22,7 @@ import {
   routeAction,
 } from '@ffp/sim';
 import type { SfxCategory } from './mixer';
-import { MEDICINE_ROAD_SFX, REEDWATER_SFX, STAGE3_SFX, STAGE5_SFX } from './codedSfx';
+import { MEDICINE_ROAD_SFX, REEDWATER_SFX, STAGE3_SFX, STAGE5_SFX, STAGE6_SFX } from './codedSfx';
 
 export interface Stage3Sound {
   id: string;
@@ -226,7 +226,7 @@ export interface Stage3Snapshot {
 }
 
 const CATEGORY = new Map(
-  [...STAGE3_SFX, ...STAGE5_SFX, ...REEDWATER_SFX, ...MEDICINE_ROAD_SFX].map((d) => [
+  [...STAGE3_SFX, ...STAGE5_SFX, ...REEDWATER_SFX, ...MEDICINE_ROAD_SFX, ...STAGE6_SFX].map((d) => [
     d.id,
     d.category,
   ]),

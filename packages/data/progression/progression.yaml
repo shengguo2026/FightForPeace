@@ -1439,6 +1439,18 @@ campaign:
       still: story.stage5.title-loop
       menuBg: menu-bg-s5
       music: { cue: mus.stage5.before-the-bell, state: title }
+  # M36a: Stage 6 opens after Stage 5 and shows on the stage select with the S6-F01 bridge
+  # loop and *Renewal in Motion*; it is planned (cannot launch) until M36e. Its title screen
+  # is the S6-F01 loop, the S6-F01 start still and *Renewal in Motion*.
+  - id: stage6
+    content: story.stage6.price-of-leverage
+    opens: { complete: stage5 }
+    status: planned
+    titleScreen:
+      clip: cine.stage6.title-loop
+      still: story.stage6.title-loop
+      menuBg: menu-bg-s6
+      music: { cue: mus.stage6.renewal-in-motion, state: title }
 
 # --- M21 Village Museum and Archive (Stage 2 spec §14.2, F&D §9.1) ------------------------
 # Every entry has a stable ID, a section, the stage whose pages it belongs to (pages of a

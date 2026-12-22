@@ -27,6 +27,14 @@ ladders:
     states:
       - { id: secure, at: 0, share: 100 }
       - { id: strained, at: 1, share: 60 }
+  # M36a Stage 6 §7.2 the five graded assets (the bridge, the microgrid, the logistics
+  # network, the robot bay, the terminal): Protected with no completed designated channel,
+  # Functional with one, Emergency Bypass with two or more. Shares follow §23's 6 / 4 / 2.
+  - id: s6-asset
+    states:
+      - { id: protected, at: 0, share: 100 }
+      - { id: functional, at: 1, share: 67 }
+      - { id: emergency-bypass, at: 2, share: 33 }
 
 # Evidence outcomes: a sealed case nothing disturbed is Documented; one disturbed and then
 # recovered is Recovered; one still disturbed at the end is Disturbed; never collected is

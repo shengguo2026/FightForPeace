@@ -3464,3 +3464,55 @@ Keys as before: move **W A S D**, attack **T**, jump **Y**, guard **G**, Interac
 13. **Optional, two PCs:** host one Curated Mission over Wi-Fi from two 0.35.2 zips; both join and play.
 
 Write down anything from an imported profile that is missing, any Release 2 content that does not start from the zip, and any English text in Chinese or German.
+
+## M36a · Stage 6 frame (0.36.0)
+
+What's new: the first of five Stage 6 *The Price of Leverage* milestones. Nothing new to play yet (M36b to M36e build the district, the crew, Brandt and the stage). Stage 6 shows on the stage select after a Stage 5 clear with the bridge loop and *Renewal in Motion*, previews its briefing, and cannot launch. The Lab has a *Stage 6* panel with the three still sequences, the music, the stingers and the ambience. Behind it: the five infrastructure ledgers, the score with the new **D** rank, the sounds, the strings and the size check of the eleven Part A anchors.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-nirh4d
+git pull origin claude/project-thread-nirh4d
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+Turn the speakers on.
+
+1. **Version:** the corner shows 0.36.0.
+2. **Stage select before Stage 5:** with a profile that has not cleared Stage 5, Play → Solo: the list ends with 🔒 *The Price of Leverage* and says to complete *The Bell Before Dawn* first.
+3. **Stage select after Stage 5:** with your profile (Stage 5 cleared), pick *The Price of Leverage*: the empty new bridge at first light moves behind the panel with its quiet river sound, *Renewal in Motion* plays, the panel says *Coming in a later update*, and **Next** is greyed out. Pick Stage 5 again: the old picture and music come back and **Next** works.
+4. **Still fallback:** in Settings set cinematics to *Stills* (or turn on reduced flashing): Stage 6 shows the bridge picture without movement.
+5. **Briefing preview:** on Stage 6 press *Preview the briefing*: the coordination room with the wall map. The six zone names sit on the map (Renewal District, Modern Transport Bridge, Solar Service Yard, Charging and Logistics Concourse, Robot Maintenance Bay, Recovery Terminal and Village Perimeter), five of them with a green ◆ asset name, the Solar Service Yard and the Robot Maintenance Bay with a yellow ★ *Optional task*; Sheng Guo's four orders are listed at the bottom left. The music changes to the briefing part of *Renewal in Motion*. Click to close. Say if a label sits badly on the map.
+6. **Lab panel:** open `http://localhost:5173/?lab`. The panel *Stage 6 stills* is on the Lab screen.
+7. **Morning of Renewal:** four pictures with a slow pan and a cross-fade: traffic on the bridge, the district waking (Sheng Guo's portrait with his line), robots and people working, then the three warnings in order (vehicles at the bridge, false maintenance credentials, *an unexplained gap in regional tracking*). **Next** steps through; **Skip** ends it.
+8. **The Line Is Cut:** Tomas alone in his van, the intercepted packet, the van leaving, then the evidence picture: the five blank documents each carry a label (recovery-order header, procurement-cutout identifiers, concealed subsidy records, asset-seizure notices, extraction instructions). The last 30 s of the Brandt cue play under it.
+9. **Leverage Retained:** pick each record in the *Record* list and play it: Brandt in custody, work resuming, then the inserts of that record (clean: bridge, microgrid, logistics and robot bay running; one Functional: the same plus repairs; all Emergency Bypass: only repairs; both branches: the four plus the stabilized microgrid and Old Helper in its alcove; everything at once: all of those with repairs), then the bridge at sunset and Tomas with his copy. *Leverage Retained* plays.
+10. **Music list:** press each button once: *renewal-in-motion* title, brief and intro; *across-the-new-bridge* bridge and strain; *freight-spine* freight and hands; *recovery-order* a, b, c, d and e (30 s, then silence); *leverage-retained* ending and coda; the seven stingers (each under 3 s). Listen for a loop that clicks or jumps, and whether *strain* (after the dip in M02) and *hands* (the A minor half of M03) sound right for the pursuit and the robot bay. **Stop** ends the music.
+11. **Ambience:** the six beds (district, bridge, solar yard, concourse, robot bay, terminal) loop without a click.
+12. **Sounds:** in *Sound effects*, pick the group *Stage 6* (29 sounds) and play them all. The five warnings (hostile operation, Gunner aiming, cargo targeted, load being taken, robot route confirmed) each sound different from each other.
+13. **Line-up picture (Phase A scale check):** open `docs/art/m36a-lineup.png`. Brandt stands a little taller than Mountain; the six roles and the courier stand at Mountain's height; Mountain with the automatic is crouched to pick it up (his head is the same size as in his idle). The cart is about 1.6 people long with its seat at the blue hip line. **Tieniu** is one person long but stands between the knee and hip lines (168 px with its cover panels; the spec asks knee-high). Say whether Tieniu's size is right before M36c, or if it should be smaller.
+14. **Languages:** in Deutsch and 简体中文 the stage name, the planned note, the briefing labels and orders, the subtitles, speaker names and evidence labels are translated.
+15. **Earlier content unchanged:** a Stage 5 beat and a Medicine Road beat look and sound as before, and their results show the same ranks.
+
+Write down any picture that is wrong or missing, any line that reads wrong, any loop or music section that sounds wrong, and any size in the line-up that looks off.

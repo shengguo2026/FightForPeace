@@ -443,6 +443,7 @@ export function startGame(): void {
               : shell.stageMission(),
           ),
           lessonPhase: shell.academy.lesson.value?.phase ?? null,
+          storyStage: shell.missionPick.value ? null : shell.stagePick.value.stage,
         },
         now,
       );

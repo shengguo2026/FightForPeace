@@ -17,6 +17,18 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M36a Stage 6 (Phase A scale check, 2026-12-22): no fix. Brandt's idle (made in Google Flow,
+    # measured again, AD1) is fitted from cell 0 (300 px) to 1.04 x Mountain's idle: 308 px drawn;
+    # the six roles and the courier stand 299-301 px in cell 0 and are fitted to 296 px (the
+    # Retrieval Shield's shield is held below the head, so the fit is the figure's own height).
+    # Mountain's AUTO cell 0 is the pickup crouch (239 px); fit_head_scale.py reads his head at
+    # 0.90-1.10 x idle across the six cells (median about 1.01, inside +/- 3 %), so the sheet keeps
+    # his idle's scale. The district cart, fitted to 1.6 adult heights long (474 px), stands 339 px
+    # with its roof and its seat at the hip line. Tieniu, fitted to one adult height long
+    # (296 px), stands 168 px at the top of its stacked cover panels (hull about 120 px): between
+    # knee and hip rather than knee-high, because the approved v2 drive sheet is 1.76:1 long to
+    # tall; Guo judges it in the line-up (Guo_tests.md M36a) before M36c imports its other
+    # sheets. Line-up: docs/art/m36a-lineup.png.
     # M35a Academy (Phase A scale check, 2026-12-22): no fix. The Sparring Partner is fitted from
     # idle cell 0 to 296 px (scale 0.987; react, exit and flee stand 296-298 px, the attack's raised
     # stick reaches 340 px with the head at the idle height) and fit_head_scale.py finds every

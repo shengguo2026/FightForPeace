@@ -1,0 +1,6 @@
+# M36 Stage 6 *The Price of Leverage* in the Combat Lab (plans
+# docs/superpowers/plans/2026-12-16-m36{b,c,d}-*.md). M36a creates this file empty; M36b adds
+# the district rooms, M36c the crew, team, pursuit and robot rooms and M36d Hollis Brandt's.
+# Loaded after The Medicine Road (`STAGES_AFTER_M34`) and before Stage 6 (`STAGES_AFTER_M35`):
+# arena indices are encoded, so rooms only ever append here (lesson G1, review 26 check 16).
+arenas: []

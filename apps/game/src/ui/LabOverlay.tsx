@@ -27,6 +27,7 @@ import {
 import { signal } from '@preact/signals';
 import { audio } from '../media/audio';
 import { MedicineRoadPanel, MedicineRoadScreen } from './MedicineRoadLab';
+import { Stage6Panel, Stage6Screen } from './Stage6Lab';
 import { LINK_TEXT, moveInputText, profileText } from '../text/en';
 import { dt, t as tx } from '../text/i18n';
 import { InputPrompt, PLAYER_COLORS, PromptText } from './InputPrompt';
@@ -1030,6 +1031,13 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
             top: '8px',
             left: '8px',
             right: '8px',
+            // M36a: the panels wrap below the window on a 720 px high screen (Guo could not see
+            // *Stage 6 stills*); the overlay scrolls with the mouse wheel over any panel, and
+            // its end clears the controls line at the bottom.
+            maxHeight: 'calc(100% - 16px)',
+            overflowY: 'auto',
+            paddingBottom: '72px',
+            boxSizing: 'border-box',
             display: 'flex',
             flexWrap: 'wrap',
             gap: '8px',
@@ -1064,6 +1072,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
           <HubLabPanel />
           <CodedSoundsPanel />
           <MedicineRoadPanel players={players} />
+          <Stage6Panel />
           <CoopPanel state={state} actions={actions} />
           {state.settingsOpen.value ? <Settings state={state} actions={actions} /> : null}
           {state.moveListOpen.value ? <MoveList players={players} /> : null}
@@ -1080,6 +1089,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
         </div>
       ) : null}
       <MedicineRoadScreen players={players} />
+      <Stage6Screen players={players} />
       <GrabCues players={players} grab={state.grab.value} />
       <TeamCue state={state} />
       <HintBar players={players} riding={state.riding.value} />

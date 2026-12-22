@@ -2796,6 +2796,52 @@ const WorkerYaml = T.Object(
   { additionalProperties: false },
 );
 /** A stage definition (M9): beats, camera locks, checkpoints, rescues, clues, evidence. */
+const ChannelRef = T.String({ pattern: '^[a-z0-9][a-z0-9.-]*$' });
+
+/**
+ * M36a (Stage 6 plan decisions 1–3; review 26 checks 3 and 14): the five graded assets, each
+ * with the channels that alone may downgrade it (its authority list) and its M25 ladder; the
+ * two optional results; the two cargo groups, the three surveillance loads, the three
+ * Pressure Gates and the three robot stations (encoded in this order); and the score's parts.
+ */
+const Stage6LedgerSchema = T.Object(
+  {
+    ladder: ObjId,
+    assets: T.Array(
+      T.Object(
+        { id: ChannelRef, authority: T.Array(ChannelRef, { minItems: 1, maxItems: 6 }) },
+        { additionalProperties: false },
+      ),
+      { minItems: 1, maxItems: 8 },
+    ),
+    /** Infrastructure points per asset by condition (Protected, Functional, Emergency Bypass). */
+    points: T.Array(T.Integer({ minimum: 0, maximum: 30 }), { minItems: 3, maxItems: 3 }),
+    optional: T.Array(
+      T.Object(
+        { id: ObjId, values: T.Array(ObjId, { minItems: 2, maxItems: 2 }) },
+        { additionalProperties: false },
+      ),
+      { maxItems: 4 },
+    ),
+    cargo: T.Array(ChannelRef, { maxItems: 4 }),
+    loads: T.Array(ChannelRef, { maxItems: 6 }),
+    gates: T.Array(ChannelRef, { maxItems: 6 }),
+    stations: T.Array(ChannelRef, { maxItems: 6 }),
+    /** Who may write each record change (role ids, `hero`, `canon`). */
+    writers: T.Record(T.String({ pattern: '^[a-z][a-z-]*$' }), T.Array(KitId, { maxItems: 8 })),
+    /** Emergency Response: the share of the category that load interception carries. */
+    loadPart: Percent,
+    /** A load's share when it was recovered after combat (a loading incident). */
+    loadIncident: Percent,
+    /** Tactical Discipline: the share of the category that the cargo groups carry. */
+    cargoPart: Percent,
+    /** Shown score points per grade point, and per completed branch (never in the rank). */
+    pointScale: T.Integer({ minimum: 1, maximum: 10000 }),
+    branchPoints: T.Integer({ minimum: 0, maximum: 100000 }),
+  },
+  { additionalProperties: false },
+);
+
 export const StageSchema = T.Object(
   {
     id: KitId,
@@ -2885,6 +2931,12 @@ export const StageSchema = T.Object(
                 T.Literal('protection'),
                 T.Literal('nonlethal'),
                 T.Literal('escort'),
+                // M36a (Stage 6 §23, §35.6): Infrastructure Protection, Emergency Response,
+                // Tactical Discipline and Hero and Team Resilience (Combat Mastery is `combat`).
+                T.Literal('infrastructure'),
+                T.Literal('emergency'),
+                T.Literal('discipline'),
+                T.Literal('resilience'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -2893,7 +2945,11 @@ export const StageSchema = T.Object(
           ),
           { minItems: 1, maxItems: 8 },
         ),
-        ranks: T.Object({ S: Percent, A: Percent, B: Percent }, { additionalProperties: false }),
+        // M36a (Stage 6 §23, review 26 check 14): an optional fourth threshold C; below it D.
+        ranks: T.Object(
+          { S: Percent, A: Percent, B: Percent, C: T.Optional(Percent) },
+          { additionalProperties: false },
+        ),
         caps: T.Optional(
           T.Array(
             T.Object(
@@ -3080,7 +3136,8 @@ export const StageSchema = T.Object(
         },
         { additionalProperties: false },
       ),
-      { minItems: 1 },
+      // M36a: a `planned` stage file may have no beats yet (checked in loadStage).
+      { minItems: 0 },
     ),
     // M20: the layered epilogue's cards (ids; `by` picks the variants from the run).
     epilogue: T.Optional(
@@ -3118,6 +3175,14 @@ export const StageSchema = T.Object(
      * beside the grade and kept in the Run Archive, never in the rank. Default 0.
      */
     branchBonus: T.Optional(T.Integer({ minimum: 0, maximum: 50 })),
+    /**
+     * M36a (Stage 6 plan decision 11): a stage file that is in the build but cannot launch yet
+     * (`planned`: the frame of a stage whose beats come in a later milestone). Default
+     * available.
+     */
+    status: T.Optional(T.Union([T.Literal('available'), T.Literal('planned')])),
+    /** M36a (Stage 6 §7, §11.2, §13, §14.1, §9, §23): the infrastructure ledger's data. */
+    ledger: T.Optional(Stage6LedgerSchema),
     /** M32b (Stage 5 §18.4): cheat codes that show "Not Applicable in This Stage". */
     notApplicable: T.Optional(T.Array(T.String({ pattern: '^[A-Z]+$' }), { maxItems: 12 })),
   },
@@ -3581,6 +3646,15 @@ export function loadStage(
       problems.push(`grade cap names unknown category "${cap.category}"`);
   const r = d.grade.ranks;
   if (!(r.S > r.A && r.A > r.B)) problems.push('grade ranks must fall from S to A to B');
+  if (r.C !== undefined && !(r.B > r.C)) problems.push('grade rank C must fall below B');
+  if (d.beats.length === 0 && d.status !== 'planned') problems.push('a stage needs beats');
+  // M36a: a ledger's assets and channels are each listed once.
+  if (d.ledger) {
+    const ids = d.ledger.assets.map((a) => a.id);
+    const chans = d.ledger.assets.flatMap((a) => a.authority);
+    if (new Set(ids).size !== ids.length) problems.push('ledger: an asset is listed twice');
+    if (new Set(chans).size !== chans.length) problems.push('ledger: a channel is listed twice');
+  }
   if (problems.length > 0) throw new HeroDataError(problems.map((p) => `${file}: ${p}`).join('\n'));
   const c = d.continues;
   return {
@@ -3599,7 +3673,12 @@ export function loadStage(
           weight: c.weight,
           allowance: c.allowance ?? 3,
         })),
-        ranks: [d.grade.ranks.S, d.grade.ranks.A, d.grade.ranks.B],
+        ranks: [
+          d.grade.ranks.S,
+          d.grade.ranks.A,
+          d.grade.ranks.B,
+          ...(d.grade.ranks.C !== undefined ? [d.grade.ranks.C] : []),
+        ],
         caps: (d.grade.caps ?? []).map((c) => ({ ...c })),
         cheat: d.grade.cheat ?? 'grade',
         conditionCaps: (d.grade.conditionCaps ?? []).map((c) => ({ ...c })),
@@ -3620,6 +3699,8 @@ export function loadStage(
       epilogue: (d.epilogue ?? []).map((e) => ({ id: e.id, by: e.by ?? '' })),
       ...(d.branchBonus ? { branchBonus: d.branchBonus } : {}),
       ...(d.notApplicable?.length ? { notApplicable: [...d.notApplicable] } : {}),
+      ...(d.status ? { status: d.status } : {}),
+      ...(d.ledger ? { ledger: structuredClone(d.ledger) } : {}),
     },
     arenas: convertArenas(arenas, kits, file, true),
   };
@@ -4540,6 +4621,8 @@ const ProgressionYaml = T.Object(
           content: ContentId,
           opens: T.Optional(T.Object({ complete: StageRef }, { additionalProperties: false })),
           whatsNew: T.Optional(T.Array(KitId, { minItems: 1, maxItems: 10 })),
+          /** M36a: a stage shown on the stage select that cannot launch yet (Stage 6 frame). */
+          status: T.Optional(T.Union([T.Literal('available'), T.Literal('planned')])),
           titleScreen: T.Object(
             {
               clip: T.String({ minLength: 1 }),
@@ -4875,6 +4958,7 @@ export function loadProgression(
       content: c.content,
       opens: c.opens?.complete ?? null,
       whatsNew: c.whatsNew ?? [],
+      ...(c.status ? { status: c.status } : {}),
       titleScreen: { ...c.titleScreen, music: { ...c.titleScreen.music } },
     })),
     museum: d.museum.map((m) => ({
@@ -5938,6 +6022,16 @@ export const STAGES_AFTER_M32 = ['stage5.yaml'] as const;
  * stage files added since (the Medicine Road onwards) load after the M34 rooms.
  */
 export const STAGES_AFTER_M33 = ['reedwater.yaml'] as const;
+/**
+ * M36a: stage files loaded after the M34 Lab rooms and before the M36 Lab rooms (frozen);
+ * The Medicine Road's arenas keep their indices.
+ */
+export const STAGES_AFTER_M34 = ['medicineroad.yaml'] as const;
+/**
+ * M36a (review 26 check 16): stage files loaded after the M36 Lab rooms, so every arena of
+ * 0.35.2 keeps its index and the Stage 6 rooms of M36b–M36d come before its stage arenas.
+ */
+export const STAGES_AFTER_M35 = ['stage6.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -6459,7 +6553,26 @@ export function generate(
         weaponYaml.map((w) => w.id),
       ),
     );
-  for (const f of newest34) loadLate(f);
+  // M36a: The Medicine Road stays right after the M34 rooms; the M36 Lab rooms follow it,
+  // then Stage 6 (append only, lesson G1, review 26 check 16).
+  const afterM34 = newest34.filter((f) => STAGES_AFTER_M34.includes(basename(f) as never));
+  const newest36 = newest34.filter((f) => !STAGES_AFTER_M34.includes(basename(f) as never));
+  for (const f of afterM34) loadLate(f);
+  const lab36 = encounters ? join(encounters, 'lab-m36.yaml') : null;
+  // M36a creates the file with no rooms (`arenas: []`); M36b adds the first.
+  if (lab36 && existsSync(lab36) && !/^arenas:\s*\[\]\s*$/m.test(readFileSync(lab36, 'utf8')))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab36, 'utf8'),
+        kitIds,
+        'lab-m36.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
+  const afterM35 = newest36.filter((f) => STAGES_AFTER_M35.includes(basename(f) as never));
+  const newest37 = newest36.filter((f) => !STAGES_AFTER_M35.includes(basename(f) as never));
+  for (const f of afterM35) loadLate(f);
+  for (const f of newest37) loadLate(f);
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])
     if (a.injury && !(heroIds.includes(a.injury.injured) && heroIds.includes(a.injury.successor)))

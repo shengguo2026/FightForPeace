@@ -21,6 +21,8 @@ const HEROES = ['mountain', 'river'];
 describe('artPlan', () => {
   test('every stage plans its heroes, enemies and backdrops, all of them real art', () => {
     STAGES.forEach((stage, i) => {
+      // M36a: a planned stage (Stage 6 until M36e) has no beats yet.
+      if (stage.status === 'planned') return;
       const plan = artPlan({ run: { stage: i, beat: 0 }, encounter: null, heroes: HEROES });
       expect(plan.families, stage.id).toContain('hero.mountain');
       expect(plan.families, stage.id).toContain('hero.river');
@@ -86,6 +88,8 @@ describe('stagePlan (online lobby, M35a follow-up)', () => {
   };
   test('covers every beat of the stage and only real art; an unknown stage has no plan', () => {
     STAGES.forEach((stage, i) => {
+      // M36a: a planned stage (Stage 6 until M36e) has no beats yet.
+      if (stage.status === 'planned') return;
       const plan = stagePlan(stage.id, HEROES)!;
       for (let beat = 0; beat < stage.beats.length; beat += 1)
         for (const f of artPlan({ run: { stage: i, beat }, encounter: null, heroes: HEROES })

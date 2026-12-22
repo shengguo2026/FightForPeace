@@ -4120,6 +4120,21 @@
         "edits": "960 px H.264 CRF 30, AAC 96 kbit/s"
       }
     },
+    "cine.stage6.title-loop": {
+      "url": "media/cine/s6-title-loop.mp4",
+      "video": {
+        "mp4": "media/cine/s6-title-loop.mp4",
+        "ms": 7978,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/stage6/S6-F01-bridge-dawn-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+      }
+    },
     "cine.storm.w01": {
       "url": "media/cine/sq-w01.mp4",
       "video": {
@@ -5488,6 +5503,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.brandt.sheet.idle": {
+      "url": "art/brandt-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 54,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 55,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 52,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 118,
+            "y0": 51,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 51,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 50,
+            "x1": 274,
+            "foot": 354
+          }
+        ],
+        "scale": 1.027
+      },
+      "provenance": {
+        "source": "enemies/brandt/ENM-BRANDT-IDLE.png",
+        "tool": "Google Flow"
+      }
+    },
     "enemy.brawler.sheet.attack": {
       "url": "art/brawler-attack.webp",
       "sheet": {
@@ -5693,6 +5760,58 @@
       },
       "provenance": {
         "source": "enemies/brawler/ENM-BRAWLER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breacher.sheet.idle": {
+      "url": "art/breacher-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 55,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 56,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 72,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 55,
+            "x1": 247,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/breacher/ENM-BREACHER-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -9383,6 +9502,58 @@
         ]
       }
     },
+    "enemy.courier.sheet.idle": {
+      "url": "art/courier-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 141,
+            "y0": 55,
+            "x1": 243,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 58,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 63,
+            "x1": 247,
+            "foot": 350
+          },
+          {
+            "x0": 139,
+            "y0": 55,
+            "x1": 245,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 243,
+            "foot": 354
+          }
+        ],
+        "scale": 0.99
+      },
+      "provenance": {
+        "source": "enemies/courier/ENM-COURIER-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.enforcer.sheet.armor": {
       "url": "art/enforcer-armor.webp",
       "sheet": {
@@ -12310,6 +12481,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.gunner.sheet.idle": {
+      "url": "art/gunner-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 126,
+            "y0": 53,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 62,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 55,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/gunner/ENM-GUNNER-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.harrier.sheet.attack": {
       "url": "art/harrier-attack.webp",
       "sheet": {
@@ -12693,6 +12916,58 @@
       },
       "provenance": {
         "source": "enemies/harrier/ENM-HARRIER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.hijacktech.sheet.idle": {
+      "url": "art/hijacktech-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 131,
+            "y0": 53,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 54,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 59,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 64,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 53,
+            "x1": 253,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/hijacktech/ENM-HIJACK-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -18841,6 +19116,58 @@
         ]
       }
     },
+    "enemy.recspec.sheet.idle": {
+      "url": "art/recspec-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 131,
+            "y0": 54,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 55,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 62,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 70,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 60,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 253,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/recspec/ENM-RECSPEC-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.relaylt.sheet.attack": {
       "url": "art/relaylt-attack.webp",
       "sheet": {
@@ -19410,6 +19737,58 @@
       },
       "provenance": {
         "source": "enemies/restrainer/ENM-RESTRAINER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.retshield.sheet.idle": {
+      "url": "art/retshield-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 57,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 55,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 56,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 55,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 53,
+            "x1": 252,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/retshield/ENM-RETSHLD-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -23964,6 +24343,58 @@
       },
       "provenance": {
         "source": "enemies/stalker/ENM-STALKER-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.striker.sheet.idle": {
+      "url": "art/striker-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 120,
+            "y0": 54,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 51,
+            "x1": 248,
+            "foot": 345
+          },
+          {
+            "x0": 129,
+            "y0": 52,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 63,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 53,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 118,
+            "y0": 58,
+            "x1": 267,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -45360,6 +45791,58 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-S3-RIVERGATE-OATH.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.s3.sheet.auto": {
+      "url": "art/mountain-s3-auto.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 123,
+            "x1": 309,
+            "foot": 364
+          },
+          {
+            "x0": 75,
+            "y0": 54,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 57,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 60,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 39,
+            "y0": 68,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 12,
+            "y0": 96,
+            "x1": 372,
+            "foot": 354
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-AUTO.png",
         "tool": "Codex image generation"
       }
     },
@@ -70799,6 +71282,237 @@
         "edits": "section from 0.0 s, faded out; +1.3 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.stage6.across-the-new-bridge.bridge": {
+      "url": "media/music/s6-across-the-new-bridge-bridge.mp3",
+      "audio": {
+        "ms": 63994
+      },
+      "provenance": {
+        "source": "music/stage6/02_Across the New Bridge.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 20.05 s, the bar before blended into the last bar; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.across-the-new-bridge.strain": {
+      "url": "media/music/s6-across-the-new-bridge-strain.mp3",
+      "audio": {
+        "ms": 47926
+      },
+      "provenance": {
+        "source": "music/stage6/02_Across the New Bridge.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 172.048 s, the bar before blended into the last bar; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.freight-spine.freight": {
+      "url": "media/music/s6-freight-spine-freight.mp3",
+      "audio": {
+        "ms": 48007
+      },
+      "provenance": {
+        "source": "music/stage6/03_Freight Spine.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 82.129 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.freight-spine.hands": {
+      "url": "media/music/s6-freight-spine-hands.mp3",
+      "audio": {
+        "ms": 48007
+      },
+      "provenance": {
+        "source": "music/stage6/03_Freight Spine.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 150.129 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.leverage-retained.coda": {
+      "url": "media/music/s6-leverage-retained-coda.mp3",
+      "audio": {
+        "ms": 207936
+      },
+      "provenance": {
+        "source": "music/stage6/05_Leverage Retained.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, whole; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.leverage-retained.ending": {
+      "url": "media/music/s6-leverage-retained-ending.mp3",
+      "audio": {
+        "ms": 41738
+      },
+      "provenance": {
+        "source": "music/stage6/05_Leverage Retained.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 70.473 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.recovery-order.a": {
+      "url": "media/music/s6-recovery-order-a.mp3",
+      "audio": {
+        "ms": 43630
+      },
+      "provenance": {
+        "source": "music/stage6/04_Brandt_The Recovery Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 12.388 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.recovery-order.b": {
+      "url": "media/music/s6-recovery-order-b.mp3",
+      "audio": {
+        "ms": 43630
+      },
+      "provenance": {
+        "source": "music/stage6/04_Brandt_The Recovery Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 60.116 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.recovery-order.c": {
+      "url": "media/music/s6-recovery-order-c.mp3",
+      "audio": {
+        "ms": 43642
+      },
+      "provenance": {
+        "source": "music/stage6/04_Brandt_The Recovery Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 152.381 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.recovery-order.d": {
+      "url": "media/music/s6-recovery-order-d.mp3",
+      "audio": {
+        "ms": 43642
+      },
+      "provenance": {
+        "source": "music/stage6/04_Brandt_The Recovery Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 212.381 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.recovery-order.e": {
+      "url": "media/music/s6-recovery-order-e.mp3",
+      "audio": {
+        "ms": 30000
+      },
+      "provenance": {
+        "source": "music/stage6/04_Brandt_The Recovery Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "30 s from 268.0 s, faded out over 3 s; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.renewal-in-motion.brief": {
+      "url": "media/music/s6-renewal-in-motion-brief.mp3",
+      "audio": {
+        "ms": 34284
+      },
+      "provenance": {
+        "source": "music/stage6/01_Renewal in Motion.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 96.444 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.renewal-in-motion.intro": {
+      "url": "media/music/s6-renewal-in-motion-intro.mp3",
+      "audio": {
+        "ms": 40000
+      },
+      "provenance": {
+        "source": "music/stage6/01_Renewal in Motion.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 40 s, faded out over 3 s; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.renewal-in-motion.title": {
+      "url": "media/music/s6-renewal-in-motion-title.mp3",
+      "audio": {
+        "ms": 45708
+      },
+      "provenance": {
+        "source": "music/stage6/01_Renewal in Motion.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 12.167 s, the bar before blended into the last bar; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.sting.branch": {
+      "url": "media/music/s6-sting-branch.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage6/03_Freight Spine.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 223.132 s, under 3 s, faded; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.sting.checkpoint": {
+      "url": "media/music/s6-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage6/02_Across the New Bridge.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 143.546 s, under 3 s, faded; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.sting.corridor": {
+      "url": "media/music/s6-sting-corridor.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage6/02_Across the New Bridge.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 61.544 s, under 3 s, faded; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.sting.load": {
+      "url": "media/music/s6-sting-load.mp3",
+      "audio": {
+        "ms": 1805
+      },
+      "provenance": {
+        "source": "music/stage6/04_Brandt_The Recovery Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 133 BPM from the onset at 128.743 s, under 3 s, faded; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.sting.pressure": {
+      "url": "media/music/s6-sting-pressure.mp3",
+      "audio": {
+        "ms": 1804
+      },
+      "provenance": {
+        "source": "music/stage6/04_Brandt_The Recovery Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 133 BPM from the onset at 31.927 s, under 3 s, faded; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.sting.robot": {
+      "url": "media/music/s6-sting-robot.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage6/03_Freight Spine.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 123.135 s, under 3 s, faded; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage6.sting.shield": {
+      "url": "media/music/s6-sting-shield.mp3",
+      "audio": {
+        "ms": 1804
+      },
+      "provenance": {
+        "source": "music/stage6/04_Brandt_The Recovery Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 133 BPM from the onset at 176.924 s, under 3 s, faded; +2.3 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.storm.guide-them-home.danger": {
       "url": "media/music/sq-guide-them-home-danger.mp3",
       "audio": {
@@ -79041,6 +79755,48 @@
         ]
       }
     },
+    "robot.tieniu.drive": {
+      "url": "art/tieniu-drive.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 302,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 82,
+            "x1": 483,
+            "foot": 302
+          },
+          {
+            "x0": 93,
+            "y0": 84,
+            "x1": 483,
+            "foot": 302
+          },
+          {
+            "x0": 93,
+            "y0": 82,
+            "x1": 483,
+            "foot": 302
+          },
+          {
+            "x0": 93,
+            "y0": 80,
+            "x1": 483,
+            "foot": 302
+          }
+        ],
+        "w": 576,
+        "scale": 0.759
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S6-TIENIU-DRIVE_v2.png",
+        "tool": "Google Flow",
+        "edits": "75 %"
+      }
+    },
     "story.academy.f01-start": {
       "url": "art/shell/ac-f01-start.webp",
       "provenance": {
@@ -80532,6 +81288,245 @@
         "tool": "Codex image generation"
       }
     },
+    "story.stage6.brief": {
+      "url": "art/shell/s6-brief.webp",
+      "provenance": {
+        "source": "story/stage6/S6-BRIEF-coordination-room-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i00": {
+      "url": "art/shell/s6-i00.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I00-recovered-evidence-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i01": {
+      "url": "art/shell/s6-i01.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I01-bridge-protected-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i02": {
+      "url": "art/shell/s6-i02.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I02-microgrid-protected-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i03": {
+      "url": "art/shell/s6-i03.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I03-logistics-protected-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i04": {
+      "url": "art/shell/s6-i04.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I04-robot-bay-protected-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i05": {
+      "url": "art/shell/s6-i05.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I05-terminal-protected-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i06": {
+      "url": "art/shell/s6-i06.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I06-microgrid-stabilized-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i07": {
+      "url": "art/shell/s6-i07.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I07-old-helper-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.i08": {
+      "url": "art/shell/s6-i08.webp",
+      "provenance": {
+        "source": "story/stage6/S6-I08-repairs-underway-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lc01": {
+      "url": "art/shell/s6-lc01.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LC01-tomas-watches-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lc01-end": {
+      "url": "art/shell/s6-lc01-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LC01-tomas-watches-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lc02": {
+      "url": "art/shell/s6-lc02.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LC02-packet-intercepted-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lc02-end": {
+      "url": "art/shell/s6-lc02-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LC02-packet-intercepted-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lc03": {
+      "url": "art/shell/s6-lc03.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LC03-van-leaves-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lc03-end": {
+      "url": "art/shell/s6-lc03-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LC03-van-leaves-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lr01": {
+      "url": "art/shell/s6-lr01.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LR01-marshal-custody-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lr01-end": {
+      "url": "art/shell/s6-lr01-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LR01-marshal-custody-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lr02": {
+      "url": "art/shell/s6-lr02.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LR02-work-resumes-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lr02-end": {
+      "url": "art/shell/s6-lr02-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LR02-work-resumes-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lr03": {
+      "url": "art/shell/s6-lr03.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LR03-bridge-sunset-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lr03-end": {
+      "url": "art/shell/s6-lr03-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LR03-bridge-sunset-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lr04": {
+      "url": "art/shell/s6-lr04.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LR04-tomas-keeps-it-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.lr04-end": {
+      "url": "art/shell/s6-lr04-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-LR04-tomas-keeps-it-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.menu-bg": {
+      "url": "art/shell/menu-bg-s6.webp",
+      "provenance": {
+        "source": "story/stage6/S6-F01-bridge-dawn-title-loop-start-v1.png",
+        "tool": "Google Flow",
+        "edits": "the S6-F01 start still as the Stage 6 menu picture until the B12 key art (M36e)"
+      }
+    },
+    "story.stage6.rn01": {
+      "url": "art/shell/s6-rn01.webp",
+      "provenance": {
+        "source": "story/stage6/S6-RN01-morning-traffic-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.rn01-end": {
+      "url": "art/shell/s6-rn01-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-RN01-morning-traffic-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.rn02": {
+      "url": "art/shell/s6-rn02.webp",
+      "provenance": {
+        "source": "story/stage6/S6-RN02-district-wakes-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.rn02-end": {
+      "url": "art/shell/s6-rn02-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-RN02-district-wakes-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.rn03": {
+      "url": "art/shell/s6-rn03.webp",
+      "provenance": {
+        "source": "story/stage6/S6-RN03-helping-hands-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.rn03-end": {
+      "url": "art/shell/s6-rn03-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-RN03-helping-hands-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.rn04": {
+      "url": "art/shell/s6-rn04.webp",
+      "provenance": {
+        "source": "story/stage6/S6-RN04-three-warnings-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.rn04-end": {
+      "url": "art/shell/s6-rn04-end.webp",
+      "provenance": {
+        "source": "story/stage6/S6-RN04-three-warnings-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.title-loop": {
+      "url": "art/shell/s6-title-loop.webp",
+      "provenance": {
+        "source": "story/stage6/S6-F01-bridge-dawn-title-loop-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
     "story.storm.a-secure": {
       "url": "art/shell/sq-a-secure.webp",
       "provenance": {
@@ -80814,6 +81809,48 @@
       },
       "provenance": {
         "source": "vehicles/VEH-MR-CLINIC-STATES.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "vehicle.s6-cart.drive": {
+      "url": "art/s6-cart-drive.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 342,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 42,
+            "x1": 498,
+            "foot": 342
+          },
+          {
+            "x0": 78,
+            "y0": 49,
+            "x1": 498,
+            "foot": 342
+          },
+          {
+            "x0": 78,
+            "y0": 42,
+            "x1": 498,
+            "foot": 342
+          },
+          {
+            "x0": 78,
+            "y0": 42,
+            "x1": 498,
+            "foot": 342
+          }
+        ],
+        "w": 576,
+        "scale": 1.129
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S6-CART-DRIVE.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }

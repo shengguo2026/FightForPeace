@@ -58,8 +58,8 @@ function pilot(ids: string[]): (w: World) => FrameInput {
 }
 
 describe('M35a core goals: met by input, never by idling', () => {
-  test('rules m35c (M35b and M35c bumped them after M35a)', () => {
-    expect(RULES_VERSION).toBe('m35c');
+  test('rules m36a (M35b, M35c and M36a bumped them after M35a)', () => {
+    expect(RULES_VERSION).toBe('m36a');
   });
 
   test('idling meets none of the nine new goals', () => {

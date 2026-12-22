@@ -213,6 +213,34 @@ export function synthAmbience(ctx: BaseAudioContext, id: string): AudioBuffer {
       v = 0.18 * lp2;
       const k = (t * 0.5) % 1;
       v += 0.02 * (k > 0.3 && k < 0.36 ? 1 : 0) * Math.sin(2 * Math.PI * (700 + 200 * cyc(6)) * t);
+    } else if (kind === 'district') {
+      // M36a: the renewed district: a low traffic wash and an occasional far bell.
+      v = 0.2 * lp2 * (0.85 + 0.15 * cyc(1)) + 0.025 * Math.sin(2 * Math.PI * 70 * t);
+      const bell = (t * 0.5) % 1;
+      v += 0.01 * (bell < 0.05 ? 1 : 0) * Math.sin(2 * Math.PI * 1250 * t);
+    } else if (kind === 'bridge-wind') {
+      // M36a: wind over the new bridge with tyres passing on the deck.
+      v = 0.32 * lp * (0.7 + 0.3 * cyc(2)) + 0.03 * (1 + cyc(3)) * Math.sin(2 * Math.PI * 55 * t);
+    } else if (kind === 'solar-hum') {
+      // M36a: the inverter bank: a steady electrical hum with a high whine.
+      v =
+        0.1 * lp2 +
+        0.03 * Math.sin(2 * Math.PI * 100 * t) +
+        0.008 * (1 + 0.3 * cyc(4)) * Math.sin(2 * Math.PI * 2400 * t);
+    } else if (kind === 'logistics') {
+      // M36a: the logistics concourse: conveyors and a regular clack.
+      const clack = (t * 2) % 1;
+      v = 0.2 * lp2 + 0.03 * Math.sin(2 * Math.PI * 85 * t);
+      v += 0.05 * Math.exp(-clack * 50) * Math.sin(2 * Math.PI * 900 * t);
+    } else if (kind === 'maintenance') {
+      // M36a: the robot bay: servos sweeping up and down.
+      v =
+        0.15 * lp2 + 0.02 * (0.5 + 0.5 * cyc(2)) * Math.sin(2 * Math.PI * (320 + 80 * cyc(3)) * t);
+    } else if (kind === 'terminal') {
+      // M36a: the terminal room: fans and soft data ticks.
+      const tick = (t * 4) % 1;
+      v = 0.3 * lp * (1 + 0.1 * cyc(1));
+      v += 0.012 * (tick < 0.02 ? 1 : 0) * Math.sin(2 * Math.PI * 3000 * t);
     } else if (kind === 'night-yard') {
       const chirp = (t * 3) % 1;
       v += 0.015 * (chirp < 0.08 ? 1 : 0) * Math.sin(2 * Math.PI * 4200 * t);
