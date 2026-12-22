@@ -71846,6 +71846,7 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
       "push": 1536
     },
     "provision": null,
+    "carryMax": 1,
     "actions": [
       {
         "id": "concussion-throw",
@@ -87763,6 +87764,2231 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
         "tags": [],
         "links": [],
         "pose": "weapon.luo-baton.pose.weaponThrow.luobaton-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "aquaponic-broth-half",
+    "name": "Aquaponic Fish Broth (co-op portion)",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 20,
+      "meter": 0,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "aquaponic-broth-half-toss",
+        "name": "Aquaponic Fish Broth (co-op portion) Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.aquaponic-broth-half.pose.weaponThrow.aquaponic-broth-half-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "aquaponic-broth",
+    "name": "Aquaponic Fish Broth",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 40,
+      "meter": 0,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "aquaponic-broth-toss",
+        "name": "Aquaponic Fish Broth Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.aquaponic-broth.pose.weaponThrow.aquaponic-broth-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "barrier-post",
+    "name": "Barrier Post",
+    "class": "improvisedDebris",
+    "hands": 2,
+    "debris": "long",
+    "melee": true,
+    "integrity": {
+      "deflect": 0,
+      "max": 30,
+      "worn": 20,
+      "critical": 10,
+      "hit": 10,
+      "guard": 5,
+      "clash": 10,
+      "throw": 30
+    },
+    "gripResistance": 20,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 9,
+    "hazardDestructible": true,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2560,
+      "lift": 768,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "barrier-post-swing",
+        "name": "Barrier Post Swing",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 3840,
+          "w": 35840,
+          "y": 23040,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 55,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 40,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.barrier-post.pose.standing.barrier-post-swing"
+      },
+      {
+        "id": "barrier-post-throw",
+        "name": "Barrier Post Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          1
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 10,
+        "hitbox": {
+          "x": 0,
+          "w": 17920,
+          "y": 25600,
+          "h": 15360,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 45,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.barrier-post.pose.weaponThrow.barrier-post-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "cart-door",
+    "name": "Cart Door",
+    "class": "improvisedDebris",
+    "hands": 2,
+    "debris": "long",
+    "melee": true,
+    "integrity": {
+      "deflect": 0,
+      "max": 30,
+      "worn": 20,
+      "critical": 10,
+      "hit": 10,
+      "guard": 5,
+      "clash": 10,
+      "throw": 30
+    },
+    "gripResistance": 20,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 9,
+    "hazardDestructible": true,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2560,
+      "lift": 768,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "cart-door-swing",
+        "name": "Cart Door Swing",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 3840,
+          "w": 35840,
+          "y": 23040,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 55,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 40,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.cart-door.pose.standing.cart-door-swing"
+      },
+      {
+        "id": "cart-door-throw",
+        "name": "Cart Door Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          1
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 10,
+        "hitbox": {
+          "x": 0,
+          "w": 17920,
+          "y": 25600,
+          "h": 15360,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 45,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.cart-door.pose.weaponThrow.cart-door-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "compact-auto",
+    "name": "Compact Automatic",
+    "class": "firearm",
+    "hands": 2,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 4,
+      "max": 80,
+      "worn": 55,
+      "critical": 25,
+      "hit": 4,
+      "guard": 2,
+      "clash": 8,
+      "throw": 18
+    },
+    "gripResistance": 45,
+    "ammo": 24,
+    "fire": {
+      "defenseCost": 10
+    },
+    "pickup": 10,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2816,
+      "lift": 1024,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "auto-burst",
+        "name": "Controlled Burst",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          2,
+          4,
+          2,
+          4,
+          2
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 10240,
+          "w": 184320,
+          "y": 33280,
+          "h": 10240,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 75,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 18,
+        "starterProration": 25,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 37,
+        "pull": 0,
+        "ammo": 3,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 17,
+            "to": 30,
+            "forward": -384,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "committed",
+          "warnedLine"
+        ],
+        "links": [],
+        "pose": "weapon.compact-auto.pose.standing.auto-burst"
+      },
+      {
+        "id": "auto-burst-up",
+        "name": "Angled Burst (up)",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 3,
+        "startup": 16,
+        "active": [
+          2,
+          4,
+          2,
+          4,
+          2
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 10240,
+          "w": 163840,
+          "y": 48640,
+          "h": 23040,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 70,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 18,
+        "starterProration": 25,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 35,
+        "pull": 0,
+        "ammo": 3,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 17,
+            "to": 30,
+            "forward": -384,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "committed",
+          "warnedLine"
+        ],
+        "links": [],
+        "pose": "weapon.compact-auto.pose.standing.auto-burst-up"
+      },
+      {
+        "id": "auto-burst-down",
+        "name": "Angled Burst (down)",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 16,
+        "active": [
+          2,
+          4,
+          2,
+          4,
+          2
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 10240,
+          "w": 143360,
+          "y": 15360,
+          "h": 15360,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 70,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 18,
+        "starterProration": 25,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 35,
+        "pull": 0,
+        "ammo": 3,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 17,
+            "to": 30,
+            "forward": -384,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "committed",
+          "warnedLine"
+        ],
+        "links": [],
+        "pose": "weapon.compact-auto.pose.standing.auto-burst-down"
+      },
+      {
+        "id": "auto-stock",
+        "name": "Stock Strike",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 17,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 5120,
+          "w": 26880,
+          "y": 28160,
+          "h": 28160,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 24,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact",
+          "whenEmpty"
+        ],
+        "links": [],
+        "pose": "weapon.compact-auto.pose.standing.auto-stock"
+      },
+      {
+        "id": "auto-throw",
+        "name": "Automatic Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          1
+        ],
+        "recovery": 15,
+        "landing": false,
+        "blockstun": 13,
+        "hitbox": {
+          "x": 0,
+          "w": 20480,
+          "y": 25600,
+          "h": 15360,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 45,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1280,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.compact-auto.pose.weaponThrow.auto-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "fruit-gel-half",
+    "name": "Fruit-Energy Gel (co-op portion)",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 0,
+      "meter": 20,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "fruit-gel-half-toss",
+        "name": "Fruit-Energy Gel (co-op portion) Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.fruit-gel-half.pose.weaponThrow.fruit-gel-half-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "fruit-gel",
+    "name": "Fruit-Energy Gel",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 0,
+      "meter": 40,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "fruit-gel-toss",
+        "name": "Fruit-Energy Gel Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.fruit-gel.pose.weaponThrow.fruit-gel-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "greenhouse-wrap-half",
+    "name": "Greenhouse Vegetable Wrap (co-op portion)",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 125,
+      "defense": 0,
+      "meter": 0,
+      "eat": 40
+    },
+    "actions": [
+      {
+        "id": "greenhouse-wrap-half-toss",
+        "name": "Greenhouse Vegetable Wrap (co-op portion) Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.greenhouse-wrap-half.pose.weaponThrow.greenhouse-wrap-half-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "greenhouse-wrap",
+    "name": "Greenhouse Vegetable Wrap",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 250,
+      "defense": 0,
+      "meter": 0,
+      "eat": 40
+    },
+    "actions": [
+      {
+        "id": "greenhouse-wrap-toss",
+        "name": "Greenhouse Vegetable Wrap Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.greenhouse-wrap.pose.weaponThrow.greenhouse-wrap-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "polymer-panel",
+    "name": "Polymer Panel",
+    "class": "improvisedDebris",
+    "hands": 2,
+    "debris": "long",
+    "melee": true,
+    "integrity": {
+      "deflect": 0,
+      "max": 30,
+      "worn": 20,
+      "critical": 10,
+      "hit": 10,
+      "guard": 5,
+      "clash": 10,
+      "throw": 30
+    },
+    "gripResistance": 20,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 9,
+    "hazardDestructible": true,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2560,
+      "lift": 768,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "polymer-panel-swing",
+        "name": "Polymer Panel Swing",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 3840,
+          "w": 35840,
+          "y": 23040,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 40,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.polymer-panel.pose.standing.polymer-panel-swing"
+      },
+      {
+        "id": "polymer-panel-throw",
+        "name": "Polymer Panel Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          1
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 10,
+        "hitbox": {
+          "x": 0,
+          "w": 17920,
+          "y": 25600,
+          "h": 15360,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.polymer-panel.pose.weaponThrow.polymer-panel-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "restraint-bar",
+    "name": "Short Restraint Bar",
+    "class": "improvisedDebris",
+    "hands": 1,
+    "debris": "long",
+    "melee": true,
+    "integrity": {
+      "deflect": 0,
+      "max": 30,
+      "worn": 20,
+      "critical": 10,
+      "hit": 10,
+      "guard": 5,
+      "clash": 10,
+      "throw": 30
+    },
+    "gripResistance": 20,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 9,
+    "hazardDestructible": true,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2560,
+      "lift": 768,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "restraint-bar-swing",
+        "name": "Short Restraint Bar Swing",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 3840,
+          "w": 35840,
+          "y": 23040,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 40,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.restraint-bar.pose.standing.restraint-bar-swing"
+      },
+      {
+        "id": "restraint-bar-throw",
+        "name": "Short Restraint Bar Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          1
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 10,
+        "hitbox": {
+          "x": 0,
+          "w": 17920,
+          "y": 25600,
+          "h": 15360,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.restraint-bar.pose.weaponThrow.restraint-bar-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "tool-case-lid",
+    "name": "Tool-Case Lid",
+    "class": "improvisedDebris",
+    "hands": 1,
+    "debris": "light",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 10
+    },
+    "gripResistance": 20,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 9,
+    "hazardDestructible": true,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2560,
+      "lift": 768,
+      "consumed": true,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "tool-case-lid-throw",
+        "name": "Tool-Case Lid Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 8,
+        "hitbox": {
+          "x": 0,
+          "w": 12800,
+          "y": 25600,
+          "h": 12800,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 25,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 1280,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 2,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 12,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.tool-case-lid.pose.weaponThrow.tool-case-lid-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "village-meal-half",
+    "name": "Balanced Village Meal (co-op portion)",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 75,
+      "defense": 12,
+      "meter": 10,
+      "eat": 50,
+      "pantry": false
+    },
+    "actions": [
+      {
+        "id": "village-meal-half-toss",
+        "name": "Balanced Village Meal (co-op portion) Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.village-meal-half.pose.weaponThrow.village-meal-half-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "village-meal",
+    "name": "Balanced Village Meal",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 150,
+      "defense": 25,
+      "meter": 20,
+      "eat": 50,
+      "pantry": false
+    },
+    "actions": [
+      {
+        "id": "village-meal-toss",
+        "name": "Balanced Village Meal Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.village-meal.pose.weaponThrow.village-meal-toss"
       }
     ],
     "affinity": []
@@ -113458,6 +115684,1551 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "scenery": null,
     "objectives": null,
     "grade": null
+  },
+  {
+    "id": "lab-m36-bridge",
+    "name": "M36 Lab: Bridge Corridors",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 1300,
+            "z": 955,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2100,
+            "z": 955,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2400,
+            "z": 850,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3000,
+            "z": 850,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 3400,
+            "z": 745,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3900,
+            "z": 745,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 905,
+          "hw": 90,
+          "hd": 14,
+          "h": 90,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s6-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3300,
+          "z": 800,
+          "hw": 70,
+          "hd": 14,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "polymer-panel",
+          "tags": [
+            "s6-breaka-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 4300,
+          "z": 690,
+          "hw": 50,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-district-2"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "device": 0,
+          "kind": "s6-hijack",
+          "x": 1500,
+          "z": 720,
+          "tell": 300,
+          "start": 600,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 1,
+          "kind": "s6-overload",
+          "x": 2700,
+          "z": 720,
+          "tell": 300,
+          "start": 900,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 2,
+          "kind": "s6-relay",
+          "x": 3900,
+          "z": 720,
+          "tell": 300,
+          "start": 1200,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "district": {
+      "corridors": [
+        {
+          "id": "pedestrian",
+          "look": "walkers",
+          "zone": {
+            "x": 2400,
+            "z": 955,
+            "hw": 2300,
+            "hd": 40
+          },
+          "speed": 1.4,
+          "route": [
+            {
+              "x": 220,
+              "z": 955
+            },
+            {
+              "x": 4580,
+              "z": 955
+            }
+          ],
+          "wave": 0
+        },
+        {
+          "id": "civic",
+          "look": "minibus",
+          "zone": {
+            "x": 2400,
+            "z": 850,
+            "hw": 2300,
+            "hd": 45
+          },
+          "speed": 2.2,
+          "route": [
+            {
+              "x": 260,
+              "z": 850
+            },
+            {
+              "x": 4540,
+              "z": 850
+            }
+          ],
+          "wave": 1
+        },
+        {
+          "id": "response",
+          "look": "van",
+          "zone": {
+            "x": 2400,
+            "z": 745,
+            "hw": 2300,
+            "hd": 45
+          },
+          "speed": 2.6,
+          "route": [
+            {
+              "x": 260,
+              "z": 745
+            },
+            {
+              "x": 4540,
+              "z": 745
+            }
+          ],
+          "wave": 2
+        }
+      ],
+      "devices": [
+        {
+          "id": "s6.bridge.hijack-vehicle",
+          "x": 1500,
+          "z": 690,
+          "look": "s6-cart-3",
+          "tether": null,
+          "rig": -1
+        },
+        {
+          "id": "s6.bridge.lane-cabinet",
+          "x": 2700,
+          "z": 690,
+          "look": "s6-bridge-0",
+          "tether": null,
+          "rig": -1
+        },
+        {
+          "id": "s6.bridge.power-relay",
+          "x": 3900,
+          "z": 690,
+          "look": "s6-bridge-2",
+          "tether": null,
+          "rig": -1
+        }
+      ],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [],
+      "food": [
+        {
+          "weapon": "greenhouse-wrap",
+          "x": 900,
+          "z": 900
+        }
+      ]
+    }
+  },
+  {
+    "id": "lab-m36-solar",
+    "name": "M36 Lab: Solar Yard",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 3900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 4000,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 4100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 900,
+          "hw": 40,
+          "hd": 24,
+          "h": 70,
+          "thresholds": [
+            20,
+            40,
+            60
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-solar-4"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "name": "courier-jammer"
+        },
+        {
+          "x": 1000,
+          "z": 680,
+          "hw": 120,
+          "hd": 20,
+          "h": 160,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-solar-1"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        },
+        {
+          "x": 2900,
+          "z": 930,
+          "hw": 70,
+          "hd": 14,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "polymer-panel",
+          "tags": [
+            "s6-breaka-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "device": 0,
+          "kind": "s6-sabotage",
+          "x": 1300,
+          "z": 720,
+          "tell": 300,
+          "start": 600,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 1,
+          "kind": "s6-sabotage",
+          "x": 2300,
+          "z": 720,
+          "tell": 300,
+          "start": 900,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 2,
+          "kind": "s6-sabotage",
+          "x": 3300,
+          "z": 720,
+          "tell": 300,
+          "start": 1200,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "holds": [
+      {
+        "kind": "switch",
+        "id": "isolate-circuit",
+        "x": 1700,
+        "z": 740,
+        "need": 150,
+        "segments": 1,
+        "fallback": null,
+        "step": 1
+      },
+      {
+        "kind": "lever",
+        "id": "safe-inverters",
+        "x": 2700,
+        "z": 740,
+        "need": 180,
+        "segments": 1,
+        "fallback": null,
+        "step": 2
+      },
+      {
+        "kind": "switch",
+        "id": "confirm-load",
+        "x": 3700,
+        "z": 740,
+        "need": 240,
+        "segments": 1,
+        "fallback": null,
+        "step": 3
+      },
+      {
+        "kind": "isolate",
+        "id": "emergency-isolation",
+        "x": 500,
+        "z": 740,
+        "need": 120,
+        "segments": 1,
+        "fallback": null
+      }
+    ],
+    "district": {
+      "corridors": [],
+      "devices": [
+        {
+          "id": "s6.solar.inverter-bank",
+          "x": 1300,
+          "z": 690,
+          "look": "s6-solar-0",
+          "tether": null,
+          "rig": -1
+        },
+        {
+          "id": "s6.solar.battery-switch",
+          "x": 2300,
+          "z": 690,
+          "look": "s6-solar-2",
+          "tether": null,
+          "rig": -1
+        },
+        {
+          "id": "s6.solar.load-terminal",
+          "x": 3300,
+          "z": 690,
+          "look": "s6-solar-3",
+          "tether": null,
+          "rig": -1
+        }
+      ],
+      "jammer": 0,
+      "current": {
+        "team": 1
+      },
+      "cargo": [],
+      "carts": [],
+      "people": [
+        {
+          "who": "tang",
+          "x": 700,
+          "z": 720,
+          "speed": 1.5,
+          "route": [],
+          "zone": null
+        },
+        {
+          "who": "techa",
+          "x": 3800,
+          "z": 740,
+          "speed": 1.4,
+          "route": [
+            {
+              "x": 2600,
+              "z": 760
+            },
+            {
+              "x": 1700,
+              "z": 760
+            }
+          ],
+          "zone": {
+            "x": 3200,
+            "z": 820,
+            "hw": 700,
+            "hd": 220
+          }
+        }
+      ],
+      "food": [
+        {
+          "weapon": "aquaponic-broth",
+          "x": 900,
+          "z": 900
+        }
+      ]
+    }
+  },
+  {
+    "id": "lab-m36-concourse",
+    "name": "M36 Lab: Concourse Rigs, Carts and Cargo",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 1800,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3600,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [
+        {
+          "x": 1700,
+          "z": 950,
+          "hw": 110,
+          "hd": 22,
+          "h": 120
+        },
+        {
+          "x": 3900,
+          "z": 950,
+          "hw": 90,
+          "hd": 22,
+          "h": 110
+        }
+      ],
+      "breakables": [
+        {
+          "x": 1310,
+          "z": 700,
+          "hw": 50,
+          "hd": 18,
+          "h": 70,
+          "thresholds": [
+            20,
+            40,
+            60
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-logistics-3"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "name": "rig-hub"
+        },
+        {
+          "x": 2510,
+          "z": 700,
+          "hw": 50,
+          "hd": 18,
+          "h": 70,
+          "thresholds": [
+            20,
+            40,
+            60
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-logistics-3"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "name": "rig-console"
+        },
+        {
+          "x": 3710,
+          "z": 700,
+          "hw": 50,
+          "hd": 18,
+          "h": 70,
+          "thresholds": [
+            20,
+            40,
+            60
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-logistics-3"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "name": "rig-lane"
+        },
+        {
+          "x": 1000,
+          "z": 840,
+          "hw": 230,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-cart"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "cart-west",
+          "unbreakable": true
+        },
+        {
+          "x": 3400,
+          "z": 840,
+          "hw": 230,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-cart"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "cart-east",
+          "unbreakable": true
+        },
+        {
+          "x": 4600,
+          "z": 690,
+          "hw": 40,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-district-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "device": 0,
+          "kind": "s6-override",
+          "x": 1200,
+          "z": 760,
+          "tell": 360,
+          "start": 600,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 1,
+          "kind": "s6-override",
+          "x": 2400,
+          "z": 760,
+          "tell": 360,
+          "start": 900,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 2,
+          "kind": "s6-override",
+          "x": 3600,
+          "z": 760,
+          "tell": 360,
+          "start": 1200,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "role": "gunner",
+          "cargo": 0,
+          "kind": "s6-breach",
+          "x": 2300,
+          "z": 920,
+          "tell": 240,
+          "start": 1500,
+          "cooldown": 420,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "role": "gunner",
+          "cargo": 1,
+          "kind": "s6-breach",
+          "x": 4400,
+          "z": 920,
+          "tell": 240,
+          "start": 1800,
+          "cooldown": 420,
+          "kits": [
+            "recruit"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [
+        {
+          "id": "s6.concourse.charging-hub",
+          "x": 1200,
+          "z": 690,
+          "look": "s6-logistics-0",
+          "tether": {
+            "x": 1200,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": 0
+        },
+        {
+          "id": "s6.concourse.dispatch-console",
+          "x": 2400,
+          "z": 690,
+          "look": "s6-logistics-1",
+          "tether": {
+            "x": 2400,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": 1
+        },
+        {
+          "id": "s6.concourse.cargo-lane",
+          "x": 3600,
+          "z": 690,
+          "look": "s6-logistics-2",
+          "tether": {
+            "x": 3600,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": 2
+        }
+      ],
+      "jammer": -1,
+      "current": null,
+      "cargo": [
+        {
+          "group": 0,
+          "x": 1700,
+          "z": 960,
+          "look": "s6-cargo-0",
+          "zone": {
+            "x": 2300,
+            "z": 920,
+            "hw": 100,
+            "hd": 60
+          },
+          "lane": 0
+        },
+        {
+          "group": 1,
+          "x": 3900,
+          "z": 960,
+          "look": "s6-cargo-2",
+          "zone": {
+            "x": 4400,
+            "z": 920,
+            "hw": 100,
+            "hd": 60
+          },
+          "lane": 1
+        }
+      ],
+      "carts": [
+        {
+          "breakable": 3,
+          "x0": 500,
+          "x1": 2000,
+          "door": true
+        },
+        {
+          "breakable": 4,
+          "x0": 2700,
+          "x1": 4300,
+          "door": true
+        }
+      ],
+      "people": [
+        {
+          "who": "techb",
+          "x": 4500,
+          "z": 740,
+          "speed": 1.4,
+          "route": [
+            {
+              "x": 3000,
+              "z": 760
+            },
+            {
+              "x": 1800,
+              "z": 760
+            }
+          ],
+          "zone": {
+            "x": 3800,
+            "z": 820,
+            "hw": 800,
+            "hd": 220
+          }
+        }
+      ],
+      "food": [
+        {
+          "weapon": "fruit-gel",
+          "x": 700,
+          "z": 940
+        }
+      ]
+    }
+  },
+  {
+    "id": "lab-m36-terminal-devices",
+    "name": "M36 Lab: Terminal Record Devices",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 1800,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2800,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1850,
+          "z": 930,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-breakb-4"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3000,
+          "z": 680,
+          "hw": 70,
+          "hd": 20,
+          "h": 170,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-terminal-1"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "device": 0,
+          "kind": "s6-record",
+          "x": 1300,
+          "z": 760,
+          "tell": 360,
+          "start": 600,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 1,
+          "kind": "s6-record",
+          "x": 2400,
+          "z": 760,
+          "tell": 360,
+          "start": 900,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 2,
+          "kind": "s6-record",
+          "x": 3500,
+          "z": 760,
+          "tell": 360,
+          "start": 1200,
+          "cooldown": 360,
+          "kits": [
+            "recruit"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [
+        {
+          "id": "s6.terminal.archive-module",
+          "x": 1300,
+          "z": 690,
+          "look": "s6-terminal-0",
+          "tether": {
+            "x": 1300,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        },
+        {
+          "id": "s6.terminal.telemetry-export",
+          "x": 2400,
+          "z": 690,
+          "look": "s6-terminal-2",
+          "tether": {
+            "x": 2400,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        },
+        {
+          "id": "s6.terminal.recovery-log",
+          "x": 3500,
+          "z": 690,
+          "look": "s6-terminal-3",
+          "tether": {
+            "x": 3500,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        }
+      ],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [],
+      "food": []
+    }
+  },
+  {
+    "id": "lab-m36-arms",
+    "name": "M36 Lab: Automatic, Revolver and Grenade",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2800,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3100,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "compact-auto",
+          "x": 800,
+          "z": 880
+        },
+        {
+          "weapon": "compact-auto",
+          "x": 1000,
+          "z": 960,
+          "coop": true
+        },
+        {
+          "weapon": "six-round-sidearm",
+          "x": 1300,
+          "z": 880
+        },
+        {
+          "weapon": "m24-concussion",
+          "x": 1600,
+          "z": 880
+        },
+        {
+          "weapon": "m24-concussion",
+          "x": 1700,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "lab-m36-property",
+    "name": "M36 Lab: Breakables and Collateral Care",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 400,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 1500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2600,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 800,
+          "z": 700,
+          "hw": 90,
+          "hd": 14,
+          "h": 90,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s6-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1200,
+          "z": 940,
+          "hw": 70,
+          "hd": 14,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "polymer-panel",
+          "tags": [
+            "s6-breaka-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1600,
+          "z": 700,
+          "hw": 60,
+          "hd": 30,
+          "h": 100,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "restraint-bar",
+          "tags": [
+            "s6-breaka-4"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2000,
+          "z": 950,
+          "hw": 60,
+          "hd": 20,
+          "h": 160,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "tool-case-lid",
+          "tags": [
+            "s6-breakb-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2400,
+          "z": 700,
+          "hw": 60,
+          "hd": 20,
+          "h": 70,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-breakb-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2700,
+          "z": 950,
+          "hw": 70,
+          "hd": 14,
+          "h": 140,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "polymer-panel",
+          "tags": [
+            "s6-breakb-3"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3000,
+          "z": 700,
+          "hw": 50,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-breakb-4"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3300,
+          "z": 950,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "restraint-bar",
+          "tags": [
+            "s6-breakb-5"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1000,
+          "z": 680,
+          "hw": 120,
+          "hd": 20,
+          "h": 160,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-solar-0"
+          ],
+          "property": 1,
+          "cluster": 1,
+          "unbreakable": true
+        },
+        {
+          "x": 2200,
+          "z": 680,
+          "hw": 40,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-logistics-0"
+          ],
+          "property": 1,
+          "cluster": 2,
+          "unbreakable": true
+        },
+        {
+          "x": 3100,
+          "z": 680,
+          "hw": 70,
+          "hd": 20,
+          "h": 170,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-terminal-0"
+          ],
+          "property": 1,
+          "cluster": 3,
+          "unbreakable": true
+        },
+        {
+          "x": 4000,
+          "z": 840,
+          "hw": 230,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-cart"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "cart-yard",
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [
+        {
+          "breakable": 11,
+          "x0": 3600,
+          "x1": 4700,
+          "door": true
+        }
+      ],
+      "people": [],
+      "food": []
+    }
   }
 ];
 

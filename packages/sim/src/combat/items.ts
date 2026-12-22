@@ -1,5 +1,6 @@
 import { setAside } from './custody';
 import { objectivePickup, objectiveTaken, setDown } from '../shared/m34';
+import { carryAllowed } from '../shared/m36';
 import { armBlast, collectEvidence, detonate, eatProvision, walkOverFood } from '../shared/weapons';
 import { fx } from '../math/fixed';
 import { Cheat, heroCheat } from '../cheats/cheats';
@@ -77,6 +78,8 @@ export function pickupEligible(world: World, f: Fighter, item: Item): boolean {
   if (objective === false) return false;
   if (objective === undefined && WEAPONS[item.def]?.class === 'objective' && f.team !== 'hero')
     return false;
+  // M36b (§17.3): at most `carryMax` of one kind (one concussion grenade).
+  if (!carryAllowed(world, f, item.def)) return false;
   return item.reserveFor === 0 || item.reserveFor === f.id || world.frame >= item.reserveUntil;
 }
 

@@ -1,0 +1,97 @@
+# Compact automatic (Stage 6 spec §17.2, §35.2; M36b plan decision 9, review 26 check 10): a
+# finite two-handed firearm the heroes and the enemy Gunner share. One magazine of exact rounds
+# travels with the physical weapon (exact transfer on drop, disarm and pickup); there is no
+# reload and nothing refills it. A short controlled burst spends three rounds in three hits; the
+# angled bursts (up and down) are directional variants that spend from the same magazine and
+# never add rounds. Every burst shows its warned line for the whole startup, commits the holder
+# and ends in a recoil recovery (the shooter is pushed back), so it can never suppress without
+# pause. Empty, the neutral input is a stock strike (tag whenEmpty) and the weapon can be thrown.
+# Taken only with Grab (lesson T3). M36b candidates: magazine 24, burst 3, recovery 18 frames.
+id: compact-auto
+name: Compact Automatic
+class: firearm
+hands: 2
+ammo: 24
+fire: { defenseCost: 10 }
+integrity: { max: 80, worn: 55, critical: 25, hit: 4, guard: 2, clash: 8, throw: 18, deflect: 4 }
+gripResistance: 45
+pickup: 10
+throw:
+  speed: 11
+  lift: 4
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+actions:
+  - id: auto-burst
+    name: Controlled Burst
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 16, active: [2, 4, 2, 4, 2], recovery: 18, blockstun: 12 }
+    hitbox: { x: 40, w: 720, y: 130, h: 40, depth: 26 }
+    damage: 75
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 16, scale: 18, starter: 25, guard: 16 }
+    meter: 3
+    ammo: 3
+    tags: [warnedLine, committed]
+    moves:
+      - { from: 17, to: 30, forward: -1.5 }
+    note: Three rounds in three hits; the recoil recovery pushes the shooter back.
+
+  - id: auto-burst-up
+    name: Angled Burst (up)
+    category: standing
+    input: { context: neutral, dir: up }
+    frames: { startup: 16, active: [2, 4, 2, 4, 2], recovery: 18, blockstun: 12 }
+    hitbox: { x: 40, w: 640, y: 190, h: 90, depth: 26 }
+    damage: 70
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 16, scale: 18, starter: 25, guard: 16 }
+    meter: 3
+    ammo: 3
+    tags: [warnedLine, committed]
+    moves:
+      - { from: 17, to: 30, forward: -1.5 }
+    note: The burst angled up (at a jumping or raised target); the same three rounds.
+
+  - id: auto-burst-down
+    name: Angled Burst (down)
+    category: standing
+    input: { context: neutral, dir: down }
+    frames: { startup: 16, active: [2, 4, 2, 4, 2], recovery: 18, blockstun: 12 }
+    hitbox: { x: 40, w: 560, y: 60, h: 60, depth: 30 }
+    damage: 70
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 16, scale: 18, starter: 25, guard: 16 }
+    meter: 3
+    ammo: 3
+    tags: [warnedLine, committed]
+    moves:
+      - { from: 17, to: 30, forward: -1.5 }
+    note: The burst angled down (at a crouched or low target); the same three rounds.
+
+  - id: auto-stock
+    name: Stock Strike
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 17 }
+    hitbox: { x: 20, w: 105, y: 110, h: 110, depth: 34 }
+    damage: 50
+    reaction: { kind: knockback, hitstun: 24, push: 8 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    clash: heavy
+    tags: [whenEmpty, impact]
+    note: The empty automatic's strike; it replaces the burst once fewer than three rounds remain.
+
+  - id: auto-throw
+    name: Automatic Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 11, active: 1, recovery: 15, blockstun: 13 }
+    hitbox: { x: 0, w: 80, y: 100, h: 60, depth: 32 }
+    damage: 45
+    reaction: { kind: knockdown, hitstun: 30, push: 5, lift: 5 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    breakPower: 30
+    tags: [impact]

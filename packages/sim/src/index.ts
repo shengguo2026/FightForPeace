@@ -79,6 +79,8 @@ export * from './shared/m33state';
 export * from './shared/m33';
 export * from './shared/m34state';
 export * from './shared/m34';
+export * from './shared/m36';
+export * from './shared/m36state';
 export * from './objectives/convoy';
 export * from './combat/custody';
 export * from './objectives/grade';

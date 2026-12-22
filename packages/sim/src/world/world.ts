@@ -32,6 +32,8 @@ import { holdAll, stepM32, storyActor } from '../shared/m32';
 import { encodeM33 } from '../shared/m33state';
 import { type BikeRec, encodeM34 } from '../shared/m34state';
 import { applyBikes, stepM34 } from '../shared/m34';
+import { encodeM36 } from '../shared/m36state';
+import { denyYard, m36Join, stepM36 } from '../shared/m36';
 import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
 import { encodeObjectives, setupObjectives } from '../objectives/state';
@@ -170,6 +172,11 @@ export interface WorldOptions {
    * 2 reduced input). Replays carry it as a world option.
    */
   holdForm?: number;
+  /**
+   * M36b (Stage 6 §9): the pressure record's `yard_preparation_denied` (no jammer in the
+   * solar yard); used only by an arena with a district. Replays carry it as a world option.
+   */
+  yardDenied?: boolean;
   /**
    * M34b (§10.1): the bike record of the last mounted section; a pursuit starts its riders
    * from it (exact Stability, a lost bike stays lost). Replays carry it as a world option.
@@ -497,6 +504,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
     if (options.carried) ensureM32(world).carried = { ...options.carried };
     if (options.ledger && world.m33) world.m33.ledger = [...options.ledger];
     if (options.holdForm !== undefined && world.m34) world.m34.form = options.holdForm;
+    if (options.yardDenied) denyYard(world);
     // M25: the arena's protected units, evidence cases and hostile channels.
     setupObjectives(world, arena);
     return world;
@@ -624,6 +632,8 @@ function spawnHero(world: World, slot: number): void {
   world.bodies.sort((a, b) => a.id - b.id);
   // M31b: the arena's co-op items appear for the hero who joined.
   if (world.run && world.encounter) joinCoopItems(world);
+  // M36b: the district provisions become two owned half portions.
+  if (world.m36) m36Join(world);
 }
 
 /**
@@ -663,6 +673,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   if (world.m33) stepM33(world);
   // M34b: the clinic truck, Bai Jing, the rack, case carriers and hold interruptions.
   if (world.m34) stepM34(world);
+  // M36b: the Stage 6 district (corridors, people, carts, the jammer, Keep the Current).
+  if (world.m36) stepM36(world);
   stepBoss(world);
   // Team Attack: invitations, confirmations and the atomic commit, before anyone moves.
   stepTeam(world, inputs);
@@ -1014,6 +1026,8 @@ export function encodeWorld(world: World): Uint8Array {
   encodeM33(w, world);
   // M34b: Medicine Road convoy state, only when present.
   encodeM34(w, world);
+  // M36b: Stage 6 district state, only when present.
+  encodeM36(w, world);
   return w.bytes();
 }
 

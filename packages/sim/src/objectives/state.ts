@@ -38,6 +38,10 @@ export const HoldKind = {
   Lights: 7,
   Beacon: 8,
   Deliver: 9,
+  /** M36b (Stage 6 §10.2): the *Keep the Current* switch and lever steps, and the skip. */
+  Switch: 10,
+  Lever: 11,
+  Isolate: 12,
 } as const;
 
 /** Objective events for the HUD, captions and tests (the last one is kept). Never renumber. */

@@ -1,0 +1,28 @@
+# Tool-Case Lid (Stage 6 spec §18; M36b plan decision 8): a safe marked throwable that the empty crates and the tool cabinets (PROP-S6-BREAK-A) may
+# drop once when it breaks. Never glass, live battery parts, sharp electrical pieces or chemicals.
+# Improvised debris of the "light" profile. M36b candidates.
+id: tool-case-lid
+name: Tool-Case Lid
+class: improvisedDebris
+debris: light
+hands: 1
+integrity: { max: 10, worn: 8, critical: 4, hit: 0, guard: 0, clash: 0, throw: 10 }
+gripResistance: 20
+pickup: 9
+hazardDestructible: true
+throw:
+  speed: 10
+  lift: 3
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+  consumed: true
+actions:
+  - id: tool-case-lid-throw
+    name: Tool-Case Lid Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 8, active: 1, recovery: 12, blockstun: 8 }
+    hitbox: { x: 0, w: 50, y: 100, h: 50, depth: 30 }
+    damage: 25
+    reaction: { kind: stagger, hitstun: 20, push: 5 }
+    costs: { stun: 10, scale: 10 }
+    meter: 2

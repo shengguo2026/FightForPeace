@@ -12,6 +12,7 @@ throw:
   speed: 9
   lift: 6
   responses: [blockable, strikeDeflectable]
+carryMax: 1
 blast: { fuse: 45, hw: 160, hd: 90, damage: 30, defense: 25, stun: 40, push: 6 }
 actions:
   - id: concussion-throw

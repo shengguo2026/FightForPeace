@@ -1,6 +1,697 @@
 # M36 Stage 6 *The Price of Leverage* in the Combat Lab (plans
-# docs/superpowers/plans/2026-12-16-m36{b,c,d}-*.md). M36a creates this file empty; M36b adds
+# docs/superpowers/plans/2026-12-16-m36{b,c,d}-*.md). M36a created this file empty; M36b adds
 # the district rooms, M36c the crew, team, pursuit and robot rooms and M36d Hollis Brandt's.
 # Loaded after The Medicine Road (`STAGES_AFTER_M34`) and before Stage 6 (`STAGES_AFTER_M35`):
 # arena indices are encoded, so rooms only ever append here (lesson G1, review 26 check 16).
-arenas: []
+#
+# M36b (plan docs/superpowers/plans/2026-12-16-m36b-stage6-district-systems.md): the hostile side
+# is the Lab training actor (the recruit kit) with a channel action; `role:` names the record
+# writer it acts for (the Gunner for a Cargo Breach), so each system is proved on its own before
+# the real roles replace it in M36c. Pixels and frames at 60 Hz; Combat Lab candidates.
+#
+# Scenery tags `s6-<sheet>-<cell>` draw the B8 props (PROP-S6-BRIDGE, -SOLAR, -LOGISTICS, -CARGO,
+# -TERMINAL, -BREAK-A as `breaka`, -BREAK-B as `breakb`, -DISTRICT); `s6-cart` draws a utility
+# cart (VEH-S6-CART-STATES and its drive loop). `property` is the M33a protect class: protected
+# things never break (`unbreakable`) and a hero's hit on one is a Collateral Care incident;
+# `objective` (an override rig, the jammer) and `required` are exempt.
+arenas:
+  # --- Open the Crossing and Hold the Bridge Controls (§8.1, §8.2) --------------------------
+  - id: lab-m36-bridge
+    name: 'M36 Lab: Bridge Corridors'
+    area: bridge
+    width: 4800
+    heroX: 500
+    food: stage
+    district:
+      corridors:
+        - id: pedestrian
+          look: walkers
+          zone: { x: 2400, z: 955, hw: 2300, hd: 40 }
+          speed: 1.4
+          route: [{ x: 220, z: 955 }, { x: 4580, z: 955 }]
+          wave: 0
+        - id: civic
+          look: minibus
+          zone: { x: 2400, z: 850, hw: 2300, hd: 45 }
+          speed: 2.2
+          route: [{ x: 260, z: 850 }, { x: 4540, z: 850 }]
+          wave: 1
+        - id: response
+          look: van
+          zone: { x: 2400, z: 745, hw: 2300, hd: 45 }
+          speed: 2.6
+          route: [{ x: 260, z: 745 }, { x: 4540, z: 745 }]
+          wave: 2
+      devices:
+        - { id: s6.bridge.hijack-vehicle, x: 1500, z: 690, look: s6-cart-3 }
+        - { id: s6.bridge.lane-cabinet, x: 2700, z: 690, look: s6-bridge-0 }
+        - { id: s6.bridge.power-relay, x: 3900, z: 690, look: s6-bridge-2 }
+      food:
+        - { weapon: greenhouse-wrap, x: 900, z: 900 }
+    scenery:
+      breakables:
+        - {
+            x: 2000,
+            z: 905,
+            hw: 90,
+            hd: 14,
+            h: 90,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+          }
+        - {
+            x: 3300,
+            z: 800,
+            hw: 70,
+            hd: 14,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-2],
+            property: expendable,
+            fragment: polymer-panel,
+          }
+        - {
+            x: 4300,
+            z: 690,
+            hw: 50,
+            hd: 20,
+            h: 150,
+            thresholds: [400, 800, 1200],
+            tags: [s6-district-2],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: s6.bridge.hijack-vehicle,
+            kind: s6-hijack,
+            x: 1500,
+            z: 720,
+            tell: 300,
+            start: 600,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: s6.bridge.lane-cabinet,
+            kind: s6-overload,
+            x: 2700,
+            z: 720,
+            tell: 300,
+            start: 900,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: s6.bridge.power-relay,
+            kind: s6-relay,
+            x: 3900,
+            z: 720,
+            tell: 300,
+            start: 1200,
+            cooldown: 360,
+            kits: [recruit],
+          }
+    waves:
+      - enemies:
+          - { kit: recruit, x: 1300, z: 955 }
+          - { kit: recruit, x: 2100, z: 955, coop: true }
+      - enemies:
+          - { kit: recruit, x: 2400, z: 850 }
+          - { kit: recruit, x: 3000, z: 850, coop: true }
+      - enemies:
+          - { kit: recruit, x: 3400, z: 745 }
+          - { kit: recruit, x: 3900, z: 745, coop: true }
+
+  # --- False Maintenance and Keep the Current (§10.1, §10.2) --------------------------------
+  - id: lab-m36-solar
+    name: 'M36 Lab: Solar Yard'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    district:
+      devices:
+        - { id: s6.solar.inverter-bank, x: 1300, z: 690, look: s6-solar-0 }
+        - { id: s6.solar.battery-switch, x: 2300, z: 690, look: s6-solar-2 }
+        - { id: s6.solar.load-terminal, x: 3300, z: 690, look: s6-solar-3 }
+      jammer: courier-jammer
+      current: { team: 1 }
+      people:
+        - { who: tang, x: 700, z: 720 }
+        - {
+            who: techa,
+            x: 3800,
+            z: 740,
+            speed: 1.4,
+            route: [{ x: 2600, z: 760 }, { x: 1700, z: 760 }],
+            zone: { x: 3200, z: 820, hw: 700, hd: 220 },
+          }
+      food:
+        - { weapon: aquaponic-broth, x: 900, z: 900 }
+    holds:
+      - { kind: switch, id: isolate-circuit, x: 1700, z: 740, need: 150, step: 1 }
+      - { kind: lever, id: safe-inverters, x: 2700, z: 740, need: 180, step: 2 }
+      - { kind: switch, id: confirm-load, x: 3700, z: 740, need: 240, step: 3 }
+      - { kind: isolate, id: emergency-isolation, x: 500, z: 740, need: 120 }
+    scenery:
+      breakables:
+        - {
+            id: courier-jammer,
+            x: 2000,
+            z: 900,
+            hw: 40,
+            hd: 24,
+            h: 70,
+            thresholds: [20, 40, 60],
+            tags: [s6-solar-4],
+            property: objective,
+          }
+        - {
+            x: 1000,
+            z: 680,
+            hw: 120,
+            hd: 20,
+            h: 160,
+            thresholds: [400, 800, 1200],
+            tags: [s6-solar-1],
+            property: protected,
+            unbreakable: true,
+          }
+        - {
+            x: 2900,
+            z: 930,
+            hw: 70,
+            hd: 14,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-2],
+            property: expendable,
+            fragment: polymer-panel,
+          }
+    objectives:
+      channels:
+        - {
+            target: s6.solar.inverter-bank,
+            kind: s6-sabotage,
+            x: 1300,
+            z: 720,
+            tell: 300,
+            start: 600,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: s6.solar.battery-switch,
+            kind: s6-sabotage,
+            x: 2300,
+            z: 720,
+            tell: 300,
+            start: 900,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: s6.solar.load-terminal,
+            kind: s6-sabotage,
+            x: 3300,
+            z: 720,
+            tell: 300,
+            start: 1200,
+            cooldown: 360,
+            kits: [recruit],
+          }
+    waves:
+      - enemies:
+          - { kit: recruit, x: 2000, z: 820 }
+          - { kit: recruit, x: 2600, z: 900, coop: true }
+      # The interruption team: held until step 3 of Keep the Current starts.
+      - enemies:
+          - { kit: recruit, x: 3900, z: 820 }
+          - { kit: recruit, x: 4000, z: 920 }
+          - { kit: recruit, x: 4100, z: 760, coop: true }
+
+  # --- Break the Hijack and Secure the Freight Spine (§11.1, §11.2) -------------------------
+  - id: lab-m36-concourse
+    name: 'M36 Lab: Concourse Rigs, Carts and Cargo'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    district:
+      devices:
+        - {
+            id: s6.concourse.charging-hub,
+            x: 1200,
+            z: 690,
+            look: s6-logistics-0,
+            tether: { x: 1200, z: 760, hw: 150, hd: 80 },
+            rig: rig-hub,
+          }
+        - {
+            id: s6.concourse.dispatch-console,
+            x: 2400,
+            z: 690,
+            look: s6-logistics-1,
+            tether: { x: 2400, z: 760, hw: 150, hd: 80 },
+            rig: rig-console,
+          }
+        - {
+            id: s6.concourse.cargo-lane,
+            x: 3600,
+            z: 690,
+            look: s6-logistics-2,
+            tether: { x: 3600, z: 760, hw: 150, hd: 80 },
+            rig: rig-lane,
+          }
+      cargo:
+        - {
+            id: cargo.medical-pallet,
+            x: 1700,
+            z: 960,
+            look: s6-cargo-0,
+            zone: { x: 2300, z: 920, hw: 100, hd: 60 },
+            lane: 0,
+          }
+        - {
+            id: cargo.civil-cases,
+            x: 3900,
+            z: 960,
+            look: s6-cargo-2,
+            zone: { x: 4400, z: 920, hw: 100, hd: 60 },
+            lane: 1,
+          }
+      carts:
+        - { cart: cart-west, lane: [500, 2000] }
+        - { cart: cart-east, lane: [2700, 4300] }
+      people:
+        - {
+            who: techb,
+            x: 4500,
+            z: 740,
+            speed: 1.4,
+            route: [{ x: 3000, z: 760 }, { x: 1800, z: 760 }],
+            zone: { x: 3800, z: 820, hw: 800, hd: 220 },
+          }
+      food:
+        - { weapon: fruit-gel, x: 700, z: 940 }
+    scenery:
+      surfaces:
+        # The cargo groups are solid (immune to ordinary combat; only the breach writes them).
+        - { x: 1700, z: 950, hw: 110, hd: 22, h: 120 }
+        - { x: 3900, z: 950, hw: 90, hd: 22, h: 110 }
+      breakables:
+        - {
+            id: rig-hub,
+            x: 1310,
+            z: 700,
+            hw: 50,
+            hd: 18,
+            h: 70,
+            thresholds: [20, 40, 60],
+            tags: [s6-logistics-3],
+            property: objective,
+          }
+        - {
+            id: rig-console,
+            x: 2510,
+            z: 700,
+            hw: 50,
+            hd: 18,
+            h: 70,
+            thresholds: [20, 40, 60],
+            tags: [s6-logistics-3],
+            property: objective,
+          }
+        - {
+            id: rig-lane,
+            x: 3710,
+            z: 700,
+            hw: 50,
+            hd: 18,
+            h: 70,
+            thresholds: [20, 40, 60],
+            tags: [s6-logistics-3],
+            property: objective,
+          }
+        - {
+            id: cart-west,
+            x: 1000,
+            z: 840,
+            hw: 230,
+            hd: 30,
+            h: 150,
+            thresholds: [80, 160, 240],
+            tags: [s6-cart],
+            property: expendable,
+            unbreakable: true,
+          }
+        - {
+            id: cart-east,
+            x: 3400,
+            z: 840,
+            hw: 230,
+            hd: 30,
+            h: 150,
+            thresholds: [80, 160, 240],
+            tags: [s6-cart],
+            property: expendable,
+            unbreakable: true,
+          }
+        - {
+            x: 4600,
+            z: 690,
+            hw: 40,
+            hd: 20,
+            h: 110,
+            thresholds: [400, 800, 1200],
+            tags: [s6-district-4],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: s6.concourse.charging-hub,
+            kind: s6-override,
+            x: 1200,
+            z: 760,
+            tell: 360,
+            start: 600,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: s6.concourse.dispatch-console,
+            kind: s6-override,
+            x: 2400,
+            z: 760,
+            tell: 360,
+            start: 900,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: s6.concourse.cargo-lane,
+            kind: s6-override,
+            x: 3600,
+            z: 760,
+            tell: 360,
+            start: 1200,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: cargo.medical-pallet,
+            kind: s6-breach,
+            x: 2300,
+            z: 920,
+            tell: 240,
+            start: 1500,
+            cooldown: 420,
+            kits: [recruit],
+            role: gunner,
+          }
+        - {
+            target: cargo.civil-cases,
+            kind: s6-breach,
+            x: 4400,
+            z: 920,
+            tell: 240,
+            start: 1800,
+            cooldown: 420,
+            kits: [recruit],
+            role: gunner,
+          }
+    waves:
+      - enemies:
+          - { kit: recruit, x: 1800, z: 760 }
+          - { kit: recruit, x: 3000, z: 900 }
+          - { kit: recruit, x: 3600, z: 800, coop: true }
+
+  # --- Preserve the Record: the three record devices (§14.2) --------------------------------
+  - id: lab-m36-terminal-devices
+    name: 'M36 Lab: Terminal Record Devices'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    district:
+      devices:
+        - {
+            id: s6.terminal.archive-module,
+            x: 1300,
+            z: 690,
+            look: s6-terminal-0,
+            tether: { x: 1300, z: 760, hw: 150, hd: 80 },
+          }
+        - {
+            id: s6.terminal.telemetry-export,
+            x: 2400,
+            z: 690,
+            look: s6-terminal-2,
+            tether: { x: 2400, z: 760, hw: 150, hd: 80 },
+          }
+        - {
+            id: s6.terminal.recovery-log,
+            x: 3500,
+            z: 690,
+            look: s6-terminal-3,
+            tether: { x: 3500, z: 760, hw: 150, hd: 80 },
+          }
+    scenery:
+      breakables:
+        - {
+            x: 1850,
+            z: 930,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s6-breakb-4],
+            property: expendable,
+          }
+        - {
+            x: 3000,
+            z: 680,
+            hw: 70,
+            hd: 20,
+            h: 170,
+            thresholds: [400, 800, 1200],
+            tags: [s6-terminal-1],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: s6.terminal.archive-module,
+            kind: s6-record,
+            x: 1300,
+            z: 760,
+            tell: 360,
+            start: 600,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: s6.terminal.telemetry-export,
+            kind: s6-record,
+            x: 2400,
+            z: 760,
+            tell: 360,
+            start: 900,
+            cooldown: 360,
+            kits: [recruit],
+          }
+        - {
+            target: s6.terminal.recovery-log,
+            kind: s6-record,
+            x: 3500,
+            z: 760,
+            tell: 360,
+            start: 1200,
+            cooldown: 360,
+            kits: [recruit],
+          }
+    waves:
+      - enemies:
+          - { kit: recruit, x: 1800, z: 800 }
+          - { kit: recruit, x: 2800, z: 900 }
+          - { kit: recruit, x: 3300, z: 820, coop: true }
+
+  # --- Weapons for any look (§17, §35.2) ----------------------------------------------------
+  - id: lab-m36-arms
+    name: 'M36 Lab: Automatic, Revolver and Grenade'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    scenery:
+      items:
+        - { weapon: compact-auto, x: 800, z: 880 }
+        - { weapon: compact-auto, x: 1000, z: 960, coop: true }
+        - { weapon: six-round-sidearm, x: 1300, z: 880 }
+        - { weapon: m24-concussion, x: 1600, z: 880 }
+        - { weapon: m24-concussion, x: 1700, z: 960 }
+    waves:
+      - enemies:
+          - { kit: recruit, x: 2400, z: 820 }
+          - { kit: recruit, x: 2800, z: 920 }
+          - { kit: recruit, x: 3100, z: 780, coop: true }
+
+  # --- Breakables, safe throwables and Collateral Care (§18) --------------------------------
+  - id: lab-m36-property
+    name: 'M36 Lab: Breakables and Collateral Care'
+    area: courtyard
+    width: 4800
+    heroX: 400
+    food: stage
+    district:
+      carts:
+        - { cart: cart-yard, lane: [3600, 4700] }
+    scenery:
+      breakables:
+        - {
+            x: 800,
+            z: 700,
+            hw: 90,
+            hd: 14,
+            h: 90,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+          }
+        - {
+            x: 1200,
+            z: 940,
+            hw: 70,
+            hd: 14,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-2],
+            property: expendable,
+            fragment: polymer-panel,
+          }
+        - {
+            x: 1600,
+            z: 700,
+            hw: 60,
+            hd: 30,
+            h: 100,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-4],
+            property: expendable,
+            fragment: restraint-bar,
+          }
+        - {
+            x: 2000,
+            z: 950,
+            hw: 60,
+            hd: 20,
+            h: 160,
+            thresholds: [40, 80, 120],
+            tags: [s6-breakb-0],
+            property: expendable,
+            fragment: tool-case-lid,
+          }
+        - {
+            x: 2400,
+            z: 700,
+            hw: 60,
+            hd: 20,
+            h: 70,
+            thresholds: [40, 80, 120],
+            tags: [s6-breakb-2],
+            property: expendable,
+          }
+        - {
+            x: 2700,
+            z: 950,
+            hw: 70,
+            hd: 14,
+            h: 140,
+            thresholds: [40, 80, 120],
+            tags: [s6-breakb-3],
+            property: expendable,
+            fragment: polymer-panel,
+          }
+        - {
+            x: 3000,
+            z: 700,
+            hw: 50,
+            hd: 20,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s6-breakb-4],
+            property: expendable,
+          }
+        - {
+            x: 3300,
+            z: 950,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s6-breakb-5],
+            property: expendable,
+            fragment: restraint-bar,
+          }
+        # The protected list (§18): immune, and a hero's hit is an avoidable incident.
+        - {
+            x: 1000,
+            z: 680,
+            hw: 120,
+            hd: 20,
+            h: 160,
+            thresholds: [400, 800, 1200],
+            tags: [s6-solar-0],
+            property: protected,
+            unbreakable: true,
+            cluster: 1,
+          }
+        - {
+            x: 2200,
+            z: 680,
+            hw: 40,
+            hd: 20,
+            h: 150,
+            thresholds: [400, 800, 1200],
+            tags: [s6-logistics-0],
+            property: protected,
+            unbreakable: true,
+            cluster: 2,
+          }
+        - {
+            x: 3100,
+            z: 680,
+            hw: 70,
+            hd: 20,
+            h: 170,
+            thresholds: [400, 800, 1200],
+            tags: [s6-terminal-0],
+            property: protected,
+            unbreakable: true,
+            cluster: 3,
+          }
+        - {
+            id: cart-yard,
+            x: 4000,
+            z: 840,
+            hw: 230,
+            hd: 30,
+            h: 150,
+            thresholds: [80, 160, 240],
+            tags: [s6-cart],
+            property: expendable,
+            unbreakable: true,
+          }
+    waves:
+      - enemies:
+          - { kit: recruit, x: 1500, z: 820 }
+          - { kit: recruit, x: 2600, z: 860 }
+          - { kit: recruit, x: 3000, z: 820, coop: true }

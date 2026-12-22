@@ -36,6 +36,19 @@ import {
   repairWindow,
 } from '../shared/m34';
 import { gangBusy, gangChannel } from '../shared/m34gang';
+import {
+  districtChannel,
+  m36Busy,
+  m36ChannelCheck,
+  m36ChannelDone,
+  m36ChannelOffered,
+  m36ChannelSpot,
+  m36ChannelStart,
+  m36ChannelStopped,
+  m36ChannelTarget,
+  m36Reconnect,
+  m36TargetLocked,
+} from '../shared/m36';
 import { livingHeroes } from '../enemies/data';
 import {
   CaseState,
@@ -86,6 +99,8 @@ function targetLocked(world: World, i: number): boolean {
   if (d.asset !== undefined || d.zone !== undefined) return m33TargetLocked(world, d);
   // M34b: the truck once Damaged or its frame repaired (§32.3); no Secured case left.
   if (gangChannel(d)) return m34TargetLocked(world, d);
+  // M36b: a device once its completion is written or its rig broken; cargo once Damaged.
+  if (districtChannel(d)) return m36TargetLocked(world, d);
   return d.unit
     ? (o.units[d.target]?.locked ?? true)
     : (o.cases[d.target]?.state ?? CaseState.Sealed) === CaseState.Sealed;
@@ -124,6 +139,12 @@ function complete(world: World, i: number): void {
   const actor = c.actor;
   c.phase = ChannelPhase.Done;
   release(c);
+  // M36b: one ledger step for the device's asset, or the Cargo Breach (Damaged, one round).
+  if (districtChannel(d)) {
+    m36ChannelDone(world, d, actor);
+    objectiveLog(world, ObjEvent.ChannelDone, i, actor);
+    return;
+  }
   // M34b: the warned vehicle impact (Damaged) or the snatch (Displaced, in the actor's hands).
   // M34c: a barrier rebuilt or a loose one hauled; both may come again after the cooldown.
   if (gangChannel(d)) {
@@ -221,11 +242,22 @@ export function stepChannels(world: World): void {
     const d = defs.channels[i]!;
     if (c.phase === ChannelPhase.Approach || c.phase === ChannelPhase.Working) {
       const f = world.bodies.find((b) => b.id === c.actor);
-      const ok = !!f && !f.ko && WORKING_STATES.includes(f.state) && !nonCombatant(f);
+      // M36b: a tethered device pauses while its channeller reels or stands outside the area,
+      // and ends when the channeller is downed (local connection, §11.1).
+      const check =
+        world.m36 && districtChannel(d) && c.phase === ChannelPhase.Working
+          ? m36ChannelCheck(world, i, d, f)
+          : null;
+      const ok =
+        check !== null
+          ? check !== 'end'
+          : !!f && !f.ko && WORKING_STATES.includes(f.state) && !nonCombatant(f);
       if (!ok) {
         if (c.phase === ChannelPhase.Working) {
           // M33a: an interrupted commit disables its asset for good.
           if (d.asset !== undefined) assetInterrupted(world, d.asset);
+          // M36b: a breach's interruption is counted; a device's end is logged.
+          if (world.m36 && districtChannel(d)) m36ChannelStopped(world, d);
           c.stops += 1;
           c.readyAt = world.frame + d.cooldown;
           objectiveLog(world, ObjEvent.ChannelStopped, i, c.actor);
@@ -236,6 +268,11 @@ export function stepChannels(world: World): void {
         return;
       }
       if (c.phase !== ChannelPhase.Working) return;
+      if (check === 'pause') {
+        if (!c.paused) objectiveLog(world, ObjEvent.ChannelPaused, i);
+        c.paused = true;
+        return;
+      }
       if (i === paused) {
         if (!c.paused) objectiveLog(world, ObjEvent.ChannelPaused, i);
         c.paused = true;
@@ -254,6 +291,8 @@ export function stepChannels(world: World): void {
     if (gangChannel(d) && gangBusy(world, d)) return;
     // M33a (§10.3): at most one Reedwater channel at a time solo, two in co-op.
     if ((d.asset !== undefined || d.zone !== undefined) && reedwaterBusy(world)) return;
+    // M36b (§16): the district budget, a breach per lane, and the warning spacing.
+    if (world.m36 && districtChannel(d) && m36Busy(world, i)) return;
     const busy = new Set(o.channels.map((x) => x.actor));
     let best: Fighter | null = null;
     let bestD = 0;
@@ -269,6 +308,7 @@ export function stepChannels(world: World): void {
     c.phase = ChannelPhase.Approach;
     c.actor = best.id;
     c.progress = 0;
+    if (world.m36 && districtChannel(d)) m36ChannelOffered(world);
   });
 }
 
@@ -289,6 +329,22 @@ export function stepHostileChannel(world: World, f: Fighter, prof: EnemyProfile)
   const c = o.channels[i]!;
   // M34b: against the truck or its rack the spot rides with the truck.
   const med = gangChannel(d) ? m34ChannelSpot(world, d) : null;
+  // M36b: a device's spot beside it, a breach's inside its firing position.
+  const s6 = world.m36 && districtChannel(d) ? m36ChannelSpot(world, d) : null;
+  if (s6) {
+    if (c.phase === ChannelPhase.Approach) {
+      if (!walkTo(f, prof, s6.x, s6.z, SPOT_X, SPOT_Z)) return true;
+      c.phase = ChannelPhase.Working;
+      c.progress = 0;
+      objectiveLog(world, ObjEvent.ChannelStart, i, f.id);
+      m36ChannelStart(world, d, f.id);
+    } else if (m36Reconnect(world, f, prof, d)) return true;
+    f.vx = 0;
+    f.vz = 0;
+    f.state = MoveState.Idle;
+    face(f, m36ChannelTarget(world, d));
+    return true;
+  }
   const tx = med
     ? med.x
     : d.asset !== undefined || d.zone !== undefined
