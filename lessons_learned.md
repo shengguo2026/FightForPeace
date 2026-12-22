@@ -1033,6 +1033,11 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** a knocked-out hero or partner restarts the room after two seconds, keeping the goals met.
 - **Rule:** run every lesson with every hero it offers; a failure with one hero is a design problem, not bad luck.
 
+### AH5 · An online lobby loads the match's pictures, not the game's
+
+- **What happened:** the M12 Stage 1 two-game test kept failing with one guest resync. A long-task probe showed why: each game loaded every sprite sheet for online play (about 1.3 gigapixels of textures), and as the stage started both games lost their WebGL context; the restore held each page for about 35 s, the link dropped, the guest was promoted, then demoted when it came back. The same happened on main on a slower computer.
+- **Rule:** the network lobby loads `stagePlan(stage, heroes)` (artPlan.ts: both heroes and every beat of the chosen stage, under a fifth of every sheet for Stage 1) and Ready waits for it (onlineArt.ts). This replaces AG4's `OFFLINE_ONLY` list.
+
 ## AI · Found while hardening Release 2 (M35c)
 
 ### AI1 · A stall detector must see the work a hero does with objects

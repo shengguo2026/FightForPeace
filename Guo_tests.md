@@ -3386,6 +3386,27 @@ Open `http://localhost:5173/` with your own profile. Keys as before: move **W A 
 
 Write down any text that shows a key such as `m35b.…` or `academy.…`, any lesson you could not finish with a hero it offers, and any place where the partner gets in your way.
 
+## M35a follow-up: online play loads only the chosen stage's pictures
+
+Branch `claude/project-thread-g7d1ue` (after the merge: `main`). Two games on one PC (or two PCs on the same network).
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-g7d1ue
+git pull
+pnpm install
+pnpm dev
+```
+
+### Test steps
+
+1. **Host and Connect at once:** open Play → Wi-Fi. *Host* and *Connect* can be pressed straight away (no "Loading art…" wait on this screen any more).
+2. **Ready waits for the pictures:** host a room in one window and join it from a second one. In the lobby each player's Ready button says "Loading art…" for a moment, then *Not ready*; it can be pressed once the pictures are in.
+3. **A new hero clears readiness:** press Ready on the guest, then pick another hero on the host. The guest's Ready drops back while the new hero's pictures load, and can be pressed again once they are in.
+4. **The match starts smoothly:** both ready, Stage 1 starts in both windows with no long freeze, and both heroes walk together without "Reconnecting".
+5. **Another stage:** with Stage 2 or later open on the host, pick it in the lobby, get ready and play a little: enemies and backdrops show without a pause in the middle of the fight.
+
 ## M35c · Release 2 (0.35.2)
 
 What's new: 0.35.2 is **Release 2**, the portable zip with Stages 1–5 (the Stage 5 Chronicle, Canonical Replay and Remix), *Storm over Qinglan*, *No Escape at Reedwater* and *The Medicine Road* on the Mission Hub, Lin Lan and the full Academy. Nothing new to play: this milestone hardens and checks what is there. The manifest and both readmes name Release 2; five new golden replays; profiles saved by Release 1 (0.30.0) and by 0.33.2 load with everything kept; sweeps over every Release 2 beat at every difficulty; the zip's size is printed and watched. Acceptance record: `docs/review/41-release2-acceptance.md` (no Critical or High defect; three findings for you, steps 1 and 12).
