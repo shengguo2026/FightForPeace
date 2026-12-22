@@ -11,7 +11,8 @@ import {
 import { difficultyName, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
 import { PLAYER_COLORS, PromptText } from '../../ui/InputPrompt';
 import { DEFAULT_ROOM_PORT } from '../../net/netplay';
-import { onlineArt } from '../../scenes/onlineArt';
+import { onlineArt, wantOnlineArt } from '../../scenes/onlineArt';
+import { stagePlan } from '../../scenes/artPlan';
 import { PICKER_ROSTER, type Shell } from '../shell';
 import { useNav } from '../hooks';
 import { missionName } from './MissionHub';
@@ -53,11 +54,6 @@ export function WifiScreen({ shell }: { shell: Shell }) {
   const [address, setAddress] = useState(() => localStorage.getItem('ffp.wifi.address') ?? '');
   const [port, setPort] = useState(String(DEFAULT_ROOM_PORT));
   const [code, setCode] = useState('');
-  // Online play: every sheet loads before this computer hosts or joins (onlineArt.ts).
-  useLayoutEffect(() => {
-    onlineArt.wanted.value = true;
-  }, []);
-  const artIn = onlineArt.ready.value;
   const back = () => {
     if (status !== 'idle') net.leave();
     else if (joining) setJoining(false);
@@ -170,11 +166,9 @@ export function WifiScreen({ shell }: { shell: Shell }) {
               label={
                 status === 'joining'
                   ? t('wifi.joining')
-                  : artIn
-                    ? t('wifi.connect')
-                    : t('net.loadingArt')
+                  : t('wifi.connect')
               }
-              disabled={status === 'joining' || !artIn || !address.trim() || !code.trim()}
+              disabled={status === 'joining' || !address.trim() || !code.trim()}
               onPress={join}
               testId="wifi-connect"
             />
@@ -184,9 +178,8 @@ export function WifiScreen({ shell }: { shell: Shell }) {
           <>
             <ErrorLine shell={shell} />
             <Button
-              label={artIn ? t('wifi.host') : t('net.loadingArt')}
+              label={t('wifi.host')}
               detail={t('wifi.hostDetail')}
-              disabled={!artIn}
               onPress={() => void net.host()}
               autofocus
               testId="wifi-host"
@@ -225,6 +218,17 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
   useLayoutEffect(() => {
     if (status !== 'lobby' && status !== 'playing') shell.go('wifi');
   }, [status]);
+  // Online play: the match's pictures load in the lobby, and Ready waits for them
+  // (onlineArt.ts). An unknown stage keeps no plan, so its pictures load as drawn.
+  const heroes = lobby?.players.map((p) => p?.hero).filter((h): h is string => !!h) ?? [];
+  const plan = lobby ? stagePlan(lobby.stage, heroes) : null;
+  useLayoutEffect(() => wantOnlineArt(plan), [plan?.families.join(), plan?.areas.join()]);
+  const artIn = plan === null || onlineArt.ready.value;
+  const ownReady = lobby?.players[net.localSlot]?.ready ?? false;
+  // New pictures to load (the partner picked another hero): not ready until they are in.
+  useLayoutEffect(() => {
+    if (!artIn && ownReady) net.setReady(false);
+  }, [artIn, ownReady]);
   if (status !== 'lobby' || !lobby) return null;
   const own = shell.active.value;
   const stages = own
@@ -285,7 +289,10 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
             )}
             {mine ? (
               <Button
-                label={p.ready ? `✓ ${t('net.ready')}` : t('net.notReady')}
+                label={
+                  p.ready ? `✓ ${t('net.ready')}` : artIn ? t('net.notReady') : t('net.loadingArt')
+                }
+                disabled={!p.ready && !artIn}
                 onPress={() => net.setReady(!p.ready)}
                 testId="net-ready"
               />

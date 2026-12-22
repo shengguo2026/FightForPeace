@@ -260,3 +260,22 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
       id.startsWith('s5-'))
   );
 }
+
+/**
+ * M35a follow-up: the pictures an online match on `stage` (a STAGES id) can draw with these
+ * heroes, from any beat (a rejoin or a host handover may land anywhere in the run). Null when
+ * the id names no stage.
+ */
+export function stagePlan(stage: string, heroes: readonly string[]): ArtPlan | null {
+  const index = STAGES.findIndex((s) => s.id === stage);
+  const def = STAGES[index];
+  if (!def) return null;
+  const families = new Set<string>();
+  const areas = new Set<string>();
+  for (let beat = 0; beat < def.beats.length; beat += 1) {
+    const plan = artPlan({ run: { stage: index, beat }, encounter: null, heroes });
+    for (const f of plan.families) families.add(f);
+    for (const a of plan.areas) areas.add(a);
+  }
+  return { families: [...families].sort(), areas: [...areas].sort() };
+}

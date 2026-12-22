@@ -1,7 +1,7 @@
 import { ARENAS, CORRIDORS, ROOMS, STAGES } from '@ffp/sim';
 import { AssetRegistry } from '../../packages/platform/src/index';
 import { describe, expect, test } from 'vitest';
-import { artPlan, familyOf, reachableBeats } from '../../apps/game/src/scenes/artPlan';
+import { artPlan, familyOf, reachableBeats, stagePlan } from '../../apps/game/src/scenes/artPlan';
 import {
   CALM_FRAMES,
   LoadGate,
@@ -70,6 +70,35 @@ describe('artPlan', () => {
       families: ['hero.fire'],
       areas: [],
     });
+  });
+});
+
+describe('stagePlan (online lobby, M35a follow-up)', () => {
+  // Every sheet in the game was about 1.3 gigapixels of textures per game: two games on one
+  // computer lost their WebGL context as an online stage started (lessons_learned.md AG5).
+  const pixels = (families: Iterable<string>) => {
+    const want = new Set(families);
+    let total = 0;
+    for (const s of assets.sheets())
+      if (want.has(familyOf(s.id)))
+        total += (s.sheet.w ?? s.sheet.cell) * s.sheet.cols * s.sheet.cell * s.sheet.rows;
+    return total;
+  };
+  test('covers every beat of the stage and only real art; an unknown stage has no plan', () => {
+    STAGES.forEach((stage, i) => {
+      const plan = stagePlan(stage.id, HEROES)!;
+      for (let beat = 0; beat < stage.beats.length; beat += 1)
+        for (const f of artPlan({ run: { stage: i, beat }, encounter: null, heroes: HEROES })
+          .families)
+          expect(plan.families, `${stage.id} beat ${beat}`).toContain(f);
+      for (const f of plan.families)
+        expect(FAMILIES.has(f) || f.endsWith('.mr') || f.endsWith('.s3'), f).toBe(true);
+    });
+    expect(stagePlan('nowhere', HEROES)).toBeNull();
+  });
+  test('Stage 1 online loads under a fifth of every sheet in the game', () => {
+    const plan = stagePlan('stage1', HEROES)!;
+    expect(pixels(plan.families)).toBeLessThan(pixels(FAMILIES) / 5);
   });
 });
 

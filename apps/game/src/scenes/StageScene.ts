@@ -484,9 +484,12 @@ export class StageScene extends Phaser.Scene {
   private drawFrame(time: number): void {
     this.applyRenderScale(this.opts.quality?.() ?? 'high');
     this.art.beginFrame();
-    if (onlineArt.wanted.value && !onlineArt.ready.value) {
-      this.art.requestAll();
-      if (this.art.allReady) onlineArt.ready.value = true;
+    const online = onlineArt.plan.value;
+    if (online && !onlineArt.ready.value) {
+      this.art.request(...online.families);
+      for (const area of online.areas) this.arena.requestArea(area);
+      if (this.art.readyAll(online.families) && !this.arena.backdropPending)
+        onlineArt.ready.value = true;
     }
     const snap = this.opts.getSnapshot();
     const worldKey = `${snap.generation}`;
