@@ -881,6 +881,45 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** the speed is truncated to a whole fixed-point step (`Math.trunc(fx(leg.speed))`).
 - **Rule:** any data value that may be a decimal is truncated or rounded the moment it becomes fixed point, and every new room is run headless (the scenes test) before it is looked at.
 
+### AD5 · A new leader reuses old event captions, so look at every one of them on screen
+
+- **What happened:** when Luo Jian was defeated in the Lab, the screen said *MAREK CAPTURED*. The capture caption was written for the first boss in M19 and every later leader who ends through the same event showed it. The Dispatcher's order showed the raw key `m19.call.4`, because the caption is built from a number and only 1 to 3 had a text.
+- **Caught:** the M34c screenshots of every fight's end, before the pull request. No test read those captions.
+- **Fix:** the caption names the leader who was captured, and the fourth order has its text in three languages.
+- **Rule:** when a new enemy or boss uses an existing event, play it to its end and read every caption. A text key built from a number gets a text for each number the rules can send.
+
+### AD6 · A vehicle without its rider is fitted by its wheels
+
+- **What happened:** the parked bikes were fitted to the length of the ridden ones and stood clearly too big: the ridden picture is cropped by its cell, so its length was not the bike's length.
+- **Fix:** parked and ridden bikes are compared by the wheel (`vehicle.mr-bikes` in `tools/art/size_fixes.py`).
+- **Rule:** compare two pictures of one vehicle by a part that is whole in both, such as a wheel.
+
+### AD7 · The head-size tool is silent when it finds no sure head
+
+- **What happened:** Luo Jian grew 15 % each time he was hit (Guo's M34c test). `fit_head_scale.py` had said every sheet was within tolerance, because it only judges cells where it is sure of the head, and on his HIT sheet (tilted, grimacing) it was sure of none.
+- **Fix:** the sheet is scaled to 0.9 after comparing it by eye with his idle and fists; the other six gang HIT sheets were compared the same way and match.
+- **Rule:** "nothing reported" is not "measured". Every HIT sheet is laid beside the idle in one strip and looked at, and a test keeps each reeling figure below its idle height (`packages/platform/test/m34c.test.ts`).
+
+- **Again the same evening:** the Cargo Snatcher grew when she crouched for a case. Measuring her head found her SNATCH sheet 18 % and her carrying run 13 % too large, and every role's FLEE sheet 13 to 20 %: the importer fits each sheet to the standing height, but a leaning runner is lower than a standing figure.
+- **Rule:** sheets without a standing cell (crouch, run, snatch, fall) are never fitted by height; they are fitted by the head, and the finding is applied to every character with that kind of sheet, not only to the one that was reported.
+
+### AD8 · A loose item is as big as in the picture that holds it
+
+- **What happened:** a dropped medicine case was drawn at 38 % while the carry pictures show it at full size (Guo's M34c test).
+- **Rule:** the ground scale of an item is taken from the sheet in which a figure holds it, and one screenshot shows both.
+
+### AD9 · Nothing taller than a figure may stand in front of the fighting floor
+
+- **What happened:** fighters could walk behind the clinic truck and the fight went on out of sight (Guo's M34c test).
+- **Fix:** the floor of a convoy room starts in front of the truck's line (`setupM34`); a test walks a hero up against it in every convoy room.
+- **Rule:** large scenery stands at the back edge of the walkable floor, or the floor is made narrower there.
+
+### AD10 · GitHub runners differ in speed by up to 1.7 times
+
+- **Seen:** `e2e (chromium 1/2)` failed on PR 120 while every other job was green. The same 75 tests of the other shard took 2,046 s on one runner and 3,292 s on another, on the same commit. The two-game online tests (M12, M15) normally used 230 of their 300 seconds, so a slow runner pushed them over.
+- **Fix:** longer limits for the M12, M15 and M17 tests and `test.slow()` for the M2 pose test. No assertion changed.
+- **Rule:** a test's time limit is at least twice its normal time on CI. When a job fails on time limits, compare the per-test times with an earlier green log first: all tests slower by one factor means the runner, a few tests slower means the code.
+
 ## AE · Codex refused image prompts (Reedwater and Stage 6)
 
 ### AE1 · Prompts with weapons and fight moves were blocked by Codex's safety filter

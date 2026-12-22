@@ -36,7 +36,6 @@ import {
 } from '../world/types';
 import type { ConvoyDef, EnemyProfile } from '../combat/types';
 import { WEAPONS } from '../combat/armory';
-import { ENEMIES } from '../combat/roster';
 import { inReaction } from '../combat/reactions';
 import { claim, heldItem, spawnItem } from '../combat/held';
 import { correctedRest, validRest } from '../combat/environment';
@@ -71,14 +70,26 @@ import {
   m34Log,
   newM34,
 } from './m34state';
+import {
+  clearanceDone,
+  clearanceSpot,
+  gangRole,
+  haul,
+  looseTarget,
+  newFang,
+  openClearance,
+  stepFang,
+} from './m34gang';
 
 /** Weapons whose hold is the Hook-Opportunity on the road (half the frames, §14.1). */
 const ROAD_TOOLS: ReadonlySet<string> = new Set(['tire-iron']);
 /** A carrier is at the room edge this close to it. */
 const EDGE = fx(60);
 /** The rack's slots relative to the side hatch: three across, two rows (px). */
-const RACK_X = [-44, 0, 44] as const;
-const RACK_Y = [96, 56] as const;
+const RACK_X = [-88, 0, 88] as const;
+const RACK_Y = [84, 6] as const;
+/** The walkable floor of a convoy room starts this far in front of the truck's line (px). */
+const TRUCK_FRONT = 6;
 /** Bai Jing's walking pace (px per frame) and her offset beside a repair (px). */
 const BAI_SPEED = fx(2);
 const BAI_BESIDE = 70;
@@ -98,7 +109,7 @@ function arenaOf(world: World) {
 /** Does the arena use any M34 system (then the world gets its `m34` state)? */
 export function usesM34(world: World): boolean {
   const a = arenaOf(world);
-  return !!a && (!!a.convoy || !!a.holds || !!a.recovery);
+  return !!a && (!!a.convoy || !!a.holds || !!a.recovery || !!a.cast);
 }
 
 function weaponIndex(id: string): number {
@@ -113,8 +124,14 @@ export function setupM34(world: World, form = HoldForm.Hold): void {
   const s = newM34(holds.filter((h) => h.kind === 'clear').length);
   s.form = form;
   world.m34 = s;
+  const fang = newFang(world);
+  if (fang) s.fang = fang;
   const c = a.convoy;
   if (c) {
+    // Nobody can walk behind the truck: it is taller than a figure and hid the whole fight
+    // (Guo 2026-12-21). The floor of a convoy room starts in front of the truck's line.
+    const line = fx(Math.max(...c.anchors.map((p) => p.z)) + TRUCK_FRONT);
+    world.bounds = { ...world.bounds, minZ: Math.max(world.bounds.minZ, line) };
     s.truck = newTruck(c, world.frame);
     if (c.driver)
       s.bai = { x: s.truck.x, z: s.truck.z, mode: BaiMode.Cab, since: world.frame, facing: 1 };
@@ -529,6 +546,10 @@ export function repairWindow(world: World): boolean {
 
 /** The road-gang role an interruption is written for (the nearest hostile's kit, else a role the room's dummies act for). */
 function interruptRole(world: World, f: Fighter, kind: MedEvent['kind']): string | null {
+  // M34c: whoever landed the hit, by its role (a variant acts for its base kit); a shot may
+  // come from far away.
+  const by = world.bodies.find((b) => b.id === f.lastHitBy && b.team === 'enemy');
+  if (by && medAuthorized(kind, gangRole(by))) return gangRole(by);
   let best: Fighter | undefined;
   let bestD = 0;
   for (const b of world.bodies) {
@@ -539,7 +560,7 @@ function interruptRole(world: World, f: Fighter, kind: MedEvent['kind']): string
       bestD = d;
     }
   }
-  const kit = best ? (ENEMIES[best.hero]?.id ?? '') : '';
+  const kit = best ? gangRole(best) : '';
   if (medAuthorized(kind, kit)) return kit;
   const roles = (arenaOf(world)?.objectives?.channels ?? []).map((c) => c.role ?? '');
   return roles.find((r) => r && medAuthorized(kind, r)) ?? null;
@@ -559,6 +580,7 @@ export function stepM34(world: World): void {
     syncRack(world);
     if (s.bai) stepBai(world, c, s);
   }
+  if (s.fang) stepFang(world);
   // A hold ended by a hostile hit pauses (progress kept) and records an incident (§8.3).
   for (const f of world.bodies) {
     if (f.team !== 'hero') continue;
@@ -648,10 +670,11 @@ export function stepCaseCarrier(world: World, f: Fighter, prof: EnemyProfile): b
 /** A channel against the truck or a case can no longer do anything (it closes). */
 export function m34TargetLocked(
   world: World,
-  d: { vehicle?: boolean; medcase?: boolean },
+  d: { vehicle?: boolean; medcase?: boolean; obstruction?: boolean; loose?: boolean },
 ): boolean {
   const s = world.m34;
   if (!s) return true;
+  if (d.obstruction) return clearanceDone(world);
   if (d.vehicle)
     return (
       s.ledger.vehicle !== VehicleState.Roadworthy ||
@@ -666,8 +689,23 @@ function secured(world: World, ledger: number): boolean {
   return !!c && c.custody === Custody.Secured && !c.locked;
 }
 
-/** The truck-impact action is offered only at a parked, waiting or regrouping truck. */
-export function m34ChannelReady(world: World, d: { vehicle?: boolean }): boolean {
+/**
+ * The truck-impact action is offered only at a parked, waiting or regrouping truck; M34c: the
+ * barrier only while it is Being Cleared with no hero at it, the hook only at loose scenery.
+ */
+export function m34ChannelReady(
+  world: World,
+  d: {
+    vehicle?: boolean;
+    obstruction?: boolean;
+    loose?: boolean;
+    x: number;
+    z: number;
+    role?: string;
+  },
+): boolean {
+  if (d.obstruction) return openClearance(world) !== undefined;
+  if (d.loose) return looseTarget(world, d) !== undefined;
   if (!d.vehicle) return true;
   return !truckMoving(world.m34?.truck);
 }
@@ -675,8 +713,21 @@ export function m34ChannelReady(world: World, d: { vehicle?: boolean }): boolean
 /** Where a channel against the truck or the cases is worked (follows the truck). */
 export function m34ChannelSpot(
   world: World,
-  d: { vehicle?: boolean; medcase?: boolean; x: number; z: number },
+  d: {
+    vehicle?: boolean;
+    medcase?: boolean;
+    obstruction?: boolean;
+    loose?: boolean;
+    x: number;
+    z: number;
+    role?: string;
+  },
 ): { x: number; z: number } {
+  if (d.obstruction) return clearanceSpot(world, d);
+  if (d.loose) {
+    const b = looseTarget(world, d);
+    return b ? { x: b.x, z: b.z + fx(30) } : { x: fx(d.x), z: fx(d.z) };
+  }
   const t = world.m34?.truck;
   const c = convoyOf(world);
   if (!t || !c) return { x: fx(d.x), z: fx(d.z) };
@@ -687,11 +738,31 @@ export function m34ChannelSpot(
 /** A completed channel against the truck or a case: the Ledger change for its role. */
 export function m34ChannelDone(
   world: World,
-  d: { vehicle?: boolean; medcase?: boolean; role?: string },
+  d: {
+    vehicle?: boolean;
+    medcase?: boolean;
+    obstruction?: boolean;
+    loose?: boolean;
+    x: number;
+    z: number;
+    role?: string;
+  },
   actor: number,
 ): void {
   const s = world.m34;
   if (!s || !d.role) return;
+  if (d.obstruction) {
+    const c = openClearance(world);
+    if (!c || !write(world, { kind: 'obstruction-interrupt', obstruction: c.ledger }, d.role))
+      return;
+    const t = s.targets[c.target]!;
+    t.state = 0;
+    t.progress = 0;
+    t.interrupts += 1;
+    m34Log(world, M34Event.Rebuilt, c.ledger, actor);
+    return;
+  }
+  if (d.loose) return haul(world, d, actor);
   if (d.vehicle) {
     if (write(world, { kind: 'vehicle-damage' }, d.role)) m34Log(world, M34Event.Damaged, actor);
     return;

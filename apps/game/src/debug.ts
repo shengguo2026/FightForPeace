@@ -491,10 +491,12 @@ export function installDebugHook(
         parcel: s.parcel,
         bikes: s.bikes.map((b) => ({ available: b.available, stability: b.stability })),
         form: s.form,
+        fang: s.fang?.mode ?? null,
         log: { kind: s.log.kind, frame: s.log.frame },
       };
     },
     setHoldForm: (form) => void (session.labHoldForm = form),
+    startRoadmaster: (difficulty = 'medium') => session.startRoadmaster(difficulty),
     startBikeSections: (difficulty = 'medium') => session.startBikeSections(difficulty),
     encounter: () => {
       const w = session.world;

@@ -1,0 +1,82 @@
+# Roadblock Builder (Medicine Road spec §12.1, M34c plan decisions 1 and 2): a slow, stubborn
+# melee role with a long mallet and a timber slat. She rebuilds a tagged barrier while it is
+# Being Cleared (`target: obstruction`) and makes the only vehicle-impact strike (`target:
+# vehicle`: raised mallet = the warning, the swing = the commit). Custody: group.
+# Sheets: IDLE, ATTACK (0 tell, 1 overhead, 2 hip swing, 3 two-handed push, 4 low sweep,
+# 5 recover), BUILD (0 warning, 1 standing the slat, 2 hammering, 3 knocked off balance,
+# 4 guarding, 5 recover), HIT (0 head, 1 body, 2 down, 3 kneeling surrender, 4 seated group
+# custody, 5 standing restrained), WALK, FLEE. Easy+. M34c candidates.
+id: roadbuilder
+name: Roadblock Builder
+bodyWidth: 80
+actions:
+  - id: mallet-overhead
+    name: Overhead Mallet
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 120, h: 180, depth: 36 }
+    damage: 46
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 18 }
+    meter: 0
+    tags: [counterable]
+
+  - id: mallet-swing
+    name: Mallet Hip Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: slat-shove
+    name: Slat Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 26
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: mallet-low
+    name: Low Mallet Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 17, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 34 }
+    damage: 32
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 340
+  walk: { x: 2.4, z: 2 }
+  perception: 8
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 14, shaken: 26 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: mallet-swing, threat: 12, cooldown: 100 }
+    - { action: slat-shove, threat: 10, cooldown: 120 }
+    - { action: mallet-overhead, threat: 14, cooldown: 170 }
+    - { action: mallet-low, threat: 12, cooldown: 150, minDifficulty: medium }
+variants:
+  - id: roadbuilder-elite
+    name: Roadblock Forewoman
+    minDifficulty: hard
+    health: 370
+    defense: { tier: specialist, guard: { every: 2, of: 1 }, guardHold: 26 }

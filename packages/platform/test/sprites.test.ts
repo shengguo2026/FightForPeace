@@ -59,9 +59,9 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 // M27: the Stage 3 horse sheets and the Mounted Raider's bandit horse too; M31a: the Bike
 // Pursuer's mounted sheets and the convoy van states; M32a: the Stage 5 horses and wagon;
 // M33a: the Reedwater bikes (Cassian, the Bike Interceptor and Nadia Sorel); M34a: Luo Jian's
-// and the Bike Harrier's rides and the clinic truck.
+// and the Bike Harrier's rides and the clinic truck. (M34c: the riderless bikes are a 3x2 sheet.)
 const TWO_BY_TWO =
-  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier)\.sheet\.mount-|enemy\.marek\.sheet\.mounted|vehicle\.)/;
+  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier)\.sheet\.mount-|enemy\.marek\.sheet\.mounted|vehicle\.(?!mr-bikes))/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {
@@ -449,6 +449,8 @@ test('every enemy kit and variant has approved sheets', () => {
     .filter((k) => {
       // M32a: Qiao Lan (a story actor) is drawn with her people sheets.
       if (k.id === 'qiao') return !reg.sheet('npc.s5-qiao.sheet');
+      // M34c: Deng Hao (NPC-MR-DENGHAO).
+      if (k.id === 'mr-denghao') return !reg.sheet('npc.mr-denghao');
       // M33a: the Reedwater civilians, witnesses and Council team (npc.rw-* sheets).
       if (k.id.startsWith('rw-'))
         return !reg.sheet(`npc.${k.id}.walk`) && !reg.sheet('npc.rw-council');

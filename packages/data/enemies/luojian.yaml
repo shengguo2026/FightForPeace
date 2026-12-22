@@ -1,0 +1,249 @@
+# Luo Jian, the Roadmaster (Medicine Road spec §15, M34c plan decision 4): the independent road-gang
+# leader. Live custody only (`custody: key`): his Resolve surrender, a Stagger final blow or
+# Health 0 puts him in ResolveBroken; restraint, Deng Hao's assessment, the documentation and
+# the officer's hand-off follow. Health 0 alone never completes it. No scripted defeat, no
+# armour, no rage, no reinforcements.
+#
+# Road Closure Run (100 %, `require: ride`): on `mr-luo-bike` (own Stability): warned lanes with
+# one lane change toward the hero, braking feints, barrier kicks (a tagged loose barrier in his
+# lane is kicked ahead of him) and slow turns. A solid tagged barrier that stops his pass costs
+# him Stability (`crash`), so heroes on foot redirect him by standing behind one. Zero Stability:
+# the safe dismount into a punish window. Never needs a hero bike.
+#
+# Baton Interception (68 %): the reinforced folding baton (`luo-baton`, boss-only). At least one
+# full decision cycle (`minCycles`) before a disarm or the Health threshold can end it; a hero
+# who eats or picks something up close by draws the thrust (healing interruption); the hook turn
+# redirects. The disarmed baton stays at a safe anchor as evidence.
+#
+# Cornered Leader (35 %): boxing, shoulder checks, low kicks and a short throw, Exact Blocks and
+# one Combo Breaker (`breakers: 1`). No objective threat; a partner can always rescue.
+#
+# Sheets: see packages/platform/src/assets/sprites.ts. Scale 1.05. M34c candidates.
+id: luojian
+name: Luo Jian
+bodyWidth: 76
+actions:
+  - id: luo-check
+    name: Shoulder Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: luo-jab
+    name: Road Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 14, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 150, h: 80, depth: 32 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: luo-hook
+    name: Right Hook
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 120, h: 130, depth: 36 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 22, push: 8 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: luo-uppercut
+    name: Short Uppercut
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 105, y: 120, h: 180, depth: 34 }
+    damage: 52
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 5 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: luo-low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 15, w: 130, y: 0, h: 80, depth: 36 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: luo-push-kick
+    name: Push Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 110, h: 120, depth: 36 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 22, push: 11 }
+    costs: { stun: 10, scale: 10, guard: 20 }
+    meter: 0
+    tags: [counterable]
+
+  - id: baton-drop
+    name: Falling Baton
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 5, recovery: 28, blockstun: 18 }
+    hitbox: { x: 10, w: 130, y: 90, h: 180, depth: 38 }
+    damage: 54
+    reaction: { kind: knockdown, hitstun: 28, push: 7, lift: 5 }
+    costs: { stun: 16, scale: 14, starter: 10, guard: 28 }
+    meter: 0
+    tags: [leap, guardPressure]
+    moves:
+      - { from: 18, to: 34, forward: 7 }
+
+  - id: baton-pin
+    name: Downward Baton Jab
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 10, w: 130, y: 0, h: 90, depth: 36 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: luo-throw
+    name: Short Hip Throw
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 3, recovery: 32 }
+    hitbox: { x: 20, w: 110, y: 100, h: 170, depth: 40 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 40, escapeFrom: 14, escapeWindow: 12 }
+    moves:
+      - { from: 1, to: 18, forward: 1 }
+
+  - id: baton-hook-turn
+    name: Baton Hook Turn
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 3, recovery: 32 }
+    hitbox: { x: 20, w: 125, y: 100, h: 170, depth: 38 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 26, push: 9, lift: 4 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 34, escapeFrom: 12, escapeWindow: 12 }
+    note: Positional redirection - hooks the shoulder and turns the hero past him.
+
+  - id: luo-counter
+    name: Roadmaster's Counter
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 4, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 115, y: 80, h: 180, depth: 36 }
+    damage: 54
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 5 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [terminalKnockdown]
+
+profile:
+  role: boss
+  health: 2400
+  walk: { x: 3, z: 2.2 }
+  perception: 0
+  ring: 300
+  defense:
+    tier: boss
+    guard: { every: 3, of: 1 }
+    exact: true
+    guardHold: 24
+    cooldown: 170
+  weapons: never
+  firearms: false
+  custody: key
+  mount:
+    {
+      kind: bike,
+      stability: 180,
+      share: 60,
+      speed: 15,
+      warn: 80,
+      rest: 130,
+      damage: 50,
+      push: 12,
+      lane: 66,
+      brake: { every: 3, gap: 280, hold: 50 },
+      shift: { every: 2, lead: 30 },
+      kick: 130,
+      crash: 45,
+    }
+  attacks: []
+  boss:
+    flinchCap: 3
+    budgets: { stun: 70, juggle: 70 }
+    stagger: { telegraph: 30, duration: 300, reentry: 40 }
+    transition: { grace: 180, carryCap: 120, shift: 100 }
+    share: 40
+    surrender: 25
+    capture: true
+    phases:
+      - name: Road Closure Run
+        from: 100
+        resolve: 260
+        look: 1
+        require: ride
+        attacks:
+          - { action: luo-check, threat: 16, cooldown: 100 }
+      - name: Baton Interception
+        from: 68
+        resolve: 320
+        look: 2
+        armed: luo-baton
+        untilDisarmed: true
+        minCycles: 1
+        attacks:
+          - { action: luobaton-check, threat: 18, cooldown: 110, when: armed }
+          - { action: luobaton-swing, threat: 18, cooldown: 120, when: armed }
+          - { action: luobaton-thrust, threat: 18, cooldown: 150, when: armed, healBreak: true }
+          - { action: luobaton-low, threat: 18, cooldown: 160, when: armed }
+          - { action: baton-pin, threat: 16, cooldown: 190, when: armed }
+          - { action: baton-drop, threat: 22, cooldown: 260, when: armed, minDifficulty: medium }
+          - {
+              action: baton-hook-turn,
+              threat: 26,
+              cooldown: 320,
+              when: armed,
+              minDifficulty: medium,
+            }
+          - { action: luo-check, threat: 16, cooldown: 120 }
+      - name: Cornered Leader
+        from: 35
+        resolve: 340
+        look: 3
+        counter: true
+        breaker: true
+        breakers: 1
+        attacks:
+          - { action: luo-jab, threat: 14, cooldown: 80, feint: { at: 6, delay: 24 } }
+          - { action: luo-hook, threat: 18, cooldown: 130 }
+          - { action: luo-check, threat: 16, cooldown: 140 }
+          - { action: luo-low-kick, threat: 16, cooldown: 130 }
+          - { action: luo-push-kick, threat: 16, cooldown: 170 }
+          - { action: luo-uppercut, threat: 20, cooldown: 200, minDifficulty: medium }
+          - { action: luo-throw, threat: 28, cooldown: 300, minDifficulty: medium }

@@ -23,6 +23,7 @@ import {
 } from '../world/types';
 import { WEAPONS } from './armory';
 import { ARENAS } from '../enemies/data';
+import { cycleOwed } from '../shared/m34gang';
 import { selectAction, startAction } from './actions';
 import {
   DEFENSE,
@@ -448,6 +449,8 @@ export function tryDisarm(world: World, att: Fighter, a: ActionDef, t: Fighter):
   const item = heldItem(world, t);
   const def = heldDef(world, t);
   if (!item || !def || a.disarmPower < def.gripResistance) return;
+  // M34c: Luo's grip holds until his phase has shown one full decision cycle.
+  if (cycleOwed(world, t)) return;
   // M34b: a case or the parcel is never knocked flying: it is set down at a legal spot.
   if (def.class === 'objective') {
     if (world.m34) setDown(world, t, 0);

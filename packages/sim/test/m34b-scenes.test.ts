@@ -8,7 +8,9 @@ import { botInput } from './arenaBot';
  * co-op, at Medium and Ultimate, in each hold form, without an exception and
  * deterministically.
  */
-const ROOMS = ARENAS.filter((a) => a.id.startsWith('lab-m34-')).map((a) => a.id);
+const ALL = ARENAS.filter((a) => a.id.startsWith('lab-m34-')).map((a) => a.id);
+/** The M34b rooms come first; the M34c rooms (m34c-scenes.test.ts) follow the pantry. */
+const ROOMS = ALL.slice(0, ALL.indexOf('lab-m34-pantry') + 1);
 
 test('every M34b room is in the Lab', () => {
   expect(ROOMS.length).toBe(8);

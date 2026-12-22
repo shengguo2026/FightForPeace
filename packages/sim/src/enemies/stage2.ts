@@ -34,6 +34,8 @@ import {
   stepGrenadier,
 } from '../preservation/greenhouse';
 import { face, paced, raiseGuard, walkTo } from './ai';
+import { repairWindow } from '../shared/m34';
+import { cycleOwed, giveOrder, orderable } from '../shared/m34gang';
 import { tally } from '../stage/tally';
 
 /**
@@ -169,6 +171,11 @@ export function attackSkipped(world: World, f: Fighter, at: AiAttackDef, a: Acti
   if (at.when === 2 && armed) return true;
   if (a.ammo > 0 && !(gun && gun.ammo >= a.ammo)) return true;
   if (a.category === 'weaponThrow' && gun && gun.ammo > 0 && profileOf(f)?.armed) return true;
+  // M34c: the Ridge Lookout's bag is finite, and the sling is held in the solo repair window.
+  if (a.projectile && f.ext?.pellets !== undefined) {
+    if (f.ext.pellets <= 0) return true;
+    if (profileOf(f)?.protectRepair && repairWindow(world)) return true;
+  }
   const ph = bossPhase(world, f);
   if (ph && ph.summon !== '' && ph.summon === at.action && world.encounter!.boss!.summoned)
     return true;
@@ -180,6 +187,8 @@ export function attackSkipped(world: World, f: Fighter, at: AiAttackDef, a: Acti
 export function spendAmmo(world: World, f: Fighter, a: ActionDef): void {
   // The boss's summon is a call: interrupted, it comes back soon (see specialInterrupted).
   if (a.tags.includes('command') && isBoss(world, f)) f.special = Special.Summon;
+  if (a.projectile && f.ext?.pellets !== undefined)
+    f.ext.pellets = Math.max(0, f.ext.pellets - 1);
   if (a.ammo <= 0) return;
   const gun = firearmOf(world, f);
   if (!gun) return;
@@ -509,6 +518,8 @@ function callApplies(world: World, f: Fighter, kind: number, target: Fighter): b
       allies.some(canEscort) &&
       world.bodies.some((e) => specialist(e) && !e.ko && !nonCombatant(e) && !escorted(world, e))
     );
+  // M34c: the Dispatcher's whistle needs one existing Harrier or Snatcher to send.
+  if (kind === CallKind.Order) return orderable(world) !== null;
   if (kind === CallKind.Replace) {
     const reserve = ARENAS[enc.arena]?.reserve ?? [];
     return (
@@ -572,6 +583,11 @@ function applyCall(world: World, f: Fighter): void {
   f.callKind = 0;
   if (enc.call === f.id) enc.call = 0;
   enc.callReadyAt = world.frame + S2.callGap;
+  // M34c: one existing ally acts at once; nothing is spawned.
+  if (kind === CallKind.Order) {
+    if (giveOrder(world, f)) event(world, EncEvent.CallDone, f.id, kind);
+    return;
+  }
   const target = world.bodies.find((b) => b.id === f.targetId);
   const c = commandOf(f, kind);
   if (!target || !c) return;
@@ -820,6 +836,8 @@ export function checkDisarmed(world: World, f: Fighter): void {
   const b = enc?.boss;
   const ph = bossPhase(world, f);
   if (!b || !ph?.untilDisarmed || b.pending || b.stagger > 0 || b.shift > 0 || f.ko) return;
+  // M34c: never before the phase's minimum decision cycle.
+  if (cycleOwed(world, f)) return;
   const held = firearmOf(world, f) ?? phaseWeapon(world, f);
   if (held && works(held)) return;
   const gun = gunOf(world);

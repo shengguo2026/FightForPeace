@@ -290,6 +290,9 @@ test('Free Practice records a combo into My Combos, which plays it back', async 
   await page.getByTestId('academy-practice').click();
   await page.getByTestId('practice-start').click();
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'practice');
+  // The loading screen holds the run at its first frame and takes no attack keys: on a slow
+  // machine the three presses used to be over before play began.
+  await page.waitForFunction(() => window.__ffp!.frame() > 10, null, { timeout: 60_000 });
   await page.evaluate(() => window.__ffp!.place(0, -70, 0));
   for (let i = 0; i < 3; i += 1) {
     await page.keyboard.press('KeyT');

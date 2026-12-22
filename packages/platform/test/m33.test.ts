@@ -56,6 +56,7 @@ const FOUNDERS = ['mountain', 'river', 'wind', 'fire'];
 const EMPTY: M33View = {
   restraining: new Set(),
   custody: new Map(),
+  medics: new Map(),
   working: new Map(),
   disrupted: new Set(),
   gate: GateState.Ready,

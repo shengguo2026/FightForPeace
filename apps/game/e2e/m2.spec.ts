@@ -89,6 +89,7 @@ async function pressWhen(page: Page, code: string, key: string, when: string) {
 }
 
 test('standing, low and aerial attacks use three different poses', async ({ page }, testInfo) => {
+  test.slow(); // counted in simulation steps; a slow CI browser takes long to render
   await ready(page);
   await page.keyboard.press('F6'); // slow motion, so the screenshots catch the active frames
   const name = testInfo.project.name;

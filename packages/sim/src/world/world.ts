@@ -1264,6 +1264,10 @@ function encodeEncounter(w: ByteWriter, world: World): void {
     if (b.redirects !== undefined) w.u32(b.redirects);
     // M29: only while a Stagger window is closing (earlier worlds hash as before).
     if (b.closingFor !== undefined) w.u32(b.closingFor);
+    // M34c: only bosses whose phases use them (earlier worlds hash as before).
+    if (b.cycles !== undefined) w.u32(b.cycles);
+    if (b.breakers !== undefined) w.u32(b.breakers);
+    if (b.healAt !== undefined) w.i32(b.healAt);
   }
   w.u32(e.devices.length);
   for (const d of e.devices) {

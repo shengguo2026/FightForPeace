@@ -1,0 +1,100 @@
+# Ridge Lookout (Medicine Road spec §12.4, M34c plan decision 1): a compact sling with a finite
+# bag of blunt clay pellets (`pellets`; empty, the Lookout only shoves and kicks). Every shot is
+# warned (the loaded sling, the ground line `warnedLine`). A shot may interrupt an unprotected
+# repair; during the solo protected repair window the sling is held (`protectRepair`). The
+# pellet strikes heroes only: the truck, the cases and Bai Jing are no bodies it can hit. No
+# firearm. Custody: group. Sheets: IDLE, ATTACK (0 tell, 1 sling swat, 2 shove, 3 front kick,
+# 4 back off, 5 ready), SLING (0 loading, 1 whirl, 2 release, 3 lower, 4 off balance, 5 reaching
+# into the bag), HIT, WALK, FLEE. Medium+. M34c candidates.
+id: ridgelook
+name: Ridge Lookout
+bodyWidth: 62
+actions:
+  - id: ridge-sling
+    name: Clay Pellet
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 44, active: 2, recovery: 26, blockstun: 12 }
+    hitbox: { x: 40, w: 40, y: 170, h: 40, depth: 26 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [warnedLine]
+    projectile: { speed: 12, life: 130 }
+
+  - id: ridge-swat
+    name: Sling Swat
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 17, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 24
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ridge-shove
+    name: Two-Hand Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 17, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 22
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ridge-kick
+    name: Front Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ridge-backoff
+    name: Back Off
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 4, active: 1, recovery: 13 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [evade]
+    invulnerable: { from: 1, to: 8 }
+    moves:
+      - { from: 1, to: 14, forward: -6 }
+
+profile:
+  role: ranged
+  health: 260
+  walk: { x: 3, z: 2.2 }
+  perception: 7
+  ring: 620
+  pellets: 8
+  protectRepair: true
+  defense: { tier: basic, evade: { every: 3, of: 1, action: ridge-backoff } }
+  morale: { breakAt: 22, shaken: 42 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: ridge-sling, threat: 18, cooldown: 150, range: 900, minRange: 240 }
+    - { action: ridge-swat, threat: 10, cooldown: 90 }
+    - { action: ridge-shove, threat: 10, cooldown: 120 }
+    - { action: ridge-kick, threat: 12, cooldown: 160 }
+variants:
+  - id: ridgelook-elite
+    name: Ridge Spotter
+    minDifficulty: hard
+    health: 280
+    defense: { tier: specialist, evade: { every: 2, of: 1, action: ridge-backoff } }

@@ -31,6 +31,7 @@ import { reach } from '../combat/trainer';
 import { WEAPONS } from '../combat/armory';
 import { ITEM, heldItem } from '../combat/held';
 import { isGrenade } from '../preservation/greenhouse';
+import { countCycle, healingBreak } from '../shared/m34gang';
 import { pickupEligible, requestPickup, stepPickup } from '../combat/items';
 import { nonCombatant } from '../combat/damage';
 import { actionIndex, attacksOf, bossPhase, difficultyOf, livingHeroes, profileOf } from './data';
@@ -274,6 +275,7 @@ export function stepEnemy(world: World, f: Fighter): void {
     return;
   }
   const target = updateTarget(world, f);
+  if (world.encounter?.boss?.id === f.id) healingBreak(world, f);
   // M34b: a hostile carrying a snatched case runs for the room edge.
   if (world.m34 && stepCaseCarrier(world, f, prof)) return;
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
@@ -530,10 +532,15 @@ function planDefense(world: World, f: Fighter, prof: EnemyProfile): boolean {
  */
 export function enemyBreaker(world: World, f: Fighter): boolean {
   if (!world.encounter || !profileOf(f) || f.ko) return false;
+  // M34c: a phase may allow only so many breakers (Luo Jian: one).
+  const limit = bossPhase(world, f)?.breakers;
+  if (limit !== undefined && (world.encounter.boss!.breakers ?? 0) >= limit) return false;
   if (!f.ctx.open || f.ctx.breakerUsed || f.ctx.hits < AI.breakerAfter) return false;
   if (staggered(world, f) || !capable(world, f, 'breaker')) return false;
   if (f.defense < DEFENSE.breakerCost) return false;
   if (!tryBreaker(world, f)) return false;
+  if (limit !== undefined)
+    world.encounter.boss!.breakers = (world.encounter.boss!.breakers ?? 0) + 1;
   release(f);
   f.advUntil = world.frame + profileOf(f)!.defense.cooldown;
   return true;
@@ -620,6 +627,7 @@ function stepAiAction(world: World, f: Fighter): void {
   if (!a || n > totalFrames(a) || feinted) {
     // A feint completes nothing: the attack was only shown.
     if (!feinted) {
+      if (a && f.aiAttack >= 0) countCycle(world, f);
       if (a && f.special !== Special.None) completeSpecial(world, f, a);
       else if (a?.tags.includes('command')) completeSpecial(world, f, a);
       else if (a?.tags.includes('objective')) completeObjective(world, f);

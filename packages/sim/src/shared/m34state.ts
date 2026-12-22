@@ -75,6 +75,13 @@ export const M34Event = {
   Bike: 15,
   Stabilized: 16,
   Protected: 17,
+  // --- M34c road gang ---
+  /** The Builder set a barrier back to Blocked. */
+  Rebuilt: 18,
+  /** The Dispatcher's order went out (a: the Dispatcher, b: the one ally). */
+  Order: 19,
+  /** The Tow-Chain Enforcer hauled a loose barrier (a: the scenery id). */
+  Hauled: 20,
 } as const;
 
 /** Why a use of an objective item was refused (the Lab names it; never encoded). */
@@ -120,7 +127,10 @@ export interface CaseRec {
 export interface TargetRec {
   /** HoldKind (Repair 5, Clear 6, Lights 7, Beacon 8, Deliver 9). */
   kind: number;
-  /** Frames of work done (it never resets, §8.3). */
+  /**
+   * Frames of work done. A repair's never resets (§8.3); a barrier the Roadblock Builder
+   * rebuilds (M34c) starts again.
+   */
   progress: number;
   /** Ready/Blocked 0, Interrupted/Being Cleared 1, Completed/Reopened 2. */
   state: number;
@@ -182,6 +192,8 @@ export interface M34State {
   /** Hold form (HoldForm). */
   form: number;
   log: M34Log;
+  /** M34c: Fang Guangming at the beacon (absent in rooms without him). */
+  fang?: BaiRec;
 }
 
 export function idleHeroHold(): HeroHold {
@@ -268,4 +280,10 @@ export function encodeM34(w: ByteWriter, world: World): void {
   w.u8(s.form);
   w.u8(s.log.kind);
   for (const v of [s.log.frame, s.log.a, s.log.b]) w.i32(v);
+  // M34c: only in rooms with Fang (earlier worlds encode as before).
+  if (s.fang) {
+    w.u8(0xf1);
+    for (const v of [s.fang.x, s.fang.z, s.fang.since, s.fang.facing]) w.i32(v);
+    w.u8(s.fang.mode);
+  }
 }

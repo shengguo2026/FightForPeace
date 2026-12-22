@@ -33,8 +33,17 @@ M34b (`--only=m34b`, plan docs/superpowers/plans/2026-12-14-m34b-medicine-road-c
     sheets 403 px).
   * Bai Jing's walk (#133, `npc.mr-baijing.walk`) at her idle scale.
   * The clinic truck's states and rear (#139, #140; 2 x 2) at the drive sheet's scale, and
-    the road bikes (#141, 2 x 2).
+    the road bikes (#141, 3 x 2; imported as 2 x 2 by M34b, which cut the pictures in half,
+    corrected by M34c).
   * The Medicine Road props (#142 to #150, `prop.mr-<name>`, 3 x 2) and effects (#151).
+
+M34c (`--only=m34c`, plan docs/superpowers/plans/2026-12-14-m34c-medicine-road-gang-and-luo.md):
+  * B3 Luo Jian (#085 to #099) and B4 the road gang (#100 to #132): every on-foot sheet at the
+    scale of its idle (one scale per kit; measured exceptions in size_fixes.py); the mounted
+    sheets 2 x 2 at 75 % beside the ride sheets.
+  * Fang Guangming (#134, #135), Deng Hao (#136, #137) and the clinic staff (#138), 3 x 2 at
+    75 %, fitted from a standing cell to 296 px.
+  * The riderless bikes (#141, `vehicle.mr-bikes`, 3 x 2) at the height of the ridden ones.
 
 --lineup writes the cast line-up picture at draw scale (Mountain, Luo, six roles, Bai Jing,
 Mountain carrying, the truck; a 296 px guide line).
@@ -202,7 +211,6 @@ def import_m34b(base: Path, assets: dict) -> list[str]:
     for key, rel in (
         ("vehicle.mr-clinic-truck.states", "vehicles/VEH-MR-CLINIC-STATES.png"),
         ("vehicle.mr-clinic-truck.rear", "vehicles/VEH-MR-CLINIC-REAR.png"),
-        ("vehicle.mr-bikes", "vehicles/VEH-MR-BIKES.png"),
     ):
         if not (base / rel).exists():
             missing.append(rel)
@@ -221,6 +229,72 @@ def import_m34b(base: Path, assets: dict) -> list[str]:
     rel = "vfx/VFX-MR-SHEET.png"
     if (base / rel).exists():
         assets["prop.mr-vfx"] = prov(import_stage2.grid_sheet(base / rel, "prop-mr-vfx", 3, 2, False), rel, edits="75 %")
+    else:
+        missing.append(rel)
+    return missing
+
+
+# M34c: kit -> (folder, file prefix, sheet suffixes at the idle's scale, mounted 2 x 2 sheets).
+GANG: dict[str, tuple[str, str, list[str], list[str]]] = {
+    "luojian": (
+        "luojian",
+        "ENM-LUO",
+        ["WALK", "WALK-UNARMED", "BATON-A", "BATON-B", "DISARM", "FISTS-A", "FISTS-B", "GUARD", "HIT", "CUSTODY", "CUSTODY-WALK"],
+        ["RIDE", "MOUNT-ATTACK", "DISMOUNT"],
+    ),
+    "roadbuilder": ("roadbuilder", "ENM-ROADBLD", ["ATTACK", "BUILD", "HIT", "WALK", "FLEE"], []),
+    "harrier": ("harrier", "ENM-HARRIER", ["IDLE", "ATTACK", "HIT", "WALK", "FLEE"], ["RIDE", "MOUNT-ATTACK", "DISMOUNT"]),
+    "casesnatch": ("casesnatch", "ENM-CASESNAT", ["ATTACK", "SNATCH", "CARRY-RUN", "HIT", "WALK", "FLEE"], []),
+    "ridgelook": ("ridgelook", "ENM-RIDGELK", ["ATTACK", "SLING", "HIT", "WALK", "FLEE"], []),
+    "towchain": ("towchain", "ENM-TOWCHAIN", ["ATTACK", "CHAIN", "HIT", "WALK", "FLEE"], []),
+    "gangdisp": ("gangdisp", "ENM-GANGDISP", ["ATTACK", "SIGNAL", "HIT", "WALK", "FLEE"], []),
+}
+# The approved redo of a sheet, where there is one (APPROVED_VARIANTS.md).
+GANG_APPROVED = {"ENM-LUO-WALK-UNARMED": "ENM-LUO-WALK-UNARMED_v2.png"}
+MOUNT_KEYS = {"RIDE": "mount-ride", "MOUNT-ATTACK": "mount-attack", "DISMOUNT": "mount-dismount"}
+# npc key -> (file, the standing cell it is fitted from).
+MR_NPCS = {
+    "npc.mr-fang": ("NPC-MR-FANG", 5),
+    "npc.mr-fang.walk": ("NPC-MR-FANG-WALK", 0),
+    "npc.mr-denghao": ("NPC-MR-DENGHAO", 5),
+    "npc.mr-denghao.walk": ("NPC-MR-DENGHAO-WALK", 0),
+    "npc.mr-clinic-staff": ("NPC-MR-CLINIC-STAFF", 0),
+}
+
+
+def import_m34c(base: Path, assets: dict) -> list[str]:
+    prov = import_stage2.provenance
+    missing: list[str] = []
+    for kit, (folder, prefix, sheets, mounts) in GANG.items():
+        for suffix in sheets:
+            rel = f"enemies/{folder}/{GANG_APPROVED.get(f'{prefix}-{suffix}', f'{prefix}-{suffix}.png')}"
+            if not (base / rel).exists():
+                missing.append(rel)
+                continue
+            key = f"enemy.{kit}.sheet.{suffix.lower()}"
+            e = import_art.convert(base / rel, name_of(key))
+            idle = assets.get(f"enemy.{kit}.sheet.idle")
+            # The Harrier has no A3 idle: hers is fitted here from cell 0.
+            e["sheet"]["scale"] = fit(e, 0, MOUNTAIN_IDLE) if suffix == "IDLE" else idle["sheet"].get("scale", 1)
+            assets[key] = prov(e, rel)
+        for suffix in mounts:
+            rel = f"enemies/{folder}/{prefix}-{suffix}.png"
+            if not (base / rel).exists():
+                missing.append(rel)
+                continue
+            key = f"enemy.{kit}.sheet.{MOUNT_KEYS[suffix]}"
+            assets[key] = prov(import_stage2.grid_sheet(base / rel, name_of(key), 2, 2, False), rel, edits="75 %")
+    for key, (stem, cell) in MR_NPCS.items():
+        rel = f"npcs/{stem}.png"
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        e = import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 3, 2, False, clear=16)
+        e["sheet"]["scale"] = fit(e, cell, MOUNTAIN_IDLE)
+        assets[key] = prov(e, rel, edits="75 %")
+    rel = "vehicles/VEH-MR-BIKES.png"
+    if (base / rel).exists():
+        assets["vehicle.mr-bikes"] = prov(import_stage2.grid_sheet(base / rel, "vehicle-mr-bikes", 3, 2, False), rel, edits="75 %")
     else:
         missing.append(rel)
     return missing
@@ -305,6 +379,8 @@ def main() -> None:
     missing = import_anchors(base, assets) if only in (None, "anchors") else []
     if only in (None, "m34b"):
         missing += import_m34b(base, assets)
+    if only in (None, "m34c"):
+        missing += import_m34c(base, assets)
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")

@@ -408,6 +408,8 @@ export function startPhase(world: World, f: Fighter, n: number): void {
   const ph = prof.phases[n]!;
   b.phase = n;
   b.pending = false;
+  delete b.cycles;
+  delete b.breakers;
   f.health = Math.max(1, f.health - b.carry);
   b.carry = 0;
   b.resolve = ph.resolve;

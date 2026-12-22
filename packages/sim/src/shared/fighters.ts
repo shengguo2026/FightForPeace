@@ -9,6 +9,7 @@ import { enter } from '../combat/reactions';
 import { WEAPONS } from '../combat/armory';
 import { profileOf } from '../enemies/data';
 import { PassPhase, SharedEvent, extOf, sharedLog } from './state';
+import { cycleOwed } from './m34gang';
 import { dismounted, mountRider, riderStruck } from './riders';
 
 /** Push of a gear block (fixed point per frame). */
@@ -25,11 +26,13 @@ export function initShared(world: World, f: Fighter): void {
     prof.mount !== null ||
     prof.rival !== null ||
     prof.noncombatant ||
+    prof.pellets !== undefined ||
     prof.entry === 'disguised';
   if (!uses) return;
   const e = extOf(world, f);
   e.gear = prof.gear.map((g) => g.guard);
   if (prof.entry === 'disguised') e.disguised = true;
+  if (prof.pellets !== undefined) e.pellets = prof.pellets;
   if (prof.mount) mountRider(world, f, prof.mount);
 }
 
@@ -214,6 +217,8 @@ export function feintNow(world: World, f: Fighter, n: number): boolean {
 export function phaseHeld(world: World, t: Fighter): boolean {
   const b = world.encounter?.boss;
   if (!b || b.id !== t.id) return false;
+  // M34c: the phase's minimum decision cycle comes first.
+  if (cycleOwed(world, t)) return true;
   const ph = profileOf(t)?.boss?.phases[b.phase];
   // M32 'ride' never holds Health: its threshold dismounts him (stepBoss).
   if (!ph || ph.require === 'none' || ph.require === 'ride') return false;

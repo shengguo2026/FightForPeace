@@ -1,0 +1,110 @@
+# Bike Harrier (Medicine Road spec §12.2, M34c plan decision 1): an M24 E6 rider on
+# `mr-harrier-bike` in warned lanes with braking feints (`brake`: every third pass stops short
+# of its hero, a punish window, then rides on). Its own Stability; at zero a safe dismount (the
+# bike stands or lies as scenery and never moves again) into close combat. It attacks heroes
+# only: no channel ever names it, so it never touches the truck, a case or a barrier (§12.2).
+# Custody: group. Sheets: RIDE (2 x 2 loop), MOUNT-ATTACK (0 warning, 1 pass, 2 braking feint,
+# 3 kick), DISMOUNT (0 wobble, 1 foot down, 2 beside the laid bike, 3 ready), IDLE, ATTACK
+# (0 tell, 1 jab, 2 swing, 3 front kick, 4 hop back, 5 guard), HIT, WALK, FLEE. Easy+.
+# M34c candidates.
+id: harrier
+name: Bike Harrier
+bodyWidth: 66
+actions:
+  - id: harrier-jab
+    name: Gloved Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 15, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 150, h: 80, depth: 32 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: harrier-swing
+    name: Wide Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 19, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 120, h: 130, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: harrier-kick
+    name: Front Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 110, h: 150, depth: 36 }
+    damage: 32
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 10, scale: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: harrier-hop
+    name: Hop Back
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 4, active: 1, recovery: 14 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [evade]
+    invulnerable: { from: 1, to: 8 }
+    moves:
+      - { from: 1, to: 14, forward: -7 }
+
+profile:
+  role: flanker
+  health: 260
+  walk: { x: 3.2, z: 2.4 }
+  perception: 7
+  ring: 320
+  defense:
+    {
+      tier: basic,
+      guard: { every: 4, of: 1 },
+      guardHold: 20,
+      evade: { every: 4, of: 1, action: harrier-hop },
+    }
+  morale: { breakAt: 20, shaken: 40 }
+  weapons: never
+  firearms: false
+  custody: group
+  mount:
+    {
+      kind: bike,
+      stability: 100,
+      share: 60,
+      speed: 15,
+      warn: 75,
+      rest: 110,
+      damage: 36,
+      push: 10,
+      lane: 60,
+      brake: { every: 3, gap: 260, hold: 45 },
+    }
+  attacks:
+    - { action: harrier-jab, threat: 10, cooldown: 80 }
+    - { action: harrier-swing, threat: 12, cooldown: 120 }
+    - { action: harrier-kick, threat: 12, cooldown: 150 }
+variants:
+  - id: harrier-elite
+    name: Lane Harrier
+    minDifficulty: hard
+    health: 280
+    defense:
+      {
+        tier: specialist,
+        guard: { every: 3, of: 1 },
+        guardHold: 20,
+        evade: { every: 3, of: 1, action: harrier-hop },
+      }

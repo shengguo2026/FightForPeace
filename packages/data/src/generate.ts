@@ -325,6 +325,8 @@ const AiAttack = T.Object(
         { additionalProperties: false },
       ),
     ),
+    /** M34c: ready at once against a hero who eats or picks something up close by. */
+    healBreak: T.Optional(T.Boolean()),
   },
   { additionalProperties: false },
 );
@@ -419,6 +421,10 @@ const BossPhase = T.Object(
         { additionalProperties: false },
       ),
     ),
+    /** M34c: attacks completed in this phase before a disarm or its Health threshold ends it. */
+    minCycles: T.Optional(T.Integer({ minimum: 1, maximum: 5 })),
+    /** M34c: Combo Breakers the phase allows in all (with `breaker`; default no limit). */
+    breakers: T.Optional(T.Integer({ minimum: 1, maximum: 5 })),
     /** M19: Scorched Claim, a bounded low-Health objective behaviour (no phase, no refill). */
     scorch: T.Optional(
       T.Object(
@@ -436,7 +442,7 @@ const BossPhase = T.Object(
 );
 const Command = T.Object(
   {
-    kind: T.Union([T.Literal('crossfang'), T.Literal('guard'), T.Literal('replace')]),
+    kind: T.Union([T.Literal('crossfang'), T.Literal('guard'), T.Literal('replace'), T.Literal('order')]),
     action: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
     threat: T.Integer({ minimum: 1, maximum: 200 }),
     cooldown: T.Integer({ minimum: 0, maximum: 3600 }),
@@ -445,6 +451,16 @@ const Command = T.Object(
   },
   { additionalProperties: false },
 );
+/** M34c (Medicine Road §12.5): everything the Tow-Chain Enforcer's hook must refuse. */
+const HOOK_REFUSES = [
+  'hero',
+  'civilian',
+  'case',
+  'vehicle',
+  'bike',
+  'boss',
+  'structure',
+] as const;
 const Profile = T.Object(
   {
     role: T.Union([
@@ -557,6 +573,34 @@ const Profile = T.Object(
           damage: T.Integer({ minimum: 0, maximum: 1000 }),
           push: T.Number({ minimum: 0, maximum: 60 }),
           lane: T.Integer({ minimum: 10, maximum: 200 }),
+          /**
+           * M34c braking feint: every `every`-th pass stops `gap` px short of its hero for
+           * `hold` frames, then rides on.
+           */
+          brake: T.Optional(
+            T.Object(
+              {
+                every: T.Integer({ minimum: 1, maximum: 10 }),
+                gap: T.Integer({ minimum: 120, maximum: 800 }),
+                hold: T.Integer({ minimum: 10, maximum: 240 }),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+          /** M34c lane change: every `every`-th pass leans for `lead` frames, then takes its hero's lane. */
+          shift: T.Optional(
+            T.Object(
+              {
+                every: T.Integer({ minimum: 1, maximum: 10 }),
+                lead: T.Integer({ minimum: 10, maximum: 120 }),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+          /** M34c barrier kick: a tagged loose barrier in the lane is kicked this far ahead (px). */
+          kick: T.Optional(T.Integer({ minimum: 20, maximum: 600 })),
+          /** M34c: Stability a pass costs when a tagged barrier stops it (the heroes' redirect). */
+          crash: T.Optional(T.Integer({ minimum: 1, maximum: 1000 })),
         },
         { additionalProperties: false },
       ),
@@ -594,6 +638,16 @@ const Profile = T.Object(
         },
         { additionalProperties: false },
       ),
+    ),
+    /** M34c (Medicine Road §12.4): projectiles this enemy has in all; spent, it fights by hand. */
+    pellets: T.Optional(T.Integer({ minimum: 1, maximum: 60 })),
+    /** M34c (§8.3): holds its projectiles during the solo protected repair window. */
+    protectRepair: T.Optional(T.Boolean()),
+    /** M34c (§12.5): tags of the loose scenery its `target: loose` channel may drag. */
+    pulls: T.Optional(T.Array(T.String({ pattern: '^[a-z][a-z0-9-]*$' }), { minItems: 1 })),
+    /** M34c (§12.5): what its hook always refuses. */
+    never: T.Optional(
+      T.Array(T.Union(HOOK_REFUSES.map((x) => T.Literal(x))), { minItems: 1, uniqueItems: true }),
     ),
     weapons: T.Union([T.Literal('never'), T.Literal('opportunistic'), T.Literal('preferred')]),
     group: T.Optional(
@@ -1165,6 +1219,11 @@ function profileProblems(p: ProfileYaml, ids: ReadonlySet<string>): string[] {
   }
   if (p.rival && p.boss) out.push('a boss uses phases, not a rival floor');
   if (p.custody === 'key' && !p.boss && !p.resolve) out.push('a key custody target needs resolve');
+  // M34c: a hook that drags scenery names every category it refuses (§12.5).
+  if (p.pulls && HOOK_REFUSES.some((x) => !(p.never ?? []).includes(x)))
+    out.push(`a kit with pulls refuses all of: ${HOOK_REFUSES.join(', ')}`);
+  for (const ph of p.boss?.phases ?? [])
+    if (ph.breakers && !ph.breaker) out.push(`phase "${ph.name}": breakers needs breaker`);
   if (p.escape && p.custody !== 'key') out.push('only a key custody target makes an escape run');
   for (const ph of p.boss?.phases ?? [])
     if (ph.barrier && !ids.has(ph.barrier.entry))
@@ -1183,10 +1242,11 @@ function compileAttack(a: Static<typeof AiAttack>): unknown {
     when: a.when === 'armed' ? 1 : a.when === 'unarmed' ? 2 : 0,
     feint: a.feint?.at ?? 0,
     feintDelay: a.feint?.delay ?? 0,
+    ...(a.healBreak ? { healBreak: true } : {}),
   };
 }
 
-const CALL_CODE = { crossfang: 1, guard: 2, replace: 3 } as const;
+const CALL_CODE = { crossfang: 1, guard: 2, replace: 3, order: 4 } as const;
 function compileCommand(c: Static<typeof Command>): unknown {
   return {
     kind: CALL_CODE[c.kind],
@@ -1268,6 +1328,18 @@ export function compileProfile(p: ProfileYaml): unknown {
           damage: p.mount.damage,
           push: fx(p.mount.push),
           lane: fx(p.mount.lane),
+          ...(p.mount.brake
+            ? {
+                brake: {
+                  every: p.mount.brake.every,
+                  gap: fx(p.mount.brake.gap),
+                  hold: p.mount.brake.hold,
+                },
+              }
+            : {}),
+          ...(p.mount.shift ? { shift: { ...p.mount.shift } } : {}),
+          ...(p.mount.kick ? { kick: fx(p.mount.kick) } : {}),
+          ...(p.mount.crash ? { crash: p.mount.crash } : {}),
         }
       : null,
     rival: p.rival ?? null,
@@ -1275,6 +1347,10 @@ export function compileProfile(p: ProfileYaml): unknown {
     ...(p.custody ? { custody: p.custody } : {}),
     ...(p.resolve ? { resolve: p.resolve } : {}),
     ...(p.escape ? { escape: { ...p.escape } } : {}),
+    ...(p.pellets ? { pellets: p.pellets } : {}),
+    ...(p.protectRepair ? { protectRepair: true } : {}),
+    ...(p.pulls ? { pulls: [...p.pulls] } : {}),
+    ...(p.never ? { never: [...p.never] } : {}),
     boss: p.boss
       ? {
           flinchCap: p.boss.flinchCap,
@@ -1310,6 +1386,8 @@ export function compileProfile(p: ProfileYaml): unknown {
             ...(ph.withdraw ? { withdraw: true } : {}),
             ...(ph.deviceBelow ? { deviceBelow: ph.deviceBelow } : {}),
             ...(ph.barrier ? { barrier: { ...ph.barrier } } : {}),
+            ...(ph.minCycles ? { minCycles: ph.minCycles } : {}),
+            ...(ph.breakers ? { breakers: ph.breakers } : {}),
           })),
         }
       : null,
@@ -2348,6 +2426,9 @@ function convertObjectives(
         ...(zone >= 0 ? { zone } : {}),
         ...(med && c.target === 'vehicle' ? { vehicle: true } : {}),
         ...(med && c.target === 'case' ? { medcase: true } : {}),
+        // M34c: a clearance hold being cleared, or the tagged loose scenery.
+        ...(med && c.target === 'obstruction' ? { obstruction: true } : {}),
+        ...(med && c.target === 'loose' ? { loose: true } : {}),
         ...(c.role ? { role: c.role } : {}),
         kind: c.kind,
         x: c.x,
@@ -2636,6 +2717,43 @@ export const ArenaSchema = T.Object(
           recovery: T.Optional(
             T.Object(
               { x: PxI, z: T.Integer({ minimum: 0, maximum: 2000 }) },
+              { additionalProperties: false },
+            ),
+          ),
+          /**
+           * M34c: story figures that are never a body (no Health, never a target): Fang
+           * Guangming at the beacon hold, the clinic staff at the door (stand only), and
+           * riderless gang bikes as scenery (VEH-MR-BIKES cell).
+           */
+          cast: T.Optional(
+            T.Object(
+              {
+                fang: T.Optional(
+                  T.Object(
+                    { x: PxI, z: T.Integer({ minimum: 0, maximum: 2000 }) },
+                    { additionalProperties: false },
+                  ),
+                ),
+                staff: T.Optional(
+                  T.Object(
+                    { x: PxI, z: T.Integer({ minimum: 0, maximum: 2000 }) },
+                    { additionalProperties: false },
+                  ),
+                ),
+                bikes: T.Optional(
+                  T.Array(
+                    T.Object(
+                      {
+                        x: PxI,
+                        z: T.Integer({ minimum: 0, maximum: 2000 }),
+                        cell: T.Integer({ minimum: 0, maximum: 4 }),
+                      },
+                      { additionalProperties: false },
+                    ),
+                    { minItems: 1, maxItems: 6 },
+                  ),
+                ),
+              },
               { additionalProperties: false },
             ),
           ),
@@ -3075,7 +3193,12 @@ function convertArenas(
     const assetIds = (a.assets ?? []).map((x) => x.id as string);
     const zoneIds = (a.zones ?? []).map((z) => z.id);
     // M34b: and, with a clinic truck, the truck itself and its marked cases.
-    const medIds = a.convoy ? ['vehicle', 'case'] : [];
+    // M34c: a room's clearance hold (`obstruction`) and its tagged loose scenery (`loose`).
+    const medIds = [
+      ...(a.convoy ? ['vehicle', 'case'] : []),
+      ...((a.holds ?? []).some((h) => h.kind === 'clear') ? ['obstruction'] : []),
+      ...(a.convoy || a.holds ? ['loose'] : []),
+    ];
     problems.push(
       ...objectiveProblems(a.id, a.width, a.objectives, a.grade, [
         ...named,
@@ -3213,6 +3336,7 @@ function convertArenas(
         }
       : {}),
     ...(a.recovery ? { recovery: { ...a.recovery } } : {}),
+    ...(a.cast ? { cast: { ...a.cast } } : {}),
   }));
 }
 
@@ -3252,10 +3376,17 @@ function medicineRoadProblems(a: ArenaYaml): string[] {
     if (h.segments && h.kind !== 'beacon') out.push(`${a.id}: only the beacon hold has segments`);
   }
   for (const ch of a.objectives?.channels ?? []) {
-    const med = !!a.convoy && (ch.target === 'vehicle' || ch.target === 'case');
+    const med =
+      (!!a.convoy && (ch.target === 'vehicle' || ch.target === 'case')) ||
+      ch.target === 'obstruction' ||
+      ch.target === 'loose';
     if (med && !ch.role) out.push(`${a.id}: a channel against the ${ch.target} needs a role`);
-    if (!med && ch.role) out.push(`${a.id}: only a channel against the truck or a case has a role`);
+    if (!med && ch.role) out.push(`${a.id}: only a road-gang channel (truck, case, obstruction, loose) has a role`);
   }
+  if (a.cast?.fang && !holds.some((h) => h.kind === 'beacon'))
+    out.push(`${a.id}: Fang Guangming works a beacon hold, and the room has none`);
+  for (const p of [a.cast?.fang, a.cast?.staff, ...(a.cast?.bikes ?? [])])
+    if (p && p.x > a.width) out.push(`${a.id}: a cast figure stands outside the arena`);
   if (!c) {
     if (a.recovery) out.push(`${a.id}: a recovery node needs the clinic truck`);
     return out;
@@ -4724,7 +4855,7 @@ export const MountedSchema = T.Object(
   {
     bike: Bike,
     // M24: further mounts a corridor can name (`mount`); the bike is always mount 0.
-    mounts: T.Optional(T.Array(Bike, { maxItems: 8 })),
+    mounts: T.Optional(T.Array(Bike, { maxItems: 16 })),
     roadRider: T.Object(
       {
         id: T.String(),
@@ -5691,6 +5822,13 @@ export const FROZEN_WEAPONS = [
   'rw-mooring-line.yaml',
   'rw-permits.yaml',
   'toll-baton.yaml',
+  // M34b Medicine Road cases, parcel and provisions (frozen by M34c in their order).
+  'clinic-route-lunchbox.yaml',
+  'ginger-chicken-congee.yaml',
+  'medicine-case.yaml',
+  'relief-parcel.yaml',
+  'salted-plum-drink.yaml',
+  'sesame-peanut-cake.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -5753,6 +5891,29 @@ export const FROZEN_ENEMIES = [
   'rovan.yaml',
   'torch.yaml',
   'veteran.yaml',
+  // M33a Reedwater band, lieutenants, Cassian Rook, civilians and Council (frozen by M34c in
+  // their order: the Medicine Road road gang and Luo Jian append after them).
+  'bikecpt.yaml',
+  'bikeint.yaml',
+  'cargoctl.yaml',
+  'cassian.yaml',
+  'ferryfeint.yaml',
+  'lockcpt.yaml',
+  'relaylt.yaml',
+  'rw-ada.yaml',
+  'rw-gufen.yaml',
+  'rw-heping.yaml',
+  'rw-luqing.yaml',
+  'rw-makun.yaml',
+  'rw-medic.yaml',
+  'rw-officer.yaml',
+  'rw-peng.yaml',
+  'rw-steward.yaml',
+  'rw-taoyu.yaml',
+  'rw-yubo.yaml',
+  'signalrunner.yaml',
+  'tollenforcer.yaml',
+  'winchlt.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */

@@ -4,7 +4,8 @@ import type { DebugNet } from '../src/global';
 // M15 network phase 2: two copies of the game play Stage 1 through the dev server's LAN
 // room with prediction and rollback (no input delay), and recover from a pulled cable, a
 // closed guest page and a closed host page. Every wait is on game state.
-test.describe.configure({ timeout: 300_000 });
+// Generous: GitHub runners differ in speed by up to 1.7 times (lessons_learned.md AD10).
+test.describe.configure({ timeout: 600_000 });
 
 const open: BrowserContext[] = [];
 test.afterEach(async () => {

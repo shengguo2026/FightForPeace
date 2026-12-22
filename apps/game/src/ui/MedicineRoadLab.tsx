@@ -28,9 +28,14 @@ const holdForm = signal(0);
 const outfit = signal<'s3' | 'base'>('s3');
 
 /** M34b: what the panel asks of the game session (set by app.ts). */
-export const mrLabHooks: { setHoldForm: (form: number) => void; startBikes: () => void } = {
+export const mrLabHooks: {
+  setHoldForm: (form: number) => void;
+  startBikes: () => void;
+  startRoadmaster: () => void;
+} = {
   setHoldForm: () => {},
   startBikes: () => {},
+  startRoadmaster: () => {},
 };
 
 const blurred = (run: () => void) => (e: Event) => {
@@ -73,7 +78,7 @@ export function MedicineRoadPanel({ players }: { players: PlayerView[] }) {
         pointerEvents: 'auto',
       }}
     >
-      <div>{t('lab.m34.title')} · convoy (M34b)</div>
+      <div>{t('lab.m34.title')} · convoy (M34b, M34c)</div>
       <label style={{ display: 'block', margin: '2px 0' }}>
         {t('lab.m34.form')}{' '}
         <select
@@ -105,7 +110,10 @@ export function MedicineRoadPanel({ players }: { players: PlayerView[] }) {
           <option value="base">{t('lab.m34.outfit.base')}</option>
         </select>
       </label>
-      <div>{button(t('lab.m34.bikes'), 'mr-bikes', () => mrLabHooks.startBikes())}</div>
+      <div>
+        {button(t('lab.m34.bikes'), 'mr-bikes', () => mrLabHooks.startBikes())}
+        {button(t('lab.m34.roadmaster'), 'mr-roadmaster', () => mrLabHooks.startRoadmaster())}
+      </div>
       <div style={{ marginTop: '4px' }}>Medicine Road stills · music</div>
       <label style={{ display: 'block', margin: '2px 0' }}>
         record{' '}

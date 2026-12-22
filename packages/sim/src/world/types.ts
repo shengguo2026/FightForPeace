@@ -482,6 +482,12 @@ export interface BossState {
   redirects?: number;
   /** M29: frames the Stagger window has been closing (absent while it is not). */
   closingFor?: number;
+  /** M34c: attacks completed in a phase with `minCycles` (absent before the first). */
+  cycles?: number;
+  /** M34c: Combo Breakers used in a phase with a `breakers` limit. */
+  breakers?: number;
+  /** M34c: frame of the last healing interruption. */
+  healAt?: number;
 }
 
 /** M19: how Marek lost the support gun. Numbers are encoded; never renumber. */

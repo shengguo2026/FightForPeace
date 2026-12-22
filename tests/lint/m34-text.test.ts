@@ -86,3 +86,32 @@ test('M34b: every Lab room, hold, channel spot, drive state and Ledger word is w
       expect(v, k).not.toMatch(/\b(Space|Enter|Shift|Esc|Escape)\b|\bpress\b/i);
     }
 });
+
+test('M34c: every road-gang and Luo Jian word is written in all three languages', async () => {
+  const { ARENAS, ENEMIES } = await import('../../packages/sim/src/index');
+  const { M34C_DE, M34C_EN, M34C_ZH } = await import('../../apps/game/src/text/strings.m34c');
+  const cats = [baseCatalog(), CATALOGS['zh-CN']!, CATALOGS.de!];
+  for (const k of Object.keys(M34C_EN)) for (const cat of cats) expect(cat[k], k).toBeTruthy();
+  for (const a of ARENAS.filter((x) => x.id.startsWith('lab-m34-')))
+    for (const cat of cats) expect(cat[`arena.${a.id}.name`], a.id).toBeTruthy();
+  // English names and moves fall back to the data; Chinese and German need every one.
+  const roles = ['roadbuilder', 'harrier', 'casesnatch', 'ridgelook', 'towchain', 'gangdisp'];
+  const kits = ENEMIES.filter(
+    (k) => roles.includes(k.art ?? k.id) || k.id === 'luojian' || k.id === 'mr-denghao',
+  );
+  expect(kits.length).toBe(13);
+  for (const cat of cats.slice(1)) {
+    for (const k of kits) {
+      expect(cat[`enemy.${k.id}.name`], k.id).toBeTruthy();
+      for (const a of k.actions)
+        expect(cat[`enemy.${k.id}.action.${a.id}`], `${k.id} ${a.id}`).toBeTruthy();
+    }
+    for (const p of [0, 1, 2]) expect(cat[`enemy.luojian.phase.${p}`]).toBeTruthy();
+    expect(cat['weapon.luo-baton.name']).toBeTruthy();
+  }
+  for (const cat of [M34C_EN, M34C_ZH, M34C_DE] as Record<string, string>[])
+    for (const [k, v] of Object.entries(cat)) {
+      expect(v, k).not.toMatch(/blood|bleed|wound|dying|血|伤口|垂死|Blut|Wunde|sterbend/i);
+      expect(v, k).not.toMatch(/\b(Space|Enter|Shift|Esc|Escape)\b|\bpress\b/i);
+    }
+});

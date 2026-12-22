@@ -107,12 +107,22 @@ describe('M34b Medicine Road art', () => {
         const f = hero(id);
         f.state = MoveState.Channel;
         for (const [work, cell] of cases) {
-          pick.setM34({ work: new Map([[f.id, work]]), cases: new Map() });
+          pick.setM34({
+            work: new Map([[f.id, work]]),
+            cases: new Map(),
+            gang: new Map(),
+            carrying: new Set(),
+          });
           const s = drawn(f);
           expect(s.sheet, `${id} ${outfit} ${work}`).toMatch(/\.work$/);
           expect(s.cell).toBe(cell);
         }
-        pick.setM34({ work: new Map([[f.id, 12]]), cases: new Map() });
+        pick.setM34({
+          work: new Map([[f.id, 12]]),
+          cases: new Map(),
+          gang: new Map(),
+          carrying: new Set(),
+        });
         expect(drawn(f).sheet).toMatch(/\.cargo$/);
         expect(drawn(f).cell).toBe(2);
       }

@@ -127,9 +127,20 @@ needed only for the beacon and custody rooms and can follow during the part.
 
 ## Tasks
 
-- [ ] Data: six roles, Luo Jian, two bikes, the baton prop; registry order.
-- [ ] Engine: `target: { case | obstruction | vehicle }` channels with authority; Luo's custody with Deng Hao.
-- [ ] Lab rooms, all five difficulties.
-- [ ] Art import, sprite and custody mappings, Phase A scale check.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m34c`, version 0.34.2, README, lessons, `Guo_tests.md` M34c.
+- [x] Data: six roles, Luo Jian, two bikes, the baton prop; registry order.
+- [x] Engine: `target: { case | obstruction | vehicle }` channels with authority; Luo's custody with Deng Hao.
+- [x] Lab rooms, all five difficulties.
+- [x] Art import, sprite and custody mappings, Phase A scale check.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m34c`, version 0.34.2, README, lessons, `Guo_tests.md` M34c.
+
+## As built (2026-12-21)
+
+- Kit ids follow the Pictures folders: `luojian` (not `luo-jian`); Deng Hao is the kit `mr-denghao`.
+- The six trial rooms run at every difficulty, so each role can be tried on Medium; the difficulty gates hold in
+  *Road Gang* and on the route (M34d).
+- Mounted heroes exist only in the pursuit corridors, so *Harrier Lanes* and *Road Closure Run* are played on
+  foot in the Lab; the ride against Luo Jian with hero bikes comes with the M34d route.
+- *The Roadmaster Stopped* is two rooms; the Lab panel's button plays them back to back with his carried record.
+- Luo's baton lies on the ground as a plain folding baton (the Stage 4 picture) and cannot be picked up; the
+  evidence board of `PROP-MR-BARRIERS` is left for the route.

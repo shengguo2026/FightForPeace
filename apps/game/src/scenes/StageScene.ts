@@ -60,6 +60,7 @@ import {
   SpritePicker,
   m33View,
   m34View,
+  gangRiders,
   heroDrawScale,
   workerFlip,
 } from '@ffp/platform';
@@ -70,6 +71,7 @@ import { GreenhouseView } from './greenhouseView';
 import { SharedView } from './sharedView';
 import { ObjectivesView } from './objectivesView';
 import { M33View } from './m33View';
+import { M34GangView } from './m34gangView';
 import { M34View } from './m34View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
@@ -134,6 +136,9 @@ const S2_WORKERS: Partial<
 /** M32a: sprite keys of the platform art, apart from the movers' and the scenery's ids. */
 const PLATFORM_ART = 900_000;
 
+/** M34c: a medicine case on its rack tray under the truck (three fit side by side). */
+const RACKED_CASE = 0.72;
+/** Loose items' draw scales by weapon id. */
 const PROP_SCALE: Partial<Record<string, number>> = {
   handwheel: 0.3,
   workstaff: 0.9,
@@ -177,6 +182,8 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'mooring-hook': 0.7,
   'restraint-baton': 0.4,
   'toll-baton': 0.4,
+  // M34c: Luo's folding baton on the ground.
+  'luo-baton': 0.4,
   'fish-rice-bowl': 0.3,
   'citrus-barley-tea': 0.26,
   'peanut-sesame-crisp': 0.26,
@@ -184,9 +191,10 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'rw-permits': 0.35,
   'rw-bag': 0.4,
   'rw-mooring-line': 0.5,
-  // M34b Medicine Road: the cases and the parcel (an arm's length), the provisions.
-  'medicine-case': 0.38,
-  'relief-parcel': 0.38,
+  // M34b Medicine Road: the cases and the parcel as big as in the arms of the CARGO sheets (Guo
+  // 2026-12-21: a dropped case was less than half its size in the hands), the provisions.
+  'medicine-case': 1,
+  'relief-parcel': 0.9,
   'ginger-chicken-congee': 0.3,
   'salted-plum-drink': 0.26,
   'sesame-peanut-cake': 0.26,
@@ -344,6 +352,12 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  private readonly m34GangView = new M34GangView(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   /** M13: presentation events (stable ids) for sound and the effect layers. */
   private readonly tracker = new PresentationTracker();
   private readonly stage3Sounds = new Stage3SoundTracker();
@@ -422,6 +436,7 @@ export class StageScene extends Phaser.Scene {
     this.objectivesView.create();
     this.m33View.create();
     this.m34View.create();
+    this.m34GangView.create();
     this.effects.create();
     // Loading screen progress: every file queued and downloaded while the gate is open
     // (Phaser reports `filecomplete` only once its whole batch is in).
@@ -495,11 +510,19 @@ export class StageScene extends Phaser.Scene {
       m33View(snap.m33, snap.frame, snap.objectives?.state, snap.objectives?.defs),
     );
     this.picker.setM34(
-      m34View(snap.m34?.state, current, snap.frame, (i) => {
-        const a = snap.encounter ? ARENAS[snap.encounter.arena] : undefined;
-        return a?.convoy?.repairs[i]?.id === 'frame';
-      }),
+      m34View(
+        snap.m34?.state,
+        current,
+        snap.frame,
+        (i) => {
+          const a = snap.encounter ? ARENAS[snap.encounter.arena] : undefined;
+          return a?.convoy?.repairs[i]?.id === 'frame';
+        },
+        snap.objectives?.state,
+        snap.objectives?.defs,
+      ),
     );
+    this.picker.setRiders(gangRiders(current, snap.frame, snap.shared?.log));
     const art = this.arena.hasStage2Backdrop();
     this.labFloor.setVisible(
       snap.encounter === null && snap.pursuit === null && snap.greenhouse === null,
@@ -523,6 +546,7 @@ export class StageScene extends Phaser.Scene {
       this.objectivesView.hide();
       this.m33View.hide();
       this.m34View.hide();
+      this.m34GangView.hide();
       this.drawPursuit(snap, time);
       return;
     }
@@ -546,6 +570,21 @@ export class StageScene extends Phaser.Scene {
       current,
       snap.frame,
       VIEW_WIDTH,
+    );
+    // M34c the road gang and Luo Jian (bikes, Fang, staff, lines, warnings).
+    this.m34GangView.draw(
+      {
+        arena: snap.encounter ? ARENAS[snap.encounter.arena] : undefined,
+        encounter: snap.encounter,
+        m33: snap.m33,
+        m34: snap.m34?.state ?? null,
+        objectives: snap.objectives?.state ?? null,
+        defs: snap.objectives?.defs ?? null,
+        spots: snap.objectives?.spots ?? null,
+        log: snap.shared?.log ?? null,
+      },
+      current,
+      snap.frame,
     );
     this.drawItems(snap.items, snap.frame);
     this.drawRun(snap.run, current, snap.frame);
@@ -855,6 +894,7 @@ export class StageScene extends Phaser.Scene {
   /** A new world (arena start, restart, back to the Lab): drop every per-id object. */
   private forgetWorld(): void {
     this.effects.clear();
+    this.m34GangView.forget();
     for (const map of [
       this.sprites,
       this.itemSprites,
@@ -1218,7 +1258,9 @@ export class StageScene extends Phaser.Scene {
       const cell = meta.cells[pick.cell];
       sp.setOrigin(0.5, cell ? cell.foot / meta.cell : 1);
       // Each prop is drawn at the size the heroes' weapon poses show it in hand.
-      sp.setScale(PROP_SCALE[WEAPONS[item.def]?.id ?? ''] ?? 0.6);
+      // A secured case (cell 0) stands on its rack tray, drawn wider than the case itself.
+      const racked = pick.sheet === 'prop.mr-cases' && pick.cell === 0;
+      sp.setScale(racked ? RACKED_CASE : (PROP_SCALE[WEAPONS[item.def]?.id ?? ''] ?? 0.6));
       sp.setPosition(x, z - y);
       sp.setDepth(this.depthAt(z));
       const flying = item.state === ItemState.Flying;

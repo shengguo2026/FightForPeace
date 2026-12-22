@@ -451,10 +451,12 @@ export interface AiAttackDef {
    */
   feint: number;
   feintDelay: number;
+  /** M34c: ready at once against a hero who eats or picks something up close by. */
+  healBreak?: boolean;
 }
 
 /** M19 Jackal Signalman calls. Numbers are encoded; never renumber. */
-export const CallKind = { None: 0, Crossfang: 1, Guard: 2, Replace: 3 } as const;
+export const CallKind = { None: 0, Crossfang: 1, Guard: 2, Replace: 3, Order: 4 } as const;
 
 /** M19: a visible, interruptible command (the Signalman's calls). */
 export interface CommandDef {
@@ -529,6 +531,10 @@ export interface BossPhaseDef {
   deviceBelow?: number;
   /** M33a: a ride phase reaches the barrier after `passes` passes; `entry` opens the next phase once. */
   barrier?: { passes: number; entry: string };
+  /** M34c: attacks completed in the phase before a disarm or its threshold ends it. */
+  minCycles?: number;
+  /** M34c: Combo Breakers the phase allows in all. */
+  breakers?: number;
 }
 
 export interface BossDef {
@@ -609,6 +615,13 @@ export interface EnemyProfile {
   resolve?: number;
   /** M33a: one warned escape run toward an asset below `below` % Health. */
   escape?: { below: number; asset: 'relay' | 'winch'; warn: number };
+  /** M34c: projectiles it has in all (the Ridge Lookout's bag). */
+  pellets?: number;
+  /** M34c: holds its projectiles during the solo protected repair window. */
+  protectRepair?: boolean;
+  /** M34c: scenery tags its `loose` channel may drag, and what the hook refuses. */
+  pulls?: readonly string[];
+  never?: readonly string[];
 }
 
 /** M24 gear benefits. Numbers are data codes; never renumber. */
@@ -641,6 +654,14 @@ export interface MountProfileDef {
   push: number;
   /** Half depth of the pass lane. */
   lane: number;
+  /** M34c braking feint: every n-th pass stops `gap` short of its hero for `hold` frames. */
+  brake?: { every: number; gap: number; hold: number };
+  /** M34c lane change: every n-th pass leans for `lead` frames, then takes its hero's lane. */
+  shift?: { every: number; lead: number };
+  /** M34c barrier kick: how far ahead a tagged loose barrier in the lane flies. */
+  kick?: number;
+  /** M34c: Stability lost when a tagged barrier stops the pass. */
+  crash?: number;
 }
 
 /** Difficulty profile (spec Appendix D.2, D.5). Pairs are [solo, co-op]. */
@@ -753,6 +774,12 @@ export interface ArenaDef {
   holds?: readonly MedHoldDef[];
   /** M34b: where a case whose carrier left the room is found (§8.2). */
   recovery?: { x: number; z: number };
+  /** M34c: story figures without a body (Fang, the clinic staff) and riderless bikes. */
+  cast?: {
+    fang?: { x: number; z: number };
+    staff?: { x: number; z: number };
+    bikes?: readonly { x: number; z: number; cell: number }[];
+  };
 }
 
 /** M34b: the clinic truck's route, repairs, rack and driver (pixels and frames). */
@@ -867,6 +894,10 @@ export interface ChannelDef {
   vehicle?: boolean;
   /** M34b: against a marked case in the truck's rack (the snatch). */
   medcase?: boolean;
+  /** M34c: against a clearance hold that is Being Cleared (it goes back to Blocked). */
+  obstruction?: boolean;
+  /** M34c: drags the nearest tagged loose scenery (the actor's profile `pulls`). */
+  loose?: boolean;
   /** M34b: the road-gang role it acts for (the Ledger's authority source). */
   role?: string;
   kind: string;

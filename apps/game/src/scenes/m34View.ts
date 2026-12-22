@@ -50,6 +50,9 @@ const EVENT_WORDS: Partial<Record<number, string>> = {
   [M34Event.Stabilized]: 'm34.event.stabilized',
   [M34Event.Lights]: 'm34.event.lights',
   [M34Event.Delivered]: 'm34.event.delivered',
+  [M34Event.Rebuilt]: 'm34.event.rebuilt',
+  [M34Event.Order]: 'm34.event.order',
+  [M34Event.Hauled]: 'm34.event.hauled',
 };
 
 /**
