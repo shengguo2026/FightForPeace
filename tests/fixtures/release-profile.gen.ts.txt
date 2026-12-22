@@ -1,0 +1,114 @@
+// Fixture generator (M35c): run inside an old checkout's packages/platform/test with
+//   GEN_OUT=<file> GEN_VERSION=<x.y.z> pnpm vitest run packages/platform/test/zz-release-profile.test.ts
+// (see tests/fixtures/README.md)
+// Bot-played clears (no cheats) settled the way the shell settles a finished run, Store
+// purchases, Academy states, My Combos, an outfit, a badge, a story choice; exported with
+// ProfileStore.exportBackup, the Settings > Export path.
+import { writeFileSync } from 'node:fs';
+import { Cheat, DIFFICULTIES, stageResults, RunPhase, createWorld, step } from '@ffp/sim';
+import { stageBotInput } from '../../sim/test/stageBot';
+import { stage3BotInput } from '../../sim/test/stage3Bot';
+import * as P from '../src/index';
+
+const OUT = process.env.GEN_OUT!;
+const VERSION = process.env.GEN_VERSION!;
+const STAGE_LIST = (process.env.GEN_STAGES ?? 'stage1,stage2,stage3,storm').split(',');
+const ORDER = DIFFICULTIES.map((d) => d.id);
+let clock = Date.UTC(2026, 10, 2, 9, 0, 0);
+const tick = (m = 37) => (clock += m * 60_000);
+
+const SAFE = (Cheat as any).SAFEHEART | (Cheat as any).SOFTERBLOWS;
+const bots: Record<string, any> = {};
+function play(stage: string, difficulty: string, heroes: string[], style: object) {
+  const cheat = stage === 'reedwater';
+  const bot = bots[stage] ?? (stage === 'stage1' || stage === 'stage2' ? stageBotInput : stage3BotInput);
+  const w = createWorld(7, { stage, difficulty, heroes, ...(cheat ? { cheats: { hero: heroes.map(() => SAFE), session: 0 } } : {}) });
+  for (let i = 0; i < 60 * 60 * 180 && w.run!.phase !== RunPhase.Complete; i += 1)
+    step(w, heroes.map((_, s) => (bot as any)(w, s, style)));
+  if (w.run!.phase !== RunPhase.Complete) return null;
+  return stageResults(w)!;
+}
+
+function settle(p: P.Profile, stage: string, results: any, heroes: string[]) {
+  const pkg = P.missionOfStage(stage);
+  const now = tick();
+  P.archiveRun(p, {
+    contentId: P.contentIdOf(stage),
+    packageVersion: pkg?.version ?? 1,
+    mode: (pkg ? pkg.family : 'story') as P.RunMode,
+    canon: (pkg ? pkg.canon : 'canonical') as P.RunCanon,
+    outcome: 'cleared',
+    grade: results.overall,
+    points: results.points,
+    difficulty: DIFFICULTIES[results.difficulty]?.id ?? 'medium',
+    heroes,
+    players: heroes.length,
+    timeFrames: results.stats.frames,
+    labels: results.cheatAssisted ? ['cheat-assisted'] : [],
+    gameVersion: VERSION,
+  } as any, now);
+  const X = P as any;
+  if (pkg) P.completeMissionStage(p, pkg, results, now);
+  else {
+    P.completeStage(p, stage, results, now);
+    // 0.31+ shell: the story stage's emblem and title; 0.32.2+: Stage 5 authenticates its Chronicle.
+    X.grantRankRewards?.(p, P.contentIdOf(stage), results, now);
+    X.authenticateStoryChronicle?.(p, stage, now);
+  }
+  if (!results.cheatAssisted) P.recordClear(p, pkg?.id ?? P.contentIdOf(stage), {
+    grade: results.overall, timeFrames: results.stats.frames,
+    difficulty: DIFFICULTIES[results.difficulty]?.id ?? 'medium', heroes,
+  }, ORDER, now);
+  p.checkpoint = null;
+  P.settleRun(p, {
+    contentId: P.contentIdOf(stage), results, mode: heroes.length > 1 ? 'coop' : 'solo',
+    heroes, hero: heroes[0]!, loadout: P.equippedTechniques(p, heroes[0]!), gameVersion: VERSION,
+  } as any, now);
+}
+
+test('generate', async () => {
+  if (process.env.GEN_REEDWATER) bots.reedwater = (await import('../../sim/test/reedwaterBot')).reedwaterBotInput;
+  const guo = P.createProfile('Guo', 'en', tick());
+  const lan = P.createProfile('Lan', 'zh-CN', tick());
+  const STYLES = [{}, { branches: true }, { guardEvery: 3, attackEvery: 9, branches: true }];
+  for (const stage of STAGE_LIST) {
+    P.noteStageStart(guo, stage, tick());
+    let r: any = null;
+    const heroes = stage === 'stage5' ? ['young-sheng-guo'] : ['mountain'];
+    const diff = stage === 'stage5' ? 'medium' : 'easy';
+    for (const style of STYLES) if ((r = play(stage, diff, heroes, { ...style, card: 0 }))) break;
+    if (!r) throw new Error(`bot did not clear ${stage}`);
+    console.log(stage, r.overall, r.points, Math.round(r.stats.frames / 3600), 'min');
+    settle(guo, stage, r, heroes);
+  }
+  // The second player cleared Stage 1 in Medium with River.
+  P.noteStageStart(lan, 'stage1', tick());
+  const r1 = play('stage1', 'medium', ['river'], {}) ?? play('stage1', 'medium', ['river'], { branches: true });
+  if (r1) settle(lan, 'stage1', r1, ['river']);
+  // Academy states: the first route's lessons at every state.
+  const lessons = P.ACADEMY_ROUTES.flatMap((r: any) => r.lessons.map((l: any) => l.id));
+  const states = ['practiced', 'certified', 'mastered'] as const;
+  lessons.slice(0, 9).forEach((id: string, i: number) => P.advanceLesson(guo, id, states[i % 3]!, tick(3)));
+  // My Combos.
+  P.saveCombo(guo, { name: 'Gate opener', hero: 'mountain', steps: ['masons-touch', 'brace-elbow', 'gatepost-hammer'], timing: [0, 14, 16], hits: 3, damage: 210, cheats: [], needs: [] }, tick(2));
+  P.saveCombo(guo, { name: 'Shoulder hook', hero: 'mountain', steps: ['stone-shoulder', 'jump', 'anchor-hook'], timing: [0, 20, 12], hits: 2, damage: 160, cheats: [], needs: [] }, tick(2));
+  // Store: buy what is available and affordable, cheapest first.
+  const bought: string[] = [];
+  for (const item of [...P.STORE].sort((a: any, b: any) => a.price - b.price))
+    if (P.buy(guo, item.id, tick(1)) === 'ok') bought.push(item.id);
+  const outfit = bought.map(P.itemDef).find((i: any) => i?.group === 'outfit') as any;
+  if (outfit) P.wearOutfit(guo, outfit.hero ?? 'mountain', outfit.id);
+  const badge = bought.map(P.itemDef).find((i: any) => i?.group === 'badge') as any;
+  if (badge) P.setBadge(guo, badge.id);
+  const tech = bought.map(P.itemDef).find((i: any) => i?.group === 'technique') as any;
+  if (tech) P.setTechnique(guo, tech.hero, tech.id, true);
+  
+  console.log('bought', bought.join(','), 'credits', guo.progress.credits);
+  const be = new P.MemoryBackend();
+  const store = new P.ProfileStore(be, VERSION, () => clock);
+  return (async () => {
+    await store.save(guo);
+    await store.save(lan);
+    writeFileSync(OUT, await store.exportBackup());
+  })();
+}, 3_600_000);

@@ -81,20 +81,19 @@ async function browserCheck(name) {
     await id('setup-next').click();
     await id('setup-layout-qwerty').click();
     await page.keyboard.press('Enter');
+    await id('setup-name').fill('Guo');
     await id('setup-finish').click();
     await id('village').waitFor();
     await id('menu-settings').click();
     await id('settings-system').click();
     await id('system-check').waitFor();
-    const caps = await page
-      .locator('[data-testid^="system-cap-"]')
-      .evaluateAll((rows) =>
-        rows.map((r) => ({
-          id: r.getAttribute('data-testid').slice('system-cap-'.length),
-          ok: r.getAttribute('data-ok') === 'true',
-          text: r.innerText.replace(/\s+/g, ' ').trim(),
-        })),
-      );
+    const caps = await page.locator('[data-testid^="system-cap-"]').evaluateAll((rows) =>
+      rows.map((r) => ({
+        id: r.getAttribute('data-testid').slice('system-cap-'.length),
+        ok: r.getAttribute('data-ok') === 'true',
+        text: r.innerText.replace(/\s+/g, ' ').trim(),
+      })),
+    );
     const browserLine = await id('system-browser').innerText();
     mkdirSync(join(REPO, 'release'), { recursive: true });
     writeFileSync(
@@ -113,6 +112,109 @@ async function browserCheck(name) {
   }
 }
 
+/**
+ * M35c Release 2 (`FFP_SMOKE_RELEASE2=1`, with FFP_SMOKE_BROWSER): in the unzipped build,
+ * plays the first beat of each Release 2 content (Stage 4, Stage 5, Storm over Qinglan, No
+ * Escape at Reedwater, The Medicine Road) for a few seconds with the keyboard: the HUD
+ * stands, the picture moves, no page error. Returns the first-launch profile's name.
+ */
+export const RELEASE2_CONTENT = ['stage4', 'stage5', 'storm', 'reedwater', 'medicineroad'];
+
+async function release2Check(name) {
+  const require = createRequire(join(REPO, 'apps', 'game', 'package.json'));
+  const pw = require('@playwright/test');
+  const engine = name === 'firefox' ? pw.firefox : name === 'webkit' ? pw.webkit : pw.chromium;
+  const channel = name === 'msedge' || name === 'chrome' ? name : undefined;
+  const browser = await engine.launch({ channel });
+  try {
+    for (const stage of RELEASE2_CONTENT) {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto(`http://localhost:${port}/?stage=${stage}&difficulty=easy`);
+      await page.locator('[data-testid="stage-hud"]').waitFor({ timeout: 120_000 });
+      await page.waitForTimeout(3000);
+      const before = await page.locator('canvas').first().screenshot();
+      await page.keyboard.down('KeyD');
+      await page.waitForTimeout(2500);
+      await page.keyboard.up('KeyD');
+      await page.keyboard.press('KeyT');
+      await page.waitForTimeout(1000);
+      const after = await page.locator('canvas').first().screenshot();
+      await page.screenshot({ path: join(REPO, 'release', `release2-${stage}-${name}.png`) });
+      if (before.equals(after)) throw new Error(`${stage}: the picture did not move`);
+      if (errors.length) throw new Error(`${stage}: page errors: ${errors.join('; ')}`);
+      console.log(`${stage}: the first beat plays`);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+/** After a restart of the start script: the profile made at first launch is still there. */
+async function profileKept(name) {
+  const require = createRequire(join(REPO, 'apps', 'game', 'package.json'));
+  const pw = require('@playwright/test');
+  const engine = name === 'firefox' ? pw.firefox : name === 'webkit' ? pw.webkit : pw.chromium;
+  const channel = name === 'msedge' || name === 'chrome' ? name : undefined;
+  const browser = await engine.launch({ channel });
+  try {
+    // A new browser profile: only the saves the portable server keeps can bring it back.
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await page.goto(`http://localhost:${port}/`);
+    await page
+      .locator('[data-testid="village"], [data-testid="setup-language-en"]')
+      .first()
+      .waitFor({
+        timeout: 60_000,
+      });
+    if (!(await page.locator('[data-testid="village"]').isVisible()))
+      throw new Error('after the restart the game asked for first-launch setup again');
+    const who = (await page.locator('[data-testid="menu-profile"]').innerText()).trim();
+    if (!who.includes('Guo')) throw new Error(`after the restart the profile is "${who}"`);
+    console.log(`Restarted: profile "${who}" kept`);
+  } finally {
+    await browser.close();
+  }
+}
+
+/** Starts the zip's own start script the way a player would. */
+function startScript(app, env) {
+  const args = ['--no-open', '--port', String(port)];
+  return windows
+    ? // With /s, cmd strips the outermost pair of quotes, so the quoted path (it has a space)
+      // goes inside one more pair, as Explorer does when the player double-clicks start.bat.
+      spawn('cmd.exe', ['/d', '/s', '/c', `""${join(app, 'start.bat')}" ${args.join(' ')}"`], {
+        cwd: app,
+        env,
+        windowsVerbatimArguments: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      })
+    : spawn(join(app, 'start.sh'), args, {
+        cwd: app,
+        env,
+        detached: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+}
+
+/** Waits for the local server's page (the start script may first fetch Node.js). */
+async function waitForPage(child) {
+  let html = '';
+  const until = Date.now() + 90_000;
+  while (!html) {
+    if (child.exitCode !== null) throw new Error(`the start script exited (${child.exitCode})`);
+    if (Date.now() > until) throw new Error('the server did not answer within 90 s');
+    try {
+      html = await get('/');
+    } catch {
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+  return html;
+}
+
 async function main() {
   if (!existsSync(zipPath)) throw new Error(`${zipPath} not found. Run pnpm release first.`);
   const tmp = mkdtempSync(join(tmpdir(), 'ffp smoke '));
@@ -128,39 +230,17 @@ async function main() {
     if (!existsSync(join(app, f))) throw new Error(`${f} is missing from the zip`);
   }
   console.log(`Unzipped to "${app}"; starting on port ${port}`);
-  const args = ['--no-open', '--port', String(port)];
-  // The test keeps its saves in its temp folder, never in the player's own save folder.
   const env = { ...process.env, FFP_SAVES_DIR: join(tmp, 'user-saves') };
-  const child = windows
-    ? // With /s, cmd strips the outermost pair of quotes, so the quoted path (it has a space)
-      // goes inside one more pair, as Explorer does when the player double-clicks start.bat.
-      spawn('cmd.exe', ['/d', '/s', '/c', `""${join(app, 'start.bat')}" ${args.join(' ')}"`], {
-        cwd: app,
-        env,
-        windowsVerbatimArguments: true,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      })
-    : spawn(join(app, 'start.sh'), args, {
-        cwd: app,
-        env,
-        detached: true,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
   let output = '';
-  child.stdout.on('data', (d) => (output += d));
-  child.stderr.on('data', (d) => (output += d));
+  const launch = () => {
+    const child = startScript(app, env);
+    child.stdout.on('data', (d) => (output += d));
+    child.stderr.on('data', (d) => (output += d));
+    return child;
+  };
+  let child = launch();
   try {
-    let html = '';
-    const until = Date.now() + 90_000;
-    while (!html) {
-      if (child.exitCode !== null) throw new Error(`the start script exited (${child.exitCode})`);
-      if (Date.now() > until) throw new Error('the server did not answer within 90 s');
-      try {
-        html = await get('/');
-      } catch {
-        await new Promise((r) => setTimeout(r, 500));
-      }
-    }
+    const html = await waitForPage(child);
     if (!html.includes('<title>Fight For Peace</title>')) throw new Error('/ is not the game page');
     const script = /<script[^>]+src="\.?\/?([^"]+\.js)"/.exec(html)?.[1];
     if (!script) throw new Error('the page has no game script');
@@ -185,7 +265,17 @@ async function main() {
     console.log(`Room ${room.code} opened on port ${room.port} and closed again`);
     const last = readFileSync(join(app, 'logs', 'last-port.txt'), 'utf8').trim();
     if (last !== String(port)) throw new Error(`logs/last-port.txt says ${last}`);
-    if (process.env.FFP_SMOKE_BROWSER) await browserCheck(process.env.FFP_SMOKE_BROWSER);
+    const browserName = process.env.FFP_SMOKE_BROWSER;
+    if (browserName) await browserCheck(browserName);
+    if (browserName && process.env.FFP_SMOKE_RELEASE2) {
+      await release2Check(browserName);
+      // Quit (the start script stops) and start again: the profile is kept.
+      stop(child);
+      await new Promise((r) => setTimeout(r, 1500));
+      child = launch();
+      await waitForPage(child);
+      await profileKept(browserName);
+    }
     console.log(`Portable smoke test passed: Fight For Peace ${version} on port ${port}`);
   } catch (err) {
     fail(err.message);

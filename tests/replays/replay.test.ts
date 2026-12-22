@@ -41,6 +41,12 @@ import greenhouseRiverWindJson from './greenhouse-river-wind.json';
 import marekRiverFireJson from './marek-river-fire.json';
 import stage2JourneyJson from './stage2-journey.json';
 import stage3JourneyJson from './stage3-journey.json';
+import stage4JourneyJson from './stage4-journey.json';
+import stage5JourneyJson from './stage5-journey.json';
+import reedwaterMissionJson from './reedwater-mission.json';
+import medicineRoadMissionJson from './medicine-road-mission.json';
+import academyCoursesJson from './academy-courses.json';
+import { COURSE_SET, type CoursePhase, courseHash, playCoursePhase } from './courses';
 import { PAIRS, SCRIPTS } from './scripts';
 
 /** The founders (roster entries 0 and 1); the twins have their own M16 replays. */
@@ -76,7 +82,66 @@ const LOGS: [string, ReplayLog][] = [
   ['marek-river-fire', marekRiverFireJson as ReplayLog],
   ['stage2-journey', stage2JourneyJson as ReplayLog],
   ['stage3-journey', stage3JourneyJson as ReplayLog],
+  // M35c (Release 2): Stage 4, Stage 5 and the two new Curated Missions.
+  ['stage4-journey', stage4JourneyJson as ReplayLog],
+  ['stage5-journey', stage5JourneyJson as ReplayLog],
+  ['reedwater-mission', reedwaterMissionJson as ReplayLog],
+  ['medicine-road-mission', medicineRoadMissionJson as ReplayLog],
 ];
+
+/** Plays a log to its last frame. */
+function finalWorld(log: ReplayLog) {
+  const world = createWorld(log.seed, log.options);
+  for (const f of log.frames) step(world, f);
+  return world;
+}
+
+describe('M35c Release 2 golden replays', () => {
+  test('stage4-journey rides the Broken Road and reaches The Record Survives', () => {
+    const w = finalWorld(stage4JourneyJson as ReplayLog);
+    expect(w.run!.beat).toBe(9);
+    expect(w.run!.checkpoint?.beat).toBe(7);
+  });
+
+  test('stage5-journey rides the Reserve Relay and reaches The Ledger Holds', () => {
+    const w = finalWorld(stage5JourneyJson as ReplayLog);
+    expect(w.run!.beat).toBe(6);
+    expect(w.run!.checkpoint?.beat).toBe(4);
+  });
+
+  test('reedwater-mission clears the market and passes the toll office', () => {
+    const w = finalWorld(reedwaterMissionJson as ReplayLog);
+    // The toll office is a short story beat: the log's last two seconds reach the warehouse.
+    expect(w.run!.beat).toBe(3);
+    expect(w.m33).toBeTruthy();
+  });
+
+  test('medicine-road-mission takes the convoy through the first bend', () => {
+    const w = finalWorld(medicineRoadMissionJson as ReplayLog);
+    expect(w.run!.beat).toBe(2);
+  });
+
+  const courses = academyCoursesJson as unknown as {
+    rulesVersion: string;
+    expectedHash: number;
+    phases: CoursePhase[];
+  };
+  test('academy-courses: every lesson phase replays to its recorded hash', () => {
+    expect(courses.rulesVersion).toBe(RULES_VERSION);
+    const hashes = courses.phases.map((p) => {
+      const h = playCoursePhase(p);
+      expect(h, `${p.lesson} ${p.phase}`).toBe(p.hash);
+      return h;
+    });
+    expect(courseHash(hashes)).toBe(courses.expectedHash);
+  });
+
+  test('academy-courses covers its fixed lesson set, guided and trial', () => {
+    expect(courses.phases.map((p) => `${p.lesson}/${p.hero}/${p.phase}`)).toEqual(
+      COURSE_SET.flatMap(([l, h]) => [`${l}/${h}/guided`, `${l}/${h}/trial`]),
+    );
+  });
+});
 
 test('the Stage 3 journey replay keeps the research record and both basin rescues', () => {
   const log = stage3JourneyJson as ReplayLog;

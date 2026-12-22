@@ -1,10 +1,13 @@
 Fight For Peace @VERSION@ - portable build
 ==========================================
 
-Release 1 (0.30.0): Stage 1 "The Broken Water Pact", Stage 2 "Prosperity under Siege",
-Stage 3 "Shadows over the Herb Mountain" and the Curated Mission "Storm over Qinglan" (on
-the Mission Hub once Stage 3 is complete), with the village menu, the Museum, the Academy
-and the Combat Lab, played in your browser from this folder. Menus and subtitles in
+Release 2 (0.35.2): Stage 1 "The Broken Water Pact", Stage 2 "Prosperity under Siege",
+Stage 3 "Shadows over the Herb Mountain", Stage 4 "The Weight of Inheritance" and Stage 5
+"The Bell Before Dawn" (with its Chronicle, Canonical Replay and Mission Remix), and the
+Curated Missions "Storm over Qinglan", "No Escape at Reedwater" and "The Medicine Road" on
+the Mission Hub. With the guest hero Lin Lan, the full Academy (seven courses), the
+village menu, the Museum, the Store, the Guide, the Combat Lab, same-device co-op and
+local Wi-Fi co-op, played in your browser from this folder. Menus and subtitles in
 English, Simplified Chinese and German. The version is shown in the lower right corner of
 the game.
 

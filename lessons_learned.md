@@ -1037,3 +1037,23 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened:** the M12 Stage 1 two-game test kept failing with one guest resync. A long-task probe showed why: each game loaded every sprite sheet for online play (about 1.3 gigapixels of textures), and as the stage started both games lost their WebGL context; the restore held each page for about 35 s, the link dropped, the guest was promoted, then demoted when it came back. The same happened on main on a slower computer.
 - **Rule:** the network lobby loads `stagePlan(stage, heroes)` (artPlan.ts: both heroes and every beat of the chosen stage, under a fifth of every sheet for Stage 1) and Ready waits for it (onlineArt.ts). This replaces AG4's `OFFLINE_ONLY` list.
+
+## AI · Found while hardening Release 2 (M35c)
+
+### AI1 · A stall detector must see the work a hero does with objects
+
+- **What happened:** the Release 2 progression sweep reported a stall in *Turnout Repair Siege* (The Medicine Road, Ultimate, River Shield solo). The hero was not stuck: four cases had been snatched and the bot carried them back to the rack one by one at walking pace, which took more than a minute with no fight, no beat change and no forward step.
+- **Fix:** the sweep's signature counts items picked up and set down and cases back in the rack (`packages/sim/test/m35c-sweeps.test.ts`).
+- **Rule:** when a stage adds a kind of progress (carrying, holds, escorts), the stall detector's signature learns it in the same pull request; a stall report is first checked by tracing the beat, never fixed by raising the time limit.
+
+### AI2 · Fixture profiles come from the old build's own code
+
+- **What happened:** the plan asked for profiles "exported from the 0.30.0 portable build". Hand-written JSON would only prove that today's code reads what today's author thinks an old save looks like.
+- **Fix:** the two fixtures were written by the 0.30.0 and 0.33.2 commits themselves (a git worktree of each): bot-played clears settled the way that build's shell settles a run, Store purchases, Academy states and My Combos, exported with that build's `ProfileStore.exportBackup`. The generator is kept beside them (`tests/fixtures/release-profile.gen.ts.txt`).
+- **Rule:** a migration fixture is produced by the version it stands for; keep the generator so a later release can add its own.
+
+### AI3 · Four bot habits per beat show a trend, not a difficulty step
+
+- **What happened:** the first balance assertions (Medium and Ultimate cost more Health than Easy, per line-up) failed for Stage 4 and the Stage 5 pair, by a few per cent. A direct check showed that the difficulty does add enemies and Health there; the bot's guard habits simply absorb it, and four habits per beat leave a lot of noise.
+- **Fix:** the per-line-up assertion stays for the two Curated Missions (tuned with this harness); Stage 4 and Stage 5 are measured, tabled in review 41 and left to Guo's manual runs, and the aggregate over all Release 2 content must cost Health from Easy to Hard and at Ultimate.
+- **Rule:** a balance assertion holds what the harness can measure; a flat curve is a finding for the person who tunes the values, not a test to loosen until it passes.

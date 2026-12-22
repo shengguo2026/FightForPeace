@@ -3406,3 +3406,61 @@ pnpm dev
 3. **A new hero clears readiness:** press Ready on the guest, then pick another hero on the host. The guest's Ready drops back while the new hero's pictures load, and can be pressed again once they are in.
 4. **The match starts smoothly:** both ready, Stage 1 starts in both windows with no long freeze, and both heroes walk together without "Reconnecting".
 5. **Another stage:** with Stage 2 or later open on the host, pick it in the lobby, get ready and play a little: enemies and backdrops show without a pause in the middle of the fight.
+
+## M35c · Release 2 (0.35.2)
+
+What's new: 0.35.2 is **Release 2**, the portable zip with Stages 1–5 (the Stage 5 Chronicle, Canonical Replay and Remix), *Storm over Qinglan*, *No Escape at Reedwater* and *The Medicine Road* on the Mission Hub, Lin Lan and the full Academy. Nothing new to play: this milestone hardens and checks what is there. The manifest and both readmes name Release 2; five new golden replays; profiles saved by Release 1 (0.30.0) and by 0.33.2 load with everything kept; sweeps over every Release 2 beat at every difficulty; the zip's size is printed and watched. Acceptance record: `docs/review/41-release2-acceptance.md` (no Critical or High defect; three findings for you, steps 1 and 12).
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-rv45a2
+git pull origin claude/project-thread-rv45a2
+pnpm install
+pnpm release
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm release
+```
+
+`pnpm release` builds the game and writes `release\FightForPeace-0.35.2.zip` (a few minutes). Then unzip it into a clean folder and start it the way a player would:
+
+```powershell
+Remove-Item -Recurse -Force C:\AI\Claude\FFP-Release2 -ErrorAction SilentlyContinue
+Expand-Archive release\FightForPeace-0.35.2.zip -DestinationPath C:\AI\Claude\FFP-Release2
+explorer C:\AI\Claude\FFP-Release2\FightForPeace-0.35.2
+```
+
+Double-click `start.bat` in that folder. Close its window to stop the game. The zip keeps its saves in your user folder, as Release 1 did.
+
+### Test steps
+
+Keys as before: move **W A S D**, attack **T**, jump **Y**, guard **G**, Interact / grab **J**, Special **U**, Ultimate **H**.
+
+1. **Zip size:** `pnpm release` printed `Zip size: about 447 MB`, the five largest folders and a warning that the zip grew about 78 % since 0.30.0 (Release 1 was 250.7 MB). Tell me if this size is a problem for you; only then do I re-encode pictures or music (finding R2-1).
+2. **Release 2 in the zip:** `README.txt` starts with *Release 2 (0.35.2)* and names Stage 4, Stage 5, the three Curated Missions and Lin Lan; `manifest.json` has `"game": "0.35.2"` and `"release": "Release 2: Stages 1-5, Storm over Qinglan, No Escape at Reedwater and The Medicine Road"`.
+3. **Start:** `start.bat` opens the game in the browser; the corner shows 0.35.2. Make a profile (or use yours if the zip finds it).
+4. **A Release 1 profile:** Settings → *Profile Data* → *Import a backup* → pick `C:\AI\Claude\FightForPeace\tests\fixtures\profile-release1.ffpsave` (or an export of your own from the 0.30.0 zip, if you have one) → *Add them*. Two profiles appear, *Guo* and *Lan*. Switch to that *Guo*: Records shows Stages 1–3 and *Storm over Qinglan* cleared, the Store shows the bought outfits, badges and techniques as owned, the Academy shows earlier lesson states, My Combos has *Gate opener* and *Shoulder hook*.
+5. **Its gates:** with that Release 1 *Guo*, Play offers Stage 4 but not Stage 5; the Hub has *No Escape at Reedwater* open and *The Medicine Road* locked; Lin Lan is not offered anywhere. The other profile, *Lan*, has only Stage 1 cleared: Stage 2 is open, the Curated Missions are locked.
+6. **A 0.33.2 profile:** import `tests\fixtures\profile-0.33.2.ffpsave` the same way. Its *Guo* has Stages 1–5 cleared: *The Medicine Road* is open, the Stage 5 Remix is open, Lin Lan is offered in the Curated Missions and her Academy lesson *Circle and restrain* is open.
+7. **First beat of each Release 2 content** (from the zip, Easy is enough): Stage 4, Stage 5 (Sheng Guo), *Storm over Qinglan*, *No Escape at Reedwater* and *The Medicine Road* each start, draw their area and play for a minute without an error. Quit each from the pause menu.
+8. **Academy:** seven courses with their lessons; take one lesson of a mission drill to Certified.
+9. **Languages:** switch to 简体中文, then Deutsch: the Hub cards of the three missions and the Remix, the Academy, the Store and the Museum's Chronicle show no English text and nothing cut off.
+10. **Gamepad only:** with a pad, go from the village to the Hub, the curated family, *The Medicine Road*, *Solo*, press **A** in the lobby to be ready: the set-up offers Lin Lan. Then from the village to the Academy and start a lesson, all with the pad.
+11. **Quit and restart:** close the `start.bat` window, double-click `start.bat` again: the same profile is there with everything from steps 4 to 8.
+12. **Difficulty (finding R2-3):** the bot measures Stage 4 (and Stage 5 in co-op) as about as hard on Ultimate as on Easy. Play one Stage 4 beat on Hard or Ultimate and tell me if it feels hard enough; the values are data and can be tuned in a later milestone.
+13. **Optional, two PCs:** host one Curated Mission over Wi-Fi from two 0.35.2 zips; both join and play.
+
+Write down anything from an imported profile that is missing, any Release 2 content that does not start from the zip, and any English text in Chinese or German.

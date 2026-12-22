@@ -1,0 +1,1063 @@
+{
+ "format": "ffpsave",
+ "game": "fight-for-peace",
+ "version": 4,
+ "exportedAt": 1793640300000,
+ "gameVersion": "0.30.0",
+ "profiles": [
+  {
+   "format": "ffp-profile",
+   "version": 4,
+   "savedAt": 1793640300000,
+   "checksum": "1b271758",
+   "data": {
+    "bindings": {},
+    "campaign": {
+     "completed": [
+      "stage1",
+      "stage2",
+      "stage3"
+     ],
+     "started": [
+      "stage1",
+      "stage2",
+      "stage3",
+      "storm"
+     ],
+     "whatsNewSeen": []
+    },
+    "cheats": {
+     "enabled": [],
+     "heroPrefs": {},
+     "registryVersion": 1
+    },
+    "checkpoint": null,
+    "chronicles": {},
+    "createdAt": 1793612220000,
+    "guest": false,
+    "id": "pmvz2emao1vz7",
+    "lastHeroes": [
+     "mountain",
+     "river"
+    ],
+    "locale": "en",
+    "missions": {
+     "curated.storm-over-qinglan": {
+      "bestGrade": "A",
+      "bestTimeFrames": 20767,
+      "clears": 1,
+      "highestDifficulty": "easy",
+      "lastPlayedAt": 1793632200000
+     },
+     "story.stage1.broken-water-pact": {
+      "bestGrade": "S",
+      "bestTimeFrames": 18568,
+      "clears": 1,
+      "highestDifficulty": "easy",
+      "lastPlayedAt": 1793618880000
+     },
+     "story.stage2.prosperity-under-siege": {
+      "bestGrade": "B",
+      "bestTimeFrames": 22854,
+      "clears": 1,
+      "highestDifficulty": "easy",
+      "lastPlayedAt": 1793623320000
+     },
+     "story.stage3.herb-mountain": {
+      "bestGrade": "C",
+      "bestTimeFrames": 42857,
+      "clears": 1,
+      "highestDifficulty": "easy",
+      "lastPlayedAt": 1793627760000
+     }
+    },
+    "museum": {
+     "unlocked": {
+      "cinema.stage1.ending": 1793618880000,
+      "cinema.stage1.intro": 1793616660000,
+      "cinema.stage2.coda": 1793623320000,
+      "cinema.stage2.guest": 1793621100000,
+      "cinema.stage2.interlude": 1793621100000,
+      "cinema.stage2.night": 1793621100000,
+      "cinema.stage2.recovery": 1793623320000,
+      "cinema.stage2.roadside": 1793621100000,
+      "cinema.stage3.paths": 1793627760000,
+      "cinema.stage3.prepared-route": 1793627760000,
+      "cinema.stage3.silvermist": 1793625540000,
+      "cinema.storm.after": 1793632200000,
+      "cinema.storm.warning": 1793632200000,
+      "collection.brass-gears": 1793618880000,
+      "collection.broken-hookstaff": 1793627760000,
+      "collection.qinglan-community-rescue-archive": 1793632200000,
+      "collection.sealed-weapon-crate": 1793623320000,
+      "collection.silvermist-ecology-folio": 1793627760000,
+      "music.stage1.bridge-under-watch": 1793616660000,
+      "music.stage1.fields-without-water": 1793616660000,
+      "music.stage1.keeper-of-the-gate": 1793618880000,
+      "music.stage1.mill-in-motion": 1793618880000,
+      "music.stage1.river-returned": 1793618880000,
+      "music.stage1.through-the-dry-canal": 1793618880000,
+      "music.stage2.alarm-through-the-channels": 1793621100000,
+      "music.stage2.gilded-jackal": 1793623320000,
+      "music.stage2.glass-and-green": 1793621100000,
+      "music.stage2.protect-the-living-system": 1793621100000,
+      "music.stage2.roadside-vigil": 1793621100000,
+      "music.stage2.what-we-protected": 1793623320000,
+      "music.stage3.captives-in-the-high-camp": 1793625540000,
+      "music.stage3.chief-of-the-broken-ridge": 1793627760000,
+      "music.stage3.hooves-above-the-ravine": 1793625540000,
+      "music.stage3.paths-through-the-mist": 1793627760000,
+      "music.stage3.quarry-of-echoes": 1793625540000,
+      "music.stage3.the-empty-gathering-trail": 1793625540000,
+      "music.storm.guide-them-home": 1793632200000,
+      "music.storm.rain-over-qinglan": 1793632200000,
+      "music.storm.road-beneath-the-runoff": 1793632200000,
+      "music.storm.shelter-lights": 1793632200000,
+      "music.storm.the-storm-jackal": 1793632200000,
+      "picture.keyart-sq-card": 1793632200000,
+      "picture.portrait-garran": 1793627760000,
+      "picture.portrait-marek": 1793623320000,
+      "picture.portrait-tomas": 1793621100000,
+      "picture.s1-brief-01": 1793616660000,
+      "picture.s1-end-01": 1793618880000,
+      "picture.s1-end-03": 1793618880000,
+      "picture.s1-intro-01": 1793616660000,
+      "picture.s1-intro-03": 1793616660000,
+      "picture.s1-intro-05": 1793616660000,
+      "picture.s2-brief-02": 1793621100000,
+      "picture.s2-c01f": 1793623320000,
+      "picture.s2-g03": 1793621100000,
+      "picture.s2-j04": 1793623320000,
+      "picture.s2-j05": 1793623320000,
+      "picture.s2-n03": 1793621100000,
+      "picture.s2-p01": 1793621100000,
+      "picture.s2-p05": 1793621100000,
+      "picture.s2-p12": 1793621100000,
+      "picture.s2-r02": 1793621100000,
+      "picture.s3-brief-01": 1793625540000,
+      "picture.s3-e03": 1793627760000,
+      "picture.s3-e06": 1793627760000,
+      "picture.s3-h02": 1793625540000,
+      "picture.s3-h03": 1793625540000,
+      "picture.s3-h05": 1793625540000,
+      "picture.s3-t02": 1793627760000,
+      "picture.select-fire": 1793618880000,
+      "picture.select-wind": 1793618880000,
+      "picture.sq-a01": 1793632200000,
+      "picture.sq-a02": 1793632200000,
+      "picture.sq-a03": 1793632200000,
+      "picture.sq-brief": 1793632200000,
+      "picture.sq-mara-entrance": 1793632200000,
+      "picture.sq-w01": 1793632200000,
+      "picture.sq-w02": 1793632200000,
+      "picture.sq-w03": 1793632200000,
+      "sound.river-restored": 1793618880000,
+      "sound.team-finisher": 1793616660000,
+      "sound.ultimate": 1793616660000,
+      "sound.worker-freed": 1793616660000
+     },
+     "viewed": []
+    },
+    "name": "Guo",
+    "progress": {
+     "academy": {
+      "academy.first-steps.chain": "certified",
+      "academy.first-steps.guard": "mastered",
+      "academy.first-steps.move": "practiced",
+      "academy.first-steps.resources": "practiced",
+      "academy.stage2.accord": "certified",
+      "academy.stage2.fire": "mastered",
+      "academy.stage2.handoff": "practiced",
+      "academy.stage2.mounted": "mastered",
+      "academy.stage2.wind": "certified"
+     },
+     "achievements": {
+      "ach.academy.first-lesson": 1793637000000,
+      "ach.stage1.every-clue": 1793618880000,
+      "ach.stage1.pact-restored": 1793618880000,
+      "ach.stage1.river-flows": 1793618880000,
+      "ach.stage2.peace-in-the-glasshouse": 1793623320000,
+      "ach.stage3.mist-lifts": 1793627760000,
+      "ach.storm.after-the-storm": 1793632200000,
+      "ach.storm.everyone-sheltered": 1793632200000,
+      "ach.storm.hook-brace-rescue": 1793632200000,
+      "ach.storm.the-wagon-holds": 1793632200000
+     },
+     "badge": null,
+     "cheatHighest": {},
+     "claimed": [
+      "firstClear:story.stage1.broken-water-pact",
+      "firstRank:story.stage1.broken-water-pact:B",
+      "firstRank:story.stage1.broken-water-pact:A",
+      "firstRank:story.stage1.broken-water-pact:S",
+      "allClues:story.stage1.broken-water-pact",
+      "firstClear:story.stage2.prosperity-under-siege",
+      "firstRank:story.stage2.prosperity-under-siege:B",
+      "mastery:mountain:2",
+      "firstClear:story.stage3.herb-mountain",
+      "firstClear:curated.storm-over-qinglan",
+      "firstRank:curated.storm-over-qinglan:B",
+      "firstRank:curated.storm-over-qinglan:A",
+      "academy:academy.first-steps.chain:certified",
+      "academy:academy.first-steps.guard:certified",
+      "academy:academy.first-steps.guard:mastered",
+      "academy:academy.stage2.wind:certified",
+      "academy:academy.stage2.fire:certified",
+      "academy:academy.stage2.fire:mastered",
+      "academy:academy.stage2.accord:certified",
+      "academy:academy.stage2.mounted:certified",
+      "academy:academy.stage2.mounted:mastered"
+     ],
+     "combos": [
+      {
+       "cheats": [],
+       "createdAt": 1793638380000,
+       "damage": 210,
+       "hero": "mountain",
+       "hits": 3,
+       "id": "cmvzhzbhc1",
+       "name": "Gate opener",
+       "needs": [],
+       "steps": [
+        "masons-touch",
+        "brace-elbow",
+        "gatepost-hammer"
+       ],
+       "timing": [
+        0,
+        14,
+        16
+       ]
+      },
+      {
+       "cheats": [],
+       "createdAt": 1793638500000,
+       "damage": 160,
+       "hero": "mountain",
+       "hits": 2,
+       "id": "cmvzi1w2o2",
+       "name": "Shoulder hook",
+       "needs": [],
+       "steps": [
+        "stone-shoulder",
+        "jump",
+        "anchor-hook"
+       ],
+       "timing": [
+        0,
+        20,
+        12
+       ]
+      }
+     ],
+     "credits": 750,
+     "equipped": {
+      "mountain": {
+       "outfit": null,
+       "techniques": [
+        "store.technique.mountain.skybreak-column"
+       ]
+      }
+     },
+     "goals": [],
+     "ledger": [
+      {
+       "amount": -800,
+       "at": 1793639280000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.fire.pump-house-response"
+      },
+      {
+       "amount": -800,
+       "at": 1793639220000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.wind.prosperity-festival"
+      },
+      {
+       "amount": -800,
+       "at": 1793639160000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.wind.greenhouse-response"
+      },
+      {
+       "amount": -800,
+       "at": 1793639100000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.river.lantern-festival"
+      },
+      {
+       "amount": -800,
+       "at": 1793639040000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.river.channel-patrol"
+      },
+      {
+       "amount": -800,
+       "at": 1793638980000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.mountain.harvest-heritage"
+      },
+      {
+       "amount": -800,
+       "at": 1793638920000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.mountain.greenhouse-builder"
+      },
+      {
+       "amount": -800,
+       "at": 1793638860000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.river.reed-courier"
+      },
+      {
+       "amount": -800,
+       "at": 1793638800000,
+       "kind": "purchase",
+       "ref": "store.wardrobe.mountain.millwright"
+      },
+      {
+       "amount": -800,
+       "at": 1793638740000,
+       "kind": "purchase",
+       "ref": "store.technique.river.waterspout-rise"
+      },
+      {
+       "amount": -800,
+       "at": 1793638680000,
+       "kind": "purchase",
+       "ref": "store.technique.mountain.skybreak-column"
+      },
+      {
+       "amount": -300,
+       "at": 1793638620000,
+       "kind": "purchase",
+       "ref": "store.collection.badge.open-sluice"
+      },
+      {
+       "amount": -300,
+       "at": 1793638560000,
+       "kind": "purchase",
+       "ref": "store.collection.badge.village-lantern"
+      },
+      {
+       "amount": 150,
+       "at": 1793638260000,
+       "kind": "academy",
+       "ref": "academy.stage2.mounted"
+      },
+      {
+       "amount": 100,
+       "at": 1793638260000,
+       "kind": "academy",
+       "ref": "academy.stage2.mounted"
+      },
+      {
+       "amount": 100,
+       "at": 1793638080000,
+       "kind": "academy",
+       "ref": "academy.stage2.accord"
+      },
+      {
+       "amount": 150,
+       "at": 1793637720000,
+       "kind": "academy",
+       "ref": "academy.stage2.fire"
+      },
+      {
+       "amount": 100,
+       "at": 1793637720000,
+       "kind": "academy",
+       "ref": "academy.stage2.fire"
+      },
+      {
+       "amount": 100,
+       "at": 1793637540000,
+       "kind": "academy",
+       "ref": "academy.stage2.wind"
+      },
+      {
+       "amount": 150,
+       "at": 1793637180000,
+       "kind": "academy",
+       "ref": "academy.first-steps.guard"
+      },
+      {
+       "amount": 100,
+       "at": 1793637180000,
+       "kind": "academy",
+       "ref": "academy.first-steps.guard"
+      },
+      {
+       "amount": 100,
+       "at": 1793637000000,
+       "kind": "achievement",
+       "ref": "ach.academy.first-lesson"
+      },
+      {
+       "amount": 100,
+       "at": 1793637000000,
+       "kind": "academy",
+       "ref": "academy.first-steps.chain"
+      },
+      {
+       "amount": 200,
+       "at": 1793632200000,
+       "kind": "achievement",
+       "ref": "ach.storm.the-wagon-holds"
+      },
+      {
+       "amount": 250,
+       "at": 1793632200000,
+       "kind": "achievement",
+       "ref": "ach.storm.hook-brace-rescue"
+      },
+      {
+       "amount": 300,
+       "at": 1793632200000,
+       "kind": "achievement",
+       "ref": "ach.storm.everyone-sheltered"
+      },
+      {
+       "amount": 150,
+       "at": 1793632200000,
+       "kind": "achievement",
+       "ref": "ach.storm.after-the-storm"
+      },
+      {
+       "amount": 200,
+       "at": 1793632200000,
+       "kind": "payout",
+       "ref": "firstRank.A"
+      },
+      {
+       "amount": 100,
+       "at": 1793632200000,
+       "kind": "payout",
+       "ref": "firstRank.B"
+      },
+      {
+       "amount": 1000,
+       "at": 1793632200000,
+       "kind": "payout",
+       "ref": "firstClear"
+      },
+      {
+       "amount": 200,
+       "at": 1793632200000,
+       "kind": "payout",
+       "ref": "rank"
+      },
+      {
+       "amount": 300,
+       "at": 1793632200000,
+       "kind": "payout",
+       "ref": "completion"
+      },
+      {
+       "amount": 150,
+       "at": 1793627760000,
+       "kind": "achievement",
+       "ref": "ach.stage3.mist-lifts"
+      },
+      {
+       "amount": 1000,
+       "at": 1793627760000,
+       "kind": "payout",
+       "ref": "firstClear"
+      },
+      {
+       "amount": 300,
+       "at": 1793627760000,
+       "kind": "payout",
+       "ref": "completion"
+      },
+      {
+       "amount": 150,
+       "at": 1793623320000,
+       "kind": "achievement",
+       "ref": "ach.stage2.peace-in-the-glasshouse"
+      },
+      {
+       "amount": 100,
+       "at": 1793623320000,
+       "kind": "payout",
+       "ref": "mountain"
+      },
+      {
+       "amount": 100,
+       "at": 1793623320000,
+       "kind": "payout",
+       "ref": "firstRank.B"
+      },
+      {
+       "amount": 1000,
+       "at": 1793623320000,
+       "kind": "payout",
+       "ref": "firstClear"
+      },
+      {
+       "amount": 100,
+       "at": 1793623320000,
+       "kind": "payout",
+       "ref": "rank"
+      },
+      {
+       "amount": 300,
+       "at": 1793623320000,
+       "kind": "payout",
+       "ref": "completion"
+      },
+      {
+       "amount": 150,
+       "at": 1793618880000,
+       "kind": "achievement",
+       "ref": "ach.stage1.every-clue"
+      },
+      {
+       "amount": 300,
+       "at": 1793618880000,
+       "kind": "achievement",
+       "ref": "ach.stage1.pact-restored"
+      },
+      {
+       "amount": 150,
+       "at": 1793618880000,
+       "kind": "achievement",
+       "ref": "ach.stage1.river-flows"
+      },
+      {
+       "amount": 200,
+       "at": 1793618880000,
+       "kind": "payout",
+       "ref": "allClues"
+      },
+      {
+       "amount": 400,
+       "at": 1793618880000,
+       "kind": "payout",
+       "ref": "firstRank.S"
+      },
+      {
+       "amount": 200,
+       "at": 1793618880000,
+       "kind": "payout",
+       "ref": "firstRank.A"
+      },
+      {
+       "amount": 100,
+       "at": 1793618880000,
+       "kind": "payout",
+       "ref": "firstRank.B"
+      },
+      {
+       "amount": 1000,
+       "at": 1793618880000,
+       "kind": "payout",
+       "ref": "firstClear"
+      },
+      {
+       "amount": 300,
+       "at": 1793618880000,
+       "kind": "payout",
+       "ref": "rank"
+      },
+      {
+       "amount": 300,
+       "at": 1793618880000,
+       "kind": "payout",
+       "ref": "completion"
+      }
+     ],
+     "mastery": {
+      "mountain": 550
+     },
+     "owned": [
+      "store.collection.badge.village-lantern",
+      "store.collection.badge.open-sluice",
+      "store.technique.mountain.skybreak-column",
+      "store.technique.river.waterspout-rise",
+      "store.wardrobe.mountain.millwright",
+      "store.wardrobe.river.reed-courier",
+      "store.wardrobe.mountain.greenhouse-builder",
+      "store.wardrobe.mountain.harvest-heritage",
+      "store.wardrobe.river.channel-patrol",
+      "store.wardrobe.river.lantern-festival",
+      "store.wardrobe.wind.greenhouse-response",
+      "store.wardrobe.wind.prosperity-festival",
+      "store.wardrobe.fire.pump-house-response"
+     ],
+     "progress": {
+      "clears:curated.storm-over-qinglan": [
+       "1"
+      ],
+      "heroes:curated.storm-over-qinglan": [
+       "mountain"
+      ],
+      "heroes:story.stage1.broken-water-pact": [
+       "mountain"
+      ],
+      "heroes:story.stage2.prosperity-under-siege": [
+       "mountain"
+      ],
+      "heroes:story.stage3.herb-mountain": [
+       "mountain"
+      ],
+      "rewards:curated.storm-over-qinglan": [
+       "emblem.qinglan-rescue-knot"
+      ]
+     },
+     "records": {
+      "curated.storm-over-qinglan": {
+       "standard.solo.easy": {
+        "at": 1793632200000,
+        "bestComboDamage": 127,
+        "bestComboHits": 3,
+        "bestPoints": 89,
+        "bestRank": "A",
+        "bestScore": 9265,
+        "clears": 1,
+        "fastestFrames": 20767,
+        "heroes": [
+         "mountain"
+        ],
+        "leastDamageTaken": 2413,
+        "loadout": [],
+        "version": "0.30.0"
+       }
+      },
+      "story.stage1.broken-water-pact": {
+       "standard.solo.easy": {
+        "at": 1793618880000,
+        "bestComboDamage": 127,
+        "bestComboHits": 3,
+        "bestPoints": 93,
+        "bestRank": "S",
+        "bestScore": 6380,
+        "clears": 1,
+        "fastestFrames": 18568,
+        "heroes": [
+         "mountain"
+        ],
+        "leastDamageTaken": 3114,
+        "loadout": [],
+        "version": "0.30.0"
+       }
+      },
+      "story.stage2.prosperity-under-siege": {
+       "standard.solo.easy": {
+        "at": 1793623320000,
+        "bestComboDamage": 127,
+        "bestComboHits": 3,
+        "bestPoints": 70,
+        "bestRank": "B",
+        "bestScore": 10352,
+        "clears": 1,
+        "fastestFrames": 22854,
+        "heroes": [
+         "mountain"
+        ],
+        "leastDamageTaken": 2250,
+        "loadout": [],
+        "version": "0.30.0"
+       }
+      },
+      "story.stage3.herb-mountain": {
+       "standard.solo.easy": {
+        "at": 1793627760000,
+        "bestComboDamage": 127,
+        "bestComboHits": 3,
+        "bestPoints": 44,
+        "bestRank": "C",
+        "bestScore": 8222,
+        "clears": 1,
+        "fastestFrames": 42857,
+        "heroes": [
+         "mountain"
+        ],
+        "leastDamageTaken": 3105,
+        "loadout": [],
+        "version": "0.30.0"
+       }
+      }
+     }
+    },
+    "research": {
+     "inputs": {
+      "field-samples": 1793627760000,
+      "formula-handover": 1793623320000
+     },
+     "milestones": {
+      "quarantine-provenance": 1793623320000
+     }
+    },
+    "runArchive": [
+     {
+      "canon": "side-story",
+      "contentId": "curated.storm-over-qinglan",
+      "difficulty": "easy",
+      "endedAt": 1793632200000,
+      "gameVersion": "0.30.0",
+      "grade": "A",
+      "heroes": [
+       "mountain"
+      ],
+      "id": "rmvzeauyo",
+      "labels": [],
+      "mode": "curated",
+      "outcome": "cleared",
+      "packageVersion": 1,
+      "pinned": false,
+      "players": 1,
+      "points": 89,
+      "timeFrames": 20767
+     },
+     {
+      "canon": "canonical",
+      "contentId": "story.stage3.herb-mountain",
+      "difficulty": "easy",
+      "endedAt": 1793627760000,
+      "gameVersion": "0.30.0",
+      "grade": "C",
+      "heroes": [
+       "mountain"
+      ],
+      "id": "rmvzbnp1c",
+      "labels": [],
+      "mode": "story",
+      "outcome": "cleared",
+      "packageVersion": 1,
+      "pinned": false,
+      "players": 1,
+      "points": 44,
+      "timeFrames": 42857
+     },
+     {
+      "canon": "canonical",
+      "contentId": "story.stage2.prosperity-under-siege",
+      "difficulty": "easy",
+      "endedAt": 1793623320000,
+      "gameVersion": "0.30.0",
+      "grade": "B",
+      "heroes": [
+       "mountain"
+      ],
+      "id": "rmvz90j40",
+      "labels": [],
+      "mode": "story",
+      "outcome": "cleared",
+      "packageVersion": 1,
+      "pinned": false,
+      "players": 1,
+      "points": 70,
+      "timeFrames": 22854
+     },
+     {
+      "canon": "canonical",
+      "contentId": "story.stage1.broken-water-pact",
+      "difficulty": "easy",
+      "endedAt": 1793618880000,
+      "gameVersion": "0.30.0",
+      "grade": "S",
+      "heroes": [
+       "mountain"
+      ],
+      "id": "rmvz6dd6o",
+      "labels": [],
+      "mode": "story",
+      "outcome": "cleared",
+      "packageVersion": 1,
+      "pinned": false,
+      "players": 1,
+      "points": 93,
+      "timeFrames": 18568
+     }
+    ],
+    "settings": {
+     "cinematics": "video",
+     "facing": "manual",
+     "highContrast": false,
+     "hudScale": 100,
+     "layout": null,
+     "particles": "full",
+     "promptStyle": "auto",
+     "readableFont": false,
+     "reducedFlashing": false,
+     "reducedShake": false,
+     "speakerLabels": true,
+     "subtitleBackground": true,
+     "subtitleSize": "medium",
+     "systemVoice": false,
+     "voiceLanguage": "text",
+     "volumeAmbience": 80,
+     "volumeEffects": 80,
+     "volumeInterface": 80,
+     "volumeMaster": 80,
+     "volumeMusic": 70,
+     "volumeVoice": 80
+    },
+    "sponsorDossier": {
+     "opened": [],
+     "unlocked": {
+      "fact.brass-gears": 1793618880000,
+      "fact.crate-seal": 1793623320000,
+      "fact.invoice-batch": 1793627760000,
+      "fact.order-code": 1793623320000,
+      "fact.prepared-route": 1793627760000,
+      "page.damaged-invoice": 1793627760000,
+      "theory.one-supplier": 1793623320000,
+      "theory.outside-hand": 1793618880000,
+      "theory.paid-route": 1793627760000
+     }
+    },
+    "storyChoices": {},
+    "updatedAt": 1793640300000
+   }
+  },
+  {
+   "format": "ffp-profile",
+   "version": 4,
+   "savedAt": 1793640300000,
+   "checksum": "d9628f44",
+   "data": {
+    "bindings": {},
+    "campaign": {
+     "completed": [
+      "stage1"
+     ],
+     "started": [
+      "stage1"
+     ],
+     "whatsNewSeen": []
+    },
+    "cheats": {
+     "enabled": [],
+     "heroPrefs": {},
+     "registryVersion": 1
+    },
+    "checkpoint": null,
+    "chronicles": {},
+    "createdAt": 1793614440000,
+    "guest": false,
+    "id": "pmvz3q79c2acv",
+    "lastHeroes": [
+     "mountain",
+     "river"
+    ],
+    "locale": "zh-CN",
+    "missions": {
+     "story.stage1.broken-water-pact": {
+      "bestGrade": "S",
+      "bestTimeFrames": 17572,
+      "clears": 1,
+      "highestDifficulty": "medium",
+      "lastPlayedAt": 1793636640000
+     }
+    },
+    "museum": {
+     "unlocked": {
+      "cinema.stage1.ending": 1793636640000,
+      "cinema.stage1.intro": 1793634420000,
+      "collection.brass-gears": 1793636640000,
+      "music.stage1.bridge-under-watch": 1793634420000,
+      "music.stage1.fields-without-water": 1793634420000,
+      "music.stage1.keeper-of-the-gate": 1793636640000,
+      "music.stage1.mill-in-motion": 1793636640000,
+      "music.stage1.river-returned": 1793636640000,
+      "music.stage1.through-the-dry-canal": 1793636640000,
+      "picture.s1-brief-01": 1793634420000,
+      "picture.s1-end-01": 1793636640000,
+      "picture.s1-end-03": 1793636640000,
+      "picture.s1-intro-01": 1793634420000,
+      "picture.s1-intro-03": 1793634420000,
+      "picture.s1-intro-05": 1793634420000,
+      "picture.select-fire": 1793636640000,
+      "picture.select-wind": 1793636640000,
+      "sound.river-restored": 1793636640000,
+      "sound.team-finisher": 1793634420000,
+      "sound.ultimate": 1793634420000,
+      "sound.worker-freed": 1793634420000
+     },
+     "viewed": []
+    },
+    "name": "Lan",
+    "progress": {
+     "academy": {},
+     "achievements": {
+      "ach.stage1.every-clue": 1793636640000,
+      "ach.stage1.pact-restored": 1793636640000,
+      "ach.stage1.river-flows": 1793636640000
+     },
+     "badge": null,
+     "cheatHighest": {},
+     "claimed": [
+      "firstClear:story.stage1.broken-water-pact",
+      "firstRank:story.stage1.broken-water-pact:B",
+      "firstRank:story.stage1.broken-water-pact:A",
+      "firstRank:story.stage1.broken-water-pact:S",
+      "allClues:story.stage1.broken-water-pact"
+     ],
+     "combos": [],
+     "credits": 3200,
+     "equipped": {},
+     "goals": [],
+     "ledger": [
+      {
+       "amount": 150,
+       "at": 1793636640000,
+       "kind": "achievement",
+       "ref": "ach.stage1.every-clue"
+      },
+      {
+       "amount": 300,
+       "at": 1793636640000,
+       "kind": "achievement",
+       "ref": "ach.stage1.pact-restored"
+      },
+      {
+       "amount": 150,
+       "at": 1793636640000,
+       "kind": "achievement",
+       "ref": "ach.stage1.river-flows"
+      },
+      {
+       "amount": 200,
+       "at": 1793636640000,
+       "kind": "payout",
+       "ref": "allClues"
+      },
+      {
+       "amount": 400,
+       "at": 1793636640000,
+       "kind": "payout",
+       "ref": "firstRank.S"
+      },
+      {
+       "amount": 200,
+       "at": 1793636640000,
+       "kind": "payout",
+       "ref": "firstRank.A"
+      },
+      {
+       "amount": 100,
+       "at": 1793636640000,
+       "kind": "payout",
+       "ref": "firstRank.B"
+      },
+      {
+       "amount": 1000,
+       "at": 1793636640000,
+       "kind": "payout",
+       "ref": "firstClear"
+      },
+      {
+       "amount": 300,
+       "at": 1793636640000,
+       "kind": "payout",
+       "ref": "rank"
+      },
+      {
+       "amount": 100,
+       "at": 1793636640000,
+       "kind": "payout",
+       "ref": "difficulty"
+      },
+      {
+       "amount": 300,
+       "at": 1793636640000,
+       "kind": "payout",
+       "ref": "completion"
+      }
+     ],
+     "mastery": {
+      "river": 175
+     },
+     "owned": [],
+     "progress": {
+      "heroes:story.stage1.broken-water-pact": [
+       "river"
+      ]
+     },
+     "records": {
+      "story.stage1.broken-water-pact": {
+       "standard.solo.medium": {
+        "at": 1793636640000,
+        "bestComboDamage": 149,
+        "bestComboHits": 4,
+        "bestPoints": 93,
+        "bestRank": "S",
+        "bestScore": 8150,
+        "clears": 1,
+        "fastestFrames": 17572,
+        "heroes": [
+         "river"
+        ],
+        "leastDamageTaken": 3100,
+        "loadout": [],
+        "version": "0.30.0"
+       }
+      }
+     }
+    },
+    "research": {
+     "inputs": {},
+     "milestones": {}
+    },
+    "runArchive": [
+     {
+      "canon": "canonical",
+      "contentId": "story.stage1.broken-water-pact",
+      "difficulty": "medium",
+      "endedAt": 1793636640000,
+      "gameVersion": "0.30.0",
+      "grade": "S",
+      "heroes": [
+       "river"
+      ],
+      "id": "rmvzgy0w0",
+      "labels": [],
+      "mode": "story",
+      "outcome": "cleared",
+      "packageVersion": 1,
+      "pinned": false,
+      "players": 1,
+      "points": 93,
+      "timeFrames": 17572
+     }
+    ],
+    "settings": {
+     "cinematics": "video",
+     "facing": "manual",
+     "highContrast": false,
+     "hudScale": 100,
+     "layout": null,
+     "particles": "full",
+     "promptStyle": "auto",
+     "readableFont": false,
+     "reducedFlashing": false,
+     "reducedShake": false,
+     "speakerLabels": true,
+     "subtitleBackground": true,
+     "subtitleSize": "medium",
+     "systemVoice": false,
+     "voiceLanguage": "text",
+     "volumeAmbience": 80,
+     "volumeEffects": 80,
+     "volumeInterface": 80,
+     "volumeMaster": 80,
+     "volumeMusic": 70,
+     "volumeVoice": 80
+    },
+    "sponsorDossier": {
+     "opened": [],
+     "unlocked": {
+      "fact.brass-gears": 1793636640000,
+      "theory.outside-hand": 1793636640000
+     }
+    },
+    "storyChoices": {},
+    "updatedAt": 1793640300000
+   }
+  }
+ ],
+ "checksum": "efbec0e8"
+}

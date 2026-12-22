@@ -1,13 +1,14 @@
 {
-  "game": "0.35.1",
-  "release": "Release 1: Stages 1-3 and Storm over Qinglan",
-  "rulesVersion": "m35b",
+  "game": "0.35.2",
+  "release": "Release 2: Stages 1-5, Storm over Qinglan, No Escape at Reedwater and The Medicine Road",
+  "rulesVersion": "m35c",
   "stateFormat": 19,
   "netProtocol": 4,
-  "rulesHash": 3987179032,
+  "rulesHash": 3574636491,
   "contentHash": 3676476879,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
+    "academy-courses": 1542080906,
     "academy-recipes": 2092680865,
     "arena-trial": 599853885,
     "combo-routes": 4039808337,
@@ -22,6 +23,7 @@
     "hero-river": 67631299,
     "hero-wind": 605377991,
     "marek-river-fire": 3965896800,
+    "medicine-road-mission": 1602784829,
     "pair-mountain-fire": 4142909974,
     "pair-mountain-river": 1387271932,
     "pair-mountain-wind": 891976630,
@@ -30,18 +32,29 @@
     "pair-wind-fire": 1716996544,
     "pursuit-fire": 746955087,
     "pursuit-mountain-wind": 3885581456,
+    "reedwater-mission": 1196465737,
     "specials-grabs": 3229184213,
     "stage-rescue": 1936984782,
     "stage2-journey": 2742343020,
     "stage3-journey": 2481113996,
+    "stage4-journey": 991258622,
+    "stage5-journey": 730404845,
     "walk-square": 111278467,
     "weapons-environment": 4043799673
   },
   "acceptance": [
     "docs/review/09-stage2-acceptance.md",
     "docs/review/12-stage3-acceptance.md",
-    "docs/review/16-stage4-acceptance.md"
+    "docs/review/16-stage4-acceptance.md",
+    "docs/review/18-stage5-acceptance.md",
+    "docs/review/21-reedwater-acceptance.md",
+    "docs/review/40-medicine-road-acceptance.md",
+    "docs/review/41-release2-acceptance.md"
   ],
+  "zipBytes": {
+    "0.30.0": 250660843,
+    "0.35.2": 446871962
+  },
   "provenanceFrom": "docs/art/stage2/approved-variants.md",
   "provenance": {
     "bg.academy.yard.far": "environments/academy/ENV-AC-YARD-FAR.png",

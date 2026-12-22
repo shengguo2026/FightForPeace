@@ -9,6 +9,7 @@ import {
   step,
 } from '@ffp/sim';
 import { SCRIPTS } from './scripts';
+import { courseHash, recordCourses } from './courses';
 
 /**
  * Re-records the golden replays from scripts.ts. Runs only with RECORD=1:
@@ -34,4 +35,18 @@ test.runIf(process.env.RECORD === '1')('record golden replays', () => {
     const out = `${headJson},\n  "frames": [\n${rows}\n  ]\n}\n`;
     writeFileSync(fileURLToPath(new URL(`./${s.name}.json`, import.meta.url)), out);
   }
+  // M35c: the Academy courses (one log of lesson phases, see courses.ts).
+  const phases = recordCourses();
+  const rows = phases.map((p) => `    ${JSON.stringify(p)}`).join(',\n');
+  const head = {
+    version: REPLAY_FORMAT,
+    rulesVersion: RULES_VERSION,
+    kind: 'academy-courses',
+    expectedHash: courseHash(phases.map((p) => p.hash)),
+  };
+  const headJson = JSON.stringify(head, null, 2).replace(/\n}$/, '');
+  writeFileSync(
+    fileURLToPath(new URL('./academy-courses.json', import.meta.url)),
+    `${headJson},\n  "phases": [\n${rows}\n  ]\n}\n`,
+  );
 });
