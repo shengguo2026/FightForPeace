@@ -24,6 +24,19 @@ function pad(press: string[] = []) {
   };
 }
 
+/** Waits for the page to draw `n` frames (the game polls gamepads once a frame). */
+async function frames(page: Page, n: number) {
+  await page.evaluate(
+    (count) =>
+      new Promise<void>((done) => {
+        let left = count;
+        const tick = () => (--left <= 0 ? done() : requestAnimationFrame(tick));
+        requestAnimationFrame(tick);
+      }),
+    n,
+  );
+}
+
 async function open(page: Page) {
   await page.goto('/?shell');
   await page.waitForFunction(() => window.__ffp?.shell.screen() !== 'boot');
@@ -97,20 +110,25 @@ test('a yard lesson: Master Liang, the Sparring Partner and the score', async ({
   await page.getByTestId('menu-academy').click();
   await page.getByTestId('yard-opens-skip').click();
   await expect(page.getByTestId('academy')).toBeVisible();
-  // A gamepad moves the focus down the course list and starts the lesson under it.
+  // A gamepad moves the focus down the course list and starts the lesson under it. Each
+  // button is held until the game has acted on it (a slow browser polls the pad late).
+  const focusedId = () =>
+    page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? null);
   await page.evaluate((p) => window.__ffp!.fakePads([p]), pad());
-  await page.waitForTimeout(50);
+  await frames(page, 3);
+  const before = await focusedId();
   await page.evaluate((p) => window.__ffp!.fakePads([p]), pad(['DpadDown']));
-  await page.waitForTimeout(50);
+  await page.waitForFunction(
+    (b) => (document.activeElement?.getAttribute('data-testid') ?? null) !== b,
+    before,
+  );
   await page.evaluate((p) => window.__ffp!.fakePads([p]), pad());
-  await page.waitForTimeout(50);
-  const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-testid'));
-  expect(focused).toMatch(/^lesson-|^academy-hero/);
+  await frames(page, 3);
+  expect(await focusedId()).toMatch(/^lesson-|^academy-hero/);
   await page.getByTestId('lesson-chain').focus();
   await page.evaluate((p) => window.__ffp!.fakePads([p]), pad(['South']));
-  await page.waitForTimeout(50);
-  await page.evaluate((p) => window.__ffp!.fakePads([p]), pad());
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'lesson');
+  await page.evaluate((p) => window.__ffp!.fakePads([p]), pad());
   const lesson = await page.evaluate(() => window.__ffp!.shell.lesson()!);
   expect(lesson.lesson).toBe('academy.first-steps.chain');
   expect(lesson.yard).toBe(true);
