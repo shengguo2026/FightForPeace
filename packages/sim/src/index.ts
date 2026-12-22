@@ -59,6 +59,8 @@ export * from './cheats/cheats';
 export * from './academy/pilot';
 export * from './academy/lesson';
 export * from './academy/showcase';
+export * from './academy/partner';
+export * from './academy/setup';
 export * from './stage/tally';
 export * from './net/snapshot';
 export * from './net/proxy';

@@ -69,8 +69,8 @@ export const AC_THE_YARD_OPENS: CinematicDef = {
 
 /**
  * AC-14 *Two Paths* (AC-W02): Master Liang with the Mountain Guardian and the River Scout.
- * Registered here; M35b's *Stone and Current: Two Paths* course plays it once when the course
- * is first opened.
+ * M35b: *Stone and Current: Two Paths* plays it once when one of its lessons is first opened
+ * (replayable from the Academy).
  */
 export const AC_TWO_PATHS: CinematicDef = {
   id: 'cine.academy.two-paths',
@@ -89,6 +89,9 @@ export const ACADEMY_CHAPTERS: readonly CinematicDef[] = [AC_THE_YARD_OPENS, AC_
 
 /** The story flag of *The Yard Opens* (kept in the profile's `campaign.whatsNewSeen`). */
 export const YARD_OPENS_SEEN = 'academy.the-yard-opens';
+
+/** M35b: the story flag of *Two Paths* (played once when its course is first opened). */
+export const TWO_PATHS_SEEN = 'academy.two-paths';
 
 // --- the score (AC-15, plan decision 10) -------------------------------------------------------
 

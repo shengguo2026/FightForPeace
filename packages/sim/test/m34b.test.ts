@@ -101,7 +101,7 @@ function grabItem(w: World, it: { x: number; z: number }, slot = 0): void {
 
 describe('M34b data and registry', () => {
   test('rules m34c; eight Lab rooms after Reedwater; objective items and provisions', () => {
-    expect(RULES_VERSION).toBe('m35a');
+    expect(RULES_VERSION).toBe('m35b');
     const ids = ARENAS.map((a) => a.id);
     const first = ids.indexOf('lab-m34-convoy-drive');
     expect(first).toBeGreaterThan(

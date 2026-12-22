@@ -747,6 +747,8 @@ The shared battle and rescue create a lasting friendship between the martial mas
 
 He jointly leads a **Stone-and-Current Foundations** course with Mountain Guardian and River Scout. The master explains philosophy and tactics, demonstrates stationary structure, hand positioning, redirection, and carefully adapted steps, and uses his walking staff or brace naturally when moving between exercises. His students perform sustained movement, advanced techniques, and high-intensity drills. Lessons may cover rooting against pressure, redirecting an advancing enemy, changing between stable defense and mobile pursuit, protecting a co-op partner, and safely reconstructing principles from the historical rescue.
 
+**Built (M35b):** the modern course is called **Stone and Current: Two Paths / 石与流：两条路 / Stein und Strömung: Zwei Wege** (Academy course *Hero and Co-op Specialization*), so it is not confused with young Liang Zhen's own Stage 5 lesson *Stone and Current Foundations*. Its five lessons are *Rooting against pressure* (Mountain Guardian), *Redirect the advance* (River Scout), *From Stone to Current*, *Protect your partner* (co-op, or solo with the demonstration partner) and the mastery exam *Rebuild the principle*. The still sequence *Two Paths* (AC-W02) plays when the course is first opened.
+
 The elderly master is never restored as a modern field fighter. His playable form is the 31-year-old historical version in the canonical Chronicle and its Mission Remix; his older form remains an instructor, narrator, and living witness.
 
 ### 9.1 Archive-led Mission Hub

@@ -257,7 +257,17 @@ const Recipe = T.Object(
   {
     id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
     name: T.String({ minLength: 1 }),
-    family: T.Union([T.Literal('foundation'), T.Literal('aerial'), T.Literal('ground')]),
+    family: T.Union([
+      T.Literal('foundation'),
+      T.Literal('aerial'),
+      T.Literal('ground'),
+      T.Literal('cancel'),
+    ]),
+    /**
+     * M35b: conversion tags the Academy's conversion lessons look for (`launch`, `low-ground`,
+     * `cancel`; plan decision 2).
+     */
+    tags: T.Optional(T.Array(T.String({ pattern: '^[a-z][a-z-]*$' }), { maxItems: 4 })),
     /** Action ids in order; "a|b" accepts either; "jump" is a hint and is not matched. */
     steps: T.Array(T.String({ pattern: '^[a-z][a-z0-9|-]*$' }), { minItems: 1, maxItems: 12 }),
     setup: T.Optional(
@@ -3739,6 +3749,7 @@ export function compileHero(hero: HeroYaml, kind: 'hero' | 'enemy' = 'hero'): un
       id: r.id,
       name: r.name,
       family: r.family,
+      tags: [...(r.tags ?? [])],
       steps: r.steps.map((step) =>
         step === 'jump'
           ? { jump: true, any: [] }
@@ -4154,6 +4165,23 @@ const GOAL_NAMES = [
   'throw',
   'weaponHit',
   'technique',
+  // M35b package goals (review 24 check 3), each read from a record its room already keeps.
+  'impact',
+  'fragment',
+  'hazardGuard',
+  'coopRedirect',
+  'handoff',
+  'stabilize',
+  'shelter',
+  'debrisRedirect',
+  'evacuate',
+  'restrain',
+  'hookControl',
+  'gateInterrupt',
+  'barrierClear',
+  'caseRecover',
+  'repairGuard',
+  'safeDismount',
 ] as const;
 const GoalName = T.Union(GOAL_NAMES.map((g) => T.Literal(g)));
 const StageRef = T.String({ pattern: '^stage[0-9]+$' });
@@ -4392,6 +4420,20 @@ const ProgressionYaml = T.Object(
               min: T.Optional(T.Integer({ minimum: 1, maximum: 100000 })),
               coop: T.Optional(T.Boolean()),
               state: T.Optional(T.Union([T.Literal('certified'), T.Literal('mastered')])),
+              /**
+               * M35b (kind academy, plan decision 11): `courses` one lesson at `state` in each of
+               * the seven courses; `route` every lesson of the package `route`; `drills` every
+               * open drill package; `open` every open lesson that has a Mastery Goal.
+               */
+              scope: T.Optional(
+                T.Union([
+                  T.Literal('courses'),
+                  T.Literal('route'),
+                  T.Literal('drills'),
+                  T.Literal('open'),
+                ]),
+              ),
+              academyRoute: T.Optional(ContentId),
             },
             { additionalProperties: false },
           ),
@@ -4408,6 +4450,20 @@ const ProgressionYaml = T.Object(
           credits: T.Optional(T.Boolean()),
           /** M35a (AC-5): a guest hero is offered here before the unlock (no Mastery). */
           guestOnly: T.Optional(T.Boolean()),
+          /**
+           * M35b (plan decision 1): when the package opens on a profile. `start` (first
+           * launch, the default), a campaign stage open (`stage`) or completed (`complete`), a
+           * Curated Mission open on the Hub (`mission`), or a guest hero unlocked (`hero`).
+           */
+          opens: T.Optional(
+            T.Union([
+              T.Literal('start'),
+              T.Object({ stage: StageRef }, { additionalProperties: false }),
+              T.Object({ complete: StageRef }, { additionalProperties: false }),
+              T.Object({ mission: ContentId }, { additionalProperties: false }),
+              T.Object({ hero: KitId }, { additionalProperties: false }),
+            ]),
+          ),
           lessons: T.Array(
             T.Object(
               {
@@ -4434,6 +4490,22 @@ const ProgressionYaml = T.Object(
                 heroes: T.Optional(T.Array(KitId, { minItems: 2, maxItems: 4 })),
                 /** M35a: the technique (action id) the `technique` goal reads. */
                 technique: T.Optional(KitId),
+                /**
+                 * M35b: a second hero joins the lesson: Player 2 in same-device co-op, else the
+                 * demonstration partner (a scripted helper in slot 2; plan decisions 3 to 5, 8).
+                 */
+                partner: T.Optional(T.Boolean()),
+                /** M35b: training partners who attack in a yard lesson (`trainer`: 1). */
+                attackers: T.Optional(T.Integer({ minimum: 1, maximum: 2 })),
+                /** M35b: the yard's floor weapons are out (weapon and pick-up lessons). */
+                armory: T.Optional(T.Boolean()),
+                /**
+                 * M35b: a tool laid beside the hero for the lesson (the Hook Pole on Runoff Road,
+                 * which the mission carries in from the yard).
+                 */
+                loan: T.Optional(KitId),
+                /** M35b: provisions lie on the yard floor beside the hero (the pick-up lesson). */
+                provisions: T.Optional(T.Boolean()),
                 /** M35a (AC-11): where a lesson without a drill runs (default the yard). */
                 place: T.Optional(T.Union([T.Literal('yard'), T.Literal('mill')])),
                 /** M21 drill: a Stage 2 test room, a corridor, or a showcase with its partner. */
@@ -4556,12 +4628,60 @@ function unlockOf(u: Static<typeof MuseumUnlock>): {
   return { kind: 'branch', branch: u.branch };
 }
 
+/**
+ * M35b Acquisition Challenges (review 23 AC-8, review 24 reading b; plan decision 10): one
+ * lesson per Store technique, generated at load so a new Store technique brings its
+ * challenge with it. The hero is fixed to the item's hero, the technique is equipped for the
+ * lesson only, the trial is the technique three times within 30 s, there is no Mastery Goal,
+ * and Certified grants ownership (`grantTechnique`, no Credits). Course 7 (Mastery).
+ */
+function acquisitionRoute(
+  store: readonly { id: string; group: string; hero?: string; kind: string; action?: string }[],
+  heroes: readonly { id: string; actions: readonly { id: string; name?: string }[] }[],
+) {
+  const moveName = (hero: string, action: string) =>
+    heroes.find((h) => h.id === hero)?.actions.find((a) => a.id === action)?.name ?? action;
+  const lessons = store
+    .filter((e) => e.group === 'technique' && e.hero && e.action)
+    .map((e) => ({
+      id: `academy.acquisition.${e.action!}`,
+      course: 'mastery',
+      name: `Acquisition Challenge: ${moveName(e.hero!, e.action!)}`,
+      demo: null,
+      recipe: null,
+      trainer: false,
+      meter: 100,
+      hero: e.hero!,
+      heroes: [] as string[],
+      technique: e.action!,
+      place: 'yard' as const,
+      drill: null,
+      partner: false,
+      attackers: 0,
+      armory: false,
+      provisions: false,
+      loan: null,
+      grants: e.id,
+      guided: ['technique'] as (typeof GOAL_NAMES)[number][],
+      trial: { goals: ['technique'] as (typeof GOAL_NAMES)[number][], count: 3, frames: 1800 },
+      mastery: null,
+    }));
+  return {
+    id: 'academy.acquisition',
+    name: 'Acquisition Challenges',
+    credits: false,
+    guestOnly: false,
+    opens: 'start' as const,
+    lessons,
+  };
+}
+
 /** Validates progression.yaml against the heroes it names. */
 export function loadProgression(
   source: string,
   heroes: readonly {
     id: string;
-    actions: readonly { id: string; category: string; catalogue?: boolean }[];
+    actions: readonly { id: string; name?: string; category: string; catalogue?: boolean }[];
     recipes?: readonly { id: string }[];
   }[],
   file = 'progression.yaml',
@@ -4620,6 +4740,7 @@ export function loadProgression(
   const milestones = new Set(d.research.milestones.map((m) => m.id));
   for (const i of d.research.inputs)
     if (!milestones.has(i.milestone)) problems.push(`${i.id}: unknown milestone "${i.milestone}"`);
+  const lastSegments = new Set<string>();
   for (const r of d.academy) {
     unique(r.id);
     for (const l of r.lessons) {
@@ -4632,11 +4753,22 @@ export function loadProgression(
       if (usesTechnique && !l.technique)
         problems.push(`${l.id}: a technique goal needs a technique`);
       if (l.hero && l.heroes) problems.push(`${l.id}: name either hero or heroes`);
+      // M35b: a hero-fixed lesson (or a short list) needs the recipe only on its heroes.
+      const offered = l.hero ? [l.hero] : (l.heroes ?? null);
       for (const name of [l.recipe, l.demo])
         if (name)
           for (const h of heroes)
-            if (!(h.recipes ?? []).some((x) => x.id === name))
+            if (
+              (!offered || offered.includes(h.id)) &&
+              !(h.recipes ?? []).some((x) => x.id === name)
+            )
               problems.push(`${l.id}: ${h.id} has no recipe "${name}"`);
+      // M35b: lesson ids end in a segment unique across the Academy (plan decision 1).
+      const last = l.id.split('.').pop()!;
+      // Two pairs predate the rule and keep their ids (no profile migration).
+      if (lastSegments.has(last) && !['mounted', 'chain'].includes(last))
+        problems.push(`${l.id}: last segment "${last}" is used twice`);
+      lastSegments.add(last);
     }
   }
   if (problems.length > 0) throw new HeroDataError(problems.map((p) => `${file}: ${p}`).join('\n'));
@@ -4681,6 +4813,8 @@ export function loadProgression(
         min: a.rule.min ?? 1,
         coop: a.rule.coop ?? false,
         state: a.rule.state ?? null,
+        scope: a.rule.scope ?? null,
+        academyRoute: a.rule.academyRoute ?? null,
         all: (a.rule.all ?? []).map((x) => ({
           stat: x.stat,
           min: x.min ?? null,
@@ -4696,36 +4830,46 @@ export function loadProgression(
         entry: a.rule.entry ?? null,
       },
     })),
-    academy: d.academy.map((r) => ({
-      id: r.id,
-      name: r.name,
-      credits: r.credits ?? true,
-      guestOnly: r.guestOnly ?? false,
-      lessons: r.lessons.map((l) => ({
-        id: l.id,
-        course: l.course,
-        name: l.name,
-        demo: l.demo ?? null,
-        recipe: l.recipe ?? null,
-        trainer: l.trainer ?? false,
-        meter: l.meter ?? 0,
-        hero: l.hero ?? null,
-        heroes: [...(l.heroes ?? [])],
-        technique: l.technique ?? null,
-        place: l.place ?? (l.drill ? null : 'yard'),
-        drill: l.drill
-          ? {
-              room: l.drill.room ?? null,
-              corridor: l.drill.corridor ?? null,
-              showcase: l.drill.showcase ?? null,
-              arena: l.drill.arena ?? null,
-            }
-          : null,
-        guided: [...l.guided],
-        trial: { ...l.trial, goals: [...l.trial.goals] },
-        mastery: { ...l.mastery, goals: [...l.mastery.goals] },
+    academy: [
+      ...d.academy.map((r) => ({
+        id: r.id,
+        name: r.name,
+        credits: r.credits ?? true,
+        guestOnly: r.guestOnly ?? false,
+        opens: r.opens ?? 'start',
+        lessons: r.lessons.map((l) => ({
+          id: l.id,
+          course: l.course,
+          name: l.name,
+          demo: l.demo ?? null,
+          recipe: l.recipe ?? null,
+          trainer: l.trainer ?? false,
+          meter: l.meter ?? 0,
+          hero: l.hero ?? null,
+          heroes: [...(l.heroes ?? [])],
+          technique: l.technique ?? null,
+          place: l.place ?? (l.drill ? null : 'yard'),
+          drill: l.drill
+            ? {
+                room: l.drill.room ?? null,
+                corridor: l.drill.corridor ?? null,
+                showcase: l.drill.showcase ?? null,
+                arena: l.drill.arena ?? null,
+              }
+            : null,
+          partner: l.partner ?? false,
+          attackers: l.attackers ?? (l.trainer ? 1 : 0),
+          armory: l.armory ?? false,
+          provisions: l.provisions ?? false,
+          loan: l.loan ?? null,
+          grants: null,
+          guided: [...l.guided],
+          trial: { ...l.trial, goals: [...l.trial.goals] },
+          mastery: { ...l.mastery, goals: [...l.mastery.goals] },
+        })),
       })),
-    })),
+      acquisitionRoute(d.store, heroes),
+    ],
     campaign: d.campaign.map((c) => ({
       id: c.id,
       content: c.content,

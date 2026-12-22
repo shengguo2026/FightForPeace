@@ -448,12 +448,21 @@ recipes:
   - id: aerial-conversion
     name: Aerial conversion
     family: aerial
+    tags: [launch]
     steps: [heron-rise, jump, kingfisher-drop, spinning-reed]
   - id: low-to-ground
     name: Low to ground
     family: ground
+    tags: [low-ground]
     steps: [reedcutter-sweep, settling-ripple, riverbank-hold|rising-tide]
     setup: { counterHit: true }
+  # M35b (plan decision 2): the cancel route of the conversion course, the hero's
+  # Special-cancel showcase (elbow-into-whirlpool) as a recipe (the lesson gives 50 % meter).
+  - id: cancel-route
+    name: 'Elbow into Whirlpool Guard'
+    family: cancel
+    tags: [cancel, circle]
+    steps: [ripple-palm, reed-elbow, whirlpool-guard]
 
 # M21 Move Preview showcases (CI replays every step).
 showcases:

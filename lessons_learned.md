@@ -1005,8 +1005,35 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the CI two-game lockstep test (M12) failed twice on the M35a branch, with "Vertex Shader failed" and a runner shutdown, while main passed. The arena loaded every backdrop not on its exclusion list at start (the training yard's four layers), and the online lobby's `requestAll` loaded every sheet family (Master Liang, and the `trainer` key aliased to the recruit's pictures, loaded a second time as separate textures). Two games on one runner have little GPU memory to spare.
 - **Rule:** a new backdrop area joins the arena's lazy list, and a family an online game never draws joins `OFFLINE_ONLY` (artLoader.ts). A key alias costs no download bytes but does cost texture memory when both keys load (AG3).
 - **Follow-up:** with the art fixed, the two-game tests still tipped the CI runner over (it shut down) while the next worker ran the Academy tests, which now hold the yard, its sheets and the Academy score. Reproduced locally: the shard's test mix runs out of memory on main too, and is only just enough there. The two-game tests (tag `@two-games`) now run in a CI step of their own with one worker. The step shares the first step's dev server (E2E_REUSE): started cold on its own server, the first two-game test missed its 4.5 s cable cut while the page was still busy.
+- **Follow-up:** with the art fixed, the two-game tests still tipped the CI runner over (it shut down) while the next worker ran the Academy tests, which now hold the yard, its sheets and the Academy score. Reproduced locally: the shard's test mix runs out of memory on main too, and is only just enough there. The two-game tests (tag `@two-games`) now run in a CI step of their own with one worker.
 
-### AG5 · An online lobby loads the match's pictures, not the game's
+## AH · Found while building the Academy courses and drills (M35b)
+
+### AH1 · A drill room's one-time events are gone after the first phase
+
+- **What happened:** the lesson bot passed Guided Practice in a Lab room and then never met the trial's goals: the board was already broken, the leader already restrained, the gate already tried. The runner reused the same world for every phase.
+- **Fix:** every phase (and every timed-out drill attempt) starts in a fresh room, in the runner and the test bot alike.
+- **Rule:** when a lesson's goal is a one-time event of its room, rebuild the room for each attempt, and test the whole lesson, not only its first phase.
+
+### AH2 · A goal that the room meets on its own is no goal
+
+- **What happened:** the market's people walk out of the Reedwater room by themselves, so "a zone cleared" was met by a hero standing still.
+- **Fix:** the evacuation goal counts a zone cleared without an intimidation disrupting it, and a test stands still for a minute in every lesson that has a package goal and expects none of them met.
+- **Rule:** for every new goal, add the idle test next to the scripted-input one.
+
+### AH3 · Player 2 is not in the world until the first input
+
+- **What happened:** a partner lesson placed the second hero before the first step and nothing happened: the seat's hero spawns with its first input.
+- **Fix:** `placePartner` runs after each step and acts once, on the join.
+- **Rule:** anything that sets up Player 2 waits for the join, in the runner and in tests.
+
+### AH4 · A bot that loses is a lesson that cannot be finished
+
+- **What happened:** with the weaker heroes the bot was knocked out in a drill and stayed down; a player would have been stuck the same way.
+- **Fix:** a knocked-out hero or partner restarts the room after two seconds, keeping the goals met.
+- **Rule:** run every lesson with every hero it offers; a failure with one hero is a design problem, not bad luck.
+
+### AH5 · An online lobby loads the match's pictures, not the game's
 
 - **What happened:** the M12 Stage 1 two-game test kept failing with one guest resync. A long-task probe showed why: each game loaded every sprite sheet for online play (about 1.3 gigapixels of textures), and as the stage started both games lost their WebGL context; the restore held each page for about 35 s, the link dropped, the guest was promoted, then demoted when it came back. The same happened on main on a slower computer.
 - **Rule:** the network lobby loads `stagePlan(stage, heroes)` (artPlan.ts: both heroes and every beat of the chosen stage, under a fifth of every sheet for Stage 1) and Ready waits for it (onlineArt.ts). This replaces AG4's `OFFLINE_ONLY` list.

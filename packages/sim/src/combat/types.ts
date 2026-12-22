@@ -201,7 +201,9 @@ export interface RecipeStep {
 export interface RecipeDef {
   id: string;
   name: string;
-  family: 'foundation' | 'aerial' | 'ground';
+  family: 'foundation' | 'aerial' | 'ground' | 'cancel';
+  /** M35b: conversion tags (`launch`, `low-ground`, `cancel`) the conversion lessons use. */
+  tags?: readonly string[];
   steps: readonly RecipeStep[];
   /** The recipe needs counter-hit dummies (counter-trip openers). */
   counterHit: boolean;
@@ -1310,6 +1312,10 @@ export interface AchievementDef {
     min: number;
     coop: boolean;
     state: 'certified' | 'mastered' | null;
+    /** M35b: what an `academy` rule counts (null: lessons at `state`, `count` of them). */
+    scope: 'courses' | 'route' | 'drills' | 'open' | null;
+    /** M35b: the package a `route` scope names. */
+    academyRoute: string | null;
     /** M21: run counters that must all be within their bounds (kind stats). */
     all?: readonly { stat: RunStatName; min: number | null; max: number | null }[];
     /** M21: Preservation grade id (kind preservation). */
@@ -1380,7 +1386,24 @@ export type LessonGoal =
   | 'ground'
   | 'throw'
   | 'weaponHit'
-  | 'technique';
+  | 'technique'
+  // M35b package goals (review 24 check 3).
+  | 'impact'
+  | 'fragment'
+  | 'hazardGuard'
+  | 'coopRedirect'
+  | 'handoff'
+  | 'stabilize'
+  | 'shelter'
+  | 'debrisRedirect'
+  | 'evacuate'
+  | 'restrain'
+  | 'hookControl'
+  | 'gateInterrupt'
+  | 'barrierClear'
+  | 'caseRecover'
+  | 'repairGuard'
+  | 'safeDismount';
 
 export interface LessonPhaseDef {
   goals: readonly LessonGoal[];
@@ -1416,10 +1439,30 @@ export interface LessonDef {
     /** M28: an arena drill (a Stage 3 encounter or a Combat Lab room). */
     arena?: string | null;
   } | null;
+  /**
+   * M35b: a second hero joins (Player 2 in same-device co-op, else the demonstration
+   * partner in slot 2).
+   */
+  partner?: boolean;
+  /** M35b: training partners who attack in a yard lesson (0: none; `trainer` lessons 1). */
+  attackers?: number;
+  /** M35b: the yard's floor weapons are out. */
+  armory?: boolean;
+  /** M35b: provisions lie on the yard floor beside the hero. */
+  provisions?: boolean;
+  /** M35b: a tool (weapon id) laid beside the hero for the lesson. */
+  loan?: string | null;
+  /** M35b Acquisition Challenge: the Store technique Certified grants (no Credits). */
+  grants?: string | null;
   guided: readonly LessonGoal[];
   trial: LessonPhaseDef;
-  mastery: LessonPhaseDef;
+  /** The optional Mastery Goal (M35b: null for an Acquisition Challenge, which has none). */
+  mastery: LessonPhaseDef | null;
 }
+
+/** M35b (plan decision 1): when an Academy package opens on a profile. */
+export type PackageOpens =
+  'start' | { stage: string } | { complete: string } | { mission: string } | { hero: string };
 
 export interface AcademyRouteDef {
   id: string;
@@ -1428,6 +1471,8 @@ export interface AcademyRouteDef {
   credits?: boolean;
   /** M35a (AC-5): a guest hero is offered in this package before the unlock (no Mastery). */
   guestOnly?: boolean;
+  /** M35b: when the package opens (default `start`). */
+  opens?: PackageOpens;
   lessons: readonly LessonDef[];
 }
 

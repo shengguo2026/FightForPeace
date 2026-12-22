@@ -2,12 +2,21 @@ import { signal } from '@preact/signals';
 import {
   ActionBit,
   HEROES,
+  fx,
   PICKABLE_HEROES,
   METER,
   cheatMask,
   heroOf,
   newPilot,
   newTracker,
+  rebaseTracker,
+  partnerInput,
+  partnerHeroFor,
+  placePartner,
+  setupLessonWorld,
+  yardDummies,
+  yardTrainer,
+  lessonCounterHit,
   pilotInput,
   stepGuided,
   stepPhase,
@@ -34,8 +43,8 @@ import {
 import {
   ACADEMY_ROUTES,
   STORE,
-  stageOpen,
-  stageCompleted,
+  packageOpen,
+  lessonState,
   advanceLesson,
   itemDef,
   saveCombo,
@@ -193,6 +202,10 @@ export class Academy {
   private previewIdle = 0;
   private stepUntil = -1;
   private wantTry = false;
+  /** M35b: frames the hero (or the partner) has been knocked out in the lesson's room. */
+  private down = 0;
+  /** M35b: Player 2's seat has its hero (the partner lesson places it once). */
+  private partnerJoined = false;
 
   constructor(private readonly shell: Shell) {}
 
@@ -200,7 +213,8 @@ export class Academy {
 
   /** The lesson state of Player 1's profile (Guests keep their states for the session). */
   stateOf(id: string): LessonState {
-    return this.shell.active.value?.progress.academy[id] ?? 'available';
+    const me = this.shell.active.value;
+    return me ? lessonState(me, id) : 'available';
   }
 
   startLesson(id: string): void {
@@ -257,21 +271,14 @@ export class Academy {
     return !def.drill && (def.place ?? 'yard') === 'yard';
   }
 
-  /** Whether a package is open on Player 1's profile (the stage gates of the course screen). */
+  /**
+   * Whether a package is open on Player 1's profile (the gates of the course screen). M35b:
+   * read from the package's `opens` data: from the start, a stage reached or cleared, a
+   * mission open, or a guest hero unlocked.
+   */
   packageOpen(routeId: string): boolean {
-    const me = this.shell.active.value;
-    switch (routeId) {
-      case 'academy.stage2':
-        return !!me && stageOpen(me, 'stage2');
-      case 'academy.stage3':
-        return !!me && stageOpen(me, 'stage3');
-      case 'academy.stage4':
-        return !!me && stageOpen(me, 'stage4');
-      case 'academy.kael-matchup':
-        return !!me && stageCompleted(me, 'stage4');
-      default:
-        return true;
-    }
+    const route = ACADEMY_ROUTES.find((r) => r.id === routeId);
+    return !!route && packageOpen(this.shell.active.value, route);
   }
 
   /**
@@ -319,18 +326,47 @@ export class Academy {
     this.shell.go('academy');
   }
 
+  /** M35b: the lesson's hero loadout (an Acquisition Challenge equips its technique). */
+  private lessonLoadouts(heroes: readonly string[]): NonNullable<WorldOptions['loadouts']> {
+    const all = this.shell.loadoutsFor(heroes);
+    const grants = this.def?.grants;
+    if (!grants) return all;
+    const trial = trialLoadout([grants]);
+    const owned = all[0] ?? [];
+    return [
+      [...owned.filter((o) => !trial.some((t) => t.kind === o.kind && t.dir === o.dir)), ...trial],
+      ...all.slice(1),
+    ];
+  }
+
+  /**
+   * The lesson's world: a drill room, a pair drill's yard or the training yard. M35b: every
+   * phase starts in a fresh one (a drill's one-time events, a broken board, come back); a
+   * partner lesson seats the demonstration partner (Player 2's seat, unless a second player
+   * joined), the two-partner defense lesson has two training partners, and a loaned tool or
+   * provisions lie beside the hero.
+   */
   private lessonWorld(): void {
     const def = this.def!;
     const drill = def.drill;
     const s = this.shell.session;
     s.partnerPilot = null;
+    this.down = 0;
+    this.partnerJoined = false;
+    const partner = def.partner ? partnerHeroFor(this.hero) : undefined;
+    const heroes = partner ? [this.hero, partner] : [this.hero];
+    const pilotPartner = (): void => {
+      if (partner && s.devices.joinedCount() < 2) s.partnerPilot = (w) => partnerInput(w, 1);
+    };
     if (drill?.room || drill?.corridor || drill?.arena) {
       // M21 drill: a Stage 2 test room or corridor on Easy with the lesson's hero (M28: or
       // a Stage 3 arena).
       s.startArena(drill.room ?? drill.corridor ?? drill.arena!, 'easy', 0, {
-        heroes: [this.hero],
-        loadouts: this.shell.loadoutsFor([this.hero]),
+        heroes,
+        loadouts: this.lessonLoadouts(heroes),
       });
+      setupLessonWorld(s.world, def);
+      pilotPartner();
       this.tracker = newTracker(s.world, 0);
       return;
     }
@@ -350,19 +386,23 @@ export class Academy {
       this.tracker = newTracker(s.world, 0);
       return;
     }
-    // M35a: the training yard (no weapons on the floor) unless the lesson keeps the mill.
+    // M35a: the training yard (no weapons on the floor) unless the lesson keeps the mill or
+    // lays out the armory (M35b: the pick-up and weapon lessons).
     const mill = def.place === 'mill';
-    this.shell.session.startPractice({
+    s.startPractice({
       hero: this.hero,
-      loadout: this.shell.loadoutsFor([this.hero]),
-      trainer: def.trainer
-        ? { attackers: 1, pattern: -1, interval: 70, approach: true, arm: -1 }
-        : { attackers: 0 },
+      loadout: this.lessonLoadouts(heroes),
+      trainer: yardTrainer(def),
       meter: def.meter,
       place: mill ? 'mill' : 'yard',
-      armory: mill,
+      armory: mill || !!def.armory,
+      dummies: yardDummies(def),
+      partner,
+      counterHit: lessonCounterHit(def, this.hero),
     });
-    this.tracker = newTracker(this.shell.session.world, 0);
+    setupLessonWorld(s.world, def);
+    pilotPartner();
+    this.tracker = newTracker(s.world, 0);
   }
 
   private startDemo(): void {
@@ -415,6 +455,21 @@ export class Academy {
         const h = heroOf(world, slot);
         if (h && h.action < 0 && h.meter < METER.max) h.meter = METER.max;
       }
+    if (v.phase !== 'demo' && v.phase !== 'done') {
+      this.partnerJoined = placePartner(world, def, this.partnerJoined);
+      // M35b: a knocked-out hero (or partner) gets back up in a fresh room after two seconds;
+      // the goals already met in this attempt stay met.
+      const out = heroOf(world, 0)?.ko || (def.partner && heroOf(world, 1)?.ko);
+      this.down = out ? this.down + 1 : 0;
+      if (this.down > 120) {
+        const tracker = this.tracker;
+        this.lessonWorld();
+        rebaseTracker(tracker, this.shell.session.world, 0);
+        this.tracker = tracker;
+        this.lesson.value = { ...next, since: ARRIVED };
+        return;
+      }
+    }
     switch (v.phase) {
       case 'demo': {
         if (this.toPractice) {
@@ -450,8 +505,10 @@ export class Academy {
       case 'guided': {
         if (stepGuided(world, 0, this.tracker, def.guided, def.recipe, def.technique ?? null)) {
           this.award('practiced');
-          this.tracker = newTracker(world, 0);
+          // M35b: each phase starts in a fresh room (one-time drill events come back).
+          this.lessonWorld();
           Object.assign(next, {
+            since: ARRIVED,
             phase: 'trial',
             goals: def.trial.goals,
             met: [],
@@ -464,12 +521,14 @@ export class Academy {
       case 'trial':
       case 'mastery': {
         const phase = v.phase === 'trial' ? def.trial : def.mastery;
+        if (!phase) break;
         const r = stepPhase(world, 0, this.tracker, phase, def.recipe, def.technique ?? null);
         if (r === 'complete') {
-          if (v.phase === 'trial') {
+          if (v.phase === 'trial' && def.mastery) {
             this.award('certified');
-            this.tracker = newTracker(world, 0);
+            this.lessonWorld();
             Object.assign(next, {
+              since: ARRIVED,
               phase: 'mastery',
               goals: def.mastery.goals,
               met: [],
@@ -478,7 +537,8 @@ export class Academy {
               left: null,
             });
           } else {
-            this.award('mastered');
+            // M35b: an Acquisition Challenge has no Mastery Goal: Certified ends it.
+            this.award(v.phase === 'trial' ? 'certified' : 'mastered');
             Object.assign(next, {
               phase: 'done',
               met: [...phase.goals],
@@ -493,12 +553,18 @@ export class Academy {
           // M35a: the try-again tone and the short encouraging cue, never a buzzer.
           audio.sfx('sfx.ac.retry', 'ui');
           audio.sting(ACADEMY_STINGERS.retry);
+          // M35b: a drill's attempt starts again in a fresh room (its events come back).
+          if (def.drill && !def.drill.showcase) {
+            this.lessonWorld();
+            next.since = ARRIVED;
+          }
         }
+        const now = this.shell.session.world.frame;
         next.met = [...this.tracker.met];
         next.done = this.tracker.done;
         next.left =
           phase.frames > 0
-            ? Math.max(0, Math.ceil((phase.frames - (world.frame - this.tracker.since)) / 60))
+            ? Math.max(0, Math.ceil((phase.frames - (now - this.tracker.since)) / 60))
             : null;
         break;
       }
@@ -528,6 +594,7 @@ export class Academy {
       return;
     }
     let credits = 0;
+    let granted: string | undefined;
     if (p.guest) {
       // A Guest keeps lesson states for the session only and earns nothing.
       this.shell.active.value = {
@@ -536,10 +603,34 @@ export class Academy {
       };
     } else
       this.shell.update(
-        (x) => (credits = advanceLesson(x, id, state, Date.now(), this.hero).credits),
+        (x) => ({ credits, granted } = advanceLesson(x, id, state, Date.now(), this.hero)),
       );
     audio.sting(ACADEMY_STINGERS[lessonStinger(state)]);
-    this.shell.announceLesson(state, credits, paysCredits(routeOfLesson(id, ACADEMY_ROUTES)));
+    // M35b: a passed Acquisition Challenge says which technique is now owned (no Credits).
+    if (granted) this.shell.announceTechnique(granted);
+    else this.shell.announceLesson(state, credits, paysCredits(routeOfLesson(id, ACADEMY_ROUTES)));
+  }
+
+  /**
+   * M35b test hook (dev and e2e builds): Player 1's seat performs the current lesson's
+   * technique again and again through the ordinary input path (an Acquisition Challenge
+   * played to its end in the browser test).
+   */
+  autoplayTechnique(): void {
+    const def = this.def;
+    if (!def?.technique) return;
+    const kit = HEROES.find((h) => h.id === this.hero)!;
+    const steps = stepsFromIds(kit.actions, [def.technique]);
+    let st = newPilot();
+    this.shell.session.pilot = (world) => {
+      // Step up to the partner first (the yard starts the hero a little away from it).
+      const h = heroOf(world, 0);
+      const d = world.bodies.find((b) => b.team === 'enemy' && !b.ko);
+      if (h && d && h.action < 0 && Math.abs(d.x - h.x) > fx(90))
+        return { ...IDLE, moveX: d.x > h.x ? 1 : -1 };
+      if (st.done) st = newPilot();
+      return pilotInput(world, 0, steps, st);
+    };
   }
 
   // --- Free Practice and My Combos --------------------------------------------------------

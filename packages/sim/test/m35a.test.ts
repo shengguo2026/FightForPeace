@@ -58,8 +58,8 @@ function pilot(ids: string[]): (w: World) => FrameInput {
 }
 
 describe('M35a core goals: met by input, never by idling', () => {
-  test('rules m35a', () => {
-    expect(RULES_VERSION).toBe('m35a');
+  test('rules m35b (M35b bumped them after M35a)', () => {
+    expect(RULES_VERSION).toBe('m35b');
   });
 
   test('idling meets none of the nine new goals', () => {
@@ -220,7 +220,8 @@ describe('M35a lesson data (review 24 check 2)', () => {
 
   test('every lesson id is unchanged and every lesson has one of the seven courses', () => {
     const all = PROGRESSION.academy.flatMap((r) => r.lessons);
-    expect(all.map((l) => l.id)).toEqual(IDS_BEFORE);
+    // M35b adds packages; the M35a lessons keep their ids and their order.
+    expect(all.map((l) => l.id).filter((id) => IDS_BEFORE.includes(id))).toEqual(IDS_BEFORE);
     const courses = new Set([
       'orientation',
       'foundations',
@@ -245,8 +246,12 @@ describe('M35a lesson data (review 24 check 2)', () => {
       expect(course(id), id).toBe('resources');
   });
 
-  test('lessons without a drill stand in the yard; every package pays Credits so far', () => {
-    for (const r of PROGRESSION.academy) {
+  test('lessons without a drill stand in the yard; every M35a package pays Credits', () => {
+    // M35b adds the mission drill packages (no Credits) and the mill lesson.
+    const before = PROGRESSION.academy.filter((r) =>
+      r.lessons.some((l) => IDS_BEFORE.includes(l.id)),
+    );
+    for (const r of before) {
       expect(r.credits, r.id).toBe(true);
       expect(r.guestOnly, r.id).toBe(false);
       for (const l of r.lessons) expect(l.place, l.id).toBe(l.drill ? null : 'yard');

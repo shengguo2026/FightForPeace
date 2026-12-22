@@ -1,10 +1,10 @@
 {
-  "game": "0.35.0",
+  "game": "0.35.1",
   "release": "Release 1: Stages 1-3 and Storm over Qinglan",
-  "rulesVersion": "m35a",
+  "rulesVersion": "m35b",
   "stateFormat": 19,
   "netProtocol": 4,
-  "rulesHash": 2815990448,
+  "rulesHash": 3987179032,
   "contentHash": 3676476879,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {

@@ -36,7 +36,12 @@ import {
   Result,
   dropHeld,
 } from '@ffp/sim';
-import { authenticateStoryChronicle, completeStage, type QualityGovernor } from '@ffp/platform';
+import {
+  authenticateStoryChronicle,
+  completeStage,
+  unlockGuest,
+  type QualityGovernor,
+} from '@ffp/platform';
 import type { GameSession } from './game';
 import type { LabState } from './ui/labState';
 import type { Shell } from './shell/shell';
@@ -172,6 +177,9 @@ export function installDebugHook(
       diagnostics: () => [...textDiagnostics()],
       // M21 test hooks.
       completeStage: (stage) => shell.update((p) => void completeStage(p, stage, null)),
+      // M35b: a guest hero's unlock (opens her Academy package) and the technique autoplay.
+      unlockGuest: (hero) => shell.update((p) => void unlockGuest(p, hero)),
+      autoplayTechnique: () => shell.academy.autoplayTechnique(),
       // M32c: the Story clear's Chronicle authentication (opens the stage's Remix).
       authenticate: (stage) => shell.update((p) => void authenticateStoryChronicle(p, stage)),
       preview: () => {

@@ -549,11 +549,20 @@ recipes:
   - id: aerial-conversion
     name: Aerial conversion
     family: aerial
+    tags: [launch]
     steps: [rising-brand, jump, ember-knee, falling-brand]
   - id: low-to-ground
     name: Low to ground
     family: ground
+    tags: [low-ground]
     steps: [ashline-reap, pressure-seal, rising-cast|final-measure]
+  # M35b (plan decision 2): the cancel route of the conversion course, the hero's
+  # Special-cancel showcase (flashpoint-route) as a recipe (the lesson gives 50 % meter).
+  - id: cancel-route
+    name: 'Flashpoint Route'
+    family: cancel
+    tags: [cancel]
+    steps: [spark-jab, flashpoint-drive, flashpoint-clinch]
 
 # M21 Move Preview showcases (see mountain.yaml).
 showcases:

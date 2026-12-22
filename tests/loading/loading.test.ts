@@ -75,7 +75,7 @@ describe('artPlan', () => {
 
 describe('stagePlan (online lobby, M35a follow-up)', () => {
   // Every sheet in the game was about 1.3 gigapixels of textures per game: two games on one
-  // computer lost their WebGL context as an online stage started (lessons_learned.md AG5).
+  // computer lost their WebGL context as an online stage started (lessons_learned.md AH5).
   const pixels = (families: Iterable<string>) => {
     const want = new Set(families);
     let total = 0;

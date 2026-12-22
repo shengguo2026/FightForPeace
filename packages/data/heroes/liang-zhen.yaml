@@ -495,12 +495,21 @@ recipes:
   - id: aerial-conversion
     name: Aerial conversion
     family: aerial
+    tags: [launch]
     steps: [skyward-leverage, jump, eave-guard, falling-buttress]
   - id: low-to-ground
     name: Low to ground
     family: ground
+    tags: [low-ground]
     steps: [riverbed-reap, settling-weight, anchor-fold|returning-surge]
     setup: { counterHit: true }
+  # M35b (plan decision 2): the cancel route of the conversion course, the hero's
+  # Special-cancel showcase (forearm-into-confluence-guard) as a recipe (the lesson gives 50 % meter).
+  - id: cancel-route
+    name: 'Forearm into Confluence Guard'
+    family: cancel
+    tags: [cancel]
+    steps: [foundation-palm, turning-forearm, confluence-guard]
 
 # M21 Move Preview showcases (CI replays every step).
 showcases:

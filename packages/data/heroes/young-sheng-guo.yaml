@@ -451,12 +451,21 @@ recipes:
   - id: aerial-conversion
     name: Aerial conversion
     family: aerial
+    tags: [launch]
     steps: [north-court-turn, jump, rafter-check, descending-measure]
   - id: low-to-ground
     name: Low to ground
     family: ground
+    tags: [low-ground]
     steps: [threshold-reap, settling-hand, quiet-restraint|measured-rise]
     setup: { counterHit: true }
+  # M35b (plan decision 2): the cancel route of the conversion course, the hero's
+  # Special-cancel showcase (elbow-into-civic-arc) as a recipe (the lesson gives 50 % meter).
+  - id: cancel-route
+    name: 'Elbow into Civic Arc'
+    family: cancel
+    tags: [cancel]
+    steps: [listening-palm, balanced-elbow, civic-arc]
 
 # M21 Move Preview showcases (CI replays every step).
 showcases:

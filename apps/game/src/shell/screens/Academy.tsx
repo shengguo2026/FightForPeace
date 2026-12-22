@@ -13,6 +13,8 @@ import {
   AC_F01,
   AC_F01_STILL,
   AC_THE_YARD_OPENS,
+  AC_TWO_PATHS,
+  TWO_PATHS_SEEN,
   LIANG_EXPRESSION,
   MY_COMBOS_CAP,
   STORE,
@@ -102,12 +104,52 @@ const STATE_KEY: Record<string, TextId> = {
 /** M35a: the guests who saw *The Yard Opens* this session (guests see it every session). */
 let guestSawYard = false;
 
+/** M35b: the guests who saw *Two Paths* this session. */
+let guestSawTwoPaths = false;
+
 /** M35a: whether *The Yard Opens* plays on this Academy visit (the first of a profile). */
 function yardOpensDue(shell: Shell): boolean {
   const p = shell.active.value;
   if (!p) return false;
   if (p.guest) return !guestSawYard;
   return !p.campaign.whatsNewSeen.includes(YARD_OPENS_SEEN);
+}
+
+/** M35b: whether *Two Paths* plays before a lesson of its course (the first one opened). */
+function twoPathsDue(shell: Shell): boolean {
+  const p = shell.active.value;
+  if (!p) return false;
+  if (p.guest) return !guestSawTwoPaths;
+  return !p.campaign.whatsNewSeen.includes(TWO_PATHS_SEEN);
+}
+
+/** Records that a film was seen (a Guest: for this session). */
+function markSeen(shell: Shell, flag: string): void {
+  const me = shell.active.value;
+  if (!me) return;
+  if (me.guest) {
+    if (flag === YARD_OPENS_SEEN) guestSawYard = true;
+    else guestSawTwoPaths = true;
+    return;
+  }
+  if (!me.campaign.whatsNewSeen.includes(flag))
+    shell.update((x) => {
+      if (!x.campaign.whatsNewSeen.includes(flag)) x.campaign.whatsNewSeen.push(flag);
+    });
+}
+
+/**
+ * M35b: a lesson's display name; an Acquisition Challenge is named after the technique it
+ * grants (its move name in the player's language).
+ */
+export function lessonName(def: LessonDef): string {
+  const item = def.grants ? STORE.find((s) => s.id === def.grants) : undefined;
+  if (item) {
+    const a = HEROES.find((h) => h.id === item.hero)?.actions.find((x) => x.id === item.action);
+    const move = a ? actionName(item.hero!, a) : item.id;
+    return t('m35b.acquisition.name', { move });
+  }
+  return dt(`${def.id}.name`, def.name);
 }
 
 /** M35a: a package tag (`First Steps`, `Stage 2`, …), falling back to the route's own name. */
@@ -139,30 +181,47 @@ function heroRule(shell: Shell, def: LessonDef): string {
  */
 export function AcademyScreen({ shell }: { shell: Shell }) {
   void locale.value;
-  const [film, setFilm] = useState(() => yardOpensDue(shell));
-  const me = shell.active.value;
+  // M35b: which film plays: *The Yard Opens* on the first visit, *Two Paths* before the first
+  // lesson of its course (then that lesson starts), or either again from its entry.
+  const [film, setFilm] = useState<{ yard: boolean; then: string | null } | null>(() =>
+    yardOpensDue(shell) ? { yard: true, then: null } : null,
+  );
   if (film)
     return (
       <Chapters
         shell={shell}
-        defs={[AC_THE_YARD_OPENS]}
-        testId="yard-opens"
+        defs={[film.yard ? AC_THE_YARD_OPENS : AC_TWO_PATHS]}
+        testId={film.yard ? 'yard-opens' : 'two-paths'}
         onDone={() => {
-          if (me?.guest) guestSawYard = true;
-          else if (me && !me.campaign.whatsNewSeen.includes(YARD_OPENS_SEEN))
-            shell.update((x) => {
-              if (!x.campaign.whatsNewSeen.includes(YARD_OPENS_SEEN))
-                x.campaign.whatsNewSeen.push(YARD_OPENS_SEEN);
-            });
-          setFilm(false);
+          markSeen(shell, film.yard ? YARD_OPENS_SEEN : TWO_PATHS_SEEN);
+          setFilm(null);
+          if (film.then) shell.academy.startLesson(film.then);
         }}
       />
     );
-  return <AcademyCourses shell={shell} watch={() => setFilm(true)} />;
+  return (
+    <AcademyCourses
+      shell={shell}
+      watch={(yard) => setFilm({ yard, then: null })}
+      start={(id) => {
+        if (routeOfLesson(id, ACADEMY_ROUTES)?.id === 'academy.two-paths' && twoPathsDue(shell))
+          setFilm({ yard: false, then: id });
+        else shell.academy.startLesson(id);
+      }}
+    />
+  );
 }
 
 /** The course screen itself (its own component, so its navigation layer sits under a film). */
-function AcademyCourses({ shell, watch }: { shell: Shell; watch: () => void }) {
+function AcademyCourses({
+  shell,
+  watch,
+  start,
+}: {
+  shell: Shell;
+  watch: (yard: boolean) => void;
+  start: (lesson: string) => void;
+}) {
   useNav(() => shell.go('village'));
   const set = shell.practice.value;
   const me = shell.active.value;
@@ -212,13 +271,13 @@ function AcademyCourses({ shell, watch }: { shell: Shell; watch: () => void }) {
                   first = false;
                   return (
                     <Button
-                      label={dt(`${l.id}.name`, l.name)}
+                      label={lessonName(l)}
                       detail={`${packageName(r)}${l.hero ? ` · ${heroName(l.hero)}` : ''}`}
                       mark={t(STATE_KEY[shell.academy.stateOf(l.id)]!)}
                       testId={`lesson-${l.id.split('.').pop()}`}
                       autofocus={auto}
                       onFocus={() => setFocus(l.id)}
-                      onPress={() => shell.academy.startLesson(l.id)}
+                      onPress={() => start(l.id)}
                     />
                   );
                 })}
@@ -255,8 +314,17 @@ function AcademyCourses({ shell, watch }: { shell: Shell; watch: () => void }) {
             detail={t('academy.yardOpensDetail')}
             testId="academy-yard-opens"
             onFocus={() => setFocus(null)}
-            onPress={watch}
+            onPress={() => watch(true)}
           />
+          {open(ACADEMY_ROUTES.find((r) => r.id === 'academy.two-paths')!) ? (
+            <Button
+              label={t('m35b.twoPaths')}
+              detail={t('m35b.twoPathsDetail')}
+              testId="academy-two-paths"
+              onFocus={() => setFocus(null)}
+              onPress={() => watch(false)}
+            />
+          ) : null}
           {stage2 ? (
             <Button
               label={t('m21.whatsNewTitle')}
@@ -287,7 +355,7 @@ function AcademyCourses({ shell, watch }: { shell: Shell; watch: () => void }) {
         <Panel style={{ flex: 1, marginLeft: 'auto', maxWidth: '520px' }} testId="academy-detail">
           {def ? (
             <>
-              <h2 style={{ marginTop: 0 }}>{dt(`${def.id}.name`, def.name)}</h2>
+              <h2 style={{ marginTop: 0 }}>{lessonName(def)}</h2>
               <p data-testid="lesson-course">
                 <b>{t(`academy.courseName.${def.course}` as TextId)}</b>
                 {' · '}
@@ -310,6 +378,16 @@ function AcademyCourses({ shell, watch }: { shell: Shell; watch: () => void }) {
               {def.drill && ctx0(shell) ? (
                 <p data-testid="lesson-drill">
                   <PromptText text={t(GOAL_KEY[def.guided[0]!])} ctx={ctx0(shell)!} />
+                </p>
+              ) : null}
+              {def.partner ? (
+                <p class="ffp-hint" data-testid="lesson-partner">
+                  {t('m35b.partner')}
+                </p>
+              ) : null}
+              {def.grants ? (
+                <p class="ffp-hint" data-testid="lesson-acquisition">
+                  {t('m35b.acquisition.detail')}
                 </p>
               ) : null}
               <p class="ffp-hint">{t('academy.phases')}</p>
@@ -370,6 +448,23 @@ const GOAL_KEY: Record<LessonGoal, TextId> = {
   throw: 'm35.goal.throw',
   weaponHit: 'm35.goal.weaponHit',
   technique: 'm35.goal.technique',
+  // M35b: the package goals.
+  impact: 'm35b.goal.impact',
+  fragment: 'm35b.goal.fragment',
+  hazardGuard: 'm35b.goal.hazardGuard',
+  coopRedirect: 'm35b.goal.coopRedirect',
+  handoff: 'm35b.goal.handoff',
+  stabilize: 'm35b.goal.stabilize',
+  shelter: 'm35b.goal.shelter',
+  debrisRedirect: 'm35b.goal.debrisRedirect',
+  evacuate: 'm35b.goal.evacuate',
+  restrain: 'm35b.goal.restrain',
+  hookControl: 'm35b.goal.hookControl',
+  gateInterrupt: 'm35b.goal.gateInterrupt',
+  barrierClear: 'm35b.goal.barrierClear',
+  caseRecover: 'm35b.goal.caseRecover',
+  repairGuard: 'm35b.goal.repairGuard',
+  safeDismount: 'm35b.goal.safeDismount',
 };
 
 const PHASE_KEY: Record<string, TextId> = {
@@ -441,7 +536,7 @@ export function LessonHud({ shell }: { shell: Shell }) {
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
-          <b>{dt(`${def.id}.name`, def.name)}</b>
+          <b>{lessonName(def)}</b>
           <span data-testid="lesson-phase" data-phase={v.phase}>
             {t(PHASE_KEY[v.phase]!)}
           </span>
@@ -458,10 +553,7 @@ export function LessonHud({ shell }: { shell: Shell }) {
               <>
                 <br />
                 <span data-testid="lesson-next-hint">
-                  <PromptText
-                    text={t('m21.nextHint', { name: dt(`${next.id}.name`, next.name) })}
-                    ctx={ctx}
-                  />
+                  <PromptText text={t('m21.nextHint', { name: lessonName(next) })} ctx={ctx} />
                 </span>
               </>
             ) : null}

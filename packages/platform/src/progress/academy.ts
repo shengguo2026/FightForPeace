@@ -1,7 +1,8 @@
 import { HEROES, PROGRESSION, heroOffered, type AcademyRouteDef, type LessonDef } from '@ffp/sim';
 import type { GuestFacts } from '@ffp/sim';
 import type { Profile } from '../save/schema';
-import { practiceHeroes, stageCompleted } from './campaign';
+import { practiceHeroes, stageCompleted, stageOpen } from './campaign';
+import { missionPackage, missionState, unlockedGuests } from './missions';
 
 /**
  * M35a Academy frame (plan docs/superpowers/plans/2026-12-14-m35a-academy-frame.md, decisions
@@ -69,6 +70,24 @@ export function routeOfLesson(
  */
 export function packageTag(route: AcademyRouteDef): string {
   return route.id.replace(/^academy\./, '');
+}
+
+/**
+ * M35b (plan decision 1): whether a package is open on a profile, read from its `opens`
+ * data: from the start, a stage reached (`stage`) or cleared (`complete`), a mission package
+ * open (its gate met), or a guest hero unlocked. No profile: only the start packages.
+ */
+export function packageOpen(p: Profile | null | undefined, route: AcademyRouteDef): boolean {
+  const opens = route.opens ?? 'start';
+  if (opens === 'start') return true;
+  if (!p) return false;
+  if ('stage' in opens) return stageOpen(p, opens.stage);
+  if ('complete' in opens) return stageCompleted(p, opens.complete);
+  if ('mission' in opens) {
+    const m = missionPackage(opens.mission);
+    return !!m && missionState(p, m) === 'open';
+  }
+  return unlockedGuests(p).includes(opens.hero);
 }
 
 /** AC-6: whether a package pays Credits for Certified and Mastered (mission drills do not). */

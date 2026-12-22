@@ -45,6 +45,8 @@ import { PAIRS, SCRIPTS } from './scripts';
 
 /** The founders (roster entries 0 and 1); the twins have their own M16 replays. */
 const FOUNDERS = HEROES.filter((h) => h.tags.includes('founder'));
+/** The §8.3 recipe families (M35b's cancel routes came after this replay was recorded). */
+const S83 = ['foundation', 'aerial', 'ground'];
 
 const LOGS: [string, ReplayLog][] = [
   ['walk-square', walkSquareJson as ReplayLog],
@@ -193,14 +195,17 @@ test('academy-recipes performs every §8.3 recipe of both founders and a shared 
     step(world, f);
     for (const d of world.bodies.filter((b) => b.team === 'enemy')) {
       FOUNDERS.forEach((h, i) => {
-        for (const r of h.recipes) if (recipeDone(r, d.ctx.route, i)) done.add(`${h.id}/${r.id}`);
+        for (const r of h.recipes)
+          if (S83.includes(r.family) && recipeDone(r, d.ctx.route, i)) done.add(`${h.id}/${r.id}`);
       });
       const heroes = new Set(d.ctx.route.map((c) => Math.trunc(c / 64)));
       if (heroes.size === 2) coop = true;
     }
   }
   expect([...done].sort()).toEqual(
-    FOUNDERS.flatMap((h) => h.recipes.map((r) => `${h.id}/${r.id}`)).sort(),
+    FOUNDERS.flatMap((h) =>
+      h.recipes.filter((r) => S83.includes(r.family)).map((r) => `${h.id}/${r.id}`),
+    ).sort(),
   );
   expect(coop).toBe(true);
 });
