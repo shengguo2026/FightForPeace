@@ -999,3 +999,8 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the Pressed Recruit's own key (`enemy.recruit.*`) points at the training kit's pictures until the `trainer` key goes, and the art test compared the file list with the manifest's URL list one to one.
 - **Rule:** compare shipped files with the set of manifest URLs; a key alias costs no bytes.
 
+
+### AG4 · New art must not ride along into the online lobby
+
+- **What happened:** the CI two-game lockstep test (M12) failed twice on the M35a branch, with "Vertex Shader failed" and a runner shutdown, while main passed. The arena loaded every backdrop not on its exclusion list at start (the training yard's four layers), and the online lobby's `requestAll` loaded every sheet family (Master Liang, and the `trainer` key aliased to the recruit's pictures, loaded a second time as separate textures). Two games on one runner have little GPU memory to spare.
+- **Rule:** a new backdrop area joins the arena's lazy list, and a family an online game never draws joins `OFFLINE_ONLY` (artLoader.ts). A key alias costs no download bytes but does cost texture memory when both keys load (AG3).
