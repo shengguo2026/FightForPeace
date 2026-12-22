@@ -548,8 +548,7 @@ export function grantRankRewards(p: Profile, id: string, results: StageResults):
   const rank = results.overall;
   const got = p.progress.progress[`rewards:${id}`] ?? [];
   for (const r of MISSION_REWARDS[id] ?? []) {
-    const ok =
-      r.rank === 'clear' || rank === 'S' || (r.rank === 'A' && rank === 'A');
+    const ok = r.rank === 'clear' || rank === 'S' || (r.rank === 'A' && rank === 'A');
     if (!ok || got.includes(r.id)) continue;
     if (r.ultimate && results.difficulty !== ULTIMATE) continue;
     if (r.unbroken && results.continuesUsed > 0) continue;

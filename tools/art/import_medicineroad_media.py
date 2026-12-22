@@ -14,8 +14,14 @@ v2, MR-F01 start v2):
   * f01: the MR-F01 forest-switchbacks loop with its breeze (`cine.medicine-road.f01`, made
     seamless at approval) and its v2 start still (`story.medicine-road.f01-start`).
 
-The eleven music files are built by tools/audio/build_medicineroad_score.py. The environment
-layers, key art, portraits, Museum and UI icons arrive in M34d.
+M34d:
+  * backdrops: the B7 layers of the eight places (#152-#183, `environments/medicineroad`,
+    `ENV-MR-<PLACE>-<LAYER>.png`) -> `bg.medicineroad.<area>.<layer>`.
+  * shell: the B8 Hub key art, speaker portraits, Luo Jian's expressions, the HUD icon sheets,
+    the achievement sheet, the Six-Case Convoy emblem and the three Museum renders, and the B9
+    Clinic Route Patrol colourway previews -> art/shell/*.webp.
+
+The eleven music files are built by tools/audio/build_medicineroad_score.py.
 
 Other manifest entries are kept. Requires Pillow and ffmpeg.
 """
@@ -27,11 +33,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import size_fixes  # noqa: E402
+import import_art  # noqa: E402  (layer conversion)
 import import_stage2  # noqa: E402  (still, provenance)
 
 ROOT = Path(__file__).resolve().parents[2]
+PUBLIC = ROOT / "apps/game/public"
 MANIFEST = ROOT / "packages/platform/src/assets/manifest.json"
 
 # Still sequences: code -> (start picture, end picture), approved variants.
@@ -56,6 +66,42 @@ STILLS = {
 }
 # Made in Google Flow (APPROVED_VARIANTS.md): RR04 both pictures and the five inserts.
 FLOW = {"rr04", "rr04-end", "i01", "i02", "i03", "i04", "i05"}
+
+
+# M34d: area id (MEDICINE_ROAD_ROOM_AREA) -> environments/medicineroad file prefix.
+AREAS = {
+    "yard": "YARD",
+    "switchbacks": "SWITCHBACKS",
+    "tunnel": "TUNNEL",
+    "beacon": "BEACON",
+    "viaduct": "VIADUCT",
+    "turnout": "TURNOUT",
+    "footpath": "FOOTPATH",
+    "clinic": "CLINIC",
+}
+LAYERS = ["FAR", "MID", "FLOOR", "FG"]
+
+# M34d shell pictures: (source, output name, width, quality).
+SHELL = [
+    ("ui/KEYART-MR-CARD.png", "keyart-mr-card", 1536, 82),
+    ("ui/UI-BADGE-SIX-CASE.png", "badge-six-case", 256, 90),
+    ("ui/UI-MR-ACH.png", "icons-ach-mr", 512, 88),
+    ("ui/UI-MR-ICONS-VEHICLE.png", "icons-mr-vehicle", 768, 88),
+    ("ui/UI-MR-ICONS-CASES.png", "icons-mr-cases", 768, 88),
+    ("ui/UI-MR-ICONS-ROUTE.png", "icons-mr-route", 768, 88),
+    ("ui/UI-MR-ICONS-BRANCH.png", "icons-mr-branch", 768, 88),
+    ("ui/UI-MR-MUSEUM-NETWORK.png", "artifact-medicine-road-clinic-network", 512, 88),
+    ("ui/UI-MR-MUSEUM-LENS.png", "artifact-medicine-road-beacon-lens", 512, 88),
+    ("ui/UI-MR-MUSEUM-TOKEN.png", "artifact-medicine-road-route-token", 512, 88),
+    ("npcs/NPC-MR-PORTRAITS.png", "portraits-mr", 768, 88),
+    ("enemies/luojian/ENM-LUO-PORTRAIT.png", "portrait-luojian", 384, 88),
+    ("enemies/luojian/ENM-LUO-EXPRESSIONS.png", "expressions-luojian", 768, 88),
+    ("heroes/mountain/HERO-MTN-OUTFIT-MR-PATROL.png", "outfit-mr-patrol-mountain", 384, 88),
+    ("heroes/river/HERO-RIV-OUTFIT-MR-PATROL.png", "outfit-mr-patrol-river", 384, 88),
+    ("heroes/wind/HERO-WND-OUTFIT-MR-PATROL.png", "outfit-mr-patrol-wind", 384, 88),
+    ("heroes/fire/HERO-FIR-OUTFIT-MR-PATROL.png", "outfit-mr-patrol-fire", 384, 88),
+    ("heroes/linlan/HERO-LIN-OUTFIT-MR-PATROL.png", "outfit-mr-patrol-lin-lan", 384, 88),
+]
 
 
 def tool(code: str) -> str:
@@ -117,6 +163,34 @@ def main() -> None:
             )
         else:
             missing.append(clip.name)
+    if want("backdrops"):
+        folder = "environments/medicineroad"
+        for area, stem0 in AREAS.items():
+            for layer in LAYERS:
+                stem = f"ENV-MR-{stem0}-{layer}"
+                v2 = base / folder / f"{stem}_v2.png"
+                p = v2 if v2.exists() else import_art.source(base, folder, stem)
+                if p is None:
+                    missing.append(stem)
+                    continue
+                entry = import_art.convert_layer(p, f"bg-mr-{area}-{layer.lower()}", False)
+                assets[f"bg.medicineroad.{area}.{layer.lower()}"] = prov(entry, f"{folder}/{p.name}")
+                print(f"bg.medicineroad.{area}.{layer.lower()}")
+    if want("shell"):
+        out = PUBLIC / "art/shell"
+        for rel, name, width, quality in SHELL:
+            src = base / rel
+            if not src.exists():
+                missing.append(rel)
+                continue
+            im = Image.open(src)
+            im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+            im.save(out / f"{name}.webp", "WEBP", quality=quality, method=6)
+            print(f"art/shell/{name}.webp {(out / f'{name}.webp').stat().st_size // 1024} KB")
+        assets["story.medicine-road.keyart"] = prov(
+            {"url": "art/shell/keyart-mr-card.webp"}, "ui/KEYART-MR-CARD.png"
+        )
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")

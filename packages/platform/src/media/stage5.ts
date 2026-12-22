@@ -45,7 +45,6 @@ export const STAGE5_ROOM_AREA: Readonly<Record<string, string>> = {
   'lab-m32-raiders': 'reserve',
 };
 
-
 // --- M32c: the Stage 5 story media, score and stingers ------------------------------------
 //
 // Plan docs/superpowers/plans/2026-12-06-m32c-stage5-chronicle-remix-media.md, decisions 4–6
@@ -54,7 +53,6 @@ export const STAGE5_ROOM_AREA: Readonly<Record<string, string>> = {
 // title loop with its own sound, the *Warning Remembered* score and the event stingers. Her
 // death and his wound are never drawn or described (content test). No line names the modern
 // sponsor. Guardrail: the logical ids below are the Museum's index and never change.
-
 
 const one5 = (ms: number, text: string, speaker: string): SubtitleCue[] => [
   { at: 400, until: ms - 250, text, speaker },
@@ -121,7 +119,11 @@ export const S5_LAMPLIGHT: CinematicDef = {
   music: { cue: 'mus.stage5.records-under-lamplight', state: 'opening' },
   shots: [
     scene5('o01', 10000, two5(10000, 5100, [l5('o01a'), S5_WEN], [l5('o01b'), S5_ELDER])),
-    still5('records', 10000, two5(10000, 5100, [l5('recordsa'), S5_WEN], [l5('recordsb'), S5_KAEL])),
+    still5(
+      'records',
+      10000,
+      two5(10000, 5100, [l5('recordsa'), S5_WEN], [l5('recordsb'), S5_KAEL]),
+    ),
   ],
 };
 
@@ -133,7 +135,11 @@ export const S5_TWO_DEFENDERS: CinematicDef = {
   id: 'cine.stage5.two-defenders',
   music: { cue: 'mus.stage5.before-the-bell', state: 'brief' },
   shots: [
-    still5('brief', 8000, two5(8000, 4100, [l5('briefa'), S5_NARRATOR], [l5('briefb'), S5_NARRATOR])),
+    still5(
+      'brief',
+      8000,
+      two5(8000, 4100, [l5('briefa'), S5_NARRATOR], [l5('briefb'), S5_NARRATOR]),
+    ),
     scene5('t01', 9000, two5(9000, 4600, [l5('t01a'), S5_LIANG], [l5('t01b'), S5_SHENG])),
   ],
 };
@@ -150,7 +156,11 @@ export const S5_FALSE_COLOURS: CinematicDef = {
   id: 'cine.stage5.false-colours',
   music: { cue: 'mus.stage5.false-colours-at-the-gate', state: 'reveal' },
   shots: [
-    still5('evidence', 7000, two5(7000, 3600, [l5('evidencea'), S5_SUYAN], [l5('evidenceb'), S5_SHENG])),
+    still5(
+      'evidence',
+      7000,
+      two5(7000, 3600, [l5('evidencea'), S5_SUYAN], [l5('evidenceb'), S5_SHENG]),
+    ),
   ],
 };
 
@@ -289,7 +299,9 @@ export const STAGE5_TITLE_LOOP = {
 /** F01 in Museum Cinema: the warning-gate loop with its sound (its still with video off). */
 export const S5_F01: CinematicDef = {
   id: 'cine.stage5.title-loop',
-  shots: [{ id: 'f01', clip: STAGE5_TITLE_LOOP.clip, still: STAGE5_TITLE_LOOP.still, ms: 7936, cues: [] }],
+  shots: [
+    { id: 'f01', clip: STAGE5_TITLE_LOOP.clip, still: STAGE5_TITLE_LOOP.still, ms: 7936, cues: [] },
+  ],
 };
 
 /**

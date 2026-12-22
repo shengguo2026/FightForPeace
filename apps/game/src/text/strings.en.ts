@@ -28,6 +28,7 @@ import { M33C_EN } from './strings.m33c';
 import { M34_EN } from './strings.m34';
 import { M34B_EN } from './strings.m34b';
 import { M34C_EN } from './strings.m34c';
+import { M34D_EN } from './strings.m34d';
 import { LOADING_EN } from './strings.loading';
 import { MOVES_EN } from './strings.moves';
 import { LABELS_EN } from './strings.labels';
@@ -363,6 +364,7 @@ export const EN = {
   ...M34_EN,
   ...M34B_EN,
   ...M34C_EN,
+  ...M34D_EN,
   ...LOADING_EN,
   ...MOVES_EN,
   ...LABELS_EN,

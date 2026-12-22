@@ -341,7 +341,8 @@ export class M34View {
   /** The Four-Part Ledger panel (upper right): truck, cases, repairs, road. */
   private panel(s: M34State, arena: ArenaDef, width: number): void {
     const c = arena.convoy;
-    if (!c) return;
+    // M34d: on the route the convoy strip (StageOverlay `hud-medicine`) replaces the panel.
+    if (!c || arena.id.startsWith('mr-')) return;
     const x = width - 24;
     let y = 150;
     const line = (text: string, color = '#ffffff', size = 18) => {

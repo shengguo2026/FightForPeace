@@ -65,6 +65,12 @@ import {
   type World,
   lockCount,
   stage5Ledgers,
+  Clearance,
+  Custody,
+  RepairState,
+  Seal,
+  VEHICLE_IDS,
+  unpackMedLedger,
 } from '@ffp/sim';
 import {
   ACTION_NAMES,
@@ -845,6 +851,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     ...(pip ? { pip } : {}),
     ...(run.remix ? { remix: true } : {}),
     ...stage5LedgerStrip(world),
+    ...medicineStrip(world),
   };
   const prev = lab.stage.value;
   if (JSON.stringify(prev) !== JSON.stringify(next)) lab.stage.value = next;
@@ -859,19 +866,21 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'reedwater'
-        ? t('m33b.resultsTitle')
-        : r.stage === 'stage5'
-          ? t('m32b.resultsTitle')
-          : r.stage === 'stage4'
-            ? t('m31b.resultsTitle')
-            : r.stage === 'storm'
-              ? t('m30.resultsTitle')
-              : r.stage === 'stage3'
-                ? t('m28.resultsTitle')
-                : stage2
-                  ? t('m20.resultsTitle')
-                  : t('run.resultsTitle'),
+      r.stage === 'medicineroad'
+        ? t('m34d.resultsTitle')
+        : r.stage === 'reedwater'
+          ? t('m33b.resultsTitle')
+          : r.stage === 'stage5'
+            ? t('m32b.resultsTitle')
+            : r.stage === 'stage4'
+              ? t('m31b.resultsTitle')
+              : r.stage === 'storm'
+                ? t('m30.resultsTitle')
+                : r.stage === 'stage3'
+                  ? t('m28.resultsTitle')
+                  : stage2
+                    ? t('m20.resultsTitle')
+                    : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
@@ -880,17 +889,19 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
       // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
       label:
-        r.stage === 'reedwater'
-          ? dt(`m33b.grade.${g.id}`, g.id)
-          : r.stage === 'stage5'
-            ? dt(`m32b.grade.${g.id}`, g.id)
-            : r.stage === 'stage4'
-              ? dt(`m31b.grade.${g.id}`, g.id)
-              : r.stage === 'storm'
-                ? dt(`m30.grade.${g.id}`, g.id)
-                : r.stage === 'stage3'
-                  ? dt(`m28.grade.${g.id}`, g.id)
-                  : dt(`grade.${g.id}`, g.id),
+        r.stage === 'medicineroad'
+          ? dt(`m34d.grade.${g.id}`, g.id)
+          : r.stage === 'reedwater'
+            ? dt(`m33b.grade.${g.id}`, g.id)
+            : r.stage === 'stage5'
+              ? dt(`m32b.grade.${g.id}`, g.id)
+              : r.stage === 'stage4'
+                ? dt(`m31b.grade.${g.id}`, g.id)
+                : r.stage === 'storm'
+                  ? dt(`m30.grade.${g.id}`, g.id)
+                  : r.stage === 'stage3'
+                    ? dt(`m28.grade.${g.id}`, g.id)
+                    : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
@@ -913,28 +924,32 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'reedwater'
-        ? t('m33b.closingLine')
-        : r.stage === 'stage5'
-          ? t('m32b.closingLine')
-          : r.stage === 'stage4'
-            ? t('m31b.closingLine')
-            : r.stage === 'storm'
-              ? t('m30.sponsorHook')
-              : r.stage === 'stage3'
-                ? t('m28.sponsorHook')
-                : stage2
-                  ? t('m20.sponsorHook')
-                  : t('run.sponsorHook'),
+      r.stage === 'medicineroad'
+        ? t('m34d.closingLine')
+        : r.stage === 'reedwater'
+          ? t('m33b.closingLine')
+          : r.stage === 'stage5'
+            ? t('m32b.closingLine')
+            : r.stage === 'stage4'
+              ? t('m31b.closingLine')
+              : r.stage === 'storm'
+                ? t('m30.sponsorHook')
+                : r.stage === 'stage3'
+                  ? t('m28.sponsorHook')
+                  : stage2
+                    ? t('m20.sponsorHook')
+                    : t('run.sponsorHook'),
     ],
     sections:
-      r.stage === 'reedwater'
-        ? reedwaterSections(r)
-        : r.stage === 'stage5'
-          ? stage5Sections(r)
-          : r.stage === 'stage4'
-            ? stage4Sections(r)
-            : stage2Sections(r),
+      r.stage === 'medicineroad'
+        ? medicineSections(r)
+        : r.stage === 'reedwater'
+          ? reedwaterSections(r)
+          : r.stage === 'stage5'
+            ? stage5Sections(r)
+            : r.stage === 'stage4'
+              ? stage4Sections(r)
+              : stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
     epilogueIds: [...r.epilogue],
   };
@@ -976,6 +991,76 @@ function stage5LedgerStrip(world: World): Pick<StageHudView, 'ledgers'> {
     evidence: label('evidence', evidence),
   };
   return { ledgers: { reserve, warning, evidence, text, labels } };
+}
+
+/** M34d: the Medicine Road convoy strip of the HUD (B8 icons, names, states, the sentence). */
+function medicineStrip(world: World): Pick<StageHudView, 'medicine'> {
+  const run = world.run;
+  const j = run?.journey;
+  if (!run || !j?.mr || STAGES[run.stage]?.id !== 'medicineroad') return {};
+  const l = unpackMedLedger(j.mr);
+  const vehicle = l.vehicle;
+  const cases = l.cases.some((c) => c.custody === Custody.Displaced)
+    ? 1
+    : l.cases.some((c) => c.custody === Custody.Recovered)
+      ? 2
+      : 0;
+  const secured = l.cases.filter((c) => c.custody !== Custody.Displaced).length;
+  const scuffed = l.cases.filter((c) => c.seal === Seal.Scuffed).length;
+  const repairs = l.repairs.some((r) => r.state === RepairState.Interrupted)
+    ? 1
+    : l.repairs.every((r) => r.state === RepairState.Completed)
+      ? 2
+      : 0;
+  const route = l.obstructions.every((o) => o.state === Clearance.Reopened)
+    ? 2
+    : l.obstructions.some((o) => o.state === Clearance.BeingCleared)
+      ? 1
+      : 0;
+  const icons = [
+    {
+      id: 'vehicle',
+      sheet: 'icons-mr-vehicle',
+      col: vehicle,
+      row: 0,
+      name: t('m34d.hud.vehicle'),
+      state: t(`m34d.vehicle.${VEHICLE_IDS[vehicle] ?? 'roadworthy'}` as TextId),
+    },
+    {
+      id: 'cases',
+      sheet: 'icons-mr-cases',
+      col: cases,
+      row: 1,
+      name: t('m34d.hud.cases'),
+      state: t('m34d.hud.casesState', { n: secured }),
+    },
+    {
+      id: 'seals',
+      sheet: 'icons-mr-branch',
+      col: scuffed > 0 ? 1 : 0,
+      row: 0,
+      name: t('m34d.hud.seals'),
+      state: t('m34d.hud.sealsState', { n: 6 - scuffed }),
+    },
+    {
+      id: 'repairs',
+      sheet: 'icons-mr-route',
+      col: repairs,
+      row: 0,
+      name: t('m34d.hud.repairs'),
+      state: t(`m34d.hud.repairs.${repairs}` as TextId),
+    },
+    {
+      id: 'route',
+      sheet: 'icons-mr-route',
+      col: route,
+      row: 1,
+      name: t('m34d.hud.route'),
+      state: t(`m34d.hud.route.${route}` as TextId),
+    },
+  ];
+  const text = icons.map((i) => `${i.name}: ${i.state}`).join('. ');
+  return { medicine: { icons, text } };
 }
 
 /** M31b: per world, the Stage 4 story moments already captioned and the one on screen. */
@@ -1043,6 +1128,85 @@ function handoffKey(world: World): string {
  * gate, the caps with their causes), and integrity. A Cheat-Assisted result says which
  * access unlock persists (Lin Lan) and that nothing else does.
  */
+/**
+ * M34d (Medicine Road §24.1): the Delivery Report (the six cases, the truck, both repairs, the
+ * route and the incidents with their causes), Protective Duty (collateral, branches, Luo's
+ * custody, the bikes), the co-op contributions without a winner, and the Highlights.
+ */
+function medicineSections(r: StageResults): { title: string; lines: string[] }[] {
+  const m = r.journey?.medicine;
+  if (!m) return [];
+  const report: string[] = [
+    t('m34d.partsLine', {
+      cargo: m.parts.cargo,
+      vehicle: m.parts.vehicle,
+      repairs: m.parts.repairs,
+      route: m.parts.route,
+    }),
+    ...m.cases.map((c) =>
+      t('m34d.caseLine', {
+        name: `${dt(`mr.case.${c.id.slice(5).split('-')[0]}`, c.id)} ${c.id.split('-').at(-1)}`,
+        custody: t(`m34d.custody.${c.custody}` as TextId),
+        seal: t(`m34d.seal.${c.seal}` as TextId),
+      }),
+    ),
+    t('m34d.vehicleLine', { state: t(`m34d.vehicle.${m.vehicle}` as TextId) }),
+    ...m.repairs.map((x) =>
+      t('m34d.repairLine', {
+        name: t(`m34d.repair.${x.id}` as TextId),
+        state: t(`m34d.repairState.${x.state}` as TextId),
+        n: x.interruptions,
+      }),
+    ),
+    t('m34d.routeLine', {
+      done: m.obstructions.reopened,
+      total: m.obstructions.total,
+      fallbacks: m.obstructions.fallbacks,
+    }),
+    t('m34d.incidentLine', { n: m.incidents }),
+    ...m.causes.map((c) => t('m34d.capLine', { cause: dt(`m34d.cap.${c}`, c) })),
+  ];
+  const duty: string[] = [
+    t('m34d.collateralLine', { n: m.collateral }),
+    t(m.beacon ? 'm34d.branch.beacon.done' : 'm34d.branch.beacon.council'),
+    t(m.parcel ? 'm34d.branch.parcel.done' : 'm34d.branch.parcel.council'),
+    t(m.luoCustody ? 'm34d.luo.custody' : 'm34d.luo.open'),
+    ...m.bikes.map((b, slot) =>
+      b.available
+        ? t('m34d.bikeLine', { n: slot + 1, stability: b.stability })
+        : t('m34d.bikeLost', { n: slot + 1 }),
+    ),
+  ];
+  if (m.bonus > 0) duty.push(t('m34d.bonusLine', { n: m.bonus }));
+  const out = [
+    { title: t('m34d.section.delivery'), lines: report },
+    { title: t('m34d.section.duty'), lines: duty },
+  ];
+  if (m.players > 1)
+    out.push({
+      title: t('m34d.section.team'),
+      lines: m.work.slice(0, m.players).map((w, slot) =>
+        t('m34d.workLine', {
+          n: slot + 1,
+          repairs: w.repairs,
+          clears: w.clears,
+          recovered: w.recovered,
+          racked: w.racked,
+        }),
+      ),
+    });
+  out.push({
+    title: t('m34d.section.highlights'),
+    lines:
+      m.highlights.length > 0
+        ? m.highlights.map((h) => t(`m34d.highlight.${h.family}` as TextId))
+        : [t('m34d.highlight.none')],
+  });
+  if (r.cheatAssisted)
+    out.push({ title: t('m34d.section.integrity'), lines: [t('m34d.recordCheat')] });
+  return out;
+}
+
 function reedwaterSections(r: StageResults): { title: string; lines: string[] }[] {
   const l = r.journey?.reedwater;
   const def = STAGES.find((s) => s.id === r.stage)!;
@@ -1391,7 +1555,13 @@ function stage4Sections(r: StageResults): { title: string; lines: string[] }[] {
 
 /** M20 results lines: Preservation, Civil-Protection Response and Marek's capture. */
 function stage2Lines(r: StageResults): string[] {
-  if (r.stage === 'stage4' || r.stage === 'stage5' || r.stage === 'reedwater') return [];
+  if (
+    r.stage === 'stage4' ||
+    r.stage === 'stage5' ||
+    r.stage === 'reedwater' ||
+    r.stage === 'medicineroad'
+  )
+    return [];
   if (r.journey && r.stage === 'storm') return stormLines(r);
   if (r.journey) return stage3Lines(r);
   const out: string[] = [];

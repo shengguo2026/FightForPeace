@@ -98,7 +98,12 @@ describe('the route as data', () => {
     expect(first).toBeGreaterThan(0);
     const earlier = ids
       .slice(first)
-      .filter((id) => !id.startsWith('rw-') && !id.startsWith('reedwater.') && !/^(lab-m34-|mr-|medicineroad\.)/.test(id));
+      .filter(
+        (id) =>
+          !id.startsWith('rw-') &&
+          !id.startsWith('reedwater.') &&
+          !/^(lab-m34-|mr-|medicineroad\.)/.test(id),
+      );
     expect(earlier).toEqual([]);
     for (const b of RW.beats) expect(b.arena).toBeGreaterThanOrEqual(first);
   });

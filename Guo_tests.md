@@ -3221,3 +3221,58 @@ M34c builds the road gang and Luo Jian in the Lab only; the playable mission is 
 24. **Cargo Snatcher's size:** watch her as she crouches at the rack, lifts the case and runs with it: she keeps her size. The same holds for every gang member who runs away.
 
 Write down any ring without a label, any picture at the wrong size, any text that shows a key such as `m34c.…`, and any attack that hits without a warning.
+
+## M34d · The Medicine Road, the mission (0.34.3)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-30awdr
+git pull origin claude/project-thread-30awdr
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+Open `http://localhost:5173/` with a profile that has completed Stage 5 (or `http://localhost:5173/?hublab=stage6`, which opens the Hub on a test profile at that point). Keys as before: move **W A S D**, attack **T**, jump **Y**, guard **G**, Interact / grab / restrain **J**, Special **U**, Ultimate **H**. Player 2 joins with **Num 4** (Interact Num 3). Turn the speakers on. A full run takes about 25 to 35 minutes.
+
+1. **Version:** the corner shows 0.34.3.
+2. **Hub card:** Hub, **Curated**, *The Medicine Road*: the card is open, shows the new key art, and **Play solo** works now.
+3. **Before the Long Road:** after the set-up, the intro plays its pictures with the heroes you picked over the bikes. Then Su Wanqing briefs at the route map, and the ready screen shows the truck leaving the yard.
+4. **Convoy strip:** in the first room a dark strip at the upper right shows five icons: Truck, Cases, Seals, Repairs and Road. They change when a case is snatched or a repair is done. No older text list overlaps the strip.
+5. **The route:** play through the twelve beats: *Dispatch Test*, *First Bend*, *Cedar Rest Raid*, the *Harrier Run* bike section, *Tunnel Breakdown*, *Tunnel Exit Blockade*, *Viaduct Seizure*, *Turnout Repair Siege*, *Road Closure Run*, *The Roadmaster Stopped*. Each room has its own backdrop: yard, forest switchbacks, tunnel, viaduct, turnout and clinic. The truck drives on once the road is clear and waits for you when you fall behind.
+6. **Cases:** let a Cargo Snatcher run off with a case. The exit stays shut until you get the case back. In the next room it waits at the recovery point, *Scuffed*; grab it and carry it to the truck's side hatch, then press Interact.
+7. **Repairs and holds:** hold Interact at the wheel and frame repairs, the barrier clearance and the tunnel lights. A hit pauses a hold but keeps its progress.
+8. **Branch 1, Beacon:** after *Tunnel Breakdown*, walk to the upper half of the exit to take the beacon path. Restart the beacon with Fang Guangming. Walk to the lower half instead to skip it; the run still counts.
+9. **Branch 2, One More Clinic:** after *Turnout Repair Siege*, take the upper exit. Carry the relief parcel from the truck to the health-post locker and press Interact there.
+10. **Luo Jian:** *Road Closure Run* (he rides; barriers stop him), then *The Roadmaster Stopped* (baton, then on foot). He keeps his Health and Resolve between the two rooms. When he sits down, restrain him with Interact. Deng Hao checks him, the Council officer leads him out, and only then does the run end.
+11. **Ending and results:** *The Road Reaches Them* shows only the inserts your run earned: a beacon picture only if you lit it, the parcel only if you delivered it. The results show the four Medicine Road grades, the **Delivery Report** (each case, its seal, the truck and the repairs), **Protective Duty** and up to three Highlights. **Village** leads back.
+12. **Checkpoint:** lose all your health once after *Tunnel Breakdown* and continue. You start at the checkpoint, and nothing is better than it was: no seal is repaired and no case comes back.
+13. **Music:** the yard and the switchbacks play *Wheels Along Changling*, which turns into *Blockade at the Bend* when the gang attacks. The tunnel and the viaduct play *Light in the Service Tunnel* and *Cases on the Viaduct*, and Luo has his own *Roadmaster's Demand* sections. Short stingers with captions play at checkpoints, repairs, recovered cases, branches and when Luo dismounts.
+14. **Guide:** Pause, **Guide** opens on the *Medical Escort Operations* chapter, with cards for holds and the rack.
+15. **Rewards and Records:** the first clear opens the Museum's *Clinic Network* page, both cinemas and two music tracks; the beacon adds *The Beacon Lens* and the parcel adds *The Route Token*. A first A gives the *Six-Case Convoy* emblem, and a first S the *Clinic Route Patrol* Wardrobe preview. A first clear on Ultimate gives the *Road of Care* title. Records shows the four Medicine Road achievements with their own icons.
+16. **Co-op:** play a few rooms with Player 2. One player carries a case to the hatch while the other fights. In Luo's last phase, one restrains him while the other guards.
+17. **Languages:** in Deutsch and 简体中文 the beat names, the briefing, the strip, the results sections, the Guide cards and the Museum entries are translated.
+18. **Earlier content unchanged:** a Reedwater beat and a Combat Lab M34 room play as before.
+
+Not in this milestone: in *Road Closure Run* Luo rides while the heroes fight on foot (the two bikes stand parked); your bike only rides in the *Harrier Run* section. The Wardrobe shows the patrol colourway as a reward line in Records, not yet as a Store item.
+
+Write down where the bot-tested route still traps you (a spot you cannot reach, a door that does not open), any picture at the wrong size, and any text that shows a key such as `m34d.…`.

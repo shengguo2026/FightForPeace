@@ -284,6 +284,15 @@ export interface StageHudView {
     /** M32c follow-up: the short label under each icon (name, then state). */
     labels: Record<'reserve' | 'warning' | 'evidence', [string, string]>;
   };
+  /**
+   * M34d (Medicine Road §20, plan decision 9): the convoy strip, drawn from the B8 icon sheets
+   * (3 × 2 cells each): the truck, the cases, the seals, the repairs and the route, each with
+   * its name and state, and the sentence announced to a screen reader when one changes.
+   */
+  medicine?: {
+    icons: { id: string; sheet: string; col: number; row: number; name: string; state: string }[];
+    text: string;
+  };
 }
 
 /** M9 results screen. */

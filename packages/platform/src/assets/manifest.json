@@ -1,6 +1,454 @@
 {
   "version": 2,
   "assets": {
+    "bg.medicineroad.beacon.far": {
+      "url": "art/bg-mr-beacon-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-BEACON-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.beacon.fg": {
+      "url": "art/bg-mr-beacon-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 558,
+        "bottom": 767,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-BEACON-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.beacon.floor": {
+      "url": "art/bg-mr-beacon-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-BEACON-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.beacon.mid": {
+      "url": "art/bg-mr-beacon-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 576,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-BEACON-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.clinic.far": {
+      "url": "art/bg-mr-clinic-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-CLINIC-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.clinic.fg": {
+      "url": "art/bg-mr-clinic-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 566,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-CLINIC-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.clinic.floor": {
+      "url": "art/bg-mr-clinic-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-CLINIC-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.clinic.mid": {
+      "url": "art/bg-mr-clinic-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 574,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-CLINIC-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.footpath.far": {
+      "url": "art/bg-mr-footpath-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-FOOTPATH-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.footpath.fg": {
+      "url": "art/bg-mr-footpath-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 541,
+        "bottom": 830,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-FOOTPATH-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.footpath.floor": {
+      "url": "art/bg-mr-footpath-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-FOOTPATH-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.footpath.mid": {
+      "url": "art/bg-mr-footpath-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 576,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-FOOTPATH-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.switchbacks.far": {
+      "url": "art/bg-mr-switchbacks-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-SWITCHBACKS-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.switchbacks.fg": {
+      "url": "art/bg-mr-switchbacks-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 629,
+        "bottom": 830,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-SWITCHBACKS-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.switchbacks.floor": {
+      "url": "art/bg-mr-switchbacks-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-SWITCHBACKS-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.switchbacks.mid": {
+      "url": "art/bg-mr-switchbacks-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 554,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-SWITCHBACKS-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.tunnel.far": {
+      "url": "art/bg-mr-tunnel-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-TUNNEL-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.tunnel.fg": {
+      "url": "art/bg-mr-tunnel-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 685,
+        "bottom": 830,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-TUNNEL-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.tunnel.floor": {
+      "url": "art/bg-mr-tunnel-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-TUNNEL-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.tunnel.mid": {
+      "url": "art/bg-mr-tunnel-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 634,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-TUNNEL-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.turnout.far": {
+      "url": "art/bg-mr-turnout-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-TURNOUT-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.turnout.fg": {
+      "url": "art/bg-mr-turnout-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 505,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-TURNOUT-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.turnout.floor": {
+      "url": "art/bg-mr-turnout-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-TURNOUT-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.turnout.mid": {
+      "url": "art/bg-mr-turnout-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 576,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-TURNOUT-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.viaduct.far": {
+      "url": "art/bg-mr-viaduct-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-VIADUCT-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.viaduct.fg": {
+      "url": "art/bg-mr-viaduct-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 551,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-VIADUCT-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.viaduct.floor": {
+      "url": "art/bg-mr-viaduct-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-VIADUCT-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.viaduct.mid": {
+      "url": "art/bg-mr-viaduct-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 371,
+        "bottom": 569,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-VIADUCT-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.yard.far": {
+      "url": "art/bg-mr-yard-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-YARD-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.yard.fg": {
+      "url": "art/bg-mr-yard-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 582,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-YARD-FG.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.yard.floor": {
+      "url": "art/bg-mr-yard-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-YARD-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.medicineroad.yard.mid": {
+      "url": "art/bg-mr-yard-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 580,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/medicineroad/ENV-MR-YARD-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
     "bg.reedwater.craneyard.far": {
       "url": "art/bg-rw-craneyard-far.webp",
       "layer": {
@@ -77875,6 +78323,13 @@
       "provenance": {
         "source": "story/medicineroad/MR-I05-parcel-delivered-v1.png",
         "tool": "Google Flow"
+      }
+    },
+    "story.medicine-road.keyart": {
+      "url": "art/shell/keyart-mr-card.webp",
+      "provenance": {
+        "source": "ui/KEYART-MR-CARD.png",
+        "tool": "Codex image generation"
       }
     },
     "story.medicine-road.luo-demand": {

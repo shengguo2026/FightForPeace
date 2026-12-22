@@ -69,6 +69,7 @@ import {
   loadoutChanges,
   outfitTint,
   reedwaterInserts,
+  medicineInsertState,
   settleRun,
   type Settlement,
 } from '@ffp/platform';
@@ -1351,6 +1352,13 @@ export class Shell {
           state[`rwInsert.${id}`] = 1;
         this.ending.value = state as StoryState;
       }
+      // M34d: The Road Reaches Them plays before the results with the coda inserts the run's
+      // Ledger earned (`mrInsert.<id>`; I01–I05, §24.2).
+      if (!this.net.active && stage.id === 'medicineroad' && results.journey?.medicine)
+        this.ending.value = {
+          stage: 'medicineroad',
+          ...medicineInsertState(results.journey.medicine.inserts),
+        } as StoryState;
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).
       if (!this.net.active && stage.id === 'stage3')

@@ -270,6 +270,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
                 if (stage?.id === 'stage4') shell.guideChapter.value = 'chain';
                 // M32c: a Stage 5 run opens it on Answer the Bell.
                 if (stage?.id === 'stage5') shell.guideChapter.value = 'bell';
+                // M34d: a Medicine Road run opens it on Medical Escort Operations.
+                if (stage?.id === 'medicineroad') shell.guideChapter.value = 'escort';
                 shell.go('guide');
               })
             : null}

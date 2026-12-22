@@ -187,8 +187,7 @@ export function attackSkipped(world: World, f: Fighter, at: AiAttackDef, a: Acti
 export function spendAmmo(world: World, f: Fighter, a: ActionDef): void {
   // The boss's summon is a call: interrupted, it comes back soon (see specialInterrupted).
   if (a.tags.includes('command') && isBoss(world, f)) f.special = Special.Summon;
-  if (a.projectile && f.ext?.pellets !== undefined)
-    f.ext.pellets = Math.max(0, f.ext.pellets - 1);
+  if (a.projectile && f.ext?.pellets !== undefined) f.ext.pellets = Math.max(0, f.ext.pellets - 1);
   if (a.ammo <= 0) return;
   const gun = firearmOf(world, f);
   if (!gun) return;

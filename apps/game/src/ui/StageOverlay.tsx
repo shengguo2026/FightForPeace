@@ -46,6 +46,7 @@ export function StageHud({ state }: { state: LabState }) {
       data-testid="stage-hud"
     >
       {hud.ledgers ? <LedgerStrip l={hud.ledgers} /> : null}
+      {hud.medicine ? <MedicineStrip m={hud.medicine} /> : null}
       <SoundCaption />
       {hud.remix ? (
         <div
@@ -181,7 +182,9 @@ function SoundCaption() {
       [
       {c.key.startsWith('rw.')
         ? t(`m33c.caption.${c.key.slice(3)}` as TextId)
-        : t(`m32c.caption.${c.key}` as TextId)}
+        : c.key.startsWith('mr.')
+          ? t(`mr.caption.${c.key.slice(3)}` as TextId)
+          : t(`m32c.caption.${c.key}` as TextId)}
       ]
     </div>
   );
@@ -265,6 +268,59 @@ function LedgerStrip({ l }: { l: NonNullable<StageHudView['ledgers']> }) {
       })}
       <span class="ffp-sr" role="status" aria-live="polite" data-testid="hud-ledger-live">
         {l.text}
+      </span>
+    </div>
+  );
+}
+
+/** M34d: the Medicine Road convoy strip (B8 icon sheets, 3 × 2 cells of 256 px). */
+function MedicineStrip({ m }: { m: NonNullable<StageHudView['medicine']> }) {
+  return (
+    <div
+      data-testid="hud-medicine"
+      style={{
+        position: 'absolute',
+        right: '16px',
+        top: '150px',
+        display: 'flex',
+        gap: '4px',
+        alignItems: 'flex-start',
+        padding: '6px 8px',
+        borderRadius: '8px',
+        background: 'rgba(12, 14, 20, 0.62)',
+      }}
+    >
+      {m.icons.map((i) => (
+        <div
+          key={i.id}
+          aria-hidden="true"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            width: '74px',
+            textAlign: 'center',
+            lineHeight: 1.15,
+            textShadow: '0 1px 2px #000',
+          }}
+        >
+          <span
+            data-testid={`hud-medicine-${i.id}`}
+            data-state={i.col}
+            style={{
+              width: '36px',
+              height: '36px',
+              backgroundImage: `url(${ART(i.sheet)})`,
+              backgroundSize: '108px 72px',
+              backgroundPosition: `${-i.col * 36}px ${-i.row * 36}px`,
+            }}
+          />
+          <span style={{ fontSize: '13px', color: '#f3e7c8', marginTop: '3px' }}>{i.name}</span>
+          <span style={{ fontSize: '13px', color: '#d6f0cf' }}>{i.state}</span>
+        </div>
+      ))}
+      <span class="ffp-sr" role="status" aria-live="polite" data-testid="hud-medicine-live">
+        {m.text}
       </span>
     </div>
   );

@@ -16,10 +16,10 @@ const SAFE = Cheat.SAFEHEART | Cheat.SOFTERBLOWS;
 const HEROES = ['mountain', 'river', 'wind', 'fire', 'lin-lan'];
 const PAIRS = HEROES.flatMap((a, i) => HEROES.slice(i + 1).map((b) => [a, b]));
 
-function run(heroes: string[]) {
+function run(heroes: string[], difficulty = 'medium') {
   const w = createWorld(11, {
     stage: 'medicineroad',
-    difficulty: 'medium',
+    difficulty,
     heroes,
     cheats: { hero: heroes.map(() => SAFE), session: 0 },
   });
@@ -33,16 +33,28 @@ function run(heroes: string[]) {
 
 describe('The Medicine Road, every configuration at Medium (bot, safety cheats)', () => {
   for (const heroes of [...HEROES.map((h) => [h]), ...PAIRS])
-    test(heroes.join(' + '), () => {
-      const w = run(heroes);
+    test(
+      heroes.join(' + '),
+      () => {
+        const w = run(heroes);
+        expect(w.run!.phase).toBe(RunPhase.Complete);
+        expect(MR.beats[w.run!.beat]!.id).toBe('clinic-gate');
+        const r = stageResults(w)!;
+        expect(r.branches.filter((b) => b.outcome === 1)).toHaveLength(2);
+        const m = r.journey!.medicine!;
+        expect(m.cases.every((c) => c.custody !== 'displaced')).toBe(true);
+        expect(m.repairs.every((x) => x.state === 'completed')).toBe(true);
+        expect(m.luoCustody).toBe(true);
+        if (heroes.length === 1) expect(hashWorld(run(heroes))).toBe(hashWorld(w));
+      },
+      1_800_000,
+    );
+
+  // All five difficulties solo for one hero (§28.1).
+  for (const difficulty of ['easy', 'hard', 'extreme', 'ultimate'])
+    test(`fire at ${difficulty}`, () => {
+      const w = run(['fire'], difficulty);
       expect(w.run!.phase).toBe(RunPhase.Complete);
-      expect(MR.beats[w.run!.beat]!.id).toBe('clinic-gate');
-      const r = stageResults(w)!;
-      expect(r.branches.filter((b) => b.outcome === 1)).toHaveLength(2);
-      const m = r.journey!.medicine!;
-      expect(m.cases.every((c) => c.custody !== 'displaced')).toBe(true);
-      expect(m.repairs.every((x) => x.state === 'completed')).toBe(true);
-      expect(m.luoCustody).toBe(true);
-      if (heroes.length === 1) expect(hashWorld(run(heroes))).toBe(hashWorld(w));
+      expect(stageResults(w)!.journey!.medicine!.luoCustody).toBe(true);
     }, 1_800_000);
 });

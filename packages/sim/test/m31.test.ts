@@ -129,7 +129,11 @@ describe('M31 registry order and data', () => {
     expect(
       arenas
         .slice(first + ROOMS.length)
-        .every((a) => /^(s4-|stage4\.|lab-m32-|s5-|stage5\.|lab-m33-|rw-|reedwater\.|lab-m34-|mr-|medicineroad\.)/.test(a)),
+        .every((a) =>
+          /^(s4-|stage4\.|lab-m32-|s5-|stage5\.|lab-m33-|rw-|reedwater\.|lab-m34-|mr-|medicineroad\.)/.test(
+            a,
+          ),
+        ),
     ).toBe(true);
     expect(arenas.slice(0, first).at(-1)).toMatch(/^(sq-|storm\.)/);
     // The Broken-Road Test Track comes right before the Stage 4 journey's corridor.

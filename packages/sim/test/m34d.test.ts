@@ -75,7 +75,10 @@ describe('the route as data', () => {
       'road-closure',
       'clinic-gate',
     ]);
-    expect(MR.beats[beatOf('tunnel-breakdown')]!.next).toEqual([beatOf('beacon'), beatOf('tunnel-exit')]);
+    expect(MR.beats[beatOf('tunnel-breakdown')]!.next).toEqual([
+      beatOf('beacon'),
+      beatOf('tunnel-exit'),
+    ]);
     expect(MR.beats[beatOf('turnout-siege')]!.next).toEqual([
       beatOf('one-more-clinic'),
       beatOf('road-closure'),
@@ -114,7 +117,11 @@ describe('the route as data', () => {
     expect(w.run!.journey!.mr!.obstructions.length).toBe(3);
     expect(w.run!.journey!.mrd).toEqual(newMedRoad());
     expect(world(['mountain']).run!.journey!.mrd).toEqual(newMedRoad());
-    const other = createWorld(7, { stage: 'reedwater', difficulty: 'medium', heroes: ['mountain'] });
+    const other = createWorld(7, {
+      stage: 'reedwater',
+      difficulty: 'medium',
+      heroes: ['mountain'],
+    });
     expect(other.run!.journey!.mr).toBeUndefined();
     expect(other.run!.journey!.mrd).toBeUndefined();
   });
@@ -127,6 +134,12 @@ describe('the route as data', () => {
       const a = ARENAS[b.arena]!;
       for (const h of a.holds ?? [])
         expect(h.z * 256 + 50 * 256, `${a.id} ${h.id}`).toBeGreaterThanOrEqual(w.bounds.minZ);
+      // Recovery nodes on the floor; in convoy rooms breakables keep to the back edge (AF1;
+      // Luo's road barriers stand in the lanes on purpose).
+      if (a.recovery)
+        expect(a.recovery.z * 256, `${a.id} recovery`).toBeGreaterThanOrEqual(w.bounds.minZ);
+      for (const k of a.convoy ? (a.scenery?.breakables ?? []) : [])
+        expect(k.z <= 760 || k.unbreakable === true, `${a.id} breakable at ${k.x}`).toBe(true);
       // The arena's convoy systems run with the run's Ledger.
       expect(w.m34 !== undefined, a.id).toBe(true);
     }
@@ -248,7 +261,10 @@ describe('the whole mission (bot, safety cheats)', () => {
     const w = world(['fire']);
     const n = 1;
     for (let i = 0; i < 60 * 60 * 40 && w.run!.phase !== RunPhase.Complete; i += 1)
-      step(w, Array.from({ length: n }, (_, s) => medicineBotInput(w, s, { branches: false })));
+      step(
+        w,
+        Array.from({ length: n }, (_, s) => medicineBotInput(w, s, { branches: false })),
+      );
     expect(w.run!.phase).toBe(RunPhase.Complete);
     const r = stageResults(w)!;
     expect(r.branches.filter((b) => b.outcome === 1)).toEqual([]);

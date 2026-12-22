@@ -10,6 +10,7 @@ import {
 } from '@ffp/sim';
 import {
   REEDWATER_ROOM_AREA,
+  MEDICINE_ROAD_ROOM_AREA,
   STAGE2_ROOM_AREA,
   STAGE3_ROOM_AREA,
   STAGE4_ROOM_AREA,
@@ -199,6 +200,8 @@ export function stage2AreaOf(
   if (STAGE5_ROOM_AREA[id]) return `stage5.${STAGE5_ROOM_AREA[id]}`;
   // M33b: a Reedwater arena or an M33 Lab room of the same places.
   if (REEDWATER_ROOM_AREA[id]) return `reedwater.${REEDWATER_ROOM_AREA[id]}`;
+  // M34d: a Medicine Road arena or the Harrier Run (the B7 layers).
+  if (MEDICINE_ROAD_ROOM_AREA[id]) return `medicineroad.${MEDICINE_ROAD_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 
@@ -237,6 +240,8 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
       // M34b: the Medicine Road is played in the Stage 3 outfit (the Lab's Medicine Road
       // panel can switch the founders to their base outfit, M34 outfit check).
       (id.startsWith('lab-m34') && labOutfit === 's3') ||
+      // M34d: and every arena of the mission.
+      id.startsWith('mr-') ||
       // M32c (S5-5): the modern heroes play the Stage 5 Remix in the Stage 3 outfit (young
       // Sheng and Liang have one outfit, so it changes nothing for them).
       id.startsWith('s5-'))

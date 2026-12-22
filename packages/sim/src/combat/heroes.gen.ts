@@ -111056,7 +111056,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "x": 3000,
-          "z": 900,
+          "z": 710,
           "hw": 80,
           "hd": 20,
           "h": 110,
@@ -111075,7 +111075,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "x": 4300,
-          "z": 960,
+          "z": 710,
           "hw": 50,
           "hd": 30,
           "h": 100,
@@ -111343,7 +111343,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "x": 3200,
-          "z": 940,
+          "z": 710,
           "hw": 90,
           "hd": 40,
           "h": 120,
@@ -111540,7 +111540,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "x": 2800,
-          "z": 960,
+          "z": 710,
           "hw": 70,
           "hd": 16,
           "h": 110,
@@ -111860,7 +111860,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "breakables": [
         {
           "x": 2100,
-          "z": 920,
+          "z": 710,
           "hw": 80,
           "hd": 20,
           "h": 110,
@@ -112117,7 +112117,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "breakables": [
         {
           "x": 2200,
-          "z": 920,
+          "z": 710,
           "hw": 80,
           "hd": 20,
           "h": 110,
@@ -112154,7 +112154,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "x": 3100,
-          "z": 960,
+          "z": 710,
           "hw": 70,
           "hd": 16,
           "h": 100,
@@ -112443,7 +112443,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "x": 2700,
-          "z": 960,
+          "z": 710,
           "hw": 70,
           "hd": 16,
           "h": 110,
@@ -112647,7 +112647,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         {
           "x": 2600,
-          "z": 960,
+          "z": 710,
           "hw": 70,
           "hd": 30,
           "h": 100,

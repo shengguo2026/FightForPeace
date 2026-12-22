@@ -31,6 +31,7 @@ import {
   Custody,
   MED_CASES,
   MED_REPAIRS,
+  type MedInsert,
   type MedLedger,
   type MedMeasures,
   RepairState,
@@ -442,7 +443,7 @@ export interface MedicineResult {
   /** Every cap the run met (its cause id), lowest rank first. */
   causes: string[];
   /** The coda inserts the record earns (I01–I05). */
-  inserts: string[];
+  inserts: MedInsert[];
   /** Per player slot: bike still available and its exact Stability (empty: no bike yet). */
   bikes: { available: boolean; stability: number }[];
   beacon: boolean;
@@ -457,9 +458,11 @@ export interface MedicineResult {
   highlights: { family: string; beat: number }[];
   /** Leaderboard bonus points from completed branches (never in the rank). */
   bonus: number;
+  /** Heroes in the run (the co-op contributions show for two). */
+  players: number;
 }
 
-export function medicineResult(run: StageRun, def: StageDef): MedicineResult | null {
+export function medicineResult(run: StageRun, def: StageDef, players = 1): MedicineResult | null {
   const j = run.journey;
   if (!j?.mr || !j.mrd) return null;
   const l = unpackMedLedger(j.mr);
@@ -514,6 +517,7 @@ export function medicineResult(run: StageRun, def: StageDef): MedicineResult | n
     luoCustody: (r.luo & 8) !== 0,
     highlights,
     bonus: done * (def.branchBonus ?? 0),
+    players,
   };
 }
 

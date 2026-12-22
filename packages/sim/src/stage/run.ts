@@ -1891,7 +1891,7 @@ export function stageResults(world: World): StageResults | null {
             : {}),
           ...(run.journey.s5 ? { stage5: stage5Ledgers(run, def)! } : {}),
           ...(run.journey.rw ? { reedwater: reedwaterLedgers(run, def)! } : {}),
-          ...(run.journey.mrd ? { medicine: medicineResult(run, def)! } : {}),
+          ...(run.journey.mrd ? { medicine: medicineResult(run, def, heroes(world).length)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),

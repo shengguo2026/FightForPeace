@@ -124,7 +124,9 @@ function riders(w: World, slot: number): FrameInput | null {
   // M32b (Stage 5, and Reedwater's bikes in M33b): a pass that pushed the bot behind a rider
   // resting at the edge leaves it there; it strikes from where it stands instead of walking
   // into the horse.
-  const s5 = w.run ? ['stage5', 'reedwater', 'medicineroad'].includes(STAGES[w.run.stage]?.id ?? '') : false;
+  const s5 = w.run
+    ? ['stage5', 'reedwater', 'medicineroad'].includes(STAGES[w.run.stage]?.id ?? '')
+    : false;
   if (s5 && Math.abs(best.x - h.x) < fx(120) && Math.abs(best.z - h.z) < fx(30)) {
     const side = best.x >= h.x ? 1 : -1;
     if (h.facing !== side) return { ...IDLE, moveX: side as FrameInput['moveX'] };

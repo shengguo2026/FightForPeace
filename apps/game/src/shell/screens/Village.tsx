@@ -35,9 +35,7 @@ export function VillageScreen({ shell }: { shell: Shell }) {
   void locale.value;
   const p = shell.active.value;
   const cp = p?.checkpoint ?? null;
-  const [focused, setFocused] = useState<Item>(
-    p?.suspended ? 'resume' : cp ? 'continue' : 'play',
-  );
+  const [focused, setFocused] = useState<Item>(p?.suspended ? 'resume' : cp ? 'continue' : 'play');
   useNav();
   const detail: Record<Item, string> = {
     resume: p?.suspended

@@ -8,11 +8,15 @@ import { convoyOf, truckMoving } from '../src/objectives/convoy';
 import { carryingObjective, caseOf, holdSpots } from '../src/shared/m34';
 import { reedwaterBotInput } from './reedwaterBot';
 import { beatOf, exitOpen } from '../src/stage/run';
+import { medicineBranchMet } from '../src/stage/medicineroad';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 
 /** Per world and slot: last position, frames without progress, a sidestep until a frame. */
-const STUCK = new WeakMap<World, { x: number; z: number; still: number; until: number; side: number }[]>();
+const STUCK = new WeakMap<
+  World,
+  { x: number; z: number; still: number; until: number; side: number }[]
+>();
 
 function unstuck(w: World, slot: number, input: FrameInput): FrameInput {
   const h = heroOf(w, slot)!;
@@ -78,6 +82,16 @@ export function medicineBotInput(
   const s = w.m34;
   if (!h || h.ko || !s) return reedwaterBotInput(w, slot, style);
   if ((s.hold[slot]?.target ?? -1) !== -1) return { ...IDLE, held: ActionBit.Interact };
+  // On a branch whose goal is still open, never stray into its exit (that declines it).
+  const here = beatOf(w);
+  if (
+    style.branches &&
+    here?.branch &&
+    !medicineBranchMet(w) &&
+    h.x > w.bounds.maxX - fx(260) &&
+    !carryingObjective(w, h)
+  )
+    return { ...IDLE, moveX: -1 };
   const spots = holdSpots(w);
   if (carryingObjective(w, h)) {
     const item = w.items.find((i) => i.id === h.item);
@@ -113,6 +127,16 @@ export function medicineBotInput(
     if (!best || Math.abs(sp.x - h.x) < Math.abs(best.x - h.x)) best = sp;
   }
   if (best) return walk(w, slot, best.x, best.z) ?? press(w, slot);
+  // A partner still carrying a case back or working a hold: stay close (the co-op camera
+  // keeps both heroes on one screen).
+  const partner = heroOf(w, 1 - slot);
+  if (
+    partner &&
+    !partner.ko &&
+    (carryingObjective(w, partner) || (s.hold[1 - slot]?.target ?? -1) !== -1) &&
+    Math.abs(partner.x - h.x) > fx(300)
+  )
+    return walk(w, slot, partner.x, partner.z, 200) ?? { ...IDLE };
   // A two-way exit: the lane is the half of the floor (the truck's line raises its top).
   const beat = beatOf(w);
   if (beat && beat.next.length === 2 && exitOpen(w)) {
