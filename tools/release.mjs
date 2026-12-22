@@ -155,12 +155,100 @@ export function assemble({
   return { stage, zipPath, names: entries.map((e) => e.name) };
 }
 
+/** M35c (review 23 AC-21): a release may grow this much over the last recorded one. */
+export const SIZE_GROWTH_LIMIT = 1.25;
+
+/**
+ * The n largest folders of the release folder, by the bytes of the files directly or
+ * indirectly inside them, counted at `depth` folder levels below the release folder
+ * (game/assets/environments, game/assets/heroes, …).
+ * @returns {{ folder: string, bytes: number }[]}
+ */
+export function largestFolders(stage, n = 5, depth = 3) {
+  const sizes = new Map();
+  for (const f of files(stage)) {
+    const parts = relative(stage, f).split(sep);
+    if (parts.length < 2) continue;
+    const folder = parts.slice(0, Math.min(depth, parts.length - 1)).join('/');
+    sizes.set(folder, (sizes.get(folder) ?? 0) + statSync(f).size);
+  }
+  return [...sizes.entries()]
+    .map(([folder, bytes]) => ({ folder, bytes }))
+    .sort((a, b) => b.bytes - a.bytes || a.folder.localeCompare(b.folder))
+    .slice(0, n);
+}
+
+/** Compares two dotted versions (0.30.0 < 0.35.2). */
+function versionOrder(a, b) {
+  const x = a.split('.').map(Number);
+  const y = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1)
+    if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0);
+  return 0;
+}
+
+/**
+ * The zip size against the newest size recorded for an earlier version in the manifest's
+ * `zipBytes`. `warn` when it grew more than SIZE_GROWTH_LIMIT (a soft check: the release is
+ * still written; re-encoding is only done if Guo finds the zip too big).
+ * @param {Record<string, number> | undefined} zipBytes
+ * @returns {{ previous: { version: string, bytes: number } | null, ratio: number | null, warn: boolean }}
+ */
+export function sizeCheck(zipBytes, version, bytes) {
+  const earlier = Object.entries(zipBytes ?? {})
+    .filter(([v]) => versionOrder(v, version) < 0)
+    .sort(([a], [b]) => versionOrder(b, a));
+  if (earlier.length === 0) return { previous: null, ratio: null, warn: false };
+  const [v, b] = earlier[0];
+  const ratio = bytes / b;
+  return { previous: { version: v, bytes: b }, ratio, warn: ratio > SIZE_GROWTH_LIMIT };
+}
+
+/** "412.3 MB" */
+export function megabytes(bytes) {
+  return `${(bytes / 1e6).toFixed(1)} MB`;
+}
+
+/** The lines `pnpm release` prints about the zip's size. */
+export function sizeReport(stage, zipPath, version, zipBytes) {
+  const bytes = statSync(zipPath).size;
+  const lines = [`Zip size: ${megabytes(bytes)} (${bytes} bytes)`, 'Largest folders:'];
+  for (const { folder, bytes: b } of largestFolders(stage))
+    lines.push(`  ${megabytes(b).padStart(9)}  ${folder}`);
+  const check = sizeCheck(zipBytes, version, bytes);
+  if (check.previous)
+    lines.push(
+      `Against ${check.previous.version} (${megabytes(check.previous.bytes)}): ${Math.round(
+        check.ratio * 100,
+      )} %`,
+    );
+  else lines.push('No earlier release size is recorded in docs/release-manifest.json.');
+  return { bytes, lines, check };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const { version } = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'));
-  const { zipPath, names } = assemble({
+  const manifestFile = join(REPO, 'docs', 'release-manifest.json');
+  const { stage, zipPath, names } = assemble({
     version,
     gameDir: join(REPO, 'apps', 'game', 'dist'),
     outDir: join(REPO, 'release'),
+    manifestFile,
   });
   console.log(`Wrote ${relative(REPO, zipPath)} (${names.length} files)`);
+  const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+  const { bytes, lines, check } = sizeReport(stage, zipPath, version, manifest.zipBytes);
+  for (const l of lines) console.log(l);
+  if (check.warn) {
+    const text = `The zip grew ${Math.round((check.ratio - 1) * 100)} % since ${check.previous.version} (limit ${Math.round((SIZE_GROWTH_LIMIT - 1) * 100)} %).`;
+    console.warn(
+      process.env.GITHUB_ACTIONS ? `::warning title=Zip size::${text}` : `WARNING: ${text}`,
+    );
+  }
+  // `--record-size` keeps this version's size in the manifest (once per release).
+  if (process.argv.includes('--record-size')) {
+    manifest.zipBytes = { ...(manifest.zipBytes ?? {}), [version]: bytes };
+    writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
+    console.log(`Recorded ${version}: ${bytes} bytes in ${relative(REPO, manifestFile)}`);
+  }
 }

@@ -106,14 +106,14 @@ function techniqueLoadout(def: LessonDef, hero: string): WorldOptions['loadouts'
   return [[{ kind: a.category as 'special' | 'ultimate', dir: a.dir, action: a.id }]];
 }
 
-interface BotState {
+export interface BotState {
   pilot: PilotState;
   steps: LessonDef['recipe'];
   route: string | null;
   tick: number;
 }
 
-function newBot(): BotState {
+export function newBot(): BotState {
   return { pilot: newPilot(), steps: null, route: null, tick: 0 };
 }
 

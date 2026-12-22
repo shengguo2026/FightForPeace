@@ -23,6 +23,8 @@ import { botInput } from '../../packages/sim/test/arenaBot';
 import { stageBotInput } from '../../packages/sim/test/stageBot';
 import { stage3BotInput } from '../../packages/sim/test/stage3Bot';
 import { GreenhouseBot, runBots } from '../../packages/sim/test/greenhouseBot';
+import { reedwaterBotInput } from '../../packages/sim/test/reedwaterBot';
+import { medicineBotInput } from '../../packages/sim/test/medicineBot';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
 type Act = keyof typeof ActionBit;
@@ -963,6 +965,92 @@ export const stage3Script: ReplayScript = {
   frames: stage3Journey(),
 };
 
+/**
+ * M35c (review 23 AC-20): a stage segment played by its bot from `beat` until the run reaches
+ * `until`, plus two seconds, as the Stage 3 journey replay does. The bots only make inputs.
+ */
+type Bot = (w: World, slot: number) => FrameInput;
+function journey(seed: number, options: WorldOptions, bot: Bot, until: number): FrameInput[][] {
+  const w = createWorld(seed, options);
+  const frames: FrameInput[][] = [];
+  const heroes = options.heroes ?? [];
+  let tail = 120;
+  for (let i = 0; i < 30000 && tail > 0; i += 1) {
+    const f = heroes.map((_, s) => bot(w, s));
+    frames.push(f);
+    step(w, f);
+    if (w.run!.beat >= until) tail -= 1;
+  }
+  if (tail > 0) throw new Error(`${options.stage}: the bot did not reach beat ${until}`);
+  return frames;
+}
+
+/**
+ * Stage 4 with Mountain Guardian and River Shield (Easy): the Broken-Road ride on the Council
+ * bikes (Checkpoint 3) and the Broken-Road Riders, into *The Record Survives*.
+ */
+const stage4Options: WorldOptions = {
+  stage: 'stage4',
+  beat: 7,
+  heroes: ['mountain', 'river'],
+  difficulty: 'easy',
+};
+export const stage4Script: ReplayScript = {
+  name: 'stage4-journey',
+  seed: 31,
+  options: stage4Options,
+  frames: journey(31, stage4Options, (w, s) => stage3BotInput(w, s, { branches: true }), 9),
+};
+
+/**
+ * Stage 5 with young Sheng Guo and Liang Zhen (Easy): the Reserve Relay Ride on the village
+ * horses (Checkpoint 2) and the reserve fight, into *The Ledger Holds*.
+ */
+const stage5Options: WorldOptions = {
+  stage: 'stage5',
+  beat: 4,
+  heroes: ['young-sheng-guo', 'liang-zhen'],
+  difficulty: 'easy',
+};
+export const stage5Script: ReplayScript = {
+  name: 'stage5-journey',
+  seed: 32,
+  options: stage5Options,
+  frames: journey(32, stage5Options, (w, s) => stage3BotInput(w, s, { branches: true }), 6),
+};
+
+/**
+ * *No Escape at Reedwater* with River Shield and Lin Lan (Easy), from the start: the market
+ * toll line and the market evacuation (zones, custody of the band), through the toll office.
+ */
+const reedwaterOptions: WorldOptions = {
+  stage: 'reedwater',
+  heroes: ['river', 'lin-lan'],
+  difficulty: 'easy',
+};
+export const reedwaterScript: ReplayScript = {
+  name: 'reedwater-mission',
+  seed: 33,
+  options: reedwaterOptions,
+  frames: journey(33, reedwaterOptions, (w, s) => reedwaterBotInput(w, s, { card: s }), 2),
+};
+
+/**
+ * *The Medicine Road* with Fire Warden (Easy), from the start: the dispatch test and the
+ * first bend (the clinic truck, the cases and the road gang), into the Cedar Rest raid.
+ */
+const medicineOptions: WorldOptions = {
+  stage: 'medicineroad',
+  heroes: ['fire'],
+  difficulty: 'easy',
+};
+export const medicineScript: ReplayScript = {
+  name: 'medicine-road-mission',
+  seed: 34,
+  options: medicineOptions,
+  frames: journey(34, medicineOptions, (w, s) => medicineBotInput(w, s, { branches: true }), 2),
+};
+
 export const SCRIPTS = [
   walkSquare,
   dashJump,
@@ -983,6 +1071,10 @@ export const SCRIPTS = [
   marekScript,
   stage2Script,
   stage3Script,
+  stage4Script,
+  stage5Script,
+  reedwaterScript,
+  medicineScript,
 ];
 
 export type { ReplayLog };

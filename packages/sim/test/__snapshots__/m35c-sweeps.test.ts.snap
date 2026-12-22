@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`M35c balance shape of the Release 2 content (four bot habits per beat) > medicineroad fire + lin-lan 1`] = `
+"| medicineroad fire + lin-lan | dispatch-test | first-bend | cedar-rest | harrier-run | tunnel-breakdown | beacon | tunnel-exit | viaduct-seizure | turnout-siege | one-more-clinic | road-closure | clinic-gate |
+| easy | 3/4 · 726 | 4/4 · 853 | 4/4 · 625 | 4/4 · 983 | 3/4 · 538 | 4/4 · 513 | 4/4 · 704 | 4/4 · 761 | 4/4 · 605 | 3/4 · 391 | 4/4 · 1000 | 4/4 · 770 |
+| medium | 4/4 · 719 | 3/4 · 737 | 4/4 · 692 | 4/4 · 925 | 4/4 · 773 | 4/4 · 651 | 4/4 · 510 | 3/4 · 582 | 3/4 · 478 | 3/4 · 707 | 4/4 · 1000 | 4/4 · 655 |
+| hard | 4/4 · 790 | 2/4 · 542 | 2/4 · 314 | 4/4 · 906 | 4/4 · 676 | 3/4 · 501 | 4/4 · 691 | 4/4 · 707 | 4/4 · 682 | 4/4 · 658 | 4/4 · 1000 | 3/4 · 578 |
+| extreme | 4/4 · 787 | 2/4 · 438 | 4/4 · 434 | 4/4 · 895 | 4/4 · 511 | 3/4 · 405 | 4/4 · 453 | 4/4 · 682 | 4/4 · 573 | 4/4 · 654 | 4/4 · 1000 | 4/4 · 643 |
+| ultimate | 4/4 · 745 | 2/4 · 490 | 2/4 · 449 | 4/4 · 888 | 4/4 · 476 | 3/4 · 421 | 3/4 · 427 | 3/4 · 542 | 4/4 · 348 | 4/4 · 639 | 4/4 · 1000 | 4/4 · 858 |"
+`;
+
+exports[`M35c balance shape of the Release 2 content (four bot habits per beat) > medicineroad river 1`] = `
+"| medicineroad river | dispatch-test | first-bend | cedar-rest | harrier-run | tunnel-breakdown | beacon | tunnel-exit | viaduct-seizure | turnout-siege | one-more-clinic | road-closure | clinic-gate |
+| easy | 4/4 · 769 | 3/4 · 515 | 4/4 · 696 | 4/4 · 949 | 2/4 · 307 | 3/4 · 299 | 4/4 · 474 | 4/4 · 853 | 1/4 · 13 | 4/4 · 446 | 4/4 · 998 | 2/4 · 169 |
+| medium | 3/4 · 470 | 2/4 · 388 | 3/4 · 428 | 4/4 · 925 | 3/4 · 406 | 2/4 · 242 | 3/4 · 324 | 3/4 · 573 | 4/4 · 481 | 2/4 · 143 | 4/4 · 998 | 3/4 · 434 |
+| hard | 4/4 · 645 | 3/4 · 618 | 4/4 · 524 | 4/4 · 919 | 1/4 · 82 | 1/4 · 192 | 1/4 · 11 | 3/4 · 521 | 2/4 · 137 | 0/4 · 0 | 4/4 · 998 | 3/4 · 409 |
+| extreme | 4/4 · 743 | 2/4 · 229 | 0/4 · 0 | 4/4 · 910 | 0/4 · 0 | 1/4 · 32 | 2/4 · 163 | 3/4 · 328 | 3/4 · 311 | 1/4 · 34 | 4/4 · 998 | 3/4 · 335 |
+| ultimate | 2/4 · 412 | 1/4 · 106 | 1/4 · 15 | 4/4 · 904 | 3/4 · 417 | 1/4 · 72 | 1/4 · 15 | 1/4 · 78 | 3/4 · 329 | 2/4 · 178 | 4/4 · 996 | 2/4 · 321 |"
+`;
+
+exports[`M35c balance shape of the Release 2 content (four bot habits per beat) > reedwater lin-lan 1`] = `
+"| reedwater lin-lan | market-toll-line | market-evacuation | toll-office | warehouse-approach | relay-control | crane-yard-entry | winch-control | line-store | loading-approach | bike-captain | toll-run | ferry-deck |
+| easy | 0/4 · 0 | 4/4 · 686 | 0/4 · 0 | 0/4 · 0 | 4/4 · 595 | 3/4 · 519 | 2/4 · 408 | 2/4 · 266 | 1/4 · 115 | 1/4 · 84 | 4/4 · 1000 | 2/4 · 119 |
+| medium | 0/4 · 0 | 2/4 · 263 | 2/4 · 68 | 0/4 · 0 | 1/4 · 42 | 2/4 · 129 | 2/4 · 324 | 3/4 · 506 | 2/4 · 395 | 2/4 · 164 | 4/4 · 1000 | 1/4 · 78 |
+| hard | 0/4 · 0 | 1/4 · 64 | 1/4 · 25 | 0/4 · 0 | 1/4 · 159 | 2/4 · 204 | 2/4 · 270 | 2/4 · 285 | 0/4 · 0 | 2/4 · 176 | 4/4 · 1000 | 1/4 · 92 |
+| extreme | 0/4 · 0 | 1/4 · 129 | 1/4 · 80 | 0/4 · 0 | 2/4 · 152 | 1/4 · 49 | 3/4 · 260 | 3/4 · 544 | 1/4 · 14 | 0/4 · 0 | 4/4 · 1000 | 3/4 · 332 |
+| ultimate | 3/4 · 188 | 0/4 · 0 | 3/4 · 432 | 0/4 · 0 | 1/4 · 151 | 1/4 · 46 | 0/4 · 0 | 2/4 · 386 | 0/4 · 0 | 0/4 · 0 | 4/4 · 1000 | 3/4 · 193 |"
+`;
+
+exports[`M35c balance shape of the Release 2 content (four bot habits per beat) > reedwater wind + lin-lan 1`] = `
+"| reedwater wind + lin-lan | market-toll-line | market-evacuation | toll-office | warehouse-approach | relay-control | crane-yard-entry | winch-control | line-store | loading-approach | bike-captain | toll-run | ferry-deck |
+| easy | 3/4 · 513 | 3/4 · 597 | 2/4 · 305 | 2/4 · 473 | 4/4 · 867 | 4/4 · 614 | 4/4 · 651 | 4/4 · 733 | 3/4 · 571 | 2/4 · 461 | 4/4 · 998 | 4/4 · 641 |
+| medium | 3/4 · 404 | 2/4 · 495 | 4/4 · 494 | 4/4 · 571 | 3/4 · 530 | 3/4 · 493 | 3/4 · 359 | 4/4 · 810 | 4/4 · 724 | 3/4 · 500 | 4/4 · 998 | 4/4 · 652 |
+| hard | 3/4 · 223 | 3/4 · 477 | 4/4 · 708 | 0/4 · 101 | 3/4 · 500 | 4/4 · 467 | 4/4 · 545 | 4/4 · 727 | 3/4 · 450 | 3/4 · 320 | 4/4 · 998 | 3/4 · 512 |
+| extreme | 4/4 · 555 | 3/4 · 427 | 4/4 · 632 | 1/4 · 194 | 3/4 · 500 | 3/4 · 328 | 2/4 · 344 | 4/4 · 805 | 3/4 · 472 | 2/4 · 389 | 4/4 · 998 | 3/4 · 505 |
+| ultimate | 3/4 · 487 | 3/4 · 661 | 4/4 · 571 | 1/4 · 294 | 4/4 · 665 | 3/4 · 401 | 4/4 · 346 | 4/4 · 780 | 2/4 · 318 | 2/4 · 237 | 4/4 · 998 | 4/4 · 819 |"
+`;
+
+exports[`M35c balance shape of the Release 2 content (four bot habits per beat) > stage4 fire 1`] = `
+"| stage4 fire | seals-gate | convoy-release | changling-barrier | travelers-shoulder | shutters-down | annex | evacuation-corridor | broken-road-ride | broken-road-riders | record-survives | road-gives-way | dividers-carts | last-barrier | kael |
+| easy | 4/4 · 623 | 3/4 · 639 | 4/4 · 665 | 3/4 · 519 | 3/4 · 377 | 4/4 · 975 | 3/4 · 607 | 4/4 · 949 | 3/4 · 559 | 4/4 · 940 | 4/4 · 624 | 3/4 · 126 | 3/4 · 349 | 4/4 · 560 |
+| medium | 4/4 · 738 | 4/4 · 690 | 3/4 · 600 | 3/4 · 229 | 3/4 · 556 | 4/4 · 975 | 3/4 · 614 | 4/4 · 925 | 4/4 · 822 | 4/4 · 959 | 4/4 · 717 | 3/4 · 195 | 3/4 · 566 | 3/4 · 420 |
+| hard | 3/4 · 431 | 3/4 · 641 | 2/4 · 157 | 4/4 · 433 | 3/4 · 456 | 4/4 · 878 | 4/4 · 864 | 4/4 · 919 | 3/4 · 558 | 4/4 · 651 | 4/4 · 782 | 4/4 · 209 | 3/4 · 499 | 3/4 · 545 |
+| extreme | 4/4 · 616 | 4/4 · 811 | 4/4 · 503 | 3/4 · 459 | 2/4 · 309 | 4/4 · 775 | 4/4 · 719 | 4/4 · 910 | 4/4 · 710 | 4/4 · 814 | 4/4 · 766 | 1/4 · 39 | 3/4 · 583 | 3/4 · 522 |
+| ultimate | 3/4 · 399 | 4/4 · 760 | 3/4 · 332 | 2/4 · 218 | 3/4 · 476 | 4/4 · 871 | 3/4 · 616 | 4/4 · 904 | 4/4 · 827 | 4/4 · 844 | 4/4 · 698 | 3/4 · 393 | 4/4 · 718 | 3/4 · 534 |"
+`;
+
+exports[`M35c balance shape of the Release 2 content (four bot habits per beat) > stage4 mountain + river 1`] = `
+"| stage4 mountain + river | seals-gate | convoy-release | changling-barrier | travelers-shoulder | shutters-down | annex | evacuation-corridor | broken-road-ride | broken-road-riders | record-survives | road-gives-way | dividers-carts | last-barrier | kael |
+| easy | 4/4 · 738 | 4/4 · 698 | 4/4 · 792 | 4/4 · 635 | 4/4 · 917 | 4/4 · 979 | 4/4 · 872 | 4/4 · 983 | 3/4 · 788 | 4/4 · 960 | 4/4 · 757 | 4/4 · 805 | 4/4 · 858 | 3/4 · 679 |
+| medium | 3/4 · 634 | 4/4 · 825 | 4/4 · 889 | 3/4 · 409 | 4/4 · 731 | 4/4 · 979 | 4/4 · 674 | 4/4 · 925 | 4/4 · 863 | 4/4 · 968 | 4/4 · 815 | 4/4 · 765 | 4/4 · 842 | 4/4 · 672 |
+| hard | 4/4 · 855 | 4/4 · 733 | 4/4 · 845 | 4/4 · 708 | 4/4 · 678 | 4/4 · 958 | 4/4 · 856 | 4/4 · 906 | 4/4 · 783 | 4/4 · 879 | 4/4 · 701 | 4/4 · 602 | 4/4 · 865 | 4/4 · 644 |
+| extreme | 4/4 · 866 | 3/4 · 695 | 4/4 · 822 | 4/4 · 655 | 4/4 · 743 | 4/4 · 956 | 4/4 · 907 | 4/4 · 895 | 4/4 · 852 | 4/4 · 936 | 4/4 · 831 | 3/4 · 677 | 4/4 · 799 | 3/4 · 643 |
+| ultimate | 3/4 · 699 | 4/4 · 754 | 4/4 · 853 | 4/4 · 698 | 4/4 · 893 | 4/4 · 957 | 4/4 · 948 | 4/4 · 888 | 4/4 · 804 | 4/4 · 946 | 4/4 · 834 | 4/4 · 733 | 4/4 · 814 | 3/4 · 624 |"
+`;
+
+exports[`M35c balance shape of the Release 2 content (four bot habits per beat) > stage5 young-sheng-guo + liang-zhen 1`] = `
+"| stage5 young-sheng-guo + liang-zhen | ledger-annex | weight-mismatch | false-colours | old-gate | relay-ride | reserve | ledger-holds | buckets | wagon-passage | riders | storehouse-line | interception | warning-endures | last-approach | road-cutter |
+| easy | 4/4 · 1050 | 4/4 · 873 | 4/4 · 981 | 4/4 · 769 | 4/4 · 1016 | 3/4 · 687 | 4/4 · 985 | 4/4 · 954 | 4/4 · 706 | 4/4 · 843 | 3/4 · 669 | 3/4 · 635 | 4/4 · 946 | 4/4 · 966 | 4/4 · 880 |
+| medium | 4/4 · 1050 | 4/4 · 788 | 4/4 · 793 | 4/4 · 602 | 4/4 · 988 | 4/4 · 800 | 4/4 · 1010 | 4/4 · 925 | 4/4 · 883 | 4/4 · 898 | 4/4 · 786 | 4/4 · 634 | 4/4 · 997 | 4/4 · 957 | 4/4 · 971 |
+| hard | 4/4 · 1050 | 4/4 · 678 | 4/4 · 726 | 4/4 · 640 | 4/4 · 996 | 3/4 · 649 | 4/4 · 1007 | 4/4 · 941 | 4/4 · 703 | 4/4 · 785 | 4/4 · 826 | 4/4 · 774 | 4/4 · 917 | 4/4 · 766 | 4/4 · 988 |
+| extreme | 4/4 · 1050 | 4/4 · 894 | 4/4 · 550 | 3/4 · 596 | 4/4 · 990 | 4/4 · 873 | 4/4 · 922 | 4/4 · 971 | 4/4 · 771 | 4/4 · 799 | 4/4 · 807 | 4/4 · 773 | 4/4 · 924 | 3/4 · 629 | 4/4 · 946 |
+| ultimate | 4/4 · 1050 | 4/4 · 945 | 4/4 · 762 | 4/4 · 820 | 4/4 · 986 | 4/4 · 844 | 4/4 · 999 | 4/4 · 907 | 3/4 · 765 | 4/4 · 751 | 3/4 · 570 | 4/4 · 660 | 4/4 · 956 | 4/4 · 671 | 4/4 · 1022 |"
+`;
+
+exports[`M35c balance shape of the Release 2 content (four bot habits per beat) > stage5 young-sheng-guo 1`] = `
+"| stage5 young-sheng-guo | ledger-annex | weight-mismatch | false-colours | old-gate | relay-ride | reserve | ledger-holds | buckets | wagon-passage | riders | storehouse-line | interception | warning-endures | last-approach | road-cutter |
+| easy | 4/4 · 1000 | 4/4 · 797 | 4/4 · 747 | 4/4 · 583 | 4/4 · 932 | 4/4 · 856 | 4/4 · 871 | 4/4 · 970 | 4/4 · 865 | 4/4 · 845 | 4/4 · 886 | 4/4 · 225 | 4/4 · 872 | 4/4 · 723 | 3/4 · 381 |
+| medium | 4/4 · 1000 | 4/4 · 698 | 4/4 · 488 | 3/4 · 527 | 4/4 · 900 | 3/4 · 603 | 4/4 · 857 | 4/4 · 948 | 4/4 · 965 | 4/4 · 827 | 3/4 · 637 | 2/4 · 308 | 4/4 · 695 | 3/4 · 603 | 4/4 · 542 |
+| hard | 4/4 · 1000 | 3/4 · 580 | 3/4 · 282 | 4/4 · 546 | 4/4 · 892 | 3/4 · 705 | 4/4 · 823 | 4/4 · 786 | 4/4 · 885 | 4/4 · 693 | 4/4 · 827 | 2/4 · 190 | 4/4 · 808 | 4/4 · 709 | 4/4 · 718 |
+| extreme | 4/4 · 1000 | 4/4 · 730 | 3/4 · 306 | 4/4 · 572 | 4/4 · 910 | 4/4 · 826 | 4/4 · 865 | 4/4 · 826 | 4/4 · 917 | 4/4 · 696 | 4/4 · 684 | 4/4 · 362 | 4/4 · 768 | 4/4 · 745 | 3/4 · 592 |
+| ultimate | 4/4 · 1000 | 3/4 · 467 | 4/4 · 548 | 3/4 · 267 | 4/4 · 904 | 3/4 · 697 | 4/4 · 893 | 4/4 · 650 | 4/4 · 927 | 4/4 · 582 | 4/4 · 513 | 4/4 · 549 | 4/4 · 871 | 2/4 · 330 | 3/4 · 584 |"
+`;
