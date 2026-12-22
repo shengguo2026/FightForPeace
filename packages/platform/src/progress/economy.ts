@@ -400,6 +400,18 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
     case 'guardians':
       // Guardians at the Crossing: in co-op, a partner defended during a restraint.
       return report.mode === 'coop' && !!r.journey?.reedwater?.guardians;
+    // --- M34d The Medicine Road rule (spec §19.3) ---
+    case 'seals': {
+      // Every Seal Intact: six Intact seals, both repairs Completed, never left Damaged.
+      const m = r.journey?.medicine;
+      return (
+        !!m &&
+        m.cases.length === 6 &&
+        m.cases.every((c) => c.seal === 'intact') &&
+        m.repairs.every((x) => x.state === 'completed') &&
+        m.vehicle !== 'damaged'
+      );
+    }
     default:
       return false;
   }

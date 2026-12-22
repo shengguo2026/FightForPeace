@@ -1,0 +1,214 @@
+# M34d · *The Medicine Road* (Curated Mission `curated.medicine-road`; Medicine Road spec §7–§28,
+# plan docs/superpowers/plans/2026-12-14-m34d-medicine-road-mission.md). Five links, eight
+# mandatory encounters, Luo Jian's three phases over two beats, two optional branches; twelve
+# beats.
+#
+#   1 Council Medical Dispatch Yard  Dispatch Test (E1, the mission start: clearance tutorial,
+#                                    no case can be lost)
+#   2 Forest Switchbacks             First Bend (E2, moving defence), Cedar Rest Raid (E3, the
+#                                    first Snatcher and Lookout), Harrier Run (E4, the bike
+#                                    section with the on-foot fallback)
+#   3 Old Service Tunnel             Tunnel Breakdown (E5, CP1 Switchback Secured: the lights and
+#                                    the wheel repair with Bai Jing), optional Beacon Beyond the
+#                                    Tunnel, Tunnel Exit Blockade (E6)
+#   4 Stone Viaduct and Turnout      Viaduct Seizure (E7, CP2 Tunnel Reopened), Turnout Repair
+#                                    Siege (E8: the cargo-frame repair), optional One More Clinic
+#   5 Remote Clinic Approach         Road Closure Run (CP3 Viaduct Cleared, Luo's demand), The
+#                                    Roadmaster Stopped (CP4 Roadmaster Dismounted with Luo's exact
+#                                    values: Baton Interception, Cornered Leader, custody and the
+#                                    delivery at the clinic door)
+#
+# Branches are optional exit lanes (upper half of the floor) after the Tunnel Breakdown and the
+# Turnout Repair Siege, and return to the next mandatory beat. A convoy beat's exit waits for
+# its repairs, obstructions, lights and the truck at its last anchor, and for every Displaced
+# case to be recovered (§7.4: deterministic recovery). Optional-branch time is not active time
+# (§17, Efficiency).
+id: medicineroad
+name: 'The Medicine Road'
+roster: [mountain, river, wind, fire]
+guests: [lin-lan]
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds without branch time (first clear 30–40 minutes); the grade reads
+# MEDICINE_ROAD.grade.timePar, the same values.
+timePar: [1500, 1900, 2400]
+# Spec §18, M34a decision 2: the 100-point Medical Escort Grade. Medical Delivery Integrity 45,
+# Protection and Collateral 20, Combat and Nonlethal Mastery 25, Efficiency 10. The caps
+# (§18.3) are order-independent with their own causes. A Cheat-Assisted run has no grade.
+grade:
+  categories:
+    - { id: delivery, measure: delivery, weight: 45 }
+    - { id: protection, measure: protection, weight: 20 }
+    - { id: mastery, measure: nonlethal, weight: 25 }
+    - { id: efficiency, measure: escort, weight: 10 }
+  ranks: { S: 90, A: 75, B: 60 }
+  cheat: none
+# Each completed branch: leaderboard bonus points beside the grade (never in the rank).
+branchBonus: 5
+# §25.4: SAFEPASSAGE has no protected-unit objective here.
+notApplicable: [SAFEPASSAGE]
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 1500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+beats:
+  # --- Link 1 · Council Medical Dispatch Yard -------------------------------------------------
+  - id: dispatch-test
+    name: 'Dispatch Test'
+    area: courtyard
+    width: 3360
+    heroX: 500
+    segment: 1
+    arena: mr-dispatch-test
+    objective: 'Clear the yard gate for the clinic truck'
+
+  # --- Link 2 · Forest Switchbacks ---------------------------------------------------------------
+  - id: first-bend
+    name: 'First Bend'
+    area: bridge
+    width: 5760
+    heroX: 500
+    segment: 2
+    arena: mr-first-bend
+    objective: 'Escort the truck round the first bend'
+
+  - id: cedar-rest
+    name: 'Cedar Rest Raid'
+    area: bridge
+    width: 3360
+    heroX: 600
+    segment: 2
+    arena: mr-cedar-rest
+    objective: 'Keep every case in the rack at Cedar Rest'
+
+  - id: harrier-run
+    name: 'Harrier Run'
+    area: fields
+    width: 1920
+    segment: 2
+    corridor: mr-harrier-run
+    objective: 'Ride the switchbacks ahead of the Bike Harriers'
+
+  # --- Link 3 · Old Service Tunnel ---------------------------------------------------------------
+  - id: tunnel-breakdown
+    name: 'Tunnel Breakdown'
+    area: canal
+    width: 3360
+    heroX: 500
+    segment: 3
+    checkpoint: true
+    arena: mr-tunnel-breakdown
+    objective: 'Restore the lights and repair the wheel with Bai Jing'
+    next: [beacon, tunnel-exit]
+
+  - id: beacon
+    name: 'Beacon Beyond the Tunnel'
+    area: courtyard
+    width: 3360
+    heroX: 600
+    segment: 3
+    arena: mr-beacon
+    objective: 'Defend Fang Guangming until the emergency beacon is lit'
+    branch:
+      id: beacon
+      name: 'Beacon Beyond the Tunnel'
+      artifact: beacon-lens
+      artifactName: 'The Beacon Lens'
+    next: [tunnel-exit]
+
+  - id: tunnel-exit
+    name: 'Tunnel Exit Blockade'
+    area: canal
+    width: 3840
+    heroX: 500
+    segment: 3
+    arena: mr-tunnel-exit
+    objective: 'Reopen the tunnel exit for the truck'
+
+  # --- Link 4 · Stone Viaduct and Service Turnout -------------------------------------------------
+  - id: viaduct-seizure
+    name: 'Viaduct Seizure'
+    area: bridge
+    width: 3840
+    heroX: 600
+    segment: 4
+    checkpoint: true
+    arena: mr-viaduct-seizure
+    objective: 'Stop the Cargo Snatchers on the viaduct'
+
+  - id: turnout-siege
+    name: 'Turnout Repair Siege'
+    area: bridge
+    width: 3360
+    heroX: 600
+    segment: 4
+    arena: mr-turnout-siege
+    objective: 'Repair the cargo frame in the service turnout'
+    next: [one-more-clinic, road-closure]
+
+  - id: one-more-clinic
+    name: 'One More Clinic'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    segment: 4
+    arena: mr-one-more-clinic
+    objective: 'Carry the relief parcel to the Pine Hollow locker'
+    branch:
+      id: one-more-clinic
+      name: 'One More Clinic'
+      artifact: route-token
+      artifactName: 'The Route Token'
+    next: [road-closure]
+
+  # --- Link 5 · Remote Clinic Approach -------------------------------------------------------------
+  - id: road-closure
+    name: 'Road Closure Run'
+    area: bridge
+    width: 3840
+    heroX: 600
+    segment: 5
+    checkpoint: true
+    arena: mr-road-closure
+    story: luo-demand
+    withdraw: luo-dismounts
+    objective: "Stop Luo Jian's road closure run"
+
+  - id: clinic-gate
+    name: 'The Roadmaster Stopped'
+    area: courtyard
+    width: 2880
+    heroX: 600
+    segment: 5
+    checkpoint: true
+    arena: mr-clinic-gate
+    objective: 'Take Luo Jian into custody alive and deliver the cases'
+    # Appears once Luo is handed off; examining it ends the mission.
+    evidence:
+      x: 2300
+      z: 760
+      text: 'The clinic door: Shao Mei signs for the six cases.'

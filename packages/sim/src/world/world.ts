@@ -1,3 +1,4 @@
+import { encodeMedRoad } from '../stage/medicineroad';
 import { stepSupporter } from '../shared/handover';
 import { fx } from '../math/fixed';
 import { createRngState } from '../math/rng';
@@ -1162,6 +1163,8 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
   }
   // M34a: The Medicine Road's ledger (absent elsewhere: nothing written; lesson P2).
   if (j.mr) encodeRunMedicine(w, j.mr);
+  // M34d: the Medicine Road's run record (absent elsewhere: nothing written).
+  if (j.mrd) encodeMedRoad(w, j.mrd);
 }
 
 function encodeRecords(

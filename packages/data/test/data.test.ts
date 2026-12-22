@@ -553,6 +553,8 @@ describe('mounted system (M17)', () => {
       'relay-test-ride',
       // M32b: the Stage 5 journey's Reserve Relay Ride.
       's5-relay-ride',
+      // M34d: the Medicine Road's Harrier Run.
+      'mr-harrier-run',
     ]);
   });
 
@@ -828,7 +830,7 @@ describe('M26 missions.yaml', () => {
   const heroes = ['mountain', 'river', 'wind', 'fire', 'young-sheng-guo', 'liang-zhen', 'lin-lan'];
   const arenas = ['lab-m25-objectives'];
   // M30: Storm over Qinglan launches its stage file.
-  const stages = ['stage1', 'stage2', 'stage3', 'storm', 'stage5', 'reedwater'];
+  const stages = ['stage1', 'stage2', 'stage3', 'storm', 'stage5', 'reedwater', 'medicineroad'];
   const ok = () =>
     loadMissions(source, ['stage1', 'stage2'], heroes, arenas, 'missions.yaml', stages);
 

@@ -81,6 +81,7 @@ export * from './objectives/convoy';
 export * from './combat/custody';
 export * from './objectives/grade';
 export * from './objectives/medledger';
+export * from './stage/medicineroad';
 export * from './objectives/state';
 export * from './objectives/channels';
 export * from './objectives/units';

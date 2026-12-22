@@ -779,6 +779,29 @@ achievements:
     credits: 200
     rule: { kind: guardians, content: curated.no-escape-at-reedwater, coop: true }
 
+  # --- M34d · the four The Medicine Road achievements (Medicine Road spec §19.3) ------------
+  # Profile-once; never Cheat-Assisted. None needs a hero, a partner or a combo route.
+  - id: ach.medicine-road.delivery-arrives
+    group: story
+    name: The Delivery Arrives
+    credits: 150
+    rule: { kind: clear, content: curated.medicine-road }
+  - id: ach.medicine-road.care-every-road
+    group: discovery
+    name: Care Reaches Every Road
+    credits: 250
+    rule: { kind: branches, content: curated.medicine-road, count: 2 }
+  - id: ach.medicine-road.every-seal-intact
+    group: stageMastery
+    name: Every Seal Intact
+    credits: 300
+    rule: { kind: seals, content: curated.medicine-road }
+  - id: ach.medicine-road.guardian
+    group: stageMastery
+    name: Guardian of the Medicine Road
+    credits: 300
+    rule: { kind: clear, content: curated.medicine-road, rank: S, difficulty: hard }
+
 # One representative Academy route (spec §14.2): every lesson runs Demonstration, Guided
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,
 # recipe (the hero's recipe id), guard, exact, counter, special, ultimate. `frames` is a
@@ -1662,6 +1685,59 @@ museum:
       stage: stage3,
       asset: 'mus.reedwater.passage-restored:coda',
       unlock: { mission: curated.no-escape-at-reedwater },
+    }
+  # M34d: The Medicine Road's Museum record (Medicine Road spec §19.1, §17.3, §24.3), on the
+  # Stage 5 pages (the side story's chronicle place). The regional clinic-network case opens with
+  # the clear; the beacon lens and the clinic-route token with their completed branches; the
+  # two chapters and the score with the clear.
+  - {
+      id: collection.medicine-road-clinic-network,
+      section: collection,
+      stage: stage5,
+      asset: 'medicine-road-clinic-network',
+      unlock: { mission: curated.medicine-road },
+    }
+  - {
+      id: collection.medicine-road-beacon-lens,
+      section: collection,
+      stage: stage5,
+      asset: 'medicine-road-beacon-lens',
+      unlock: { mission: curated.medicine-road, branch: beacon },
+    }
+  - {
+      id: collection.medicine-road-route-token,
+      section: collection,
+      stage: stage5,
+      asset: 'medicine-road-route-token',
+      unlock: { mission: curated.medicine-road, branch: one-more-clinic },
+    }
+  - {
+      id: cinema.medicine-road.before-the-long-road,
+      section: cinema,
+      stage: stage5,
+      asset: 'cine.medicine-road.before-the-long-road',
+      unlock: { mission: curated.medicine-road },
+    }
+  - {
+      id: cinema.medicine-road.road-reaches-them,
+      section: cinema,
+      stage: stage5,
+      asset: 'cine.medicine-road.road-reaches-them',
+      unlock: { mission: curated.medicine-road },
+    }
+  - {
+      id: music.medicine-road.dawn-dispatch,
+      section: music,
+      stage: stage5,
+      asset: 'mus.medicine-road.dawn-dispatch:intro',
+      unlock: { mission: curated.medicine-road },
+    }
+  - {
+      id: music.medicine-road.roadmasters-demand,
+      section: music,
+      stage: stage5,
+      asset: 'mus.medicine-road.roadmasters-demand:run',
+      unlock: { mission: curated.medicine-road },
     }
   # M31c: Stage 4 pictures, the three chapters of The Weight of Inheritance, the Burden of
   # Blood score, The Four Seals and the road-guardian training token (upgraded once both

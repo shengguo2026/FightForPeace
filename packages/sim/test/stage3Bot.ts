@@ -65,7 +65,7 @@ function unstick(w: World, slot: number, input: FrameInput): FrameInput {
     // depth (a barrier between the bot and an enemy beyond it), it steps around sideways.
     // M32b: Stage 5 uses the Stage 4 habits.
     const s4 = w.run
-      ? ['stage4', 'stage5', 'reedwater'].includes(STAGES[w.run.stage]?.id ?? '')
+      ? ['stage4', 'stage5', 'reedwater', 'medicineroad'].includes(STAGES[w.run.stage]?.id ?? '')
       : false;
     const mounted = w.bodies.some(
       (e) =>
@@ -124,7 +124,7 @@ function riders(w: World, slot: number): FrameInput | null {
   // M32b (Stage 5, and Reedwater's bikes in M33b): a pass that pushed the bot behind a rider
   // resting at the edge leaves it there; it strikes from where it stands instead of walking
   // into the horse.
-  const s5 = w.run ? ['stage5', 'reedwater'].includes(STAGES[w.run.stage]?.id ?? '') : false;
+  const s5 = w.run ? ['stage5', 'reedwater', 'medicineroad'].includes(STAGES[w.run.stage]?.id ?? '') : false;
   if (s5 && Math.abs(best.x - h.x) < fx(120) && Math.abs(best.z - h.z) < fx(30)) {
     const side = best.x >= h.x ? 1 : -1;
     if (h.facing !== side) return { ...IDLE, moveX: side as FrameInput['moveX'] };
@@ -178,7 +178,7 @@ function stage3Inner(
   const defs = objectiveDefs(w);
   // Stage 4 only: the Stage 3 balance table keeps its bot (lesson O1 sweeps).
   const s4 = w.run
-    ? ['stage4', 'stage5', 'reedwater'].includes(STAGES[w.run.stage]?.id ?? '')
+    ? ['stage4', 'stage5', 'reedwater', 'medicineroad'].includes(STAGES[w.run.stage]?.id ?? '')
     : false;
   const ride = s4 && h && !h.ko ? riders(w, slot) : null;
   if (ride) return ride;
