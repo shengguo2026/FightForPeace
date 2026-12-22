@@ -3350,8 +3350,8 @@ pnpm dev
 
 ### Test steps
 
-1. **Host and Connect at once:** open Play → Wi-Fi. *Host* and *Connect* can be pressed straight away (no "Loading pictures…" wait on this screen any more).
-2. **Ready waits for the pictures:** host a room in one window and join it from a second one. In the lobby each player's Ready button says "Loading pictures…" for a moment, then *Not ready*; it can be pressed once the pictures are in.
+1. **Host and Connect at once:** open Play → Wi-Fi. *Host* and *Connect* can be pressed straight away (no "Loading art…" wait on this screen any more).
+2. **Ready waits for the pictures:** host a room in one window and join it from a second one. In the lobby each player's Ready button says "Loading art…" for a moment, then *Not ready*; it can be pressed once the pictures are in.
 3. **A new hero clears readiness:** press Ready on the guest, then pick another hero on the host. The guest's Ready drops back while the new hero's pictures load, and can be pressed again once they are in.
 4. **The match starts smoothly:** both ready, Stage 1 starts in both windows with no long freeze, and both heroes walk together without "Reconnecting".
 5. **Another stage:** with Stage 2 or later open on the host, pick it in the lobby, get ready and play a little: enemies and backdrops show without a pause in the middle of the fight.
