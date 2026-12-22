@@ -3276,3 +3276,7 @@ Open `http://localhost:5173/` with a profile that has completed Stage 5 (or `htt
 Not in this milestone: in *Road Closure Run* Luo rides while the heroes fight on foot (the two bikes stand parked); your bike only rides in the *Harrier Run* section. The Wardrobe shows the patrol colourway as a reward line in Records, not yet as a Store item.
 
 Write down where the bot-tested route still traps you (a spot you cannot reach, a door that does not open), any picture at the wrong size, and any text that shows a key such as `m34d.…`.
+
+**Fixed after Guo's first look (2026-12-22):** check this again.
+
+19. **Luo Jian into custody:** in *The Roadmaster Stopped*, beat Luo until he sits down with open hands, then restrain him with Interact. He keeps his size when he goes from sitting with open hands to sitting restrained, and when he reels or kneels after a hit.

@@ -35,7 +35,10 @@ SIZE_FIX: dict[str, float] = {
     "enemy.luojian.sheet.mount-attack": 1.29,
     # Guo 2026-12-21: Luo Jian grew when he was hit. His HIT sheet is drawn 15 % larger than his
     # idle (head and boots); fit_head_scale.py finds no sure head on it, so it stayed silent.
-    "enemy.luojian.sheet.hit": 0.9,
+    # Guo 2026-12-22 (M34d): still larger than his CUSTODY sheet when he sits down and is then
+    # restrained. Measured by eye, hair to chin, at 4x: the HIT heads 220-225 px against 185-200
+    # on CUSTODY, CUSTODY-WALK and FISTS-A, so 0.9 x 0.88.
+    "enemy.luojian.sheet.hit": 0.79,
     # Guo 2026-12-21: the Cargo Snatcher grew when she crouched for a case. Measured by the head
     # against a standing cell: her SNATCH 1.18, CARRY-RUN 1.13, and every FLEE sheet 1.13 to 1.20
     # (the importer had fitted the leaning runners to standing height); the Builder's HIT 1.14.

@@ -260,6 +260,20 @@ describe('M34d pictures (B7, B8, B9)', () => {
   });
 });
 
+describe('M34d Luo Jian keeps his size into custody (Guo 2026-12-22)', () => {
+  test('sitting with open hands is as big as sitting restrained', () => {
+    type Sheet = { scale?: number; cells: { y0: number; foot: number }[] };
+    const sheet = (k: string) => (assets[`enemy.luojian.sheet.${k}`] as { sheet?: Sheet }).sheet!;
+    const h = (k: string, i: number) => {
+      const s = sheet(k);
+      return (s.cells[i]!.foot - s.cells[i]!.y0) * (s.scale ?? 1);
+    };
+    // HIT 5 (Controlled Incapacitation) is followed by CUSTODY 0 (Restraint Protected).
+    expect(h('hit', 5) / h('custody', 0)).toBeGreaterThan(0.94);
+    expect(h('hit', 5) / h('custody', 0)).toBeLessThan(1.08);
+  });
+});
+
 describe('M34d score and stingers', () => {
   test('every beat names a delivered cue and state; branch places share their link bed', () => {
     const cues = new Map(MEDICINE_ROAD_MUSIC.map((c) => [c.id, c]));

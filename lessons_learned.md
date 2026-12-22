@@ -903,6 +903,9 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Again the same evening:** the Cargo Snatcher grew when she crouched for a case. Measuring her head found her SNATCH sheet 18 % and her carrying run 13 % too large, and every role's FLEE sheet 13 to 20 %: the importer fits each sheet to the standing height, but a leaning runner is lower than a standing figure.
 - **Rule:** sheets without a standing cell (crouch, run, snatch, fall) are never fitted by height; they are fitted by the head, and the finding is applied to every character with that kind of sheet, not only to the one that was reported.
 
+- **Third time, M34d (2026-12-22):** Luo still looked bigger sitting with open hands (HIT) than sitting restrained a moment later (CUSTODY). The 0.9 of the first fix had been judged against his idle, whose head is small in a three-quarter view. Measured hair to chin at 4x against CUSTODY, CUSTODY-WALK and FISTS-A, his HIT heads were still 12 % larger; the sheet is now 0.79, and a test keeps the sitting HIT cell within 8 % of the restrained CUSTODY cell.
+- **Rule:** fit a pose against the picture that follows it on screen (here CUSTODY after HIT), not only against the idle.
+
 ### AD8 · A loose item is as big as in the picture that holds it
 
 - **What happened:** a dropped medicine case was drawn at 38 % while the carry pictures show it at full size (Guo's M34c test).

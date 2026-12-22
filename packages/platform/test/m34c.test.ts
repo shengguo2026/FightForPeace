@@ -325,7 +325,9 @@ test('nobody grows when hit: every reeling figure stands no taller than his idle
     for (const cell of [0, 1]) {
       const k = height(`enemy.${id}.sheet.hit`, cell) / idle;
       expect(k, `${id} hit ${cell}`).toBeLessThan(0.98);
-      expect(k, `${id} hit ${cell}`).toBeGreaterThan(0.84);
+      // Luo reads 0.83 (thrown back) and 0.77 (doubled over) once his heads match CUSTODY
+      // (Guo 2026-12-22).
+      expect(k, `${id} hit ${cell}`).toBeGreaterThan(0.75);
     }
   }
 });
