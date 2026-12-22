@@ -3334,3 +3334,24 @@ Open `http://localhost:5173/` with your own profile. Keys as before: move **W A 
 Not in this milestone: the 42 new lessons, the drill packages' own goals, *Two Paths* playback, the Academy achievements and Guide chapter (M35b); Release 2 (M35c).
 
 Write down any text that shows a key such as `academy.…` or `m35.…`, any picture at the wrong size, and any place where Master Liang overlaps the fight.
+
+## M35a follow-up: online play loads only the chosen stage's pictures
+
+Branch `claude/project-thread-g7d1ue` (after the merge: `main`). Two games on one PC (or two PCs on the same network).
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-g7d1ue
+git pull
+pnpm install
+pnpm dev
+```
+
+### Test steps
+
+1. **Host and Connect at once:** open Play → Wi-Fi. *Host* and *Connect* can be pressed straight away (no "Loading pictures…" wait on this screen any more).
+2. **Ready waits for the pictures:** host a room in one window and join it from a second one. In the lobby each player's Ready button says "Loading pictures…" for a moment, then *Not ready*; it can be pressed once the pictures are in.
+3. **A new hero clears readiness:** press Ready on the guest, then pick another hero on the host. The guest's Ready drops back while the new hero's pictures load, and can be pressed again once they are in.
+4. **The match starts smoothly:** both ready, Stage 1 starts in both windows with no long freeze, and both heroes walk together without "Reconnecting".
+5. **Another stage:** with Stage 2 or later open on the host, pick it in the lobby, get ready and play a little: enemies and backdrops show without a pause in the middle of the fight.
