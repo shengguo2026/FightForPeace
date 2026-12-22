@@ -1053,6 +1053,32 @@ export interface StageDef {
   branchBonus?: number;
   /** M32b (Stage 5 §18.4): cheat codes that do not apply in this stage. */
   notApplicable?: readonly string[];
+  /** M36a: `planned` — in the build, shown, never launched (absent: available). */
+  status?: 'available' | 'planned';
+  /** M36a (Stage 6 §7, §23): the infrastructure ledger's data (Stage 6 only). */
+  ledger?: Stage6LedgerDef;
+}
+
+/**
+ * M36a (Stage 6 plan decisions 1–3): the five graded assets and their authority lists, the
+ * optional results, the record ids in encoded order, the record writers and the score parts.
+ */
+export interface Stage6LedgerDef {
+  ladder: string;
+  assets: readonly { id: string; authority: readonly string[] }[];
+  /** Infrastructure points per asset: Protected, Functional, Emergency Bypass. */
+  points: readonly number[];
+  optional: readonly { id: string; values: readonly string[] }[];
+  cargo: readonly string[];
+  loads: readonly string[];
+  gates: readonly string[];
+  stations: readonly string[];
+  writers: Readonly<Record<string, readonly string[]>>;
+  loadPart: number;
+  loadIncident: number;
+  cargoPart: number;
+  pointScale: number;
+  branchPoints: number;
 }
 
 export interface EpilogueCardDef {
@@ -1108,7 +1134,13 @@ export interface GradeCategoryDef {
     | 'delivery'
     | 'protection'
     | 'nonlethal'
-    | 'escort';
+    | 'escort'
+    // M36a (Stage 6 §23): Infrastructure Protection, Emergency Response, Tactical Discipline,
+    // Hero and Team Resilience.
+    | 'infrastructure'
+    | 'emergency'
+    | 'discipline'
+    | 'resilience';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -1520,6 +1552,8 @@ export interface CampaignStageDef {
   opens: string | null;
   /** What's New briefing cards shown before the first run (text keys). */
   whatsNew: readonly string[];
+  /** M36a: `planned` — shown on the stage select, never launched (absent: available). */
+  status?: 'available' | 'planned';
   /**
    * The title screen this stage brings once it has been completed at least once (any
    * difficulty, Cheat-Assisted included): the village loop clip, its still, the menu

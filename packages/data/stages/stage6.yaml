@@ -1,0 +1,109 @@
+# Stage 6 · The Price of Leverage (Stage 6 spec 1.1 with the §35 production decisions; plan
+# docs/superpowers/plans/2026-12-16-m36a-stage6-frame.md, decision 11). M36a starts the file
+# with the frame only: the roster, the grade and the infrastructure ledger's data. It has no
+# beats and is `planned`, so the stage select shows it and cannot launch it; M36e adds the six
+# links and nine encounters (`encounters/stage6.yaml`) and makes it available.
+#
+# Loaded after every stage file of 0.35.2 and after the M36 Lab rooms (`STAGES_AFTER_M35`;
+# arena indices are encoded, lesson G1). Every number is a Combat Lab candidate (§34).
+id: stage6
+name: 'The Price of Leverage'
+status: planned
+# §21, §35.1: the four village heroes only; Lin Lan, Sheng Guo and Liang Zhen are never offered.
+roster: [mountain, river, wind, fire]
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds (§5.1: first clear about 45 minutes); a leaderboard tiebreaker only.
+timePar: [2100, 2700, 3300]
+# §23 on the shared M25 grade (§35.6, review 26 check 14): Combat Mastery 35, Infrastructure
+# Protection 30, Emergency Response 15, Tactical Discipline 10, Hero and Team Resilience 10;
+# S 90, A 78, B 65, C 50, D below. Continued, Cheat-Assisted and Party Changed runs: no grade.
+grade:
+  categories:
+    - { id: combat, measure: combat, weight: 35 }
+    - { id: infrastructure, measure: infrastructure, weight: 30 }
+    - { id: response, measure: emergency, weight: 15 }
+    - { id: discipline, measure: discipline, weight: 10 }
+    - { id: resilience, measure: resilience, weight: 10 }
+  ranks: { S: 90, A: 78, B: 65, C: 50 }
+  cheat: none
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 2500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+beats: []
+# §7, §9, §11.2, §13, §14.1, §23 (plan decisions 1–3). Ids are stable (§35.3) and encoded in
+# this order: never reorder or rename.
+ledger:
+  ladder: s6-asset
+  # Each asset and the warned designated channels that alone may downgrade it (§7.2: physics,
+  # firearms, grenades, throws, carts, debris and contact never can).
+  assets:
+    - id: asset.bridge
+      authority: [s6.bridge.hijack-vehicle, s6.bridge.lane-cabinet, s6.bridge.power-relay]
+    - id: asset.microgrid
+      authority: [s6.solar.inverter-bank, s6.solar.battery-switch, s6.solar.load-terminal]
+    - id: asset.logistics
+      authority: [s6.concourse.charging-hub, s6.concourse.dispatch-console, s6.concourse.cargo-lane]
+    # §12.1: the Facility counts emergency reroutes (a hostile holding a cleared area past its
+    # warning), one per area.
+    - id: asset.robot-bay
+      authority: [s6.bay.reroute-calibration, s6.bay.reroute-charging, s6.bay.reroute-gate]
+    - id: asset.terminal
+      authority: [s6.terminal.archive-module, s6.terminal.telemetry-export, s6.terminal.recovery-log]
+  # §23: 6,000 / 4,000 / 2,000 per asset (grade points × pointScale).
+  points: [6, 4, 2]
+  # §7.3: each written once, at the end of its branch.
+  optional:
+    - { id: microgrid, values: [stabilized, isolation-used] }
+    - { id: robots, values: [protected, losses] }
+  cargo: [cargo.medical-pallet, cargo.civil-cases]
+  loads: [load.surveillance-1, load.surveillance-2, load.surveillance-3]
+  gates: [gate.bridge-exit, gate.service-bend, gate.yard-approach]
+  stations: [station.stage6.cover, station.stage6.lane, station.stage6.gate]
+  # Who may write each record change (role kits, `hero`, `canon`); anything else is refused.
+  writers:
+    cargo-position: [gunner]
+    cargo-breach: [gunner]
+    cargo-interrupt: [hero]
+    load-pickup: [striker]
+    load-drop: [hero]
+    load-resume: [striker]
+    load-vehicle: [striker]
+    load-recover: [canon]
+    gate: [hero]
+    yard-seal: [canon]
+    robot-request: [hero]
+    robot-disrupt: [striker, retshield, hijacktech, gunner, recspec, breacher]
+    robot-ready: [canon]
+    robot-activate: [canon]
+    optional: [canon]
+  loadPart: 30
+  loadIncident: 40
+  cargoPart: 40
+  pointScale: 1000
+  branchPoints: 2500

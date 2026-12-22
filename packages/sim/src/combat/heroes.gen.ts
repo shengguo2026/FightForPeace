@@ -118172,6 +118172,256 @@ export const STAGE_DATA: readonly StageDef[] = [
     "notApplicable": [
       "SAFEPASSAGE"
     ]
+  },
+  {
+    "id": "stage6",
+    "name": "The Price of Leverage",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "mountain",
+      "river",
+      "wind",
+      "fire"
+    ],
+    "guests": [],
+    "timePar": [
+      2100,
+      2700,
+      3300
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "combat",
+          "measure": "combat",
+          "weight": 35,
+          "allowance": 3
+        },
+        {
+          "id": "infrastructure",
+          "measure": "infrastructure",
+          "weight": 30,
+          "allowance": 3
+        },
+        {
+          "id": "response",
+          "measure": "emergency",
+          "weight": 15,
+          "allowance": 3
+        },
+        {
+          "id": "discipline",
+          "measure": "discipline",
+          "weight": 10,
+          "allowance": 3
+        },
+        {
+          "id": "resilience",
+          "measure": "resilience",
+          "weight": 10,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        78,
+        65,
+        50
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": []
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 2500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [],
+    "epilogue": [],
+    "status": "planned",
+    "ledger": {
+      "ladder": "s6-asset",
+      "assets": [
+        {
+          "id": "asset.bridge",
+          "authority": [
+            "s6.bridge.hijack-vehicle",
+            "s6.bridge.lane-cabinet",
+            "s6.bridge.power-relay"
+          ]
+        },
+        {
+          "id": "asset.microgrid",
+          "authority": [
+            "s6.solar.inverter-bank",
+            "s6.solar.battery-switch",
+            "s6.solar.load-terminal"
+          ]
+        },
+        {
+          "id": "asset.logistics",
+          "authority": [
+            "s6.concourse.charging-hub",
+            "s6.concourse.dispatch-console",
+            "s6.concourse.cargo-lane"
+          ]
+        },
+        {
+          "id": "asset.robot-bay",
+          "authority": [
+            "s6.bay.reroute-calibration",
+            "s6.bay.reroute-charging",
+            "s6.bay.reroute-gate"
+          ]
+        },
+        {
+          "id": "asset.terminal",
+          "authority": [
+            "s6.terminal.archive-module",
+            "s6.terminal.telemetry-export",
+            "s6.terminal.recovery-log"
+          ]
+        }
+      ],
+      "points": [
+        6,
+        4,
+        2
+      ],
+      "optional": [
+        {
+          "id": "microgrid",
+          "values": [
+            "stabilized",
+            "isolation-used"
+          ]
+        },
+        {
+          "id": "robots",
+          "values": [
+            "protected",
+            "losses"
+          ]
+        }
+      ],
+      "cargo": [
+        "cargo.medical-pallet",
+        "cargo.civil-cases"
+      ],
+      "loads": [
+        "load.surveillance-1",
+        "load.surveillance-2",
+        "load.surveillance-3"
+      ],
+      "gates": [
+        "gate.bridge-exit",
+        "gate.service-bend",
+        "gate.yard-approach"
+      ],
+      "stations": [
+        "station.stage6.cover",
+        "station.stage6.lane",
+        "station.stage6.gate"
+      ],
+      "writers": {
+        "cargo-position": [
+          "gunner"
+        ],
+        "cargo-breach": [
+          "gunner"
+        ],
+        "cargo-interrupt": [
+          "hero"
+        ],
+        "load-pickup": [
+          "striker"
+        ],
+        "load-drop": [
+          "hero"
+        ],
+        "load-resume": [
+          "striker"
+        ],
+        "load-vehicle": [
+          "striker"
+        ],
+        "load-recover": [
+          "canon"
+        ],
+        "gate": [
+          "hero"
+        ],
+        "yard-seal": [
+          "canon"
+        ],
+        "robot-request": [
+          "hero"
+        ],
+        "robot-disrupt": [
+          "striker",
+          "retshield",
+          "hijacktech",
+          "gunner",
+          "recspec",
+          "breacher"
+        ],
+        "robot-ready": [
+          "canon"
+        ],
+        "robot-activate": [
+          "canon"
+        ],
+        "optional": [
+          "canon"
+        ]
+      },
+      "loadPart": 30,
+      "loadIncident": 40,
+      "cargoPart": 40,
+      "pointScale": 1000,
+      "branchPoints": 2500
+    }
   }
 ];
 
@@ -124025,6 +124275,22 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "menuBg": "menu-bg-s5",
         "music": {
           "cue": "mus.stage5.before-the-bell",
+          "state": "title"
+        }
+      }
+    },
+    {
+      "id": "stage6",
+      "content": "story.stage6.price-of-leverage",
+      "opens": "stage5",
+      "whatsNew": [],
+      "status": "planned",
+      "titleScreen": {
+        "clip": "cine.stage6.title-loop",
+        "still": "story.stage6.title-loop",
+        "menuBg": "menu-bg-s6",
+        "music": {
+          "cue": "mus.stage6.renewal-in-motion",
           "state": "title"
         }
       }
@@ -131698,6 +131964,26 @@ export const OBJECTIVES_DATA: ObjectivesDef = {
           "id": "strained",
           "at": 1,
           "share": 60
+        }
+      ]
+    },
+    {
+      "id": "s6-asset",
+      "states": [
+        {
+          "id": "protected",
+          "at": 0,
+          "share": 100
+        },
+        {
+          "id": "functional",
+          "at": 1,
+          "share": 67
+        },
+        {
+          "id": "emergency-bypass",
+          "at": 2,
+          "share": 33
         }
       ]
     }

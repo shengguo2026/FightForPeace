@@ -57,6 +57,13 @@ import {
   type ReedwaterLedgers,
 } from './reedwater';
 import { copyRunMedicine, mergeRunMedicine } from '../objectives/medledger';
+import {
+  copyRunStage6,
+  mergeRunStage6,
+  newRunStage6,
+  stage6Inputs,
+  unpackS6Record,
+} from '../objectives/s6ledger';
 import { isObjective } from '../shared/m34';
 import {
   enterMedicine,
@@ -257,6 +264,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...(j.s5 ? { s5: copyStage5(j.s5) } : {}),
     ...(j.rw ? { rw: copyReedwater(j.rw) } : {}),
     ...withMedicine(j),
+    ...(j.s6 ? { s6: copyRunStage6(j.s6) } : {}),
   };
 }
 
@@ -778,6 +786,9 @@ export function restoreCheckpoint(world: World): void {
     // M34d: bikes, incidents and Luo's phases never reverse; his carried values come back.
     if (now.mrd && back.mrd) back.mrd = mergeMedRoad(back.mrd, now.mrd);
     else if (now.mrd) back.mrd = mergeMedRoad(now.mrd, now.mrd);
+    // M36a: Stage 6's record never repairs, refills or improves (§22.2).
+    if (now.s6 && back.s6) back.s6 = mergeRunStage6(back.s6, now.s6);
+    else if (now.s6) back.s6 = copyRunStage6(now.s6);
     run.journey = back;
   }
   run.capture = null;
@@ -1515,6 +1526,22 @@ function measure(
     case 'nonlethal':
     case 'escort':
       return medicineMeasure(c.measure, run) ?? { pct: 0, value: '-' };
+    // --- M36a (Stage 6 §23): the record's parts; M36e measures the route's on top ---
+    case 'infrastructure':
+    case 'emergency':
+    case 'discipline':
+    case 'resilience': {
+      const rec = unpackS6Record(run.journey?.s6 ?? newRunStage6());
+      const id = c.measure === 'emergency' ? 'response' : c.measure;
+      const none = { combat: 0, response: 0, discipline: 0, resilience: 0, branches: 0 };
+      const x = stage6Inputs(rec, {
+        ...none,
+        continued: false,
+        cheat: false,
+        partyChanged: false,
+      }).find((i) => i.id === id)!;
+      return { pct: x.share, value: x.value };
+    }
   }
 }
 

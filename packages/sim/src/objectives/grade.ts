@@ -8,16 +8,24 @@
  * screen uses live here too.
  */
 
-/** Rank letters from lowest to highest. */
-export const RANK_LETTERS = ['C', 'B', 'A', 'S'] as const;
+/**
+ * Rank letters from lowest to highest. M36a (Stage 6 §23, review 26 check 14): `D` below `C`,
+ * reached only on thresholds with a fourth (C) value.
+ */
+export const RANK_LETTERS = ['D', 'C', 'B', 'A', 'S'] as const;
 /** The rank shown when a run receives no grade (Cheat-Assisted where the stage says so). */
 export const NO_RANK = '-';
 
-/** The letter for a percentage on rank thresholds [S, A, B] (below B is C). */
+/**
+ * The letter for a percentage on rank thresholds [S, A, B] (below B is C). M36a: an optional
+ * fourth threshold [S, A, B, C] puts a percentage below C at D; three thresholds rank exactly
+ * as before.
+ */
 export function rankFor(percent: number, ranks: readonly number[]): string {
   if (percent >= ranks[0]!) return 'S';
   if (percent >= ranks[1]!) return 'A';
   if (percent >= ranks[2]!) return 'B';
+  if (ranks.length > 3 && percent < ranks[3]!) return 'D';
   return 'C';
 }
 
@@ -40,7 +48,7 @@ export interface GradeInput {
 }
 
 export interface GradeRules {
-  /** Rank thresholds on the 100-point total: S, A, B. */
+  /** Rank thresholds on the 100-point total: S, A, B (M36a: optionally C, below it D). */
   ranks: readonly number[];
   /** A category below `below` percent of its weight caps the rank at `rank`. */
   caps: readonly { category: string; below: number; rank: string }[];

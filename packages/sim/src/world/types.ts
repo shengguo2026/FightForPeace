@@ -8,6 +8,7 @@ import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
 import type { RngState } from '../math/rng';
 import type { RunMedicine } from '../objectives/medledger';
+import type { RunStage6 } from '../objectives/s6ledger';
 
 export type Facing = 1 | -1;
 export type Axis = -1 | 0 | 1;
@@ -1214,6 +1215,8 @@ export interface RunJourney {
   mr?: RunMedicine;
   /** M34d: The Medicine Road's route facts beside the Ledger (absent elsewhere). */
   mrd?: RunMedRoad;
+  /** M36a: Stage 6's infrastructure ledger and records (absent elsewhere; written from M36e). */
+  s6?: RunStage6;
 }
 
 /**
