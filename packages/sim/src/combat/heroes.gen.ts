@@ -2381,6 +2381,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "foundation",
         "name": "Foundation",
         "family": "foundation",
+        "tags": [],
         "steps": [
           {
             "jump": false,
@@ -2407,6 +2408,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "aerial-conversion",
         "name": "Aerial conversion",
         "family": "aerial",
+        "tags": [
+          "launch"
+        ],
         "steps": [
           {
             "jump": false,
@@ -2437,6 +2441,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "low-to-ground",
         "name": "Low to ground",
         "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
         "steps": [
           {
             "jump": false,
@@ -2459,6 +2466,35 @@ export const HERO_DATA: readonly HeroDef[] = [
           }
         ],
         "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Shoulder into Gatebreaker",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              3
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              17
+            ]
+          }
+        ],
+        "counterHit": false
       }
     ],
     "showcases": [
@@ -5007,6 +5043,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "foundation",
         "name": "Foundation",
         "family": "foundation",
+        "tags": [],
         "steps": [
           {
             "jump": false,
@@ -5033,6 +5070,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "aerial-conversion",
         "name": "Aerial conversion",
         "family": "aerial",
+        "tags": [
+          "launch"
+        ],
         "steps": [
           {
             "jump": false,
@@ -5063,6 +5103,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "low-to-ground",
         "name": "Low to ground",
         "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
         "steps": [
           {
             "jump": false,
@@ -5084,6 +5127,35 @@ export const HERO_DATA: readonly HeroDef[] = [
           }
         ],
         "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Rapids into Gale Wheel",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              3
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              17
+            ]
+          }
+        ],
+        "counterHit": false
       }
     ],
     "showcases": [
@@ -7723,6 +7795,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "foundation",
         "name": "Foundation",
         "family": "foundation",
+        "tags": [],
         "steps": [
           {
             "jump": false,
@@ -7749,6 +7822,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "aerial-conversion",
         "name": "Aerial conversion",
         "family": "aerial",
+        "tags": [
+          "launch"
+        ],
         "steps": [
           {
             "jump": false,
@@ -7779,6 +7855,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "low-to-ground",
         "name": "Low to ground",
         "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
         "steps": [
           {
             "jump": false,
@@ -7800,6 +7879,35 @@ export const HERO_DATA: readonly HeroDef[] = [
           }
         ],
         "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Headwind Passage",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              3
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              17
+            ]
+          }
+        ],
+        "counterHit": false
       }
     ],
     "showcases": [
@@ -10695,6 +10803,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "foundation",
         "name": "Foundation",
         "family": "foundation",
+        "tags": [],
         "steps": [
           {
             "jump": false,
@@ -10721,6 +10830,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "aerial-conversion",
         "name": "Aerial conversion",
         "family": "aerial",
+        "tags": [
+          "launch"
+        ],
         "steps": [
           {
             "jump": false,
@@ -10751,6 +10863,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "low-to-ground",
         "name": "Low to ground",
         "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
         "steps": [
           {
             "jump": false,
@@ -10769,6 +10884,35 @@ export const HERO_DATA: readonly HeroDef[] = [
             "any": [
               11,
               12
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "cancel-route",
+        "name": "Flashpoint Route",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              3
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              18
             ]
           }
         ],
@@ -13197,6 +13341,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "foundation",
         "name": "Foundation",
         "family": "foundation",
+        "tags": [],
         "steps": [
           {
             "jump": false,
@@ -13223,6 +13368,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "aerial-conversion",
         "name": "Aerial conversion",
         "family": "aerial",
+        "tags": [
+          "launch"
+        ],
         "steps": [
           {
             "jump": false,
@@ -13253,6 +13401,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "low-to-ground",
         "name": "Low to ground",
         "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
         "steps": [
           {
             "jump": false,
@@ -13275,6 +13426,35 @@ export const HERO_DATA: readonly HeroDef[] = [
           }
         ],
         "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Elbow into Civic Arc",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              16
+            ]
+          }
+        ],
+        "counterHit": false
       }
     ],
     "showcases": [
@@ -15938,6 +16118,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "foundation",
         "name": "Foundation",
         "family": "foundation",
+        "tags": [],
         "steps": [
           {
             "jump": false,
@@ -15964,6 +16145,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "aerial-conversion",
         "name": "Aerial conversion",
         "family": "aerial",
+        "tags": [
+          "launch"
+        ],
         "steps": [
           {
             "jump": false,
@@ -15994,6 +16178,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "low-to-ground",
         "name": "Low to ground",
         "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
         "steps": [
           {
             "jump": false,
@@ -16016,6 +16203,35 @@ export const HERO_DATA: readonly HeroDef[] = [
           }
         ],
         "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Forearm into Confluence Guard",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              16
+            ]
+          }
+        ],
+        "counterHit": false
       }
     ],
     "showcases": [
@@ -18357,6 +18573,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "foundation",
         "name": "Foundation",
         "family": "foundation",
+        "tags": [],
         "steps": [
           {
             "jump": false,
@@ -18383,6 +18600,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "aerial-conversion",
         "name": "Aerial conversion",
         "family": "aerial",
+        "tags": [
+          "launch"
+        ],
         "steps": [
           {
             "jump": false,
@@ -18413,6 +18633,9 @@ export const HERO_DATA: readonly HeroDef[] = [
         "id": "low-to-ground",
         "name": "Low to ground",
         "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
         "steps": [
           {
             "jump": false,
@@ -18435,6 +18658,36 @@ export const HERO_DATA: readonly HeroDef[] = [
           }
         ],
         "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Elbow into Whirlpool Guard",
+        "family": "cancel",
+        "tags": [
+          "cancel",
+          "circle"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              16
+            ]
+          }
+        ],
+        "counterHit": false
       }
     ],
     "showcases": [
@@ -118656,6 +118909,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118684,6 +118939,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118712,6 +118969,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118740,6 +118999,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118768,6 +119029,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 12,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118796,6 +119059,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118824,6 +119089,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": true,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118852,6 +119119,128 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": "certified",
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.academy.seven-courses",
+      "group": "academy",
+      "name": "Seven Courses",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "academy",
+        "content": null,
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": "certified",
+        "scope": "courses",
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.academy.two-paths",
+      "group": "academy",
+      "name": "Two Paths",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "academy",
+        "content": null,
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": "certified",
+        "scope": "route",
+        "academyRoute": "academy.two-paths",
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.academy.every-drill",
+      "group": "academy",
+      "name": "Every Drill Answered",
+      "credits": 0,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "academy",
+        "content": null,
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": "certified",
+        "scope": "drills",
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.academy.masters-nod",
+      "group": "academy",
+      "name": "The Master's Nod",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "academy",
+        "content": null,
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": "mastered",
+        "scope": "open",
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118880,6 +119269,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -118908,6 +119299,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": "flourishing",
         "rewinds": null,
@@ -118936,6 +119329,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": 0,
@@ -118964,6 +119359,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": true,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [
           {
             "stat": "reciprocal",
@@ -119003,6 +119400,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [
           {
             "stat": "breachesStopped",
@@ -119047,6 +119446,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119075,6 +119476,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119103,6 +119506,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [
           {
             "stat": "calls",
@@ -119142,6 +119547,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119170,6 +119577,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119198,6 +119607,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119226,6 +119637,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119254,6 +119667,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119282,6 +119697,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119310,6 +119727,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119338,6 +119757,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119366,6 +119787,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119394,6 +119817,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119422,6 +119847,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119450,6 +119877,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119478,6 +119907,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119506,6 +119937,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119534,6 +119967,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119562,6 +119997,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119590,6 +120027,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119618,6 +120057,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119646,6 +120087,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119674,6 +120117,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": true,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119702,6 +120147,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119730,6 +120177,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119758,6 +120207,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119786,6 +120237,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119816,6 +120269,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119846,6 +120301,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119876,6 +120333,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119906,6 +120365,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": true,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119935,6 +120396,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119964,6 +120427,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -119993,6 +120458,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120022,6 +120489,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120053,6 +120522,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120084,6 +120555,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120115,6 +120588,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120146,6 +120621,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120174,6 +120651,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120202,6 +120681,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120230,6 +120711,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120258,6 +120741,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120286,6 +120771,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120314,6 +120801,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120342,6 +120831,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120370,6 +120861,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": true,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120398,6 +120891,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120426,6 +120921,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120454,6 +120951,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120482,6 +120981,8 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "min": 1,
         "coop": false,
         "state": null,
+        "scope": null,
+        "academyRoute": null,
         "all": [],
         "grade": null,
         "rewinds": null,
@@ -120500,6 +121001,7 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "First Steps",
       "credits": true,
       "guestOnly": false,
+      "opens": "start",
       "lessons": [
         {
           "id": "academy.first-steps.move",
@@ -120514,6 +121016,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "technique": null,
           "place": "yard",
           "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "walk",
             "jump",
@@ -120551,6 +121059,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "technique": null,
           "place": "yard",
           "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "recipe"
           ],
@@ -120582,6 +121096,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "technique": null,
           "place": "yard",
           "drill": null,
+          "partner": false,
+          "attackers": 1,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "guard"
           ],
@@ -120613,6 +121133,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "technique": null,
           "place": "yard",
           "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "special"
           ],
@@ -120639,6 +121165,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Stage 2 Academy",
       "credits": true,
       "guestOnly": false,
+      "opens": {
+        "stage": "stage2"
+      },
       "lessons": [
         {
           "id": "academy.stage2.wind",
@@ -120653,6 +121182,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "technique": null,
           "place": "yard",
           "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "recipe"
           ],
@@ -120684,6 +121219,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "technique": null,
           "place": "yard",
           "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "recipe"
           ],
@@ -120720,6 +121261,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": "crosswind-temper",
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "reciprocal"
           ],
@@ -120756,6 +121303,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": "horizon-accord",
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "teamFinisher"
           ],
@@ -120792,6 +121345,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "pursuitControl"
           ],
@@ -120828,6 +121387,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "firearmShot"
           ],
@@ -120864,6 +121429,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "grenadeReturn"
           ],
@@ -120900,6 +121471,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "disarm"
           ],
@@ -120936,6 +121513,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "repair"
           ],
@@ -120972,6 +121555,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "containerOpen"
           ],
@@ -121008,6 +121597,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "callBreak"
           ],
@@ -121044,6 +121639,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "breachStop"
           ],
@@ -121069,6 +121670,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Stage 3 Academy",
       "credits": true,
       "guestOnly": false,
+      "opens": {
+        "stage": "stage3"
+      },
       "lessons": [
         {
           "id": "academy.stage3.mounted",
@@ -121088,6 +121692,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "pursuitControl"
           ],
@@ -121124,6 +121734,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "s3-two-voices"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "rescue"
           ],
@@ -121160,6 +121776,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "lab-m27-stalker"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "guard"
           ],
@@ -121196,6 +121818,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "lab-m27-garran-hook"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "disarm"
           ],
@@ -121232,6 +121860,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "lab-m27-garran-winch"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "redirect"
           ],
@@ -121257,6 +121891,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Stage 4 Academy",
       "credits": true,
       "guestOnly": false,
+      "opens": {
+        "stage": "stage4"
+      },
       "lessons": [
         {
           "id": "academy.stage4.convoy-interruption",
@@ -121276,6 +121913,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "lab-m31-chain"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "interrupt"
           ],
@@ -121312,6 +121955,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": null
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "pursuitControl"
           ],
@@ -121348,6 +121997,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "lab-m31-restrainer"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "escape"
           ],
@@ -121373,6 +122028,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Kael Matchup Lab",
       "credits": true,
       "guestOnly": false,
+      "opens": {
+        "complete": "stage4"
+      },
       "lessons": [
         {
           "id": "academy.kael-matchup.pursuit",
@@ -121392,6 +122050,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "lab-m31-kael-pursuit"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "guard"
           ],
@@ -121428,6 +122092,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "lab-m31-kael-chain"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "escape"
           ],
@@ -121464,6 +122134,12 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "showcase": null,
             "arena": "lab-m31-kael-resolve"
           },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
           "guided": [
             "exact"
           ],
@@ -121481,6 +122157,1770 @@ export const PROGRESSION_DATA: ProgressionDef = {
             "count": 1,
             "frames": 0
           }
+        }
+      ]
+    },
+    {
+      "id": "academy.core",
+      "name": "Core Curriculum",
+      "credits": true,
+      "guestOnly": false,
+      "opens": "start",
+      "lessons": [
+        {
+          "id": "academy.core.depth",
+          "course": "orientation",
+          "name": "Into the depth lanes",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "depth",
+            "walk"
+          ],
+          "trial": {
+            "goals": [
+              "depth"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "depth"
+            ],
+            "count": 3,
+            "frames": 600
+          }
+        },
+        {
+          "id": "academy.core.pickup",
+          "course": "orientation",
+          "name": "Pick up and eat",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": true,
+          "provisions": true,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "eat",
+            "pickup"
+          ],
+          "trial": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "eat",
+              "pickup"
+            ],
+            "count": 1,
+            "frames": 900
+          }
+        },
+        {
+          "id": "academy.core.four-heights",
+          "course": "foundations",
+          "name": "Aerial, low and ground",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "aerial",
+            "low",
+            "ground"
+          ],
+          "trial": {
+            "goals": [
+              "aerial",
+              "low",
+              "ground"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "aerial",
+              "low",
+              "ground"
+            ],
+            "count": 1,
+            "frames": 720
+          }
+        },
+        {
+          "id": "academy.core.grab-throw",
+          "course": "foundations",
+          "name": "Grab and throw",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "throw"
+          ],
+          "trial": {
+            "goals": [
+              "throw"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "throw"
+            ],
+            "count": 3,
+            "frames": 900
+          }
+        },
+        {
+          "id": "academy.core.weapon",
+          "course": "foundations",
+          "name": "Basic weapons",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": true,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "pickup",
+            "weaponHit"
+          ],
+          "trial": {
+            "goals": [
+              "weaponHit"
+            ],
+            "count": 3,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "weaponHit"
+            ],
+            "count": 5,
+            "frames": 1200
+          }
+        },
+        {
+          "id": "academy.core.counter-breaker",
+          "course": "defense",
+          "name": "Counter and Combo Breaker",
+          "demo": null,
+          "recipe": null,
+          "trainer": true,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 1,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "counter",
+            "breaker"
+          ],
+          "trial": {
+            "goals": [
+              "counter"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "breaker"
+            ],
+            "count": 1,
+            "frames": 0
+          }
+        },
+        {
+          "id": "academy.core.two-at-once",
+          "course": "defense",
+          "name": "Two at once",
+          "demo": null,
+          "recipe": null,
+          "trainer": true,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 2,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "dash"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 3,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.core.launch",
+          "course": "conversion",
+          "name": "Launch and pursue",
+          "demo": "aerial-conversion",
+          "recipe": "aerial-conversion",
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "recipe"
+          ],
+          "trial": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 3,
+            "frames": 1200
+          }
+        },
+        {
+          "id": "academy.core.low-ground",
+          "course": "conversion",
+          "name": "Low to ground",
+          "demo": "low-to-ground",
+          "recipe": "low-to-ground",
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "recipe"
+          ],
+          "trial": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 3,
+            "frames": 1200
+          }
+        },
+        {
+          "id": "academy.core.cancel",
+          "course": "conversion",
+          "name": "Cancel into a Special",
+          "demo": "cancel-route",
+          "recipe": "cancel-route",
+          "trainer": false,
+          "meter": 50,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "recipe"
+          ],
+          "trial": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 3,
+            "frames": 1200
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.two-paths",
+      "name": "Stone and Current: Two Paths",
+      "credits": true,
+      "guestOnly": false,
+      "opens": "start",
+      "lessons": [
+        {
+          "id": "academy.two-paths.rooting",
+          "course": "specialization",
+          "name": "Rooting against pressure",
+          "demo": null,
+          "recipe": null,
+          "trainer": true,
+          "meter": 0,
+          "hero": "mountain",
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 1,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 3,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.two-paths.redirect",
+          "course": "specialization",
+          "name": "Redirect the advance",
+          "demo": null,
+          "recipe": null,
+          "trainer": true,
+          "meter": 0,
+          "hero": "river",
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 1,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "counter",
+            "dash"
+          ],
+          "trial": {
+            "goals": [
+              "counter"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "counter",
+              "dash"
+            ],
+            "count": 2,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.two-paths.stone-to-current",
+          "course": "specialization",
+          "name": "From Stone to Current",
+          "demo": null,
+          "recipe": "foundation",
+          "trainer": true,
+          "meter": 0,
+          "hero": null,
+          "heroes": [
+            "mountain",
+            "river"
+          ],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 1,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "dash",
+            "recipe"
+          ],
+          "trial": {
+            "goals": [
+              "guard",
+              "dash",
+              "recipe"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "guard",
+              "dash",
+              "recipe"
+            ],
+            "count": 2,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.two-paths.protect-partner",
+          "course": "specialization",
+          "name": "Protect your partner",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [
+            "mountain",
+            "river"
+          ],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": true,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "handoff"
+          ],
+          "trial": {
+            "goals": [
+              "handoff"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "handoff"
+            ],
+            "count": 3,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.two-paths.rebuild",
+          "course": "mastery",
+          "name": "Rebuild the principle",
+          "demo": null,
+          "recipe": "foundation",
+          "trainer": true,
+          "meter": 0,
+          "hero": null,
+          "heroes": [
+            "mountain",
+            "river"
+          ],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 1,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "exact",
+            "counter",
+            "recipe"
+          ],
+          "trial": {
+            "goals": [
+              "exact",
+              "counter",
+              "recipe"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact",
+              "counter",
+              "recipe"
+            ],
+            "count": 1,
+            "frames": 1800
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.stage1",
+      "name": "Stage 1 Academy",
+      "credits": true,
+      "guestOnly": false,
+      "opens": "start",
+      "lessons": [
+        {
+          "id": "academy.stage1.mill",
+          "course": "resources",
+          "name": "The working mill",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": "mill",
+          "drill": null,
+          "partner": true,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "impact",
+            "fragment",
+            "hazardGuard",
+            "coopRedirect"
+          ],
+          "trial": {
+            "goals": [
+              "impact",
+              "fragment",
+              "hazardGuard",
+              "coopRedirect"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "impact",
+              "fragment",
+              "hazardGuard",
+              "coopRedirect"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.stage5",
+      "name": "Answer the Bell",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "stage": "stage5"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage5.measured-hand",
+          "course": "specialization",
+          "name": "The measured hand",
+          "demo": "foundation",
+          "recipe": "foundation",
+          "trainer": false,
+          "meter": 0,
+          "hero": "young-sheng-guo",
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "recipe"
+          ],
+          "trial": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 3,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 3,
+            "frames": 900
+          }
+        },
+        {
+          "id": "academy.stage5.stone-current-foundations",
+          "course": "specialization",
+          "name": "Stone and Current foundations",
+          "demo": "foundation",
+          "recipe": "foundation",
+          "trainer": false,
+          "meter": 0,
+          "hero": "liang-zhen",
+          "heroes": [],
+          "technique": null,
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "recipe"
+          ],
+          "trial": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 3,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "recipe"
+            ],
+            "count": 3,
+            "frames": 900
+          }
+        },
+        {
+          "id": "academy.stage5.protect-first",
+          "course": "defense",
+          "name": "Protect first",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m32-raiders"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "interrupt",
+            "guard"
+          ],
+          "trial": {
+            "goals": [
+              "interrupt"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "interrupt",
+              "guard"
+            ],
+            "count": 1,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage5.ride-defend",
+          "course": "resources",
+          "name": "Ride and defend",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m32-wagon"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "safeDismount",
+            "guard"
+          ],
+          "trial": {
+            "goals": [
+              "safeDismount"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "safeDismount"
+            ],
+            "count": 1,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage5.reciprocal-rescue",
+          "course": "specialization",
+          "name": "Rescue each other",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m32-two-defenders"
+          },
+          "partner": true,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "handoff"
+          ],
+          "trial": {
+            "goals": [
+              "handoff"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "handoff"
+            ],
+            "count": 1,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.stage5.binding",
+          "course": "mastery",
+          "name": "Binding: Exact Block and Combo Breaker",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m32-rovan-last-stand"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "exact",
+            "breaker"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "breaker"
+            ],
+            "count": 1,
+            "frames": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.storm",
+      "name": "Storm Rescue Drill",
+      "credits": false,
+      "guestOnly": false,
+      "opens": {
+        "mission": "curated.storm-over-qinglan"
+      },
+      "lessons": [
+        {
+          "id": "academy.storm.rescue-drill",
+          "course": "resources",
+          "name": "Stabilize and shelter",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "sq-clinic"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "interrupt",
+            "stabilize",
+            "shelter"
+          ],
+          "trial": {
+            "goals": [
+              "interrupt",
+              "stabilize",
+              "shelter"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "interrupt",
+              "stabilize",
+              "shelter"
+            ],
+            "count": 1,
+            "frames": 5400
+          }
+        },
+        {
+          "id": "academy.storm.debris",
+          "course": "resources",
+          "name": "Turn the debris",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "sq-runoff"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": "rescue-hook-pole",
+          "grants": null,
+          "guided": [
+            "debrisRedirect"
+          ],
+          "trial": {
+            "goals": [
+              "debrisRedirect"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "debrisRedirect"
+            ],
+            "count": 1,
+            "frames": 1800
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.reedwater",
+      "name": "Reedwater Apprehension Drill",
+      "credits": false,
+      "guestOnly": true,
+      "opens": {
+        "mission": "curated.no-escape-at-reedwater"
+      },
+      "lessons": [
+        {
+          "id": "academy.reedwater.assets",
+          "course": "defense",
+          "name": "Protect the market",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m33-market"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "interrupt",
+            "evacuate"
+          ],
+          "trial": {
+            "goals": [
+              "interrupt",
+              "evacuate"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "interrupt",
+              "evacuate"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.reedwater.restraint",
+          "course": "resources",
+          "name": "Restraint and the Mooring Hook",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m33-arsenal"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "restrain",
+            "hookControl"
+          ],
+          "trial": {
+            "goals": [
+              "restrain"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "restrain",
+              "hookControl"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.reedwater.bike-gate",
+          "course": "mastery",
+          "name": "The bike and the gate",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m33-cassian-gate"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "gateInterrupt"
+          ],
+          "trial": {
+            "goals": [
+              "gateInterrupt"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "gateInterrupt"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.medicine-road",
+      "name": "Medicine Road Convoy Drill",
+      "credits": false,
+      "guestOnly": false,
+      "opens": {
+        "mission": "curated.medicine-road"
+      },
+      "lessons": [
+        {
+          "id": "academy.medicine-road.barrier",
+          "course": "resources",
+          "name": "Clear the barrier",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m34-road-clearance"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "barrierClear"
+          ],
+          "trial": {
+            "goals": [
+              "barrierClear"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "barrierClear"
+            ],
+            "count": 1,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.medicine-road.snatch",
+          "course": "defense",
+          "name": "Stop the snatch",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m34-snatch"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "interrupt",
+            "caseRecover"
+          ],
+          "trial": {
+            "goals": [
+              "interrupt"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "interrupt",
+              "caseRecover"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.medicine-road.mechanic",
+          "course": "defense",
+          "name": "Guard the mechanic",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m34-wheel-repair"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "repairGuard"
+          ],
+          "trial": {
+            "goals": [
+              "repairGuard"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "repairGuard"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.medicine-road.ride-finish",
+          "course": "resources",
+          "name": "Ride, then finish on foot",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m34-harrier"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "safeDismount"
+          ],
+          "trial": {
+            "goals": [
+              "safeDismount"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "safeDismount"
+            ],
+            "count": 1,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.medicine-road.together",
+          "course": "specialization",
+          "name": "Repair and defend together",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m34-wheel-repair"
+          },
+          "partner": true,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "repairGuard",
+            "handoff"
+          ],
+          "trial": {
+            "goals": [
+              "repairGuard"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "repairGuard",
+              "handoff"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.lin-lan",
+      "name": "Lin Lan: the circle",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "hero": "lin-lan"
+      },
+      "lessons": [
+        {
+          "id": "academy.lin-lan.circle-restrain",
+          "course": "specialization",
+          "name": "Circle and restrain",
+          "demo": null,
+          "recipe": "cancel-route",
+          "trainer": false,
+          "meter": 50,
+          "hero": "lin-lan",
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m33-restraint"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "recipe",
+            "restrain"
+          ],
+          "trial": {
+            "goals": [
+              "recipe",
+              "restrain"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "recipe",
+              "restrain"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.acquisition",
+      "name": "Acquisition Challenges",
+      "credits": false,
+      "guestOnly": false,
+      "opens": "start",
+      "lessons": [
+        {
+          "id": "academy.acquisition.skybreak-column",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Skybreak Column",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "mountain",
+          "heroes": [],
+          "technique": "skybreak-column",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.mountain.skybreak-column",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.still-mountain",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Still Mountain",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "mountain",
+          "heroes": [],
+          "technique": "still-mountain",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.mountain.still-mountain",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.waterspout-rise",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Waterspout Rise",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "river",
+          "heroes": [],
+          "technique": "waterspout-rise",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.river.waterspout-rise",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.floodline-passage",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Floodline Passage",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "river",
+          "heroes": [],
+          "technique": "floodline-passage",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.river.floodline-passage",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.crosswind-arc",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Crosswind Arc",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "wind",
+          "heroes": [],
+          "technique": "crosswind-arc",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.wind.crosswind-arc",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.low-gust-sweep",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Low Gust Sweep",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "wind",
+          "heroes": [],
+          "technique": "low-gust-sweep",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.wind.low-gust-sweep",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.eye-of-the-storm",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Eye of the Storm",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "wind",
+          "heroes": [],
+          "technique": "eye-of-the-storm",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.wind.eye-of-the-storm",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.kindling-uppercut",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Kindling Uppercut",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "fire",
+          "heroes": [],
+          "technique": "kindling-uppercut",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.fire.kindling-uppercut",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.hearth-sweep",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Hearth Sweep",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "fire",
+          "heroes": [],
+          "technique": "hearth-sweep",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.fire.hearth-sweep",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
+        },
+        {
+          "id": "academy.acquisition.banked-coals",
+          "course": "mastery",
+          "name": "Acquisition Challenge: Banked Coals",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "fire",
+          "heroes": [],
+          "technique": "banked-coals",
+          "place": "yard",
+          "drill": null,
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": "store.technique.fire.banked-coals",
+          "guided": [
+            "technique"
+          ],
+          "trial": {
+            "goals": [
+              "technique"
+            ],
+            "count": 3,
+            "frames": 1800
+          },
+          "mastery": null
         }
       ]
     }
@@ -123389,6 +125829,26 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "unlock": {
         "kind": "branch",
         "branch": "warning-endures"
+      }
+    },
+    {
+      "id": "cinema.academy.the-yard-opens",
+      "section": "cinema",
+      "stage": "stage1",
+      "asset": "cine.academy.the-yard-opens",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.academy.two-paths",
+      "section": "cinema",
+      "stage": "stage1",
+      "asset": "cine.academy.two-paths",
+      "unlock": {
+        "kind": "always",
+        "branch": null
       }
     },
     {

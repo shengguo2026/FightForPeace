@@ -41,6 +41,11 @@ const ACH_ICON: Record<string, readonly [string, number, number, number?, number
   'ach.medicine-road.care-every-road': ['icons-ach-mr', 1, 0, 2, 2],
   'ach.medicine-road.every-seal-intact': ['icons-ach-mr', 0, 1, 2, 2],
   'ach.medicine-road.guardian': ['icons-ach-mr', 1, 1, 2, 2],
+  // M35b: the four Academy achievements (UI-AC-ACH, 2 x 2).
+  'ach.academy.seven-courses': ['icons-ach-ac', 0, 0, 2, 2],
+  'ach.academy.two-paths': ['icons-ach-ac', 1, 0, 2, 2],
+  'ach.academy.every-drill': ['icons-ach-ac', 0, 1, 2, 2],
+  'ach.academy.masters-nod': ['icons-ach-ac', 1, 1, 2, 2],
 };
 
 function AchIcon({ id, got }: { id: string; got: boolean }) {

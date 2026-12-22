@@ -4,6 +4,7 @@ import {
   HEROES,
   PROGRESSION,
   type AchievementDef,
+  type LessonDef,
   type RunStatName,
   type LoadoutChange,
   type StageResults,
@@ -12,7 +13,7 @@ import {
 import type { Profile } from '../save/schema';
 import type { LessonState, ProgressRecord, StageRecord } from '../save/progress';
 import { stageCompleted, stageOfContent, stageOpen } from './campaign';
-import { lessonStateCap, paysCredits, routeOfLesson } from './academy';
+import { COURSES, lessonStateCap, packageOpen, paysCredits, routeOfLesson } from './academy';
 
 export { contentIdOf } from './campaign';
 
@@ -264,11 +265,53 @@ function lessonsAtLeast(pr: ProgressRecord, state: LessonState): number {
   return Object.values(pr.academy).filter((s) => LESSON_ORDER.indexOf(s) >= want).length;
 }
 
+/**
+ * M35b (plan decision 11): a package that drills a stage or a mission (Stage 1 to 5, the
+ * Kael matchup and the three Curated Missions), not the curriculum, a hero package or the
+ * Acquisition Challenges.
+ */
+function drillPackage(r: (typeof P.academy)[number]): boolean {
+  const opens = r.opens ?? 'start';
+  if (opens === 'start') return r.id === 'academy.stage1';
+  return !('hero' in opens);
+}
+
+/**
+ * M35b: progress of a scoped Academy achievement. `courses`: courses with a lesson at the
+ * state (of the seven); `route`: the package's lessons at it; `drills`: lessons of every open
+ * stage and mission drill package; `open`: every lesson of every open package (a lesson
+ * without a Mastery Goal counts once Certified).
+ */
+function academyScope(p: Profile, a: AchievementDef): { n: number; of: number } {
+  const rule = a.rule;
+  const state = rule.state ?? 'certified';
+  const at = (l: LessonDef, s: LessonState = state) =>
+    LESSON_ORDER.indexOf(lessonState(p, l.id)) >= LESSON_ORDER.indexOf(s);
+  const reach = (l: LessonDef) => at(l, state === 'mastered' && !l.mastery ? 'certified' : state);
+  if (rule.scope === 'courses') {
+    const lessons = P.academy.flatMap((r) => [...r.lessons]);
+    const n = COURSES.filter((c) => lessons.some((l) => l.course === c && at(l))).length;
+    return { n, of: COURSES.length };
+  }
+  const routes =
+    rule.scope === 'route'
+      ? P.academy.filter((r) => r.id === rule.academyRoute)
+      : P.academy.filter((r) => packageOpen(p, r) && (rule.scope === 'open' || drillPackage(r)));
+  const lessons = routes.flatMap((r) => [...r.lessons]);
+  return { n: lessons.filter(reach).length, of: lessons.length };
+}
+
+function academyMet(p: Profile, a: AchievementDef): boolean {
+  if (!a.rule.scope) return lessonsAtLeast(p.progress, a.rule.state ?? 'certified') >= a.rule.count;
+  const { n, of } = academyScope(p, a);
+  return of > 0 && n >= of;
+}
+
 /** Is an achievement's rule met (by this run, or by the profile for Academy rules)? */
 export function achievementMet(p: Profile, a: AchievementDef, report: RunReport | null): boolean {
   const pr = p.progress;
   const rule = a.rule;
-  if (rule.kind === 'academy') return lessonsAtLeast(pr, rule.state ?? 'certified') >= rule.count;
+  if (rule.kind === 'academy') return academyMet(p, a);
   // M28 Paper Trail: the stage was completed (the invoice examined) and its page opened.
   if (rule.kind === 'dossier') {
     const stage = rule.content ? stageOfContent(rule.content) : null;
@@ -439,7 +482,9 @@ export function achievementProgress(
   if (a.rule.kind === 'heroes')
     return { n: (p.progress.progress[`heroes:${a.rule.content}`] ?? []).length, of: a.rule.count };
   if (a.rule.kind === 'academy')
-    return { n: lessonsAtLeast(p.progress, a.rule.state ?? 'certified'), of: a.rule.count };
+    return a.rule.scope
+      ? academyScope(p, a)
+      : { n: lessonsAtLeast(p.progress, a.rule.state ?? 'certified'), of: a.rule.count };
   return null;
 }
 
@@ -449,10 +494,39 @@ export interface AcademyAward {
   state: LessonState;
   credits: number;
   achievements: string[];
+  /** M35b: the technique an Acquisition Challenge granted now (store id). */
+  granted?: string;
 }
 
+/**
+ * A lesson's state on a profile. M35b (plan decision 10): an Acquisition Challenge whose
+ * technique is owned (bought, earned with Hero Mastery or granted) is done: Certified.
+ */
 export function lessonState(p: Profile, lessonId: string): LessonState {
-  return p.progress.academy[lessonId] ?? 'available';
+  const s = p.progress.academy[lessonId] ?? 'available';
+  const grants = lessonOf(lessonId)?.grants;
+  if (grants && p.progress.owned.includes(grants) && LESSON_ORDER.indexOf(s) < 2)
+    return 'certified';
+  return s;
+}
+
+/** The lesson definition of an id (any package). */
+function lessonOf(lessonId: string): LessonDef | undefined {
+  return routeOfLesson(lessonId, P.academy)?.lessons.find((l) => l.id === lessonId);
+}
+
+/**
+ * M35b (plan decision 10): an Acquisition Challenge passed grants its technique, owned as if
+ * bought but without Credits (a ledger line `academy` of 0 says where it came from). False
+ * when it was owned already or is no technique.
+ */
+export function grantTechnique(p: Profile, id: string, now = Date.now()): boolean {
+  const item = itemDef(id);
+  const pr = p.progress;
+  if (!item || item.group !== 'technique' || pr.owned.includes(id)) return false;
+  pr.owned.push(id);
+  pr.ledger = [{ at: now, kind: 'academy', amount: 0, ref: id }, ...pr.ledger].slice(0, LEDGER_CAP);
+  return true;
 }
 
 /**
@@ -478,6 +552,10 @@ export function advanceLesson(
   if (LESSON_ORDER.indexOf(state) <= LESSON_ORDER.indexOf(before)) return out;
   pr.academy[lessonId] = state;
   out.state = state;
+  // M35b: a passed Acquisition Challenge grants its technique (no Credits).
+  const grants = lessonOf(lessonId)?.grants;
+  if (grants && LESSON_ORDER.indexOf(state) >= 2 && grantTechnique(p, grants, now))
+    out.granted = grants;
   const pays = paysCredits(routeOfLesson(lessonId, P.academy));
   for (const s of ['certified', 'mastered'] as const) {
     if (!pays) break;

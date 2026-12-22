@@ -27,7 +27,7 @@ export function partnerOf(world: World, f: Fighter): Fighter | undefined {
 }
 
 /** Receiver tags of the handoff open on `t`: its own row's (Reciprocal Handoffs). */
-function receiversOf(t: Fighter): readonly string[] {
+export function receiversOf(t: Fighter): readonly string[] {
   const row = COOP.handoffs[t.handoffRow - 1];
   if (row) return row.receivers;
   return COOP.handoffs.filter((h) => h.state === t.handoff).flatMap((h) => h.receivers);

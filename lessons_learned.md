@@ -1004,3 +1004,29 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened:** the CI two-game lockstep test (M12) failed twice on the M35a branch, with "Vertex Shader failed" and a runner shutdown, while main passed. The arena loaded every backdrop not on its exclusion list at start (the training yard's four layers), and the online lobby's `requestAll` loaded every sheet family (Master Liang, and the `trainer` key aliased to the recruit's pictures, loaded a second time as separate textures). Two games on one runner have little GPU memory to spare.
 - **Rule:** a new backdrop area joins the arena's lazy list, and a family an online game never draws joins `OFFLINE_ONLY` (artLoader.ts). A key alias costs no download bytes but does cost texture memory when both keys load (AG3).
+
+## AH · Found while building the Academy courses and drills (M35b)
+
+### AH1 · A drill room's one-time events are gone after the first phase
+
+- **What happened:** the lesson bot passed Guided Practice in a Lab room and then never met the trial's goals: the board was already broken, the leader already restrained, the gate already tried. The runner reused the same world for every phase.
+- **Fix:** every phase (and every timed-out drill attempt) starts in a fresh room, in the runner and the test bot alike.
+- **Rule:** when a lesson's goal is a one-time event of its room, rebuild the room for each attempt, and test the whole lesson, not only its first phase.
+
+### AH2 · A goal that the room meets on its own is no goal
+
+- **What happened:** the market's people walk out of the Reedwater room by themselves, so "a zone cleared" was met by a hero standing still.
+- **Fix:** the evacuation goal counts a zone cleared without an intimidation disrupting it, and a test stands still for a minute in every lesson that has a package goal and expects none of them met.
+- **Rule:** for every new goal, add the idle test next to the scripted-input one.
+
+### AH3 · Player 2 is not in the world until the first input
+
+- **What happened:** a partner lesson placed the second hero before the first step and nothing happened: the seat's hero spawns with its first input.
+- **Fix:** `placePartner` runs after each step and acts once, on the join.
+- **Rule:** anything that sets up Player 2 waits for the join, in the runner and in tests.
+
+### AH4 · A bot that loses is a lesson that cannot be finished
+
+- **What happened:** with the weaker heroes the bot was knocked out in a drill and stayed down; a player would have been stuck the same way.
+- **Fix:** a knocked-out hero or partner restarts the room after two seconds, keeping the goals met.
+- **Rule:** run every lesson with every hero it offers; a failure with one hero is a design problem, not bad luck.

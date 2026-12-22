@@ -140,7 +140,13 @@ test('another hero file becomes another roster entry with no code change (Review
 describe('Academy recipes (M3)', () => {
   test.each(['mountain.yaml', 'river.yaml'])('%s has the three §8.3 recipes', (file) => {
     const hero = load(file);
-    expect(hero.recipes?.map((r) => r.family)).toEqual(['foundation', 'aerial', 'ground']);
+    // M35b adds the Core Curriculum's cancel route after them.
+    expect(hero.recipes?.map((r) => r.family)).toEqual([
+      'foundation',
+      'aerial',
+      'ground',
+      'cancel',
+    ]);
     expect(hero.recipes?.find((r) => r.family === 'ground')?.setup?.counterHit).toBe(true);
   });
 

@@ -1,6 +1,7 @@
 import { signal } from '@preact/signals';
 import {
   DEFAULT_GAMEPAD,
+  STORE,
   DEFAULT_KEYBOARD_P1,
   DEFAULT_SETTINGS,
   ProfileStore,
@@ -75,7 +76,7 @@ import {
 } from '@ffp/platform';
 import type { GameSession } from '../game';
 import type { LabState } from '../ui/labState';
-import { heroName, setLocale, stageName, t, type TextId } from '../text/i18n';
+import { dt, heroName, setLocale, stageName, t, type TextId } from '../text/i18n';
 import { presentation } from './presentation';
 import { audio } from '../media/audio';
 import { can } from '../system/probe';
@@ -1544,6 +1545,14 @@ export class Shell {
             : 'm35.certifiedNoCredits'
           : 'lesson.practiced';
     this.showToast(t(key, { n: credits }));
+  }
+
+  /** M35b: an Acquisition Challenge granted its technique (owned now, no Credits). */
+  announceTechnique(storeId: string): void {
+    const item = STORE.find((s) => s.id === storeId);
+    const a = HEROES.find((h) => h.id === item?.hero)?.actions.find((x) => x.id === item?.action);
+    const move = a && item ? dt(`hero.${item.hero}.action.${a.id}`, a.name) : storeId;
+    this.showToast(t('m35b.techniqueGranted', { move }));
   }
 
   /** M35a (AC-5): a guest hero before her unlock reached the Mastery Goal (held at Certified). */

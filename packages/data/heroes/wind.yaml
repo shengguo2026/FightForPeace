@@ -505,12 +505,21 @@ recipes:
   - id: aerial-conversion
     name: Aerial conversion
     family: aerial
+    tags: [launch]
     steps: [northwind-rise, jump, featherline-check, tailwind-chase]
   - id: low-to-ground
     name: Low to ground
     family: ground
+    tags: [low-ground]
     steps: [grass-cutter-sweep, skimming-palm, updraft-release]
     setup: { counterHit: true }
+  # M35b (plan decision 2): the cancel route of the conversion course, the hero's
+  # Special-cancel showcase (headwind-passage) as a recipe (the lesson gives 50 % meter).
+  - id: cancel-route
+    name: 'Headwind Passage'
+    family: cancel
+    tags: [cancel]
+    steps: [windmark-jab, headwind-entry, gale-passage]
 
 # M21 Move Preview showcases (see mountain.yaml).
 showcases:
