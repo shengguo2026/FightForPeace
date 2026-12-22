@@ -6,13 +6,6 @@ export { familyOf };
 
 type Sheet = ReturnType<AssetRegistry['sheets']>[number];
 
-/**
- * M35a: families an online game never draws, left out of `requestAll`: the Academy yard
- * (Master Liang), the Sparring Partner, and the old `trainer` key (the recruit's sheets
- * filed again under it, which nothing draws since the Pressed Recruit has his own key).
- * Two games on one CI runner lost their WebGL context with them loaded (lessons_learned AG4).
- */
-export const OFFLINE_ONLY: ReadonlySet<string> = new Set(['ac', 'enemy.sparring', 'enemy.trainer']);
 
 /**
  * Loads the sprite sheets a mode needs when it needs them (2026-11-22).
@@ -70,19 +63,9 @@ export class ArtLoader {
     return this.ready.has(family);
   }
 
-  /** Every family has finished loading. */
-  get allReady(): boolean {
-    for (const f of this.onlineFamilies()) if (!this.ready.has(f)) return false;
-    return true;
-  }
-
-  /** Starts loading every family an online game draws, not loaded yet (online lobbies). */
-  requestAll(): void {
-    this.request(...this.onlineFamilies());
-  }
-
-  private onlineFamilies(): string[] {
-    return [...this.families.keys()].filter((f) => !OFFLINE_ONLY.has(f));
+  /** Every family named has finished loading (one with no sheets counts as loaded). */
+  readyAll(families: readonly string[]): boolean {
+    return families.every((f) => !this.families.has(f) || this.ready.has(f));
   }
 
   /**
