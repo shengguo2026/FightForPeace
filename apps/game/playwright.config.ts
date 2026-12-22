@@ -40,6 +40,8 @@ export default defineConfig({
   webServer: {
     command: `pnpm exec vite --port ${port} --strictPort`,
     url: `http://localhost:${port}`,
-    reuseExistingServer: !ci,
+    // CI starts one dev server for both of its test steps (E2E_REUSE), so the two-game step
+    // finds the modules already transformed (lessons_learned.md AG4).
+    reuseExistingServer: !ci || process.env.E2E_REUSE === '1',
   },
 });
