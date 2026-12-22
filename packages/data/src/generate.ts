@@ -442,7 +442,12 @@ const BossPhase = T.Object(
 );
 const Command = T.Object(
   {
-    kind: T.Union([T.Literal('crossfang'), T.Literal('guard'), T.Literal('replace'), T.Literal('order')]),
+    kind: T.Union([
+      T.Literal('crossfang'),
+      T.Literal('guard'),
+      T.Literal('replace'),
+      T.Literal('order'),
+    ]),
     action: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
     threat: T.Integer({ minimum: 1, maximum: 200 }),
     cooldown: T.Integer({ minimum: 0, maximum: 3600 }),
@@ -452,15 +457,7 @@ const Command = T.Object(
   { additionalProperties: false },
 );
 /** M34c (Medicine Road §12.5): everything the Tow-Chain Enforcer's hook must refuse. */
-const HOOK_REFUSES = [
-  'hero',
-  'civilian',
-  'case',
-  'vehicle',
-  'bike',
-  'boss',
-  'structure',
-] as const;
+const HOOK_REFUSES = ['hero', 'civilian', 'case', 'vehicle', 'bike', 'boss', 'structure'] as const;
 const Profile = T.Object(
   {
     role: T.Union([
@@ -3387,7 +3384,8 @@ function medicineRoadProblems(a: ArenaYaml): string[] {
       ch.target === 'obstruction' ||
       ch.target === 'loose';
     if (med && !ch.role) out.push(`${a.id}: a channel against the ${ch.target} needs a role`);
-    if (!med && ch.role) out.push(`${a.id}: only a road-gang channel (truck, case, obstruction, loose) has a role`);
+    if (!med && ch.role)
+      out.push(`${a.id}: only a road-gang channel (truck, case, obstruction, loose) has a role`);
   }
   if (a.cast?.fang && !holds.some((h) => h.kind === 'beacon'))
     out.push(`${a.id}: Fang Guangming works a beacon hold, and the room has none`);
@@ -4146,6 +4144,16 @@ const GOAL_NAMES = [
   'interrupt',
   'escape',
   'breaker',
+  // M35a core goals (review 24 check 3), read from records the yard already keeps.
+  'depth',
+  'pickup',
+  'eat',
+  'aerial',
+  'low',
+  'ground',
+  'throw',
+  'weaponHit',
+  'technique',
 ] as const;
 const GoalName = T.Union(GOAL_NAMES.map((g) => T.Literal(g)));
 const StageRef = T.String({ pattern: '^stage[0-9]+$' });
@@ -4396,6 +4404,10 @@ const ProgressionYaml = T.Object(
         {
           id: ContentId,
           name: T.String({ minLength: 1 }),
+          /** M35a (AC-6): `false` records the learning states but pays no Credits. */
+          credits: T.Optional(T.Boolean()),
+          /** M35a (AC-5): a guest hero is offered here before the unlock (no Mastery). */
+          guestOnly: T.Optional(T.Boolean()),
           lessons: T.Array(
             T.Object(
               {
@@ -4418,6 +4430,12 @@ const ProgressionYaml = T.Object(
                 meter: T.Optional(T.Integer({ minimum: 0, maximum: 100 })),
                 /** M21: the lesson's fixed hero (else the Academy's chosen hero). */
                 hero: T.Optional(KitId),
+                /** M35a (AC-5): a fixed short list of heroes to choose from. */
+                heroes: T.Optional(T.Array(KitId, { minItems: 2, maxItems: 4 })),
+                /** M35a: the technique (action id) the `technique` goal reads. */
+                technique: T.Optional(KitId),
+                /** M35a (AC-11): where a lesson without a drill runs (default the yard). */
+                place: T.Optional(T.Union([T.Literal('yard'), T.Literal('mill')])),
                 /** M21 drill: a Stage 2 test room, a corridor, or a showcase with its partner. */
                 drill: T.Optional(
                   T.Object(
@@ -4608,6 +4626,12 @@ export function loadProgression(
       unique(l.id);
       const usesRecipe = [...l.guided, ...l.trial.goals, ...l.mastery.goals].includes('recipe');
       if (usesRecipe && !l.recipe) problems.push(`${l.id}: a recipe goal needs a recipe`);
+      const usesTechnique = [...l.guided, ...l.trial.goals, ...l.mastery.goals].includes(
+        'technique',
+      );
+      if (usesTechnique && !l.technique)
+        problems.push(`${l.id}: a technique goal needs a technique`);
+      if (l.hero && l.heroes) problems.push(`${l.id}: name either hero or heroes`);
       for (const name of [l.recipe, l.demo])
         if (name)
           for (const h of heroes)
@@ -4675,6 +4699,8 @@ export function loadProgression(
     academy: d.academy.map((r) => ({
       id: r.id,
       name: r.name,
+      credits: r.credits ?? true,
+      guestOnly: r.guestOnly ?? false,
       lessons: r.lessons.map((l) => ({
         id: l.id,
         course: l.course,
@@ -4684,6 +4710,9 @@ export function loadProgression(
         trainer: l.trainer ?? false,
         meter: l.meter ?? 0,
         hero: l.hero ?? null,
+        heroes: [...(l.heroes ?? [])],
+        technique: l.technique ?? null,
+        place: l.place ?? (l.drill ? null : 'yard'),
         drill: l.drill
           ? {
               room: l.drill.room ?? null,

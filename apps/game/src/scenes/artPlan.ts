@@ -10,6 +10,7 @@ import {
 } from '@ffp/sim';
 import {
   REEDWATER_ROOM_AREA,
+  enemyArt,
   MEDICINE_ROAD_ROOM_AREA,
   STAGE2_ROOM_AREA,
   STAGE3_ROOM_AREA,
@@ -44,7 +45,12 @@ export interface PlanInput {
   room?: number;
   /** HEROES ids of the heroes on stage. */
   heroes: readonly string[];
+  /** M35a: the practice place (the training yard brings its layers, Master Liang, the partner). */
+  place?: 'yard' | 'mill' | null;
 }
+
+/** M35a: the training yard's backdrop area (`bg.academy.yard.*`). */
+export const YARD_AREA = 'academy.yard';
 
 export function artPlan(input: PlanInput): ArtPlan {
   const families = new Set<string>();
@@ -84,6 +90,11 @@ export function artPlan(input: PlanInput): ArtPlan {
   } else if (input.corridor !== undefined) corridor(input.corridor);
   else if (input.room !== undefined) room(input.room);
   else if (input.encounter) arena(input.encounter.arena);
+  if (input.place === 'yard' && !input.encounter && !input.run) {
+    areas.add(YARD_AREA);
+    families.add('ac');
+    families.add(`enemy.${enemyArt('trainer', null)}`);
+  }
   for (const h of input.heroes) {
     // The Stage 3 outfit draws a pose it has no picture for from the base outfit's sheets.
     families.add(`hero.${h}`);
@@ -109,6 +120,8 @@ export function familyOf(id: string): string {
   // M34b: the Medicine Road truck, Bai Jing, props and effects load with the first Medicine
   // Road room (the B2 hero carry and work sheets load with their hero).
   if (p[1]?.startsWith('mr-')) return 'mr';
+  // M35a: Master Liang's yard sheets load with the training yard.
+  if (p[1]?.startsWith('ac-')) return 'ac';
   return 'core';
 }
 
@@ -136,7 +149,7 @@ export function rosterFamilies(arena: number): string[] {
   const families = new Set<string>();
   for (const id of ids) {
     const kit = ENEMIES.find((k) => k.id === id);
-    const art = id === 'recruit' ? 'trainer' : (kit?.art ?? id);
+    const art = enemyArt(id, kit?.art);
     families.add(`enemy.${art}`);
   }
   // M33a: a Reedwater room brings its people and props (M33b: and the mission's rooms).

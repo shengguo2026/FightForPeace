@@ -153,8 +153,11 @@ describe('M32c media', () => {
 
 describe('M32c Museum, dossier, Chronicle, Store and Academy', () => {
   test('the Museum adds the pictures, chapters, score and four collection pieces', () => {
-    // M34d files *The Medicine Road* (gated by Stage 5) under stage5 too: leave it out here.
-    const s5 = MUSEUM.filter((m) => m.stage === 'stage5' && !m.id.includes('medicine-road'));
+    // M34d files *The Medicine Road* (gated by Stage 5) under stage5 too, and M35a Master
+    // Liang's record (opened by the Stage 5 clear): leave them out here.
+    const s5 = MUSEUM.filter(
+      (m) => m.stage === 'stage5' && !m.id.includes('medicine-road') && !m.id.includes('academy'),
+    );
     const by = (section: string) => s5.filter((m) => m.section === section).map((m) => m.id);
     expect(by('cinema')).toHaveLength(10);
     expect(by('music')).toHaveLength(7);

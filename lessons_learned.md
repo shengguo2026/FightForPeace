@@ -979,3 +979,23 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the M34b Ledger panel and the Reedwater Ledger list (Winch, Motorbike) both drew over the new convoy strip in the route's first room.
 - **Fix:** both panels skip `mr-` rooms; the strip has its own dark backing.
 - **Rule:** screenshot the first beat of every new stage and compare it with the HUD plan before review.
+
+## AG · Found while building the Academy frame (M35a)
+
+### AG1 · A lesson reads the world after the frame counter moved on
+
+- **What happened:** the world's frame counter rises at the very end of a step, and the Academy reads the world after the step. A goal written as "the event happened on `world.frame`" (the Grab Escape since M31c) therefore never matched in play; only a unit test that set the event frame by hand passed.
+- **Fix:** lesson goals accept an event of the step that just ran (`world.frame - 1`) or of the current frame, and the M35a tests meet every new goal through real input steps.
+- **Rule:** prove each lesson goal with scripted input through `step()`, never by setting the event fields by hand.
+
+### AG2 · A first-visit film changes every browser test that opens the screen
+
+- **What happened:** *The Yard Opens* plays on a profile's first Academy visit, so every browser test that clicked the Academy menu met the film instead of the course list.
+- **Fix:** `apps/game/e2e/academy.ts` (`openAcademy`, `skipYardOpens`) skips it when it shows; the film and the course list are separate components so the film's Escape never reaches the screen under it.
+- **Rule:** when a screen gains a once-only film, add a test helper for it in the same change and search the browser tests for every way into that screen.
+
+### AG3 · Two keys may share one picture file
+
+- **What happened:** the Pressed Recruit's own key (`enemy.recruit.*`) points at the training kit's pictures until the `trainer` key goes, and the art test compared the file list with the manifest's URL list one to one.
+- **Rule:** compare shipped files with the set of manifest URLs; a key alias costs no bytes.
+

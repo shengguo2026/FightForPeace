@@ -107,14 +107,14 @@ approved when M35a starts shows as a labelled placeholder (the code never waits)
 
 ## Tasks
 
-- [ ] Course view, package tags, retagged lessons; strings EN/ZH-CN/DE, 武馆.
-- [ ] Lesson hero rule, fixed heroes, guest rule; `credits: false`.
-- [ ] Core goals and `GOAL_KEY` strings.
-- [ ] `sparring` key, importer, recruit key, fallback, exit cells.
-- [ ] Yard background and `place` option.
-- [ ] Master Liang in the yard and the lesson panel; spoiler rule; Museum record.
-- [ ] AC-F01 loop; *The Yard Opens*; *Two Paths* registered.
-- [ ] Score build script, cue map, stingers; music direction section *Stone and Current*.
-- [ ] `academysfx.ts`, Lab sound group.
-- [ ] Phase A scale check; line-up picture.
-- [ ] Tests, rules `m35a`, version 0.35.0, README, lessons, `Guo_tests.md` M35a.
+- [x] Course view, package tags, retagged lessons; strings EN/ZH-CN/DE, 武馆.
+- [x] Lesson hero rule, fixed heroes, guest rule; `credits: false`.
+- [x] Core goals and `GOAL_KEY` strings.
+- [x] `sparring` key, importer, recruit key, fallback, exit cells.
+- [x] Yard background and `place` option.
+- [x] Master Liang in the yard and the lesson panel; spoiler rule; Museum record.
+- [x] AC-F01 loop; *The Yard Opens*; *Two Paths* registered.
+- [x] Score build script, cue map, stingers; music direction section *Stone and Current*.
+- [x] `academysfx.ts`, Lab sound group.
+- [x] Phase A scale check; line-up picture.
+- [x] Tests, rules `m35a`, version 0.35.0, README, lessons, `Guo_tests.md` M35a.

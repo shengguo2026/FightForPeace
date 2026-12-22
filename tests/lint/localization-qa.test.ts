@@ -44,6 +44,7 @@ const SAME_EVERYWHERE = [
   /^speaker\.(suwanqing|baijing|shaomei|denghao|luojian|fangguangming)$/,
   /^enemy\.luo-jian\.name$/,
   /^enemy\.(luojian|mr-denghao)\.name$/, // M34c: the kits of the same people
+  /^academy\.package\.lin-lan$/, // M35a: the Lin Lan package tag is her name
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

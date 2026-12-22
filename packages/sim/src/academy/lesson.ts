@@ -13,6 +13,8 @@ import {
   type World,
 } from '../world/types';
 import { heroOf } from '../world/world';
+import { SharedEvent } from '../shared/state';
+import { WeaponEvent } from '../world/types';
 
 /**
  * M11 Academy lesson goals, read from the world state every simulation step (the lesson
@@ -35,6 +37,10 @@ export interface LessonTracker {
   rounds: Record<number, number>;
   /** M31c: the hero was in a Combo Breaker last step (a breaker counts once). */
   lastBreaker?: boolean;
+  /** M35a: hero depth (z) when the attempt began (depth goal). */
+  startZ?: number;
+  /** M35a: held weapons' integrity as last seen (weaponHit goal). */
+  integrity?: Record<number, number>;
 }
 
 /** M21 drill counters read from the drill room's records (never changed by a lesson). */
@@ -55,11 +61,15 @@ export function drillCounters(world: World): Record<string, number> {
     redirect: world.encounter?.boss?.redirects ?? 0,
     // M31c: marked hostile actions a hero interrupted (Convoy Interruption).
     interrupt: (world.objectives?.channels ?? []).reduce((n, c) => n + c.stops, 0),
+    // M35a: food eaten on a stage run (the Stage 1 and 2 walk-over meals keep no log).
+    eat: world.run?.stats.food ?? 0,
   };
 }
 
 /** A hero has to walk this far for the walk goal. */
 export const WALK_GOAL = fx(300);
+/** M35a: a hero has to move this far into (or out of) the depth lanes for the depth goal. */
+export const DEPTH_GOAL = fx(120);
 
 export function newTracker(world: World, slot = 0): LessonTracker {
   const h = heroOf(world, slot);
@@ -68,11 +78,22 @@ export function newTracker(world: World, slot = 0): LessonTracker {
     done: 0,
     since: world.frame,
     startX: h?.x ?? 0,
+    startZ: h?.z ?? 0,
     lastDefFrame: h?.defFrame ?? -1,
     seenRoute: world.bodies.map(() => 0),
     drill: drillCounters(world),
     rounds: {},
+    integrity: heldIntegrity(world),
   };
+}
+
+/** M35a: the integrity of every weapon a hero holds, by item id. */
+function heldIntegrity(world: World): Record<number, number> {
+  const heroes = new Set(world.bodies.filter((b) => b.team === 'hero').map((b) => b.id));
+  const out: Record<number, number> = {};
+  for (const it of world.items)
+    if (it.state === ItemState.Held && heroes.has(it.holder)) out[it.id] = it.integrity;
+  return out;
 }
 
 /** M21 drill goals that happened this step (counters that rose, events of this frame). */
@@ -96,6 +117,13 @@ function drillGoals(world: World, t: LessonTracker, out: LessonGoal[]): void {
     if (before !== undefined && it.ammo < before) out.push('firearmShot');
   }
   t.rounds = held;
+  // M35a: a held weapon wore on contact (its integrity fell while still in hand).
+  const worn = heldIntegrity(world);
+  for (const [id, v] of Object.entries(worn)) {
+    const before = t.integrity?.[Number(id)];
+    if (before !== undefined && v < before) out.push('weaponHit');
+  }
+  t.integrity = worn;
 }
 
 /** Goals that happened this step for the hero in `slot`. */
@@ -104,17 +132,32 @@ export function goalsNow(
   slot: number,
   t: LessonTracker,
   recipe: string | null,
+  technique: string | null = null,
 ): LessonGoal[] {
   const h = heroOf(world, slot);
   if (!h) return [];
+  // M35a: an event of the step that just ran carries that step's frame (the world's frame
+  // counter rises at the end of a step, before the lesson reads it); the current frame is
+  // kept for goals checked before any step.
+  const just = (frame: number) => frame === world.frame - 1 || frame === world.frame;
   const out: LessonGoal[] = [];
   drillGoals(world, t, out);
   if (Math.abs(h.x - t.startX) >= WALK_GOAL) out.push('walk');
   if (h.state === MoveState.Air && h.y > 0) out.push('jump');
   if (h.state === MoveState.Dash) out.push('dash');
+  // M35a core goals: into the depth lanes, a weapon taken with Grab, food eaten, a throw.
+  if (Math.abs(h.z - (t.startZ ?? h.z)) >= DEPTH_GOAL) out.push('depth');
+  if (
+    just(h.weaponFrame) &&
+    (h.weaponEvent === WeaponEvent.Pickup || h.weaponEvent === WeaponEvent.Reclaim)
+  )
+    out.push('pickup');
+  const log = world.shared?.log;
+  if (log && log.kind === SharedEvent.Eat && just(log.frame) && log.a === h.id) out.push('eat');
+  if (just(h.grabFrame) && h.grabEvent === GrabEvent.Throw) out.push('throw');
   // M31c: a Grab Escape out of an enemy hold (Break the Hold, Kael's Chain Control) and a
   // Combo Breaker.
-  if (h.grabFrame === world.frame && h.grabEvent === GrabEvent.Escape) out.push('escape');
+  if (just(h.grabFrame) && h.grabEvent === GrabEvent.Escape) out.push('escape');
   if (h.state === MoveState.Breaker && t.lastBreaker !== true) out.push('breaker');
   t.lastBreaker = h.state === MoveState.Breaker;
   if (h.defFrame !== t.lastDefFrame && h.defFrame >= 0) {
@@ -140,6 +183,11 @@ export function goalsNow(
       const a = routeAction(code);
       if (a?.category === 'special') out.push('special');
       if (a?.category === 'ultimate') out.push('ultimate');
+      // M35a: the four heights (an aerial, a low and a ground attack that connect).
+      if (a?.category === 'aerial') out.push('aerial');
+      if (a?.category === 'low') out.push('low');
+      if (a?.category === 'ground') out.push('ground');
+      if (technique && a?.id === technique) out.push('technique');
     }
     if (r && route.length > from && recipeDone(r, route, h.hero)) out.push('recipe');
     t.seenRoute[i] = route.length;
@@ -154,8 +202,10 @@ export function stepGuided(
   t: LessonTracker,
   goals: readonly LessonGoal[],
   recipe: string | null,
+  technique: string | null = null,
 ): boolean {
-  for (const g of goalsNow(world, slot, t, recipe)) if (!t.met.includes(g)) t.met.push(g);
+  for (const g of goalsNow(world, slot, t, recipe, technique))
+    if (!t.met.includes(g)) t.met.push(g);
   return goals.every((g) => t.met.includes(g));
 }
 
@@ -171,8 +221,10 @@ export function stepPhase(
   t: LessonTracker,
   phase: LessonPhaseDef,
   recipe: string | null,
+  technique: string | null = null,
 ): PhaseResult {
-  for (const g of goalsNow(world, slot, t, recipe)) if (!t.met.includes(g)) t.met.push(g);
+  for (const g of goalsNow(world, slot, t, recipe, technique))
+    if (!t.met.includes(g)) t.met.push(g);
   if (phase.goals.every((g) => t.met.includes(g))) {
     t.done += 1;
     restart(world, slot, t);
@@ -190,4 +242,5 @@ function restart(world: World, slot: number, t: LessonTracker): void {
   t.met = [];
   t.since = world.frame;
   t.startX = h?.x ?? t.startX;
+  t.startZ = h?.z ?? t.startZ;
 }

@@ -37,6 +37,11 @@ export interface MusicCueDef {
   title: string;
   bpm: number;
   beatsPerBar: number;
+  /**
+   * M35a: a state change inside this cue waits for the next boundary of this many bars (the
+   * Academy's *Practice Rhythm* switches on four-bar lines); default 1.
+   */
+  switchBars?: number;
   /** The first declared state is the cue's default. */
   states: Readonly<Record<string, MusicStateDef>>;
   stingers?: readonly MusicStinger[];
@@ -105,11 +110,11 @@ export class MusicDirector {
     this.want = { cue, state: s };
   }
 
-  /** The next bar boundary at or after `now` on the playing state's grid. */
-  private nextBar(now: number): number {
+  /** The next bar boundary at or after `now` on the playing state's grid (`bars` bars long). */
+  private nextBar(now: number, bars = 1): number {
     const p = this.now_;
     if (!p) return now;
-    const bar = barMs(this.cues.get(p.cue)!, p.state);
+    const bar = barMs(this.cues.get(p.cue)!, p.state) * bars;
     const n = Math.ceil((now - p.since) / bar - 1e-9);
     return p.since + Math.max(1, n) * bar;
   }
@@ -140,7 +145,7 @@ export class MusicDirector {
       this.now_ = { cue: w.cue, state: w.state, asset: st.asset, since: now };
       return out;
     }
-    const at = this.nextBar(now);
+    const at = this.nextBar(now, p.cue === w.cue ? (def.switchBars ?? 1) : 1);
     if (p.cue === w.cue) {
       const sting =
         def.stingers?.find((s) => s.to === w.state && s.from === p.state) ??

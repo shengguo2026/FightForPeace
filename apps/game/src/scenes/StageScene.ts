@@ -63,6 +63,9 @@ import {
   gangRiders,
   heroDrawScale,
   workerFlip,
+  LIANG_SPOT_X,
+  liangPose,
+  type AcademyPhase,
 } from '@ffp/platform';
 import type { RenderSnapshot } from '../game';
 import { ArenaView } from './arenaView';
@@ -75,7 +78,7 @@ import { M34GangView } from './m34gangView';
 import { M34View } from './m34View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
-import { artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
+import { YARD_AREA, artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
 import { LoadGate, loadingScreen } from './loading';
 import { onlineArt } from './onlineArt';
 import { PresentationTracker, Stage3SoundTracker } from '@ffp/platform';
@@ -279,6 +282,11 @@ export interface StageOptions {
   quality?: () => QualityLevel;
   /** Called once the sprite sheets have loaded and the stage is drawn. */
   onReady?: () => void;
+  /**
+   * M35a: the yard lesson Master Liang teaches (its phase and the frame it began), or null
+   * (Free Practice and the drill packages: he stays by the pavilion out of the way).
+   */
+  yardLesson?: () => { phase: AcademyPhase; since: number } | null;
   /** The session's world counter (a new world holds until the scene has planned its art). */
   generation?: () => number;
 }
@@ -407,6 +415,7 @@ export class StageScene extends Phaser.Scene {
       corridor: snap.pursuit?.corridor,
       room: snap.greenhouse?.room,
       heroes: heroIds(snap.current),
+      place: snap.place,
     });
     this.art.request(...plan.families);
     for (const area of plan.areas) this.arena.requestArea(area);
@@ -503,7 +512,8 @@ export class StageScene extends Phaser.Scene {
       snap.stageWidth,
       this.opts.quality?.() ?? 'high',
       snap.run,
-      stage2AreaOf(snap.greenhouse?.room, snap.pursuit?.corridor, snap.encounter),
+      stage2AreaOf(snap.greenhouse?.room, snap.pursuit?.corridor, snap.encounter) ??
+        (this.yardShown(snap) ? YARD_AREA : null),
     );
     // M27: the Stage 3 rooms and the horse corridors dress the heroes in the Stage 3
     // outfit, which their Stage 3 weapon and horse sheets are drawn in.
@@ -527,8 +537,9 @@ export class StageScene extends Phaser.Scene {
     this.picker.setRiders(gangRiders(current, snap.frame, snap.shared?.log));
     const art = this.arena.hasStage2Backdrop();
     this.labFloor.setVisible(
-      snap.encounter === null && snap.pursuit === null && snap.greenhouse === null,
+      snap.encounter === null && snap.pursuit === null && snap.greenhouse === null && !art,
     );
+    this.drawYard(snap);
     this.shutterId = snap.greenhouse?.shutterId ?? 0;
     this.arena.setBackdropVisible(snap.greenhouse === null || art);
     // M18: a greenhouse room draws its own greybox room over the hidden arena's backdrop
@@ -1043,6 +1054,52 @@ export class StageScene extends Phaser.Scene {
     const head = cell ? (meta.ground - cell.y0) * scale : BODY_H;
     if (f.state === MoveState.Down) return p.z - 90;
     return p.z - p.y - Math.max(head, 140);
+  }
+
+  /** M35a: the training yard is on screen (Free Practice or a yard lesson, no arena). */
+  private yardShown(snap: RenderSnapshot): boolean {
+    return (
+      snap.place === 'yard' &&
+      snap.encounter === null &&
+      snap.pursuit === null &&
+      snap.greenhouse === null
+    );
+  }
+
+  private liangSprite: Phaser.GameObjects.Sprite | null = null;
+
+  /**
+   * M35a (AC-9, plan decision 8): Master Liang in the training yard, at its left edge by the
+   * pavilion. In a yard lesson he walks from the pavilion mark to his spot when it starts, then
+   * shows the phase's teaching cell; in Free Practice he stands at ease. Presentation only: he
+   * is not a body, nothing can hit him and the simulation never sees him.
+   */
+  private drawYard(snap: RenderSnapshot): void {
+    if (!this.yardShown(snap)) {
+      this.liangSprite?.setVisible(false);
+      return;
+    }
+    const lesson = this.opts.yardLesson?.() ?? null;
+    const pose = lesson
+      ? liangPose(lesson.phase, snap.frame - lesson.since)
+      : { sheet: 'npc.ac-liang.teach' as const, cell: 0, x: LIANG_SPOT_X, walking: false };
+    const meta = this.assets.sheet(pose.sheet)?.sheet;
+    if (!meta || !this.art.has(pose.sheet)) {
+      this.liangSprite?.setVisible(false);
+      return;
+    }
+    if (!this.liangSprite) this.liangSprite = this.add.sprite(0, 0, pose.sheet, pose.cell);
+    const sp = this.liangSprite;
+    const z = FLOOR_TOP + 40;
+    sp.setVisible(true);
+    sp.setTexture(pose.sheet, pose.cell);
+    sp.setOrigin(0.5, meta.ground / meta.cell);
+    sp.setScale(meta.scale ?? 1);
+    sp.setFlipX(false);
+    sp.setPosition(pose.x, z);
+    sp.setDepth(this.depthAt(z));
+    this.gfx.fillStyle(0x000000, 0.25);
+    this.gfx.fillEllipse(pose.x, z, 100, 18);
   }
 
   /**

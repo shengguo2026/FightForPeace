@@ -1370,7 +1370,17 @@ export type LessonGoal =
   // M31c Stage 4 drill goals.
   | 'interrupt'
   | 'escape'
-  | 'breaker';
+  | 'breaker'
+  // M35a core goals (review 24 check 3), read from records the yard already keeps.
+  | 'depth'
+  | 'pickup'
+  | 'eat'
+  | 'aerial'
+  | 'low'
+  | 'ground'
+  | 'throw'
+  | 'weaponHit'
+  | 'technique';
 
 export interface LessonPhaseDef {
   goals: readonly LessonGoal[];
@@ -1392,6 +1402,12 @@ export interface LessonDef {
   meter: number;
   /** M21: the lesson's fixed hero (null: the hero chosen in the Academy). */
   hero?: string | null;
+  /** M35a (AC-5): a fixed short list of heroes (empty: the Academy's lesson heroes). */
+  heroes?: readonly string[];
+  /** M35a: the technique (action id) the `technique` goal reads. */
+  technique?: string | null;
+  /** M35a (AC-11): where a lesson without a drill runs (the yard; `mill`: the Lab corner). */
+  place?: 'yard' | 'mill' | null;
   /** M21 drill: a test room, corridor, or pair showcase with its partner (null: the yard). */
   drill?: {
     room: string | null;
@@ -1408,6 +1424,10 @@ export interface LessonDef {
 export interface AcademyRouteDef {
   id: string;
   name: string;
+  /** M35a (AC-6): false records the learning states but pays no Credits. */
+  credits?: boolean;
+  /** M35a (AC-5): a guest hero is offered in this package before the unlock (no Mastery). */
+  guestOnly?: boolean;
   lessons: readonly LessonDef[];
 }
 

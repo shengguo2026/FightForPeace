@@ -118,6 +118,17 @@ Motorbike, relay, winch, crane cargo, barriers, restraint, ferry horn, ropes, wa
 
 Five stingers under 3 s (checkpoint, repair, case recovered, branch, Luo dismounted) are cut from the ends of M02 and M03 and from M04, each with a caption. All files are levelled to −16 LUFS like the other scores (`tools/audio/build_medicineroad_score.py`). Truck, bike, case, seal, repair, barrier, sling, tow-chain and restraint sounds and the four ambience beds are coded and stay separate from the music; no music transient imitates a case, repair, barrier, sling or boss warning.
 
+## The Academy — Stone and Current
+
+**Musical family:** **Stone and Current**
+
+**Palette:** Plucked zither, a pipa-like lute, bamboo flute, a soft low reed, warm low strings, hand drums, wooden blocks and a small practice bell used only as a soft tone; no electronic pulse (the yard is timeless). Two figures answer each other: *Stone*, a low steady fifth on low strings and hand drum, like planted feet; *Current*, a four-note bamboo-flute figure rising like water over stones. Patience, attention and steady progress: no triumph, war drums, battle horns, boss tension, whistles, buzzers or timers, because the lessons have their own success and retry sounds. One sound for the whole place; no stage cue is reused in the Academy, and the Combat Lab and the Move Preview stay silent.
+
+1. **The Training Yard** (M01) — part 1 loops under the Academy screen, the Free Practice set-up and My Combos (with the AC-F01 loop's water and breeze); the part 2 swell under *The Yard Opens* and *Two Paths*; the sparse zither-and-drone stretch under every Demonstration.
+2. **Practice Rhythm** (M02) — the low section under Guided Practice, Free Practice and a finished lesson, the main section under the Independent Trial, the mastery section under the Mastery Goal; switched on four-bar boundaries so a new attempt never cuts a phrase.
+
+Both files read C major where F major was asked, and track at 99 and 104 BPM where 76 and 100 were asked; they still share a key, so they are kept as delivered and the cue definitions carry the tracked tempi (lessons C4, S2; `--shift` in the build script moves both together if F is wanted by ear). Seven stingers of 2 to 5 s (practised, certified, mastered, technique acquired, a soft try again, course opened, achievement) are cut from phrase ends of M02 and M01. All files are levelled to −16 LUFS like the other scores (`tools/audio/build_academy_score.py`). The practice bell, padded stick, mat and try-again tone are coded Academy sounds (`academysfx.ts`) and stay separate from the music.
+
 ## Stage 5 — The Bell Before Dawn
 
 **Musical family:** **The Warning Remembered**

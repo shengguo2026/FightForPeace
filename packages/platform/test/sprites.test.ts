@@ -16,7 +16,7 @@ import {
   weaponIndex,
 } from '@ffp/sim';
 import { AssetRegistry } from '../src/assets/registry';
-import { SpritePicker, WORKER_RUN_CELL, workerFlip } from '../src/assets/sprites';
+import { SpritePicker, WORKER_RUN_CELL, enemyArt, workerFlip } from '../src/assets/sprites';
 
 const reg = new AssetRegistry();
 const pick = new SpritePicker(reg);
@@ -49,8 +49,12 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
       'handwheel',
     ])
       expect(ids).toContain(`hero.${h}.sheet.${k}`);
-  for (const k of ['idle-walk', 'attack', 'react'])
+  for (const k of ['idle-walk', 'attack', 'react']) {
     expect(ids).toContain(`enemy.trainer.sheet.${k}`);
+    // M35a (AC-12): the Pressed Recruit's own key and the Sparring Partner's sheets.
+    expect(ids).toContain(`enemy.recruit.sheet.${k}`);
+    expect(ids).toContain(`enemy.sparring.sheet.${k}`);
+  }
   for (const p of ['workstaff', 'handwheel', 'sluiceboards', 'impact-hazard'])
     expect(ids).toContain(`prop.${p}`);
 });
@@ -183,11 +187,11 @@ function a(kit: NonNullable<ReturnType<typeof kitOf>>, id: string) {
   return kit.actions.find((x) => x.id === id)!;
 }
 
-test('the training dummy uses the recruit sheets', () => {
+test('the training dummy is drawn as the Sparring Partner (M35a, AC-12)', () => {
   const w = createWorld(1, { dummies: 1 });
   const d = w.bodies.find((b) => b.team === 'enemy')!;
   expect(ENEMIES[d.hero]!.id).toBe('trainer');
-  expect(pick.fighter(d, 0)!.sheet).toBe('enemy.trainer.sheet.idle-walk');
+  expect(pick.fighter(d, 0)!.sheet).toBe('enemy.sparring.sheet.idle-walk');
   for (const state of Object.values(MoveState)) {
     d.state = state;
     d.action = state === MoveState.Attack ? 0 : -1;
@@ -316,7 +320,7 @@ test('an enemy walks on its own walk sheet once delivered, else on its idle-walk
     ['reaver', 'reaver'],
     ['saboteur', 'saboteur'],
     ['signalman', 'signalman'],
-    ['recruit', 'trainer'],
+    ['recruit', 'recruit'],
   ] as const) {
     const own = reg.sheet(`enemy.${art}.sheet.walk`) ? 'walk' : 'idle-walk';
     const cells = new Set<number>();
@@ -360,7 +364,7 @@ test('a fleeing enemy is drawn running the way it moves (Stage 1 and Stage 2 exi
     return pick.fighter(f, 0);
   };
   // M22: the Pressed Recruit's six-pose flee run (S1W01) replaces its two Stage 1 cells.
-  expect(flee('recruit')?.sheet).toBe('enemy.trainer.sheet.flee');
+  expect(flee('recruit')?.sheet).toBe('enemy.recruit.sheet.flee');
   expect(flee('recruit')?.drawnLeft).toBeFalsy();
   for (const id of ['npc.worker-a.run', 'npc.worker-b.run'])
     expect(reg.sheet(id)?.sheet.cells.filter(Boolean)).toHaveLength(6);
@@ -454,7 +458,7 @@ test('every enemy kit and variant has approved sheets', () => {
       // M33a: the Reedwater civilians, witnesses and Council team (npc.rw-* sheets).
       if (k.id.startsWith('rw-'))
         return !reg.sheet(`npc.${k.id}.walk`) && !reg.sheet('npc.rw-council');
-      const art = k.id === 'recruit' ? 'trainer' : (k.art ?? k.id);
+      const art = enemyArt(k.id, k.art);
       return !sheets.has(`enemy.${art}`);
     })
     .map((k) => k.id);

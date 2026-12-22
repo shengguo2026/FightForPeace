@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openAcademy } from './academy';
 
 test.describe.configure({ timeout: 120_000 });
 
@@ -197,7 +198,7 @@ test('an Academy lesson follows the current bindings and devices, and certifies'
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('village')).toBeVisible();
 
-  await page.getByTestId('menu-academy').click();
+  await openAcademy(page);
   await expect(page.getByTestId('academy')).toBeVisible();
   await page.getByTestId('lesson-chain').click();
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'lesson');
@@ -230,7 +231,7 @@ test('the move lesson is certified by moving, jumping and dashing, and pays once
   page,
 }) => {
   await open(page);
-  await page.getByTestId('menu-academy').click();
+  await openAcademy(page);
   await page.getByTestId('lesson-move').click();
   await expect(page.getByTestId('lesson-phase')).toHaveAttribute('data-phase', 'guided');
   // Goal-driven: each input is repeated until the lesson ticks it off (or the phase moves
@@ -286,7 +287,7 @@ test('the move lesson is certified by moving, jumping and dashing, and pays once
 
 test('Free Practice records a combo into My Combos, which plays it back', async ({ page }) => {
   await open(page);
-  await page.getByTestId('menu-academy').click();
+  await openAcademy(page);
   await page.getByTestId('academy-practice').click();
   await page.getByTestId('practice-start').click();
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'practice');
@@ -438,7 +439,7 @@ test('the Guide control cards follow a rebinding, and M11 text is translated', a
 
 test('Cheat Practice and technique trials are labelled and never pay', async ({ page }) => {
   await open(page);
-  await page.getByTestId('menu-academy').click();
+  await openAcademy(page);
   await page.getByTestId('academy-practice').click();
   await page.getByTestId('trial-skybreak-column').click();
   await expect(page.getByTestId('trial-skybreak-column')).toContainText('✓');

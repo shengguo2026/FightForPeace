@@ -1532,14 +1532,23 @@ export class Shell {
   }
 
   /** A lesson state was reached: say so, with the Credits it paid. */
-  announceLesson(state: string, credits: number): void {
+  announceLesson(state: string, credits: number, pays = true): void {
     const key =
       state === 'mastered'
-        ? 'lesson.mastered'
+        ? pays
+          ? 'lesson.mastered'
+          : 'm35.masteredNoCredits'
         : state === 'certified'
-          ? 'lesson.certified'
+          ? pays
+            ? 'lesson.certified'
+            : 'm35.certifiedNoCredits'
           : 'lesson.practiced';
     this.showToast(t(key, { n: credits }));
+  }
+
+  /** M35a (AC-5): a guest hero before her unlock reached the Mastery Goal (held at Certified). */
+  announceLessonHeld(hero: string): void {
+    this.showToast(t('m35.guestHeld', { hero: heroName(hero) }));
   }
 
   /** The default name of the n-th saved combo. */

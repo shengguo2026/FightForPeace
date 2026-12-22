@@ -1,6 +1,62 @@
 {
   "version": 2,
   "assets": {
+    "bg.academy.yard.far": {
+      "url": "art/bg-ac-yard-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/academy/ENV-AC-YARD-FAR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.academy.yard.fg": {
+      "url": "art/bg-ac-yard-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 997,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/academy/ENV-AC-YARD-FG_v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.academy.yard.floor": {
+      "url": "art/bg-ac-yard-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/academy/ENV-AC-YARD-FLOOR.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "bg.academy.yard.mid": {
+      "url": "art/bg-ac-yard-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 374,
+        "bottom": 740,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/academy/ENV-AC-YARD-MID.png",
+        "tool": "Codex image generation"
+      }
+    },
     "bg.medicineroad.beacon.far": {
       "url": "art/bg-mr-beacon-far.webp",
       "layer": {
@@ -3302,6 +3358,21 @@
       "provenance": {
         "source": "environments/storm/ENV-TURNOUT-MID.png",
         "tool": "Codex image generation"
+      }
+    },
+    "cine.academy.title-loop": {
+      "url": "media/cine/ac-f01-loop.mp4",
+      "video": {
+        "mp4": "media/cine/ac-f01-loop.mp4",
+        "ms": 7978,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/academy/AC-F01-training-yard-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
       }
     },
     "cine.medicine-road.f01": {
@@ -18529,6 +18600,247 @@
         "edits": "75 %"
       }
     },
+    "enemy.recruit.sheet.attack": {
+      "url": "art/trainer-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 46,
+            "x1": 286,
+            "foot": 355
+          },
+          {
+            "x0": 68,
+            "y0": 116,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 114,
+            "x1": 313,
+            "foot": 355
+          },
+          {
+            "x0": 69,
+            "y0": 112,
+            "x1": 316,
+            "foot": 355
+          },
+          {
+            "x0": 19,
+            "y0": 113,
+            "x1": 366,
+            "foot": 355
+          },
+          {
+            "x0": 75,
+            "y0": 122,
+            "x1": 308,
+            "foot": 354
+          }
+        ]
+      }
+    },
+    "enemy.recruit.sheet.exit": {
+      "url": "art/trainer-exit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 83,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 74,
+            "y0": 80,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 122,
+            "x1": 276,
+            "foot": 355
+          },
+          {
+            "x0": 62,
+            "y0": 90,
+            "x1": 323,
+            "foot": 355
+          },
+          {
+            "x0": 82,
+            "y0": 74,
+            "x1": 303,
+            "foot": 355
+          },
+          {
+            "x0": 84,
+            "y0": 142,
+            "x1": 301,
+            "foot": 355
+          }
+        ]
+      }
+    },
+    "enemy.recruit.sheet.flee": {
+      "url": "art/trainer-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 58,
+            "y0": 64,
+            "x1": 301,
+            "foot": 360
+          },
+          {
+            "x0": 82,
+            "y0": 55,
+            "x1": 257,
+            "foot": 360
+          },
+          {
+            "x0": 38,
+            "y0": 45,
+            "x1": 325,
+            "foot": 306
+          },
+          {
+            "x0": 41,
+            "y0": 65,
+            "x1": 323,
+            "foot": 361
+          },
+          {
+            "x0": 80,
+            "y0": 55,
+            "x1": 257,
+            "foot": 361
+          },
+          {
+            "x0": 37,
+            "y0": 47,
+            "x1": 342,
+            "foot": 304
+          }
+        ],
+        "scale": 1.0
+      },
+      "provenance": {
+        "source": "enemies/recruit/ENM-RECRUIT-FLEE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "enemy.recruit.sheet.idle-walk": {
+      "url": "art/trainer-idle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 355,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 54,
+            "x1": 278,
+            "foot": 355
+          },
+          {
+            "x0": 107,
+            "y0": 61,
+            "x1": 278,
+            "foot": 355
+          },
+          {
+            "x0": 88,
+            "y0": 63,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 59,
+            "x1": 276,
+            "foot": 355
+          },
+          {
+            "x0": 85,
+            "y0": 70,
+            "x1": 301,
+            "foot": 355
+          },
+          {
+            "x0": 112,
+            "y0": 54,
+            "x1": 274,
+            "foot": 354
+          }
+        ]
+      }
+    },
+    "enemy.recruit.sheet.react": {
+      "url": "art/trainer-react.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 80,
+            "y0": 64,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 101,
+            "x1": 285,
+            "foot": 355
+          },
+          {
+            "x0": 40,
+            "y0": 82,
+            "x1": 344,
+            "foot": 315
+          },
+          {
+            "x0": 12,
+            "y0": 258,
+            "x1": 373,
+            "foot": 354
+          },
+          {
+            "x0": 61,
+            "y0": 203,
+            "x1": 323,
+            "foot": 355
+          },
+          {
+            "x0": 87,
+            "y0": 144,
+            "x1": 297,
+            "foot": 354
+          }
+        ]
+      }
+    },
     "enemy.relaylt.sheet.attack": {
       "url": "art/relaylt-attack.webp",
       "sheet": {
@@ -23132,6 +23444,266 @@
       },
       "provenance": {
         "source": "enemies/soren/ENM-SOREN-WITHDRAW.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.sparring.sheet.attack": {
+      "url": "art/sparring-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 10,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 54,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 51,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 56,
+            "y0": 63,
+            "x1": 328,
+            "foot": 354
+          },
+          {
+            "x0": 22,
+            "y0": 63,
+            "x1": 361,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 53,
+            "x1": 291,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "npcs/NPC-AC-PARTNER-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.sparring.sheet.exit": {
+      "url": "art/sparring-exit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 111,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 97,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 63,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 63,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 53,
+            "y0": 124,
+            "x1": 331,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "npcs/NPC-AC-PARTNER-EXIT_v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.sparring.sheet.flee": {
+      "url": "art/sparring-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 61,
+            "y0": 54,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 37,
+            "x1": 318,
+            "foot": 327
+          },
+          {
+            "x0": 120,
+            "y0": 54,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 57,
+            "y0": 52,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 41,
+            "x1": 335,
+            "foot": 327
+          },
+          {
+            "x0": 123,
+            "y0": 51,
+            "x1": 330,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "npcs/NPC-AC-PARTNER-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.sparring.sheet.idle-walk": {
+      "url": "art/sparring-idle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 54,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 61,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 58,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 50,
+            "x1": 332,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 58,
+            "x1": 308,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 50,
+            "x1": 359,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "npcs/NPC-AC-PARTNER-IDLE-WALK_v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.sparring.sheet.react": {
+      "url": "art/sparring-react.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 54,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 84,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 34,
+            "y0": 48,
+            "x1": 349,
+            "foot": 307
+          },
+          {
+            "x0": 39,
+            "y0": 220,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 32,
+            "y0": 186,
+            "x1": 351,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 111,
+            "x1": 297,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "npcs/NPC-AC-PARTNER-REACT.png",
         "tool": "Codex image generation"
       }
     },
@@ -68621,6 +69193,149 @@
         "tool": "Codex image generation"
       }
     },
+    "mus.academy.practice-rhythm.low": {
+      "url": "media/music/ac-practice-rhythm-low.mp3",
+      "audio": {
+        "ms": 36931
+      },
+      "provenance": {
+        "source": "music/academy/02_Practice Rhythm.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 8.081 s, the bar before blended into the last bar; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.practice-rhythm.main": {
+      "url": "media/music/ac-practice-rhythm-main.mp3",
+      "audio": {
+        "ms": 36827
+      },
+      "provenance": {
+        "source": "music/academy/02_Practice Rhythm.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 60.035 s, the bar before blended into the last bar; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.practice-rhythm.mastery": {
+      "url": "media/music/ac-practice-rhythm-mastery.mp3",
+      "audio": {
+        "ms": 37245
+      },
+      "provenance": {
+        "source": "music/academy/02_Practice Rhythm.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 125.434 s, the bar before blended into the last bar; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.sting.achievement": {
+      "url": "media/music/ac-sting-achievement.mp3",
+      "audio": {
+        "ms": 4849
+      },
+      "provenance": {
+        "source": "music/academy/01_The Training Yard.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 99 BPM from the onset at 154.865 s, under 4.9 s, faded; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.sting.certified": {
+      "url": "media/music/ac-sting-certified.mp3",
+      "audio": {
+        "ms": 4660
+      },
+      "provenance": {
+        "source": "music/academy/02_Practice Rhythm.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 103 BPM from the onset at 99.753 s, under 4.8 s, faded; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.sting.course": {
+      "url": "media/music/ac-sting-course.mp3",
+      "audio": {
+        "ms": 4848
+      },
+      "provenance": {
+        "source": "music/academy/01_The Training Yard.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 99 BPM from the onset at 40.867 s, under 4.9 s, faded; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.sting.mastered": {
+      "url": "media/music/ac-sting-mastered.mp3",
+      "audio": {
+        "ms": 4660
+      },
+      "provenance": {
+        "source": "music/academy/02_Practice Rhythm.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 103 BPM from the onset at 166.034 s, under 4.8 s, faded; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.sting.practised": {
+      "url": "media/music/ac-sting-practised.mp3",
+      "audio": {
+        "ms": 4660
+      },
+      "provenance": {
+        "source": "music/academy/02_Practice Rhythm.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 103 BPM from the onset at 47.903 s, under 4.8 s, faded; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.sting.retry": {
+      "url": "media/music/ac-sting-retry.mp3",
+      "audio": {
+        "ms": 2330
+      },
+      "provenance": {
+        "source": "music/academy/02_Practice Rhythm.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 103 BPM from the onset at 30.883 s, under 2.5 s, faded, -6 dB; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.sting.technique": {
+      "url": "media/music/ac-sting-technique.mp3",
+      "audio": {
+        "ms": 4660
+      },
+      "provenance": {
+        "source": "music/academy/02_Practice Rhythm.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 103 BPM from the onset at 149.734 s, under 4.8 s, faded; +1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.training-yard.demo": {
+      "url": "media/music/ac-training-yard-demo.mp3",
+      "audio": {
+        "ms": 19400
+      },
+      "provenance": {
+        "source": "music/academy/01_The Training Yard.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 88.468 s, the bar before blended into the last bar; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.training-yard.menu": {
+      "url": "media/music/ac-training-yard-menu.mp3",
+      "audio": {
+        "ms": 37999
+      },
+      "provenance": {
+        "source": "music/academy/01_The Training Yard.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 20.468 s, the bar before blended into the last bar; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.academy.training-yard.story": {
+      "url": "media/music/ac-training-yard-story.mp3",
+      "audio": {
+        "ms": 38638
+      },
+      "provenance": {
+        "source": "music/academy/01_The Training Yard.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 110.272 s, faded out; +1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.medicine-road.dawn-dispatch.brief": {
       "url": "media/music/mr-dawn-dispatch-brief.mp3",
       "audio": {
@@ -70269,6 +70984,112 @@
         "source": "music/storm/04A_The Storm Jackal_Recovery Hook.mp3",
         "tool": "Google Flow Music (Lyria)",
         "edits": "32 bars from 12.26 s, the bar before blended into the last bar; +1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "npc.ac-liang.teach": {
+      "url": "art/npc-ac-liang-teach.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 127,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 54,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 73,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 61,
+            "x1": 344,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 75,
+            "x1": 310,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 55,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 0.957
+      },
+      "provenance": {
+        "source": "npcs/NPC-AC-LIANG-TEACH_v2.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "npc.ac-liang.walk": {
+      "url": "art/npc-ac-liang-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 121,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 147,
+            "y0": 54,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 54,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 54,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 54,
+            "x1": 273,
+            "foot": 354
+          }
+        ],
+        "scale": 0.957
+      },
+      "provenance": {
+        "source": "npcs/NPC-AC-LIANG-WALK.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "npc.mr-baijing": {
@@ -78218,6 +79039,41 @@
             "foot": 264
           }
         ]
+      }
+    },
+    "story.academy.f01-start": {
+      "url": "art/shell/ac-f01-start.webp",
+      "provenance": {
+        "source": "story/academy/AC-F01-training-yard-title-loop-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.academy.w01": {
+      "url": "art/shell/ac-w01.webp",
+      "provenance": {
+        "source": "story/academy/AC-W01-the-yard-opens-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.academy.w01-end": {
+      "url": "art/shell/ac-w01-end.webp",
+      "provenance": {
+        "source": "story/academy/AC-W01-the-yard-opens-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.academy.w02": {
+      "url": "art/shell/ac-w02.webp",
+      "provenance": {
+        "source": "story/academy/AC-W02-two-paths-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.academy.w02-end": {
+      "url": "art/shell/ac-w02-end.webp",
+      "provenance": {
+        "source": "story/academy/AC-W02-two-paths-end-v1.png",
+        "tool": "Codex image generation"
       }
     },
     "story.medicine-road.bl01": {

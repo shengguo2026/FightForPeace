@@ -31,6 +31,9 @@ import {
   medicineRoadAmbience,
   CASSIAN_PHASE_STATES,
   REEDWATER_BEAT_LINES,
+  ACADEMY_MENU_MUSIC,
+  academyLessonMusic,
+  type AcademyPhase,
 } from '@ffp/platform';
 import {
   ARENAS,
@@ -64,7 +67,12 @@ export interface MusicContext {
    * the picked mission from its set-up to its briefing), if any.
    */
   menuStage?: string | null;
+  /** M35a: the phase of the Academy lesson on screen (its Practice Rhythm state), if any. */
+  lessonPhase?: AcademyPhase | null;
 }
+
+/** M35a (plan decision 10): the Academy's menus play *The Training Yard* part 1. */
+const ACADEMY_MENUS: ReadonlySet<Screen> = new Set(['academy', 'practiceSetup', 'combos']);
 
 /** M33c: the menus of a mission, from its case page to its readiness screen. */
 const MISSION_MENUS: ReadonlySet<Screen> = new Set([
@@ -84,8 +92,11 @@ export const labListen = signal<{ cue: string; state: string } | null>(null);
 /** M34a: the ambience bed the Lab's Medicine Road panel is listening to. */
 export const labAmbience = signal<string | null>(null);
 
-/** Screens with no score of their own (the Lab and Academy drills stay quiet). */
-const QUIET: ReadonlySet<Screen> = new Set(['lab', 'lesson', 'practice', 'preview', 'boot']);
+/**
+ * Screens with no score of their own: the Lab and the Move Preview stay quiet. M35a: lessons
+ * and Free Practice play the Academy score (plan decision 10).
+ */
+const QUIET: ReadonlySet<Screen> = new Set(['lab', 'preview', 'boot']);
 
 /** M22: the Stage 2 area of the room or corridor the world is in (null: none). */
 export function stage2Area(world: World): string | null {
@@ -246,6 +257,10 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   const screen = c.screen === 'settings' ? c.settingsFrom : c.screen;
   if (screen === 'lab' && labListen.value) return labListen.value;
   if (QUIET.has(screen)) return null;
+  // M35a: the Academy's score (Stone and Current): menus, lesson phases, Free Practice.
+  if (ACADEMY_MENUS.has(screen)) return ACADEMY_MENU_MUSIC;
+  if (screen === 'lesson') return academyLessonMusic(c.lessonPhase ?? 'guided');
+  if (screen === 'practice') return academyLessonMusic('practice');
   // M21: the Museum's Music page plays the chosen cue and state.
   if (screen === 'museum' && museumListen.value) return museumListen.value;
   // M32c: the F01 title loop carries its own approved sound, so the title music rests while
