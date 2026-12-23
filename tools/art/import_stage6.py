@@ -442,6 +442,29 @@ STOPPED_LOOP = ["robot.crawler.loop", "robot.lifter.loop", "robot.carrier.loop",
 LOAD_SCALE = 0.42
 
 
+# Guo 2026-12-23: the approved courier walk (#136, Codex) is drawn about 65 % lighter than his idle
+# (mean RGB 88/76/73 against 54/50/46; every other role's walk is within 10 %), so he flashed
+# light and dark as he started and stopped walking. Its colours are matched to the idle's at
+# import (per channel, mean and spread of the opaque pixels); the drawing is unchanged.
+TONE_MATCH = {"enemy.courier.sheet.walk": "enemy.courier.sheet.idle"}
+
+
+def match_tone(path: Path, ref: Path) -> None:
+    """Matches the opaque pixels' colours of the sheet at `path` to `ref` (in place)."""
+    from PIL import ImageStat
+
+    img = Image.open(path).convert("RGBA")
+    base = Image.open(ref).convert("RGBA")
+    a, b = ImageStat.Stat(img.convert("RGB"), img.split()[3]), ImageStat.Stat(base.convert("RGB"), base.split()[3])
+    bands = []
+    for i, band in enumerate(img.split()[:3]):
+        k = b.stddev[i] / max(1e-6, a.stddev[i])
+        off = b.mean[i] - a.mean[i] * k
+        bands.append(band.point(lambda v, k=k, off=off: max(0, min(255, round(v * k + off)))))
+    out = Image.merge("RGBA", (*bands, img.split()[3]))
+    out.save(path, "WEBP", quality=import_art.WEBP_QUALITY, alpha_quality=90, method=6)
+
+
 def import_m36c(base: Path, assets: dict) -> list[str]:
     prov = import_stage2.provenance
     missing: list[str] = []
@@ -462,9 +485,11 @@ def import_m36c(base: Path, assets: dict) -> list[str]:
             # all share the idle's scale (W2); the ratio is printed for the line-up check. Only the
             # upright cells (walk, carry) must read 1.0 +/- 3 %; crouches and leans read lower.
             e["sheet"]["scale"] = scale
+            if key in TONE_MATCH:
+                match_tone(PUBLIC / "art" / f"{name_of(key)}.webp", PUBLIC / "art" / f"{name_of(TONE_MATCH[key])}.webp")
             note = "" if abs(ratio - 1) <= 0.03 else " (not upright: compare in the line-up)"
             print(f"{key}: cell {cell} at the idle's scale {ratio:.3f} x idle{note}")
-            assets[key] = prov(e, rel)
+            assets[key] = prov(e, rel, edits="colours matched to the idle sheet (Guo 2026-12-23)" if key in TONE_MATCH else None)
         for suffix in mounts:
             rel = f"enemies/{folder}/{prefix}-{suffix}.png"
             if not (base / rel).exists():

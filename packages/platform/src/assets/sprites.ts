@@ -2394,6 +2394,12 @@ export class SpritePicker {
       const n = Math.floor(((boss.shiftFrames - boss.shift) * 6) / Math.max(1, boss.shiftFrames));
       return s('shield-break', Math.max(0, Math.min(5, n)));
     }
+    // Guo 2026-12-23: a Stagger Break draws his body stagger (HIT 1) whatever he was doing; the
+    // shared boss rule asks for a STAGGER sheet he does not have, so he vanished in it.
+    const down = f.state === MoveState.Launched || f.state === MoveState.Down;
+    if (boss && boss.stagger > 0 && !down) return s('hit', f.state === MoveState.GetUp ? 3 : 1);
+    // Into Cut the Line he pulls the earpiece (LINE 0) instead of the shield idle.
+    if (boss && boss.shift > 0 && phase === 1) return s('line', 0);
     if (r) {
       if (r.tossAt >= 0 && now - r.tossAt < BRANDT.toss) return s('recover', 3);
       if (phase === 2 && r.line >= 0 && now - r.line < BRANDT.order) return s('line', 0);

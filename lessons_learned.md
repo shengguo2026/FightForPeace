@@ -1153,3 +1153,15 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** the test waits until he is back; the checkpoint stays the room's start (the pre-boss state the plan asks for).
 - **Rule:** after a restore, wait for the state to return instead of reading it at once.
 
+
+### AM4 · A shared boss rule asked for a sheet this boss does not have
+
+- **What happened (Guo, M36d test):** Brandt sometimes flashed and vanished after a hit. When a Stagger Break landed while he was attacking, the shared boss rule asked for a STAGGER sheet; he has none, so the picker returned nothing and the sprite was hidden. The state-by-state test never set the stagger bar, so it missed this.
+- **Fix:** his own picker draws his body-hit pose during any stagger; a test checks every state in every phase with the stagger bar set.
+- **Rule:** a boss with his own picker answers every shared boss condition (stagger, phase shift) himself, and the picture tests sweep those conditions too, not only the move states.
+
+### AM5 · An approved sheet can be drawn in a different tone from its siblings
+
+- **What happened (Guo, M36d test):** the Courier turned lighter whenever he walked. His approved walk sheet was drawn about 65 % lighter than his idle (every other role's walk is within 10 %).
+- **Fix:** the Stage 6 import matches the walk sheet's colours to the idle's (mean and spread per channel); the drawing is unchanged and the manifest notes the edit.
+- **Rule:** when importing a role's sheets, compare their average colour with the idle, not only their height.

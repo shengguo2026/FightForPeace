@@ -167,3 +167,19 @@ test('Leverage Retained LR01 carries his portrait line', () => {
   const lr01 = shots.find((s) => s.id?.endsWith('lr01'))!;
   expect(lr01.portraits).toEqual(['brandt']);
 });
+
+test('Guo 2026-12-23: in a Stagger Break he draws his stagger in every state, never nothing', () => {
+  for (const phase of [0, 1, 2]) {
+    for (const state of Object.values(MoveState).filter(
+      (v) => typeof v === 'number',
+    ) as MoveState[]) {
+      const f = brandt();
+      f.state = state;
+      f.stateFrame = 3;
+      f.action = state === MoveState.Attack ? 0 : f.action;
+      const s = drawn(f, view(phase, { stagger: 40 }));
+      if (state !== MoveState.Launched && state !== MoveState.Down)
+        expect(s.sheet).toBe('enemy.brandt.sheet.hit');
+    }
+  }
+});

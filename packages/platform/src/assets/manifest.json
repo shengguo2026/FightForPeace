@@ -10726,7 +10726,8 @@
       },
       "provenance": {
         "source": "enemies/courier/ENM-COURIER-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "colours matched to the idle sheet (Guo 2026-12-23)"
       }
     },
     "enemy.enforcer.sheet.armor": {

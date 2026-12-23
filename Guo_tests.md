@@ -3673,3 +3673,8 @@ Open `http://localhost:5173/?lab`. If Vite prints another port than 5173, use th
 16. **Earlier content unchanged:** an M36c room (for example the robot bay) and Luo Jian's room look and play as before.
 
 Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+### M36d fixes after Guo's first test (2026-12-23)
+
+17. **Courier colour:** open *M36 Lab: The Yard after the Pursuit* and watch a Courier start and stop walking. His jacket and trousers stay the same dark tone; he no longer turns lighter while walking.
+18. **Brandt never vanishes:** fight *Brandt, the Whole Fight* and land combos until his Stagger bar breaks. He shows his hit pose for the whole stagger, even when it lands during one of his attacks; he no longer flashes and disappears.
