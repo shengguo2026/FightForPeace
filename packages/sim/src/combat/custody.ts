@@ -339,7 +339,14 @@ function spawnTeam(world: World, c: CustodyRec): void {
 
 /** The custody team's bodies (they walk instead of any AI). */
 export function custodyActor(world: World, f: Fighter): boolean {
-  return !!world.m33?.custody.some((c) => c.officer === f.id || c.medic === f.id);
+  // Guo 2026-12-23 (M36e): a handed-off target is walked out by the team, never by its own AI
+  // (Brandt's extraction run took over the walk: he ran ahead and walked backwards).
+  return !!world.m33?.custody.some(
+    (c) =>
+      c.officer === f.id ||
+      c.medic === f.id ||
+      (c.id === f.id && c.state === CustodyState.HandedOff),
+  );
 }
 
 function stepToward(f: Fighter, x: number, z: number, sp: number): boolean {

@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 4,
   "rulesHash": 2584583755,
-  "contentHash": 3618698546,
+  "contentHash": 2170320830,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-courses": 1542080906,
@@ -1810,7 +1810,9 @@
     "npc.s6-portraits": "npcs/NPC-S6-PORTRAITS.png",
     "npc.s6-tang": "npcs/NPC-S6-TANG.png",
     "npc.s6-tang.walk": "npcs/NPC-S6-TANG-WALK.png",
+    "npc.s6-techa.idle": "npcs/NPC-S6-CAST.png",
     "npc.s6-techa.walk": "npcs/NPC-S6-TECHA-WALK.png",
+    "npc.s6-techb.idle": "npcs/NPC-S6-CAST.png",
     "npc.s6-techb.walk": "npcs/NPC-S6-TECHB-WALK.png",
     "npc.s6-yao": "npcs/NPC-S6-YAO.png",
     "npc.s6-yao.walk": "npcs/NPC-S6-YAO-WALK.png",

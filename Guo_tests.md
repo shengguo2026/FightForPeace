@@ -3736,3 +3736,17 @@ Open `http://localhost:5173/` for the game (your profile needs a Stage 5 clear) 
 23. **Earlier content unchanged:** a Stage 5 beat, a Medicine Road beat and the M36d Brandt Lab rooms look and play as before.
 
 Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+### Re-test after the first findings (Guo 2026-12-23)
+
+Pull the branch again (`git pull origin claude/project-thread-vh9737`, then `pnpm install` and `pnpm dev`).
+
+1. **Get Ready screen:** start Stage 6, then Stages 2 to 5, *Storm over Qinglan*, Reedwater and the Medicine Road up to Get Ready: each shows its own briefing place (Stage 1 still the village path with the elder), and the briefing and Get Ready play that stage's briefing music, not the village music.
+2. **Courier pursuit:** let an escort finish his screen: he rides off on his bike instead of standing beside it and sliding. After the last gate your hero stands beside the parked bike picture, not a grey placeholder.
+3. **Technicians:** in the robot bay and the concourse, the two technicians waiting for the area to be safe stand still (their standing picture) and walk only once the area is safe.
+4. **Brandt's shield:** break his shield before his Health reaches the phase line: he fights on with the baton and never holds a second shield.
+5. ***The Line Is Cut*:** the lines are spoken (Settings → voice on); **T** steps, **S** pauses, **Esc** or **Skip** shows the recap, **Continue** goes back to the fight.
+6. **The run to the gate:** in Phase 3 his legs move while he runs for the gate.
+7. **After the capture:** the officer and Deng Hao walk him out; he faces the way he walks and stays with them.
+8. **The recovered order:** once it is examined it is gone from the ground.
+

@@ -66,6 +66,13 @@ test('Stage 6: the launch, Morning of Renewal, the briefing, the district, the e
   await page.keyboard.press('Escape');
   await page.getByTestId('briefing-continue').click();
   await expect(page.getByTestId('ready')).toBeVisible();
+  // Guo 2026-12-23: the readiness screen shows Stage 6's own briefing room and plays its music,
+  // not Stage 1's village path and the village title music.
+  await expect(page.getByTestId('ready')).toHaveAttribute('style', /s6-brief/);
+  await page.waitForFunction(() => {
+    const m = window.__ffp!.media.state().music;
+    return m?.cue === 'mus.stage6.renewal-in-motion' && m.state === 'brief';
+  });
   await page.getByTestId('ready-start').click();
 
   // The run starts in the Renewal District with the five-asset strip.
@@ -79,6 +86,21 @@ test('Stage 6: the launch, Morning of Renewal, the briefing, the district, the e
   ).toHaveCount(5);
   await expect(page.getByTestId('hud-stage6-bridge')).toHaveAttribute('data-state', '0');
   await page.screenshot({ path: 'test-results/m36e-district.png' });
+
+  // Guo 2026-12-23: in a story run *The Line Is Cut* answers its keys and buttons (next, the
+  // pause, Escape to skip, then the recap's Continue) while it holds the fight.
+  await page.evaluate(() => window.__ffp!.revealNow());
+  await expect(page.getByTestId('s6-reveal-still')).toBeVisible();
+  const held = await page.evaluate(() => window.__ffp!.frame());
+  await page.keyboard.press('KeyT');
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.__ffp!.frame())).toBe(held);
+  await expect(page.getByTestId('pause-menu')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('s6-recap')).toBeVisible();
+  await page.getByTestId('s6-recap-continue').click();
+  await expect(page.getByTestId('s6-recap')).toHaveCount(0);
+  await page.waitForFunction((f) => window.__ffp!.frame() > f + 30, held, { timeout: 30_000 });
 
   // The clear: Leverage Retained, then the results with the five assets.
   await page.evaluate(() => window.__ffp!.shell.finishStage());

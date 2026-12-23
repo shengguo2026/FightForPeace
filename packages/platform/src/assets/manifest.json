@@ -80034,6 +80034,29 @@
         "edits": "75 %"
       }
     },
+    "npc.s6-techa.idle": {
+      "url": "art/npc-s6-techa-idle.webp",
+      "sheet": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 147,
+            "y0": 57,
+            "x1": 238,
+            "foot": 354
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "npcs/NPC-S6-CAST.png",
+        "tool": "Google Flow (cast sheet)",
+        "edits": "figure cut from the cast sheet, fitted to the walk sheet's height, colours matched to the walk sheet"
+      }
+    },
     "npc.s6-techa.walk": {
       "url": "art/npc-s6-techa-walk.webp",
       "sheet": {
@@ -80085,6 +80108,29 @@
         "source": "npcs/NPC-S6-TECHA-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
+      }
+    },
+    "npc.s6-techb.idle": {
+      "url": "art/npc-s6-techb-idle.webp",
+      "sheet": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 147,
+            "y0": 57,
+            "x1": 238,
+            "foot": 354
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "npcs/NPC-S6-CAST.png",
+        "tool": "Google Flow (cast sheet)",
+        "edits": "figure cut from the cast sheet, fitted to the walk sheet's height, colours matched to the walk sheet"
       }
     },
     "npc.s6-techb.walk": {

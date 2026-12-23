@@ -190,6 +190,14 @@ export function brandtFrame(world: World, f: Fighter): void {
   }
   if (r.chain === ChainState.Armed && world.frame > r.chainUntil) expire(world, r);
   const c = custodyRecord(world, f.id);
+  // Guo 2026-12-23 (M36e): beaten in Cut the Line before the reveal's calm frame, he no longer
+  // walks on by his own step (it used to play the reveal from there); the reveal is still due,
+  // once nothing hostile is under way.
+  const b = world.encounter?.boss;
+  if (r.reveal < 0 && b?.phase === 2 && c && c.state !== CustodyState.Combatant && calm(world)) {
+    r.reveal = world.frame;
+    log(world, r, BrandtEvent.Reveal);
+  }
   if (r.chain === ChainState.Set && c && c.state !== CustodyState.Combatant) {
     r.chain = ChainState.Complete;
     log(world, r, BrandtEvent.ChainComplete, 0, r.setBy);

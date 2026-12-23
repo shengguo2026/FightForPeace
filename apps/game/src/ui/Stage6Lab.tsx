@@ -19,6 +19,7 @@ import { Cinematic } from '../media/Cinematic';
 import { labAmbience, labListen } from '../media/director';
 import { Stage6Briefing } from '../shell/screens/Stage6Briefing';
 import { t, type TextId } from '../text/i18n';
+import type { VoiceSettings } from '../media/narration';
 import type { PlayerView } from './labState';
 
 /** M36b: the solar yard's pressure toggle (true: the attackers prepared it, the jammer stands). */
@@ -30,6 +31,11 @@ export const s6LabHooks: {
   armChain: () => void;
   restoreMarshal: () => void;
   endReveal: () => void;
+  /**
+   * Guo 2026-12-23 (M36e): the profile's voice settings in a story run (the reveal's lines
+   * are spoken like every other cinematic's); undefined in the Lab.
+   */
+  voice: () => VoiceSettings | undefined;
   brandt: () => {
     chain: number;
     extract: number;
@@ -41,6 +47,7 @@ export const s6LabHooks: {
   armChain: () => {},
   restoreMarshal: () => {},
   endReveal: () => {},
+  voice: () => undefined,
   brandt: () => null,
 };
 
@@ -309,6 +316,7 @@ export function Stage6Screen({ players }: { players: PlayerView[] }) {
           speakerLabels={true}
           ctx={ctx}
           testId="s6-reveal"
+          {...(s6LabHooks.voice() ? { voice: s6LabHooks.voice()! } : {})}
           overlay={evidenceOverlay}
           onSkipped={() => void (reveal.value = 'recap')}
           onDone={() => {

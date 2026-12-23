@@ -1191,3 +1191,21 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Rule:** write player-facing verbs that cannot be read as an input instruction (press, hold, tap) only where
   they are one.
 
+
+### AM9 · Every stage-specific screen needs a per-stage check, not a fallback
+
+- **What happened (Guo, M36e test):** the Get Ready screen showed Stage 1's village path with the elder for Stage 6, and for every stage except Reedwater and the Medicine Road; the briefing and Get Ready screens also played the village title music instead of the picked stage's. Each stage had added its own exception to a Stage 1 default, so a stage that forgot one fell back silently.
+- **Fix:** `readyStill(stage)` names the picture for every stage and mission (its last briefing picture; a mission on an arena gets the menu picture), and `STAGE_BRIEF_MUSIC` names the briefing music for every stage; the browser test checks Stage 6's.
+- **Rule:** when a new stage arrives, list every screen between the stage select and the first room (stage select, intro, briefing, Get Ready, loading) and check its picture and music for the new stage; a default that belongs to Stage 1 is a bug waiting for the next stage.
+
+### AM10 · A custody target must leave every other system's control
+
+- **What happened (Guo, M36e test):** after the handoff Brandt walked backwards out of the room, ahead of his escort. The custody walk-out moved him and set him walking, and his own AI then ran on the next frame: his unfinished run to the gate took over the walk and turned him round.
+- **Fix:** a handed-off target is a custody actor like the officer and the medic, so no AI steps it; a test checks that he faces the way he walks at the team's pace.
+- **Rule:** when a scripted system takes a body over, take it out of the AI loop explicitly; a state the AI happens to ignore (Surrender) is not a guarantee once the script changes the state (Walk).
+
+### AM11 · Look at every fallback pose after a prop is lost
+
+- **What happened (Guo, M36e test):** after his shield broke Brandt still held one: the states with no pose of their own fell back to the shield idle, the shield moves kept their shield sheets, and his flight used the shield walk. An escaping biker also slid along the road in the dismount picture, and a hero whose ride ended stood beside the grey placeholder bike.
+- **Fix:** with the shield gone every state and move picks his baton pictures (a test sweeps all of them); the escort's escape uses the ride loop; the parked bike picture stands in for the placeholder.
+- **Rule:** when a character can lose a held prop, sweep every state and move after the loss in a picture test, not only the ones that were designed for it.

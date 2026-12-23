@@ -155,12 +155,27 @@ const CORRIDOR_LOOK: Record<string, { sheet: string; still: number }> = {
 const WALKERS = ['npc.s6-civa.walk', 'npc.s6-civb.walk', 'npc.s6-civa.walk'] as const;
 
 /** The district people's sheets: a pose sheet (if any) and a walk. */
-const PEOPLE: Record<string, { pose: string | null; walk: string; name: string }> = {
-  tang: { pose: 'npc.s6-tang', walk: 'npc.s6-tang.walk', name: 'speaker.tangruoxi' },
-  yao: { pose: 'npc.s6-yao', walk: 'npc.s6-yao.walk', name: 'speaker.yaobin' },
-  techa: { pose: null, walk: 'npc.s6-techa.walk', name: 'm36b.person.techa' },
-  techb: { pose: null, walk: 'npc.s6-techb.walk', name: 'm36b.person.techb' },
-};
+/**
+ * `stand`: a one-cell standing picture for people with no pose sheet (Guo 2026-12-23: the
+ * technicians held a walk cell mid-stride while they sheltered).
+ */
+const PEOPLE: Record<string, { pose: string | null; walk: string; name: string; stand?: string }> =
+  {
+    tang: { pose: 'npc.s6-tang', walk: 'npc.s6-tang.walk', name: 'speaker.tangruoxi' },
+    yao: { pose: 'npc.s6-yao', walk: 'npc.s6-yao.walk', name: 'speaker.yaobin' },
+    techa: {
+      pose: null,
+      walk: 'npc.s6-techa.walk',
+      name: 'm36b.person.techa',
+      stand: 'npc.s6-techa.idle',
+    },
+    techb: {
+      pose: null,
+      walk: 'npc.s6-techb.walk',
+      name: 'm36b.person.techb',
+      stand: 'npc.s6-techb.idle',
+    },
+  };
 
 /** The step shapes of *Keep the Current* (§10.2: a shape and a sound beside each colour). */
 const STEP_SHAPE = ['', 'circle', 'triangle', 'square'] as const;
@@ -305,10 +320,12 @@ export class M36View {
         const flip = p.facing < 0;
         const walking = p.mode === PersonMode.Walk;
         const poseCell = p.mode === PersonMode.Wait ? 3 : p.mode === PersonMode.Done ? 5 : 0;
-        const ok =
-          walking || !look.pose
-            ? this.place(id, look.walk, walking ? Math.floor(frame / 6) % 6 : 0, x, z, 0, flip)
-            : this.place(id, look.pose, poseCell, x, z, 0, flip);
+        const ok = walking
+          ? this.place(id, look.walk, Math.floor(frame / 6) % 6, x, z, 0, flip)
+          : look.pose
+            ? this.place(id, look.pose, poseCell, x, z, 0, flip)
+            : (look.stand !== undefined && this.place(id, look.stand, 0, x, z, 0, flip)) ||
+              this.place(id, look.walk, 0, x, z, 0, flip);
         put(id, ok);
         if (!ok) {
           g.fillStyle(0x7aa38a, 1);

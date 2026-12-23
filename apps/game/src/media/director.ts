@@ -94,6 +94,24 @@ const MR_BRIEF = { cue: 'mus.medicine-road.dawn-dispatch', state: 'brief' };
 /** M36a: *Renewal in Motion* behind the Stage 6 entry on the stage select, and its briefing. */
 const S6_TITLE = { cue: 'mus.stage6.renewal-in-motion', state: 'title' };
 const S6_BRIEF = { cue: 'mus.stage6.renewal-in-motion', state: 'brief' };
+/**
+ * Guo 2026-12-23 (M36e): the briefing and readiness screens play the picked stage's own
+ * music (its briefing cue, or its opening theme where it has none). Before, every stage but
+ * Reedwater and the Medicine Road played the village title music there.
+ */
+export const STAGE_BRIEF_MUSIC: Readonly<Record<string, { cue: string; state: string }>> = {
+  stage1: { cue: 'mus.stage1.river-before-silence', state: 'title' },
+  stage2: { cue: 'mus.stage2.water-became-a-future', state: 'interlude' },
+  stage3: { cue: 'mus.stage3.silver-veins-in-morning-mist', state: 'title' },
+  stage4: { cue: 'mus.stage4.records-in-transit', state: 'brief' },
+  storm: { cue: 'mus.storm.rain-over-qinglan', state: 'brief' },
+  stage5: { cue: 'mus.stage5.before-the-bell', state: 'brief' },
+  reedwater: RW_BRIEF,
+  medicineroad: MR_BRIEF,
+  'medicine-road': MR_BRIEF,
+  stage6: S6_BRIEF,
+};
+const BRIEF_SCREENS: ReadonlySet<Screen> = new Set(['briefing', 'ready']);
 /** M36a: the Stage 6 briefing preview is open on the stage select. */
 export const stage6Preview = signal(false);
 
@@ -278,6 +296,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   // M33c (§34.6): Reedwater's case page, set-up and briefing play *Reedwater Before the Bell*.
   if (screen === 'stage' && c.storyStage === 'stage6')
     return stage6Preview.value ? S6_BRIEF : S6_TITLE;
+  const briefStage = c.menuStage ?? c.storyStage;
+  if (BRIEF_SCREENS.has(screen) && briefStage && STAGE_BRIEF_MUSIC[briefStage])
+    return STAGE_BRIEF_MUSIC[briefStage];
   if (screen !== 'game' && c.menuStage === 'reedwater' && MISSION_MENUS.has(screen))
     return RW_BRIEF;
   if (

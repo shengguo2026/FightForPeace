@@ -424,6 +424,15 @@ describe('Live capture and CP7', () => {
     const medic = w.bodies.find((x) => x.id === c()!.medic)!;
     expect(kitId(medic)).toBe('mr-denghao');
     expect(kitId(w.bodies.find((x) => x.id === c()!.officer)!)).toBe('rw-officer');
+    // Guo 2026-12-23 (M36e): the team walks him out; his own step (the run to the gate) never
+    // takes over, so he faces the way he walks and keeps the team's pace.
+    for (let i = 0; i < 90 && w.bodies.includes(b); i += 1) {
+      const x0 = b.x;
+      idle(w, 1);
+      if (!w.bodies.includes(b) || b.x === x0) continue;
+      expect(Math.sign(b.x - x0)).toBe(b.facing);
+      expect(Math.abs(b.x - x0)).toBeLessThanOrEqual(fx(4));
+    }
     for (let i = 0; i < 2500 && w.encounter!.result === 0; i += 1) idle(w, 1);
     expect(w.encounter!.result).toBe(1);
     // The run record: Tomas's escape is canon with no cause field.

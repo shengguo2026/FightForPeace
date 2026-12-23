@@ -199,7 +199,8 @@ export function enemyMountCell(e: EnemyRideView): MountPick {
 /**
  * M36c (Stage 6 §9): a pursuit escort is the Mercenary Striker on his bike: the ride loop,
  * the screen cells while he works his gate (STRIKER-SCREEN 0 screen, 1 shove on a strike,
- * 2 stopped once crashed, 3 safe dismount when down).
+ * 2 stopped once crashed, 3 safe dismount when down). An escort that escaped rides away on
+ * the ride loop (Guo 2026-12-23: the dismount picture slid along the road).
  */
 export function s6EscortCell(e: EnemyRideView & { frame: number }, screening: boolean): MountPick {
   const ride = 'enemy.striker.sheet.mount-ride';
@@ -208,7 +209,6 @@ export function s6EscortCell(e: EnemyRideView & { frame: number }, screening: bo
     case EnemyState.Crash:
       return { sheet: screen, cell: 2 };
     case EnemyState.Down:
-    case EnemyState.Leave:
       return { sheet: screen, cell: 3 };
     case EnemyState.Windup:
     case EnemyState.Strike:

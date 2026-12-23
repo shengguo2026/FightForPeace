@@ -1817,9 +1817,26 @@ export function workerFlip(cell: number, vx: number): boolean {
 
 const PHASE_INDEX = { startup: 0, active: 1, recovery: 2 } as const;
 
+/**
+ * Guo 2026-12-23 (M36e): Brandt's shield moves once the shield is gone (BATON-A 0 fast jab,
+ * 1 backhand, 2 hip throw, 3 aerial interception, 5 recovery; LINE 2 low rod swipe,
+ * 1 wrist control).
+ */
+const BRANDT_UNSHIELDED: Readonly<Record<string, { sheet: string; cells: Phased }>> = {
+  'brandt-shield-push': { sheet: 'baton-a', cells: [5, 0, 5] },
+  'brandt-edge-check': { sheet: 'baton-a', cells: [5, 1, 5] },
+  'brandt-rod-jab': { sheet: 'baton-a', cells: [5, 0, 5] },
+  'brandt-rod-string': { sheet: 'baton-a', cells: [0, 1, 5] },
+  'brandt-joint-throw': { sheet: 'baton-a', cells: [2, 2, 5] },
+  'brandt-low-sweep': { sheet: 'line', cells: [2, 2, 5] },
+  'brandt-jump-strike': { sheet: 'baton-a', cells: [3, 3, 5] },
+  'brandt-ground-restraint': { sheet: 'line', cells: [1, 1, 5] },
+};
+
 function phase(f: Fighter, a: ActionDef): 0 | 1 | 2 {
   return PHASE_INDEX[phaseOf(a, f.stateFrame + 1).phase];
 }
+const actionPhase = phase;
 
 /** A phase's cell; a list of cells is spread evenly over that phase. */
 function cellAt(list: Cells, f: Fighter, a: ActionDef): number {
@@ -2403,11 +2420,23 @@ export class SpritePicker {
     if (r) {
       if (r.tossAt >= 0 && now - r.tossAt < BRANDT.toss) return s('recover', 3);
       if (phase === 2 && r.line >= 0 && now - r.line < BRANDT.order) return s('line', 0);
-      if (r.extract === BrandtExtract.Run && moving) return s('extract', 0);
+      // Guo 2026-12-23 (M36e): the run to the gate held one running picture while he slid
+      // along; he has no run sheet, so he takes the baton walk at a running pace.
+      if (r.extract === BrandtExtract.Run && moving) {
+        const run = this.has('enemy.brandt.sheet.walk-baton');
+        return run ? s('walk-baton', loop(run, frame, 15)) : s('extract', 0);
+      }
       if (r.extract === BrandtExtract.Completed && now < r.defendUntil) return s('extract', 4);
       if (r.extract === BrandtExtract.Interrupted && f.state === MoveState.Hitstun)
         return s('extract', f.stateFrame < 20 ? 2 : 3);
       if (f.special === Special.Recover && f.state === MoveState.Attack) return s('recover', 0);
+    }
+    // Guo 2026-12-23 (M36e): the shield can break before his Health reaches the phase line;
+    // his shield moves then draw the baton moves nearest them (never a second shield).
+    if (f.state === MoveState.Attack && !shield && f.action >= 0) {
+      const a = kitOf(f)?.actions[f.action];
+      const swap = a ? BRANDT_UNSHIELDED[a.id] : undefined;
+      if (a && swap) return s(swap.sheet, cellAt(swap.cells[actionPhase(f, a)]!, f, a));
     }
     switch (f.state) {
       case MoveState.Hitstun:
@@ -2446,7 +2475,17 @@ export class SpritePicker {
         return undefined;
       case MoveState.PhaseShift:
         return s(phase === 1 ? 'baton-a' : 'guard', 5);
+      case MoveState.Flee: {
+        // Guo 2026-12-23 (M36e): never the shield walk once the shield is gone.
+        const key = shield ? 'walk' : 'walk-baton';
+        const walk = this.has(`enemy.brandt.sheet.${key}`);
+        return walk ? s(key, loop(walk, frame, 9)) : undefined;
+      }
       default:
+        // Guo 2026-12-23 (M36e): a state with no pose of its own fell back to the shield idle
+        // after the shield broke (he held a second shield); without it, the baton stance.
+        if (!shield && f.state !== MoveState.Attack)
+          return s(phase === 2 ? 'extract' : 'baton-a', 5);
         return undefined;
     }
   }
