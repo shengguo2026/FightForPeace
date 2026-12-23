@@ -517,7 +517,11 @@ function dropSource(world: World, f: Fighter | undefined): string {
   return by?.team === 'hero' ? 'hero' : 'canon';
 }
 
-/** A job ends without its effect; a carried case lands at its fixed safe-drop marker (§9). */
+/**
+ * A job ends without its effect; a carried case is set down at the carrier's feet, where she
+ * was stopped (Guo 2026-12-23: it went back to where it was picked up). Its drop marker is
+ * used only when the carrier is gone.
+ */
 function stopJob(world: World, j: CarryJob): void {
   const s = world.m37!;
   s.jobs.splice(s.jobs.indexOf(j), 1);
@@ -527,7 +531,10 @@ function stopJob(world: World, j: CarryJob): void {
   const f = world.bodies.find((b) => b.id === c.carrier);
   c.carrier = 0;
   const d = caseDef(world, c);
-  if (d) {
+  if (f) {
+    c.x = f.x;
+    c.z = f.z;
+  } else if (d) {
     c.x = fx(d.drop.x);
     c.z = fx(d.drop.z);
   }
@@ -605,6 +612,11 @@ function stepJobs(world: World): void {
   }
 }
 
+/** A carrier faces the way she walks (Guo 2026-12-23: she walked backwards, facing the hero). */
+function faceWalk(f: Fighter): void {
+  if (f.vx !== 0) f.facing = f.vx > 0 ? 1 : -1;
+}
+
 /**
  * The enemy AI's hook: a Decoy Carrier with a job walks to the case, stands through the pickup
  * and the Rough Transfer, and carries the case along its exit's path. True while the job holds
@@ -618,7 +630,9 @@ export function stepSurveyCarrier(world: World, f: Fighter, prof: EnemyProfile):
   const c = s.cases[j.target]!;
   f.threat = 0;
   if (j.phase === CarryPhase.Approach) {
-    if (walkTo(f, prof, c.x, c.z + fx(10), PICK_X, PICK_Z)) {
+    const there = walkTo(f, prof, c.x, c.z + fx(10), PICK_X, PICK_Z);
+    faceWalk(f);
+    if (there) {
       j.phase = CarryPhase.Pickup;
       j.progress = 0;
       f.vx = 0;
@@ -632,7 +646,9 @@ export function stepSurveyCarrier(world: World, f: Fighter, prof: EnemyProfile):
   if (j.phase === CarryPhase.Carry) {
     const ex = exitOf(world, c)!;
     const p = ex.path[j.leg]!;
-    if (!walkTo(f, prof, fx(p.x), fx(p.z), SPOT_X, SPOT_Z)) return true;
+    const there = walkTo(f, prof, fx(p.x), fx(p.z), SPOT_X, SPOT_Z);
+    faceWalk(f);
+    if (!there) return true;
     if (j.leg + 1 < ex.path.length) {
       j.leg += 1;
       return true;

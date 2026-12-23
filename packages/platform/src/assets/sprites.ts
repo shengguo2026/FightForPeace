@@ -2467,11 +2467,14 @@ export class SpritePicker {
       default:
         break;
     }
+    // Standing: the IDLE sheet's two standing cells (the shared enemy poses name sheets she
+    // has not got, so she vanished while standing; Guo 2026-12-23).
+    const idle = s('idle', Math.floor(frame / 40) % 2);
     const j = this.m37?.carriers.get(f.id);
     if (!j) {
       const walk = this.has('enemy.decoycarrier.sheet.walk');
       if (f.state === MoveState.Walk && walk) return s('walk', loop(walk, frame, 10));
-      return undefined;
+      return idle;
     }
     const long = j.shell === 'long';
     // A long case is lifted and shoved standing (CARRY cell 5): the crouch and shove cells hold
@@ -2488,7 +2491,7 @@ export class SpritePicker {
     }
     const walk = this.has('enemy.decoycarrier.sheet.walk');
     if (f.state === MoveState.Walk && walk) return s('walk', loop(walk, frame, 10));
-    return undefined;
+    return idle;
   }
 
   /**

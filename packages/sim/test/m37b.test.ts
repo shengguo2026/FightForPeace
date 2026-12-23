@@ -299,7 +299,7 @@ describe('The Decoy Carrier', () => {
       if (c.carrier !== 0) expect(w.bodies.find((b) => b.id === c.carrier)!.team).toBe('enemy');
   });
 
-  test('a hit carrier sets the case down at its safe-drop marker (hero source)', () => {
+  test('a hit carrier sets the case down where she was hit (hero source)', () => {
     const w = lab('lab-m37-carrier');
     quiet(w);
     put(w, 0, fx(300), fx(800));
@@ -308,12 +308,29 @@ describe('The Decoy Carrier', () => {
     const c = w.bodies.find((b) => b.id === w.m37!.cases[i]!.carrier)!;
     c.lastHitBy = heroOf(w, 0)!.id;
     enter(c, MoveState.Hitstun, 20);
+    const at = [c.x, c.z];
     frame(w, IDLE);
-    const d = arena('lab-m37-carrier').survey!.cases[0]!.drop;
     expect(w.m37!.cases[i]!.carrier).toBe(0);
-    expect([w.m37!.cases[i]!.x, w.m37!.cases[i]!.z]).toEqual([fx(d.x), fx(d.z)]);
+    expect([w.m37!.cases[i]!.x, w.m37!.cases[i]!.z]).toEqual(at);
     expect(item(w, 'case.sensor-a').custody).toBe(VsCustody.Dropped);
     expect(logged(w, M37Event.Dropped)).toBe(true);
+  });
+
+  test('a carrier faces the way she walks (Guo 2026-12-23)', () => {
+    const w = lab('lab-m37-carrier');
+    quiet(w);
+    put(w, 0, fx(300), fx(800));
+    const i = caseOf(w, 'case.sensor-a');
+    until(w, () => w.m37!.cases[i]!.carrier !== 0);
+    const c = w.bodies.find((b) => b.id === w.m37!.cases[i]!.carrier)!;
+    let moved = 0;
+    for (let k = 0; k < 120; k += 1) {
+      frame(w, IDLE);
+      if (c.vx === 0) continue;
+      moved += 1;
+      expect(c.facing).toBe(c.vx > 0 ? 1 : -1);
+    }
+    expect(moved).toBeGreaterThan(0);
   });
 
   test('the budget: one pressure event solo, two in co-op', () => {

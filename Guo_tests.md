@@ -3859,3 +3859,10 @@ Pull the branch again (`git pull origin claude/project-thread-zh9q36`, then `pnp
 2. **Same case in her hands:** in ***Stop the Carrier*** watch the Decoy Carrier lift Sensor A: the case vanishes from the floor and the very same case (same colour, latches and plate) is in her hands while she lifts, carries and sets it down. In ***Rough Transfer*** check the same with the long Archive case and the decoys.
 3. **Weapon and food sizes:** in ***Surveyor's Tripod and Salvage Pry Bar*** the tripod on the ground is about as long as in Mountain's hands, the pry bar on the ground is about as long as when he holds it, and the bun, tea, seed bar and lunchbox are hand-sized.
 4. **Evidence Tray:** inspect a case: every line of the Tray sits inside its dark panel, also while Mountain walks and the camera moves.
+
+### Re-test after Guo's second findings (2026-12-23)
+
+1. **Case drops where she is hit:** in ***Stop the Carrier*** hit the Decoy Carrier while she carries a case: the case lands at her feet, where she was hit (not back where she picked it up).
+2. **Walks forwards:** while she walks to a case and while she carries it, she faces the way she walks.
+3. **Never vanishes:** watch her until both cases have left the room and she stands still: she stays visible standing (before, only her name was left).
+4. **No Escape Network list:** the *Escape Network* list (Relay, Winch, Motorbike) no longer shows in the M37 rooms; the Evidence Tray is uncovered.
