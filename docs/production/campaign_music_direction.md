@@ -118,6 +118,22 @@ Motorbike, relay, winch, crane cargo, barriers, restraint, ferry horn, ropes, wa
 
 Five stingers under 3 s (checkpoint, repair, case recovered, branch, Luo dismounted) are cut from the ends of M02 and M03 and from M04, each with a caption. All files are levelled to −16 LUFS like the other scores (`tools/audio/build_medicineroad_score.py`). Truck, bike, case, seal, repair, barrier, sling, tow-chain and restraint sounds and the four ambience beds are coded and stay separate from the music; no music transient imitates a case, repair, barrier, sling or boss warning.
 
+## Curated Mission — The Vanishing Survey
+
+**Musical family:** **Lines That Must Remain** / 必须留存的路线 / *Linien, die bleiben müssen*
+
+**Palette:** Restrained strings and piano, plucked guzheng and soft mallets, cable-hum drones and light mechanical percussion; B minor for the mission, F-sharp minor for the boss, D major at the end. No lyrics or voices; no sponsor motif (the salvage ring is independent). No music cue may tell a genuine case from a decoy.
+
+These are the spec §29 names (review 27, VS-12, decided 2026-12-19). They are made from five generations plus the five standalone boss sections (`music/vanishingsurvey/` in the Pictures repository) and built by `tools/audio/build_vanishingsurvey_score.py` (M37a).
+
+1. **The Missing Measure** (M01) — the Hub case page, the briefing, *Lines That Protect* (the first 27 s) and the Depot. Reads D major, the relative major of the asked B minor; kept, since a shift cannot change the mode.
+2. **False Consignment** · **Market of Many Hands** (M02 parts 1 and 2) — the Tram Yard and *The Warning Bench*, then the Terraced Salvage Market. Part 2 reads A major; kept.
+3. **Above the Old Cable** · **The Sorting Hall** (M03 parts 1 and 2, after the dip at 2:00) — the Incline and the cable-car rides, then *Routes in the Margin*, the Station and *Seal the Lift*.
+4. **The Broker's Last Lift** (the standalone 04A–04E, F-sharp minor, 130 BPM) — Ivo Serrin's *Reinforced Inventory*, *Appraiser's Counter*, *The Last Cable* and *Final Appraisal*, then 22 s of custody. The long M04 reads C-sharp minor through its middle, so it gives only three stingers.
+5. **Every Line Restored** (M05) — the ending (from its first beat), results and Museum.
+
+Fifteen stingers under 3 s (checkpoint, manifest read, encounter cleared, case resolved, recovery tagged, group cleared, branch complete, cart locked, Station Sealed, phase change, safety brake, Resolve broken, rank awarded, Atlas layer added, preview recorded) are cut from M01–M05, each with a caption; none sounds like a warning. The files were approved at about −14.5 LUFS and are lowered to −16 LUFS like the other scores, limited to −1 dBFS; none is pitch-shifted. Evidence, custody, carrier, tool, Case Guard, cart, crane, shutter, counterweight and lift sounds and the five ambience beds (depot hum, tram yard, market murmur without words, incline wind and cable hum, the empty station) are coded and stay separate from the music.
+
 ## The Academy — Stone and Current
 
 **Musical family:** **Stone and Current**

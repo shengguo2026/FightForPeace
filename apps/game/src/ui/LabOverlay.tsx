@@ -28,6 +28,7 @@ import { signal } from '@preact/signals';
 import { audio } from '../media/audio';
 import { MedicineRoadPanel, MedicineRoadScreen } from './MedicineRoadLab';
 import { Stage6Panel, Stage6Screen } from './Stage6Lab';
+import { VanishingSurveyPanel, VanishingSurveyScreen } from './VanishingSurveyLab';
 import { LINK_TEXT, moveInputText, profileText } from '../text/en';
 import { dt, t as tx } from '../text/i18n';
 import { InputPrompt, PLAYER_COLORS, PromptText } from './InputPrompt';
@@ -1074,6 +1075,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
           <CodedSoundsPanel />
           <MedicineRoadPanel players={players} />
           <Stage6Panel />
+          <VanishingSurveyPanel players={players} />
           <CoopPanel state={state} actions={actions} />
           {state.settingsOpen.value ? <Settings state={state} actions={actions} /> : null}
           {state.moveListOpen.value ? <MoveList players={players} /> : null}
@@ -1091,6 +1093,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
       ) : null}
       <MedicineRoadScreen players={players} />
       <Stage6Screen players={players} />
+      <VanishingSurveyScreen players={players} />
       <GrabCues players={players} grab={state.grab.value} />
       <TeamCue state={state} />
       <HintBar players={players} riding={state.riding.value} />

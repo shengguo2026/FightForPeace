@@ -158,6 +158,9 @@ describe('M27 art', () => {
       if (!m) continue;
       // M36a: Mountain's compact automatic is a Phase A anchor; its base twin comes with M36b.
       if (id === 'hero.mountain.s3.sheet.auto') continue;
+      // M37a: Mountain's Tripod, Pry Bar and inspection sheets are Phase A anchors; the base
+      // twins come with M37b.
+      if (/^hero\.mountain\.s3\.sheet\.(tripod|prybar|inspect)$/.test(id)) continue;
       n += 1;
       const orig = reg.sheet(`hero.${m[1]}.${m[2]}`)!.sheet;
       const twin = reg.sheet(id)!.sheet;

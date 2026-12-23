@@ -540,7 +540,7 @@ describe('M37a the outcome enumeration (decision 3)', () => {
               const f = vsFacts(r);
               const g = surveyGrade(r, measures());
               const civ = r.groups.reduce((n, x) => n + (x.disrupted ? 2 : 4), 0);
-              const shares = r.property.map((v) => (v >= 3 ? 0 : v >= 1 ? 50 : 100));
+              const shares = r.property.map((v): number => (v >= 3 ? 0 : v >= 1 ? 50 : 100));
               const prop = Math.trunc((8 * shares.reduce((n, x) => n + x, 0)) / 3 / 100);
               expect(g.lines[2]!.points).toBe(civ + prop);
               if (f.propertyDamaged > 0) expect(['B', 'C']).toContain(g.overall);

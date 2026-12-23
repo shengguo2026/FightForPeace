@@ -174,7 +174,7 @@ the one before. M37a takes everything that needs no new system in the arena:
    - The tools on the floor (M37b) are as big as in the hands (`PROP-VS-TOOLS`, drawn to a 400 px adult): the
      Tripod about shoulder high, the Pry Bar about an arm long. The cases (M37b) get their size from the carrier and
      inspection sheets (lesson B2; `PROP-VS-CASES` is not to scale).
-3. **New keys listed for M37b–M37d.** `enemy.ivo-serrin.*` sheets beyond the idle, the six roles' sheets, `npc.vs-*`
+3. **New keys listed for M37b–M37d.** `enemy.ivo.*` sheets beyond the idle, the six roles' sheets, `npc.vs-*`
    (Wen Shuyi, Pan Yue, the six market people), every hero's `tripod`, `tripod-walk`, `prybar`, `prybar-walk`,
    `inspect` (eleven looks), `prop.vs-cases`, `prop.vs-decoys-a`, `-b`, `prop.vs-tools`, the four provisions.
 4. **The check itself (steps 3–7 of lesson W2).** `fit_head_scale.py` over every key above; one strip per sheet at
@@ -217,14 +217,28 @@ the one before. M37a takes everything that needs no new system in the arena:
 
 ## Tasks
 
-- [ ] `vanishingsurvey.yaml`, its loader and the manifest proof.
-- [ ] `vsledger.ts`: the ladders, authority, run record bits, merge.
-- [ ] The grade with its caps and branch points; the outcome enumeration test.
-- [ ] Lin in the pool; picker test. `lab-m37.yaml` and `STAGES_AFTER_M36`.
-- [ ] Case page with VS-F01 and M01; briefing backdrop with drawn labels.
-- [ ] Both still sequences with the heroes' lines and the inserts; the Lab stills entry.
-- [ ] Score build script, cue map, stingers; music direction section *Lines That Must Remain*.
-- [ ] `vanishingsurveysfx.ts`, ambience beds, captions, Lab sound group.
-- [ ] Phase A scale check on the A3 anchors; line-up picture.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m37a`, version 0.37.0, README, lessons, `Guo_tests.md` M37a.
+- [x] `vanishingsurvey.yaml`, its loader and the manifest proof.
+- [x] `vsledger.ts`: the ladders, authority, run record bits, merge.
+- [x] The grade with its caps and branch points; the outcome enumeration test.
+- [x] Lin in the pool; picker test. `lab-m37.yaml` and `STAGES_AFTER_M36`.
+- [x] Case page with VS-F01 and M01; briefing backdrop with drawn labels.
+- [x] Both still sequences with the heroes' lines and the inserts; the Lab stills entry.
+- [x] Score build script, cue map, stingers; music direction section *Lines That Must Remain*.
+- [x] `vanishingsurveysfx.ts`, ambience beds, captions, Lab sound group.
+- [x] Phase A scale check on the A3 anchors; line-up picture.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m37a`, version 0.37.0, README, lessons, `Guo_tests.md` M37a.
+
+## Results (2026-12-23)
+
+- The record, grade and outcome enumeration as planned (`packages/sim/test/m37a.test.ts`, 24 tests).
+- Media: 22 stills, the VS-F01 clip (8.0 s with its sound) and the key art from the "Use" files; 14 cue
+  states and 15 stingers. M05's coda starts on its first beat after the silent lead-in (2.1 s); the
+  custody cue is 22 s of 04E from 5.8 s.
+- Wen Shuyi the engineer speaks as `speaker.vs-wenshuyi`: Stage 4's archivist is also *Wen Shuyi* in
+  English and German (温书仪, `speaker.wenshuyi`); lesson AN1.
+- Ambience bed ids: `amb.vanishing-survey.depot-hum`, `tram-yard`, `market-murmur`, `cable-wind`,
+  `empty-station` (the synth picks a bed by its last word, so each word is new).
+- Phase A: no fix (`size_fixes.py` M37a). The anchors fit within 2 %; Mountain's tool sheets read
+  1.007–1.010 x idle on their upright cells; the cable car body is 415 px wide and 184 px tall, its
+  railing at Mountain's waist.

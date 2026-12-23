@@ -1209,3 +1209,23 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (Guo, M36e test):** after his shield broke Brandt still held one: the states with no pose of their own fell back to the shield idle, the shield moves kept their shield sheets, and his flight used the shield walk. An escaping biker also slid along the road in the dismount picture, and a hero whose ride ended stood beside the grey placeholder bike.
 - **Fix:** with the shield gone every state and move picks his baton pictures (a test sweeps all of them); the escort's escape uses the ride loop; the parked bike picture stands in for the placeholder.
 - **Rule:** when a character can lose a held prop, sweep every state and move after the loss in a picture test, not only the ones that were designed for it.
+
+## AN · Found while framing *The Vanishing Survey* (M37a)
+
+### AN1 · Two people can share a romanized name
+
+- **What happened:** the approved engineer of *The Vanishing Survey* is Wen Shuyi (温淑仪, §34.5), and Stage 4's archivist is Wen Shuyi (温书仪). The speaker id `speaker.wenshuyi` already named the archivist, so reusing it would have given the engineer the archivist's Chinese name.
+- **Fix:** the engineer speaks as `speaker.vs-wenshuyi`; a text test pins both Chinese names.
+- **Rule:** before adding a person's id, search the catalogs for the id and the pinyin; a clash in pinyin is a different id, and a clash worth telling the person who named them.
+
+### AN2 · A spoiler or harm lint needs word bounds in German
+
+- **What happened:** the "nobody hurt" lint (`/Wunde/i`) failed on *Die verschwundene Vermessung*, the approved German title.
+- **Fix:** the words are matched whole (`\b(…|Wunde|…)\b`); the Chinese characters stay unbounded.
+- **Rule:** a lint word list for German or English text matches whole words; compound words carry other words inside them.
+
+### AN3 · A cable car is measured below its hanger
+
+- **What happened:** the cable-car sheet draws the cable across the whole cell, so its bounding box is as wide as the cell and says nothing about the car.
+- **Fix:** the Phase A fit measures the car body in the lower part of each cell only and fits that width (1.4 adult heights).
+- **Rule:** when a sheet draws a fixed part that spans the cell (a cable, a rail, a ground strip), the fit measures the moving body alone.
