@@ -1,0 +1,111 @@
+# Retrieval Shield (Stage 6 spec §15.2, M36c plan decision 1): a tall site-security guard with a
+# safety panel and a plain rod. Finite, non-regenerating Guard on the panel (M24 E5 `gear`):
+# it covers the front only, so a flank, a throw, a rear attack, an impact or a Guard break
+# always opens her (§16). Broken, it staggers her once, falls (unusable) and she fights on with
+# the rod. She protects the Gunners and Technicians and walks behind the shield. Resolve 0:
+# surrender and group custody (seated). M36c Combat Lab candidates.
+id: retshield
+name: Retrieval Shield
+bodyWidth: 80
+actions:
+  - id: shield-push
+    name: Shield Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 100, h: 180, depth: 38 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shield-check
+    name: Shield-Edge Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 100, y: 170, h: 110, depth: 34 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rod-over
+    name: Rod Over the Shield
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 200, h: 100, depth: 34 }
+    damage: 46
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shield-shove
+    name: Shield Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 5, recovery: 28, blockstun: 16 }
+    hitbox: { x: 20, w: 120, y: 80, h: 200, depth: 40 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 14 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 24 }
+    meter: 0
+    tags: [guardPressure, counterable]
+    moves:
+      - { from: 8, to: 24, forward: 3 }
+
+  - id: rod-low
+    name: Low Rod Strike
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 17, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 15, w: 125, y: 0, h: 80, depth: 32 }
+    damage: 36
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: defender
+  health: 340
+  walk: { x: 2.4, z: 1.8 }
+  perception: 8
+  ring: 280
+  defense: { tier: specialist, guard: { every: 2, of: 1 }, stance: true, guardHold: 26 }
+  morale: { breakAt: 12, shaken: 24 }
+  weapons: never
+  firearms: false
+  custody: group
+  gear:
+    - { id: retrieval-shield, name: Retrieval Shield, guard: 220, benefit: front, stagger: 50 }
+  attacks:
+    - { action: shield-push, threat: 10, cooldown: 100 }
+    - { action: shield-check, threat: 10, cooldown: 110 }
+    - { action: rod-over, threat: 12, cooldown: 130 }
+    - { action: rod-low, threat: 12, cooldown: 160, minDifficulty: medium }
+    - { action: shield-shove, threat: 16, cooldown: 240, minDifficulty: hard }
+
+variants:
+  - id: retshield-elite
+    name: Retrieval Shield Veteran
+    minDifficulty: hard
+    defense:
+      { tier: specialist, guard: { every: 2, of: 1 }, stance: true, guardHold: 26, exact: true }
+  - id: retshield-master
+    name: Retrieval Shield Lead
+    minDifficulty: ultimate
+    defense:
+      {
+        tier: elite,
+        guard: { every: 2, of: 1 },
+        stance: true,
+        exact: true,
+        counter: true,
+        guardHold: 26,
+        cooldown: 300,
+      }

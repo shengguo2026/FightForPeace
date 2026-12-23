@@ -1,0 +1,114 @@
+# Mercenary Striker (Stage 6 spec §15.1, M36c plan decision 1): Tomas's contract crew, mobile
+# close-range pressure in a charcoal softshell. Disciplined punches, a low kick, a short hip
+# throw, one committed lunging hook with a long, punishable recovery, and one Combo Breaker that
+# costs its visible Defense. The only role that carries the surveillance loads
+# (`carries: load`, §14.1) and the escort on a bike in the pursuit (`ENM-STRIKER-RIDE`).
+# Resolve 0: surrender and group custody (seated). M36c Combat Lab candidates.
+id: striker
+name: Mercenary Striker
+bodyWidth: 66
+actions:
+  - id: striker-jab
+    name: Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 15, blockstun: 10 }
+    hitbox: { x: 20, w: 105, y: 160, h: 90, depth: 32 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 15, push: 2 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: striker-cross
+    name: Cross
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 115, y: 150, h: 100, depth: 32 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 18, push: 6 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: striker-low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 32 }
+    damage: 36
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  # The punishable lunge: a long committed step with a long recovery.
+  - id: striker-lunge
+    name: Lunging Hook
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 4, recovery: 38, blockstun: 16 }
+    hitbox: { x: 20, w: 130, y: 140, h: 110, depth: 34 }
+    damage: 62
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 20 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 6, to: 22, forward: 4 }
+
+  - id: striker-throw
+    name: Short Hip Throw
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 3, recovery: 26 }
+    hitbox: { x: 20, w: 95, y: 120, h: 140, depth: 40 }
+    damage: 55
+    reaction: { kind: knockdown, hitstun: 28, push: 7, lift: 5 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, terminalKnockdown]
+    grab: { hold: 40, escapeFrom: 18, escapeWindow: 11 }
+
+profile:
+  role: pressure
+  health: 300
+  walk: { x: 3.6, z: 2.4 }
+  perception: 6
+  ring: 320
+  # One Defense-consuming Combo Breaker (§15.1): the breaker spends its visible Defense.
+  defense:
+    { tier: specialist, guard: { every: 4, of: 1 }, breaker: true, guardHold: 22, cooldown: 400 }
+  morale: { breakAt: 14, shaken: 26 }
+  weapons: never
+  firearms: false
+  custody: group
+  carries: load
+  attacks:
+    - { action: striker-jab, threat: 10, cooldown: 80 }
+    - { action: striker-cross, threat: 12, cooldown: 100 }
+    - { action: striker-low-kick, threat: 14, cooldown: 140 }
+    - { action: striker-lunge, threat: 16, cooldown: 220, minDifficulty: medium }
+    - { action: striker-throw, threat: 18, cooldown: 260, minDifficulty: hard }
+
+# §15.7: behaviour, positioning and defence grow; Health never does.
+variants:
+  - id: striker-elite
+    name: Mercenary Striker Veteran
+    minDifficulty: hard
+    defense:
+      { tier: specialist, guard: { every: 3, of: 1 }, breaker: true, guardHold: 22, cooldown: 360 }
+  - id: striker-master
+    name: Mercenary Striker Lead
+    minDifficulty: ultimate
+    defense:
+      {
+        tier: elite,
+        guard: { every: 2, of: 1 },
+        exact: true,
+        breaker: true,
+        guardHold: 22,
+        cooldown: 320,
+      }

@@ -9,6 +9,7 @@ import { setupM32 } from '../shared/m32';
 import { consequenceOwed, setupM33, waveConsequence } from '../shared/m33';
 import { setupM34 } from '../shared/m34';
 import { m36WaveHeld, m36WaveNext, setupM36 } from '../shared/m36';
+import { escortCame } from '../shared/m36crew';
 import { custodyPending, m33Hooks } from '../shared/m33state';
 import { custodyOwed } from '../combat/custody';
 import { m32Hooks } from '../shared/m32state';
@@ -180,6 +181,8 @@ function spawnWave(world: World, n: number): void {
   const used = new Map<string, number>();
   for (const e of wave.enemies) {
     if (e.minDifficulty > enc.difficulty || (e.coop && !coop)) continue;
+    // M36c (§9): an escort's formation slot comes only if that escort escaped the pursuit.
+    if (e.escort !== undefined && !escortCame(world, e.escort)) continue;
     // M33b: a key target the run already handed off never comes back (a continue).
     if (m33Hooks.skipSpawn?.(world, e.kit)) continue;
     const kit = kitFor(world, e.kit, used);

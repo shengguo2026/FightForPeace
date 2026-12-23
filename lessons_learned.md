@@ -1116,3 +1116,22 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** in Guo's test the *Keep the Current* lever looked ready, but solo it opens only after step 1, so holding **J** there did nothing (or grabbed someone).
 - **Fix:** locked steps draw a grey ring and say what must come first.
 - **Rule:** an objective that ignores input must say why on screen.
+
+### AL1 · The district log keeps only the latest event
+
+- **What happened:** the M36c tests looked for an event in `m36.log`, but the log is one slot that the next event of the same frame overwrites.
+- **Fix:** the tests record each frame's event as they step; the renderer only shows the latest call-out anyway.
+- **Rule:** to test that something happened, watch it frame by frame or test the state it changed, not a one-slot log.
+
+### AL2 · A solid prop on a line makes the line's own rule untestable
+
+- **What happened:** the apron's boundary was drawn with an unbreakable barrier on the line, so a hero with the heavy gun was stopped by the barrier, not refused by the boundary rule, and the crew could not carry loads past it either.
+- **Fix:** the boundary is a rule with a drawn dashed line, not a solid prop.
+- **Rule:** a rule that applies to some carriers only cannot be a wall.
+
+### AL3 · Sheets of one character keep the idle scale
+
+- **What happened:** fitting each new sheet's height to its idle made a kneeling channel pose huge (×1.3).
+- **Fix:** every sheet of a role is imported at the idle's scale; the importer prints each sheet's height ratio for the line-up check instead of correcting it.
+- **Rule:** never refit a pose sheet by its height; poses change height on purpose (lesson B5).
+

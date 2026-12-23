@@ -1,3 +1,4 @@
+import { type S6Ride, encodeS6Ride, setupS6Ride, stepS6Ride } from './s6ride';
 import { fx } from '../math/fixed';
 import { rankFor } from '../objectives/grade';
 import { ByteWriter } from '../state/encode';
@@ -224,6 +225,8 @@ export interface Pursuit {
    * (the boss room's opening), 2 forced to dismount at the finish.
    */
   marek: number;
+  /** M36c (Stage 6 §9): the courier pursuit and its Pressure Gates (only an `s6` corridor). */
+  s6?: S6Ride;
 }
 
 /** M19 intercept outcomes. Numbers are encoded; never renumber. */
@@ -391,6 +394,7 @@ export function setupPursuit(
     record: emptyRecord(),
     marek: 0,
   };
+  setupS6Ride(world.pursuit, world.frame);
   for (const f of world.bodies) if (f.team === 'hero') mount(world, f);
 }
 
@@ -504,6 +508,8 @@ export function stepPursuit(world: World, inputs: readonly FrameInput[]): void {
   recover(world, p);
   crashes(world, p);
   progress(world, p);
+  // M36c: the courier, the escorts, the gates and the fallback controls.
+  if (p.s6) stepS6Ride(world, p, inputs, heroes);
   camera(p);
   // Riders who left the scene (dismounted and passed, or broken away) are dropped.
   const left = p.camX - fx(320);
@@ -1173,6 +1179,11 @@ function stepEnemy(world: World, p: Pursuit, e: RoadRider, heroes: Map<number, F
 }
 
 /** Breakaway; `counted` false when the pursuit ends (it then says nothing about Control). */
+/** M36c: an escort whose screen completed breaks away (not counted as a Road Rider's). */
+export function breakAway(p: Pursuit, e: RoadRider, frame: number): void {
+  leave(p, e, frame, false);
+}
+
 function leave(p: Pursuit, e: RoadRider, frame: number, counted = true): void {
   if (e.equipment >= 0 && p.equipment[e.equipment] === 1) p.equipment[e.equipment] = 0;
   e.state = EnemyState.Leave;
@@ -1664,4 +1675,5 @@ export function encodePursuit(w: ByteWriter, p: Pursuit | null): void {
     r.hits,
   ])
     w.u32(v);
+  if (p.s6) encodeS6Ride(w, p.s6);
 }

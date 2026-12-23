@@ -1,3 +1,4 @@
+import { stepBreacher, stepCrewActor } from '../shared/m36crew';
 import { fx } from '../math/fixed';
 import { stepHostileChannel } from '../objectives/channels';
 import { stepEscapeRun } from '../shared/m33';
@@ -278,6 +279,9 @@ export function stepEnemy(world: World, f: Fighter): void {
   if (world.encounter?.boss?.id === f.id) healingBreak(world, f);
   // M34b: a hostile carrying a snatched case runs for the room edge.
   if (world.m34 && stepCaseCarrier(world, f, prof)) return;
+  // M36c: a crew job (a load, an area, a robot's route, the jammer, a specialist action) and
+  // the Breacher holding the target he took.
+  if (world.m36?.crew && (stepCrewActor(world, f, prof) || stepBreacher(world, f, prof))) return;
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
   if (world.objectives && stepHostileChannel(world, f, prof)) return;
   // M33a: a lieutenant's warned escape run toward its asset.

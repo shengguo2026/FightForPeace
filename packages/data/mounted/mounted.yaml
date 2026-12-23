@@ -1315,3 +1315,69 @@ corridors:
       - { at: 7600, min: hard, riders: [{ from: ahead, lane: 2 }] }
       - { at: 9400, min: extreme, riders: [{ from: behind, lane: 0 }] }
       - { at: 9400, min: ultimate, riders: [{ from: ahead, lane: 1 }] }
+
+  # --- M36c · Stage 6: the courier pursuit (Stage 6 spec §9, plan decision 3) -------------------
+  # Appended after the Harrier Run (corridor indices are encoded; lesson G1). The service road
+  # from the bridge exit to the Yard on the Council bike, one bike per hero with its own
+  # Stability (written into the M34b bike record; a surviving bike is parked at the Yard). The
+  # courier rides ahead and is never defeated here; each Pressure Gate awards at most one shared
+  # event on its first valid action: a mounted hit on his guarded position, stopping the gate's
+  # escort (a Striker on a bike) before its screen completes, or the on-foot fallback walkway's
+  # marked service control (a hold). The road is evacuated; obstacles are early-readable.
+  - id: pursuit-s6
+    name: The Courier Pursuit
+    goal: Press the courier at the three gates before he reaches the Yard
+    mount: council-bike
+    start: 300
+    finish: 11000
+    length: 11800
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 3000, top: 640, bottom: 980 }
+      - { at: 3600, top: 680, bottom: 960 }
+      - { at: 6000, top: 680, bottom: 960 }
+      - { at: 6600, top: 640, bottom: 940 }
+      - { at: 8600, top: 640, bottom: 940 }
+      - { at: 9200, top: 640, bottom: 980 }
+      - { at: 11800, top: 640, bottom: 980 }
+    obstacles:
+      - { at: 1200, z: 900, kind: barrier }
+      - { at: 4200, z: 720, kind: barrier }
+      - { at: 7200, z: 880, kind: barrier }
+      - { at: 10400, z: 760, kind: barrier }
+    equipment: []
+    checkpoints: [4400, 7800]
+    s6:
+      courier: { lead: 900, lane: 1, guarded: 220, hw: 90, hd: 70 }
+      gates:
+        - {
+            id: gate.bridge-exit,
+            from: 1600,
+            to: 3600,
+            lane: 0,
+            screen: 420,
+            control: 2600,
+            need: 90,
+          }
+        - {
+            id: gate.service-bend,
+            from: 4800,
+            to: 6800,
+            lane: 2,
+            screen: 420,
+            control: 5800,
+            need: 90,
+          }
+        - {
+            id: gate.yard-approach,
+            from: 8000,
+            to: 10000,
+            lane: 0,
+            screen: 420,
+            control: 9000,
+            need: 90,
+          }
+    waves:
+      - { at: 3800, min: medium, riders: [{ from: behind, lane: 2 }] }
+      - { at: 7000, min: hard, riders: [{ from: ahead, lane: 1 }] }
+      - { at: 9600, min: extreme, riders: [{ from: behind, lane: 1 }] }

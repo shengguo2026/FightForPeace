@@ -262,6 +262,14 @@ export interface FfpDebugHook {
   m36(): DebugM36 | null;
   /** M36b Lab: the solar yard's pressure toggle (true: no jammer; on the next room start). */
   setYardDenied(denied: boolean): void;
+  /** M36c: the courier pursuit's state (null outside it): courier, gates earned, escorts. */
+  s6ride(): {
+    courier: number;
+    pressure: number;
+    gates: number[];
+    escorts: number[];
+    denied: boolean;
+  } | null;
   /** M34c Lab: Luo's run on the road, then the clinic yard with his carried record. */
   startRoadmaster(difficulty?: string): void;
   /** M34b Lab: rides the two bike sections back to back (the bike record carries over). */
@@ -301,6 +309,20 @@ export interface DebugM36 {
     interruptions: number;
   }[];
   log: { kind: number; frame: number };
+  /** M36c: the crew room's state (null outside a crew room). */
+  crew: {
+    reserves: number;
+    jobs: number[];
+    loads: { carrier: boolean }[];
+    truck: number;
+    recovered: boolean;
+    clamped: boolean;
+    bots: number[];
+    robots: number;
+    stations: number[];
+    lead: boolean;
+    placed: boolean;
+  } | null;
 }
 
 export interface DebugM34 {

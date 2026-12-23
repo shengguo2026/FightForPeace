@@ -49,6 +49,7 @@ import {
   m36Reconnect,
   m36TargetLocked,
 } from '../shared/m36';
+import { crewReserve, gateSlowing, jobOf } from '../shared/m36crew';
 import { livingHeroes } from '../enemies/data';
 import {
   CaseState,
@@ -85,7 +86,9 @@ function free(world: World, f: Fighter): boolean {
     !nonCombatant(f) &&
     !isBoss(world, f) &&
     !f.ext?.disguised &&
-    !f.ext?.rider
+    !f.ext?.rider &&
+    // M36c (§16): a reserve may reposition but never channels; a crew job holds its actor.
+    !(world.m36?.crew && (crewReserve(world, f) || !!jobOf(world, f)))
   );
 }
 
@@ -273,7 +276,8 @@ export function stepChannels(world: World): void {
         c.paused = true;
         return;
       }
-      if (i === paused) {
+      // M36c: the Gate Lock station slows the override (progress × ½) instead of pausing it.
+      if (i === paused && !(world.m36?.crew && gateSlowing(world) && world.frame % 2 === 0)) {
         if (!c.paused) objectiveLog(world, ObjEvent.ChannelPaused, i);
         c.paused = true;
         return;

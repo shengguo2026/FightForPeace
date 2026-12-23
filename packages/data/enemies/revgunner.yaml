@@ -1,0 +1,71 @@
+# Finite-Ammunition Gunner with the revolver (Stage 6 spec §15.4, §17.1, M36c plan decision 1):
+# the same Gunner (`art: gunner`, ENM-GUNNER-ATTACK) with the Six-Round Sidearm. A drawn, warned
+# aim spends one real round; empty, the revolver is thrown once and she fights by hand. Writes
+# the Gunner's records (the Cargo Breach) as `gunner`. M36c Combat Lab candidates.
+id: revgunner
+name: Finite-Ammunition Gunner (Revolver)
+art: gunner
+bodyWidth: 66
+actions:
+  - id: revgunner-shot
+    name: Warned Shot
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 32, active: 2, recovery: 32, blockstun: 16 }
+    hitbox: { x: 40, w: 800, y: 150, h: 30, depth: 22 }
+    damage: 62
+    reaction: { kind: knockdown, hitstun: 28, push: 4, lift: 4 }
+    costs: { stun: 18, scale: 18, starter: 30, guard: 22 }
+    meter: 0
+    ammo: 1
+    tags: [warnedLine, committed, uncounterable]
+    note: 'The aim line is drawn for the whole startup.'
+
+  - id: revgunner-punch
+    name: Short Punch
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 16, blockstun: 10 }
+    hitbox: { x: 20, w: 100, y: 160, h: 90, depth: 30 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 15, push: 2 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: revgunner-shove
+    name: Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 100, y: 120, h: 130, depth: 32 }
+    damage: 24
+    reaction: { kind: knockback, hitstun: 16, push: 10 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: ranged
+  health: 240
+  walk: { x: 3, z: 2.2 }
+  perception: 6
+  ring: 560
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 24, shaken: 48 }
+  weapons: preferred
+  firearms: false
+  custody: group
+  armed: { weapon: six-round-sidearm, ammo: [3, 4, 5, 6, 6] }
+  attacks:
+    - { action: revgunner-shot, threat: 28, cooldown: 230, range: 800, minRange: 260, when: armed }
+    - { action: revgunner-shove, threat: 12, cooldown: 110, when: armed }
+    - { action: sidearm-throw, threat: 16, cooldown: 60, range: 600, when: armed }
+    - { action: revgunner-punch, threat: 12, cooldown: 90, when: unarmed }
+    - { action: revgunner-shove, threat: 12, cooldown: 130, when: unarmed }
+
+variants:
+  - id: revgunner-elite
+    name: Finite-Ammunition Gunner Veteran (Revolver)
+    minDifficulty: hard
+    defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 22 }

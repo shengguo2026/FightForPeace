@@ -88,7 +88,7 @@ const assetOf = (name: string) => S6_ASSETS.indexOf(name);
 
 describe('M36b data and registry', () => {
   test('rules m36b; six Lab rooms appended after The Medicine Road', () => {
-    expect(RULES_VERSION).toBe('m36b');
+    expect(RULES_VERSION).toBe('m36c');
     const ids = ARENAS.map((a) => a.id);
     const first = ids.indexOf('lab-m36-bridge');
     expect(first).toBeGreaterThan(
@@ -383,6 +383,15 @@ describe('Keep the Current', () => {
     expect(w.items.some((i) => i.def === weaponIndex('fruit-gel'))).toBe(false);
     put(w, 0, holds()[0]!.x - 30, holds()[0]!.z);
     expect(m34Hint(w, heroOf(w, 0)!)).toBe(HoldKind.None);
+    // The team still comes once the first wave is down, so the room can be cleared (Guo).
+    const wave = w.encounter!.wave;
+    for (const b of w.bodies) if (b.team === 'enemy') b.ko = true;
+    until(w, () => w.encounter!.wave > wave, 600);
+  });
+
+  test("the isolation is not at the heroes' start", () => {
+    const a = arena('lab-m36-solar');
+    expect(Math.abs(holds()[3]!.x - a.heroX)).toBeGreaterThan(300);
   });
 
   test('co-op: steps 1 and 2 may be split between the heroes', () => {

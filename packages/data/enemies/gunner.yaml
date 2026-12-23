@@ -1,0 +1,106 @@
+# Finite-Ammunition Gunner (Stage 6 spec §15.4, §17.2, M36c plan decision 1): grey-flecked
+# hair, moustache and padded vest, with the Short Automatic (`compact-auto`). Every burst is a
+# warned aim (the aim line is drawn for the whole startup) that spends three real rounds of
+# the held magazine; there is no reserve and no reload. Too close for a burst she pushes
+# with the stock; empty, she throws the weapon once (its own throw) and fights by hand. She
+# holds the cargo firing positions and works the Cargo Breach (`kits: [gunner]`, M36b) and
+# repositions between bursts. Disarmed or in custody the weapon drops with its exact rounds.
+# Resolve 0: surrender and group custody (seated). M36c Combat Lab candidates.
+id: gunner
+name: Finite-Ammunition Gunner
+bodyWidth: 66
+actions:
+  - id: gunner-burst
+    name: Warned Burst
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 34, active: [2, 4, 2, 4, 2], recovery: 30, blockstun: 12 }
+    hitbox: { x: 40, w: 760, y: 140, h: 36, depth: 24 }
+    damage: 60
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 16, scale: 18, starter: 25, guard: 16 }
+    meter: 0
+    ammo: 3
+    tags: [warnedLine, committed, uncounterable]
+    note: 'The aim line is drawn for the whole startup; three rounds in three hits.'
+
+  - id: gunner-stock
+    name: Stock Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 15, w: 100, y: 140, h: 110, depth: 30 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: gunner-sweep
+    name: Empty Sweep
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 15, w: 120, y: 120, h: 120, depth: 32 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: gunner-punch
+    name: Short Punch
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 16, blockstun: 10 }
+    hitbox: { x: 20, w: 100, y: 160, h: 90, depth: 30 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 15, push: 2 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: gunner-shove
+    name: Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 100, y: 120, h: 130, depth: 32 }
+    damage: 24
+    reaction: { kind: knockback, hitstun: 16, push: 10 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: ranged
+  health: 240
+  walk: { x: 3, z: 2.2 }
+  perception: 6
+  ring: 560
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 24, shaken: 48 }
+  weapons: preferred
+  firearms: false
+  custody: group
+  # §17.5: player ammunition never changes by difficulty; the Gunner's magazine is part of
+  # her formation (one magazine, no reserve).
+  armed: { weapon: compact-auto, ammo: [12, 15, 18, 21, 24] }
+  attacks:
+    - { action: gunner-burst, threat: 28, cooldown: 240, range: 760, minRange: 260, when: armed }
+    - { action: gunner-stock, threat: 12, cooldown: 100, when: armed }
+    - { action: auto-throw, threat: 16, cooldown: 60, range: 600, when: armed }
+    - { action: gunner-sweep, threat: 12, cooldown: 120, when: armed, minDifficulty: medium }
+    - { action: gunner-punch, threat: 12, cooldown: 90, when: unarmed }
+    - { action: gunner-shove, threat: 12, cooldown: 130, when: unarmed }
+
+variants:
+  - id: gunner-elite
+    name: Finite-Ammunition Gunner Veteran
+    minDifficulty: hard
+    defense: { tier: basic, guard: { every: 2, of: 1 }, guardHold: 22 }
+  - id: gunner-master
+    name: Finite-Ammunition Gunner Lead
+    minDifficulty: ultimate
+    defense:
+      { tier: specialist, guard: { every: 2, of: 1 }, exact: true, guardHold: 22, cooldown: 260 }

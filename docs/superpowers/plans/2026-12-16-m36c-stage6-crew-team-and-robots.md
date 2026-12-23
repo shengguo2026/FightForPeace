@@ -153,15 +153,15 @@ The line-up picture is a numbered step in `Guo_tests.md` M36c.
 
 ## Tasks
 
-- [ ] Six role kits with variants; surrender and group custody.
-- [ ] Director caps, reserve rule, patterns.
-- [ ] Pursuit corridor, courier, escorts, three gates, fallback; bike record written.
-- [ ] Courier at the Yard; jammer placement; capture and device.
-- [ ] `load` class, carriers, drop markers, truck states, custody confirmation.
-- [ ] Heavy gun on the apron, disposal clamp, boundary refusal.
-- [ ] Tieniu: Interact request, confirmation, preview, `RetryAvailable`, three effects.
-- [ ] Evacuation line reroutes; *Every Helping Hand* with the alcove.
-- [ ] Lab rooms; M36b rooms on the real roles.
-- [ ] Phase A scale check; line-up picture.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m36c`, version 0.36.2, README, lessons, `Guo_tests.md` M36c.
+- [x] Six role kits with variants; surrender and group custody.
+- [x] Director caps, reserve rule, patterns.
+- [x] Pursuit corridor, courier, escorts, three gates, fallback; bike record written.
+- [x] Courier at the Yard; jammer placement; capture and device.
+- [x] `load` class, carriers, drop markers, truck states, custody confirmation.
+- [x] Heavy gun on the apron, disposal clamp, boundary refusal.
+- [x] Tieniu: Interact request, confirmation, preview, `RetryAvailable`, three effects.
+- [x] Evacuation line reroutes; *Every Helping Hand* with the alcove.
+- [x] Lab rooms (ten). The six M36b rooms keep the Lab training actor for their channels for now (their tests pin that actor); moving them onto the real roles is left for M36e, where the stage's own encounters use the roles.
+- [x] Phase A scale check; line-up picture.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m36c`, version 0.36.2, README, lessons, `Guo_tests.md` M36c.

@@ -1,0 +1,55 @@
+# Stage 6 · The Price of Leverage: the encounters (M36e adds the nine of the route here; plan
+# docs/superpowers/plans/2026-12-16-m36e-stage6-stage-and-acceptance.md). Loaded right before
+# stages/stage6.yaml (lesson G1).
+#
+# M36c (plan docs/superpowers/plans/2026-12-16-m36c-stage6-crew-team-and-robots.md, decision 2):
+# the six approved formation patterns of §16 as composition presets. A wave places one with
+# `pattern: { id, x, z }`; its members stand at the offsets (px, the heroes come from the
+# left, so a positive dx is further from them) and join the wave's enemies. Difficulty
+# variants come from §15.7 through the members' `minDifficulty` and the kits' own variants:
+# never more waves or more Health. Combat Lab candidates.
+patterns:
+  # The Shield leads; two Strikers ride her shoulders; the Gunner fires from behind her.
+  - id: escort-wedge
+    name: Escort Wedge
+    members:
+      - { kit: retshield, dx: 0, dz: 0 }
+      - { kit: striker, dx: 90, dz: -110 }
+      - { kit: striker, dx: 90, dz: 110, coop: true }
+      - { kit: gunner, dx: 280, dz: 0, minDifficulty: medium }
+  # Two Strikers come at both depth edges while a Gunner holds the middle.
+  - id: split-pressure
+    name: Split Pressure
+    members:
+      - { kit: striker, dx: 0, dz: -150 }
+      - { kit: striker, dx: 0, dz: 150 }
+      - { kit: gunner, dx: 320, dz: 0, minDifficulty: hard }
+  # The Technician works the device while the Shield screens her and a Striker relays.
+  - id: objective-relay
+    name: Objective Relay
+    members:
+      - { kit: hijacktech, dx: 0, dz: 0 }
+      - { kit: retshield, dx: -140, dz: 0 }
+      - { kit: striker, dx: 200, dz: 120, coop: true }
+  # The Shield covers a withdrawal: a revolver Gunner behind, a Striker turning back.
+  - id: retreat-screen
+    name: Retreat Screen
+    members:
+      - { kit: retshield, dx: 0, dz: 0 }
+      - { kit: revgunner, dx: 260, dz: -80 }
+      - { kit: striker, dx: 120, dz: 120, coop: true }
+  # Extreme and Ultimate: the Recovery Specialist works behind a Shield and a Striker.
+  - id: recovery-team
+    name: Recovery Team
+    members:
+      - { kit: retshield, dx: 0, dz: 0 }
+      - { kit: striker, dx: 80, dz: 120 }
+      - { kit: recspec, dx: 220, dz: -60, minDifficulty: extreme }
+  # Ultimate: the Systems Breacher takes a station while the Technician works a device.
+  - id: systems-disruption
+    name: Systems Disruption
+    members:
+      - { kit: hijacktech, dx: 0, dz: 0 }
+      - { kit: striker, dx: -100, dz: -100 }
+      - { kit: breacher, dx: 180, dz: 120, minDifficulty: ultimate }
+arenas: []

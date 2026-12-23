@@ -3569,3 +3569,56 @@ Turn the speakers on.
 16. **Earlier content unchanged:** a Stage 5 beat and a Medicine Road beat look and play as before.
 
 Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+## M36c · Stage 6 crew, retrieval team and robots (0.36.2)
+
+What's new: the people who fight in Stage 6 and the things they go for, each playable in its own Lab room (Stage 6 itself still cannot be launched): seven new enemy roles, formation caps (some attackers wait in reserve), surveillance loads that only the crew carries, the heavy gun that must be surrendered at a clamp, the robot bay with three robots to release and Tieniu called to three stations, and *The Courier Pursuit* on the bike that leads into the Yard.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-0rm2jd
+git pull origin claude/project-thread-0rm2jd
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab`. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. In the Lab, pick each room (all start with *M36 Lab:*) in the **Arena** list of the *Stage and arenas* panel and press **Restart**; **F1** hides the debug panels for a clean look.
+
+### Test steps
+
+1. **Version:** the corner shows 0.36.2.
+2. **Line-up picture:** open `docs/art/m36c-lineup.png`. The seven roles stand at Mountain's height in every pose (a kneeling or crouching pose is lower on purpose); the striker and courier on their bikes match the hero bikes; Tieniu, the three robots and the truck look right next to the people. Say if anything looks too big or too small.
+3. **Mercenary Striker:** jab, cross, low kick, a lunging hook (block or step aside, then punish) and a short hip throw. Each attack has its own picture.
+4. **Retrieval Shield:** hit the shield: she blocks a few hits, then staggers once; after that the rod comes over the shield. Knock the shield away: she fights with the rod only.
+5. **Hijack Technician:** she walks to the lane cabinet and works it (*Under attack: stop the operator*). Hit her or push her out of the dashed area: the channel stops.
+6. **Gunner and Cargo Breach:** the Gunner warns before each burst (a line toward the hero). When his magazine is empty he punches and shoves. The revolver Gunner fires single warned shots.
+7. **Recovery Specialist:** drop or knock away the compact automatic lying on the floor; the specialist walks to it and recovers it once (*Recovering a dropped firearm*). Break the rig next to the charging hub: he restarts it once.
+8. **Systems Breacher:** he takes over the station or the side barrier (*The Breacher has taken a system*). The station cannot be used until he is down; then *The system is free again*.
+9. **Formations and Caps:** many attackers come at once. Above the limit some show *In reserve* over their heads: they move around but never attack. The panel at the top right shows *Waiting in reserve: n*. Take some down: the reserves step in. With a second player (**Num 4**) more may attack at once.
+10. **Loads, Heavy Gun and Clamp:** stand next to a surveillance load and press **J**: *Leave the load: stop the people carrying it*. Strikers pick the loads up (*Picking up a load*), carry them toward the truck on the right, and drop them on their marker when hit. Pick up the heavy gun at the left (**J**) and walk right: at the dashed red line *The heavy gun stays out here*. Walk to the clamp at the far left and hold **J**: the gun is locked away (*Heavy gun: locked in the clamp* in the panel). Beat every attacker: the truck shows *immobilized*, and after a moment *Custody confirmed: the loads are recovered*.
+11. **Robot Bay:** each robot sits on its rack (*On its rack: hold Interact to release*). Stand in the ring under a rack and hold **J**: the robot heads out along the floor. Solo only one robot moves at a time; with a second player two can. If an attacker stands on a robot's route long enough the robot *stops safely* and is lost. All three safe: *All three robots are safe* and the history alcove (Old Helper's arm) appears at the far right.
+12. **Tieniu:** stand at one of the three stations (cover, lane, gate) and press **J**: Tieniu drives over and works it (cover wall, slowing the lane, the gate cable). Press **J** at a second station while he is busy: *Tieniu can work one station at a time*. If an attacker reaches the station while he is on the way, he is disrupted; the station then shows *One retry left: press Interact*.
+13. **Evacuation line:** the three floor areas (calibration, charging, gate) are amber while attackers hold them and turn green when cleared. An attacker standing in a cleared area too long forces an *emergency reroute*.
+14. **The Courier Pursuit:** pick *The Courier Pursuit* in the **Arena** list and press **Restart**. Ride right: the courier rides ahead. At each of the three gates (bridge exit, service bend, yard approach, amber lines on the road) he slows down: hit him with a bike attack, or crash the Striker escort before he screens you, to earn the gate (the gate lines turn green; *Pressure on the courier* goes up). On foot, stand at the post at the road edge and hold **J** to work the service control instead. At the end the game leads into *The Yard after the Pursuit*: the escorts that got away are there; stopped escorts are not.
+15. **The Yard:** the courier runs to his spot and places the jammer (*The courier placed the jammer*), unless the pursuit denied the yard. Catch the courier and he hands over the device (*Lead taken: the courier's device* in the panel).
+16. **Languages:** switch to 简体中文 and Deutsch: room names, roles, labels and the panel lines are translated and nothing is cut off.
+17. **Your findings from 2026-12-23:** walk into the extraction truck (apron) and the medical pallet (Gunner room): both are solid now, and the truck turns see-through while someone stands behind it. In the Solar Yard the *Emergency isolation* ring has moved away from the start (lower left, near the broth). Use it, beat the first attackers: the team still comes, and beating it clears the room.
+18. **Earlier content unchanged:** an M36b room, a Stage 5 beat and a Medicine Road beat look and play as before.
+
+Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.

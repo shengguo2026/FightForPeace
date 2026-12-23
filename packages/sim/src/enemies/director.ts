@@ -4,6 +4,7 @@ import type { ActionDef } from '../combat/types';
 import { routeCodeOf } from '../combat/roster';
 import { difficultyOf, livingHeroes, profileOf } from './data';
 import { isBoss } from './boss';
+import { crewVerdict } from '../shared/m36crew';
 
 /**
  * Shared Threat Budget with Tactical Roles (F&D §8, spec §12.2, Appendix D.4–D.5). Every
@@ -126,6 +127,13 @@ export function judge(
   const flags = kind >= 0 ? kind : threatFlags(a, isBoss(world, e));
   const total = cost + extra;
   if (!visible(world, e) && !a.tags.includes('offscreenCapable')) return Verdict.Hidden;
+  // M36c (§16): the Stage 6 formation rules (reserves, melee per hero, one aim per hero).
+  if (world.m36?.crew) {
+    const why = crewVerdict(world, e, target, (flags & Threat.Aim) !== 0);
+    if (why === 'reserve') return Verdict.Reserve;
+    if (why === 'melee') return Verdict.Cap;
+    if (why === 'aim') return Verdict.Aims;
+  }
   if (u.group && extra === 0 && cost >= 26) return Verdict.Group;
   if (u.total + total > d.budget[co]) return Verdict.Budget;
   const boss = world.encounter?.boss;

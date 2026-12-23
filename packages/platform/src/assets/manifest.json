@@ -5763,6 +5763,214 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.breacher.sheet.attack": {
+      "url": "art/breacher-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 62,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 80,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 123,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 64,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 57,
+            "x1": 268,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/breacher/ENM-BREACHER-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breacher.sheet.channel": {
+      "url": "art/breacher-channel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 57,
+            "y0": 66,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 56,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 158,
+            "y0": 58,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 58,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 57,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 53,
+            "x1": 251,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/breacher/ENM-BREACHER-CHANNEL.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breacher.sheet.flee": {
+      "url": "art/breacher-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 72,
+            "y0": 76,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 72,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 60,
+            "x1": 275,
+            "foot": 319
+          },
+          {
+            "x0": 94,
+            "y0": 76,
+            "x1": 310,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 72,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 60,
+            "x1": 280,
+            "foot": 319
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/breacher/ENM-BREACHER-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breacher.sheet.hit": {
+      "url": "art/breacher-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 75,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 100,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 68,
+            "y0": 172,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 121,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 145,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 54,
+            "x1": 240,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/breacher/ENM-BREACHER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.breacher.sheet.idle": {
       "url": "art/breacher-idle.webp",
       "sheet": {
@@ -5812,6 +6020,58 @@
       },
       "provenance": {
         "source": "enemies/breacher/ENM-BREACHER-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.breacher.sheet.walk": {
+      "url": "art/breacher-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 57,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 61,
+            "x1": 230,
+            "foot": 354
+          },
+          {
+            "x0": 140,
+            "y0": 54,
+            "x1": 233,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 57,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 61,
+            "x1": 235,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 231,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/breacher/ENM-BREACHER-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -9502,6 +9762,110 @@
         ]
       }
     },
+    "enemy.courier.sheet.attack": {
+      "url": "art/courier-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 69,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 70,
+            "y0": 60,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 137,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 57,
+            "x1": 310,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 62,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 52,
+            "x1": 266,
+            "foot": 354
+          }
+        ],
+        "scale": 0.99
+      },
+      "provenance": {
+        "source": "enemies/courier/ENM-COURIER-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.courier.sheet.hit": {
+      "url": "art/courier-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 75,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 113,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 179,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 125,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 157,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 354
+          }
+        ],
+        "scale": 0.99
+      },
+      "provenance": {
+        "source": "enemies/courier/ENM-COURIER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.courier.sheet.idle": {
       "url": "art/courier-idle.webp",
       "sheet": {
@@ -9551,6 +9915,140 @@
       },
       "provenance": {
         "source": "enemies/courier/ENM-COURIER-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.courier.sheet.mount-evade": {
+      "url": "art/courier-mount-evade.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 53,
+            "x1": 477,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 36,
+            "x1": 471,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 49,
+            "x1": 444,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 28,
+            "x1": 475,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "enemies/courier/ENM-COURIER-EVADE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "enemy.courier.sheet.mount-ride": {
+      "url": "art/courier-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 100,
+            "y0": 22,
+            "x1": 476,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 47,
+            "x1": 476,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 21,
+            "x1": 476,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 26,
+            "x1": 476,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "enemies/courier/ENM-COURIER-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "enemy.courier.sheet.walk": {
+      "url": "art/courier-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 57,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 61,
+            "x1": 233,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 239,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 57,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 61,
+            "x1": 235,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 251,
+            "foot": 354
+          }
+        ],
+        "scale": 0.99
+      },
+      "provenance": {
+        "source": "enemies/courier/ENM-COURIER-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -12481,6 +12979,214 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.gunner.sheet.attack": {
+      "url": "art/gunner-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 54,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 54,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 348,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/gunner/ENM-GUNNER-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.gunner.sheet.auto": {
+      "url": "art/gunner-auto.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 69,
+            "x1": 310,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 69,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 101,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 138,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 69,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 51,
+            "x1": 271,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/gunner/ENM-GUNNER-AUTO.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.gunner.sheet.flee": {
+      "url": "art/gunner-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 54,
+            "y0": 80,
+            "x1": 319,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 75,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 63,
+            "x1": 278,
+            "foot": 315
+          },
+          {
+            "x0": 83,
+            "y0": 80,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 54,
+            "y0": 75,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 63,
+            "x1": 309,
+            "foot": 315
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/gunner/ENM-GUNNER-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.gunner.sheet.hit": {
+      "url": "art/gunner-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 115,
+            "y0": 60,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 87,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 51,
+            "y0": 165,
+            "x1": 334,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 108,
+            "x1": 326,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 149,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 243,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/gunner/ENM-GUNNER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.gunner.sheet.idle": {
       "url": "art/gunner-idle.webp",
       "sheet": {
@@ -12530,6 +13236,110 @@
       },
       "provenance": {
         "source": "enemies/gunner/ENM-GUNNER-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.gunner.sheet.melee": {
+      "url": "art/gunner-melee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 80,
+            "y0": 58,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 57,
+            "x1": 361,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 55,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 53,
+            "x1": 366,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 54,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 56,
+            "x1": 316,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/gunner/ENM-GUNNER-MELEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.gunner.sheet.walk": {
+      "url": "art/gunner-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 120,
+            "y0": 59,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 82,
+            "y0": 64,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 59,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 64,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/gunner/ENM-GUNNER-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -12919,6 +13729,214 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.hijacktech.sheet.attack": {
+      "url": "art/hijacktech-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 66,
+            "x1": 307,
+            "foot": 354
+          },
+          {
+            "x0": 74,
+            "y0": 66,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 68,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 54,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 120,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 52,
+            "x1": 279,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/hijacktech/ENM-HIJACK-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.hijacktech.sheet.channel": {
+      "url": "art/hijacktech-channel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 368,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 143,
+            "x1": 309,
+            "foot": 363
+          },
+          {
+            "x0": 75,
+            "y0": 62,
+            "x1": 309,
+            "foot": 359
+          },
+          {
+            "x0": 72,
+            "y0": 148,
+            "x1": 312,
+            "foot": 369
+          },
+          {
+            "x0": 74,
+            "y0": 143,
+            "x1": 311,
+            "foot": 369
+          },
+          {
+            "x0": 23,
+            "y0": 130,
+            "x1": 361,
+            "foot": 368
+          },
+          {
+            "x0": 85,
+            "y0": 59,
+            "x1": 300,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/hijacktech/ENM-HIJACK-CHANNEL.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.hijacktech.sheet.flee": {
+      "url": "art/hijacktech-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 51,
+            "y0": 86,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 80,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 68,
+            "x1": 297,
+            "foot": 308
+          },
+          {
+            "x0": 69,
+            "y0": 86,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 80,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 68,
+            "y0": 68,
+            "x1": 316,
+            "foot": 308
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/hijacktech/ENM-HIJACK-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.hijacktech.sheet.hit": {
+      "url": "art/hijacktech-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 74,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 118,
+            "y0": 101,
+            "x1": 266,
+            "foot": 354
+          },
+          {
+            "x0": 53,
+            "y0": 186,
+            "x1": 332,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 122,
+            "x1": 292,
+            "foot": 364
+          },
+          {
+            "x0": 123,
+            "y0": 148,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 147,
+            "y0": 52,
+            "x1": 237,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/hijacktech/ENM-HIJACK-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.hijacktech.sheet.idle": {
       "url": "art/hijacktech-idle.webp",
       "sheet": {
@@ -12968,6 +13986,58 @@
       },
       "provenance": {
         "source": "enemies/hijacktech/ENM-HIJACK-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.hijacktech.sheet.walk": {
+      "url": "art/hijacktech-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 57,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 62,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 54,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 57,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 62,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 140,
+            "y0": 54,
+            "x1": 266,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/hijacktech/ENM-HIJACK-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -19116,6 +20186,162 @@
         ]
       }
     },
+    "enemy.recspec.sheet.attack": {
+      "url": "art/recspec-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 39,
+            "y0": 84,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 130,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 13,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 75,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 72,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 53,
+            "x1": 262,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/recspec/ENM-RECSPEC-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.recspec.sheet.flee": {
+      "url": "art/recspec-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 72,
+            "y0": 78,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 77,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 62,
+            "x1": 291,
+            "foot": 319
+          },
+          {
+            "x0": 77,
+            "y0": 78,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 74,
+            "y0": 77,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 52,
+            "y0": 62,
+            "x1": 291,
+            "foot": 319
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/recspec/ENM-RECSPEC-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.recspec.sheet.hit": {
+      "url": "art/recspec-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 84,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 102,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 51,
+            "y0": 180,
+            "x1": 334,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 110,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 142,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 54,
+            "x1": 248,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/recspec/ENM-RECSPEC-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.recspec.sheet.idle": {
       "url": "art/recspec-idle.webp",
       "sheet": {
@@ -19165,6 +20391,110 @@
       },
       "provenance": {
         "source": "enemies/recspec/ENM-RECSPEC-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.recspec.sheet.recover": {
+      "url": "art/recspec-recover.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 54,
+            "y0": 78,
+            "x1": 331,
+            "foot": 354
+          },
+          {
+            "x0": 70,
+            "y0": 137,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 61,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 148,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 39,
+            "y0": 69,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 32,
+            "x1": 261,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/recspec/ENM-RECSPEC-RECOVER.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.recspec.sheet.walk": {
+      "url": "art/recspec-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 74,
+            "y0": 59,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 64,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 54,
+            "x1": 248,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 59,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 64,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 248,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/recspec/ENM-RECSPEC-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -19740,6 +21070,214 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.retshield.sheet.attack": {
+      "url": "art/retshield-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 79,
+            "y0": 66,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 24,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 25,
+            "x1": 298,
+            "foot": 354
+          },
+          {
+            "x0": 66,
+            "y0": 68,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 88,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/retshield/ENM-RETSHLD-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.retshield.sheet.flee": {
+      "url": "art/retshield-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 71,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 62,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 48,
+            "x1": 282,
+            "foot": 304
+          },
+          {
+            "x0": 60,
+            "y0": 71,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 62,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 48,
+            "x1": 304,
+            "foot": 304
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/retshield/ENM-RETSHLD-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.retshield.sheet.guard": {
+      "url": "art/retshield-guard.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 110,
+            "y0": 77,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 69,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 72,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 57,
+            "y0": 53,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 71,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 43,
+            "y0": 75,
+            "x1": 341,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/retshield/ENM-RETSHLD-GUARD.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.retshield.sheet.hit": {
+      "url": "art/retshield-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 72,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 98,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 54,
+            "y0": 188,
+            "x1": 330,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 129,
+            "x1": 302,
+            "foot": 375
+          },
+          {
+            "x0": 113,
+            "y0": 147,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 53,
+            "x1": 243,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/retshield/ENM-RETSHLD-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.retshield.sheet.idle": {
       "url": "art/retshield-idle.webp",
       "sheet": {
@@ -19789,6 +21327,58 @@
       },
       "provenance": {
         "source": "enemies/retshield/ENM-RETSHLD-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.retshield.sheet.walk": {
+      "url": "art/retshield-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 69,
+            "y0": 57,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 60,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 54,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 57,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 60,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 253,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/retshield/ENM-RETSHLD-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -24346,6 +25936,266 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.striker.sheet.attack": {
+      "url": "art/striker-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 53,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 58,
+            "x1": 313,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 57,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 88,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 72,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 50,
+            "x1": 315,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.striker.sheet.carry": {
+      "url": "art/striker-carry.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 358,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 144,
+            "x1": 286,
+            "foot": 358
+          },
+          {
+            "x0": 108,
+            "y0": 65,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 54,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 69,
+            "x1": 266,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 96,
+            "x1": 313,
+            "foot": 360
+          },
+          {
+            "x0": 60,
+            "y0": 68,
+            "x1": 325,
+            "foot": 361
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-CARRY.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.striker.sheet.carry-walk": {
+      "url": "art/striker-carry-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 57,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 62,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 57,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 62,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-CARRY-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.striker.sheet.flee": {
+      "url": "art/striker-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 72,
+            "y0": 71,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 62,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 48,
+            "x1": 276,
+            "foot": 304
+          },
+          {
+            "x0": 55,
+            "y0": 71,
+            "x1": 307,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 62,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 48,
+            "x1": 271,
+            "foot": 304
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.striker.sheet.hit": {
+      "url": "art/striker-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 75,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 108,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 177,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 107,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 135,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 53,
+            "x1": 253,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.striker.sheet.idle": {
       "url": "art/striker-idle.webp",
       "sheet": {
@@ -24395,6 +26245,140 @@
       },
       "provenance": {
         "source": "enemies/striker/ENM-STRIKER-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.striker.sheet.mount-ride": {
+      "url": "art/striker-mount-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 117,
+            "y0": 27,
+            "x1": 459,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 37,
+            "x1": 459,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 24,
+            "x1": 459,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 27,
+            "x1": 459,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-RIDE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "enemy.striker.sheet.mount-screen": {
+      "url": "art/striker-mount-screen.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 127,
+            "y0": 30,
+            "x1": 450,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 27,
+            "x1": 455,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 31,
+            "x1": 465,
+            "foot": 354
+          },
+          {
+            "x0": 50,
+            "y0": 20,
+            "x1": 526,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-SCREEN.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "enemy.striker.sheet.walk": {
+      "url": "art/striker-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 63,
+            "y0": 57,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 62,
+            "x1": 236,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 54,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 57,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 62,
+            "x1": 224,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 54,
+            "x1": 254,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/striker/ENM-STRIKER-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -82105,6 +84089,216 @@
         ]
       }
     },
+    "robot.carrier.loop": {
+      "url": "art/robot-carrier-loop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 302,
+        "cells": [
+          {
+            "x0": 131,
+            "y0": 98,
+            "x1": 446,
+            "foot": 302
+          },
+          {
+            "x0": 134,
+            "y0": 95,
+            "x1": 443,
+            "foot": 302
+          },
+          {
+            "x0": 123,
+            "y0": 99,
+            "x1": 453,
+            "foot": 302
+          },
+          {
+            "x0": 131,
+            "y0": 98,
+            "x1": 447,
+            "foot": 302
+          }
+        ],
+        "w": 576,
+        "scale": 0.407
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S6-CARRIER-LOOP.png",
+        "tool": "Google Flow",
+        "edits": "keyed and fitted by Claude; 75 %"
+      }
+    },
+    "robot.crawler.loop": {
+      "url": "art/robot-crawler-loop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 302,
+        "cells": [
+          {
+            "x0": 132,
+            "y0": 114,
+            "x1": 444,
+            "foot": 302
+          },
+          {
+            "x0": 129,
+            "y0": 142,
+            "x1": 447,
+            "foot": 302
+          },
+          {
+            "x0": 126,
+            "y0": 115,
+            "x1": 451,
+            "foot": 302
+          },
+          {
+            "x0": 129,
+            "y0": 139,
+            "x1": 447,
+            "foot": 302
+          }
+        ],
+        "w": 576,
+        "scale": 0.346
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S6-CRAWLER-LOOP.png",
+        "tool": "Google Flow",
+        "edits": "keyed and fitted by Claude; 75 %"
+      }
+    },
+    "robot.lifter.loop": {
+      "url": "art/robot-lifter-loop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 302,
+        "cells": [
+          {
+            "x0": 145,
+            "y0": 110,
+            "x1": 432,
+            "foot": 302
+          },
+          {
+            "x0": 145,
+            "y0": 114,
+            "x1": 432,
+            "foot": 302
+          },
+          {
+            "x0": 145,
+            "y0": 108,
+            "x1": 432,
+            "foot": 301
+          },
+          {
+            "x0": 144,
+            "y0": 109,
+            "x1": 432,
+            "foot": 302
+          }
+        ],
+        "w": 576,
+        "scale": 0.802
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S6-LIFTER-LOOP.png",
+        "tool": "Google Flow",
+        "edits": "keyed and fitted by Claude; 75 %"
+      }
+    },
+    "robot.stopped": {
+      "url": "art/robot-stopped.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 302,
+        "cells": [
+          {
+            "x0": 130,
+            "y0": 171,
+            "x1": 446,
+            "foot": 302
+          },
+          {
+            "x0": 145,
+            "y0": 78,
+            "x1": 431,
+            "foot": 302
+          },
+          {
+            "x0": 130,
+            "y0": 64,
+            "x1": 446,
+            "foot": 302
+          },
+          {
+            "x0": 212,
+            "y0": 83,
+            "x1": 364,
+            "foot": 302
+          }
+        ],
+        "w": 576,
+        "scale": 1
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S6-ROBOTS-STOPPED.png",
+        "tool": "Google Flow",
+        "edits": "keyed and fitted by Claude; 75 %"
+      }
+    },
+    "robot.tieniu.actions": {
+      "url": "art/robot-tieniu-actions.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 327,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 24,
+            "x1": 470,
+            "foot": 326
+          },
+          {
+            "x0": 24,
+            "y0": 108,
+            "x1": 552,
+            "foot": 327
+          },
+          {
+            "x0": 24,
+            "y0": 114,
+            "x1": 513,
+            "foot": 327
+          },
+          {
+            "x0": 118,
+            "y0": 133,
+            "x1": 460,
+            "foot": 327
+          }
+        ],
+        "w": 576,
+        "scale": 0.868
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S6-TIENIU-ACTIONS.png",
+        "tool": "Google Flow",
+        "edits": "keyed and fitted by Claude; 75 %"
+      }
+    },
     "robot.tieniu.drive": {
       "url": "art/tieniu-drive.webp",
       "sheet": {
@@ -82145,6 +84339,48 @@
         "source": "vehicles/VEH-S6-TIENIU-DRIVE_v2.png",
         "tool": "Google Flow",
         "edits": "75 %"
+      }
+    },
+    "robot.tieniu.states": {
+      "url": "art/robot-tieniu-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 302,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 19,
+            "x1": 484,
+            "foot": 302
+          },
+          {
+            "x0": 93,
+            "y0": 84,
+            "x1": 484,
+            "foot": 302
+          },
+          {
+            "x0": 93,
+            "y0": 82,
+            "x1": 484,
+            "foot": 302
+          },
+          {
+            "x0": 99,
+            "y0": 79,
+            "x1": 478,
+            "foot": 302
+          }
+        ],
+        "w": 576,
+        "scale": 0.759
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S6-TIENIU-STATES.png",
+        "tool": "Google Flow",
+        "edits": "keyed and fitted by Claude; 75 %"
       }
     },
     "story.academy.f01-start": {

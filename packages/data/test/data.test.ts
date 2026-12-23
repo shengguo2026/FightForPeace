@@ -561,6 +561,8 @@ describe('mounted system (M17)', () => {
       's5-relay-ride',
       // M34d: the Medicine Road's Harrier Run.
       'mr-harrier-run',
+      // M36c: the Stage 6 Courier Pursuit.
+      'pursuit-s6',
     ]);
   });
 

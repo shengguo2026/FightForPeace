@@ -197,6 +197,40 @@ export function enemyMountCell(e: EnemyRideView): MountPick {
 }
 
 /**
+ * M36c (Stage 6 §9): a pursuit escort is the Mercenary Striker on his bike: the ride loop,
+ * the screen cells while he works his gate (STRIKER-SCREEN 0 screen, 1 shove on a strike,
+ * 2 stopped once crashed, 3 safe dismount when down).
+ */
+export function s6EscortCell(e: EnemyRideView & { frame: number }, screening: boolean): MountPick {
+  const ride = 'enemy.striker.sheet.mount-ride';
+  const screen = 'enemy.striker.sheet.mount-screen';
+  switch (e.state) {
+    case EnemyState.Crash:
+      return { sheet: screen, cell: 2 };
+    case EnemyState.Down:
+    case EnemyState.Leave:
+      return { sheet: screen, cell: 3 };
+    case EnemyState.Windup:
+    case EnemyState.Strike:
+      return { sheet: screen, cell: 1 };
+  }
+  if (screening) return { sheet: screen, cell: 0 };
+  return { sheet: ride, cell: Math.floor(e.frame / 8) % 4 };
+}
+
+/**
+ * M36c (Stage 6 §9): the courier riding ahead (the ride loop) or held in a gate (COURIER-EVADE
+ * 0 guarded, 1 pressured, 2 the evasive route, 3 arrived at the Yard). `state` is CourierRide.
+ */
+export function s6CourierCell(state: number, pressured: boolean, frame: number): MountPick {
+  const evade = 'enemy.courier.sheet.mount-evade';
+  if (state === 1) return { sheet: evade, cell: pressured ? 1 : 0 };
+  if (state === 2) return { sheet: evade, cell: 2 };
+  if (state === 3) return { sheet: evade, cell: 3 };
+  return { sheet: 'enemy.courier.sheet.mount-ride', cell: Math.floor(frame / 8) % 4 };
+}
+
+/**
  * M32a: the Stage 5 Mounted Raider on the raider horse (RAIDRIDER: ride = walk, trot, turn
  * into depth, halt; attack = charging, pole strike, angled pass, pulling away; dismount =
  * uneasy, swinging down, beside the calm horse, the horse trotting away; gallop = canter).

@@ -42,6 +42,9 @@ export const HoldKind = {
   Switch: 10,
   Lever: 11,
   Isolate: 12,
+  /** M36c (Stage 6 §17.4, §12.2): the heavy gun's disposal clamp; a civilian robot's release. */
+  Clamp: 13,
+  Release: 14,
 } as const;
 
 /** Objective events for the HUD, captions and tests (the last one is kept). Never renumber. */

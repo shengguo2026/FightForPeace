@@ -65,7 +65,7 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 // M33a: the Reedwater bikes (Cassian, the Bike Interceptor and Nadia Sorel); M34a: Luo Jian's
 // and the Bike Harrier's rides and the clinic truck. (M34c: the riderless bikes are a 3x2 sheet.)
 const TWO_BY_TWO =
-  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier)\.sheet\.mount-|enemy\.marek\.sheet\.mounted|vehicle\.(?!mr-bikes)|robot\.tieniu\.drive$)/;
+  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier|striker|courier)\.sheet\.mount-|enemy\.marek\.sheet\.mounted|vehicle\.(?!mr-bikes)|robot\.)/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {
@@ -94,7 +94,9 @@ test('character sheets share one ground line (aerial sheets are drawn in the air
     if (s.id.endsWith('.s6-portraits')) continue;
     // The twins' sheets were drawn a few pixels higher (Rising Cast stands on 317).
     // M36a: Tieniu's approved v2 drive sheet (2 x 2) stands its tracks on 302.
+    // M36c: Tieniu's other v2 sheets and the robots' (2 x 2) stand on the same line.
     const high: Record<string, number> = { 'robot.tieniu.drive': 300 };
+    if (s.id.startsWith('robot.')) high[s.id] = 300;
     expect(s.sheet.ground, s.id).toBeGreaterThan(high[s.id] ?? 310);
     // River's walk (v3, v4) stands lower in its cells (375 of 384); the renderer stands every
     // sheet on its own ground line, so only feet touching the cell edge would be wrong.
@@ -354,6 +356,8 @@ test('weapon sheets are drawn at the same figure size as the idle sheet', () => 
   for (const s of reg.sheets()) {
     // M34a: a vehicle is fitted to the people beside it, not to a figure (lesson AD2).
     if (s.id.startsWith('vehicle.')) continue;
+    // M36c: so are the robots (the crawler and carrier are knee-high machines, lesson AD2).
+    if (s.id.startsWith('robot.')) continue;
     const k = s.sheet.scale ?? 1;
     // M27: Mountain's S3 Lockgate Press, drawn larger still than its original (0.71), is 0.7.
     expect(k, s.id).toBeGreaterThanOrEqual(0.7);

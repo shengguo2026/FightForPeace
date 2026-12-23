@@ -22,7 +22,7 @@ import {
   fxToPixels,
 } from '@ffp/sim';
 import type { AssetRegistry, SheetMeta } from './registry';
-import type { M33State, M34State, ObjectiveState, ArenaObjectivesDef } from '@ffp/sim';
+import type { M33State, M34State, M36State, ObjectiveState, ArenaObjectivesDef } from '@ffp/sim';
 
 /**
  * Sprite-sheet poses (M6 first real art). Every sheet is a 3x2 grid of square cells, cell
@@ -115,6 +115,10 @@ const WEAPON_POSES: Record<
   // Support gun and grenade (heavy: 0 ready, 1 burst, 2 stock, 3 gun throw, 4 grenade
   // pick-up, 5 grenade throw).
   'support-burst': { sheet: 'heavy', cells: [0, 1, 1] },
+  // M36c: the restricted heavy gun (§17.4) is drawn with the support gun's HEAVY sheets.
+  'heavy-burst': { sheet: 'heavy', cells: [0, 1, 1] },
+  'heavy-stock': { sheet: 'heavy', cells: [0, 2, 2] },
+  'heavy-throw': { sheet: 'heavy', cells: [3, 3, 3] },
   'support-stock': { sheet: 'heavy', cells: [0, 2, 2] },
   'support-throw': { sheet: 'heavy', cells: [3, 3, 3] },
   'grenade-return': { sheet: 'heavy', cells: [4, 5, 5] },
@@ -306,6 +310,7 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
   // M36b: the compact automatic held braced (cell 1) and its armed walk (lesson A2).
   'compact-auto': { sheet: 'auto', cell: 1, walk: 'auto-walk' },
   'support-gun': { sheet: 'heavy', cell: 0, walk: 'heavy-walk' },
+  'm24-heavy-gun': { sheet: 'heavy', cell: 0, walk: 'heavy-walk' },
   // M27 Stage 3 weapons.
   'hiking-staff': { sheet: 'hike', cell: 1, walk: 'hike-walk' },
   'quarry-hookstaff': { sheet: 'hookstaff', cell: 0, walk: 'hookstaff-walk' },
@@ -529,6 +534,15 @@ const S2_HELD: Record<string, HeldProp> = {
     walk: { dx: 42, dy: 135 },
   },
   'support-gun': {
+    sheet: 'prop.s2-firearms',
+    cell: 2,
+    scale: 0.55,
+    angle: 0,
+    dx: 40,
+    dy: 185,
+    mirror: true,
+  },
+  'm24-heavy-gun': {
     sheet: 'prop.s2-firearms',
     cell: 2,
     scale: 0.55,
@@ -1178,6 +1192,67 @@ const ENEMY_POSES: Record<
     'whistle-order': { sheet: 'signal', cells: [0, 1, 3] },
     'signal-break': { sheet: 'signal', cells: [4, 4, 5] },
   },
+  // M36c Stage 6 roles (codex_prompts_stage6.md #098–#136; one pose per action, no tell cell).
+  // Striker ATTACK: 0 jab, 1 cross, 2 low kick, 3 lunging hook, 4 hip throw, 5 Combo Breaker.
+  striker: {
+    'striker-jab': { sheet: 'attack', cells: [0, 0, 0] },
+    'striker-cross': { sheet: 'attack', cells: [0, 1, 1] },
+    'striker-low-kick': { sheet: 'attack', cells: [2, 2, 2] },
+    'striker-lunge': { sheet: 'attack', cells: [3, 3, 3] },
+    'striker-throw': { sheet: 'attack', cells: [4, 4, 4] },
+  },
+  // Retrieval Shield ATTACK: 0 shield push, 1 edge check, 2 rod over, 3 whole-shield shove,
+  // 4 low rod, 5 recover.
+  retshield: {
+    'shield-push': { sheet: 'attack', cells: [0, 0, 5] },
+    'shield-check': { sheet: 'attack', cells: [0, 1, 5] },
+    'rod-over': { sheet: 'attack', cells: [0, 2, 5] },
+    'shield-shove': { sheet: 'attack', cells: [3, 3, 5] },
+    'rod-low': { sheet: 'attack', cells: [0, 4, 5] },
+  },
+  // Hijack Technician ATTACK: 0 tool jab, 1 shove, 2 side-step, 3 low kick, 4 duck, 5 recover.
+  hijacktech: {
+    'tool-jab': { sheet: 'attack', cells: [5, 0, 5] },
+    'evasive-shove': { sheet: 'attack', cells: [5, 1, 5] },
+    'tech-low-kick': { sheet: 'attack', cells: [5, 3, 5] },
+    'tech-sidestep': { sheet: 'attack', cells: [2, 2, 5] },
+  },
+  // Gunner AUTO: 0 grip (the warned aim), 1 recoil, 2 reposition, 3 Cargo Breach kneel, 4
+  // interrupted, 5 empty; ATTACK (revolver): 0 draw, 1 aim, 2 shot, 3 recover, 4 empty, 5 toss;
+  // MELEE: 0 push, 1 sweep, 2 shove, 3 throw, 4 guard, 5 punch.
+  gunner: {
+    'gunner-burst': { sheet: 'auto', cells: [0, 1, 2] },
+    'gunner-stock': { sheet: 'melee', cells: [4, 0, 4] },
+    'gunner-sweep': { sheet: 'melee', cells: [4, 1, 4] },
+    'gunner-punch': { sheet: 'melee', cells: [4, 5, 4] },
+    'gunner-shove': { sheet: 'melee', cells: [4, 2, 4] },
+    'auto-throw': { sheet: 'melee', cells: [3, 3, 3] },
+    'revgunner-shot': { sheet: 'attack', cells: [[0, 1], 2, 3] },
+    'revgunner-punch': { sheet: 'melee', cells: [4, 5, 4] },
+    'revgunner-shove': { sheet: 'melee', cells: [4, 2, 4] },
+    'sidearm-throw': { sheet: 'attack', cells: [5, 5, 5] },
+  },
+  // Recovery Specialist ATTACK: 0 poke, 1 low sweep, 2 overhead tap, 3 hook pull, 4 block, 5
+  // recover.
+  recspec: {
+    'pole-poke': { sheet: 'attack', cells: [5, 0, 5] },
+    'pole-sweep': { sheet: 'attack', cells: [5, 1, 5] },
+    'pole-tap': { sheet: 'attack', cells: [5, 2, 5] },
+  },
+  // Systems Breacher ATTACK: 0 palm, 1 step palm, 2 low kick, 3 step back, 4 knee, 5 recover.
+  breacher: {
+    'breacher-palm': { sheet: 'attack', cells: [5, 0, 5] },
+    'breacher-step-palm': { sheet: 'attack', cells: [5, 1, 5] },
+    'breacher-low-kick': { sheet: 'attack', cells: [5, 2, 5] },
+    'breacher-knee': { sheet: 'attack', cells: [5, 4, 5] },
+  },
+  // The courier on foot ATTACK: 0 shove, 1 low kick, 2 duck, 3 hook, 4 backing off, 5 recover.
+  courier: {
+    'courier-shove': { sheet: 'attack', cells: [5, 0, 5] },
+    'courier-low-kick': { sheet: 'attack', cells: [5, 1, 5] },
+    'courier-hook': { sheet: 'attack', cells: [5, 3, 5] },
+    'courier-duck': { sheet: 'attack', cells: [2, 2, 5] },
+  },
   // Luo Jian. BATON-A: 0 tell, 1 downward check, 2 horizontal swing, 3 low sweep, 4 thrust,
   // 5 guard; BATON-B: 0 hop, 1 airborne overhead, 2 landing crouch, 3 downward jab, 4 hook
   // pull, 5 guard; FISTS-A: 0 guard, 1 jab, 2 right hook, 3 shoulder check, 4 uppercut,
@@ -1329,6 +1404,14 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   towchain: { sheet: 'idle', idle: [0, 1], walk: [0] },
   gangdisp: { sheet: 'idle', idle: [0, 1], walk: [0] },
   luojian: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  // M36c Stage 6 roles (separate WALK and FLEE cycles; the courier has no FLEE).
+  striker: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  retshield: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  hijacktech: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  gunner: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  recspec: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  breacher: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  courier: { sheet: 'idle', idle: [0, 1], walk: [0] },
 };
 
 /**
@@ -1396,6 +1479,62 @@ export interface M34View {
 }
 
 export type GangTarget = 'vehicle' | 'case' | 'obstruction' | 'loose';
+
+/**
+ * M36c: the Stage 6 crew facts the picker reads each frame (rendering only): each hostile's
+ * crew job or district channel and its share done, the Strikers carrying a load, the Breacher
+ * holding a target.
+ */
+export interface M36CrewView {
+  /** Fighter id -> what it works on (the JobKind, or 'device' / 'cargo') and the share done. */
+  work: ReadonlyMap<number, { kind: number | 'device' | 'cargo'; share: number; at: boolean }>;
+  carrying: ReadonlySet<number>;
+  holding: number;
+}
+
+/** Builds the crew view of a frame (null when the room has no crew). */
+export function m36CrewView(
+  m36: M36State | null | undefined,
+  need: (kind: number, target: number) => number,
+  objectives?: ObjectiveState | null,
+  defs?: ArenaObjectivesDef | null,
+): M36CrewView | null {
+  const crew = m36?.crew;
+  if (!crew) return null;
+  const work = new Map<number, { kind: number | 'device' | 'cargo'; share: number; at: boolean }>();
+  for (const j of crew.jobs)
+    work.set(j.actor, {
+      kind: j.kind,
+      share: j.progress / Math.max(1, need(j.kind, j.target)),
+      at: j.at,
+    });
+  objectives?.channels.forEach((c, i) => {
+    const d = defs?.channels[i];
+    if (!d || !c.actor || c.phase !== ChannelPhase.Working) return;
+    if (d.device !== undefined || d.cargo !== undefined)
+      work.set(c.actor, {
+        kind: d.device !== undefined ? 'device' : 'cargo',
+        share: c.progress / Math.max(1, d.tell),
+        at: true,
+      });
+  });
+  const carrying = new Set<number>();
+  for (const l of crew.loads) if (l.carrier) carrying.add(l.carrier);
+  return { work, carrying, holding: crew.breach >= 0 ? crew.breacher : 0 };
+}
+
+/** M36c: the Stage 6 roles (HIT 0 hit, 1 body hit, 2 down, 3 surrender kneel, 4 seated). */
+const S6_ROLES = new Set([
+  'striker',
+  'retshield',
+  'hijacktech',
+  'gunner',
+  'recspec',
+  'breacher',
+  'courier',
+]);
+/** M36c JobKind numbers the picker reads (shared/m36crew.ts). */
+const JOB = { Pickup: 1, Carry: 2, Place: 5, Recover: 6, Restart: 7, Breach: 8 } as const;
 
 /**
  * M34c: what a gang bike does this frame besides riding: about to strike a hero in its lane,
@@ -1710,6 +1849,13 @@ export class SpritePicker {
   /** M34b: the hold and case view of this frame (null outside Medicine Road rooms). */
   setM34(view: M34View | null): void {
     this.m34 = view;
+  }
+
+  private m36: M36CrewView | null = null;
+
+  /** M36c: the Stage 6 crew view of this frame (null outside crew rooms). */
+  setM36(view: M36CrewView | null): void {
+    this.m36 = view;
   }
 
   private riders: ReadonlyMap<number, RiderPose> = new Map();
@@ -2086,6 +2232,83 @@ export class SpritePicker {
   }
 
   /**
+   * M36c: the Stage 6 roles where custody, a crew job, a district channel, a carried load or
+   * the shield decides the pose; undefined lets the shared enemy poses decide.
+   */
+  private stage6(
+    f: Fighter,
+    art: string,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+  ): SpriteFrame | null | undefined {
+    if (!S6_ROLES.has(art)) return undefined;
+    const moving = f.state === MoveState.Walk;
+    // Group custody: kneeling with hands open (the courier's fob before him), then seated.
+    const c = this.m33?.custody.get(f.id);
+    if (c?.state === CustodyState.GroupSurrender) return s('hit', 3);
+    if (c?.state === CustodyState.GroupSeated || c?.state === CustodyState.GroupLeaving)
+      return s('hit', 4);
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.Restrained:
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.GetUp:
+      case MoveState.Recover:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.Surrender:
+        return s('hit', 3);
+      case MoveState.Flee: {
+        const run = this.has(`enemy.${art}.sheet.flee`) ?? this.has(`enemy.${art}.sheet.walk`);
+        return s(this.has(`enemy.${art}.sheet.flee`) ? 'flee' : 'walk', loop(run, frame, 12));
+      }
+      case MoveState.Breaker:
+        if (art === 'striker') return s('attack', 5);
+        break;
+      default:
+        break;
+    }
+    // The Retrieval Shield: braced (GUARD 0), the flank opened (1), the guard break (2); once
+    // the panel is broken she fights without it (GUARD 4, the rod strike 5).
+    if (art === 'retshield') {
+      const broken = (f.ext?.gear?.[0] ?? 1) <= 0;
+      if (f.state === MoveState.Guard) return s('guard', 0);
+      if (f.state === MoveState.Blockstun) return s('guard', 1);
+      if (f.state === MoveState.GuardCrush) return s('guard', f.stateFrame < f.stun / 2 ? 2 : 3);
+      if (broken && f.state === MoveState.Attack) return s('guard', 5);
+      if (broken && (f.state === MoveState.Idle || f.state === MoveState.Pickup))
+        return s('guard', 4);
+    }
+    if (art === 'gunner' && f.state === MoveState.Guard) return s('melee', 4);
+    // A Striker with a load: CARRY 2 standing with it, CARRY-WALK while it moves.
+    if (this.m36?.carrying.has(f.id)) {
+      const walk = this.has(`enemy.${art}.sheet.carry-walk`);
+      if (moving && walk) return s('carry-walk', loop(walk, frame, 9));
+      if (f.state === MoveState.Idle) return s('carry', 2);
+    }
+    const w = this.m36?.work.get(f.id);
+    if (w && w.at && (f.state === MoveState.Idle || f.state === MoveState.Walk)) {
+      const t = w.share;
+      if (w.kind === JOB.Pickup) return s('carry', t < 0.45 ? 0 : t < 0.9 ? 1 : 2);
+      if (w.kind === 'device' && art === 'hijacktech')
+        return s('channel', t < 0.12 ? 0 : t < 0.3 ? 1 : t > 0.85 ? 3 : 2);
+      if (w.kind === 'cargo' && art === 'gunner') return s('auto', 3);
+      if (w.kind === JOB.Recover && art === 'recspec') return s('recover', t < 0.5 ? 0 : 1);
+      if (w.kind === JOB.Restart && art === 'recspec') return s('recover', 3);
+      if (w.kind === JOB.Breach && art === 'breacher')
+        return s('channel', t < 0.15 ? 0 : t < 0.6 ? 1 : 2);
+      if (w.kind === JOB.Place && art === 'courier') return s('attack', 4);
+    }
+    if (this.m36?.holding === f.id && art === 'breacher' && f.state === MoveState.Idle)
+      return s('channel', 3);
+    return undefined;
+  }
+
+  /**
    * M34c: *The Medicine Road* road gang, Luo Jian and Deng Hao where custody, a channel, a
    * bike or the baton decides the pose; undefined lets the shared enemy poses decide.
    */
@@ -2312,6 +2535,9 @@ export class SpritePicker {
     // M34c The Medicine Road: the road gang, Luo Jian and Deng Hao.
     const mr = this.medicineRoad(f, art, s, frame, isBoss ? boss : undefined);
     if (mr !== undefined) return mr;
+    // M36c Stage 6: the crew and the retrieval team (custody, jobs, channels, the shield).
+    const s6 = this.stage6(f, art, s, frame);
+    if (s6 !== undefined) return s6;
     // M27: the Mounted Raider on its bandit horse (2 x 2 mounted sheets: ride = gallop,
     // steer into depth, hard halt, circling; attack = wind-up, strike, riding past low,
     // pointing) until its Stability runs out and it dismounts.
@@ -2733,6 +2959,7 @@ export class SpritePicker {
       'service-lance': { sheet: 'prop.s2-lance', cell: flying ? 1 : [2, 4, 5][cond]! },
       'six-round-sidearm': { sheet: 'prop.s2-firearms', cell: item.ammo === 0 ? 1 : 0 },
       'support-gun': { sheet: 'prop.s2-firearms', cell: 2 },
+      'm24-heavy-gun': { sheet: 'prop.s2-firearms', cell: 2 },
       'breaching-grenade': { sheet: 'prop.s2-firearms', cell: 4 },
       'support-rail': { sheet: 'prop.s2-env-b', cell: 1 },
     };

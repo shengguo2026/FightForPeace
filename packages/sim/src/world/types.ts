@@ -442,6 +442,8 @@ export const Verdict = {
   Aims: 10,
   /** M19: an attack's minimum range (too close to aim). */
   TooClose: 11,
+  /** M36c (Stage 6 §16): a reserve may reposition but never commits. */
+  Reserve: 12,
 } as const;
 
 /** Boss state (spec §12.3, F&D §8). */

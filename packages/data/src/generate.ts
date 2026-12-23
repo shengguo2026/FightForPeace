@@ -650,6 +650,14 @@ const Profile = T.Object(
     pellets: T.Optional(T.Integer({ minimum: 1, maximum: 60 })),
     /** M34c (§8.3): holds its projectiles during the solo protected repair window. */
     protectRepair: T.Optional(T.Boolean()),
+    /** M36c (Stage 6 §14.1): the carried class it may pick up (the Striker: the loads). */
+    carries: T.Optional(T.Literal('load')),
+    /**
+     * M36c (Stage 6 §15.5, §15.6): its specialist action: `recover` (one dropped firearm and
+     * one broken rig, once each per encounter) or `breacher` (one shutter, barrier or unused
+     * station until defeated).
+     */
+    specialist: T.Optional(T.Union([T.Literal('recover'), T.Literal('breacher')])),
     /** M34c (§12.5): tags of the loose scenery its `target: loose` channel may drag. */
     pulls: T.Optional(T.Array(T.String({ pattern: '^[a-z][a-z0-9-]*$' }), { minItems: 1 })),
     /** M34c (§12.5): what its hook always refuses. */
@@ -1360,6 +1368,8 @@ export function compileProfile(p: ProfileYaml): unknown {
     ...(p.escape ? { escape: { ...p.escape } } : {}),
     ...(p.pellets ? { pellets: p.pellets } : {}),
     ...(p.protectRepair ? { protectRepair: true } : {}),
+    ...(p.carries ? { carries: p.carries } : {}),
+    ...(p.specialist ? { specialist: p.specialist } : {}),
     ...(p.pulls ? { pulls: [...p.pulls] } : {}),
     ...(p.never ? { never: [...p.never] } : {}),
     boss: p.boss
@@ -1513,10 +1523,30 @@ const Waves = T.Array(
              * phases' own `withdraw` flags; empty: never here).
              */
             withdraw: T.Optional(T.Array(T.Integer({ minimum: 0, maximum: 5 }), { maxItems: 6 })),
+            /**
+             * M36c (Stage 6 §9): an opening-formation slot taken by the pursuit escort of this
+             * gate (0–2) only if that escort escaped; a stopped escort is absent, never an
+             * extra wave.
+             */
+            escort: T.Optional(T.Integer({ minimum: 0, maximum: 2 })),
           },
           { additionalProperties: false },
         ),
-        { minItems: 1, maxItems: 8 },
+        { minItems: 0, maxItems: 8 },
+      ),
+      /**
+       * M36c (Stage 6 §16): a composition preset of `encounters/stage6.yaml` (`patterns:`)
+       * placed at (x, z); its members are added to the wave's enemies.
+       */
+      pattern: T.Optional(
+        T.Object(
+          {
+            id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+          },
+          { additionalProperties: false },
+        ),
       ),
       next: T.Optional(T.Integer({ minimum: 0, maximum: 8 })),
       /**
@@ -1692,6 +1722,16 @@ const Scenery = T.Object(
                 { additionalProperties: false },
               ),
             ),
+            /**
+             * M36c (Stage 6 §13, review 26 check 9): requested by Interact at the station (the
+             * contextual interaction) instead of by standing on it; then the technician
+             * confirms and the route preview draws before Tieniu moves.
+             */
+            request: T.Optional(T.Literal('interact')),
+            /** M36c: the Stage 6 robot record slot it writes (`station.stage6.<record>`). */
+            record: T.Optional(T.Union([T.Literal('cover'), T.Literal('lane'), T.Literal('gate')])),
+            /** M36c (Support the Gate Lock): interference slows the override (× ½), not pauses. */
+            slow: T.Optional(T.Boolean()),
           },
           { additionalProperties: false },
         ),
@@ -1760,6 +1800,9 @@ function convertScenery(sc: Static<typeof Scenery>): unknown {
       frames: st.frames,
       cooldown: st.cooldown,
       cover: st.cover ?? null,
+      ...(st.request ? { interact: true } : {}),
+      ...(st.record ? { record: ['cover', 'lane', 'gate'].indexOf(st.record) } : {}),
+      ...(st.slow ? { slow: true } : {}),
     })),
   };
 }
@@ -2203,6 +2246,133 @@ const FloorPoint = T.Object(
 const DistrictLook = T.String({ pattern: '^s6-[a-z]+-[0-5]$' });
 const BreakableName = T.String({ pattern: '^[a-z][a-z0-9-]*$' });
 
+/** M36c (Stage 6 §16): one member of a composition preset (offset from the pattern's spot). */
+const PatternMember = T.Object(
+  {
+    kit: KitId,
+    dx: T.Integer({ minimum: -1200, maximum: 1200 }),
+    dz: T.Integer({ minimum: -400, maximum: 400 }),
+    minDifficulty: T.Optional(DifficultyId),
+    coop: T.Optional(T.Boolean()),
+  },
+  { additionalProperties: false },
+);
+/** M36c: a composition preset (Escort Wedge, Split Pressure, …). */
+const Pattern = T.Object(
+  {
+    id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+    name: T.String({ minLength: 1 }),
+    members: T.Array(PatternMember, { minItems: 2, maxItems: 6 }),
+  },
+  { additionalProperties: false },
+);
+
+/**
+ * M36c (Stage 6 plan decisions 1–9, review 26 checks 6, 8, 9, 10, 12): the room's crew systems.
+ * Breakables are named scenery breakables; robot racks and the clamp are `holds`.
+ */
+const Crew = T.Object(
+  {
+    /** §16: the active-hostile caps and the reserve rule apply (the Stage 6 director). */
+    caps: T.Optional(T.Boolean()),
+    /** The surveillance loads (§14.1): where each lies, its fixed drop marker and its path. */
+    loads: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            id: T.String({ pattern: '^load\\.[a-z0-9-]+$' }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            drop: FloorPoint,
+            path: T.Array(FloorPoint, { minItems: 1, maxItems: 6 }),
+            /** Frames of the visible pickup channel. */
+            pickup: T.Integer({ minimum: 30, maximum: 600 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    /** The extraction truck (static scenery; VEH-S6-EXTRACT-STATES). */
+    truck: T.Optional(FloorPoint),
+    /** The restricted heavy gun (§17.4), placed once with its fixed supply. */
+    gun: T.Optional(FloorPoint),
+    /** The interior boundary (x): a hero holding the heavy gun is refused and sent to the clamp. */
+    boundary: T.Optional(T.Integer({ minimum: 0, maximum: 7680 })),
+    /** Tieniu's home in the bay, where he starts and retracts to (§13). */
+    tieniu: T.Optional(FloorPoint),
+    /** *Clear the Evacuation Line* (§12.1): the three areas in order. */
+    areas: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            id: T.Union([T.Literal('calibration'), T.Literal('charging'), T.Literal('gate')]),
+            zone: Area,
+            /** The wave whose hostiles hold it; the area clears once they are gone from it. */
+            wave: T.Integer({ minimum: 0, maximum: 8 }),
+            /** Frames a hostile may hold the cleared area before the emergency reroute. */
+            warn: T.Integer({ minimum: 60, maximum: 1200 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    /** *Every Helping Hand* (§12.2): the three civilian robots, each released at its rack. */
+    robots: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            look: T.Union([T.Literal('crawler'), T.Literal('lifter'), T.Literal('carrier')]),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            speed: T.Number({ exclusiveMinimum: 0, maximum: 10 }),
+            route: T.Array(FloorPoint, { minItems: 1, maxItems: 6 }),
+            /** Frames a hostile may hold its route before it stops safely (lost). */
+            stop: T.Integer({ minimum: 60, maximum: 1200 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    /** Where the history alcove opens (Old Helper's component) once all three are saved. */
+    alcove: T.Optional(FloorPoint),
+    /** The courier at the Yard (§10.1): where he places the jammer, and how long it takes. */
+    courier: T.Optional(
+      T.Object(
+        {
+          x: T.Integer({ minimum: 0, maximum: 7680 }),
+          z: T.Integer({ minimum: 0, maximum: 2000 }),
+          place: T.Integer({ minimum: 30, maximum: 600 }),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** The Systems Breacher's targets (§15.6): a shutter or barrier (breakable) or a station. */
+    breach: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            kind: T.Union([T.Literal('barrier'), T.Literal('station')]),
+            /** The barrier's breakable name, or the station's index in the scenery. */
+            target: T.Union([BreakableName, T.Integer({ minimum: 0, maximum: 5 })]),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            tell: T.Integer({ minimum: 60, maximum: 1200 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    /** The Recovery Specialist's two long interactions (frames). */
+    recover: T.Optional(T.Integer({ minimum: 60, maximum: 1200 })),
+    restart: T.Optional(T.Integer({ minimum: 60, maximum: 1200 })),
+  },
+  { additionalProperties: false },
+);
+
 /**
  * M36b (Stage 6 plan decisions 1–11, review 26 checks 4, 5, 7, 11): a room's district systems.
  * Named breakables (`rig`, `jammer`, `cart`) are scenery breakables by `id`.
@@ -2313,6 +2483,8 @@ const District = T.Object(
         { maxItems: 4 },
       ),
     ),
+    /** M36c (Stage 6 plan decisions 1–9): the crew, the retrieval team and the robot bay. */
+    crew: T.Optional(Crew),
   },
   { additionalProperties: false },
 );
@@ -2621,6 +2793,8 @@ const SupportKind = T.Union([
 
 export const ArenaSchema = T.Object(
   {
+    /** M36c (Stage 6 §16): composition presets (only in `encounters/stage6.yaml`). */
+    patterns: T.Optional(T.Array(Pattern, { maxItems: 12 })),
     arenas: T.Array(
       T.Object(
         {
@@ -2848,6 +3022,10 @@ export const ArenaSchema = T.Object(
                     T.Literal('switch'),
                     T.Literal('lever'),
                     T.Literal('isolate'),
+                    // M36c (§14.1, §17.4): the heavy gun's disposal clamp (a confirmed hold);
+                    // (§12.2) a robot's release at its rack (`id`: the robot's look).
+                    T.Literal('clamp'),
+                    T.Literal('release'),
                   ]),
                   id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
                   x: PxI,
@@ -2921,7 +3099,8 @@ export const ArenaSchema = T.Object(
         },
         { additionalProperties: false },
       ),
-      { minItems: 1 },
+      // M36c: encounters/stage6.yaml holds only the patterns until M36e adds its encounters.
+      { minItems: 0 },
     ),
   },
   { additionalProperties: false },
@@ -3385,6 +3564,28 @@ export function loadArenas(
 
 type ArenaYaml = Static<typeof ArenaSchema>['arenas'][number];
 
+/** M36c: the composition presets of `encounters/stage6.yaml` by id (read before any arena). */
+const PATTERNS = new Map<string, Static<typeof Pattern>>();
+
+/** M36c: replaces the known composition presets (generate() reads them first; tests too). */
+export function setPatterns(list: readonly Static<typeof Pattern>[]): void {
+  PATTERNS.clear();
+  for (const p of list) PATTERNS.set(p.id, p);
+}
+
+/** M36c: a wave's pattern as enemy entries (offsets from the pattern's spot). */
+function patternMembers(p: { id: string; x: number; z: number } | undefined) {
+  const def = p ? PATTERNS.get(p.id) : undefined;
+  if (!p || !def) return [];
+  return def.members.map((m) => ({
+    kit: m.kit,
+    x: Math.max(0, p.x + m.dx),
+    z: Math.max(0, p.z + m.dz),
+    ...(m.minDifficulty ? { minDifficulty: m.minDifficulty } : {}),
+    ...(m.coop ? { coop: true } : {}),
+  }));
+}
+
 /** Checks arena entries against the enemy kit ids and converts them to pixel data. */
 function convertArenas(
   arenas: readonly ArenaYaml[],
@@ -3444,6 +3645,14 @@ function convertArenas(
     );
     problems.push(...medicineRoadProblems(a));
     problems.push(...districtProblems(a, weapons));
+    problems.push(...crewProblems(a));
+    for (const w of a.waves) {
+      if (w.pattern && !PATTERNS.has(w.pattern.id))
+        problems.push(`${a.id}: unknown pattern "${w.pattern.id}"`);
+      if (w.enemies.length === 0 && !w.pattern) problems.push(`${a.id}: a wave has no enemies`);
+      for (const m of patternMembers(w.pattern))
+        if (!kits.includes(m.kit)) problems.push(`${a.id}: pattern names unknown kit "${m.kit}"`);
+    }
     if (new Set(assetIds).size !== assetIds.length) problems.push(`${a.id}: an asset repeats`);
     for (const z of a.zones ?? [])
       for (const k of z.kits)
@@ -3485,7 +3694,7 @@ function convertArenas(
     ...(a.food ? { food: a.food } : {}),
     waves: a.waves.map((w) => ({
       next: w.next ?? 0,
-      enemies: w.enemies.map((e) => ({
+      enemies: [...w.enemies, ...(patternMembers(w.pattern) as typeof w.enemies)].map((e) => ({
         kit: e.kit,
         x: e.x,
         z: e.z,
@@ -3494,6 +3703,7 @@ function convertArenas(
         ...(e.phase ? { phase: e.phase } : {}),
         ...(e.resume ? { resume: true } : {}),
         ...(e.withdraw ? { withdraw: [...e.withdraw] } : {}),
+        ...(e.escort !== undefined ? { escort: e.escort } : {}),
       })),
       ...(w.consequence ? { consequence: ASSET_IDS.indexOf(w.consequence) } : {}),
     })),
@@ -3631,7 +3841,109 @@ function convertDistrict(a: ArenaYaml): unknown {
       zone: p.zone ? area(p.zone) : null,
     })),
     food: (d.food ?? []).map((f) => ({ ...f })),
+    crew: d.crew ? convertCrew(a) : null,
   };
+}
+
+/** M36c: the Stage 6 surveillance loads (the stage file's `ledger.loads`, in encoded order). */
+const S6_LOADS = ['load.surveillance-1', 'load.surveillance-2', 'load.surveillance-3'] as const;
+const S6_AREAS = ['calibration', 'charging', 'gate'] as const;
+/** M36c: the Stage 6 Pressure Gates (the stage file's `ledger.gates`, in encoded order). */
+const S6_GATES = ['gate.bridge-exit', 'gate.service-bend', 'gate.yard-approach'] as const;
+
+/** M36c: a room's crew systems in simulation shape (breakables by index). */
+function convertCrew(a: ArenaYaml): unknown {
+  const c = a.district!.crew!;
+  const named = (a.scenery?.breakables ?? []).map((b) => b.id ?? '');
+  const pt = (p: { x: number; z: number }) => ({ x: p.x, z: p.z });
+  return {
+    caps: c.caps ?? false,
+    loads: (c.loads ?? []).map((l) => ({
+      load: S6_LOADS.indexOf(l.id as never),
+      x: l.x,
+      z: l.z,
+      drop: pt(l.drop),
+      path: l.path.map(pt),
+      pickup: l.pickup,
+    })),
+    truck: c.truck ? pt(c.truck) : null,
+    gun: c.gun ? pt(c.gun) : null,
+    boundary: c.boundary ?? -1,
+    tieniu: c.tieniu ? pt(c.tieniu) : null,
+    areas: (c.areas ?? []).map((r) => ({
+      area: S6_AREAS.indexOf(r.id),
+      zone: { ...r.zone },
+      wave: r.wave,
+      warn: r.warn,
+    })),
+    robots: (c.robots ?? []).map((r) => ({
+      look: r.look,
+      x: r.x,
+      z: r.z,
+      speed: r.speed,
+      route: r.route.map(pt),
+      stop: r.stop,
+      rack: (a.holds ?? []).findIndex((h) => h.kind === 'release' && h.id === r.look),
+    })),
+    alcove: c.alcove ? pt(c.alcove) : null,
+    courier: c.courier ? { ...c.courier } : null,
+    breach: (c.breach ?? []).map((b) => ({
+      kind: b.kind,
+      target: typeof b.target === 'number' ? b.target : named.indexOf(b.target),
+      x: b.x,
+      z: b.z,
+      tell: b.tell,
+    })),
+    recover: c.recover ?? 360,
+    restart: c.restart ?? 420,
+  };
+}
+
+/** M36c: checks a room's crew systems against its scenery, holds and waves. */
+function crewProblems(a: ArenaYaml): string[] {
+  const c = a.district?.crew;
+  const out: string[] = [];
+  const holds = a.holds ?? [];
+  if (!c) {
+    if (holds.some((h) => h.kind === 'clamp' || h.kind === 'release'))
+      out.push(`${a.id}: a clamp or release hold needs the district's crew`);
+    return out;
+  }
+  const named = (a.scenery?.breakables ?? []).map((b) => b.id ?? '');
+  for (const l of c.loads ?? [])
+    if (!S6_LOADS.includes(l.id as never)) out.push(`${a.id}: unknown load "${l.id}"`);
+  const loadIds = (c.loads ?? []).map((l) => l.id);
+  if (new Set(loadIds).size !== loadIds.length) out.push(`${a.id}: a load repeats`);
+  if ((c.loads ?? []).length > 0 && !c.truck)
+    out.push(`${a.id}: the loads need the extraction truck`);
+  if (c.gun && !holds.some((h) => h.kind === 'clamp'))
+    out.push(`${a.id}: the heavy gun needs its disposal clamp (a clamp hold)`);
+  if (c.boundary !== undefined && !c.gun)
+    out.push(`${a.id}: an interior boundary needs the heavy gun`);
+  for (const r of c.areas ?? [])
+    if (r.wave >= a.waves.length) out.push(`${a.id}: area "${r.id}" names a missing wave`);
+  const areaIds = (c.areas ?? []).map((r) => r.id);
+  if (areaIds.join() !== S6_AREAS.slice(0, areaIds.length).join())
+    out.push(`${a.id}: the evacuation areas are calibration, charging and gate in order`);
+  for (const r of c.robots ?? [])
+    if (!holds.some((h) => h.kind === 'release' && h.id === r.look))
+      out.push(`${a.id}: robot "${r.look}" needs its release hold (id: ${r.look})`);
+  const looks = (c.robots ?? []).map((r) => r.look);
+  if (new Set(looks).size !== looks.length) out.push(`${a.id}: a robot repeats`);
+  if (c.alcove && looks.length !== 3)
+    out.push(`${a.id}: the history alcove needs all three robots`);
+  const stations = a.scenery?.stations ?? [];
+  for (const b of c.breach ?? []) {
+    if (b.kind === 'barrier' && (typeof b.target !== 'string' || !named.includes(b.target)))
+      out.push(`${a.id}: a breach barrier names unknown breakable "${String(b.target)}"`);
+    if (b.kind === 'station' && (typeof b.target !== 'number' || !stations[b.target]))
+      out.push(`${a.id}: a breach station names a missing station`);
+  }
+  if (c.courier && a.district?.jammer === undefined)
+    out.push(`${a.id}: the courier places the jammer, and the room has none`);
+  if (c.tieniu && !stations.some((st) => st.request === 'interact'))
+    out.push(`${a.id}: Tieniu needs an Interact station`);
+  return out;
 }
 
 /** M36b: checks a room's district systems among themselves and against its scenery. */
@@ -5469,6 +5781,47 @@ export const MountedSchema = T.Object(
               { additionalProperties: false },
             ),
           ),
+          // M36c (Stage 6 §9): the courier pursuit: the courier rides ahead of the lead hero,
+          // and each Pressure Gate (an x-range) awards at most one shared event on its first
+          // valid action: a mounted hit on the courier's guarded position, stopping the gate's
+          // escort before its screen completes, or the fallback walkway's service control.
+          s6: T.Optional(
+            T.Object(
+              {
+                courier: T.Object(
+                  {
+                    /** Distance ahead of the lead hero (px) and his lane. */
+                    lead: T.Integer({ minimum: 200, maximum: 1600 }),
+                    lane: T.Integer({ minimum: 0, maximum: 2 }),
+                    /** Inside a gate he holds his guarded position this far ahead (px). */
+                    guarded: T.Integer({ minimum: 60, maximum: 600 }),
+                    /** The guarded position's half size (px). */
+                    hw: T.Integer({ minimum: 20, maximum: 200 }),
+                    hd: T.Integer({ minimum: 20, maximum: 200 }),
+                  },
+                  { additionalProperties: false },
+                ),
+                gates: T.Array(
+                  T.Object(
+                    {
+                      id: T.String({ pattern: '^gate\\.[a-z0-9-]+$' }),
+                      from: Dist,
+                      to: Dist,
+                      /** The escort's lane and the frames its screening manoeuvre takes. */
+                      lane: T.Integer({ minimum: 0, maximum: 2 }),
+                      screen: T.Integer({ minimum: 60, maximum: 1200 }),
+                      /** The fallback walkway's marked service control (x) and its hold. */
+                      control: Dist,
+                      need: T.Integer({ minimum: 30, maximum: 600 }),
+                    },
+                    { additionalProperties: false },
+                  ),
+                  { minItems: 3, maxItems: 3 },
+                ),
+              },
+              { additionalProperties: false },
+            ),
+          ),
           waves: T.Array(
             T.Object(
               {
@@ -5570,6 +5923,19 @@ export function loadMounted(
     for (let i = 1; i < c.checkpoints.length; i += 1)
       if (c.checkpoints[i]! <= c.checkpoints[i - 1]!)
         problems.push(`${file}: ${c.id} checkpoints must run forward`);
+    // M36c: the three Pressure Gates in order, each inside the ride, its control inside it.
+    if (c.s6) {
+      if (c.s6.gates.map((g) => g.id).join() !== S6_GATES.join())
+        problems.push(`${file}: ${c.id} gates are ${S6_GATES.join(', ')} in order`);
+      c.s6.gates.forEach((g, i) => {
+        if (!(c.start <= g.from && g.from < g.to && g.to <= c.finish))
+          problems.push(`${file}: ${c.id} gate ${g.id} must lie inside the ride`);
+        if (g.control < g.from || g.control > g.to)
+          problems.push(`${file}: ${c.id} gate ${g.id} control must lie inside the gate`);
+        const prev = c.s6!.gates[i - 1];
+        if (prev && g.from <= prev.to) problems.push(`${file}: ${c.id} gates must not overlap`);
+      });
+    }
   }
   if (problems.length > 0) throw new HeroDataError(problems.join('\n'));
   const recover = (r: Static<typeof Recover>) => ({ ...r });
@@ -5698,6 +6064,28 @@ export function loadMounted(
       })),
       checkpoints: c.checkpoints.map((x) => fx(x)),
       boss: c.boss ? { at: fx(c.boss.at), stability: c.boss.stability, lane: c.boss.lane } : null,
+      ...(c.s6
+        ? {
+            s6: {
+              courier: {
+                lead: fx(c.s6.courier.lead),
+                lane: c.s6.courier.lane,
+                guarded: fx(c.s6.courier.guarded),
+                hw: fx(c.s6.courier.hw),
+                hd: fx(c.s6.courier.hd),
+              },
+              gates: c.s6.gates.map((g) => ({
+                gate: S6_GATES.indexOf(g.id as never),
+                from: fx(g.from),
+                to: fx(g.to),
+                lane: g.lane,
+                screen: g.screen,
+                control: fx(g.control),
+                need: g.need,
+              })),
+            },
+          }
+        : {}),
       waves: c.waves.map((w) => ({
         at: fx(w.at),
         min: DIFFICULTY_ORDER.indexOf(w.min),
@@ -6464,6 +6852,16 @@ export const FROZEN_ENEMIES = [
   'signalrunner.yaml',
   'tollenforcer.yaml',
   'winchlt.yaml',
+  // M34c The Medicine Road road gang, Luo Jian and Deng Hao (frozen by M36c in their order:
+  // the Stage 6 crew, retrieval team and courier append after them).
+  'casesnatch.yaml',
+  'gangdisp.yaml',
+  'harrier.yaml',
+  'luojian.yaml',
+  'mr-denghao.yaml',
+  'ridgelook.yaml',
+  'roadbuilder.yaml',
+  'towchain.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */
@@ -6573,6 +6971,17 @@ export function generate(
 ): string {
   const load = (f: string, kind: 'hero' | 'enemy') =>
     loadHero(readFileSync(f, 'utf8'), basename(f), kind);
+  // M36c: the Stage 6 composition presets come first: any arena file may place one.
+  const s6Patterns = encounters ? join(encounters, 'stage6.yaml') : null;
+  setPatterns(
+    s6Patterns && existsSync(s6Patterns)
+      ? ((
+          validate(ArenaSchema, readFileSync(s6Patterns, 'utf8'), 'stage6.yaml') as Static<
+            typeof ArenaSchema
+          >
+        ).patterns ?? [])
+      : [],
+  );
   const heroYaml = files.map((f) => load(f, 'hero'));
   const showcases = compileShowcases(heroYaml);
   const roster = heroYaml.map((h, i) => ({

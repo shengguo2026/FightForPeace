@@ -11,6 +11,9 @@ import type { World } from '../world/types';
 import { Intervention } from '../world/stage';
 import { RobotState, SharedEvent, type Station, sharedLog } from './state';
 import { COVER_ID_BASE } from './scenery';
+import { stationHooks } from './stationHooks';
+
+export { stationHooks };
 
 /** A body this close to a station (each axis) stands on it. */
 export const STATION_RADIUS = fx(40);
@@ -34,6 +37,7 @@ function begin(world: World, st: Station, state: number, event: number): void {
 function activate(world: World, st: Station): void {
   const s = world.shared!;
   begin(world, st, RobotState.Active, SharedEvent.RobotActive);
+  if (st.interact) stationHooks.step?.(world, st, 'activate');
   if (st.kind === Intervention.Cover && st.cover) {
     st.coverId = COVER_ID_BASE + s.stations.indexOf(st);
     world.environment.surfaces.push({
@@ -60,7 +64,9 @@ function consume(world: World, st: Station): void {
     st.coverId = 0;
   }
   if (s.robotBusy === st.id) s.robotBusy = 0;
+  const effect = st.state === RobotState.Active;
   begin(world, st, RobotState.Consumed, SharedEvent.RobotConsumed);
+  if (st.interact && effect) stationHooks.step?.(world, st, 'end');
 }
 
 export function stepStations(world: World): void {
@@ -70,7 +76,8 @@ export function stepStations(world: World): void {
     st.frame += 1;
     switch (st.state) {
       case RobotState.Unused:
-        if (s.robotBusy === 0 && near(world, st, 'hero')) {
+        // M36c: an Interact station is requested by Interact (the crew module), not by standing.
+        if (!st.interact && s.robotBusy === 0 && near(world, st, 'hero')) {
           s.robotBusy = st.id;
           begin(world, st, RobotState.Approaching, SharedEvent.RobotRequest);
         }
@@ -78,6 +85,14 @@ export function stepStations(world: World): void {
       case RobotState.Approaching:
         if (near(world, st, 'enemy')) {
           if (s.robotBusy === st.id) s.robotBusy = 0;
+          if (st.interact) {
+            stationHooks.step?.(world, st, 'disrupt');
+            // §13: a second disruption consumes the intervention with no effect.
+            if (!st.retry) {
+              begin(world, st, RobotState.Consumed, SharedEvent.RobotConsumed);
+              break;
+            }
+          }
           begin(world, st, RobotState.Disrupted, SharedEvent.RobotDisrupted);
         } else if (st.frame >= st.approach) activate(world, st);
         break;
@@ -86,11 +101,18 @@ export function stepStations(world: World): void {
         if (st.frame >= 20) {
           st.state = RobotState.Cooldown;
           st.frame = 0;
+          if (st.interact) stationHooks.step?.(world, st, 'ready');
         }
         break;
       case RobotState.Cooldown:
         if (st.frame >= st.cooldown) {
-          if (st.retry) {
+          if (st.interact) {
+            // §13: Tieniu retracted; one retry is open (requested by Interact again).
+            st.retry = false;
+            st.state = RobotState.RetryAvailable;
+            st.frame = 0;
+            stationHooks.step?.(world, st, 'ready');
+          } else if (st.retry) {
             st.retry = false;
             st.state = RobotState.Unused;
             st.frame = 0;

@@ -520,9 +520,35 @@ export function installDebugHook(
         completed: s.record.ledger.completed.map((l) => [...l]),
         cargo: s.record.cargo.map((c) => ({ ...c })),
         log: { kind: s.log.kind, frame: s.log.frame },
+        crew: s.crew
+          ? {
+              reserves: s.crew.reserves.length,
+              jobs: s.crew.jobs.map((j) => j.kind),
+              loads: s.crew.loads.map((l) => ({ carrier: l.carrier !== 0 })),
+              truck: s.crew.truck,
+              recovered: s.crew.recovered,
+              clamped: s.crew.clamped,
+              bots: s.crew.bots.map((b) => b.mode),
+              robots: s.crew.robots,
+              stations: (session.world.shared?.stations ?? []).map((st) => st.state),
+              lead: s.crew.lead,
+              placed: s.crew.placed,
+            }
+          : null,
       };
     },
     setYardDenied: (denied) => void (session.labYardDenied = denied),
+    s6ride: () => {
+      const r = session.world.pursuit?.s6;
+      if (!r) return null;
+      return {
+        courier: r.state,
+        pressure: r.pressure.count,
+        gates: [...r.pressure.gates],
+        escorts: r.escorts.map((e) => e.state),
+        denied: r.pressure.yardDenied,
+      };
+    },
     startRoadmaster: (difficulty = 'medium') => session.startRoadmaster(difficulty),
     startBikeSections: (difficulty = 'medium') => session.startBikeSections(difficulty),
     encounter: () => {
