@@ -10488,7 +10488,8 @@
       },
       "provenance": {
         "source": "enemies/courier/ENM-COURIER-ATTACK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "colours matched to the idle sheet (Guo 2026-12-23)"
       }
     },
     "enemy.courier.sheet.hit": {
@@ -10540,7 +10541,8 @@
       },
       "provenance": {
         "source": "enemies/courier/ENM-COURIER-HIT.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "colours matched to the idle sheet (Guo 2026-12-23)"
       }
     },
     "enemy.courier.sheet.idle": {

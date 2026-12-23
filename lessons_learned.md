@@ -1162,6 +1162,6 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 ### AM5 · An approved sheet can be drawn in a different tone from its siblings
 
-- **What happened (Guo, M36d test):** the Courier turned lighter whenever he walked. His approved walk sheet was drawn about 65 % lighter than his idle (every other role's walk is within 10 %).
-- **Fix:** the Stage 6 import matches the walk sheet's colours to the idle's (mean and spread per channel); the drawing is unchanged and the manifest notes the edit.
+- **What happened (Guo, M36d test):** the Courier turned light walking in, dark fighting and light again when beaten. His approved walk sheet was drawn about 65 % lighter than his idle, his hit and custody sheet about 20 % and his attack about 8 %. Fixing only the walk was not enough: Guo still saw him change when beaten.
+- **Fix:** the Stage 6 import matches the walk, attack and hit sheets' colours to the idle's (mean and spread per channel); the drawings are unchanged and the manifest notes the edit.
 - **Rule:** when importing a role's sheets, compare their average colour with the idle, not only their height.

@@ -442,11 +442,13 @@ STOPPED_LOOP = ["robot.crawler.loop", "robot.lifter.loop", "robot.carrier.loop",
 LOAD_SCALE = 0.42
 
 
-# Guo 2026-12-23: the approved courier walk (#136, Codex) is drawn about 65 % lighter than his idle
-# (mean RGB 88/76/73 against 54/50/46; every other role's walk is within 10 %), so he flashed
-# light and dark as he started and stopped walking. Its colours are matched to the idle's at
-# import (per channel, mean and spread of the opaque pixels); the drawing is unchanged.
-TONE_MATCH = {"enemy.courier.sheet.walk": "enemy.courier.sheet.idle"}
+# Guo 2026-12-23: the approved courier sheets (#136, Codex) are drawn lighter than his idle (walk
+# about 65 %, hit and custody about 20 %, attack about 8 %; mean RGB of the opaque pixels), so he
+# turned light walking in, dark fighting and light again when beaten. Guo asked for him dark all
+# the time: every courier sheet's colours are matched to the idle's at import (per channel, mean
+# and spread of the opaque pixels); the drawings are unchanged. The bike sheets already read
+# within 8 % and include the bike, so they are left as drawn.
+TONE_MATCH = {f"enemy.courier.sheet.{s}": "enemy.courier.sheet.idle" for s in ("walk", "attack", "hit")}
 
 
 def match_tone(path: Path, ref: Path) -> None:
@@ -497,6 +499,7 @@ def import_m36c(base: Path, assets: dict) -> list[str]:
                 continue
             key = f"enemy.{kit}.sheet.{ROLE_MOUNT[suffix]}"
             assets[key] = prov(import_stage2.grid_sheet(base / rel, name_of(key), 2, 2, False), rel, edits="75 %")
+
     drive = assets[VEHICLES[1][0]]["sheet"].get("scale", 1)
     for key, rel, k in TIENIU:
         if not (base / rel).exists():
