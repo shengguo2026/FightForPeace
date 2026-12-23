@@ -89175,198 +89175,160 @@
     "prop.vs-cases": {
       "url": "art/prop-vs-cases.webp",
       "sheet": {
-        "cols": 6,
-        "rows": 5,
+        "cols": 3,
+        "rows": 2,
         "cell": 384,
         "ground": 354,
         "cells": [
           {
-            "x0": 117,
-            "y0": 249,
-            "x1": 267,
-            "foot": 354
-          },
-          {
-            "x0": 117,
-            "y0": 231,
-            "x1": 267,
-            "foot": 354
-          },
-          {
-            "x0": 132,
-            "y0": 185,
-            "x1": 252,
-            "foot": 354
-          },
-          {
-            "x0": 45,
-            "y0": 276,
-            "x1": 339,
-            "foot": 354
-          },
-          {
-            "x0": 102,
-            "y0": 246,
-            "x1": 282,
-            "foot": 354
-          },
-          {
-            "x0": 139,
-            "y0": 315,
-            "x1": 245,
-            "foot": 354
-          },
-          {
-            "x0": 117,
-            "y0": 255,
-            "x1": 267,
-            "foot": 354
-          },
-          {
-            "x0": 117,
-            "y0": 226,
-            "x1": 267,
-            "foot": 354
-          },
-          {
-            "x0": 132,
-            "y0": 182,
-            "x1": 252,
+            "x0": 141,
+            "y0": 284,
+            "x1": 242,
             "foot": 353
           },
           {
-            "x0": 68,
-            "y0": 180,
-            "x1": 316,
+            "x0": 141,
+            "y0": 271,
+            "x1": 242,
             "foot": 354
           },
           {
-            "x0": 68,
-            "y0": 172,
-            "x1": 316,
-            "foot": 354
-          },
-          {
-            "x0": 117,
-            "y0": 234,
-            "x1": 267,
-            "foot": 353
-          },
-          {
-            "x0": 117,
-            "y0": 256,
-            "x1": 267,
-            "foot": 354
-          },
-          {
-            "x0": 117,
-            "y0": 225,
-            "x1": 267,
-            "foot": 353
-          },
-          {
-            "x0": 132,
-            "y0": 193,
-            "x1": 252,
-            "foot": 353
-          },
-          {
-            "x0": 68,
-            "y0": 172,
-            "x1": 316,
-            "foot": 354
-          },
-          {
-            "x0": 34,
-            "y0": 43,
-            "x1": 350,
-            "foot": 353
-          },
-          {
-            "x0": 79,
-            "y0": 169,
-            "x1": 305,
-            "foot": 354
-          },
-          {
-            "x0": 117,
-            "y0": 214,
-            "x1": 267,
-            "foot": 354
-          },
-          {
-            "x0": 117,
-            "y0": 234,
-            "x1": 267,
-            "foot": 354
-          },
-          {
-            "x0": 117,
-            "y0": 242,
-            "x1": 267,
-            "foot": 354
-          },
-          {
-            "x0": 117,
+            "x0": 151,
             "y0": 241,
-            "x1": 267,
+            "x1": 232,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 302,
+            "x1": 290,
             "foot": 354
           },
           {
             "x0": 132,
-            "y0": 140,
+            "y0": 282,
             "x1": 252,
-            "foot": 353
-          },
-          {
-            "x0": 132,
-            "y0": 192,
-            "x1": 252,
-            "foot": 353
-          },
-          {
-            "x0": 46,
-            "y0": 200,
-            "x1": 338,
             "foot": 354
           },
           {
-            "x0": 46,
-            "y0": 175,
-            "x1": 339,
-            "foot": 353
-          },
+            "x0": 156,
+            "y0": 327,
+            "x1": 227,
+            "foot": 354
+          }
+        ],
+        "scale": 1
+      },
+      "provenance": {
+        "source": "props/PROP-VS-CASES.png",
+        "tool": "Codex image generation",
+        "edits": "cut out of the model sheet and keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
+      }
+    },
+    "prop.vs-decoys-a": {
+      "url": "art/prop-vs-decoys-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
           {
-            "x0": 46,
-            "y0": 156,
-            "x1": 338,
+            "x0": 141,
+            "y0": 261,
+            "x1": 242,
             "foot": 354
           },
           {
-            "x0": 102,
+            "x0": 141,
+            "y0": 273,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 279,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 279,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 151,
             "y0": 211,
-            "x1": 282,
+            "x1": 232,
             "foot": 353
           },
           {
-            "x0": 102,
-            "y0": 231,
-            "x1": 282,
-            "foot": 353
-          },
-          {
-            "x0": 102,
-            "y0": 217,
-            "x1": 282,
+            "x0": 151,
+            "y0": 246,
+            "x1": 232,
             "foot": 353
           }
         ],
-        "scale": 0.667
+        "scale": 1
       },
       "provenance": {
-        "source": "props/PROP-VS-CASES.png, PROP-VS-CASES-WEAR-A.png, PROP-VS-CASES-WEAR-B.png, PROP-VS-DECOYS-A.png, PROP-VS-DECOYS-B.png",
-        "tool": "Codex image generation and Google Flow",
-        "edits": "genuine cases and the tag cut out of the model sheet and keyed by Claude; every case fitted to its drawn width (CASE_WIDE) and seated on one 6 x 5 sheet; 75 %"
+        "source": "props/PROP-VS-DECOYS-A.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
+      }
+    },
+    "prop.vs-decoys-b": {
+      "url": "art/prop-vs-decoys-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 94,
+            "y0": 251,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 235,
+            "x1": 290,
+            "foot": 353
+          },
+          {
+            "x0": 94,
+            "y0": 221,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 259,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 271,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 262,
+            "x1": 252,
+            "foot": 353
+          }
+        ],
+        "scale": 1
+      },
+      "provenance": {
+        "source": "props/PROP-VS-DECOYS-B.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
       }
     },
     "prop.vs-food": {
@@ -89467,6 +89429,112 @@
         "source": "props/PROP-VS-TOOLS.png",
         "tool": "Codex image generation",
         "edits": "the loose tools and the ring crate cut out of the model sheet and keyed by Claude; 75 %"
+      }
+    },
+    "prop.vs-wear-a": {
+      "url": "art/prop-vs-wear-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 141,
+            "y0": 287,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 268,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 151,
+            "y0": 239,
+            "x1": 232,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 238,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 232,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 273,
+            "x1": 242,
+            "foot": 354
+          }
+        ],
+        "scale": 1
+      },
+      "provenance": {
+        "source": "props/PROP-VS-CASES-WEAR-A.png, props/PROP-VS-CASES-WEAR-B.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
+      }
+    },
+    "prop.vs-wear-b": {
+      "url": "art/prop-vs-wear-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 141,
+            "y0": 288,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 268,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 151,
+            "y0": 246,
+            "x1": 232,
+            "foot": 353
+          },
+          {
+            "x0": 109,
+            "y0": 232,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 146,
+            "x1": 297,
+            "foot": 353
+          },
+          {
+            "x0": 117,
+            "y0": 231,
+            "x1": 267,
+            "foot": 354
+          }
+        ],
+        "scale": 1
+      },
+      "provenance": {
+        "source": "props/PROP-VS-CASES-WEAR-A.png, props/PROP-VS-CASES-WEAR-B.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
       }
     },
     "prop.vs-yard": {

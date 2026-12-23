@@ -26,8 +26,18 @@ import { TextPool } from './pursuitView';
 const px = fxToPixels;
 /** How long an event call-out stays (frames). */
 const CALLOUT = 120;
-/** The case sheet (import_vanishingsurvey.py --m37b, CASE_CELLS): 6 columns. */
-const CASES = 'prop.vs-cases';
+/**
+ * The five case sheets (import_vanishingsurvey.py --m37b, CASE_CELLS), six cells each: a case
+ * cell number c is cell c % 6 of sheet c / 6 (0 intact and the tag, 6 scuffed, 12 damaged and
+ * the Bay, 18 and 24 the decoy designs).
+ */
+const CASES = [
+  'prop.vs-cases',
+  'prop.vs-wear-a',
+  'prop.vs-wear-b',
+  'prop.vs-decoys-a',
+  'prop.vs-decoys-b',
+] as const;
 const TAG_CELL = 5;
 const BAY_CELL = 16;
 
@@ -145,17 +155,19 @@ export class M37View {
     this.shown = -1;
   }
 
-  private place(id: number, cell: number, x: number, z: number, k = 1): boolean {
-    const meta = this.assets.sheet(CASES)?.sheet;
+  private place(id: number, at: number, x: number, z: number, k = 1): boolean {
+    const sheet = CASES[Math.floor(at / 6)]!;
+    const cell = at % 6;
+    const meta = this.assets.sheet(sheet)?.sheet;
     const c = meta?.cells[cell];
-    if (!meta || !c || !this.loaded(CASES)) return false;
+    if (!meta || !c || !this.loaded(sheet)) return false;
     let sp = this.sprites.get(id);
     if (!sp) {
-      sp = this.scene.add.sprite(0, 0, CASES, cell);
+      sp = this.scene.add.sprite(0, 0, sheet, cell);
       this.sprites.set(id, sp);
     }
     sp.setVisible(true);
-    sp.setTexture(CASES, cell);
+    sp.setTexture(sheet, cell);
     sp.setOrigin(0.5, c.foot / meta.cell);
     sp.setScale((meta.scale ?? 1) * k);
     sp.setPosition(x, z);

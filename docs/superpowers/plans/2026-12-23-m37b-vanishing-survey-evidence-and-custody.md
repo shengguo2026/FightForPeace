@@ -77,8 +77,8 @@ actor and the Decoy Carrier before the rest of the salvage ring uses them (M37c)
 17. **The Pry Bar's guard** is a `guard: {costPercent: 70}` on a temporary melee weapon (the generator's guard check
     now allows it); the Decoy Carrier has no attacks (`carries: survey-case` allows an attack-less profile).
 18. **Art.** The genuine cases and the closed tag are cut out of the opaque model sheet `PROP-VS-CASES` and keyed;
-    with the wear sheets, the Bay and the twelve decoys they sit on one 6 x 5 sheet (`prop.vs-cases`), each fitted to
-    its drawn width (Sensor A 100 px, the Archive 195 px, from the Decoy Carrier's hands). Line-up:
+    with the wear sheets, the Bay and the twelve decoys they sit on five 3 x 2 sheets (`prop.vs-cases`, `-wear-a`,
+    `-wear-b`, `-decoys-a`, `-decoys-b`), each fitted to its drawn width (Sensor A 100 px, the Archive 195 px, from the Decoy Carrier's hands). Line-up:
     `docs/art/m37b-lineup.png`. Lin Lan's tool sheets read 0.82–0.85 of her idle at its scale and are refitted (the
     only look beyond ±3 % apart from Wind's base tripod and walks and Liang Zhen's tripod).
 

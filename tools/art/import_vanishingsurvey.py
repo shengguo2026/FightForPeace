@@ -32,7 +32,7 @@ inspection poses, Ivo, the six roles, the cable car; a 296 px guide line and a h
     upright cell reads beyond 1.0 +/- 3 % of the idle;
   * the Decoy Carrier's carry, carry walk, long walk, hit, walk and flee
     (`enemy.decoycarrier.sheet.*`) at its idle's scale;
-  * the cases on one 6 x 5 sheet (`prop.vs-cases`, CASE_CELLS): the five genuine cases and the
+  * the cases on five 3 x 2 sheets (CASE_SHEETS, CASE_CELLS): the five genuine cases and the
     closed recovery tag cut out of the opaque model sheet PROP-VS-CASES (keyed by Claude), their
     wear (PROP-VS-CASES-WEAR-A/B, with the Recovery Bay), the twelve decoys (PROP-VS-DECOYS-A/B),
     every case fitted to its drawn width (CASE_WIDE: Sensor A 100 px, a third of an adult as in
@@ -250,9 +250,10 @@ def seat3x2(parts: list[Image.Image | None], out: Path, side: int = 512, ground:
 # hands, ENM-DECOYCAR-CARRY cell 3), Sensor C 80 (upright), the Archive 195 (as across the
 # carrier in ENM-DECOYCAR-LONG-WALK; 165 for the deeper three-quarter views of the wear sheet), the Tablet case 120, the tag 70, the Bay 210.
 CASE_WIDE = {"a": 100, "b": 100, "c": 80, "archive": 195, "archive3q": 165, "tablet": 120, "tag": 70, "bay": 210, "cradle": 150}
-# prop.vs-cases, 6 x 5 cells: (source, cell or box, shell). Row 0 intact genuine cases and the
-# closed tag, row 1 scuffed (and the tagged Archive and Sensor A), row 2 damaged (and the Bay
-# and the cradle), rows 3 and 4 the twelve decoy designs in manifest order.
+# The case cells, six per sheet of CASE_SHEETS: (source, cell or box, shell). prop.vs-cases the
+# intact genuine cases and the closed tag, prop.vs-wear-a scuffed (and the tagged Archive and
+# Sensor A), prop.vs-wear-b damaged (and the Bay and the cradle), prop.vs-decoys-a and -b the
+# twelve decoy designs in manifest order.
 CASE_CELLS: list[tuple[str, int | tuple[int, int, int, int], str]] = [
     *[("PROP-VS-CASES", CASE_BOXES[i], k) for i, k in enumerate(["a", "b", "c", "archive", "tablet", "tag"])],
     ("PROP-VS-CASES-WEAR-A", 0, "a"), ("PROP-VS-CASES-WEAR-A", 1, "b"), ("PROP-VS-CASES-WEAR-A", 2, "c"),
@@ -266,14 +267,19 @@ CASE_CELLS: list[tuple[str, int | tuple[int, int, int, int], str]] = [
 ]
 
 
-def case_sheet(base: Path, out: Path) -> list[str]:
-    """Builds the 6 x 5 case sheet at twice the drawn size; returns the missing sources."""
+# The five case sheets, six CASE_CELLS each in order.
+CASE_SHEETS = ["prop.vs-cases", "prop.vs-wear-a", "prop.vs-wear-b", "prop.vs-decoys-a", "prop.vs-decoys-b"]
+
+
+def case_sheets(base: Path, tmp: Path) -> list[str]:
+    """Builds the five 3 x 2 case sheets with every case at its drawn width over 75 % (so each
+    sheet draws at scale 1); returns the missing sources."""
     side, ground = 512, 471
     need = sorted({f"props/{src}.png" for src, _, _ in CASE_CELLS})
     gone = [r for r in need if not (base / r).exists()]
     if gone:
         return gone
-    sheet = Image.new("RGBA", (side * 6, side * 5), (0, 0, 0, 0))
+    sheets = [Image.new("RGBA", (side * 3, side * 2), (0, 0, 0, 0)) for _ in CASE_SHEETS]
     for i, (src, where, shell) in enumerate(CASE_CELLS):
         path = base / f"props/{src}.png"
         if isinstance(where, tuple):
@@ -284,11 +290,13 @@ def case_sheet(base: Path, out: Path) -> list[str]:
             col, row = where % 3, where // 3
             part = img.crop((col * cw, row * ch, (col + 1) * cw, (row + 1) * ch))
             part = part.crop(part.getbbox())
-        k = 2 * CASE_WIDE[shell] / part.width
+        k = CASE_WIDE[shell] / import_art.SCALE / part.width
         part = part.resize((max(1, round(part.width * k)), max(1, round(part.height * k))), Image.Resampling.LANCZOS)
-        col, row = i % 6, i // 6
-        sheet.alpha_composite(part, (col * side + (side - part.width) // 2, row * side + ground - part.height))
-    sheet.save(out)
+        n, c = divmod(i, 6)
+        col, row = c % 3, c // 3
+        sheets[n].alpha_composite(part, (col * side + (side - part.width) // 2, row * side + ground - part.height))
+    for key, img in zip(CASE_SHEETS, sheets):
+        img.save(tmp / f"{key[5:]}.png")
     return []
 
 
@@ -338,19 +346,22 @@ def import_m37b(base: Path, assets: dict) -> list[str]:
         assets[k] = prov(e, rel)
     tmp = ROOT / "node_modules/.cache/vs-art"
     tmp.mkdir(parents=True, exist_ok=True)
-    cases = case_sheet(base, tmp / "vs-cases.png")
-    if cases:
-        missing.extend(cases)
+    gone = case_sheets(base, tmp)
+    if gone:
+        missing.extend(gone)
     else:
-        e = import_stage2.grid_sheet(tmp / "vs-cases.png", "prop-vs-cases", 6, 5, False)
-        # Seated at twice the drawn size; the sheet is at 75 %.
-        e["sheet"]["scale"] = round(1 / (2 * import_art.SCALE), 3)
-        assets["prop.vs-cases"] = prov(
-            e,
-            "props/PROP-VS-CASES.png, PROP-VS-CASES-WEAR-A.png, PROP-VS-CASES-WEAR-B.png, PROP-VS-DECOYS-A.png, PROP-VS-DECOYS-B.png",
-            tool="Codex image generation and Google Flow",
-            edits="genuine cases and the tag cut out of the model sheet and keyed by Claude; every case fitted to its drawn width (CASE_WIDE) and seated on one 6 x 5 sheet; 75 %",
-        )
+        for n, key in enumerate(CASE_SHEETS):
+            e = import_stage2.grid_sheet(tmp / f"{key[5:]}.png", key.replace(".", "-"), 3, 2, False)
+            # Seated at the drawn size over 75 %, so the sheet draws at scale 1.
+            e["sheet"]["scale"] = 1
+            srcs = sorted({src for src, _, _ in CASE_CELLS[n * 6 : n * 6 + 6]})
+            assets[key] = prov(
+                e,
+                ", ".join(f"props/{x}.png" for x in srcs),
+                tool="Codex image generation" if srcs == ["PROP-VS-CASES"] else "Google Flow",
+                edits=("cut out of the model sheet and keyed by Claude; " if "PROP-VS-CASES" in srcs else "keyed by Claude; ")
+                + "each case fitted to its drawn width (CASE_WIDE); 75 %",
+            )
     rel = "props/PROP-VS-TOOLS.png"
     if (base / rel).exists():
         parts = [keyed(base / rel, b) for b in TOOL_BOXES]
@@ -386,7 +397,7 @@ def lineup_m37b(assets: dict, out: Path) -> None:
     dc += [("dc floor 3", drawn(assets, "enemy.decoycarrier.sheet.carry", 3))]
     rows.append(dc)
     props = []
-    for key, cells in (("prop.vs-cases", range(30)), ("prop.vs-tools", range(5))):
+    for key, cells in [(k, range(6)) for k in CASE_SHEETS] + [("prop.vs-tools", range(5))]:
         for c in cells:
             if key in assets and assets[key]["sheet"]["cells"][c]:
                 props.append((f"{key[8:]} {c}", drawn(assets, key, c)))

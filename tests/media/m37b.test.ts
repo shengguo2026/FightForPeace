@@ -81,11 +81,22 @@ describe('M37b Decoy Carrier and props', () => {
       ).toBeLessThanOrEqual(0.03);
   });
 
-  test('the case sheet holds every candidate, its wear, the tag and the Bay', () => {
-    const e = assets['prop.vs-cases']!;
-    expect(existsSync(pub(e.url))).toBe(true);
-    expect(e.sheet!.cells).toHaveLength(30);
-    expect(e.sheet!.cells.every((c) => c !== null)).toBe(true);
+  test('the five case sheets hold every candidate, its wear, the tag and the Bay', () => {
+    for (const k of [
+      'prop.vs-cases',
+      'prop.vs-wear-a',
+      'prop.vs-wear-b',
+      'prop.vs-decoys-a',
+      'prop.vs-decoys-b',
+    ]) {
+      const e = assets[k]!;
+      expect(existsSync(pub(e.url)), k).toBe(true);
+      expect(
+        e.sheet!.cells.every((c) => c !== null),
+        k,
+      ).toBe(true);
+      expect(e.sheet!.scale, k).toBe(1);
+    }
     for (const k of ['prop.vs-tools', 'prop.vs-food', 'prop.vs-yard'])
       expect(existsSync(pub(assets[k]!.url)), k).toBe(true);
   });
