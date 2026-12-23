@@ -3751,3 +3751,51 @@ Pull the branch again (`git pull origin claude/project-thread-vh9737`, then `pnp
 8. **The recovered order:** once it is examined it is gone from the ground.
 9. **Rank after a Continue:** lose to Brandt once, continue and finish: the results show an overall rank and *Continued: ranked*, and Credits are paid. A run with an Elder's Secret still shows "–" with *Cheat-Assisted: story and catalogue only, no rank* under it.
 10. **No placeholder flash:** close the dev server, start `pnpm dev` again, open the game and start any stage: after Get Ready the screen goes straight to the dark loading screen (or the stage), never the grey placeholder floor and figures.
+
+## M37a · *The Vanishing Survey* frame (0.37.0)
+
+What's new: the first of four milestones of the third Curated Mission. The mission's record and its Survey Recovery Grade are data with tests; the Hub case page loops the VS-F01 cableway clip over the key art under *The Missing Measure* (the mission itself arrives with M37d, so the case cannot be launched yet); the Lab's *Vanishing Survey* panel plays *Lines That Protect*, *Every Line Restored* with five sample records, the briefing with its drawn labels, the music, fifteen stingers, five ambience beds and 32 new coded sounds; and the Phase A scale check of the eleven anchors.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-huw23e
+git pull origin claude/project-thread-huw23e
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` for the game (your profile needs a Stage 6 clear) and `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Version:** the corner shows 0.37.0.
+2. **Case page:** Mission Hub → Curated Missions → *The Vanishing Survey*. The empty cableway at first light loops behind the card with its quiet sound, *The Missing Measure* plays, the heroes line names the four heroes (Lin Lan joins once you have unlocked her), and **Play solo** / **Play co-op** are greyed out with "not installed in this version". With Settings → reduced motion on, the start still shows instead of the clip.
+3. **Lab panel:** open the Lab; the *Vanishing Survey stills* panel is in the left column.
+4. ***Lines That Protect*:** press *Lines That Protect*. Three pictures (the emptied rack, the manifest table, the route on the map) with Wen Shuyi's two lines; on the third your Lab heroes' portraits and their own lines appear. **T** steps, **Skip** ends it.
+5. ***Every Line Restored*:** pick each record in turn and play it: *Clean run* shows I01 and I04 between the van and the sensor pictures; *One Scuffed case* adds the service bench; *One Damaged case, Disturbed market* adds the stall repair; *Both branches* adds the Warning Bench layer, the margin folios and the restored Atlas; *Everything at once* shows all seven. Subtitles are white on a dark band.
+6. **Briefing:** press *Briefing*. The depot office shows *Genuine manifest* with the five item names under the five drawn cases (no names overlap), *Route* with Depot, Tram Yard, Market, Incline and Station up the map's river, and the card *Wen Shuyi's priorities* with three lines. Click to close.
+7. **Music:** play each cue state (*The Missing Measure* brief, intro, depot; *False Consignment* yard, market; *Above the Old Cable* incline, station; *The Broker's Last Lift* inventory, counter, last cable, final, custody; *Every Line Restored* ending, coda). Loops repeat without a jump; none is louder than the Stage 6 cues.
+8. **Stingers:** each of the fifteen buttons plays a short musical accent under 3 s; none sounds like a warning beep.
+9. **Ambience:** the five beds (depot hum, tram yard, market murmur, cable wind, empty station) loop quietly; the market murmur has no words.
+10. **Coded sounds:** Lab → *Sound effects (300)* → group *Vanishing Survey*: the 32 sounds play; the four warnings (Rough Transfer, Hook drag, crane, safety brake) each sound different.
+11. **Line-up picture:** open `docs/art/m37a-lineup.png`. Ivo and the six ring roles stand at Mountain's height (the red line); Mountain with the Tripod, the Pry Bar and inspecting matches his idle (the two lunges are lower on purpose); Mountain standing in the cable car shows from the waist up. Tell me any figure that looks too big or too small before M37b imports their other sheets.
+12. **Languages:** switch to 简体中文 and Deutsch and repeat steps 4 and 6: the subtitles, speaker names (温淑仪 for the engineer), briefing labels and panel are translated and nothing is cut off.
+13. **Earlier content unchanged:** the Medicine Road and Stage 6 Lab panels and a Stage 6 room look and play as before.
+
+Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.

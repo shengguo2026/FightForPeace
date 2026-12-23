@@ -21,6 +21,14 @@ SIZE_FIX: dict[str, float] = {
     # idle's scale (lesson AL3); the importer measures them at 0.990-1.010 x the idle's height.
     # The fallen shield is lifted from SHIELD-BREAK cell 2 at the same scale. Line-up:
     # docs/art/m36d-lineup.png.
+    # M37a The Vanishing Survey (Phase A scale check, 2026-12-23): no fix. Ivo's idle and the six
+    # ring roles stand 299-302 px in cell 0 and are fitted to 296 px (Ivo 1.0 x, slim and medium
+    # height as asked). Mountain's Tripod (v2), Pry Bar and inspection sheets keep his idle's
+    # scale: the upright cells read 1.007-1.010 x idle (inside +/- 3 %); Tripod cell 2 (0.92) and
+    # Pry Bar cell 5 (0.94) are knee-bent lunges and read lower on purpose. The cable car is fitted
+    # by its body's width (the cable runs the whole cell) to 1.4 adult heights, 415 px; the body
+    # stands 184 px, so the railing top meets Mountain at the waist and he shows from the waist up
+    # when standing in it (VS-20). Line-up: docs/art/m37a-lineup.png.
     # M36a Stage 6 (Phase A scale check, 2026-12-22): no fix. Brandt's idle (made in Google Flow,
     # measured again, AD1) is fitted from cell 0 (300 px) to 1.04 x Mountain's idle: 308 px drawn;
     # the six roles and the courier stand 299-301 px in cell 0 and are fitted to 296 px (the

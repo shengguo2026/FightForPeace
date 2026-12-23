@@ -3,7 +3,8 @@
 // packages/data/encounters/*.yaml, packages/data/stages/*.yaml, packages/data/coop/coop.yaml,
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
-// packages/data/missions/missions.yaml and packages/data/missions/medicineroad.yaml. Do not edit by hand:
+// packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml and
+// packages/data/missions/vanishingsurvey.yaml. Do not edit by hand:
 // change the YAML and run `pnpm gen:heroes`.
 import type {
   ArenaDef,
@@ -18,6 +19,7 @@ import type {
   ObjectivesDef,
   ProgressionDef,
   StageDef,
+  VanishingSurveyDef,
   WeaponDef,
 } from './types';
 
@@ -151556,7 +151558,8 @@ export const MISSIONS_DATA: MissionsDef = {
           "mountain",
           "river",
           "wind",
-          "fire"
+          "fire",
+          "lin-lan"
         ]
       },
       "difficulties": [
@@ -151923,5 +151926,478 @@ export const MEDICINE_ROAD_DATA: MedicineRoadDef | null = {
       1900,
       2400
     ]
+  }
+};
+
+export const VANISHING_SURVEY_DATA: VanishingSurveyDef | null = {
+  "links": [
+    {
+      "id": "depot",
+      "exit": false
+    },
+    {
+      "id": "yard",
+      "exit": true
+    },
+    {
+      "id": "market",
+      "exit": true
+    },
+    {
+      "id": "incline",
+      "exit": true,
+      "bay": "bay.vanishing-survey.terminal"
+    },
+    {
+      "id": "station",
+      "exit": false
+    }
+  ],
+  "fields": [
+    "silhouette",
+    "seal",
+    "handles",
+    "latches",
+    "band",
+    "serial"
+  ],
+  "items": [
+    {
+      "id": "case.sensor-a",
+      "link": "yard",
+      "shell": "compact",
+      "carriable": true,
+      "colour": "slate-teal",
+      "evidence": {
+        "silhouette": "square",
+        "seal": "round",
+        "handles": "side",
+        "latches": "two-front",
+        "band": "one",
+        "serial": "A3K"
+      }
+    },
+    {
+      "id": "case.sensor-b",
+      "link": "yard",
+      "shell": "compact",
+      "carriable": true,
+      "colour": "slate-teal",
+      "evidence": {
+        "silhouette": "rounded",
+        "seal": "hexagonal",
+        "handles": "top",
+        "latches": "central",
+        "band": "two",
+        "serial": "B7M"
+      }
+    },
+    {
+      "id": "case.sensor-c",
+      "link": "market",
+      "shell": "compact",
+      "carriable": true,
+      "colour": "slate-teal",
+      "evidence": {
+        "silhouette": "upright",
+        "seal": "triangular",
+        "handles": "top-strap",
+        "latches": "side",
+        "band": "chevron",
+        "serial": "C2R"
+      }
+    },
+    {
+      "id": "case.hazard-archive",
+      "link": "market",
+      "shell": "long",
+      "carriable": true,
+      "colour": "sand-grey",
+      "evidence": {
+        "silhouette": "long",
+        "seal": "twin-round",
+        "handles": "shoulder-strap",
+        "latches": "four",
+        "band": "none",
+        "serial": "H5T"
+      }
+    },
+    {
+      "id": "case.survey-tablet",
+      "link": "station",
+      "shell": "slim",
+      "carriable": false,
+      "colour": "charcoal-teal",
+      "evidence": {
+        "silhouette": "slim",
+        "seal": "diagonal",
+        "handles": "recessed",
+        "latches": "flush",
+        "band": "teal-edge",
+        "serial": "T9V"
+      }
+    }
+  ],
+  "designs": [
+    {
+      "id": "sensor-a-hex",
+      "imitates": "case.sensor-a",
+      "sleeve": true,
+      "changes": {
+        "seal": "hexagonal",
+        "handles": "top",
+        "band": "two"
+      }
+    },
+    {
+      "id": "sensor-a-guarded",
+      "imitates": "case.sensor-a",
+      "sleeve": true,
+      "changes": {
+        "silhouette": "square-guarded",
+        "handles": "none",
+        "latches": "four"
+      }
+    },
+    {
+      "id": "sensor-b-round",
+      "imitates": "case.sensor-b",
+      "sleeve": true,
+      "changes": {
+        "seal": "round",
+        "handles": "side",
+        "latches": "none"
+      }
+    },
+    {
+      "id": "sensor-b-vertical",
+      "imitates": "case.sensor-b",
+      "sleeve": false,
+      "changes": {
+        "latches": "two-front",
+        "band": "vertical"
+      }
+    },
+    {
+      "id": "sensor-c-square",
+      "imitates": "case.sensor-c",
+      "sleeve": false,
+      "changes": {
+        "seal": "square",
+        "handles": "top"
+      }
+    },
+    {
+      "id": "sensor-c-inverted",
+      "imitates": "case.sensor-c",
+      "sleeve": false,
+      "changes": {
+        "handles": "side",
+        "band": "chevron-inverted"
+      }
+    },
+    {
+      "id": "archive-middle",
+      "imitates": "case.hazard-archive",
+      "sleeve": false,
+      "changes": {
+        "seal": "middle-round",
+        "latches": "two"
+      }
+    },
+    {
+      "id": "archive-carry",
+      "imitates": "case.hazard-archive",
+      "sleeve": false,
+      "changes": {
+        "seal": "twin-square",
+        "handles": "carry"
+      }
+    },
+    {
+      "id": "archive-thick",
+      "imitates": "case.hazard-archive",
+      "sleeve": false,
+      "changes": {
+        "silhouette": "long-thick",
+        "latches": "two"
+      }
+    },
+    {
+      "id": "tablet-raised",
+      "imitates": "case.survey-tablet",
+      "sleeve": false,
+      "changes": {
+        "handles": "raised",
+        "latches": "top-pair"
+      }
+    },
+    {
+      "id": "tablet-straight",
+      "imitates": "case.survey-tablet",
+      "sleeve": false,
+      "changes": {
+        "seal": "straight",
+        "latches": "top-pair"
+      }
+    },
+    {
+      "id": "tablet-guarded",
+      "imitates": "case.survey-tablet",
+      "sleeve": true,
+      "changes": {
+        "silhouette": "slim-guarded",
+        "seal": "diagonal-left",
+        "handles": "raised-low"
+      }
+    }
+  ],
+  "decoys": [
+    {
+      "id": "decoy.depot-1",
+      "design": "sensor-a-hex"
+    },
+    {
+      "id": "decoy.yard-1",
+      "design": "sensor-a-hex"
+    },
+    {
+      "id": "decoy.yard-2",
+      "design": "sensor-a-guarded"
+    },
+    {
+      "id": "decoy.yard-3",
+      "design": "sensor-b-round"
+    },
+    {
+      "id": "decoy.yard-4",
+      "design": "sensor-b-vertical"
+    },
+    {
+      "id": "decoy.market-1",
+      "design": "sensor-c-square"
+    },
+    {
+      "id": "decoy.market-2",
+      "design": "sensor-c-inverted"
+    },
+    {
+      "id": "decoy.market-3",
+      "design": "archive-middle"
+    },
+    {
+      "id": "decoy.market-4",
+      "design": "archive-carry"
+    },
+    {
+      "id": "decoy.incline-1",
+      "design": "archive-thick"
+    },
+    {
+      "id": "decoy.incline-2",
+      "design": "sensor-a-guarded"
+    },
+    {
+      "id": "decoy.incline-3",
+      "design": "sensor-b-vertical"
+    },
+    {
+      "id": "decoy.station-1",
+      "design": "tablet-raised"
+    },
+    {
+      "id": "decoy.station-2",
+      "design": "tablet-straight"
+    },
+    {
+      "id": "decoy.station-3",
+      "design": "tablet-guarded"
+    }
+  ],
+  "civilians": [
+    "lower",
+    "central",
+    "upper"
+  ],
+  "property": [
+    "civil-works",
+    "market",
+    "cableway"
+  ],
+  "authority": {
+    "inspect": [
+      "hero"
+    ],
+    "mark": [
+      "hero"
+    ],
+    "pickup": [
+      "decoycarrier",
+      "caserigger"
+    ],
+    "drop": [
+      "hero",
+      "canon"
+    ],
+    "relocate": [
+      "decoycarrier",
+      "caserigger",
+      "canon"
+    ],
+    "advance": [
+      "decoycarrier",
+      "caserigger",
+      "canon"
+    ],
+    "station-incident": [
+      "decoycarrier",
+      "caserigger"
+    ],
+    "rough-transfer": [
+      "decoycarrier"
+    ],
+    "hook-drag": [
+      "hookrunner"
+    ],
+    "tag": [
+      "hero"
+    ],
+    "handoff": [
+      "canon"
+    ],
+    "decoy-leave": [
+      "decoycarrier",
+      "caserigger",
+      "canon"
+    ],
+    "sleeve": [
+      "forger"
+    ],
+    "unsleeve": [
+      "hero",
+      "canon"
+    ],
+    "evacuate": [
+      "hero",
+      "canon"
+    ],
+    "clear": [
+      "canon"
+    ],
+    "disrupt": [
+      "salvbrawler",
+      "hookrunner",
+      "eqguard",
+      "decoycarrier"
+    ],
+    "property": [
+      "hero"
+    ],
+    "escape": [
+      "ivo"
+    ],
+    "capture": [
+      "hero"
+    ],
+    "branch": [
+      "hero"
+    ]
+  },
+  "grade": {
+    "ranks": [
+      90,
+      75,
+      60
+    ],
+    "categories": [
+      {
+        "id": "integrity",
+        "weight": 25
+      },
+      {
+        "id": "custody",
+        "weight": 20
+      },
+      {
+        "id": "care",
+        "weight": 20
+      },
+      {
+        "id": "mastery",
+        "weight": 25
+      },
+      {
+        "id": "efficiency",
+        "weight": 10
+      }
+    ],
+    "integrity": [
+      5,
+      3,
+      1
+    ],
+    "custody": {
+      "advance": 3,
+      "station": 3,
+      "escape": 2
+    },
+    "care": {
+      "civilians": 12,
+      "property": 8,
+      "group": 4,
+      "disrupted": 2
+    },
+    "propertyBands": {
+      "disturbed": 1,
+      "damaged": 3
+    },
+    "debits": {
+      "wrong": 45,
+      "decoy": 8
+    },
+    "timePar": [
+      1860,
+      2280,
+      2580
+    ],
+    "caps": [
+      {
+        "id": "incidents",
+        "fact": "incidents",
+        "min": 2,
+        "rank": "A"
+      },
+      {
+        "id": "scuffed",
+        "fact": "scuffed",
+        "min": 2,
+        "rank": "A"
+      },
+      {
+        "id": "both",
+        "fact": "both",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "damaged",
+        "fact": "damaged",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "damaged-two",
+        "fact": "damaged",
+        "min": 2,
+        "rank": "B"
+      },
+      {
+        "id": "property",
+        "fact": "property",
+        "min": 1,
+        "rank": "B"
+      }
+    ],
+    "branchPoints": 5
   }
 };

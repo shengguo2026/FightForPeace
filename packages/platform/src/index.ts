@@ -41,6 +41,7 @@ export * from './media/reedwater';
 export * from './media/medicineroad';
 export * from './media/academy';
 export * from './media/stage6';
+export * from './media/vanishingsurvey';
 export * from './media/codedSfx';
 export * from './media/stage3Sounds';
 export * from './media/voice';

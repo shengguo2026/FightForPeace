@@ -15,6 +15,7 @@ import {
   MEDICINE_ROAD_MUSIC,
   ACADEMY_MUSIC,
   STAGE6_MUSIC,
+  VANISHING_SURVEY_MUSIC,
 } from '@ffp/platform';
 import { synthAmbience, synthMusic, synthSfx } from './synth';
 
@@ -51,6 +52,7 @@ export class AudioEngine {
     ...MEDICINE_ROAD_MUSIC,
     ...ACADEMY_MUSIC,
     ...STAGE6_MUSIC,
+    ...VANISHING_SURVEY_MUSIC,
   ]);
   readonly mixer = new SfxMixer();
   private ctx: AudioContext | null = null;

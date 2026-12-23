@@ -57,6 +57,7 @@ import {
   type ReedwaterLedgers,
 } from './reedwater';
 import { copyRunMedicine, mergeRunMedicine } from '../objectives/medledger';
+import { copyRunSurvey, mergeRunSurvey } from '../objectives/vsledger';
 import {
   copyRunStage6,
   mergeRunStage6,
@@ -285,6 +286,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...withMedicine(j),
     ...(j.s6 ? { s6: copyRunStage6(j.s6) } : {}),
     ...withStage6(j),
+    ...(j.vs ? { vs: copyRunSurvey(j.vs) } : {}),
   };
 }
 
@@ -826,6 +828,9 @@ export function restoreCheckpoint(world: World): void {
     else if (now.s6) back.s6 = copyRunStage6(now.s6);
     // M36e: incidents, waits, bikes, escorts and taken placements never reverse.
     if (now.s6r) back.s6r = mergeS6Route(back.s6r ?? now.s6r, now.s6r);
+    // M37a: nothing of The Vanishing Survey's record improves, repeats or reopens (§21).
+    if (now.vs && back.vs) back.vs = mergeRunSurvey(back.vs, now.vs);
+    else if (now.vs) back.vs = copyRunSurvey(now.vs);
     run.journey = back;
   }
   run.capture = null;

@@ -9,6 +9,7 @@ import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
 import type { RngState } from '../math/rng';
 import type { RunMedicine } from '../objectives/medledger';
+import type { RunSurvey } from '../objectives/vsledger';
 import type { RunStage6 } from '../objectives/s6ledger';
 
 export type Facing = 1 | -1;
@@ -1357,6 +1358,8 @@ export interface RunJourney {
   s6?: RunStage6;
   /** M36e: Stage 6's route facts beside the record (absent elsewhere; lesson P2). */
   s6r?: RunS6Route;
+  /** M37a: The Vanishing Survey's records (absent elsewhere; written from M37d; lesson P2). */
+  vs?: RunSurvey;
 }
 
 /**

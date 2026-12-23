@@ -179,7 +179,7 @@ Approximately 10–14 days after Stage 3 and before Stage 4. Mountain Guardian, 
 **The Medicine Road / 送药之路 / Die Medizinroute**  
 After Stage 5's present-day investigation and before Stage 6. The four established heroes protect a clinic cargo vehicle, clear roadblocks, defend two repair stops, recover marked supply cases, and enter bounded motorbike pursuit sections against an independent road gang. Content includes a forest road, service tunnel, stone viaduct, remote clinic, Tire Iron, Folding Road Baton, Road Blockers, Bike Harriers, Cargo Snatchers, ranged Lookouts, and a mounted-to-dismounted road-gang boss. Essential delivery remains canonically successful; performance controls the result grade and presentation.
 
-**The Vanishing Survey / 消失的勘测档案 / Die verschwundenen Vermessungsdaten**  
+**The Vanishing Survey / 消失的勘测资料 / Die verschwundene Vermessung**  
 After Stage 6 and before Stage 7. The four established heroes recover landslide sensors, hazard maps, and a sealed survey tablet from an independent salvage ring. Authentic and decoy cases use accessible visual evidence. Genuine items cannot be destroyed; an escaped carrier moves the item to a later authored interception. Content includes a tram yard, terraced market, abandoned cableway station, cable carts, shutters, racks, cranes, suspended cargo, Surveyor's Tripod, Salvage Pry Bar, Decoy Carriers, Salvage Brawlers, Hook Runners, equipment guards, and a reinforced-case fence-broker boss.
 
 **No Escape at Reedwater / 芦水渡口：无处可逃 / Kein Entkommen in Schilfwasser**  

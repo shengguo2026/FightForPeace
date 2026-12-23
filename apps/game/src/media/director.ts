@@ -94,6 +94,8 @@ const MR_BRIEF = { cue: 'mus.medicine-road.dawn-dispatch', state: 'brief' };
 /** M36a: *Renewal in Motion* behind the Stage 6 entry on the stage select, and its briefing. */
 const S6_TITLE = { cue: 'mus.stage6.renewal-in-motion', state: 'title' };
 const S6_BRIEF = { cue: 'mus.stage6.renewal-in-motion', state: 'brief' };
+/** M37a: *The Missing Measure* under the Vanishing Survey case page and briefing. */
+const VS_BRIEF = { cue: 'mus.vanishing-survey.missing-measure', state: 'brief' };
 /**
  * Guo 2026-12-23 (M36e): the briefing and readiness screens play the picked stage's own
  * music (its briefing cue, or its opening theme where it has none). Before, every stage but
@@ -110,6 +112,8 @@ export const STAGE_BRIEF_MUSIC: Readonly<Record<string, { cue: string; state: st
   medicineroad: MR_BRIEF,
   'medicine-road': MR_BRIEF,
   stage6: S6_BRIEF,
+  // M37a: a package with no stage file is named by its id (app.ts menuStageOf).
+  'curated.vanishing-survey': VS_BRIEF,
 };
 const BRIEF_SCREENS: ReadonlySet<Screen> = new Set(['briefing', 'ready']);
 /** M36a: the Stage 6 briefing preview is open on the stage select. */
@@ -307,6 +311,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
     MISSION_MENUS.has(screen)
   )
     return MR_BRIEF;
+  if (screen !== 'game' && c.menuStage === 'curated.vanishing-survey' && MISSION_MENUS.has(screen))
+    return VS_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
   if (!run) return null;

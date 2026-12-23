@@ -241,6 +241,38 @@ export function synthAmbience(ctx: BaseAudioContext, id: string): AudioBuffer {
       const tick = (t * 4) % 1;
       v = 0.3 * lp * (1 + 0.1 * cyc(1));
       v += 0.012 * (tick < 0.02 ? 1 : 0) * Math.sin(2 * Math.PI * 3000 * t);
+    } else if (kind === 'depot-hum') {
+      // M37a: the civil-works depot before dawn: fluorescent hum and a slow wall clock.
+      const tick = t % 1;
+      v =
+        0.12 * lp2 +
+        0.025 * Math.sin(2 * Math.PI * 100 * t) +
+        0.006 * Math.sin(2 * Math.PI * 1200 * t);
+      v += 0.03 * Math.exp(-tick * 120) * Math.sin(2 * Math.PI * 2100 * t);
+    } else if (kind === 'tram-yard') {
+      // M37a: the tram yard: a distant idling tram, rails ticking as they warm.
+      const tick = (t * 0.5) % 1;
+      v =
+        0.2 * lp2 * (0.85 + 0.15 * cyc(1)) +
+        0.03 * (1 + 0.3 * cyc(3)) * Math.sin(2 * Math.PI * 45 * t);
+      v += 0.03 * Math.exp(-tick * 70) * Math.sin(2 * Math.PI * 1600 * t);
+    } else if (kind === 'market-murmur') {
+      // M37a: the terraced market: a murmur of many voices with no words, a far hand bell.
+      v = 0.22 * lp * (0.8 + 0.2 * cyc(2)) + 0.1 * lp2 * (0.7 + 0.3 * cyc(5));
+      v += 0.015 * (1 + cyc(7)) * Math.sin(2 * Math.PI * (220 + 40 * cyc(4)) * t) * lp * 4;
+      const bell = (t / 3) % 1;
+      v += 0.008 * (bell < 0.03 ? 1 : 0) * Math.sin(2 * Math.PI * 1500 * t);
+    } else if (kind === 'cable-wind') {
+      // M37a: the incline at midday: open wind and the old cable humming on its pulleys.
+      v =
+        0.3 * lp * (0.65 + 0.35 * cyc(2)) +
+        0.02 * (1 + 0.4 * cyc(1)) * Math.sin(2 * Math.PI * 87 * t) +
+        0.008 * Math.sin(2 * Math.PI * 174 * t);
+    } else if (kind === 'empty-station') {
+      // M37a: the abandoned station: a hollow room tone and a slow drip.
+      const drip = (t / 1.5) % 1;
+      v = 0.16 * lp2 * (0.9 + 0.1 * cyc(1)) + 0.012 * Math.sin(2 * Math.PI * 62 * t);
+      v += 0.035 * Math.exp(-drip * 90) * Math.sin(2 * Math.PI * 1900 * t);
     } else if (kind === 'night-yard') {
       const chirp = (t * 3) % 1;
       v += 0.015 * (chirp < 0.08 ? 1 : 0) * Math.sin(2 * Math.PI * 4200 * t);

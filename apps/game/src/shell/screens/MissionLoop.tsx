@@ -30,6 +30,8 @@ export function ReedwaterLoop({ shell }: { shell: Shell }) {
 
 /** M34a: The Medicine Road's MR-F01 start still (reduced motion, video off). */
 export const MR_F01_STILL = 'mr-f01-start';
+/** M37a: The Vanishing Survey's VS-F01 start still (reduced motion, video off). */
+export const VS_F01_STILL = 'vs-f01-start';
 
 /**
  * A Curated Mission's approved title loop behind its case page (RW-F01 since M33c, MR-F01

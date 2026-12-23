@@ -4669,6 +4669,21 @@
         "edits": "audio track removed; 960 px H.264 CRF 30"
       }
     },
+    "cine.vanishing-survey.f01": {
+      "url": "media/cine/vs-f01-loop.mp4",
+      "video": {
+        "mp4": "media/cine/vs-f01-loop.mp4",
+        "ms": 8000,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-F01-cableway-dawn-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+      }
+    },
     "enemy.ambusher.sheet.attack": {
       "url": "art/ambusher-attack.webp",
       "sheet": {
@@ -8504,6 +8519,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.caserigger.sheet.idle": {
+      "url": "art/caserigger-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 117,
+            "y0": 53,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 57,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 56,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 53,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 51,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 263,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/caserigger/ENM-RIGGER-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.casesnatch.sheet.attack": {
       "url": "art/casesnatch-attack.webp",
       "sheet": {
@@ -11236,6 +11303,58 @@
         "edits": "colours matched to the idle sheet (Guo 2026-12-23)"
       }
     },
+    "enemy.decoycarrier.sheet.idle": {
+      "url": "art/decoycarrier-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 135,
+            "y0": 54,
+            "x1": 248,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 54,
+            "x1": 248,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 86,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 53,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 55,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 53,
+            "x1": 248,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/decoycarrier/ENM-DECOYCAR-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.enforcer.sheet.armor": {
       "url": "art/enforcer-armor.webp",
       "sheet": {
@@ -11906,6 +12025,58 @@
         "edits": "75 %"
       }
     },
+    "enemy.eqguard.sheet.idle": {
+      "url": "art/eqguard-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 52,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 56,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 54,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 51,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 51,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 53,
+            "x1": 279,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/eqguard/ENM-EQGUARD-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.ferryfeint.sheet.attack": {
       "url": "art/ferryfeint-attack.webp",
       "sheet": {
@@ -12423,6 +12594,58 @@
       },
       "provenance": {
         "source": "enemies/fieldcaptain/ENM-FCAPTAIN-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.forger.sheet.idle": {
+      "url": "art/forger-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 135,
+            "y0": 53,
+            "x1": 234,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 53,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 57,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 53,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 52,
+            "x1": 235,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 52,
+            "x1": 234,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/forger/ENM-FORGER-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -15433,6 +15656,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.hookrunner.sheet.idle": {
+      "url": "art/hookrunner-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 245,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 55,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 46,
+            "x1": 264,
+            "foot": 345
+          },
+          {
+            "x0": 105,
+            "y0": 52,
+            "x1": 369,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 52,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 140,
+            "y0": 52,
+            "x1": 245,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/hookrunner/ENM-HOOKRUN-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.interceptor.sheet.attack": {
       "url": "art/interceptor-attack.webp",
       "sheet": {
@@ -15638,6 +15913,58 @@
       },
       "provenance": {
         "source": "enemies/interceptor/ENM-INTERCEPTOR-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.ivo.sheet.idle": {
+      "url": "art/ivo-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 129,
+            "y0": 55,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 55,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 118,
+            "y0": 52,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 66,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 54,
+            "x1": 267,
+            "foot": 354
+          }
+        ],
+        "scale": 0.99
+      },
+      "provenance": {
+        "source": "enemies/ivo/ENM-IVO-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -25190,6 +25517,58 @@
         "source": "enemies/saboteur/ENM-SABOTEUR-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
+      }
+    },
+    "enemy.salvbrawler.sheet.idle": {
+      "url": "art/salvbrawler-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 123,
+            "y0": 54,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 52,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 54,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 54,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 52,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 54,
+            "x1": 262,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/salvbrawler/ENM-SALVBRWL-IDLE.png",
+        "tool": "Codex image generation"
       }
     },
     "enemy.shield.sheet.attack": {
@@ -50133,6 +50512,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.s3.sheet.inspect": {
+      "url": "art/mountain-s3-inspect.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 104,
+            "y0": 130,
+            "x1": 279,
+            "foot": 357
+          },
+          {
+            "x0": 98,
+            "y0": 98,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 98,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 98,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 54,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 53,
+            "x1": 267,
+            "foot": 354
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-INSPECT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.s3.sheet.jump": {
       "url": "art/mountain-s3-jump.webp",
       "sheet": {
@@ -50535,6 +50966,58 @@
         "edits": "75 %"
       }
     },
+    "hero.mountain.s3.sheet.prybar": {
+      "url": "art/mountain-s3-prybar.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 83,
+            "y0": 140,
+            "x1": 300,
+            "foot": 360
+          },
+          {
+            "x0": 87,
+            "y0": 53,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 54,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 64,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 118,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 74,
+            "x1": 342,
+            "foot": 354
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-PRYBAR.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.mountain.s3.sheet.revolver": {
       "url": "art/mountain-s3-revolver.webp",
       "sheet": {
@@ -50892,6 +51375,58 @@
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-S3-TEAM-ATTACK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.s3.sheet.tripod": {
+      "url": "art/mountain-s3-tripod.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 47,
+            "y0": 113,
+            "x1": 336,
+            "foot": 356
+          },
+          {
+            "x0": 68,
+            "y0": 54,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 80,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 53,
+            "y0": 45,
+            "x1": 330,
+            "foot": 354
+          },
+          {
+            "x0": 20,
+            "y0": 144,
+            "x1": 364,
+            "foot": 358
+          },
+          {
+            "x0": 68,
+            "y0": 25,
+            "x1": 316,
+            "foot": 333
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-TRIPOD_v2.png",
+        "tool": "Google Flow"
       }
     },
     "hero.mountain.s3.sheet.walk": {
@@ -75960,6 +76495,325 @@
         "edits": "32 bars from 12.26 s, the bar before blended into the last bar; +1.7 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.vanishing-survey.above-the-old-cable.incline": {
+      "url": "media/music/vs-above-the-old-cable-incline.mp3",
+      "audio": {
+        "ms": 66212
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/03_Above the Old Cable.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 10.147 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.above-the-old-cable.station": {
+      "url": "media/music/vs-above-the-old-cable-station.mp3",
+      "audio": {
+        "ms": 49644
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/03_Above the Old Cable.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 136.359 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.brokers-last-lift.counter": {
+      "url": "media/music/vs-brokers-last-lift-counter.mp3",
+      "audio": {
+        "ms": 59083
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/04B_Appraiser's Counter.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 20.341 s, the bar before blended into the last bar; -1.6 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.brokers-last-lift.custody": {
+      "url": "media/music/vs-brokers-last-lift-custody.mp3",
+      "audio": {
+        "ms": 22000
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/04E_Custody.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "22 s from 5.8 s, faded out over 3 s; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.brokers-last-lift.final": {
+      "url": "media/music/vs-brokers-last-lift-final.mp3",
+      "audio": {
+        "ms": 59083
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/04D_Final Appraisal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 8.371 s, the bar before blended into the last bar; -1.8 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.brokers-last-lift.inventory": {
+      "url": "media/music/vs-brokers-last-lift-inventory.mp3",
+      "audio": {
+        "ms": 59072
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/04A_Reinforced Inventory.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 8.371 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.brokers-last-lift.last-cable": {
+      "url": "media/music/vs-brokers-last-lift-last-cable.mp3",
+      "audio": {
+        "ms": 44315
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/04C_The Last Cable.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 2.368 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.every-line-restored.coda": {
+      "url": "media/music/vs-every-line-restored-coda.mp3",
+      "audio": {
+        "ms": 206236
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/05_Every Line Restored.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 2.148 s, whole; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.every-line-restored.ending": {
+      "url": "media/music/vs-every-line-restored-ending.mp3",
+      "audio": {
+        "ms": 41146
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/05_Every Line Restored.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 100.717 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.false-consignment.market": {
+      "url": "media/music/vs-false-consignment-market.mp3",
+      "audio": {
+        "ms": 66781
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/02_False Consignment.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 130.461 s, the bar before blended into the last bar; -1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.false-consignment.yard": {
+      "url": "media/music/vs-false-consignment-yard.mp3",
+      "audio": {
+        "ms": 66781
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/02_False Consignment.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 8.371 s, the bar before blended into the last bar; -1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.missing-measure.brief": {
+      "url": "media/music/vs-missing-measure-brief.mp3",
+      "audio": {
+        "ms": 36003
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/01_The Missing Measure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 20.329 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.missing-measure.depot": {
+      "url": "media/music/vs-missing-measure-depot.mp3",
+      "audio": {
+        "ms": 48007
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/01_The Missing Measure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 60.082 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.missing-measure.intro": {
+      "url": "media/music/vs-missing-measure-intro.mp3",
+      "audio": {
+        "ms": 27000
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/01_The Missing Measure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 27 s, faded out over 3 s; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.atlas": {
+      "url": "media/music/vs-sting-atlas.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/05_Every Line Restored.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 70 BPM from the onset at 178.712 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.brake": {
+      "url": "media/music/vs-sting-brake.mp3",
+      "audio": {
+        "ms": 1860
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/04C_The Last Cable.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 129 BPM from the onset at 51.757 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.branch": {
+      "url": "media/music/vs-sting-branch.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/03_Above the Old Cable.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 214.46 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.cart": {
+      "url": "media/music/vs-sting-cart.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/03_Above the Old Cable.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 61.347 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.checkpoint": {
+      "url": "media/music/vs-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/01_The Missing Measure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 80 BPM from the onset at 65.329 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.cleared": {
+      "url": "media/music/vs-sting-cleared.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/02_False Consignment.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 45.929 s, under 3 s, faded; -1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.group": {
+      "url": "media/music/vs-sting-group.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/02_False Consignment.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 173.755 s, under 3 s, faded; -1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.manifest": {
+      "url": "media/music/vs-sting-manifest.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/01_The Missing Measure.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 80 BPM from the onset at 131.332 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.phase": {
+      "url": "media/music/vs-sting-phase.mp3",
+      "audio": {
+        "ms": 1860
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/04_Ivo Serrin_The Broker's Last Lift.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 129 BPM from the onset at 67.86 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.preview": {
+      "url": "media/music/vs-sting-preview.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/05_Every Line Restored.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 70 BPM from the onset at 188.999 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.rank": {
+      "url": "media/music/vs-sting-rank.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/05_Every Line Restored.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 70 BPM from the onset at 151.29 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.resolve": {
+      "url": "media/music/vs-sting-resolve.mp3",
+      "audio": {
+        "ms": 1860
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/04_Ivo Serrin_The Broker's Last Lift.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 129 BPM from the onset at 208.167 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.resolved": {
+      "url": "media/music/vs-sting-resolved.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/02_False Consignment.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 66.537 s, under 3 s, faded; -1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.sealed": {
+      "url": "media/music/vs-sting-sealed.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/03_Above the Old Cable.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 160.659 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.vanishing-survey.sting.tagged": {
+      "url": "media/music/vs-sting-tagged.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/vanishingsurvey/02_False Consignment.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 157.582 s, under 3 s, faded; -1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "npc.ac-liang.teach": {
       "url": "art/npc-ac-liang-teach.webp",
       "sheet": {
@@ -87490,6 +88344,174 @@
         "tool": "Codex image generation"
       }
     },
+    "story.vanishing-survey.brief": {
+      "url": "art/shell/vs-brief.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-BRIEF-depot-office-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.er01": {
+      "url": "art/shell/vs-er01.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-ER01-ivo-custody-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.er01-end": {
+      "url": "art/shell/vs-er01-end.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-ER01-ivo-custody-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.er02": {
+      "url": "art/shell/vs-er02.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-ER02-council-van-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.er02-end": {
+      "url": "art/shell/vs-er02-end.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-ER02-council-van-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.er03": {
+      "url": "art/shell/vs-er03.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-ER03-sensor-restored-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.er03-end": {
+      "url": "art/shell/vs-er03-end.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-ER03-sensor-restored-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.er04": {
+      "url": "art/shell/vs-er04.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-ER04-market-evening-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.er04-end": {
+      "url": "art/shell/vs-er04-end.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-ER04-market-evening-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.f01-start": {
+      "url": "art/shell/vs-f01-start.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-F01-cableway-dawn-title-loop-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.i01": {
+      "url": "art/shell/vs-i01.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-I01-cases-secured-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.i02": {
+      "url": "art/shell/vs-i02.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-I02-service-bench-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.i03": {
+      "url": "art/shell/vs-i03.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-I03-stall-repair-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.i04": {
+      "url": "art/shell/vs-i04.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-I04-atlas-digital-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.i05": {
+      "url": "art/shell/vs-i05.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-I05-warning-bench-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.i06": {
+      "url": "art/shell/vs-i06.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-I06-margin-folios-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.i07": {
+      "url": "art/shell/vs-i07.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-I07-atlas-restored-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.keyart": {
+      "url": "art/shell/keyart-vs-card.webp",
+      "provenance": {
+        "source": "ui/KEYART-VS-TITLE.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.lp01": {
+      "url": "art/shell/vs-lp01.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-LP01-emptied-rack-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.lp01-end": {
+      "url": "art/shell/vs-lp01-end.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-LP01-emptied-rack-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.lp02": {
+      "url": "art/shell/vs-lp02.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-LP02-manifest-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.lp02-end": {
+      "url": "art/shell/vs-lp02-end.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-LP02-manifest-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.lp03": {
+      "url": "art/shell/vs-lp03.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-LP03-route-trace-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.vanishing-survey.lp03-end": {
+      "url": "art/shell/vs-lp03-end.webp",
+      "provenance": {
+        "source": "story/vanishingsurvey/VS-LP03-route-trace-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
     "vehicle.mr-bikes": {
       "url": "art/vehicle-mr-bikes.webp",
       "sheet": {
@@ -87872,6 +88894,48 @@
         "source": "vehicles/VEH-S6-RESPONSE-DRIVE.png",
         "tool": "Google Flow",
         "edits": "keyed and fitted by Claude; 75 %"
+      }
+    },
+    "vehicle.vs-cart.move": {
+      "url": "art/vs-cart-move.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 351,
+        "cells": [
+          {
+            "x0": 0,
+            "y0": 26,
+            "x1": 576,
+            "foot": 351
+          },
+          {
+            "x0": 0,
+            "y0": 27,
+            "x1": 576,
+            "foot": 351
+          },
+          {
+            "x0": 0,
+            "y0": 27,
+            "x1": 576,
+            "foot": 351
+          },
+          {
+            "x0": 0,
+            "y0": 27,
+            "x1": 576,
+            "foot": 362
+          }
+        ],
+        "w": 576,
+        "scale": 1.298
+      },
+      "provenance": {
+        "source": "vehicles/VEH-VS-CART-MOVE.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
       }
     },
     "vfx.breaker-team.sheet": {
