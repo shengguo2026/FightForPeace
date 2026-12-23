@@ -39,6 +39,38 @@ const CASES = [
   'prop.vs-decoys-b',
 ] as const;
 const TAG_CELL = 5;
+/**
+ * Where the Decoy Carrier's sheets draw the case (x0, y0, x1, y1 in the 384 px cell), measured
+ * from the art: the case on the floor is drawn over it at that place, so she lifts and carries
+ * the very case that lay there (Guo 2026-12-23). Cells without a case are missing.
+ */
+type Box = readonly [number, number, number, number];
+const CARRY_BOX: Record<string, readonly (Box | null)[]> = {
+  'enemy.decoycarrier.sheet.carry': [
+    [180, 280, 264, 351],
+    [171, 177, 251, 243],
+    [165, 133, 245, 200],
+    null,
+    [254, 108, 331, 172],
+    [72, 150, 311, 195],
+  ],
+  'enemy.decoycarrier.sheet.carry-walk': [
+    [183, 149, 257, 214],
+    [181, 158, 257, 222],
+    [184, 147, 259, 208],
+    [184, 149, 257, 214],
+    [184, 159, 259, 223],
+    [187, 146, 259, 208],
+  ],
+  'enemy.decoycarrier.sheet.long-walk': [
+    [72, 164, 311, 206],
+    [72, 166, 312, 207],
+    [72, 160, 312, 201],
+    [72, 163, 312, 205],
+    [72, 166, 312, 207],
+    [72, 160, 312, 201],
+  ],
+};
 const BAY_CELL = 16;
 
 /** What the renderer reads of a survey room each frame. */
@@ -126,6 +158,7 @@ export function stateWords(e: TrayEntry): { text: string; shape: string } {
  */
 export class M37View {
   private g!: Phaser.GameObjects.Graphics;
+  private panel!: Phaser.GameObjects.Graphics;
   private words!: TextPool;
   private hud!: TextPool;
   private readonly sprites = new Map<number, Phaser.GameObjects.Sprite>();
@@ -137,16 +170,21 @@ export class M37View {
     private readonly assets: AssetRegistry,
     private readonly loaded: (sheet: string) => boolean,
     private readonly depthAt: (z: number) => number,
+    /** A fighter's drawn sprite (the carrier's pose, to put the carried case in its hands). */
+    private readonly bodySprite: (id: number) => Phaser.GameObjects.Sprite | undefined,
   ) {}
 
   create(): void {
     this.g = this.scene.add.graphics().setDepth(1.26);
+    // The Tray panel is on the screen like its words (Guo 2026-12-23: the words ran past it).
+    this.panel = this.scene.add.graphics().setScrollFactor(0).setDepth(29.9);
     this.words = new TextPool(this.scene, false, 7);
     this.hud = new TextPool(this.scene, true, 30);
   }
 
   hide(): void {
     this.g.clear();
+    this.panel.clear();
     for (const p of [this.words, this.hud]) {
       p.begin();
       p.end();
@@ -177,6 +215,7 @@ export class M37View {
 
   draw(m: M37Snapshot | null, bodies: readonly Fighter[], frame: number, width: number): void {
     this.g.clear();
+    this.panel.clear();
     this.words.begin();
     this.hud.begin();
     const used = new Set<number>();
@@ -216,14 +255,27 @@ export class M37View {
       void i;
     });
     // --- the cases ---------------------------------------------------------------------------
+    // A case being lifted, carried or shoved is drawn in the carrier's hands, over the case
+    // her sheet draws, so it is the same case as on the floor (Guo 2026-12-23).
+    const inHands = new Set<number>();
+    for (const j of s.jobs) {
+      const c = s.cases[j.target];
+      const e = m.tray[j.target];
+      if (!c || !e || c.gone) continue;
+      if (j.phase !== CarryPhase.Pickup && c.carrier === 0) continue;
+      const id = 3000 + j.target;
+      if (this.inHands(id, this.caseCell(m, c, e), j.actor)) {
+        used.add(id);
+        inHands.add(j.target);
+      }
+    }
     s.cases.forEach((c, i) => {
-      if (c.gone || c.carrier !== 0) return;
+      if (c.gone || c.carrier !== 0 || inHands.has(i)) return;
       const e = m.tray[i];
       if (!e) return;
       const x = px(c.x);
       const z = px(c.z);
-      const cond = c.decoy || c.reference ? 0 : (e.condition ?? this.conditionOf(m, c.index));
-      const cell = c.decoy ? decoyCell(c.index) : itemCell(c.index, cond);
+      const cell = this.caseCell(m, c, e);
       g.fillStyle(0x000000, 0.28);
       g.fillEllipse(x, z, 110, 18);
       if (this.place(1000 + i, cell, x, z)) used.add(1000 + i);
@@ -309,6 +361,51 @@ export class M37View {
     this.tray(m, width);
   }
 
+  /** The case sheet cell of a case: its decoy design, or its item in its condition. */
+  private caseCell(m: M37Snapshot, c: M37State['cases'][number], e: TrayEntry): number {
+    const cond = c.decoy || c.reference ? 0 : (e.condition ?? this.conditionOf(m, c.index));
+    return c.decoy ? decoyCell(c.index) : itemCell(c.index, cond);
+  }
+
+  /**
+   * Draws case cell `at` over the case in carrier `actor`'s current pose (CARRY_BOX), at least
+   * as large as the drawn one so it hides it. False when the pose holds no case.
+   */
+  private inHands(id: number, at: number, actor: number): boolean {
+    const body = this.bodySprite(actor);
+    if (!body || !body.visible) return false;
+    const box = CARRY_BOX[body.texture.key]?.[Number(body.frame.name)];
+    const bodyCell = this.assets.sheet(body.texture.key)?.sheet?.cell ?? 384;
+    const sheet = CASES[Math.floor(at / 6)]!;
+    const meta = this.assets.sheet(sheet)?.sheet;
+    const c = meta?.cells[at % 6];
+    if (!box || !meta || !c || !this.loaded(sheet)) return false;
+    const k = body.scaleX;
+    const flip = body.flipX ? -1 : 1;
+    const x = body.x + flip * ((box[0] + box[2]) / 2 - bodyCell / 2) * k;
+    const y = body.y + ((box[1] + box[3]) / 2 - body.originY * bodyCell) * k;
+    const base = meta.scale ?? 1;
+    const w = (c.x1 - c.x0) * base;
+    const h = (c.foot - c.y0) * base;
+    const cover = Math.max(((box[2] - box[0]) * k) / w, ((box[3] - box[1]) * k) / h) * 1.04;
+    const scale = base * Math.min(1.25, Math.max(1, cover));
+    let sp = this.sprites.get(id);
+    if (!sp) {
+      sp = this.scene.add.sprite(0, 0, sheet, at % 6);
+      this.sprites.set(id, sp);
+    }
+    sp.setVisible(true);
+    sp.setTexture(sheet, at % 6);
+    // Centred on the drawn case: the cell's picture centre at (x, y).
+    sp.setOrigin((c.x0 + c.x1) / 2 / meta.cell, (c.y0 + c.foot) / 2 / meta.cell);
+    sp.setScale(scale);
+    sp.setFlipX(false);
+    sp.setPosition(x, y);
+    sp.setAlpha(body.alpha);
+    sp.setDepth(body.depth + 0.0002);
+    return true;
+  }
+
   private conditionOf(m: M37Snapshot, index: number): number {
     return m.state.record.items[index]?.condition ?? ItemCondition.Intact;
   }
@@ -361,7 +458,7 @@ export class M37View {
     const show = holding ? holding.target : near >= 0 ? near : this.shown;
     if (show >= 0) this.shown = show;
     const e = m.tray[show];
-    const g = this.g;
+    const g = this.panel;
     const x0 = width - 600;
     const y0 = 110;
     const lines: [string, string][] = [];
@@ -383,7 +480,7 @@ export class M37View {
         const value = f.field === 'serial' ? f.value : t(`vs.value.${f.value}` as TextId);
         const mark = f.matches ? `✓ ${t('m37b.tray.matches')}` : `✗ ${t('m37b.tray.differs')}`;
         lines.push([
-          `${t(`vs.field.${f.field}` as TextId)}: ${value} — ${mark}`,
+          `${t(`vs.field.${f.field}` as TextId)}: ${value}  ${mark}`,
           f.matches ? '#e6e6e6' : '#ffd27a',
         ]);
       }

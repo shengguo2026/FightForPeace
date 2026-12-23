@@ -133506,7 +133506,23 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "substitutions": [],
     "reserve": [],
     "stage": false,
-    "scenery": null,
+    "scenery": {
+      "items": [],
+      "surfaces": [
+        {
+          "x": 1200,
+          "z": 756,
+          "hw": 100,
+          "hd": 16,
+          "h": 200
+        }
+      ],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
     "objectives": null,
     "grade": null,
     "survey": {

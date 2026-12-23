@@ -246,10 +246,11 @@ def seat3x2(parts: list[Image.Image | None], out: Path, side: int = 512, ground:
     sheet.save(out)
 
 
-# Drawn widths (px) by shell: Sensor A and B 100 (a third of an adult, as in the Decoy Carrier's
-# hands, ENM-DECOYCAR-CARRY cell 3), Sensor C 80 (upright), the Archive 195 (as across the
-# carrier in ENM-DECOYCAR-LONG-WALK; 165 for the deeper three-quarter views of the wear sheet), the Tablet case 120, the tag 70, the Bay 210.
-CASE_WIDE = {"a": 100, "b": 100, "c": 80, "archive": 195, "archive3q": 165, "tablet": 120, "tag": 70, "bay": 210, "cradle": 150}
+# Drawn widths (px) by shell, the size in the Decoy Carrier's hands (lesson B2; Guo 2026-12-23:
+# the carried case must be the one on the floor): Sensor A and B 80 (ENM-DECOYCAR-CARRY and
+# CARRY-WALK), Sensor C 64 (upright), the Archive 237 (ENM-DECOYCAR-LONG-WALK; 200 for the deeper
+# three-quarter views of the wear sheet), the Tablet case 96, the tag 56, the Bay 210.
+CASE_WIDE = {"a": 80, "b": 80, "c": 64, "archive": 237, "archive3q": 200, "tablet": 96, "tag": 56, "bay": 210, "cradle": 150}
 # The case cells, six per sheet of CASE_SHEETS: (source, cell or box, shell). prop.vs-cases the
 # intact genuine cases and the closed tag, prop.vs-wear-a scuffed (and the tagged Archive and
 # Sensor A), prop.vs-wear-b damaged (and the Bay and the cradle), prop.vs-decoys-a and -b the

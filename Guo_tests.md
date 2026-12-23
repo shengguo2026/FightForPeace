@@ -3850,3 +3850,12 @@ In the Lab pick each room in the **Arena** list (they are at the end, named *M37
 14. **Earlier content unchanged:** a Stage 6 Lab room and the *Vanishing Survey stills* panel play as before.
 
 Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+### Re-test after Guo's findings (2026-12-23)
+
+Pull the branch again (`git pull origin claude/project-thread-zh9q36`, then `pnpm install` and `pnpm dev`).
+
+1. **Recovery Bay is solid:** in ***The Terminal Recovery Bay*** walk into the green cage from the front, the sides and behind: Mountain stops at it. Standing in front of it he still reaches Sensor A inside (*Hold Interact: inspect*).
+2. **Same case in her hands:** in ***Stop the Carrier*** watch the Decoy Carrier lift Sensor A: the case vanishes from the floor and the very same case (same colour, latches and plate) is in her hands while she lifts, carries and sets it down. In ***Rough Transfer*** check the same with the long Archive case and the decoys.
+3. **Weapon and food sizes:** in ***Surveyor's Tripod and Salvage Pry Bar*** the tripod on the ground is about as long as in Mountain's hands, the pry bar on the ground is about as long as when he holds it, and the bun, tea, seed bar and lunchbox are hand-sized.
+4. **Evidence Tray:** inspect a case: every line of the Tray sits inside its dark panel, also while Mountain walks and the camera moves.

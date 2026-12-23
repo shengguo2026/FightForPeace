@@ -62,7 +62,7 @@ test('inspect Sensor A: its six fields reach the Tray and the Mark choice opens'
   await page.screenshot({ path: `test-results/m37b-mark-choice-${testInfo.project.name}.png` });
 });
 
-test('the Decoy Carrier lifts a case and carries it', async ({ page }) => {
+test('the Decoy Carrier lifts a case and carries it', async ({ page }, testInfo) => {
   await ready(page);
   await page.evaluate(() => window.__ffp!.startArena('lab-m37-carrier', 'medium'));
   await page.waitForFunction(() => window.__ffp!.m37() !== null);
@@ -71,4 +71,8 @@ test('the Decoy Carrier lifts a case and carries it', async ({ page }) => {
     timeout: 120_000,
     polling: 250,
   });
+  // The case in her hands is the one from the floor (Guo 2026-12-23).
+  await page.screenshot({ path: `test-results/m37b-carry-${testInfo.project.name}.png` });
+  await waitFrames(page, 40);
+  await page.screenshot({ path: `test-results/m37b-carry-walk-${testInfo.project.name}.png` });
 });

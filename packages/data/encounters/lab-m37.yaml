@@ -125,6 +125,11 @@ arenas:
       exits:
         - kind: advance
           path: [{ x: 2600, z: 860 }, { x: 3500, z: 860 }]
+    scenery:
+      # The Bay's cage is solid (Guo 2026-12-23: heroes walked through it): its back half, so a
+      # hero standing in front still reaches the case inside.
+      surfaces:
+        - { x: 1200, z: 756, hw: 100, hd: 16, h: 200 }
     waves:
       - enemies:
           - { kit: decoycarrier, x: 2400, z: 860 }

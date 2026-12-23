@@ -227,15 +227,15 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'salted-plum-drink': 0.26,
   'sesame-peanut-cake': 0.26,
   'clinic-route-lunchbox': 0.3,
-  // M37b: the tools at the size beside a 400 px adult on PROP-VS-TOOLS (the tripod about 245 px
-  // long, the pry bar about 130 px, as in the hands of the TRIPOD and PRYBAR sheets), the
-  // provisions.
-  'surveyor-tripod': 1,
-  'salvage-pry-bar': 1,
-  'terrace-vegetable-bun': 0.3,
-  'mineral-barley-tea': 0.26,
-  'dried-fruit-seed-bar': 0.26,
-  'survey-crew-lunchbox': 0.3,
+  // M37b: the tools at the size the TRIPOD and PRYBAR sheets show them in hand (Guo 2026-12-23:
+  // the tripod lay too big and the pry bar too small): the tripod about 200 px long, the pry bar
+  // about 145 px; the provisions about a hand's size (the bun lay too big).
+  'surveyor-tripod': 0.8,
+  'salvage-pry-bar': 1.15,
+  'terrace-vegetable-bun': 0.17,
+  'mineral-barley-tea': 0.21,
+  'dried-fruit-seed-bar': 0.18,
+  'survey-crew-lunchbox': 0.26,
 };
 
 /** M34b: the broken cell of a Medicine Road prop (PROP-MR-YARD 0 crate -> 1 broken crate). */
@@ -420,6 +420,7 @@ export class StageScene extends Phaser.Scene {
     this.assets,
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
+    (id) => this.sprites.get(id),
   );
   private readonly m34GangView = new M34GangView(
     this,
@@ -658,8 +659,14 @@ export class StageScene extends Phaser.Scene {
     this.inArena = snap.encounter !== null;
     // M36b: the cargo groups' solid surfaces and the utility carts are drawn by the district view.
     const truck = snap.m36?.district.crew?.truck;
+    // M37b: the Terminal Recovery Bay's cage is a solid surface the survey view draws.
+    const bay = snap.m37?.survey.bay;
     this.districtSurfaces = new Set(
-      [...(snap.m36?.district.cargo ?? []), ...(truck ? [truck] : [])].flatMap((c) =>
+      [
+        ...(snap.m36?.district.cargo ?? []),
+        ...(truck ? [truck] : []),
+        ...(bay ? [bay] : []),
+      ].flatMap((c) =>
         snap.environment.surfaces
           .filter(
             (sf) =>
@@ -698,9 +705,6 @@ export class StageScene extends Phaser.Scene {
       VIEW_WIDTH,
     );
     this.m36Sounds.update(snap.generation, snap.m36?.state ?? null, current, snap.frame);
-    // M37b *The Vanishing Survey* (cases, holds, the Mark choice, carriers, the Evidence Tray).
-    if (snap.m37) this.m37View.draw(snap.m37, current, snap.frame, VIEW_WIDTH);
-    else this.m37View.hide();
     this.m34GangView.draw(
       {
         arena: snap.encounter ? ARENAS[snap.encounter.arena] : undefined,
@@ -753,6 +757,10 @@ export class StageScene extends Phaser.Scene {
       this.overlay.lineStyle(4, 0xff4040, blink ? 0.95 : 0.45);
       this.overlay.lineBetween(p.x, p.z - 120, p.x + f.facing * 860, p.z - 120);
     }
+    // M37b *The Vanishing Survey* (cases, holds, the Mark choice, carriers, the Evidence Tray),
+    // after the bodies: a carried case is drawn in the carrier's hands of this frame.
+    if (snap.m37) this.m37View.draw(snap.m37, current, snap.frame, VIEW_WIDTH);
+    else this.m37View.hide();
     this.drawTethers(drawn);
     this.coopCues(snap.coop, drawn, snap.frame, time);
     for (const pr of snap.projectiles) this.drawProjectile(pr);

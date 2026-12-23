@@ -2474,6 +2474,10 @@ export class SpritePicker {
       return undefined;
     }
     const long = j.shell === 'long';
+    // A long case is lifted and shoved standing (CARRY cell 5): the crouch and shove cells hold
+    // a compact case, and the case drawn over the hands must be the one on the floor (Guo
+    // 2026-12-23).
+    if (long && (j.phase === 1 || j.phase === 3)) return s('carry', 5);
     if (j.phase === 1) return s('carry', j.share < 0.5 ? 0 : 1);
     if (j.phase === 3) return s('carry', 4);
     if (j.phase === 2) {
