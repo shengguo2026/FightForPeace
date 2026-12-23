@@ -12,6 +12,7 @@ import {
   REEDWATER_ROOM_AREA,
   enemyArt,
   MEDICINE_ROAD_ROOM_AREA,
+  STAGE6_ROOM_AREA,
   STAGE2_ROOM_AREA,
   STAGE3_ROOM_AREA,
   STAGE4_ROOM_AREA,
@@ -226,6 +227,8 @@ export function stage2AreaOf(
   if (REEDWATER_ROOM_AREA[id]) return `reedwater.${REEDWATER_ROOM_AREA[id]}`;
   // M34d: a Medicine Road arena or the Harrier Run (the B7 layers).
   if (MEDICINE_ROAD_ROOM_AREA[id]) return `medicineroad.${MEDICINE_ROAD_ROOM_AREA[id]}`;
+  // M36e: a Stage 6 arena, the courier pursuit or an M36 Lab room of the same places (B10).
+  if (STAGE6_ROOM_AREA[id]) return `stage6.${STAGE6_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 

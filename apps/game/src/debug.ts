@@ -534,6 +534,10 @@ export function installDebugHook(
       const b = session.world.encounter?.boss;
       if (b?.brandt) b.resolve = Math.trunc((b.resolveMax * percent) / 100);
     },
+    revealNow: () => {
+      session.revealHold = true;
+      session.onReveal?.();
+    },
     brandtDamage: (amount) => {
       const b = session.world.encounter?.boss;
       const f = b ? session.world.bodies.find((x) => x.id === b.id) : undefined;

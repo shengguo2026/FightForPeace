@@ -10,6 +10,7 @@ import type { Category } from './Settings';
 
 type Item =
   | 'resume'
+  | 'continueSolo'
   | 'moves'
   | 'howTo'
   | 'controls'
@@ -272,6 +273,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
                 if (stage?.id === 'stage5') shell.guideChapter.value = 'bell';
                 // M34d: a Medicine Road run opens it on Medical Escort Operations.
                 if (stage?.id === 'medicineroad') shell.guideChapter.value = 'escort';
+                // M36e: a Stage 6 run opens it on Infrastructure Defense Operations.
+                if (stage?.id === 'stage6') shell.guideChapter.value = 'infrastructure';
                 shell.go('guide');
               })
             : null}
@@ -346,6 +349,12 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
           {shell.net.reassignOffered()
             ? item('takePlace', t('m32c.takePlace'), () => {
                 shell.net.takePlace();
+                shell.resume();
+              })
+            : null}
+          {shell.net.soloOffered()
+            ? item('continueSolo', t('m36e.continueSolo' as TextId), () => {
+                shell.net.continueSolo();
                 shell.resume();
               })
             : null}

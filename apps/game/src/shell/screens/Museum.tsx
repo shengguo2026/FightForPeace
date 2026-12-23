@@ -32,6 +32,7 @@ import {
   museumSection,
   researchView,
   type MuseumSection,
+  STAGE6_CHAPTERS,
 } from '@ffp/platform';
 import { Cinematic } from '../../media/Cinematic';
 import { audio } from '../../media/audio';
@@ -76,6 +77,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(REEDWATER_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(MEDICINE_ROAD_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(ACADEMY_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(STAGE6_CHAPTERS.map((c) => [c.id, c])),
   [S5_F01.id]: S5_F01,
 };
 
@@ -320,6 +322,7 @@ function EntryDetail({
             }}
           />
           <p data-testid="museum-collection-desc">{t(`museum.${e.id}.desc` as TextId)}</p>
+          {e.id === 'collection.stage6-abandoned-instrument' ? <AbandonedInstrument /> : null}
           {e.id === 'collection.silvermist-ecology-folio' ? (
             <p class="ffp-hint" data-testid="museum-folio-edition">
               {FOLIO_PAGES.every((id) => {
@@ -466,6 +469,33 @@ function Investigation({ shell }: { shell: Shell }) {
           ))}
         </>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * M36e (Stage 6 spec §26): *The Abandoned Instrument*, the recovered order in six controlled
+ * fields and the three source classes. It names no organization: the sponsor stays unresolved.
+ */
+const INSTRUMENT_FIELDS = ['header', 'cutouts', 'subsidy', 'seizure', 'extraction', 'testimony'];
+const INSTRUMENT_SOURCES = ['confirmed', 'corroborated', 'unresolved'];
+
+function AbandonedInstrument() {
+  return (
+    <div data-testid="museum-instrument" style={{ textAlign: 'left', margin: '8px 0' }}>
+      <dl style={{ margin: 0 }}>
+        {INSTRUMENT_FIELDS.map((f) => (
+          <div key={f} data-testid={`museum-instrument-${f}`} style={{ marginBottom: '6px' }}>
+            <dt style={{ fontWeight: 'bold' }}>{t(`m36e.instrument.${f}.label` as TextId)}</dt>
+            <dd style={{ margin: 0 }}>{t(`m36e.instrument.${f}.text` as TextId)}</dd>
+          </div>
+        ))}
+      </dl>
+      {INSTRUMENT_SOURCES.map((c) => (
+        <p key={c} class="ffp-hint" data-testid={`museum-source-${c}`}>
+          <b>{t(`m36e.source.${c}` as TextId)}</b> {t(`m36e.source.${c}.text` as TextId)}
+        </p>
+      ))}
     </div>
   );
 }

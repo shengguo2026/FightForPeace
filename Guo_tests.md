@@ -3678,3 +3678,76 @@ Write down anything that does not match a step, any picture that is wrong or the
 
 17. **Courier colour:** open *M36 Lab: The Yard after the Pursuit* and watch the Courier walk in, fight and get beaten (kneeling, then seated). His jacket and trousers stay the same dark tone the whole time.
 18. **Brandt never vanishes:** fight *Brandt, the Whole Fight* and land combos until his Stagger bar breaks. He shows his hit pose for the whole stagger, even when it lands during one of his attacks; he no longer flashes and disappears.
+
+## M36e · Stage 6 *The Price of Leverage*, the whole stage (0.36.4)
+
+What's new: Stage 6 can be played from the stage select. *Morning of Renewal*, the civil-protection briefing map, twelve rooms and the courier pursuit with two optional side tasks (*Keep the Current*, *Every Helping Hand*) and seven checkpoints, Hollis Brandt with *The Line Is Cut* in the middle of the fight, his capture, *Leverage Retained* and the Stage 6 results. The five-asset strip on the HUD, the eight achievements, the bridge-and-sun emblem and the *Guardian of the Renewal* title, the two Coming-soon outfit families, four Museum exhibits, three Chronicle entries, the *Infrastructure Defense Operations* Guide card, six Academy lessons, Suspend Stage, and the M36b Lab rooms now fight the real Stage 6 roles.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-vh9737
+git pull origin claude/project-thread-vh9737
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` for the game (your profile needs a Stage 5 clear) and `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. A shortcut to any room: in the Lab, pick *Stage 6: The Price of Leverage (full journey)* in the **Arena** list, choose a room in **Start at beat** and press **Restart** (a run from a later room counts as practice).
+
+### Test steps
+
+1. **Version:** the corner shows 0.36.4.
+2. **Stage select:** Play → Solo → pick *The Price of Leverage*. The bridge key art (the four heroes at the railing, Tieniu beside them) is the background, there is no "Coming in a later update" note, and **Next** works.
+3. ***Morning of Renewal*:** the silent montage plays with its subtitles; **Skip all** jumps to the briefing.
+4. **Briefing:** first the briefing map (six zone names, five asset markers, the two side-task markers, Sheng Guo's four priorities). Click or press **Enter**: the briefing panel follows with the loadout, five transcript lines, an **Infrastructure Defense Operations** button (it opens that Guide page; going back does not show the map again) and **Elder's Secrets**. **Next** → **Ready**.
+5. **Renewal District:** the run starts with Tang Ruoxi and Yao Bin at work. Upper right: five icons (bridge, microgrid, charging network, robot bay, terminal), each with its name and *Protected*; the *Stage 6 record* panel (cargo, Collateral Care) sits below it, not on top of it.
+6. **Bridge (CP1):** *Open the Crossing* (three corridors) and *Hold the Bridge Controls* (three warned attempts: hit the operator in the warning ring). Let one attempt finish: the bridge icon changes to *Functional*. Leaving the bridge takes the *Bridge Response* checkpoint.
+7. **Courier pursuit (CP2):** on the bike, win the three Pressure Gates. Escorts you do not stop wait for you in the Solar Yard.
+8. **Solar Yard and *Keep the Current*:** *False Maintenance* (three sabotage actions, capture the courier). At the exit the signs read *↑ upper lane: Keep the Current (optional)* and *↓ lower lane*. Take the upper lane, isolate, reroute and balance the microgrid, beat the team: *Microgrid Stabilized* and a Fruit-Energy Gel appears. Restart and walk out of the side task without finishing: a bar *Leaving the side task unfinished: stay at the exit to confirm* fills first.
+9. **Concourse (CP3, CP4):** *Break the Hijack* (three override rigs), then *Secure the Freight Spine* (Gunners with finite ammunition; keep the marked cargo sealed). Weapons you pick up keep their rounds into the next room.
+10. **Robot bay (CP5) and *Every Helping Hand*:** *Clear the Evacuation Line*; take the upper lane, release the three robots and keep their routes clear: *Technicians and Robots Protected*. Then *Hold the Service Gate* with Tieniu.
+11. **Apron (CP6):** *Break the Extraction Line*: keep the three surveillance loads off the truck; the heavy gun can be used here but is never carried into the next room.
+12. **Terminal (CP7) and Brandt:** *Preserve the Record*, then Brandt. In Phase 3 *The Line Is Cut* plays while the fight waits (Skip shows the recap). Capture him alive and examine the recovered order: *Leverage Retained* plays with the pictures your record earned (for example *The microgrid stayed stable* only if you finished *Keep the Current*), then the results.
+13. **Results:** five grades (Combat Mastery, Infrastructure Protection, Emergency Response, Tactical Discipline, Hero and Team Resilience), the rank, the score (grade points × 1,000), *The five assets* with what happened to each, *Protective duty* (side tasks, cargo, loads, Pressure Gates, bikes, Collateral Care, the line about Tomas, the side-task bonus, *Standard run: ranked*). **Back to the village** works.
+14. **Defeat and Continue:** lose to Brandt and continue: the fight restarts from CP7 with the same food and weapons; the results show the rank and say *Continued: ranked*, as on the other stages (Guo 2026-12-23).
+15. **Cheats:** start a run with any Elder's Secret: the results say *Cheat-Assisted*; *SAFEPASSAGE* reads *Not Applicable in This Stage*. With *FULLPANTRY*, the bridge has a second Greenhouse Vegetable Wrap, but Brandt's room still has only one Balanced Village Meal.
+16. **Rewards:** after an eligible clear, Collection and Records shows the Stage 6 achievements with their gold medallions; an A gives the bridge-and-sun emblem, an S the *Guardian of the Renewal* title.
+17. **Village Store:** Wardrobe shows the *Infrastructure Emergency-Response Outfit* and the *Village Renewal Festival Attire* for each of the four heroes as Coming soon, with their pictures.
+18. **Museum:** Stage 6 pages show the key art, the briefing and the story pictures, the three cinematics, five music pieces, the heroes' Stage 6 outfits, and *The Abandoned Instrument* with its six fields and the Confirmed / Corroborated / Unresolved lines (no organization is named). *Power in Balance* comes with *Keep the Current*, *Old Helper* with *Every Helping Hand*, *Renewal through Cooperation* with both in one run. The Chronicle adds *The recovery order*, *A larger organization* and *What Tomas took*.
+19. **Academy:** *Infrastructure Defense Drill* has four lessons once Stage 6 is open (Priorities under Pressure, Ride, Dismount, Regroup, Finite Arms Discipline, Break the Retrieval Formation); *after the clear* adds Direct the Helper and Capture the Extraction Marshal.
+20. **Suspend Stage:** in a solo Stage 6 run open the pause menu: *Suspend Stage* is offered; resuming continues exactly where you left.
+21. **Lab rooms on the real roles:** the six M36b rooms (*Bridge Corridors*, solar, concourse, terminal devices, arms, property) now have Hijack Technicians working the channels, a Gunner at the Cargo Breach and Mercenary Strikers instead of the grey training actors.
+22. **Languages:** switch to 简体中文 and Deutsch: the room names, objectives, briefing, results, Guide card, Museum texts and lesson names are translated and nothing is cut off.
+23. **Earlier content unchanged:** a Stage 5 beat, a Medicine Road beat and the M36d Brandt Lab rooms look and play as before.
+
+Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+### Re-test after the first findings (Guo 2026-12-23)
+
+Pull the branch again (`git pull origin claude/project-thread-vh9737`, then `pnpm install` and `pnpm dev`).
+
+1. **Get Ready screen:** start Stage 6, then Stages 2 to 5, *Storm over Qinglan*, Reedwater and the Medicine Road up to Get Ready: each shows its own briefing place (Stage 1 still the village path with the elder), and the briefing and Get Ready play that stage's briefing music, not the village music.
+2. **Courier pursuit:** let an escort finish his screen: he rides off on his bike instead of standing beside it and sliding. After the last gate your hero stands beside the parked bike picture, not a grey placeholder.
+3. **Technicians:** in the robot bay and the concourse, the two technicians waiting for the area to be safe stand still (their standing picture) and walk only once the area is safe.
+4. **Brandt's shield:** break his shield before his Health reaches the phase line: he fights on with the baton and never holds a second shield.
+5. ***The Line Is Cut*:** the lines are spoken (Settings → voice on); **T** steps, **S** pauses, **Esc** or **Skip** shows the recap, **Continue** goes back to the fight.
+6. **The run to the gate:** in Phase 3 his legs move while he runs for the gate.
+7. **After the capture:** the officer and Deng Hao walk him out; he faces the way he walks and stays with them.
+8. **The recovered order:** once it is examined it is gone from the ground.
+9. **Rank after a Continue:** lose to Brandt once, continue and finish: the results show an overall rank and *Continued: ranked*, and Credits are paid. A run with an Elder's Secret still shows "–" with *Cheat-Assisted: story and catalogue only, no rank* under it.
+10. **No placeholder flash:** close the dev server, start `pnpm dev` again, open the game and start any stage: after Get Ready the screen goes straight to the dark loading screen (or the stage), never the grey placeholder floor and figures.

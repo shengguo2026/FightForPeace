@@ -3024,6 +3024,510 @@
         "tool": "Codex image generation"
       }
     },
+    "bg.stage6.apron.far": {
+      "url": "art/bg-s6-apron-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-APRON-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.apron.fg": {
+      "url": "art/bg-s6-apron-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 442,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-APRON-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.apron.floor": {
+      "url": "art/bg-s6-apron-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-APRON-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.apron.mid": {
+      "url": "art/bg-s6-apron-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 311,
+        "bottom": 535,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-APRON-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.bridge.far": {
+      "url": "art/bg-s6-bridge-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-BRIDGE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.bridge.fg": {
+      "url": "art/bg-s6-bridge-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 578,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-BRIDGE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.bridge.floor": {
+      "url": "art/bg-s6-bridge-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-BRIDGE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.bridge.mid": {
+      "url": "art/bg-s6-bridge-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 533,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-BRIDGE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.concourse.far": {
+      "url": "art/bg-s6-concourse-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-CONCOURSE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.concourse.fg": {
+      "url": "art/bg-s6-concourse-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 558,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-CONCOURSE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.concourse.floor": {
+      "url": "art/bg-s6-concourse-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-CONCOURSE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.concourse.mid": {
+      "url": "art/bg-s6-concourse-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 192,
+        "bottom": 539,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-CONCOURSE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.district.far": {
+      "url": "art/bg-s6-district-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-DISTRICT-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.district.fg": {
+      "url": "art/bg-s6-district-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 634,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-DISTRICT-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.district.floor": {
+      "url": "art/bg-s6-district-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-DISTRICT-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.district.mid": {
+      "url": "art/bg-s6-district-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 157,
+        "bottom": 535,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-DISTRICT-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.perimeter.far": {
+      "url": "art/bg-s6-perimeter-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-PERIMETER-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.perimeter.fg": {
+      "url": "art/bg-s6-perimeter-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 418,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-PERIMETER-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.perimeter.floor": {
+      "url": "art/bg-s6-perimeter-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-PERIMETER-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.perimeter.mid": {
+      "url": "art/bg-s6-perimeter-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 137,
+        "bottom": 532,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-PERIMETER-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.robotbay.far": {
+      "url": "art/bg-s6-robotbay-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-ROBOTBAY-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.robotbay.fg": {
+      "url": "art/bg-s6-robotbay-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 527,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-ROBOTBAY-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.robotbay.floor": {
+      "url": "art/bg-s6-robotbay-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-ROBOTBAY-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.robotbay.mid": {
+      "url": "art/bg-s6-robotbay-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 260,
+        "bottom": 533,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-ROBOTBAY-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.serviceroad.far": {
+      "url": "art/bg-s6-serviceroad-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-SERVICEROAD-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.serviceroad.fg": {
+      "url": "art/bg-s6-serviceroad-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 504,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-SERVICEROAD-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.serviceroad.floor": {
+      "url": "art/bg-s6-serviceroad-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-SERVICEROAD-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.serviceroad.mid": {
+      "url": "art/bg-s6-serviceroad-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 56,
+        "bottom": 529,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-SERVICEROAD-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.solar.far": {
+      "url": "art/bg-s6-solar-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-SOLAR-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.solar.fg": {
+      "url": "art/bg-s6-solar-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 502,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-SOLAR-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.solar.floor": {
+      "url": "art/bg-s6-solar-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-SOLAR-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.solar.mid": {
+      "url": "art/bg-s6-solar-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 321,
+        "bottom": 525,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-SOLAR-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.terminal.far": {
+      "url": "art/bg-s6-terminal-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-TERMINAL-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.terminal.fg": {
+      "url": "art/bg-s6-terminal-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 322,
+        "bottom": 768,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-TERMINAL-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.terminal.floor": {
+      "url": "art/bg-s6-terminal-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-TERMINAL-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage6.terminal.mid": {
+      "url": "art/bg-s6-terminal-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 135,
+        "bottom": 532,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage6/ENV-S6-TERMINAL-MID.png",
+        "tool": "Google Flow"
+      }
+    },
     "bg.storm.runoff.far": {
       "url": "art/bg-sq-runoff-far.webp",
       "layer": {
@@ -79530,6 +80034,29 @@
         "edits": "75 %"
       }
     },
+    "npc.s6-techa.idle": {
+      "url": "art/npc-s6-techa-idle.webp",
+      "sheet": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 147,
+            "y0": 57,
+            "x1": 238,
+            "foot": 354
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "npcs/NPC-S6-CAST.png",
+        "tool": "Google Flow (cast sheet)",
+        "edits": "figure cut from the cast sheet, fitted to the walk sheet's height, colours matched to the walk sheet"
+      }
+    },
     "npc.s6-techa.walk": {
       "url": "art/npc-s6-techa-walk.webp",
       "sheet": {
@@ -79581,6 +80108,29 @@
         "source": "npcs/NPC-S6-TECHA-WALK.png",
         "tool": "Codex image generation",
         "edits": "75 %"
+      }
+    },
+    "npc.s6-techb.idle": {
+      "url": "art/npc-s6-techb-idle.webp",
+      "sheet": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 147,
+            "y0": 57,
+            "x1": 238,
+            "foot": 354
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "npcs/NPC-S6-CAST.png",
+        "tool": "Google Flow (cast sheet)",
+        "edits": "figure cut from the cast sheet, fitted to the walk sheet's height, colours matched to the walk sheet"
       }
     },
     "npc.s6-techb.walk": {
@@ -86649,6 +87199,13 @@
       "url": "art/shell/s6-i08.webp",
       "provenance": {
         "source": "story/stage6/S6-I08-repairs-underway-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage6.keyart": {
+      "url": "art/shell/keyart-s6.webp",
+      "provenance": {
+        "source": "ui/KEYART-S6-TITLE.png",
         "tool": "Google Flow"
       }
     },

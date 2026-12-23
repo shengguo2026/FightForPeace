@@ -86,6 +86,24 @@ test('the courier and the escorts ride their own bike cells', () => {
     }
 });
 
+test('Guo 2026-12-23: an escort that escaped rides away on the ride loop, never standing', () => {
+  const base = { id: 1, x: 0, z: 0, critical: false, boss: false, attack: 0 };
+  const cells = new Set<number>();
+  for (const frame of [0, 8, 16, 24]) {
+    const p = s6EscortCell(
+      { ...base, state: EnemyState.Leave, frame } as Parameters<typeof s6EscortCell>[0],
+      false,
+    );
+    expect(p.sheet).toBe('enemy.striker.sheet.mount-ride');
+    cells.add(p.cell);
+  }
+  expect(cells.size).toBe(4);
+  // The technicians' standing pictures exist beside their walks.
+  for (const who of ['techa', 'techb'])
+    expect(reg.sheet(`npc.s6-${who}.idle`)?.sheet.cells[0]).toBeTruthy();
+  expect(reg.sheet('prop.s2-bike-parked')?.sheet.cells[0]).toBeTruthy();
+});
+
 test('every crew picture the renderer draws is in the manifest', () => {
   const need: [string, number][] = [
     ['prop.s6-cargo', 5],

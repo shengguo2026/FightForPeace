@@ -19,6 +19,7 @@ import { StageScene, VIEW_HEIGHT, VIEW_WIDTH } from './scenes/StageScene';
 import { LabOverlay, type LabActions } from './ui/LabOverlay';
 import { mrLabHooks } from './ui/MedicineRoadLab';
 import { playReveal, s6LabHooks } from './ui/Stage6Lab';
+import { voiceOf } from './shell/screens/PlayFlow';
 import { PauseOverlay } from './ui/PauseOverlay';
 import { ResultsOverlay, StageHud, VersionTag } from './ui/StageOverlay';
 import { createLabState } from './ui/labState';
@@ -74,6 +75,7 @@ export function startGame(): void {
       : null;
   };
   session.onReveal = playReveal;
+  s6LabHooks.voice = () => (useShell && shell.live ? voiceOf(shell) : undefined);
   mrLabHooks.startBikes = () => {
     session.startBikeSections(lab.arenaPick.value.difficulty);
     lab.defenseOpen.value = false;
@@ -318,7 +320,13 @@ export function startGame(): void {
   /** The shell wants menu input: a menu screen, or the pause menu or results over play. */
   const shellInput = () =>
     useShell &&
-    (!shell.live || menuPaused(lab) || lab.results.value !== null || shell.net.menuOpen);
+    (!shell.live ||
+      menuPaused(lab) ||
+      lab.results.value !== null ||
+      shell.net.menuOpen ||
+      // Guo 2026-12-23 (M36e): *The Line Is Cut* takes the keys (next, pause, skip) while it
+      // holds the fight; before, they went to the held game and nothing answered.
+      session.revealHold);
   const padNav = new PadNav();
   const TYPING_KEYS = new Set(['Escape', 'Enter', 'NumpadEnter', 'ArrowUp', 'ArrowDown', 'Tab']);
 

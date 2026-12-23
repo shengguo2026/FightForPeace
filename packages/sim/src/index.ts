@@ -91,6 +91,7 @@ export * from './objectives/grade';
 export * from './objectives/medledger';
 export * from './objectives/s6ledger';
 export * from './stage/medicineroad';
+export * from './stage/stage6';
 export * from './objectives/state';
 export * from './objectives/channels';
 export * from './objectives/units';

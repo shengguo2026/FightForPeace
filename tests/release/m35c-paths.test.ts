@@ -177,9 +177,10 @@ describe('M35c complete path: a new profile to every Release 2 clear', () => {
     expect(chronicleAuthenticated(p, 'chronicle.bell-before-dawn')).toBe(true);
     expect(missionState(p, missionPackage('remix.bell-before-dawn')!)).toBe('open');
     expect(unlockedGuests(p)).toEqual(['lin-lan']);
-    // Every Release 2 Academy package is open at the end of the path.
+    // Every Release 2 Academy package is open at the end of the path (M36e: Stage 6's
+    // post-clear package needs the Stage 6 clear, beyond Release 2).
     for (const route of PROGRESSION.academy)
-      if (route.id.startsWith('academy.'))
+      if (route.id.startsWith('academy.') && route.id !== 'academy.stage6-after')
         expect(packageOpen(p, route), route.id).toBe(true);
   }, 1_800_000);
 });

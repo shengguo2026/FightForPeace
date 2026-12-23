@@ -131,9 +131,11 @@ test('the shield break, the recovery, the order, the extraction and custody have
   run.extract = BrandtExtract.Run;
   const w = brandt();
   w.state = MoveState.Walk;
-  expect(drawn(w, view(2, { brandt: run }))).toEqual(
-    expect.objectContaining({ sheet: 'enemy.brandt.sheet.extract', cell: 0 }),
-  );
+  // Guo 2026-12-23 (M36e): the run to the gate moves his legs (the baton walk at a run).
+  expect(drawn(w, view(2, { brandt: run })).sheet).toBe('enemy.brandt.sheet.walk-baton');
+  expect(
+    new Set([0, 4, 8, 12, 16, 20].map((fr) => drawn(w, view(2, { brandt: run }), fr).cell)).size,
+  ).toBeGreaterThan(2);
   const rec = brandt();
   rec.state = MoveState.Attack;
   rec.action = KIT.actions.findIndex((a) => a.id === 'brandt-recover');
@@ -182,4 +184,31 @@ test('Guo 2026-12-23: in a Stagger Break he draws his stagger in every state, ne
         expect(s.sheet).toBe('enemy.brandt.sheet.hit');
     }
   }
+});
+
+test('Guo 2026-12-23: once the shield is gone no pose or move draws a shield', () => {
+  const SHIELDED = new Set(['enemy.brandt.sheet.idle', 'enemy.brandt.sheet.walk']);
+  const shieldSheets = /sheet\.shield-[ab]$/;
+  for (const phase of [0, 1, 2])
+    for (const state of Object.values(MoveState)) {
+      // Attacks are checked move by move below.
+      if (state === MoveState.Attack) continue;
+      const f = brandt();
+      f.state = state;
+      f.ext = { ...(f.ext ?? {}), gear: [0] } as Fighter['ext'];
+      const s = pick.fighter(f, 0, view(phase));
+      if (!s) continue;
+      expect(SHIELDED.has(s.sheet), `phase ${phase} state ${state}: ${s.sheet}`).toBe(false);
+    }
+  KIT.actions.forEach((a, i) => {
+    const f = brandt();
+    f.state = MoveState.Attack;
+    f.action = i;
+    f.ext = { ...(f.ext ?? {}), gear: [0] } as Fighter['ext'];
+    for (const at of [0, a.startup, totalFrames(a) - 1]) {
+      f.stateFrame = at;
+      const s = pick.fighter(f, 0, view(0));
+      expect(s && shieldSheets.test(s.sheet), `${a.id} ${s?.sheet}`).toBe(false);
+    }
+  });
 });

@@ -108,6 +108,15 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['m34d.card.rack', '{action:Interact}'],
     ],
   },
+  // M36e (Stage 6 §27): Infrastructure Defense Operations, in the Guide and pause once Stage 6
+  // is open: objective levels, the ledgers, warnings, bikes, finite arms, robot support.
+  {
+    id: 'infrastructure',
+    cards: [
+      ['m36e.card.interrupt', '{action:Attack}'],
+      ['m36e.card.robot', '{action:Interact}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -147,7 +156,8 @@ export function GuideScreen({ shell }: { shell: Shell }) {
       (c.id !== 'chain' || (!!me && stageOpen(me, 'stage4'))) &&
       (c.id !== 'bell' || (!!me && stageOpen(me, 'stage5'))) &&
       (c.id !== 'apprehension' || (!!me && stageCompleted(me, 'stage3'))) &&
-      (c.id !== 'escort' || (!!me && stageCompleted(me, 'stage5'))),
+      (c.id !== 'escort' || (!!me && stageCompleted(me, 'stage5'))) &&
+      (c.id !== 'infrastructure' || (!!me && stageOpen(me, 'stage6'))),
   );
   // Answer the Bell adds the full context once Stage 5 was completed.
   const text = (id: string) =>

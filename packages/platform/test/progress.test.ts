@@ -255,7 +255,8 @@ describe('the bounded store (D10)', () => {
       expect(STORE.filter((s) => s.hero === hero && s.kind === 'ultimate')).toHaveLength(1);
       // M21 adds two Stage 2 outfits per hero, revealed when Stage 2 opens.
       const outfits = STORE.filter((s) => s.hero === hero && s.kind === 'outfit');
-      expect(outfits.filter((s) => !s.revealStage)).toHaveLength(1);
+      // M36e: the Stage 6 families are revealed by the Stage 6 clear (`reveal`), not a stage.
+      expect(outfits.filter((s) => !s.revealStage && !s.reveal)).toHaveLength(1);
       expect(outfits.filter((s) => s.revealStage === 'stage2')).toHaveLength(2);
     }
     expect(STORE.filter((s) => s.kind === 'badge')).toHaveLength(2);

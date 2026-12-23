@@ -138,7 +138,12 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
   out.mastery.to = lvl;
   if (out.practice) return out;
   const cid = report.contentId;
-  const suppressed = r.cheatAssisted;
+  // M36e (Stage 6 §22.4, §24.3): a Continued or Party Changed Stage 6 clear keeps access,
+  // catalogue and mandatory records only, like a Cheat-Assisted one (no Credits, achievements,
+  // rank rewards or records).
+  const integrity = r.journey?.stage6?.integrity;
+  // Guo 2026-12-23 (M36e): a continued Stage 6 run is ranked and paid like any other stage's.
+  const suppressed = r.cheatAssisted || integrity === 'cheat' || integrity === 'party';
   const line = (id: string, amount: number, ref?: string) => {
     if (amount > 0) out.lines.push({ id, amount, ref, suppressed });
   };
@@ -163,11 +168,11 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
       once(`firstRank:${cid}:${step}`, `firstRank.${step}`, P.payout.once.firstRank[step]);
   if (r.cluesTotal > 0 && r.stats.clues + r.stats.evidence >= r.cluesTotal)
     once(`allClues:${cid}`, 'allClues', P.payout.once.allClues);
-  if (suppressed) {
+  if (suppressed && r.cheatAssisted) {
     // Noncompetitive record: highest Cheat-Assisted completion difficulty only.
     const prev = pr.cheatHighest[cid];
     if (!prev || DIFF_IDS.indexOf(diff) > DIFF_IDS.indexOf(prev)) pr.cheatHighest[cid] = diff;
-  } else {
+  } else if (!suppressed) {
     out.newBest = updateRecord(pr, cid, category, report, now);
     // Hero Mastery: only the hero this player used.
     const gained = P.mastery.clear + P.mastery.perRank * rankIndex(r.overall);
@@ -456,6 +461,25 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
         m.vehicle !== 'damaged'
       );
     }
+    // --- M36e Stage 6 rules (spec §24.1) ---
+    case 'lanes': {
+      // Every Lane Open: the three corridors reached safety and the bridge stayed Protected.
+      const s6 = r.journey?.stage6;
+      return !!s6 && s6.assets[0]?.condition === 'protected';
+    }
+    case 'renewal':
+      // Renewal Defended: all five assets Protected.
+      return (
+        !!r.journey?.stage6 && r.journey.stage6.assets.every((a) => a.condition === 'protected')
+      );
+    case 'pursuit': {
+      // Close Pursuit: every escort stopped and every assigned bike kept.
+      const s6 = r.journey?.stage6;
+      return !!s6 && s6.escorts === 0 && s6.bikes.length > 0 && s6.bikes.every((b) => b.available);
+    }
+    case 'reversed':
+      // Leverage Reversed: the Reversal Chain completed in an eligible run (the sim's verdict).
+      return !!r.journey?.stage6?.leverageReversed;
     default:
       return false;
   }

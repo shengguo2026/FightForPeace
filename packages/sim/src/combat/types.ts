@@ -1498,7 +1498,12 @@ export interface AchievementDef {
       | 'gate'
       | 'guardians'
       // M34d The Medicine Road.
-      | 'seals';
+      | 'seals'
+      // M36e Stage 6.
+      | 'lanes'
+      | 'renewal'
+      | 'pursuit'
+      | 'reversed';
     content: string | null;
     rank: string | null;
     difficulty: string | null;
@@ -1704,6 +1709,8 @@ export interface UnlockDef {
   mission?: string;
   /** M33b: any one of these completed branches of the mission unlocks it (kind `mission`). */
   anyBranch?: readonly string[];
+  /** M36e: every one of these branches completed in the same finished run (kind `branch`). */
+  allBranches?: readonly string[];
 }
 
 export interface CampaignStageDef {

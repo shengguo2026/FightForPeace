@@ -381,3 +381,98 @@ export function stage6MediaIds(): string[] {
   );
   return [...new Set([...shots, 'story.stage6.brief', S6_F01.still, 'story.stage6.menu-bg'])];
 }
+
+// --- M36e: the route's places, music by beat and ambience by link ----------------------------
+
+/**
+ * The B10 backdrop area of each Stage 6 arena, of the courier pursuit and of the M36 Lab rooms
+ * of the same places (`bg.stage6.<area>.<layer>`, imported by tools/art/import_stage6_m36e.py
+ * from environments/stage6).
+ */
+export const STAGE6_ROOM_AREA: Readonly<Record<string, string>> = {
+  's6-district-walk': 'district',
+  's6-open-crossing': 'bridge',
+  's6-bridge-controls': 'bridge',
+  'pursuit-s6': 'serviceroad',
+  's6-false-maintenance': 'solar',
+  's6-keep-the-current': 'solar',
+  's6-break-hijack': 'concourse',
+  's6-freight-spine': 'concourse',
+  's6-evacuation-line': 'robotbay',
+  's6-every-helping-hand': 'robotbay',
+  's6-service-gate': 'robotbay',
+  's6-extraction-line': 'apron',
+  's6-preserve-record': 'terminal',
+  's6-marshal': 'perimeter',
+  // The M36 Lab rooms of the same places.
+  'lab-m36-bridge': 'bridge',
+  'lab-m36-solar': 'solar',
+  'lab-m36-concourse': 'concourse',
+  'lab-m36-terminal-devices': 'terminal',
+  'lab-m36-pursuit': 'serviceroad',
+  'lab-m36-apron': 'apron',
+  'lab-m36-bay': 'robotbay',
+  'lab-m36-brandt-1': 'perimeter',
+  'lab-m36-brandt-2': 'perimeter',
+  'lab-m36-brandt-3': 'perimeter',
+  'lab-m36-brandt': 'perimeter',
+};
+
+/** Every B10 backdrop layer id the route draws (the manifest test). */
+export function stage6LayerIds(): string[] {
+  const areas = [...new Set(Object.values(STAGE6_ROOM_AREA))];
+  return areas.flatMap((a) => ['far', 'mid', 'floor', 'fg'].map((x) => `bg.stage6.${a}.${x}`));
+}
+
+/** The ambience bed of an area (each link's zone; the service road rides with the bridge). */
+export function stage6Ambience(area: string | undefined): string | null {
+  const zone: Record<string, string> = {
+    district: 'district',
+    bridge: 'bridge',
+    serviceroad: 'bridge',
+    solar: 'solar',
+    concourse: 'concourse',
+    robotbay: 'robot-bay',
+    apron: 'terminal',
+    terminal: 'terminal',
+    perimeter: 'terminal',
+  };
+  const z = area ? zone[area] : undefined;
+  return z ? (STAGE6_AMBIENCE[z] ?? null) : null;
+}
+
+/**
+ * M36a plan decision 8's cue map by beat (explore and fight share the part; the Marshal follows
+ * Brandt's phase, see `stage6BeatMusic`).
+ */
+export const STAGE6_BEAT_MUSIC: Readonly<Record<string, { cue: string; state: string }>> = {
+  'district-walk': { cue: 'mus.stage6.across-the-new-bridge', state: 'bridge' },
+  'open-crossing': { cue: 'mus.stage6.across-the-new-bridge', state: 'bridge' },
+  'bridge-controls': { cue: 'mus.stage6.across-the-new-bridge', state: 'bridge' },
+  'courier-pursuit': { cue: 'mus.stage6.across-the-new-bridge', state: 'strain' },
+  'false-maintenance': { cue: 'mus.stage6.across-the-new-bridge', state: 'strain' },
+  'keep-the-current': { cue: 'mus.stage6.across-the-new-bridge', state: 'strain' },
+  'break-hijack': { cue: 'mus.stage6.freight-spine', state: 'freight' },
+  'freight-spine': { cue: 'mus.stage6.freight-spine', state: 'freight' },
+  'evacuation-line': { cue: 'mus.stage6.freight-spine', state: 'hands' },
+  'every-helping-hand': { cue: 'mus.stage6.freight-spine', state: 'hands' },
+  'service-gate': { cue: 'mus.stage6.freight-spine', state: 'hands' },
+  'extraction-line': { cue: 'mus.stage6.recovery-order', state: 'a' },
+  'preserve-record': { cue: 'mus.stage6.recovery-order', state: 'a' },
+  marshal: { cue: 'mus.stage6.recovery-order', state: 'a' },
+};
+
+/**
+ * The cue of a Stage 6 beat now: the map above, and in the Marshal Brandt's phase (B, C, D),
+ * his custody (E) once he is down or captured; the results play *Leverage Retained*.
+ */
+export function stage6BeatMusic(
+  beatId: string,
+  o: { results?: boolean; phase?: number; custody?: boolean },
+): { cue: string; state: string } | null {
+  if (o.results) return { cue: 'mus.stage6.leverage-retained', state: 'ending' };
+  if (beatId === 'marshal' && o.custody) return { cue: 'mus.stage6.recovery-order', state: 'e' };
+  if (beatId === 'marshal' && o.phase !== undefined)
+    return { cue: 'mus.stage6.recovery-order', state: BRANDT_PHASE_STATES[o.phase] ?? 'b' };
+  return STAGE6_BEAT_MUSIC[beatId] ?? null;
+}

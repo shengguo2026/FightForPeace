@@ -9,6 +9,9 @@ import { carryingObjective, caseOf, holdSpots } from '../src/shared/m34';
 import { reedwaterBotInput } from './reedwaterBot';
 import { beatOf, exitOpen } from '../src/stage/run';
 import { medicineBranchMet } from '../src/stage/medicineroad';
+import { stage6BranchMet } from '../src/stage/stage6';
+import { m36HoldOpen } from '../src/shared/m36';
+import { ARENAS } from '../src/enemies/data';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 
@@ -84,10 +87,18 @@ export function medicineBotInput(
   if ((s.hold[slot]?.target ?? -1) !== -1) return { ...IDLE, held: ActionBit.Interact };
   // On a branch whose goal is still open, never stray into its exit (that declines it).
   const here = beatOf(w);
+  // M36e: on a Stage 6 branch, until its result is written (step 3 and the team, the robots).
+  const s6open =
+    !!w.run?.journey?.s6r &&
+    !!here?.branch &&
+    !stage6BranchMet(w, here) &&
+    (here.branch.id === 'keep-the-current'
+      ? w.m36?.result === 0
+      : (w.m36?.crew?.robots ?? 0) === 0);
   if (
     style.branches &&
     here?.branch &&
-    !medicineBranchMet(w) &&
+    (!medicineBranchMet(w) || s6open) &&
     h.x > w.bounds.maxX - fx(260) &&
     !carryingObjective(w, h)
   )
@@ -122,6 +133,20 @@ export function medicineBotInput(
   for (const sp of spots) {
     const t = s.targets[sp.target]!;
     if (sp.fallback || t.state === 2 || t.kind === HoldKind.Deliver) continue;
+    // M36e: Stage 6's holds open by their own rules (steps in order, the clamp with the gun);
+    // the emergency isolation is the branch's fallback, never the bot's first choice.
+    if (m36HoldOpen(w, sp.target, h) === false) continue;
+    const a = w.encounter ? ARENAS[w.encounter.arena] : undefined;
+    const hd = a?.holds?.[sp.target - (a.convoy?.repairs.length ?? 0)];
+    if (hd?.kind === 'isolate') continue;
+    // A robot goes once no hostile stands in the room (a Blocker would stop it on its route).
+    if (
+      hd?.kind === 'release' &&
+      w.bodies.some(
+        (e) => e.team === 'enemy' && !e.ko && !nonCombatant(e) && e.state !== MoveState.Surrender,
+      )
+    )
+      continue;
     if (t.kind === HoldKind.Repair && truckMoving(s.truck)) continue;
     if (t.kind === HoldKind.Lights && s.lights) continue;
     if (!best || Math.abs(sp.x - h.x) < Math.abs(best.x - h.x)) best = sp;

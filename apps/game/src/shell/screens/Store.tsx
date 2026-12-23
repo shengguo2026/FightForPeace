@@ -284,6 +284,11 @@ const OUTFIT_ART: ReadonlySet<string> = new Set(
       `${h}.mountain-rescue`,
       `${h}.highland-festival`,
     ]),
+    // M36e: the Stage 6 Coming-soon families (B12 renders).
+    ...['mountain', 'river', 'wind', 'fire'].flatMap((h) => [
+      `${h}.infrastructure-response`,
+      `${h}.renewal-festival`,
+    ]),
   ].map((o) => `store.wardrobe.${o}`),
 );
 

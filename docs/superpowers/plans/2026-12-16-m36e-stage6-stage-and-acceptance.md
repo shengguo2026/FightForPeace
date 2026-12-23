@@ -167,7 +167,7 @@ M36e puts the M36b to M36d systems on the route and finishes the stage:
   - the restore invariants;
   - provisions per profile;
   - the grade from the live record against the M36a table;
-  - Party Changed, Continued and Cheat-Assisted unranked;
+  - Party Changed and Cheat-Assisted unranked (Continued ranked, Guo 2026-12-23);
   - the heavy-gun boundary;
   - the fixed escape.
 - **`packages/sim/test/m36e-sweep.test.ts`:** four solo heroes and six pairs (bot, Medium), deterministic.
@@ -186,15 +186,43 @@ M36e puts the M36b to M36d systems on the route and finishes the stage:
 
 ## Tasks
 
-- [ ] Stage file and beats; routing (P3); registry check; Suspend.
-- [ ] Route with the six links, compositions, envelopes, per-beat probes.
-- [ ] Both branches; provisions; weapon placements.
-- [ ] CP1–CP7 and the snapshot; restore invariants.
-- [ ] Network paths; the Party Changed integrity class; Archive records.
-- [ ] Live score, results, inserts; achievements, rewards, previews, unlock facts.
-- [ ] Museum exhibits, galleries, Chronicle.
-- [ ] Guide card, `academy.stage6`, cheats, no-Highlights test, replay bookmarks.
-- [ ] Environments (B10), key art and HUD icons (B11), previews (B12); music switching and ambience.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Acceptance sweep; the acceptance review; tests, rules `m36e`, version 0.36.4, README, lessons,
+- [x] Stage file and beats; routing (P3); registry check; Suspend.
+- [x] Route with the six links, compositions, envelopes, per-beat probes.
+- [x] Both branches; provisions; weapon placements.
+- [x] CP1–CP7 and the snapshot; restore invariants.
+- [x] Network paths; the Party Changed integrity class; Archive records.
+- [x] Live score, results, inserts; achievements, rewards, previews, unlock facts.
+- [x] Museum exhibits, galleries, Chronicle.
+- [x] Guide card, `academy.stage6`, cheats, no-Highlights test, replay bookmarks.
+- [x] Environments (B10), key art and HUD icons (B11), previews (B12); music switching and ambience.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Acceptance sweep; the acceptance review; tests, rules `m36e`, version 0.36.4, README, lessons,
       `Guo_tests.md` M36e.
+
+## Builder decisions taken while building (M36e)
+
+1. **Checkpoints.** A checkpoint named after a link is taken as the heroes leave it (the next beat's start), so
+   CP1 *Bridge Response* is the pursuit's start and CP7 the Marshal's room. Restore keeps the record as it is now:
+   taken provisions stay taken, a carried load comes back dropped, nothing improves.
+2. **Branches.** A skipped or failed branch writes its second optional result (*Emergency Isolation Used*,
+   *Technicians Evacuated with Robot Losses*). Leaving an unfinished branch needs 90 frames (1.5 s) at its exit; a
+   HUD bar shows the confirmation.
+3. **Heavy gun.** It never leaves the apron (it is not carried between beats), so it never reaches the boss arena.
+4. **Bikes.** The surviving bikes and stopped escorts are recorded from the pursuit; riding in the forecourt is not
+   offered (mounted play stays optional, §33.2).
+5. **Score and integrity.** Score = grade points × 1,000 (0 when unranked). Guo 2026-12-23: a continued run is ranked
+   and paid as on every other stage (the spec's §22.4 is amended). Cheat-Assisted and Party
+   Changed runs get no grade; the settlement suppresses Credits, achievements, records and rank rewards for all
+   three. Party Changed is marked when the Wi-Fi host chooses *Continue alone* from the pause menu while the partner
+   is missing; a rejoin never restores eligibility.
+6. **Academy.** A package opens as one, so the two post-clear lessons are their own package
+   (`academy.stage6-after`, opens on the Stage 6 clear). The lessons run in the M36 Lab rooms with the existing
+   lesson goals (interrupt, exact, pickup, throw).
+7. **Museum.** *Renewal through Cooperation* needs both branches completed in one run (a new `allBranches`
+   unlock); replay recovers missed exhibits.
+8. **Lab rooms.** The six M36b district rooms use the real roles now: Hijack Technicians on the channels, a Gunner
+   or Revolver Gunner on the Cargo Breach (`role: gunner`), Mercenary Strikers elsewhere.
+9. **Highlights.** None: the Stage 6 results have no Highlights section and the stage records none.
+10. **Browser test.** `apps/game/e2e/m36e.spec.ts` covers the launch, the cinematics, the briefing, the district
+    with the asset strip, the ending and the results with the dev finish; the checkpoint jump, the reveal and
+    custody are proved headless (`packages/sim/test/m36e*.test.ts`).

@@ -21,7 +21,9 @@ async function open(page: Page) {
   await expect(page.getByTestId('village')).toBeVisible();
 }
 
-test('the stage select shows Stage 6 with its loop and cannot launch it', async ({ page }) => {
+test('the stage select shows Stage 6 once Stage 5 is complete (M36e: it launches)', async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await open(page);
@@ -39,23 +41,10 @@ test('the stage select shows Stage 6 with its loop and cannot launch it', async 
   for (let i = 0; i < 7 && (await pick.getAttribute('data-value')) !== 'stage6'; i += 1)
     await pick.click();
   await expect(pick).toHaveAttribute('data-value', 'stage6');
-  await expect(page.getByTestId('s6-f01-loop')).toHaveCount(1);
-  await expect(page.getByTestId('stage-planned')).toHaveText('Coming in a later update');
-  await expect(page.getByTestId('stage-next')).toBeDisabled();
+  // M36e: no planned note; the stage launches (apps/game/e2e/m36e.spec.ts plays it).
+  await expect(page.getByTestId('stage-planned')).toHaveCount(0);
+  await expect(page.getByTestId('stage-next')).toBeEnabled();
   await page.screenshot({ path: 'test-results/m36a-stage-select.png' });
-
-  // The briefing preview draws the zones, asset markers, branches and priorities.
-  await page.getByTestId('s6-preview').click();
-  await expect(page.getByTestId('s6-briefing')).toBeVisible();
-  await expect(page.getByTestId('s6-brief-zone-bridge')).toContainText('Modern Transport Bridge');
-  await expect(page.locator('[data-testid^="s6-brief-zone-"]')).toHaveCount(6);
-  await expect(page.locator('[data-testid^="s6-brief-asset-"]')).toHaveCount(5);
-  await expect(page.locator('[data-testid^="s6-brief-branch-"]')).toHaveCount(2);
-  await expect(page.getByTestId('s6-brief-priorities')).toContainText('Protect civilians');
-  await page.screenshot({ path: 'test-results/m36a-briefing.png' });
-  await page.getByTestId('s6-briefing').click();
-  await expect(page.getByTestId('s6-briefing')).toHaveCount(0);
-  expect(await page.evaluate(() => window.__ffp!.shell.screen())).toBe('stage');
   expect(errors).toEqual([]);
 });
 

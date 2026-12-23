@@ -1,6 +1,6 @@
-# Stage 6 · The Price of Leverage: the encounters (M36e adds the nine of the route here; plan
+# Stage 6 · The Price of Leverage: the encounters (plan
 # docs/superpowers/plans/2026-12-16-m36e-stage6-stage-and-acceptance.md). Loaded right before
-# stages/stage6.yaml (lesson G1).
+# stages/stage6.yaml (lesson G1), after every M36 Lab room.
 #
 # M36c (plan docs/superpowers/plans/2026-12-16-m36c-stage6-crew-team-and-robots.md, decision 2):
 # the six approved formation patterns of §16 as composition presets. A wave places one with
@@ -52,4 +52,905 @@ patterns:
       - { kit: hijacktech, dx: 0, dz: 0 }
       - { kit: striker, dx: -100, dz: -100 }
       - { kit: breacher, dx: 180, dz: 120, minDifficulty: ultimate }
-arenas: []
+# M36e (plan decisions 1–5): the route's rooms on the M36b–d systems with the real roles. Ids
+# start with `s6-` (the district art family). Every number is a Combat Lab candidate (§34);
+# before a Lab enemy fills a beat, the per-beat probe runs without cheats at Easy and Medium
+# (lesson AB1, packages/sim/test/m36e.test.ts). Provisions (§25.2) are the `district.food` of
+# each room: one item solo, two owned half portions in co-op; difficulty tunes values only.
+arenas:
+  # --- Link 1 · Renewal District: the interactive walk before the bridge call (§6.2) ---------
+  - id: s6-district-walk
+    name: 'Renewal District'
+    area: courtyard
+    width: 3360
+    heroX: 400
+    district:
+      people:
+        - { who: tang, x: 1150, z: 720 }
+        - { who: yao, x: 2050, z: 700 }
+        - {
+            who: techa,
+            x: 1500,
+            z: 760,
+            speed: 1.2,
+            route: [{ x: 2600, z: 760 }, { x: 3200, z: 740 }],
+          }
+    scenery:
+      breakables:
+        - {
+            x: 2700,
+            z: 690,
+            hw: 40,
+            hd: 20,
+            h: 110,
+            thresholds: [400, 800, 1200],
+            tags: [s6-district-4],
+            property: protected,
+            unbreakable: true,
+          }
+    waves: []
+
+  # --- Link 2 · E1 Open the Crossing (§8.1): three corridors, Strikers and one Shield ---------
+  - id: s6-open-crossing
+    name: 'Open the Crossing'
+    area: bridge
+    width: 4800
+    heroX: 500
+    district:
+      crew: { caps: true }
+      corridors:
+        - id: pedestrian
+          look: walkers
+          zone: { x: 2400, z: 955, hw: 2300, hd: 40 }
+          speed: 1.4
+          route: [{ x: 220, z: 955 }, { x: 4580, z: 955 }]
+          wave: 0
+        - id: civic
+          look: minibus
+          zone: { x: 2400, z: 850, hw: 2300, hd: 45 }
+          speed: 2.2
+          route: [{ x: 260, z: 850 }, { x: 4540, z: 850 }]
+          wave: 1
+        - id: response
+          look: van
+          zone: { x: 2400, z: 745, hw: 2300, hd: 45 }
+          speed: 2.6
+          route: [{ x: 260, z: 745 }, { x: 4540, z: 745 }]
+          wave: 2
+    scenery:
+      breakables:
+        - {
+            x: 2000,
+            z: 905,
+            hw: 90,
+            hd: 14,
+            h: 90,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+          }
+        - {
+            x: 3300,
+            z: 800,
+            hw: 70,
+            hd: 14,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-2],
+            property: expendable,
+            fragment: polymer-panel,
+          }
+    waves:
+      - enemies:
+          - { kit: striker, x: 1300, z: 955 }
+          - { kit: striker, x: 1900, z: 955, coop: true }
+      - enemies:
+          - { kit: retshield, x: 2400, z: 850 }
+          - { kit: striker, x: 2900, z: 850, coop: true }
+          - { kit: striker, x: 3000, z: 900, minDifficulty: hard }
+      - enemies:
+          - { kit: striker, x: 3400, z: 745 }
+          - { kit: striker, x: 3900, z: 745, coop: true }
+
+  # --- E2 Hold the Bridge Controls (§8.2): three warned attempts; the courier escapes ---------
+  - id: s6-bridge-controls
+    name: 'Hold the Bridge Controls'
+    area: bridge
+    width: 4800
+    heroX: 500
+    district:
+      crew: { caps: true }
+      devices:
+        - {
+            id: s6.bridge.hijack-vehicle,
+            x: 1500,
+            z: 690,
+            look: s6-cart-3,
+            tether: { x: 1500, z: 760, hw: 150, hd: 80 },
+          }
+        - {
+            id: s6.bridge.lane-cabinet,
+            x: 2700,
+            z: 690,
+            look: s6-bridge-0,
+            tether: { x: 2700, z: 760, hw: 150, hd: 80 },
+          }
+        - {
+            id: s6.bridge.power-relay,
+            x: 3900,
+            z: 690,
+            look: s6-bridge-2,
+            tether: { x: 3900, z: 760, hw: 150, hd: 80 },
+          }
+      food:
+        - { weapon: greenhouse-wrap, x: 900, z: 900 }
+    scenery:
+      breakables:
+        - {
+            x: 4400,
+            z: 690,
+            hw: 50,
+            hd: 20,
+            h: 150,
+            thresholds: [400, 800, 1200],
+            tags: [s6-district-2],
+            property: protected,
+            unbreakable: true,
+          }
+        - {
+            x: 2100,
+            z: 930,
+            hw: 70,
+            hd: 14,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s6-breaka-2],
+            property: expendable,
+            fragment: polymer-panel,
+          }
+    objectives:
+      channels:
+        - {
+            target: s6.bridge.hijack-vehicle,
+            kind: s6-hijack,
+            x: 1500,
+            z: 740,
+            tell: 360,
+            start: 300,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+        - {
+            target: s6.bridge.lane-cabinet,
+            kind: s6-overload,
+            x: 2700,
+            z: 740,
+            tell: 360,
+            start: 300,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+        - {
+            target: s6.bridge.power-relay,
+            kind: s6-relay,
+            x: 3900,
+            z: 740,
+            tell: 360,
+            start: 300,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+    waves:
+      - enemies:
+          - { kit: hijacktech, x: 1900, z: 780 }
+          - { kit: striker, x: 2200, z: 900 }
+          - { kit: striker, x: 2300, z: 820, coop: true }
+      - enemies:
+          - { kit: hijacktech, x: 3100, z: 780 }
+          - { kit: retshield, x: 3300, z: 860 }
+          - { kit: striker, x: 3500, z: 940, coop: true }
+      - enemies:
+          - { kit: hijacktech, x: 4200, z: 780 }
+          - { kit: striker, x: 4300, z: 900 }
+          - { kit: gunner, x: 4500, z: 820, minDifficulty: hard }
+
+  # --- Link 4 · E3 False Maintenance (§10.1): the courier, his jammer, three sabotage actions --
+  - id: s6-false-maintenance
+    name: 'False Maintenance'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    district:
+      jammer: yard-jammer
+      crew:
+        caps: true
+        courier: { x: 2400, z: 900, place: 150 }
+      devices:
+        - {
+            id: s6.solar.inverter-bank,
+            x: 1300,
+            z: 690,
+            look: s6-solar-0,
+            tether: { x: 1300, z: 760, hw: 150, hd: 80 },
+          }
+        - {
+            id: s6.solar.battery-switch,
+            x: 2600,
+            z: 690,
+            look: s6-solar-2,
+            tether: { x: 2600, z: 760, hw: 150, hd: 80 },
+          }
+        - {
+            id: s6.solar.load-terminal,
+            x: 3600,
+            z: 690,
+            look: s6-solar-3,
+            tether: { x: 3600, z: 760, hw: 150, hd: 80 },
+          }
+      people:
+        - { who: tang, x: 600, z: 720 }
+      food:
+        - { weapon: aquaponic-broth, x: 900, z: 900 }
+    scenery:
+      breakables:
+        - {
+            id: yard-jammer,
+            x: 2460,
+            z: 900,
+            hw: 40,
+            hd: 24,
+            h: 70,
+            thresholds: [20, 40, 60],
+            tags: [s6-solar-4],
+            property: objective,
+          }
+        - {
+            x: 1900,
+            z: 680,
+            hw: 120,
+            hd: 20,
+            h: 160,
+            thresholds: [400, 800, 1200],
+            tags: [s6-solar-1],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: s6.solar.inverter-bank,
+            kind: s6-sabotage,
+            x: 1300,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+        - {
+            target: s6.solar.battery-switch,
+            kind: s6-sabotage,
+            x: 2600,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+        - {
+            target: s6.solar.load-terminal,
+            kind: s6-sabotage,
+            x: 3600,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+    waves:
+      - enemies:
+          - { kit: courier, x: 2100, z: 860 }
+          - { kit: striker, x: 2600, z: 780 }
+          - { kit: hijacktech, x: 1700, z: 780 }
+          # The escorts that escaped the pursuit take these slots (never an extra wave).
+          - { kit: striker, x: 3000, z: 760, escort: 0 }
+          - { kit: striker, x: 3100, z: 880, escort: 1 }
+          - { kit: striker, x: 3200, z: 960, escort: 2 }
+      - enemies:
+          - { kit: hijacktech, x: 3300, z: 780 }
+          - { kit: retshield, x: 3500, z: 880 }
+          - { kit: striker, x: 3700, z: 940, coop: true }
+
+  # --- Optional · Keep the Current (§10.2): three steps, the interruption team ---------------
+  - id: s6-keep-the-current
+    name: 'Keep the Current'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    district:
+      crew: { caps: true }
+      current: { team: 1 }
+      people:
+        - {
+            who: techa,
+            x: 3800,
+            z: 740,
+            speed: 1.4,
+            route: [{ x: 2600, z: 760 }, { x: 1700, z: 760 }],
+            zone: { x: 3200, z: 820, hw: 700, hd: 220 },
+          }
+    holds:
+      - { kind: switch, id: isolate-circuit, x: 1700, z: 740, need: 150, step: 1 }
+      - { kind: lever, id: safe-inverters, x: 2700, z: 740, need: 180, step: 2 }
+      - { kind: switch, id: confirm-load, x: 3700, z: 740, need: 240, step: 3 }
+      # Emergency isolation: not at the heroes' start (Guo 2026-12-23).
+      - { kind: isolate, id: emergency-isolation, x: 1150, z: 900, need: 120 }
+    scenery:
+      breakables:
+        - {
+            x: 1000,
+            z: 680,
+            hw: 120,
+            hd: 20,
+            h: 160,
+            thresholds: [400, 800, 1200],
+            tags: [s6-solar-1],
+            property: protected,
+            unbreakable: true,
+          }
+    waves:
+      - enemies:
+          - { kit: striker, x: 2100, z: 820 }
+          - { kit: striker, x: 2400, z: 920, coop: true }
+      # The interruption team: held until step 3 starts.
+      - enemies:
+          - { kit: striker, x: 3900, z: 820 }
+          - { kit: hijacktech, x: 4000, z: 920 }
+          - { kit: striker, x: 4100, z: 760, coop: true }
+
+  # --- Link 5 · E4 Break the Hijack (§11.1): the forecourt, three rigs, the carts -------------
+  - id: s6-break-hijack
+    name: 'Break the Hijack'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    district:
+      crew: { caps: true, recover: 300, restart: 360 }
+      devices:
+        - {
+            id: s6.concourse.charging-hub,
+            x: 1200,
+            z: 690,
+            look: s6-logistics-0,
+            tether: { x: 1200, z: 760, hw: 150, hd: 80 },
+            rig: rig-hub,
+          }
+        - {
+            id: s6.concourse.dispatch-console,
+            x: 2400,
+            z: 690,
+            look: s6-logistics-1,
+            tether: { x: 2400, z: 760, hw: 150, hd: 80 },
+            rig: rig-console,
+          }
+        - {
+            id: s6.concourse.cargo-lane,
+            x: 3600,
+            z: 690,
+            look: s6-logistics-2,
+            tether: { x: 3600, z: 760, hw: 150, hd: 80 },
+            rig: rig-lane,
+          }
+      carts:
+        - { cart: cart-west, lane: [500, 2000] }
+        - { cart: cart-east, lane: [2700, 4300] }
+      people:
+        - {
+            who: techb,
+            x: 4500,
+            z: 740,
+            speed: 1.4,
+            route: [{ x: 3000, z: 760 }, { x: 1800, z: 760 }],
+            zone: { x: 3800, z: 820, hw: 800, hd: 220 },
+          }
+      food:
+        - { weapon: fruit-gel, x: 700, z: 940 }
+    scenery:
+      breakables:
+        - {
+            id: rig-hub,
+            x: 1310,
+            z: 700,
+            hw: 50,
+            hd: 18,
+            h: 70,
+            thresholds: [20, 40, 60],
+            tags: [s6-logistics-3],
+            property: objective,
+          }
+        - {
+            id: rig-console,
+            x: 2510,
+            z: 700,
+            hw: 50,
+            hd: 18,
+            h: 70,
+            thresholds: [20, 40, 60],
+            tags: [s6-logistics-3],
+            property: objective,
+          }
+        - {
+            id: rig-lane,
+            x: 3710,
+            z: 700,
+            hw: 50,
+            hd: 18,
+            h: 70,
+            thresholds: [20, 40, 60],
+            tags: [s6-logistics-3],
+            property: objective,
+          }
+        - {
+            id: cart-west,
+            x: 1000,
+            z: 840,
+            hw: 230,
+            hd: 30,
+            h: 150,
+            thresholds: [80, 160, 240],
+            tags: [s6-cart],
+            property: expendable,
+            unbreakable: true,
+          }
+        - {
+            id: cart-east,
+            x: 3400,
+            z: 840,
+            hw: 230,
+            hd: 30,
+            h: 150,
+            thresholds: [80, 160, 240],
+            tags: [s6-cart],
+            property: expendable,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: s6.concourse.charging-hub,
+            kind: s6-override,
+            x: 1200,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+        - {
+            target: s6.concourse.dispatch-console,
+            kind: s6-override,
+            x: 2400,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+        - {
+            target: s6.concourse.cargo-lane,
+            kind: s6-override,
+            x: 3600,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+    waves:
+      - enemies:
+          - { kit: hijacktech, x: 1700, z: 780 }
+          - { kit: striker, x: 2000, z: 900 }
+          - { kit: striker, x: 2100, z: 960, coop: true }
+      - enemies:
+          - { kit: hijacktech, x: 2900, z: 780 }
+          - { kit: retshield, x: 3100, z: 880 }
+          - { kit: striker, x: 3300, z: 940, coop: true }
+      - enemies:
+          - { kit: hijacktech, x: 4000, z: 780 }
+          - { kit: striker, x: 4200, z: 900 }
+          - { kit: gunner, x: 4400, z: 820, minDifficulty: hard }
+          - { kit: recspec, x: 4500, z: 940, minDifficulty: extreme }
+
+  # --- E5 Secure the Freight Spine (§11.2): Shields, Gunners, Strikers, the two cargo groups --
+  - id: s6-freight-spine
+    name: 'Secure the Freight Spine'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    district:
+      crew: { caps: true }
+      cargo:
+        - {
+            id: cargo.medical-pallet,
+            x: 1900,
+            z: 960,
+            look: s6-cargo-0,
+            zone: { x: 2500, z: 920, hw: 100, hd: 60 },
+            lane: 0,
+          }
+        - {
+            id: cargo.civil-cases,
+            x: 3700,
+            z: 960,
+            look: s6-cargo-2,
+            zone: { x: 4300, z: 920, hw: 100, hd: 60 },
+            lane: 1,
+          }
+      # The post-hall Wrap (§25.2) waits past the dispatch platform.
+      food:
+        - { weapon: greenhouse-wrap, x: 4500, z: 760 }
+    scenery:
+      items:
+        # The Concourse hall's fixed arms (§17): one automatic, one grenade.
+        - { weapon: compact-auto, x: 900, z: 900 }
+        - { weapon: m24-concussion, x: 1200, z: 940 }
+      surfaces:
+        # The cargo groups are solid (immune to ordinary combat; only the breach writes them).
+        - { x: 1900, z: 950, hw: 110, hd: 22, h: 120 }
+        - { x: 3700, z: 950, hw: 90, hd: 22, h: 110 }
+      breakables:
+        - {
+            x: 2900,
+            z: 700,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s6-breakb-4],
+            property: expendable,
+          }
+    objectives:
+      channels:
+        - {
+            target: cargo.medical-pallet,
+            kind: s6-breach,
+            x: 2500,
+            z: 920,
+            tell: 300,
+            start: 300,
+            cooldown: 420,
+            kits: [gunner, revgunner],
+            role: gunner,
+          }
+        - {
+            target: cargo.civil-cases,
+            kind: s6-breach,
+            x: 4300,
+            z: 920,
+            tell: 300,
+            start: 300,
+            cooldown: 420,
+            kits: [gunner, revgunner],
+            role: gunner,
+          }
+    waves:
+      - pattern: { id: escort-wedge, x: 2300, z: 840 }
+        enemies: []
+      - pattern: { id: retreat-screen, x: 3900, z: 840 }
+        enemies:
+          - { kit: gunner, x: 4400, z: 760, minDifficulty: hard }
+
+  # --- Link 6 · E6 Clear the Evacuation Line (§12.1): the calibration floor and charging aisle -
+  - id: s6-evacuation-line
+    name: 'Clear the Evacuation Line'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    district:
+      crew:
+        caps: true
+        areas:
+          - { id: calibration, zone: { x: 1800, z: 820, hw: 240, hd: 120 }, wave: 0, warn: 300 }
+          - { id: charging, zone: { x: 3000, z: 820, hw: 240, hd: 120 }, wave: 1, warn: 300 }
+      people:
+        - {
+            who: techa,
+            x: 700,
+            z: 720,
+            speed: 1.4,
+            route: [{ x: 2200, z: 720 }, { x: 3900, z: 720 }],
+            zone: { x: 2400, z: 820, hw: 1500, hd: 220 },
+          }
+        - {
+            who: techb,
+            x: 800,
+            z: 960,
+            speed: 1.3,
+            route: [{ x: 2300, z: 960 }, { x: 4000, z: 960 }],
+            zone: { x: 2400, z: 820, hw: 1500, hd: 220 },
+          }
+      food:
+        - { weapon: greenhouse-wrap, x: 1000, z: 900 }
+    waves:
+      - enemies:
+          - { kit: striker, x: 1800, z: 820 }
+          - { kit: retshield, x: 2000, z: 900 }
+          - { kit: striker, x: 2100, z: 760, coop: true }
+      - enemies:
+          - { kit: striker, x: 3000, z: 820 }
+          - { kit: gunner, x: 3300, z: 900 }
+          - { kit: striker, x: 3200, z: 760, coop: true }
+
+  # --- Optional · Every Helping Hand (§12.2): the three civilian robots and the alcove --------
+  - id: s6-every-helping-hand
+    name: 'Every Helping Hand'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    district:
+      crew:
+        caps: true
+        robots:
+          - look: crawler
+            x: 1200
+            z: 960
+            speed: 1.6
+            route: [{ x: 2400, z: 960 }, { x: 4500, z: 960 }]
+            stop: 240
+          - look: lifter
+            x: 1400
+            z: 960
+            speed: 1.4
+            route: [{ x: 2600, z: 960 }, { x: 4500, z: 940 }]
+            stop: 240
+          - look: carrier
+            x: 1600
+            z: 960
+            speed: 1.8
+            route: [{ x: 2800, z: 960 }, { x: 4500, z: 980 }]
+            stop: 240
+        alcove: { x: 4550, z: 700 }
+    holds:
+      - { kind: release, id: crawler, x: 1200, z: 900, need: 90 }
+      - { kind: release, id: lifter, x: 1400, z: 900, need: 90 }
+      - { kind: release, id: carrier, x: 1600, z: 900, need: 90 }
+    waves:
+      - enemies:
+          - { kit: striker, x: 2600, z: 820 }
+          - { kit: striker, x: 3000, z: 900, coop: true }
+          - { kit: hijacktech, x: 3200, z: 760 }
+
+  # --- E7 Hold the Service Gate (§12.3, §13): the gate area and Tieniu's three stations -------
+  - id: s6-service-gate
+    name: 'Hold the Service Gate'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    district:
+      people:
+        - { who: yao, x: 520, z: 700 }
+      crew:
+        caps: true
+        tieniu: { x: 380, z: 720 }
+        areas:
+          - { id: gate, zone: { x: 3700, z: 820, hw: 240, hd: 120 }, wave: 0, warn: 300 }
+        breach:
+          - { kind: station, target: 2, x: 3150, z: 740, tell: 300 }
+      food:
+        - { weapon: aquaponic-broth, x: 900, z: 900 }
+    scenery:
+      stations:
+        - {
+            x: 1000,
+            z: 700,
+            kind: cover,
+            approach: 150,
+            frames: 600,
+            cooldown: 300,
+            cover: { x: 1300, z: 780, hw: 30, hd: 80, h: 120 },
+            request: interact,
+            record: cover,
+          }
+        - {
+            x: 2100,
+            z: 700,
+            kind: delay,
+            approach: 150,
+            frames: 480,
+            cooldown: 300,
+            request: interact,
+            record: lane,
+          }
+        - {
+            x: 3100,
+            z: 700,
+            kind: interfere,
+            approach: 150,
+            frames: 600,
+            cooldown: 300,
+            request: interact,
+            record: gate,
+            slow: true,
+          }
+    waves:
+      - enemies:
+          - { kit: retshield, x: 3500, z: 820 }
+          - { kit: striker, x: 3700, z: 900 }
+          - { kit: hijacktech, x: 3900, z: 760 }
+          - { kit: striker, x: 4000, z: 940, coop: true }
+      - enemies:
+          - { kit: striker, x: 3800, z: 820 }
+          - { kit: gunner, x: 4100, z: 900 }
+          - { kit: breacher, x: 4200, z: 760, minDifficulty: ultimate }
+
+  # --- Link 7 · E8 Break the Extraction Line (§14.1): loads, the truck, heavy gun, clamp -----
+  - id: s6-extraction-line
+    name: 'Break the Extraction Line'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    district:
+      crew:
+        caps: true
+        truck: { x: 4300, z: 720 }
+        loads:
+          - id: load.surveillance-1
+            x: 1700
+            z: 760
+            drop: { x: 2300, z: 820 }
+            path: [{ x: 2800, z: 780 }, { x: 3980, z: 760 }]
+            pickup: 150
+          - id: load.surveillance-2
+            x: 1900
+            z: 900
+            drop: { x: 2500, z: 920 }
+            path: [{ x: 3000, z: 900 }, { x: 3980, z: 800 }]
+            pickup: 150
+          - id: load.surveillance-3
+            x: 2100
+            z: 820
+            drop: { x: 2700, z: 860 }
+            path: [{ x: 3200, z: 840 }, { x: 3980, z: 780 }]
+            pickup: 150
+        gun: { x: 900, z: 900 }
+        boundary: 3600
+      food:
+        - { weapon: fruit-gel, x: 1100, z: 760 }
+    holds:
+      - { kind: clamp, id: disposal-clamp, x: 700, z: 740, need: 120 }
+    scenery:
+      items:
+        # The apron's fixed arms (§17): one revolver, one grenade.
+        - { weapon: six-round-sidearm, x: 1300, z: 940 }
+        - { weapon: m24-concussion, x: 1500, z: 960 }
+      surfaces:
+        # The truck's body is solid; its picture turns see-through behind it.
+        - { x: 4300, z: 700, hw: 240, hd: 30, h: 260 }
+    waves:
+      - enemies:
+          - { kit: striker, x: 2400, z: 800 }
+          - { kit: striker, x: 2600, z: 920 }
+          - { kit: retshield, x: 2900, z: 860 }
+          - { kit: gunner, x: 3100, z: 780 }
+          - { kit: striker, x: 2800, z: 760, coop: true }
+          - { kit: recspec, x: 3300, z: 940, minDifficulty: extreme }
+
+  # --- E9 Preserve the Record (§14.2): three record devices inside the Terminal ---------------
+  - id: s6-preserve-record
+    name: 'Preserve the Record'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    district:
+      crew:
+        caps: true
+        breach:
+          - { kind: barrier, target: terminal-panel, x: 1910, z: 930, tell: 300 }
+      devices:
+        - {
+            id: s6.terminal.archive-module,
+            x: 1300,
+            z: 690,
+            look: s6-terminal-0,
+            tether: { x: 1300, z: 760, hw: 150, hd: 80 },
+          }
+        - {
+            id: s6.terminal.telemetry-export,
+            x: 2400,
+            z: 690,
+            look: s6-terminal-2,
+            tether: { x: 2400, z: 760, hw: 150, hd: 80 },
+          }
+        - {
+            id: s6.terminal.recovery-log,
+            x: 3500,
+            z: 690,
+            look: s6-terminal-3,
+            tether: { x: 3500, z: 760, hw: 150, hd: 80 },
+          }
+    scenery:
+      breakables:
+        - {
+            id: terminal-panel,
+            x: 1850,
+            z: 930,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s6-breakb-4],
+            property: expendable,
+          }
+        - {
+            x: 3000,
+            z: 680,
+            hw: 70,
+            hd: 20,
+            h: 170,
+            thresholds: [400, 800, 1200],
+            tags: [s6-terminal-1],
+            property: protected,
+            unbreakable: true,
+          }
+    objectives:
+      channels:
+        - {
+            target: s6.terminal.archive-module,
+            kind: s6-record,
+            x: 1300,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+        - {
+            target: s6.terminal.telemetry-export,
+            kind: s6-record,
+            x: 2400,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+        - {
+            target: s6.terminal.recovery-log,
+            kind: s6-record,
+            x: 3500,
+            z: 740,
+            tell: 360,
+            start: 360,
+            cooldown: 360,
+            kits: [hijacktech],
+          }
+    waves:
+      - enemies:
+          - { kit: hijacktech, x: 1800, z: 780 }
+          - { kit: retshield, x: 2000, z: 880 }
+          - { kit: striker, x: 2200, z: 940, coop: true }
+      - enemies:
+          - { kit: hijacktech, x: 2900, z: 780 }
+          - { kit: gunner, x: 3200, z: 900 }
+          - { kit: striker, x: 3100, z: 960 }
+          - { kit: breacher, x: 3400, z: 760, minDifficulty: ultimate }
+
+  # --- CP7 Marshal Confrontation (§19, §20): Hollis Brandt alone; the reveal; custody ---------
+  - id: s6-marshal
+    name: 'The Marshal'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    district:
+      # The Balanced Village Meal before the boss (§25.2; never copied by FULLPANTRY).
+      food:
+        - { weapon: village-meal, x: 900, z: 720 }
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    marshal: { gate: { x: 3480, z: 760 } }
+    waves:
+      - enemies:
+          - { kit: brandt, x: 2200, z: 820 }

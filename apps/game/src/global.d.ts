@@ -282,6 +282,8 @@ export interface FfpDebugHook {
   } | null;
   /** M36d: sets his Resolve (a share of the phase maximum, 0-100) for a quick test. */
   brandtResolve(percent: number): void;
+  /** M36e: plays *The Line Is Cut* now, holding the clock (the browser test of its keys). */
+  revealNow(): void;
   /** M36d: deals Health damage to him (tests reach a later phase or the capture). */
   brandtDamage(amount: number): void;
   /** M36b Lab: the solar yard's pressure toggle (true: no jammer; on the next room start). */

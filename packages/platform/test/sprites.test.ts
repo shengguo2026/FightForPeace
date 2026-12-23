@@ -78,6 +78,11 @@ test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', ()
       expect([s.sheet.cols, s.sheet.rows]).toEqual([4, 2]);
       continue;
     }
+    // M36e (Guo 2026-12-23): the technicians' one standing picture, cut from the cast sheet.
+    if (/^npc\.s6-tech[ab]\.idle$/.test(s.id)) {
+      expect([s.sheet.cols, s.sheet.rows, s.sheet.cell]).toEqual([1, 1, 384]);
+      continue;
+    }
     expect([s.sheet.cols, s.sheet.rows, s.sheet.cell]).toEqual([
       3,
       2,

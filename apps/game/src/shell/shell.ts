@@ -1,3 +1,4 @@
+import { COVER, loadingScreen } from '../scenes/loading';
 import { signal } from '@preact/signals';
 import {
   DEFAULT_GAMEPAD,
@@ -72,6 +73,7 @@ import {
   outfitTint,
   reedwaterInserts,
   medicineInsertState,
+  stage6InsertState,
   settleRun,
   type Settlement,
 } from '@ffp/platform';
@@ -300,6 +302,11 @@ export class Shell {
   }
 
   go(screen: Screen): void {
+    // Guo 2026-12-23 (M36e): from a menu into play, the loading cover goes up at once, so the
+    // frame before the new world's first draw never shows the old scene; the stage scene
+    // takes it down on its first frame when every picture is already in memory.
+    if (LIVE.has(screen) && !LIVE.has(this.screen.value) && screen !== 'lab')
+      loadingScreen.value = COVER;
     this.screen.value = screen;
     // The Lab's panels (F1) belong to the Lab: lessons, previews and stages start clean.
     if (screen !== 'lab') this.lab.visible.value = false;
@@ -567,7 +574,7 @@ export class Shell {
   }
 
   stageDone(): void {
-    // M36a: a planned stage (Stage 6 until M36e) cannot launch.
+    // M36a: a planned stage cannot launch (none since M36e: Stage 6 launches).
     if (!this.missionPick.value && campaignStage(this.stagePick.value.stage)?.status === 'planned')
       return;
     const players = this.lobby.value.length;
@@ -692,7 +699,11 @@ export class Shell {
     else
       this.openWhatsNew(
         stage,
-        stage === 'stage2' || stage === 'stage3' || stage === 'stage4' || stage === 'stage5'
+        stage === 'stage2' ||
+          stage === 'stage3' ||
+          stage === 'stage4' ||
+          stage === 'stage5' ||
+          stage === 'stage6'
           ? 'intro'
           : 'briefing',
       );
@@ -1363,6 +1374,13 @@ export class Shell {
         this.ending.value = {
           stage: 'medicineroad',
           ...medicineInsertState(results.journey.medicine.inserts),
+        } as StoryState;
+      // M36e: Stage 6's Leverage Retained plays before the results with the inserts the
+      // run's record earned (`s6Insert.<id>`; plan decision 8, spec §29.1).
+      if (!this.net.active && stage.id === 'stage6' && results.journey?.stage6)
+        this.ending.value = {
+          stage: 'stage6',
+          ...stage6InsertState(results.journey.stage6.inserts),
         } as StoryState;
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).

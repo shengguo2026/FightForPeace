@@ -784,6 +784,7 @@ export class GameSession {
       state: w.m36,
       district,
       care: collateralCare(w),
+      story: !!w.run,
       markersHidden: markersHidden(w),
       carts: w.bodies
         .filter((f) => f.team === 'hero' && !f.ko && !w.run && f.item === 0)

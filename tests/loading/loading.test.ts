@@ -7,6 +7,7 @@ import {
   LoadGate,
   MID_RUN_AFTER_MS,
   SHOW_AFTER_MS,
+  COVER,
 } from '../../apps/game/src/scenes/loading';
 
 /**
@@ -126,8 +127,16 @@ describe('LoadGate', () => {
   test('the screen shows only when loading takes longer than a moment', () => {
     const g = new LoadGate();
     g.open(0);
-    expect(g.frame(SHOW_AFTER_MS - 1, busy)).toBeNull();
+    // Guo 2026-12-23 (M36e): before the bar is due a plain cover hides the loading scene.
+    expect(g.frame(SHOW_AFTER_MS - 1, busy)).toBe(COVER);
     expect(g.frame(SHOW_AFTER_MS, busy)).toBe(0);
+  });
+
+  test('a world whose pictures are in memory is drawn at once (no cover, no flash)', () => {
+    const g = new LoadGate();
+    g.open(0);
+    expect(g.frame(16, calm)).toBeNull();
+    expect(g.hold).toBe(true);
   });
 
   test('the bar follows the files and never goes back', () => {

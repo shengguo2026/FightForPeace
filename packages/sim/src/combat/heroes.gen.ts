@@ -124800,14 +124800,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 1300,
             "z": 955,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2100,
             "z": 955,
             "minDifficulty": 0,
@@ -124819,14 +124819,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 2400,
             "z": 850,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3000,
             "z": 850,
             "minDifficulty": 0,
@@ -124838,14 +124838,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 3400,
             "z": 745,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3900,
             "z": 745,
             "minDifficulty": 0,
@@ -124937,7 +124937,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 600,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -124951,7 +124951,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 900,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -124965,7 +124965,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1200,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         }
       ]
@@ -125099,14 +125099,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 2000,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2600,
             "z": 900,
             "minDifficulty": 0,
@@ -125118,21 +125118,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 3900,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 4000,
             "z": 920,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 4100,
             "z": 760,
             "minDifficulty": 0,
@@ -125225,7 +125225,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 600,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125239,7 +125239,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 900,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125253,7 +125253,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1200,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         }
       ]
@@ -125394,21 +125394,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 1800,
             "z": 760,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "gunner",
             "x": 3000,
             "z": 900,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3600,
             "z": 800,
             "minDifficulty": 0,
@@ -125576,7 +125576,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 600,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125590,7 +125590,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 900,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125604,7 +125604,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1200,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125619,7 +125619,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1500,
           "cooldown": 420,
           "kits": [
-            "recruit"
+            "gunner",
+            "revgunner"
           ]
         },
         {
@@ -125634,7 +125635,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1800,
           "cooldown": 420,
           "kits": [
-            "recruit"
+            "gunner",
+            "revgunner"
           ]
         }
       ]
@@ -125779,21 +125781,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 1800,
             "z": 800,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2800,
             "z": 900,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3300,
             "z": 820,
             "minDifficulty": 0,
@@ -125867,7 +125869,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 600,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125881,7 +125883,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 900,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125895,7 +125897,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1200,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         }
       ]
@@ -125971,21 +125973,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2400,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2800,
             "z": 920,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3100,
             "z": 780,
             "minDifficulty": 0,
@@ -126054,21 +126056,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 1500,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2600,
             "z": 860,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3000,
             "z": 820,
             "minDifficulty": 0,
@@ -128048,6 +128050,2977 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "z": 760
       }
     }
+  },
+  {
+    "id": "s6-district-walk",
+    "name": "Renewal District",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 400,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2700,
+          "z": 690,
+          "hw": 40,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-district-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [
+        {
+          "who": "tang",
+          "x": 1150,
+          "z": 720,
+          "speed": 1.5,
+          "route": [],
+          "zone": null
+        },
+        {
+          "who": "yao",
+          "x": 2050,
+          "z": 700,
+          "speed": 1.5,
+          "route": [],
+          "zone": null
+        },
+        {
+          "who": "techa",
+          "x": 1500,
+          "z": 760,
+          "speed": 1.2,
+          "route": [
+            {
+              "x": 2600,
+              "z": 760
+            },
+            {
+              "x": 3200,
+              "z": 740
+            }
+          ],
+          "zone": null
+        }
+      ],
+      "food": [],
+      "crew": null
+    }
+  },
+  {
+    "id": "s6-open-crossing",
+    "name": "Open the Crossing",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 1300,
+            "z": 955,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 1900,
+            "z": 955,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "retshield",
+            "x": 2400,
+            "z": 850,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2900,
+            "z": 850,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "striker",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 3400,
+            "z": 745,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3900,
+            "z": 745,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 905,
+          "hw": 90,
+          "hd": 14,
+          "h": 90,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s6-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 3300,
+          "z": 800,
+          "hw": 70,
+          "hd": 14,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "polymer-panel",
+          "tags": [
+            "s6-breaka-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "district": {
+      "corridors": [
+        {
+          "id": "pedestrian",
+          "look": "walkers",
+          "zone": {
+            "x": 2400,
+            "z": 955,
+            "hw": 2300,
+            "hd": 40
+          },
+          "speed": 1.4,
+          "route": [
+            {
+              "x": 220,
+              "z": 955
+            },
+            {
+              "x": 4580,
+              "z": 955
+            }
+          ],
+          "wave": 0
+        },
+        {
+          "id": "civic",
+          "look": "minibus",
+          "zone": {
+            "x": 2400,
+            "z": 850,
+            "hw": 2300,
+            "hd": 45
+          },
+          "speed": 2.2,
+          "route": [
+            {
+              "x": 260,
+              "z": 850
+            },
+            {
+              "x": 4540,
+              "z": 850
+            }
+          ],
+          "wave": 1
+        },
+        {
+          "id": "response",
+          "look": "van",
+          "zone": {
+            "x": 2400,
+            "z": 745,
+            "hw": 2300,
+            "hd": 45
+          },
+          "speed": 2.6,
+          "route": [
+            {
+              "x": 260,
+              "z": 745
+            },
+            {
+              "x": 4540,
+              "z": 745
+            }
+          ],
+          "wave": 2
+        }
+      ],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [],
+      "food": [],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-bridge-controls",
+    "name": "Hold the Bridge Controls",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 1900,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2200,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 3100,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "retshield",
+            "x": 3300,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 4200,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 4300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "gunner",
+            "x": 4500,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 4400,
+          "z": 690,
+          "hw": 50,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-district-2"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        },
+        {
+          "x": 2100,
+          "z": 930,
+          "hw": 70,
+          "hd": 14,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "polymer-panel",
+          "tags": [
+            "s6-breaka-2"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "device": 0,
+          "kind": "s6-hijack",
+          "x": 1500,
+          "z": 740,
+          "tell": 360,
+          "start": 300,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 1,
+          "kind": "s6-overload",
+          "x": 2700,
+          "z": 740,
+          "tell": 360,
+          "start": 300,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 2,
+          "kind": "s6-relay",
+          "x": 3900,
+          "z": 740,
+          "tell": 360,
+          "start": 300,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [
+        {
+          "id": "s6.bridge.hijack-vehicle",
+          "x": 1500,
+          "z": 690,
+          "look": "s6-cart-3",
+          "tether": {
+            "x": 1500,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        },
+        {
+          "id": "s6.bridge.lane-cabinet",
+          "x": 2700,
+          "z": 690,
+          "look": "s6-bridge-0",
+          "tether": {
+            "x": 2700,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        },
+        {
+          "id": "s6.bridge.power-relay",
+          "x": 3900,
+          "z": 690,
+          "look": "s6-bridge-2",
+          "tether": {
+            "x": 3900,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        }
+      ],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [],
+      "food": [
+        {
+          "weapon": "greenhouse-wrap",
+          "x": 900,
+          "z": 900
+        }
+      ],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-false-maintenance",
+    "name": "False Maintenance",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "courier",
+            "x": 2100,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2600,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hijacktech",
+            "x": 1700,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3000,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false,
+            "escort": 0
+          },
+          {
+            "kit": "striker",
+            "x": 3100,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": false,
+            "escort": 1
+          },
+          {
+            "kit": "striker",
+            "x": 3200,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": false,
+            "escort": 2
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 3300,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "retshield",
+            "x": 3500,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3700,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2460,
+          "z": 900,
+          "hw": 40,
+          "hd": 24,
+          "h": 70,
+          "thresholds": [
+            20,
+            40,
+            60
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-solar-4"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "name": "yard-jammer"
+        },
+        {
+          "x": 1900,
+          "z": 680,
+          "hw": 120,
+          "hd": 20,
+          "h": 160,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-solar-1"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "device": 0,
+          "kind": "s6-sabotage",
+          "x": 1300,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 1,
+          "kind": "s6-sabotage",
+          "x": 2600,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 2,
+          "kind": "s6-sabotage",
+          "x": 3600,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [
+        {
+          "id": "s6.solar.inverter-bank",
+          "x": 1300,
+          "z": 690,
+          "look": "s6-solar-0",
+          "tether": {
+            "x": 1300,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        },
+        {
+          "id": "s6.solar.battery-switch",
+          "x": 2600,
+          "z": 690,
+          "look": "s6-solar-2",
+          "tether": {
+            "x": 2600,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        },
+        {
+          "id": "s6.solar.load-terminal",
+          "x": 3600,
+          "z": 690,
+          "look": "s6-solar-3",
+          "tether": {
+            "x": 3600,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        }
+      ],
+      "jammer": 0,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [
+        {
+          "who": "tang",
+          "x": 600,
+          "z": 720,
+          "speed": 1.5,
+          "route": [],
+          "zone": null
+        }
+      ],
+      "food": [
+        {
+          "weapon": "aquaponic-broth",
+          "x": 900,
+          "z": 900
+        }
+      ],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [],
+        "robots": [],
+        "alcove": null,
+        "courier": {
+          "x": 2400,
+          "z": 900,
+          "place": 150
+        },
+        "breach": [],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-keep-the-current",
+    "name": "Keep the Current",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 2100,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2400,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 3900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hijacktech",
+            "x": 4000,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 4100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1000,
+          "z": 680,
+          "hw": 120,
+          "hd": 20,
+          "h": 160,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-solar-1"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "switch",
+        "id": "isolate-circuit",
+        "x": 1700,
+        "z": 740,
+        "need": 150,
+        "segments": 1,
+        "fallback": null,
+        "step": 1
+      },
+      {
+        "kind": "lever",
+        "id": "safe-inverters",
+        "x": 2700,
+        "z": 740,
+        "need": 180,
+        "segments": 1,
+        "fallback": null,
+        "step": 2
+      },
+      {
+        "kind": "switch",
+        "id": "confirm-load",
+        "x": 3700,
+        "z": 740,
+        "need": 240,
+        "segments": 1,
+        "fallback": null,
+        "step": 3
+      },
+      {
+        "kind": "isolate",
+        "id": "emergency-isolation",
+        "x": 1150,
+        "z": 900,
+        "need": 120,
+        "segments": 1,
+        "fallback": null
+      }
+    ],
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": {
+        "team": 1
+      },
+      "cargo": [],
+      "carts": [],
+      "people": [
+        {
+          "who": "techa",
+          "x": 3800,
+          "z": 740,
+          "speed": 1.4,
+          "route": [
+            {
+              "x": 2600,
+              "z": 760
+            },
+            {
+              "x": 1700,
+              "z": 760
+            }
+          ],
+          "zone": {
+            "x": 3200,
+            "z": 820,
+            "hw": 700,
+            "hd": 220
+          }
+        }
+      ],
+      "food": [],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-break-hijack",
+    "name": "Break the Hijack",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 1700,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2000,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2100,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 2900,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "retshield",
+            "x": 3100,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3300,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 4000,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 4200,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "gunner",
+            "x": 4400,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "recspec",
+            "x": 4500,
+            "z": 940,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1310,
+          "z": 700,
+          "hw": 50,
+          "hd": 18,
+          "h": 70,
+          "thresholds": [
+            20,
+            40,
+            60
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-logistics-3"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "name": "rig-hub"
+        },
+        {
+          "x": 2510,
+          "z": 700,
+          "hw": 50,
+          "hd": 18,
+          "h": 70,
+          "thresholds": [
+            20,
+            40,
+            60
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-logistics-3"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "name": "rig-console"
+        },
+        {
+          "x": 3710,
+          "z": 700,
+          "hw": 50,
+          "hd": 18,
+          "h": 70,
+          "thresholds": [
+            20,
+            40,
+            60
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-logistics-3"
+          ],
+          "property": 2,
+          "cluster": 0,
+          "name": "rig-lane"
+        },
+        {
+          "x": 1000,
+          "z": 840,
+          "hw": 230,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-cart"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "cart-west",
+          "unbreakable": true
+        },
+        {
+          "x": 3400,
+          "z": 840,
+          "hw": 230,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-cart"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "cart-east",
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "device": 0,
+          "kind": "s6-override",
+          "x": 1200,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 1,
+          "kind": "s6-override",
+          "x": 2400,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 2,
+          "kind": "s6-override",
+          "x": 3600,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [
+        {
+          "id": "s6.concourse.charging-hub",
+          "x": 1200,
+          "z": 690,
+          "look": "s6-logistics-0",
+          "tether": {
+            "x": 1200,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": 0
+        },
+        {
+          "id": "s6.concourse.dispatch-console",
+          "x": 2400,
+          "z": 690,
+          "look": "s6-logistics-1",
+          "tether": {
+            "x": 2400,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": 1
+        },
+        {
+          "id": "s6.concourse.cargo-lane",
+          "x": 3600,
+          "z": 690,
+          "look": "s6-logistics-2",
+          "tether": {
+            "x": 3600,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": 2
+        }
+      ],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [
+        {
+          "breakable": 3,
+          "x0": 500,
+          "x1": 2000,
+          "door": true
+        },
+        {
+          "breakable": 4,
+          "x0": 2700,
+          "x1": 4300,
+          "door": true
+        }
+      ],
+      "people": [
+        {
+          "who": "techb",
+          "x": 4500,
+          "z": 740,
+          "speed": 1.4,
+          "route": [
+            {
+              "x": 3000,
+              "z": 760
+            },
+            {
+              "x": 1800,
+              "z": 760
+            }
+          ],
+          "zone": {
+            "x": 3800,
+            "z": 820,
+            "hw": 800,
+            "hd": 220
+          }
+        }
+      ],
+      "food": [
+        {
+          "weapon": "fruit-gel",
+          "x": 700,
+          "z": 940
+        }
+      ],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [],
+        "recover": 300,
+        "restart": 360
+      }
+    }
+  },
+  {
+    "id": "s6-freight-spine",
+    "name": "Secure the Freight Spine",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "retshield",
+            "x": 2300,
+            "z": 840,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2390,
+            "z": 730,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2390,
+            "z": 950,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "gunner",
+            "x": 2580,
+            "z": 840,
+            "minDifficulty": 1,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "gunner",
+            "x": 4400,
+            "z": 760,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "retshield",
+            "x": 3900,
+            "z": 840,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "revgunner",
+            "x": 4160,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 4020,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "compact-auto",
+          "x": 900,
+          "z": 900
+        },
+        {
+          "weapon": "m24-concussion",
+          "x": 1200,
+          "z": 940
+        }
+      ],
+      "surfaces": [
+        {
+          "x": 1900,
+          "z": 950,
+          "hw": 110,
+          "hd": 22,
+          "h": 120
+        },
+        {
+          "x": 3700,
+          "z": 950,
+          "hw": 90,
+          "hd": 22,
+          "h": 110
+        }
+      ],
+      "breakables": [
+        {
+          "x": 2900,
+          "z": 700,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-breakb-4"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "role": "gunner",
+          "cargo": 0,
+          "kind": "s6-breach",
+          "x": 2500,
+          "z": 920,
+          "tell": 300,
+          "start": 300,
+          "cooldown": 420,
+          "kits": [
+            "gunner",
+            "revgunner"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "role": "gunner",
+          "cargo": 1,
+          "kind": "s6-breach",
+          "x": 4300,
+          "z": 920,
+          "tell": 300,
+          "start": 300,
+          "cooldown": 420,
+          "kits": [
+            "gunner",
+            "revgunner"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [
+        {
+          "group": 0,
+          "x": 1900,
+          "z": 960,
+          "look": "s6-cargo-0",
+          "zone": {
+            "x": 2500,
+            "z": 920,
+            "hw": 100,
+            "hd": 60
+          },
+          "lane": 0
+        },
+        {
+          "group": 1,
+          "x": 3700,
+          "z": 960,
+          "look": "s6-cargo-2",
+          "zone": {
+            "x": 4300,
+            "z": 920,
+            "hw": 100,
+            "hd": 60
+          },
+          "lane": 1
+        }
+      ],
+      "carts": [],
+      "people": [],
+      "food": [
+        {
+          "weapon": "greenhouse-wrap",
+          "x": 4500,
+          "z": 760
+        }
+      ],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-evacuation-line",
+    "name": "Clear the Evacuation Line",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 1800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "retshield",
+            "x": 2000,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "gunner",
+            "x": 3300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [
+        {
+          "who": "techa",
+          "x": 700,
+          "z": 720,
+          "speed": 1.4,
+          "route": [
+            {
+              "x": 2200,
+              "z": 720
+            },
+            {
+              "x": 3900,
+              "z": 720
+            }
+          ],
+          "zone": {
+            "x": 2400,
+            "z": 820,
+            "hw": 1500,
+            "hd": 220
+          }
+        },
+        {
+          "who": "techb",
+          "x": 800,
+          "z": 960,
+          "speed": 1.3,
+          "route": [
+            {
+              "x": 2300,
+              "z": 960
+            },
+            {
+              "x": 4000,
+              "z": 960
+            }
+          ],
+          "zone": {
+            "x": 2400,
+            "z": 820,
+            "hw": 1500,
+            "hd": 220
+          }
+        }
+      ],
+      "food": [
+        {
+          "weapon": "greenhouse-wrap",
+          "x": 1000,
+          "z": 900
+        }
+      ],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [
+          {
+            "area": 0,
+            "zone": {
+              "x": 1800,
+              "z": 820,
+              "hw": 240,
+              "hd": 120
+            },
+            "wave": 0,
+            "warn": 300
+          },
+          {
+            "area": 1,
+            "zone": {
+              "x": 3000,
+              "z": 820,
+              "hw": 240,
+              "hd": 120
+            },
+            "wave": 1,
+            "warn": 300
+          }
+        ],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-every-helping-hand",
+    "name": "Every Helping Hand",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "hijacktech",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "release",
+        "id": "crawler",
+        "x": 1200,
+        "z": 900,
+        "need": 90,
+        "segments": 1,
+        "fallback": null
+      },
+      {
+        "kind": "release",
+        "id": "lifter",
+        "x": 1400,
+        "z": 900,
+        "need": 90,
+        "segments": 1,
+        "fallback": null
+      },
+      {
+        "kind": "release",
+        "id": "carrier",
+        "x": 1600,
+        "z": 900,
+        "need": 90,
+        "segments": 1,
+        "fallback": null
+      }
+    ],
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [],
+      "food": [],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [],
+        "robots": [
+          {
+            "look": "crawler",
+            "x": 1200,
+            "z": 960,
+            "speed": 1.6,
+            "route": [
+              {
+                "x": 2400,
+                "z": 960
+              },
+              {
+                "x": 4500,
+                "z": 960
+              }
+            ],
+            "stop": 240,
+            "rack": 0
+          },
+          {
+            "look": "lifter",
+            "x": 1400,
+            "z": 960,
+            "speed": 1.4,
+            "route": [
+              {
+                "x": 2600,
+                "z": 960
+              },
+              {
+                "x": 4500,
+                "z": 940
+              }
+            ],
+            "stop": 240,
+            "rack": 1
+          },
+          {
+            "look": "carrier",
+            "x": 1600,
+            "z": 960,
+            "speed": 1.8,
+            "route": [
+              {
+                "x": 2800,
+                "z": 960
+              },
+              {
+                "x": 4500,
+                "z": 980
+              }
+            ],
+            "stop": 240,
+            "rack": 2
+          }
+        ],
+        "alcove": {
+          "x": 4550,
+          "z": 700
+        },
+        "courier": null,
+        "breach": [],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-service-gate",
+    "name": "Hold the Service Gate",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "retshield",
+            "x": 3500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3700,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hijacktech",
+            "x": 3900,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 4000,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 3800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "gunner",
+            "x": 4100,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "breacher",
+            "x": 4200,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": [
+        {
+          "x": 1000,
+          "z": 700,
+          "kind": 0,
+          "approach": 150,
+          "frames": 600,
+          "cooldown": 300,
+          "cover": {
+            "x": 1300,
+            "z": 780,
+            "hw": 30,
+            "hd": 80,
+            "h": 120
+          },
+          "interact": true,
+          "record": 0
+        },
+        {
+          "x": 2100,
+          "z": 700,
+          "kind": 1,
+          "approach": 150,
+          "frames": 480,
+          "cooldown": 300,
+          "cover": null,
+          "interact": true,
+          "record": 1
+        },
+        {
+          "x": 3100,
+          "z": 700,
+          "kind": 2,
+          "approach": 150,
+          "frames": 600,
+          "cooldown": 300,
+          "cover": null,
+          "interact": true,
+          "record": 2,
+          "slow": true
+        }
+      ]
+    },
+    "objectives": null,
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [
+        {
+          "who": "yao",
+          "x": 520,
+          "z": 700,
+          "speed": 1.5,
+          "route": [],
+          "zone": null
+        }
+      ],
+      "food": [
+        {
+          "weapon": "aquaponic-broth",
+          "x": 900,
+          "z": 900
+        }
+      ],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": {
+          "x": 380,
+          "z": 720
+        },
+        "areas": [
+          {
+            "area": 2,
+            "zone": {
+              "x": 3700,
+              "z": 820,
+              "hw": 240,
+              "hd": 120
+            },
+            "wave": 0,
+            "warn": 300
+          }
+        ],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [
+          {
+            "kind": "station",
+            "target": 2,
+            "x": 3150,
+            "z": 740,
+            "tell": 300
+          }
+        ],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-extraction-line",
+    "name": "Break the Extraction Line",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "striker",
+            "x": 2400,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2600,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "retshield",
+            "x": 2900,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "gunner",
+            "x": 3100,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2800,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "recspec",
+            "x": 3300,
+            "z": 940,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "six-round-sidearm",
+          "x": 1300,
+          "z": 940
+        },
+        {
+          "weapon": "m24-concussion",
+          "x": 1500,
+          "z": 960
+        }
+      ],
+      "surfaces": [
+        {
+          "x": 4300,
+          "z": 700,
+          "hw": 240,
+          "hd": 30,
+          "h": 260
+        }
+      ],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "clamp",
+        "id": "disposal-clamp",
+        "x": 700,
+        "z": 740,
+        "need": 120,
+        "segments": 1,
+        "fallback": null
+      }
+    ],
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [],
+      "food": [
+        {
+          "weapon": "fruit-gel",
+          "x": 1100,
+          "z": 760
+        }
+      ],
+      "crew": {
+        "caps": true,
+        "loads": [
+          {
+            "load": 0,
+            "x": 1700,
+            "z": 760,
+            "drop": {
+              "x": 2300,
+              "z": 820
+            },
+            "path": [
+              {
+                "x": 2800,
+                "z": 780
+              },
+              {
+                "x": 3980,
+                "z": 760
+              }
+            ],
+            "pickup": 150
+          },
+          {
+            "load": 1,
+            "x": 1900,
+            "z": 900,
+            "drop": {
+              "x": 2500,
+              "z": 920
+            },
+            "path": [
+              {
+                "x": 3000,
+                "z": 900
+              },
+              {
+                "x": 3980,
+                "z": 800
+              }
+            ],
+            "pickup": 150
+          },
+          {
+            "load": 2,
+            "x": 2100,
+            "z": 820,
+            "drop": {
+              "x": 2700,
+              "z": 860
+            },
+            "path": [
+              {
+                "x": 3200,
+                "z": 840
+              },
+              {
+                "x": 3980,
+                "z": 780
+              }
+            ],
+            "pickup": 150
+          }
+        ],
+        "truck": {
+          "x": 4300,
+          "z": 720
+        },
+        "gun": {
+          "x": 900,
+          "z": 900
+        },
+        "boundary": 3600,
+        "tieniu": null,
+        "areas": [],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-preserve-record",
+    "name": "Preserve the Record",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 1800,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "retshield",
+            "x": 2000,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 2200,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hijacktech",
+            "x": 2900,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "gunner",
+            "x": 3200,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "striker",
+            "x": 3100,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "breacher",
+            "x": 3400,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1850,
+          "z": 930,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-breakb-4"
+          ],
+          "property": 0,
+          "cluster": 0,
+          "name": "terminal-panel"
+        },
+        {
+          "x": 3000,
+          "z": 680,
+          "hw": 70,
+          "hd": 20,
+          "h": 170,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-terminal-1"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "device": 0,
+          "kind": "s6-record",
+          "x": 1300,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 1,
+          "kind": "s6-record",
+          "x": 2400,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "device": 2,
+          "kind": "s6-record",
+          "x": 3500,
+          "z": 740,
+          "tell": 360,
+          "start": 360,
+          "cooldown": 360,
+          "kits": [
+            "hijacktech"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "district": {
+      "corridors": [],
+      "devices": [
+        {
+          "id": "s6.terminal.archive-module",
+          "x": 1300,
+          "z": 690,
+          "look": "s6-terminal-0",
+          "tether": {
+            "x": 1300,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        },
+        {
+          "id": "s6.terminal.telemetry-export",
+          "x": 2400,
+          "z": 690,
+          "look": "s6-terminal-2",
+          "tether": {
+            "x": 2400,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        },
+        {
+          "id": "s6.terminal.recovery-log",
+          "x": 3500,
+          "z": 690,
+          "look": "s6-terminal-3",
+          "tether": {
+            "x": 3500,
+            "z": 760,
+            "hw": 150,
+            "hd": 80
+          },
+          "rig": -1
+        }
+      ],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [],
+      "food": [],
+      "crew": {
+        "caps": true,
+        "loads": [],
+        "truck": null,
+        "gun": null,
+        "boundary": -1,
+        "tieniu": null,
+        "areas": [],
+        "robots": [],
+        "alcove": null,
+        "courier": null,
+        "breach": [
+          {
+            "kind": "barrier",
+            "target": 0,
+            "x": 1910,
+            "z": 930,
+            "tell": 300
+          }
+        ],
+        "recover": 360,
+        "restart": 420
+      }
+    }
+  },
+  {
+    "id": "s6-marshal",
+    "name": "The Marshal",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "brandt",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "marshal": {
+      "gate": {
+        "x": 3480,
+        "z": 760
+      }
+    },
+    "district": {
+      "corridors": [],
+      "devices": [],
+      "jammer": -1,
+      "current": null,
+      "cargo": [],
+      "carts": [],
+      "people": [],
+      "food": [
+        {
+          "weapon": "village-meal",
+          "x": 900,
+          "z": 720
+        }
+      ],
+      "crew": null
+    }
+  },
+  {
+    "id": "stage6.district-walk",
+    "name": "Renewal District",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.open-crossing",
+    "name": "Open the Crossing",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.bridge-controls",
+    "name": "Hold the Bridge Controls",
+    "area": "bridge",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.courier-pursuit",
+    "name": "The Courier Pursuit",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 1920,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.false-maintenance",
+    "name": "False Maintenance",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.keep-the-current",
+    "name": "Keep the Current",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.break-hijack",
+    "name": "Break the Hijack",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.freight-spine",
+    "name": "Secure the Freight Spine",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.evacuation-line",
+    "name": "Clear the Evacuation Line",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.every-helping-hand",
+    "name": "Every Helping Hand",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.service-gate",
+    "name": "Hold the Service Gate",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.extraction-line",
+    "name": "Break the Extraction Line",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.preserve-record",
+    "name": "Preserve the Record",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage6.marshal",
+    "name": "The Procurement Recovery Marshal",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -132867,9 +135840,456 @@ export const STAGE_DATA: readonly StageDef[] = [
       ],
       "preservation": 0
     },
-    "beats": [],
+    "beats": [
+      {
+        "id": "district-walk",
+        "name": "Renewal District",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 400,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Walk the Renewal District to the bridge call",
+        "base": 356,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 343,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "open-crossing",
+        "name": "Open the Crossing",
+        "area": "bridge",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Clear the three bridge corridors for the people crossing",
+        "base": 357,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 344,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          2
+        ]
+      },
+      {
+        "id": "bridge-controls",
+        "name": "Hold the Bridge Controls",
+        "area": "bridge",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Stop the three attempts on the bridge controls",
+        "base": 358,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 345,
+        "story": "",
+        "storyClear": "courier-escape",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          3
+        ]
+      },
+      {
+        "id": "courier-pursuit",
+        "name": "The Courier Pursuit",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 1920,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Put pressure on the courier at the three gates before he reaches the Yard",
+        "base": 359,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "pursuit-s6",
+        "room": "",
+        "arena": -1,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          4
+        ]
+      },
+      {
+        "id": "false-maintenance",
+        "name": "False Maintenance",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Stop the sabotage on the solar network and capture the courier",
+        "base": 360,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 346,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": "keep-the-current",
+        "name": "Keep the Current",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Isolate, reroute and balance the microgrid",
+        "base": 361,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 347,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": {
+          "id": "keep-the-current",
+          "name": "Keep the Current",
+          "artifact": "power-in-balance",
+          "artifactName": "Power in Balance",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          6
+        ]
+      },
+      {
+        "id": "break-hijack",
+        "name": "Break the Hijack",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Break the three override rigs in the Concourse",
+        "base": 362,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 348,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          7
+        ]
+      },
+      {
+        "id": "freight-spine",
+        "name": "Secure the Freight Spine",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Deny the firing positions and keep the marked cargo sealed",
+        "base": 363,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 349,
+        "story": "",
+        "storyClear": "false-command",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          8
+        ]
+      },
+      {
+        "id": "evacuation-line",
+        "name": "Clear the Evacuation Line",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Clear the calibration floor and the charging aisle for the technicians",
+        "base": 364,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 350,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 6,
+        "branch": null,
+        "next": [
+          9,
+          10
+        ]
+      },
+      {
+        "id": "every-helping-hand",
+        "name": "Every Helping Hand",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Release the three robots and keep their routes clear",
+        "base": 365,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 351,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 6,
+        "branch": {
+          "id": "every-helping-hand",
+          "name": "Every Helping Hand",
+          "artifact": "old-helper",
+          "artifactName": "Old Helper",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          10
+        ]
+      },
+      {
+        "id": "service-gate",
+        "name": "Hold the Service Gate",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Hold the service gate with Tieniu and the technicians",
+        "base": 366,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 352,
+        "story": "",
+        "storyClear": "trace-command",
+        "withdraw": "",
+        "segment": 6,
+        "branch": null,
+        "next": [
+          11
+        ]
+      },
+      {
+        "id": "extraction-line",
+        "name": "Break the Extraction Line",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Keep the surveillance loads off the extraction truck",
+        "base": 367,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 353,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 7,
+        "branch": null,
+        "next": [
+          12
+        ]
+      },
+      {
+        "id": "preserve-record",
+        "name": "Preserve the Record",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop the three operations on the Terminal record",
+        "base": 368,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 354,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 7,
+        "branch": null,
+        "next": [
+          13
+        ]
+      },
+      {
+        "id": "marshal",
+        "name": "The Procurement Recovery Marshal",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Capture Hollis Brandt alive",
+        "base": 369,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 2300,
+          "z": 760,
+          "text": "The recovered order: Deng Hao seals it for the Council."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 355,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 7,
+        "branch": null,
+        "next": []
+      }
+    ],
     "epilogue": [],
-    "status": "planned",
+    "notApplicable": [
+      "SAFEPASSAGE"
+    ],
     "ledger": {
       "ladder": "s6-asset",
       "assets": [
@@ -133726,6 +137146,134 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "band": "medium",
       "reveal": null,
       "revealStage": "stage5",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.infrastructure-response",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Infrastructure Emergency-Response Outfit",
+      "tint": "#c46a2c",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.renewal-festival",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Renewal Festival Attire",
+      "tint": "#5f8a4e",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.infrastructure-response",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Infrastructure Emergency-Response Outfit",
+      "tint": "#d07a34",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.renewal-festival",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Renewal Festival Attire",
+      "tint": "#4f8aa0",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.infrastructure-response",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Infrastructure Emergency-Response Outfit",
+      "tint": "#b8682e",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.renewal-festival",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Renewal Festival Attire",
+      "tint": "#8a6aa6",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.infrastructure-response",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Infrastructure Emergency-Response Outfit",
+      "tint": "#c4552a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.renewal-festival",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Renewal Festival Attire",
+      "tint": "#b8483a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
       "requires": null,
       "mastery": 0,
       "soon": true
@@ -135454,6 +139002,254 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "rule": {
         "kind": "bound",
         "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.price-of-leverage",
+      "group": "story",
+      "name": "The Price of Leverage",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "clear",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.every-lane-open",
+      "group": "stageMastery",
+      "name": "Every Lane Open",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "lanes",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.keep-the-current",
+      "group": "discovery",
+      "name": "Keep the Current",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "keep-the-current",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.every-helping-hand",
+      "group": "discovery",
+      "name": "Every Helping Hand",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "every-helping-hand",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.systems-in-harmony",
+      "group": "discovery",
+      "name": "Systems in Harmony",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branches",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.renewal-defended",
+      "group": "stageMastery",
+      "name": "Renewal Defended",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "renewal",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.close-pursuit",
+      "group": "combatTechnique",
+      "name": "Close Pursuit",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "pursuit",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.leverage-reversed",
+      "group": "combatTechnique",
+      "name": "Leverage Reversed",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "reversed",
+        "content": "story.stage6.price-of-leverage",
         "rank": null,
         "difficulty": null,
         "count": 1,
@@ -138390,6 +142186,282 @@ export const PROGRESSION_DATA: ProgressionDef = {
       ]
     },
     {
+      "id": "academy.stage6",
+      "name": "Infrastructure Defense Drill",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "stage": "stage6"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage6.priorities",
+          "course": "defense",
+          "name": "Priorities under Pressure",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-bridge"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "interrupt"
+          ],
+          "trial": {
+            "goals": [
+              "interrupt"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "interrupt"
+            ],
+            "count": 2,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.stage6.ride-regroup",
+          "course": "resources",
+          "name": "Ride, Dismount, Regroup",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-pursuit"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage6.finite-arms",
+          "course": "resources",
+          "name": "Finite Arms Discipline",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-arms"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "pickup"
+          ],
+          "trial": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 2,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.stage6.retrieval-formation",
+          "course": "conversion",
+          "name": "Break the Retrieval Formation",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-formation"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "throw"
+          ],
+          "trial": {
+            "goals": [
+              "throw"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "throw"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.stage6-after",
+      "name": "Infrastructure Defense Drill: after the clear",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "complete": "stage6"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage6.direct-helper",
+          "course": "specialization",
+          "name": "Direct the Helper",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-bay"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "throw"
+          ],
+          "trial": {
+            "goals": [
+              "throw"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "throw"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage6.capture-marshal",
+          "course": "mastery",
+          "name": "Capture the Extraction Marshal",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-brandt-3"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        }
+      ]
+    },
+    {
       "id": "academy.lin-lan",
       "name": "Lin Lan: the circle",
       "credits": true,
@@ -138874,7 +142946,6 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "content": "story.stage6.price-of-leverage",
       "opens": "stage5",
       "whatsNew": [],
-      "status": "planned",
       "titleScreen": {
         "clip": "cine.stage6.title-loop",
         "still": "story.stage6.title-loop",
@@ -140715,6 +144786,400 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "unlock": {
         "kind": "complete",
         "branch": null
+      }
+    },
+    {
+      "id": "picture.keyart-s6",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "keyart-s6",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-brief",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-brief",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-rn01",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-rn01",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-rn02",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-rn02",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-rn03",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-rn03",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-rn04",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-rn04",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i00",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i00",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i01",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i02",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i03",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i04",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i05",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i05",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i06",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i06",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i07",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i07",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i08",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i08",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lc01",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lc01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lc02",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lc02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lc03",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lc03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lr01",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lr01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lr02",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lr02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lr03",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lr03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lr04",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lr04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.portrait-brandt",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "portrait-brandt",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.outfit-mountain-s6-default",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "outfit-mountain-s6-default",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.outfit-river-s6-default",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "outfit-river-s6-default",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.outfit-wind-s6-default",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "outfit-wind-s6-default",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.outfit-fire-s6-default",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "outfit-fire-s6-default",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage6.morning-of-renewal",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.stage6.morning-of-renewal",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage6.line-is-cut",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.stage6.line-is-cut",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage6.leverage-retained",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.stage6.leverage-retained",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.renewal-in-motion",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.renewal-in-motion:title",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.across-the-new-bridge",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.across-the-new-bridge:bridge",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.freight-spine",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.freight-spine:freight",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.recovery-order",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.recovery-order:a",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.leverage-retained",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.leverage-retained:ending",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.stage6-abandoned-instrument",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "stage6-abandoned-instrument",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.stage6-power-in-balance",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "stage6-power-in-balance",
+      "unlock": {
+        "kind": "branch",
+        "branch": "keep-the-current"
+      }
+    },
+    {
+      "id": "collection.stage6-old-helper",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "stage6-old-helper",
+      "unlock": {
+        "kind": "branch",
+        "branch": "every-helping-hand"
+      }
+    },
+    {
+      "id": "collection.stage6-renewal-cooperation",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "stage6-renewal-cooperation",
+      "unlock": {
+        "kind": "branch",
+        "branch": "keep-the-current",
+        "allBranches": [
+          "keep-the-current",
+          "every-helping-hand"
+        ]
       }
     }
   ],

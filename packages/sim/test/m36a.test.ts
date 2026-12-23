@@ -79,9 +79,10 @@ function ledgerOf(n: readonly number[]): S6Ledger {
 }
 
 describe('M36a the Stage 6 frame data', () => {
-  test('the stage file is planned, has no beats, the four village heroes and the five categories', () => {
-    expect(STAGE6.status).toBe('planned');
-    expect(STAGE6.beats).toEqual([]);
+  test('the stage file (available since M36e), the four village heroes and the five categories', () => {
+    // M36e: the beats are on the route and the stage is no longer planned.
+    expect(STAGE6.status).toBeUndefined();
+    expect(STAGE6.beats.length).toBe(14);
     expect(STAGE6.roster).toEqual(['mountain', 'river', 'wind', 'fire']);
     expect(STAGE6.guests).toEqual([]);
     expect(STAGE6.grade.categories.map((c) => [c.id, c.weight])).toEqual([
@@ -93,7 +94,7 @@ describe('M36a the Stage 6 frame data', () => {
     ]);
     expect(S6_RANKS).toEqual([90, 78, 65, 50]);
     expect(STAGE6.grade.cheat).toBe('none');
-    expect(RULES_VERSION).toBe('m36d');
+    expect(RULES_VERSION).toBe('m36e');
   });
 
   test('§35.3 ids in encoded order', () => {
@@ -528,13 +529,17 @@ describe('M36a the score and rank (§23, check 14)', () => {
     expect(g.lines.find((x) => x.id === 'infrastructure')!.points).toBe(20);
   });
 
-  test('Continued, Cheat-Assisted and Party Changed runs have no grade and no bonus', () => {
+  test('Cheat-Assisted and Party Changed runs have no grade and no bonus; Continued is ranked', () => {
     const r = newS6Record();
-    for (const k of ['continued', 'cheat', 'partyChanged'] as const) {
+    for (const k of ['cheat', 'partyChanged'] as const) {
       const g = stage6Grade(r, { ...CLEAN, branches: 2, [k]: true });
       expect(g.overall, k).toBe(NO_RANK);
       expect(g.bonus, k).toBe(0);
     }
+    // Guo 2026-12-23 (M36e): a continued run is ranked, as on every other stage.
+    const c = stage6Grade(r, { ...CLEAN, branches: 2, continued: true });
+    expect(c.overall).not.toBe(NO_RANK);
+    expect(c.bonus).toBe(5000);
   });
 
   test('the outcome enumeration: every reachable record grades in bounds, ranks S to D, inserts by record', () => {

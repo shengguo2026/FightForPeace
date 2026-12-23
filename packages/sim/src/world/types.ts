@@ -1355,6 +1355,38 @@ export interface RunJourney {
   mrd?: RunMedRoad;
   /** M36a: Stage 6's infrastructure ledger and records (absent elsewhere; written from M36e). */
   s6?: RunStage6;
+  /** M36e: Stage 6's route facts beside the record (absent elsewhere; lesson P2). */
+  s6r?: RunS6Route;
+}
+
+/**
+ * M36e (Stage 6 plan decisions 3, 6, 7 and 8): what the run keeps beside the Stage 6 record for
+ * the grade, the results, the checkpoints and the integrity paths. Encoded only on Stage 6.
+ */
+export interface RunS6Route {
+  /** The pursuit escorts that escaped (bit per gate); -1 before the ride ended. */
+  escorts: number;
+  /** Per player slot: the bike record after the ride (empty until it ends). */
+  bikes: { available: boolean; stability: number; parkedAt: number }[];
+  /** Hero-caused protected-property incident clusters of the beats left behind, and now. */
+  incidents: number;
+  live: number;
+  /** Corridor groups and technicians that had to wait, and emergency reroutes. */
+  waits: number;
+  reroutes: number;
+  /** Frames spent in optional branch beats (not active time). */
+  branchFrames: number;
+  /** Frames the heroes have stood at an exit that leaves a branch behind (the confirmation). */
+  leaving: number;
+  /** Per beat: the fixed placements already taken (bits 0–15 items, 16–23 provisions). */
+  taken: number[];
+  /** The beat where the host confirmed solo continuation (-1: never): Party Changed. */
+  party: number;
+  /** The beat where the second player rejoined at an anchor (-1: never). */
+  rejoin: number;
+  /** Frames played with one and with two heroes (the Archive's time per player count). */
+  solo: number;
+  coop: number;
 }
 
 /**

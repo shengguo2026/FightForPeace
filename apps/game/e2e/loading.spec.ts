@@ -15,13 +15,16 @@ async function open(page: Page) {
 /** Samples the screen every animation frame until the game shows a few frames of play. */
 async function watchStart(page: Page) {
   return page.evaluate(async () => {
-    const seen: { loading: boolean; percent: number; frame: number }[] = [];
+    // Pressed here, so the first sample is the first frame after Start.
+    document.querySelector<HTMLElement>('[data-testid="ready-start"]')!.click();
+    const seen: { loading: boolean; covered: boolean; percent: number; frame: number }[] = [];
     const start = performance.now();
     while (performance.now() - start < 120_000) {
       await new Promise((r) => requestAnimationFrame(r));
       const bar = document.querySelector('[data-testid="loading-bar"]');
       seen.push({
         loading: bar !== null,
+        covered: bar !== null || document.querySelector('[data-testid="loading-cover"]') !== null,
         percent: Number(bar?.getAttribute('aria-valuenow') ?? -1),
         frame: window.__ffp!.frame(),
       });
@@ -49,10 +52,14 @@ test('a stage start shows the loading screen, holds the run, then shows the game
   await page.getByTestId('intro-skip-all').click();
   await page.keyboard.press('Escape');
   await page.getByTestId('briefing-continue').click();
-  await page.getByTestId('ready-start').click();
+  await expect(page.getByTestId('ready-start')).toBeVisible();
   const seen = await watchStart(page);
   const loading = seen.filter((s) => s.loading);
   expect(loading.length).toBeGreaterThan(0);
+  // Guo 2026-12-23: from Start to the bar, the plain cover hides the unloaded scene (the
+  // placeholder floor and figures never flash).
+  const first = seen.findIndex((s) => s.loading);
+  expect(seen.slice(0, first).every((s) => s.covered)).toBe(true);
   await expect(page.getByTestId('loading-screen')).toBeHidden();
   // The run does not move while the loading screen shows.
   expect(new Set(loading.map((s) => s.frame)).size).toBe(1);

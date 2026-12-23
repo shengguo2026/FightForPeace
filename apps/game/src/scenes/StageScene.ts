@@ -884,6 +884,22 @@ export class StageScene extends Phaser.Scene {
         art.add(`h${r.slot}`);
         continue;
       }
+      // Guo 2026-12-23 (M36e): a hero whose ride is over stands beside the parked bike
+      // picture, not the grey placeholder bike.
+      if (
+        r.state === RiderState.Done &&
+        !horse &&
+        this.mountSprite(
+          1000 + f.id,
+          { sheet: 'prop.s2-bike-parked', cell: 0 },
+          fxToPixels(r.x),
+          fxToPixels(r.z),
+          scale,
+        )
+      ) {
+        mountKeep.add(1000 + f.id);
+        art.add(`h${r.slot}`);
+      }
       const down = r.state === RiderState.Crash || r.state === RiderState.Downed;
       const pos = {
         x: fxToPixels(r.x) - (r.state === RiderState.Done || down ? 110 : 0),
@@ -1373,7 +1389,10 @@ export class StageScene extends Phaser.Scene {
       prop(930 + i, 'prop.food', p.look, x, z - 6 + bob, 64);
     });
     if (beat.clue) prop(960, 'prop.barricade', 5, beat.clue.x, beat.clue.z, 130);
-    if (beat.evidence && run.evidence >= 1)
+    // Guo 2026-12-23 (M36e): the recovered order is taken when it is examined (Stage 6); the
+    // Stage 1 evidence crate stays where it lies.
+    const taken = run.evidence === 2 && STAGES[run.stage]?.id === 'stage6';
+    if (beat.evidence && run.evidence >= 1 && !taken)
       prop(961, 'prop.barricade', 4, beat.evidence.x, beat.evidence.z, 120);
     // Interactable spots glow softly until they are done.
     const glow = 0.35 + 0.25 * Math.abs(Math.sin(frame / 10));

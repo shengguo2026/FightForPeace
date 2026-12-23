@@ -29,6 +29,9 @@ import {
   MEDICINE_ROAD_BEAT_MUSIC,
   MEDICINE_ROAD_ROOM_AREA,
   medicineRoadAmbience,
+  STAGE6_ROOM_AREA,
+  stage6Ambience,
+  stage6BeatMusic,
   CASSIAN_PHASE_STATES,
   REEDWATER_BEAT_LINES,
   ACADEMY_MENU_MUSIC,
@@ -91,6 +94,24 @@ const MR_BRIEF = { cue: 'mus.medicine-road.dawn-dispatch', state: 'brief' };
 /** M36a: *Renewal in Motion* behind the Stage 6 entry on the stage select, and its briefing. */
 const S6_TITLE = { cue: 'mus.stage6.renewal-in-motion', state: 'title' };
 const S6_BRIEF = { cue: 'mus.stage6.renewal-in-motion', state: 'brief' };
+/**
+ * Guo 2026-12-23 (M36e): the briefing and readiness screens play the picked stage's own
+ * music (its briefing cue, or its opening theme where it has none). Before, every stage but
+ * Reedwater and the Medicine Road played the village title music there.
+ */
+export const STAGE_BRIEF_MUSIC: Readonly<Record<string, { cue: string; state: string }>> = {
+  stage1: { cue: 'mus.stage1.river-before-silence', state: 'title' },
+  stage2: { cue: 'mus.stage2.water-became-a-future', state: 'interlude' },
+  stage3: { cue: 'mus.stage3.silver-veins-in-morning-mist', state: 'title' },
+  stage4: { cue: 'mus.stage4.records-in-transit', state: 'brief' },
+  storm: { cue: 'mus.storm.rain-over-qinglan', state: 'brief' },
+  stage5: { cue: 'mus.stage5.before-the-bell', state: 'brief' },
+  reedwater: RW_BRIEF,
+  medicineroad: MR_BRIEF,
+  'medicine-road': MR_BRIEF,
+  stage6: S6_BRIEF,
+};
+const BRIEF_SCREENS: ReadonlySet<Screen> = new Set(['briefing', 'ready']);
 /** M36a: the Stage 6 briefing preview is open on the stage select. */
 export const stage6Preview = signal(false);
 
@@ -275,6 +296,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   // M33c (§34.6): Reedwater's case page, set-up and briefing play *Reedwater Before the Bell*.
   if (screen === 'stage' && c.storyStage === 'stage6')
     return stage6Preview.value ? S6_BRIEF : S6_TITLE;
+  const briefStage = c.menuStage ?? c.storyStage;
+  if (BRIEF_SCREENS.has(screen) && briefStage && STAGE_BRIEF_MUSIC[briefStage])
+    return STAGE_BRIEF_MUSIC[briefStage];
   if (screen !== 'game' && c.menuStage === 'reedwater' && MISSION_MENUS.has(screen))
     return RW_BRIEF;
   if (
@@ -297,6 +321,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'stage4') return beat ? stage4Music(c, beat.id) : null;
   // M32c: Stage 5's Warning Remembered.
   if (STAGES[run.stage]?.id === 'stage5') return beat ? stage5Music(c, beat.id) : null;
+  // M36e: Stage 6's *A Village Tested Again* (the M36a cue map, Brandt's phases).
+  if (STAGES[run.stage]?.id === 'stage6') return beat ? stage6Music(c, beat.id) : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;
@@ -369,6 +395,35 @@ export function medicineRoadMusic(
   return m;
 }
 
+/**
+ * M36e (M36a plan decision 8): Stage 6 by beat; in the Marshal Brandt's phase (sections B, C,
+ * D) and his custody (E); the results play *Leverage Retained*.
+ */
+export function stage6Music(
+  c: MusicContext,
+  beatId: string,
+): { cue: string; state: string } | null {
+  const w = c.world;
+  const boss = w.encounter?.boss;
+  const body = boss ? w.bodies.find((b) => b.id === boss.id) : undefined;
+  const custody =
+    !!boss &&
+    (boss.capture > 0 || body?.state === MoveState.Surrender || (!!body && body.health <= 0));
+  return stage6BeatMusic(beatId, {
+    ...(c.results ? { results: true } : {}),
+    ...(boss?.brandt && body ? { phase: boss.phase } : {}),
+    custody,
+  });
+}
+
+/** M36e: the Stage 6 area of the arena or corridor the world is in (null: none). */
+export function stage6Area(world: World): string | null {
+  const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
+  const corridor = world.pursuit ? CORRIDORS[world.pursuit.corridor]?.id : undefined;
+  const id = corridor ?? arena;
+  return id ? (STAGE6_ROOM_AREA[id] ?? null) : null;
+}
+
 /** M34d: the Medicine Road area of the arena or corridor the world is in (null: none). */
 export function medicineRoadArea(world: World): string | null {
   const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
@@ -429,6 +484,9 @@ export function ambienceFor(c: MusicContext): string | null {
   // M34d: the Medicine Road's beds by link.
   const mr = medicineRoadArea(c.world);
   if (mr) return medicineRoadAmbience(mr);
+  // M36e: Stage 6's beds by link.
+  const s6 = stage6Area(c.world);
+  if (s6) return stage6Ambience(s6);
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

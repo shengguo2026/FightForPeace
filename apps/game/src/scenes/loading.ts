@@ -2,7 +2,8 @@ import { signal } from '@preact/signals';
 
 /**
  * The loading screen (2026-12-20): the share of the run's pictures that has loaded (0 to 1)
- * while the loading screen shows, or null when the game is drawn. StageScene sets it; the
+ * while the loading screen shows, COVER while a new world loads before the bar is due, or
+ * null when the game is drawn. StageScene sets it; the
  * screen itself is ui/LoadingScreen.tsx. Every way into play (Story Mode, Chronicles,
  * Curated Missions, Remixes, Random Operations, the Academy, Free Practice, Move Preview,
  * a restart from a checkpoint, a resumed run) starts a new world, and every new world opens
@@ -16,6 +17,12 @@ export const SHOW_AFTER_MS = 150;
 export const MID_RUN_AFTER_MS = 250;
 /** Frames in a row with nothing loading and nothing missing before the game is shown. */
 export const CALM_FRAMES = 3;
+
+/**
+ * The loading screen's plain cover (no title, no bar): a new world is still loading but the
+ * bar is not due yet (SHOW_AFTER_MS).
+ */
+export const COVER = -1;
 
 /** What the scene reports each drawn frame. */
 export interface GateFrame {
@@ -89,7 +96,11 @@ export class LoadGate {
       this.holding = true;
       this.missingSince = -1;
       this.visible = now - this.since >= SHOW_AFTER_MS;
-      return this.visible ? this.progress : null;
+      // Guo 2026-12-23 (M36e): until the bar is due, a plain cover hides a scene that is still
+      // loading (its placeholder figures and floor flashed for a moment after Get Ready); a
+      // world whose pictures are all in memory is drawn at once.
+      if (this.visible) return this.progress;
+      return f.loading || f.missing ? COVER : null;
     }
     if (!f.missing) {
       this.holding = false;
