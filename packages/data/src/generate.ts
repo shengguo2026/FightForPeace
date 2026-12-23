@@ -3941,8 +3941,10 @@ function crewProblems(a: ArenaYaml): string[] {
     out.push(`${a.id}: an interior boundary needs the heavy gun`);
   for (const r of c.areas ?? [])
     if (r.wave >= a.waves.length) out.push(`${a.id}: area "${r.id}" names a missing wave`);
-  const areaIds = (c.areas ?? []).map((r) => r.id);
-  if (areaIds.join() !== S6_AREAS.slice(0, areaIds.length).join())
+  // M36e: a room may hold some of the three areas (the route splits them over E6 and E7),
+  // each known and in the line's order.
+  const areaAt = (c.areas ?? []).map((r) => S6_AREAS.indexOf(r.id as never));
+  if (areaAt.some((i, k) => i < 0 || (k > 0 && i <= areaAt[k - 1]!)))
     out.push(`${a.id}: the evacuation areas are calibration, charging and gate in order`);
   for (const r of c.robots ?? [])
     if (!holds.some((h) => h.kind === 'release' && h.id === r.look))

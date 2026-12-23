@@ -64,6 +64,22 @@ import {
   stage6Inputs,
   unpackS6Record,
 } from '../objectives/s6ledger';
+import {
+  enterStage6,
+  keepsStage6,
+  leaveStage6,
+  mergeS6Route,
+  newStage6Journey,
+  stage6BranchMet,
+  stage6ExitOpen,
+  stage6Measures,
+  stage6Result,
+  stage6RunGrade,
+  stage6RunInputs,
+  stepStage6,
+  withStage6,
+  type Stage6Result,
+} from './stage6';
 import { isObjective } from '../shared/m34';
 import {
   enterMedicine,
@@ -243,10 +259,13 @@ export function newJourney(def?: StageDef, picks: readonly number[] = []): RunJo
   if (def?.beats.some((b) => b.withdraw)) j.withdrawals = [];
   // M32b: Stage 5's ledgers and transition facts (absent elsewhere: hashes unchanged).
   if (def && keepsStage5(def)) j.s5 = newStage5(picks);
-  // M33b: Reedwater's Ledger, zones and custody (absent elsewhere: hashes unchanged).
-  if (def && keepsReedwater(def)) j.rw = newReedwater();
+  // M33b: Reedwater's Ledger, zones and custody (absent elsewhere: hashes unchanged). M36e:
+  // Stage 6's Marshal custody runs on the M33 systems without Reedwater's record.
+  if (def && keepsReedwater(def) && !keepsStage6(def)) j.rw = newReedwater();
   // M34d: the Medicine Road's run ledger and record (absent elsewhere: hashes unchanged).
   if (def && keepsMedicine(def)) Object.assign(j, newMedicineJourney(def));
+  // M36e: Stage 6's record and route facts (absent elsewhere: hashes unchanged).
+  if (def && keepsStage6(def)) Object.assign(j, newStage6Journey());
   return j;
 }
 
@@ -265,6 +284,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...(j.rw ? { rw: copyReedwater(j.rw) } : {}),
     ...withMedicine(j),
     ...(j.s6 ? { s6: copyRunStage6(j.s6) } : {}),
+    ...withStage6(j),
   };
 }
 
@@ -399,6 +419,11 @@ export function enterBeat(world: World, n: number, record = true): void {
     }
     // M34d: the last arena's convoy, gang and truck stay behind.
     delete world.m34;
+    // M36e: the last arena's district, crew and custody stay behind (the run record keeps them).
+    if (run.journey.s6r) {
+      delete world.m36;
+      delete world.m33;
+    }
   }
   const layout: StageLayout | null = beat.layout === 'mill' ? LAB_LAYOUT : null;
   world.environment = layout ? createEnvironment(layout) : emptyEnvironment();
@@ -485,6 +510,8 @@ function enterArena(world: World, beat: BeatDef): void {
   enterReedwater(world);
   // M34d: the convoy and gang systems, with the run record's Ledger, bikes and Luo.
   if (run.journey?.mr) enterMedicine(world, STAGES[run.stage]!);
+  // M36e: the district, crew and custody systems, with the Stage 6 run record.
+  if (run.journey?.s6r) enterStage6(world);
   const o = world.objectives;
   const defs = objectiveDefs(world);
   const j = run.journey;
@@ -584,9 +611,11 @@ function unpack(world: World): void {
  * Marek's capture when he was in it); a corridor beat adds its Response Record and the
  * intercept's outcome; a branch beat settles its outcome. Returns the branch outcome, or -1.
  */
-function leaveBeat(world: World): number {
+function leaveBeat(world: World, next = -1): number {
   const run = world.run!;
   const beat = beatOf(world)!;
+  // M36e: Stage 6's record, the ride's Yard state, a branch left behind.
+  leaveStage6(world, STAGES[run.stage]!, next);
   if (isCorridorBeat(beat)) {
     const p = world.pursuit;
     if (p) {
@@ -610,7 +639,11 @@ function leaveBeat(world: World): number {
   for (const h of heroes(world)) {
     const item = h.item !== 0 ? world.items.find((i) => i.id === h.item) : undefined;
     run.carry[h.slot] =
-      item && WEAPONS[item.def]?.id !== GREENHOUSE?.grenade.weapon && !isObjective(item.def)
+      item &&
+      WEAPONS[item.def]?.id !== GREENHOUSE?.grenade.weapon &&
+      !isObjective(item.def) &&
+      // M36e (§17.4): the heavy gun never leaves the apron.
+      WEAPONS[item.def]?.id !== 'm24-heavy-gun'
         ? { def: item.def, integrity: item.integrity, ammo: item.ammo }
         : null;
   }
@@ -651,6 +684,8 @@ export function branchMet(world: World, beat: BeatDef): boolean {
   if (!stage5BranchMet(world, beat)) return false;
   // M34d: the beacon lit, the parcel delivered.
   if (!medicineBranchMet(world)) return false;
+  // M36e: the microgrid stabilized, the three robots saved.
+  if (!stage6BranchMet(world, beat)) return false;
   const assets = world.greenhouse?.assets ?? [];
   return b.assets.every((name) => {
     const a = assets.find((x) => x.name === name);
@@ -789,6 +824,8 @@ export function restoreCheckpoint(world: World): void {
     // M36a: Stage 6's record never repairs, refills or improves (§22.2).
     if (now.s6 && back.s6) back.s6 = mergeRunStage6(back.s6, now.s6);
     else if (now.s6) back.s6 = copyRunStage6(now.s6);
+    // M36e: incidents, waits, bikes, escorts and taken placements never reverse.
+    if (now.s6r) back.s6r = mergeS6Route(back.s6r ?? now.s6r, now.s6r);
     run.journey = back;
   }
   run.capture = null;
@@ -885,7 +922,7 @@ export function stepRun(world: World): void {
       const half = Math.trunc(def.rules.transition / 2);
       if (t === half) {
         const next = nextBeat(world);
-        const outcome = leaveBeat(world);
+        const outcome = leaveBeat(world, next);
         enterBeat(world, next);
         // enterBeat starts a Walk (or a room's Locked) phase; the fade's second half runs.
         world.run!.resume = world.run!.phase;
@@ -963,6 +1000,9 @@ export function exitOpen(world: World): boolean {
   // M34d (Medicine Road §7): repairs, clearances and lights done, the truck parked, and no
   // case left Displaced.
   if (!medicineExitOpen(world)) return false;
+  // M36e (Stage 6): corridors safe, the courier captured, the loads recovered, the custody
+  // done, and a branch left behind only after the confirmation at the exit.
+  if (!stage6ExitOpen(world, STAGES[run.stage]!, beat, nextBeat(world))) return false;
   return true;
 }
 
@@ -1076,6 +1116,15 @@ export function stepRunLate(world: World): void {
   if (stepStage5(world)) takeSnapshot(world);
   stepReedwater(world);
   stepMedicine(world, STAGES[run.stage]!);
+  if (run.journey?.s6r) {
+    const b = def.beats[run.beat]!;
+    const atExit =
+      run.phase === RunPhase.Walk &&
+      isArenaBeat(b) &&
+      run.locksDone >= lockCount(b) &&
+      centreX(world) >= fx(b.width - def.rules.exitMargin);
+    stepStage6(world, def, atExit, nextBeat(world));
+  }
   countOutcomes(world);
   if (run.phase === RunPhase.Defeat || run.phase === RunPhase.Complete) return;
   for (const h of all)
@@ -1377,6 +1426,8 @@ export interface JourneyResult {
   reedwater?: ReedwaterLedgers;
   /** M34d (Medicine Road §24.1): the Delivery Report, Protective Duty and attribution. */
   medicine?: MedicineResult;
+  /** M36e (Stage 6 §23): assets with causes, optional results, cargo, loads, pressure, integrity. */
+  stage6?: Stage6Result;
 }
 
 export interface PreservationResult {
@@ -1832,10 +1883,16 @@ export function stageResults(world: World): StageResults | null {
   if (!run) return null;
   const def = STAGES[run.stage]!;
   const g = def.grade;
-  const inputs: GradeInput[] = g.categories.map((c) => {
-    const m = measure(c, run, def);
-    return { id: c.id, weight: c.weight, share: m.pct, value: m.value };
-  });
+  const c = world.cheats;
+  // M36e (Stage 6 §23): the five categories read the live record and the route's measures.
+  const cheat6 = c.marked || c.used !== 0 || c.session !== 0 || c.hero.some((x) => x !== 0);
+  const s6 = stage6RunInputs(run, cheat6);
+  const inputs: GradeInput[] = s6
+    ? s6.map((x) => ({ id: x.id, weight: x.weight, share: x.share, value: x.value }))
+    : g.categories.map((c) => {
+        const m = measure(c, run, def);
+        return { id: c.id, weight: c.weight, share: m.pct, value: m.value };
+      });
   // M25: the shared 100-point grade module (caps; Stage 3 adds condition caps and no grade
   // for Cheat-Assisted runs, which Stages 1 and 2 do not use).
   // M28: a rescue group in a capped ladder state lowers the rank (Stage 3 §22.2).
@@ -1866,7 +1923,12 @@ export function stageResults(world: World): StageResults | null {
   }
   // M34d (Medicine Road §18.3): the Ledger's caps, each with its cause.
   if (run.journey?.mr) conditions.push(...medicineRunCaps(run));
-  const result = grade100(g, inputs, conditions, g.cheat === 'none' && world.cheats.marked);
+  // M36e (§22.4, §23): Continued, Cheat-Assisted and Party Changed runs get no grade.
+  const m6 = stage6Measures(run, cheat6);
+  const noGrade = m6
+    ? m6.continued || m6.cheat || m6.partyChanged
+    : g.cheat === 'none' && world.cheats.marked;
+  const result = grade100(g, inputs, conditions, noGrade);
   const grades: Grade[] = result.lines;
   const { points, overall, capped } = result;
   const standard = world.playerHero.every((h, slot) => {
@@ -1874,7 +1936,7 @@ export function stageResults(world: World): StageResults | null {
     const base = defaultLoadout(kitOf({ team: 'hero', hero: h }));
     return !lo || lo.every((a, i) => a === base[i]);
   });
-  const c = world.cheats;
+  const grade6 = stage6RunGrade(run, cheat6);
   return {
     stage: def.id,
     difficulty: run.difficulty,
@@ -1883,7 +1945,8 @@ export function stageResults(world: World): StageResults | null {
     overall,
     points,
     capped,
-    score: runScore(run, def),
+    // M36e (§35.6): Stage 6 shows grade points × 1,000 (0 when unranked).
+    score: grade6 ? (noGrade ? 0 : grade6.score) : runScore(run, def),
     stats: { ...run.stats },
     continuesUsed: run.continuesUsed,
     workersTotal: run.workersTotal,
@@ -1919,6 +1982,9 @@ export function stageResults(world: World): StageResults | null {
           ...(run.journey.s5 ? { stage5: stage5Ledgers(run, def)! } : {}),
           ...(run.journey.rw ? { reedwater: reedwaterLedgers(run, def)! } : {}),
           ...(run.journey.mrd ? { medicine: medicineResult(run, def, heroes(world).length)! } : {}),
+          ...(run.journey.s6r
+            ? { stage6: stage6Result(world, run, cheat6, heroes(world).length)! }
+            : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),

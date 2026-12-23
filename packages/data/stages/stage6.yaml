@@ -1,14 +1,31 @@
-# Stage 6 · The Price of Leverage (Stage 6 spec 1.1 with the §35 production decisions; plan
-# docs/superpowers/plans/2026-12-16-m36a-stage6-frame.md, decision 11). M36a starts the file
-# with the frame only: the roster, the grade and the infrastructure ledger's data. It has no
-# beats and is `planned`, so the stage select shows it and cannot launch it; M36e adds the six
-# links and nine encounters (`encounters/stage6.yaml`) and makes it available.
+# Stage 6 · The Price of Leverage (Stage 6 spec 1.1 with the §35 production decisions). M36a
+# started the file with the frame (the roster, the grade and the infrastructure ledger's data);
+# M36e (plan docs/superpowers/plans/2026-12-16-m36e-stage6-stage-and-acceptance.md, decisions
+# 1–6) adds the six links, nine encounters, two branches and seven checkpoints, and the stage
+# becomes available (its gate is a Stage 5 canonical clear, progression.yaml `campaign`).
+#
+#   1 Renewal District Briefing   the interactive district walk (Tang and Yao at work)
+#   2 Modern Transport Bridge     E1 Open the Crossing (CP1 Bridge Response), E2 Hold the Bridge
+#                                 Controls (the courier escapes with the access device)
+#   3 Bridge exit, service road   the Courier Pursuit (CP2 Pursuit Launch, at its start: the
+#                                 three Pressure Gates and the on-foot fallback)
+#   4 Solar Service Yard          E3 False Maintenance, optional Keep the Current
+#   5 Charging and Logistics      E4 Break the Hijack (CP3 Solar Departure), E5 Secure the
+#     Concourse                   Freight Spine
+#   6 Robot Maintenance Bay       E6 Clear the Evacuation Line (CP4 Logistics Secured),
+#                                 optional Every Helping Hand, E7 Hold the Service Gate
+#   7 Recovery Terminal and       E8 Break the Extraction Line (CP5 Maintenance Secured), E9
+#     Village Perimeter           Preserve the Record (CP6 Recovery Interior Entry), the Marshal
+#                                 (CP7 Marshal Confrontation: Brandt, the reveal, custody)
+#
+# A checkpoint named after a link is taken as the heroes leave it (the next beat's start). The
+# branches are optional exit lanes (the upper half of the floor) and reconnect at the next
+# mandatory beat; leaving one before its goal is done needs a held confirmation at its exit.
 #
 # Loaded after every stage file of 0.35.2 and after the M36 Lab rooms (`STAGES_AFTER_M35`;
 # arena indices are encoded, lesson G1). Every number is a Combat Lab candidate (§34).
 id: stage6
 name: 'The Price of Leverage'
-status: planned
 # §21, §35.1: the four village heroes only; Lin Lan, Sheng Guo and Liang Zhen are never offered.
 roster: [mountain, river, wind, fire]
 continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
@@ -55,7 +72,167 @@ score:
   resolve: 1500
   forced: 800
   difficulty: [80, 100, 125, 150, 175]
-beats: []
+beats:
+  # --- Link 1 · Renewal District Briefing ---------------------------------------------------
+  - id: district-walk
+    name: 'Renewal District'
+    area: courtyard
+    width: 3360
+    heroX: 400
+    segment: 1
+    arena: s6-district-walk
+    objective: 'Walk the Renewal District to the bridge call'
+
+  # --- Link 2 · Modern Transport Bridge -----------------------------------------------------
+  - id: open-crossing
+    name: 'Open the Crossing'
+    area: bridge
+    width: 4800
+    heroX: 500
+    segment: 2
+    checkpoint: true
+    arena: s6-open-crossing
+    objective: 'Clear the three bridge corridors for the people crossing'
+
+  - id: bridge-controls
+    name: 'Hold the Bridge Controls'
+    area: bridge
+    width: 4800
+    heroX: 500
+    segment: 2
+    arena: s6-bridge-controls
+    storyClear: courier-escape
+    objective: 'Stop the three attempts on the bridge controls'
+
+  # --- Link 3 · Bridge exit and service road ------------------------------------------------
+  - id: courier-pursuit
+    name: 'The Courier Pursuit'
+    area: fields
+    width: 1920
+    segment: 3
+    checkpoint: true
+    corridor: pursuit-s6
+    objective: 'Press the courier at the three gates before he reaches the Yard'
+
+  # --- Link 4 · Solar Service Yard ----------------------------------------------------------
+  - id: false-maintenance
+    name: 'False Maintenance'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 4
+    arena: s6-false-maintenance
+    objective: 'Stop the sabotage on the solar network and capture the courier'
+    next: [keep-the-current, break-hijack]
+
+  - id: keep-the-current
+    name: 'Keep the Current'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 4
+    arena: s6-keep-the-current
+    objective: 'Isolate, reroute and balance the microgrid'
+    branch:
+      id: keep-the-current
+      name: 'Keep the Current'
+      artifact: power-in-balance
+      artifactName: 'Power in Balance'
+    next: [break-hijack]
+
+  # --- Link 5 · Charging and Logistics Concourse --------------------------------------------
+  - id: break-hijack
+    name: 'Break the Hijack'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 5
+    checkpoint: true
+    arena: s6-break-hijack
+    objective: 'Break the three override rigs in the Concourse'
+
+  - id: freight-spine
+    name: 'Secure the Freight Spine'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 5
+    arena: s6-freight-spine
+    storyClear: false-command
+    objective: 'Deny the firing positions and keep the marked cargo sealed'
+
+  # --- Link 6 · Robot Maintenance Bay -------------------------------------------------------
+  - id: evacuation-line
+    name: 'Clear the Evacuation Line'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 6
+    checkpoint: true
+    arena: s6-evacuation-line
+    objective: 'Clear the calibration floor and the charging aisle for the technicians'
+    next: [every-helping-hand, service-gate]
+
+  - id: every-helping-hand
+    name: 'Every Helping Hand'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 6
+    arena: s6-every-helping-hand
+    objective: 'Release the three robots and keep their routes clear'
+    branch:
+      id: every-helping-hand
+      name: 'Every Helping Hand'
+      artifact: old-helper
+      artifactName: 'Old Helper'
+    next: [service-gate]
+
+  - id: service-gate
+    name: 'Hold the Service Gate'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 6
+    arena: s6-service-gate
+    storyClear: trace-command
+    objective: 'Hold the service gate with Tieniu and the technicians'
+
+  # --- Link 7 · Recovery Terminal and Village Perimeter -------------------------------------
+  - id: extraction-line
+    name: 'Break the Extraction Line'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 7
+    checkpoint: true
+    arena: s6-extraction-line
+    objective: 'Keep the surveillance loads off the extraction truck'
+
+  - id: preserve-record
+    name: 'Preserve the Record'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 7
+    checkpoint: true
+    arena: s6-preserve-record
+    objective: 'Stop the three operations on the Terminal record'
+
+  - id: marshal
+    name: 'The Procurement Recovery Marshal'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    segment: 7
+    checkpoint: true
+    arena: s6-marshal
+    objective: 'Capture Hollis Brandt alive'
+    # Appears once Brandt is handed off; examining it ends the stage.
+    evidence:
+      x: 2300
+      z: 760
+      text: 'The recovered order: Deng Hao seals it for the Council.'
 # §7, §9, §11.2, §13, §14.1, §23 (plan decisions 1–3). Ids are stable (§35.3) and encoded in
 # this order: never reorder or rename.
 ledger:

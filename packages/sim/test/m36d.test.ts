@@ -101,7 +101,7 @@ const firearm = (w: World, id: string) =>
 
 describe('M36d data', () => {
   test('rules m36d; Brandt loads after every M36c kit; three phases, the shield, live custody', () => {
-    expect(RULES_VERSION).toBe('m36d');
+    expect(RULES_VERSION).toBe('m36e');
     const ids = ENEMIES.map((k) => k.id);
     for (const id of ['breacher', 'courier', 'gunner', 'recspec', 'striker'])
       expect(ids.indexOf('brandt'), id).toBeGreaterThan(ids.indexOf(id));

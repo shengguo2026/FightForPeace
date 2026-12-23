@@ -590,7 +590,16 @@ function stepCurrent(world: World, s: M36State, d: DistrictDef): void {
     m36Log(world, M36Event.Team);
   }
   const enc = world.encounter;
-  const teamDown = s.team && !!enc && enc.wave >= d.current.team && enc.waveIds.length === 0;
+  // M36e: a team member who surrendered is down too (found on the route: a surrendered
+  // technician stayed in the wave's ids and the branch could never be stabilized).
+  const teamDown =
+    s.team &&
+    !!enc &&
+    enc.wave >= d.current.team &&
+    enc.waveIds.every((id) => {
+      const f = world.bodies.find((b) => b.id === id);
+      return !f || f.ko || f.state === MoveState.Surrender;
+    });
   if (t3?.state === 2 && teamDown) {
     writeResult(world, CurrentResult.Stabilized);
     // The branch Gel (§25.2): only after success; never copied by FULLPANTRY.
