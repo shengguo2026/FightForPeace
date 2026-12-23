@@ -1,11 +1,11 @@
 # Fight for Peace — Curated Mission 3: The Vanishing Survey Specification
 
-**Version:** 1.0 approved  
-**Date:** 2026-11-02  
-**Package:** `curated.vanishing_survey`  
+**Version:** 1.1 approved (production decisions of 2026-12-19 added in §34)  
+**Date:** 2026-11-02, updated 2026-12-23  
+**Package:** `curated.vanishing-survey` (1.1: the data id is used everywhere, §34.8)  
 **Timeline:** After Stage 6 and before Stage 7  
-**Status:** Approved on 2026-11-02; fresh builder review passed; implementation planning has not begun  
-**Implementation planning:** Not started; remains a separate future activity  
+**Status:** Approved on 2026-11-02; production decisions VS-1 to VS-25 approved on 2026-12-19 (review 27) and added in §34; builder review 28 and the M37a to M37d plans written on 2026-12-23  
+**Implementation planning:** `docs/superpowers/plans/2026-12-23-m37a-vanishing-survey-frame.md` to `…-m37d-vanishing-survey-mission.md`  
 
 ## 1. Intent and authority
 
@@ -555,3 +555,79 @@ Implementation planning begins only after a separate explicit request.
 Fresh builder review was completed on 2026-11-02. Ten material consistency clarifications were reviewed and approved: counted cross-link advancement; verified-decoy locking; authoritative mark resolution and time debits; Manifest Forger sleeve legality; unrelated-container classification; cumulative specialist progression; Ivo's one-shot Last Cable and Final Appraisal transitions; controlling localized title; Terminal Recovery Bay eligibility; and cable-cart versus crane authority.
 
 The final follow-up review returned **nothing important left**. The specification was approved on 2026-11-02. Implementation planning has not begun.
+
+## 34. Production decisions of 2026-12-19
+
+Review 27 (`docs/review/27-vanishing-survey-production-readiness.md`) proposed twenty-five production decisions (VS-1 to VS-25). Guo accepted all of them unchanged on 2026-12-19, including the Salvage Pry Bar of VS-3 (not the Tire Iron alternative). They are folded in here at the start of M37 and control where they are more specific than §1–§33. None of them changes the story, the canonical outcome, the five links, the eight encounters, the evidence, custody and condition ladders, the advance rule, the boss, the branches or the grade.
+
+### 34.1 Who can play and what they wear (VS-1, VS-2)
+
+- §5 and §20 are extended: Lin Lan is offered once she is unlocked (Reedwater), through the shared `heroOffered` rule, exactly as in *Storm over Qinglan* and *The Medicine Road*. The package's `heroes.pool` gains `lin-lan`.
+- §31 coverage becomes **5 solo heroes and 10 unique pairs**.
+- Young Sheng Guo and Liang Zhen stay out of the mission. Because Academy Free Practice opens the M37 Combat Lab rooms, they get the new tool and inspection sheets (§34.2).
+- The mission is played in the **Stage 3 outfit**, base selectable, as Stages 4 to 6. The only new outfit picture is the earned colourway preview (§34.6).
+
+### 34.2 Tools, inspection and pickups (VS-3, VS-4, VS-7)
+
+- Every playable look (eleven) gets five new sheets: **`TRIPOD`** and **`TRIPOD-WALK`** (both hands on the folded tripod at a low slant, only the legs alternate), **`PRYBAR`** and **`PRYBAR-WALK`** (the bar in the right hand, the near arm swings), and **`INSPECT`** (crouch and point, turn a latch, compare a blank reference card, press the recovery tag, the open-palm mark, the raised hand to the partner). The case is never drawn on an `INSPECT` sheet; the game draws it at the hands' anchor.
+- **Looks.** The Surveyor's Tripod is a folded aluminium survey tripod about shoulder high, three grey telescoping legs strapped with a black band, a flat brass head plate, rubber feet, no instrument. The Salvage Pry Bar is a flat steel bar about an arm long with a split curved claw, a chisel end and a black taped grip. Neither looks like the Stage 4 Tire Iron or a staff.
+- **Pickup rule (lesson T3).** §4 and §24 are read as follows: the four provisions are eaten by walking over them when they help and left otherwise. The Tripod and the Pry Bar are taken only with Grab (`J`). Genuine cases and decoys are never picked up by a hero (§9); they are worked only through Inspect, Mark and Tag.
+
+### 34.3 Cases, identifiers and carriers (VS-5, VS-6)
+
+- **No picture carries a serial.** Every case has a blank serial plate; the three-character serial and the controlled reference picture exist only in the Evidence Tray, drawn by the game. In the world, identity rests on silhouette and size, seal shape, and handle and latch layout; a colour band is a supplement only (§28).
+- **Genuine items.** Sensor A: square slate-teal shell, round seal, two side handles, two front latches, one white band. Sensor B: the same size with rounded corners, hexagonal seal, one top handle, a central latch, two white bands. Sensor C: taller upright shell, triangular seal, top handle and side strap, side latches, a white chevron. Hazard-Map Archive: long and flat (about an arm long), sand-grey, a round seal at each end, a shoulder strap. Route-Survey Tablet: briefcase-slim, charcoal with a teal edge, recessed handle, diagonal seal strip across one corner, flush latches.
+- **Decoys** copy the colours of the item they imitate exactly and change two or three shapes (twelve designs: six of the sensor family, three of the Archive, three of the Tablet). **Unrelated containers**: a ribbed blue produce crate and a dented paint tin on an ordinary shelf. The Council **recovery tag** is a white strap with a green clasp and a small open triangle.
+- **§7 identifiers, read for production.** Each candidate's evidence is five fields: silhouette, seal, handles, latches and serial (the serial plate the forgers copy). A genuine item matches all five; every decoy differs on at least two shape fields; a decoy the Manifest Forger may sleeve differs on at least three, so two remain visible (§15.2).
+- **Carriers (VS-6).** A carried case is Unknown while it moves: the game shows its marker above the carrier (Unknown, or the item's icon once verified). The carry sheets draw two shells only, a compact case and the long case; when the case is dropped or set down the game swaps in its own sprite at the same size. The Tablet is never carried by a carrier.
+
+### 34.4 Ivo, Escape Pressure and the grade (VS-8, VS-9)
+
+- **§18.2 read for production.** Ivo's disarm knocks the hero's tool to the floor. He picks up **only a Pry Bar**; a disarmed Tripod lands on the floor and stays reachable for anyone. In *Final Appraisal* he fights with the Pry Bar if he holds one, otherwise unarmed.
+- **§22 completed.** The up to three Escape Pressure incidents of *The Last Cable* count once each in **Custody and Recovery Efficiency** and are listed on the results screen. They are **not** route or Station incidents for the S rule.
+- The Tablet's condition can never change (never carried, immune in Phase 1), so its 5 integrity points are fixed; a test shows Scuffed and Damaged are unreachable for it.
+
+### 34.5 People, names and looks (VS-13, VS-14, VS-15, VS-22)
+
+- **Names.** Civil engineer **Wen Shuyi** (温淑仪), 54, hazard-monitoring lead of the depot (briefing, radio portrait; stands only). Council survey technician **Pan Yue** (潘悦), 31, who collects tagged cases at each safe transition and guides the market evacuation. The region **Cuiling** (翠岭): **Cuiling Regional Civil-Works Depot** (翠岭区域市政工程站, *Regionaler Bauhof Cuiling*) and the **Old Cuiling Cableway** (翠岭旧索道, *Alte Seilbahn Cuiling*). Deng Hao assesses Ivo; the Reedwater Council officer takes him. German keeps Chinese names in pinyin.
+- **Looks.** As approved on the Part A anchors (Pictures `APPROVED_VARIANTS.md`, *The Vanishing Survey*): Ivo's model sheet and states (#001, #006), the ring lineup (#002), the Cuiling cast (#003), the cases (#004), the tools (#005), the vehicles (#007) and the style frame (#008). The salvage ring shares one sign, a magenta ribbon on the left forearm, in dusty khaki, bark brown and stone grey; ring-owned salvage carries a magenta spray-paint ring. Season: late summer after the rains; pre-dawn at the Depot, morning in the Yard, late morning at the market, midday on the Incline, afternoon in the Station, sunset at the end.
+- **Civilians.** Six market people, two per terrace group: lower, a vegetable vendor and an old tool tinker; central, a customer with a basket and a young stallholder; upper, a porter with a shoulder pole and a traveller with a backpack. Each walks out on their own walk; they have no Health and are never shown hurt. Pan Yue walks in at each cleared safe transition, lifts each tagged case, carries it out and waves the market groups along. The handoff is short and skippable with the transition.
+- **Ordinary hostiles.** Each role at Resolve 0 surrenders and sits in group custody where it is until the room ends; they leave on their flee run or with the Council officer. Only Ivo uses the custody pipeline (restraint, Deng Hao's assessment, handoff).
+
+### 34.6 Media (VS-10, VS-11, VS-12, VS-17, VS-21, VS-25)
+
+- **Pictures.** 236 pictures in `codex_prompts_vanishing_survey.md` on Pictures `main`; the approved "Use" file of each entry is the one imported.
+- **Title loop (VS-10, §28.1 changed).** **VS-F01**, the empty Old Cuiling Cableway at first light after rain, is the only clip. It loops behind the case page in the Mission Hub and behind the briefing menu. *Lines That Protect* is a **still sequence** of three start/end pairs with no people (the emptied depot rack, the manifest table with five case outlines, the route traced on a blank map), about 21 s, skippable.
+- **Story (VS-11).** 22 story pictures: *Lines That Protect* (3 pairs), the briefing backdrop (the depot office, no people), *Every Line Restored* (4 pairs: Ivo in custody with Deng Hao and the officer, the cases loaded into the Council survey van, a sensor reinstalled on the slope, the market reopened at evening) and seven inserts (I01 all five cases in custody; I02 a Scuffed or Damaged case on the service bench, still working; I03 a market stall being repaired, for any Disturbed or Damaged property; I04 the digital Atlas, every clear; I05 the Warning Bench calibration layer; I06 the margin folios; I07 the restored physical Atlas). No still shows a playable hero; the game lays the selected heroes' portraits and lines over them.
+- **Music (VS-12).** Five generations for the six §29 cues: M01 *The Missing Measure*; M02 *False Consignment* and *Market of Many Hands* as one piece in two parts; M03 *Above the Old Cable* in two parts (the Incline, then the Station's *Sorting Hall* and *Seal the Lift*) at the same key and tempo; M04 *The Broker's Last Lift* (the three layers of §18 plus the custody; the approved standalone 04A–04E files may replace any section that cuts more cleanly); M05 *Every Line Restored*. Stingers are cut from them. B minor for the mission, F-sharp minor for the boss, D major at the end. The *Lines That Must Remain* family joins `docs/production/campaign_music_direction.md`.
+- **Movement coverage (VS-21).** Walks and flee runs for all six ring roles; the carriers' compact and long carry walks; the Rigger's haul walk; Ivo's walks with the case, with the Pry Bar, unarmed and escorted; walks for Pan Yue (also carrying a case) and the six market people; the four-frame cable-car loop. Wen Shuyi stands at the Depot only; the Council van and the ring's truck appear only in stills.
+- **Riding a cart (VS-20).** The cable car is drawn with a separate front panel, so a hero's existing idle shows from the waist up inside it. No new hero sheet.
+- **Colourway (VS-17).** The first S records *Survey Line Patrol* as a profile fact; the Wardrobe shows it as an earned **Coming soon** preview (four heroes and Lin) until outfits become wearable (campaign decision 6). §23 is read this way.
+- **Sound (VS-25).** Sound effects and the ambience beds (depot hum, yard and tram depot, market murmur without words, incline wind and cable hum, the empty station) are coded recipes. Inspection, mark, wrong-mark correction, tag, custody, advance, specialist, tool, Case Guard, cart, crane and lift sounds are distinct and captioned and never reveal a case's identity before inspection.
+
+### 34.7 Stable ids (VS-16, VS-18)
+
+- Kits `ivo` (boss `ivo-serrin`), `decoycarrier`, `salvbrawler`, `hookrunner`, `eqguard`, `caserigger`, `forger`. Weapons `surveyor-tripod` and `salvage-pry-bar` (the M24 `m24-pry-bar` stays a Lab placeholder). Folders `environments/vanishingsurvey/`, `story/vanishingsurvey/`, `music/vanishingsurvey/`; the `-VS-` prefix for NPCs, props, UI, vehicles and story shots. The display names Salvage Brawler, Hook Runner and Equipment Guard stay as written here; they are different people from the older Pass Brawler, Hook Looter, Canal Runner and Wagon Guard.
+- Provisions `terrace-vegetable-bun`, `mineral-barley-tea`, `dried-fruit-seed-bar`, `survey-crew-lunchbox`.
+- Objective items `survey-case`, instances `case.sensor-a`, `case.sensor-b`, `case.sensor-c`, `case.hazard-archive`, `case.survey-tablet`; decoys `decoy.<link>-<n>` (`decoy.depot-1`, `decoy.yard-1` …); the Terminal Recovery Bay `bay.vanishing-survey.terminal`.
+- Branches `branch.vanishing-survey.warning-bench` and `branch.vanishing-survey.routes-in-the-margin`; Museum `museum.vanishing-survey.hazard-atlas`, `.calibration-bench`, `.margin-folios`, `.atlas-restoration`; cinematics `cine.vanishing-survey.lines-that-protect`, `cine.vanishing-survey.every-line-restored`, `cine.vanishing-survey.title-loop`.
+
+### 34.8 Package and the expanded-modes spec (VS-16)
+
+The package id is **`curated.vanishing-survey`** everywhere (the spelling of `missions.yaml`); §1 and §30 are read with it. The expanded-modes specification uses the approved titles 消失的勘测资料 and *Die verschwundene Vermessung*.
+
+### 34.9 Academy, Guide and the builder review (VS-19, VS-23)
+
+- M37 adds the package `academy.vanishing-survey` on the M35 course tags: the five lessons of §26 open with the mission, *Break the Broker's Escape* after a clear, in the M37 Lab rooms. One prop sheet of six synthetic training cases (plain orange training shells with their own seal and handle shapes, never a mission design). The *Survey Recovery Operations* Guide card and its pause entry come with the mission.
+- Builder review: `docs/review/28-vanishing-survey-builder-review.md`.
+
+### 34.10 Milestones (VS-24)
+
+All the media is made and approved before M37 starts, so the order of the four parts follows what each needs from the one before.
+
+| Part | Version | Contents |
+|---|---|---|
+| **M37a** Mission frame | 0.37.0 | §34 folded in; the manifest, evidence, custody and condition records, the civilians, property and Escape Pressure records and the Survey Recovery Grade as tested data; Lin in the pool; the case page with VS-F01, the briefing, both still sequences and the inserts; the five cues and the stingers; the coded sounds and ambience beds; the Phase A scale check on the A3 anchors; strings |
+| **M37b** Evidence and custody | 0.37.1 | the cases, decoys and unrelated containers, the Evidence Tray, inspect, mark, tag, carriers, item advances and the Terminal Recovery Bay, the Tripod and the Pry Bar with their walks, `INSPECT` for all eleven looks, the provisions, in the Combat Lab |
+| **M37c** Salvage ring, machinery and Ivo | 0.37.2 | the six roles and the two specialists, formations and caps, carts, cranes, shutters, counterweights and the lift, the market evacuation, Property Care, ordinary custody, Ivo's three phases, *Final Appraisal* and his live custody, in the Combat Lab |
+| **M37d** The mission and acceptance | 0.37.3 | the five links, eight encounters, two branches, five checkpoints, the live grade, results, achievements, rewards and the colourway preview, environments, key art, the Atlas and Museum, the Guide, `academy.vanishing-survey`, Highlights, cheats; acceptance against §31 (5 solo heroes, 10 pairs) |

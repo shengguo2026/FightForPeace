@@ -114,3 +114,7 @@ The file names follow lesson D4's pattern for a mission. Every walk, run, flee, 
 ## 7 · Decision
 
 **Accepted.** Guo approved all twenty-five recommendations, VS-1 to VS-25, unchanged on 2026-12-19, including the Pry Bar in VS-3 (not the Tire Iron alternative) and the four sub-milestones M37a to M37d of VS-24 as they stand in the roadmap (about 10 weeks). Guo makes all the media first (every picture, the VS-F01 clip and the five music cues, each reviewed and approved by Claude); implementation does not start until every M37 media file is delivered and approved, and Guo then starts M37. At the start of M37 the decisions are folded into the specification as version 1.1 (a new §34 *Production decisions*), the builder review (VS-23, review 28) is written, and the M37a to M37d plans follow.
+
+**Folded in (2026-12-23).** At the start of M37 the decisions became spec 1.1 §34, the builder review is
+`docs/review/28-vanishing-survey-builder-review.md`, and the plans are
+`docs/superpowers/plans/2026-12-23-m37a-vanishing-survey-frame.md` to `2026-12-23-m37d-vanishing-survey-mission.md`.
