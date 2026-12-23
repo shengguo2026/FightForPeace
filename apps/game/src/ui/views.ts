@@ -73,6 +73,7 @@ import {
   unpackMedLedger,
   S6_ASSETS,
   assetCondition,
+  stage6Confirming,
   unpackS6Record,
 } from '@ffp/sim';
 import {
@@ -823,6 +824,11 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     const kind = interactionFor(world, h);
     if (kind !== ChannelKind.None) prompts.push({ slot, text: holdText(kind), progress: -1 });
   }
+  // M36e (plan decision 3): leaving an unfinished Stage 6 side task is confirmed by staying at
+  // the exit; the bar shows how far the confirmation has run.
+  const leaving = stage6Confirming(world);
+  if (leaving > 0 && !prompts.some((p) => p.slot === 0))
+    prompts.push({ slot: 0, text: t('m36e.leaveBranch' as TextId), progress: leaving / 100 });
   const e = run.event;
   const age = world.frame - e.frame;
   let story = '';

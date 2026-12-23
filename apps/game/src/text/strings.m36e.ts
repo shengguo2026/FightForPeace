@@ -56,6 +56,8 @@ export const M36E_EN = {
   'm22.chapter.morning-of-renewal': 'Morning of Renewal',
   'm22.chapter.line-is-cut': 'The Line Is Cut',
   'm22.chapter.leverage-retained': 'Leverage Retained',
+  'm36e.leaveBranch': 'Leaving the side task unfinished: stay at the exit to confirm',
+  'm36e.continueSolo': 'Continue alone (Party Changed: no rank)',
   'guide.infrastructure.title': 'Infrastructure Defense Operations',
   'guide.infrastructure.body':
     'Each asset is Protected, Functional or on Emergency Bypass: a hostile operation that finishes moves it one step down, and nothing else ever does. A warning ring marks an operation: hit the operator to stop it. Finite arms run dry and never refill. Bikes stay stowed while a weapon is in hand. A helper robot supports you on its route but never completes an objective. Side tasks are optional and never needed for an S.',
@@ -271,6 +273,8 @@ export const M36E_ZH: Catalog = {
   'm22.chapter.morning-of-renewal': '新生之晨',
   'm22.chapter.line-is-cut': '线已切断',
   'm22.chapter.leverage-retained': '筹码在握',
+  'm36e.leaveBranch': '支线尚未完成就要离开：在出口停留以确认',
+  'm36e.continueSolo': '独自继续（队伍变动：不评级）',
   'guide.infrastructure.title': '基础设施防卫行动',
   'guide.infrastructure.body':
     '每项设施分为“受保护”“可运行”“应急旁路”三级：敌方行动得逞会让它降一级，此外任何事都不会降级。警示圈标出正在进行的行动：击中操作者即可打断。有限的弹药用完就没有了。手持武器时摩托会收起。辅助机器人会沿路线支援，但从不替你完成目标。支线任务可选，评 S 也不需要它们。',
@@ -476,6 +480,8 @@ export const M36E_DE: Catalog = {
   'm22.chapter.morning-of-renewal': 'Morgen der Erneuerung',
   'm22.chapter.line-is-cut': 'Die Leitung ist gekappt',
   'm22.chapter.leverage-retained': 'Das Druckmittel bleibt',
+  'm36e.leaveBranch': 'Nebenaufgabe unfertig verlassen: am Ausgang bleiben, um zu bestätigen',
+  'm36e.continueSolo': 'Allein weiter (Gruppe geändert: keine Wertung)',
   'guide.infrastructure.title': 'Einsätze zum Schutz der Infrastruktur',
   'guide.infrastructure.body':
     'Jede Anlage ist Geschützt, Funktionsfähig oder im Notbetrieb: Nur ein gelungener feindlicher Eingriff setzt sie eine Stufe herab, sonst nichts. Ein Warnring zeigt einen Eingriff: Trefft den Ausführenden, um ihn zu stoppen. Begrenzte Waffen werden leer und nie nachgefüllt. Mit einer Waffe in der Hand bleibt das Motorrad verstaut. Ein Hilfsroboter unterstützt auf seiner Route, erfüllt aber nie ein Ziel. Nebenaufgaben sind freiwillig und für ein S nie nötig.',

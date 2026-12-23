@@ -1165,3 +1165,29 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (Guo, M36d test):** the Courier turned light walking in, dark fighting and light again when beaten. His approved walk sheet was drawn about 65 % lighter than his idle, his hit and custody sheet about 20 % and his attack about 8 %. Fixing only the walk was not enough: Guo still saw him change when beaten.
 - **Fix:** the Stage 6 import matches the walk, attack and hit sheets' colours to the idle's (mean and spread per channel); the drawings are unchanged and the manifest notes the edit.
 - **Rule:** when importing a role's sheets, compare their average colour with the idle, not only their height.
+
+### AM6 · A Lab-only overlay can hold a story run
+
+- **What happened:** *The Line Is Cut* holds the game clock until its stills end. In M36d only the Lab could reach
+  Brandt, so the hold was checked from the Lab's Stage 6 screen; in the stage the same hold would wait for a screen
+  that might not be mounted.
+- **Fix:** the reveal screen is mounted with the overlay in every mode, and the story run is covered by the
+  browser test path.
+- **Rule:** when a Lab feature pauses the simulation, check where its release is drawn before the feature reaches
+  a story run.
+
+### AM7 · A surrendered enemy can still count as standing
+
+- **What happened:** the bot could never finish *Keep the Current*: one technician of the interruption team
+  surrendered and stayed in the wave's ids, so "the team is down" was never true.
+- **Fix:** the team check treats surrendered members as down.
+- **Rule:** a "wave beaten" check counts knocked-out, surrendered and removed bodies alike.
+
+### AM8 · A two-word data line can trip the key-name lint
+
+- **What happened:** the courier objective began "Press the courier…", and the prompt lint (no key or button
+  names) refused "press".
+- **Fix:** the objective reads "Put pressure on the courier…".
+- **Rule:** write player-facing verbs that cannot be read as an input instruction (press, hold, tap) only where
+  they are one.
+

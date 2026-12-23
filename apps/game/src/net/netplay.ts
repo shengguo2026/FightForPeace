@@ -33,6 +33,7 @@ import {
   heroOf,
   rulesHash,
   STAGES,
+  confirmSoloContinuation,
 } from '@ffp/sim';
 import type { NetDriver } from '../game';
 import type { Shell } from '../shell/shell';
@@ -859,6 +860,25 @@ export class NetPlay {
     const partner = heroOf(w, 1 - lock.slot);
     const mine = heroOf(w, lock.slot);
     return HEROES[partner?.hero ?? -1]?.id === 'young-sheng-guo' && !!mine?.ext?.support;
+  }
+
+  /**
+   * M36e (Stage 6 §22.4, plan decision 7): the host may continue a Stage 6 run alone while the
+   * partner is missing; that marks the run **Party Changed** at once (no rank, Credits,
+   * achievements or rewards; canon, access and catalogue stay). A rejoin never restores it.
+   */
+  soloOffered(): boolean {
+    const lock = this.lock;
+    const w = this.shell.session.world;
+    if (!lock || !lock.authority || !lock.partnerAbsent) return false;
+    const r = w.run;
+    return !!r && STAGES[r.stage]?.id === 'stage6' && (r.journey?.s6r?.party ?? 0) < 0;
+  }
+
+  continueSolo(): void {
+    if (!this.soloOffered()) return;
+    confirmSoloContinuation(this.shell.session.world);
+    this.refreshView();
   }
 
   /** M32c: Take Sheng's place (accepted; control passes at the next safe moment). */
