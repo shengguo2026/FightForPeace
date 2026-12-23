@@ -1,4 +1,4 @@
-import { loadingScreen } from '../scenes/loading';
+import { COVER, loadingScreen } from '../scenes/loading';
 import { t } from '../text/i18n';
 
 /**
@@ -9,6 +9,20 @@ import { t } from '../text/i18n';
 export function LoadingScreen({ visible }: { visible: () => boolean }) {
   const share = loadingScreen.value;
   if (share === null || !visible()) return null;
+  // Guo 2026-12-23 (M36e): the plain cover before the bar is due (no placeholder flash).
+  if (share === COVER)
+    return (
+      <div
+        data-testid="loading-cover"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 50,
+          background: 'radial-gradient(ellipse at center, #1a1d25 0%, #0b0d12 70%)',
+          pointerEvents: 'none',
+        }}
+      />
+    );
   const percent = Math.round(share * 100);
   return (
     <div

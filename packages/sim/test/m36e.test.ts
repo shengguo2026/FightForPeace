@@ -267,7 +267,7 @@ describe('M36e checkpoints and restore (§22.2)', () => {
 });
 
 describe('M36e grade and integrity (§22.4, §23)', () => {
-  test('ranked from the live record; Continued, Cheat-Assisted and Party Changed unranked', () => {
+  test('ranked from the live record (Continued too); Cheat-Assisted and Party Changed unranked', () => {
     const w = world(['wind']);
     play(w, done);
     expect(done(w)).toBe(true);
@@ -290,12 +290,12 @@ describe('M36e grade and integrity (§22.4, §23)', () => {
     expect(r.score).toBe(r.points * 1000);
     expect(r.journey!.stage6!.bonus).toBe(5000);
     expect(r.journey!.stage6!.integrity).toBe('standard');
-    // A continue: Continued (no grade, no bonus).
+    // A continue: Continued, ranked like every other stage (Guo 2026-12-23).
     w.run!.continuesUsed = 1;
     r = stageResults(w)!;
-    expect(r.overall).toBe('-');
+    expect(r.overall).not.toBe('-');
     expect(r.journey!.stage6!.integrity).toBe('continued');
-    expect(r.journey!.stage6!.bonus).toBe(0);
+    expect(r.journey!.stage6!.bonus).toBe(5000);
     w.run!.continuesUsed = 0;
     // The host confirms solo continuation: Party Changed at once; a rejoin never restores it.
     confirmSoloContinuation(w);

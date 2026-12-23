@@ -1,3 +1,4 @@
+import { COVER, loadingScreen } from '../scenes/loading';
 import { signal } from '@preact/signals';
 import {
   DEFAULT_GAMEPAD,
@@ -301,6 +302,11 @@ export class Shell {
   }
 
   go(screen: Screen): void {
+    // Guo 2026-12-23 (M36e): from a menu into play, the loading cover goes up at once, so the
+    // frame before the new world's first draw never shows the old scene; the stage scene
+    // takes it down on its first frame when every picture is already in memory.
+    if (LIVE.has(screen) && !LIVE.has(this.screen.value) && screen !== 'lab')
+      loadingScreen.value = COVER;
     this.screen.value = screen;
     // The Lab's panels (F1) belong to the Lab: lessons, previews and stages start clean.
     if (screen !== 'lab') this.lab.visible.value = false;

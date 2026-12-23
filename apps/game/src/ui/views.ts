@@ -925,6 +925,11 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       grade: g.grade,
     })),
     overall: r.overall,
+    ...(r.stage === 'stage6' &&
+    r.journey?.stage6 &&
+    (r.journey.stage6.integrity === 'cheat' || r.journey.stage6.integrity === 'party')
+      ? { rankNote: t(`m36e.integrity.${r.journey.stage6.integrity}` as TextId) }
+      : {}),
     points: r.points,
     capped: r.capped ? dt(`grade.${r.capped}`, r.capped) : null,
     score: r.score,

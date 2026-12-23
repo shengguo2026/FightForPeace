@@ -505,6 +505,13 @@ export function ResultsOverlay({
                 {r.overall}
               </td>
             </tr>
+            {r.rankNote ? (
+              <tr>
+                <td colSpan={3} data-testid="results-rank-note" style={{ color: '#ffd27a' }}>
+                  {r.rankNote}
+                </td>
+              </tr>
+            ) : null}
           </tbody>
         </table>
         <div data-testid="results-points" style={{ fontSize: '17px' }}>

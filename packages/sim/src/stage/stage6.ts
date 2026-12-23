@@ -13,7 +13,8 @@
  *   a branch left unfinished or declined needs a short confirmation at the exit (§10.2, §12.2),
  *   and it writes the branch's second result (*Emergency Isolation Used*, *Robot Losses*).
  * - The grade's measures (§23), the results' report and the integrity classes (§22.4):
- *   Continued, Cheat-Assisted and Party Changed runs get no grade, no bonus and no awards.
+ *   Cheat-Assisted and Party Changed runs get no grade, no bonus and no awards (Guo 2026-12-23:
+ *   a continued run is ranked, as on every other stage).
  * - No Story Highlights (§31): nothing here detects or records one.
  */
 import { fx } from '../math/fixed';

@@ -310,6 +310,8 @@ export interface ResultsView {
   startBeat: number;
   grades: { label: string; value: string; grade: string }[];
   overall: string;
+  /** M36e (Guo 2026-12-23): why the run has no overall rank (Continued, Cheat-Assisted…). */
+  rankNote?: string;
   lines: string[];
   /** M11: the 100-point total, the capping category, the run score and the loadout. */
   points: number;

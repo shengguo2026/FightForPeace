@@ -142,7 +142,8 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
   // catalogue and mandatory records only, like a Cheat-Assisted one (no Credits, achievements,
   // rank rewards or records).
   const integrity = r.journey?.stage6?.integrity;
-  const suppressed = r.cheatAssisted || (integrity !== undefined && integrity !== 'standard');
+  // Guo 2026-12-23 (M36e): a continued Stage 6 run is ranked and paid like any other stage's.
+  const suppressed = r.cheatAssisted || integrity === 'cheat' || integrity === 'party';
   const line = (id: string, amount: number, ref?: string) => {
     if (amount > 0) out.lines.push({ id, amount, ref, suppressed });
   };

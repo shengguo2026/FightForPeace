@@ -1923,11 +1923,10 @@ export function stageResults(world: World): StageResults | null {
   }
   // M34d (Medicine Road §18.3): the Ledger's caps, each with its cause.
   if (run.journey?.mr) conditions.push(...medicineRunCaps(run));
-  // M36e (§22.4, §23): Continued, Cheat-Assisted and Party Changed runs get no grade.
+  // M36e (§22.4, §23): Cheat-Assisted and Party Changed runs get no grade (Guo 2026-12-23: a
+  // continued run is ranked, as on every other stage).
   const m6 = stage6Measures(run, cheat6);
-  const noGrade = m6
-    ? m6.continued || m6.cheat || m6.partyChanged
-    : g.cheat === 'none' && world.cheats.marked;
+  const noGrade = m6 ? m6.cheat || m6.partyChanged : g.cheat === 'none' && world.cheats.marked;
   const result = grade100(g, inputs, conditions, noGrade);
   const grades: Grade[] = result.lines;
   const { points, overall, capped } = result;

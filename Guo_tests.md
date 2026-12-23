@@ -3724,7 +3724,7 @@ Open `http://localhost:5173/` for the game (your profile needs a Stage 5 clear) 
 11. **Apron (CP6):** *Break the Extraction Line*: keep the three surveillance loads off the truck; the heavy gun can be used here but is never carried into the next room.
 12. **Terminal (CP7) and Brandt:** *Preserve the Record*, then Brandt. In Phase 3 *The Line Is Cut* plays while the fight waits (Skip shows the recap). Capture him alive and examine the recovered order: *Leverage Retained* plays with the pictures your record earned (for example *The microgrid stayed stable* only if you finished *Keep the Current*), then the results.
 13. **Results:** five grades (Combat Mastery, Infrastructure Protection, Emergency Response, Tactical Discipline, Hero and Team Resilience), the rank, the score (grade points × 1,000), *The five assets* with what happened to each, *Protective duty* (side tasks, cargo, loads, Pressure Gates, bikes, Collateral Care, the line about Tomas, the side-task bonus, *Standard run: ranked*). **Back to the village** works.
-14. **Defeat and Continue:** lose to Brandt and continue: the fight restarts from CP7 with the same food and weapons; the results then say *Continued: story and catalogue only, no rank* and no Credits or achievements are paid.
+14. **Defeat and Continue:** lose to Brandt and continue: the fight restarts from CP7 with the same food and weapons; the results show the rank and say *Continued: ranked*, as on the other stages (Guo 2026-12-23).
 15. **Cheats:** start a run with any Elder's Secret: the results say *Cheat-Assisted*; *SAFEPASSAGE* reads *Not Applicable in This Stage*. With *FULLPANTRY*, the bridge has a second Greenhouse Vegetable Wrap, but Brandt's room still has only one Balanced Village Meal.
 16. **Rewards:** after an eligible clear, Collection and Records shows the Stage 6 achievements with their gold medallions; an A gives the bridge-and-sun emblem, an S the *Guardian of the Renewal* title.
 17. **Village Store:** Wardrobe shows the *Infrastructure Emergency-Response Outfit* and the *Village Renewal Festival Attire* for each of the four heroes as Coming soon, with their pictures.
@@ -3749,4 +3749,5 @@ Pull the branch again (`git pull origin claude/project-thread-vh9737`, then `pnp
 6. **The run to the gate:** in Phase 3 his legs move while he runs for the gate.
 7. **After the capture:** the officer and Deng Hao walk him out; he faces the way he walks and stays with them.
 8. **The recovered order:** once it is examined it is gone from the ground.
-
+9. **Rank after a Continue:** lose to Brandt once, continue and finish: the results show an overall rank and *Continued: ranked*, and Credits are paid. A run with an Elder's Secret still shows "–" with *Cheat-Assisted: story and catalogue only, no rank* under it.
+10. **No placeholder flash:** close the dev server, start `pnpm dev` again, open the game and start any stage: after Get Ready the screen goes straight to the dark loading screen (or the stage), never the grey placeholder floor and figures.

@@ -167,7 +167,7 @@ M36e puts the M36b to M36d systems on the route and finishes the stage:
   - the restore invariants;
   - provisions per profile;
   - the grade from the live record against the M36a table;
-  - Party Changed, Continued and Cheat-Assisted unranked;
+  - Party Changed and Cheat-Assisted unranked (Continued ranked, Guo 2026-12-23);
   - the heavy-gun boundary;
   - the fixed escape.
 - **`packages/sim/test/m36e-sweep.test.ts`:** four solo heroes and six pairs (bot, Medium), deterministic.
@@ -210,7 +210,8 @@ M36e puts the M36b to M36d systems on the route and finishes the stage:
 3. **Heavy gun.** It never leaves the apron (it is not carried between beats), so it never reaches the boss arena.
 4. **Bikes.** The surviving bikes and stopped escorts are recorded from the pursuit; riding in the forecourt is not
    offered (mounted play stays optional, §33.2).
-5. **Score and integrity.** Score = grade points × 1,000 (0 when unranked). Continued, Cheat-Assisted and Party
+5. **Score and integrity.** Score = grade points × 1,000 (0 when unranked). Guo 2026-12-23: a continued run is ranked
+   and paid as on every other stage (the spec's §22.4 is amended). Cheat-Assisted and Party
    Changed runs get no grade; the settlement suppresses Credits, achievements, records and rank rewards for all
    three. Party Changed is marked when the Wi-Fi host chooses *Continue alone* from the pause menu while the partner
    is missing; a rejoin never restores eligibility.

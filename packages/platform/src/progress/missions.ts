@@ -554,7 +554,7 @@ export function grantRankRewards(p: Profile, id: string, results: StageResults):
   if (results.cheatAssisted) return rewards;
   // M36e (Stage 6 §24.3): a Continued or Party Changed Stage 6 run has no rank to reward.
   const integrity = results.journey?.stage6?.integrity;
-  if (integrity !== undefined && integrity !== 'standard') return rewards;
+  if (integrity === 'cheat' || integrity === 'party') return rewards;
   const rank = results.overall;
   const got = p.progress.progress[`rewards:${id}`] ?? [];
   for (const r of MISSION_REWARDS[id] ?? []) {

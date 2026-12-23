@@ -704,7 +704,8 @@ export interface Stage6Grade extends GradeOutcome {
  */
 export function stage6Grade(r: S6Record, m: S6Measures): Stage6Grade {
   const rules: GradeRules = { ranks: S6_RANKS, caps: [] };
-  const noGrade = m.continued || m.cheat || m.partyChanged;
+  // Guo 2026-12-23 (M36e): a continued run is ranked, as on every other stage.
+  const noGrade = m.cheat || m.partyChanged;
   const g = grade100(rules, stage6Inputs(r, m), [], noGrade);
   const branches = Math.max(0, Math.min(2, m.branches));
   return {

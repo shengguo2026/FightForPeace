@@ -47,7 +47,7 @@ its evidence and closes the conditions of `26-stage6-builder-review.md` checks 6
 | Tomas's escape never blamed on the player | `stage6Result.tomas` is canon; results line *His departure was never in the heroes' hands* |
 | The Compact is never named early | `tests/lint/m36e-text.test.ts` and the M36a–d text tests |
 | No optional or co-op gate on S, canon, progress or mandatory records | the grade reads the five assets and the categories only (M36a); achievements need no co-op (`m36e` platform test) |
-| No cheat rewards | settlement suppresses Credits, achievements, records and rank rewards for Cheat-Assisted, Continued and Party Changed (`packages/platform/test/m36e.test.ts`) |
+| No cheat rewards | settlement suppresses Credits, achievements, records and rank rewards for Cheat-Assisted and Party Changed (Guo 2026-12-23: a continued run is ranked and paid, as on every other stage) (`packages/platform/test/m36e.test.ts`) |
 | No Story Highlights | the Stage 6 results have no Highlights section and the stage engine records none (`m36e.test.ts` solo route) |
 | No save, replay or import duplication | Suspend uses the M32c transactional record (consumed on resume); `tests/release` manifest and migration tests |
 | Accessibility settings never change the simulation | presentation-only settings (M32c/M36a); the world hash ignores them |

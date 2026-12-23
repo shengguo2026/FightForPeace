@@ -206,9 +206,15 @@ describe('M36e achievements (§24.1)', () => {
     expect(achievementMet(p, ach('systems-in-harmony'), ok)).toBe(true);
   });
 
-  test('a first eligible clear pays; Continued, Party Changed and Cheat-Assisted keep only access', () => {
+  test('a first eligible clear pays (Continued too); Party Changed and Cheat-Assisted keep only access', () => {
+    // Guo 2026-12-23: a continued run is ranked and paid like any other stage's.
+    {
+      const p = atStage6();
+      const s = settleRun(p, report(results({ continuesUsed: 1 }, { integrity: 'continued' })), 10);
+      expect(s.lines.some((l) => !l.suppressed && l.amount > 0)).toBe(true);
+      expect(p.progress.records[STAGE6]).toBeDefined();
+    }
     for (const [integrity, over] of [
-      ['continued', { continuesUsed: 1, overall: '-' }],
       ['party', { overall: '-' }],
       ['cheat', { cheatAssisted: true, overall: '-' }],
     ] as const) {

@@ -529,13 +529,17 @@ describe('M36a the score and rank (§23, check 14)', () => {
     expect(g.lines.find((x) => x.id === 'infrastructure')!.points).toBe(20);
   });
 
-  test('Continued, Cheat-Assisted and Party Changed runs have no grade and no bonus', () => {
+  test('Cheat-Assisted and Party Changed runs have no grade and no bonus; Continued is ranked', () => {
     const r = newS6Record();
-    for (const k of ['continued', 'cheat', 'partyChanged'] as const) {
+    for (const k of ['cheat', 'partyChanged'] as const) {
       const g = stage6Grade(r, { ...CLEAN, branches: 2, [k]: true });
       expect(g.overall, k).toBe(NO_RANK);
       expect(g.bonus, k).toBe(0);
     }
+    // Guo 2026-12-23 (M36e): a continued run is ranked, as on every other stage.
+    const c = stage6Grade(r, { ...CLEAN, branches: 2, continued: true });
+    expect(c.overall).not.toBe(NO_RANK);
+    expect(c.bonus).toBe(5000);
   });
 
   test('the outcome enumeration: every reachable record grades in bounds, ranks S to D, inserts by record', () => {
