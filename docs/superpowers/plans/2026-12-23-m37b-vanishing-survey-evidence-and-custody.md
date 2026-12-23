@@ -54,6 +54,34 @@ actor and the Decoy Carrier before the rest of the salvage ring uses them (M37c)
    drop, an exit and a relocation), *Rough Transfer*, *The Bay* (an item at count two), *Tripod and Pry Bar*, each
    solo and co-op.
 
+### As built (2026-12-23)
+
+10. **Cases are positions, not items.** A candidate lives in `world.m37.cases` (where it lies, who carries it,
+    its kept inspection and tag progress); heroes can never hold one because it is not an M34b item at all, so no
+    item rule needs an exception. Grab/Interact beside it starts its hold; beside an unrelated container it says
+    "Not a survey case".
+11. **Hold numbers.** `HoldKind` 10–14 were taken by Stage 6, so Inspect, Mark and Tag are 15, 16 and 17
+    (appended). Holds: inspect 84 frames, mark 24, tag 60, a stopped carrier job rests 240 frames; one pressure event
+    solo, two in co-op (`vanishingsurvey.yaml` `holds`).
+12. **The Mark choice.** After the inspection the hero stays in a two-choice state: Left picks Genuine, Right
+    Decoy, Interact confirms (the 24-frame mark), Guard, Jump, Attack, up or down step back without writing.
+13. **Co-op conflicts by step order.** The simulation steps heroes by slot, so the lower slot's first valid write
+    wins; the other hero is told "Your partner is working this case" (the record refuses a second mark anyway).
+14. **The reference copy.** The Depot exercise's genuine case is `reference: true`: its evidence and mark are kept
+    on the case, never in the record (§7, untimed and ungraded).
+15. **Relocations write `relocate`.** The M37a authority list has a `relocate` event (custody stays Hostile, no
+    advance), so a relocation is recorded rather than silent; the case then waits at its slot and leaves by the
+    relocation's `then` exit.
+16. **The Council handoff** of every tagged case happens when the room is cleared (`canon` source); Pan Yue walks it
+    in M37c.
+17. **The Pry Bar's guard** is a `guard: {costPercent: 70}` on a temporary melee weapon (the generator's guard check
+    now allows it); the Decoy Carrier has no attacks (`carries: survey-case` allows an attack-less profile).
+18. **Art.** The genuine cases and the closed tag are cut out of the opaque model sheet `PROP-VS-CASES` and keyed;
+    with the wear sheets, the Bay and the twelve decoys they sit on one 6 x 5 sheet (`prop.vs-cases`), each fitted to
+    its drawn width (Sensor A 100 px, the Archive 195 px, from the Decoy Carrier's hands). Line-up:
+    `docs/art/m37b-lineup.png`. Lin Lan's tool sheets read 0.82–0.85 of her idle at its scale and are refitted (the
+    only look beyond ±3 % apart from Wind's base tripod and walks and Liang Zhen's tripod).
+
 ## Tests
 
 - `packages/sim/test/m37b.test.ts`: the holds write only through `applyVs`; a hero cannot pick up a case; co-op
@@ -64,9 +92,9 @@ actor and the Decoy Carrier before the rest of the salvage ring uses them (M37c)
 
 ## Tasks
 
-- [ ] Survey-case item class and the three holds; the Evidence Tray.
-- [ ] Decoy Carrier with pickup, carry, drop, Rough Transfer.
-- [ ] Exits, relocations, advances, the Terminal Recovery Bay.
-- [ ] Tripod and Pry Bar; tagged uses.
-- [ ] 55 hero sheets, the case, decoy, tool and provision art; scale check.
-- [ ] Lab rooms; tests; rules `m37b`, version 0.37.1, `Guo_tests.md` M37b.
+- [x] Survey-case item class and the three holds; the Evidence Tray.
+- [x] Decoy Carrier with pickup, carry, drop, Rough Transfer.
+- [x] Exits, relocations, advances, the Terminal Recovery Bay.
+- [x] Tripod and Pry Bar; tagged uses.
+- [x] 55 hero sheets, the case, decoy, tool and provision art; scale check.
+- [x] Lab rooms; tests; rules `m37b`, version 0.37.1, `Guo_tests.md` M37b.

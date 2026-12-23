@@ -45,6 +45,13 @@ export const HoldKind = {
   /** M36c (Stage 6 §17.4, §12.2): the heavy gun's disposal clamp; a civilian robot's release. */
   Clamp: 13,
   Release: 14,
+  /**
+   * M37b (The Vanishing Survey §8, §9): inspecting a case, the mark confirm and the recovery
+   * tag (plan decision 2 named 10–12, already taken by M36b: appended here instead).
+   */
+  Inspect: 15,
+  Mark: 16,
+  Tag: 17,
 } as const;
 
 /** Objective events for the HUD, captions and tests (the last one is kept). Never renumber. */

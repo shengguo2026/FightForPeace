@@ -63883,6 +63883,79 @@ export const ENEMY_DATA: readonly HeroDef[] = [
     ],
     "recipes": [],
     "art": "brandt"
+  },
+  {
+    "id": "decoycarrier",
+    "name": "Decoy Carrier",
+    "bodyWidth": 64,
+    "tags": [],
+    "actions": [
+      {
+        "id": "decoycarrier-shove",
+        "name": "Shove Aside",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          3
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 10,
+        "hitbox": {
+          "x": 5120,
+          "w": 23040,
+          "y": 35840,
+          "h": 28160,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 10,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 4,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 4,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "enemy.decoycarrier.pose.standing.decoycarrier-shove"
+      }
+    ],
+    "recipes": [],
+    "art": "decoycarrier"
   }
 ];
 
@@ -77614,6 +77687,49 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
         }
       ]
     }
+  },
+  {
+    "role": "pressure",
+    "health": 220,
+    "walkX": 973,
+    "walkZ": 666,
+    "perception": 6,
+    "ring": 92160,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 9,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 1,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 12,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 22,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "carries": "survey-case",
+    "boss": null
   }
 ];
 
@@ -77961,7 +78077,8 @@ export const ENEMY_VARIANTS: Readonly<Record<string, readonly (readonly [string,
       4
     ]
   ],
-  "brandt": []
+  "brandt": [],
+  "decoycarrier": []
 };
 
 export const WEAPON_DATA: readonly WeaponDef[] = [
@@ -99088,6 +99205,1910 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
         "tags": [],
         "links": [],
         "pose": "weapon.village-meal.pose.weaponThrow.village-meal-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "dried-fruit-seed-bar",
+    "name": "Dried-Fruit Seed Bar",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 0,
+      "meter": 40,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "dried-fruit-seed-bar-toss",
+        "name": "Dried-Fruit Seed Bar Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.dried-fruit-seed-bar.pose.weaponThrow.dried-fruit-seed-bar-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "mineral-barley-tea",
+    "name": "Mineral Barley Tea",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 0,
+      "defense": 40,
+      "meter": 0,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "mineral-barley-tea-toss",
+        "name": "Mineral Barley Tea Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.mineral-barley-tea.pose.weaponThrow.mineral-barley-tea-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "salvage-pry-bar",
+    "name": "Salvage Pry Bar",
+    "class": "temporaryMelee",
+    "hands": 1,
+    "debris": "none",
+    "melee": true,
+    "integrity": {
+      "deflect": 4,
+      "max": 150,
+      "worn": 95,
+      "critical": 38,
+      "hit": 5,
+      "guard": 3,
+      "clash": 7,
+      "throw": 18
+    },
+    "gripResistance": 45,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 7,
+    "hazardDestructible": false,
+    "guardCostPercent": 70,
+    "throw": {
+      "speed": 3328,
+      "lift": 512,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [
+      "ring-crate"
+    ],
+    "redirects": [],
+    "bossOnly": false,
+    "never": [
+      "civilian",
+      "custody",
+      "protected"
+    ],
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "prybar-hook",
+        "name": "Claw Hook",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 35840,
+          "h": 23040,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 40,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "weapon.salvage-pry-bar.pose.standing.prybar-hook"
+      },
+      {
+        "id": "prybar-lever",
+        "name": "Lever Down",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 32000,
+          "y": 23040,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 54,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 14,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 55,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "weapon.salvage-pry-bar.pose.standing.prybar-lever"
+      },
+      {
+        "id": "prybar-push",
+        "name": "Flat-End Push",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 10,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 33280,
+          "h": 25600,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.salvage-pry-bar.pose.standing.prybar-push"
+      },
+      {
+        "id": "prybar-pull",
+        "name": "Claw Pull",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 7680,
+          "w": 33280,
+          "y": 25600,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 24,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 50,
+        "breakPower": 16,
+        "pull": 1536,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.salvage-pry-bar.pose.standing.prybar-pull"
+      },
+      {
+        "id": "prybar-rise",
+        "name": "Rising Pry",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 3,
+        "startup": 10,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 30720,
+          "h": 46080,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 30,
+          "push": 384,
+          "lift": 3584,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 30,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "weapon.salvage-pry-bar.pose.standing.prybar-rise"
+      },
+      {
+        "id": "prybar-low",
+        "name": "Low Bar Sweep",
+        "category": "low",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 33280,
+          "y": 0,
+          "h": 20480,
+          "depth": 10240
+        },
+        "hurtbox": "low",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 768,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 18,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 40,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "weapon.salvage-pry-bar.pose.low.prybar-low"
+      },
+      {
+        "id": "prybar-air",
+        "name": "Dropping Claw",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 11,
+        "landing": true,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": -2560,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 12,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 2,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.salvage-pry-bar.pose.aerial.prybar-air"
+      },
+      {
+        "id": "prybar-ground",
+        "name": "Bar Pin",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 2560,
+          "w": 35840,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "weapon.salvage-pry-bar.pose.ground.prybar-ground"
+      },
+      {
+        "id": "prybar-throw",
+        "name": "Pry Bar Throw",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          1
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 0,
+          "w": 23040,
+          "y": 28160,
+          "h": 12800,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1536,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 50,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.salvage-pry-bar.pose.weaponThrow.prybar-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "survey-crew-lunchbox",
+    "name": "Survey Crew Lunchbox",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 150,
+      "defense": 25,
+      "meter": 20,
+      "eat": 50,
+      "pantry": false
+    },
+    "actions": [
+      {
+        "id": "survey-crew-lunchbox-toss",
+        "name": "Survey Crew Lunchbox Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.survey-crew-lunchbox.pose.weaponThrow.survey-crew-lunchbox-toss"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "surveyor-tripod",
+    "name": "Surveyor's Tripod",
+    "class": "temporaryMelee",
+    "hands": 2,
+    "debris": "none",
+    "melee": true,
+    "integrity": {
+      "deflect": 4,
+      "max": 100,
+      "worn": 60,
+      "critical": 25,
+      "hit": 6,
+      "guard": 4,
+      "clash": 10,
+      "throw": 20
+    },
+    "gripResistance": 35,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 8,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 3584,
+      "lift": 256,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": true,
+      "counterReturnable": false,
+      "strikeDeflectable": true,
+      "catchable": false
+    },
+    "opens": [
+      "light-shutter"
+    ],
+    "redirects": [],
+    "bossOnly": false,
+    "never": [
+      "civilian",
+      "custody",
+      "protected"
+    ],
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": null,
+    "actions": [
+      {
+        "id": "tripod-reach",
+        "name": "Head-Plate Reach",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 7680,
+          "w": 48640,
+          "y": 38400,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 1280,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "weapon.surveyor-tripod.pose.standing.tripod-reach"
+      },
+      {
+        "id": "tripod-brace",
+        "name": "Barrier Brace",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          5
+        ],
+        "recovery": 17,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 3840,
+          "w": 43520,
+          "y": 25600,
+          "h": 38400,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 24,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "impact",
+          "wallBounce"
+        ],
+        "links": [],
+        "pose": "weapon.surveyor-tripod.pose.standing.tripod-brace"
+      },
+      {
+        "id": "tripod-push",
+        "name": "Long Plate Push",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 11,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 7680,
+          "w": 52480,
+          "y": 35840,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 24,
+          "push": 2816,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 10,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.surveyor-tripod.pose.standing.tripod-push"
+      },
+      {
+        "id": "tripod-retreat",
+        "name": "Retreating Brace",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 2,
+        "startup": 9,
+        "active": [
+          5
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 5120,
+          "w": 46080,
+          "y": 0,
+          "h": 51200,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": -768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.surveyor-tripod.pose.standing.tripod-retreat"
+      },
+      {
+        "id": "tripod-rise",
+        "name": "Rising Brace",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 3,
+        "startup": 10,
+        "active": [
+          5
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 40960,
+          "y": 33280,
+          "h": 48640,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 30,
+          "push": 384,
+          "lift": 3584,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 30,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "weapon.surveyor-tripod.pose.standing.tripod-rise"
+      },
+      {
+        "id": "tripod-low",
+        "name": "Wake-Up Sweep",
+        "category": "low",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 10,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 48640,
+          "y": 0,
+          "h": 20480,
+          "depth": 10752
+        },
+        "hurtbox": "low",
+        "damage": 38,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1024,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 18,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "weapon.surveyor-tripod.pose.low.tripod-low"
+      },
+      {
+        "id": "tripod-air",
+        "name": "Falling Plate",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          4
+        ],
+        "recovery": 10,
+        "landing": true,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 43520,
+          "y": -2560,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.surveyor-tripod.pose.aerial.tripod-air"
+      },
+      {
+        "id": "tripod-ground",
+        "name": "Grounded Hook",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 17,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 2560,
+          "w": 47360,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "weapon.surveyor-tripod.pose.ground.tripod-ground"
+      },
+      {
+        "id": "tripod-dash",
+        "name": "Running Brace",
+        "category": "dash",
+        "context": "dash",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          5
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 3840,
+          "w": 47360,
+          "y": 28160,
+          "h": 30720,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 24,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 1,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 1536,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "impact"
+        ],
+        "links": [],
+        "pose": "weapon.surveyor-tripod.pose.dash.tripod-dash"
+      },
+      {
+        "id": "tripod-throw",
+        "name": "Tripod Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          1
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 0,
+          "w": 30720,
+          "y": 30720,
+          "h": 10240,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 45,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1536,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.surveyor-tripod.pose.weaponThrow.tripod-throw"
+      }
+    ],
+    "affinity": []
+  },
+  {
+    "id": "terrace-vegetable-bun",
+    "name": "Terrace Vegetable Bun",
+    "class": "provision",
+    "hands": 1,
+    "debris": "none",
+    "melee": false,
+    "integrity": {
+      "deflect": 0,
+      "max": 10,
+      "worn": 8,
+      "critical": 4,
+      "hit": 0,
+      "guard": 0,
+      "clash": 0,
+      "throw": 0
+    },
+    "gripResistance": 10,
+    "ammo": 0,
+    "fire": {
+      "defenseCost": 0
+    },
+    "pickup": 6,
+    "hazardDestructible": false,
+    "guardCostPercent": 100,
+    "throw": {
+      "speed": 2048,
+      "lift": 1280,
+      "consumed": false,
+      "blockable": true,
+      "exactDeflectable": false,
+      "counterReturnable": false,
+      "strikeDeflectable": false,
+      "catchable": false
+    },
+    "opens": [],
+    "redirects": [],
+    "bossOnly": false,
+    "restrict": {
+      "jump": false,
+      "grab": false,
+      "mount": false,
+      "carry": false,
+      "speed": 100
+    },
+    "heat": null,
+    "blast": null,
+    "provision": {
+      "health": 140,
+      "defense": 0,
+      "meter": 0,
+      "eat": 30
+    },
+    "actions": [
+      {
+        "id": "terrace-vegetable-bun-toss",
+        "name": "Terrace Vegetable Bun Toss",
+        "category": "weaponThrow",
+        "context": "weaponThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          1
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 7680,
+          "y": 23040,
+          "h": 7680,
+          "depth": 6656
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "weapon.terrace-vegetable-bun.pose.weaponThrow.terrace-vegetable-bun-toss"
       }
     ],
     "affinity": []
@@ -131023,6 +133044,707 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "scenery": null,
     "objectives": null,
     "grade": null
+  },
+  {
+    "id": "lab-m37-depot",
+    "name": "M37 Lab: Depot Exercise",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2900,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 0,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 0,
+          "reference": true,
+          "x": 1100,
+          "z": 820,
+          "drop": {
+            "x": 1100,
+            "z": 820
+          },
+          "exit": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 0,
+          "reference": false,
+          "x": 1450,
+          "z": 820,
+          "drop": {
+            "x": 1450,
+            "z": 820
+          },
+          "exit": -1
+        }
+      ],
+      "slots": [],
+      "containers": [
+        {
+          "kind": "crate",
+          "x": 1800,
+          "z": 780
+        },
+        {
+          "kind": "tin",
+          "x": 2000,
+          "z": 780
+        }
+      ],
+      "exits": [],
+      "pickup": 90,
+      "bay": null,
+      "preset": []
+    }
+  },
+  {
+    "id": "lab-m37-read",
+    "name": "M37 Lab: Read the Cases",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 400,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3350,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 1,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 0,
+          "reference": false,
+          "x": 900,
+          "z": 780,
+          "drop": {
+            "x": 900,
+            "z": 780
+          },
+          "exit": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 1,
+          "reference": false,
+          "x": 1150,
+          "z": 900,
+          "drop": {
+            "x": 1150,
+            "z": 900
+          },
+          "exit": -1
+        },
+        {
+          "kind": "item",
+          "index": 1,
+          "reference": false,
+          "x": 1400,
+          "z": 780,
+          "drop": {
+            "x": 1400,
+            "z": 780
+          },
+          "exit": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 3,
+          "reference": false,
+          "x": 1650,
+          "z": 900,
+          "drop": {
+            "x": 1650,
+            "z": 900
+          },
+          "exit": -1
+        },
+        {
+          "kind": "item",
+          "index": 2,
+          "reference": false,
+          "x": 1900,
+          "z": 780,
+          "drop": {
+            "x": 1900,
+            "z": 780
+          },
+          "exit": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 5,
+          "reference": false,
+          "x": 2150,
+          "z": 900,
+          "drop": {
+            "x": 2150,
+            "z": 900
+          },
+          "exit": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 2,
+          "reference": false,
+          "x": 2400,
+          "z": 780,
+          "drop": {
+            "x": 2400,
+            "z": 780
+          },
+          "exit": -1
+        }
+      ],
+      "slots": [],
+      "containers": [],
+      "exits": [],
+      "pickup": 90,
+      "bay": null,
+      "preset": []
+    }
+  },
+  {
+    "id": "lab-m37-carrier",
+    "name": "M37 Lab: Stop the Carrier",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2200,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 2600,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 2400,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 1,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 0,
+          "reference": false,
+          "x": 1300,
+          "z": 800,
+          "drop": {
+            "x": 1500,
+            "z": 860
+          },
+          "exit": 1
+        },
+        {
+          "kind": "decoy",
+          "index": 1,
+          "reference": false,
+          "x": 1600,
+          "z": 900,
+          "drop": {
+            "x": 1800,
+            "z": 920
+          },
+          "exit": 0
+        }
+      ],
+      "slots": [],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 2600,
+              "z": 860
+            },
+            {
+              "x": 3500,
+              "z": 860
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        },
+        {
+          "kind": "relocate",
+          "path": [
+            {
+              "x": 2100,
+              "z": 780
+            }
+          ],
+          "rough": 0,
+          "to": {
+            "x": 2200,
+            "z": 780
+          },
+          "then": 0
+        }
+      ],
+      "pickup": 90,
+      "bay": null,
+      "preset": []
+    }
+  },
+  {
+    "id": "lab-m37-rough",
+    "name": "M37 Lab: Rough Transfer",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 2500,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 2,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 3,
+          "reference": false,
+          "x": 1300,
+          "z": 820,
+          "drop": {
+            "x": 1500,
+            "z": 860
+          },
+          "exit": 0
+        },
+        {
+          "kind": "item",
+          "index": 2,
+          "reference": false,
+          "x": 1500,
+          "z": 920,
+          "drop": {
+            "x": 1700,
+            "z": 940
+          },
+          "exit": 0
+        }
+      ],
+      "slots": [],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 2400,
+              "z": 860
+            },
+            {
+              "x": 3300,
+              "z": 860
+            }
+          ],
+          "rough": 150,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": null,
+      "preset": []
+    }
+  },
+  {
+    "id": "lab-m37-bay",
+    "name": "M37 Lab: The Terminal Recovery Bay",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2400,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 3,
+      "cases": [
+        {
+          "kind": "decoy",
+          "index": 9,
+          "reference": false,
+          "x": 2000,
+          "z": 900,
+          "drop": {
+            "x": 2100,
+            "z": 920
+          },
+          "exit": 0
+        }
+      ],
+      "slots": [
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1200,
+          "z": 760,
+          "drop": {
+            "x": 1200,
+            "z": 760
+          },
+          "exit": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1600,
+          "z": 860,
+          "drop": {
+            "x": 1800,
+            "z": 880
+          },
+          "exit": 0
+        }
+      ],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 2600,
+              "z": 860
+            },
+            {
+              "x": 3500,
+              "z": 860
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": {
+        "x": 1200,
+        "z": 760
+      },
+      "preset": [
+        {
+          "item": 0,
+          "advances": 2
+        },
+        {
+          "item": 2,
+          "advances": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "lab-m37-tools",
+    "name": "M37 Lab: Surveyor's Tripod and Salvage Pry Bar",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 400,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "recruit",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3100,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "recruit",
+            "x": 3300,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "surveyor-tripod",
+          "x": 700,
+          "z": 800
+        },
+        {
+          "weapon": "salvage-pry-bar",
+          "x": 900,
+          "z": 900
+        },
+        {
+          "weapon": "terrace-vegetable-bun",
+          "x": 1200,
+          "z": 760
+        },
+        {
+          "weapon": "mineral-barley-tea",
+          "x": 1300,
+          "z": 960
+        },
+        {
+          "weapon": "dried-fruit-seed-bar",
+          "x": 1450,
+          "z": 760
+        },
+        {
+          "weapon": "survey-crew-lunchbox",
+          "x": 1550,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1700,
+          "z": 740,
+          "hw": 70,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "ring-crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2700,
+          "z": 720,
+          "hw": 110,
+          "hd": 14,
+          "h": 200,
+          "thresholds": [
+            120,
+            240,
+            360
+          ],
+          "fragment": "",
+          "tags": [
+            "light-shutter"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 1,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 1,
+          "reference": false,
+          "x": 2000,
+          "z": 780,
+          "drop": {
+            "x": 2000,
+            "z": 780
+          },
+          "exit": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 4,
+          "reference": false,
+          "x": 2300,
+          "z": 900,
+          "drop": {
+            "x": 2300,
+            "z": 900
+          },
+          "exit": -1
+        }
+      ],
+      "slots": [],
+      "containers": [],
+      "exits": [],
+      "pickup": 90,
+      "bay": null,
+      "preset": []
+    }
   }
 ];
 
@@ -152399,5 +155121,15 @@ export const VANISHING_SURVEY_DATA: VanishingSurveyDef | null = {
       }
     ],
     "branchPoints": 5
+  },
+  "holds": {
+    "inspect": 84,
+    "mark": 24,
+    "tag": 60,
+    "rest": 240,
+    "events": [
+      1,
+      2
+    ]
   }
 };

@@ -218,6 +218,29 @@ const WEAPON_POSES: Record<
   'tire-air': { sheet: 'tireiron', cells: [2, 2, 2] },
   'tire-ground': { sheet: 'tireiron', cells: [2, 4, 4] },
   'tire-throw': { sheet: 'tireiron', cells: [5, 5, 5] },
+  // M37b *The Vanishing Survey* tools. Surveyor's Tripod (tripod: 0 pick-up, 1 brace, 2 long
+  // reach, 3 retreating brace, 4 low sweep, 5 airborne).
+  'tripod-reach': { sheet: 'tripod', cells: [1, 2, 2] },
+  'tripod-brace': { sheet: 'tripod', cells: [2, 1, 1] },
+  'tripod-push': { sheet: 'tripod', cells: [1, 2, 2] },
+  'tripod-retreat': { sheet: 'tripod', cells: [3, 3, 3] },
+  'tripod-rise': { sheet: 'tripod', cells: [1, 2, 1] },
+  'tripod-low': { sheet: 'tripod', cells: [1, 4, 4] },
+  'tripod-air': { sheet: 'tripod', cells: [5, 5, 5] },
+  'tripod-ground': { sheet: 'tripod', cells: [5, 4, 4] },
+  'tripod-dash': { sheet: 'tripod', cells: [1, 2, 2] },
+  'tripod-throw': { sheet: 'tripod', cells: [2, 2, 2] },
+  // Salvage Pry Bar (prybar: 0 pick-up, 1 guard, 2 hooking pull, 3 pry from above, 4 low
+  // sweep, 5 forward push).
+  'prybar-hook': { sheet: 'prybar', cells: [1, 2, 2] },
+  'prybar-lever': { sheet: 'prybar', cells: [2, 3, 3] },
+  'prybar-push': { sheet: 'prybar', cells: [1, 5, 5] },
+  'prybar-pull': { sheet: 'prybar', cells: [2, 2, 1] },
+  'prybar-rise': { sheet: 'prybar', cells: [1, 3, 3] },
+  'prybar-low': { sheet: 'prybar', cells: [1, 4, 4] },
+  'prybar-air': { sheet: 'prybar', cells: [3, 3, 3] },
+  'prybar-ground': { sheet: 'prybar', cells: [3, 4, 4] },
+  'prybar-throw': { sheet: 'prybar', cells: [5, 5, 5] },
   // M32a Stage 5 weapons (young Sheng Guo and Liang Zhen; the modern heroes draw the
   // Raider Short Saber on their own SABER sheets and the other three on the Hiking Staff,
   // Wood Axe and Hookstaff sheets through the weapon's `as`). Every Stage 5 weapon sheet:
@@ -332,6 +355,10 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
   // M31a Stage 4 tools (spec §24.1: no tool walk sheet; the plain walk with the tool in hand).
   'road-baton': { sheet: 'baton', cell: 1, walk: 'baton-walk' },
   'tire-iron': { sheet: 'tireiron', cell: 1, walk: 'tireiron-walk' },
+  // M37b: the Surveyor's Tripod braced (TRIPOD 1) and the Salvage Pry Bar on guard (PRYBAR 1),
+  // each with its armed walk in every look (lesson A2).
+  'surveyor-tripod': { sheet: 'tripod', cell: 1, walk: 'tripod-walk' },
+  'salvage-pry-bar': { sheet: 'prybar', cell: 1, walk: 'prybar-walk' },
   // M32a Stage 5 weapons (a modern hero without the sheet holds the `as` weapon's stance).
   'village-staff': { sheet: 'vstaff', cell: 1, walk: 'vstaff-walk' },
   'work-axe': { sheet: 'waxe', cell: 1, walk: 'waxe-walk' },
@@ -1564,6 +1591,17 @@ export function m36CrewView(
   return { work, carrying, holding: crew.breach >= 0 ? crew.breacher : 0 };
 }
 
+/**
+ * M37b: what the picker reads of a survey room each frame (rendering only; sim m37Poses): each
+ * hero's hold (SurveyHold 1 Inspect, 2 Choose, 3 Mark, 4 Tag) and its share done, each Decoy
+ * Carrier's job (CarryPhase 0 approach, 1 pickup, 2 carry, 3 Rough Transfer), its share and the
+ * shell it carries (compact or long).
+ */
+export interface M37PoseView {
+  holds: ReadonlyMap<number, { kind: number; share: number }>;
+  carriers: ReadonlyMap<number, { phase: number; share: number; shell: string }>;
+}
+
 /** M36c: the Stage 6 roles (HIT 0 hit, 1 body hit, 2 down, 3 surrender kneel, 4 seated). */
 const S6_ROLES = new Set([
   'striker',
@@ -1916,6 +1954,13 @@ export class SpritePicker {
     this.m36 = view;
   }
 
+  private m37: M37PoseView | null = null;
+
+  /** M37b: the survey holds and carrier jobs of this frame (null outside survey rooms). */
+  setM37(view: M37PoseView | null): void {
+    this.m37 = view;
+  }
+
   private riders: ReadonlyMap<number, RiderPose> = new Map();
 
   /** M34c: the gang bikes' strikes and kicks of this frame. */
@@ -1994,6 +2039,25 @@ export class SpritePicker {
         s('restrain', Math.min(3, Math.floor(f.stateFrame / RESTRAIN_CELL_FRAMES))) ??
         s('breaker-pickup', 4)
       );
+    // M37b: a survey hold (INSPECT: 0 crouching to point, 1 the latch, 2 the card compared,
+    // 3 pressing the tag closed, 4 the open-palm mark).
+    const survey = f.state === MoveState.Channel ? this.m37?.holds.get(f.id) : undefined;
+    if (survey !== undefined) {
+      const t = survey.share;
+      const cell =
+        survey.kind === 1
+          ? t < 0.3
+            ? 0
+            : t < 0.65
+              ? 1
+              : 2
+          : survey.kind === 4
+            ? 3
+            : survey.kind === 3
+              ? 4
+              : 2;
+      return s('inspect', cell) ?? s('breaker-pickup', 4) ?? s('idle', 0);
+    }
     // M34b: a Medicine Road hold (WORK by kind; the rack and the locker on CARGO).
     const work = f.state === MoveState.Channel ? this.m34?.work.get(f.id) : undefined;
     if (work !== undefined)
@@ -2367,6 +2431,63 @@ export class SpritePicker {
   }
 
   /**
+   * M37b: the Decoy Carrier (CARRY: 0 crouching to the case, 1 lifting, 2 standing with the
+   * compact case, 3 the safe drop, 4 the Rough Transfer heave, 5 the long case; CARRY-WALK and
+   * LONG-WALK while carrying; HIT: 0, 1 hits, 2 down, 3 surrender, 4 group custody seated, 5
+   * restrained; FLEE). Undefined lets the shared enemy poses decide.
+   */
+  private decoyCarrier(
+    f: Fighter,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+  ): SpriteFrame | null | undefined {
+    const c = this.m33?.custody.get(f.id);
+    if (c?.state === CustodyState.GroupSurrender) return s('hit', 3);
+    if (c?.state === CustodyState.GroupSeated || c?.state === CustodyState.GroupLeaving)
+      return s('hit', 4);
+    if (c) return s('hit', 5);
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.Restrained:
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.GetUp:
+      case MoveState.Recover:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.Surrender:
+        return s('hit', 3);
+      case MoveState.Flee: {
+        const run = this.has('enemy.decoycarrier.sheet.flee');
+        return run ? s('flee', loop(run, frame, 12)) : undefined;
+      }
+      default:
+        break;
+    }
+    const j = this.m37?.carriers.get(f.id);
+    if (!j) {
+      const walk = this.has('enemy.decoycarrier.sheet.walk');
+      if (f.state === MoveState.Walk && walk) return s('walk', loop(walk, frame, 10));
+      return undefined;
+    }
+    const long = j.shell === 'long';
+    if (j.phase === 1) return s('carry', j.share < 0.5 ? 0 : 1);
+    if (j.phase === 3) return s('carry', 4);
+    if (j.phase === 2) {
+      const key = long ? 'long-walk' : 'carry-walk';
+      const walk = this.has(`enemy.decoycarrier.sheet.${key}`);
+      if (f.state === MoveState.Walk && walk) return s(key, loop(walk, frame, 9));
+      return s('carry', long ? 5 : 2);
+    }
+    const walk = this.has('enemy.decoycarrier.sheet.walk');
+    if (f.state === MoveState.Walk && walk) return s('walk', loop(walk, frame, 10));
+    return undefined;
+  }
+
+  /**
    * M36d: Hollis Brandt where his record, custody or the phase decides the pose (the shield
    * sheets in Control the Perimeter, the baton after it); undefined lets ENEMY_POSES decide.
    */
@@ -2720,6 +2841,9 @@ export class SpritePicker {
     // M36d: Hollis Brandt (custody, the shield, his recovery, the order, the extraction).
     const br = art === 'brandt' ? this.brandt(f, s, frame, isBoss ? boss : undefined) : undefined;
     if (br !== undefined) return br;
+    // M37b: the Decoy Carrier (pickup, carry, Rough Transfer, custody, flight).
+    const vs = art === 'decoycarrier' ? this.decoyCarrier(f, s, frame) : undefined;
+    if (vs !== undefined) return vs;
     // M36c Stage 6: the crew and the retrieval team (custody, jobs, channels, the shield).
     const s6 = this.stage6(f, art, s, frame);
     if (s6 !== undefined) return s6;
@@ -3216,6 +3340,19 @@ export class SpritePicker {
     };
     const s6 = S6_ITEM[def.id];
     if (s6 && this.has(s6.sheet)) return s6;
+    // M37b *The Vanishing Survey*: the tools (prop.vs-tools: 0 the tripod lying, 1 the pry bar,
+    // 2 the worn pry bar) and the provisions (prop.vs-food: 0 bun, 1 tea, 2 seed bar, 3
+    // lunchbox).
+    const VS_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'surveyor-tripod': { sheet: 'prop.vs-tools', cell: 0 },
+      'salvage-pry-bar': { sheet: 'prop.vs-tools', cell: cond >= 2 ? 2 : 1 },
+      'terrace-vegetable-bun': { sheet: 'prop.vs-food', cell: 0 },
+      'mineral-barley-tea': { sheet: 'prop.vs-food', cell: 1 },
+      'dried-fruit-seed-bar': { sheet: 'prop.vs-food', cell: 2 },
+      'survey-crew-lunchbox': { sheet: 'prop.vs-food', cell: 3 },
+    };
+    const vs = VS_ITEM[def.id];
+    if (vs && this.has(vs.sheet)) return vs;
     // M33a Reedwater: the Custody Arsenal by condition (prop.rw-tools: 0 hook, 1 worn,
     // 2 broken, 3 baton, 4 worn, 5 broken; Cassian's baton as evidence), the provisions
     // (prop.rw-food: 0 bowl, 1 tea, 2 crisp, 5 closed box) and the protected evidence

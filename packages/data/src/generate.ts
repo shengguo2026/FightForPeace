@@ -651,7 +651,7 @@ const Profile = T.Object(
     /** M34c (§8.3): holds its projectiles during the solo protected repair window. */
     protectRepair: T.Optional(T.Boolean()),
     /** M36c (Stage 6 §14.1): the carried class it may pick up (the Striker: the loads). */
-    carries: T.Optional(T.Literal('load')),
+    carries: T.Optional(T.Union([T.Literal('load'), T.Literal('survey-case')])),
     /**
      * M36c (Stage 6 §15.5, §15.6): its specialist action: `recover` (one dropped firearm and
      * one broken rig, once each per encounter) or `breacher` (one shutter, barrier or unused
@@ -1222,7 +1222,8 @@ function profileProblems(p: ProfileYaml, ids: ReadonlySet<string>): string[] {
       if (p.boss.phases[i]!.from >= p.boss.phases[i - 1]!.from)
         out.push('boss phase thresholds must fall');
   }
-  if (p.attacks.length === 0 && !p.boss && !p.noncombatant)
+  // M37b: the Decoy Carrier never fights (The Vanishing Survey §34.5): it only carries cases.
+  if (p.attacks.length === 0 && !p.boss && !p.noncombatant && p.carries !== 'survey-case')
     out.push('an enemy profile needs at least one attack');
   if (p.noncombatant && p.attacks.length > 0) out.push('a noncombatant has no attacks');
   // M24 shared systems.
@@ -2179,6 +2180,25 @@ export const VanishingSurveySchema = T.Object(
       },
       { additionalProperties: false },
     ),
+    /**
+     * M37b (plan decision 2): frames of the heroes' holds on a case (inspect, mark, tag) and
+     * the Decoy Carrier's job budget, solo and co-op (§15.3, §20).
+     */
+    holds: T.Optional(
+      T.Object(
+        {
+          inspect: T.Integer({ minimum: 10, maximum: 600 }),
+          mark: T.Integer({ minimum: 1, maximum: 120 }),
+          tag: T.Integer({ minimum: 10, maximum: 600 }),
+          rest: T.Integer({ minimum: 0, maximum: 1200 }),
+          events: T.Tuple([
+            T.Integer({ minimum: 1, maximum: 4 }),
+            T.Integer({ minimum: 1, maximum: 4 }),
+          ]),
+        },
+        { additionalProperties: false },
+      ),
+    ),
   },
   { additionalProperties: false },
 );
@@ -2299,6 +2319,7 @@ export function loadVanishingSurvey(source: string, file = 'vanishingsurvey.yaml
       caps: g.caps.map((c) => ({ ...c })),
       branchPoints: g.branchPoints,
     },
+    ...(d.holds ? { holds: { ...d.holds, events: [...d.holds.events] } } : {}),
   };
 }
 
@@ -2655,6 +2676,92 @@ const Crew = T.Object(
     /** The Recovery Specialist's two long interactions (frames). */
     recover: T.Optional(T.Integer({ minimum: 60, maximum: 1200 })),
     restart: T.Optional(T.Integer({ minimum: 60, maximum: 1200 })),
+  },
+  { additionalProperties: false },
+);
+
+/** M37b: a candidate id of The Vanishing Survey (vanishingsurvey.yaml). */
+const SurveyCaseId = T.String({ pattern: '^(case\\.[a-z-]+|decoy\\.[a-z]+-[0-9]+)$' });
+const SurveyCase = T.Object(
+  {
+    id: SurveyCaseId,
+    /** The Depot exercise's untimed reference copy of the item (never the record, §7). */
+    reference: T.Optional(T.Boolean()),
+    x: T.Integer({ minimum: 0, maximum: 7680 }),
+    z: T.Integer({ minimum: 0, maximum: 2000 }),
+    drop: FloorPoint,
+    exit: T.Optional(T.Integer({ minimum: 0, maximum: 7 })),
+  },
+  { additionalProperties: false },
+);
+/**
+ * M37b (Vanishing Survey plan decisions 1, 4, 5 and 9; review 28 readings b and c): a room's
+ * survey cases, unrelated containers, carrier exits and the Terminal Recovery Bay.
+ */
+const SurveyRoom = T.Object(
+  {
+    link: T.Union([
+      T.Literal('depot'),
+      T.Literal('yard'),
+      T.Literal('market'),
+      T.Literal('incline'),
+      T.Literal('station'),
+    ]),
+    cases: T.Array(SurveyCase, { maxItems: 8 }),
+    slots: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            drop: FloorPoint,
+            exit: T.Optional(T.Integer({ minimum: 0, maximum: 7 })),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 4 },
+      ),
+    ),
+    containers: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            kind: T.Union([T.Literal('crate'), T.Literal('tin')]),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 4 },
+      ),
+    ),
+    exits: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            kind: T.Union([T.Literal('advance'), T.Literal('relocate')]),
+            path: T.Array(FloorPoint, { minItems: 1, maxItems: 8 }),
+            rough: T.Optional(T.Integer({ minimum: 30, maximum: 600 })),
+            to: T.Optional(FloorPoint),
+            /** A relocation: the exit a carrier takes the case to from its new slot. */
+            then: T.Optional(T.Integer({ minimum: 0, maximum: 7 })),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 4 },
+      ),
+    ),
+    pickup: T.Optional(T.Integer({ minimum: 20, maximum: 600 })),
+    bay: T.Optional(FloorPoint),
+    preset: T.Optional(
+      T.Array(
+        T.Object(
+          { item: SurveyCaseId, advances: T.Integer({ minimum: 0, maximum: 2 }) },
+          { additionalProperties: false },
+        ),
+        { maxItems: 5 },
+      ),
+    ),
   },
   { additionalProperties: false },
 );
@@ -3400,6 +3507,8 @@ export const ArenaSchema = T.Object(
           ),
           /** M36b (Stage 6 plan decisions 1–11): the room's district systems. */
           district: T.Optional(District),
+          /** M37b (Vanishing Survey plan decisions 1, 4 and 5): survey cases and exits. */
+          survey: T.Optional(SurveyRoom),
         },
         { additionalProperties: false },
       ),
@@ -3950,6 +4059,7 @@ function convertArenas(
     problems.push(...medicineRoadProblems(a));
     problems.push(...districtProblems(a, weapons));
     problems.push(...crewProblems(a));
+    problems.push(...surveyProblems(a));
     for (const w of a.waves) {
       if (w.pattern && !PATTERNS.has(w.pattern.id))
         problems.push(`${a.id}: unknown pattern "${w.pattern.id}"`);
@@ -4092,7 +4202,109 @@ function convertArenas(
     ...(a.recovery ? { recovery: { ...a.recovery } } : {}),
     ...(a.cast ? { cast: { ...a.cast } } : {}),
     ...(a.district ? { district: convertDistrict(a) } : {}),
+    ...(a.survey ? { survey: convertSurvey(a) } : {}),
   }));
+}
+
+/** M37b: the mission's links, genuine items and decoys by id (vanishingsurvey.yaml). */
+let SURVEY_IDS: { links: string[]; items: string[]; decoys: string[] } | null = null;
+function surveyIds(): { links: string[]; items: string[]; decoys: string[] } {
+  if (!SURVEY_IDS) {
+    const d = parse(readFileSync(SURVEY_FILE, 'utf8')) as {
+      links: { id: string }[];
+      items: { id: string }[];
+      decoys: { id: string }[];
+    };
+    SURVEY_IDS = {
+      links: d.links.map((l) => l.id),
+      items: d.items.map((i) => i.id),
+      decoys: d.decoys.map((x) => x.id),
+    };
+  }
+  return SURVEY_IDS;
+}
+
+/** M37b: a room's survey cases, exits and Bay in simulation shape (record indices). */
+function convertSurvey(a: ArenaYaml): unknown {
+  const v = a.survey!;
+  const ids = surveyIds();
+  const point = (p: { x: number; z: number }) => ({ x: p.x, z: p.z });
+  return {
+    link: ids.links.indexOf(v.link),
+    cases: v.cases.map((c) => {
+      const item = c.id.startsWith('case.');
+      return {
+        kind: item ? 'item' : 'decoy',
+        index: item ? ids.items.indexOf(c.id) : ids.decoys.indexOf(c.id),
+        reference: c.reference ?? false,
+        x: c.x,
+        z: c.z,
+        drop: point(c.drop),
+        exit: c.exit ?? -1,
+      };
+    }),
+    slots: (v.slots ?? []).map((c) => ({
+      kind: 'slot',
+      index: -1,
+      reference: false,
+      x: c.x,
+      z: c.z,
+      drop: point(c.drop),
+      exit: c.exit ?? -1,
+    })),
+    containers: (v.containers ?? []).map((c) => ({ ...c })),
+    exits: (v.exits ?? []).map((e) => ({
+      kind: e.kind,
+      path: e.path.map(point),
+      rough: e.rough ?? 0,
+      to: e.to ? point(e.to) : null,
+      then: e.then ?? -1,
+    })),
+    pickup: v.pickup ?? 90,
+    bay: v.bay ? point(v.bay) : null,
+    preset: (v.preset ?? []).map((p) => ({
+      item: ids.items.indexOf(p.item),
+      advances: p.advances,
+    })),
+  };
+}
+
+/** M37b: checks a room's survey cases against the mission data and its own exits. */
+function surveyProblems(a: ArenaYaml): string[] {
+  const v = a.survey;
+  if (!v) return [];
+  const out: string[] = [];
+  const ids = surveyIds();
+  const exits = v.exits ?? [];
+  const seen = new Set<string>();
+  for (const c of v.cases) {
+    if (!ids.items.includes(c.id) && !ids.decoys.includes(c.id))
+      out.push(`${a.id}: unknown survey case "${c.id}"`);
+    if (seen.has(c.id)) out.push(`${a.id}: survey case "${c.id}" repeats`);
+    seen.add(c.id);
+    if (c.reference && !c.id.startsWith('case.'))
+      out.push(`${a.id}: only a genuine item has a reference copy ("${c.id}")`);
+    if (c.exit !== undefined && c.exit >= exits.length)
+      out.push(`${a.id}: survey case "${c.id}" names a missing exit`);
+    if (c.id === 'case.survey-tablet' && c.exit !== undefined)
+      out.push(`${a.id}: the Tablet is never carried (§34.3)`);
+  }
+  for (const s of v.slots ?? [])
+    if (s.exit !== undefined && s.exit >= exits.length)
+      out.push(`${a.id}: a survey slot names a missing exit`);
+  for (const e of exits) {
+    if (e.kind === 'relocate' && !e.to) out.push(`${a.id}: a relocation needs its slot (to)`);
+    if (e.then !== undefined && (e.kind !== 'relocate' || e.then >= exits.length))
+      out.push(`${a.id}: only a relocation names a next exit, and it must exist`);
+    if (e.kind === 'advance' && e.to) out.push(`${a.id}: an advance leaves the room (no to)`);
+    if (e.kind === 'advance' && (v.link === 'depot' || v.link === 'station'))
+      out.push(`${a.id}: the ${v.link} has no item exit (§9)`);
+  }
+  if (v.bay && v.link !== 'incline') out.push(`${a.id}: only the Incline holds the Bay (§9)`);
+  for (const p of v.preset ?? [])
+    if (!ids.items.includes(p.item) || p.item === 'case.survey-tablet')
+      out.push(`${a.id}: preset names no carriable item "${p.item}"`);
+  return out;
 }
 
 /** M36b: the Stage 6 cargo groups (the stage file's `ledger.cargo`, in encoded order). */
@@ -4802,8 +5014,10 @@ export function loadWeapon(
     problems.push('only recoverableThrown items have a blast');
   if (w.integrity.critical > w.integrity.worn || w.integrity.worn > w.integrity.max)
     problems.push('integrity thresholds must satisfy critical <= worn <= max');
-  if (w.guard && w.class !== 'guardModifier')
-    problems.push('only guardModifier items modify the guard');
+  // M37b: the Salvage Pry Bar is a Guard tool (The Vanishing Survey §16.2): a melee weapon
+  // may lower the guard's Defense cost too.
+  if (w.guard && w.class !== 'guardModifier' && w.class !== 'temporaryMelee')
+    problems.push('only guardModifier items and melee tools modify the guard');
   for (const a of w.actions) {
     if (a.ammo && !w.ammo) problems.push(`"${a.id}": spends ammunition the weapon does not carry`);
   }
@@ -7096,6 +7310,22 @@ export const FROZEN_WEAPONS = [
   'sesame-peanut-cake.yaml',
   // M34c Luo Jian's baton (frozen by M36b: the Stage 6 weapons and provisions append after it).
   'luo-baton.yaml',
+  // M36b–M36e Stage 6 weapons and provisions (frozen by M37b in their order: The Vanishing
+  // Survey's tools and provisions append after them).
+  'aquaponic-broth-half.yaml',
+  'aquaponic-broth.yaml',
+  'barrier-post.yaml',
+  'cart-door.yaml',
+  'compact-auto.yaml',
+  'fruit-gel-half.yaml',
+  'fruit-gel.yaml',
+  'greenhouse-wrap-half.yaml',
+  'greenhouse-wrap.yaml',
+  'polymer-panel.yaml',
+  'restraint-bar.yaml',
+  'tool-case-lid.yaml',
+  'village-meal-half.yaml',
+  'village-meal.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -7201,6 +7431,8 @@ export const FROZEN_ENEMIES = [
   'retshield.yaml',
   'revgunner.yaml',
   'striker.yaml',
+  // M36d Hollis Brandt (frozen by M37b: The Vanishing Survey's kits append after him).
+  'brandt.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */

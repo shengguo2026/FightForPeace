@@ -122,7 +122,7 @@ describe('M37a the Vanishing Survey data (§7, §34.3)', () => {
       'case.survey-tablet',
     ]);
     for (const k of Object.values(VANISHING_SURVEY.authority)) expect(k.length).toBeGreaterThan(0);
-    expect(RULES_VERSION).toBe('m37a');
+    expect(RULES_VERSION).toBe('m37b');
   });
 
   test('every decoy copies its item’s colour and serial and differs on at least two shapes', () => {

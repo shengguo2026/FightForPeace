@@ -633,8 +633,11 @@ export interface EnemyProfile {
   /** M34c: scenery tags its `loose` channel may drag, and what the hook refuses. */
   pulls?: readonly string[];
   never?: readonly string[];
-  /** M36c (Stage 6 §14.1): the carried class it may pick up (the Striker: `load`). */
-  carries?: 'load';
+  /**
+   * M36c (Stage 6 §14.1): the carried class it may pick up (the Striker: `load`). M37b (The
+   * Vanishing Survey §15.1): the Decoy Carrier's `survey-case`.
+   */
+  carries?: 'load' | 'survey-case';
   /** M36c (Stage 6 §15.5, §15.6): the Recovery Specialist's or the Systems Breacher's action. */
   specialist?: 'recover' | 'breacher';
 }
@@ -804,6 +807,64 @@ export interface ArenaDef {
   district?: DistrictDef;
   /** M36d: the Marshal's room: the perimeter service gate of his extraction attempt (px). */
   marshal?: { gate: { x: number; z: number } };
+  /** M37b: The Vanishing Survey's cases, exits and Bay in the room (or absent). */
+  survey?: SurveyRoomDef;
+}
+
+/** M37b: a floor point (pixels). */
+export interface FloorPointDef {
+  x: number;
+  z: number;
+}
+
+/**
+ * M37b (Vanishing Survey plan decisions 1, 4 and 5; review 28 readings b and c): one room's
+ * survey cases, unrelated containers, carrier exits and the Terminal Recovery Bay. Pixels and
+ * frames. A case is a candidate of the mission record (`id`: `case.<item>` or
+ * `decoy.<link>-<n>`); `reference` makes it the Depot exercise's untimed reference copy of
+ * the item (local evidence, never the record).
+ */
+export interface SurveyRoomDef {
+  /** The room's link (index into the mission's links). */
+  link: number;
+  cases: readonly SurveyCaseDef[];
+  /** Authored slots an advanced item from an earlier link takes (§10.2: never a wave). */
+  slots: readonly SurveyCaseDef[];
+  /** Unrelated containers (§7): scenery, never a candidate. */
+  containers: readonly { kind: 'crate' | 'tin'; x: number; z: number }[];
+  exits: readonly SurveyExitDef[];
+  /** Frames of the Decoy Carrier's visible pickup channel. */
+  pickup: number;
+  /** The Terminal Recovery Bay (the Incline only), or null. */
+  bay: FloorPointDef | null;
+  /** Lab: what earlier links wrote before this room (the item's counted advances). */
+  preset: readonly { item: number; advances: number }[];
+}
+
+export interface SurveyCaseDef {
+  /** `item` (a genuine item) or `decoy`, and its index in the record (-1 for a slot). */
+  kind: 'item' | 'decoy' | 'slot';
+  index: number;
+  reference: boolean;
+  x: number;
+  z: number;
+  /** The fixed safe-drop marker of an interrupted carry. */
+  drop: FloorPointDef;
+  /** The exit a carrier takes it to (-1: never carried). */
+  exit: number;
+}
+
+export interface SurveyExitDef {
+  /** `advance` leaves the link (a counted advance); `relocate` moves within it (§9). */
+  kind: 'advance' | 'relocate';
+  /** The carrier's path; its last point is the exit. */
+  path: readonly FloorPointDef[];
+  /** Frames of the warned Rough Transfer at the path's end (0: none). */
+  rough: number;
+  /** A relocation's authored slot. */
+  to: FloorPointDef | null;
+  /** A relocation: the exit a carrier takes the case to from its new slot (-1: none). */
+  then: number;
 }
 
 /** M36b: an axis-aligned area on the floor (pixels: centre and half sizes). */
@@ -2242,4 +2303,9 @@ export interface VanishingSurveyDef {
     caps: readonly VsCapDef[];
     branchPoints: number;
   };
+  /**
+   * M37b: frames of the heroes' Inspect, Mark and Tag holds, the frames a case rests after a
+   * stopped carrier job, and the pressure events at once (solo, co-op; §15.3, §20).
+   */
+  holds?: { inspect: number; mark: number; tag: number; rest: number; events: readonly number[] };
 }

@@ -4,6 +4,7 @@ import { fxMul } from '../math/fixed';
 import { custodyInteract, restrainingHero, stepRestraining } from '../combat/custody';
 import { carryingObjective, m34Holding, m34Interact, stepM34Hold } from '../shared/m34';
 import { m36Interact, m36Pushing, stepM36Push } from '../shared/m36';
+import { m37Holding, m37Interact, stepM37Hold } from '../shared/m37';
 import { ActionBit, DirBit, OFFENSIVE_MASK } from '../input/bits';
 import { type Axis, type Fighter, type FrameInput, MoveState, type World } from '../world/types';
 import { bufferPress, takeBuffered } from '../combat/buffer';
@@ -144,6 +145,8 @@ export function stepHero(world: World, f: Fighter, input: FrameInput, p: Movemen
     else if (world.m34 && m34Holding(world, f)) stepM34Hold(world, f, input);
     // M36b: pushing a utility cart along its lane.
     else if (world.m36 && m36Pushing(world, f)) stepM36Push(world, f, input);
+    // M37b: The Vanishing Survey's Inspect, Mark and Tag holds.
+    else if (world.m37 && m37Holding(world, f)) stepM37Hold(world, f, input);
     else if (objectiveChanneling(world, f)) stepObjectiveHold(world, f, input);
     else if (greenhouseChanneling(world, f)) stepGreenhouseChannel(world, f, input);
     else stepChannel(world, f, input);
@@ -781,6 +784,8 @@ function startAttack(
     if (world.m36 && m36Interact(world, f, input)) return;
     // M34b: a Medicine Road hold in reach (with empty hands or a tool in them).
     if (neutral && world.m34 && m34Interact(world, f, input)) return;
+    // M37b: a survey case in reach opens its hold (heroes never take one in hand, §34.2).
+    if (neutral && world.m37 && m37Interact(world, f)) return;
     if (neutral && startChannel(world, f)) return;
     // M25: free a captive, collect, seal or recover an evidence case.
     if (neutral && objectiveInteract(world, f)) return;

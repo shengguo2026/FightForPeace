@@ -81,6 +81,8 @@ export * from './shared/m33';
 export * from './shared/m34state';
 export * from './shared/m34';
 export * from './shared/m36';
+export * from './shared/m37';
+export * from './shared/m37state';
 export * from './shared/m36state';
 export * from './shared/m36crew';
 export * from './enemies/brandt';

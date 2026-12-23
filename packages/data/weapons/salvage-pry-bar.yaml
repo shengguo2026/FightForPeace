@@ -1,0 +1,147 @@
+# Salvage Pry Bar (The Vanishing Survey spec §16.2, §34.2, review 28 check 10; M37b plan
+# decision 6): a flat steel bar about an arm long with a split curved claw, a chisel end and a
+# black taped grip. A high-durability, short Guard and environment tool: a cheaper guard while
+# held, standing, directional, low, aerial, grounded and route-ending strikes. One-handed;
+# taken only with Grab (§34.2). Its tagged use opens a ring tool crate (a breakable tagged
+# `ring-crate`, M24 E3), never a genuine case or protected object; it never touches evidence,
+# condition, custody, seals, tags or civilians. Not the Stage 4 Tire Iron and not the M24 Lab
+# placeholder (`m24-pry-bar`, §34.7). Sheet cells (HERO-*-PRYBAR): 0 pick-up, 1 guard,
+# 2 hooking pull, 3 prying from above, 4 low sweep, 5 forward push. M37b Combat Lab candidates.
+id: salvage-pry-bar
+name: Salvage Pry Bar
+class: temporaryMelee
+hands: 1
+integrity: { max: 150, worn: 95, critical: 38, hit: 5, guard: 3, clash: 7, throw: 18, deflect: 4 }
+gripResistance: 45
+pickup: 7
+guard: { costPercent: 70 }
+throw:
+  speed: 13
+  lift: 2
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+opens: [ring-crate]
+never: [civilian, custody, protected]
+actions:
+  - id: prybar-hook
+    name: Claw Hook
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 13 }
+    hitbox: { x: 20, w: 120, y: 140, h: 90, depth: 34 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 15 }
+    meter: 3
+    clash: heavy
+    disarmPower: 40
+    breakPower: 30
+    links:
+      - { to: prybar-lever, category: chain, on: [hit, guard] }
+
+  - id: prybar-lever
+    name: Lever Down
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 11, active: 4, recovery: 20 }
+    hitbox: { x: 15, w: 125, y: 90, h: 150, depth: 36 }
+    damage: 54
+    reaction: { kind: knockdown, hitstun: 30, push: 6, lift: 4 }
+    costs: { stun: 16, scale: 14, guard: 20 }
+    meter: 5
+    clash: heavy
+    breakPower: 55
+    tags: [impact, terminalKnockdown]
+    note: The route ender.
+
+  - id: prybar-push
+    name: Flat-End Push
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 10, active: 4, recovery: 18 }
+    hitbox: { x: 20, w: 130, y: 130, h: 100, depth: 34 }
+    damage: 46
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 14, scale: 12, guard: 16 }
+    meter: 4
+    clash: heavy
+    tags: [impact]
+    moves:
+      - { from: 1, to: 9, forward: 3 }
+
+  - id: prybar-pull
+    name: Claw Pull
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 10, active: 4, recovery: 16 }
+    hitbox: { x: 30, w: 130, y: 100, h: 120, depth: 34 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 24 }
+    costs: { stun: 12, scale: 10 }
+    meter: 4
+    clash: heavy
+    disarmPower: 50
+    pull: 6
+
+  - id: prybar-rise
+    name: Rising Pry
+    category: standing
+    input: { context: neutral, dir: up }
+    frames: { startup: 10, active: 4, recovery: 20 }
+    hitbox: { x: 15, w: 120, y: 120, h: 180, depth: 38 }
+    damage: 44
+    reaction: { kind: launch, hitstun: 30, push: 1.5, lift: 14 }
+    costs: { stun: 14, scale: 12, juggle: 30 }
+    meter: 5
+    clash: heavy
+    links:
+      - { to: jump, input: neutral, category: jumpChase, on: [hit] }
+
+  - id: prybar-low
+    name: Low Bar Sweep
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 9, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 130, y: 0, h: 80, depth: 40 }
+    damage: 42
+    reaction: { kind: knockdown, hitstun: 30, push: 3, lift: 5 }
+    costs: { stun: 18, scale: 12 }
+    meter: 5
+    breakPower: 40
+    tags: [opensGroundWindow]
+
+  - id: prybar-air
+    name: Dropping Claw
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 11, landing: true }
+    hitbox: { x: 10, w: 130, y: -10, h: 150, depth: 36 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 18, push: 4, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 12 }
+    meter: 3
+    clash: heavy
+
+  - id: prybar-ground
+    name: Bar Pin
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 18 }
+    hitbox: { x: 10, w: 140, y: 0, h: 70, depth: 36 }
+    damage: 44
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: prybar-throw
+    name: Pry Bar Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 10, active: 1, recovery: 14 }
+    hitbox: { x: 0, w: 90, y: 110, h: 50, depth: 30 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 28, push: 6, lift: 5 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    breakPower: 50
+    tags: [impact]

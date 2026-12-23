@@ -4,6 +4,7 @@ import type { M32State } from '../shared/m32state';
 import type { M33State } from '../shared/m33state';
 import type { M34State } from '../shared/m34state';
 import type { M36State } from '../shared/m36state';
+import type { M37State } from '../shared/m37state';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -1222,6 +1223,8 @@ export interface World {
   m34?: M34State;
   /** M36b: Stage 6 district systems state (corridors, devices, cargo, carts), only when used. */
   m36?: M36State;
+  /** M37b: The Vanishing Survey's cases, holds and carriers, only when used. */
+  m37?: M37State;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

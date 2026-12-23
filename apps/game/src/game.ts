@@ -69,6 +69,11 @@ import {
   fxToPixels,
   m34ChannelSpot,
   m34Hint,
+  m37Hint,
+  caseInReach,
+  surveyOf,
+  surveyTray,
+  m37Poses,
   cartInReach,
   collateralCare,
   districtChannel,
@@ -87,6 +92,7 @@ import {
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
 import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
+import type { M37Snapshot } from './scenes/m37View';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 /** M19: Marek's mounted intercept and the greenhouse room it leads into. */
@@ -170,6 +176,8 @@ export interface RenderSnapshot {
   m34: M34Snapshot | null;
   /** M36b Stage 6 district (corridors, devices, cargo, carts, record), or null. */
   m36: M36Snapshot | null;
+  /** M37b *The Vanishing Survey* cases, holds, carriers and the Evidence Tray, or null. */
+  m37: M37Snapshot | null;
   /** M35a: the practice place (the Academy's training yard or the Lab's mill corner), or null. */
   place: PracticePlace | null;
 }
@@ -723,6 +731,7 @@ export class GameSession {
       m33: this.world.m33 ?? null,
       m34: this.m34Snapshot(),
       m36: this.m36Snapshot(),
+      m37: this.m37Snapshot(),
       place: this.place,
     };
   }
@@ -773,6 +782,28 @@ export class GameSession {
       );
     });
     return out;
+  }
+
+  /** M37b: the survey cases, each hero's hold and hint, the carriers and the Evidence Tray. */
+  private m37Snapshot(): M37Snapshot | null {
+    const w = this.world;
+    const survey = surveyOf(w);
+    if (!w.m37 || !survey) return null;
+    const heroes = w.bodies.filter((f) => f.team === 'hero' && !f.ko);
+    return {
+      state: w.m37,
+      survey,
+      tray: surveyTray(w),
+      poses: m37Poses(w),
+      heroes: heroes.map((f) => ({
+        id: f.id,
+        slot: f.slot,
+        x: f.x,
+        z: f.z,
+        hint: f.state === MoveState.Channel ? 0 : m37Hint(w, f),
+        near: caseInReach(w, f),
+      })),
+    };
   }
 
   /** M36b: the Stage 6 district state, Collateral Care and the Lab's cart hints. */
