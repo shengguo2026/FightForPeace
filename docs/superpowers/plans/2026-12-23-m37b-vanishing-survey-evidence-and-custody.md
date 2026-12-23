@@ -28,7 +28,7 @@ actor and the Decoy Carrier before the rest of the salvage ring uses them (M37c)
    player index. Tag needs a Verified genuine case on the floor. Each hold plays its `INSPECT` cell; the game draws
    the case at the hands' anchor. Candidates: inspect 1.4 s, mark 0.4 s, tag 1.0 s.
 3. **The Evidence Tray (§8, review 28 check 5).** A panel over the game (not a pause) listing every candidate seen:
-   its five fields as text and shape icons, the serial plate and the reference picture drawn by the game, the state
+   its six fields as text and shape icons, the serial plate and the reference picture drawn by the game, the state
    and the mark. Reading it, magnifying it, the screen-reader output and language changes are excluded from active
    time. Every field reads without colour.
 4. **The Decoy Carrier (review 28 check 6).** An M36c crew carrier with `carries: survey-case`: a visible pickup

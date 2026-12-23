@@ -140,7 +140,8 @@ packages:
     gate: { stage: stage6 }
     objective: recover
     players: [1, 2]
-    heroes: { pool: [mountain, river, wind, fire] }
+    # M37a (VS-1, §34.1): Lin Lan is offered once unlocked (heroOffered), never before.
+    heroes: { pool: [mountain, river, wind, fire, lin-lan] }
     difficulties: [easy, medium, hard, extreme, ultimate]
     status: planned
     milestone: M37

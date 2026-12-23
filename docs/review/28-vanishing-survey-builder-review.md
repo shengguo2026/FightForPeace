@@ -40,7 +40,7 @@ product:
   condition caps; the branch points sit beside it as leaderboard points, as Stage 6's branch bonus does.
 
 One gap needed a builder call: the spec's "partial serial" and "controlled reference image" (§7) cannot appear in a
-picture (§3.2). Spec §34.3 settles it: the five evidence fields are silhouette, seal, handles, latches and serial, the
+picture (§3.2). Spec §34.3 settles it: the six evidence fields are silhouette, seal, handles, latches, band marking and serial, the
 serial plate and the reference picture are drawn by the game in the Evidence Tray, and a decoy carries the serial of
 the item it imitates, so its evidence is always a shape. No question goes back to Guo.
 
@@ -114,7 +114,7 @@ verifies the true class and is recorded as wrong.
 
 **Conditions.**
 
-- **M37a.** The manifest is data (`packages/data/missions/vanishingsurvey.yaml`): five items with their five evidence
+- **M37a.** The manifest is data (`packages/data/missions/vanishingsurvey.yaml`): five items with their six evidence
   fields and home links, the twelve decoy designs, the decoy instances by link with the item each imitates. A loader
   check proves that every decoy shares the imitated item's colour and differs on at least two shape fields, and a
   sleeve-eligible decoy on at least three. The ladder refuses a second inspection's facts, a second mark, a mark

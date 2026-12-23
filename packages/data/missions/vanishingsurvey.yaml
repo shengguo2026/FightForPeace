@@ -1,0 +1,256 @@
+# M37a · The Vanishing Survey: the genuine manifest, the decoys, the evidence, custody and
+# condition records and the 100-point Survey Recovery Grade as data (spec §7–§9, §11, §17, §18.3,
+# §19, §22, §34.3, §34.4; review 28 checks 3, 4, 7, 8, 11 and 12, builder readings a and d; M37a
+# plan decisions 1–3). The ladders themselves are code (packages/sim/src/objectives/vsledger.ts);
+# this file names what the code may not decide on its own: the links, the items and their
+# evidence, the decoy designs and instances, who may make each change and the grade's numbers.
+# Ids are stable (§34.7); every list is encoded by index: append, never reorder.
+
+# The five links in route order (§6). `exit: true`: a hostile carrier may leave the link with
+# an item (a counted advance, §9). The Station has no item exit. The Incline holds the
+# Terminal Recovery Bay.
+links:
+  - { id: depot, exit: false }
+  - { id: yard, exit: true }
+  - { id: market, exit: true }
+  - { id: incline, exit: true, bay: bay.vanishing-survey.terminal }
+  - { id: station, exit: false }
+
+# The six evidence fields (§7, §34.3). `colour` is never evidence (§28): it is the supplement
+# every decoy copies from the item it imitates.
+fields: [silhouette, seal, handles, latches, band, serial]
+
+# The genuine manifest: exactly five items (§7), in this order. `link` is where the item is
+# first presented; `shell` is what a carrier's sheet draws (§34.3: compact or long); the Tablet
+# is never carried (`carriable: false`, §12, §14, §34.4). The serial exists only in the
+# Evidence Tray, drawn by the game (§34.3).
+items:
+  - id: case.sensor-a
+    link: yard
+    shell: compact
+    carriable: true
+    colour: slate-teal
+    evidence:
+      { silhouette: square, seal: round, handles: side, latches: two-front, band: one, serial: A3K }
+  - id: case.sensor-b
+    link: yard
+    shell: compact
+    carriable: true
+    colour: slate-teal
+    evidence:
+      {
+        silhouette: rounded,
+        seal: hexagonal,
+        handles: top,
+        latches: central,
+        band: two,
+        serial: B7M,
+      }
+  - id: case.sensor-c
+    link: market
+    shell: compact
+    carriable: true
+    colour: slate-teal
+    evidence:
+      {
+        silhouette: upright,
+        seal: triangular,
+        handles: top-strap,
+        latches: side,
+        band: chevron,
+        serial: C2R,
+      }
+  - id: case.hazard-archive
+    link: market
+    shell: long
+    carriable: true
+    colour: sand-grey
+    evidence:
+      {
+        silhouette: long,
+        seal: twin-round,
+        handles: shoulder-strap,
+        latches: four,
+        band: none,
+        serial: H5T,
+      }
+  - id: case.survey-tablet
+    link: station
+    shell: slim
+    carriable: false
+    colour: charcoal-teal
+    evidence:
+      {
+        silhouette: slim,
+        seal: diagonal,
+        handles: recessed,
+        latches: flush,
+        band: teal-edge,
+        serial: T9V,
+      }
+
+# The twelve decoy designs (PROP-VS-DECOYS-A #170, -B #171), each the fields it changes from
+# the item it imitates (§8: at least two shape differences; the serial is copied, §34.3).
+# `sleeve: true`: the Manifest Forger may sleeve it (§15.2: at least three differences, so two
+# stay visible under the sleeve).
+designs:
+  - {
+      id: sensor-a-hex,
+      imitates: case.sensor-a,
+      sleeve: true,
+      changes: { seal: hexagonal, handles: top, band: two },
+    }
+  - {
+      id: sensor-a-guarded,
+      imitates: case.sensor-a,
+      sleeve: true,
+      changes: { silhouette: square-guarded, handles: none, latches: four },
+    }
+  - {
+      id: sensor-b-round,
+      imitates: case.sensor-b,
+      sleeve: true,
+      changes: { seal: round, handles: side, latches: none },
+    }
+  - {
+      id: sensor-b-vertical,
+      imitates: case.sensor-b,
+      sleeve: false,
+      changes: { latches: two-front, band: vertical },
+    }
+  - {
+      id: sensor-c-square,
+      imitates: case.sensor-c,
+      sleeve: false,
+      changes: { seal: square, handles: top },
+    }
+  - {
+      id: sensor-c-inverted,
+      imitates: case.sensor-c,
+      sleeve: false,
+      changes: { handles: side, band: chevron-inverted },
+    }
+  - {
+      id: archive-middle,
+      imitates: case.hazard-archive,
+      sleeve: false,
+      changes: { seal: middle-round, latches: two },
+    }
+  - {
+      id: archive-carry,
+      imitates: case.hazard-archive,
+      sleeve: false,
+      changes: { seal: twin-square, handles: carry },
+    }
+  - {
+      id: archive-thick,
+      imitates: case.hazard-archive,
+      sleeve: false,
+      changes: { silhouette: long-thick, latches: two },
+    }
+  - {
+      id: tablet-raised,
+      imitates: case.survey-tablet,
+      sleeve: false,
+      changes: { handles: raised, latches: top-pair },
+    }
+  - {
+      id: tablet-straight,
+      imitates: case.survey-tablet,
+      sleeve: false,
+      changes: { seal: straight, latches: top-pair },
+    }
+  - {
+      id: tablet-guarded,
+      imitates: case.survey-tablet,
+      sleeve: true,
+      changes: { silhouette: slim-guarded, seal: diagonal-left, handles: raised-low },
+    }
+
+# The decoy instances by link (§7, §10–§14): the Depot exercise's one decoy (untimed, never
+# graded), two per Yard encounter, two per Market encounter, three on the Incline and three in
+# the Station. Ids `decoy.<link>-<n>` (§34.7).
+decoys:
+  - { id: decoy.depot-1, design: sensor-a-hex }
+  - { id: decoy.yard-1, design: sensor-a-hex }
+  - { id: decoy.yard-2, design: sensor-a-guarded }
+  - { id: decoy.yard-3, design: sensor-b-round }
+  - { id: decoy.yard-4, design: sensor-b-vertical }
+  - { id: decoy.market-1, design: sensor-c-square }
+  - { id: decoy.market-2, design: sensor-c-inverted }
+  - { id: decoy.market-3, design: archive-middle }
+  - { id: decoy.market-4, design: archive-carry }
+  - { id: decoy.incline-1, design: archive-thick }
+  - { id: decoy.incline-2, design: sensor-a-guarded }
+  - { id: decoy.incline-3, design: sensor-b-vertical }
+  - { id: decoy.station-1, design: tablet-raised }
+  - { id: decoy.station-2, design: tablet-straight }
+  - { id: decoy.station-3, design: tablet-guarded }
+
+# The three civilian groups (§11, §34.5) and the three property ledgers (§17), in this order.
+civilians: [lower, central, upper]
+property: [civil-works, market, cableway]
+
+# Who may make each change (review 28 check 3): `hero` (a hero's completed objective action),
+# `canon` (a fixed story event: the Council handoff, a carrier defeated, a tracking-established
+# move), a role kit id (§34.7), `ivo`.
+authority:
+  inspect: [hero]
+  mark: [hero]
+  pickup: [decoycarrier, caserigger]
+  drop: [hero, canon]
+  relocate: [decoycarrier, caserigger, canon]
+  advance: [decoycarrier, caserigger, canon]
+  station-incident: [decoycarrier, caserigger]
+  rough-transfer: [decoycarrier]
+  hook-drag: [hookrunner]
+  tag: [hero]
+  handoff: [canon]
+  decoy-leave: [decoycarrier, caserigger, canon]
+  sleeve: [forger]
+  unsleeve: [hero, canon]
+  evacuate: [hero, canon]
+  clear: [canon]
+  disrupt: [salvbrawler, hookrunner, eqguard, decoycarrier]
+  property: [hero]
+  escape: [ivo]
+  capture: [hero]
+  branch: [hero]
+
+grade:
+  # Rank thresholds on the 100-point total: S, A, B (§22; below B is C).
+  ranks: [90, 75, 60]
+  # §22: five categories and their weights.
+  categories:
+    - { id: integrity, weight: 25 }
+    - { id: custody, weight: 20 }
+    - { id: care, weight: 20 }
+    - { id: mastery, weight: 25 }
+    - { id: efficiency, weight: 10 }
+  # Survey Item Integrity: points per item by condition (§22: Intact 5, Scuffed 3, Damaged 1).
+  integrity: [5, 3, 1]
+  # Custody and Recovery Efficiency (§34.4): points lost per counted advance, per Station
+  # incident and per Escape Pressure step (balance-defined candidates, never below 0).
+  custody: { advance: 3, station: 3, escape: 2 }
+  # Civilian and Property Care 12/8 (§22): per group 4 (2 when Disrupted); property shares
+  # Protected 100, Disturbed 50, Damaged 0, averaged over the three ledgers.
+  care: { civilians: 12, property: 8, group: 4, disrupted: 2 }
+  # Property ledger bands by player-attributed incident clusters (§17).
+  propertyBands: { disturbed: 1, damaged: 3 }
+  # §8: the fixed investigation-time debits in seconds (wrong mark; decoy correctly identified).
+  debits: { wrong: 45, decoy: 8 }
+  # Active-time par in seconds for Resource and Active-Time Efficiency (§3.1: 24–31 min
+  # experienced, 35–43 min first clear).
+  timePar: [1860, 2280, 2580]
+  # §22 caps: order-independent, each with its own cause.
+  caps:
+    # S permits one resolved route/Station incident or one Scuffed item, not both.
+    - { id: incidents, fact: incidents, min: 2, rank: A }
+    - { id: scuffed, fact: scuffed, min: 2, rank: A }
+    - { id: both, fact: both, min: 1, rank: A }
+    # One Damaged item caps A; two or more, or any Damaged property category, cap B.
+    - { id: damaged, fact: damaged, min: 1, rank: A }
+    - { id: damaged-two, fact: damaged, min: 2, rank: B }
+    - { id: property, fact: property, min: 1, rank: B }
+  # Each branch adds leaderboard points after the rank (§22).
+  branchPoints: 5

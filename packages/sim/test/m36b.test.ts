@@ -88,7 +88,7 @@ const assetOf = (name: string) => S6_ASSETS.indexOf(name);
 
 describe('M36b data and registry', () => {
   test('rules m36b; six Lab rooms appended after The Medicine Road', () => {
-    expect(RULES_VERSION).toBe('m36e');
+    expect(RULES_VERSION).toBe('m37a');
     const ids = ARENAS.map((a) => a.id);
     const first = ids.indexOf('lab-m36-bridge');
     expect(first).toBeGreaterThan(

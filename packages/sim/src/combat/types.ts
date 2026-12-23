@@ -2189,3 +2189,57 @@ export interface MedicineRoadDef {
     timePar: readonly number[];
   };
 }
+
+// --- M37a The Vanishing Survey records and grade (vanishingsurvey.yaml) -------------------
+
+/** M37a: a genuine item of the manifest (§7, §34.3). */
+export interface VsItemDef {
+  id: string;
+  link: string;
+  shell: 'compact' | 'long' | 'slim' | string;
+  carriable: boolean;
+  colour: string;
+  /** The six evidence fields (`VanishingSurveyDef.fields`) and their values. */
+  evidence: Readonly<Record<string, string>>;
+}
+
+/** M37a: a decoy design (§8, §15.2, §34.3): the fields it changes from the item it imitates. */
+export interface VsDesignDef {
+  id: string;
+  imitates: string;
+  sleeve: boolean;
+  changes: Readonly<Record<string, string>>;
+}
+
+/** M37a: a grade cap of §22 (a fact reaching `min` caps the rank). */
+export interface VsCapDef {
+  id: string;
+  fact: 'incidents' | 'scuffed' | 'both' | 'damaged' | 'property' | string;
+  min: number;
+  rank: string;
+}
+
+/** M37a: packages/data/missions/vanishingsurvey.yaml (review 28 checks 3, 4, 7, 8, 11, 12). */
+export interface VanishingSurveyDef {
+  links: readonly { id: string; exit: boolean; bay?: string }[];
+  fields: readonly string[];
+  items: readonly VsItemDef[];
+  designs: readonly VsDesignDef[];
+  decoys: readonly { id: string; design: string }[];
+  civilians: readonly string[];
+  property: readonly string[];
+  /** Record change → the sources that may make it (role ids, `hero`, `canon`, `ivo`). */
+  authority: Readonly<Record<string, readonly string[]>>;
+  grade: {
+    ranks: readonly number[];
+    categories: readonly { id: string; weight: number }[];
+    integrity: readonly number[];
+    custody: { advance: number; station: number; escape: number };
+    care: { civilians: number; property: number; group: number; disrupted: number };
+    propertyBands: { disturbed: number; damaged: number };
+    debits: { wrong: number; decoy: number };
+    timePar: readonly number[];
+    caps: readonly VsCapDef[];
+    branchPoints: number;
+  };
+}

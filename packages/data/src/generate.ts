@@ -2016,6 +2016,292 @@ export function loadMedicineRoad(source: string, file = 'medicineroad.yaml'): un
   };
 }
 
+// --- M37a The Vanishing Survey: the manifest, the records and the Survey Recovery Grade ----
+
+/** The record changes the code knows (packages/sim/src/objectives/vsledger.ts, §8–§19). */
+export const VS_TRANSITIONS = [
+  'inspect',
+  'mark',
+  'pickup',
+  'drop',
+  'relocate',
+  'advance',
+  'station-incident',
+  'rough-transfer',
+  'hook-drag',
+  'tag',
+  'handoff',
+  'decoy-leave',
+  'sleeve',
+  'unsleeve',
+  'evacuate',
+  'clear',
+  'disrupt',
+  'property',
+  'escape',
+  'capture',
+  'branch',
+] as const;
+/** Who may make a record change: the §34.7 kits, a hero, a canon event, Ivo. */
+const VS_SOURCES = [
+  'hero',
+  'canon',
+  'ivo',
+  'decoycarrier',
+  'salvbrawler',
+  'hookrunner',
+  'eqguard',
+  'caserigger',
+  'forger',
+] as const;
+/** The six evidence fields (§34.3), in order. */
+export const VS_FIELDS = ['silhouette', 'seal', 'handles', 'latches', 'band', 'serial'] as const;
+/** The fields that are shapes (the serial is copied onto every decoy, §34.3). */
+const VS_SHAPE_FIELDS = ['silhouette', 'seal', 'handles', 'latches', 'band'] as const;
+const VsWord = T.String({ pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' });
+const VsEvidence = T.Object(
+  {
+    silhouette: VsWord,
+    seal: VsWord,
+    handles: VsWord,
+    latches: VsWord,
+    band: VsWord,
+    serial: T.String({ pattern: '^[A-Z][0-9][A-Z]$' }),
+  },
+  { additionalProperties: false },
+);
+
+/** M37a: packages/data/missions/vanishingsurvey.yaml (review 28 checks 3, 4, 7, 8, 11, 12). */
+export const VanishingSurveySchema = T.Object(
+  {
+    links: T.Array(
+      T.Object(
+        {
+          id: VsWord,
+          exit: T.Boolean(),
+          bay: T.Optional(T.String({ pattern: '^bay\\.vanishing-survey\\.[a-z]+$' })),
+        },
+        { additionalProperties: false },
+      ),
+      { minItems: 5, maxItems: 5 },
+    ),
+    fields: T.Array(T.String(), { minItems: 6, maxItems: 6 }),
+    items: T.Array(
+      T.Object(
+        {
+          id: T.String({ pattern: '^case\\.[a-z]+(-[a-z]+)*$' }),
+          link: VsWord,
+          shell: T.Union(['compact', 'long', 'slim'].map((x) => T.Literal(x))),
+          carriable: T.Boolean(),
+          colour: VsWord,
+          evidence: VsEvidence,
+        },
+        { additionalProperties: false },
+      ),
+      { minItems: 5, maxItems: 5 },
+    ),
+    designs: T.Array(
+      T.Object(
+        {
+          id: VsWord,
+          imitates: T.String(),
+          sleeve: T.Boolean(),
+          changes: T.Record(T.String(), VsWord),
+        },
+        { additionalProperties: false },
+      ),
+      { minItems: 1 },
+    ),
+    decoys: T.Array(
+      T.Object(
+        { id: T.String({ pattern: '^decoy\\.[a-z]+-[0-9]+$' }), design: VsWord },
+        { additionalProperties: false },
+      ),
+      { minItems: 1 },
+    ),
+    civilians: T.Array(VsWord, { minItems: 3, maxItems: 3 }),
+    property: T.Array(VsWord, { minItems: 3, maxItems: 3 }),
+    authority: T.Record(
+      T.String(),
+      T.Array(T.Union(VS_SOURCES.map((x) => T.Literal(x))), { minItems: 1 }),
+    ),
+    grade: T.Object(
+      {
+        ranks: T.Array(T.Integer({ minimum: 1, maximum: 100 }), { minItems: 3, maxItems: 3 }),
+        categories: T.Array(
+          T.Object(
+            { id: T.String({ pattern: '^[a-z]+$' }), weight: T.Integer({ minimum: 1 }) },
+            { additionalProperties: false },
+          ),
+          { minItems: 5, maxItems: 5 },
+        ),
+        integrity: T.Array(T.Integer({ minimum: 0 }), { minItems: 3, maxItems: 3 }),
+        custody: T.Object(
+          {
+            advance: T.Integer({ minimum: 0 }),
+            station: T.Integer({ minimum: 0 }),
+            escape: T.Integer({ minimum: 0 }),
+          },
+          { additionalProperties: false },
+        ),
+        care: T.Object(
+          {
+            civilians: T.Integer({ minimum: 0 }),
+            property: T.Integer({ minimum: 0 }),
+            group: T.Integer({ minimum: 0 }),
+            disrupted: T.Integer({ minimum: 0 }),
+          },
+          { additionalProperties: false },
+        ),
+        propertyBands: T.Object(
+          { disturbed: T.Integer({ minimum: 1 }), damaged: T.Integer({ minimum: 1 }) },
+          { additionalProperties: false },
+        ),
+        debits: T.Object(
+          { wrong: T.Integer({ minimum: 0 }), decoy: T.Integer({ minimum: 0 }) },
+          { additionalProperties: false },
+        ),
+        timePar: T.Array(T.Integer({ minimum: 1 }), { minItems: 3, maxItems: 3 }),
+        caps: T.Array(
+          T.Object(
+            {
+              id: T.String({ pattern: '^[a-z]+(-[a-z]+)*$' }),
+              fact: T.Union(
+                ['incidents', 'scuffed', 'both', 'damaged', 'property'].map((x) => T.Literal(x)),
+              ),
+              min: T.Integer({ minimum: 1 }),
+              rank: MedRank,
+            },
+            { additionalProperties: false },
+          ),
+        ),
+        branchPoints: T.Integer({ minimum: 0 }),
+      },
+      { additionalProperties: false },
+    ),
+  },
+  { additionalProperties: false },
+);
+
+/**
+ * M37a: validates vanishingsurvey.yaml (review 28 check 3, the manifest proof): five links in
+ * route order with exits only between links (never from the Depot or the Station) and the Bay
+ * on the Incline; the six fields in order; five unique items on real links, the Tablet the only
+ * one carriers cannot move and the only one in the Station; unique serials; every design
+ * imitates a real item, changes only shape fields (never the serial or the colour), differs on
+ * at least two of them and, when the Forger may sleeve it, on at least three, and no design
+ * equals its item in any changed field; every decoy names a design and its link is a real one;
+ * every record change has an authority list and only known changes are listed; the grade's
+ * weights make 100, the integrity points fall Intact > Scuffed > Damaged and five Intact
+ * items make the integrity weight, the care parts make the care weight, the thresholds fall
+ * S > A > B and the time par rises.
+ */
+export function loadVanishingSurvey(source: string, file = 'vanishingsurvey.yaml'): unknown {
+  const d = validate(VanishingSurveySchema, source, file) as Static<typeof VanishingSurveySchema>;
+  const problems: string[] = [];
+  const links = d.links.map((l) => l.id);
+  if (links.join(',') !== 'depot,yard,market,incline,station')
+    problems.push('links: depot, yard, market, incline, station in route order');
+  if (d.links[0]!.exit || d.links[4]!.exit)
+    problems.push('links: no item exit from the Depot or the Station');
+  if (
+    d.links
+      .filter((l) => l.bay)
+      .map((l) => l.id)
+      .join(',') !== 'incline'
+  )
+    problems.push('links: the Terminal Recovery Bay is on the Incline');
+  if (d.fields.join(',') !== VS_FIELDS.join(',')) problems.push(`fields: ${VS_FIELDS.join(', ')}`);
+  const ids = d.items.map((i) => i.id);
+  if (new Set(ids).size !== ids.length) problems.push('item ids repeat');
+  if (new Set(d.items.map((i) => i.evidence.serial)).size !== ids.length)
+    problems.push('item serials repeat');
+  for (const i of d.items)
+    if (!links.includes(i.link) || i.link === 'depot')
+      problems.push(`${i.id}: link "${i.link}" is not a route link`);
+  const fixed = d.items.filter((i) => !i.carriable);
+  if (fixed.length !== 1 || fixed[0]!.link !== 'station')
+    problems.push('items: exactly one item carriers cannot move (the Tablet, in the Station)');
+  if (d.items.some((i) => i.carriable && i.link === 'station'))
+    problems.push('items: no carriable item starts in the Station');
+  const designs = new Map(d.designs.map((x) => [x.id, x]));
+  if (designs.size !== d.designs.length) problems.push('design ids repeat');
+  for (const x of d.designs) {
+    const item = d.items.find((i) => i.id === x.imitates);
+    if (!item) {
+      problems.push(`design ${x.id}: imitates unknown item "${x.imitates}"`);
+      continue;
+    }
+    const keys = Object.keys(x.changes);
+    for (const k of keys)
+      if (!(VS_SHAPE_FIELDS as readonly string[]).includes(k))
+        problems.push(
+          `design ${x.id}: "${k}" is not a shape field (the serial and colour are copied)`,
+        );
+      else if (item.evidence[k as keyof typeof item.evidence] === x.changes[k])
+        problems.push(`design ${x.id}: "${k}" equals the genuine item's`);
+    const need = x.sleeve ? 3 : 2;
+    if (keys.length < need)
+      problems.push(`design ${x.id}: ${keys.length} shape differences, at least ${need}`);
+  }
+  const decoyIds = d.decoys.map((x) => x.id);
+  if (new Set(decoyIds).size !== decoyIds.length) problems.push('decoy ids repeat');
+  for (const x of d.decoys) {
+    if (!designs.has(x.design)) problems.push(`${x.id}: unknown design "${x.design}"`);
+    const link = x.id.slice('decoy.'.length).replace(/-[0-9]+$/, '');
+    if (!links.includes(link)) problems.push(`${x.id}: unknown link "${link}"`);
+  }
+  for (const k of Object.keys(d.authority))
+    if (!(VS_TRANSITIONS as readonly string[]).includes(k))
+      problems.push(`authority: unknown record change "${k}"`);
+  for (const k of VS_TRANSITIONS)
+    if (!d.authority[k]) problems.push(`authority: "${k}" has no list`);
+  const g = d.grade;
+  const total = g.categories.reduce((n, c) => n + c.weight, 0);
+  if (total !== 100) problems.push(`grade weights make ${total}, not 100`);
+  const weight = (id: string) => g.categories.find((c) => c.id === id)?.weight;
+  for (const id of ['integrity', 'custody', 'care', 'mastery', 'efficiency'])
+    if (weight(id) === undefined) problems.push(`grade: no "${id}" category`);
+  const [ok, sc, dm] = g.integrity;
+  if (!(ok! > sc! && sc! > dm!))
+    problems.push('grade: integrity points fall Intact > Scuffed > Damaged');
+  if (ok! * d.items.length !== weight('integrity'))
+    problems.push('grade: five Intact items make the integrity weight');
+  if (g.care.civilians + g.care.property !== weight('care'))
+    problems.push('grade: the care parts make the care weight');
+  if (g.care.group * d.civilians.length !== g.care.civilians)
+    problems.push('grade: the groups make the civilian part');
+  if (g.propertyBands.disturbed >= g.propertyBands.damaged)
+    problems.push('grade: property bands rise Disturbed < Damaged');
+  const [s, a, b] = g.ranks;
+  if (!(s! > a! && a! > b!)) problems.push('grade: thresholds fall S > A > B');
+  const p = g.timePar;
+  if (!(p[0]! < p[1]! && p[1]! < p[2]!)) problems.push('grade: time par rises');
+  if (problems.length > 0) throw new HeroDataError(problems.map((x) => `${file}: ${x}`).join('\n'));
+  return {
+    links: d.links.map((l) => ({ ...l })),
+    fields: [...d.fields],
+    items: d.items.map((i) => ({ ...i, evidence: { ...i.evidence } })),
+    designs: d.designs.map((x) => ({ ...x, changes: { ...x.changes } })),
+    decoys: d.decoys.map((x) => ({ ...x })),
+    civilians: [...d.civilians],
+    property: [...d.property],
+    authority: Object.fromEntries(VS_TRANSITIONS.map((k) => [k, [...d.authority[k]!]])),
+    grade: {
+      ranks: [...g.ranks],
+      categories: g.categories.map((c) => ({ ...c })),
+      integrity: [...g.integrity],
+      custody: { ...g.custody },
+      care: { ...g.care },
+      propertyBands: { ...g.propertyBands },
+      debits: { ...g.debits },
+      timePar: [...g.timePar],
+      caps: g.caps.map((c) => ({ ...c })),
+      branchPoints: g.branchPoints,
+    },
+  };
+}
+
 // --- M26 Mission Hub catalogue -----------------------------------------------------------
 
 const MissionStage = T.String({ pattern: '^stage[0-9]+$' });
@@ -6682,6 +6968,7 @@ const COOP_FILE = fileURLToPath(new URL('../coop/coop.yaml', import.meta.url));
 const OBJECTIVES_FILE = fileURLToPath(new URL('../objectives/objectives.yaml', import.meta.url));
 const MISSIONS_FILE = fileURLToPath(new URL('../missions/missions.yaml', import.meta.url));
 const MEDICINE_FILE = fileURLToPath(new URL('../missions/medicineroad.yaml', import.meta.url));
+const SURVEY_FILE = fileURLToPath(new URL('../missions/vanishingsurvey.yaml', import.meta.url));
 const STAGES_DIR = fileURLToPath(new URL('../stages/', import.meta.url));
 
 /** Stage files (M9), in file-name order (stage1.yaml first). */
@@ -6729,6 +7016,11 @@ export const STAGES_AFTER_M34 = ['medicineroad.yaml'] as const;
  * 0.35.2 keeps its index and the Stage 6 rooms of M36b–M36d come before its stage arenas.
  */
 export const STAGES_AFTER_M35 = ['stage6.yaml'] as const;
+/**
+ * M37a (review 28 check 14): stage files loaded after the M37 Lab rooms (The Vanishing Survey's
+ * in M37d), so every arena of 0.36.4 keeps its index.
+ */
+export const STAGES_AFTER_M36 = ['vanishingsurvey.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -7015,6 +7307,7 @@ export function generate(
   objectivesFile: string | null = encounters === ENCOUNTERS_DIR ? OBJECTIVES_FILE : null,
   missionsFile: string | null = encounters === ENCOUNTERS_DIR ? MISSIONS_FILE : null,
   medicineFile: string | null = encounters === ENCOUNTERS_DIR ? MEDICINE_FILE : null,
+  surveyFile: string | null = encounters === ENCOUNTERS_DIR ? SURVEY_FILE : null,
 ): string {
   const load = (f: string, kind: 'hero' | 'enemy') =>
     loadHero(readFileSync(f, 'utf8'), basename(f), kind);
@@ -7302,7 +7595,22 @@ export function generate(
   const afterM35 = newest36.filter((f) => STAGES_AFTER_M35.includes(basename(f) as never));
   const newest37 = newest36.filter((f) => !STAGES_AFTER_M35.includes(basename(f) as never));
   for (const f of afterM35) loadLate(f);
-  for (const f of newest37) loadLate(f);
+  // M37a: the M37 Lab rooms follow Stage 6; The Vanishing Survey (M37d) follows them, and any
+  // later stage file after that (append only, lesson G1, review 28 check 14).
+  const lab37 = encounters ? join(encounters, 'lab-m37.yaml') : null;
+  if (lab37 && existsSync(lab37) && !/^arenas:\s*\[\]\s*$/m.test(readFileSync(lab37, 'utf8')))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab37, 'utf8'),
+        kitIds,
+        'lab-m37.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
+  const afterM36 = newest37.filter((f) => STAGES_AFTER_M36.includes(basename(f) as never));
+  const newest38 = newest37.filter((f) => !STAGES_AFTER_M36.includes(basename(f) as never));
+  for (const f of afterM36) loadLate(f);
+  for (const f of newest38) loadLate(f);
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])
     if (a.injury && !(heroIds.includes(a.injury.injured) && heroIds.includes(a.injury.successor)))
@@ -7434,12 +7742,17 @@ export function generate(
   const medicine = medicineFile
     ? loadMedicineRoad(readFileSync(medicineFile, 'utf8'), basename(medicineFile))
     : null;
+  // M37a: The Vanishing Survey's manifest, records and grade.
+  const survey = surveyFile
+    ? loadVanishingSurvey(readFileSync(surveyFile, 'utf8'), basename(surveyFile))
+    : null;
   return `// GENERATED by packages/data/src/generate.ts from packages/data/heroes/*.yaml,
 // packages/data/enemies/*.yaml, packages/data/weapons/*.yaml,
 // packages/data/encounters/*.yaml, packages/data/stages/*.yaml, packages/data/coop/coop.yaml,
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
-// packages/data/missions/missions.yaml and packages/data/missions/medicineroad.yaml. Do not edit by hand:
+// packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml and
+// packages/data/missions/vanishingsurvey.yaml. Do not edit by hand:
 // change the YAML and run \`pnpm gen:heroes\`.
 import type {
   ArenaDef,
@@ -7454,6 +7767,7 @@ import type {
   ObjectivesDef,
   ProgressionDef,
   StageDef,
+  VanishingSurveyDef,
   WeaponDef,
 } from './types';
 
@@ -7489,6 +7803,8 @@ export const OBJECTIVES_DATA: ObjectivesDef = ${JSON.stringify(objectives, null,
 export const MISSIONS_DATA: MissionsDef = ${JSON.stringify(missions, null, 2)};
 
 export const MEDICINE_ROAD_DATA: MedicineRoadDef | null = ${JSON.stringify(medicine, null, 2)};
+
+export const VANISHING_SURVEY_DATA: VanishingSurveyDef | null = ${JSON.stringify(survey, null, 2)};
 `;
 }
 

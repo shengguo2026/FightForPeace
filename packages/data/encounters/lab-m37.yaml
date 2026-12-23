@@ -1,0 +1,7 @@
+# M37 *The Vanishing Survey* in the Combat Lab (plans
+# docs/superpowers/plans/2026-12-23-m37{b,c}-*.md). M37a creates this file empty; M37b adds the
+# evidence and custody rooms, M37c the salvage ring, machinery and Ivo Serrin's.
+# Loaded after Stage 6 (`STAGES_AFTER_M35`) and before The Vanishing Survey's stage file
+# (`STAGES_AFTER_M36`, M37d): arena indices are encoded, so rooms only ever append here (lesson G1,
+# review 28 check 14).
+arenas: []
