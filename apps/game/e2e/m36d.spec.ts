@@ -31,7 +31,18 @@ test('every Brandt room starts, runs and draws', async ({ page }, testInfo) => {
     await page.evaluate((a) => window.__ffp!.startArena(a, 'medium'), arena);
     await page.waitForFunction((a) => window.__ffp!.encounter()?.arena === a, arena);
     await page.waitForFunction(() => window.__ffp!.brandt() !== null);
-    await waitFrames(page, 120);
+    // Phase 3's room reaches *The Line Is Cut* at once, and the clock holds while its stills
+    // play (WebKit CI: longer than the wait), so the stills are skipped as a player would.
+    await page.waitForFunction(
+      ([f]) => window.__ffp!.frame() > f + 120 || window.__ffp!.brandt()?.revealHold === true,
+      [await page.evaluate(() => window.__ffp!.frame())] as const,
+      { timeout: 45_000 },
+    );
+    if (await page.evaluate(() => window.__ffp!.brandt()?.revealHold === true)) {
+      await page.getByTestId('s6-reveal-skip').click();
+      await page.getByTestId('s6-recap-continue').click();
+      await waitFrames(page, 60);
+    }
     await page.screenshot({ path: `test-results/m36d-${arena}-${testInfo.project.name}.png` });
   }
   expect(errors).toEqual([]);
