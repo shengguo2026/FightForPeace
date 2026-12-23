@@ -527,7 +527,7 @@ describe('Stage 2 journey (M20)', () => {
     expect(() =>
       gen(stage2().replace('assets: [seed-west, seed-east]', 'assets: [seed-north]')),
     ).toThrow(/keeps "seed-north", not an asset of room "s2-seed-reserve-bay"/);
-  });
+  }, 20_000); // runs the whole generator five times; it grows with every room added (M36d CI hit 5.2 s)
 });
 
 describe('mounted system (M17)', () => {

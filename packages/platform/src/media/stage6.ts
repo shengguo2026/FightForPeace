@@ -147,7 +147,10 @@ export const S6_LEVERAGE_RETAINED: CinematicDef = {
   id: 'cine.stage6.leverage-retained',
   music: { cue: 'mus.stage6.leverage-retained', state: 'coda' },
   shots: [
-    scene('lr01', 9000, two(9000, 4600, [l('lr01a'), DENG], [l('lr01b'), BRANDT])),
+    // M36d: Brandt's portrait line (ENM-BRANDT-PORTRAIT) beside his subtitle.
+    scene('lr01', 9000, two(9000, 4600, [l('lr01a'), DENG], [l('lr01b'), BRANDT]), {
+      portraits: ['brandt'],
+    }),
     scene('lr02', 9000, two(9000, 4600, [l('lr02a'), NARRATOR], [l('lr02b'), ELDER]), {
       portraits: ['elder'],
     }),

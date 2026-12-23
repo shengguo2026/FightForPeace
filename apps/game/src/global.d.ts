@@ -260,6 +260,30 @@ export interface FfpDebugHook {
   setHoldForm(form: number): void;
   /** M36b: the Stage 6 district state of the room (corridors, carts, jammer, record), or null. */
   m36(): DebugM36 | null;
+  /**
+   * M36d: Brandt's fight (null outside his rooms): his record, the reveal hold, the CP7
+   * restarts, and the Lab's chain and restore buttons.
+   */
+  brandt(): {
+    phase: number;
+    health: number;
+    resolve: number;
+    item: number;
+    chain: number;
+    extract: number;
+    line: number;
+    reveal: number;
+    recovered: number;
+    grenade: number;
+    labArmed: boolean;
+    revealHold: boolean;
+    restarts: number;
+    custody: number;
+  } | null;
+  /** M36d: sets his Resolve (a share of the phase maximum, 0-100) for a quick test. */
+  brandtResolve(percent: number): void;
+  /** M36d: deals Health damage to him (tests reach a later phase or the capture). */
+  brandtDamage(amount: number): void;
   /** M36b Lab: the solar yard's pressure toggle (true: no jammer; on the next room start). */
   setYardDenied(denied: boolean): void;
   /** M36c: the courier pursuit's state (null outside it): courier, gates earned, escorts. */

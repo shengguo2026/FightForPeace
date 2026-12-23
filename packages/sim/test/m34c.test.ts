@@ -118,7 +118,7 @@ const ROLES = ['roadbuilder', 'harrier', 'casesnatch', 'ridgelook', 'towchain', 
 
 describe('M34c data and registry', () => {
   test('rules m34c; the seven kits load after every older kit; the rooms follow the pantry', () => {
-    expect(RULES_VERSION).toBe('m36c');
+    expect(RULES_VERSION).toBe('m36d');
     const ids = ENEMIES.map((k) => k.id);
     const last33 = ids.indexOf('winchlt');
     for (const id of [...ROLES, 'luojian', 'mr-denghao'])

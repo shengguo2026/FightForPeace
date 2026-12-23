@@ -62306,6 +62306,1581 @@ export const ENEMY_DATA: readonly HeroDef[] = [
     ],
     "recipes": [],
     "art": "striker"
+  },
+  {
+    "id": "brandt",
+    "name": "Hollis Brandt",
+    "bodyWidth": 74,
+    "tags": [],
+    "actions": [
+      {
+        "id": "brandt-shield-push",
+        "name": "Shield Push",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 13,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 23040,
+          "h": 48640,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2816,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-shield-push"
+      },
+      {
+        "id": "brandt-edge-check",
+        "name": "Shield-Edge Check",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 38400,
+          "h": 38400,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-edge-check"
+      },
+      {
+        "id": "brandt-rod-jab",
+        "name": "Rod Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 9,
+        "active": [
+          3
+        ],
+        "recovery": 15,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 33280,
+          "y": 35840,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-rod-jab"
+      },
+      {
+        "id": "brandt-rod-string",
+        "name": "Two-Strike Rod String",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3,
+          8,
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 34560,
+          "y": 33280,
+          "h": 25600,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 1792,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-rod-string"
+      },
+      {
+        "id": "brandt-joint-throw",
+        "name": "Joint-Control Throw",
+        "category": "grab",
+        "context": "script",
+        "dir": 0,
+        "startup": 20,
+        "active": [
+          3
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 25600,
+          "h": 43520,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": {
+          "hold": 40,
+          "escapeFrom": 14,
+          "escapeWindow": 12,
+          "restraint": 0
+        },
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 18,
+            "forward": 256,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "rescueInterruptible"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.grab.brandt-joint-throw"
+      },
+      {
+        "id": "brandt-low-sweep",
+        "name": "Warned Low Sweep",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 24,
+        "active": [
+          5
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 38400,
+          "y": 0,
+          "h": 20480,
+          "depth": 9728
+        },
+        "hurtbox": "low",
+        "damage": 38,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.low.brandt-low-sweep"
+      },
+      {
+        "id": "brandt-jump-strike",
+        "name": "Committed Jumping Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 30,
+        "active": [
+          5
+        ],
+        "recovery": 34,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 23040,
+          "h": 48640,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 56,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1792,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 14,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 26,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 28,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 16,
+            "to": 34,
+            "forward": 1792,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "guardPressure",
+          "leap"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-jump-strike"
+      },
+      {
+        "id": "brandt-ground-restraint",
+        "name": "Ground Restraint",
+        "category": "grab",
+        "context": "script",
+        "dir": 0,
+        "startup": 28,
+        "active": [
+          3
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 7680,
+          "w": 40960,
+          "y": 0,
+          "h": 51200,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 16,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": {
+          "hold": 44,
+          "escapeFrom": 16,
+          "escapeWindow": 12,
+          "restraint": 120
+        },
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 8,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "rescueInterruptible",
+          "restraint"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.grab.brandt-ground-restraint"
+      },
+      {
+        "id": "brandt-fast-jab",
+        "name": "Fast Rod Jab",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 34560,
+          "y": 35840,
+          "h": 20480,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-fast-jab"
+      },
+      {
+        "id": "brandt-backhand",
+        "name": "Rod Backhand",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          4
+        ],
+        "recovery": 17,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 35840,
+          "y": 30720,
+          "h": 28160,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-backhand"
+      },
+      {
+        "id": "brandt-hip-throw",
+        "name": "Hip Throw",
+        "category": "grab",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          3
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 25600,
+          "h": 43520,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": {
+          "hold": 38,
+          "escapeFrom": 14,
+          "escapeWindow": 12,
+          "restraint": 0
+        },
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 16,
+            "forward": 256,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "rescueInterruptible"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.grab.brandt-hip-throw"
+      },
+      {
+        "id": "brandt-air-intercept",
+        "name": "Aerial Interception",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          5
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 30720,
+          "y": 40960,
+          "h": 56320,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1536,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "leap"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-air-intercept"
+      },
+      {
+        "id": "brandt-disarm",
+        "name": "Warned Disarm Counter",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 22,
+        "active": [
+          4
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 24,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 999,
+        "breakPower": 12,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "safeDisarm"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-disarm"
+      },
+      {
+        "id": "brandt-revolver-shot",
+        "name": "Warned Revolver Shot",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 30,
+        "active": [
+          3
+        ],
+        "recovery": 26,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 10240,
+          "w": 184320,
+          "y": 35840,
+          "h": 9216,
+          "depth": 6144
+        },
+        "hurtbox": "standing",
+        "damage": 58,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 16,
+        "starterProration": 20,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 29,
+        "pull": 0,
+        "ammo": 1,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "committed",
+          "revolver",
+          "uncounterable",
+          "warnedLine"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-revolver-shot"
+      },
+      {
+        "id": "brandt-auto-burst",
+        "name": "Warned Burst",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 32,
+        "active": [
+          2,
+          4,
+          2,
+          4,
+          2
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 10240,
+          "w": 184320,
+          "y": 35840,
+          "h": 9216,
+          "depth": 6144
+        },
+        "hurtbox": "standing",
+        "damage": 60,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 18,
+        "starterProration": 25,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 3,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "automatic",
+          "committed",
+          "uncounterable",
+          "warnedLine"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-auto-burst"
+      },
+      {
+        "id": "brandt-grenade",
+        "name": "Concussion Grenade",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 36,
+        "active": [
+          1
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "grenade"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-grenade"
+      },
+      {
+        "id": "brandt-recover",
+        "name": "Weapon Recovery",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          56
+        ],
+        "recovery": 8,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "objective"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-recover"
+      },
+      {
+        "id": "brandt-wrist-control",
+        "name": "Wrist Control",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 20,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 28160,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 1280,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "setup"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-wrist-control"
+      },
+      {
+        "id": "brandt-low-swipe",
+        "name": "Low Rod Swipe",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 37120,
+          "y": 0,
+          "h": 20480,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 34,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.low.brandt-low-swipe"
+      },
+      {
+        "id": "brandt-low-kick",
+        "name": "Low Sweeping Kick",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 3840,
+          "w": 35840,
+          "y": 0,
+          "h": 20480,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 36,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 26,
+          "push": 1024,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.low.brandt-low-kick"
+      },
+      {
+        "id": "brandt-air-approach",
+        "name": "Aerial Approach",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 24,
+        "active": [
+          5
+        ],
+        "recovery": 28,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 25600,
+          "h": 51200,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1792,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 10,
+            "to": 28,
+            "forward": 1792,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "leap"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-air-approach"
+      },
+      {
+        "id": "brandt-counter-throw",
+        "name": "Counter Throw",
+        "category": "counter",
+        "context": "counter",
+        "dir": 0,
+        "startup": 4,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 29440,
+          "y": 20480,
+          "h": 46080,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.counter.brandt-counter-throw"
+      },
+      {
+        "id": "brandt-extract",
+        "name": "Extraction Attempt",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          150
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 0,
+          "w": 256,
+          "y": 0,
+          "h": 256,
+          "depth": 256
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 1,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "objective"
+        ],
+        "links": [],
+        "pose": "enemy.brandt.pose.standing.brandt-extract"
+      }
+    ],
+    "recipes": [],
+    "art": "brandt"
   }
 ];
 
@@ -75618,6 +77193,425 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "custody": "group",
     "carries": "load",
     "boss": null
+  },
+  {
+    "role": "boss",
+    "health": 2600,
+    "walkX": 768,
+    "walkZ": 563,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "boss",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": true,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 170,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [
+      {
+        "id": "brandt-shield",
+        "name": "Compact Retrieval Shield",
+        "guard": 300,
+        "benefit": 0,
+        "stagger": 50
+      }
+    ],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "key",
+    "boss": {
+      "flinchCap": 3,
+      "budgets": {
+        "stun": 70,
+        "juggle": 70
+      },
+      "stagger": {
+        "telegraph": 30,
+        "duration": 300,
+        "reentry": 40
+      },
+      "transition": {
+        "grace": 180,
+        "carryCap": 120,
+        "shift": 100
+      },
+      "share": 40,
+      "surrender": 20,
+      "capture": true,
+      "phases": [
+        {
+          "name": "Control the Perimeter",
+          "from": 100,
+          "resolve": 280,
+          "look": 1,
+          "weapon": "",
+          "counter": false,
+          "breaker": false,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "brandt-rod-jab",
+              "threat": 14,
+              "cooldown": 80,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-shield-push",
+              "threat": 16,
+              "cooldown": 110,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-edge-check",
+              "threat": 16,
+              "cooldown": 130,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-rod-string",
+              "threat": 18,
+              "cooldown": 150,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-low-sweep",
+              "threat": 18,
+              "cooldown": 190,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-joint-throw",
+              "threat": 26,
+              "cooldown": 280,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-jump-strike",
+              "threat": 22,
+              "cooldown": 300,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-ground-restraint",
+              "threat": 28,
+              "cooldown": 420,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-rod-jab",
+              "threat": 14,
+              "cooldown": 160,
+              "minDifficulty": 2,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 6,
+              "feintDelay": 24
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "gear"
+        },
+        {
+          "name": "Reclaim the Assets",
+          "from": 66,
+          "resolve": 320,
+          "look": 2,
+          "weapon": "",
+          "counter": false,
+          "breaker": true,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "brandt-backhand",
+              "threat": 16,
+              "cooldown": 110,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-fast-jab",
+              "threat": 14,
+              "cooldown": 70,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-disarm",
+              "threat": 18,
+              "cooldown": 360,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-revolver-shot",
+              "threat": 26,
+              "cooldown": 110,
+              "minDifficulty": 0,
+              "range": 179200,
+              "minRange": 56320,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-auto-burst",
+              "threat": 28,
+              "cooldown": 140,
+              "minDifficulty": 0,
+              "range": 184320,
+              "minRange": 61440,
+              "when": 1,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-air-intercept",
+              "threat": 18,
+              "cooldown": 170,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-grenade",
+              "threat": 20,
+              "cooldown": 600,
+              "minDifficulty": 0,
+              "range": 158720,
+              "minRange": 66560,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-hip-throw",
+              "threat": 26,
+              "cooldown": 260,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-backhand",
+              "threat": 16,
+              "cooldown": 180,
+              "minDifficulty": 2,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 7,
+              "feintDelay": 26
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "none",
+          "breakers": 1
+        },
+        {
+          "name": "Cut the Line",
+          "from": 33,
+          "resolve": 340,
+          "look": 3,
+          "weapon": "",
+          "counter": true,
+          "breaker": true,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "brandt-low-swipe",
+              "threat": 16,
+              "cooldown": 120,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-fast-jab",
+              "threat": 14,
+              "cooldown": 80,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-wrist-control",
+              "threat": 18,
+              "cooldown": 200,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-low-kick",
+              "threat": 16,
+              "cooldown": 140,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-backhand",
+              "threat": 16,
+              "cooldown": 150,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-air-approach",
+              "threat": 20,
+              "cooldown": 240,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-hip-throw",
+              "threat": 26,
+              "cooldown": 300,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "brandt-low-swipe",
+              "threat": 16,
+              "cooldown": 200,
+              "minDifficulty": 2,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 8,
+              "feintDelay": 26
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "none",
+          "breakers": 2
+        }
+      ]
+    }
   }
 ];
 
@@ -75964,7 +77958,8 @@ export const ENEMY_VARIANTS: Readonly<Record<string, readonly (readonly [string,
       "striker-master",
       4
     ]
-  ]
+  ],
+  "brandt": []
 };
 
 export const WEAPON_DATA: readonly WeaponDef[] = [
@@ -125761,6 +127756,296 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         ],
         "recover": 360,
         "restart": 420
+      }
+    }
+  },
+  {
+    "id": "lab-m36-brandt-1",
+    "name": "M36 Lab: Brandt, Control the Perimeter",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "brandt",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 900,
+          "z": 720
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "marshal": {
+      "gate": {
+        "x": 3480,
+        "z": 760
+      }
+    }
+  },
+  {
+    "id": "lab-m36-brandt-2",
+    "name": "M36 Lab: Brandt, Reclaim the Assets",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "brandt",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "compact-auto",
+          "x": 1700,
+          "z": 760
+        },
+        {
+          "weapon": "six-round-sidearm",
+          "x": 2400,
+          "z": 900
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 900,
+          "z": 720
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "marshal": {
+      "gate": {
+        "x": 3480,
+        "z": 760
+      }
+    }
+  },
+  {
+    "id": "lab-m36-brandt-3",
+    "name": "M36 Lab: Brandt, Cut the Line",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "brandt",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 900,
+          "z": 720
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "marshal": {
+      "gate": {
+        "x": 3480,
+        "z": 760
+      }
+    }
+  },
+  {
+    "id": "lab-m36-brandt",
+    "name": "M36 Lab: Brandt, the Whole Fight",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "brandt",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "compact-auto",
+          "x": 1700,
+          "z": 760
+        },
+        {
+          "weapon": "six-round-sidearm",
+          "x": 2400,
+          "z": 900
+        },
+        {
+          "weapon": "ginger-chicken-congee",
+          "x": 900,
+          "z": 720
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "marshal": {
+      "gate": {
+        "x": 3480,
+        "z": 760
       }
     }
   }

@@ -2923,6 +2923,24 @@ export const ArenaSchema = T.Object(
             ),
           ),
           /**
+           * M36d (Stage 6 §19.3): the Marshal's room: the perimeter service gate his one
+           * extraction attempt runs to.
+           */
+          marshal: T.Optional(
+            T.Object(
+              {
+                gate: T.Object(
+                  {
+                    x: T.Integer({ minimum: 0, maximum: 7680 }),
+                    z: T.Integer({ minimum: 0, maximum: 2000 }),
+                  },
+                  { additionalProperties: false },
+                ),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+          /**
            * M33a (Reedwater §11): the room's custody anchor (where a key target in custody is
            * set if its place becomes invalid) and where the Council officer and medic enter.
            */
@@ -3769,6 +3787,7 @@ function convertArenas(
         }
       : {}),
     ...(a.custody ? { custody: { ...a.custody, anchor: { ...a.custody.anchor } } } : {}),
+    ...(a.marshal ? { marshal: { gate: { ...a.marshal.gate } } } : {}),
     ...(a.convoy ? { convoy: convertConvoy(a.convoy) } : {}),
     ...(a.holds
       ? {
@@ -6862,6 +6881,16 @@ export const FROZEN_ENEMIES = [
   'ridgelook.yaml',
   'roadbuilder.yaml',
   'towchain.yaml',
+  // M36c Stage 6 crew, retrieval team and courier (frozen by M36d in their order: Hollis Brandt
+  // appends after them).
+  'breacher.yaml',
+  'courier.yaml',
+  'gunner.yaml',
+  'hijacktech.yaml',
+  'recspec.yaml',
+  'retshield.yaml',
+  'revgunner.yaml',
+  'striker.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */

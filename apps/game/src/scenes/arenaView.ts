@@ -5,6 +5,7 @@ import {
   DIFFICULTIES,
   ENEMIES,
   WEAPONS,
+  DEFENSE,
   EncEvent,
   type Encounter,
   type Fighter,
@@ -118,6 +119,8 @@ export class ArenaView {
   private world!: Phaser.GameObjects.Graphics;
   private title!: Phaser.GameObjects.Text;
   private bossName!: Phaser.GameObjects.Text;
+  /** M36d: the boss's portrait beside his bar (ENM-BRANDT-PORTRAIT), loaded on demand. */
+  private portrait: Phaser.GameObjects.Image | null = null;
   private banner!: Phaser.GameObjects.Text;
   private objective!: Phaser.GameObjects.Text;
   /** M19: the encounter's event caption (calls, breaches, the gun, capture) and subtitles. */
@@ -311,6 +314,7 @@ export class ArenaView {
       look,
       capture: b.capture,
       captureAge: frame - b.captureAt,
+      ...(b.brandt ? { brandt: b.brandt, frame } : {}),
     };
   }
 
@@ -581,6 +585,27 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
     this.banner.setAlign('center');
   }
 
+  /** M36d: the portrait left of the boss bar (shell art, not a manifest sheet). */
+  private drawPortrait(id: string | null): void {
+    if (!id) {
+      this.portrait?.setVisible(false);
+      return;
+    }
+    const key = `portrait-${id}`;
+    if (!this.scene.textures.exists(key)) {
+      if (!this.scene.load.isLoading()) {
+        this.scene.load.image(key, `art/shell/${key}.webp`);
+        this.scene.load.start();
+      }
+      return;
+    }
+    if (!this.portrait) {
+      this.portrait = this.scene.add.image(300, 126, key).setScrollFactor(0).setDepth(21);
+      this.portrait.setDisplaySize(96, 96);
+    }
+    this.portrait.setVisible(true);
+  }
+
   /** Boss bar: Health with phase ticks, Resolve below it, carryover and STAGGER. */
   private drawBoss(enc: Encounter, bodies: readonly Fighter[]): void {
     const b = enc.boss;
@@ -588,9 +613,13 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
     const prof = this.bossProfile(enc, bodies);
     if (!b || !f || !prof) {
       this.bossName.setText('');
+      this.portrait?.setVisible(false);
       return;
     }
     const g = this.hud;
+    // M36d (§19): Brandt's bar shows his portrait and his Defense (Combo Breakers cost it).
+    const brandt = !!b.brandt;
+    this.drawPortrait(brandt ? 'brandt' : null);
     const x = 360;
     const y = 104;
     const width = 1200;
@@ -622,6 +651,14 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       b.stagger > 0 ? (width * b.stagger) / prof.stagger.duration : resolveW,
       10,
     );
+    if (brandt) {
+      g.fillStyle(0x000000, 0.6);
+      g.fillRect(x - 4, y + 42, width + 8, 14);
+      g.fillStyle(0x2a2a1a, 1);
+      g.fillRect(x, y + 44, width, 8);
+      g.fillStyle(0xf2e27a, 1);
+      g.fillRect(x, y + 44, (width * Math.max(0, f.defense)) / DEFENSE.max, 8);
+    }
     const phase = prof.phases[b.phase]!;
     const state =
       b.stagger > 0

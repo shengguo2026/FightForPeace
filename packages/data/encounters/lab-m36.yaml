@@ -1100,3 +1100,72 @@ arenas:
           - { kit: striker, x: 3800, z: 820 }
           - { kit: gunner, x: 4100, z: 900 }
           - { kit: breacher, x: 4200, z: 760, minDifficulty: ultimate }
+
+  # --- M36d: Hollis Brandt, the Procurement Recovery Marshal ---
+  - id: lab-m36-brandt-1
+    name: 'M36 Lab: Brandt, Control the Perimeter'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    marshal: { gate: { x: 3480, z: 760 } }
+    waves:
+      - enemies:
+          - { kit: brandt, x: 2200, z: 820 }
+
+  - id: lab-m36-brandt-2
+    name: 'M36 Lab: Brandt, Reclaim the Assets'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: compact-auto, x: 1700, z: 760 }
+        - { weapon: six-round-sidearm, x: 2400, z: 900 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    marshal: { gate: { x: 3480, z: 760 } }
+    waves:
+      - enemies:
+          - { kit: brandt, x: 2200, z: 820, phase: 1 }
+
+  - id: lab-m36-brandt-3
+    name: 'M36 Lab: Brandt, Cut the Line'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    marshal: { gate: { x: 3480, z: 760 } }
+    waves:
+      - enemies:
+          - { kit: brandt, x: 2200, z: 820, phase: 2 }
+
+  - id: lab-m36-brandt
+    name: 'M36 Lab: Brandt, the Whole Fight'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    scenery:
+      items:
+        - { weapon: tire-iron, x: 760, z: 940 }
+        - { weapon: compact-auto, x: 1700, z: 760 }
+        - { weapon: six-round-sidearm, x: 2400, z: 900 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    marshal: { gate: { x: 3480, z: 760 } }
+    waves:
+      - enemies:
+          - { kit: brandt, x: 2200, z: 820 }

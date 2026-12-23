@@ -80,6 +80,7 @@ import { SharedView } from './sharedView';
 import { ObjectivesView } from './objectivesView';
 import { M33View } from './m33View';
 import { M34GangView } from './m34gangView';
+import { BrandtView } from './brandtView';
 import { M34View } from './m34View';
 import { M36View } from './m36View';
 import { EffectsLayer } from './effects';
@@ -409,6 +410,13 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  /** M36d: Hollis Brandt's gate, fallen shield, warnings, chain and lines. */
+  private readonly brandtView = new BrandtView(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   /** M13: presentation events (stable ids) for sound and the effect layers. */
   private readonly tracker = new PresentationTracker();
   private readonly stage3Sounds = new Stage3SoundTracker();
@@ -493,6 +501,7 @@ export class StageScene extends Phaser.Scene {
     this.m34View.create();
     this.m36View.create();
     this.m34GangView.create();
+    this.brandtView.create();
     this.effects.create();
     // Loading screen progress: every file queued and downloaded while the gate is open
     // (Phaser reports `filecomplete` only once its whole batch is in).
@@ -619,6 +628,7 @@ export class StageScene extends Phaser.Scene {
       this.m34View.hide();
       this.m36View.hide();
       this.m34GangView.hide();
+      this.brandtView.hide();
       this.drawPursuit(snap, time);
       return;
     }
@@ -680,6 +690,10 @@ export class StageScene extends Phaser.Scene {
       },
       current,
       snap.frame,
+    );
+    this.brandtView.draw(
+      { encounter: snap.encounter, frame: snap.frame, m33: snap.m33, items: snap.items },
+      current,
     );
     this.drawItems(snap.items, snap.frame);
     this.drawRun(snap.run, current, snap.frame);
@@ -1012,6 +1026,7 @@ export class StageScene extends Phaser.Scene {
   private forgetWorld(): void {
     this.effects.clear();
     this.m34GangView.forget();
+    this.brandtView.forget();
     for (const map of [
       this.sprites,
       this.itemSprites,

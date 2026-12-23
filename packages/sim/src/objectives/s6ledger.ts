@@ -450,6 +450,13 @@ export interface RunStage6 {
   loads: number[];
   pressure: number;
   robot: number[];
+  /**
+   * M36d: Tomas Rell's escape at the Marshal (§20): always the canon outcome, with no cause
+   * field (nobody is credited or blamed). Absent until *The Line Is Cut* played.
+   */
+  tomas?: 'canon';
+  /** M36d: the Reversal Chain as the fight left it (ChainState; absent before the fight). */
+  reversal?: number;
 }
 
 const HISTORY_STEPS = 9;
@@ -537,6 +544,8 @@ export function copyRunStage6(r: RunStage6): RunStage6 {
     loads: [...r.loads],
     pressure: r.pressure,
     robot: [...r.robot],
+    ...(r.tomas ? { tomas: r.tomas } : {}),
+    ...(r.reversal !== undefined ? { reversal: r.reversal } : {}),
   };
 }
 
@@ -559,6 +568,9 @@ export function encodeRunStage6(
     for (const v of list) w.i32(v);
   }
   w.i32(r.pressure);
+  // M36d: only once the Marshal fight wrote them (earlier records hash as before).
+  if (r.tomas) w.u8(0x7e);
+  if (r.reversal !== undefined) w.i32(r.reversal);
 }
 
 // --- inserts, measures and the grade ------------------------------------------------------

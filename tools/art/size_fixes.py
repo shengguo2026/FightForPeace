@@ -17,6 +17,10 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M36d Brandt (Phase A scale check, 2026-12-23): no fix. Every B3 sheet is imported at his
+    # idle's scale (lesson AL3); the importer measures them at 0.990-1.010 x the idle's height.
+    # The fallen shield is lifted from SHIELD-BREAK cell 2 at the same scale. Line-up:
+    # docs/art/m36d-lineup.png.
     # M36a Stage 6 (Phase A scale check, 2026-12-22): no fix. Brandt's idle (made in Google Flow,
     # measured again, AD1) is fitted from cell 0 (300 px) to 1.04 x Mountain's idle: 308 px drawn;
     # the six roles and the courier stand 299-301 px in cell 0 and are fitted to 296 px (the

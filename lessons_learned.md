@@ -1135,3 +1135,33 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** every sheet of a role is imported at the idle's scale; the importer prints each sheet's height ratio for the line-up check instead of correcting it.
 - **Rule:** never refit a pose sheet by its height; poses change height on purpose (lesson B5).
 
+### AM1 · A frame recorded during a step is the previous frame afterwards
+
+- **What happened:** the reveal hold compared the frame Brandt's step recorded with `world.frame` after the step, but the step counts the frame up at its end, so the game never held and the browser test waited forever.
+- **Fix:** `revealDue` compares with `world.frame - 1`, and a sim test checks it is true on exactly one frame.
+- **Rule:** when the game reacts to a frame the simulation recorded, test the check the game uses, not only the record.
+
+### AM2 · Arena worlds ignore the cheats option
+
+- **What happened:** the M36d award test expected a cheated run to be refused, but `createWorld` applies `cheats` only to stages, corridors and greenhouse rooms; Lab arena worlds start clean, so older tests that passed SAFEHEART to arena worlds never had it.
+- **Fix:** the test sets the cheats with `setCheats`, as the Lab's panel does.
+- **Rule:** before a test relies on a world option, check that the world kind reads it.
+
+### AM3 · A Lab checkpoint taken at the room start has no boss yet
+
+- **What happened:** CP7 is the room as it began, before the boss walks in, so right after Restore the debug hook for Brandt returned nothing and the browser test failed.
+- **Fix:** the test waits until he is back; the checkpoint stays the room's start (the pre-boss state the plan asks for).
+- **Rule:** after a restore, wait for the state to return instead of reading it at once.
+
+
+### AM4 · A shared boss rule asked for a sheet this boss does not have
+
+- **What happened (Guo, M36d test):** Brandt sometimes flashed and vanished after a hit. When a Stagger Break landed while he was attacking, the shared boss rule asked for a STAGGER sheet; he has none, so the picker returned nothing and the sprite was hidden. The state-by-state test never set the stagger bar, so it missed this.
+- **Fix:** his own picker draws his body-hit pose during any stagger; a test checks every state in every phase with the stagger bar set.
+- **Rule:** a boss with his own picker answers every shared boss condition (stagger, phase shift) himself, and the picture tests sweep those conditions too, not only the move states.
+
+### AM5 · An approved sheet can be drawn in a different tone from its siblings
+
+- **What happened (Guo, M36d test):** the Courier turned light walking in, dark fighting and light again when beaten. His approved walk sheet was drawn about 65 % lighter than his idle, his hit and custody sheet about 20 % and his attack about 8 %. Fixing only the walk was not enough: Guo still saw him change when beaten.
+- **Fix:** the Stage 6 import matches the walk, attack and hit sheets' colours to the idle's (mean and spread per channel); the drawings are unchanged and the manifest notes the edit.
+- **Rule:** when importing a role's sheets, compare their average colour with the idle, not only their height.

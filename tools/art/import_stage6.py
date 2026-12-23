@@ -62,6 +62,20 @@ M36c (`--m36c`, plan docs/superpowers/plans/2026-12-16-m36c-stage6-crew-team-and
 the courier and an escort against the hero bike rider, the loads in the Striker's hands,
 Tieniu's views against his drive loop, the robots against the knee, hip and shin lines).
 
+M36d (`--m36d`, plan docs/superpowers/plans/2026-12-16-m36d-stage6-brandt-and-the-reveal.md, "Phase A
+scale check"): Hollis Brandt's batch B3 (#083-#097):
+  * every 3 x 2 sheet (`enemy.brandt.sheet.<sheet>`: walk, walk-baton, shield-a, shield-b,
+    shield-break, baton-a, recover, line, extract, guard, hit, custody, custody-walk) at his A3
+    idle's scale (lesson AL3: never refitted by height), each upright cell's ratio to the idle
+    printed (1.0 +/- 3 %; crouches, jumps and kneeling poses read lower or higher on purpose);
+  * the boss portrait (#096) and the six expressions (#097) -> art/shell/portrait-brandt.webp and
+    art/shell/expressions-brandt.webp (the subtitles, the boss bar and *Leverage Retained* LR01);
+  * the broken shield lifted out of SHIELD-BREAK cell 3 (`prop.s6-brandt-shield`), so it lies where
+    it fell for the rest of the fight.
+--lineup with --m36d writes the M36d line-up (Brandt's idle beside a cell of every sheet, the shield
+and baton beside the Retrieval Shield's panel and PROP-S6-WEAPONS, the escorted walk beside the
+Council officer's walk).
+
 Other manifest entries are kept. Record fixes in size_fixes.py (applied last). Requires Pillow.
 """
 
@@ -428,6 +442,31 @@ STOPPED_LOOP = ["robot.crawler.loop", "robot.lifter.loop", "robot.carrier.loop",
 LOAD_SCALE = 0.42
 
 
+# Guo 2026-12-23: the approved courier sheets (#136, Codex) are drawn lighter than his idle (walk
+# about 65 %, hit and custody about 20 %, attack about 8 %; mean RGB of the opaque pixels), so he
+# turned light walking in, dark fighting and light again when beaten. Guo asked for him dark all
+# the time: every courier sheet's colours are matched to the idle's at import (per channel, mean
+# and spread of the opaque pixels); the drawings are unchanged. The bike sheets already read
+# within 8 % and include the bike, so they are left as drawn.
+TONE_MATCH = {f"enemy.courier.sheet.{s}": "enemy.courier.sheet.idle" for s in ("walk", "attack", "hit")}
+
+
+def match_tone(path: Path, ref: Path) -> None:
+    """Matches the opaque pixels' colours of the sheet at `path` to `ref` (in place)."""
+    from PIL import ImageStat
+
+    img = Image.open(path).convert("RGBA")
+    base = Image.open(ref).convert("RGBA")
+    a, b = ImageStat.Stat(img.convert("RGB"), img.split()[3]), ImageStat.Stat(base.convert("RGB"), base.split()[3])
+    bands = []
+    for i, band in enumerate(img.split()[:3]):
+        k = b.stddev[i] / max(1e-6, a.stddev[i])
+        off = b.mean[i] - a.mean[i] * k
+        bands.append(band.point(lambda v, k=k, off=off: max(0, min(255, round(v * k + off)))))
+    out = Image.merge("RGBA", (*bands, img.split()[3]))
+    out.save(path, "WEBP", quality=import_art.WEBP_QUALITY, alpha_quality=90, method=6)
+
+
 def import_m36c(base: Path, assets: dict) -> list[str]:
     prov = import_stage2.provenance
     missing: list[str] = []
@@ -448,9 +487,11 @@ def import_m36c(base: Path, assets: dict) -> list[str]:
             # all share the idle's scale (W2); the ratio is printed for the line-up check. Only the
             # upright cells (walk, carry) must read 1.0 +/- 3 %; crouches and leans read lower.
             e["sheet"]["scale"] = scale
+            if key in TONE_MATCH:
+                match_tone(PUBLIC / "art" / f"{name_of(key)}.webp", PUBLIC / "art" / f"{name_of(TONE_MATCH[key])}.webp")
             note = "" if abs(ratio - 1) <= 0.03 else " (not upright: compare in the line-up)"
             print(f"{key}: cell {cell} at the idle's scale {ratio:.3f} x idle{note}")
-            assets[key] = prov(e, rel)
+            assets[key] = prov(e, rel, edits="colours matched to the idle sheet (Guo 2026-12-23)" if key in TONE_MATCH else None)
         for suffix in mounts:
             rel = f"enemies/{folder}/{prefix}-{suffix}.png"
             if not (base / rel).exists():
@@ -458,6 +499,7 @@ def import_m36c(base: Path, assets: dict) -> list[str]:
                 continue
             key = f"enemy.{kit}.sheet.{ROLE_MOUNT[suffix]}"
             assets[key] = prov(import_stage2.grid_sheet(base / rel, name_of(key), 2, 2, False), rel, edits="75 %")
+
     drive = assets[VEHICLES[1][0]]["sheet"].get("scale", 1)
     for key, rel, k in TIENIU:
         if not (base / rel).exists():
@@ -541,6 +583,117 @@ def lineup_m36c(assets: dict, out: Path) -> None:
     print(f"line-up: {out} ({img.width}x{img.height})")
 
 
+# --- M36d ------------------------------------------------------------------------------------
+
+BRANDT_SHEETS = ["WALK", "WALK-BATON", "SHIELD-A", "SHIELD-B", "SHIELD-BREAK", "BATON-A", "RECOVER", "LINE", "EXTRACT", "GUARD", "HIT", "CUSTODY", "CUSTODY-WALK"]
+# The upright cell of each Brandt sheet the scale check reads (walks, the first stance cells).
+BRANDT_CHECK = {"WALK": 0, "WALK-BATON": 0, "SHIELD-A": 5, "SHIELD-B": 5, "SHIELD-BREAK": 5, "BATON-A": 5, "RECOVER": 1, "LINE": 0, "EXTRACT": 5, "GUARD": 1, "HIT": 0, "CUSTODY": 5, "CUSTODY-WALK": 0}
+BRANDT_SHELL = [
+    ("enemies/brandt/ENM-BRANDT-PORTRAIT.png", "portrait-brandt", 384, 88),
+    ("enemies/brandt/ENM-BRANDT-EXPRESSIONS.png", "expressions-brandt", 768, 88),
+]
+PUBLIC = ROOT / "apps/game/public"
+
+
+def import_m36d(base: Path, assets: dict) -> list[str]:
+    prov = import_stage2.provenance
+    missing: list[str] = []
+    idle_key = "enemy.brandt.sheet.idle"
+    idle = stand_height(assets, idle_key)
+    scale = assets[idle_key]["sheet"].get("scale", 1)
+    for suffix in BRANDT_SHEETS:
+        rel = f"enemies/brandt/ENM-BRANDT-{suffix}.png"
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        key = f"enemy.brandt.sheet.{suffix.lower()}"
+        e = import_art.convert(base / rel, name_of(key))
+        cell = BRANDT_CHECK.get(suffix, 0)
+        ratio = height(e, cell) * scale / idle
+        e["sheet"]["scale"] = scale
+        note = "" if abs(ratio - 1) <= 0.03 else " (not upright: compare in the line-up)"
+        print(f"{key}: cell {cell} at the idle's scale {ratio:.3f} x idle{note}")
+        tool = "Google Flow" if suffix == "RECOVER" else "Codex image generation"
+        assets[key] = prov(e, rel, tool=tool, **({"edits": "fitted by Claude (x1.242)"} if suffix == "RECOVER" else {}))
+    for rel, name, width, q in BRANDT_SHELL:
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        img = Image.open(base / rel).convert("RGBA")
+        h = round(img.height * width / img.width)
+        out = PUBLIC / "art/shell" / f"{name}.webp"
+        img.resize((width, h), Image.Resampling.LANCZOS).save(out, "WEBP", quality=q, method=6)
+        print(f"shell.{name}: {width}x{h}")
+    # The broken shield as it lies (SHIELD-BREAK cell 3: the piece apart from the figure), seated in
+    # a 3 x 2 sheet like the M36b throwables, drawn at Brandt's own scale.
+    rel = "enemies/brandt/ENM-BRANDT-SHIELD-BREAK.png"
+    if (base / rel).exists():
+        tmp = ROOT / "node_modules/.cache/s6-art"
+        tmp.mkdir(parents=True, exist_ok=True)
+        shield = pick(cell_of(base / rel, 2, 3, 2), "lowright")
+        seat([shield, None, None, None, None, None], 3, 2).save(tmp / "brandt-shield.png")
+        e = import_stage2.grid_sheet(tmp / "brandt-shield.png", "prop-s6-brandt-shield", 3, 2, False)
+        e["sheet"]["scale"] = scale
+        assets["prop.s6-brandt-shield"] = prov(e, rel, edits="the fallen shield lifted out of cell 3 by Claude; 75 %")
+        print(f"prop.s6-brandt-shield: {shield.width}x{shield.height} source px at x{scale}")
+    return missing
+
+
+def lineup_m36d(assets: dict, out: Path) -> None:
+    rows: list[list[tuple[str, Image.Image]]] = []
+    row = [("mountain", drawn(assets, "hero.mountain.s3.sheet.idle")), ("brandt idle", drawn(assets, "enemy.brandt.sheet.idle"))]
+    for suffix in BRANDT_SHEETS[:7]:
+        k = f"enemy.brandt.sheet.{suffix.lower()}"
+        if k in assets:
+            row.append((suffix.lower(), drawn(assets, k, BRANDT_CHECK.get(suffix, 0))))
+    rows.append(row)
+    row = [("brandt idle", drawn(assets, "enemy.brandt.sheet.idle"))]
+    for suffix in BRANDT_SHEETS[7:]:
+        k = f"enemy.brandt.sheet.{suffix.lower()}"
+        if k in assets:
+            row.append((suffix.lower(), drawn(assets, k, BRANDT_CHECK.get(suffix, 0))))
+    rows.append(row)
+    gear = [("brandt shield-a 1", drawn(assets, "enemy.brandt.sheet.shield-a", 0))]
+    if "enemy.retshield.sheet.attack" in assets:
+        gear.append(("retshield push", drawn(assets, "enemy.retshield.sheet.attack", 0)))
+    if "enemy.brandt.sheet.recover" in assets:
+        gear.append(("recover aim", drawn(assets, "enemy.brandt.sheet.recover", 1)))
+        gear.append(("recover grenade", drawn(assets, "enemy.brandt.sheet.recover", 4)))
+    if "hero.mountain.s3.sheet.auto" in assets:
+        gear.append(("mtn automatic", drawn(assets, "hero.mountain.s3.sheet.auto", 1)))
+    if "prop.s6-brandt-shield" in assets:
+        gear.append(("fallen shield", drawn(assets, "prop.s6-brandt-shield", 0)))
+    rows.append(gear)
+    walk = [("custody-walk", drawn(assets, "enemy.brandt.sheet.custody-walk", 0))]
+    if "npc.rw-officer.walk" in assets:
+        walk.append(("officer walk", drawn(assets, "npc.rw-officer.walk", 0)))
+    for k in ("enemy.rw-officer.sheet.walk", "npc.mr-denghao"):
+        if k in assets:
+            walk.append((k.split(".")[1], drawn(assets, k, 0)))
+    rows.append(walk)
+    pad = 18
+    width = max(sum(f.width for _, f in r) + pad * (len(r) + 1) for r in rows)
+    heights = [max(f.height for _, f in r) + 70 for r in rows]
+    img = Image.new("RGB", (width, sum(heights) + 20), (236, 232, 222))
+    d = ImageDraw.Draw(img)
+    top = 10
+    brandt = round(stand_height(assets, "enemy.brandt.sheet.idle"))
+    for r, h in zip(rows, heights):
+        floor_y = top + h - 40
+        d.line([(0, floor_y), (width, floor_y)], fill=(90, 90, 90), width=2)
+        d.line([(0, floor_y - MOUNTAIN_IDLE), (width, floor_y - MOUNTAIN_IDLE)], fill=(200, 80, 60), width=1)
+        d.line([(0, floor_y - brandt), (width, floor_y - brandt)], fill=(80, 120, 200), width=1)
+        x = pad
+        for n, f in r:
+            img.paste(f, (x, floor_y - f.height), f)
+            d.text((x, floor_y + 6), f"{n} {f.height}", fill=(30, 30, 30))
+            x += f.width + pad
+        top += h
+    d.text((6, 2), f"lines: 296 px Mountain idle (red), {brandt} px Brandt idle (blue)", fill=(30, 30, 30))
+    img.save(out)
+    print(f"line-up: {out} ({img.width}x{img.height})")
+
+
 def lineup(assets: dict, out: Path) -> None:
     cast: list[tuple[str, str]] = [
         ("Mountain", "hero.mountain.s3.sheet.idle"),
@@ -593,13 +746,14 @@ def main() -> None:
     assets = manifest["assets"]
     m36b = "--m36b" in sys.argv
     m36c = "--m36c" in sys.argv
-    missing = import_m36c(base, assets) if m36c else import_m36b(base, assets) if m36b else import_anchors(base, assets)
+    m36d = "--m36d" in sys.argv
+    missing = import_m36d(base, assets) if m36d else import_m36c(base, assets) if m36c else import_m36b(base, assets) if m36b else import_anchors(base, assets)
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     subprocess.run(["npx", "prettier", "--write", str(MANIFEST)], cwd=ROOT, check=False, shell=sys.platform == "win32")
     if out:
-        (lineup_m36c if m36c else lineup_m36b if m36b else lineup)(manifest["assets"], Path(out))
+        (lineup_m36d if m36d else lineup_m36c if m36c else lineup_m36b if m36b else lineup)(manifest["assets"], Path(out))
     if missing:
         print("missing:", ", ".join(missing))
         raise SystemExit(1)

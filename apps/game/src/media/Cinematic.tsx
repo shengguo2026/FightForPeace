@@ -119,6 +119,7 @@ export function Cinematic({
   title,
   onSkipAll,
   overlay,
+  onSkipped,
 }: {
   def: CinematicDef;
   state?: StoryState;
@@ -138,6 +139,8 @@ export function Cinematic({
    * evidence insert), by shot id; nothing for other shots.
    */
   overlay?: (shotId: string) => ComponentChildren;
+  /** M36d: called before onDone when the player skipped it (the game shows a recap). */
+  onSkipped?: () => void;
 }) {
   const player = useMemo(
     () => new CinematicPlayer<Locale>(resolveCinematic(def, MOTIFS, state)),
@@ -152,22 +155,26 @@ export function Cinematic({
   const soundClip = useRef(false);
   /** M31c: the player is held for a line still being spoken (a muted clip waits too). */
   const holding = useRef(false);
-  const finish = () => {
+  const finish = (skipped = false) => {
     if (finished.current) return;
     finished.current = true;
+    if (skipped && !player.done) onSkipped?.();
     player.skip();
     // Clear at once: a deferred effect of this screen must not outlive it (music, tests).
     if (activeCinematic.value?.player === player) activeCinematic.value = null;
     onDone();
   };
-  useNav(finish, (e) => {
-    if (e.confirm) player.next();
-    else if (e.back) finish();
-    else if (e.dir === 'down' || e.dir === 'up') player.togglePause();
-    else return true;
-    setTick((n) => n + 1);
-    return true;
-  });
+  useNav(
+    () => finish(true),
+    (e) => {
+      if (e.confirm) player.next();
+      else if (e.back) finish(true);
+      else if (e.dir === 'down' || e.dir === 'up') player.togglePause();
+      else return true;
+      setTick((n) => n + 1);
+      return true;
+    },
+  );
   useLayoutEffect(() => {
     let last = performance.now();
     let id = 0;
@@ -443,7 +450,7 @@ export function Cinematic({
           class="ffp-btn"
           style={{ width: 'auto' }}
           data-testid={`${testId}-skip`}
-          onClick={finish}
+          onClick={() => finish(true)}
         >
           {t('play.skip')}
         </button>

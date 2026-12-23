@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals';
+import { useEffect, useState } from 'preact/hooks';
 import {
   S6_EVIDENCE,
   S6_EVIDENCE_SHOT,
@@ -23,9 +24,32 @@ import type { PlayerView } from './labState';
 /** M36b: the solar yard's pressure toggle (true: the attackers prepared it, the jammer stands). */
 const yardPrepared = signal(true);
 /** M36b: set by app.ts (the session's `labYardDenied`; takes effect when the room restarts). */
-export const s6LabHooks: { setYardDenied: (denied: boolean) => void } = {
+export const s6LabHooks: {
+  setYardDenied: (denied: boolean) => void;
+  /** M36d: Brandt's fight (set by app.ts). */
+  armChain: () => void;
+  restoreMarshal: () => void;
+  endReveal: () => void;
+  brandt: () => {
+    chain: number;
+    extract: number;
+    labArmed: boolean;
+    restarts: number;
+  } | null;
+} = {
   setYardDenied: () => {},
+  armChain: () => {},
+  restoreMarshal: () => {},
+  endReveal: () => {},
+  brandt: () => null,
 };
+
+/** M36d: *The Line Is Cut* inside Brandt's fight (the session holds its clock meanwhile). */
+const reveal = signal<'stills' | 'recap' | null>(null);
+/** M36d: app.ts calls this when the fight reaches the reveal's calm frame. */
+export function playReveal(): void {
+  reveal.value = 'stills';
+}
 
 /** The record the ending is played with, the open sequence, and the briefing preview. */
 const record = signal(S6_LAB_RECORDS[0]!.id);
@@ -86,6 +110,7 @@ export function Stage6Panel() {
         />{' '}
         {t('lab.m36.yard' as TextId)}
       </label>
+      <BrandtLab button={button} />
       <div>{t('s6.lab.stills' as TextId)}</div>
       <label style={{ display: 'block', margin: '2px 0' }}>
         {t('s6.lab.record' as TextId)}{' '}
@@ -158,6 +183,77 @@ export function Stage6Panel() {
   );
 }
 
+/** M36d: Brandt's fight in the Lab: the chain, the extraction, CP7 restarts, two buttons. */
+function BrandtLab({
+  button,
+}: {
+  button: (label: string, testId: string, run: () => void) => preact.JSX.Element;
+}) {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => tick((n) => n + 1), 250);
+    return () => clearInterval(id);
+  }, []);
+  const b = s6LabHooks.brandt();
+  return (
+    <div data-testid="s6-brandt" style={{ margin: '2px 0 6px' }}>
+      <div>{t('m36d.lab.title' as TextId)}</div>
+      {b ? (
+        <div data-testid="s6-brandt-status">
+          {t('m36d.lab.chain' as TextId)}: {t(`m36d.chainState.${b.chain}` as TextId)}
+          {b.labArmed ? ` (${t('m36d.lab.labArmed' as TextId)})` : ''} ·{' '}
+          {t('m36d.lab.extract' as TextId)}: {t(`m36d.extract.${b.extract}` as TextId)} ·{' '}
+          {t('m36d.lab.restarts' as TextId)}: {b.restarts}
+        </div>
+      ) : (
+        <div>{t('m36d.lab.none' as TextId)}</div>
+      )}
+      {b ? (
+        <div>
+          {button(t('m36d.lab.arm' as TextId), 's6-brandt-arm', () => s6LabHooks.armChain())}
+          {button(t('m36d.lab.restore' as TextId), 's6-brandt-restore', () =>
+            s6LabHooks.restoreMarshal(),
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** M36d: the localized recap of a skipped *The Line Is Cut* (§29.3). */
+function Recap({ onDone }: { onDone: () => void }) {
+  return (
+    <div
+      data-testid="s6-recap"
+      class="ffp-shell ffp-subtitle-bg"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: 40,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        pointerEvents: 'auto',
+        background: 'rgba(0,0,0,0.75)',
+      }}
+    >
+      <div style={{ maxWidth: '720px', color: '#fff', textAlign: 'center' }}>
+        <h2 style={{ margin: '0 0 12px' }}>{t('m36d.recap.title' as TextId)}</h2>
+        <p style={{ font: '20px/1.5 system-ui, sans-serif' }}>{t('m36d.recap' as TextId)}</p>
+        <button
+          type="button"
+          class="ffp-btn"
+          style={{ width: 'auto' }}
+          data-testid="s6-recap-continue"
+          onClick={onDone}
+        >
+          {t('m36d.recap.continue' as TextId)}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** The five evidence labels over S6-I00 (§20.1): the documents in the picture are blank. */
 export function evidenceOverlay(shotId: string) {
   if (shotId !== S6_EVIDENCE_SHOT) return null;
@@ -195,6 +291,32 @@ export function Stage6Screen({ players }: { players: PlayerView[] }) {
   const p = playing.value;
   const ctx = players[0]?.ctx;
   if (briefing.value) return <Stage6Briefing onClose={() => void (briefing.value = false)} />;
+  // M36d: the reveal inside Brandt's fight (skipped: the recap), then the fight goes on.
+  const done = () => {
+    reveal.value = null;
+    s6LabHooks.endReveal();
+  };
+  if (reveal.value === 'recap') return <Recap onDone={done} />;
+  if (reveal.value === 'stills' && ctx)
+    return (
+      <div
+        class="ffp-shell ffp-subtitle-bg"
+        style={{ position: 'absolute', inset: 0, zIndex: 40, pointerEvents: 'auto' }}
+      >
+        <Cinematic
+          def={S6_LINE_IS_CUT}
+          stills={true}
+          speakerLabels={true}
+          ctx={ctx}
+          testId="s6-reveal"
+          overlay={evidenceOverlay}
+          onSkipped={() => void (reveal.value = 'recap')}
+          onDone={() => {
+            if (reveal.value !== 'recap') done();
+          }}
+        />
+      </div>
+    );
   if (!p || !ctx) return null;
   return (
     // The shell font and colours, with the captions on their dark band (subtitle background).
