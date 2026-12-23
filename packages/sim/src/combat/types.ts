@@ -353,7 +353,16 @@ export interface WeaponDef {
     push: number;
   } | null;
   /** Provision: what eating it restores (Health, Defense %, Attack meter) and its frames. */
-  provision: { health: number; defense: number; meter: number; eat: number } | null;
+  provision: {
+    health: number;
+    defense: number;
+    meter: number;
+    eat: number;
+    /** M36b (Stage 6 §25.2): false keeps it out of FULLPANTRY's extra item. */
+    pantry?: boolean;
+  } | null;
+  /** M36b (Stage 6 §17.3): at most this many carried by one hero (the grenade: 1). */
+  carryMax?: number;
   /** M34b: an objective item's Ledger part (a marked case, or none: the relief parcel). */
   objective?: { ledger: 'case' | 'none' };
 }
@@ -782,6 +791,74 @@ export interface ArenaDef {
     staff?: { x: number; z: number };
     bikes?: readonly { x: number; z: number; cell: number }[];
   };
+  /** M36b: the Stage 6 district systems of the room (corridors, devices, cargo, carts, people). */
+  district?: DistrictDef;
+}
+
+/** M36b: an axis-aligned area on the floor (pixels: centre and half sizes). */
+export interface AreaDef {
+  x: number;
+  z: number;
+  hw: number;
+  hd: number;
+}
+
+/**
+ * M36b (Stage 6 plan decisions 1–11): one room's district systems, in pixels and frames. Every
+ * named breakable (rig, jammer, cart) is an index into the room's scenery breakables.
+ */
+export interface DistrictDef {
+  /** Bridge corridors (§8.1): a protected group that moves on while its zone is clear. */
+  corridors: readonly {
+    id: string;
+    look: 'walkers' | 'minibus' | 'van';
+    zone: AreaDef;
+    speed: number;
+    route: readonly { x: number; z: number }[];
+    /** The wave whose hostiles hold this corridor (solo: a reserve until the last is clear). */
+    wave: number;
+  }[];
+  /** Warned device channels (§8.2, §10.1, §11.1, §14.2): an asset channel id each. */
+  devices: readonly {
+    /** The channel id; the asset whose authority list names it is the one it writes. */
+    id: string;
+    x: number;
+    z: number;
+    /** Picture: a `<sheet>-<cell>` tag of the B8 prop sheets. */
+    look: string;
+    /** The marked control area the channeller must stay in (local connection, §11.1). */
+    tether: AreaDef | null;
+    /** The override rig placed at it (breakable index), or -1. */
+    rig: number;
+  }[];
+  /** The courier's jammer (breakable index), or -1 (§10.1). */
+  jammer: number;
+  /** *Keep the Current* (§10.2): the wave of the interruption team held until step 3 starts. */
+  current: { team: number } | null;
+  /** Cargo groups (§11.2) with their linked firing position and lane. */
+  cargo: readonly {
+    /** Index into the stage's cargo list (S6.cargo). */
+    group: number;
+    x: number;
+    z: number;
+    look: string;
+    zone: AreaDef;
+    lane: number;
+  }[];
+  /** Electric utility carts (§11.1, §18) on marked lanes: a breakable each. */
+  carts: readonly { breakable: number; x0: number; x1: number; door: boolean }[];
+  /** District people (plan decision 11): story actors without a body. */
+  people: readonly {
+    who: 'tang' | 'yao' | 'techa' | 'techb';
+    x: number;
+    z: number;
+    speed: number;
+    route: readonly { x: number; z: number }[];
+    /** A technician who moves only while this area is clear (a protected unit), or null. */
+    zone: AreaDef | null;
+  }[];
+  /** Provisions (§25.2): one item solo, two owned co-op portions (`<id>-half`). */
+  food: readonly { weapon: string; x: number; z: number }[];
 }
 
 /** M34b: the clinic truck's route, repairs, rack and driver (pixels and frames). */
@@ -797,13 +874,16 @@ export interface ConvoyDef {
 
 /** M34b: a hero hold target (clearance with its fixed fallback, lights, beacon, delivery). */
 export interface MedHoldDef {
-  kind: 'clear' | 'lights' | 'beacon' | 'deliver';
+  /** M36b: `switch`, `lever` (the *Keep the Current* steps) and `isolate` (its skip). */
+  kind: 'clear' | 'lights' | 'beacon' | 'deliver' | 'switch' | 'lever' | 'isolate';
   id: string;
   x: number;
   z: number;
   need: number;
   segments: number;
   fallback: { x: number; z: number; need: number } | null;
+  /** M36b: the *Keep the Current* step (1–3; 0: not a step). */
+  step?: number;
 }
 
 /** M33a civilian zone (Reedwater §10): two story actors evacuate along a route. */
@@ -902,6 +982,10 @@ export interface ChannelDef {
   loose?: boolean;
   /** M34b: the road-gang role it acts for (the Ledger's authority source). */
   role?: string;
+  /** M36b: a Stage 6 device (index into the arena's `district.devices`): its asset channel. */
+  device?: number;
+  /** M36b: a Stage 6 cargo group (index into `district.cargo`): the Cargo Breach. */
+  cargo?: number;
   kind: string;
   x: number;
   z: number;

@@ -70,6 +70,7 @@ import {
   m34Log,
   newM34,
 } from './m34state';
+import { m36HoldDone, m36HoldOpen } from './m36';
 import {
   clearanceDone,
   clearanceSpot,
@@ -152,24 +153,24 @@ export function setupM34(world: World, form = HoldForm.Hold): void {
           write(world, { kind: 'repair-complete', repair }, 'hero');
       });
   }
-  for (const h of holds)
-    s.targets.push(
-      target(
-        h.kind === 'clear'
-          ? HoldKind.Clear
-          : h.kind === 'lights'
-            ? HoldKind.Lights
-            : h.kind === 'beacon'
-              ? HoldKind.Beacon
-              : HoldKind.Deliver,
-      ),
-    );
+  for (const h of holds) s.targets.push(target(HOLD_KIND[h.kind] ?? HoldKind.Deliver));
   // The relief parcel(s) the room's scenery placed (ledger: none).
   const parcel = weaponIndex('relief-parcel');
   for (const it of world.items)
     if (it.def === parcel) s.cases.push({ ledger: -1, item: it.id, racked: false, carrier: 0 });
   syncRack(world);
 }
+
+/** The HoldKind of each hold kind of the data (M36b: the *Keep the Current* steps and skip). */
+const HOLD_KIND: Record<string, number> = {
+  clear: HoldKind.Clear,
+  lights: HoldKind.Lights,
+  beacon: HoldKind.Beacon,
+  deliver: HoldKind.Deliver,
+  switch: HoldKind.Switch,
+  lever: HoldKind.Lever,
+  isolate: HoldKind.Isolate,
+};
 
 function target(kind: number): TargetRec {
   return { kind, progress: 0, state: 0, interrupts: 0, fallback: false };
@@ -338,6 +339,8 @@ function holdOpen(world: World, f: Fighter, i: number): boolean {
     return !!item && caseOf(world, item.id)?.ledger === -1;
   }
   if (t.kind === HoldKind.Lights && s.lights) return false;
+  // M36b: the *Keep the Current* steps open in order (and close once the branch has a result).
+  if (world.m36 && m36HoldOpen(world, i) === false) return false;
   return !carryingObjective(world, f);
 }
 
@@ -507,6 +510,7 @@ export function stepM34Hold(world: World, f: Fighter, input: FrameInput): void {
     m34Log(world, M34Event.Delivered, i, f.id);
   }
   m34Log(world, M34Event.HoldDone, i, f.id);
+  if (world.m36) m36HoldDone(world, i);
   stop();
 }
 

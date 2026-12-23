@@ -97,6 +97,17 @@ first.
     - `lab-m36-property`: breakables, Collateral Care.
     - Each room shows the M36a records live in a side panel.
 
+## Builder decisions made while building
+
+- Corridors live in the district module: a crossing waits (M25 wait rule) while an attacker stands in its lane and only starts with its wave, so the van never drives into a fight.
+- `tether`: a reaction or leaving the area pauses a record channel, a downed operator ends it; a channel without a tether ends on any reaction.
+- Override rigs are breakables with the property objective: breaking one closes its channel. Collateral Care uses the M24 incidents (100 − 25 per incident, never below 0).
+- Cargo is an immune scenery surface; carts are unbreakable breakables that turn "damaged: cover only" at Critical and never hurt anyone.
+- Co-op provisions: each district food has a `-half` portion reserved for one hero; a whole meal lying untouched becomes two halves the moment the second player joins.
+- A device writes only its own asset at runtime; the Lab's *jammer* toggle is the world option `yardDenied`.
+- The revolver stays as it is (it never had an aerial shot). The compact automatic has no floor or held-prop picture yet (PROP-S6-WEAPONS is not in the M36b media): on the floor it is the grey placeholder.
+- The automatic is called *Short Automatic* on screen: "Compact" is a sponsor name the line lint guards (lesson AJ2).
+
 ## Phase A scale check (lessons W2, AD1)
 
 The new keys are measured as in M36a:
@@ -139,16 +150,16 @@ Findings go into `size_fixes.py`. The line-up picture is a numbered step in `Guo
 
 ## Tasks
 
-- [ ] Corridors with civilians and vehicles.
-- [ ] Twelve device channels, `tether`, rigs, jammer.
-- [ ] *Keep the Current* steps and results.
-- [ ] Cargo groups, firing positions, Cargo Breach.
-- [ ] Carts with lanes, braking and states.
-- [ ] Breakables, safe throwables, protected list, Collateral Care measure.
-- [ ] `compact-auto.yaml`, the revolver as is, grenade carry limit; hero tables for eleven looks.
-- [ ] The four provisions.
-- [ ] District people, technicians as protected units, portraits.
-- [ ] Six Lab rooms with the record panel.
-- [ ] Phase A scale check; line-up picture.
-- [ ] Strings EN/ZH-CN/DE (channel labels, HUD, captions).
-- [ ] Tests, rules `m36b`, version 0.36.1, README, lessons, `Guo_tests.md` M36b.
+- [x] Corridors with civilians and vehicles.
+- [x] Twelve device channels, `tether`, rigs, jammer.
+- [x] *Keep the Current* steps and results.
+- [x] Cargo groups, firing positions, Cargo Breach.
+- [x] Carts with lanes, braking and states.
+- [x] Breakables, safe throwables, protected list, Collateral Care measure.
+- [x] `compact-auto.yaml`, the revolver as is, grenade carry limit; hero tables for eleven looks.
+- [x] The four provisions.
+- [x] District people, technicians as protected units, portraits.
+- [x] Six Lab rooms with the record panel.
+- [x] Phase A scale check; line-up picture.
+- [x] Strings EN/ZH-CN/DE (channel labels, HUD, captions).
+- [x] Tests, rules `m36b`, version 0.36.1, README, lessons, `Guo_tests.md` M36b.

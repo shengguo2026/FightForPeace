@@ -1,6 +1,7 @@
 # M24 placeholder (Combat Constitution audit E9): a fictional concussion device. Thrown, it
 # lands, shows its area for the fuse, then knocks back, stuns briefly and costs Defense.
 # No friendly fire; it never touches noncombatants, protected states or riders' Health.
+# M36b (spec S6 grenade): a hero carries at most one (`carryMax: 1`); a second is left lying.
 id: m24-concussion
 name: Concussion Device (test)
 class: recoverableThrown
@@ -12,6 +13,7 @@ throw:
   speed: 9
   lift: 6
   responses: [blockable, strikeDeflectable]
+carryMax: 1
 blast: { fuse: 45, hw: 160, hd: 90, damage: 30, defense: 25, stun: 40, push: 6 }
 actions:
   - id: concussion-throw

@@ -102,7 +102,7 @@ describe('the route as data', () => {
         (id) =>
           !id.startsWith('rw-') &&
           !id.startsWith('reedwater.') &&
-          !/^(lab-m34-|mr-|medicineroad\.)/.test(id),
+          !/^(lab-m34-|mr-|medicineroad\.|lab-m36-)/.test(id),
       );
     expect(earlier).toEqual([]);
     for (const b of RW.beats) expect(b.arena).toBeGreaterThanOrEqual(first);

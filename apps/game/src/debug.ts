@@ -256,6 +256,7 @@ export function installDebugHook(
         x: i.x / 256,
         z: i.z / 256,
         reserveFor: i.reserveFor,
+        ammo: i.ammo,
       })),
     scenery: () => {
       const env = session.world.environment;
@@ -505,6 +506,23 @@ export function installDebugHook(
       };
     },
     setHoldForm: (form) => void (session.labHoldForm = form),
+    m36: () => {
+      const s = session.world.m36;
+      if (!s) return null;
+      return {
+        corridors: s.corridors.map((c) => ({ phase: c.phase, x: c.x / 256 })),
+        people: s.people.map((p) => p.mode),
+        carts: s.carts.map((c) => ({ ...c })),
+        jammer: s.jammer,
+        team: s.team,
+        result: s.result,
+        shots: s.shots,
+        completed: s.record.ledger.completed.map((l) => [...l]),
+        cargo: s.record.cargo.map((c) => ({ ...c })),
+        log: { kind: s.log.kind, frame: s.log.frame },
+      };
+    },
+    setYardDenied: (denied) => void (session.labYardDenied = denied),
     startRoadmaster: (difficulty = 'medium') => session.startRoadmaster(difficulty),
     startBikeSections: (difficulty = 'medium') => session.startBikeSections(difficulty),
     encounter: () => {

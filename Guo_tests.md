@@ -3516,3 +3516,56 @@ Turn the speakers on.
 15. **Earlier content unchanged:** a Stage 5 beat and a Medicine Road beat look and sound as before, and their results show the same ranks.
 
 Write down any picture that is wrong or missing, any line that reads wrong, any loop or music section that sounds wrong, and any size in the line-up that looks off.
+
+## M36b · Stage 6 district systems (0.36.1)
+
+What's new: the building blocks of Stage 6, each playable in its own Lab room (Stage 6 itself still cannot be launched): the bridge corridors, the twelve device channels with their override rigs and the jammer, *Keep the Current*, the cargo and the utility carts, breakables with safe throwables and the Collateral Care measure, the **Short Automatic** for every hero, the grenade carry limit and the four district meals. The new district people, vehicles and props are drawn.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-uprdl8
+git pull origin claude/project-thread-uprdl8
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab`. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. In the Lab, pick each room in the **Arena** list of the *Stage and arenas* panel and press **Restart**; **F1** hides the debug panels for a clean look.
+
+### Test steps
+
+Turn the speakers on.
+
+1. **Version:** the corner shows 0.36.1.
+2. **Line-up picture:** open `docs/art/m36b-lineup.png`. Every hero holds the automatic at the same size as in their idle; Tang Wei, Yao and the four technicians and civilians stand at Mountain's height; the carts and the minibus look right next to the people. Say if anything looks too big or too small.
+3. **Bridge Corridors:** the record panel at the top right lists the five assets as *Protected*. Walkers wait at the left with *Waiting to cross*. Beat the first attackers: the walkers cross (*Crossing*) and reach the right (*Across safely*). Then the minibus crosses with the second wave, then the van with the third. While an attacker stands in a lane, its corridor says *Stopped: clear the attackers from its lane*.
+4. **Bridge devices:** an operator walks to the utility vehicle, the lane cabinet and the power relay in turn; the label changes to *Under attack: stop the operator*. Hit the operator: the channel ends. Let one finish: the device shows *Compromised* and only the Transport Bridge changes in the record panel.
+5. **Bridge breakables:** break the concrete barrier and the polymer screen with attacks: each leaves a **Barrier Post** or **Polymer Panel** you can pick up (**J**) and throw (**T**). The protected cabinet at the far right never breaks; hitting it lowers *Collateral Care* by 25 %.
+6. **Solar Yard:** a courier jammer stands in the yard (rippling rings). Break it: the rings stop. Then *Keep the Current*: the three steps are the floor rings marked **Step 1**, **Step 2** and **Step 3** (not the solar cabinets, whose names also say "switch"). Stand in the Step 1 ring and hold **J** until its bar is full, then Step 2 (the lever), then Step 3. A step that is not open yet is grey and says *Locked: do step 1 first* (or steps 1 and 2); pressing **J** there does nothing for the step. A hit stops the hold, so clear the attackers first. The attack team only comes at step 3. The ring at the far left is *Emergency isolation* (skips the task). Finish all three: the Microgrid shows its result in the record panel.
+7. **Jammer toggle:** in the *Stage 6* panel, tick *Solar yard prepared by the attackers (jammer)* off and restart the Solar Yard: no jammer. Tick it on again.
+8. **Concourse:** breaking a rig stops its channel (*Override rig broken*); the technician who then walks past is a protected person going about her work. Walk to a utility cart and hold **J** with a direction to push it along its lane; it brakes at the end of the lane and before a person, never hurts anyone, and after enough hits shows *Cart damaged: cover only*. Press **J** without a direction next to the cart to take its door: one door drops on the floor and the cart shows without its door. Pick it up: the hero carries the flat door in front (not a staff), **T** swings it, a throw sends it. Stand behind a cart: the cart turns see-through so you can see the fight. The medical pallet and the civil-protection cases cannot be hurt; a Gunner who takes a *Firing position* must be driven out.
+9. **Terminal Record Devices:** each of the three devices has a dashed area. When you hit the operator, or push them out of the area, the channel pauses; knocking them down ends it.
+10. **Automatic, Revolver and Grenade:** pick up the Short Automatic (**J**). The HUD shows 24 rounds. **T** fires a three-round burst (21 left), **T** with **W** or **S** aims up or down. Walk with it: the hero walks holding it. Fire until empty: **T** then strikes with the stock, and a throw sends it away. Pick up one grenade, then try the second: you cannot carry two. The revolver works as before.
+11. **Every hero:** press **F2**, pick another hero, restart the arms room and repeat step 10 for Mountain, River, Wind, Fire (also in their Stage 3 outfits under *Outfit*), Lin Lan, Young Sheng Guo and Liang Zhen. The automatic sits in their hands in every pose.
+12. **Breakables and Collateral Care:** break the four breakables: each leaves its own safe throwable (post, panel, short restraint bar, tool-case lid). Hit each protected prop once: *Collateral Care* drops 25 % per prop and never below 0 %.
+13. **Meals:** each room has a district meal (Greenhouse Vegetable Wrap, Aquaponic Fish Broth, Fruit-Energy Gel, Balanced Village Meal). Solo, walking over it restores Health as usual. With a second player (press **Num 4**), the meal splits into two *co-op portions*, one for each hero.
+14. **Sounds:** devices being attacked, finished and stopped, the jammer breaking, cart pushes and the automatic each have a sound with a caption.
+15. **Languages:** switch to 简体中文 and Deutsch: every room name, corridor, device and cart label is translated and nothing is cut off.
+16. **Earlier content unchanged:** a Stage 5 beat and a Medicine Road beat look and play as before.
+
+Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.

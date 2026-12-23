@@ -3,6 +3,7 @@ import { objectiveChanneling, objectiveInteract, stepObjectiveHold } from '../ob
 import { fxMul } from '../math/fixed';
 import { custodyInteract, restrainingHero, stepRestraining } from '../combat/custody';
 import { carryingObjective, m34Holding, m34Interact, stepM34Hold } from '../shared/m34';
+import { m36Interact, m36Pushing, stepM36Push } from '../shared/m36';
 import { ActionBit, DirBit, OFFENSIVE_MASK } from '../input/bits';
 import { type Axis, type Fighter, type FrameInput, MoveState, type World } from '../world/types';
 import { bufferPress, takeBuffered } from '../combat/buffer';
@@ -141,6 +142,8 @@ export function stepHero(world: World, f: Fighter, input: FrameInput, p: Movemen
     if (world.m33 && restrainingHero(world, f)) stepRestraining(world, f);
     // M34b: the Medicine Road holds (repair, clear, lights, beacon, deliver, the rack).
     else if (world.m34 && m34Holding(world, f)) stepM34Hold(world, f, input);
+    // M36b: pushing a utility cart along its lane.
+    else if (world.m36 && m36Pushing(world, f)) stepM36Push(world, f, input);
     else if (objectiveChanneling(world, f)) stepObjectiveHold(world, f, input);
     else if (greenhouseChanneling(world, f)) stepGreenhouseChannel(world, f, input);
     else stepChannel(world, f, input);
@@ -774,6 +777,8 @@ function startAttack(
     const neutral = input.moveX === 0 && input.moveZ === 0;
     // M33a: restrain a controlled key target (a held tool is set aside first).
     if (world.m33 && custodyInteract(world, f)) return;
+    // M36b: beside a utility cart, Interact with a direction pushes it, without one takes its door.
+    if (world.m36 && m36Interact(world, f, input)) return;
     // M34b: a Medicine Road hold in reach (with empty hands or a tool in them).
     if (neutral && world.m34 && m34Interact(world, f, input)) return;
     if (neutral && startChannel(world, f)) return;

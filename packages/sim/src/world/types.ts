@@ -3,6 +3,7 @@ import type { ObjectiveState } from '../objectives/state';
 import type { M32State } from '../shared/m32state';
 import type { M33State } from '../shared/m33state';
 import type { M34State } from '../shared/m34state';
+import type { M36State } from '../shared/m36state';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -1083,6 +1084,8 @@ export interface World {
   m33?: M33State;
   /** M34b Medicine Road convoy systems (truck, cases, holds, bikes), when used. */
   m34?: M34State;
+  /** M36b: Stage 6 district systems state (corridors, devices, cargo, carts), only when used. */
+  m36?: M36State;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

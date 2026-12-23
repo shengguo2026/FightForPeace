@@ -6,6 +6,7 @@ into play; M36b to M36d import the rest of each character's sheets with the scal
 Usage (from the repository root, with the pictures repository checked out beside it):
 
     python3 tools/art/import_stage6.py ../pictures/FightForPeace [--lineup=docs/art/m36a-lineup.png]
+    python3 tools/art/import_stage6.py ../pictures/FightForPeace --m36b [--lineup=docs/art/m36b-lineup.png]
 
 What it does (codex_prompts_stage6.md Part A, the approved "Use" files of APPROVED_VARIANTS.md):
   * Hollis Brandt idle (`enemy.brandt.sheet.idle`, made in Google Flow: measured again, AD1),
@@ -24,6 +25,27 @@ What it does (codex_prompts_stage6.md Part A, the approved "Use" files of APPROV
 --lineup writes the cast line-up picture at draw scale (Mountain, Mountain with the automatic,
 Brandt, the six roles, the courier, the cart, Tieniu; a 296 px guide line and a knee line).
 
+M36b (`--m36b`, plan docs/superpowers/plans/2026-12-16-m36b-stage6-district-systems.md, "Phase A
+scale check"): the district systems' art (batches B2, B5, B7, B8, B9):
+  * the compact automatic and its armed walk for all eleven looks (`hero.<id>[.s3].sheet.auto`,
+    `-walk`; the founders' Stage 3 outfit from HERO-<X>-AUTO, their base outfit from
+    HERO-<X>-BASE-AUTO), each at its outfit idle's scale, refitted only when the drawn figure
+    is more than 3 % off the idle (the braced aim, cell 1, and the walk's cell 0);
+  * the district people (`npc.s6-tang`, `-yao` with `.walk`, `npc.s6-techa.walk`, `-techb`,
+    `-civa`, `-civb`, `npc.s6-portraits`), standing cells fitted to 296 px;
+  * the vehicles (`vehicle.s6-cart.states`, `vehicle.s6-extract.states`, `vehicle.s6-civic.drive`,
+    `vehicle.s6-response.drive`; 2 x 2) at the cart drive loop's scale (one sheet sized them all,
+    #005), and the bikes (`prop.s6-bikes`, 3 x 2);
+  * the props (`prop.s6-bridge`, `-solar`, `-logistics`, `-cargo`, `-robotbay`, `-terminal`,
+    `-breaka`, `-breakb`, `-food`, `-district`) and the effects (`prop.s6-vfx`, `prop.s6-robot-vfx`);
+  * two sheets cut from them: `prop.s6-breakb-pairs` (the four intact/broken pairs of
+    PROP-S6-BREAK-B, one state per cell: 0/1 pallet, 2/3 partition, 4/5 housing, 6/7 frame) and
+    `prop.s6-throwables` (the safe throwables lifted out of their broken props: 0 barrier post,
+    1 polymer panel, 2 restraint bar, 3 tool-case lid, 4 cart door), so a loose throwable is
+    never drawn with the broken prop beside it.
+--lineup with --m36b writes the M36b line-up instead (every look's idle beside its automatic,
+the district people, the vehicles against the cart, the B8 props and the pickups at hand height).
+
 Other manifest entries are kept. Record fixes in size_fixes.py (applied last). Requires Pillow.
 """
 
@@ -40,7 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import size_fixes  # noqa: E402
 import import_art  # noqa: E402  (3 x 2 sheet conversion)
 import import_stage2  # noqa: E402  (2 x 2 grids, provenance)
-from import_medicineroad import MOUNTAIN_IDLE, drawn, fit, height  # noqa: E402
+from import_medicineroad import B2_HEROES, MOUNTAIN_IDLE, drawn, fit, height, stand_height  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "packages/platform/src/assets/manifest.json"
@@ -111,6 +133,254 @@ def import_anchors(base: Path, assets: dict) -> list[str]:
     return missing
 
 
+# --- M36b ------------------------------------------------------------------------------------
+
+S6_NPCS = {
+    # key -> (file, the standing cell it is fitted from)
+    "npc.s6-tang": ("NPC-S6-TANG", 0),
+    "npc.s6-tang.walk": ("NPC-S6-TANG-WALK", 0),
+    "npc.s6-yao": ("NPC-S6-YAO", 0),
+    "npc.s6-yao.walk": ("NPC-S6-YAO-WALK", 0),
+    "npc.s6-techa.walk": ("NPC-S6-TECHA-WALK", 0),
+    "npc.s6-techb.walk": ("NPC-S6-TECHB-WALK", 0),
+    "npc.s6-civa.walk": ("NPC-S6-CIVA-WALK", 0),
+    "npc.s6-civb.walk": ("NPC-S6-CIVB-WALK", 0),
+}
+S6_VEHICLES = [
+    ("vehicle.s6-cart.states", "vehicles/VEH-S6-CART-STATES.png"),
+    ("vehicle.s6-extract.states", "vehicles/VEH-S6-EXTRACT-STATES.png"),
+    ("vehicle.s6-civic.drive", "vehicles/VEH-S6-CIVIC-DRIVE.png"),
+    ("vehicle.s6-response.drive", "vehicles/VEH-S6-RESPONSE-DRIVE.png"),
+]
+S6_PROPS = {
+    "BRIDGE": "bridge",
+    "SOLAR": "solar",
+    "LOGISTICS": "logistics",
+    "CARGO": "cargo",
+    "ROBOTBAY": "robotbay",
+    "TERMINAL": "terminal",
+    "BREAK-A": "breaka",
+    "BREAK-B": "breakb",
+    "FOOD": "food",
+    "DISTRICT": "district",
+}
+# (source, cell, which part: the throwable lifted out of a broken prop or the cart's door).
+THROWABLES = [
+    ("props/PROP-S6-BREAK-A.png", 1, "right"),  # the short striped barrier post
+    ("props/PROP-S6-BREAK-A.png", 3, "lowright"),  # the flat polymer panel
+    ("props/PROP-S6-BREAK-A.png", 5, "right"),  # the bent restraint bar
+    ("props/PROP-S6-BREAK-B.png", 1, "lowleft"),  # the empty tool-case lid
+    ("vehicles/VEH-S6-CART-STATES.png", 1, "low"),  # the removed half-door, lying flat
+]
+SRC_FOOT = 471
+
+
+def parts(img: Image.Image) -> list[tuple[int, int, int, int, int, Image.Image]]:
+    """Connected pieces of a transparent cell: (x0, y0, x1, y1, size, mask), found at quarter
+    size; each mask (full size) covers only its own piece, so a crop never carries a sliver of
+    a neighbour."""
+    import numpy as np
+
+    small = img.getchannel("A").resize((img.width // 4, img.height // 4), Image.Resampling.BOX)
+    a = np.array(small) >= 40
+    label = np.zeros(a.shape, np.int32)
+    out = []
+    h, w = a.shape
+    n_label = 0
+    for y in range(h):
+        for x in range(w):
+            if not a[y, x] or label[y, x]:
+                continue
+            n_label += 1
+            stack = [(y, x)]
+            label[y, x] = n_label
+            box = [x, y, x, y]
+            n = 0
+            while stack:
+                cy, cx = stack.pop()
+                n += 1
+                box = [min(box[0], cx), min(box[1], cy), max(box[2], cx), max(box[3], cy)]
+                for ny in range(cy - 1, cy + 2):
+                    for nx in range(cx - 1, cx + 2):
+                        if 0 <= ny < h and 0 <= nx < w and a[ny, nx] and not label[ny, nx]:
+                            label[ny, nx] = n_label
+                            stack.append((ny, nx))
+            if n >= 6:
+                m = Image.fromarray(((label == n_label) * 255).astype(np.uint8)).resize(img.size, Image.Resampling.NEAREST)
+                out.append((box[0] * 4, box[1] * 4, box[2] * 4 + 4, box[3] * 4 + 4, n, m))
+    return out
+
+
+def cell_of(src: Path, cell: int, cols: int, rows: int) -> Image.Image:
+    img = Image.open(src).convert("RGBA")
+    cw, ch = img.width // cols, img.height // rows
+    return img.crop(((cell % cols) * cw, (cell // cols) * ch, (cell % cols + 1) * cw, (cell // cols + 1) * ch))
+
+
+def pick(img: Image.Image, which: str) -> Image.Image:
+    ps = parts(img)
+    big = max(p[4] for p in ps)
+    small = [p for p in ps if p[4] < big] or ps
+    key = {
+        "right": lambda p: -p[2],
+        "lowright": lambda p: -(p[3] + p[2]),
+        "lowleft": lambda p: -(p[3] - p[0]),
+        "low": lambda p: -p[3],
+    }[which]
+    x0, y0, x1, y1, _, mask = sorted(small if which != "low" else ps, key=key)[0]
+    piece = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    piece.paste(img, (0, 0), mask)
+    return piece.crop((x0, y0, x1, y1))
+
+
+def seat(cells: list[Image.Image | None], cols: int, rows: int, side: int = 512) -> Image.Image:
+    """A cols x rows sheet of `side` px cells, each piece centred with its base on y=471."""
+    out = Image.new("RGBA", (cols * side, rows * side), (0, 0, 0, 0))
+    foot = round(SRC_FOOT * side / 512)
+    for i, piece in enumerate(cells):
+        if piece is None:
+            continue
+        k = min(1.0, (side - 24) / piece.width, (foot - 8) / piece.height)
+        if k < 1:
+            piece = piece.resize((round(piece.width * k), round(piece.height * k)), Image.Resampling.LANCZOS)
+        x = (i % cols) * side + (side - piece.width) // 2
+        y = (i // cols) * side + foot - piece.height
+        out.alpha_composite(piece, (x, y))
+    return out
+
+
+def split_pair(img: Image.Image) -> tuple[Image.Image, Image.Image]:
+    """The left and right items of a pair cell, cut at the empty column nearest the middle."""
+    a = img.getchannel("A").point(lambda v: 255 if v >= 40 else 0)
+    cols = [a.crop((x, 0, x + 1, a.height)).getbbox() is None for x in range(a.width)]
+    mid = a.width // 2
+    gap = min((x for x in range(a.width) if cols[x]), key=lambda x: abs(x - mid), default=mid)
+    left, right = img.crop((0, 0, gap, img.height)), img.crop((gap, 0, img.width, img.height))
+    return left.crop(left.getbbox()), right.crop(right.getbbox())
+
+
+def import_m36b(base: Path, assets: dict) -> list[str]:
+    prov = import_stage2.provenance
+    missing: list[str] = []
+    for hero, folder, prefix, founder in B2_HEROES:
+        looks = (
+            [("s3.sheet", "", f"hero.{hero}.s3.sheet.idle", "s3"), ("sheet", "-BASE", f"hero.{hero}.sheet.idle", "base")]
+            if founder
+            else [("sheet", "", f"hero.{hero}.sheet.idle", "")]
+        )
+        for twin, look, idle_key, outfit in looks:
+            idle = stand_height(assets, idle_key)
+            idle_scale = assets[idle_key]["sheet"].get("scale", 1)
+            for key, suffix, cell in (("auto", "AUTO", 1), ("auto-walk", "AUTO-WALK", 0)):
+                rel = f"heroes/{folder}/{prefix}{look}-{suffix}.png"
+                if not (base / rel).exists():
+                    missing.append(rel)
+                    continue
+                name = "-".join(x for x in (hero, outfit, key) if x)
+                e = import_art.convert(base / rel, name)
+                ratio = height(e, cell) * idle_scale / idle
+                e["sheet"]["scale"] = idle_scale if abs(ratio - 1) <= 0.03 else fit(e, cell, idle)
+                print(f"hero.{hero}.{twin}.{key}: cell {cell} at idle scale {ratio:.3f} x idle -> scale {e['sheet']['scale']}")
+                assets[f"hero.{hero}.{twin}.{key}"] = prov(e, rel)
+    for key, (stem, cell) in S6_NPCS.items():
+        rel = f"npcs/{stem}.png"
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        e = import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 3, 2, False, clear=16)
+        e["sheet"]["scale"] = fit(e, cell, MOUNTAIN_IDLE)
+        assets[key] = prov(e, rel, edits="75 %")
+    rel = "npcs/NPC-S6-PORTRAITS.png"
+    if (base / rel).exists():
+        assets["npc.s6-portraits"] = prov(import_stage2.grid_sheet(base / rel, "npc-s6-portraits", 3, 2, False), rel, edits="75 %")
+    else:
+        missing.append(rel)
+    cart = assets[VEHICLES[0][0]]["sheet"].get("scale", 1)
+    for key, rel in S6_VEHICLES:
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        e = import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 2, 2, False)
+        e["sheet"]["scale"] = cart
+        cells = [c for c in e["sheet"]["cells"] if c]
+        print(f"{key}: at the cart's scale {cart}: {round(max(c['x1'] - c['x0'] for c in cells) * cart)} px long")
+        assets[key] = prov(e, rel, tool="Google Flow", edits="keyed and fitted by Claude; 75 %")
+    rel = "vehicles/VEH-S6-BIKES.png"
+    if (base / rel).exists():
+        assets["prop.s6-bikes"] = prov(import_stage2.grid_sheet(base / rel, "prop-s6-bikes", 3, 2, False), rel, tool="Google Flow", edits="75 %")
+    else:
+        missing.append(rel)
+    for stem, short in S6_PROPS.items():
+        rel = f"props/PROP-S6-{stem}.png"
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        key = f"prop.s6-{short}"
+        assets[key] = prov(import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 3, 2, False), rel, tool="Google Flow", edits="75 %")
+    for key, rel in (("prop.s6-vfx", "vfx/VFX-S6-SHEET.png"), ("prop.s6-robot-vfx", "vfx/VFX-S6-ROBOT.png")):
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        assets[key] = prov(import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 3, 2, False), rel, tool="Google Flow", edits="75 %")
+    tmp = ROOT / "node_modules/.cache/s6-art"
+    tmp.mkdir(parents=True, exist_ok=True)
+    rel = "props/PROP-S6-BREAK-B.png"
+    if (base / rel).exists():
+        pieces: list[Image.Image | None] = []
+        for c in (2, 3, 4, 5):
+            pieces.extend(split_pair(cell_of(base / rel, c, 3, 2)))
+        seat(pieces, 4, 2).save(tmp / "breakb-pairs.png")
+        assets["prop.s6-breakb-pairs"] = prov(
+            import_stage2.grid_sheet(tmp / "breakb-pairs.png", "prop-s6-breakb-pairs", 4, 2, False),
+            rel,
+            tool="Google Flow",
+            edits="each intact/broken pair split into its own cell by Claude; 75 %",
+        )
+    if all((base / r).exists() for r, _, _ in THROWABLES):
+        pieces = [pick(cell_of(base / r, c, 2 if r.startswith("vehicles") else 3, 2), w) for r, c, w in THROWABLES]
+        seat(pieces + [None], 3, 2).save(tmp / "throwables.png")
+        assets["prop.s6-throwables"] = prov(
+            import_stage2.grid_sheet(tmp / "throwables.png", "prop-s6-throwables", 3, 2, False),
+            "props/PROP-S6-BREAK-A.png, PROP-S6-BREAK-B.png, vehicles/VEH-S6-CART-STATES.png",
+            tool="Google Flow",
+            edits="the throwables lifted out of their broken props by Claude; 75 %",
+        )
+    return missing
+
+
+def lineup_m36b(assets: dict, out: Path) -> None:
+    looks: list[tuple[str, str]] = []
+    for hero, _, _, founder in B2_HEROES:
+        for twin in (["s3.sheet", "sheet"] if founder else ["sheet"]):
+            looks.append((hero.replace("young-sheng-guo", "sheng").replace("liang-zhen", "liang") + (" S3" if twin.startswith("s3") else ""), f"hero.{hero}.{twin}"))
+    figs: list[tuple[str, Image.Image]] = []
+    for name, k in looks:
+        figs.append((name, drawn(assets, f"{k}.idle")))
+        figs.append(("auto", drawn(assets, f"{k}.auto", 1)))
+        figs.append(("walk", drawn(assets, f"{k}.auto-walk")))
+    people = [(k.replace("npc.s6-", ""), drawn(assets, k)) for k in S6_NPCS]
+    cars = [(k.split(".")[1].replace("s6-", ""), drawn(assets, k)) for k in ("vehicle.s6-cart.states", "vehicle.s6-civic.drive", "vehicle.s6-response.drive", "vehicle.s6-extract.states")]
+    rows = [figs[: len(figs) // 2], figs[len(figs) // 2 :], people + cars]
+    pad = 18
+    width = max(sum(f.width for _, f in r) + pad * (len(r) + 1) for r in rows)
+    heights = [max(f.height for _, f in r) + 70 for r in rows]
+    img = Image.new("RGB", (width, sum(heights) + 20), (236, 232, 222))
+    d = ImageDraw.Draw(img)
+    top = 10
+    for r, h in zip(rows, heights):
+        floor_y = top + h - 40
+        d.line([(0, floor_y), (width, floor_y)], fill=(90, 90, 90), width=2)
+        d.line([(0, floor_y - MOUNTAIN_IDLE), (width, floor_y - MOUNTAIN_IDLE)], fill=(200, 80, 60), width=1)
+        x = pad
+        for n, f in r:
+            img.paste(f, (x, floor_y - f.height), f)
+            d.text((x, floor_y + 6), f"{n} {f.height}", fill=(30, 30, 30))
+            x += f.width + pad
+        top += h
+    img.save(out)
+    print(f"line-up: {out} ({img.width}x{img.height})")
+
+
 def lineup(assets: dict, out: Path) -> None:
     cast: list[tuple[str, str]] = [
         ("Mountain", "hero.mountain.s3.sheet.idle"),
@@ -161,13 +431,14 @@ def main() -> None:
     base = Path(args[0]).resolve()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assets = manifest["assets"]
-    missing = import_anchors(base, assets)
+    m36b = "--m36b" in sys.argv
+    missing = import_m36b(base, assets) if m36b else import_anchors(base, assets)
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     subprocess.run(["npx", "prettier", "--write", str(MANIFEST)], cwd=ROOT, check=False, shell=sys.platform == "win32")
     if out:
-        lineup(manifest["assets"], Path(out))
+        (lineup_m36b if m36b else lineup)(manifest["assets"], Path(out))
     if missing:
         print("missing:", ", ".join(missing))
         raise SystemExit(1)

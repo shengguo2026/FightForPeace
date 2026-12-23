@@ -64,11 +64,20 @@ import {
   carryingObjective,
   holdSpots,
   ARENAS,
+  CurrentResult,
+  m36HoldOpen,
   fxToPixels,
   m34ChannelSpot,
   m34Hint,
+  cartInReach,
+  collateralCare,
+  districtChannel,
+  districtOf,
+  m36ChannelSpot,
+  markersHidden,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
+import type { M36Snapshot } from './scenes/m36View';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 /** M19: Marek's mounted intercept and the greenhouse room it leads into. */
@@ -76,6 +85,8 @@ export const INTERCEPT = 'marek-intercept';
 export const MAREK_ROOM = 'boss-marek';
 /** Frames the intercept's result stays on screen before Marek's room opens. */
 const CHAIN_FRAMES = 150;
+/** M36b: how far behind a cart (px of depth, fixed point) its picture covers a person. */
+const CART_COVER = 180 * 256;
 /** M34c Lab: the two rooms of *The Roadmaster Stopped*. */
 const ROADMASTER_ROOMS = ['lab-m34-roadmaster', 'lab-m34-roadmaster-end'] as const;
 /** M34b: the two bike sections the Lab chains (the second follows the first, §10.1). */
@@ -136,6 +147,8 @@ export interface RenderSnapshot {
   m33: M33State | null;
   /** M34b Medicine Road state (truck, cases, holds, Ledger) with its hold spots, or null. */
   m34: M34Snapshot | null;
+  /** M36b Stage 6 district (corridors, devices, cargo, carts, record), or null. */
+  m36: M36Snapshot | null;
   /** M35a: the practice place (the Academy's training yard or the Lab's mill corner), or null. */
   place: PracticePlace | null;
 }
@@ -155,6 +168,8 @@ export interface ObjectivesSnapshot {
   checkpoint: boolean;
   /** M28: part of a stage run (the player HUD holds the upper left corner). */
   inRun: boolean;
+  /** M36b: the jammer stands, so the floor markers hide (labels, shapes, colours stay). */
+  markersHidden?: boolean;
 }
 
 /**
@@ -354,6 +369,7 @@ export class GameSession {
                 arena,
                 difficulty,
                 holdForm: this.labHoldForm,
+                ...(this.labYardDenied ? { yardDenied: true } : {}),
                 ...carryOver(this.world),
                 ...extra,
               })
@@ -440,6 +456,8 @@ export class GameSession {
 
   /** M34b Lab: the hold form of the Medicine Road rooms (HoldForm: 0 hold, 1 toggle, 2 reduced). */
   labHoldForm = 0;
+  /** M36b Lab: the pressure record's `yard_preparation_denied` (no jammer in the solar yard). */
+  labYardDenied = false;
   /** M34b Lab: the second bike section follows the first (Two Bike Sections). */
   private bikeChain: string | null = null;
 
@@ -593,6 +611,7 @@ export class GameSession {
       objectives: this.objectivesSnapshot(),
       m33: this.world.m33 ?? null,
       m34: this.m34Snapshot(),
+      m36: this.m36Snapshot(),
       place: this.place,
     };
   }
@@ -619,6 +638,61 @@ export class GameSession {
           ? { x: it.x, z: it.z }
           : null;
       })(),
+      waiting: this.m36Waiting(),
+    };
+  }
+
+  /** M36b: the *Keep the Current* holds that are locked now, with the line that says why. */
+  private m36Waiting(): Map<number, string> | undefined {
+    const w = this.world;
+    const a = w.encounter ? ARENAS[w.encounter.arena] : undefined;
+    if (!w.m36 || !w.m34 || !a?.holds) return undefined;
+    const out = new Map<number, string>();
+    const base = a.convoy?.repairs.length ?? 0;
+    a.holds.forEach((h, i) => {
+      const target = base + i;
+      if (w.m34!.targets[target]?.state === 2 || m36HoldOpen(w, target) !== false) return;
+      out.set(
+        target,
+        w.m36!.result !== CurrentResult.Open || h.kind === 'isolate'
+          ? 'm36b.step.closed'
+          : h.step === 3
+            ? 'm36b.step.after12'
+            : 'm36b.step.after1',
+      );
+    });
+    return out;
+  }
+
+  /** M36b: the Stage 6 district state, Collateral Care and the Lab's cart hints. */
+  private m36Snapshot(): M36Snapshot | null {
+    const w = this.world;
+    const district = districtOf(w);
+    if (!w.m36 || !district) return null;
+    return {
+      state: w.m36,
+      district,
+      care: collateralCare(w),
+      markersHidden: markersHidden(w),
+      carts: w.bodies
+        .filter((f) => f.team === 'hero' && !f.ko && !w.run && f.item === 0)
+        .map((f) => ({
+          x: f.x,
+          z: f.z,
+          cart: f.state === MoveState.Channel ? -1 : cartInReach(w, f),
+        })),
+      behind: district.carts.map((c) => {
+        const b = w.environment.breakables[c.breakable];
+        if (!b) return false;
+        // Someone whose body the cart's picture covers (Guo 2026-12-23: a hero fighting
+        // behind the cart could not be seen).
+        const covered = (x: number, z: number) =>
+          z < b.z - b.hd && z > b.z - b.hd - CART_COVER && Math.abs(x - b.x) < b.hw + fx(40);
+        return (
+          w.bodies.some((f) => !f.ko && covered(f.x, f.z)) ||
+          w.m36!.people.some((p) => covered(p.x, p.z))
+        );
+      }),
     };
   }
 
@@ -635,6 +709,11 @@ export class GameSession {
       grade: objectiveGrade(w),
       conditions: w.objectives.units.map((_, i) => unitCondition(w, i)),
       spots: defs.channels.map((d) => {
+        // M36b: a Cargo Breach is worked from its group's firing position.
+        if (w.m36 && districtChannel(d)) {
+          const s = m36ChannelSpot(w, d);
+          return { x: fxToPixels(s.x), z: fxToPixels(s.z) };
+        }
         if (!(d.vehicle || d.medcase || d.obstruction || d.loose)) return { x: d.x, z: d.z };
         const s = m34ChannelSpot(w, d);
         return { x: fxToPixels(s.x), z: fxToPixels(s.z) };
@@ -646,6 +725,7 @@ export class GameSession {
         .map((f) => ({ x: f.x, z: f.z, hint: objectiveHint(w, f) })),
       checkpoint: this.objectiveCp?.world === w,
       inRun: !!w.run,
+      markersHidden: markersHidden(w),
     };
   }
 

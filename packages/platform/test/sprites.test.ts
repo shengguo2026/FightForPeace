@@ -73,6 +73,11 @@ test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', ()
       expect([s.sheet.cols, s.sheet.rows]).toEqual([2, 2]);
       continue;
     }
+    // M36b: the derived Batch B8 breakable pairs (four props, whole and broken) are 4 x 2.
+    if (s.id === 'prop.s6-breakb-pairs') {
+      expect([s.sheet.cols, s.sheet.rows]).toEqual([4, 2]);
+      continue;
+    }
     expect([s.sheet.cols, s.sheet.rows, s.sheet.cell]).toEqual([
       3,
       2,
@@ -85,6 +90,8 @@ test('character sheets share one ground line (aerial sheets are drawn in the air
   for (const s of reg.sheets()) {
     if (s.id.startsWith('prop.') || s.id.startsWith('vfx.') || s.id.includes('.pose.aerial.'))
       continue;
+    // M36b: the district portraits are busts cut at the cell edge, with no feet.
+    if (s.id.endsWith('.s6-portraits')) continue;
     // The twins' sheets were drawn a few pixels higher (Rising Cast stands on 317).
     // M36a: Tieniu's approved v2 drive sheet (2 x 2) stands its tracks on 302.
     const high: Record<string, number> = { 'robot.tieniu.drive': 300 };

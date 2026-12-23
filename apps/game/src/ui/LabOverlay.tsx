@@ -484,7 +484,8 @@ function ArenaPanel({ state, actions }: { state: LabState; actions: LabActions }
         a.id.startsWith('lab-m31-') ||
         a.id.startsWith('lab-m32-') ||
         a.id.startsWith('lab-m33-') ||
-        a.id.startsWith('lab-m34-'),
+        a.id.startsWith('lab-m34-') ||
+        a.id.startsWith('lab-m36-'),
     })),
   ];
   const isPursuit = CORRIDORS.some((c) => c.id === pick.arena);

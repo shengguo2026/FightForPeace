@@ -76,6 +76,7 @@ import { ObjectivesView } from './objectivesView';
 import { M33View } from './m33View';
 import { M34GangView } from './m34gangView';
 import { M34View } from './m34View';
+import { M36View } from './m36View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { YARD_AREA, artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
@@ -86,6 +87,7 @@ import {
   DismountWatch,
   ReedwaterStingWatch,
   MedicineStingWatch,
+  M36SoundWatch,
   playEventSounds,
   playStage4Stingers,
   playStage5Stingers,
@@ -199,6 +201,21 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   // 2026-12-21: a dropped case was less than half its size in the hands), the provisions.
   'medicine-case': 1,
   'relief-parcel': 0.9,
+  // M36b Stage 6: the district provisions and the safe throwables (drawn at prop scale 1.0,
+  // the size they have beside a 400 px adult on PROP-S6-BREAK-A and -B).
+  'greenhouse-wrap': 0.3,
+  'aquaponic-broth': 0.3,
+  'fruit-gel': 0.26,
+  'village-meal': 0.32,
+  'greenhouse-wrap-half': 0.26,
+  'aquaponic-broth-half': 0.24,
+  'fruit-gel-half': 0.22,
+  'village-meal-half': 0.26,
+  'barrier-post': 1,
+  'polymer-panel': 1,
+  'restraint-bar': 1,
+  'tool-case-lid': 1,
+  'cart-door': 1.1,
   'ginger-chicken-congee': 0.3,
   'salted-plum-drink': 0.26,
   'sesame-peanut-cake': 0.26,
@@ -211,6 +228,19 @@ const MR_BROKEN: Record<string, number> = {
   'yard-5': 1,
   'forest-0': 1,
   'viaduct-0': 0,
+};
+
+/**
+ * M36b: the broken cell of a Stage 6 prop (PROP-S6-BREAK-A 0 divider -> 1, 2 barrier -> 3,
+ * 4 reel -> 5; PROP-S6-BREAK-B 0 cabinet -> 1; the jammer 4 -> 5; the override rig 3 -> 4).
+ */
+const S6_BROKEN: Record<string, number> = {
+  'breaka-0': 1,
+  'breaka-2': 3,
+  'breaka-4': 5,
+  'breakb-0': 1,
+  'solar-4': 5,
+  'logistics-3': 4,
 };
 
 export const VIEW_WIDTH = 1920;
@@ -362,6 +392,12 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  private readonly m36View = new M36View(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   private readonly m34GangView = new M34GangView(
     this,
     this.assets,
@@ -376,6 +412,9 @@ export class StageScene extends Phaser.Scene {
   private labFloor!: Phaser.GameObjects.Graphics;
   /** M18: the greenhouse shutter's impact surface (drawn by GreenhouseView). */
   private shutterId = 0;
+  /** M36b: surfaces the district view draws (the cargo groups). */
+  private districtSurfaces = new Set<number>();
+  private readonly m36Sounds = new M36SoundWatch();
 
   constructor(private readonly opts: StageOptions) {
     super('stage');
@@ -447,6 +486,7 @@ export class StageScene extends Phaser.Scene {
     this.objectivesView.create();
     this.m33View.create();
     this.m34View.create();
+    this.m36View.create();
     this.m34GangView.create();
     this.effects.create();
     // Loading screen progress: every file queued and downloaded while the gate is open
@@ -562,6 +602,7 @@ export class StageScene extends Phaser.Scene {
       this.objectivesView.hide();
       this.m33View.hide();
       this.m34View.hide();
+      this.m36View.hide();
       this.m34GangView.hide();
       this.drawPursuit(snap, time);
       return;
@@ -569,6 +610,18 @@ export class StageScene extends Phaser.Scene {
     this.pursuit.hide();
     this.boss = this.arena.bossView(snap.encounter, current, snap.frame);
     this.inArena = snap.encounter !== null;
+    // M36b: the cargo groups' solid surfaces and the utility carts are drawn by the district view.
+    this.districtSurfaces = new Set(
+      (snap.m36?.district.cargo ?? []).flatMap((c) =>
+        snap.environment.surfaces
+          .filter(
+            (sf) =>
+              Math.abs(fxToPixels(sf.x) - c.x) <= fxToPixels(sf.hw) &&
+              Math.abs(fxToPixels(sf.z) - c.z) <= fxToPixels(sf.hd) + 20,
+          )
+          .map((sf) => sf.id),
+      ),
+    );
     this.drawScenery(snap.environment, snap.frame, collision);
     this.wagonPlatforms = stage5Arena(snap.encounter);
     this.sharedView.platformArt = this.wagonPlatforms && this.art.has('prop.s5-wagon');
@@ -588,6 +641,16 @@ export class StageScene extends Phaser.Scene {
       VIEW_WIDTH,
     );
     // M34c the road gang and Luo Jian (bikes, Fang, staff, lines, warnings).
+    // M36b the Stage 6 district (corridors, people, devices, cargo, carts, record).
+    this.m36View.draw(
+      snap.m36,
+      snap.encounter ? ARENAS[snap.encounter.arena] : undefined,
+      snap.environment.breakables,
+      snap.objectives?.state ?? null,
+      snap.frame,
+      VIEW_WIDTH,
+    );
+    this.m36Sounds.update(snap.generation, snap.m36?.state ?? null, current, snap.frame);
     this.m34GangView.draw(
       {
         arena: snap.encounter ? ARENAS[snap.encounter.arena] : undefined,
@@ -1424,6 +1487,7 @@ export class StageScene extends Phaser.Scene {
     for (const s of env.surfaces) {
       // M18: the loading shutter's surface is drawn as its Ledger asset.
       if (s.id === this.shutterId) continue;
+      if (this.districtSurfaces.has(s.id) && !collision) continue;
       const [x, z, hw, hd, h] = [s.x, s.z, s.hw, s.hd, s.h].map(fxToPixels) as number[];
       if (!place(s.id, 'prop.impact-hazard', s.cracked ? 1 : 0, x!, z! + hd!, h!) || collision) {
         g.fillStyle(0x6d6a66, collision ? 0.35 : 1);
@@ -1437,6 +1501,36 @@ export class StageScene extends Phaser.Scene {
       // collapsed), the timber barrier (splintered once broken) and loose stone.
       // M34b Medicine Road props: a `mr-<sheet>-<cell>` tag names the PROP-MR sheet and cell
       // (a broken crate or timber barrier shows its broken cell).
+      // M36b Stage 6 props: an `s6-<sheet>-<cell>` tag names the PROP-S6 sheet and cell, drawn
+      // at prop scale (the size beside a 296 px adult); broken, its broken cell (S6_BROKEN) or
+      // the broken half of a PROP-S6-BREAK-B pair. A utility cart (`s6-cart`) is drawn by the
+      // district view (its states and drive loop).
+      if (b.tags?.includes('s6-cart')) {
+        if (collision) {
+          g.fillStyle(0x8b5a2b, 0.35);
+          g.fillRect(x! - hw!, z! - h!, hw! * 2, h!);
+        }
+        continue;
+      }
+      const s6 = b.tags?.map((t) => /^s6-([a-z]+)-([0-5])$/.exec(t)).find((m) => m);
+      if (s6) {
+        const broken = b.state === BreakState.Broken;
+        const pair = s6[1] === 'breakb' && Number(s6[2]) >= 2;
+        const sheetId = pair ? 'prop.s6-breakb-pairs' : `prop.s6-${s6[1]}`;
+        const cell = pair
+          ? (Number(s6[2]) - 2) * 2 + (broken ? 1 : 0)
+          : broken
+            ? (S6_BROKEN[`${s6[1]}-${s6[2]}`] ?? Number(s6[2]))
+            : Number(s6[2]);
+        const meta = this.assets.sheet(sheetId)?.sheet;
+        const c = meta?.cells[cell];
+        const tall = c ? (c.foot - c.y0) * (296 / 300) : height;
+        if (!place(b.id, sheetId, cell, x!, z! + hd!, tall) || collision) {
+          g.fillStyle(0x8b8f94, collision ? 0.35 : 1);
+          g.fillRect(x! - hw!, z! - height, hw! * 2, height);
+        }
+        continue;
+      }
       const mr = b.tags?.map((t) => /^mr-([a-z]+)-([0-5])$/.exec(t)).find((m) => m);
       if (mr) {
         const sheetId = `prop.mr-${mr[1]}`;

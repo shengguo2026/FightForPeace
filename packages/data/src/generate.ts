@@ -933,6 +933,8 @@ export const WeaponSchema = T.Object(
         { additionalProperties: false },
       ),
     ),
+    /** M36b (Stage 6 §17.3): at most this many carried by one hero (the grenade: 1). */
+    carryMax: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
     /**
      * M34b: an objective item's Ledger part: `case` (one of the six marked cases, its
      * instance id chosen by the room) or `none` (the relief parcel, §17.2).
@@ -951,6 +953,8 @@ export const WeaponSchema = T.Object(
           defense: T.Integer({ minimum: 0, maximum: 100 }),
           meter: T.Integer({ minimum: 0, maximum: 100 }),
           eat: T.Integer({ minimum: 1, maximum: 120 }),
+          /** M36b (Stage 6 §25.2): false keeps it out of FULLPANTRY's extra item. */
+          pantry: T.Optional(T.Boolean()),
         },
         { additionalProperties: false },
       ),
@@ -2182,6 +2186,137 @@ export function loadMissions(
   };
 }
 
+/** M36b: an area on the floor (centre and half sizes, pixels). */
+const Area = T.Object(
+  {
+    x: T.Integer({ minimum: 0, maximum: 7680 }),
+    z: T.Integer({ minimum: 0, maximum: 2000 }),
+    hw: T.Integer({ minimum: 1, maximum: 4000 }),
+    hd: T.Integer({ minimum: 1, maximum: 1000 }),
+  },
+  { additionalProperties: false },
+);
+const FloorPoint = T.Object(
+  { x: T.Integer({ minimum: 0, maximum: 7680 }), z: T.Integer({ minimum: 0, maximum: 2000 }) },
+  { additionalProperties: false },
+);
+const DistrictLook = T.String({ pattern: '^s6-[a-z]+-[0-5]$' });
+const BreakableName = T.String({ pattern: '^[a-z][a-z0-9-]*$' });
+
+/**
+ * M36b (Stage 6 plan decisions 1–11, review 26 checks 4, 5, 7, 11): a room's district systems.
+ * Named breakables (`rig`, `jammer`, `cart`) are scenery breakables by `id`.
+ */
+const District = T.Object(
+  {
+    /** Bridge corridors (§8.1): each group waits while a hostile stands in its zone. */
+    corridors: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+            look: T.Union([T.Literal('walkers'), T.Literal('minibus'), T.Literal('van')]),
+            zone: Area,
+            speed: T.Number({ exclusiveMinimum: 0, maximum: 20 }),
+            route: T.Array(FloorPoint, { minItems: 2, maxItems: 8 }),
+            wave: T.Integer({ minimum: 0, maximum: 8 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    /** Warned device channels: each a channel id on one asset's authority list (stage6.yaml). */
+    devices: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            id: T.String({ pattern: '^s6\\.[a-z]+\\.[a-z-]+$' }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            look: DistrictLook,
+            tether: T.Optional(Area),
+            rig: T.Optional(BreakableName),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 4 },
+      ),
+    ),
+    jammer: T.Optional(BreakableName),
+    current: T.Optional(
+      T.Object({ team: T.Integer({ minimum: 0, maximum: 8 }) }, { additionalProperties: false }),
+    ),
+    cargo: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            id: T.String({ pattern: '^cargo\\.[a-z-]+$' }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            look: DistrictLook,
+            zone: Area,
+            lane: T.Integer({ minimum: 0, maximum: 1 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 2 },
+      ),
+    ),
+    carts: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            cart: BreakableName,
+            lane: T.Tuple([
+              T.Integer({ minimum: 0, maximum: 7680 }),
+              T.Integer({ minimum: 0, maximum: 7680 }),
+            ]),
+            door: T.Optional(T.Boolean()),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    people: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            who: T.Union([
+              T.Literal('tang'),
+              T.Literal('yao'),
+              T.Literal('techa'),
+              T.Literal('techb'),
+            ]),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            speed: T.Optional(T.Number({ exclusiveMinimum: 0, maximum: 20 })),
+            route: T.Optional(T.Array(FloorPoint, { maxItems: 8 })),
+            zone: T.Optional(Area),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 4 },
+      ),
+    ),
+    food: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            weapon: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 4 },
+      ),
+    ),
+  },
+  { additionalProperties: false },
+);
+
 /** M25: an arena's protected units, evidence cases and hostile channels (pixels, frames). */
 const ArenaObjectives = T.Object(
   {
@@ -2256,8 +2391,11 @@ const ArenaObjectives = T.Object(
       T.Array(
         T.Object(
           {
-            /** A unit or case id of this arena. */
-            target: ObjId,
+            /**
+             * A unit or case id of this arena (M36b: or a Stage 6 device channel id such as
+             * `s6.bridge.lane-cabinet`, or a cargo group such as `cargo.medical-pallet`).
+             */
+            target: T.String({ pattern: '^[a-z][a-z0-9.-]*$' }),
             /** Label of the visible action (rope, lantern, crate, case…). */
             kind: ObjId,
             x: PxI,
@@ -2397,6 +2535,8 @@ function convertObjectives(
   named: readonly string[] = [],
   assets: readonly string[] = [],
   zones: readonly string[] = [],
+  devices: readonly string[] = [],
+  cargo: readonly string[] = [],
 ): unknown {
   const units = o.units ?? [];
   const cases = o.cases ?? [];
@@ -2423,8 +2563,12 @@ function convertObjectives(
       // M33a: a channel against an escape asset or a civilian zone.
       const asset = unit < 0 && kase < 0 && breakable < 0 ? assets.indexOf(c.target) : -1;
       const zone = unit < 0 && kase < 0 && breakable < 0 ? zones.indexOf(c.target) : -1;
+      // M36b: a channel against a Stage 6 device (its asset) or a cargo group (the breach).
+      const device = unit < 0 && kase < 0 ? devices.indexOf(c.target) : -1;
+      const group = unit < 0 && kase < 0 ? cargo.indexOf(c.target) : -1;
       // M34b: a channel against the clinic truck or a marked case, for a road-gang role.
-      const med = unit < 0 && kase < 0 && breakable < 0 && asset < 0 && zone < 0;
+      const med =
+        unit < 0 && kase < 0 && breakable < 0 && asset < 0 && zone < 0 && device < 0 && group < 0;
       return {
         unit: unit >= 0,
         target: unit >= 0 ? unit : kase,
@@ -2437,6 +2581,8 @@ function convertObjectives(
         ...(med && c.target === 'obstruction' ? { obstruction: true } : {}),
         ...(med && c.target === 'loose' ? { loose: true } : {}),
         ...(c.role ? { role: c.role } : {}),
+        ...(device >= 0 ? { device } : {}),
+        ...(group >= 0 ? { cargo: group } : {}),
         kind: c.kind,
         x: c.x,
         z: c.z,
@@ -2698,12 +2844,18 @@ export const ArenaSchema = T.Object(
                     T.Literal('lights'),
                     T.Literal('beacon'),
                     T.Literal('deliver'),
+                    // M36b (Stage 6 §10.2): the *Keep the Current* steps and their skip.
+                    T.Literal('switch'),
+                    T.Literal('lever'),
+                    T.Literal('isolate'),
                   ]),
                   id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
                   x: PxI,
                   z: T.Integer({ minimum: 0, maximum: 2000 }),
                   need: T.Integer({ minimum: 30, maximum: 1200 }),
                   segments: T.Optional(T.Integer({ minimum: 1, maximum: 6 })),
+                  /** M36b: the *Keep the Current* step it is (1–3). */
+                  step: T.Optional(T.Integer({ minimum: 1, maximum: 3 })),
                   fallback: T.Optional(
                     T.Object(
                       {
@@ -2764,6 +2916,8 @@ export const ArenaSchema = T.Object(
               { additionalProperties: false },
             ),
           ),
+          /** M36b (Stage 6 plan decisions 1–11): the room's district systems. */
+          district: T.Optional(District),
         },
         { additionalProperties: false },
       ),
@@ -3283,9 +3437,13 @@ function convertArenas(
         ...assetIds,
         ...zoneIds,
         ...medIds,
+        // M36b: the room's Stage 6 devices and cargo groups.
+        ...(a.district?.devices ?? []).map((v) => v.id),
+        ...(a.district?.cargo ?? []).map((c) => c.id),
       ]),
     );
     problems.push(...medicineRoadProblems(a));
+    problems.push(...districtProblems(a, weapons));
     if (new Set(assetIds).size !== assetIds.length) problems.push(`${a.id}: an asset repeats`);
     for (const z of a.zones ?? [])
       for (const k of z.kits)
@@ -3355,6 +3513,8 @@ function convertArenas(
           (a.scenery?.breakables ?? []).map((b) => b.id ?? ''),
           (a.assets ?? []).map((x) => x.id as string),
           (a.zones ?? []).map((z) => z.id),
+          (a.district?.devices ?? []).map((x) => x.id),
+          (a.district?.cargo ?? []).map((x) => x.id),
         )
       : null,
     grade: a.grade ? convertArenaGrade(a.grade) : null,
@@ -3410,12 +3570,107 @@ function convertArenas(
             need: h.need,
             segments: h.segments ?? 1,
             fallback: h.fallback ? { ...h.fallback } : null,
+            ...(h.step ? { step: h.step } : {}),
           })),
         }
       : {}),
     ...(a.recovery ? { recovery: { ...a.recovery } } : {}),
     ...(a.cast ? { cast: { ...a.cast } } : {}),
+    ...(a.district ? { district: convertDistrict(a) } : {}),
   }));
+}
+
+/** M36b: the Stage 6 cargo groups (the stage file's `ledger.cargo`, in encoded order). */
+const S6_CARGO = ['cargo.medical-pallet', 'cargo.civil-cases'] as const;
+
+/** M36b: a room's district systems in simulation shape (breakables by index). */
+function convertDistrict(a: ArenaYaml): unknown {
+  const d = a.district!;
+  const named = (a.scenery?.breakables ?? []).map((b) => b.id ?? '');
+  const index = (id: string | undefined) => (id ? named.indexOf(id) : -1);
+  const area = (z: { x: number; z: number; hw: number; hd: number }) => ({ ...z });
+  return {
+    corridors: (d.corridors ?? []).map((c) => ({
+      id: c.id,
+      look: c.look,
+      zone: area(c.zone),
+      speed: c.speed,
+      route: c.route.map((p) => ({ x: p.x, z: p.z })),
+      wave: c.wave,
+    })),
+    devices: (d.devices ?? []).map((v) => ({
+      id: v.id,
+      x: v.x,
+      z: v.z,
+      look: v.look,
+      tether: v.tether ? area(v.tether) : null,
+      rig: index(v.rig),
+    })),
+    jammer: index(d.jammer),
+    current: d.current ? { team: d.current.team } : null,
+    cargo: (d.cargo ?? []).map((c) => ({
+      group: S6_CARGO.indexOf(c.id as never),
+      x: c.x,
+      z: c.z,
+      look: c.look,
+      zone: area(c.zone),
+      lane: c.lane,
+    })),
+    carts: (d.carts ?? []).map((c) => ({
+      breakable: index(c.cart),
+      x0: Math.min(c.lane[0], c.lane[1]),
+      x1: Math.max(c.lane[0], c.lane[1]),
+      door: c.door ?? true,
+    })),
+    people: (d.people ?? []).map((p) => ({
+      who: p.who,
+      x: p.x,
+      z: p.z,
+      speed: p.speed ?? 1.5,
+      route: (p.route ?? []).map((q) => ({ x: q.x, z: q.z })),
+      zone: p.zone ? area(p.zone) : null,
+    })),
+    food: (d.food ?? []).map((f) => ({ ...f })),
+  };
+}
+
+/** M36b: checks a room's district systems among themselves and against its scenery. */
+function districtProblems(a: ArenaYaml, weapons: readonly string[]): string[] {
+  const d = a.district;
+  const out: string[] = [];
+  const holds = a.holds ?? [];
+  const steps = holds.filter((h) => h.kind === 'switch' || h.kind === 'lever');
+  if (steps.some((h) => !h.step)) out.push(`${a.id}: a switch or lever hold needs its step`);
+  if (steps.length > 0 && steps.map((h) => h.step).join() !== '1,2,3')
+    out.push(`${a.id}: the Keep the Current steps are 1, 2 and 3 in order`);
+  if (holds.some((h) => h.kind === 'isolate') && steps.length === 0)
+    out.push(`${a.id}: an isolation hold needs the Keep the Current steps`);
+  if (!d) return out;
+  const named = (a.scenery?.breakables ?? []).map((b) => b.id ?? '');
+  const need = (id: string | undefined, what: string) => {
+    if (id && !named.includes(id)) out.push(`${a.id}: the ${what} names unknown breakable "${id}"`);
+  };
+  for (const v of d.devices ?? []) need(v.rig, 'rig');
+  need(d.jammer, 'jammer');
+  for (const c of d.carts ?? []) {
+    need(c.cart, 'cart');
+    if (c.lane[0] === c.lane[1] || Math.max(...c.lane) > a.width)
+      out.push(`${a.id}: a cart lane runs between two different points inside the arena`);
+  }
+  for (const c of d.corridors ?? [])
+    if (c.wave >= a.waves.length) out.push(`${a.id}: corridor "${c.id}" names a missing wave`);
+  if (d.current && d.current.team >= a.waves.length)
+    out.push(`${a.id}: the interruption team names a missing wave`);
+  if (d.current && steps.length !== 3) out.push(`${a.id}: Keep the Current needs its three steps`);
+  for (const c of d.cargo ?? [])
+    if (!S6_CARGO.includes(c.id as never)) out.push(`${a.id}: unknown cargo group "${c.id}"`);
+  const ids = [...(d.devices ?? []).map((v) => v.id), ...(d.cargo ?? []).map((c) => c.id)];
+  if (new Set(ids).size !== ids.length) out.push(`${a.id}: a device or cargo group repeats`);
+  if (weapons.length > 0)
+    for (const f of d.food ?? [])
+      for (const w of [f.weapon, `${f.weapon}-half`])
+        if (!weapons.includes(w)) out.push(`${a.id}: unknown provision "${w}"`);
+  return out;
 }
 
 /** M34b: the clinic truck of an arena in simulation shape (pixels and frames). */
@@ -3458,8 +3713,11 @@ function medicineRoadProblems(a: ArenaYaml): string[] {
       (!!a.convoy && (ch.target === 'vehicle' || ch.target === 'case')) ||
       ch.target === 'obstruction' ||
       ch.target === 'loose';
+    // M36b: a Cargo Breach acts for its record writer (the Gunner) too.
+    const breach = (a.district?.cargo ?? []).some((c) => c.id === ch.target);
     if (med && !ch.role) out.push(`${a.id}: a channel against the ${ch.target} needs a role`);
-    if (!med && ch.role)
+    if (breach && !ch.role) out.push(`${a.id}: a Cargo Breach needs its role`);
+    if (!med && !breach && ch.role)
       out.push(`${a.id}: only a road-gang channel (truck, case, obstruction, loose) has a role`);
   }
   if (a.cast?.fang && !holds.some((h) => h.kind === 'beacon'))
@@ -3884,13 +4142,26 @@ export function loadWeapon(
     problems.push('a melee weapon needs a neutral starter (context neutral, dir neutral)');
   if (w.class === 'firearm') {
     // M18: a shot that spends rounds, an optional empty-state strike on the same input, a throw.
-    const shots = w.actions.filter((a) => a.ammo);
+    // M36b (Stage 6 §17.2): angled variants (dir up and down) of the shot spend the same
+    // rounds from the same magazine; they never add any.
+    const shots = w.actions.filter((a) => a.ammo && a.input.dir === 'neutral');
+    const angled = w.actions.filter((a) => a.ammo && a.input.dir !== 'neutral');
     const empty = w.actions.filter((a) => a.tags?.includes('whenEmpty'));
     if (shots.length !== 1) problems.push('a firearm needs exactly one action that spends rounds');
     if (empty.length > 1) problems.push('a firearm has at most one whenEmpty action');
-    if (w.actions.length !== 1 + shots.length + empty.length)
+    if (w.actions.length !== 1 + shots.length + angled.length + empty.length)
       problems.push('a firearm has only its shot, an optional whenEmpty strike and its throw');
     const shot = shots[0];
+    for (const v of angled)
+      if (
+        !shot ||
+        (v.input.dir !== 'up' && v.input.dir !== 'down') ||
+        v.input.context !== shot.input.context ||
+        v.ammo !== shot.ammo
+      )
+        problems.push(
+          `"${v.id}": an angled shot is the shot's input up or down and spends as much`,
+        );
     for (const e of empty)
       if (
         shot &&
@@ -4006,6 +4277,7 @@ export function compileWeapon(w: WeaponYaml): unknown {
         }
       : null,
     provision: w.provision ?? null,
+    ...(w.carryMax ? { carryMax: w.carryMax } : {}),
     ...(w.objective ? { objective: { ...w.objective } } : {}),
     actions: w.actions.map((a) => compileAction(a, index, w.actions, pose(a))),
     affinity: Object.entries(w.affinity ?? {})
@@ -6105,6 +6377,8 @@ export const FROZEN_WEAPONS = [
   'relief-parcel.yaml',
   'salted-plum-drink.yaml',
   'sesame-peanut-cake.yaml',
+  // M34c Luo Jian's baton (frozen by M36b: the Stage 6 weapons and provisions append after it).
+  'luo-baton.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',

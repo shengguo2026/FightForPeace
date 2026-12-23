@@ -1078,3 +1078,41 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** fitted by length (the spec's harder number) and the difference written into `size_fixes.py` and Guo's test steps, before M36c imports its other sheets at the same scale.
 - **Rule:** the Phase A check reports a proportion the art cannot meet; the person who approved the art decides, before the batch built on it is imported.
 
+
+## AK · Found while building the Stage 6 district (M36b)
+
+### AK1 · A device's channel actor needs room in front of its own rig
+
+- **What happened:** the concourse channels never started: the override rig, a breakable, stood on the spot the operator walks to, so the operator never arrived.
+- **Fix:** the rigs moved beside and behind the devices (x + 110, z 700); a test walks each channel to its start.
+- **Rule:** an arena test starts every channel once; a solid prop must not stand on a channel spot.
+
+### AK2 · A data speed in pixels can be fractional; the world stores whole numbers
+
+- **What happened:** `fx(1.4)` is 358.4, and encoding the world threw a `RangeError` on the first snapshot.
+- **Fix:** `Math.round(fx(speed))` where data speeds enter the world; the snapshot test now covers district worlds.
+- **Rule:** round every fixed-point value made from a data number before it enters the world.
+
+### AK3 · The second co-op hero arrives late
+
+- **What happened:** the co-op food halves were split at the start of the arena, but the second hero only joins on the second player's first input, so solo-looking worlds kept whole meals.
+- **Fix:** `m36Join` runs when the second hero spawns and turns any untouched whole meal into two reserved halves.
+- **Rule:** anything that depends on the number of heroes is decided when a hero joins, not when the world is made.
+
+### AK4 · A weapon name can collide with a guarded name
+
+- **What happened:** the automatic's planned display name "Compact Automatic" contains the sponsor's name the Stage 6 line lint guards.
+- **Fix:** shown as *Short Automatic* (短型自动武器, Kurze Automatikwaffe); the data id stays `compact-auto`.
+- **Rule:** check new display names against the spoiler lint before writing all three languages.
+
+### AK5 · A state picture can carry an extra copy of an item the game also drops
+
+- **What happened:** Guo saw two cart doors: the door-off cart picture (VEH-S6-CART-STATES cell 1) draws the removed door lying beside the cart, and the game drops the door as an item too. The held door was drawn on the staff poses, so it looked like a staff.
+- **Fix:** a cart without its door uses cell 3 (no door anywhere); the cart door and polymer panel are carried as their own pictures (`PROP_ONLY`).
+- **Rule:** before showing a state cell, check that nothing in it is also a separate game object; a flat item is not carried on a pole pose.
+
+### AK6 · A step that opens later must look locked
+
+- **What happened:** in Guo's test the *Keep the Current* lever looked ready, but solo it opens only after step 1, so holding **J** there did nothing (or grabbed someone).
+- **Fix:** locked steps draw a grey ring and say what must come first.
+- **Rule:** an objective that ignores input must say why on screen.

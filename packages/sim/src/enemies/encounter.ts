@@ -8,6 +8,7 @@ import { newBossState, resumeBoss, spawnEnemy, startPhase } from './boss';
 import { setupM32 } from '../shared/m32';
 import { consequenceOwed, setupM33, waveConsequence } from '../shared/m33';
 import { setupM34 } from '../shared/m34';
+import { m36WaveHeld, m36WaveNext, setupM36 } from '../shared/m36';
 import { custodyPending, m33Hooks } from '../shared/m33state';
 import { custodyOwed } from '../combat/custody';
 import { m32Hooks } from '../shared/m32state';
@@ -73,6 +74,7 @@ export function setupArena(world: World): void {
   setupM32(world);
   setupM33(world);
   setupM34(world);
+  setupM36(world);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */
@@ -239,7 +241,10 @@ export function stepEncounter(world: World): void {
   if (boss && !boss.ko) return;
   const wave = arena.waves[enc.wave];
   if (enc.wave + 1 < arena.waves.length) {
-    if (left <= (wave?.next ?? 0) && !waveHeld(world)) spawnWave(world, enc.wave + 1);
+    // M36b: the interruption team waits for its step; co-op corridors may overlap.
+    const next = world.m36 ? m36WaveNext(world, wave?.next ?? 0) : (wave?.next ?? 0);
+    if (left <= next && !waveHeld(world) && !(world.m36 && m36WaveHeld(world, enc.wave + 1)))
+      spawnWave(world, enc.wave + 1);
     return;
   }
   if (left === 0 && enc.entryKit < 0) enc.result = Result.Cleared;
