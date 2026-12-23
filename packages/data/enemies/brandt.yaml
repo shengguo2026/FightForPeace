@@ -1,0 +1,446 @@
+# Hollis Brandt, the Procurement Recovery Marshal (Stage 6 spec §19, §20.3, §24.1, §35.3; M36d plan
+# docs/superpowers/plans/2026-12-16-m36d-stage6-brandt-and-the-reveal.md, decisions 1–9). The
+# leader of the retrieval team, fought as the Field Extraction System: three phases on a visible
+# Resolve and Defense bar. Live custody only (`custody: key`): a Resolve surrender, a Stagger final
+# blow or Health 0 puts him in ResolveBroken; restraint, Deng Hao's assessment, the documentation
+# and the Council officer's hand-off follow. Health 0 alone never completes it (AA1). No hidden
+# armour, no silent refill, no reinforcements (§14.2, §19.4).
+#
+# Control the Perimeter (100 %, `require: gear`): the compact retrieval shield is E5 gear with
+# finite Guard and no regeneration; the phase ends only once both its Health threshold and the
+# shield's break are met. Standing strings and shield checks, a joint-control throw, a warned
+# low sweep, a committed jumping rod strike and an escapable ground restraint (restraint grab:
+# Grab Escape and partner rescue).
+#
+# Reclaim the Assets (66 %): faster rod, a hip throw and an aerial interception. Two warned
+# weapon-recovery windows (packages/sim/src/enemies/brandt.ts): he walks to a dropped firearm,
+# crouches for it (interruptible: a punish window) and takes it with its exact rounds, then fires
+# warned shots until it is empty and tosses it aside. A warned disarm counter (`safeDisarm`)
+# drops a hero's held weapon at a safe spot within reach, never breaking or removing it. At most
+# one standard concussion grenade. Never the heavy gun, never a generated weapon.
+#
+# Cut the Line (33 %): the withdrawal order (he throws the earpiece down; any firearm he holds
+# drops loose), then *The Line Is Cut* while nothing hostile is under way. Empty-hand control,
+# the rod, low attacks, an aerial approach, grounded recovery and counter throws. At low Resolve
+# one warned extraction attempt: the setup grab (the designated attack of *Leverage Reversed*),
+# a run to the perimeter gate and a channel there. Interrupted: a Stagger Break (the major
+# punish). Completed: a short visible defence where he stands; he never leaves and never regains
+# Resolve.
+#
+# Sheets: see packages/platform/src/assets/sprites.ts (brandt). Scale 1.04 (A3 idle). M36d
+# candidates.
+id: brandt
+name: Hollis Brandt
+bodyWidth: 74
+actions:
+  # --- Control the Perimeter (SHIELD-A, SHIELD-B) ---
+  - id: brandt-shield-push
+    name: Shield Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 90, h: 190, depth: 38 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 11 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 18 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-edge-check
+    name: Shield-Edge Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 150, h: 150, depth: 34 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 20, push: 4 }
+    costs: { stun: 12, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-rod-jab
+    name: Rod Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 15, blockstun: 12 }
+    hitbox: { x: 20, w: 130, y: 140, h: 80, depth: 32 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-rod-string
+    name: Two-Strike Rod String
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: [3, 8, 4], recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 135, y: 130, h: 100, depth: 34 }
+    damage: 52
+    reaction: { kind: knockback, hitstun: 20, push: 7 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-joint-throw
+    name: Joint-Control Throw
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 3, recovery: 30 }
+    hitbox: { x: 20, w: 110, y: 100, h: 170, depth: 40 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 40, escapeFrom: 14, escapeWindow: 12 }
+    moves:
+      - { from: 1, to: 18, forward: 1 }
+
+  - id: brandt-low-sweep
+    name: Warned Low Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 24, active: 5, recovery: 24, blockstun: 14 }
+    hitbox: { x: 15, w: 150, y: 0, h: 80, depth: 38 }
+    damage: 38
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-jump-strike
+    name: Committed Jumping Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 5, recovery: 34, blockstun: 18 }
+    hitbox: { x: 10, w: 130, y: 90, h: 190, depth: 38 }
+    damage: 56
+    reaction: { kind: knockdown, hitstun: 28, push: 7, lift: 5 }
+    costs: { stun: 16, scale: 14, starter: 10, guard: 26 }
+    meter: 0
+    tags: [leap, guardPressure, counterable]
+    moves:
+      - { from: 16, to: 34, forward: 7 }
+    note: The long landing is the punish window.
+
+  - id: brandt-ground-restraint
+    name: Ground Restraint
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 28, active: 3, recovery: 30 }
+    hitbox: { x: 30, w: 160, y: 0, h: 200, depth: 40 }
+    damage: 16
+    reaction: { kind: stagger, hitstun: 20 }
+    costs: { stun: 10, scale: 10, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, restraint]
+    grab: { hold: 44, escapeFrom: 16, escapeWindow: 12, restraint: 120 }
+    note: Escapable with Grab Escape; a partner frees the hero with Interact; it always times out.
+
+  # --- Reclaim the Assets (BATON-A, RECOVER) ---
+  - id: brandt-fast-jab
+    name: Fast Rod Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 13, blockstun: 12 }
+    hitbox: { x: 20, w: 135, y: 140, h: 80, depth: 32 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-backhand
+    name: Rod Backhand
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 4, recovery: 17, blockstun: 14 }
+    hitbox: { x: 20, w: 140, y: 120, h: 110, depth: 34 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 20, push: 8 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-hip-throw
+    name: Hip Throw
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 3, recovery: 30 }
+    hitbox: { x: 20, w: 110, y: 100, h: 170, depth: 40 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 38, escapeFrom: 14, escapeWindow: 12 }
+    moves:
+      - { from: 1, to: 16, forward: 1 }
+
+  - id: brandt-air-intercept
+    name: Aerial Interception
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 5, recovery: 24, blockstun: 14 }
+    hitbox: { x: 10, w: 120, y: 160, h: 220, depth: 36 }
+    damage: 44
+    reaction: { kind: knockdown, hitstun: 26, push: 6, lift: 4 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [leap, counterable]
+    note: Rises into a jumping hero; on the ground it is a short rising strike.
+
+  - id: brandt-disarm
+    name: Warned Disarm Counter
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 110, h: 150, depth: 36 }
+    damage: 24
+    reaction: { kind: stagger, hitstun: 22, push: 4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    disarmPower: 999
+    tags: [counterable, safeDisarm]
+    note: Only against a hero holding a weapon; the weapon lands at a safe spot within reach.
+
+  - id: brandt-revolver-shot
+    name: Warned Revolver Shot
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 3, recovery: 26, blockstun: 12 }
+    hitbox: { x: 40, w: 720, y: 140, h: 36, depth: 24 }
+    damage: 58
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 14, scale: 16, starter: 20, guard: 16 }
+    meter: 0
+    ammo: 1
+    tags: [warnedLine, committed, uncounterable, revolver]
+    note: 'One round of the recovered revolver; the aim line shows for the whole startup.'
+
+  - id: brandt-auto-burst
+    name: Warned Burst
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 32, active: [2, 4, 2, 4, 2], recovery: 30, blockstun: 12 }
+    hitbox: { x: 40, w: 720, y: 140, h: 36, depth: 24 }
+    damage: 60
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 16, scale: 18, starter: 25, guard: 16 }
+    meter: 0
+    ammo: 3
+    tags: [warnedLine, committed, uncounterable, automatic]
+    note: 'Three rounds of the recovered automatic in three hits.'
+
+  - id: brandt-grenade
+    name: Concussion Grenade
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 36, active: 1, recovery: 24 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [grenade]
+    note: Arms the one standard concussion grenade, then throws it underarm (its area shows for the fuse).
+
+  - id: brandt-recover
+    name: Weapon Recovery
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 56, recovery: 8 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [objective]
+    note: The crouch for a dropped firearm; a hit before it ends leaves him open (punish window).
+
+  # --- Cut the Line (LINE, EXTRACT) ---
+  - id: brandt-wrist-control
+    name: Wrist Control
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 110, h: 150, depth: 36 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 22, push: 5 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable, setup]
+    note: The designated setup attack after the extraction signal (an Exact Block or a Counter arms *Leverage Reversed*).
+
+  - id: brandt-low-swipe
+    name: Low Rod Swipe
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 15, w: 145, y: 0, h: 80, depth: 36 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-low-kick
+    name: Low Sweeping Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 15, w: 140, y: 0, h: 80, depth: 36 }
+    damage: 36
+    reaction: { kind: trip, hitstun: 26, push: 4, lift: 4 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: brandt-air-approach
+    name: Aerial Approach
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 24, active: 5, recovery: 28, blockstun: 16 }
+    hitbox: { x: 10, w: 130, y: 100, h: 200, depth: 38 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 26, push: 7, lift: 5 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 20 }
+    meter: 0
+    tags: [leap, counterable]
+    moves:
+      - { from: 10, to: 28, forward: 7 }
+
+  - id: brandt-counter-throw
+    name: Counter Throw
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 4, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 115, y: 80, h: 180, depth: 36 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 5 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [terminalKnockdown]
+
+  - id: brandt-extract
+    name: Extraction Attempt
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 150, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: [objective]
+    note: Both hands on the gate release; interrupt it (any hit) for the major punish window.
+
+profile:
+  role: boss
+  health: 2600
+  walk: { x: 3, z: 2.2 }
+  perception: 0
+  ring: 300
+  defense:
+    tier: boss
+    guard: { every: 3, of: 1 }
+    exact: true
+    guardHold: 24
+    cooldown: 170
+  weapons: never
+  firearms: false
+  custody: key
+  gear:
+    - { id: brandt-shield, name: Compact Retrieval Shield, guard: 300, benefit: front, stagger: 50 }
+  attacks: []
+  boss:
+    flinchCap: 3
+    budgets: { stun: 70, juggle: 70 }
+    stagger: { telegraph: 30, duration: 300, reentry: 40 }
+    transition: { grace: 180, carryCap: 120, shift: 100 }
+    share: 40
+    surrender: 20
+    capture: true
+    phases:
+      - name: Control the Perimeter
+        from: 100
+        resolve: 280
+        look: 1
+        require: gear
+        # At most eight slots keep their own cooldowns (AI.slots); a ninth, the Hard feint, shares
+        # the cooldown of slot 0, the same move.
+        attacks:
+          - { action: brandt-rod-jab, threat: 14, cooldown: 80 }
+          - { action: brandt-shield-push, threat: 16, cooldown: 110 }
+          - { action: brandt-edge-check, threat: 16, cooldown: 130 }
+          - { action: brandt-rod-string, threat: 18, cooldown: 150 }
+          - { action: brandt-low-sweep, threat: 18, cooldown: 190 }
+          - { action: brandt-joint-throw, threat: 26, cooldown: 280, minDifficulty: medium }
+          - { action: brandt-jump-strike, threat: 22, cooldown: 300, minDifficulty: medium }
+          - { action: brandt-ground-restraint, threat: 28, cooldown: 420, minDifficulty: medium }
+          - {
+              action: brandt-rod-jab,
+              threat: 14,
+              cooldown: 160,
+              minDifficulty: hard,
+              feint: { at: 6, delay: 24 },
+            }
+      - name: Reclaim the Assets
+        from: 66
+        resolve: 320
+        look: 2
+        breaker: true
+        breakers: 1
+        attacks:
+          - { action: brandt-backhand, threat: 16, cooldown: 110 }
+          - { action: brandt-fast-jab, threat: 14, cooldown: 70 }
+          - { action: brandt-disarm, threat: 18, cooldown: 360 }
+          - {
+              action: brandt-revolver-shot,
+              threat: 26,
+              cooldown: 110,
+              range: 700,
+              minRange: 220,
+              when: armed,
+            }
+          - {
+              action: brandt-auto-burst,
+              threat: 28,
+              cooldown: 140,
+              range: 720,
+              minRange: 240,
+              when: armed,
+            }
+          - { action: brandt-air-intercept, threat: 18, cooldown: 170 }
+          - { action: brandt-grenade, threat: 20, cooldown: 600, range: 620, minRange: 260 }
+          - { action: brandt-hip-throw, threat: 26, cooldown: 260, minDifficulty: medium }
+          - {
+              action: brandt-backhand,
+              threat: 16,
+              cooldown: 180,
+              minDifficulty: hard,
+              feint: { at: 7, delay: 26 },
+            }
+      - name: Cut the Line
+        from: 33
+        resolve: 340
+        look: 3
+        counter: true
+        breaker: true
+        breakers: 2
+        attacks:
+          - { action: brandt-low-swipe, threat: 16, cooldown: 120 }
+          - { action: brandt-fast-jab, threat: 14, cooldown: 80 }
+          - { action: brandt-wrist-control, threat: 18, cooldown: 200 }
+          - { action: brandt-low-kick, threat: 16, cooldown: 140 }
+          - { action: brandt-backhand, threat: 16, cooldown: 150 }
+          - { action: brandt-air-approach, threat: 20, cooldown: 240, minDifficulty: medium }
+          - { action: brandt-hip-throw, threat: 26, cooldown: 300, minDifficulty: medium }
+          - {
+              action: brandt-low-swipe,
+              threat: 16,
+              cooldown: 200,
+              minDifficulty: hard,
+              feint: { at: 8, delay: 26 },
+            }

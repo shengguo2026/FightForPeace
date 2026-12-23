@@ -1,3 +1,4 @@
+import { safeDisarm } from '../enemies/brandt';
 import { setAside } from './custody';
 import { objectivePickup, objectiveTaken, setDown } from '../shared/m34';
 import { carryAllowed } from '../shared/m36';
@@ -451,6 +452,11 @@ export function tryDisarm(world: World, att: Fighter, a: ActionDef, t: Fighter):
   // M34b: a case or the parcel is never knocked flying: it is set down at a legal spot.
   if (def.class === 'objective') {
     if (world.m34) setDown(world, t, 0);
+    return;
+  }
+  // M36d: Brandt's disarm counter sets the weapon down within reach (never broken).
+  if (a.tags.includes('safeDisarm')) {
+    safeDisarm(world, att, t);
     return;
   }
   if (item.integrity === 0) {

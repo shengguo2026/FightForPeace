@@ -114,15 +114,45 @@ Check 13: phases, recovery, disarm, grenade, extraction, chain, fairness, custod
 
 ## Tasks
 
-- [ ] `brandt` kit, boss phases, bars.
-- [ ] Phase 1: shield gear, strings, throw, sweep, jump strike, ground restraint.
-- [ ] Phase 2: recovery windows, disarm counter, one grenade.
-- [ ] Phase 3: withdrawal order, discarded firearms, extraction attempt.
-- [ ] Reversal Chain record and award rules.
-- [ ] Custody with Deng Hao and the officer; Brandt's lines.
-- [ ] *The Line Is Cut* at the Phase 3 entry; fixed escape with no attribution.
-- [ ] CP7 restart rule.
-- [ ] Portraits; Lab rooms.
-- [ ] Phase A scale check; line-up picture.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m36d`, version 0.36.3, README, lessons, `Guo_tests.md` M36d.
+- [x] `brandt` kit, boss phases, bars.
+- [x] Phase 1: shield gear, strings, throw, sweep, jump strike, ground restraint.
+- [x] Phase 2: recovery windows, disarm counter, one grenade.
+- [x] Phase 3: withdrawal order, discarded firearms, extraction attempt.
+- [x] Reversal Chain record and award rules.
+- [x] Custody with Deng Hao and the officer; Brandt's lines.
+- [x] *The Line Is Cut* at the Phase 3 entry; fixed escape with no attribution.
+- [x] CP7 restart rule.
+- [x] Portraits; Lab rooms.
+- [x] Phase A scale check; line-up picture.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m36d`, version 0.36.3, README, lessons, `Guo_tests.md` M36d.
+
+## As built (0.36.3)
+
+- **Kit and bars.** `packages/data/enemies/brandt.yaml` (kit `brandt`, live custody, gear `brandt-shield` with
+  finite Guard 300). The boss bar shows his portrait and his Defense below Resolve.
+- **Brandt's rules** are in `packages/sim/src/enemies/brandt.ts` with a small record in the boss state
+  (`BossState.brandt`, encoded only in his fight, so every older world and golden replay keeps its hash):
+  - Recovery windows: two in Reclaim the Assets, only the compact automatic or the revolver lying on the floor, never
+    a gun reserved for a hero. He takes it with its exact rounds, fires warned shots, tosses it when empty and sets
+    it down loose after 10 s. A hit during the crouch stops it and leaves him in a 75-frame punish window.
+  - The disarm counter (`safeDisarm`) sets the weapon down beside its hero, inside the room, reserved for that hero,
+    and never breaks it, even a weapon with no Integrity left.
+  - One concussion grenade, thrown underarm on the action's first active frame.
+  - Held at the phase floor with the shield up, every hit also wears the shield, so Phase 1 never stalls.
+  - Cut the Line: the withdrawal order (90 frames, his firearm dropped loose), then the reveal frame once nothing
+    hostile is under way (`calm`: no attack, hold, enemy shot or live grenade, no hero held).
+  - One extraction at 25 % Resolve: the signal with the setup attack (Wrist Control), the run to the room's
+    `marshal.gate`, a 150-frame channel there. Interrupted: a Stagger Break. Completed: 90 frames of guard where he
+    stands; he never leaves and gets no Resolve back.
+  - The Reversal Chain: armed by an Exact Block or Counter on the setup attack, deadline the earlier of 4 s and the
+    completed channel, set by a hit on the channel, complete with the live capture. `leverageReversed` credits every
+    hero who armed or set it and never awards with cheats, a continue, a party change or the Lab button.
+- **The reveal and CP7.** `packages/sim/src/stage/marshal.ts`: `revealDue` (the game holds its clock on that frame
+  while *The Line Is Cut* plays; a skip shows the localized recap), `marshalCheckpoint`/`restartMarshal` (a defeat
+  in any of his Lab rooms restarts from the room's start, Phase 1, nothing improved; the Lab's Restore does the
+  same and clears the chain), `recordMarshal` (`tomas: 'canon'` with no cause field, and the chain's state, on the
+  Stage 6 run record; encoded only when present). Stage 6 has no beats until M36e, so CP7 is the Lab room's start.
+- **Arena worlds take no cheats at creation** (only stages, corridors and rooms do); the sim test sets them with
+  `setCheats` as the Lab's Elder's Secrets panel does.
+

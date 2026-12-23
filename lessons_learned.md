@@ -1135,3 +1135,21 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** every sheet of a role is imported at the idle's scale; the importer prints each sheet's height ratio for the line-up check instead of correcting it.
 - **Rule:** never refit a pose sheet by its height; poses change height on purpose (lesson B5).
 
+### AM1 · A frame recorded during a step is the previous frame afterwards
+
+- **What happened:** the reveal hold compared the frame Brandt's step recorded with `world.frame` after the step, but the step counts the frame up at its end, so the game never held and the browser test waited forever.
+- **Fix:** `revealDue` compares with `world.frame - 1`, and a sim test checks it is true on exactly one frame.
+- **Rule:** when the game reacts to a frame the simulation recorded, test the check the game uses, not only the record.
+
+### AM2 · Arena worlds ignore the cheats option
+
+- **What happened:** the M36d award test expected a cheated run to be refused, but `createWorld` applies `cheats` only to stages, corridors and greenhouse rooms; Lab arena worlds start clean, so older tests that passed SAFEHEART to arena worlds never had it.
+- **Fix:** the test sets the cheats with `setCheats`, as the Lab's panel does.
+- **Rule:** before a test relies on a world option, check that the world kind reads it.
+
+### AM3 · A Lab checkpoint taken at the room start has no boss yet
+
+- **What happened:** CP7 is the room as it began, before the boss walks in, so right after Restore the debug hook for Brandt returned nothing and the browser test failed.
+- **Fix:** the test waits until he is back; the checkpoint stays the room's start (the pre-boss state the plan asks for).
+- **Rule:** after a restore, wait for the state to return instead of reading it at once.
+

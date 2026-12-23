@@ -79,6 +79,11 @@ import {
   crewOf,
   yardState,
   stationInReach,
+  type WorldSnapshot,
+  labArmChain,
+  marshalCheckpoint,
+  restartMarshal,
+  revealDue,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
 import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
@@ -98,6 +103,13 @@ const CART_COVER = 180 * 256;
 const TRUCK_COVER = 260 * 256;
 /** M34c Lab: the two rooms of *The Roadmaster Stopped*. */
 const ROADMASTER_ROOMS = ['lab-m34-roadmaster', 'lab-m34-roadmaster-end'] as const;
+/** M36d: Brandt's Lab rooms (each phase alone, then the whole fight). */
+export const BRANDT_ROOMS = [
+  'lab-m36-brandt-1',
+  'lab-m36-brandt-2',
+  'lab-m36-brandt-3',
+  'lab-m36-brandt',
+] as const;
 /** M34b: the two bike sections the Lab chains (the second follows the first, §10.1). */
 const BIKE_SECTIONS = ['broken-road-track', 's4-broken-road'] as const;
 import {
@@ -412,7 +424,7 @@ export class GameSession {
   advance(elapsedMs: number): FrameReport {
     if (this.net) return this.advanceNet(this.net, elapsedMs);
     this.devices.poll();
-    const paused = this.devices.paused || this.held;
+    const paused = this.devices.paused || this.held || this.revealHold;
     // While paused the accumulator is not fed, so no time debt builds up.
     const { steps, alpha } = this.accumulator.advance(paused ? 0 : elapsedMs * this.speed);
     const inputs: FrameInput[][] = [];
@@ -426,8 +438,15 @@ export class GameSession {
       inputs.push(frame);
       step(this.world, frame);
       for (const after of this.afterStep) after(this.world);
+      // M36d: *The Line Is Cut* holds the clock on the calm frame Brandt's order reached.
+      if (revealDue(this.world)) {
+        this.revealHold = true;
+        this.onReveal?.();
+        break;
+      }
     }
     if (!paused) this.alpha = alpha;
+    this.chainMarshal();
     this.chainIntercept();
     this.chainYard();
     this.chainBikes();
@@ -587,6 +606,60 @@ export class GameSession {
   worldReplaced(): void {
     this.previous = cloneFighters(this.world.bodies);
     this.generation += 1;
+  }
+
+  /** M36d: *The Line Is Cut* is playing; the fight waits on its calm frame. */
+  revealHold = false;
+  /** M36d: set by the Lab's Stage 6 panel (plays the stills, then calls endReveal). */
+  onReveal: (() => void) | null = null;
+  /** M36d: CP7, the world as Brandt's fight began, and the world it belongs to. */
+  private marshal: { cp: WorldSnapshot; generation: number } | null = null;
+  /** M36d: how many times a defeat restarted the fight from CP7 (Lab readout, tests). */
+  marshalRestarts = 0;
+
+  /** M36d: the stills ended (or were skipped): the fight goes on. */
+  endReveal(): void {
+    this.revealHold = false;
+  }
+
+  /** M36d: is this Brandt's fight (a Lab room of his)? */
+  inMarshal(): boolean {
+    const e = this.world.encounter;
+    return !!e && (BRANDT_ROOMS as readonly string[]).includes(ARENAS[e.arena]?.id ?? '');
+  }
+
+  /**
+   * M36d (§22.1): no boss-phase checkpoint. CP7 is taken as his fight begins; a defeat in any
+   * phase restores it and restarts Phase 1 with exactly the pre-boss state.
+   */
+  private chainMarshal(): void {
+    if (this.net || !this.inMarshal()) {
+      this.marshal = null;
+      return;
+    }
+    if (this.marshal?.generation !== this.generation) {
+      this.marshal = { cp: marshalCheckpoint(this.world), generation: this.generation };
+      this.revealHold = false;
+      return;
+    }
+    if (this.world.encounter!.result !== 2) return;
+    this.restoreMarshal();
+    this.marshalRestarts += 1;
+  }
+
+  /** M36d Lab: back to CP7 (the Restore button and a defeat); clears the chain. */
+  restoreMarshal(): void {
+    if (!this.marshal) return;
+    const cp = this.marshal.cp;
+    this.world = restartMarshal(cp);
+    this.revealHold = false;
+    this.worldReplaced();
+    this.marshal = { cp, generation: this.generation };
+  }
+
+  /** M36d Lab: arms the Reversal Chain for testing (never an award). */
+  armChain(): boolean {
+    return labArmChain(this.world, 0);
   }
 
   /**

@@ -1,3 +1,4 @@
+import { brandtDefended } from '../enemies/brandt';
 import { fx } from '../math/fixed';
 import { dealDamage } from './damage';
 import { Cheat, heroCheat, outgoingDamage } from '../cheats/cheats';
@@ -195,6 +196,8 @@ function exactBlock(
   t: Fighter,
   offset: number,
 ): void {
+  // M36d: an Exact Block of Brandt's setup attack arms the Reversal Chain.
+  brandtDefended(world, att, t);
   // Exact block: no damage, no Defense cost; the reward comes once per incoming action.
   if (!att.rewardIds.includes(t.id)) {
     att.rewardIds.push(t.id);
@@ -253,6 +256,7 @@ export function normalGuard(world: World, att: Fighter, a: ActionDef, t: Fighter
 }
 
 function counterSuccess(world: World, att: Fighter, t: Fighter, offset: number): void {
+  brandtDefended(world, att, t);
   addDefense(world, t, DEFENSE.counterReward);
   logDefense(world, t, DefEvent.Counter, offset, att);
   recoil(att, DEFENSE.counterRecoil);

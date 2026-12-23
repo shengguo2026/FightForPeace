@@ -83,6 +83,8 @@ export * from './shared/m34';
 export * from './shared/m36';
 export * from './shared/m36state';
 export * from './shared/m36crew';
+export * from './enemies/brandt';
+export * from './stage/marshal';
 export * from './objectives/convoy';
 export * from './combat/custody';
 export * from './objectives/grade';

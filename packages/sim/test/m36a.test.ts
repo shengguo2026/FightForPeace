@@ -93,7 +93,7 @@ describe('M36a the Stage 6 frame data', () => {
     ]);
     expect(S6_RANKS).toEqual([90, 78, 65, 50]);
     expect(STAGE6.grade.cheat).toBe('none');
-    expect(RULES_VERSION).toBe('m36c');
+    expect(RULES_VERSION).toBe('m36d');
   });
 
   test('§35.3 ids in encoded order', () => {

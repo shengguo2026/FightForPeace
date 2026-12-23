@@ -802,6 +802,8 @@ export interface ArenaDef {
   };
   /** M36b: the Stage 6 district systems of the room (corridors, devices, cargo, carts, people). */
   district?: DistrictDef;
+  /** M36d: the Marshal's room: the perimeter service gate of his extraction attempt (px). */
+  marshal?: { gate: { x: number; z: number } };
 }
 
 /** M36b: an axis-aligned area on the floor (pixels: centre and half sizes). */

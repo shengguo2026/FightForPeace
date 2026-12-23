@@ -412,7 +412,17 @@ export const Threat = {
 /** M19 enemy orders. Numbers are encoded; never renumber. */
 export const Order = { None: 0, Crossfang: 1, Escort: 2 } as const;
 /** M19 special actions. Numbers are encoded; never renumber. */
-export const Special = { None: 0, Breach: 1, Call: 2, Scorch: 3, Summon: 4 } as const;
+export const Special = {
+  None: 0,
+  Breach: 1,
+  Call: 2,
+  Scorch: 3,
+  Summon: 4,
+  // M36d Hollis Brandt: the weapon recovery, the extraction's setup attack and its channel.
+  Recover: 5,
+  Setup: 6,
+  Extract: 7,
+} as const;
 
 /** Planned enemy defenses. Numbers are encoded; never renumber. */
 export const DefPlan = { None: 0, Guard: 1, Exact: 2, Counter: 3, Evade: 4 } as const;
@@ -492,7 +502,130 @@ export interface BossState {
   breakers?: number;
   /** M34c: frame of the last healing interruption. */
   healAt?: number;
+  /** M36d: Hollis Brandt's Field Extraction System record (only his fight has it). */
+  brandt?: BrandtRec;
 }
+
+/**
+ * M36d Hollis Brandt (Stage 6 §19, §24.1; plan decisions 2–8): the recovery windows, the disarm
+ * counter, the one grenade, the withdrawal order and the reveal, the one extraction attempt,
+ * the Reversal Chain of *Leverage Reversed* and the fallen shield. Frames are world frames; -1
+ * is "not yet". Numbers of the phase fields are BrandtRecover, BrandtExtract and ChainState.
+ */
+export interface BrandtRec {
+  /** Recovery windows opened in Reclaim the Assets (0–2) and the frame the next may open. */
+  windows: number;
+  windowAt: number;
+  /** The recovery under way (BrandtRecover) and the firearm it goes for (item id, 0: none). */
+  recover: number;
+  target: number;
+  /** Firearms recovered and recoveries interrupted (each a punish window). */
+  recovered: number;
+  stopped: number;
+  /** The frame he tossed an emptied firearm aside (-1: never). */
+  /** When he took the recovered firearm (-1 = not holding one), and its item id. */
+  heldAt: number;
+  lastGun: number;
+  tossAt: number;
+  /** The one concussion grenade: 0 unused, 1 thrown. */
+  grenade: number;
+  /** Disarm counters that took a hero's weapon. */
+  disarms: number;
+  /** The frame the shield broke (-1: intact) and where it lies (fixed point). */
+  shieldAt: number;
+  shieldX: number;
+  shieldZ: number;
+  /** The withdrawal order (the earpiece thrown down) and *The Line Is Cut* (-1: not yet). */
+  line: number;
+  reveal: number;
+  /** The one extraction attempt (BrandtExtract), the frame its step began, the defence's end. */
+  extract: number;
+  extractAt: number;
+  defendUntil: number;
+  /** The Reversal Chain (ChainState): who armed and who set it, and its deadline (frame). */
+  chain: number;
+  chainBy: number;
+  setBy: number;
+  chainUntil: number;
+  /** A Lab button armed the chain (recorded as a fact; never an award). */
+  labArmed: boolean;
+  /** The last Brandt event (BrandtEvent) for captions, sounds and tests. */
+  log: { kind: number; frame: number; a: number; b: number };
+}
+
+/** M36d: Brandt's events (the last one is kept). Numbers are encoded; never renumber. */
+export const BrandtEvent = {
+  None: 0,
+  /** The shield broke (finite Guard spent). */
+  ShieldBroken: 1,
+  /** A recovery window opened (a: window 1–2, b: the firearm's item id). */
+  Window: 2,
+  /** A recovery window passed: no firearm lay on the floor (a: window). */
+  WindowPassed: 3,
+  /** He recovered a firearm with its exact rounds (a: item, b: rounds). */
+  Recovered: 4,
+  /** A recovery was interrupted: the punish window (b: the hero who hit him). */
+  RecoverStopped: 5,
+  /** He tossed an emptied firearm aside (a: item). */
+  Tossed: 6,
+  /** The disarm counter set a hero's weapon down (a: item, b: hero). */
+  Disarmed: 7,
+  /** The one concussion grenade left his hand (a: item). */
+  Grenade: 8,
+  /** The withdrawal order: the earpiece thrown down, firearms dropped (a: firearms dropped). */
+  Order: 9,
+  /** *The Line Is Cut* paused the fight. */
+  Reveal: 10,
+  /** The extraction signal. */
+  Signal: 11,
+  /** The run to the gate. */
+  Run: 12,
+  /** The channel at the gate. */
+  Channel: 13,
+  /** The extraction was interrupted (b: the hero who hit him). */
+  ExtractStopped: 14,
+  /** The extraction completed: repositioned, a short visible defence. */
+  ExtractDone: 15,
+  /** The chain armed (b: hero). */
+  ChainArmed: 16,
+  /** The chain set (b: hero). */
+  ChainSet: 17,
+  /** The chain expired before the interruption. */
+  ChainExpired: 18,
+  /** The chain completed with the live capture. */
+  ChainComplete: 19,
+} as const;
+
+/** M36d: Brandt's weapon recovery. Numbers are encoded; never renumber. */
+export const BrandtRecover = { None: 0, Walk: 1, Crouch: 2 } as const;
+
+/** M36d: Brandt's one extraction attempt. Numbers are encoded; never renumber. */
+export const BrandtExtract = {
+  None: 0,
+  /** The signal: the designated setup attack is on its way. */
+  Signal: 1,
+  /** The run to the perimeter gate. */
+  Run: 2,
+  /** The channel at the gate. */
+  Channel: 3,
+  /** Interrupted: the major punish window (a Stagger Break). */
+  Interrupted: 4,
+  /** Completed: repositioned with a short visible defence; he never leaves. */
+  Completed: 5,
+} as const;
+
+/** M36d: the Reversal Chain of *Leverage Reversed* (§24.1). Numbers are encoded; never renumber. */
+export const ChainState = {
+  None: 0,
+  /** An Exact Block or a Counter on the setup attack after the signal. */
+  Armed: 1,
+  /** The extraction channel interrupted before the deadline. */
+  Set: 2,
+  /** Live capture in the same attempt after the chain was set. */
+  Complete: 3,
+  /** The deadline passed before the interruption (a new setup defence is needed). */
+  Expired: 4,
+} as const;
 
 /** M19: how Marek lost the support gun. Numbers are encoded; never renumber. */
 export const GunLost = { None: 0, Disarmed: 1, Broken: 2, Emptied: 3 } as const;

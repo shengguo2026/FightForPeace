@@ -20,6 +20,10 @@ import {
   CUSTODY,
   SharedEvent,
   fxToPixels,
+  BRANDT,
+  BrandtExtract,
+  type BrandtRec,
+  Special,
 } from '@ffp/sim';
 import type { AssetRegistry, SheetMeta } from './registry';
 import type { M33State, M34State, M36State, ObjectiveState, ArenaObjectivesDef } from '@ffp/sim';
@@ -50,6 +54,9 @@ export interface BossView {
   capture?: number;
   /** Frames since the capture began. */
   captureAge?: number;
+  /** M36d: Brandt's record and the frame it was read on (his fight only). */
+  brandt?: BrandtRec;
+  frame?: number;
 }
 
 type Phased = readonly [startup: number, active: number, recovery: number];
@@ -1277,6 +1284,38 @@ const ENEMY_POSES: Record<
     'luobaton-ground': { sheet: 'baton-b', cells: [5, 3, 5] },
     'luobaton-throw': { sheet: 'baton-a', cells: [0, 4, 5] },
   },
+  // M36d Hollis Brandt. SHIELD-A: 0 push, 1 edge check, 2 rod jab, 3 two-strike string, 4 push
+  // wind-up, 5 recover; SHIELD-B: 0 joint throw, 1 warned low sweep, 2 jump, 3 landing,
+  // 4 ground restraint, 5 rise; BATON-A: 0 fast jab, 1 backhand, 2 hip throw, 3 aerial
+  // interception, 4 disarm counter, 5 recovery; RECOVER: 0 crouch for the firearm, 1 revolver
+  // aim, 2 automatic aim, 3 the empty firearm tossed, 4 arming the grenade, 5 the throw;
+  // LINE: 0 earpiece out, 1 wrist control, 2 low rod swipe, 3 low kick, 4 counter throw,
+  // 5 grounded roll; EXTRACT 1 the channel at the gate.
+  brandt: {
+    'brandt-shield-push': { sheet: 'shield-a', cells: [4, 0, 5] },
+    'brandt-edge-check': { sheet: 'shield-a', cells: [5, 1, 5] },
+    'brandt-rod-jab': { sheet: 'shield-a', cells: [5, 2, 5] },
+    'brandt-rod-string': { sheet: 'shield-a', cells: [2, 3, 5] },
+    'brandt-joint-throw': { sheet: 'shield-b', cells: [0, 0, 5] },
+    'brandt-low-sweep': { sheet: 'shield-b', cells: [1, 1, 5] },
+    'brandt-jump-strike': { sheet: 'shield-b', cells: [2, 2, 3] },
+    'brandt-ground-restraint': { sheet: 'shield-b', cells: [4, 4, 5] },
+    'brandt-fast-jab': { sheet: 'baton-a', cells: [5, 0, 5] },
+    'brandt-backhand': { sheet: 'baton-a', cells: [5, 1, 5] },
+    'brandt-hip-throw': { sheet: 'baton-a', cells: [2, 2, 5] },
+    'brandt-air-intercept': { sheet: 'baton-a', cells: [3, 3, 5] },
+    'brandt-disarm': { sheet: 'baton-a', cells: [4, 4, 5] },
+    'brandt-revolver-shot': { sheet: 'recover', cells: [1, 1, 1] },
+    'brandt-auto-burst': { sheet: 'recover', cells: [2, 2, 2] },
+    'brandt-grenade': { sheet: 'recover', cells: [4, 5, 5] },
+    'brandt-recover': { sheet: 'recover', cells: [0, 0, 0] },
+    'brandt-wrist-control': { sheet: 'line', cells: [1, 1, 1] },
+    'brandt-low-swipe': { sheet: 'line', cells: [2, 2, 2] },
+    'brandt-low-kick': { sheet: 'line', cells: [3, 3, 3] },
+    'brandt-air-approach': { sheet: 'baton-a', cells: [3, 3, 5] },
+    'brandt-counter-throw': { sheet: 'line', cells: [4, 4, 4] },
+    'brandt-extract': { sheet: 'extract', cells: [1, 1, 1] },
+  },
 };
 
 /**
@@ -1412,6 +1451,8 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   recspec: { sheet: 'idle', idle: [0, 1], walk: [0] },
   breacher: { sheet: 'idle', idle: [0, 1], walk: [0] },
   courier: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  // M36d: Brandt's IDLE (0 shield up, 1 breathing, 3 a hand to the radio, 4 the baton tapping).
+  brandt: { sheet: 'idle', idle: [0, 1, 0, 4], walk: [0] },
 };
 
 /**
@@ -2309,6 +2350,102 @@ export class SpritePicker {
   }
 
   /**
+   * M36d: Hollis Brandt where his record, custody or the phase decides the pose (the shield
+   * sheets in Control the Perimeter, the baton after it); undefined lets ENEMY_POSES decide.
+   */
+  private brandt(
+    f: Fighter,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+    boss?: BossView,
+  ): SpriteFrame | null | undefined {
+    const moving = f.state === MoveState.Walk;
+    // Live custody: HIT 4 kneeling with the rod dropping, 5 hands raised; CUSTODY 0 bound,
+    // 1 helped up, 2 on the crate, 3 wrists out for the pulse, 4 confirming quietly, 5 ready.
+    const c = this.m33?.custody.get(f.id);
+    if (c) {
+      const walk = this.has('enemy.brandt.sheet.custody-walk');
+      switch (c.state) {
+        case CustodyState.ResolveBroken:
+          return s('hit', 4);
+        case CustodyState.ControlledIncapacitation:
+          return s('hit', 5);
+        case CustodyState.RestraintProtected:
+          return s('custody', 0);
+        case CustodyState.Assessment: {
+          const t = c.age / CUSTODY.assessment;
+          return s('custody', t < 0.25 ? 1 : t < 0.5 ? 2 : 3);
+        }
+        case CustodyState.DocumentedCustody:
+          return s('custody', 4);
+        case CustodyState.HandedOff:
+          return moving && walk ? s('custody-walk', loop(walk, frame, 9)) : s('custody', 5);
+        default:
+          break;
+      }
+    }
+    const phase = boss?.phase ?? 0;
+    const shield = phase === 0 && (f.ext?.gear?.[0] ?? 1) > 0;
+    const r = boss?.brandt;
+    const now = boss?.frame ?? frame;
+    // The shield breaks (SHIELD-BREAK: cracked, shaking it off, falling, stepping over,
+    // settling, the phase-2 stance) through the transition into Reclaim the Assets.
+    if (boss && boss.shift > 0 && phase === 0) {
+      const n = Math.floor(((boss.shiftFrames - boss.shift) * 6) / Math.max(1, boss.shiftFrames));
+      return s('shield-break', Math.max(0, Math.min(5, n)));
+    }
+    if (r) {
+      if (r.tossAt >= 0 && now - r.tossAt < BRANDT.toss) return s('recover', 3);
+      if (phase === 2 && r.line >= 0 && now - r.line < BRANDT.order) return s('line', 0);
+      if (r.extract === BrandtExtract.Run && moving) return s('extract', 0);
+      if (r.extract === BrandtExtract.Completed && now < r.defendUntil) return s('extract', 4);
+      if (r.extract === BrandtExtract.Interrupted && f.state === MoveState.Hitstun)
+        return s('extract', f.stateFrame < 20 ? 2 : 3);
+      if (f.special === Special.Recover && f.state === MoveState.Attack) return s('recover', 0);
+    }
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+        return s('hit', 2);
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('hit', 3);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return s(phase === 2 ? 'line' : 'guard', phase === 2 ? 5 : 5);
+      case MoveState.Surrender:
+        return s('hit', 5);
+      case MoveState.Guard:
+        return s('guard', shield ? 0 : 1);
+      case MoveState.Blockstun:
+        return s('guard', shield ? 0 : 2);
+      case MoveState.Breaker:
+        return s('guard', 3);
+      case MoveState.Counter:
+      case MoveState.CounterMiss:
+        return s('guard', 4);
+      case MoveState.GuardCrush:
+        return s('hit', 1);
+      case MoveState.Walk: {
+        const key = shield ? 'walk' : 'walk-baton';
+        const walk = this.has(`enemy.brandt.sheet.${key}`);
+        return walk ? s(key, loop(walk, frame, 9)) : undefined;
+      }
+      case MoveState.Idle:
+      case MoveState.Pickup:
+        if (!shield) return s(phase === 2 ? 'extract' : 'baton-a', 5);
+        return undefined;
+      case MoveState.PhaseShift:
+        return s(phase === 1 ? 'baton-a' : 'guard', 5);
+      default:
+        return undefined;
+    }
+  }
+
+  /**
    * M34c: *The Medicine Road* road gang, Luo Jian and Deng Hao where custody, a channel, a
    * bike or the baton decides the pose; undefined lets the shared enemy poses decide.
    */
@@ -2535,6 +2672,9 @@ export class SpritePicker {
     // M34c The Medicine Road: the road gang, Luo Jian and Deng Hao.
     const mr = this.medicineRoad(f, art, s, frame, isBoss ? boss : undefined);
     if (mr !== undefined) return mr;
+    // M36d: Hollis Brandt (custody, the shield, his recovery, the order, the extraction).
+    const br = art === 'brandt' ? this.brandt(f, s, frame, isBoss ? boss : undefined) : undefined;
+    if (br !== undefined) return br;
     // M36c Stage 6: the crew and the retrieval team (custody, jobs, channels, the shield).
     const s6 = this.stage6(f, art, s, frame);
     if (s6 !== undefined) return s6;

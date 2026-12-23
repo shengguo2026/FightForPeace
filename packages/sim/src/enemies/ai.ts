@@ -1,3 +1,4 @@
+import { brandtActionFrame, stepBrandt } from './brandt';
 import { stepBreacher, stepCrewActor } from '../shared/m36crew';
 import { fx } from '../math/fixed';
 import { stepHostileChannel } from '../objectives/channels';
@@ -277,6 +278,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   }
   const target = updateTarget(world, f);
   if (world.encounter?.boss?.id === f.id) healingBreak(world, f);
+  // M36d: Brandt's withdrawal order, extraction attempt and weapon recovery windows.
+  if (world.encounter?.boss?.brandt && stepBrandt(world, f, prof, target ?? undefined)) return;
   // M34b: a hostile carrying a snatched case runs for the room edge.
   if (world.m34 && stepCaseCarrier(world, f, prof)) return;
   // M36c: a crew job (a load, an area, a robot's route, the jammer, a specialist action) and
@@ -647,6 +650,7 @@ function stepAiAction(world: World, f: Fighter): void {
     return;
   }
   applyActionMovement(f, a, n, aiInput(world, f, a), ON_FOOT);
+  if (a.tags.includes('grenade')) brandtActionFrame(world, f, a, n);
   if (a.tags.includes('leap')) {
     const span = a.startup + a.active.reduce((s, x) => s + x, 0);
     const t = Math.min(n, span);

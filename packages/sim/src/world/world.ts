@@ -1,3 +1,4 @@
+import { encodeBrandt } from '../enemies/brandt';
 import { encodeMedRoad } from '../stage/medicineroad';
 import { stepSupporter } from '../shared/handover';
 import { fx } from '../math/fixed';
@@ -1295,6 +1296,8 @@ function encodeEncounter(w: ByteWriter, world: World): void {
     if (b.cycles !== undefined) w.u32(b.cycles);
     if (b.breakers !== undefined) w.u32(b.breakers);
     if (b.healAt !== undefined) w.i32(b.healAt);
+    // M36d: only Brandt's fight (earlier worlds hash as before).
+    if (b.brandt) encodeBrandt(w, b.brandt);
   }
   w.u32(e.devices.length);
   for (const d of e.devices) {

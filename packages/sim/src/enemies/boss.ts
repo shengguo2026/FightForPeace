@@ -1,3 +1,4 @@
+import { BrandtHit, brandtFrame, brandtHit, newBrandt, recoverPunish } from './brandt';
 import { initShared, phaseHeld } from '../shared/fighters';
 import { dismount, dismounted, mounted } from '../shared/riders';
 import { M32Event, ensureM32, m32Log } from '../shared/m32state';
@@ -85,6 +86,7 @@ export function newBossState(f: Fighter): BossState {
     scorchAt: 0,
     scorchStops: 0,
     intercept: 0,
+    ...(kitOf(f)?.id === 'brandt' ? { brandt: newBrandt() } : {}),
   };
 }
 
@@ -137,9 +139,16 @@ export function bossHit(world: World, a: ActionDef, t: Fighter, dmg: number, dir
   const b = world.encounter?.boss;
   if (!b || b.id !== t.id || b.shift > 0) return false;
   if (b.stagger > 0) return false;
+  // M36d: a hit stops Brandt's recovery crouch or extraction channel at once.
+  const special = b.brandt ? brandtHit(world, t, dmg) : BrandtHit.None;
   b.resolve = Math.max(0, b.resolve - resolveDamage(a, dmg));
-  if (b.resolve === 0) {
+  if (b.resolve === 0 || special === BrandtHit.ExtractPunish) {
     startStagger(world, t);
+    return true;
+  }
+  if (special === BrandtHit.RecoverPunish) {
+    t.flinches += 1;
+    recoverPunish(t, dir);
     return true;
   }
   const prof = profileOf(t)!.boss!;
@@ -214,6 +223,7 @@ export function stepBoss(world: World): void {
   const b = enc?.boss;
   if (!enc || !b) return;
   const f = world.bodies.find((x) => x.id === b.id);
+  if (f && b.brandt) brandtFrame(world, f);
   if (!f || f.ko) return;
   const prof = profileOf(f)!.boss!;
   if (!f.ctx.open && f.state !== MoveState.Hitstun) f.flinches = 0;

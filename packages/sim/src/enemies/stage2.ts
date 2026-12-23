@@ -1,3 +1,4 @@
+import { brandtSkips, brandtSpecialDone, brandtSpecialStopped, grenadeCommitted } from './brandt';
 import { fx } from '../math/fixed';
 import {
   AiMode,
@@ -180,6 +181,8 @@ export function attackSkipped(world: World, f: Fighter, at: AiAttackDef, a: Acti
   if (ph && ph.summon !== '' && ph.summon === at.action && world.encounter!.boss!.summoned)
     return true;
   if (!ph && a.tags.includes('command')) return true;
+  // M36d: Brandt's one grenade, the disarm counter and the firearm each shot needs.
+  if (brandtSkips(world, f, a)) return true;
   return false;
 }
 
@@ -188,6 +191,7 @@ export function spendAmmo(world: World, f: Fighter, a: ActionDef): void {
   // The boss's summon is a call: interrupted, it comes back soon (see specialInterrupted).
   if (a.tags.includes('command') && isBoss(world, f)) f.special = Special.Summon;
   if (a.projectile && f.ext?.pellets !== undefined) f.ext.pellets = Math.max(0, f.ext.pellets - 1);
+  if (a.tags.includes('grenade')) grenadeCommitted(world, f);
   if (a.ammo <= 0) return;
   const gun = firearmOf(world, f);
   if (!gun) return;
@@ -299,6 +303,8 @@ export function specialInterrupted(world: World, f: Fighter): void {
   const kind = f.special;
   f.special = Special.None;
   if (!enc) return;
+  // M36d: Brandt's recovery crouch, setup attack and extraction channel.
+  if (brandtSpecialStopped(world, f, kind)) return;
   switch (kind) {
     case Special.Breach: {
       f.interrupts += 1;
@@ -362,6 +368,7 @@ export function completeSpecial(world: World, f: Fighter, a: ActionDef): void {
   const kind = f.special;
   f.special = Special.None;
   if (!enc) return;
+  if (brandtSpecialDone(world, f, kind)) return;
   if (kind === Special.Breach) {
     const obj = profileOf(f)?.objective;
     if (f.breach < 3) {

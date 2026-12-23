@@ -1,4 +1,5 @@
 import {
+  dealDamage,
   type Fighter,
   METER,
   equip,
@@ -506,6 +507,38 @@ export function installDebugHook(
       };
     },
     setHoldForm: (form) => void (session.labHoldForm = form),
+    brandt: () => {
+      const b = session.world.encounter?.boss;
+      const r = b?.brandt;
+      const f = r ? session.world.bodies.find((x) => x.id === b!.id) : undefined;
+      if (!b || !r || !f || !session.inMarshal()) return null;
+      const c = session.world.m33?.custody.find((k) => k.id === f.id);
+      return {
+        phase: b.phase,
+        health: f.health,
+        resolve: b.resolve,
+        item: f.item,
+        chain: r.chain,
+        extract: r.extract,
+        line: r.line,
+        reveal: r.reveal,
+        recovered: r.recovered,
+        grenade: r.grenade,
+        labArmed: r.labArmed,
+        revealHold: session.revealHold,
+        restarts: session.marshalRestarts,
+        custody: c?.state ?? -1,
+      };
+    },
+    brandtResolve: (percent) => {
+      const b = session.world.encounter?.boss;
+      if (b?.brandt) b.resolve = Math.trunc((b.resolveMax * percent) / 100);
+    },
+    brandtDamage: (amount) => {
+      const b = session.world.encounter?.boss;
+      const f = b ? session.world.bodies.find((x) => x.id === b.id) : undefined;
+      if (f && b?.brandt) dealDamage(session.world, f, amount);
+    },
     m36: () => {
       const s = session.world.m36;
       if (!s) return null;

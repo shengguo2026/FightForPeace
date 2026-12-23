@@ -18,7 +18,7 @@ import { EQUIP_TEXT } from './text/en';
 import { StageScene, VIEW_HEIGHT, VIEW_WIDTH } from './scenes/StageScene';
 import { LabOverlay, type LabActions } from './ui/LabOverlay';
 import { mrLabHooks } from './ui/MedicineRoadLab';
-import { s6LabHooks } from './ui/Stage6Lab';
+import { playReveal, s6LabHooks } from './ui/Stage6Lab';
 import { PauseOverlay } from './ui/PauseOverlay';
 import { ResultsOverlay, StageHud, VersionTag } from './ui/StageOverlay';
 import { createLabState } from './ui/labState';
@@ -58,6 +58,22 @@ export function startGame(): void {
   mrLabHooks.setHoldForm = (form) => void (session.labHoldForm = form);
   // M36b: the Lab's solar-yard pressure toggle (the jammer stands unless the yard was denied).
   s6LabHooks.setYardDenied = (denied) => void (session.labYardDenied = denied);
+  // M36d: Brandt's fight (the chain button, CP7, the reveal hold and its stills).
+  s6LabHooks.armChain = () => void session.armChain();
+  s6LabHooks.restoreMarshal = () => session.restoreMarshal();
+  s6LabHooks.endReveal = () => session.endReveal();
+  s6LabHooks.brandt = () => {
+    const r = session.inMarshal() ? session.world.encounter?.boss?.brandt : undefined;
+    return r
+      ? {
+          chain: r.chain,
+          extract: r.extract,
+          labArmed: r.labArmed,
+          restarts: session.marshalRestarts,
+        }
+      : null;
+  };
+  session.onReveal = playReveal;
   mrLabHooks.startBikes = () => {
     session.startBikeSections(lab.arenaPick.value.difficulty);
     lab.defenseOpen.value = false;

@@ -3622,3 +3622,54 @@ Open `http://localhost:5173/?lab`. If Vite prints another port than 5173, use th
 18. **Earlier content unchanged:** an M36b room, a Stage 5 beat and a Medicine Road beat look and play as before.
 
 Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+## M36d · Hollis Brandt and the reveal (0.36.3)
+
+What's new: Stage 6's boss, Hollis Brandt, in four Lab rooms (Stage 6 itself still cannot be launched): his three phases, the weapon recovery windows, the disarm counter, one grenade, the withdrawal order with *The Line Is Cut* in the middle of the fight (skippable with a recap), his one extraction attempt, the Reversal Chain of *Leverage Reversed*, and his live capture with Deng Hao and the Council officer. A defeat restarts the fight from its start.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-pctoza
+git pull origin claude/project-thread-pctoza
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab`. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. In the Lab, pick a room (*M36 Lab: Brandt, …*) in the **Arena** list of the *Stage and arenas* panel and press **Restart**; **F1** hides the debug panels for a clean look. The *Brandt (M36d)* lines at the top of the *Stage 6* panel show the chain, the extraction and the restarts.
+
+### Test steps
+
+1. **Version:** the corner shows 0.36.3.
+2. **Line-up picture:** open `docs/art/m36d-lineup.png`. Brandt stands at the same height in every sheet (kneeling, crouching and rolling poses are lower on purpose), next to Mountain and the Council officer; the fallen shield looks right beside him. Say if anything looks too big or too small.
+3. **Boss bar:** in any Brandt room his portrait sits left of the bar, and a thin yellow Defense bar runs under Resolve.
+4. **Control the Perimeter** (*Brandt, Control the Perimeter*): shield push, shield-edge check, rod jab, the two-strike string, the joint-control throw, the warned low sweep, the jumping strike (dodge it, then punish the landing) and the ground restraint (a second player, **Num 4**, can hit him to break it). Each has its own picture. Bring his Health down: at the first tick he stays in Phase 1 until the shield breaks; keep hitting and the shield breaks (shield-break pictures), falls and lies on the floor for the rest of the fight.
+5. **Recovery windows** (*Brandt, Reclaim the Assets*): after a few seconds *He goes for the weapon on the floor* appears and a ring marks the compact automatic. Hit him while he crouches: *Recovery stopped: punish now*, and he reels long enough for a combo. Next time let him take it: he aims (a warned line) and fires; when it is empty he tosses it away (*Empty: he tosses it aside*). The second window is the revolver. There is never a third.
+6. **Disarm counter:** pick up the tire iron (**J**) and fight him: the warned disarm counter knocks it out of your hands; it lands next to you, never breaks and is yours to pick up again first.
+7. **One grenade:** in Reclaim the Assets, keep some distance: he arms and throws one concussion grenade (a circle shows where it goes off). He never throws a second one.
+8. **The withdrawal order and the reveal** (*Brandt, Cut the Line*): he pulls out his earpiece (*Withdrawal order*; a firearm he holds drops loose). When nothing is attacking, the fight stops and *The Line Is Cut* plays (three stills and the evidence insert). Press **Skip**: a recap card explains what happened; press *Continue the fight*: the fight goes on exactly where it stopped.
+9. **Extraction, completed:** keep hitting him until his Resolve bar is low: *Extraction signal* appears, he makes one more attack, then runs to the yellow gate frame (*Perimeter gate*) and channels there with a red bar. Let it finish: he only raises his guard where he stands (*He holds his ground*); he never leaves and his Resolve does not come back. He tries only once.
+10. **Extraction, interrupted, and the Reversal Chain:** restart the room. At *Extraction signal*, Exact Block his next attack (**G** just before it hits) or Counter it (**D**+**G**): *Reversal Chain armed* shows at the top. Run after him and hit him during the channel within 4 seconds: he is staggered (*Extraction stopped*) and the top line says *Reversal Chain set*. Beat him and restrain him: *Leverage Reversed*. If you wait too long after the block, it says *Reversal Chain expired*.
+11. **Live capture:** when his Health or Resolve runs out he kneels with his hands raised (*Restrain him*); he does not finish by himself. Stand next to him and press **J**. Deng Hao checks him, Brandt says the order came through procurement (he names nobody), and the officer walks him away. The room ends as cleared.
+12. **Defeat restarts from CP7** (*Brandt, the Whole Fight*): let him beat you. The fight starts again from the beginning in Phase 1 with the same food and weapons on the floor, and the panel's *Restarts from CP7* counts up.
+13. **Lab buttons:** in a Brandt room press *Arm the chain (test only)*: the panel shows *armed (armed by the Lab: never awarded)*. Press *Restore CP7*: the room starts over and the chain is cleared.
+14. ***Leverage Retained*:** in the *Stage 6* panel press *Leverage Retained*: the first picture shows Brandt's portrait beside his line.
+15. **Languages:** switch to 简体中文 and Deutsch: the room names, his attacks, the warnings, the recap and the panel lines are translated and nothing is cut off.
+16. **Earlier content unchanged:** an M36c room (for example the robot bay) and Luo Jian's room look and play as before.
+
+Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
