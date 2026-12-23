@@ -4878,6 +4878,12 @@ const MuseumUnlock = T.Union([
   T.Literal('complete'),
   T.Literal('open'),
   T.Object({ branch: KitId }, { additionalProperties: false }),
+  // M36e: every one of these optional branches completed in one finished run (Renewal through
+  // Cooperation needs both Stage 6 branches).
+  T.Object(
+    { allBranches: T.Array(KitId, { minItems: 2, maxItems: 4 }) },
+    { additionalProperties: false },
+  ),
   // M30: unlocked by a Curated Mission's clear (and, with `branch`, its completed branch).
   T.Object(
     {
@@ -5066,6 +5072,13 @@ const ProgressionYaml = T.Object(
                   // M34d Medicine Road rule (spec §19.3): all six seals Intact, both repairs
                   // Completed, the truck Roadworthy or Stabilized.
                   'seals',
+                  // M36e Stage 6 rules (spec §24.1): the three corridors and a Protected
+                  // Bridge, all five assets Protected, every escort stopped with every bike
+                  // kept, the Reversal Chain awarded.
+                  'lanes',
+                  'renewal',
+                  'pursuit',
+                  'reversed',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),
@@ -5304,8 +5317,11 @@ function unlockOf(u: Static<typeof MuseumUnlock>): {
   branch: string | null;
   mission?: string;
   anyBranch?: string[];
+  allBranches?: string[];
 } {
   if (typeof u === 'string') return { kind: u, branch: null };
+  if ('allBranches' in u)
+    return { kind: 'branch', branch: u.allBranches[0]!, allBranches: [...u.allBranches] };
   if ('mission' in u)
     return {
       kind: 'mission',

@@ -41,6 +41,8 @@ export interface M36Snapshot {
   district: DistrictDef;
   /** The Collateral Care share (0–100). */
   care: number;
+  /** M36e: a story run (the HUD's five-asset strip shows the assets, so the panel moves down). */
+  story?: boolean;
   /** While the jammer stands, the objective markers (floor rings) hide. */
   markersHidden: boolean;
   /** Lab hints over each hero: a cart within reach (its index) or -1. */
@@ -739,7 +741,8 @@ export class M36View {
   private panel(m: M36Snapshot, width: number): void {
     const s = m.state;
     const x = width - 24;
-    let y = 150;
+    // M36e: in a story run the B11 asset strip sits here; the panel starts below it.
+    let y = m.story ? 440 : 150;
     const line = (text: string, color = '#ffffff', size = 16) => {
       this.hud.put(x, y, text, size, color, 1);
       y += size + 7;
@@ -747,6 +750,7 @@ export class M36View {
     line(t('m36b.panel.title'), '#ffe7a3', 19);
     const states = ['s6.state.protected', 's6.state.functional', 's6.state.bypass'];
     S6_ASSETS.forEach((id, a) => {
+      if (m.story) return;
       const c = assetCondition(s.record.ledger, a);
       line(
         `${t(`s6.asset.${id.replace('asset.', '')}` as TextId)}: ${t(states[c] as TextId)}`,

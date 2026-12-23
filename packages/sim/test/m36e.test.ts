@@ -3,12 +3,7 @@ import { Cheat, newCheatState } from '../src/cheats/cheats';
 import { ARENAS } from '../src/enemies/data';
 import { WEAPONS } from '../src/combat/armory';
 import { RULES_VERSION } from '../src/replay';
-import {
-  STAGES,
-  exitOpen,
-  restoreCheckpoint,
-  stageResults,
-} from '../src/stage/run';
+import { STAGES, exitOpen, restoreCheckpoint, stageResults } from '../src/stage/run';
 import {
   LEAVE_CONFIRM,
   confirmSoloContinuation,
@@ -32,7 +27,10 @@ const SAFE = Cheat.SAFEHEART | Cheat.SOFTERBLOWS;
 const beatAt = (id: string) => S6.beats.findIndex((b) => b.id === id);
 
 const PLAYERS = new WeakMap<World, number>();
-function world(heroes: string[], opts: { beat?: number; cheats?: boolean; difficulty?: string } = {}) {
+function world(
+  heroes: string[],
+  opts: { beat?: number; cheats?: boolean; difficulty?: string } = {},
+) {
   const w = createWorld(11, {
     stage: 'stage6',
     difficulty: opts.difficulty ?? 'medium',
@@ -103,7 +101,8 @@ describe('M36e the stage file', () => {
   });
 
   test('provisions as §25.2 places them (co-op: two owned portions of each)', () => {
-    const food = (id: string) => ARENAS.find((a) => a.id === id)!.district!.food.map((f) => f.weapon);
+    const food = (id: string) =>
+      ARENAS.find((a) => a.id === id)!.district!.food.map((f) => f.weapon);
     expect(food('s6-bridge-controls')).toEqual(['greenhouse-wrap']);
     expect(food('s6-false-maintenance')).toEqual(['aquaponic-broth']);
     expect(food('s6-break-hijack')).toEqual(['fruit-gel']);
@@ -342,4 +341,35 @@ describe('M36e per-beat probes without cheats (lesson AB1)', () => {
         play(w, (x) => x.run!.beat !== start || done(x), 60 * 60 * 12);
         expect(w.run!.beat !== start || done(w)).toBe(true);
       }, 600_000);
+});
+
+describe('M36e cheats (§28)', () => {
+  const food = (w: World, id: string) => {
+    const def = WEAPONS.findIndex((x) => x.id === id);
+    return w.items.filter((i) => i.def === def && i.state === ItemState.Ground).length;
+  };
+  const at = (beat: string, session: number) => {
+    const w = createWorld(11, {
+      stage: 'stage6',
+      difficulty: 'medium',
+      heroes: ['mountain'],
+      beat: beatAt(beat),
+      cheats: { hero: [0], session },
+    });
+    for (let i = 0; i < 90; i += 1) step(w, [idle]);
+    return w;
+  };
+
+  test('FULLPANTRY copies the first ordinary provision, never the Balanced Village Meal', () => {
+    expect(food(at('bridge-controls', Cheat.FULLPANTRY), 'greenhouse-wrap')).toBe(
+      food(at('bridge-controls', 0), 'greenhouse-wrap') + 1,
+    );
+    expect(food(at('marshal', Cheat.FULLPANTRY), 'village-meal')).toBe(
+      food(at('marshal', 0), 'village-meal'),
+    );
+  });
+
+  test('SAFEPASSAGE is Not Applicable in This Stage', () => {
+    expect(S6.notApplicable).toContain('SAFEPASSAGE');
+  });
 });

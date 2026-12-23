@@ -159,6 +159,8 @@ export class ArenaView {
         !l.id.startsWith('bg.stage5.') &&
         !l.id.startsWith('bg.reedwater.') &&
         !l.id.startsWith('bg.medicineroad.') &&
+        // M36e: Stage 6's B10 areas.
+        !l.id.startsWith('bg.stage6.') &&
         // M35a: the training yard loads with the Academy (artPlan YARD_AREA).
         !l.id.startsWith('bg.academy.')
       )

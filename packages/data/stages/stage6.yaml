@@ -58,6 +58,8 @@ grade:
     - { id: resilience, measure: resilience, weight: 10 }
   ranks: { S: 90, A: 78, B: 65, C: 50 }
   cheat: none
+# Spec §28: Safe Passage cannot preserve graded assets, robots, cargo, bikes or collateral.
+notApplicable: [SAFEPASSAGE]
 score:
   surrendered: 150
   defeated: 100
@@ -112,7 +114,7 @@ beats:
     segment: 3
     checkpoint: true
     corridor: pursuit-s6
-    objective: 'Press the courier at the three gates before he reaches the Yard'
+    objective: 'Put pressure on the courier at the three gates before he reaches the Yard'
 
   # --- Link 4 · Solar Service Yard ----------------------------------------------------------
   - id: false-maintenance
@@ -251,7 +253,8 @@ ledger:
     - id: asset.robot-bay
       authority: [s6.bay.reroute-calibration, s6.bay.reroute-charging, s6.bay.reroute-gate]
     - id: asset.terminal
-      authority: [s6.terminal.archive-module, s6.terminal.telemetry-export, s6.terminal.recovery-log]
+      authority:
+        [s6.terminal.archive-module, s6.terminal.telemetry-export, s6.terminal.recovery-log]
   # §23: 6,000 / 4,000 / 2,000 per asset (grade points × pointScale).
   points: [6, 4, 2]
   # §7.3: each written once, at the end of its branch.

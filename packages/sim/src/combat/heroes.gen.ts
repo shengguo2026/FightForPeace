@@ -124800,14 +124800,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 1300,
             "z": 955,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2100,
             "z": 955,
             "minDifficulty": 0,
@@ -124819,14 +124819,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 2400,
             "z": 850,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3000,
             "z": 850,
             "minDifficulty": 0,
@@ -124838,14 +124838,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 3400,
             "z": 745,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3900,
             "z": 745,
             "minDifficulty": 0,
@@ -124937,7 +124937,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 600,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -124951,7 +124951,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 900,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -124965,7 +124965,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1200,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         }
       ]
@@ -125099,14 +125099,14 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 2000,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2600,
             "z": 900,
             "minDifficulty": 0,
@@ -125118,21 +125118,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 3900,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 4000,
             "z": 920,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 4100,
             "z": 760,
             "minDifficulty": 0,
@@ -125225,7 +125225,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 600,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125239,7 +125239,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 900,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125253,7 +125253,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1200,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         }
       ]
@@ -125394,21 +125394,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 1800,
             "z": 760,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "gunner",
             "x": 3000,
             "z": 900,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3600,
             "z": 800,
             "minDifficulty": 0,
@@ -125576,7 +125576,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 600,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125590,7 +125590,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 900,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125604,7 +125604,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1200,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125619,7 +125619,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1500,
           "cooldown": 420,
           "kits": [
-            "recruit"
+            "gunner",
+            "revgunner"
           ]
         },
         {
@@ -125634,7 +125635,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1800,
           "cooldown": 420,
           "kits": [
-            "recruit"
+            "gunner",
+            "revgunner"
           ]
         }
       ]
@@ -125779,21 +125781,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "hijacktech",
             "x": 1800,
             "z": 800,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2800,
             "z": 900,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3300,
             "z": 820,
             "minDifficulty": 0,
@@ -125867,7 +125869,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 600,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125881,7 +125883,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 900,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         },
         {
@@ -125895,7 +125897,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "start": 1200,
           "cooldown": 360,
           "kits": [
-            "recruit"
+            "hijacktech"
           ]
         }
       ]
@@ -125971,21 +125973,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2400,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2800,
             "z": 920,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3100,
             "z": 780,
             "minDifficulty": 0,
@@ -126054,21 +126056,21 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "next": 0,
         "enemies": [
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 1500,
             "z": 820,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 2600,
             "z": 860,
             "minDifficulty": 0,
             "coop": false
           },
           {
-            "kit": "recruit",
+            "kit": "striker",
             "x": 3000,
             "z": 820,
             "minDifficulty": 0,
@@ -135938,7 +135940,7 @@ export const STAGE_DATA: readonly StageDef[] = [
         "heroX": 300,
         "layout": "",
         "checkpoint": true,
-        "objective": "Press the courier at the three gates before he reaches the Yard",
+        "objective": "Put pressure on the courier at the three gates before he reaches the Yard",
         "base": 359,
         "locks": [],
         "pickups": [],
@@ -136285,6 +136287,9 @@ export const STAGE_DATA: readonly StageDef[] = [
       }
     ],
     "epilogue": [],
+    "notApplicable": [
+      "SAFEPASSAGE"
+    ],
     "ledger": {
       "ladder": "s6-asset",
       "assets": [
@@ -137141,6 +137146,134 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "band": "medium",
       "reveal": null,
       "revealStage": "stage5",
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.infrastructure-response",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Infrastructure Emergency-Response Outfit",
+      "tint": "#c46a2c",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.renewal-festival",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Renewal Festival Attire",
+      "tint": "#5f8a4e",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.infrastructure-response",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Infrastructure Emergency-Response Outfit",
+      "tint": "#d07a34",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.renewal-festival",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Renewal Festival Attire",
+      "tint": "#4f8aa0",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.infrastructure-response",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Infrastructure Emergency-Response Outfit",
+      "tint": "#b8682e",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.renewal-festival",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Renewal Festival Attire",
+      "tint": "#8a6aa6",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.infrastructure-response",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Infrastructure Emergency-Response Outfit",
+      "tint": "#c4552a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.renewal-festival",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Village Renewal Festival Attire",
+      "tint": "#b8483a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
       "requires": null,
       "mastery": 0,
       "soon": true
@@ -138869,6 +139002,254 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "rule": {
         "kind": "bound",
         "content": "story.stage5.bell-before-dawn",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.price-of-leverage",
+      "group": "story",
+      "name": "The Price of Leverage",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "clear",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.every-lane-open",
+      "group": "stageMastery",
+      "name": "Every Lane Open",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "lanes",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.keep-the-current",
+      "group": "discovery",
+      "name": "Keep the Current",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "keep-the-current",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.every-helping-hand",
+      "group": "discovery",
+      "name": "Every Helping Hand",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "every-helping-hand",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.systems-in-harmony",
+      "group": "discovery",
+      "name": "Systems in Harmony",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branches",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.renewal-defended",
+      "group": "stageMastery",
+      "name": "Renewal Defended",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "renewal",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.close-pursuit",
+      "group": "combatTechnique",
+      "name": "Close Pursuit",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "pursuit",
+        "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage6.leverage-reversed",
+      "group": "combatTechnique",
+      "name": "Leverage Reversed",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "reversed",
+        "content": "story.stage6.price-of-leverage",
         "rank": null,
         "difficulty": null,
         "count": 1,
@@ -141805,6 +142186,282 @@ export const PROGRESSION_DATA: ProgressionDef = {
       ]
     },
     {
+      "id": "academy.stage6",
+      "name": "Infrastructure Defense Drill",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "stage": "stage6"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage6.priorities",
+          "course": "defense",
+          "name": "Priorities under Pressure",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-bridge"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "interrupt"
+          ],
+          "trial": {
+            "goals": [
+              "interrupt"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "interrupt"
+            ],
+            "count": 2,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.stage6.ride-regroup",
+          "course": "resources",
+          "name": "Ride, Dismount, Regroup",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-pursuit"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage6.finite-arms",
+          "course": "resources",
+          "name": "Finite Arms Discipline",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-arms"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "pickup"
+          ],
+          "trial": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 2,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.stage6.retrieval-formation",
+          "course": "conversion",
+          "name": "Break the Retrieval Formation",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-formation"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "throw"
+          ],
+          "trial": {
+            "goals": [
+              "throw"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "throw"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.stage6-after",
+      "name": "Infrastructure Defense Drill: after the clear",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "complete": "stage6"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage6.direct-helper",
+          "course": "specialization",
+          "name": "Direct the Helper",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-bay"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "throw"
+          ],
+          "trial": {
+            "goals": [
+              "throw"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "throw"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage6.capture-marshal",
+          "course": "mastery",
+          "name": "Capture the Extraction Marshal",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m36-brandt-3"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        }
+      ]
+    },
+    {
       "id": "academy.lin-lan",
       "name": "Lin Lan: the circle",
       "credits": true,
@@ -142289,7 +142946,6 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "content": "story.stage6.price-of-leverage",
       "opens": "stage5",
       "whatsNew": [],
-      "status": "planned",
       "titleScreen": {
         "clip": "cine.stage6.title-loop",
         "still": "story.stage6.title-loop",
@@ -144130,6 +144786,400 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "unlock": {
         "kind": "complete",
         "branch": null
+      }
+    },
+    {
+      "id": "picture.keyart-s6",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "keyart-s6",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-brief",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-brief",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-rn01",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-rn01",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-rn02",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-rn02",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-rn03",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-rn03",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-rn04",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-rn04",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i00",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i00",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i01",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i02",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i03",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i04",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i05",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i05",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i06",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i06",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i07",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i07",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-i08",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-i08",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lc01",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lc01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lc02",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lc02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lc03",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lc03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lr01",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lr01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lr02",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lr02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lr03",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lr03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s6-lr04",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "s6-lr04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.portrait-brandt",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "portrait-brandt",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.outfit-mountain-s6-default",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "outfit-mountain-s6-default",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.outfit-river-s6-default",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "outfit-river-s6-default",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.outfit-wind-s6-default",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "outfit-wind-s6-default",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.outfit-fire-s6-default",
+      "section": "picture",
+      "stage": "stage6",
+      "asset": "outfit-fire-s6-default",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage6.morning-of-renewal",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.stage6.morning-of-renewal",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage6.line-is-cut",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.stage6.line-is-cut",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage6.leverage-retained",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.stage6.leverage-retained",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.renewal-in-motion",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.renewal-in-motion:title",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.across-the-new-bridge",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.across-the-new-bridge:bridge",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.freight-spine",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.freight-spine:freight",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.recovery-order",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.recovery-order:a",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage6.leverage-retained",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.stage6.leverage-retained:ending",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.stage6-abandoned-instrument",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "stage6-abandoned-instrument",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.stage6-power-in-balance",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "stage6-power-in-balance",
+      "unlock": {
+        "kind": "branch",
+        "branch": "keep-the-current"
+      }
+    },
+    {
+      "id": "collection.stage6-old-helper",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "stage6-old-helper",
+      "unlock": {
+        "kind": "branch",
+        "branch": "every-helping-hand"
+      }
+    },
+    {
+      "id": "collection.stage6-renewal-cooperation",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "stage6-renewal-cooperation",
+      "unlock": {
+        "kind": "branch",
+        "branch": "keep-the-current",
+        "allBranches": [
+          "keep-the-current",
+          "every-helping-hand"
+        ]
       }
     }
   ],

@@ -31,6 +31,7 @@
  * - **District people** and **provisions** (§25.2: one item solo, two owned portions in co-op).
  */
 import { fx } from '../math/fixed';
+import { Cheat, sessionCheat } from '../cheats/cheats';
 import { ActionBit } from '../input/bits';
 import {
   BreakState,
@@ -149,6 +150,12 @@ export function setupM36(world: World, opts: M36Options = {}): void {
   s.jammer = d.jammer >= 0;
   if (s.record.pressure.yardDenied) denyYard(world);
   placeFood(world, d.food);
+  // M36e (§28): FULLPANTRY adds one copy of the room's first ordinary provision, 80 px to the
+  // right; the Balanced Village Meal (`pantry: false`) and the branch Gel never count.
+  const plain = d.food.find(
+    (f) => WEAPONS.find((w) => w.id === f.weapon)?.provision?.pantry !== false,
+  );
+  if (plain && sessionCheat(world, Cheat.FULLPANTRY)) placeFood(world, [plain], 80);
   // M36c: the crew, the retrieval team and the robot bay.
   setupCrew(world, s, d);
 }

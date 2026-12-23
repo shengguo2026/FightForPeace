@@ -51,11 +51,12 @@ const pub = (url: string) => join(__dirname, '../../apps/game/public', url);
 const en = M36_EN as Record<string, string>;
 
 describe('M36a entry (decisions 5 and 11)', () => {
-  test('Stage 6 follows Stage 5, is planned, and offers the four village heroes', () => {
+  test('Stage 6 follows Stage 5, launches (M36e), and offers the four village heroes', () => {
     const c = CAMPAIGN.find((x) => x.id === 'stage6')!;
     expect(c.opens).toBe('stage5');
-    expect(c.status).toBe('planned');
-    expect(CAMPAIGN.filter((x) => x.status === 'planned').map((x) => x.id)).toEqual(['stage6']);
+    // M36e: the stage is available; no campaign stage is planned any more.
+    expect(c.status).toBeUndefined();
+    expect(CAMPAIGN.filter((x) => x.status === 'planned').map((x) => x.id)).toEqual([]);
     expect(STAGES.find((s) => s.id === 'stage6')!.roster).toEqual([
       'mountain',
       'river',

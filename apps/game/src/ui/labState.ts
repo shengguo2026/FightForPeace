@@ -293,6 +293,11 @@ export interface StageHudView {
     icons: { id: string; sheet: string; col: number; row: number; name: string; state: string }[];
     text: string;
   };
+  /** M36e (Stage 6 §23, plan decision 13): the five assets on the B11 sheet, same shape. */
+  stage6?: {
+    icons: { id: string; sheet: string; col: number; row: number; name: string; state: string }[];
+    text: string;
+  };
 }
 
 /** M9 results screen. */

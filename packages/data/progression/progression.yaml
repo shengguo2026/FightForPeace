@@ -408,6 +408,83 @@ store:
     reveal: { open: stage5 }
     soon: true
 
+  # --- M36e · Stage 6 (Stage 6 spec §24.3, §25.3; plan decision 9) ---------------------------
+  # The Infrastructure Emergency-Response Outfit and the Village Renewal Festival Attire for
+  # the four village heroes, shown as Coming-soon previews (B12) after the first eligible
+  # Stage 6 clear.
+  - id: store.wardrobe.mountain.infrastructure-response
+    group: wardrobe
+    hero: mountain
+    kind: outfit
+    name: Infrastructure Emergency-Response Outfit
+    tint: '#c46a2c'
+    band: medium
+    reveal: { clear: story.stage6.price-of-leverage }
+    soon: true
+  - id: store.wardrobe.mountain.renewal-festival
+    group: wardrobe
+    hero: mountain
+    kind: outfit
+    name: Village Renewal Festival Attire
+    tint: '#5f8a4e'
+    band: medium
+    reveal: { clear: story.stage6.price-of-leverage }
+    soon: true
+  - id: store.wardrobe.river.infrastructure-response
+    group: wardrobe
+    hero: river
+    kind: outfit
+    name: Infrastructure Emergency-Response Outfit
+    tint: '#d07a34'
+    band: medium
+    reveal: { clear: story.stage6.price-of-leverage }
+    soon: true
+  - id: store.wardrobe.river.renewal-festival
+    group: wardrobe
+    hero: river
+    kind: outfit
+    name: Village Renewal Festival Attire
+    tint: '#4f8aa0'
+    band: medium
+    reveal: { clear: story.stage6.price-of-leverage }
+    soon: true
+  - id: store.wardrobe.wind.infrastructure-response
+    group: wardrobe
+    hero: wind
+    kind: outfit
+    name: Infrastructure Emergency-Response Outfit
+    tint: '#b8682e'
+    band: medium
+    reveal: { clear: story.stage6.price-of-leverage }
+    soon: true
+  - id: store.wardrobe.wind.renewal-festival
+    group: wardrobe
+    hero: wind
+    kind: outfit
+    name: Village Renewal Festival Attire
+    tint: '#8a6aa6'
+    band: medium
+    reveal: { clear: story.stage6.price-of-leverage }
+    soon: true
+  - id: store.wardrobe.fire.infrastructure-response
+    group: wardrobe
+    hero: fire
+    kind: outfit
+    name: Infrastructure Emergency-Response Outfit
+    tint: '#c4552a'
+    band: medium
+    reveal: { clear: story.stage6.price-of-leverage }
+    soon: true
+  - id: store.wardrobe.fire.renewal-festival
+    group: wardrobe
+    hero: fire
+    kind: outfit
+    name: Village Renewal Festival Attire
+    tint: '#b8483a'
+    band: medium
+    reveal: { clear: story.stage6.price-of-leverage }
+    soon: true
+
 # Achievement foundation: data-defined tracks by group, keyed by content ID. Only
 # `narrative` achievements can be earned in a Cheat-Assisted run, and then without Credits.
 achievements:
@@ -756,6 +833,58 @@ achievements:
     unbroken: true
     aids: [grapple]
     rule: { kind: bound, content: story.stage5.bell-before-dawn }
+
+  # --- M36e · the eight Stage 6 achievements (Stage 6 spec §24.1) ---------------------------
+  # None needs co-op. Each is earned only by an eligible run (never Cheat-Assisted, Continued
+  # or Party Changed: `unbroken`, and the settlement suppresses the rest, §24.3).
+  - id: ach.stage6.price-of-leverage
+    group: story
+    name: The Price of Leverage
+    credits: 150
+    unbroken: true
+    rule: { kind: clear, content: story.stage6.price-of-leverage }
+  - id: ach.stage6.every-lane-open
+    group: stageMastery
+    name: Every Lane Open
+    credits: 250
+    unbroken: true
+    rule: { kind: lanes, content: story.stage6.price-of-leverage }
+  - id: ach.stage6.keep-the-current
+    group: discovery
+    name: Keep the Current
+    credits: 150
+    unbroken: true
+    rule: { kind: branch, content: story.stage6.price-of-leverage, branch: keep-the-current }
+  - id: ach.stage6.every-helping-hand
+    group: discovery
+    name: Every Helping Hand
+    credits: 150
+    unbroken: true
+    rule: { kind: branch, content: story.stage6.price-of-leverage, branch: every-helping-hand }
+  - id: ach.stage6.systems-in-harmony
+    group: discovery
+    name: Systems in Harmony
+    credits: 250
+    unbroken: true
+    rule: { kind: branches, content: story.stage6.price-of-leverage, count: 2 }
+  - id: ach.stage6.renewal-defended
+    group: stageMastery
+    name: Renewal Defended
+    credits: 300
+    unbroken: true
+    rule: { kind: renewal, content: story.stage6.price-of-leverage }
+  - id: ach.stage6.close-pursuit
+    group: combatTechnique
+    name: Close Pursuit
+    credits: 250
+    unbroken: true
+    rule: { kind: pursuit, content: story.stage6.price-of-leverage }
+  - id: ach.stage6.leverage-reversed
+    group: combatTechnique
+    name: Leverage Reversed
+    credits: 250
+    unbroken: true
+    rule: { kind: reversed, content: story.stage6.price-of-leverage }
 
   # --- M33b · the eight No Escape at Reedwater achievements (Reedwater spec §21) ------------
   # Credit rewards are candidates. Never Cheat-Assisted (no narrative one, §21). The co-op
@@ -1367,6 +1496,62 @@ academy:
         trial: { goals: [repairGuard], count: 1, frames: 0 }
         mastery: { goals: [repairGuard, handoff], count: 1, frames: 3600 }
 
+  # --- M36e · Stage 6 (Stage 6 spec §27; plan decision 11) -----------------------------------
+  # Infrastructure Defense Drill: the four spoiler-safe lessons open with the stage; the two
+  # post-clear lessons are their own package that opens on the clear (a package opens as one,
+  # so the gate is the package). They run in the M36 Lab rooms, pay Credits like the other
+  # packages and grant no power, access or rank.
+  - id: academy.stage6
+    name: Infrastructure Defense Drill
+    opens: { stage: stage6 }
+    lessons:
+      - id: academy.stage6.priorities
+        course: defense
+        name: Priorities under Pressure
+        drill: { arena: lab-m36-bridge }
+        guided: [interrupt]
+        trial: { goals: [interrupt], count: 1, frames: 0 }
+        mastery: { goals: [interrupt], count: 2, frames: 3600 }
+      - id: academy.stage6.ride-regroup
+        course: resources
+        name: Ride, Dismount, Regroup
+        drill: { arena: lab-m36-pursuit }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+      - id: academy.stage6.finite-arms
+        course: resources
+        name: Finite Arms Discipline
+        drill: { arena: lab-m36-arms }
+        guided: [pickup]
+        trial: { goals: [pickup], count: 1, frames: 0 }
+        mastery: { goals: [pickup], count: 2, frames: 1800 }
+      - id: academy.stage6.retrieval-formation
+        course: conversion
+        name: Break the Retrieval Formation
+        drill: { arena: lab-m36-formation }
+        guided: [throw]
+        trial: { goals: [throw], count: 1, frames: 0 }
+        mastery: { goals: [throw], count: 2, frames: 2400 }
+  - id: academy.stage6-after
+    name: 'Infrastructure Defense Drill: after the clear'
+    opens: { complete: stage6 }
+    lessons:
+      - id: academy.stage6.direct-helper
+        course: specialization
+        name: Direct the Helper
+        drill: { arena: lab-m36-bay }
+        guided: [throw]
+        trial: { goals: [throw], count: 1, frames: 0 }
+        mastery: { goals: [throw], count: 2, frames: 2400 }
+      - id: academy.stage6.capture-marshal
+        course: mastery
+        name: Capture the Extraction Marshal
+        drill: { arena: lab-m36-brandt-3 }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+
   # Lin Lan (AC-5): opens with her unlock; her circular redirect and a restraint.
   - id: academy.lin-lan
     name: 'Lin Lan: the circle'
@@ -1440,12 +1625,11 @@ campaign:
       menuBg: menu-bg-s5
       music: { cue: mus.stage5.before-the-bell, state: title }
   # M36a: Stage 6 opens after Stage 5 and shows on the stage select with the S6-F01 bridge
-  # loop and *Renewal in Motion*; it is planned (cannot launch) until M36e. Its title screen
-  # is the S6-F01 loop, the S6-F01 start still and *Renewal in Motion*.
+  # loop and *Renewal in Motion*. M36e: it launches (the 12-room route of plan decision 2).
+  # Its title screen is the S6-F01 loop, the S6-F01 start still and *Renewal in Motion*.
   - id: stage6
     content: story.stage6.price-of-leverage
     opens: { complete: stage5 }
-    status: planned
     titleScreen:
       clip: cine.stage6.title-loop
       still: story.stage6.title-loop
@@ -2440,6 +2624,153 @@ museum:
       stage: stage5,
       asset: academy-master-liang,
       unlock: complete,
+    }
+
+  # --- M36e · Stage 6 (Stage 6 spec §26; plan decision 10) ----------------------------------
+  # The canonical clear opens the galleries (renewal, bridge, microgrid, logistics, robots,
+  # characters, boss, costumes, music, cinematics, briefing, ending). *The Abandoned
+  # Instrument* is the mandatory exhibit; the three upgrades follow the branches (replay
+  # recovers a missed one). No entry names the organization behind the order.
+  - { id: picture.keyart-s6, section: picture, stage: stage6, asset: 'keyart-s6', unlock: always }
+  - { id: picture.s6-brief, section: picture, stage: stage6, asset: 's6-brief', unlock: start }
+  - { id: picture.s6-rn01, section: picture, stage: stage6, asset: 's6-rn01', unlock: start }
+  - { id: picture.s6-rn02, section: picture, stage: stage6, asset: 's6-rn02', unlock: start }
+  - { id: picture.s6-rn03, section: picture, stage: stage6, asset: 's6-rn03', unlock: start }
+  - { id: picture.s6-rn04, section: picture, stage: stage6, asset: 's6-rn04', unlock: start }
+  - { id: picture.s6-i00, section: picture, stage: stage6, asset: 's6-i00', unlock: complete }
+  - { id: picture.s6-i01, section: picture, stage: stage6, asset: 's6-i01', unlock: complete }
+  - { id: picture.s6-i02, section: picture, stage: stage6, asset: 's6-i02', unlock: complete }
+  - { id: picture.s6-i03, section: picture, stage: stage6, asset: 's6-i03', unlock: complete }
+  - { id: picture.s6-i04, section: picture, stage: stage6, asset: 's6-i04', unlock: complete }
+  - { id: picture.s6-i05, section: picture, stage: stage6, asset: 's6-i05', unlock: complete }
+  - { id: picture.s6-i06, section: picture, stage: stage6, asset: 's6-i06', unlock: complete }
+  - { id: picture.s6-i07, section: picture, stage: stage6, asset: 's6-i07', unlock: complete }
+  - { id: picture.s6-i08, section: picture, stage: stage6, asset: 's6-i08', unlock: complete }
+  - { id: picture.s6-lc01, section: picture, stage: stage6, asset: 's6-lc01', unlock: complete }
+  - { id: picture.s6-lc02, section: picture, stage: stage6, asset: 's6-lc02', unlock: complete }
+  - { id: picture.s6-lc03, section: picture, stage: stage6, asset: 's6-lc03', unlock: complete }
+  - { id: picture.s6-lr01, section: picture, stage: stage6, asset: 's6-lr01', unlock: complete }
+  - { id: picture.s6-lr02, section: picture, stage: stage6, asset: 's6-lr02', unlock: complete }
+  - { id: picture.s6-lr03, section: picture, stage: stage6, asset: 's6-lr03', unlock: complete }
+  - { id: picture.s6-lr04, section: picture, stage: stage6, asset: 's6-lr04', unlock: complete }
+  - {
+      id: picture.portrait-brandt,
+      section: picture,
+      stage: stage6,
+      asset: 'portrait-brandt',
+      unlock: complete,
+    }
+  - {
+      id: picture.outfit-mountain-s6-default,
+      section: picture,
+      stage: stage6,
+      asset: 'outfit-mountain-s6-default',
+      unlock: complete,
+    }
+  - {
+      id: picture.outfit-river-s6-default,
+      section: picture,
+      stage: stage6,
+      asset: 'outfit-river-s6-default',
+      unlock: complete,
+    }
+  - {
+      id: picture.outfit-wind-s6-default,
+      section: picture,
+      stage: stage6,
+      asset: 'outfit-wind-s6-default',
+      unlock: complete,
+    }
+  - {
+      id: picture.outfit-fire-s6-default,
+      section: picture,
+      stage: stage6,
+      asset: 'outfit-fire-s6-default',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage6.morning-of-renewal,
+      section: cinema,
+      stage: stage6,
+      asset: 'cine.stage6.morning-of-renewal',
+      unlock: start,
+    }
+  - {
+      id: cinema.stage6.line-is-cut,
+      section: cinema,
+      stage: stage6,
+      asset: 'cine.stage6.line-is-cut',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage6.leverage-retained,
+      section: cinema,
+      stage: stage6,
+      asset: 'cine.stage6.leverage-retained',
+      unlock: complete,
+    }
+  - {
+      id: music.stage6.renewal-in-motion,
+      section: music,
+      stage: stage6,
+      asset: 'mus.stage6.renewal-in-motion:title',
+      unlock: always,
+    }
+  - {
+      id: music.stage6.across-the-new-bridge,
+      section: music,
+      stage: stage6,
+      asset: 'mus.stage6.across-the-new-bridge:bridge',
+      unlock: start,
+    }
+  - {
+      id: music.stage6.freight-spine,
+      section: music,
+      stage: stage6,
+      asset: 'mus.stage6.freight-spine:freight',
+      unlock: complete,
+    }
+  - {
+      id: music.stage6.recovery-order,
+      section: music,
+      stage: stage6,
+      asset: 'mus.stage6.recovery-order:a',
+      unlock: complete,
+    }
+  - {
+      id: music.stage6.leverage-retained,
+      section: music,
+      stage: stage6,
+      asset: 'mus.stage6.leverage-retained:ending',
+      unlock: complete,
+    }
+  - {
+      id: collection.stage6-abandoned-instrument,
+      section: collection,
+      stage: stage6,
+      asset: 'stage6-abandoned-instrument',
+      unlock: complete,
+    }
+  - {
+      id: collection.stage6-power-in-balance,
+      section: collection,
+      stage: stage6,
+      asset: 'stage6-power-in-balance',
+      unlock: { branch: keep-the-current },
+    }
+  - {
+      id: collection.stage6-old-helper,
+      section: collection,
+      stage: stage6,
+      asset: 'stage6-old-helper',
+      unlock: { branch: every-helping-hand },
+    }
+  - {
+      id: collection.stage6-renewal-cooperation,
+      section: collection,
+      stage: stage6,
+      asset: 'stage6-renewal-cooperation',
+      unlock: { allBranches: [keep-the-current, every-helping-hand] },
     }
 
 # Sponsor Dossier (Investigation): confirmed facts and the current theory (the newest

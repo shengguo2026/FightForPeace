@@ -115,6 +115,8 @@ export function markWhatsNewSeen(p: Profile, stage: string): void {
 type Event = 'open' | 'start' | 'complete';
 
 function matches(u: UnlockDef, event: Event, branches: readonly string[]): boolean {
+  if (u.kind === 'branch' && u.allBranches)
+    return event === 'complete' && u.allBranches.every((b) => branches.includes(b));
   if (u.kind === 'branch') return event === 'complete' && !!u.branch && branches.includes(u.branch);
   if (u.kind === 'complete') return event === 'complete';
   if (u.kind === 'start') return event === 'start' || event === 'complete';

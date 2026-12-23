@@ -59,7 +59,6 @@ import {
   ChainState,
   ItemState,
   type RunJourney,
-  type RunS6Route,
   type StageRun,
   type World,
 } from '../world/types';
@@ -213,12 +212,7 @@ export function leavesBranch(world: World, def: StageDef, beat: BeatDef, next: n
  * One frame (after everyone moved): the record into the run, collateral, waits and reroutes,
  * branch time, the exit confirmation, and the time under each player count.
  */
-export function stepStage6(
-  world: World,
-  def: StageDef,
-  atExit: boolean,
-  next: number,
-): void {
+export function stepStage6(world: World, def: StageDef, atExit: boolean, next: number): void {
   const run = world.run;
   const j = run?.journey;
   if (!run || !j?.s6 || !j.s6r) return;
@@ -378,7 +372,9 @@ export function stage6Measures(run: StageRun, cheat: boolean): S6Measures | null
   const s = run.stats;
   const incidents = r.incidents + r.live;
   return {
-    combat: clamp(70 + Math.trunc((30 * Math.min(COMBO_BAR, s.bestHits)) / COMBO_BAR) - 5 * s.downs),
+    combat: clamp(
+      70 + Math.trunc((30 * Math.min(COMBO_BAR, s.bestHits)) / COMBO_BAR) - 5 * s.downs,
+    ),
     response: clamp(100 - 10 * r.waits - 10 * r.reroutes),
     discipline: clamp(100 - COLLATERAL_STEP * incidents),
     resilience: clamp(100 - 10 * s.downs + 5 * s.revives),

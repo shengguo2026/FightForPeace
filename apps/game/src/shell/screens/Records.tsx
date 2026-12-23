@@ -21,6 +21,8 @@ const EMBLEM_ART: Record<string, string> = {
   'emblem.warning-bell': 'badge-warning-bell',
   // M34d: the text-free Six-Case Convoy emblem (UI-BADGE-SIX-CASE).
   'emblem.six-case-convoy': 'badge-six-case',
+  // M36e: the text-free bridge-and-sun emblem (UI-BADGE-BRIDGE-SUN).
+  'emblem.bridge-sun': 'badge-bridge-sun',
 };
 
 /**
@@ -41,6 +43,15 @@ const ACH_ICON: Record<string, readonly [string, number, number, number?, number
   'ach.medicine-road.care-every-road': ['icons-ach-mr', 1, 0, 2, 2],
   'ach.medicine-road.every-seal-intact': ['icons-ach-mr', 0, 1, 2, 2],
   'ach.medicine-road.guardian': ['icons-ach-mr', 1, 1, 2, 2],
+  // M36e: the eight Stage 6 achievements on two 2 x 2 sheets (UI-S6-ACH-A and -B).
+  'ach.stage6.price-of-leverage': ['icons-ach-s6-a', 0, 0, 2, 2],
+  'ach.stage6.every-lane-open': ['icons-ach-s6-a', 1, 0, 2, 2],
+  'ach.stage6.keep-the-current': ['icons-ach-s6-a', 0, 1, 2, 2],
+  'ach.stage6.every-helping-hand': ['icons-ach-s6-a', 1, 1, 2, 2],
+  'ach.stage6.systems-in-harmony': ['icons-ach-s6-b', 0, 0, 2, 2],
+  'ach.stage6.renewal-defended': ['icons-ach-s6-b', 1, 0, 2, 2],
+  'ach.stage6.close-pursuit': ['icons-ach-s6-b', 0, 1, 2, 2],
+  'ach.stage6.leverage-reversed': ['icons-ach-s6-b', 1, 1, 2, 2],
   // M35b: the four Academy achievements (UI-AC-ACH, 2 x 2).
   'ach.academy.seven-courses': ['icons-ach-ac', 0, 0, 2, 2],
   'ach.academy.two-paths': ['icons-ach-ac', 1, 0, 2, 2],

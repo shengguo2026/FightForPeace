@@ -142,7 +142,9 @@ export function medicineBotInput(
     // A robot goes once no hostile stands in the room (a Blocker would stop it on its route).
     if (
       hd?.kind === 'release' &&
-      w.bodies.some((e) => e.team === 'enemy' && !e.ko && !nonCombatant(e) && e.state !== MoveState.Surrender)
+      w.bodies.some(
+        (e) => e.team === 'enemy' && !e.ko && !nonCombatant(e) && e.state !== MoveState.Surrender,
+      )
     )
       continue;
     if (t.kind === HoldKind.Repair && truckMoving(s.truck)) continue;

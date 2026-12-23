@@ -492,6 +492,13 @@ export const MISSION_REWARDS: Readonly<
     { id: 'emblem.open-passage', rank: 'A', kind: 'emblem' },
     { id: 'title.keeper-of-safe-passage', rank: 'S', kind: 'title' },
   ],
+  // M36e (Stage 6 spec §24.3): the text-free bridge-and-sun emblem at the first eligible A,
+  // Guardian of the Renewal at the first eligible S (never Continued, Cheat-Assisted or Party
+  // Changed: those runs have no rank).
+  'story.stage6.price-of-leverage': [
+    { id: 'emblem.bridge-sun', rank: 'A', kind: 'emblem', unbroken: true },
+    { id: 'title.guardian-of-the-renewal', rank: 'S', kind: 'title', unbroken: true },
+  ],
   // M34d (Medicine Road §19, plan decision 7): the Six-Case Convoy emblem at the first A, the
   // Clinic Route Patrol fact (the Wardrobe "Coming soon" colourway preview) at the first S, and
   // the Road of Care title at the first Ultimate clear; never Cheat-Assisted.
@@ -545,6 +552,9 @@ export function unlockGuest(p: Profile, hero: string, now = Date.now()): boolean
 export function grantRankRewards(p: Profile, id: string, results: StageResults): string[] {
   const rewards: string[] = [];
   if (results.cheatAssisted) return rewards;
+  // M36e (Stage 6 §24.3): a Continued or Party Changed Stage 6 run has no rank to reward.
+  const integrity = results.journey?.stage6?.integrity;
+  if (integrity !== undefined && integrity !== 'standard') return rewards;
   const rank = results.overall;
   const got = p.progress.progress[`rewards:${id}`] ?? [];
   for (const r of MISSION_REWARDS[id] ?? []) {

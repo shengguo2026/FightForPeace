@@ -45,8 +45,7 @@ export function encodeS6Route(
   r: RunS6Route,
 ): void {
   w.u8(0x6e);
-  for (const v of [r.escorts, r.incidents, r.live, r.waits, r.reroutes, r.branchFrames])
-    w.i32(v);
+  for (const v of [r.escorts, r.incidents, r.live, r.waits, r.reroutes, r.branchFrames]) w.i32(v);
   for (const v of [r.leaving, r.party, r.rejoin, r.solo, r.coop]) w.i32(v);
   w.u32(r.bikes.length);
   for (const b of r.bikes) {

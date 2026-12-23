@@ -1,3 +1,4 @@
+import { signal } from '@preact/signals';
 import { can } from '../../system/probe';
 import { useLayoutEffect, useState } from 'preact/hooks';
 import type { DeviceId } from '@ffp/platform';
@@ -42,6 +43,8 @@ import {
   campaignList,
   campaignStage,
   S6_F01,
+  S6_LEVERAGE_RETAINED,
+  S6_MORNING_OF_RENEWAL,
 } from '@ffp/platform';
 import { stage6Preview } from '../../media/director';
 import { MissionTitleLoop } from './MissionLoop';
@@ -265,9 +268,10 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
   useLayoutEffect(() => {
     if (!open.includes(pick.stage)) shell.setStagePick({ stage: open[0]! });
   }, [pick.stage, open.join()]);
-  // M36a: a planned stage (Stage 6 until M36e) shows with its title loop and briefing preview
-  // but cannot launch.
+  // M36a: a planned stage shows with its title loop and briefing preview but cannot launch.
+  // M36e: Stage 6 launches; its stage select shows the KEYART-S6-TITLE key art.
   const planned = campaignStage(pick.stage)?.status === 'planned';
+  const s6 = pick.stage === 'stage6';
   const preview = planned && stage6Preview.value;
   useLayoutEffect(() => {
     if (!planned) stage6Preview.value = false;
@@ -277,7 +281,7 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
   }, [planned]);
   return (
     <Screen
-      bg={ART(planned ? 's6-title-loop' : 's1-intro-01')}
+      bg={ART(s6 ? 'keyart-s6' : planned ? 's6-title-loop' : 's1-intro-01')}
       dim
       align="start"
       testId="stage-select"
@@ -540,31 +544,38 @@ export function IntroScreen({ shell }: { shell: Shell }) {
     intro === 'reedwater' ||
     intro === 'medicineroad' ||
     intro === 'stage4' ||
-    intro === 'stage5'
+    intro === 'stage5' ||
+    intro === 'stage6'
   )
     return (
       <Chapters
         shell={shell}
         defs={
-          intro === 'stage5'
-            ? remix
-              ? [S5_REMIX_OPENING]
-              : STAGE5_INTRO
-            : intro === 'stage4'
-              ? STAGE4_INTRO
-              : intro === 'storm'
-                ? STORM_INTRO
-                : intro === 'reedwater'
-                  ? REEDWATER_INTRO
-                  : intro === 'medicineroad'
-                    ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
-                      [beforeTheLongRoad(shell.chosenHeroes())]
-                    : intro === 'stage3'
-                      ? STAGE3_INTRO
-                      : STAGE2_INTRO
+          intro === 'stage6'
+            ? // M36e: Morning of Renewal, the silent montage before the briefing.
+              [S6_MORNING_OF_RENEWAL]
+            : intro === 'stage5'
+              ? remix
+                ? [S5_REMIX_OPENING]
+                : STAGE5_INTRO
+              : intro === 'stage4'
+                ? STAGE4_INTRO
+                : intro === 'storm'
+                  ? STORM_INTRO
+                  : intro === 'reedwater'
+                    ? REEDWATER_INTRO
+                    : intro === 'medicineroad'
+                      ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
+                        [beforeTheLongRoad(shell.chosenHeroes())]
+                      : intro === 'stage3'
+                        ? STAGE3_INTRO
+                        : STAGE2_INTRO
         }
         testId="intro"
-        onDone={() => shell.go('briefing')}
+        onDone={() => {
+          s6MapDone.value = false;
+          shell.go('briefing');
+        }}
       />
     );
   return (
@@ -613,25 +624,29 @@ export function EndingScreen({ shell }: { shell: Shell }) {
       state.stage === 'reedwater' ||
       state.stage === 'medicineroad' ||
       state.stage === 'stage4' ||
-      state.stage === 'stage5' ? (
+      state.stage === 'stage5' ||
+      state.stage === 'stage6' ? (
         <Chapters
           shell={shell}
           defs={
-            state.stage === 'stage5'
-              ? state.remix
-                ? [S5_REMIX_ENDING]
-                : STAGE5_ENDING
-              : state.stage === 'stage4'
-                ? STAGE4_ENDING
-                : state.stage === 'storm'
-                  ? STORM_ENDING
-                  : state.stage === 'reedwater'
-                    ? REEDWATER_ENDING
-                    : state.stage === 'medicineroad'
-                      ? [MR_ROAD_REACHES_THEM]
-                      : state.stage === 'stage3'
-                        ? STAGE3_ENDING
-                        : STAGE2_ENDING
+            state.stage === 'stage6'
+              ? // M36e: Leverage Retained with the record's inserts.
+                [S6_LEVERAGE_RETAINED]
+              : state.stage === 'stage5'
+                ? state.remix
+                  ? [S5_REMIX_ENDING]
+                  : STAGE5_ENDING
+                : state.stage === 'stage4'
+                  ? STAGE4_ENDING
+                  : state.stage === 'storm'
+                    ? STORM_ENDING
+                    : state.stage === 'reedwater'
+                      ? REEDWATER_ENDING
+                      : state.stage === 'medicineroad'
+                        ? [MR_ROAD_REACHES_THEM]
+                        : state.stage === 'stage3'
+                          ? STAGE3_ENDING
+                          : STAGE2_ENDING
           }
           state={state}
           testId="ending"
@@ -656,6 +671,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
 const BRIEF = [1, 2, 3, 4, 5] as const;
 /** The briefing lines of a stage (M21: Stage 2 has its own). */
 function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
+  if (stage === 'stage6') return `m36e.brief.${n}` as TextId;
   if (stage === 'stage5') return `m32b.brief.${n}`;
   if (stage === 'stage4') return `m31b.brief.${n}`;
   if (stage === 'storm') return `m30.brief.${n}`;
@@ -712,6 +728,29 @@ function Loadout({ heroId, slot, shell }: { heroId: string; slot: number; shell:
 /** The elder's briefing: dialogue with speaker labels, objective, loadout, transcript. */
 export function BriefingScreen({ shell }: { shell: Shell }) {
   void locale.value;
+  // M36e (plan decision 2): Stage 6 opens its in-engine civil-protection briefing (the M36a
+  // map over S6-BRIEF) first, then the briefing panel (loadout, transcript, Guide, cheats).
+  if (shell.stagePick.value.stage === 'stage6' && !s6MapDone.value)
+    return <Stage6MapScreen onDone={() => (s6MapDone.value = true)} />;
+  return <StageBriefing shell={shell} />;
+}
+
+/** M36e: the Stage 6 map was shown for this launch (a Guide visit does not show it again). */
+const s6MapDone = signal(false);
+
+function Stage6MapScreen({ onDone }: { onDone: () => void }) {
+  useNav(onDone, (e) => {
+    if (e.confirm || e.back) onDone();
+    return true;
+  });
+  return (
+    <Screen testId="s6-briefing-map">
+      <Stage6Briefing onClose={onDone} />
+    </Screen>
+  );
+}
+
+function StageBriefing({ shell }: { shell: Shell }) {
   const [line, setLine] = useState(0);
   const done = line >= BRIEF.length;
   useNav(
@@ -753,11 +792,13 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   const lin = heroes.includes('lin-lan');
   const bgUrl = s5
     ? ART(STAGE5_BRIEF_STILLS[at]!)
-    : rw
-      ? ART(reedwaterBriefStills(lin)[at]!)
-      : mr
-        ? ART('mr-brief')
-        : ART(bg);
+    : stage === 'stage6'
+      ? ART('s6-brief')
+      : rw
+        ? ART(reedwaterBriefStills(lin)[at]!)
+        : mr
+          ? ART('mr-brief')
+          : ART(bg);
   return (
     <Screen bg={bgUrl} testId="briefing">
       <div
@@ -891,6 +932,17 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
                 testId="briefing-guide-escort"
                 onPress={() => {
                   shell.guideChapter.value = 'escort';
+                  shell.guideFrom.value = 'briefing';
+                  shell.go('guide');
+                }}
+              />
+            ) : null}
+            {stage === 'stage6' ? (
+              <Button
+                label={t('guide.infrastructure.title' as TextId)}
+                testId="briefing-guide-infrastructure"
+                onPress={() => {
+                  shell.guideChapter.value = 'infrastructure';
                   shell.guideFrom.value = 'briefing';
                   shell.go('guide');
                 }}

@@ -59,13 +59,9 @@ describe('The Price of Leverage, every configuration at Medium (bot, safety chea
 
   // All five difficulties solo for one hero (§33.1).
   for (const difficulty of ['easy', 'hard', 'extreme', 'ultimate'])
-    test(
-      `fire at ${difficulty}`,
-      () => {
-        const w = runStage6(['fire'], difficulty);
-        expect(w.run!.phase).toBe(RunPhase.Complete);
-        expect(stageResults(w)!.journey!.stage6!.tomas).toBe(true);
-      },
-      1_800_000,
-    );
+    test(`fire at ${difficulty}`, () => {
+      const w = runStage6(['fire'], difficulty);
+      expect(w.run!.phase).toBe(RunPhase.Complete);
+      expect(stageResults(w)!.journey!.stage6!.tomas).toBe(true);
+    }, 1_800_000);
 });

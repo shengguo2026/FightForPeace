@@ -28,7 +28,22 @@ export const CHRONICLE: readonly ChronicleEntry[] = [
   { id: 'stage6', timeline: 'link', label: 'locked' },
 ];
 
-/** The Chronicle entries the profile can read: all of them once Stage 5 was completed. */
+/**
+ * M36e (Stage 6 spec §26): what the Stage 6 clear adds: the recovered order (confirmed), the
+ * larger organization that financed and used Tomas (corroborated), and the fragment the heroes
+ * saw Tomas take, which the patrol cannot authenticate (unresolved). None names the sponsor.
+ */
+export const CHRONICLE_STAGE6: readonly ChronicleEntry[] = [
+  { id: 's6-order', timeline: 'present', label: 'confirmed' },
+  { id: 's6-sponsor', timeline: 'present', label: 'corroborated' },
+  { id: 's6-fragment', timeline: 'present', label: 'unresolved' },
+];
+
+/**
+ * The Chronicle entries the profile can read: all of them once Stage 5 was completed; the
+ * Stage 6 entries once Stage 6 was (any canonical clear: mandatory records, §24.2).
+ */
 export function chronicleView(p: Profile): readonly ChronicleEntry[] {
-  return stageCompleted(p, 'stage5') ? CHRONICLE : [];
+  if (!stageCompleted(p, 'stage5')) return [];
+  return stageCompleted(p, 'stage6') ? [...CHRONICLE, ...CHRONICLE_STAGE6] : CHRONICLE;
 }

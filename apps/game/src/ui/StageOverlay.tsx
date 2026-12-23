@@ -47,6 +47,7 @@ export function StageHud({ state }: { state: LabState }) {
     >
       {hud.ledgers ? <LedgerStrip l={hud.ledgers} /> : null}
       {hud.medicine ? <MedicineStrip m={hud.medicine} /> : null}
+      {hud.stage6 ? <MedicineStrip m={hud.stage6} id="stage6" /> : null}
       <SoundCaption />
       {hud.remix ? (
         <div
@@ -276,10 +277,16 @@ function LedgerStrip({ l }: { l: NonNullable<StageHudView['ledgers']> }) {
 }
 
 /** M34d: the Medicine Road convoy strip (B8 icon sheets, 3 × 2 cells of 256 px). */
-function MedicineStrip({ m }: { m: NonNullable<StageHudView['medicine']> }) {
+function MedicineStrip({
+  m,
+  id = 'medicine',
+}: {
+  m: NonNullable<StageHudView['medicine']>;
+  id?: string;
+}) {
   return (
     <div
-      data-testid="hud-medicine"
+      data-testid={`hud-${id}`}
       style={{
         position: 'absolute',
         right: '16px',
@@ -307,7 +314,7 @@ function MedicineStrip({ m }: { m: NonNullable<StageHudView['medicine']> }) {
           }}
         >
           <span
-            data-testid={`hud-medicine-${i.id}`}
+            data-testid={`hud-${id}-${i.id}`}
             data-state={i.col}
             style={{
               width: '36px',
@@ -321,7 +328,7 @@ function MedicineStrip({ m }: { m: NonNullable<StageHudView['medicine']> }) {
           <span style={{ fontSize: '13px', color: '#d6f0cf' }}>{i.state}</span>
         </div>
       ))}
-      <span class="ffp-sr" role="status" aria-live="polite" data-testid="hud-medicine-live">
+      <span class="ffp-sr" role="status" aria-live="polite" data-testid={`hud-${id}-live`}>
         {m.text}
       </span>
     </div>
