@@ -606,10 +606,15 @@ export function currentResult(world: World): number {
 
 // --- waves (the encounter's hooks) ---------------------------------------------------------
 
-/** The interruption team waits for step 3 (true: hold wave `n`). */
+/**
+ * The interruption team waits for step 3 (true: hold wave `n`). Once the emergency isolation
+ * skipped the task it comes anyway, so the room can still be cleared (Guo 2026-12-23: after
+ * the isolation the room could not be finished).
+ */
 export function m36WaveHeld(world: World, n: number): boolean {
   const d = districtOf(world);
-  return !!d?.current && n === d.current.team && !world.m36?.team;
+  const s = world.m36;
+  return !!d?.current && n === d.current.team && !s?.team && s?.result === CurrentResult.Open;
 }
 
 /**

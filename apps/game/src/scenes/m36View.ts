@@ -61,8 +61,10 @@ export interface M36CrewSnapshot {
   jobs: readonly { x: number; z: number; kind: number }[];
   /** Lab hints over each hero: a load (refused) or a station within reach. */
   hints: readonly { x: number; z: number; hint: 'load' | 'station' | null }[];
-  /** The courier's lead was taken; the Breacher holds a station or barrier. */
+  /** The Breacher holds a station or barrier. */
   breach: boolean;
+  /** Someone stands behind the extraction truck, so its picture turns see-through. */
+  truckBehind: boolean;
 }
 
 /** Each robot's loop and its stopped cell in `robot.stopped` (§12.2). */
@@ -557,6 +559,7 @@ export class M36View {
       const id = 1510;
       const ok = this.place(id, 'vehicle.s6-extract.states', crew.truck, def.truck.x, def.truck.z);
       put(id, ok);
+      this.sprites.get(id)?.setAlpha(view.truckBehind ? 0.45 : 1);
       if (!ok) {
         g.fillStyle(0x4a4f55, 1);
         g.fillRect(def.truck.x - 260, def.truck.z - 260, 520, 260);

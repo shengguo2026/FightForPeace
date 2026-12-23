@@ -156,7 +156,8 @@ arenas:
       - { kind: switch, id: isolate-circuit, x: 1700, z: 740, need: 150, step: 1 }
       - { kind: lever, id: safe-inverters, x: 2700, z: 740, need: 180, step: 2 }
       - { kind: switch, id: confirm-load, x: 3700, z: 740, need: 240, step: 3 }
-      - { kind: isolate, id: emergency-isolation, x: 500, z: 740, need: 120 }
+      # Not at the heroes' start (Guo 2026-12-23: the isolation was used by accident).
+      - { kind: isolate, id: emergency-isolation, x: 1150, z: 900, need: 120 }
     scenery:
       breakables:
         - {
@@ -784,6 +785,10 @@ arenas:
             zone: { x: 2300, z: 920, hw: 100, hd: 60 },
             lane: 0,
           }
+    scenery:
+      surfaces:
+        # The pallet is solid like the M36b cargo groups (Guo 2026-12-23: heroes walked through it).
+        - { x: 1700, z: 950, hw: 110, hd: 22, h: 120 }
     objectives:
       channels:
         - {
@@ -977,24 +982,29 @@ arenas:
             x: 1500
             z: 760
             drop: { x: 2100, z: 820 }
-            path: [{ x: 2600, z: 780 }, { x: 4100, z: 760 }]
+            path: [{ x: 2600, z: 780 }, { x: 3980, z: 760 }]
             pickup: 120
           - id: load.surveillance-2
             x: 1700
             z: 900
             drop: { x: 2300, z: 920 }
-            path: [{ x: 2800, z: 900 }, { x: 4100, z: 800 }]
+            path: [{ x: 2800, z: 900 }, { x: 3980, z: 800 }]
             pickup: 120
           - id: load.surveillance-3
             x: 1900
             z: 820
             drop: { x: 2500, z: 860 }
-            path: [{ x: 3000, z: 840 }, { x: 4100, z: 780 }]
+            path: [{ x: 3000, z: 840 }, { x: 3980, z: 780 }]
             pickup: 120
         gun: { x: 900, z: 900 }
         boundary: 3600
     holds:
       - { kind: clamp, id: disposal-clamp, x: 700, z: 740, need: 120 }
+    scenery:
+      surfaces:
+        # The truck's body is solid (Guo 2026-12-23: a hero stood inside it); its picture turns
+        # see-through while someone stands behind it.
+        - { x: 4300, z: 700, hw: 240, hd: 30, h: 260 }
     waves:
       - enemies:
           - { kit: striker, x: 2400, z: 800 }

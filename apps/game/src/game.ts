@@ -76,6 +76,7 @@ import {
   m36ChannelSpot,
   markersHidden,
   loadInReach,
+  crewOf,
   yardState,
   stationInReach,
 } from '@ffp/sim';
@@ -93,6 +94,8 @@ export const S6_YARD = 'lab-m36-pursuit';
 const CHAIN_FRAMES = 150;
 /** M36b: how far behind a cart (px of depth, fixed point) its picture covers a person. */
 const CART_COVER = 180 * 256;
+/** M36c: how far behind the extraction truck its picture covers a body (fixed point). */
+const TRUCK_COVER = 260 * 256;
 /** M34c Lab: the two rooms of *The Roadmaster Stopped*. */
 const ROADMASTER_ROOMS = ['lab-m34-roadmaster', 'lab-m34-roadmaster-end'] as const;
 /** M34b: the two bike sections the Lab chains (the second follows the first, §10.1). */
@@ -757,6 +760,14 @@ export class GameSession {
           hint: stationInReach(w, f) >= 0 ? 'station' : loadInReach(w, f) >= 0 ? 'load' : null,
         })),
       breach: crew.breach >= 0,
+      // Someone the truck's picture covers (Guo 2026-12-23: a hero behind it could not be seen).
+      truckBehind: (() => {
+        const t = crewOf(w)?.truck;
+        if (!t) return false;
+        const covered = (x: number, z: number) =>
+          z < fx(t.z) && z > fx(t.z) - TRUCK_COVER && Math.abs(x - fx(t.x)) < fx(280);
+        return w.bodies.some((f) => !f.ko && covered(f.x, f.z));
+      })(),
     };
   }
 

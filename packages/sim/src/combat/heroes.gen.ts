@@ -123298,8 +123298,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       {
         "kind": "isolate",
         "id": "emergency-isolation",
-        "x": 500,
-        "z": 740,
+        "x": 1150,
+        "z": 900,
         "need": 120,
         "segments": 1,
         "fallback": null
@@ -124593,7 +124593,23 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "substitutions": [],
     "reserve": [],
     "stage": false,
-    "scenery": null,
+    "scenery": {
+      "items": [],
+      "surfaces": [
+        {
+          "x": 1700,
+          "z": 950,
+          "hw": 110,
+          "hd": 22,
+          "h": 120
+        }
+      ],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
     "objectives": {
       "units": [],
       "cases": [],
@@ -125324,7 +125340,23 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "substitutions": [],
     "reserve": [],
     "stage": false,
-    "scenery": null,
+    "scenery": {
+      "items": [],
+      "surfaces": [
+        {
+          "x": 4300,
+          "z": 700,
+          "hw": 240,
+          "hd": 30,
+          "h": 260
+        }
+      ],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
     "objectives": null,
     "grade": null,
     "holds": [
@@ -125364,7 +125396,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
                 "z": 780
               },
               {
-                "x": 4100,
+                "x": 3980,
                 "z": 760
               }
             ],
@@ -125384,7 +125416,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
                 "z": 900
               },
               {
-                "x": 4100,
+                "x": 3980,
                 "z": 800
               }
             ],
@@ -125404,7 +125436,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
                 "z": 840
               },
               {
-                "x": 4100,
+                "x": 3980,
                 "z": 780
               }
             ],

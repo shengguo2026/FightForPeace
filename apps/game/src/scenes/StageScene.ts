@@ -626,8 +626,9 @@ export class StageScene extends Phaser.Scene {
     this.boss = this.arena.bossView(snap.encounter, current, snap.frame);
     this.inArena = snap.encounter !== null;
     // M36b: the cargo groups' solid surfaces and the utility carts are drawn by the district view.
+    const truck = snap.m36?.district.crew?.truck;
     this.districtSurfaces = new Set(
-      (snap.m36?.district.cargo ?? []).flatMap((c) =>
+      [...(snap.m36?.district.cargo ?? []), ...(truck ? [truck] : [])].flatMap((c) =>
         snap.environment.surfaces
           .filter(
             (sf) =>
