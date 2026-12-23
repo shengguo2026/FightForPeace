@@ -1104,3 +1104,15 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the automatic's planned display name "Compact Automatic" contains the sponsor's name the Stage 6 line lint guards.
 - **Fix:** shown as *Short Automatic* (短型自动武器, Kurze Automatikwaffe); the data id stays `compact-auto`.
 - **Rule:** check new display names against the spoiler lint before writing all three languages.
+
+### AK5 · A state picture can carry an extra copy of an item the game also drops
+
+- **What happened:** Guo saw two cart doors: the door-off cart picture (VEH-S6-CART-STATES cell 1) draws the removed door lying beside the cart, and the game drops the door as an item too. The held door was drawn on the staff poses, so it looked like a staff.
+- **Fix:** a cart without its door uses cell 3 (no door anywhere); the cart door and polymer panel are carried as their own pictures (`PROP_ONLY`).
+- **Rule:** before showing a state cell, check that nothing in it is also a separate game object; a flat item is not carried on a pole pose.
+
+### AK6 · A step that opens later must look locked
+
+- **What happened:** in Guo's test the *Keep the Current* lever looked ready, but solo it opens only after step 1, so holding **J** there did nothing (or grabbed someone).
+- **Fix:** locked steps draw a grey ring and say what must come first.
+- **Rule:** an objective that ignores input must say why on screen.

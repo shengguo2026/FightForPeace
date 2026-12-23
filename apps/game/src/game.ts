@@ -64,6 +64,8 @@ import {
   carryingObjective,
   holdSpots,
   ARENAS,
+  CurrentResult,
+  m36HoldOpen,
   fxToPixels,
   m34ChannelSpot,
   m34Hint,
@@ -83,6 +85,8 @@ export const INTERCEPT = 'marek-intercept';
 export const MAREK_ROOM = 'boss-marek';
 /** Frames the intercept's result stays on screen before Marek's room opens. */
 const CHAIN_FRAMES = 150;
+/** M36b: how far behind a cart (px of depth, fixed point) its picture covers a person. */
+const CART_COVER = 180 * 256;
 /** M34c Lab: the two rooms of *The Roadmaster Stopped*. */
 const ROADMASTER_ROOMS = ['lab-m34-roadmaster', 'lab-m34-roadmaster-end'] as const;
 /** M34b: the two bike sections the Lab chains (the second follows the first, §10.1). */
@@ -634,7 +638,30 @@ export class GameSession {
           ? { x: it.x, z: it.z }
           : null;
       })(),
+      waiting: this.m36Waiting(),
     };
+  }
+
+  /** M36b: the *Keep the Current* holds that are locked now, with the line that says why. */
+  private m36Waiting(): Map<number, string> | undefined {
+    const w = this.world;
+    const a = w.encounter ? ARENAS[w.encounter.arena] : undefined;
+    if (!w.m36 || !w.m34 || !a?.holds) return undefined;
+    const out = new Map<number, string>();
+    const base = a.convoy?.repairs.length ?? 0;
+    a.holds.forEach((h, i) => {
+      const target = base + i;
+      if (w.m34!.targets[target]?.state === 2 || m36HoldOpen(w, target) !== false) return;
+      out.set(
+        target,
+        w.m36!.result !== CurrentResult.Open || h.kind === 'isolate'
+          ? 'm36b.step.closed'
+          : h.step === 3
+            ? 'm36b.step.after12'
+            : 'm36b.step.after1',
+      );
+    });
+    return out;
   }
 
   /** M36b: the Stage 6 district state, Collateral Care and the Lab's cart hints. */
@@ -654,6 +681,18 @@ export class GameSession {
           z: f.z,
           cart: f.state === MoveState.Channel ? -1 : cartInReach(w, f),
         })),
+      behind: district.carts.map((c) => {
+        const b = w.environment.breakables[c.breakable];
+        if (!b) return false;
+        // Someone whose body the cart's picture covers (Guo 2026-12-23: a hero fighting
+        // behind the cart could not be seen).
+        const covered = (x: number, z: number) =>
+          z < b.z - b.hd && z > b.z - b.hd - CART_COVER && Math.abs(x - b.x) < b.hw + fx(40);
+        return (
+          w.bodies.some((f) => !f.ko && covered(f.x, f.z)) ||
+          w.m36!.people.some((p) => covered(p.x, p.z))
+        );
+      }),
     };
   }
 

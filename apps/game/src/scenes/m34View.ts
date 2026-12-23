@@ -34,6 +34,11 @@ export interface M34Snapshot {
   hints: readonly { x: number; z: number; hint: number; carrying: boolean }[];
   /** The relief parcel while it lies loose on the floor (px), else null. */
   parcel: { x: number; z: number } | null;
+  /**
+   * M36b: holds that cannot be worked yet or any more (*Keep the Current* steps in order),
+   * by target, with the line that says why (Guo 2026-12-23: a locked lever looked ready).
+   */
+  waiting?: ReadonlyMap<number, string>;
 }
 
 /** Picture heights on screen (px): one adult is 296 px. */
@@ -263,6 +268,14 @@ export class M34View {
         if (done) {
           // A finished hold says so once, quietly (Completed never reopens).
           if (!sp.fallback || tg.fallback) label(x, z + 30, 'm34.hold.done', '#9a9a9a', 14);
+          continue;
+        }
+        const wait = m.waiting?.get(sp.target);
+        if (wait) {
+          g.lineStyle(2, 0x9a9a9a, 0.6);
+          g.strokeEllipse(x, z, 150, 44);
+          label(x, z + 56, `m34.hold.${tg.kind}`, '#b8b8b8', 15);
+          label(x, z + 78, wait, '#ffb3a3', 14);
           continue;
         }
         const need = this.need(arena, sp, nRepairs);

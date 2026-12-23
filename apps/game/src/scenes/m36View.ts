@@ -38,6 +38,8 @@ export interface M36Snapshot {
   markersHidden: boolean;
   /** Lab hints over each hero: a cart within reach (its index) or -1. */
   carts: readonly { x: number; z: number; cart: number }[];
+  /** Per cart: someone stands behind it, so its picture turns see-through. */
+  behind: readonly boolean[];
 }
 
 const EVENT_WORDS: Partial<Record<number, string>> = {
@@ -352,22 +354,19 @@ export class M36View {
         const x = px(b.x);
         const z = px(b.z) + px(b.hd);
         const id = 1400 + i;
-        const moving =
-          cart.pusher !== 0 &&
-          !cart.braked &&
-          s.log.kind === M36Event.CartMoved &&
-          s.log.a === i &&
-          !cart.damaged;
-        const ok = moving
-          ? this.place(id, 'vehicle.s6-cart.drive', Math.floor(frame / 6) % 4, x, z)
-          : this.place(
-              id,
-              'vehicle.s6-cart.states',
-              cart.damaged ? 2 : cart.braked && cart.pusher !== 0 ? 3 : cart.door ? 0 : 1,
-              x,
-              z,
-            );
+        // The states sheet only (Guo 2026-12-23): cell 1 also draws the removed door lying on
+        // the floor, which doubled the door that drops as an item, so a cart without its door
+        // shows cell 3 (no door anywhere); the drive loop has a driver at the wheel, wrong for
+        // a cart a hero pushes. Damaged: cell 2.
+        const ok = this.place(
+          id,
+          'vehicle.s6-cart.states',
+          cart.damaged ? 2 : cart.door ? 0 : 3,
+          x,
+          z,
+        );
         put(id, ok);
+        this.sprites.get(id)?.setAlpha(m.behind[i] ? 0.45 : 1);
         if (!ok) {
           g.fillStyle(cart.damaged ? 0x7a6a5a : 0xe6ece6, 1);
           g.fillRect(x - px(b.hw), z - 150, px(b.hw) * 2, 150);

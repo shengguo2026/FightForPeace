@@ -294,8 +294,10 @@ const HERO_STANCE: Record<string, Record<string, { sheet: string; cell: number; 
 /**
  * M28: weapons no hero pose sheet shows: drawn in hand over the plain poses (heldProp).
  * Garran's Quarry Hookstaff was one until its hero sheets arrived (2026-11-25).
+ * M36b: the cart door and the polymer panel are flat boards, not poles (Guo 2026-12-23: the
+ * held cart door looked like a staff): carried flat in front on the plain poses.
  */
-const PROP_ONLY = new Set<string>();
+const PROP_ONLY = new Set<string>(['cart-door', 'polymer-panel']);
 
 /** M22: the ready stance a hero holds a Stage 2 weapon in (idle and walking). */
 const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string }> = {
@@ -451,6 +453,27 @@ const S4_FOOD_HELD: Record<string, HeldProp> = {
 };
 
 const S2_HELD: Record<string, HeldProp> = {
+  // M36b: the flat Stage 6 throwables (prop.s6-throwables: 1 polymer panel, 4 cart door).
+  'cart-door': {
+    sheet: 'prop.s6-throwables',
+    cell: 4,
+    scale: 1.3,
+    angle: -0.2,
+    dx: 40,
+    dy: 150,
+    ox: 0.5,
+    oy: 0.854,
+  },
+  'polymer-panel': {
+    sheet: 'prop.s6-throwables',
+    cell: 1,
+    scale: 1.2,
+    angle: 0,
+    dx: 40,
+    dy: 160,
+    ox: 0.5,
+    oy: 0.87,
+  },
   // M33a: the Custody Arsenal pictures (prop.rw-tools: 0 hook, 3 baton) for a hero without
   // the hookstaff or baton sheets.
   'mooring-hook': {

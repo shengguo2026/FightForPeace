@@ -64,7 +64,12 @@ function sheetOf(f: ReturnType<typeof lin>, frame = 0): string {
 describe('M33c Lin Lan everywhere (decision 5: the coverage check)', () => {
   // Provisions are carried in hand over the plain poses by every hero (FOOD_GRIP, by design);
   // every other pickup is drawn on a sheet of Lin's own.
-  const HELD = WEAPONS.map((w, i) => ({ w, i })).filter(({ w }) => w.class !== 'provision');
+  // M36b (Guo 2026-12-23): the flat cart door and polymer panel are carried as their own
+  // pictures by every hero (a staff pose made the door look like a staff).
+  const FLAT = new Set(['cart-door', 'polymer-panel']);
+  const HELD = WEAPONS.map((w, i) => ({ w, i })).filter(
+    ({ w }) => w.class !== 'provision' && !FLAT.has(w.id),
+  );
 
   test('every weapon id in packages/data/weapons has Lin’s own stance and walk, no picture over her idle', () => {
     pick.setOutfit('base');
