@@ -114,16 +114,16 @@ describe('M36c data', () => {
     expect(CORRIDORS.some((c) => c.id === 'pursuit-s6' && !!c.s6)).toBe(true);
   });
 
-  test('every room runs at every difficulty, solo and co-op, deterministically', () => {
-    for (const r of ROOMS)
-      for (const d of DIFFS)
-        for (const heroes of [['mountain'], ['mountain', 'river']]) {
-          const a = lab(r, heroes, { difficulty: d });
-          const b = lab(r, heroes, { difficulty: d });
-          idle(a, 400);
-          idle(b, 400);
-          expect(hashWorld(a)).toBe(hashWorld(b));
-        }
+  // One test per room (all ten in one overran the 5 s limit on CI).
+  test.each(ROOMS)('%s runs at every difficulty, solo and co-op, deterministically', (r) => {
+    for (const d of DIFFS)
+      for (const heroes of [['mountain'], ['mountain', 'river']]) {
+        const a = lab(r, heroes, { difficulty: d });
+        const b = lab(r, heroes, { difficulty: d });
+        idle(a, 400);
+        idle(b, 400);
+        expect(hashWorld(a)).toBe(hashWorld(b));
+      }
   });
 });
 
