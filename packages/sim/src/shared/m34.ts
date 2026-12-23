@@ -170,6 +170,8 @@ const HOLD_KIND: Record<string, number> = {
   switch: HoldKind.Switch,
   lever: HoldKind.Lever,
   isolate: HoldKind.Isolate,
+  clamp: HoldKind.Clamp,
+  release: HoldKind.Release,
 };
 
 function target(kind: number): TargetRec {
@@ -340,7 +342,9 @@ function holdOpen(world: World, f: Fighter, i: number): boolean {
   }
   if (t.kind === HoldKind.Lights && s.lights) return false;
   // M36b: the *Keep the Current* steps open in order (and close once the branch has a result).
-  if (world.m36 && m36HoldOpen(world, i) === false) return false;
+  if (world.m36 && m36HoldOpen(world, i, f) === false) return false;
+  // M36c: the disposal clamp takes only the heavy gun (both hands on it).
+  if (t.kind === HoldKind.Clamp) return true;
   return !carryingObjective(world, f);
 }
 
@@ -510,7 +514,7 @@ export function stepM34Hold(world: World, f: Fighter, input: FrameInput): void {
     m34Log(world, M34Event.Delivered, i, f.id);
   }
   m34Log(world, M34Event.HoldDone, i, f.id);
-  if (world.m36) m36HoldDone(world, i);
+  if (world.m36) m36HoldDone(world, i, f);
   stop();
 }
 

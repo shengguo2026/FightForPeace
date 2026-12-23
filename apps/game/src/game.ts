@@ -75,14 +75,20 @@ import {
   districtOf,
   m36ChannelSpot,
   markersHidden,
+  loadInReach,
+  yardState,
+  stationInReach,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
-import type { M36Snapshot } from './scenes/m36View';
+import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 /** M19: Marek's mounted intercept and the greenhouse room it leads into. */
 export const INTERCEPT = 'marek-intercept';
 export const MAREK_ROOM = 'boss-marek';
+/** M36c Lab: the courier pursuit and the Yard it leads into. */
+export const S6_PURSUIT = 'pursuit-s6';
+export const S6_YARD = 'lab-m36-pursuit';
 /** Frames the intercept's result stays on screen before Marek's room opens. */
 const CHAIN_FRAMES = 150;
 /** M36b: how far behind a cart (px of depth, fixed point) its picture covers a person. */
@@ -336,7 +342,15 @@ export class GameSession {
     beat = 0,
     extra: Pick<
       WorldOptions,
-      'loadouts' | 'cheats' | 'heroes' | 'steeringAssist' | 'intercept' | 'aids' | 'bikes'
+      | 'loadouts'
+      | 'cheats'
+      | 'heroes'
+      | 'steeringAssist'
+      | 'intercept'
+      | 'aids'
+      | 'bikes'
+      | 'escorts'
+      | 'yardDenied'
     > = {},
     seed = this.seed,
   ): void {
@@ -412,6 +426,7 @@ export class GameSession {
     }
     if (!paused) this.alpha = alpha;
     this.chainIntercept();
+    this.chainYard();
     this.chainBikes();
     this.chainRoadmaster();
     this.noteBeat();
@@ -450,6 +465,26 @@ export class GameSession {
     const cheats = this.world.cheats;
     this.startArena(MAREK_ROOM, difficulty, 0, {
       intercept: p.marek,
+      cheats: { hero: [cheats.hero[0] ?? 0, cheats.hero[1] ?? 0], session: cheats.session },
+    });
+  }
+
+  /**
+   * M36c Lab: *The Courier Pursuit* leads into the Yard (lab-m36-pursuit) with what the ride
+   * left: `yard_preparation_denied` and the escorts that got away (they take their formation
+   * slots; a stopped escort is absent). Local play only.
+   */
+  private chainYard(): void {
+    if (this.world.run) return;
+    const p = this.world.pursuit;
+    if (!p?.s6 || CORRIDORS[p.corridor]?.id !== S6_PURSUIT) return;
+    if (p.phase !== PursuitPhase.Complete || this.world.frame - p.phaseFrame < CHAIN_FRAMES) return;
+    const y = yardState(p);
+    const difficulty = DIFFICULTIES[p.difficulty]?.id ?? 'medium';
+    const cheats = this.world.cheats;
+    this.startArena(S6_YARD, difficulty, 0, {
+      escorts: y.escorts,
+      ...(y.yardDenied ? { yardDenied: true } : {}),
       cheats: { hero: [cheats.hero[0] ?? 0, cheats.hero[1] ?? 0], session: cheats.session },
     });
   }
@@ -693,6 +728,35 @@ export class GameSession {
           w.m36!.people.some((p) => covered(p.x, p.z))
         );
       }),
+      crew: this.m36Crew(),
+    };
+  }
+
+  /** M36c: the crew room's stations, reserves, jobs and the Lab hints over each hero. */
+  private m36Crew(): M36CrewSnapshot | null {
+    const w = this.world;
+    const crew = w.m36?.crew;
+    if (!crew) return null;
+    const at = (id: number) => w.bodies.find((b) => b.id === id);
+    return {
+      stations: w.shared?.stations ?? [],
+      busy: w.shared?.robotBusy ?? 0,
+      reserves: crew.reserves.flatMap((id) => {
+        const b = at(id);
+        return b ? [{ x: b.x, z: b.z }] : [];
+      }),
+      jobs: crew.jobs.flatMap((j) => {
+        const b = at(j.actor);
+        return b && j.at ? [{ x: b.x, z: b.z, kind: j.kind }] : [];
+      }),
+      hints: w.bodies
+        .filter((f) => f.team === 'hero' && !f.ko && !w.run)
+        .map((f) => ({
+          x: f.x,
+          z: f.z,
+          hint: stationInReach(w, f) >= 0 ? 'station' : loadInReach(w, f) >= 0 ? 'load' : null,
+        })),
+      breach: crew.breach >= 0,
     };
   }
 

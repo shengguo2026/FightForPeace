@@ -9,6 +9,7 @@
 import type { ByteWriter } from '../state/encode';
 import type { World } from '../world/types';
 import { type S6Record, newS6Record, packS6Record } from '../objectives/s6ledger';
+import { type CrewState, encodeCrew } from './m36crew';
 
 /** A corridor group's phases (plan decision 1). Numbers are encoded; never renumber. */
 export const CorridorPhase = {
@@ -74,6 +75,63 @@ export const M36Event = {
   IsolationUsed: 20,
   /** The co-op budget gave a later channel its bounded extension after a down (a: channel). */
   Extension: 21,
+  // --- M36c: the crew (a: slot or index, b: fighter id) ---
+  /** A crew job was offered (a: JobKind, b: actor). */
+  JobStart: 22,
+  /** A load was picked up or resumed: the Striker carries it (a: load slot, b: carrier). */
+  LoadCarried: 23,
+  /** A carried load dropped at its fixed marker (a: load slot). */
+  LoadDropped: 24,
+  /** A load was secured in the extraction truck (a: load slot, b: carrier). */
+  LoadVehicle: 25,
+  /** The custody confirmation recovered every moved load. */
+  LoadsRecovered: 26,
+  /** A hero tried to take a load: heroes never carry one (a: load slot, b: hero). */
+  LoadRefused: 27,
+  /** The last hostile fell: the truck is immobilized. */
+  TruckImmobilized: 28,
+  /** The interior boundary refused a hero holding the heavy gun (b: hero). */
+  GunRefused: 29,
+  /** The heavy gun was surrendered at the disposal clamp (b: hero). */
+  GunClamped: 30,
+  /** Tieniu was requested at a station (a: station, b: hero). */
+  StationRequested: 31,
+  /** Tieniu's approach was disrupted (a: station, b: hostile). */
+  StationDisrupted: 32,
+  /** The cooldown ended: one retry is open (a: station). */
+  StationRetry: 33,
+  /** Tieniu's intervention is active (a: station). */
+  StationActive: 34,
+  /** The intervention ended (a: station). */
+  StationConsumed: 35,
+  /** A request was refused: busy, used, or held by the Breacher (a: station, b: hero). */
+  StationRefused: 36,
+  /** An evacuation area was cleared (a: area slot). */
+  AreaCleared: 37,
+  /** A hostile held a cleared area past its warning: the emergency reroute (a: area slot). */
+  Reroute: 38,
+  /** A civilian robot left its rack (a: robot slot, b: hero). */
+  RobotReleased: 39,
+  RobotSaved: 40,
+  /** A hostile held a robot's route to its end: it stopped safely (a: robot slot). */
+  RobotStopped: 41,
+  /** Every Helping Hand: all three saved (the history alcove opens). */
+  RobotsProtected: 42,
+  RobotsLosses: 43,
+  /** The courier placed the jammer (b: courier). */
+  JammerPlaced: 44,
+  /** The courier was captured and handed over the device: the Concourse lead (b: courier). */
+  DeviceHandover: 45,
+  /** The Recovery Specialist picked up a dropped firearm (a: item, b: specialist). */
+  FirearmRecovered: 46,
+  /** The Recovery Specialist restarted a broken rig (a: device, b: specialist). */
+  RigRestarted: 47,
+  /** The Breacher took a barrier or unused station (a: breach slot, b: Breacher). */
+  BreachTaken: 48,
+  /** The Breacher fell: the target is free again (a: breach slot). */
+  BreachReleased: 49,
+  /** A crew job's channel was interrupted (a: JobKind, b: target). */
+  JobInterrupted: 50,
 } as const;
 
 export interface CorridorRec {
@@ -131,6 +189,8 @@ export interface M36State {
   /** The frame the last district channel's warning began (warning spacing). */
   lastWarn: number;
   log: M36Log;
+  /** M36c: the crew systems (null: the room has no crew; nothing is encoded). */
+  crew: CrewState | null;
 }
 
 export function newM36(): M36State {
@@ -147,6 +207,7 @@ export function newM36(): M36State {
     extUntil: 0,
     lastWarn: -100000,
     log: { kind: 0, frame: 0, a: 0, b: 0 },
+    crew: null,
   };
 }
 
@@ -185,4 +246,5 @@ export function encodeM36(w: ByteWriter, world: World): void {
   for (const v of [s.shots, s.extChannel, s.extUntil, s.lastWarn]) w.i32(v);
   w.u8(s.log.kind);
   for (const v of [s.log.frame, s.log.a, s.log.b]) w.i32(v);
+  if (s.crew) encodeCrew(w, s.crew);
 }

@@ -1,0 +1,76 @@
+# The courier (Stage 6 spec §9, §10.1, M36c plan decisions 3 and 4): messy dyed-brown hair, a
+# black riding jacket with olive shoulder panels and the chest pouch with the device. In the
+# pursuit he is a corridor rider that can never be defeated (`pursuit-s6`). On foot at the
+# Solar Yard he joins the attackers: a shove, a low kick, a ducking dodge and a scrappy hook.
+# Unless the pressure record denied it, he places the jammer first. At Resolve 0 he is
+# captured and hands over the device (ENM-COURIER-HIT 4), which gives the Concourse lead.
+# M36c Combat Lab candidates.
+id: courier
+name: The Courier
+bodyWidth: 64
+actions:
+  - id: courier-shove
+    name: Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 10 }
+    hitbox: { x: 20, w: 100, y: 120, h: 130, depth: 32 }
+    damage: 26
+    reaction: { kind: knockback, hitstun: 16, push: 10 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: courier-low-kick
+    name: Quick Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 18, blockstun: 10 }
+    hitbox: { x: 15, w: 110, y: 0, h: 80, depth: 30 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 8, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: courier-hook
+    name: Scrappy Hook
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 24, blockstun: 12 }
+    hitbox: { x: 20, w: 110, y: 150, h: 100, depth: 32 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 20, push: 7 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: courier-duck
+    name: Duck Away
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 2, active: 1, recovery: 18 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: []
+    note: 'A retreat with no invulnerability.'
+    moves:
+      - { from: 1, to: 14, forward: -5 }
+
+profile:
+  role: flanker
+  health: 260
+  walk: { x: 4, z: 2.6 }
+  perception: 6
+  ring: 360
+  defense: { tier: basic, evade: { every: 3, of: 1, action: courier-duck } }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: courier-shove, threat: 10, cooldown: 90 }
+    - { action: courier-low-kick, threat: 12, cooldown: 120 }
+    - { action: courier-hook, threat: 14, cooldown: 180, minDifficulty: medium }

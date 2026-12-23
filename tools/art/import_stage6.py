@@ -7,6 +7,7 @@ Usage (from the repository root, with the pictures repository checked out beside
 
     python3 tools/art/import_stage6.py ../pictures/FightForPeace [--lineup=docs/art/m36a-lineup.png]
     python3 tools/art/import_stage6.py ../pictures/FightForPeace --m36b [--lineup=docs/art/m36b-lineup.png]
+    python3 tools/art/import_stage6.py ../pictures/FightForPeace --m36c [--lineup=docs/art/m36c-lineup.png]
 
 What it does (codex_prompts_stage6.md Part A, the approved "Use" files of APPROVED_VARIANTS.md):
   * Hollis Brandt idle (`enemy.brandt.sheet.idle`, made in Google Flow: measured again, AD1),
@@ -45,6 +46,21 @@ scale check"): the district systems' art (batches B2, B5, B7, B8, B9):
     never drawn with the broken prop beside it.
 --lineup with --m36b writes the M36b line-up instead (every look's idle beside its automatic,
 the district people, the vehicles against the cart, the B8 props and the pickups at hand height).
+
+M36c (`--m36c`, plan docs/superpowers/plans/2026-12-16-m36c-stage6-crew-team-and-robots.md,
+"Phase A scale check"): the crew, the retrieval team, the courier and the robots (batches B4, B6):
+  * every role's 3 x 2 sheets (`enemy.<kit>.sheet.<sheet>`) at its A3 idle's scale, each checked
+    against the idle (the standing or first cell, 1.0 +/- 3 %; printed, and refitted only beyond);
+  * the mounted 2 x 2 sheets (`enemy.striker.sheet.mount-ride`, `-screen`, `enemy.courier.sheet.
+    mount-ride`, `-evade`) at 75 %, drawn like the other mounted sheets (the hero bike rider);
+  * Tieniu's actions and states (`robot.tieniu.actions`, `.states`) at the drive loop's scale
+    (STATES was fitted to the drive; ACTIONS is drawn 454 px long against 519, so x 1.14), and
+    the three civilian robots' loops (`robot.crawler.loop`, `robot.lifter.loop`,
+    `robot.carrier.loop`) and their stopped views (`robot.stopped`), fitted to shin, waist and
+    knee height.
+--lineup with --m36c writes the M36c line-up (each role's idle beside a cell of every sheet,
+the courier and an escort against the hero bike rider, the loads in the Striker's hands,
+Tieniu's views against his drive loop, the robots against the knee, hip and shin lines).
 
 Other manifest entries are kept. Record fixes in size_fixes.py (applied last). Requires Pillow.
 """
@@ -381,6 +397,150 @@ def lineup_m36b(assets: dict, out: Path) -> None:
     print(f"line-up: {out} ({img.width}x{img.height})")
 
 
+# M36c: kit -> (folder, file prefix, 3 x 2 sheets at the idle's scale, mounted 2 x 2 sheets).
+ROLES: dict[str, tuple[str, str, list[str], list[str]]] = {
+    "striker": ("striker", "ENM-STRIKER", ["ATTACK", "HIT", "WALK", "FLEE", "CARRY", "CARRY-WALK"], ["RIDE", "SCREEN"]),
+    "retshield": ("retshield", "ENM-RETSHLD", ["ATTACK", "GUARD", "HIT", "WALK", "FLEE"], []),
+    "hijacktech": ("hijacktech", "ENM-HIJACK", ["ATTACK", "CHANNEL", "HIT", "WALK", "FLEE"], []),
+    "gunner": ("gunner", "ENM-GUNNER", ["ATTACK", "AUTO", "MELEE", "HIT", "WALK", "FLEE"], []),
+    "recspec": ("recspec", "ENM-RECSPEC", ["ATTACK", "RECOVER", "HIT", "WALK", "FLEE"], []),
+    "breacher": ("breacher", "ENM-BREACHER", ["ATTACK", "CHANNEL", "HIT", "WALK", "FLEE"], []),
+    "courier": ("courier", "ENM-COURIER", ["ATTACK", "HIT", "WALK"], ["RIDE", "EVADE"]),
+}
+ROLE_MOUNT = {"RIDE": "mount-ride", "SCREEN": "mount-screen", "EVADE": "mount-evade"}
+# The standing (or first upright) cell of each sheet the scale check reads.
+CHECK_CELL = {"ATTACK": 0, "AUTO": 0, "MELEE": 4, "GUARD": 0, "CHANNEL": 0, "RECOVER": 5, "HIT": 0, "WALK": 0, "FLEE": 0, "CARRY": 2, "CARRY-WALK": 0}
+# Tieniu: (key, source, scale relative to the drive loop's).
+TIENIU = [
+    ("robot.tieniu.actions", "vehicles/VEH-S6-TIENIU-ACTIONS.png", 519 / 454),
+    ("robot.tieniu.states", "vehicles/VEH-S6-TIENIU-STATES.png", 1.0),
+]
+# The civilian robots: (key, source, target drawn height px: shin, waist, knee).
+ROBOTS = [
+    ("robot.crawler.loop", "vehicles/VEH-S6-CRAWLER-LOOP.png", round(0.22 * MOUNTAIN_IDLE)),
+    ("robot.lifter.loop", "vehicles/VEH-S6-LIFTER-LOOP.png", round(0.52 * MOUNTAIN_IDLE)),
+    ("robot.carrier.loop", "vehicles/VEH-S6-CARRIER-LOOP.png", round(0.28 * MOUNTAIN_IDLE)),
+]
+STOPPED = ("robot.stopped", "vehicles/VEH-S6-ROBOTS-STOPPED.png")
+STOPPED_LOOP = ["robot.crawler.loop", "robot.lifter.loop", "robot.carrier.loop", "robot.lifter.loop"]
+# The surveillance load (PROP-S6-CARGO cell 4) drawn at the case in the Striker's hands
+# (ENM-STRIKER-CARRY): the renderer's LOAD_SCALE.
+LOAD_SCALE = 0.42
+
+
+def import_m36c(base: Path, assets: dict) -> list[str]:
+    prov = import_stage2.provenance
+    missing: list[str] = []
+    for kit, (folder, prefix, sheets, mounts) in ROLES.items():
+        idle_key = f"enemy.{kit}.sheet.idle"
+        idle = stand_height(assets, idle_key)
+        scale = assets[idle_key]["sheet"].get("scale", 1)
+        for suffix in sheets:
+            rel = f"enemies/{folder}/{prefix}-{suffix}.png"
+            if not (base / rel).exists():
+                missing.append(rel)
+                continue
+            key = f"enemy.{kit}.sheet.{suffix.lower()}"
+            e = import_art.convert(base / rel, name_of(key))
+            cell = CHECK_CELL.get(suffix, 0)
+            ratio = height(e, cell) * scale / idle
+            # Every B4 sheet was drawn to its anchor's figure size (feet on y=471, 380-400 px), so
+            # all share the idle's scale (W2); the ratio is printed for the line-up check. Only the
+            # upright cells (walk, carry) must read 1.0 +/- 3 %; crouches and leans read lower.
+            e["sheet"]["scale"] = scale
+            note = "" if abs(ratio - 1) <= 0.03 else " (not upright: compare in the line-up)"
+            print(f"{key}: cell {cell} at the idle's scale {ratio:.3f} x idle{note}")
+            assets[key] = prov(e, rel)
+        for suffix in mounts:
+            rel = f"enemies/{folder}/{prefix}-{suffix}.png"
+            if not (base / rel).exists():
+                missing.append(rel)
+                continue
+            key = f"enemy.{kit}.sheet.{ROLE_MOUNT[suffix]}"
+            assets[key] = prov(import_stage2.grid_sheet(base / rel, name_of(key), 2, 2, False), rel, edits="75 %")
+    drive = assets[VEHICLES[1][0]]["sheet"].get("scale", 1)
+    for key, rel, k in TIENIU:
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        e = import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 2, 2, False)
+        e["sheet"]["scale"] = round(drive * k, 3)
+        assets[key] = prov(e, rel, tool="Google Flow", edits="keyed and fitted by Claude; 75 %")
+    for key, rel, target in ROBOTS:
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        e = import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 2, 2, False)
+        e["sheet"]["scale"] = fit(e, 0, target)
+        print(f"{key}: fitted to {target} px tall -> scale {e['sheet']['scale']}")
+        assets[key] = prov(e, rel, tool="Google Flow", edits="keyed and fitted by Claude; 75 %")
+    key, rel = STOPPED
+    if (base / rel).exists():
+        e = import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 2, 2, False)
+        # Each stopped view was drawn at its own loop sheet's scale (crawler, lifter, carrier;
+        # the arm at the lifter's): the renderer draws cell c at STOPPED_LOOP[c]'s scale.
+        e["sheet"]["scale"] = 1
+        assets[key] = prov(e, rel, tool="Google Flow", edits="keyed and fitted by Claude; 75 %")
+    else:
+        missing.append(rel)
+    return missing
+
+
+def lineup_m36c(assets: dict, out: Path) -> None:
+    rows: list[list[tuple[str, Image.Image]]] = []
+    for kit, (_, _, sheets, _) in ROLES.items():
+        row = [(kit, drawn(assets, f"enemy.{kit}.sheet.idle"))]
+        for suffix in sheets:
+            k = f"enemy.{kit}.sheet.{suffix.lower()}"
+            if k in assets:
+                row.append((suffix.lower(), drawn(assets, k, CHECK_CELL.get(suffix, 0))))
+        rows.append(row)
+    ride = [("mtn bike", drawn(assets, "hero.mountain.s3.sheet.mount-ride"))] if "hero.mountain.s3.sheet.mount-ride" in assets else []
+    for k in ("enemy.courier.sheet.mount-ride", "enemy.courier.sheet.mount-evade", "enemy.striker.sheet.mount-ride", "enemy.striker.sheet.mount-screen"):
+        if k in assets:
+            ride.append((k.split(".")[1] + " " + k.split(".")[-1].replace("mount-", ""), drawn(assets, k)))
+    if "prop.s6-cargo" in assets and "enemy.striker.sheet.carry" in assets:
+        ride.append(("carry", drawn(assets, "enemy.striker.sheet.carry", 2)))
+        load = drawn(assets, "prop.s6-cargo", 4)
+        ride.append(("load", load.resize((round(load.width * LOAD_SCALE), round(load.height * LOAD_SCALE)), Image.Resampling.LANCZOS)))
+    rows.append(ride)
+    bots = [("tieniu drive", drawn(assets, VEHICLES[1][0]))]
+    for k, _, _ in TIENIU:
+        for c in range(4):
+            if k in assets:
+                bots.append((f"{k.split('.')[-1]} {c + 1}", drawn(assets, k, c)))
+    rows.append(bots)
+    robots = [(k.split(".")[1], drawn(assets, k)) for k, _, _ in ROBOTS if k in assets]
+    for c in range(4):
+        if STOPPED[0] not in assets or STOPPED_LOOP[c] not in assets:
+            continue
+        f = drawn(assets, STOPPED[0], c)
+        k = assets[STOPPED_LOOP[c]]["sheet"]["scale"]
+        robots.append((f"stopped {c + 1}", f.resize((max(1, round(f.width * k)), max(1, round(f.height * k))), Image.Resampling.LANCZOS)))
+    rows.append([("mountain", drawn(assets, "hero.mountain.s3.sheet.idle"))] + robots)
+    pad = 18
+    width = max(sum(f.width for _, f in r) + pad * (len(r) + 1) for r in rows)
+    heights = [max(f.height for _, f in r) + 70 for r in rows]
+    img = Image.new("RGB", (width, sum(heights) + 20), (236, 232, 222))
+    d = ImageDraw.Draw(img)
+    top = 10
+    for r, h in zip(rows, heights):
+        floor_y = top + h - 40
+        d.line([(0, floor_y), (width, floor_y)], fill=(90, 90, 90), width=2)
+        for frac, col in ((1.0, (200, 80, 60)), (0.52, (80, 120, 200)), (0.28, (80, 160, 120)), (0.22, (160, 120, 200))):
+            y = floor_y - round(MOUNTAIN_IDLE * frac)
+            d.line([(0, y), (width, y)], fill=col, width=1)
+        x = pad
+        for n, f in r:
+            img.paste(f, (x, floor_y - f.height), f)
+            d.text((x, floor_y + 6), f"{n} {f.height}", fill=(30, 30, 30))
+            x += f.width + pad
+        top += h
+    d.text((6, 2), "lines: 296 px idle (red), waist 0.52 (blue), knee 0.28 (green), shin 0.22 (violet)", fill=(30, 30, 30))
+    img.save(out)
+    print(f"line-up: {out} ({img.width}x{img.height})")
+
+
 def lineup(assets: dict, out: Path) -> None:
     cast: list[tuple[str, str]] = [
         ("Mountain", "hero.mountain.s3.sheet.idle"),
@@ -432,13 +592,14 @@ def main() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assets = manifest["assets"]
     m36b = "--m36b" in sys.argv
-    missing = import_m36b(base, assets) if m36b else import_anchors(base, assets)
+    m36c = "--m36c" in sys.argv
+    missing = import_m36c(base, assets) if m36c else import_m36b(base, assets) if m36b else import_anchors(base, assets)
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     subprocess.run(["npx", "prettier", "--write", str(MANIFEST)], cwd=ROOT, check=False, shell=sys.platform == "win32")
     if out:
-        (lineup_m36b if m36b else lineup)(manifest["assets"], Path(out))
+        (lineup_m36c if m36c else lineup_m36b if m36b else lineup)(manifest["assets"], Path(out))
     if missing:
         print("missing:", ", ".join(missing))
         raise SystemExit(1)

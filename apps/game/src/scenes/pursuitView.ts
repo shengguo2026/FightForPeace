@@ -17,6 +17,10 @@ import {
   mountedKit,
   responseRecord,
   roadAt,
+  atControl,
+  CourierRide,
+  EscortState,
+  yardState,
 } from '@ffp/sim';
 import { difficultyName, dt, heroName, t, type TextId } from '../text/i18n';
 import { type SfxCategory } from '@ffp/platform';
@@ -353,6 +357,7 @@ export class PursuitView {
       }
       this.callout(r.event, r.eventFrame, frame, x, top - 160);
     }
+    this.drawS6(p, frame);
     this.drawHud(p, heroes, frame, cheatAssisted, infiniteMeter, inRun);
     this.words.end();
     this.hudWords.end();
@@ -474,6 +479,83 @@ export class PursuitView {
   }
 
   /** A bike: wheels, frame and seat, lying flat after a crash. Height `y` lifts a hop. */
+  /**
+   * M36c (Stage 6 §9): the courier pursuit: each gate's span on the road with its name, the
+   * service control post (the fallback walkway), the courier (greybox when his sheets are
+   * missing) with his name and state, and the HUD lines: the pressure on him and the escorts
+   * that got away. Reads the simulation only.
+   */
+  private drawS6(p: Pursuit, frame: number): void {
+    const s = p.s6;
+    const c = CORRIDORS[p.corridor]!;
+    const d = c.s6;
+    if (!s || !d) return;
+    const g = this.back;
+    d.gates.forEach((gate, i) => {
+      const from = px(gate.from);
+      const to = px(gate.to);
+      const road = roadAt(c, gate.from);
+      const earned = s.pressure.gates[gate.gate] !== 0;
+      g.lineStyle(4, earned ? 0x7dffa8 : 0xffb020, 0.7);
+      for (const x of [from, to]) g.lineBetween(x, px(road.top), x, px(road.bottom));
+      this.words.put(
+        from + 20,
+        px(road.top) - 40,
+        t(`m36c.ride.gate.${gate.gate}` as TextId),
+        18,
+        earned ? '#9be8b0' : '#ffd27a',
+      );
+      // The service control post at the road's edge.
+      const cx = px(gate.control);
+      const top = px(roadAt(c, gate.control).top);
+      g.fillStyle(earned ? 0x4a7a5a : 0x8c9aa6, 1);
+      g.fillRect(cx - 10, top - 90, 20, 90);
+      g.fillStyle(0xffd27a, 1);
+      g.fillRect(cx - 18, top - 110, 36, 22);
+      const held = s.control[i] ?? 0;
+      if (held > 0) this.bar(this.front, cx - 60, top - 130, 120, 10, held, gate.need, 0xffd27a);
+    });
+    // The courier.
+    const x = px(s.x);
+    const z = px(s.z);
+    if (!this.mountArt.has('courier')) {
+      this.bike(x, z, 0, 0x3a4a6a, 0xd8c070, false);
+      this.front.fillStyle(0x2a2a3a, 1);
+      this.front.fillRect(x - 18, z - 120, 36, 72);
+    }
+    this.words.put(x, z - 190, t('m36c.ride.courier'), 18, '#ffd27a');
+    if (s.state === CourierRide.Evade && Math.floor(frame / 8) % 2 === 0)
+      this.words.put(x, z - 214, t('m36c.event.job-interrupted'), 14, '#ffb347');
+    for (const e of s.escorts) {
+      if (e.state !== EscortState.Riding) continue;
+      const r = p.enemies.find((x) => x.id === e.id);
+      if (r) this.words.put(px(r.x), px(r.z) - 212, t('m36c.ride.escort'), 15, '#ffb3a3');
+    }
+    // HUD: the pressure and the escorts; the hold prompt for an on-foot hero at a control.
+    const y = yardState(p);
+    const escaped = s.escorts.filter((e) => e.state === EscortState.Escaped).length;
+    this.hudWords.put(
+      VIEW_W / 2,
+      98,
+      t('m36c.ride.pressure', { n: String(y.count) }),
+      20,
+      '#ffe7a3',
+    );
+    if (escaped > 0)
+      this.hudWords.put(
+        VIEW_W / 2,
+        124,
+        t('m36c.ride.escorts', { n: String(escaped) }),
+        18,
+        '#ffb3a3',
+      );
+    if (s.pressure.yardDenied)
+      this.hudWords.put(VIEW_W / 2, 150, t('m36c.ride.denied'), 20, '#9be8b0');
+    for (const r of p.riders)
+      if (atControl(p, r.slot) >= 0)
+        this.words.put(px(r.x), px(r.z) - 260, t('m36c.ride.control'), 16, '#ffe7a3');
+  }
+
   private bike(x: number, z: number, y: number, color: number, mark: number, down: boolean): void {
     const b = this.back;
     const f = this.front;

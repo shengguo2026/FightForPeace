@@ -41,6 +41,8 @@ import {
   riderActionLength,
   runningAction,
   ARENAS,
+  crewJobNeed,
+  EscortState,
   CORRIDORS,
   mountOf,
   ROOMS,
@@ -60,6 +62,9 @@ import {
   SpritePicker,
   m33View,
   m34View,
+  m36CrewView,
+  s6CourierCell,
+  s6EscortCell,
   gangRiders,
   heroDrawScale,
   workerFlip,
@@ -577,6 +582,16 @@ export class StageScene extends Phaser.Scene {
         snap.objectives?.defs,
       ),
     );
+    // M36c: the crew's jobs, carried loads and the heavy gun's holder pick their poses.
+    const crewDef = snap.encounter ? ARENAS[snap.encounter.arena]?.district?.crew : undefined;
+    this.picker.setM36(
+      m36CrewView(
+        snap.m36?.state,
+        (kind, target) => (crewDef ? crewJobNeed(crewDef, kind, target) : 1),
+        snap.objectives?.state,
+        snap.objectives?.defs,
+      ),
+    );
     this.picker.setRiders(gangRiders(current, snap.frame, snap.shared?.log));
     const art = this.arena.hasStage2Backdrop();
     this.labFloor.setVisible(
@@ -867,15 +882,32 @@ export class StageScene extends Phaser.Scene {
         sp?.setDepth(2);
       }
     }
+    // M36c: the courier pursuit's escorts are Strikers on bikes; the courier rides ahead.
+    const s6 = p.s6;
+    const s6def = CORRIDORS[p.corridor]?.s6;
     for (const e of p.enemies) {
       const gallop = this.assets.sheet(`enemy.${raider}.sheet.mount-gallop`) !== undefined;
+      const escort = s6 ? s6.escorts.findIndex((x) => x.id === e.id) : -1;
       const pick =
-        horse && !e.boss
-          ? raiderHorseCell({ ...e, frame: snap.frame, gallop }, raider)
-          : enemyMountCell(e);
+        escort >= 0
+          ? s6EscortCell(
+              { ...e, frame: snap.frame },
+              s6!.escorts[escort]!.state === EscortState.Riding &&
+                snap.frame - s6!.escorts[escort]!.since < (s6def?.gates[escort]?.screen ?? 0),
+            )
+          : horse && !e.boss
+            ? raiderHorseCell({ ...e, frame: snap.frame, gallop }, raider)
+            : enemyMountCell(e);
       if (this.mountSprite(-1 - e.id, pick, fxToPixels(e.x), fxToPixels(e.z), scale)) {
         mountKeep.add(-1 - e.id);
         art.add(`e${e.id}`);
+      }
+    }
+    if (s6) {
+      const pick = s6CourierCell(s6.state, s6.pressure.count > 0, snap.frame);
+      if (this.mountSprite(-100000, pick, fxToPixels(s6.x), fxToPixels(s6.z), scale)) {
+        mountKeep.add(-100000);
+        art.add('courier');
       }
     }
     this.dropStale(this.mountSprites, mountKeep);

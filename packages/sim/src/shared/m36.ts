@@ -59,6 +59,14 @@ import {
   m36Log,
   newM36,
 } from './m36state';
+import {
+  crewHoldDone,
+  crewHoldOpen,
+  crewInteract,
+  crewObjectiveJobs,
+  setupCrew,
+  stepCrew,
+} from './m36crew';
 
 /** Frames between the warnings of two district channels (review 26 check 5). */
 export const WARN_SPACING = 90;
@@ -141,6 +149,8 @@ export function setupM36(world: World, opts: M36Options = {}): void {
   s.jammer = d.jammer >= 0;
   if (s.record.pressure.yardDenied) denyYard(world);
   placeFood(world, d.food);
+  // M36c: the crew, the retrieval team and the robot bay.
+  setupCrew(world, s, d);
 }
 
 /**
@@ -213,6 +223,8 @@ export function stepM36(world: World): void {
   }
   stepCurrent(world, s, d);
   stepExtension(world, s);
+  // M36c: reserves, crew jobs, loads, the heavy gun, the evacuation line, robots, the courier.
+  if (s.crew) stepCrew(world, s, d);
 }
 
 /** Moves (x, z) toward (tx, tz) by at most `step` on each axis; true once there. */
@@ -327,7 +339,8 @@ export function m36Busy(world: World, i: number): boolean {
     .objectives!.channels.map((c, k) => ({ c, d: defs[k]! }))
     .filter(({ c, d: e }) => districtChannel(e) && live(c.phase));
   const limit = livingHeroes(world).length >= 2 ? 2 : 1;
-  if (running.length >= limit) return true;
+  // M36c: the crew's objective jobs (loads, areas, robot routes, the jammer) share the budget.
+  if (running.length + crewObjectiveJobs(world) >= limit) return true;
   if (d.cargo !== undefined) {
     const lane = dist.cargo[d.cargo]?.lane ?? 0;
     if (running.some(({ d: e }) => e.cargo !== undefined && dist.cargo[e.cargo]?.lane === lane))
@@ -526,12 +539,15 @@ function stepDone(world: World, a: ArenaDef, step: number): boolean {
  * the steps go in order; co-op, steps 1 and 2 may be split, step 3 waits for both. Nothing
  * opens once the branch has its result; the isolation hold closes once step 3 is done.
  */
-export function m36HoldOpen(world: World, target: number): boolean | undefined {
+export function m36HoldOpen(world: World, target: number, f?: Fighter): boolean | undefined {
   const a = arenaOf(world);
   const s = world.m36;
   if (!a || !s) return undefined;
   const hold = target - (a.convoy?.repairs.length ?? 0);
   const h = a.holds?.[hold];
+  // M36c: the disposal clamp and the robot racks.
+  if (h && (h.kind === 'clamp' || h.kind === 'release'))
+    return crewHoldOpen(world, h.kind, h.id, f);
   if (!h || (h.kind !== 'switch' && h.kind !== 'lever' && h.kind !== 'isolate')) return undefined;
   if (s.result !== CurrentResult.Open) return false;
   if (h.kind === 'isolate') return !stepDone(world, a, 3);
@@ -543,12 +559,13 @@ export function m36HoldOpen(world: World, target: number): boolean | undefined {
 }
 
 /** A finished hold: a step is logged; the isolation hold writes Emergency Isolation Used. */
-export function m36HoldDone(world: World, target: number): void {
+export function m36HoldDone(world: World, target: number, f?: Fighter): void {
   const a = arenaOf(world);
   const s = world.m36;
   if (!a || !s) return;
   const h = a.holds?.[target - (a.convoy?.repairs.length ?? 0)];
   if (!h) return;
+  if (h.kind === 'clamp' || h.kind === 'release') return crewHoldDone(world, h.kind, h.id, f);
   if (h.kind === 'isolate') return writeResult(world, CurrentResult.IsolationUsed);
   if (h.step) m36Log(world, M36Event.StepDone, h.step);
 }
@@ -627,7 +644,10 @@ export function cartInReach(world: World, f: Fighter): number {
 export function m36Interact(world: World, f: Fighter, input: FrameInput): boolean {
   const s = world.m36;
   const d = districtOf(world);
-  if (!s || !d || f.team !== 'hero' || f.ko || f.item !== 0) return false;
+  if (!s || !d || f.team !== 'hero' || f.ko) return false;
+  // M36c: Tieniu's stations (Interact requests) and the loads (heroes never carry one).
+  if (s.crew && crewInteract(world, f, input)) return true;
+  if (f.item !== 0) return false;
   const i = cartInReach(world, f);
   if (i < 0) return false;
   const cart = s.carts[i]!;

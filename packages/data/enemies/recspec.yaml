@@ -1,0 +1,69 @@
+# Recovery Specialist (Stage 6 spec §15.5, Extreme and Ultimate, M36c plan decision 1): a
+# grey-streaked bun, a long graphite apron and a blunt hook pole. Two long, visible,
+# interruptible interactions, each once per encounter: she hooks one dropped firearm toward
+# herself and picks it up with only its remaining rounds, and she restarts one broken override
+# rig. She never refills, revives, or touches evidence or civilians. Resolve 0: surrender and
+# group custody (seated). M36c Combat Lab candidates.
+id: recspec
+name: Recovery Specialist
+bodyWidth: 64
+actions:
+  - id: pole-poke
+    name: Hook-Pole Poke
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 150, y: 150, h: 80, depth: 32 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 7 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: pole-sweep
+    name: Low Pole Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 5, recovery: 24, blockstun: 12 }
+    hitbox: { x: 15, w: 160, y: 0, h: 80, depth: 34 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: pole-tap
+    name: Overhead Tap
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 17, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 140, y: 180, h: 120, depth: 32 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: elite
+  health: 280
+  walk: { x: 2.8, z: 2 }
+  perception: 8
+  ring: 380
+  defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 22 }
+  morale: { breakAt: 18, shaken: 30 }
+  weapons: never
+  firearms: false
+  custody: group
+  specialist: recover
+  attacks:
+    - { action: pole-poke, threat: 10, cooldown: 110 }
+    - { action: pole-tap, threat: 12, cooldown: 140 }
+    - { action: pole-sweep, threat: 14, cooldown: 180 }
+
+variants:
+  - id: recspec-master
+    name: Recovery Specialist Lead
+    minDifficulty: ultimate
+    defense:
+      { tier: specialist, guard: { every: 2, of: 1 }, exact: true, guardHold: 22, cooldown: 300 }

@@ -101,6 +101,10 @@ export interface Station {
   cover: { x: number; z: number; hw: number; hd: number; h: number } | null;
   /** Scenery id of the deployed cover (0 = none). */
   coverId: number;
+  /** M36c (Stage 6 §13): requested by Interact; the record slot; slows instead of pausing. */
+  interact?: boolean;
+  record?: number;
+  slow?: boolean;
 }
 
 /** The single-use cache of a solo hand-over (Stage 5 §9.2). */

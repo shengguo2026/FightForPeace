@@ -1,0 +1,78 @@
+# Systems Breacher (Stage 6 spec §15.6, Ultimate, M36c plan decision 1): side-parted black
+# hair, a graphite softshell with a steel-blue collar and a blank wrist pad. Through a visible
+# local channel she takes one tagged noncritical shutter or barrier, or one unused support
+# station, until she is defeated: never a ledger, a hero trap, the only route, evidence or
+# canon. Palm strikes, a low kick and a knee. Resolve 0: surrender and group custody (seated).
+# M36c Combat Lab candidates.
+id: breacher
+name: Systems Breacher
+bodyWidth: 62
+actions:
+  - id: breacher-palm
+    name: Palm Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 16, blockstun: 10 }
+    hitbox: { x: 20, w: 105, y: 150, h: 100, depth: 30 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: breacher-step-palm
+    name: Stepping Palm
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 115, y: 150, h: 100, depth: 32 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 18, push: 7 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 4, to: 15, forward: 2.5 }
+
+  - id: breacher-low-kick
+    name: Sweeping Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 17, active: 5, recovery: 22, blockstun: 12 }
+    hitbox: { x: 15, w: 130, y: 0, h: 80, depth: 32 }
+    damage: 36
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: breacher-knee
+    name: Knee Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 22, blockstun: 12 }
+    hitbox: { x: 20, w: 90, y: 100, h: 110, depth: 30 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 20, push: 8 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: elite
+  health: 280
+  walk: { x: 3.2, z: 2.2 }
+  perception: 8
+  ring: 400
+  defense:
+    { tier: specialist, guard: { every: 3, of: 1 }, exact: true, guardHold: 22, cooldown: 300 }
+  morale: { breakAt: 16, shaken: 30 }
+  weapons: never
+  firearms: false
+  custody: group
+  specialist: breacher
+  attacks:
+    - { action: breacher-palm, threat: 10, cooldown: 90 }
+    - { action: breacher-step-palm, threat: 12, cooldown: 120 }
+    - { action: breacher-low-kick, threat: 14, cooldown: 170 }
+    - { action: breacher-knee, threat: 14, cooldown: 190 }

@@ -633,6 +633,10 @@ export interface EnemyProfile {
   /** M34c: scenery tags its `loose` channel may drag, and what the hook refuses. */
   pulls?: readonly string[];
   never?: readonly string[];
+  /** M36c (Stage 6 §14.1): the carried class it may pick up (the Striker: `load`). */
+  carries?: 'load';
+  /** M36c (Stage 6 §15.5, §15.6): the Recovery Specialist's or the Systems Breacher's action. */
+  specialist?: 'recover' | 'breacher';
 }
 
 /** M24 gear benefits. Numbers are data codes; never renumber. */
@@ -714,6 +718,11 @@ export interface ArenaEnemyDef {
    * own `withdraw` flags (an empty list: it never withdraws here).
    */
   withdraw?: readonly number[];
+  /**
+   * M36c (Stage 6 §9): an opening-formation slot of the pursuit escort of this gate (0–2):
+   * it comes only if that escort escaped (a stopped escort is absent, never an extra wave).
+   */
+  escort?: number;
 }
 
 /** M32 story actor: a noncombatant kit that walks its route once its trigger fires. */
@@ -859,6 +868,64 @@ export interface DistrictDef {
   }[];
   /** Provisions (§25.2): one item solo, two owned co-op portions (`<id>-half`). */
   food: readonly { weapon: string; x: number; z: number }[];
+  /** M36c: the crew, the retrieval team and the robot bay, or null. */
+  crew: CrewDef | null;
+}
+
+/** A floor point (pixels). */
+export interface FloorPoint {
+  x: number;
+  z: number;
+}
+
+/**
+ * M36c (Stage 6 plan decisions 1–9): a room's crew systems. Pixels and frames; the robot racks
+ * and the clamp are `holds` of the room.
+ */
+export interface CrewDef {
+  /** §16: the active-hostile caps and the reserve rule apply. */
+  caps: boolean;
+  /** §14.1: the surveillance loads (index into S6.loads), their drop markers and paths. */
+  loads: readonly {
+    load: number;
+    x: number;
+    z: number;
+    drop: FloorPoint;
+    path: readonly FloorPoint[];
+    pickup: number;
+  }[];
+  truck: FloorPoint | null;
+  /** §17.4: the restricted heavy gun's spot, and the interior boundary (x, -1: none). */
+  gun: FloorPoint | null;
+  boundary: number;
+  /** §13: Tieniu's home in the bay. */
+  tieniu: FloorPoint | null;
+  /** §12.1: the evacuation areas (index 0 calibration, 1 charging, 2 gate). */
+  areas: readonly { area: number; zone: AreaDef; wave: number; warn: number }[];
+  /** §12.2: the civilian robots; `rack` is the index of its release hold in `holds`. */
+  robots: readonly {
+    look: 'crawler' | 'lifter' | 'carrier';
+    x: number;
+    z: number;
+    speed: number;
+    route: readonly FloorPoint[];
+    stop: number;
+    rack: number;
+  }[];
+  alcove: FloorPoint | null;
+  /** §10.1: where the courier places the jammer, and the frames it takes. */
+  courier: { x: number; z: number; place: number } | null;
+  /** §15.6: the Breacher's targets (a barrier's breakable index or a station index). */
+  breach: readonly {
+    kind: 'barrier' | 'station';
+    target: number;
+    x: number;
+    z: number;
+    tell: number;
+  }[];
+  /** §15.5: the Recovery Specialist's two long interactions (frames). */
+  recover: number;
+  restart: number;
 }
 
 /** M34b: the clinic truck's route, repairs, rack and driver (pixels and frames). */
@@ -875,7 +942,17 @@ export interface ConvoyDef {
 /** M34b: a hero hold target (clearance with its fixed fallback, lights, beacon, delivery). */
 export interface MedHoldDef {
   /** M36b: `switch`, `lever` (the *Keep the Current* steps) and `isolate` (its skip). */
-  kind: 'clear' | 'lights' | 'beacon' | 'deliver' | 'switch' | 'lever' | 'isolate';
+  kind:
+    | 'clear'
+    | 'lights'
+    | 'beacon'
+    | 'deliver'
+    | 'switch'
+    | 'lever'
+    | 'isolate'
+    /** M36c: the heavy gun's disposal clamp; a civilian robot's release at its rack. */
+    | 'clamp'
+    | 'release';
   id: string;
   x: number;
   z: number;
@@ -1816,6 +1893,8 @@ export interface CorridorDef {
   checkpoints: number[];
   /** M19 Marek's mounted intercept: where he rides in, his Stability percent, his lane. */
   boss: { at: number; stability: number; lane: number } | null;
+  /** M36c (Stage 6 §9): the courier pursuit and its three Pressure Gates (fixed point). */
+  s6?: S6RideDef;
   waves: {
     at: number;
     /** Lowest difficulty index that has this wave. */
@@ -1823,6 +1902,21 @@ export interface CorridorDef {
     /** Equipment index the wave's rider goes for (-1 = the heroes). */
     target: number;
     riders: { from: number; lane: number }[];
+  }[];
+}
+
+/** M36c: the courier pursuit's data (positions fixed point, times frames). */
+export interface S6RideDef {
+  courier: { lead: number; lane: number; guarded: number; hw: number; hd: number };
+  /** In gate order; `gate` indexes S6.gates. */
+  gates: {
+    gate: number;
+    from: number;
+    to: number;
+    lane: number;
+    screen: number;
+    control: number;
+    need: number;
   }[];
 }
 

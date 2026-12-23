@@ -184,6 +184,8 @@ export function corridorFamilies(corridor: number): string[] {
     horse ? (mount === 'village-horse' ? 'enemy.raidrider' : 'enemy.rider3') : 'enemy.rider',
   ];
   if (c.boss) out.push('enemy.marek');
+  // M36c: the courier pursuit's courier and his Striker escorts on their bikes.
+  if (c.s6) out.push('enemy.courier', 'enemy.striker');
   return out;
 }
 

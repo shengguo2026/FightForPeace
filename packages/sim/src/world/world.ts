@@ -178,6 +178,11 @@ export interface WorldOptions {
    */
   yardDenied?: boolean;
   /**
+   * M36c (Stage 6 §9): the pursuit escorts that escaped (bit per gate); only they take their
+   * opening-formation slot at the Yard. Used only by an arena with a crew.
+   */
+  escorts?: number;
+  /**
    * M34b (§10.1): the bike record of the last mounted section; a pursuit starts its riders
    * from it (exact Stability, a lost bike stays lost). Replays carry it as a world option.
    */
@@ -505,6 +510,8 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
     if (options.ledger && world.m33) world.m33.ledger = [...options.ledger];
     if (options.holdForm !== undefined && world.m34) world.m34.form = options.holdForm;
     if (options.yardDenied) denyYard(world);
+    if (options.escorts !== undefined && world.m36?.crew)
+      world.m36.crew.escorts = options.escorts & 7;
     // M25: the arena's protected units, evidence cases and hostile channels.
     setupObjectives(world, arena);
     return world;

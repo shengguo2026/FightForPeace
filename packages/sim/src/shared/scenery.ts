@@ -91,6 +91,9 @@ export function setupSharedScenery(world: World, layout: StageLayout | null): vo
         }
       : null,
     coverId: 0,
+    ...(st.interact ? { interact: true } : {}),
+    ...(st.record !== undefined ? { record: st.record } : {}),
+    ...(st.slow ? { slow: true } : {}),
   }));
 }
 

@@ -110,6 +110,12 @@ export interface StationLayout {
   frames: number;
   cover: { x: number; z: number; hw: number; hd: number; h: number } | null;
   cooldown: number;
+  /** M36c (Stage 6 §13): requested by Interact at the station (else by standing on it). */
+  interact?: boolean;
+  /** M36c: the Stage 6 robot record slot it writes (0 cover, 1 lane, 2 gate). */
+  record?: number;
+  /** M36c (Support the Gate Lock): interference slows the nearest override (× ½). */
+  slow?: boolean;
 }
 
 /** The Combat Lab's working-mill corner: two weapons, the pillar, the sluice boards, the cog. */

@@ -60,7 +60,7 @@ function play(w: World, until: (w: World) => boolean, max = 60 * 60 * 30, n = 1)
 
 describe('the route as data', () => {
   test('rules m34d; five links, twelve beats, two branches back to the next mandatory beat', () => {
-    expect(RULES_VERSION).toBe('m36b');
+    expect(RULES_VERSION).toBe('m36c');
     expect(MR.beats.map((b) => b.id)).toEqual([
       'dispatch-test',
       'first-bend',
@@ -104,7 +104,8 @@ describe('the route as data', () => {
     const first = ids.indexOf('mr-dispatch-test');
     expect(first).toBeGreaterThan(ids.indexOf('lab-m34-road-gang'));
     for (const b of MR.beats) if (b.arena >= 0) expect(b.arena).toBeGreaterThanOrEqual(first);
-    expect(CORRIDORS.at(-1)!.id).toBe('mr-harrier-run');
+    // M36c appends the Stage 6 Courier Pursuit after it.
+    expect(CORRIDORS.filter((c) => c.id !== 'pursuit-s6').at(-1)!.id).toBe('mr-harrier-run');
   });
 
   test('only the Medicine Road keeps its record; obstructions are indexed in beat order', () => {
