@@ -96088,6 +96088,59 @@
         "tool": "Google Flow",
         "edits": "keyed by Claude; 75 %"
       }
+    },
+    "enemy.guard.sheet.noshield": {
+      "url": "art/guard-noshield.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 33,
+            "y0": 60,
+            "x1": 350,
+            "foot": 353
+          },
+          {
+            "x0": 33,
+            "y0": 78,
+            "x1": 351,
+            "foot": 353
+          },
+          {
+            "x0": 34,
+            "y0": 12,
+            "x1": 350,
+            "foot": 353
+          },
+          {
+            "x0": 36,
+            "y0": 21,
+            "x1": 347,
+            "foot": 353
+          },
+          {
+            "x0": 22,
+            "y0": 67,
+            "x1": 363,
+            "foot": 353
+          },
+          {
+            "x0": 9,
+            "y0": 250,
+            "x1": 375,
+            "foot": 353
+          }
+        ],
+        "scale": 0.902
+      },
+      "provenance": {
+        "source": "enemies/guard/ENM-GUARD-NOSHIELD-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
     }
   }
 }
