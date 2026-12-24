@@ -3940,3 +3940,8 @@ Pull the branch again (`git pull origin claude/project-thread-er22xa`, then `pnp
 
 1. **Grabbed without the panel:** in ***Equipment Guard*** break her panel, then grab her and hit her: she stays without the panel (forearms up) while grabbed and hit.
 2. **Everywhere in M37:** the fixes are part of each enemy, not of a room: check the Hook Runner's pull in ***Hooked Route***, the Rigger's rope haul in ***Rigged Transfer*** (Extreme), and the Equipment Guard without her panel in ***False Escort***.
+
+### Re-test: broken shields everywhere (2026-12-24)
+
+1. **Retrieval Shield (Stage 6):** in a Stage 6 Lab room with a Retrieval Shield, break her panel; then hit her, grab her, let her walk, guard and attack: the panel never comes back (fists up, rod strike, her run without the panel).
+2. **Brandt, Ivo and the Equipment Guard** keep their earlier fixes (no shield, case or panel after the break).

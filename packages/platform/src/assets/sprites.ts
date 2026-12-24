@@ -2451,6 +2451,8 @@ export class SpritePicker {
       case MoveState.Recoil:
       case MoveState.Grabbed:
       case MoveState.Restrained:
+        // The Retrieval Shield's HIT 0 and 1 draw the panel: once broken, GUARD 4 (no panel).
+        if (art === 'retshield' && (f.ext?.gear?.[0] ?? 1) <= 0) return s('guard', 4);
         return s('hit', f.stateFrame < 6 ? 0 : 1);
       case MoveState.Launched:
       case MoveState.Down:
@@ -2474,12 +2476,25 @@ export class SpritePicker {
     // the panel is broken she fights without it (GUARD 4, the rod strike 5).
     if (art === 'retshield') {
       const broken = (f.ext?.gear?.[0] ?? 1) <= 0;
-      if (f.state === MoveState.Guard) return s('guard', 0);
-      if (f.state === MoveState.Blockstun) return s('guard', 1);
       if (f.state === MoveState.GuardCrush) return s('guard', f.stateFrame < f.stun / 2 ? 2 : 3);
-      if (broken && f.state === MoveState.Attack) return s('guard', 5);
-      if (broken && (f.state === MoveState.Idle || f.state === MoveState.Pickup))
-        return s('guard', 4);
+      if (!broken && f.state === MoveState.Guard) return s('guard', 0);
+      if (!broken && f.state === MoveState.Blockstun) return s('guard', 1);
+      if (broken) {
+        // Guo 2026-12-24: once broken the panel never comes back, in any state. HIT 0 and 1
+        // and every WALK and IDLE cell draw it; GUARD 4 (fists), GUARD 5 (the rod strike) and
+        // her FLEE run do not.
+        switch (f.state) {
+          case MoveState.Attack:
+            return s('guard', 5);
+          case MoveState.Walk: {
+            const run = this.has('enemy.retshield.sheet.flee');
+            if (run) return s('flee', loop(run, frame, 10));
+            break;
+          }
+          default:
+            return s('guard', 4);
+        }
+      }
     }
     if (art === 'gunner' && f.state === MoveState.Guard) return s('melee', 4);
     // A Striker with a load: CARRY 2 standing with it, CARRY-WALK while it moves.
