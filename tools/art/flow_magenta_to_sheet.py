@@ -1,8 +1,12 @@
-"""Flow 3x2 picture on #FF00FF -> 1536x1024 transparent sheet, figures scaled by K, feet on y=471."""
+"""Flow 3x2 picture on #FF00FF -> 1536x1024 transparent sheet, figures scaled by K, feet on y=FOOT (default 471).
+
+    python3 tools/art/flow_magenta_to_sheet.py flow.jpg sheet.png K [FOOT]
+"""
 import sys
 from PIL import Image
 import numpy as np
 src, dst, K = sys.argv[1], sys.argv[2], float(sys.argv[3])
+FOOT = int(sys.argv[4]) if len(sys.argv) > 4 else 471  # ground line in the 512 cell
 a = np.asarray(Image.open(src).convert('RGB')).astype(float)
 r, g, b = a[..., 0], a[..., 1], a[..., 2]
 m = np.minimum(r, b) - g  # magenta strength
@@ -38,9 +42,9 @@ for i in range(6):
         continue
     p = cell.crop(bb)
     p = p.resize((round(p.width * K), round(p.height * K)), Image.Resampling.LANCZOS)
-    k = min(1.0, 488 / p.width, 459 / p.height)
+    k = min(1.0, 488 / p.width, (FOOT - 8) / p.height)
     if k < 1:
         p = p.resize((round(p.width * k), round(p.height * k)), Image.Resampling.LANCZOS)
         print('cell', i + 1, 'shrunk', round(k, 3))
-    sheet.alpha_composite(p, (c * 512 + (512 - p.width) // 2, rr * 512 + 471 - p.height))
+    sheet.alpha_composite(p, (c * 512 + (512 - p.width) // 2, rr * 512 + FOOT - p.height))
 sheet.save(dst)
