@@ -940,7 +940,8 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     (r.journey.stage6.integrity === 'cheat' || r.journey.stage6.integrity === 'party')
       ? { rankNote: t(`m36e.integrity.${r.journey.stage6.integrity}` as TextId) }
       : {}),
-    ...(r.journey?.survey && r.journey.survey.integrity !== 'standard'
+    ...(r.journey?.survey &&
+    (r.journey.survey.integrity === 'cheat' || r.journey.survey.integrity === 'party')
       ? { rankNote: t(`m37d.integrity.${r.journey.survey.integrity}` as TextId) }
       : r.journey?.survey && !r.journey.survey.valid
         ? { rankNote: t('m37d.invalid' as TextId) }

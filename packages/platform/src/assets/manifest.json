@@ -35043,7 +35043,8 @@
           null,
           null,
           null
-        ]
+        ],
+        "scale": 0.909
       }
     },
     "hero.fire.pose.standing.rising-brand": {
@@ -35877,7 +35878,7 @@
           null,
           null
         ],
-        "scale": 0.98
+        "scale": 0.907
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-S3-HAMMER-CROSS.png",
@@ -60956,7 +60957,8 @@
           },
           null,
           null
-        ]
+        ],
+        "scale": 0.909
       }
     },
     "hero.river.pose.standing.rapids-step": {
@@ -61783,7 +61785,7 @@
           null,
           null
         ],
-        "scale": 0.991
+        "scale": 0.9
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-S3-OPEN-CHANNEL-KICK.png",
@@ -92752,6 +92754,58 @@
         "source": "props/PROP-SQ-WEAPONS.png",
         "tool": "Codex image generation",
         "edits": "75 %"
+      }
+    },
+    "prop.vs-branch": {
+      "url": "art/prop-vs-branch.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 11,
+            "y0": 108,
+            "x1": 373,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 87,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 20,
+            "y0": 102,
+            "x1": 363,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 51,
+            "x1": 322,
+            "foot": 354
+          },
+          {
+            "x0": 9,
+            "y0": 50,
+            "x1": 375,
+            "foot": 354
+          },
+          {
+            "x0": 40,
+            "y0": 108,
+            "x1": 343,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-VS-BRANCH.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; 75 %"
       }
     },
     "prop.vs-break-a": {

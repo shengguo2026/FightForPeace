@@ -468,7 +468,8 @@ export function surveyResult(run: StageRun, cheat: boolean, players = 1): Survey
   const g = surveyGrade(r, m);
   const integrity = surveyIntegrity(run, cheat);
   const ranked = g.overall !== '-';
-  const eligible = integrity === 'standard' && f.valid;
+  // Guo (M37d), as for Stage 6: a continued run keeps its rank, records and achievements.
+  const eligible = (integrity === 'standard' || integrity === 'continued') && f.valid;
   const highlights = route.highlights.map((h) => ({
     family: VS_HIGHLIGHTS[h.family] ?? 'perfect-combo',
     beat: h.beat,

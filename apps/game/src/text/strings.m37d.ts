@@ -8,6 +8,10 @@ import type { Catalog } from '@ffp/platform';
  * Every caption goes through the prompt-text lint (lesson AC3): no key names.
  */
 export const M37D_EN = {
+  'm25.case.bench-plates': 'Retired calibration plates',
+  'm25.case.bench-housing': 'Reference housing',
+  'm25.case.bench-notes': 'Engineer’s notes',
+  'm25.case.margin-folios': 'The Margin Folios',
   'm37d.exit.1': 'A case is being carried away: stop the carrier first',
   'm37d.exit.2':
     'Mark every case first: Interact, then Left = genuine or Right = decoy, then Interact',
@@ -98,7 +102,7 @@ export const M37D_EN = {
   'm37d.grade.mastery': 'Mastery',
   'm37d.grade.efficiency': 'Efficiency',
   'm37d.integrity.standard': 'Standard run: graded and recorded.',
-  'm37d.integrity.continued': 'Continued: no Survey Recovery Grade, records or achievements.',
+  'm37d.integrity.continued': 'Continued: graded and recorded.',
   'm37d.integrity.cheat': 'Cheat-Assisted: no grade, Credits, achievements or rewards.',
   'm37d.integrity.party': 'Party Changed: no grade, records or achievements.',
   'm37d.invalid':
@@ -141,6 +145,10 @@ export const M37D_EN = {
 } as const;
 
 export const M37D_ZH: Catalog = {
+  'm25.case.bench-plates': '退役校准板',
+  'm25.case.bench-housing': '基准外壳',
+  'm25.case.bench-notes': '工程师笔记',
+  'm25.case.margin-folios': '边注图页',
   'm37d.exit.1': '有箱子正被搬走：先拦下搬运者',
   'm37d.exit.2': '先标记每个箱子：按互动，再按 左＝真品 或 右＝诱饵，然后按互动确认',
   'm37d.exit.3': '先清理每个市场小队',
@@ -224,7 +232,7 @@ export const M37D_ZH: Catalog = {
   'm37d.grade.mastery': '技艺',
   'm37d.grade.efficiency': '效率',
   'm37d.integrity.standard': '标准行动：已评级并记录。',
-  'm37d.integrity.continued': '已续关：无勘测追回评级、记录或成就。',
+  'm37d.integrity.continued': '已续关：已评级并记录。',
   'm37d.integrity.cheat': '作弊辅助：无评级、积分、成就或奖励。',
   'm37d.integrity.party': '队伍变更：无评级、记录或成就。',
   'm37d.invalid': '无评级：有效通关需要五只箱体全部交由议会保管、活捉伊沃，并疏散所有台地。',
@@ -266,6 +274,10 @@ export const M37D_ZH: Catalog = {
 };
 
 export const M37D_DE: Catalog = {
+  'm25.case.bench-plates': 'Ausgemusterte Kalibrierplatten',
+  'm25.case.bench-housing': 'Referenzgehäuse',
+  'm25.case.bench-notes': 'Ingenieursnotizen',
+  'm25.case.margin-folios': 'Die Randnotiz-Mappen',
   'm37d.exit.1': 'Ein Koffer wird weggetragen: erst den Träger stoppen',
   'm37d.exit.2':
     'Erst jeden Koffer markieren: Interaktion, dann Links = echt oder Rechts = Attrappe, dann Interaktion',
@@ -357,7 +369,7 @@ export const M37D_DE: Catalog = {
   'm37d.grade.mastery': 'Können',
   'm37d.grade.efficiency': 'Effizienz',
   'm37d.integrity.standard': 'Standardlauf: bewertet und erfasst.',
-  'm37d.integrity.continued': 'Fortgesetzt: keine Bewertung, keine Rekorde oder Erfolge.',
+  'm37d.integrity.continued': 'Fortgesetzt: bewertet und erfasst.',
   'm37d.integrity.cheat': 'Mit Cheats: keine Bewertung, Credits, Erfolge oder Belohnungen.',
   'm37d.integrity.party': 'Gruppe geändert: keine Bewertung, Rekorde oder Erfolge.',
   'm37d.invalid':

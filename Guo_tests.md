@@ -4025,3 +4025,21 @@ pnpm dev
 4. Inspect the left case (hold Interact) but leave the mark panel with Guard. Walk to the right edge: no GO arrow, and an orange line says "Mark every case first: Interact, then Left = genuine or Right = decoy, then Interact". The hero cannot leave.
 5. Go back, press Interact at the left case, press Left (Genuine), press Interact. Do the same at the right case and press Right (Decoy). The GO arrow appears and the hero walks on into *The False Consignment*.
 6. Carry on with steps 7 onwards of the M37d list above.
+
+### M37d second re-test (same branch)
+
+Fixed: (1) the branch objects in *The Warning Bench* and *Routes in the Margin* are drawn from their approved art and named in your language (the grey box was a placeholder and "m25.case.margin-folios" a missing name). (2) River's third chain hit, Open Channel Kick, was drawn about 15 % too large; a check of every hero's attack pictures found Fire's Hammer Cross too, now fixed. (3) A continued run is graded, paid and recorded again; only cheats and a party change remove the rank, as on Stage 6. (4) A collected branch object leaves the floor, and the evidence after Ivo is taken when you collect it (the Stage 6 fix covered Stage 6 only). Lessons AP6–AP8.
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git checkout claude/project-thread-qe107x
+git pull origin claude/project-thread-qe107x
+pnpm install
+pnpm dev
+```
+
+1. In *The Warning Bench* the calibration plate, the round reference housing and the bundle of notes lie on the floor with their names (Chinese: 退役校准板, 基准外壳, 工程师笔记). Collect one: it disappears.
+2. In *Routes in the Margin* the three tied folios lie on the floor named 边注图页. Collect them: they disappear.
+3. With River, land three Attack hits in a row on an enemy: her size stays the same on the third hit (the kick). With Fire, his Hammer Cross keeps his size too.
+4. After Ivo, collect the evidence: it leaves the floor.
+5. Finish a run with at least one continue: the Survey Report shows an overall rank and says "已续关：已评级并记录。".

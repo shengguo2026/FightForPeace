@@ -17,6 +17,17 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M37d (Guo, 2026-12-24: "once River's hit lands she becomes bigger"): her third chain hit,
+    # Open Channel Kick, reached only after a hit lands, was drawn at scale 1.0 while her other
+    # attack sheets sit near 0.85: head 1.10 x idle, standing height 1.15 x. A sweep of every
+    # founder with fit_head_scale.py (HEAD_MIN_SCORE=0.78 to catch the lower-confidence attack
+    # poses) and an eye check of the head crops found one more: Fire's Hammer Cross (1.10).
+    # Mountain's Pry Bar sheet reads 1.14 by head but its upright cells stand at his idle height
+    # (M37a, tests/media/m37b.test.ts), so it keeps its scale. Lesson AP7.
+    "hero.river.pose.standing.open-channel-kick": 0.909,
+    "hero.river.s3.pose.standing.open-channel-kick": 0.9,
+    "hero.fire.pose.standing.hammer-cross": 0.909,
+    "hero.fire.s3.pose.standing.hammer-cross": 0.907,
     # M36d Brandt (Phase A scale check, 2026-12-23): no fix. Every B3 sheet is imported at his
     # idle's scale (lesson AL3); the importer measures them at 0.990-1.010 x the idle's height.
     # The fallen shield is lifted from SHIELD-BREAK cell 2 at the same scale. Line-up:

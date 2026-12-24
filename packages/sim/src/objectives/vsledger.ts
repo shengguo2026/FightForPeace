@@ -775,14 +775,15 @@ export interface SurveyGrade extends GradeOutcome {
  * The 100-point Survey Recovery Grade (§22) on the shared M25 `grade100`: Survey Item
  * Integrity 25, Custody and Recovery Efficiency 20, Civilian and Property Care 20, Combat and
  * Nonlethal Mastery 25, Resource and Active-Time Efficiency 10; thresholds S 90, A 75, B 60;
- * the §22 caps; branch points after the rank. Cheat-Assisted, Continued and Party Changed
- * runs and an invalid clear get no grade.
+ * the §22 caps; branch points after the rank. Cheat-Assisted and Party Changed runs and an
+ * invalid clear get no grade; a Continued run is ranked (Guo, M37d, as on Stage 6).
  */
 export function surveyGrade(r: VsRecord, m: VsMeasures): SurveyGrade {
   const g = VANISHING_SURVEY.grade;
   const f = vsFacts(r);
   const rules: GradeRules = { ranks: g.ranks, caps: [] };
-  const noGrade = m.cheat || m.continued || m.partyChanged || !f.valid;
+  // Guo (M37d), as for Stage 6: a continued run is ranked; only cheats and a party change are not.
+  const noGrade = m.cheat || m.partyChanged || !f.valid;
   const out = grade100(rules, surveyInputs(r, m), surveyCaps(f), noGrade);
   const branchPoints = out.overall === NO_RANK ? 0 : g.branchPoints * f.branches;
   return {

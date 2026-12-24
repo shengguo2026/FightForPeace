@@ -581,9 +581,13 @@ describe('M37a the outcome enumeration (decision 3)', () => {
     expect(surveyGrade(x, measures({ seconds: 1800 })).overall).toBe('S');
   });
 
-  test('no grade for Cheat-Assisted, Continued, Party Changed or an invalid clear; branch points after the rank', () => {
+  test('no grade for Cheat-Assisted, Party Changed or an invalid clear; branch points after the rank', () => {
     const clean = run(cleanRun);
-    for (const m of [{ cheat: true }, { continued: true }, { partyChanged: true }]) {
+    // Guo (M37d), as on Stage 6: a Continued run is ranked like a standard one.
+    expect(surveyGrade(clean, measures({ continued: true })).overall).toBe(
+      surveyGrade(clean, measures()).overall,
+    );
+    for (const m of [{ cheat: true }, { partyChanged: true }]) {
       const g = surveyGrade(clean, measures(m));
       expect(g.overall).toBe(NO_RANK);
       expect(g.leaderboard).toBe(0);

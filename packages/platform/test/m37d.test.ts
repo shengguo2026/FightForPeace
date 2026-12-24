@@ -207,9 +207,19 @@ describe('M37d achievements (§23)', () => {
     expect(achievementMet(p, ach('every-route'), report(one))).toBe(false);
   });
 
-  test('a Standard clear pays; Continued, Party Changed and Cheat-Assisted keep only access', () => {
+  test('a Standard or Continued clear pays; Party Changed and Cheat-Assisted keep only access', () => {
+    // Guo (M37d), as for Stage 6: a continued run is ranked, paid and recorded.
+    const c = afterStage6();
+    const sc = settleRun(c, report(results({ continuesUsed: 1 }, { integrity: 'continued' })), 10);
+    expect(sc.lines.some((l) => !l.suppressed && l.amount > 0)).toBe(true);
+    expect(
+      grantRankRewards(
+        c,
+        VS,
+        results({ overall: 'A', continuesUsed: 1 }, { integrity: 'continued' }),
+      ),
+    ).toEqual(['emblem.survey-triangle']);
     for (const [integrity, over] of [
-      ['continued', { continuesUsed: 1, overall: '-' }],
       ['party', { overall: '-' }],
       ['cheat', { cheatAssisted: true, overall: '-' }],
     ] as const) {

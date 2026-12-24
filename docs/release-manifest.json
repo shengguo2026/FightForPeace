@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 4,
   "rulesHash": 4127667207,
-  "contentHash": 2376264127,
+  "contentHash": 1341363063,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-courses": 1542080906,
@@ -2099,6 +2099,7 @@
     "prop.sq-wagon": "props/PROP-SQ-WAGON.png",
     "prop.sq-warnings": "vfx/VFX-SQ-WARNINGS.png",
     "prop.sq-weapons": "props/PROP-SQ-WEAPONS.png",
+    "prop.vs-branch": "props/PROP-VS-BRANCH.png",
     "prop.vs-break-a": "props/PROP-VS-BREAK-A.png",
     "prop.vs-break-b": "props/PROP-VS-BREAK-B.png",
     "prop.vs-cableway": "props/PROP-VS-CABLEWAY.png",

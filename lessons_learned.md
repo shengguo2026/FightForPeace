@@ -1294,3 +1294,21 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (Guo, M37d test):** in the Depot the hero inspected the reference case but did not finish marking it, walked right under a blinking GO arrow, and could not leave. The arrow only checked the room's locks; the Survey's own exit rule (every Depot case marked, nothing carried, every genuine item tagged) was never asked, and nothing said what was missing.
 - **Fix:** the GO arrow in the Survey now waits for the sim's whole exit test, and at the closed exit the hero is told what still holds it (mark every case, stop the carrier, clear the market, tag the genuine cases). The unrelated crate is drawn from its approved sheet instead of a plain box, and the survey status strip moved off the Evidence Tray.
 - **Rule:** every exit condition a stage adds must also drive the GO arrow and a short reason at the exit; play each new room once by keyboard as a person would, stopping half-way through each two-step action.
+
+### AP6 · A label key built from data needs a test over the data
+
+- **What happened (Guo, M37d test):** the Margin Folios in *Routes in the Margin* lay on the floor as a grey box labelled "m25.case.margin-folios", and stayed there after they were collected. The objective view builds the label key from the case id, so no catalogue test knew the four new branch ids; it draws every case without its own art as a placeholder box, and keeps a collected case on the floor because a Stage 5 anchor is sealed in place after it is collected.
+- **Fix:** the branch objects are drawn from their approved sheet (PROP-VS-BRANCH) and leave the floor once a hero takes them; their names exist in all three languages; `tests/lint/objective-names.test.ts` checks every objective case and unit of every arena.
+- **Rule:** when a view builds a text key or a picture from a data id, add a test that walks every id in the data; and when a new stage reuses an old object kind, check that the old kind's "after" state (stays, sealed in place) fits the new object.
+
+### AP7 · An attack reached only after a hit lands hides from a size check
+
+- **What happened (Guo, M37d test):** River grew when her hit landed. Her third chain hit, Open Channel Kick, is only reached when the earlier hits connect, and its sheet was drawn at scale 1.0 while her other attacks sit near 0.85 (head 1.10 x idle, height 1.15 x). `fit_head_scale.py` missed it: its kick cells matched the idle head with a score just under its 0.85 confidence bar.
+- **Fix:** the kick takes the scale that puts the head at the idle size in both outfits. A sweep of every founder hero at a lower confidence bar (`HEAD_MIN_SCORE=0.78`), checked by eye on head crops, found one more and fixed it: Fire's Hammer Cross. Mountain's Pry Bar sheet reads large by head but its upright cells stand at his idle height (checked in M37a), so it keeps its scale; the other reported sheets (jumps, aerial kicks, the low sweep) read within the size by eye.
+- **Rule:** after importing attack sheets, run the head check at the lower bar too and look at the head crops of every sheet it reports; test with a hero chaining hits on an enemy, not only on air, because chain enders only play after contact.
+
+### AP8 · A fix that names one stage is a fix for one stage
+
+- **What happened (Guo, M37d test):** after Ivo, the evidence box stayed on the floor once it was collected, the bug Guo found on Stage 6 in M36e. That fix tested `stage === 'stage6'`, so the next stage with an evidence point kept the old behaviour.
+- **Fix:** every stage except Stage 1 (whose evidence crate stays where it lies, by design) takes the evidence when it is collected.
+- **Rule:** when a finding is fixed for one stage, write the condition as the rule (which stages are the exception), not as the stage that was reported; see also AP4.

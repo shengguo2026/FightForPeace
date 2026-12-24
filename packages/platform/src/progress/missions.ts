@@ -563,9 +563,10 @@ export function grantRankRewards(p: Profile, id: string, results: StageResults):
   // M36e (Stage 6 §24.3): a Continued or Party Changed Stage 6 run has no rank to reward.
   const integrity = results.journey?.stage6?.integrity;
   if (integrity === 'cheat' || integrity === 'party') return rewards;
-  // M37d (Vanishing Survey §21): only a Standard survey run has a grade to reward.
+  // M37d (Vanishing Survey §21): a Cheat-Assisted or Party Changed survey run has no grade to
+  // reward; a continued one does (Guo, as Stage 6).
   const survey = results.journey?.survey?.integrity;
-  if (survey !== undefined && survey !== 'standard') return rewards;
+  if (survey === 'cheat' || survey === 'party') return rewards;
   const rank = results.overall;
   const got = p.progress.progress[`rewards:${id}`] ?? [];
   for (const r of MISSION_REWARDS[id] ?? []) {

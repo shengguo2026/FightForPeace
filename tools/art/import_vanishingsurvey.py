@@ -389,7 +389,7 @@ def import_m37b(base: Path, assets: dict) -> list[str]:
     else:
         missing.append(rel)
     # M37d (Guo): the Depot shelf with the blue produce crate (cell 3) is the unrelated container.
-    for key, stem in (("prop.vs-food", "PROP-VS-FOOD"), ("prop.vs-yard", "PROP-VS-YARD"), ("prop.vs-depot", "PROP-VS-DEPOT")):
+    for key, stem in (("prop.vs-food", "PROP-VS-FOOD"), ("prop.vs-yard", "PROP-VS-YARD"), ("prop.vs-depot", "PROP-VS-DEPOT"), ("prop.vs-branch", "PROP-VS-BRANCH")):
         rel = f"props/{stem}.png"
         if not (base / rel).exists():
             missing.append(rel)

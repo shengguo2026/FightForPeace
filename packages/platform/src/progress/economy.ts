@@ -143,14 +143,15 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
   // rank rewards or records).
   const integrity = r.journey?.stage6?.integrity;
   // Guo 2026-12-23 (M36e): a continued Stage 6 run is ranked and paid like any other stage's.
-  // M37d (Vanishing Survey §21, §27): a Cheat-Assisted, Continued or Party Changed survey run
-  // keeps access and narrative records only (no grade, Credits, achievements or records).
+  // M37d (Vanishing Survey §21, §27): a Cheat-Assisted or Party Changed survey run keeps
+  // access and narrative records only; a continued one is ranked and paid (Guo, as Stage 6).
   const survey = r.journey?.survey?.integrity;
   const suppressed =
     r.cheatAssisted ||
     integrity === 'cheat' ||
     integrity === 'party' ||
-    (survey !== undefined && survey !== 'standard');
+    survey === 'cheat' ||
+    survey === 'party';
   const line = (id: string, amount: number, ref?: string) => {
     if (amount > 0) out.lines.push({ id, amount, ref, suppressed });
   };
