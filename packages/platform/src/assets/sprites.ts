@@ -1676,6 +1676,8 @@ export interface M37PoseView {
 
 /** M37c: the ring roles with the shared HIT sheet (0 hit, 1 body hit, 2 down, 3 surrender,
  * 4 group custody seated, 5 restrained). */
+/** Guo 2026-12-24: kits whose shield, once broken, is drawn away (the NOSHIELD sheets). */
+const NOSHIELD = new Set(['guard']);
 const VS_ROLES = new Set(['salvbrawler', 'hookrunner', 'eqguard', 'caserigger', 'forger']);
 
 /** M36c: the Stage 6 roles (HIT 0 hit, 1 body hit, 2 down, 3 surrender kneel, 4 seated). */
@@ -2522,6 +2524,67 @@ export class SpritePicker {
   }
 
   /**
+   * Guo 2026-12-24: once the shield breaks (gear 0 at zero) it disappears in every state.
+   * NOSHIELD: 0 idle, 1 low stance (rising), 2 pole block, 3 and 4 hit, 5 down;
+   * NOSHIELD-ATTACK keeps the cells of ATTACK (the shield bash becomes the shaft shove);
+   * NOSHIELD-WALK and NOSHIELD-FLEE are the walk and the run. Custody keeps its own poses,
+   * and the surrender keeps HIT 4 (kneeling, hands raised).
+   */
+  private noShield(
+    f: Fighter,
+    art: string,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+  ): SpriteFrame | null | undefined {
+    if ((f.ext?.gear?.[0] ?? 1) > 0) return undefined;
+    if (!this.has(`enemy.${art}.sheet.noshield`)) return undefined;
+    if (this.m33?.custody.get(f.id)) return undefined;
+    switch (f.state) {
+      case MoveState.Idle:
+      case MoveState.Pickup:
+        return s('noshield', 0);
+      case MoveState.Walk: {
+        const walk = this.has(`enemy.${art}.sheet.noshield-walk`);
+        return walk ? s('noshield-walk', loop(walk, frame, 9)) : s('noshield', 0);
+      }
+      case MoveState.Flee: {
+        const run = this.has(`enemy.${art}.sheet.noshield-flee`);
+        return run ? s('noshield-flee', loop(run, frame, 12)) : s('noshield', 0);
+      }
+      case MoveState.Guard:
+      case MoveState.Blockstun:
+      case MoveState.GuardCrush:
+      case MoveState.Breaker:
+      case MoveState.CounterMiss:
+        return s('noshield', 2);
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.Restrained:
+        return s('noshield', f.stun > 20 || f.stateFrame >= 6 ? 4 : 3);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('noshield', 5);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return s('noshield', 1);
+      case MoveState.Surrender:
+        return s('hit', 4);
+      case MoveState.Attack:
+      case MoveState.Grabbing:
+      case MoveState.Counter: {
+        const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
+        const own = a ? ENEMY_POSES[art]?.[a.id] : undefined;
+        if (!a || !own || !this.has(`enemy.${art}.sheet.noshield-attack`)) return s('noshield', 2);
+        return s('noshield-attack', cellAt(own.cells[phase(f, a)], f, a));
+      }
+      default:
+        return s('noshield', 0);
+    }
+  }
+
+  /**
    * M37b: the Decoy Carrier (CARRY: 0 crouching to the case, 1 lifting, 2 standing with the
    * compact case, 3 the safe drop, 4 the Rough Transfer heave, 5 the long case; CARRY-WALK and
    * LONG-WALK while carrying; HIT: 0, 1 hits, 2 down, 3 surrender, 4 group custody seated, 5
@@ -3107,6 +3170,9 @@ export class SpritePicker {
                               idle: [0, 1],
                               walk: [2, 3, 4, 5],
                             });
+    // Guo 2026-12-24: a broken shield never comes back, in any state (the NOSHIELD sheets).
+    const ns = NOSHIELD.has(art) ? this.noShield(f, art, s, frame) : undefined;
+    if (ns !== undefined) return ns;
     // M33a Reedwater: custody, channels, bikes and Cassian's gate (else the shared poses).
     const rw = this.reedwater(f, art, s, frame, isBoss ? boss : undefined);
     if (rw !== undefined) return rw;

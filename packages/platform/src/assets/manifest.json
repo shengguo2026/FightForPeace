@@ -96247,6 +96247,59 @@
         "tool": "Google Flow",
         "edits": "magenta keyed, 3 x 2 reseated"
       }
+    },
+    "enemy.guard.sheet.noshield-flee": {
+      "url": "art/guard-noshield-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 365,
+        "cells": [
+          {
+            "x0": 33,
+            "y0": 64,
+            "x1": 351,
+            "foot": 365
+          },
+          {
+            "x0": 39,
+            "y0": 55,
+            "x1": 345,
+            "foot": 365
+          },
+          {
+            "x0": 34,
+            "y0": 40,
+            "x1": 350,
+            "foot": 337
+          },
+          {
+            "x0": 28,
+            "y0": 67,
+            "x1": 355,
+            "foot": 364
+          },
+          {
+            "x0": 34,
+            "y0": 54,
+            "x1": 350,
+            "foot": 365
+          },
+          {
+            "x0": 27,
+            "y0": 43,
+            "x1": 357,
+            "foot": 339
+          }
+        ],
+        "scale": 0.82
+      },
+      "provenance": {
+        "source": "enemies/guard/ENM-GUARD-NOSHIELD-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
     }
   }
 }

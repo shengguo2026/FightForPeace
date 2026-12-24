@@ -1,4 +1,5 @@
-"""Flow 3x2 picture on #FF00FF -> 1536x1024 transparent sheet, figures scaled by K, feet on y=FOOT (default 471).
+"""Flow 3x2 picture on #FF00FF -> 1536x1024 transparent sheet, figures scaled by K, feet on y=FOOT (default 471);
+airborne poses keep their lift above the lowest foot of their row.
 
     python3 tools/art/flow_magenta_to_sheet.py flow.jpg sheet.png K [FOOT]
 """
@@ -17,6 +18,7 @@ rgba = np.dstack([r2, g, b2, alpha * 255]).astype(np.uint8)
 img = Image.fromarray(rgba, 'RGBA')
 H, W = alpha.shape
 sheet = Image.new('RGBA', (1536, 1024), (0, 0, 0, 0))
+placed = []
 for i in range(6):
     c, rr = i % 3, i // 3
     box = (round(c * W / 3), round(rr * H / 2), round((c + 1) * W / 3), round((rr + 1) * H / 2))
@@ -46,5 +48,10 @@ for i in range(6):
     if k < 1:
         p = p.resize((round(p.width * k), round(p.height * k)), Image.Resampling.LANCZOS)
         print('cell', i + 1, 'shrunk', round(k, 3))
-    sheet.alpha_composite(p, (c * 512 + (512 - p.width) // 2, rr * 512 + FOOT - p.height))
+    placed.append((c, rr, p, bb[3], K * k))
+# Airborne poses keep their height above the row's ground line (the lowest foot in that row).
+ground = {rr: max(b for (_, r2, _, b, _) in placed if r2 == rr) for (_, rr, _, _, _) in placed}
+for c, rr, p, bottom, kk in placed:
+    lift = round((ground[rr] - bottom) * kk)
+    sheet.alpha_composite(p, (c * 512 + (512 - p.width) // 2, max(0, rr * 512 + FOOT - lift - p.height)))
 sheet.save(dst)
