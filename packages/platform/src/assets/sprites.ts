@@ -1681,9 +1681,10 @@ export interface M37PoseView {
  * their NOSHIELD hit cells (light, heavy): the Toll Enforcer's cell 4 (doubled over) lost the
  * baton, so he flinches on cell 3 only.
  */
-const NOSHIELD: Record<string, { hits: [number, number] }> = {
+const NOSHIELD: Record<string, { hits: [number, number]; recover?: number }> = {
   guard: { hits: [3, 4] },
-  tollenforcer: { hits: [3, 3] },
+  // His NOSHIELD-ATTACK 5 is the route block (palm out): he recovers to the ready pose (0).
+  tollenforcer: { hits: [3, 3], recover: 0 },
 };
 const VS_ROLES = new Set(['salvbrawler', 'hookrunner', 'eqguard', 'caserigger', 'forger']);
 
@@ -2591,7 +2592,9 @@ export class SpritePicker {
         const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
         const own = a ? ENEMY_POSES[art]?.[a.id] : undefined;
         if (!a || !own || !this.has(`enemy.${art}.sheet.noshield-attack`)) return s('noshield', 2);
-        return s('noshield-attack', cellAt(own.cells[phase(f, a)], f, a));
+        const cell = cellAt(own.cells[phase(f, a)], f, a);
+        const recover = NOSHIELD[art]!.recover;
+        return s('noshield-attack', cell === 5 && recover !== undefined ? recover : cell);
       }
       default:
         return s('noshield', 0);

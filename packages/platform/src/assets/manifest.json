@@ -96406,6 +96406,59 @@
         "tool": "Google Flow",
         "edits": "magenta keyed, 3 x 2 reseated"
       }
+    },
+    "enemy.tollenforcer.sheet.noshield-attack": {
+      "url": "art/tollenforcer-noshield-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 370,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 25,
+            "x1": 305,
+            "foot": 370
+          },
+          {
+            "x0": 66,
+            "y0": 5,
+            "x1": 317,
+            "foot": 369
+          },
+          {
+            "x0": 28,
+            "y0": 31,
+            "x1": 355,
+            "foot": 370
+          },
+          {
+            "x0": 54,
+            "y0": 28,
+            "x1": 329,
+            "foot": 370
+          },
+          {
+            "x0": 31,
+            "y0": 43,
+            "x1": 353,
+            "foot": 369
+          },
+          {
+            "x0": 50,
+            "y0": 9,
+            "x1": 333,
+            "foot": 370
+          }
+        ],
+        "scale": 0.818
+      },
+      "provenance": {
+        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
     }
   }
 }
