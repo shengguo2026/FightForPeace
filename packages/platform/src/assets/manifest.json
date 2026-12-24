@@ -96353,6 +96353,59 @@
         "tool": "Google Flow",
         "edits": "magenta keyed, 3 x 2 reseated"
       }
+    },
+    "enemy.tollenforcer.sheet.noshield-walk": {
+      "url": "art/tollenforcer-noshield-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 68,
+            "y0": 9,
+            "x1": 316,
+            "foot": 372
+          },
+          {
+            "x0": 88,
+            "y0": 15,
+            "x1": 296,
+            "foot": 372
+          },
+          {
+            "x0": 90,
+            "y0": 6,
+            "x1": 293,
+            "foot": 372
+          },
+          {
+            "x0": 77,
+            "y0": 22,
+            "x1": 306,
+            "foot": 371
+          },
+          {
+            "x0": 90,
+            "y0": 29,
+            "x1": 293,
+            "foot": 372
+          },
+          {
+            "x0": 102,
+            "y0": 15,
+            "x1": 283,
+            "foot": 371
+          }
+        ],
+        "scale": 0.818
+      },
+      "provenance": {
+        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-WALK.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
     }
   }
 }
