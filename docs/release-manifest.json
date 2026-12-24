@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 4,
   "rulesHash": 891343584,
-  "contentHash": 1212798196,
+  "contentHash": 338606186,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-courses": 1542080906,
@@ -793,6 +793,7 @@
     "enemy.tollenforcer.sheet.intimidate": "enemies/tollenforcer/ENM-TOLLENF-INTIMIDATE.png",
     "enemy.tollenforcer.sheet.noshield": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-IDLE.png",
     "enemy.tollenforcer.sheet.noshield-attack": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-ATTACK.png",
+    "enemy.tollenforcer.sheet.noshield-flee": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-FLEE.png",
     "enemy.tollenforcer.sheet.noshield-walk": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-WALK.png",
     "enemy.tollenforcer.sheet.walk": "enemies/tollenforcer/ENM-TOLLENF-WALK.png",
     "enemy.torch.sheet.attack": "enemies/torch/ENM-TORCH-ATTACK.png",

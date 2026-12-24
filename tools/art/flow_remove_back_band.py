@@ -1,19 +1,21 @@
 """BS06: recolours the orange band on the arm at the left of each figure (the second band Flow drew)
 to the sleeve slate, so the Toll Enforcer wears one band as on his other sheets.
 
-    python3 tools/art/flow_remove_back_band.py flow.jpg fixed.jpg
+    python3 tools/art/flow_remove_back_band.py flow.jpg fixed.jpg [cells, e.g. 5,6]
 """
 import sys
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 src, dst = sys.argv[1], sys.argv[2]
+# cells (1-6) that carry the second band; all six by default
+CELLS = [int(c) - 1 for c in sys.argv[3].split(',')] if len(sys.argv) > 3 else list(range(6))
 im = Image.open(src).convert('RGB')
 a = np.asarray(im).astype(float); H, W, _ = a.shape
 r, g, b = a[..., 0], a[..., 1], a[..., 2]
 band = (r > 150) & (g > 60) & (g < 135) & (b < 95) & (r - g > 60)
 orangeish = (r - b > 50) & (r - g > 35) & (r < 245) & ~((r > 200) & (b > 120))
 out = a.copy()
-for i in range(6):
+for i in CELLS:
     y0, y1 = (i // 3) * H // 2, (i // 3 + 1) * H // 2
     x0, x1 = (i % 3) * W // 3, (i % 3 + 1) * W // 3
     c = band[y0:y1, x0:x1]
