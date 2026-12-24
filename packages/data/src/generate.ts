@@ -409,7 +409,14 @@ const BossPhase = T.Object(
      * M24: the phase also needs this before it ends: 'gear' (its Health threshold holds until
      * every gear piece is broken) or 'dismount' (it ends when the boss is dismounted).
      */
-    require: T.Optional(T.Union([T.Literal('gear'), T.Literal('dismount'), T.Literal('ride')])),
+    require: T.Optional(
+      T.Union([T.Literal('gear'), T.Literal('dismount'), T.Literal('ride'), T.Literal('lift')]),
+    ),
+    /**
+     * M37c (Vanishing Survey §18.3): the phase keeps this weapon if the boss still holds it
+     * (Ivo's Pry Bar through The Last Cable and Final Appraisal: no new one, no reset).
+     */
+    keep: T.Optional(T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
     /**
      * M32: the phase ends with a withdrawal instead of a transition: at its threshold the
      * boss walks off; his values go into the carried-boss record a later arena resumes.
@@ -561,6 +568,8 @@ const Profile = T.Object(
               T.Literal('lowResist'),
             ]),
             stagger: T.Integer({ minimum: 1, maximum: 240 }),
+            /** M37c: Guard an Exact Block of the bearer's attack takes from the piece. */
+            exact: T.Optional(T.Integer({ minimum: 1, maximum: 10000 })),
           },
           { additionalProperties: false },
         ),
@@ -652,6 +661,22 @@ const Profile = T.Object(
     protectRepair: T.Optional(T.Boolean()),
     /** M36c (Stage 6 §14.1): the carried class it may pick up (the Striker: the loads). */
     carries: T.Optional(T.Union([T.Literal('load'), T.Literal('survey-case')])),
+    /**
+     * M37c (Vanishing Survey §15, plan decisions 1 and 2): the salvage ring's objective jobs
+     * besides carrying: `intimidate` (a marked intimidation or route block at a market group,
+     * its one Disruption), `drag` (the Hook Runner's warned drag of an untagged case across a
+     * tagged obstacle), `shutter` (a service shutter's lever), `escort` (the Equipment Guard
+     * covers a working carrier), `harness` (the Case Rigger's quick-haul) and `sleeve` (the
+     * Manifest Forger's counterfeit sleeve).
+     */
+    vs: T.Optional(
+      T.Array(
+        T.Union(
+          ['intimidate', 'drag', 'shutter', 'escort', 'harness', 'sleeve'].map((x) => T.Literal(x)),
+        ),
+        { minItems: 1, uniqueItems: true },
+      ),
+    ),
     /**
      * M36c (Stage 6 §15.5, §15.6): its specialist action: `recover` (one dropped firearm and
      * one broken rig, once each per encounter) or `breacher` (one shutter, barrier or unused
@@ -1234,6 +1259,7 @@ function profileProblems(p: ProfileYaml, ids: ReadonlySet<string>): string[] {
   if (p.mount && p.entry === 'dismount') out.push('a mounted enemy cannot also arrive dismounted');
   for (const ph of p.boss?.phases ?? []) {
     if (ph.require === 'gear' && !p.gear) out.push(`phase "${ph.name}" requires gear it has not`);
+    if (ph.keep && ph.armed) out.push(`phase "${ph.name}": keep and armed exclude each other`);
     if ((ph.require === 'dismount' || ph.require === 'ride') && !p.mount)
       out.push(`phase "${ph.name}" requires a dismount but has no mount`);
   }
@@ -1336,6 +1362,7 @@ export function compileProfile(p: ProfileYaml): unknown {
       guard: g.guard,
       benefit: GEAR_BENEFIT[g.benefit],
       stagger: g.stagger,
+      ...(g.exact ? { exact: g.exact } : {}),
     })),
     mount: p.mount
       ? {
@@ -1370,6 +1397,7 @@ export function compileProfile(p: ProfileYaml): unknown {
     ...(p.pellets ? { pellets: p.pellets } : {}),
     ...(p.protectRepair ? { protectRepair: true } : {}),
     ...(p.carries ? { carries: p.carries } : {}),
+    ...(p.vs ? { vs: [...p.vs] } : {}),
     ...(p.specialist ? { specialist: p.specialist } : {}),
     ...(p.pulls ? { pulls: [...p.pulls] } : {}),
     ...(p.never ? { never: [...p.never] } : {}),
@@ -1410,6 +1438,7 @@ export function compileProfile(p: ProfileYaml): unknown {
             ...(ph.barrier ? { barrier: { ...ph.barrier } } : {}),
             ...(ph.minCycles ? { minCycles: ph.minCycles } : {}),
             ...(ph.breakers ? { breakers: ph.breakers } : {}),
+            ...(ph.keep ? { keep: ph.keep } : {}),
           })),
         }
       : null,
@@ -1545,6 +1574,20 @@ const Waves = T.Array(
             id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
             x: T.Integer({ minimum: 0, maximum: 7680 }),
             z: T.Integer({ minimum: 0, maximum: 2000 }),
+          },
+          { additionalProperties: false },
+        ),
+      ),
+      /**
+       * M37c (The Vanishing Survey §15.3): a salvage-ring formation of vanishingsurvey.yaml
+       * (`ring.formations`) anchored at x; its members join the wave and its specialists
+       * replace ordinary slots by difficulty (the arena's substitutions).
+       */
+      formation: T.Optional(
+        T.Object(
+          {
+            id: T.String({ pattern: '^[a-z][a-z0-9-]*$' }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
           },
           { additionalProperties: false },
         ),
@@ -2072,6 +2115,76 @@ const VsEvidence = T.Object(
   { additionalProperties: false },
 );
 
+const VsCaps = T.Array(T.Integer({ minimum: 1, maximum: 12 }), { minItems: 5, maxItems: 5 });
+const VsFrames = (min: number, max: number) => T.Integer({ minimum: min, maximum: max });
+/** M37c: the salvage ring's caps, channel frames and formations (vanishingsurvey.yaml `ring`). */
+const VsRingSchema = T.Object(
+  {
+    caps: T.Object({ solo: VsCaps, coop: VsCaps }, { additionalProperties: false }),
+    frames: T.Object(
+      {
+        drag: VsFrames(30, 600),
+        lever: VsFrames(10, 300),
+        harness: VsFrames(30, 600),
+        sleeve: VsFrames(30, 600),
+        unsleeve: VsFrames(10, 300),
+        intimidate: VsFrames(30, 600),
+        load: VsFrames(30, 600),
+        warn: VsFrames(30, 600),
+        lock: VsFrames(10, 300),
+        swing: VsFrames(10, 300),
+        drop: VsFrames(60, 600),
+        gap: VsFrames(60, 1200),
+        stagger: VsFrames(30, 600),
+      },
+      { additionalProperties: false },
+    ),
+    formations: T.Array(
+      T.Object(
+        {
+          id: T.Union(
+            [
+              'false-escort',
+              'hooked-route',
+              'decoy-split',
+              'rigged-transfer',
+              'counterfeit-screen',
+            ].map((x) => T.Literal(x)),
+          ),
+          members: T.Array(
+            T.Object(
+              {
+                kit: T.Union(VS_SOURCES.slice(3).map((x) => T.Literal(x))),
+                dx: T.Integer({ minimum: -1200, maximum: 1200 }),
+                z: T.Integer({ minimum: 0, maximum: 2000 }),
+                coop: T.Optional(T.Boolean()),
+              },
+              { additionalProperties: false },
+            ),
+            { minItems: 2, maxItems: 8 },
+          ),
+          specialists: T.Optional(
+            T.Array(
+              T.Object(
+                {
+                  from: T.Union(['salvbrawler', 'hookrunner', 'eqguard'].map((x) => T.Literal(x))),
+                  to: T.Union([T.Literal('caserigger'), T.Literal('forger')]),
+                  minDifficulty: T.Union([T.Literal('extreme'), T.Literal('ultimate')]),
+                },
+                { additionalProperties: false },
+              ),
+              { maxItems: 2 },
+            ),
+          ),
+        },
+        { additionalProperties: false },
+      ),
+      { minItems: 5, maxItems: 5 },
+    ),
+  },
+  { additionalProperties: false },
+);
+
 /** M37a: packages/data/missions/vanishingsurvey.yaml (review 28 checks 3, 4, 7, 8, 11, 12). */
 export const VanishingSurveySchema = T.Object(
   {
@@ -2199,6 +2312,8 @@ export const VanishingSurveySchema = T.Object(
         { additionalProperties: false },
       ),
     ),
+    /** M37c (plan decisions 1–5): the caps, channel frames and the five formations. */
+    ring: T.Optional(VsRingSchema),
   },
   { additionalProperties: false },
 );
@@ -2297,6 +2412,28 @@ export function loadVanishingSurvey(source: string, file = 'vanishingsurvey.yaml
   if (!(s! > a! && a! > b!)) problems.push('grade: thresholds fall S > A > B');
   const p = g.timePar;
   if (!(p[0]! < p[1]! && p[1]! < p[2]!)) problems.push('grade: time par rises');
+  // M37c: the caps rise with difficulty and co-op allows more; the Rigger comes from Extreme
+  // and the Forger only on Ultimate (§15.2), each replacing an ordinary slot that exists.
+  if (d.ring) {
+    const { solo, coop } = d.ring.caps;
+    for (let i = 1; i < 5; i += 1)
+      if (solo[i]! < solo[i - 1]! || coop[i]! < coop[i - 1]!)
+        problems.push('ring: caps never fall with difficulty');
+    if (solo.some((v, i) => v >= coop[i]!)) problems.push('ring: co-op caps exceed solo caps');
+    const ids = d.ring.formations.map((f) => f.id);
+    if (new Set(ids).size !== ids.length) problems.push('ring: formation ids repeat');
+    for (const f of d.ring.formations) {
+      for (const sp of f.specialists ?? []) {
+        if ((sp.to === 'caserigger') !== (sp.minDifficulty === 'extreme'))
+          problems.push(`ring: ${f.id}: the Rigger comes from Extreme, the Forger on Ultimate`);
+        const slots = f.members.filter((m) => m.kit === sp.from && !m.coop).length;
+        const want = (f.specialists ?? []).filter((x) => x.from === sp.from).length;
+        if (slots < want) problems.push(`ring: ${f.id}: no ordinary ${sp.from} slot to replace`);
+      }
+      if (!f.members.some((m) => m.kit === 'decoycarrier'))
+        problems.push(`ring: ${f.id}: a formation escorts at least one Decoy Carrier`);
+    }
+  }
   if (problems.length > 0) throw new HeroDataError(problems.map((x) => `${file}: ${x}`).join('\n'));
   return {
     links: d.links.map((l) => ({ ...l })),
@@ -2320,6 +2457,19 @@ export function loadVanishingSurvey(source: string, file = 'vanishingsurvey.yaml
       branchPoints: g.branchPoints,
     },
     ...(d.holds ? { holds: { ...d.holds, events: [...d.holds.events] } } : {}),
+    ...(d.ring
+      ? {
+          ring: {
+            caps: { solo: [...d.ring.caps.solo], coop: [...d.ring.caps.coop] },
+            frames: { ...d.ring.frames },
+            formations: d.ring.formations.map((f) => ({
+              id: f.id,
+              members: f.members.map((m) => ({ ...m, coop: m.coop ?? false })),
+              specialists: (f.specialists ?? []).map((x) => ({ ...x })),
+            })),
+          },
+        }
+      : {}),
   };
 }
 
@@ -2691,9 +2841,13 @@ const SurveyCase = T.Object(
     z: T.Integer({ minimum: 0, maximum: 2000 }),
     drop: FloorPoint,
     exit: T.Optional(T.Integer({ minimum: 0, maximum: 7 })),
+    /** M37c: the Case Rigger's faster quick-haul exit (§15.2). */
+    haul: T.Optional(T.Integer({ minimum: 0, maximum: 7 })),
   },
   { additionalProperties: false },
 );
+/** M37c: the six market people (§34.5), in the order of NPC-VS-MARKET-STALLS. */
+export const VS_PEOPLE = ['vendor', 'tinker', 'customer', 'stall', 'porter', 'traveller'] as const;
 /**
  * M37b (Vanishing Survey plan decisions 1, 4, 5 and 9; review 28 readings b and c): a room's
  * survey cases, unrelated containers, carrier exits and the Terminal Recovery Bay.
@@ -2739,7 +2893,7 @@ const SurveyRoom = T.Object(
       T.Array(
         T.Object(
           {
-            kind: T.Union([T.Literal('advance'), T.Literal('relocate')]),
+            kind: T.Union([T.Literal('advance'), T.Literal('relocate'), T.Literal('cart')]),
             path: T.Array(FloorPoint, { minItems: 1, maxItems: 8 }),
             rough: T.Optional(T.Integer({ minimum: 30, maximum: 600 })),
             to: T.Optional(FloorPoint),
@@ -2760,6 +2914,121 @@ const SurveyRoom = T.Object(
           { additionalProperties: false },
         ),
         { maxItems: 5 },
+      ),
+    ),
+    // --- M37c (plan decisions 3–7) -----------------------------------------------------------
+    /** §15.3, §20: the active caps apply in this room. */
+    caps: T.Optional(T.Boolean()),
+    /** Tagged obstacles a Hook Runner drags an untagged case across (review 28 check 6). */
+    drags: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            reach: T.Integer({ minimum: 40, maximum: 600 }),
+            to: FloorPoint,
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    /** §13: the cable car (a `cart` exit ends at its platform). */
+    cart: T.Optional(
+      T.Object(
+        {
+          platform: FloorPoint,
+          to: FloorPoint,
+          hw: T.Integer({ minimum: 40, maximum: 400 }),
+          hd: T.Integer({ minimum: 10, maximum: 200 }),
+          speed: T.Number({ exclusiveMinimum: 0, maximum: 20 }),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** §13: the jib crane with its previewed positions and the tagged ring cargo. */
+    crane: T.Optional(
+      T.Object(
+        {
+          control: FloorPoint,
+          positions: T.Array(FloorPoint, { minItems: 2, maxItems: 4 }),
+          radius: T.Integer({ minimum: 40, maximum: 300 }),
+          cargo: T.Integer({ minimum: 1, maximum: 3 }),
+          damage: T.Integer({ minimum: 0, maximum: 400 }),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** §10.2: service shutters (solid while closed; they redirect and never trap). */
+    shutters: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            hw: T.Integer({ minimum: 10, maximum: 400 }),
+            hd: T.Integer({ minimum: 4, maximum: 200 }),
+            h: T.Integer({ minimum: 40, maximum: 400 }),
+            lever: FloorPoint,
+            closed: T.Optional(T.Boolean()),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    /** §11: the three market groups on the M25 protected-unit rule and Pan Yue. */
+    market: T.Optional(
+      T.Object(
+        {
+          groups: T.Array(
+            T.Object(
+              {
+                group: T.Union([T.Literal('lower'), T.Literal('central'), T.Literal('upper')]),
+                zone: Area,
+                people: T.Array(
+                  T.Object(
+                    {
+                      who: T.Union(VS_PEOPLE.map((x) => T.Literal(x))),
+                      x: T.Integer({ minimum: 0, maximum: 7680 }),
+                      z: T.Integer({ minimum: 0, maximum: 2000 }),
+                    },
+                    { additionalProperties: false },
+                  ),
+                  { minItems: 1, maxItems: 2 },
+                ),
+                route: T.Array(FloorPoint, { minItems: 1, maxItems: 6 }),
+              },
+              { additionalProperties: false },
+            ),
+            { minItems: 1, maxItems: 3 },
+          ),
+          pan: FloorPoint,
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** §17: protected-property clusters by ledger. */
+    property: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            cluster: T.Integer({ minimum: 0, maximum: 64 }),
+            ledger: T.Union([T.Literal('civil-works'), T.Literal('market'), T.Literal('cableway')]),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 12 },
+      ),
+    ),
+    /** §18.1: Ivo's room: the protected cradle of the Tablet case. */
+    cradle: T.Optional(FloorPoint),
+    /** §14.2, §18.3: the emergency lift (the three warned steps and the return point). */
+    lift: T.Optional(
+      T.Object(
+        { gate: FloorPoint, platform: FloorPoint, cage: FloorPoint, back: FloorPoint },
+        { additionalProperties: false },
       ),
     ),
   },
@@ -3999,6 +4268,50 @@ function patternMembers(p: { id: string; x: number; z: number } | undefined) {
   }));
 }
 
+/** M37c: the salvage ring's formations of vanishingsurvey.yaml by id (read once). */
+type VsFormation = {
+  id: string;
+  members: { kit: string; dx: number; z: number; coop?: boolean }[];
+  specialists?: { from: string; to: string; minDifficulty: string }[];
+};
+let VS_FORMATIONS: Map<string, VsFormation> | null = null;
+function vsFormations(): Map<string, VsFormation> {
+  if (!VS_FORMATIONS) {
+    const d = parse(readFileSync(SURVEY_FILE, 'utf8')) as { ring?: { formations: VsFormation[] } };
+    VS_FORMATIONS = new Map((d.ring?.formations ?? []).map((f) => [f.id, f]));
+  }
+  return VS_FORMATIONS;
+}
+
+/** M37c: a wave's formation as enemy entries (offsets from its anchor). */
+function formationMembers(p: { id: string; x: number } | undefined) {
+  const def = p ? vsFormations().get(p.id) : undefined;
+  if (!p || !def) return [];
+  return def.members.map((m) => ({
+    kit: m.kit,
+    x: Math.max(0, p.x + m.dx),
+    z: m.z,
+    ...(m.coop ? { coop: true } : {}),
+  }));
+}
+
+/**
+ * M37c: the specialists of a room's formations as substitutions. The encounter counts every
+ * replacement of one kit together, so the n-th specialist taking that kit's slot has count n
+ * (at Extreme the first brawler becomes the Rigger; on Ultimate the next one the Forger).
+ */
+function formationSubstitutions(a: ArenaYaml) {
+  const out: { from: string; to: string; minDifficulty: string; count: number }[] = [];
+  for (const w of a.waves) {
+    const def = w.formation ? vsFormations().get(w.formation.id) : undefined;
+    for (const sp of def?.specialists ?? []) {
+      const n = out.filter((x) => x.from === sp.from).length + 1;
+      out.push({ from: sp.from, to: sp.to, minDifficulty: sp.minDifficulty, count: n });
+    }
+  }
+  return out;
+}
+
 /** Checks arena entries against the enemy kit ids and converts them to pixel data. */
 function convertArenas(
   arenas: readonly ArenaYaml[],
@@ -4063,7 +4376,10 @@ function convertArenas(
     for (const w of a.waves) {
       if (w.pattern && !PATTERNS.has(w.pattern.id))
         problems.push(`${a.id}: unknown pattern "${w.pattern.id}"`);
-      if (w.enemies.length === 0 && !w.pattern) problems.push(`${a.id}: a wave has no enemies`);
+      if (w.formation && !vsFormations().has(w.formation.id))
+        problems.push(`${a.id}: unknown formation "${w.formation.id}"`);
+      if (w.enemies.length === 0 && !w.pattern && !w.formation)
+        problems.push(`${a.id}: a wave has no enemies`);
       for (const m of patternMembers(w.pattern))
         if (!kits.includes(m.kit)) problems.push(`${a.id}: pattern names unknown kit "${m.kit}"`);
     }
@@ -4108,7 +4424,11 @@ function convertArenas(
     ...(a.food ? { food: a.food } : {}),
     waves: a.waves.map((w) => ({
       next: w.next ?? 0,
-      enemies: [...w.enemies, ...(patternMembers(w.pattern) as typeof w.enemies)].map((e) => ({
+      enemies: [
+        ...w.enemies,
+        ...(patternMembers(w.pattern) as typeof w.enemies),
+        ...(formationMembers(w.formation) as typeof w.enemies),
+      ].map((e) => ({
         kit: e.kit,
         x: e.x,
         z: e.z,
@@ -4121,7 +4441,7 @@ function convertArenas(
       })),
       ...(w.consequence ? { consequence: ASSET_IDS.indexOf(w.consequence) } : {}),
     })),
-    substitutions: (a.substitutions ?? []).map((s) => ({
+    substitutions: [...(a.substitutions ?? []), ...formationSubstitutions(a)].map((s) => ({
       from: s.from,
       to: s.to,
       minDifficulty: lvl(s.minDifficulty),
@@ -4241,6 +4561,7 @@ function convertSurvey(a: ArenaYaml): unknown {
         z: c.z,
         drop: point(c.drop),
         exit: c.exit ?? -1,
+        haul: c.haul ?? -1,
       };
     }),
     slots: (v.slots ?? []).map((c) => ({
@@ -4251,6 +4572,7 @@ function convertSurvey(a: ArenaYaml): unknown {
       z: c.z,
       drop: point(c.drop),
       exit: c.exit ?? -1,
+      haul: -1,
     })),
     containers: (v.containers ?? []).map((c) => ({ ...c })),
     exits: (v.exits ?? []).map((e) => ({
@@ -4266,6 +4588,59 @@ function convertSurvey(a: ArenaYaml): unknown {
       item: ids.items.indexOf(p.item),
       advances: p.advances,
     })),
+    caps: v.caps ?? false,
+    drags: (v.drags ?? []).map((d) => ({ x: d.x, z: d.z, reach: d.reach, to: point(d.to) })),
+    cart: v.cart
+      ? {
+          platform: point(v.cart.platform),
+          to: point(v.cart.to),
+          hw: v.cart.hw,
+          hd: v.cart.hd,
+          speed: v.cart.speed,
+        }
+      : null,
+    crane: v.crane
+      ? {
+          control: point(v.crane.control),
+          positions: v.crane.positions.map(point),
+          radius: v.crane.radius,
+          cargo: v.crane.cargo,
+          damage: v.crane.damage,
+        }
+      : null,
+    shutters: (v.shutters ?? []).map((x) => ({
+      x: x.x,
+      z: x.z,
+      hw: x.hw,
+      hd: x.hd,
+      h: x.h,
+      lever: point(x.lever),
+      closed: x.closed ?? false,
+    })),
+    market: v.market
+      ? {
+          groups: v.market.groups.map((g) => ({
+            group: ['lower', 'central', 'upper'].indexOf(g.group),
+            zone: { ...g.zone },
+            people: g.people.map((p) => ({ who: VS_PEOPLE.indexOf(p.who), x: p.x, z: p.z })),
+            route: g.route.map(point),
+          })),
+          pan: point(v.market.pan),
+        }
+      : null,
+    property: (v.property ?? []).map((p) => ({
+      cluster: p.cluster,
+      ledger: ['civil-works', 'market', 'cableway'].indexOf(p.ledger),
+    })),
+    cradle: v.cradle ? point(v.cradle) : null,
+    lift: v.lift
+      ? {
+          gate: point(v.lift.gate),
+          platform: point(v.lift.platform),
+          cage: point(v.lift.cage),
+          back: point(v.lift.back),
+        }
+      : null,
   };
 }
 
@@ -4301,6 +4676,21 @@ function surveyProblems(a: ArenaYaml): string[] {
       out.push(`${a.id}: the ${v.link} has no item exit (§9)`);
   }
   if (v.bay && v.link !== 'incline') out.push(`${a.id}: only the Incline holds the Bay (§9)`);
+  // M37c: a Rigger's quick-haul names an exit; the cable car needs its platform exit and the
+  // other way round; a market group is named once.
+  for (const c of v.cases)
+    if (c.haul !== undefined && c.haul >= exits.length)
+      out.push(`${a.id}: survey case "${c.id}" names a missing haul exit`);
+  const carts = exits.filter((e) => e.kind === 'cart').length;
+  if (carts > 0 && !v.cart) out.push(`${a.id}: a cart exit needs the cable car`);
+  if (v.cart && carts === 0) out.push(`${a.id}: the cable car needs a cart exit`);
+  if (v.cart && (v.link === 'depot' || v.link === 'station'))
+    out.push(`${a.id}: the ${v.link} has no item exit for the cable car (§9)`);
+  const groups = (v.market?.groups ?? []).map((g) => g.group);
+  if (new Set(groups).size !== groups.length) out.push(`${a.id}: a market group repeats`);
+  for (const x of v.shutters ?? [])
+    if (x.lever.x === x.x && x.lever.z === x.z)
+      out.push(`${a.id}: a shutter's lever stands beside it, not inside it`);
   for (const p of v.preset ?? [])
     if (!ids.items.includes(p.item) || p.item === 'case.survey-tablet')
       out.push(`${a.id}: preset names no carriable item "${p.item}"`);
@@ -7601,7 +7991,7 @@ export function generate(
         if (!ids.has(a.action)) problems.push(`${k.id}: attack "${a.action}" is unknown`);
     }
     for (const ph of k.profile?.boss?.phases ?? []) {
-      const claim = ph.weapon ?? ph.armed;
+      const claim = ph.weapon ?? ph.armed ?? ph.keep;
       const w = claim ? weaponYaml.find((x) => x.id === claim) : undefined;
       if (claim && !w)
         problems.push(`${k.id}: phase "${ph.name}" claims unknown weapon "${claim}"`);

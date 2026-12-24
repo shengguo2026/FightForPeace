@@ -1,0 +1,93 @@
+# Salvage Brawler (The Vanishing Survey spec §15.1, §34.5, §34.7; M37c plan decision 1): the
+# salvage ring's punishable close fighter in dusty khaki and bark brown with the magenta ribbon on
+# the left forearm. No objective authority on a case: it never carries, drags, loads or sleeves.
+# Its one ring job is the marked intimidation of a market group (`ring: [intimidate]`, §11: the
+# group's one Disrupted Evacuation, warned and interruptible). Rough but never cruel: a wide
+# forearm swing, a low shoulder charge with a long recovery, a two-handed grab into a lifting
+# throw and a heavy stamp. Resolve 0: surrender and group custody (seated). M37c Combat Lab
+# candidates.
+id: salvbrawler
+name: Salvage Brawler
+bodyWidth: 70
+actions:
+  - id: salvbrawler-forearm
+    name: Swinging Forearm
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 115, y: 170, h: 90, depth: 32 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 18, push: 6 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  # The punishable charge: a committed low shoulder with a long recovery.
+  - id: salvbrawler-charge
+    name: Low Shoulder Charge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 5, recovery: 36, blockstun: 16 }
+    hitbox: { x: 15, w: 120, y: 60, h: 150, depth: 36 }
+    damage: 56
+    reaction: { kind: knockdown, hitstun: 24, push: 9, lift: 3 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 18 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 6, to: 24, forward: 5 }
+
+  - id: salvbrawler-throw
+    name: Lifting Throw
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 17, active: 3, recovery: 26 }
+    hitbox: { x: 20, w: 95, y: 120, h: 140, depth: 40 }
+    damage: 58
+    reaction: { kind: knockdown, hitstun: 28, push: 8, lift: 5 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, terminalKnockdown]
+    grab: { hold: 40, escapeFrom: 18, escapeWindow: 11 }
+
+  - id: salvbrawler-stamp
+    name: Heavy Stamp
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 24, blockstun: 12 }
+    hitbox: { x: 20, w: 120, y: 0, h: 70, depth: 34 }
+    damage: 38
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 320
+  walk: { x: 3.2, z: 2.2 }
+  perception: 6
+  ring: 300
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 12, shaken: 24 }
+  weapons: never
+  firearms: false
+  custody: group
+  vs: [intimidate]
+  attacks:
+    - { action: salvbrawler-forearm, threat: 10, cooldown: 90 }
+    - { action: salvbrawler-stamp, threat: 12, cooldown: 130 }
+    - { action: salvbrawler-charge, threat: 16, cooldown: 220, minDifficulty: medium }
+    - { action: salvbrawler-throw, threat: 18, cooldown: 260, minDifficulty: hard }
+
+# §15.3: difficulty raises coordination and timing, never Health.
+variants:
+  - id: salvbrawler-elite
+    name: Salvage Brawler Veteran
+    minDifficulty: hard
+    defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 22, cooldown: 360 }
+  - id: salvbrawler-master
+    name: Salvage Brawler Boss Hand
+    minDifficulty: ultimate
+    defense:
+      { tier: specialist, guard: { every: 3, of: 1 }, breaker: true, guardHold: 22, cooldown: 340 }

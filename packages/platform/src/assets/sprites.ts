@@ -1343,6 +1343,67 @@ const ENEMY_POSES: Record<
     'brandt-counter-throw': { sheet: 'line', cells: [4, 4, 4] },
     'brandt-extract': { sheet: 'extract', cells: [1, 1, 1] },
   },
+  // M37c (Guo 2026-12-24): each strike shows from the middle of its startup to the middle of
+  // its recovery; a four-frame active cell alone flashed by as if nothing happened.
+  // M37c salvage ring (ATTACK sheets, one per role; cell 5 the ready stance or the beckon).
+  // Brawler: 0 forearm, 1 shoulder charge, 2 grab, 3 lifting throw, 4 stamp, 5 beckon.
+  salvbrawler: {
+    'salvbrawler-forearm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'salvbrawler-charge': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'salvbrawler-throw': { sheet: 'attack', cells: [[2, 3], 3, [3, 5]] },
+    'salvbrawler-stamp': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
+  },
+  // Hook Runner: 0 reach, 1 pull, 2 low reach, 3 blunt push, 4 hop back, 5 ready.
+  hookrunner: {
+    'hookrunner-pull': { sheet: 'attack', cells: [[0, 1], 1, [1, 5]] },
+    'hookrunner-low': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'hookrunner-push': { sheet: 'attack', cells: [[5, 3], 3, [3, 5]] },
+    'hookrunner-hop': { sheet: 'attack', cells: [4, 4, 4] },
+  },
+  // Equipment Guard: 0 panel push, 1 mallet, 2 low sweep, 3 overhead mallet, 4 shoulder, 5 guard.
+  eqguard: {
+    'eqguard-panel-push': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'eqguard-mallet': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'eqguard-low-sweep': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'eqguard-overhead': { sheet: 'attack', cells: [[5, 3], 3, [3, 5]] },
+    'eqguard-shoulder': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
+  },
+  // Case Rigger: 0 rope swing, 1 push, 2 low kick, 3 grab, 4 shoulder, 5 ready.
+  caserigger: {
+    'caserigger-rope': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'caserigger-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'caserigger-kick': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'caserigger-grab': { sheet: 'attack', cells: [[5, 3], 3, [3, 5]] },
+  },
+  // Manifest Forger: 0 shove, 1 sidestep, 2 shin kick, 3 grab and turn, 4 backing, 5 ready.
+  forger: {
+    'forger-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'forger-kick': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'forger-grab': { sheet: 'attack', cells: [[5, 3], 3, [3, 5]] },
+    'forger-backstep': { sheet: 'attack', cells: [4, 4, 4] },
+  },
+  // M37c Ivo Serrin. CASE-A: 0 push, 1 low push, 2 overhead, 3 edge turn, 4 shoulder, 5 guard;
+  // CASE-B: 0 jump, 1 grab, 2 throw, 3 low push, 4 ground press, 5 recover; BAR-A: 0 guard,
+  // 1 counter, 2 hook pull, 3 low sweep, 4 air, 5 ground press; BAR-B: 0 warned disarm,
+  // 1 flick; FINAL: 0 stance, 1 palm, 2 grab, 3 low kick, 4 shoulder, 5 breathing.
+  ivo: {
+    'ivo-case-push': { sheet: 'case-a', cells: [[5, 0], 0, [0, 5]] },
+    'ivo-case-low': { sheet: 'case-a', cells: [[5, 1], 1, [1, 5]] },
+    'ivo-case-overhead': { sheet: 'case-a', cells: [[5, 2], 2, [2, 5]] },
+    'ivo-case-edge': { sheet: 'case-a', cells: [[5, 3], 3, [3, 5]] },
+    'ivo-case-throw': { sheet: 'case-b', cells: [[1, 2], 2, [2, 5]] },
+    'ivo-case-jump': { sheet: 'case-b', cells: [[0, 4], 4, [4, 5]] },
+    'ivo-disarm': { sheet: 'bar-b', cells: [[0, 1], 1, [1, 0]] },
+    'prybar-hook': { sheet: 'bar-a', cells: [[0, 2], 2, [2, 0]] },
+    'prybar-pull': { sheet: 'bar-a', cells: [[0, 2], 2, [2, 0]] },
+    'prybar-low': { sheet: 'bar-a', cells: [[0, 3], 3, [3, 0]] },
+    'prybar-push': { sheet: 'bar-a', cells: [[0, 1], 1, [1, 0]] },
+    'prybar-air': { sheet: 'bar-a', cells: [[0, 4], 4, [4, 0]] },
+    'ivo-palm': { sheet: 'final', cells: [[0, 1], 1, [1, 0]] },
+    'ivo-grab': { sheet: 'final', cells: [[0, 2], 2, [2, 0]] },
+    'ivo-low-kick': { sheet: 'final', cells: [[0, 3], 3, [3, 0]] },
+    'ivo-shoulder': { sheet: 'final', cells: [[0, 4], 4, [4, 0]] },
+  },
 };
 
 /**
@@ -1480,6 +1541,13 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   courier: { sheet: 'idle', idle: [0, 1], walk: [0] },
   // M36d: Brandt's IDLE (0 shield up, 1 breathing, 3 a hand to the radio, 4 the baton tapping).
   brandt: { sheet: 'idle', idle: [0, 1, 0, 4], walk: [0] },
+  // M37c: the salvage ring's roles and Ivo (separate WALK and FLEE cycles).
+  salvbrawler: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  hookrunner: { sheet: 'idle', idle: [0, 4], walk: [0] },
+  eqguard: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  caserigger: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  forger: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  ivo: { sheet: 'idle', idle: [0, 1, 0, 3], walk: [0] },
 };
 
 /**
@@ -1600,7 +1668,25 @@ export function m36CrewView(
 export interface M37PoseView {
   holds: ReadonlyMap<number, { kind: number; share: number }>;
   carriers: ReadonlyMap<number, { phase: number; share: number; shell: string }>;
+  /** M37c: ring actor -> its job (RingJob 1 drag, 2 shutter, 3 harness, 4 sleeve, 5 block). */
+  ring?: ReadonlyMap<number, { kind: number; phase: number; share: number }>;
+  /** M37c: Ivo's lift attempt (LiftPhase) and the step he is on (0 gate, 1 platform, 2 cage). */
+  lift?: { lift: number; step: number };
 }
+
+/** M37c: the ring roles with the shared HIT sheet (0 hit, 1 body hit, 2 down, 3 surrender,
+ * 4 group custody seated, 5 restrained). */
+/**
+ * Guo 2026-12-24: kits whose shield, once broken, is drawn away (the NOSHIELD sheets), with
+ * their NOSHIELD hit cells (light, heavy): the Toll Enforcer's cell 4 (doubled over) lost the
+ * baton, so he flinches on cell 3 only.
+ */
+const NOSHIELD: Record<string, { hits: [number, number]; recover?: number }> = {
+  guard: { hits: [3, 4] },
+  // His NOSHIELD-ATTACK 5 is the route block (palm out): he recovers to the ready pose (0).
+  tollenforcer: { hits: [3, 3], recover: 0 },
+};
+const VS_ROLES = new Set(['salvbrawler', 'hookrunner', 'eqguard', 'caserigger', 'forger']);
 
 /** M36c: the Stage 6 roles (HIT 0 hit, 1 body hit, 2 down, 3 surrender kneel, 4 seated). */
 const S6_ROLES = new Set([
@@ -2375,6 +2461,8 @@ export class SpritePicker {
       case MoveState.Recoil:
       case MoveState.Grabbed:
       case MoveState.Restrained:
+        // The Retrieval Shield's HIT 0 and 1 draw the panel: once broken, GUARD 4 (no panel).
+        if (art === 'retshield' && (f.ext?.gear?.[0] ?? 1) <= 0) return s('guard', 4);
         return s('hit', f.stateFrame < 6 ? 0 : 1);
       case MoveState.Launched:
       case MoveState.Down:
@@ -2398,12 +2486,25 @@ export class SpritePicker {
     // the panel is broken she fights without it (GUARD 4, the rod strike 5).
     if (art === 'retshield') {
       const broken = (f.ext?.gear?.[0] ?? 1) <= 0;
-      if (f.state === MoveState.Guard) return s('guard', 0);
-      if (f.state === MoveState.Blockstun) return s('guard', 1);
       if (f.state === MoveState.GuardCrush) return s('guard', f.stateFrame < f.stun / 2 ? 2 : 3);
-      if (broken && f.state === MoveState.Attack) return s('guard', 5);
-      if (broken && (f.state === MoveState.Idle || f.state === MoveState.Pickup))
-        return s('guard', 4);
+      if (!broken && f.state === MoveState.Guard) return s('guard', 0);
+      if (!broken && f.state === MoveState.Blockstun) return s('guard', 1);
+      if (broken) {
+        // Guo 2026-12-24: once broken the panel never comes back, in any state. HIT 0 and 1
+        // and every WALK and IDLE cell draw it; GUARD 4 (fists), GUARD 5 (the rod strike) and
+        // her FLEE run do not.
+        switch (f.state) {
+          case MoveState.Attack:
+            return s('guard', 5);
+          case MoveState.Walk: {
+            const run = this.has('enemy.retshield.sheet.flee');
+            if (run) return s('flee', loop(run, frame, 10));
+            break;
+          }
+          default:
+            return s('guard', 4);
+        }
+      }
     }
     if (art === 'gunner' && f.state === MoveState.Guard) return s('melee', 4);
     // A Striker with a load: CARRY 2 standing with it, CARRY-WALK while it moves.
@@ -2428,6 +2529,76 @@ export class SpritePicker {
     if (this.m36?.holding === f.id && art === 'breacher' && f.state === MoveState.Idle)
       return s('channel', 3);
     return undefined;
+  }
+
+  /**
+   * Guo 2026-12-24: once the shield breaks (gear 0 at zero) it disappears in every state.
+   * NOSHIELD: 0 idle, 1 low stance (rising), 2 pole or baton block, 3 and 4 hit, 5 down;
+   * NOSHIELD-ATTACK keeps the cells of ATTACK (the shield bash becomes the shaft shove);
+   * NOSHIELD-WALK and NOSHIELD-FLEE are the walk and the run. Custody keeps its own poses,
+   * and the surrender keeps HIT 4 (kneeling, hands raised).
+   */
+  private noShield(
+    f: Fighter,
+    art: string,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+  ): SpriteFrame | null | undefined {
+    if ((f.ext?.gear?.[0] ?? 1) > 0) return undefined;
+    if (!this.has(`enemy.${art}.sheet.noshield`)) return undefined;
+    if (this.m33?.custody.get(f.id)) return undefined;
+    const hits = NOSHIELD[art]!.hits;
+    // The Toll Enforcer's route block (a Reedwater channel) without the shield: NOSHIELD-ATTACK
+    // 5, the baton held across, until that sheet arrives the pole or baton block (NOSHIELD 2).
+    const working = this.m33?.working.get(f.id);
+    if (RW_CHANNEL[art] && working !== undefined)
+      if (f.state === MoveState.Idle || f.state === MoveState.Walk)
+        return s('noshield-attack', 5) ?? s('noshield', 2);
+    switch (f.state) {
+      case MoveState.Idle:
+      case MoveState.Pickup:
+        return s('noshield', 0);
+      case MoveState.Walk: {
+        const walk = this.has(`enemy.${art}.sheet.noshield-walk`);
+        return walk ? s('noshield-walk', loop(walk, frame, 9)) : s('noshield', 0);
+      }
+      case MoveState.Flee: {
+        const run = this.has(`enemy.${art}.sheet.noshield-flee`);
+        return run ? s('noshield-flee', loop(run, frame, 12)) : s('noshield', 0);
+      }
+      case MoveState.Guard:
+      case MoveState.Blockstun:
+      case MoveState.GuardCrush:
+      case MoveState.Breaker:
+      case MoveState.CounterMiss:
+        return s('noshield', 2);
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.Restrained:
+        return s('noshield', f.stun > 20 || f.stateFrame >= 6 ? hits[1] : hits[0]);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('noshield', 5);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return s('noshield', 1);
+      case MoveState.Surrender:
+        return s('hit', 4);
+      case MoveState.Attack:
+      case MoveState.Grabbing:
+      case MoveState.Counter: {
+        const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
+        const own = a ? ENEMY_POSES[art]?.[a.id] : undefined;
+        if (!a || !own || !this.has(`enemy.${art}.sheet.noshield-attack`)) return s('noshield', 2);
+        const cell = cellAt(own.cells[phase(f, a)], f, a);
+        const recover = NOSHIELD[art]!.recover;
+        return s('noshield-attack', cell === 5 && recover !== undefined ? recover : cell);
+      }
+      default:
+        return s('noshield', 0);
+    }
   }
 
   /**
@@ -2492,6 +2663,183 @@ export class SpritePicker {
     const walk = this.has('enemy.decoycarrier.sheet.walk');
     if (f.state === MoveState.Walk && walk) return s('walk', loop(walk, frame, 10));
     return idle;
+  }
+
+  /**
+   * M37c: a salvage-ring role where custody, a hit or its job decides the pose (the Hook
+   * Runner's MACHINE: 0 shutter chain, 1 lever, 2 hooking the case, 3 the drag; the Equipment
+   * Guard's GUARD: 0 high, 1 low, 2 braced, 3 break, 4 panel dropped, 5 forearms; the Case
+   * Rigger's HARNESS: 0 clip, 1 winch, 2 taut, 3 interrupted, and HAUL-WALK; the Forger's
+   * SLEEVE: 0 unroll, 1 slide, 2 press). Undefined lets the shared enemy poses decide.
+   */
+  private ringRole(
+    f: Fighter,
+    art: string,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+  ): SpriteFrame | null | undefined {
+    const c = this.m33?.custody.get(f.id);
+    if (c?.state === CustodyState.GroupSurrender) return s('hit', 3);
+    if (c?.state === CustodyState.GroupSeated || c?.state === CustodyState.GroupLeaving)
+      return s('hit', 4);
+    if (c) return s('hit', 5);
+    const broken = (f.ext?.gear?.[0] ?? 1) <= 0;
+    // The Equipment Guard without her panel: HIT 0 and 1 draw it (Guo 2026-12-24: it came
+    // back while she was grabbed), so she takes hits and grabs in her forearm guard.
+    const bare = art === 'eqguard' && broken;
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.Restrained:
+        if (bare) return s('guard', 5);
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.GetUp:
+      case MoveState.Recover:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.Surrender:
+        return s('hit', 3);
+      case MoveState.Flee: {
+        const run = this.has(`enemy.${art}.sheet.flee`);
+        return run ? s('flee', loop(run, frame, 12)) : undefined;
+      }
+      case MoveState.Guard:
+        if (art === 'eqguard') return s('guard', broken ? 5 : f.guardZ !== 0 ? 1 : 0);
+        break;
+      case MoveState.Blockstun:
+        if (art === 'eqguard') return s('guard', broken ? 5 : 2);
+        break;
+      case MoveState.GuardCrush:
+        if (art === 'eqguard') return s('guard', 3);
+        break;
+      default:
+        break;
+    }
+    // Without her panel: forearms, and the mallet run and swing of her FLEE sheet (every ATTACK
+    // and WALK cell draws the panel).
+    if (f.state === MoveState.Attack)
+      return bare ? (f.stateFrame < 6 ? s('guard', 5) : s('flee', 0)) : undefined;
+    const walk = this.has(`enemy.${art}.sheet.${bare ? 'flee' : 'walk'}`);
+    const moving = f.state === MoveState.Walk;
+    // The Rigger hauling a clipped case on the rope.
+    const carry = this.m37?.carriers.get(f.id);
+    if (art === 'caserigger' && carry) {
+      const haul = this.has('enemy.caserigger.sheet.haul-walk');
+      if (haul) return s('haul-walk', moving ? loop(haul, frame, 9) : 0);
+    }
+    const j = this.m37?.ring?.get(f.id);
+    // The pull: he walks backwards dragging the hooked case.
+    if (j && j.phase === 2 && j.kind === 1 && art === 'hookrunner') return s('machine', 3);
+    if (j && j.phase === 1) {
+      const t = j.share;
+      if (j.kind === 1 && art === 'hookrunner') return s('machine', 2);
+      // At the shutter's lever (Guo 2026-12-24: the chain cell read as hooking overhead).
+      if (j.kind === 2 && art === 'hookrunner') return s('machine', 1);
+      if (j.kind === 3 && art === 'caserigger') return s('harness', t < 0.25 ? 0 : t < 0.8 ? 1 : 2);
+      if (j.kind === 4 && art === 'forger') return s('sleeve', t < 0.3 ? 0 : t < 0.75 ? 1 : 2);
+      // A marked route block: the ready stance (the Brawler beckons).
+      if (j.kind === 5) return art === 'eqguard' ? s('guard', broken ? 5 : 0) : s('attack', 5);
+    }
+    if (moving && walk) return s(bare ? 'flee' : 'walk', loop(walk, frame, 10));
+    if (bare) return s('guard', 5);
+    return undefined;
+  }
+
+  /**
+   * M37c: Ivo Serrin where his phase, the lift or custody decides the pose (CASE-BREAK through
+   * the shift out of Reinforced Inventory; LIFT: 0 the gate lever, 1 pulling it, 2 the step onto
+   * the platform, 3 a foot in the cage, 4 the interrupted stagger, 5 the brake; WALK with the
+   * case, WALK-BAR, WALK-EMPTY; GUARD: 0 case, 1 case exact, 2 bar, 3 bar exact, 4 empty,
+   * 5 breaker; HIT 4 the Resolve kneel, 5 palms raised; CUSTODY 0 bound, 1 assessed, 2 standing,
+   * 3 looking at the case, 4 quiet, 5 ready to go). Undefined lets ENEMY_POSES decide.
+   */
+  private ivo(
+    f: Fighter,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+    boss?: BossView,
+  ): SpriteFrame | null | undefined {
+    const moving = f.state === MoveState.Walk;
+    const c = this.m33?.custody.get(f.id);
+    if (c) {
+      const walk = this.has('enemy.ivo.sheet.custody-walk');
+      switch (c.state) {
+        case CustodyState.ResolveBroken:
+          return s('hit', 4);
+        case CustodyState.ControlledIncapacitation:
+          // HIT 5 (palms raised) is drawn smaller than his other cells (Guo 2026-12-24).
+          return s('hit', 4);
+        case CustodyState.RestraintProtected:
+          return s('custody', 0);
+        case CustodyState.Assessment:
+          return s('custody', c.age / CUSTODY.assessment < 0.5 ? 1 : 2);
+        case CustodyState.DocumentedCustody:
+          return s('custody', 3);
+        case CustodyState.HandedOff:
+          return moving && walk ? s('custody-walk', loop(walk, frame, 9)) : s('custody', 5);
+        default:
+          return s('custody', 4);
+      }
+    }
+    const phase = boss?.phase ?? 0;
+    const caseUp = phase === 0 && (f.ext?.gear?.[0] ?? 1) > 0;
+    const armed = f.item !== 0;
+    if (boss && boss.shift > 0 && phase === 0) {
+      const n = Math.floor(((boss.shiftFrames - boss.shift) * 6) / Math.max(1, boss.shiftFrames));
+      return s('case-break', Math.max(0, Math.min(5, n)));
+    }
+    const down = f.state === MoveState.Launched || f.state === MoveState.Down;
+    if (boss && boss.stagger > 0 && !down) return s('hit', 1);
+    const lift = this.m37?.lift;
+    if (phase === 2 && lift) {
+      if (lift.lift === 4 && f.state === MoveState.Hitstun) return s('lift', 4);
+      if (lift.lift === 2) return s('lift', lift.step === 0 ? 1 : lift.step === 1 ? 2 : 3);
+      if (lift.lift === 3) {
+        const walk = this.has('enemy.ivo.sheet.walk-empty');
+        return moving && walk ? s('walk-empty', loop(walk, frame, 9)) : s('lift', 5);
+      }
+      if (lift.lift === 1 && !moving) return s('lift', 0);
+    }
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.GuardCrush:
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return s('hit', 3);
+      case MoveState.Surrender:
+        return s('hit', 4);
+      case MoveState.Guard:
+        return s('guard', caseUp ? 0 : armed ? 2 : 4);
+      case MoveState.Blockstun:
+        return s('guard', caseUp ? 1 : armed ? 3 : 4);
+      case MoveState.Breaker:
+      case MoveState.Counter:
+      case MoveState.CounterMiss:
+        return s('guard', 5);
+      case MoveState.Walk:
+      case MoveState.Flee: {
+        const key = caseUp ? 'walk' : armed ? 'walk-bar' : 'walk-empty';
+        const walk = this.has(`enemy.ivo.sheet.${key}`);
+        return walk ? s(key, loop(walk, frame, 9)) : undefined;
+      }
+      case MoveState.Idle:
+      case MoveState.Pickup:
+      case MoveState.PhaseShift:
+        if (caseUp) return undefined;
+        return armed ? s('bar-a', 0) : s('final', phase >= 3 ? 5 : 0);
+      default:
+        return undefined;
+    }
   }
 
   /**
@@ -2839,6 +3187,9 @@ export class SpritePicker {
                               idle: [0, 1],
                               walk: [2, 3, 4, 5],
                             });
+    // Guo 2026-12-24: a broken shield never comes back, in any state (the NOSHIELD sheets).
+    const ns = NOSHIELD[art] ? this.noShield(f, art, s, frame) : undefined;
+    if (ns !== undefined) return ns;
     // M33a Reedwater: custody, channels, bikes and Cassian's gate (else the shared poses).
     const rw = this.reedwater(f, art, s, frame, isBoss ? boss : undefined);
     if (rw !== undefined) return rw;
@@ -2851,6 +3202,11 @@ export class SpritePicker {
     // M37b: the Decoy Carrier (pickup, carry, Rough Transfer, custody, flight).
     const vs = art === 'decoycarrier' ? this.decoyCarrier(f, s, frame) : undefined;
     if (vs !== undefined) return vs;
+    // M37c: the salvage ring's roles (jobs, guard, custody) and Ivo Serrin.
+    const rr = VS_ROLES.has(art) ? this.ringRole(f, art, s, frame) : undefined;
+    if (rr !== undefined) return rr;
+    const iv = art === 'ivo' ? this.ivo(f, s, frame, isBoss ? boss : undefined) : undefined;
+    if (iv !== undefined) return iv;
     // M36c Stage 6: the crew and the retrieval team (custody, jobs, channels, the shield).
     const s6 = this.stage6(f, art, s, frame);
     if (s6 !== undefined) return s6;

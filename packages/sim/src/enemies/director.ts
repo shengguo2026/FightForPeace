@@ -5,6 +5,7 @@ import { routeCodeOf } from '../combat/roster';
 import { difficultyOf, livingHeroes, profileOf } from './data';
 import { isBoss } from './boss';
 import { crewVerdict } from '../shared/m36crew';
+import { vsVerdict } from '../shared/m37c';
 
 /**
  * Shared Threat Budget with Tactical Roles (F&D §8, spec §12.2, Appendix D.4–D.5). Every
@@ -133,6 +134,12 @@ export function judge(
     if (why === 'reserve') return Verdict.Reserve;
     if (why === 'melee') return Verdict.Cap;
     if (why === 'aim') return Verdict.Aims;
+  }
+  // M37c (Vanishing Survey §15.3): the active caps (reserves) and melee per hero.
+  if (world.m37) {
+    const why = vsVerdict(world, e, target, (flags & Threat.Aim) !== 0);
+    if (why === 'reserve') return Verdict.Reserve;
+    if (why === 'melee') return Verdict.Cap;
   }
   if (u.group && extra === 0 && cost >= 26) return Verdict.Group;
   if (u.total + total > d.budget[co]) return Verdict.Budget;

@@ -1,0 +1,82 @@
+# Manifest Forger (The Vanishing Survey spec §15.2, §34.7; M37c plan decision 2): the Ultimate
+# specialist in a neat stone-grey vest with a seal press and the magenta ribbon on the left
+# forearm. One visible counterfeit sleeve (`vs: [sleeve]`) on an authored eligible Unknown decoy
+# (its design differs on three fields, so two stay visible): he kneels at the case and slides the
+# grey film over one of its differing fields (the channel; a hit stops it and nothing is
+# written). A hero's hold peels a sleeve off (`unsleeve`), revealing the field without a repeat
+# inspection. Never on a genuine item or anything inspected, marked, verified or tagged; never on
+# the case the Rigger works, and the two opportunities come one after the other with a neutral
+# gap. An evasive non-fighter who pushes to break free. Resolve 0: surrender and group custody.
+# M37c Combat Lab candidates.
+id: forger
+name: Manifest Forger
+bodyWidth: 62
+actions:
+  - id: forger-shove
+    name: Quick Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 10 }
+    hitbox: { x: 20, w: 100, y: 140, h: 110, depth: 32 }
+    damage: 26
+    reaction: { kind: knockback, hitstun: 16, push: 9 }
+    costs: { stun: 8, scale: 10, starter: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: forger-kick
+    name: Shin Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 18, blockstun: 10 }
+    hitbox: { x: 15, w: 110, y: 0, h: 70, depth: 30 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 8, scale: 10, guard: 6 }
+    meter: 0
+    tags: [counterable]
+
+  - id: forger-grab
+    name: Grab and Turn
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 3, recovery: 24 }
+    hitbox: { x: 20, w: 90, y: 120, h: 140, depth: 40 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 10 }
+    costs: { stun: 10, scale: 10, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 32, escapeFrom: 12, escapeWindow: 12 }
+
+  - id: forger-backstep
+    name: Back Away
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 2, active: 1, recovery: 22 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    tags: []
+    moves:
+      - { from: 1, to: 14, forward: -5 }
+
+profile:
+  role: pressure
+  health: 240
+  walk: { x: 3.6, z: 2.4 }
+  perception: 6
+  ring: 380
+  defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 20, cooldown: 360 }
+  morale: { breakAt: 14, shaken: 26 }
+  weapons: never
+  firearms: false
+  custody: group
+  vs: [sleeve]
+  attacks:
+    - { action: forger-shove, threat: 8, cooldown: 100 }
+    - { action: forger-kick, threat: 10, cooldown: 130 }
+    - { action: forger-grab, threat: 14, cooldown: 260 }
+    - { action: forger-backstep, threat: 4, cooldown: 180 }

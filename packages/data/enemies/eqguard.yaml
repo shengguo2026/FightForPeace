@@ -1,0 +1,119 @@
+# Equipment Guard (The Vanishing Survey spec §15.1, §34.7; M37c plan decision 1): the salvage
+# ring's shield hand in bark brown with the magenta ribbon on the left forearm, behind a scuffed
+# case-lid cover panel with a rubber mallet. The panel is finite gear (`case-lid-panel`): it
+# takes frontal hits from its own non-regenerating Guard and breaks to a flank (front only), a
+# throw (gear never meets one), an Exact Block (the `exact` cost), an impact or co-op pressure
+# from both sides; broken, she fights with the mallet. She covers a working carrier
+# (`vs: [escort]`: she steps between it and the nearest hero) and may block a market route
+# (`intimidate`). Resolve 0: surrender and group custody. M37c Combat Lab candidates.
+id: eqguard
+name: Equipment Guard
+bodyWidth: 72
+actions:
+  - id: eqguard-panel-push
+    name: Panel Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 90, h: 190, depth: 38 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 10, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: eqguard-mallet
+    name: Mallet Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 125, y: 130, h: 110, depth: 34 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 18, push: 4 }
+    costs: { stun: 10, scale: 12, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: eqguard-low-sweep
+    name: Panel-Edge Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 17, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 20, w: 125, y: 0, h: 80, depth: 34 }
+    damage: 36
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: eqguard-overhead
+    name: Overhead Mallet
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 4, recovery: 30, blockstun: 16 }
+    hitbox: { x: 20, w: 120, y: 150, h: 150, depth: 34 }
+    damage: 58
+    reaction: { kind: knockdown, hitstun: 24, push: 6, lift: 3 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 20 }
+    meter: 0
+    tags: [counterable]
+
+  - id: eqguard-shoulder
+    name: Shoulder Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 15, w: 105, y: 100, h: 170, depth: 38 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 18, push: 11 }
+    costs: { stun: 10, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: defender
+  health: 330
+  walk: { x: 2.6, z: 1.9 }
+  perception: 8
+  ring: 280
+  defense: { tier: specialist, guard: { every: 2, of: 1 }, stance: true, guardHold: 26 }
+  morale: { breakAt: 12, shaken: 24 }
+  weapons: never
+  firearms: false
+  custody: group
+  gear:
+    - {
+        id: case-lid-panel,
+        name: Case-Lid Panel,
+        guard: 200,
+        benefit: front,
+        stagger: 50,
+        exact: 70,
+      }
+  vs: [escort, intimidate]
+  attacks:
+    - { action: eqguard-panel-push, threat: 10, cooldown: 100 }
+    - { action: eqguard-mallet, threat: 10, cooldown: 110 }
+    - { action: eqguard-low-sweep, threat: 12, cooldown: 150, minDifficulty: medium }
+    - { action: eqguard-shoulder, threat: 12, cooldown: 170 }
+    - { action: eqguard-overhead, threat: 16, cooldown: 240, minDifficulty: hard }
+
+variants:
+  - id: eqguard-elite
+    name: Equipment Guard Veteran
+    minDifficulty: hard
+    defense:
+      { tier: specialist, guard: { every: 2, of: 1 }, stance: true, guardHold: 26, exact: true }
+  - id: eqguard-master
+    name: Equipment Guard Lead
+    minDifficulty: ultimate
+    defense:
+      {
+        tier: elite,
+        guard: { every: 2, of: 1 },
+        stance: true,
+        exact: true,
+        counter: true,
+        guardHold: 26,
+        cooldown: 300,
+      }

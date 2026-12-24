@@ -11,6 +11,7 @@ import { profileOf } from '../enemies/data';
 import { PassPhase, SharedEvent, extOf, sharedLog } from './state';
 import { cycleOwed } from './m34gang';
 import { dismounted, mountRider, riderStruck } from './riders';
+import { LiftPhase } from './m37state';
 
 /** Push of a gear block (fixed point per frame). */
 const GEAR_PUSH = fx(4);
@@ -112,6 +113,25 @@ export function gearBlocks(world: World, att: Fighter, a: ActionDef, t: Fighter)
     return true;
   }
   return false;
+}
+
+/**
+ * M37c (The Vanishing Survey §15.1, §18.1): an Exact Block of the bearer's own attack takes
+ * `exact` Guard from each unbroken piece that names it (the Equipment Guard's case-lid panel,
+ * Ivo's Tablet case); the piece it empties breaks as a strike would break it. Once per action
+ * (the caller's reward guard).
+ */
+export function exactWearsGear(world: World, att: Fighter): void {
+  const e = att.ext;
+  if (!e || e.gear.length === 0) return;
+  const gear = profileOf(att)?.gear ?? [];
+  for (let i = 0; i < gear.length; i += 1) {
+    const g = gear[i]!;
+    if (!g.exact || (e.gear[i] ?? 0) <= 0) continue;
+    e.gear[i] = Math.max(0, e.gear[i]! - g.exact);
+    if (e.gear[i] === 0) sharedLog(world, SharedEvent.GearBreak, att.id, i);
+    else sharedLog(world, SharedEvent.GearBlock, att.id, i);
+  }
 }
 
 /**
@@ -223,5 +243,7 @@ export function phaseHeld(world: World, t: Fighter): boolean {
   // M32 'ride' never holds Health: its threshold dismounts him (stepBoss).
   if (!ph || ph.require === 'none' || ph.require === 'ride') return false;
   if (ph.require === 'gear') return !gearBroken(t);
+  // M37c: Ivo's *The Last Cable* holds until the lift attempt is resolved (§18.3).
+  if (ph.require === 'lift') return world.m37?.ivo?.lift !== LiftPhase.Done;
   return !dismounted(t);
 }

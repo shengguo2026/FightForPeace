@@ -74,6 +74,7 @@ import {
   surveyOf,
   surveyTray,
   m37Poses,
+  cranePreview,
   cartInReach,
   collateralCare,
   districtChannel,
@@ -795,6 +796,7 @@ export class GameSession {
       survey,
       tray: surveyTray(w),
       poses: m37Poses(w),
+      cranePreview: cranePreview(w),
       heroes: heroes.map((f) => ({
         id: f.id,
         slot: f.slot,

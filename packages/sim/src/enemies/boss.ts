@@ -1,4 +1,5 @@
 import { BrandtHit, brandtFrame, brandtHit, newBrandt, recoverPunish } from './brandt';
+import { ivoHit } from './ivo';
 import { initShared, phaseHeld } from '../shared/fighters';
 import { dismount, dismounted, mounted } from '../shared/riders';
 import { M32Event, ensureM32, m32Log } from '../shared/m32state';
@@ -140,6 +141,11 @@ export function bossHit(world: World, a: ActionDef, t: Fighter, dmg: number, dir
   if (!b || b.id !== t.id || b.shift > 0) return false;
   if (b.stagger > 0) return false;
   // M36d: a hit stops Brandt's recovery crouch or extraction channel at once.
+  // M37c: a hit during Ivo's lift attempt before the cage closes is a short stagger.
+  if (world.m37?.ivo && ivoHit(world, t)) {
+    b.resolve = Math.max(0, b.resolve - resolveDamage(a, dmg));
+    return true;
+  }
   const special = b.brandt ? brandtHit(world, t, dmg) : BrandtHit.None;
   b.resolve = Math.max(0, b.resolve - resolveDamage(a, dmg));
   if (b.resolve === 0 || special === BrandtHit.ExtractPunish) {
@@ -437,7 +443,9 @@ export function startPhase(world: World, f: Fighter, n: number): void {
   }
   // M19: the armed phase starts with its gun in hand; leaving it, the gun is tossed aside.
   if (ph.armed) armPhase(world, f, ph.armed);
-  else if (n > 0 && prof.phases[n - 1]!.armed) disarmForPhase(world, f, prof.phases[n - 1]!.armed);
+  // M37c: a phase that keeps the previous weapon (`keep`) leaves it in his hands.
+  else if (n > 0 && prof.phases[n - 1]!.armed && prof.phases[n - 1]!.armed !== ph.keep)
+    disarmForPhase(world, f, prof.phases[n - 1]!.armed);
   // A phase with a summon brings its supports through that call (once), not at its start.
   if (!ph.summon) spawnSupports(world, ph.supports, ph.eliteSupports, ph.coopSupports);
 }

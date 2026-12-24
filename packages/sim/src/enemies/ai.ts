@@ -5,6 +5,8 @@ import { stepHostileChannel } from '../objectives/channels';
 import { stepEscapeRun } from '../shared/m33';
 import { stepCaseCarrier } from '../shared/m34';
 import { stepSurveyCarrier } from '../shared/m37';
+import { stepRingActor } from '../shared/m37c';
+import { stepIvo } from './ivo';
 import { m33Hooks } from '../shared/m33state';
 import { directed } from '../movement/controller';
 import { BODY_HALF_D, BODY_HALF_W, ON_FOOT } from '../movement/profile';
@@ -281,6 +283,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   if (world.encounter?.boss?.id === f.id) healingBreak(world, f);
   // M36d: Brandt's withdrawal order, extraction attempt and weapon recovery windows.
   if (world.encounter?.boss?.brandt && stepBrandt(world, f, prof, target ?? undefined)) return;
+  // M37c: Ivo's lift attempt, his Pry Bar pickup and the disarm steering.
+  if (world.m37?.ivo && stepIvo(world, f, prof, target ?? undefined)) return;
   // M34b: a hostile carrying a snatched case runs for the room edge.
   if (world.m34 && stepCaseCarrier(world, f, prof)) return;
   // M36c: a crew job (a load, an area, a robot's route, the jammer, a specialist action) and
@@ -288,6 +292,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   if (world.m36?.crew && (stepCrewActor(world, f, prof) || stepBreacher(world, f, prof))) return;
   // M37b: a Decoy Carrier's job (the pickup channel, the carry, the Rough Transfer).
   if (world.m37 && stepSurveyCarrier(world, f, prof)) return;
+  // M37c: a ring job (a drag, a lever, the harness, the sleeve, a route block) or the escort.
+  if (world.m37 && stepRingActor(world, f, prof)) return;
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
   if (world.objectives && stepHostileChannel(world, f, prof)) return;
   // M33a: a lieutenant's warned escape run toward its asset.

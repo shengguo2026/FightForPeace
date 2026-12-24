@@ -260,3 +260,72 @@ grade:
 # before a carrier may try it again, and the objective pressure events at once: one solo, two
 # staggered in co-op (§15.3, §20). Combat Lab candidates.
 holds: { inspect: 84, mark: 24, tag: 60, rest: 240, events: [1, 2] }
+
+# M37c (plan decisions 1–5): the salvage ring's numbers. `caps`: the §15.3 active caps by
+# difficulty (easy … ultimate), solo and co-op; the lowest ids act and the rest are reserves.
+# `frames`: the warned channels (the Hook Runner's drag and lever, the Rigger's harness, the
+# Forger's sleeve and a hero's hold that peels one off, an intimidation, a carrier loading the
+# cable car), the car's Departure Warning and Destination Lock, the crane's swing and the
+# landing warning of its cargo, the neutral gap between the two specialists' opportunities and
+# the stagger between two co-op pressure events. Combat Lab candidates.
+ring:
+  caps: { solo: [3, 4, 5, 5, 6], coop: [5, 6, 7, 7, 8] }
+  frames:
+    drag: 120
+    lever: 60
+    harness: 100
+    sleeve: 120
+    unsleeve: 48
+    intimidate: 150
+    load: 120
+    warn: 150
+    lock: 60
+    swing: 90
+    drop: 150
+    gap: 300
+    stagger: 90
+  # The five formations (§15.3) as composition presets: a room names one and its first wave is
+  # these members around its anchor (`dx` from the anchor's x, `z` absolute); `coop: true`
+  # members join for a second hero. `specialists` replace ordinary slots by difficulty
+  # (§15.2: the Case Rigger from Extreme, the Manifest Forger on Ultimate), never adding one.
+  formations:
+    - id: false-escort
+      members:
+        - { kit: decoycarrier, dx: 0, z: 860 }
+        - { kit: eqguard, dx: -160, z: 820 }
+        - { kit: salvbrawler, dx: 220, z: 920 }
+        - { kit: salvbrawler, dx: 380, z: 780, coop: true }
+        - { kit: hookrunner, dx: 520, z: 900, coop: true }
+    - id: hooked-route
+      members:
+        - { kit: hookrunner, dx: 0, z: 840 }
+        - { kit: hookrunner, dx: 260, z: 940 }
+        - { kit: decoycarrier, dx: 140, z: 760 }
+        - { kit: salvbrawler, dx: 420, z: 860 }
+        - { kit: eqguard, dx: 560, z: 900, coop: true }
+    - id: decoy-split
+      members:
+        - { kit: decoycarrier, dx: 0, z: 800 }
+        - { kit: decoycarrier, dx: 200, z: 940 }
+        - { kit: salvbrawler, dx: 360, z: 860 }
+        - { kit: eqguard, dx: 500, z: 800, coop: true }
+        - { kit: salvbrawler, dx: 640, z: 920, coop: true }
+    - id: rigged-transfer
+      members:
+        - { kit: decoycarrier, dx: 0, z: 860 }
+        - { kit: eqguard, dx: -160, z: 800 }
+        - { kit: salvbrawler, dx: 240, z: 920 }
+        - { kit: hookrunner, dx: 420, z: 780 }
+        - { kit: salvbrawler, dx: 560, z: 900, coop: true }
+      specialists:
+        - { from: salvbrawler, to: caserigger, minDifficulty: extreme }
+    - id: counterfeit-screen
+      members:
+        - { kit: decoycarrier, dx: 0, z: 860 }
+        - { kit: salvbrawler, dx: 200, z: 780 }
+        - { kit: eqguard, dx: -160, z: 820 }
+        - { kit: salvbrawler, dx: 380, z: 920 }
+        - { kit: hookrunner, dx: 540, z: 860, coop: true }
+      specialists:
+        - { from: salvbrawler, to: caserigger, minDifficulty: extreme }
+        - { from: salvbrawler, to: forger, minDifficulty: ultimate }

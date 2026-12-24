@@ -22,6 +22,12 @@ export const SurveyHold = {
   Mark: 3,
   /** Pressing the recovery tag on a Verified genuine case on the floor (§9). */
   Tag: 4,
+  /** M37c: peeling the Manifest Forger's sleeve off an Unknown decoy (§15.2). */
+  Unsleeve: 5,
+  /** M37c: reopening a closed service shutter at its lever or beside it (§10.2). */
+  Lever: 6,
+  /** M37c: the jib crane's tagged control (§13): it swings to the previewed position. */
+  Crane: 7,
 } as const;
 
 /** The mark a hero chose (SurveyHold.Choose). Numbers are encoded; never renumber. */
@@ -37,6 +43,47 @@ export const CarryPhase = {
   Carry: 2,
   /** The warned Rough Transfer at the path's end. */
   Rough: 3,
+  /** M37c: the visible loading channel at the cable car's platform (§13). */
+  Load: 4,
+} as const;
+
+/** M37c: a salvage-ring objective job (plan decisions 1–2). Numbers are encoded. */
+export const RingJob = {
+  /** Hook Runner: the warned drag of a case across a tagged obstacle. */
+  Drag: 1,
+  /** Hook Runner: a service shutter's lever. */
+  Shutter: 2,
+  /** Case Rigger: the quick-haul harness (one opportunity). */
+  Harness: 3,
+  /** Manifest Forger: the counterfeit sleeve (one opportunity). */
+  Sleeve: 4,
+  /** A marked intimidation or route block at a market group. */
+  Intimidate: 5,
+} as const;
+
+/** M37c: the cable car's states (§13). Numbers are encoded; never renumber. */
+export const CartState = {
+  Parked: 0,
+  Loading: 1,
+  DepartureWarning: 2,
+  Moving: 3,
+  DestinationLock: 4,
+} as const;
+
+/** M37c: the jib crane's states (§13). */
+export const CraneState = { Rest: 0, Swing: 1, Warn: 2 } as const;
+
+/** M37c: Ivo's *The Last Cable* (§18.3). Numbers are encoded; never renumber. */
+export const LiftPhase = {
+  None: 0,
+  /** Walking to the next step's point (gate, platform, cage). */
+  Walk: 1,
+  /** The warned step at its point. */
+  Step: 2,
+  /** The safety brake: he walks back into the arena. */
+  Brake: 3,
+  /** Interrupted (a short stagger) or braked: Final Appraisal follows. */
+  Done: 4,
 } as const;
 
 /** M37 events for the Lab, captions, sounds and tests (the last one is kept). Never renumber. */
@@ -67,6 +114,37 @@ export const M37Event = {
   NoCarry: 18,
   /** Interact beside a candidate another hero is working on. */
   Busy: 19,
+  // --- M37c (a: the target, b: the actor) ---
+  DragWarn: 20,
+  Dragged: 21,
+  LeverWarn: 22,
+  ShutterClosed: 23,
+  ShutterOpened: 24,
+  HarnessWarn: 25,
+  Harnessed: 26,
+  SleeveWarn: 27,
+  Sleeved: 28,
+  Unsleeved: 29,
+  IntimidateWarn: 30,
+  Disrupted: 31,
+  Evacuating: 32,
+  GroupCleared: 33,
+  CartLoading: 34,
+  CartWarn: 35,
+  CartMoving: 36,
+  CartLock: 37,
+  CraneSwing: 38,
+  CraneWarn: 39,
+  CraneDrop: 40,
+  Property: 41,
+  /** A ring job stopped by a hit or a changed target (a: its RingJob kind). */
+  RingStopped: 42,
+  TabletCradle: 43,
+  LiftWarn: 44,
+  LiftStep: 45,
+  LiftStagger: 46,
+  LiftBrake: 47,
+  Captured: 48,
 } as const;
 
 /** One survey case on the floor (a candidate of the record, or a reference copy). */
@@ -97,6 +175,72 @@ export interface SurveyCaseRec {
   tag: number;
   /** The hero working on it now (fighter id, 0: none). */
   worker: number;
+  /** M37c: in Ivo's hands (the Tablet case of Reinforced Inventory, §18.1). */
+  held: boolean;
+  /** M37c: loaded on the cable car (§13). */
+  cart: boolean;
+}
+
+/** M37c: a ring role's objective job. */
+export interface RingJobRec {
+  actor: number;
+  kind: number;
+  /** A case, a shutter or a market group (index), by kind. */
+  target: number;
+  /** 0: walking to its spot, 1: the warned channel, 2: the Hook Runner's pull. */
+  phase: number;
+  progress: number;
+  /** The frame it was offered (co-op events are staggered). */
+  since: number;
+  /** The pull's tagged obstacle (index into the room's drags), -1 otherwise. */
+  aux: number;
+}
+
+export interface VsCartRec {
+  state: number;
+  timer: number;
+  x: number;
+  z: number;
+  /** The case on it (index into cases, -1: none). */
+  load: number;
+}
+
+export interface CraneRec {
+  state: number;
+  /** The position it is at (index into the crane's positions) and the one it swings to. */
+  pos: number;
+  next: number;
+  timer: number;
+  cargo: number;
+}
+
+/** One market person (story actor, no body; §11, §34.5). */
+export interface VsPersonRec {
+  /** Index into the room's market groups and the group's people. */
+  group: number;
+  who: number;
+  x: number;
+  z: number;
+  /** The route point walked to next (route.length: off the terraces). */
+  leg: number;
+}
+
+export interface PanRec {
+  x: number;
+  z: number;
+  /** 0 waiting, 1 guiding a group, 2 collecting the handed cases. */
+  task: number;
+  target: number;
+}
+
+export interface IvoRec {
+  /** The Tablet case went to its cradle. */
+  cradle: boolean;
+  lift: number;
+  /** Steps done (0–3) and the current step's frames. */
+  step: number;
+  timer: number;
+  captured: boolean;
 }
 
 export interface SurveyHoldRec {
@@ -141,6 +285,27 @@ export interface M37State {
   /** Hold form (M34 HoldForm: hold, toggle, reduced). */
   form: number;
   log: M37Log;
+  // --- M37c ---
+  ring: RingJobRec[];
+  /** Ring targets resting after a job (kind, target, until). */
+  ringRest: { kind: number; target: number; until: number }[];
+  /** The specialists' sequential opportunities: actors that had theirs, the neutral gap. */
+  spent: number[];
+  gapUntil: number;
+  /** The frame the last objective pressure event was offered (co-op stagger). */
+  lastEvent: number;
+  /** §15.3: hostiles held in reserve (fighter ids). */
+  reserves: number[];
+  shutters: boolean[];
+  cart: VsCartRec | null;
+  crane: CraneRec | null;
+  people: VsPersonRec[];
+  /** Frame until each market group's people stand still after a Disruption. */
+  pause: number[];
+  pan: PanRec | null;
+  /** Property clusters already written to their ledger (§17: one cluster counts once). */
+  counted: number[];
+  ivo: IvoRec | null;
 }
 
 export function idleSurveyHold(): SurveyHoldRec {
@@ -157,6 +322,20 @@ export function newM37(record: VsRecord = newVsRecord()): M37State {
     handed: false,
     form: 0,
     log: { kind: 0, frame: 0, a: 0, b: 0 },
+    ring: [],
+    ringRest: [],
+    spent: [],
+    gapUntil: 0,
+    lastEvent: -100000,
+    reserves: [],
+    shutters: [],
+    cart: null,
+    crane: null,
+    people: [],
+    pause: [],
+    pan: null,
+    counted: [],
+    ivo: null,
   };
 }
 
@@ -181,7 +360,14 @@ export function encodeM37(w: ByteWriter, world: World): void {
       w.i32(v);
     w.i32(c.tag);
     w.i32(c.worker);
-    w.u8((c.decoy ? 1 : 0) | (c.reference ? 2 : 0) | (c.gone ? 4 : 0) | (c.bay ? 8 : 0));
+    w.u8(
+      (c.decoy ? 1 : 0) |
+        (c.reference ? 2 : 0) |
+        (c.gone ? 4 : 0) |
+        (c.bay ? 8 : 0) |
+        (c.held ? 16 : 0) |
+        (c.cart ? 32 : 0),
+    );
   }
   for (const h of s.hold)
     for (const v of [h.kind, h.target, h.choice, h.progress, h.since]) w.i32(v);
@@ -196,4 +382,38 @@ export function encodeM37(w: ByteWriter, world: World): void {
   w.u8(s.form);
   w.u8(s.log.kind);
   for (const v of [s.log.frame, s.log.a, s.log.b]) w.i32(v);
+  encodeM37c(w, s);
+}
+
+/** M37c: the ring, machinery, market and Ivo state. */
+function encodeM37c(w: ByteWriter, s: M37State): void {
+  w.u32(s.ring.length);
+  for (const j of s.ring)
+    for (const v of [j.actor, j.kind, j.target, j.phase, j.progress, j.since, j.aux]) w.i32(v);
+  w.u32(s.ringRest.length);
+  for (const r of s.ringRest) for (const v of [r.kind, r.target, r.until]) w.i32(v);
+  for (const list of [s.spent, s.reserves, s.pause, s.counted]) {
+    w.u32(list.length);
+    for (const v of list) w.i32(v);
+  }
+  w.i32(s.gapUntil);
+  w.i32(s.lastEvent);
+  w.u32(s.shutters.length);
+  for (const c of s.shutters) w.u8(c ? 1 : 0);
+  w.u8(s.cart ? 1 : 0);
+  if (s.cart)
+    for (const v of [s.cart.state, s.cart.timer, s.cart.x, s.cart.z, s.cart.load]) w.i32(v);
+  w.u8(s.crane ? 1 : 0);
+  if (s.crane)
+    for (const v of [s.crane.state, s.crane.pos, s.crane.next, s.crane.timer, s.crane.cargo])
+      w.i32(v);
+  w.u32(s.people.length);
+  for (const p of s.people) for (const v of [p.group, p.who, p.x, p.z, p.leg]) w.i32(v);
+  w.u8(s.pan ? 1 : 0);
+  if (s.pan) for (const v of [s.pan.x, s.pan.z, s.pan.task, s.pan.target]) w.i32(v);
+  w.u8(s.ivo ? 1 : 0);
+  if (s.ivo) {
+    for (const v of [s.ivo.lift, s.ivo.step, s.ivo.timer]) w.i32(v);
+    w.u8((s.ivo.cradle ? 1 : 0) | (s.ivo.captured ? 2 : 0));
+  }
 }

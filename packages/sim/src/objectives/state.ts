@@ -52,6 +52,9 @@ export const HoldKind = {
   Inspect: 15,
   Mark: 16,
   Tag: 17,
+  /** M37c (§15.2, §10.2, §13): peeling a counterfeit sleeve; a shutter lever or crane control. */
+  Unsleeve: 18,
+  Operate: 19,
 } as const;
 
 /** Objective events for the HUD, captions and tests (the last one is kept). Never renumber. */

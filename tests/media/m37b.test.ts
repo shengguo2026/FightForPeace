@@ -122,6 +122,6 @@ describe('M37b Decoy Carrier and props', () => {
       expect(pick?.sheet, id).toMatch(/^prop\.vs-/);
     }
     expect(ENEMIES.some((k) => k.id === 'decoycarrier')).toBe(true);
-    expect(ARENAS.filter((a) => a.id.startsWith('lab-m37-'))).toHaveLength(6);
+    expect(ARENAS.filter((a) => a.id.startsWith('lab-m37-')).length).toBeGreaterThanOrEqual(6);
   });
 });

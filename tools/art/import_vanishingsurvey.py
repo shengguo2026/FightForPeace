@@ -43,6 +43,21 @@ inspection poses, Ivo, the six roles, the cable car; a 296 px guide line and a h
 
 --lineup with --m37b writes the M37b line-up (docs/art/m37b-lineup.png).
 
+--m37c imports the Part C sheets M37c puts into play (M37c plan, "Art and scale check"):
+  * the five ring roles' attack, hit, walk, flee and job sheets (`enemy.<kit>.sheet.*`: the Hook
+    Runner's MACHINE, the Equipment Guard's GUARD, the Case Rigger's HARNESS and HAUL-WALK, the
+    Manifest Forger's SLEEVE) and Ivo's fourteen (`enemy.ivo.sheet.*`, the approved `_v2` walks)
+    at their idle's scale;
+  * Pan Yue (`npc.vs-pan.walk|carry|carry-walk|guide`) with her walk fitted to 296 px, and the
+    six market people (`npc.vs-market.stalls|alarm`, `npc.vs-market.<who>-walk`) with the stall
+    sheet's vendor fitted to 0.95 x 296 px;
+  * the cable car's states at the cable car's scale (`vehicle.vs-cart.states`), the jib crane
+    (`vehicle.vs-crane`, 2.1 adults tall) and the emergency lift (`vehicle.vs-lift`, 1.3 adults),
+    2 x 2 cells; the cableway, market and breakable props (`prop.vs-cableway|market|break-a|
+    break-b`) and the effects (`vfx.vs.sheet`).
+
+--lineup with --m37c writes the M37c line-up (docs/art/m37c-lineup.png).
+
 Other manifest entries are kept. Record fixes in size_fixes.py (applied last). Requires Pillow.
 """
 
@@ -425,6 +440,143 @@ def lineup_m37b(assets: dict, out: Path) -> None:
     print(f"line-up: {out} ({img.width}x{img.height})")
 
 
+# --- M37c ----------------------------------------------------------------------------------------
+
+# (kit, file prefix, [(sheet key, file suffix, upright cell checked against the idle)]).
+M37C_ROLES = [
+    ("salvbrawler", "SALVBRWL", [("attack", "ATTACK", 5), ("hit", "HIT", 0), ("walk", "WALK", 0), ("flee", "FLEE", 0)]),
+    ("hookrunner", "HOOKRUN", [("attack", "ATTACK", 5), ("machine", "MACHINE", 1), ("hit", "HIT", 0), ("walk", "WALK", 0), ("flee", "FLEE", 0)]),
+    ("eqguard", "EQGUARD", [("attack", "ATTACK", 0), ("guard", "GUARD", 0), ("hit", "HIT", 0), ("walk", "WALK", 0), ("flee", "FLEE", 0)]),
+    ("caserigger", "RIGGER", [("attack", "ATTACK", 5), ("harness", "HARNESS", 5), ("haul-walk", "HAUL-WALK", 0), ("hit", "HIT", 0), ("walk", "WALK", 0), ("flee", "FLEE", 0)]),
+    ("forger", "FORGER", [("attack", "ATTACK", 5), ("sleeve", "SLEEVE", 5), ("hit", "HIT", 0), ("walk", "WALK", 0), ("flee", "FLEE", 0)]),
+    ("ivo", "IVO", [
+        ("walk", "WALK", 0), ("walk-bar", "WALK-BAR", 0), ("walk-empty", "WALK-EMPTY", 0),
+        ("case-a", "CASE-A", 5), ("case-b", "CASE-B", 5), ("case-break", "CASE-BREAK", 5),
+        ("bar-a", "BAR-A", 0), ("bar-b", "BAR-B", 0), ("lift", "LIFT", 0), ("final", "FINAL", 0),
+        ("guard", "GUARD", 0), ("hit", "HIT", 0), ("custody", "CUSTODY", 2), ("custody-walk", "CUSTODY-WALK", 0),
+    ]),
+]
+FOLDER = {"salvbrawler": "salvbrawler", "hookrunner": "hookrunner", "eqguard": "eqguard", "caserigger": "caserigger", "forger": "forger", "ivo": "ivo"}
+PAN = [("walk", "PAN-WALK"), ("carry", "PAN-CARRY"), ("carry-walk", "PAN-CARRY-WALK"), ("guide", "PAN-GUIDE")]
+MARKET = [("stalls", "MARKET-STALLS"), ("alarm", "MARKET-ALARM")] + [
+    (f"{w}-walk", f"{w.upper()}-WALK") for w in ("vendor", "tinker", "customer", "stall", "porter", "traveller")
+]
+# 2 x 2 machines: (key, source, output name, fit cell, target height in adults; 0: the cart's scale).
+MACHINES = [
+    ("vehicle.vs-cart.states", "vehicles/VEH-VS-CART-STATES.png", "vs-cart-states", 0, 0),
+    ("vehicle.vs-crane", "vehicles/VEH-VS-CRANE.png", "vs-crane", 0, 2.1),
+    ("vehicle.vs-lift", "vehicles/VEH-VS-LIFT.png", "vs-lift", 0, 1.3),
+]
+M37C_PROPS = [("prop.vs-cableway", "PROP-VS-CABLEWAY"), ("prop.vs-market", "PROP-VS-MARKET"), ("prop.vs-break-a", "PROP-VS-BREAK-A"), ("prop.vs-break-b", "PROP-VS-BREAK-B")]
+
+
+def import_m37c(base: Path, assets: dict) -> list[str]:
+    prov = import_stage2.provenance
+    missing: list[str] = []
+    for kit, prefix, sheets in M37C_ROLES:
+        idle_key = f"enemy.{kit}.sheet.idle"
+        idle = stand_height(assets, idle_key)
+        scale = assets[idle_key]["sheet"].get("scale", 1)
+        for key, suffix, cell in sheets:
+            stem = f"enemies/{FOLDER[kit]}/ENM-{prefix}-{suffix}"
+            rel = f"{stem}_v2.png" if (base / f"{stem}_v2.png").exists() else f"{stem}.png"
+            if not (base / rel).exists():
+                missing.append(rel)
+                continue
+            k = f"enemy.{kit}.sheet.{key}"
+            e = import_art.convert(base / rel, name_of(k))
+            e["sheet"]["scale"] = scale
+            ratio = height(e, cell) * scale / idle
+            note = "" if abs(ratio - 1) <= 0.03 else " (not upright: compare in the line-up)"
+            print(f"{k}: cell {cell} at the idle's scale {ratio:.3f} x idle{note}")
+            assets[k] = prov(e, rel, edits="colour-matched by Claude" if rel.endswith("_v2.png") and kit == "ivo" and "EMPTY" not in rel else None)
+    # Pan Yue: her walk fitted to an adult; every sheet of hers at that scale.
+    pan_scale = None
+    for key, stem in PAN:
+        rel = f"npcs/NPC-VS-{stem}.png"
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        k = f"npc.vs-pan.{key}"
+        e = import_art.convert(base / rel, k.replace(".", "-"))
+        if pan_scale is None:
+            pan_scale = fit(e, 0, MOUNTAIN_IDLE)
+        e["sheet"]["scale"] = pan_scale
+        print(f"{k}: cell 0 {round(height(e, 0) * pan_scale)} px (scale {pan_scale})")
+        assets[k] = prov(e, rel)
+    market_scale = None
+    for key, stem in MARKET:
+        rel = f"npcs/NPC-VS-{stem}.png"
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        k = f"npc.vs-market.{key}"
+        e = import_art.convert(base / rel, k.replace(".", "-"))
+        if market_scale is None:
+            market_scale = fit(e, 0, round(0.95 * MOUNTAIN_IDLE))
+        e["sheet"]["scale"] = market_scale
+        print(f"{k}: cell 0 {round(height(e, 0) * market_scale)} px (scale {market_scale})")
+        assets[k] = prov(e, rel)
+    cart_scale = assets.get(CART[0], {}).get("sheet", {}).get("scale", 1)
+    for key, rel, name, cell, adults in MACHINES:
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        e = import_stage2.grid_sheet(base / rel, name, 2, 2, False)
+        if adults:
+            c = e["sheet"]["cells"][cell]
+            e["sheet"]["scale"] = round(adults * MOUNTAIN_IDLE / max(1, c["foot"] - c["y0"]), 3)
+        else:
+            e["sheet"]["scale"] = cart_scale
+        print(f"{key}: scale {e['sheet']['scale']}")
+        assets[key] = prov(e, rel, tool="Google Flow", edits="keyed by Claude; 75 %")
+    for key, stem in M37C_PROPS:
+        rel = f"props/{stem}.png"
+        if not (base / rel).exists():
+            missing.append(rel)
+            continue
+        assets[key] = prov(import_stage2.grid_sheet(base / rel, key.replace(".", "-"), 3, 2, False), rel, tool="Google Flow", edits="keyed by Claude; 75 %")
+    rel = "vfx/VFX-VS-SHEET.png"
+    if (base / rel).exists():
+        assets["vfx.vs.sheet"] = prov(import_stage2.grid_sheet(base / rel, "vfx-vs-sheet", 3, 2, False), rel, tool="Google Flow", edits="keyed by Claude; 75 %")
+    else:
+        missing.append(rel)
+    return missing
+
+
+def lineup_m37c(assets: dict, out: Path) -> None:
+    rows: list[list[tuple[str, Image.Image]]] = []
+    for kit, _, sheets in M37C_ROLES:
+        row = [("Mountain", drawn(assets, IDLE)), (kit, drawn(assets, f"enemy.{kit}.sheet.idle"))]
+        row += [(f"{key} {cell}", drawn(assets, f"enemy.{kit}.sheet.{key}", cell)) for key, _, cell in sheets if f"enemy.{kit}.sheet.{key}" in assets]
+        rows.append(row)
+    people = [("Mountain", drawn(assets, IDLE))]
+    people += [(f"pan {key}", drawn(assets, f"npc.vs-pan.{key}")) for key, _ in PAN if f"npc.vs-pan.{key}" in assets]
+    people += [(f"stalls {c}", drawn(assets, "npc.vs-market.stalls", c)) for c in range(6) if "npc.vs-market.stalls" in assets]
+    rows.append(people)
+    machines = [("Mountain", drawn(assets, IDLE))]
+    machines += [(f"{key.split('.')[1]} {c}", drawn(assets, key, c)) for key, *_ in MACHINES for c in range(4) if key in assets and assets[key]["sheet"]["cells"][c]]
+    rows.append(machines)
+    pad = 14
+    width = max(sum(f.width for _, f in r) + pad * (len(r) + 1) for r in rows)
+    heights = [max(f.height for _, f in r) + 60 for r in rows]
+    img = Image.new("RGB", (width, sum(heights) + 20), (236, 232, 222))
+    d = ImageDraw.Draw(img)
+    top = 10
+    for r, h in zip(rows, heights):
+        floor_y = top + h - 34
+        d.line([(0, floor_y), (width, floor_y)], fill=(90, 90, 90), width=2)
+        d.line([(0, floor_y - MOUNTAIN_IDLE), (width, floor_y - MOUNTAIN_IDLE)], fill=(200, 80, 60), width=1)
+        x = pad
+        for n, f in r:
+            img.paste(f, (x, floor_y - f.height), f)
+            d.text((x, floor_y + 6), f"{n} {f.height}", fill=(30, 30, 30))
+            x += f.width + pad
+        top += h
+    img.quantize(256, method=Image.Quantize.MEDIANCUT).save(out)
+    print(f"line-up: {out} ({img.width}x{img.height})")
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
@@ -434,13 +586,14 @@ def main() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assets = manifest["assets"]
     m37b = "--m37b" in sys.argv
-    missing = import_m37b(base, assets) if m37b else import_anchors(base, assets)
+    m37c = "--m37c" in sys.argv
+    missing = import_m37c(base, assets) if m37c else import_m37b(base, assets) if m37b else import_anchors(base, assets)
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     subprocess.run(["npx", "prettier", "--write", str(MANIFEST)], cwd=ROOT, check=False, shell=sys.platform == "win32")
     if out:
-        (lineup_m37b if m37b else lineup)(manifest["assets"], Path(out))
+        (lineup_m37c if m37c else lineup_m37b if m37b else lineup)(manifest["assets"], Path(out))
     if missing:
         print("missing:", ", ".join(missing))
         raise SystemExit(1)

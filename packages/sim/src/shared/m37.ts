@@ -64,10 +64,31 @@ import {
   M37Event,
   MarkChoice,
   SurveyHold,
+  RingJob,
   idleSurveyHold,
   m37Log,
   newM37,
 } from './m37state';
+import {
+  VS_RING,
+  busyActor,
+  cartLoaded,
+  cartLoading,
+  cartReady,
+  cartStopped,
+  craneInReach,
+  eventAllowed,
+  eventStarted,
+  openShutter,
+  ringPoses,
+  setupM37c,
+  shutterInReach,
+  stepM37c,
+  swingCrane,
+  vsReserve,
+} from './m37c';
+import { Sleeve, TABLET } from '../objectives/vsledger';
+import { ivoFrame } from '../enemies/ivo';
 
 /** The mission's hold frames and budgets (vanishingsurvey.yaml `holds`; plan decision 2). */
 export const VS_HOLDS = VANISHING_SURVEY.holds ?? {
@@ -150,6 +171,8 @@ function newCase(def: number, d: SurveyCaseDef, decoy: boolean, index: number): 
     inspect: 0,
     tag: 0,
     worker: 0,
+    held: false,
+    cart: false,
   };
 }
 
@@ -179,6 +202,8 @@ export function setupM37(world: World, record?: VsRecord, form = HoldForm.Hold):
     if (d.kind === 'decoy' && r.decoys[d.index]?.left) return;
     const c = newCase(i, d, d.kind === 'decoy', d.index);
     if (d.kind === 'item' && !d.reference) c.bay = !!r.items[d.index]?.bay && !!v.bay;
+    // M37c: in Ivo's room the Tablet case is in his hands until Reinforced Inventory ends.
+    if (d.kind === 'item' && d.index === TABLET && v.cradle) c.held = true;
     s.cases.push(c);
   });
   let slot = 0;
@@ -196,6 +221,7 @@ export function setupM37(world: World, record?: VsRecord, form = HoldForm.Hold):
     }
     s.cases.push(c);
   });
+  setupM37c(world, s, v);
 }
 
 // --- the record --------------------------------------------------------------------------------
@@ -217,6 +243,11 @@ function genuine(c: SurveyCaseRec): boolean {
   return !c.decoy;
 }
 
+/** Writes one record change made by `source` (false: the record refused it). */
+export function writeVs(world: World, e: VsEvent, source: string): boolean {
+  return write(world, e, source);
+}
+
 function write(world: World, e: VsEvent, source: string): boolean {
   const s = world.m37!;
   const out = applyVs(s.record, e, source);
@@ -235,7 +266,10 @@ function custody(world: World, c: SurveyCaseRec): number {
 
 /** What a hero may start on this case now (SurveyHold), or None. */
 function holdFor(world: World, f: Fighter, c: SurveyCaseRec): number {
-  if (c.gone || c.carrier !== 0) return SurveyHold.None;
+  if (c.gone || c.carrier !== 0 || c.held || c.cart) return SurveyHold.None;
+  // M37c: a sleeved decoy's sleeve comes off first (no repeat inspection, §15.2).
+  if (c.decoy && !c.reference && world.m37!.record.decoys[c.index]?.sleeve === Sleeve.Sleeved)
+    return SurveyHold.Unsleeve;
   const { evidence } = caseEvidence(world, c);
   if (evidence === Evidence.Unknown) return SurveyHold.Inspect;
   if (evidence === Evidence.Inspected) return SurveyHold.Choose;
@@ -270,13 +304,18 @@ export function caseInReach(world: World, f: Fighter): number {
 export function m37Hint(world: World, f: Fighter): number {
   if (!world.m37 || f.team !== 'hero' || f.ko) return HoldKind.None;
   const i = caseInReach(world, f);
-  if (i < 0) return HoldKind.None;
+  if (i < 0)
+    return shutterInReach(world, f) >= 0 || craneInReach(world, f)
+      ? HoldKind.Operate
+      : HoldKind.None;
   const h = holdFor(world, f, world.m37.cases[i]!);
   return h === SurveyHold.Inspect
     ? HoldKind.Inspect
     : h === SurveyHold.Tag
       ? HoldKind.Tag
-      : HoldKind.Mark;
+      : h === SurveyHold.Unsleeve
+        ? HoldKind.Unsleeve
+        : HoldKind.Mark;
 }
 
 function enterChannel(f: Fighter, x: number): void {
@@ -299,6 +338,20 @@ export function m37Interact(world: World, f: Fighter): boolean {
   if (!s || f.team !== 'hero' || f.ko) return false;
   const i = caseInReach(world, f);
   if (i < 0) {
+    // M37c: a closed shutter's lever (or its opening) and the crane's tagged control.
+    const sh = shutterInReach(world, f);
+    const crane = sh < 0 && craneInReach(world, f);
+    if (sh >= 0 || crane) {
+      s.hold[f.slot] = {
+        kind: sh >= 0 ? SurveyHold.Lever : SurveyHold.Crane,
+        target: Math.max(0, sh),
+        choice: MarkChoice.None,
+        progress: 0,
+        since: world.frame,
+      };
+      enterChannel(f, f.x);
+      return true;
+    }
     const v = surveyOf(world)!;
     const near = v.containers.findIndex(
       (k) => Math.abs(fx(k.x) - f.x) <= CONTAINER_X && Math.abs(fx(k.z) - f.z) <= CONTAINER_Z,
@@ -334,7 +387,7 @@ export function m37Holding(world: World, f: Fighter): boolean {
 function stopHold(world: World, f: Fighter): void {
   const s = world.m37!;
   const h = s.hold[f.slot]!;
-  const c = s.cases[h.target];
+  const c = caseHold(h.kind) ? s.cases[h.target] : undefined;
   if (c && c.worker === f.id) c.worker = 0;
   s.hold[f.slot] = idleSurveyHold();
   if (f.state === MoveState.Channel) {
@@ -343,15 +396,45 @@ function stopHold(world: World, f: Fighter): void {
   }
 }
 
+/** Holds on a case (the others work a shutter or the crane). */
+function caseHold(kind: number): boolean {
+  return kind !== SurveyHold.Lever && kind !== SurveyHold.Crane;
+}
+
+/** M37c: one frame of the shutter lever or the crane control. */
+function stepOperate(world: World, f: Fighter, released: boolean): void {
+  const s = world.m37!;
+  const h = s.hold[f.slot]!;
+  if (released) return stopHold(world, f);
+  if (h.kind === SurveyHold.Lever && !s.shutters[h.target]) return stopHold(world, f);
+  if (h.kind === SurveyHold.Crane && !craneInReach(world, f)) return stopHold(world, f);
+  h.progress += 1;
+  if (h.progress < VS_RING.frames.lever) return;
+  if (h.kind === SurveyHold.Lever) openShutter(world, h.target, f.id);
+  else swingCrane(world, f.id);
+  return stopHold(world, f);
+}
+
 /** One frame of a survey hold for the holding hero. */
 export function stepM37Hold(world: World, f: Fighter, input: FrameInput): void {
   const s = world.m37!;
   const h = s.hold[f.slot]!;
-  const c = s.cases[h.target];
   f.stateFrame += 1;
   f.vx = 0;
   f.vz = 0;
-  if (!c || c.gone || c.carrier !== 0) return stopHold(world, f);
+  if (!caseHold(h.kind)) {
+    const held = (input.held & ActionBit.Interact) !== 0;
+    const pressed = (input.pressed & ActionBit.Interact) !== 0;
+    const released =
+      s.form === HoldForm.Hold
+        ? !held
+        : s.form === HoldForm.Toggle
+          ? pressed && world.frame > h.since
+          : false;
+    return stepOperate(world, f, released);
+  }
+  const c = s.cases[h.target];
+  if (!c || c.gone || c.carrier !== 0 || c.held || c.cart) return stopHold(world, f);
   const held = (input.held & ActionBit.Interact) !== 0;
   const pressed = (input.pressed & ActionBit.Interact) !== 0;
   const released =
@@ -417,6 +500,15 @@ export function stepM37Hold(world: World, f: Fighter, input: FrameInput): void {
       m37Log(world, right ? M37Event.MarkCorrect : M37Event.MarkWrong, i, f.id);
       return stopHold(world, f);
     }
+    case SurveyHold.Unsleeve: {
+      if (released) return stopHold(world, f);
+      if (s.record.decoys[c.index]?.sleeve !== Sleeve.Sleeved) return stopHold(world, f);
+      h.progress += 1;
+      if (h.progress < VS_RING.frames.unsleeve) return;
+      if (write(world, { kind: 'unsleeve', decoy: c.index }, 'hero'))
+        m37Log(world, M37Event.Unsleeved, i, f.id);
+      return stopHold(world, f);
+    }
     case SurveyHold.Tag: {
       if (released) return stopHold(world, f);
       const cu = custody(world, c);
@@ -435,13 +527,21 @@ export function stepM37Hold(world: World, f: Fighter, input: FrameInput): void {
 // --- carriers ----------------------------------------------------------------------------------
 
 /** The base kit id of an enemy (variants share it). */
-function roleOf(f: Fighter): string {
+/** How far behind the Case Rigger his hauled case slides (the rope). */
+export const HAUL_ROPE = fx(170);
+
+/** The Case Rigger hauls on the rope (the case is not in his hands). */
+export function hauls(f: Fighter): boolean {
+  return vsRoleOf(f) === 'caserigger';
+}
+
+export function vsRoleOf(f: Fighter): string {
   const k = ENEMIES[f.hero];
   return k?.art ?? k?.id ?? '';
 }
 
 /** A hostile still in the fight (standing, not surrendered, not a story body). */
-function standing(f: Fighter): boolean {
+export function standing(f: Fighter): boolean {
   return (
     f.team === 'enemy' &&
     !f.ko &&
@@ -455,9 +555,11 @@ const WORKING: readonly number[] = [MoveState.Idle, MoveState.Walk];
 
 /** May a carrier take this case to its exit now (the record allows the change at the exit)? */
 function carriable(world: World, c: SurveyCaseRec): boolean {
-  if (c.gone || c.carrier !== 0 || c.bay || c.reference) return false;
+  if (c.gone || c.carrier !== 0 || c.bay || c.reference || c.held || c.cart) return false;
   const ex = exitOf(world, c);
   if (!ex) return false;
+  // M37c: the cable car takes a case only while it waits empty at its platform (§13).
+  if (ex.kind === 'cart' && !cartReady(world)) return false;
   const r = world.m37!.record;
   if (c.decoy) {
     const d = r.decoys[c.index];
@@ -479,8 +581,10 @@ function resting(world: World, i: number): boolean {
 function freeCarrier(world: World, f: Fighter): boolean {
   const p = profileOf(f);
   if (!p || p.carries !== 'survey-case' || !standing(f)) return false;
+  // M37c: the Case Rigger carries only what her harness clipped.
+  if (p.vs?.includes('harness')) return false;
   if (!WORKING.includes(f.state) || inReaction(f)) return false;
-  if (world.m37!.jobs.some((j) => j.actor === f.id)) return false;
+  if (busyActor(world, f) || vsReserve(world, f)) return false;
   return onScreen(world, f);
 }
 
@@ -493,9 +597,16 @@ function offerJobs(world: World): void {
   const s = world.m37!;
   s.rest = s.rest.filter((r) => world.frame < r.until);
   s.cases.forEach((c, i) => {
-    if (s.jobs.length >= surveyBudget(world)) return;
+    // M37c: carrier and ring jobs share the budget; a co-op second event is staggered.
+    if (!eventAllowed(world, surveyBudget(world))) return;
     if (!carriable(world, c) || resting(world, i) || c.worker !== 0) return;
-    if (s.jobs.some((j) => j.target === i)) return;
+    if (
+      s.jobs.some((j) => j.target === i) ||
+      s.ring.some(
+        (j) => j.target === i && j.kind !== RingJob.Shutter && j.kind !== RingJob.Intimidate,
+      )
+    )
+      return;
     let best: Fighter | null = null;
     let bestD = 0;
     for (const f of world.bodies) {
@@ -508,6 +619,7 @@ function offerJobs(world: World): void {
     }
     if (!best) return;
     s.jobs.push({ actor: best.id, target: i, phase: CarryPhase.Approach, progress: 0, leg: 0 });
+    eventStarted(world);
   });
 }
 
@@ -526,15 +638,16 @@ function stopJob(world: World, j: CarryJob): void {
   const s = world.m37!;
   s.jobs.splice(s.jobs.indexOf(j), 1);
   s.rest.push({ target: j.target, until: world.frame + VS_HOLDS.rest });
+  if (j.phase === CarryPhase.Load) cartStopped(world);
   const c = s.cases[j.target]!;
   if (c.carrier === 0) return;
   const f = world.bodies.find((b) => b.id === c.carrier);
   c.carrier = 0;
   const d = caseDef(world, c);
-  if (f) {
+  if (f && !hauls(f)) {
     c.x = f.x;
     c.z = f.z;
-  } else if (d) {
+  } else if (!f && d) {
     c.x = fx(d.drop.x);
     c.z = fx(d.drop.z);
   }
@@ -547,7 +660,7 @@ function exitCarry(world: World, j: CarryJob, f: Fighter): void {
   const s = world.m37!;
   const c = s.cases[j.target]!;
   const ex = exitOf(world, c)!;
-  const role = roleOf(f);
+  const role = vsRoleOf(f);
   s.jobs.splice(s.jobs.indexOf(j), 1);
   c.carrier = 0;
   if (ex.kind === 'advance') {
@@ -583,14 +696,26 @@ function stepJobs(world: World): void {
         continue;
       }
     }
-    if (j.phase === CarryPhase.Carry || j.phase === CarryPhase.Rough) {
-      c.x = f.x;
+    if (
+      j.phase === CarryPhase.Carry ||
+      j.phase === CarryPhase.Rough ||
+      j.phase === CarryPhase.Load
+    ) {
+      // The Case Rigger hauls the clipped case on his rope: it slides on the floor behind him.
+      c.x = f.x - (hauls(f) ? f.facing * HAUL_ROPE : 0);
       c.z = f.z;
+    }
+    if (j.phase === CarryPhase.Load) {
+      j.progress += 1;
+      if (j.progress < VS_RING.frames.load) continue;
+      s.jobs.splice(s.jobs.indexOf(j), 1);
+      cartLoaded(world, j.target, f.id);
+      continue;
     }
     if (j.phase === CarryPhase.Pickup) {
       j.progress += 1;
       if (j.progress < (surveyOf(world)?.pickup ?? 90)) continue;
-      if (!c.decoy && !write(world, { kind: 'pickup', item: c.index }, roleOf(f))) {
+      if (!c.decoy && !write(world, { kind: 'pickup', item: c.index }, vsRoleOf(f))) {
         stopJob(world, j);
         continue;
       }
@@ -605,7 +730,7 @@ function stepJobs(world: World): void {
       j.progress += 1;
       if (j.progress < (exitOf(world, c)?.rough ?? 0)) continue;
       // The warned Rough Transfer completed: one downgrade (§9; the record caps it).
-      if (!c.decoy) write(world, { kind: 'rough-transfer', item: c.index }, roleOf(f));
+      if (!c.decoy) write(world, { kind: 'rough-transfer', item: c.index }, vsRoleOf(f));
       m37Log(world, M37Event.Rough, j.target, f.id);
       exitCarry(world, j, f);
     }
@@ -656,7 +781,15 @@ export function stepSurveyCarrier(world: World, f: Fighter, prof: EnemyProfile):
     f.vx = 0;
     f.vz = 0;
     f.state = MoveState.Idle;
-    if (ex.rough > 0) {
+    // M37c: at the cable car's platform she channels the loading (§13).
+    if (ex.kind === 'cart') {
+      j.phase = CarryPhase.Load;
+      j.progress = 0;
+      cartLoading(world, j.target, f.id);
+      return true;
+    }
+    // Only the Decoy Carrier performs the Rough Transfer (§15.1).
+    if (ex.rough > 0 && !profileOf(f)?.vs?.includes('harness')) {
       j.phase = CarryPhase.Rough;
       j.progress = 0;
       m37Log(world, M37Event.RoughWarn, j.target, f.id);
@@ -690,6 +823,9 @@ export function stepM37(world: World): void {
   }
   stepJobs(world);
   offerJobs(world);
+  // M37c: the ring's jobs, the caps, the machinery, the market and Property Care.
+  stepM37c(world, surveyBudget(world));
+  if (s.ivo) ivoFrame(world);
   // The Council handoff at the room's safe transition (§9; Pan Yue walks in from M37c).
   if (!s.handed && world.encounter?.result === Result.Cleared) {
     s.handed = true;
@@ -789,6 +925,10 @@ export interface M37Poses {
   holds: ReadonlyMap<number, { kind: number; share: number }>;
   /** Carrier id -> the job phase, its share done and the shell it carries. */
   carriers: ReadonlyMap<number, { phase: number; share: number; shell: string }>;
+  /** M37c: ring actor -> its job (RingJob), phase (1 the warned channel) and share done. */
+  ring: ReadonlyMap<number, { kind: number; phase: number; share: number }>;
+  /** M37c: Ivo's lift attempt (LiftPhase) and steps done, in his room. */
+  lift?: { lift: number; step: number };
 }
 
 export function m37Poses(world: World): M37Poses | null {
@@ -807,7 +947,11 @@ export function m37Poses(world: World): M37Poses | null {
           ? (c?.tag ?? 0) / VS_HOLDS.tag
           : h.kind === SurveyHold.Mark
             ? h.progress / VS_HOLDS.mark
-            : 0;
+            : h.kind === SurveyHold.Unsleeve
+              ? h.progress / VS_RING.frames.unsleeve
+              : h.kind === SurveyHold.Lever || h.kind === SurveyHold.Crane
+                ? h.progress / VS_RING.frames.lever
+                : 0;
     holds.set(f.id, { kind: h.kind, share: Math.min(1, share) });
   }
   const carriers = new Map<number, { phase: number; share: number; shell: string }>();
@@ -818,12 +962,15 @@ export function m37Poses(world: World): M37Poses | null {
         ? (surveyOf(world)?.pickup ?? 90)
         : j.phase === CarryPhase.Rough
           ? (exitOf(world, c)?.rough ?? 1)
-          : 1;
+          : j.phase === CarryPhase.Load
+            ? VS_RING.frames.load
+            : 1;
     carriers.set(j.actor, {
       phase: j.phase,
       share: Math.min(1, j.progress / Math.max(1, need)),
       shell: caseShell(c),
     });
   }
-  return { holds, carriers };
+  const lift = s.ivo ? { lift: s.ivo.lift, step: s.ivo.step } : undefined;
+  return { holds, carriers, ring: ringPoses(world), lift };
 }

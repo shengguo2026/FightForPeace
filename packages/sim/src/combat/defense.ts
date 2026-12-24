@@ -1,4 +1,5 @@
 import { brandtDefended } from '../enemies/brandt';
+import { exactWearsGear } from '../shared/fighters';
 import { fx } from '../math/fixed';
 import { dealDamage } from './damage';
 import { Cheat, heroCheat, outgoingDamage } from '../cheats/cheats';
@@ -202,6 +203,8 @@ function exactBlock(
   if (!att.rewardIds.includes(t.id)) {
     att.rewardIds.push(t.id);
     addDefense(world, t, DEFENSE.exactReward);
+    // M37c: an Exact Block takes its bite out of gear that names one (§15.1, §18.1).
+    exactWearsGear(world, att);
   }
   t.exactFrame = NO_FRAME;
   const n = segmentCount(a);
