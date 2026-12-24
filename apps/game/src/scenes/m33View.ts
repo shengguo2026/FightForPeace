@@ -86,8 +86,9 @@ export class M33View {
       }
       if (m33.gate !== GateState.Ready)
         this.hud.put(width / 2, 120, t(`m33.gate.${m33.gate}` as TextId), 22, '#ffd27a');
-      // The Medicine Road rooms use the custody rules, but the Ledger is Reedwater's.
-      if (enc && /^(lab-m34-|mr-)/.test(ARENAS[enc.arena]?.id ?? '')) {
+      // The Medicine Road and Vanishing Survey rooms use the custody rules, but the Ledger is
+      // Reedwater's (in the survey rooms it lay over the Evidence Tray; 2026-12-23).
+      if (enc && /^(lab-m34-|mr-|lab-m37-|vs-)/.test(ARENAS[enc.arena]?.id ?? '')) {
         this.words.end();
         this.hud.end();
         return;

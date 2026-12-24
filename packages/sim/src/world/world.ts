@@ -34,6 +34,8 @@ import { encodeM33 } from '../shared/m33state';
 import { type BikeRec, encodeM34 } from '../shared/m34state';
 import { applyBikes, stepM34 } from '../shared/m34';
 import { encodeM36 } from '../shared/m36state';
+import { encodeM37 } from '../shared/m37state';
+import { stepM37 } from '../shared/m37';
 import { denyYard, m36Join, stepM36 } from '../shared/m36';
 import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
@@ -685,6 +687,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   if (world.m34) stepM34(world);
   // M36b: the Stage 6 district (corridors, people, carts, the jammer, Keep the Current).
   if (world.m36) stepM36(world);
+  // M37b: The Vanishing Survey's hold interruptions, Decoy Carriers and the Council handoff.
+  if (world.m37) stepM37(world);
   stepBoss(world);
   // Team Attack: invitations, confirmations and the atomic commit, before anyone moves.
   stepTeam(world, inputs);
@@ -1038,6 +1042,8 @@ export function encodeWorld(world: World): Uint8Array {
   encodeM34(w, world);
   // M36b: Stage 6 district state, only when present.
   encodeM36(w, world);
+  // M37b: The Vanishing Survey state, only when present.
+  encodeM37(w, world);
   return w.bytes();
 }
 

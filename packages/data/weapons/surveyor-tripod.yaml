@@ -1,0 +1,158 @@
+# Surveyor's Tripod (The Vanishing Survey spec §16.1, §34.2, review 28 check 10; M37b plan
+# decision 6): a folded aluminium survey tripod about shoulder high, three grey telescoping legs
+# strapped with a black band, a flat brass head plate, rubber feet, no instrument. A
+# medium-durability, long control tool: reach and spacing over damage. Held in both hands;
+# taken only with Grab (§34.2), never pre-equipped, stored or bought. Its tagged use braces a
+# light shutter open (a breakable tagged `light-shutter`, M24 E3); every tagged use has an
+# unarmed alternative. It never touches evidence, condition, custody, seals, tags or civilians.
+# Sheet cells (HERO-*-TRIPOD): 0 pick-up, 1 the brace, 2 long reach, 3 retreating brace,
+# 4 low sweep, 5 airborne downward. M37b Combat Lab candidates.
+id: surveyor-tripod
+name: "Surveyor's Tripod"
+class: temporaryMelee
+hands: 2
+integrity: { max: 100, worn: 60, critical: 25, hit: 6, guard: 4, clash: 10, throw: 20, deflect: 4 }
+gripResistance: 35
+pickup: 8
+throw:
+  speed: 14
+  lift: 1
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+opens: [light-shutter]
+never: [civilian, custody, protected]
+actions:
+  - id: tripod-reach
+    name: Head-Plate Reach
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 13 }
+    hitbox: { x: 30, w: 190, y: 150, h: 80, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 5 }
+    costs: { stun: 10, scale: 10, starter: 15 }
+    meter: 3
+    clash: light
+    breakPower: 20
+    links:
+      - { to: tripod-brace, category: chain, on: [hit, guard] }
+
+  - id: tripod-brace
+    name: Barrier Brace
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 10, active: 5, recovery: 17 }
+    hitbox: { x: 15, w: 170, y: 100, h: 150, depth: 40 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 24, push: 12 }
+    costs: { stun: 14, scale: 12, guard: 14 }
+    meter: 4
+    clash: light
+    breakPower: 30
+    tags: [impact, wallBounce]
+
+  - id: tripod-push
+    name: Long Plate Push
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 11, active: 4, recovery: 18 }
+    hitbox: { x: 30, w: 205, y: 140, h: 90, depth: 32 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 24, push: 11 }
+    costs: { stun: 14, scale: 12 }
+    meter: 5
+    clash: light
+    tags: [impact]
+    moves:
+      - { from: 1, to: 10, forward: 3 }
+
+  - id: tripod-retreat
+    name: Retreating Brace
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 9, active: 5, recovery: 16 }
+    hitbox: { x: 20, w: 180, y: 0, h: 200, depth: 38 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 22, push: 8 }
+    costs: { stun: 10, scale: 10 }
+    meter: 3
+    clash: light
+    note: Steps back with the feet planted ahead; spacing, not damage.
+    moves:
+      - { from: 1, to: 12, forward: -3 }
+
+  - id: tripod-rise
+    name: Rising Brace
+    category: standing
+    input: { context: neutral, dir: up }
+    frames: { startup: 10, active: 5, recovery: 20 }
+    hitbox: { x: 15, w: 160, y: 130, h: 190, depth: 40 }
+    damage: 40
+    reaction: { kind: launch, hitstun: 30, push: 1.5, lift: 14 }
+    costs: { stun: 14, scale: 12, juggle: 30 }
+    meter: 5
+    clash: light
+    links:
+      - { to: jump, input: neutral, category: jumpChase, on: [hit] }
+
+  - id: tripod-low
+    name: Wake-Up Sweep
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 10, active: 5, recovery: 18 }
+    hitbox: { x: 15, w: 190, y: 0, h: 80, depth: 42 }
+    damage: 38
+    reaction: { kind: knockdown, hitstun: 30, push: 4, lift: 5 }
+    costs: { stun: 18, scale: 12 }
+    meter: 5
+    breakPower: 25
+    tags: [opensGroundWindow]
+
+  - id: tripod-air
+    name: Falling Plate
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 7, active: 4, recovery: 10, landing: true }
+    hitbox: { x: 10, w: 170, y: -10, h: 160, depth: 36 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 18, push: 4, airPop: 6 }
+    costs: { stun: 10, scale: 10, juggle: 10 }
+    meter: 3
+    clash: light
+
+  - id: tripod-ground
+    name: Grounded Hook
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 17 }
+    hitbox: { x: 10, w: 185, y: 0, h: 70, depth: 36 }
+    damage: 38
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: tripod-dash
+    name: Running Brace
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 8, active: 5, recovery: 16 }
+    hitbox: { x: 15, w: 185, y: 110, h: 120, depth: 38 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 24, push: 10 }
+    costs: { stun: 14, scale: 12 }
+    meter: 5
+    clash: light
+    tags: [impact]
+    moves:
+      - { from: 1, to: 8, forward: 6 }
+
+  - id: tripod-throw
+    name: Tripod Toss
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 10, active: 1, recovery: 14 }
+    hitbox: { x: 0, w: 120, y: 120, h: 40, depth: 30 }
+    damage: 45
+    reaction: { kind: knockdown, hitstun: 28, push: 6, lift: 5 }
+    costs: { stun: 12, scale: 12 }
+    meter: 4

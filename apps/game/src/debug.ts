@@ -1,5 +1,7 @@
 import {
+  caseEvidence,
   dealDamage,
+  surveyTray,
   type Fighter,
   METER,
   equip,
@@ -572,6 +574,25 @@ export function installDebugHook(
               placed: s.crew.placed,
             }
           : null,
+      };
+    },
+    m37: () => {
+      const s = session.world.m37;
+      if (!s) return null;
+      return {
+        cases: s.cases.map((c, i) => ({
+          x: c.x / 256,
+          z: c.z / 256,
+          decoy: c.decoy,
+          reference: c.reference,
+          gone: c.gone,
+          carried: c.carrier !== 0,
+          evidence: caseEvidence(session.world, c).evidence,
+          fields: surveyTray(session.world)[i]?.fields.length ?? 0,
+        })),
+        jobs: s.jobs.map((j) => ({ phase: j.phase, target: j.target })),
+        hold: s.hold.map((h) => h.kind),
+        log: { kind: s.log.kind, frame: s.log.frame },
       };
     },
     setYardDenied: (denied) => void (session.labYardDenied = denied),

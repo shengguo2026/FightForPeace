@@ -97,7 +97,7 @@ describe('M36e the stage file', () => {
       beatAt('service-gate'),
     ]);
     expect(S6.beats[beatAt('courier-pursuit')]!.corridor).toBe('pursuit-s6');
-    expect(RULES_VERSION).toBe('m37a');
+    expect(RULES_VERSION).toBe('m37b');
   });
 
   test('provisions as §25.2 places them (co-op: two owned portions of each)', () => {

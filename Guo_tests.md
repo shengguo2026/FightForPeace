@@ -3799,3 +3799,70 @@ Open `http://localhost:5173/` for the game (your profile needs a Stage 6 clear) 
 13. **Earlier content unchanged:** the Medicine Road and Stage 6 Lab panels and a Stage 6 room look and play as before.
 
 Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+## M37b · *The Vanishing Survey* evidence and custody (0.37.1)
+
+What's new: every system a survey case, a decoy or a hero's hands go through, proved in six new Combat Lab rooms before the rest of the salvage ring uses them (M37c). Heroes inspect a case, compare its six fields in the Evidence Tray, mark it Genuine or Decoy and fit the recovery tag; the Decoy Carrier lifts cases, carries them to an exit or a new spot, sets them down safely when hit and threatens a warned Rough Transfer; an item that has moved on twice waits in the Terminal Recovery Bay. The Surveyor's Tripod and the Salvage Pry Bar, four provisions, and the tool and inspection poses for all eleven hero looks.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-zh9q36
+git pull origin claude/project-thread-zh9q36
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+In the Lab pick each room in the **Arena** list (they are at the end, named *M37 Lab: …*); **Restart** replays a room. Hold **Interact** means keep the Interact key (J by default) pressed. Press `Num 4` (or Start on a second pad) to add a second hero for the co-op checks.
+
+### Test steps
+
+1. **Version:** the corner shows 0.37.1.
+2. ***Depot Exercise*:** walk to the first case (the reference copy, labelled *Reference copy (practice)*). The prompt says *Hold Interact: inspect*. Hold it: Mountain crouches, works the latch and compares a card, a bar fills, and *Inspected: compare the six fields* appears. The **Evidence Tray** (top right) lists Silhouette, Seal, Handles, Latches, Band marking and Partial serial, each in words with *✓ matches* or *✗ differs*.
+3. **Mark choice:** right after the inspection a box *Mark this case* shows *◀ ● Genuine* and *Decoy ✕ ▶*. Press left, then Interact: Mountain holds out his open palm and the case reads *● Verified Genuine*. Inspect and mark the second case (the decoy): at least one field says *differs*; mark it Decoy and it reads *✕ Verified Decoy*. Walk to the blue crate or the grey tin and press Interact: *Not a survey case*.
+4. **Pause and resume:** in ***Read the Cases*** start inspecting a case and let go halfway: *Inspection paused (progress kept)*, a small bar stays over the case. Hold again: it finishes from where it stopped. In the Mark box press Guard: the box closes and nothing is marked; Interact beside the case opens it again.
+5. **Seven cases:** in *Read the Cases* inspect every case and compare the fields; mark Sensors A, B and C Genuine and the four decoys Decoy (a wrong mark says *Marked wrongly* and stays). On a verified genuine case the prompt becomes *Hold Interact: recovery tag*; hold it (Mountain presses the strap closed) and a tag appears on the case with *Recovery Tagged*. Defeat the two recruits: *Handed to Council custody*.
+6. ***Stop the Carrier*:** stand back near the left. The Decoy Carrier walks to Sensor A, crouches and lifts it (*Lifting a case* with a bar), then carries it (*Carrying a case away*, *▼ Unknown case* over it) and sets it down at a new spot (*The case was moved within the room*). Later it carries it to the right edge and it is gone (*The case moved on to the next interception*). Restart and hit the carrier while it carries: it drops the case at a fixed spot (*Case set down safely*) and does not pick it up again for a few seconds. While carrying, the carrier never attacks.
+7. ***Rough Transfer*:** let the carrier reach the right end with a case: it stops, *Rough Transfer: stop it now!* flashes with a bar. Hit it before the bar fills and the case is set down. If the bar fills: *Rough Transfer done* and, once the case is verified, the Tray shows it *Scuffed*. Inspect a case first and verify it, then let it be carried: the marker reads the item's name instead of *Unknown case*.
+8. ***The Terminal Recovery Bay*:** Sensor A sits inside the green cage (*Terminal Recovery Bay*). The carrier never takes it out. Sensor C stands in a slot and may still be carried.
+9. ***Surveyor's Tripod and Salvage Pry Bar*:** pick up the tripod (Interact on it): Mountain holds it braced and walks with it level in both hands; Attack, a direction plus Attack, a low attack, a jump attack and a running attack each show a tripod pose; the light shutter at the right gives way to a tripod hit. Drop it (throw), pick up the pry bar: guard with it (Guard while holding), its attacks show bar poses, and one hit opens the ring tool crate. Walk over the bun, the tea, the seed bar and the lunchbox: each is eaten and restores as described in the Lab's item list.
+10. **All eleven looks:** repeat step 9 (tripod and pry bar walk, one attack each) and step 2 (inspect) with River, Wind, Fire, Lin Lan, young Sheng Guo and Liang Zhen, and with Settings → outfit on Stage 3 and on base clothes for the four founders. Every pose shows the right clothes and the hero is the same size as when standing.
+11. **Co-op:** add the second hero in *Read the Cases*. Both start Inspect on the same case: the second hears *Your partner is working this case*. In *Stop the Carrier* two carriers may work at once (one solo).
+12. **Line-up picture:** open `docs/art/m37b-lineup.png`. Each look with its tripod, tripod walk, pry bar, pry bar walk and inspection pose stands at its idle's height; the Decoy Carrier with each sheet; every case, decoy, the worn cases, the tag, the Bay and the tools beside Mountain. Tell me any picture that looks too big or too small.
+13. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2 and 3: prompts, the Mark box, the Tray's fields and values and the call-outs are translated and nothing is cut off.
+14. **Earlier content unchanged:** a Stage 6 Lab room and the *Vanishing Survey stills* panel play as before.
+
+Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+### Re-test after Guo's findings (2026-12-23)
+
+Pull the branch again (`git pull origin claude/project-thread-zh9q36`, then `pnpm install` and `pnpm dev`).
+
+1. **Recovery Bay is solid:** in ***The Terminal Recovery Bay*** walk into the green cage from the front, the sides and behind: Mountain stops at it. Standing in front of it he still reaches Sensor A inside (*Hold Interact: inspect*).
+2. **Same case in her hands:** in ***Stop the Carrier*** watch the Decoy Carrier lift Sensor A: the case vanishes from the floor and the very same case (same colour, latches and plate) is in her hands while she lifts, carries and sets it down. In ***Rough Transfer*** check the same with the long Archive case and the decoys.
+3. **Weapon and food sizes:** in ***Surveyor's Tripod and Salvage Pry Bar*** the tripod on the ground is about as long as in Mountain's hands, the pry bar on the ground is about as long as when he holds it, and the bun, tea, seed bar and lunchbox are hand-sized.
+4. **Evidence Tray:** inspect a case: every line of the Tray sits inside its dark panel, also while Mountain walks and the camera moves.
+
+### Re-test after Guo's second findings (2026-12-23)
+
+1. **Case drops where she is hit:** in ***Stop the Carrier*** hit the Decoy Carrier while she carries a case: the case lands at her feet, where she was hit (not back where she picked it up).
+2. **Walks forwards:** while she walks to a case and while she carries it, she faces the way she walks.
+3. **Never vanishes:** watch her until both cases have left the room and she stands still: she stays visible standing (before, only her name was left).
+4. **No Escape Network list:** the *Escape Network* list (Relay, Winch, Motorbike) no longer shows in the M37 rooms; the Evidence Tray is uncovered.

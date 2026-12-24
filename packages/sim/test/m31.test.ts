@@ -130,7 +130,7 @@ describe('M31 registry order and data', () => {
       arenas
         .slice(first + ROOMS.length)
         .every((a) =>
-          /^(s4-|stage4\.|lab-m32-|s5-|stage5\.|lab-m33-|rw-|reedwater\.|lab-m34-|mr-|medicineroad\.|lab-m36-|s6-|stage6\.)/.test(
+          /^(s4-|stage4\.|lab-m32-|s5-|stage5\.|lab-m33-|rw-|reedwater\.|lab-m34-|mr-|medicineroad\.|lab-m36-|s6-|stage6\.|lab-m37-)/.test(
             a,
           ),
         ),

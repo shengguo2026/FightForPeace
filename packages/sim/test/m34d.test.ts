@@ -60,7 +60,7 @@ function play(w: World, until: (w: World) => boolean, max = 60 * 60 * 30, n = 1)
 
 describe('the route as data', () => {
   test('rules m34d; five links, twelve beats, two branches back to the next mandatory beat', () => {
-    expect(RULES_VERSION).toBe('m37a');
+    expect(RULES_VERSION).toBe('m37b');
     expect(MR.beats.map((b) => b.id)).toEqual([
       'dispatch-test',
       'first-bend',

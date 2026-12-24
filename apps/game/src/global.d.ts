@@ -260,6 +260,22 @@ export interface FfpDebugHook {
   setHoldForm(form: number): void;
   /** M36b: the Stage 6 district state of the room (corridors, carts, jammer, record), or null. */
   m36(): DebugM36 | null;
+  /** M37b: the survey room (cases with their evidence and Tray fields, carrier jobs, holds), or null. */
+  m37(): {
+    cases: {
+      x: number;
+      z: number;
+      decoy: boolean;
+      reference: boolean;
+      gone: boolean;
+      carried: boolean;
+      evidence: number;
+      fields: number;
+    }[];
+    jobs: { phase: number; target: number }[];
+    hold: number[];
+    log: { kind: number; frame: number };
+  } | null;
   /**
    * M36d: Brandt's fight (null outside his rooms): his record, the reveal hold, the CP7
    * restarts, and the Lab's chain and restore buttons.

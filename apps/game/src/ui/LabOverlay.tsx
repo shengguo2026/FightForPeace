@@ -476,7 +476,8 @@ function ArenaPanel({ state, actions }: { state: LabState; actions: LabActions }
     })),
     // M27: the Stage 3 rooms run at all five difficulties (the roles' gates need them);
     // M31a: and the Stage 4 rooms (the Convoy Breaker is Extreme, the Counter Grappler
-    // Ultimate); M32a: and the Stage 5 rooms; M33a: and the Reedwater rooms.
+    // Ultimate); M32a: and the Stage 5 rooms; M33a: and the Reedwater rooms; M37b: and the
+    // Vanishing Survey rooms.
     ...arenaNames().map((a) => ({
       ...a,
       beats: [] as string[],
@@ -486,7 +487,9 @@ function ArenaPanel({ state, actions }: { state: LabState; actions: LabActions }
         a.id.startsWith('lab-m32-') ||
         a.id.startsWith('lab-m33-') ||
         a.id.startsWith('lab-m34-') ||
-        a.id.startsWith('lab-m36-'),
+        a.id.startsWith('lab-m36-') ||
+        // M37b: the Vanishing Survey evidence and custody rooms.
+        a.id.startsWith('lab-m37-'),
     })),
   ];
   const isPursuit = CORRIDORS.some((c) => c.id === pick.arena);

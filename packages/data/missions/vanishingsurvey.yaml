@@ -254,3 +254,9 @@ grade:
     - { id: property, fact: property, min: 1, rank: B }
   # Each branch adds leaderboard points after the rank (§22).
   branchPoints: 5
+
+# M37b (plan decisions 2 and 4): frames of the heroes' holds on a case (inspect 1.4 s, mark
+# 0.4 s, tag 1.0 s; inspection keeps its progress when interrupted), the frames a case rests
+# before a carrier may try it again, and the objective pressure events at once: one solo, two
+# staggered in co-op (§15.3, §20). Combat Lab candidates.
+holds: { inspect: 84, mark: 24, tag: 60, rest: 240, events: [1, 2] }

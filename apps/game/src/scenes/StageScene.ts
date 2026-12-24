@@ -83,6 +83,7 @@ import { M34GangView } from './m34gangView';
 import { BrandtView } from './brandtView';
 import { M34View } from './m34View';
 import { M36View } from './m36View';
+import { M37View } from './m37View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { YARD_AREA, artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
@@ -226,6 +227,15 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'salted-plum-drink': 0.26,
   'sesame-peanut-cake': 0.26,
   'clinic-route-lunchbox': 0.3,
+  // M37b: the tools at the size the TRIPOD and PRYBAR sheets show them in hand (Guo 2026-12-23:
+  // the tripod lay too big and the pry bar too small): the tripod about 200 px long, the pry bar
+  // about 145 px; the provisions about a hand's size (the bun lay too big).
+  'surveyor-tripod': 0.8,
+  'salvage-pry-bar': 1.15,
+  'terrace-vegetable-bun': 0.17,
+  'mineral-barley-tea': 0.21,
+  'dried-fruit-seed-bar': 0.18,
+  'survey-crew-lunchbox': 0.26,
 };
 
 /** M34b: the broken cell of a Medicine Road prop (PROP-MR-YARD 0 crate -> 1 broken crate). */
@@ -404,6 +414,14 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  /** M37b: the survey cases, holds, Mark choice, carriers and the Evidence Tray. */
+  private readonly m37View = new M37View(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+    (id) => this.sprites.get(id),
+  );
   private readonly m34GangView = new M34GangView(
     this,
     this.assets,
@@ -500,6 +518,7 @@ export class StageScene extends Phaser.Scene {
     this.m33View.create();
     this.m34View.create();
     this.m36View.create();
+    this.m37View.create();
     this.m34GangView.create();
     this.brandtView.create();
     this.effects.create();
@@ -601,6 +620,8 @@ export class StageScene extends Phaser.Scene {
         snap.objectives?.defs,
       ),
     );
+    // M37b: the survey holds and the Decoy Carrier's carry pick their poses.
+    this.picker.setM37(snap.m37?.poses ?? null);
     this.picker.setRiders(gangRiders(current, snap.frame, snap.shared?.log));
     const art = this.arena.hasStage2Backdrop();
     this.labFloor.setVisible(
@@ -627,6 +648,7 @@ export class StageScene extends Phaser.Scene {
       this.m33View.hide();
       this.m34View.hide();
       this.m36View.hide();
+      this.m37View.hide();
       this.m34GangView.hide();
       this.brandtView.hide();
       this.drawPursuit(snap, time);
@@ -637,8 +659,14 @@ export class StageScene extends Phaser.Scene {
     this.inArena = snap.encounter !== null;
     // M36b: the cargo groups' solid surfaces and the utility carts are drawn by the district view.
     const truck = snap.m36?.district.crew?.truck;
+    // M37b: the Terminal Recovery Bay's cage is a solid surface the survey view draws.
+    const bay = snap.m37?.survey.bay;
     this.districtSurfaces = new Set(
-      [...(snap.m36?.district.cargo ?? []), ...(truck ? [truck] : [])].flatMap((c) =>
+      [
+        ...(snap.m36?.district.cargo ?? []),
+        ...(truck ? [truck] : []),
+        ...(bay ? [bay] : []),
+      ].flatMap((c) =>
         snap.environment.surfaces
           .filter(
             (sf) =>
@@ -729,6 +757,10 @@ export class StageScene extends Phaser.Scene {
       this.overlay.lineStyle(4, 0xff4040, blink ? 0.95 : 0.45);
       this.overlay.lineBetween(p.x, p.z - 120, p.x + f.facing * 860, p.z - 120);
     }
+    // M37b *The Vanishing Survey* (cases, holds, the Mark choice, carriers, the Evidence Tray),
+    // after the bodies: a carried case is drawn in the carrier's hands of this frame.
+    if (snap.m37) this.m37View.draw(snap.m37, current, snap.frame, VIEW_WIDTH);
+    else this.m37View.hide();
     this.drawTethers(drawn);
     this.coopCues(snap.coop, drawn, snap.frame, time);
     for (const pr of snap.projectiles) this.drawProjectile(pr);
@@ -1593,6 +1625,20 @@ export class StageScene extends Phaser.Scene {
         const c = meta?.cells[cell];
         const tall = c ? (c.foot - c.y0) * (296 / 300) : height;
         if (!place(b.id, sheetId, cell, x!, z! + hd!, tall) || collision) {
+          g.fillStyle(0x8b8f94, collision ? 0.35 : 1);
+          g.fillRect(x! - hw!, z! - height, hw! * 2, height);
+        }
+        continue;
+      }
+      // M37b: the ring tool crate the Pry Bar opens (PROP-VS-TOOLS cut, cell 3) and the light
+      // shutter the Tripod braces (PROP-VS-YARD 0 closed, 1 half open once it gives).
+      const vs = b.tags?.includes('ring-crate')
+        ? (['prop.vs-tools', 3] as const)
+        : b.tags?.includes('light-shutter')
+          ? (['prop.vs-yard', b.state === BreakState.Broken ? 1 : 0] as const)
+          : null;
+      if (vs) {
+        if (!place(b.id, vs[0], vs[1], x!, z! + hd!, height) || collision) {
           g.fillStyle(0x8b8f94, collision ? 0.35 : 1);
           g.fillRect(x! - hw!, z! - height, hw! * 2, height);
         }
