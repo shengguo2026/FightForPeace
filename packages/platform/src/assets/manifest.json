@@ -96300,6 +96300,59 @@
         "tool": "Google Flow",
         "edits": "magenta keyed, 3 x 2 reseated"
       }
+    },
+    "enemy.tollenforcer.sheet.noshield": {
+      "url": "art/tollenforcer-noshield.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 375,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 13,
+            "x1": 315,
+            "foot": 375
+          },
+          {
+            "x0": 61,
+            "y0": 34,
+            "x1": 323,
+            "foot": 375
+          },
+          {
+            "x0": 52,
+            "y0": 18,
+            "x1": 332,
+            "foot": 375
+          },
+          {
+            "x0": 35,
+            "y0": 5,
+            "x1": 349,
+            "foot": 362
+          },
+          {
+            "x0": 61,
+            "y0": 41,
+            "x1": 323,
+            "foot": 362
+          },
+          {
+            "x0": 9,
+            "y0": 212,
+            "x1": 374,
+            "foot": 375
+          }
+        ],
+        "scale": 0.818
+      },
+      "provenance": {
+        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
     }
   }
 }
