@@ -275,6 +275,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
                 if (stage?.id === 'medicineroad') shell.guideChapter.value = 'escort';
                 // M36e: a Stage 6 run opens it on Infrastructure Defense Operations.
                 if (stage?.id === 'stage6') shell.guideChapter.value = 'infrastructure';
+                // M37d: a Vanishing Survey run opens it on Survey Recovery Operations.
+                if (stage?.id === 'vanishingsurvey') shell.guideChapter.value = 'survey';
                 shell.go('guide');
               })
             : null}

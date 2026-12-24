@@ -388,7 +388,8 @@ def import_m37b(base: Path, assets: dict) -> list[str]:
         assets["prop.vs-tools"] = prov(e, rel, edits="the loose tools and the ring crate cut out of the model sheet and keyed by Claude; 75 %")
     else:
         missing.append(rel)
-    for key, stem in (("prop.vs-food", "PROP-VS-FOOD"), ("prop.vs-yard", "PROP-VS-YARD")):
+    # M37d (Guo): the Depot shelf with the blue produce crate (cell 3) is the unrelated container.
+    for key, stem in (("prop.vs-food", "PROP-VS-FOOD"), ("prop.vs-yard", "PROP-VS-YARD"), ("prop.vs-depot", "PROP-VS-DEPOT"), ("prop.vs-branch", "PROP-VS-BRANCH")):
         rel = f"props/{stem}.png"
         if not (base / rel).exists():
             missing.append(rel)

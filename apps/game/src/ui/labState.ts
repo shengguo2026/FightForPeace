@@ -298,6 +298,11 @@ export interface StageHudView {
     icons: { id: string; sheet: string; col: number; row: number; name: string; state: string }[];
     text: string;
   };
+  /** M37d (Vanishing Survey §20): the survey strip from the UI-VS sheets, same shape. */
+  survey?: {
+    icons: { id: string; sheet: string; col: number; row: number; name: string; state: string }[];
+    text: string;
+  };
 }
 
 /** M9 results screen. */

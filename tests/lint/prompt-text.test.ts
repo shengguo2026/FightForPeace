@@ -28,7 +28,14 @@ const FORBIDDEN = [
  * Story titles and terms that contain a key name as an ordinary word (M26 Curated Mission;
  * M33a: the Escape-Network Ledger and escape runs, spec §9).
  */
-const TITLES = ['No Escape at Reedwater', 'Escape Network', 'Escape run'];
+const TITLES = [
+  'No Escape at Reedwater',
+  'Escape Network',
+  'Escape run',
+  // M37d: the Vanishing Survey lesson title and its escape-pressure measure (spec §18.3, §26).
+  "Break the Broker's Escape",
+  'Escape pressure',
+];
 
 const DIRS = ['Forward', 'Backward', 'Up', 'Down', 'Left', 'Right'];
 

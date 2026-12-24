@@ -117,6 +117,16 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['m36e.card.robot', '{action:Interact}'],
     ],
   },
+  // M37d (Vanishing Survey §26): Survey Recovery Operations, in the Guide and pause once The
+  // Vanishing Survey is open (Stage 6 complete): read the case, mark it, stop the carrier,
+  // protect the condition, the terraces, the cableway machinery and the last lift.
+  {
+    id: 'survey',
+    cards: [
+      ['m37d.card.inspect', '{action:Interact}'],
+      ['m37d.card.carry', '{action:Interact}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -157,7 +167,8 @@ export function GuideScreen({ shell }: { shell: Shell }) {
       (c.id !== 'bell' || (!!me && stageOpen(me, 'stage5'))) &&
       (c.id !== 'apprehension' || (!!me && stageCompleted(me, 'stage3'))) &&
       (c.id !== 'escort' || (!!me && stageCompleted(me, 'stage5'))) &&
-      (c.id !== 'infrastructure' || (!!me && stageOpen(me, 'stage6'))),
+      (c.id !== 'infrastructure' || (!!me && stageOpen(me, 'stage6'))) &&
+      (c.id !== 'survey' || (!!me && stageCompleted(me, 'stage6'))),
   );
   // Answer the Bell adds the full context once Stage 5 was completed.
   const text = (id: string) =>

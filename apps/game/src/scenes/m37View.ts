@@ -78,6 +78,8 @@ const CARRY_BOX: Record<string, readonly (Box | null)[]> = {
   ],
 };
 const BAY_CELL = 16;
+/** PROP-VS-DEPOT: the storage shelf with the ribbed blue produce crate. */
+const DEPOT_CRATE = 3;
 
 /** What the renderer reads of a survey room each frame. */
 export interface M37Snapshot {
@@ -90,6 +92,10 @@ export interface M37Snapshot {
   poses: M37Poses | null;
   /** M37c: the crane's previewed next position (index into its positions). */
   cranePreview: number;
+  /** M37d: why the Survey holds the exit (SurveyExitShut; 0 open or not walking). */
+  exitShut: number;
+  /** The room's right edge (px), where the exit is. */
+  exitX: number;
 }
 
 const EVENT_WORDS: Partial<Record<number, string>> = {
@@ -138,6 +144,10 @@ const EVENT_WORDS: Partial<Record<number, string>> = {
   [M37Event.LiftStagger]: 'm37c.event.lift-stagger',
   [M37Event.LiftBrake]: 'm37c.event.lift-brake',
   [M37Event.Captured]: 'm37c.event.captured',
+  // M37d: a case carried on to the next room, into the Station, into the lift cage.
+  [M37Event.Onward]: 'm37d.event.onward',
+  [M37Event.StationTransfer]: 'm37d.event.station',
+  [M37Event.LiftCaged]: 'm37d.event.caged',
 };
 
 /** M37c: the warned ring job words (RingJob) over its actor. */
@@ -299,12 +309,17 @@ export class M37View {
       const near = m.heroes.some(
         (h) => Math.abs(px(h.x) - k.x) < 140 && Math.abs(px(h.z) - k.z) < 60 && h.near < 0,
       );
-      g.fillStyle(k.kind === 'crate' ? 0x3a6fb0 : 0x9a9a9a, 1);
-      g.fillRoundedRect(k.x - 40, k.z - 56, 80, 56, 6);
-      g.lineStyle(2, 0x222222, 1);
-      g.strokeRoundedRect(k.x - 40, k.z - 56, 80, 56, 6);
-      if (near) label(k.x, k.z - 80, 'm37b.container', '#dddddd', 14);
-      void i;
+      // M37d (Guo): the crate is the blue produce crate on its shelf (PROP-VS-DEPOT cell 3);
+      // a box only while the sheet loads, or for the Lab's tin.
+      const art = k.kind === 'crate' && this.prop(3900 + i, 'prop.vs-depot', DEPOT_CRATE, k.x, k.z);
+      if (art) used.add(3900 + i);
+      else {
+        g.fillStyle(k.kind === 'crate' ? 0x3a6fb0 : 0x9a9a9a, 1);
+        g.fillRoundedRect(k.x - 40, k.z - 56, 80, 56, 6);
+        g.lineStyle(2, 0x222222, 1);
+        g.strokeRoundedRect(k.x - 40, k.z - 56, 80, 56, 6);
+      }
+      if (near) label(k.x, k.z - (art ? 200 : 80), 'm37b.container', '#dddddd', 14);
     });
     // --- the cases ---------------------------------------------------------------------------
     // A case being lifted, carried or shoved is drawn in the carrier's hands, over the case
@@ -413,6 +428,17 @@ export class M37View {
       }
       if (h.hint !== HoldKind.None) label(x, z - 340, `m37b.hint.${h.hint}`, '#ffe7a3', 17);
     }
+    // --- M37d (Guo): at the closed exit, say what still holds it ---------------------------------
+    if (m.exitShut !== 0)
+      for (const h of m.heroes)
+        if (px(h.x) > m.exitX - 520)
+          this.words.put(
+            Math.min(px(h.x), m.exitX - 420),
+            px(h.z) - 470,
+            t(`m37d.exit.${m.exitShut}` as TextId),
+            20,
+            '#ffb347',
+          );
     // --- event call-out -----------------------------------------------------------------------
     const ev = EVENT_WORDS[s.log.kind];
     if (ev && frame - s.log.frame < CALLOUT) {

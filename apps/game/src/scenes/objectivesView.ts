@@ -85,6 +85,17 @@ const S5_PEOPLE: Record<
  * M31a: the Stage 4 evidence pictures (prop.s4-evidence: 0 originals Secure, 1 Disturbed,
  * 2 Recovered; 3 recorder Intact, 4 Damaged, 5 Lost) by case outcome.
  */
+/**
+ * M37d (Guo): the Survey's branch objects on PROP-VS-BRANCH (0 calibration plate, 1 reference
+ * housing, 2 engineer's notes, 5 the tied annotation folios). Once a hero has taken one it is
+ * gone from the floor (lesson AP6).
+ */
+const VS_BRANCH_CELL: Record<string, number> = {
+  'bench-plates': 0,
+  'bench-housing': 1,
+  'bench-notes': 2,
+  'margin-folios': 5,
+};
 const S4_CASE_CELL: Record<string, Record<string, number>> = {
   originals: { documented: 0, disturbed: 1, recovered: 2, missing: 0 },
   recorder: { documented: 3, disturbed: 4, recovered: 4, missing: 5 },
@@ -228,8 +239,14 @@ export class ObjectivesView {
   }
 
   /** M31a: draws a Stage 4 evidence object (prop.s4-evidence); false without its art. */
-  private evidence(i: number, cell: number, x: number, z: number, faded: boolean): boolean {
-    const sheet = 'prop.s4-evidence';
+  private evidence(
+    i: number,
+    cell: number,
+    x: number,
+    z: number,
+    faded: boolean,
+    sheet = 'prop.s4-evidence',
+  ): boolean {
     const meta = this.assets?.sheet(sheet)?.sheet;
     const c = meta?.cells[cell];
     if (!meta || !c || !this.scene.textures.exists(sheet)) return false;
@@ -241,7 +258,8 @@ export class ObjectivesView {
     sp.setVisible(true);
     sp.setTexture(sheet, cell);
     sp.setOrigin(0.5, c.foot / meta.cell);
-    sp.setScale(0.32);
+    // The branch objects are carried by one person: half their sheet size (about knee-high).
+    sp.setScale(sheet === 'prop.s4-evidence' ? 0.32 : 0.5 * (meta.scale ?? 1));
     sp.setPosition(x, z);
     sp.setDepth(1 + z / 2000);
     sp.setAlpha(faded ? 0.75 : 1);
@@ -366,6 +384,18 @@ export class ObjectivesView {
     defs.cases.forEach((d, i) => {
       const c = state.cases[i]!;
       const disturbed = c.state === CaseState.Disturbed;
+      const vs = VS_BRANCH_CELL[d.id];
+      if (vs !== undefined) {
+        if (c.state !== CaseState.Present && c.state !== CaseState.Disturbed) return;
+        if (this.evidence(i, vs, d.x, d.z, false, 'prop.vs-branch')) drawnCases.add(i);
+        else {
+          g.fillStyle(0x5a6a7a, 0.95);
+          g.fillRect(d.x - 40, d.z - 50, 80, 50);
+        }
+        label(d.x, d.z - 130, say(`m25.case.${d.id}`), '#ffffff', 18);
+        label(d.x, d.z - 108, say(`m25.case.state.${c.state}`), '#dddddd', 16);
+        return;
+      }
       const s4 = d.outcome ? S4_CASE_CELL[d.outcome] : undefined;
       if (
         s4 &&

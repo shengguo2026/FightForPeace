@@ -143,8 +143,8 @@ packages:
     # M37a (VS-1, §34.1): Lin Lan is offered once unlocked (heroOffered), never before.
     heroes: { pool: [mountain, river, wind, fire, lin-lan] }
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M37
+    status: available
+    launch: { stage: vanishingsurvey }
 
   # --- Random Operations (civil-protection operations board; generator in M41) ----------
   - id: operation.defeat

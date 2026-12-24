@@ -590,6 +590,7 @@ export class StageScene extends Phaser.Scene {
       snap.run,
       stage2AreaOf(snap.greenhouse?.room, snap.pursuit?.corridor, snap.encounter) ??
         (this.yardShown(snap) ? YARD_AREA : null),
+      snap.exitOpen,
     );
     // M27: the Stage 3 rooms and the horse corridors dress the heroes in the Stage 3
     // outfit, which their Stage 3 weapon and horse sheets are drawn in.
@@ -1421,9 +1422,10 @@ export class StageScene extends Phaser.Scene {
       prop(930 + i, 'prop.food', p.look, x, z - 6 + bob, 64);
     });
     if (beat.clue) prop(960, 'prop.barricade', 5, beat.clue.x, beat.clue.z, 130);
-    // Guo 2026-12-23 (M36e): the recovered order is taken when it is examined (Stage 6); the
-    // Stage 1 evidence crate stays where it lies.
-    const taken = run.evidence === 2 && STAGES[run.stage]?.id === 'stage6';
+    // Guo 2026-12-23 (M36e): the recovered order is taken when it is examined; the Stage 1
+    // evidence crate stays where it lies. Guo (M37d): the Survey's evidence box after Ivo stayed
+    // too, because the M36e fix named Stage 6 alone: every stage but Stage 1 takes it (AP8).
+    const taken = run.evidence === 2 && STAGES[run.stage]?.id !== 'stage1';
     if (beat.evidence && run.evidence >= 1 && !taken)
       prop(961, 'prop.barricade', 4, beat.evidence.x, beat.evidence.z, 120);
     // Interactable spots glow softly until they are done.

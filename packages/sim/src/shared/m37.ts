@@ -87,8 +87,11 @@ import {
   swingCrane,
   vsReserve,
 } from './m37c';
-import { Sleeve, TABLET } from '../objectives/vsledger';
+import { Sleeve, StationIncident, TABLET, VS_LINKS } from '../objectives/vsledger';
 import { ivoFrame } from '../enemies/ivo';
+
+/** M37d: the Station's link index (its platform and cage exits, §14). */
+const STATION = VS_LINKS.indexOf('station');
 
 /** The mission's hold frames and budgets (vanishingsurvey.yaml `holds`; plan decision 2). */
 export const VS_HOLDS = VANISHING_SURVEY.holds ?? {
@@ -279,6 +282,12 @@ function holdFor(world: World, f: Fighter, c: SurveyCaseRec): number {
   const cu = custody(world, c);
   if (cu === VsCustody.Hostile || cu === VsCustody.Dropped) return SurveyHold.Tag;
   return SurveyHold.None;
+}
+
+/** M37d: what a hero may start on case `i` now (SurveyHold; the mission bot reads it). */
+export function surveyHoldFor(world: World, f: Fighter, i: number): number {
+  const c = world.m37?.cases[i];
+  return c ? holdFor(world, f, c) : SurveyHold.None;
 }
 
 /** The nearest case in reach with a hold for this hero (index), or -1. */
@@ -569,7 +578,10 @@ function carriable(world: World, c: SurveyCaseRec): boolean {
   const it = r.items[c.index];
   if (!it || !VANISHING_SURVEY.items[c.index]?.carriable) return false;
   if (it.custody !== VsCustody.Hostile && it.custody !== VsCustody.Dropped) return false;
-  if (ex.kind === 'relocate') return true;
+  if (ex.kind === 'relocate' || ex.kind === 'onward') return true;
+  // M37d: at the Station a carrier makes for the upper platform or the lift cage, once (§14).
+  if (ex.kind === 'platform' || ex.kind === 'cage')
+    return it.link === STATION && it.station === StationIncident.None;
   return !!VANISHING_SURVEY.links[it.link]?.exit && !it.bay && it.history.length < MAX_ADVANCES;
 }
 
@@ -668,6 +680,38 @@ function exitCarry(world: World, j: CarryJob, f: Fighter): void {
     else write(world, { kind: 'advance', item: c.index }, role);
     c.gone = true;
     m37Log(world, c.decoy ? M37Event.DecoyLeft : M37Event.Advanced, j.target, f.id);
+    return;
+  }
+  // M37d: on to the link's next room (a within-link relocation: no advance, §9).
+  if (ex.kind === 'onward') {
+    if (c.decoy) write(world, { kind: 'decoy-leave', decoy: c.index }, role);
+    else write(world, { kind: 'relocate', item: c.index }, role);
+    c.gone = true;
+    m37Log(world, c.decoy ? M37Event.DecoyLeft : M37Event.Onward, j.target, f.id);
+    return;
+  }
+  // M37d: the Station's upper platform or lift cage: one incident, the case waits there (§14).
+  if (ex.kind === 'platform' || ex.kind === 'cage') {
+    const end = ex.path[ex.path.length - 1]!;
+    if (!c.decoy)
+      write(
+        world,
+        {
+          kind: 'station-incident',
+          item: c.index,
+          incident: ex.kind === 'cage' ? 'lift-cage' : 'transfer',
+        },
+        role,
+      );
+    c.x = fx(end.x);
+    c.z = fx(end.z);
+    c.exit = -1;
+    m37Log(
+      world,
+      ex.kind === 'cage' ? M37Event.LiftCaged : M37Event.StationTransfer,
+      j.target,
+      f.id,
+    );
     return;
   }
   if (!c.decoy) write(world, { kind: 'relocate', item: c.index }, role);

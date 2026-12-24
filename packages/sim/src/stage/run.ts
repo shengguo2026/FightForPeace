@@ -59,6 +59,26 @@ import {
 import { copyRunMedicine, mergeRunMedicine } from '../objectives/medledger';
 import { copyRunSurvey, mergeRunSurvey } from '../objectives/vsledger';
 import {
+  enterSurvey,
+  finishSurvey,
+  keepsSurvey,
+  leaveSurvey,
+  mergeVsRoute,
+  newSurveyJourney,
+  stepSurvey,
+  surveyBranchMet,
+  surveyEvidenceReady,
+  surveyExitOpen,
+  surveyMeasure,
+  surveyMeasures,
+  surveyResult,
+  surveyRunCaps,
+  surveyRunGrade,
+  surveyRunInputs,
+  withSurvey,
+  type SurveyResult,
+} from './vanishingsurvey';
+import {
   copyRunStage6,
   mergeRunStage6,
   newRunStage6,
@@ -267,6 +287,8 @@ export function newJourney(def?: StageDef, picks: readonly number[] = []): RunJo
   if (def && keepsMedicine(def)) Object.assign(j, newMedicineJourney(def));
   // M36e: Stage 6's record and route facts (absent elsewhere: hashes unchanged).
   if (def && keepsStage6(def)) Object.assign(j, newStage6Journey());
+  // M37d: The Vanishing Survey's record and route facts (absent elsewhere: hashes unchanged).
+  if (def && keepsSurvey(def)) Object.assign(j, newSurveyJourney());
   return j;
 }
 
@@ -287,6 +309,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...(j.s6 ? { s6: copyRunStage6(j.s6) } : {}),
     ...withStage6(j),
     ...(j.vs ? { vs: copyRunSurvey(j.vs) } : {}),
+    ...withSurvey(j),
   };
 }
 
@@ -426,6 +449,11 @@ export function enterBeat(world: World, n: number, record = true): void {
       delete world.m36;
       delete world.m33;
     }
+    // M37d: the last arena's cases, carriers and machinery stay behind (the run record keeps them).
+    if (run.journey.vsr) {
+      delete world.m37;
+      delete world.m33;
+    }
   }
   const layout: StageLayout | null = beat.layout === 'mill' ? LAB_LAYOUT : null;
   world.environment = layout ? createEnvironment(layout) : emptyEnvironment();
@@ -514,6 +542,8 @@ function enterArena(world: World, beat: BeatDef): void {
   if (run.journey?.mr) enterMedicine(world, STAGES[run.stage]!);
   // M36e: the district, crew and custody systems, with the Stage 6 run record.
   if (run.journey?.s6r) enterStage6(world);
+  // M37d: the evidence, custody and machinery systems, with The Vanishing Survey's run record.
+  if (run.journey?.vsr) enterSurvey(world);
   const o = world.objectives;
   const defs = objectiveDefs(world);
   const j = run.journey;
@@ -638,6 +668,8 @@ function leaveBeat(world: World, next = -1): number {
   leaveStage5(world);
   leaveReedwater(world);
   leaveMedicine(world);
+  // M37d: the Council handoff at the room's transition, a completed branch's record bit.
+  leaveSurvey(world, STAGES[run.stage]!);
   for (const h of heroes(world)) {
     const item = h.item !== 0 ? world.items.find((i) => i.id === h.item) : undefined;
     run.carry[h.slot] =
@@ -688,6 +720,8 @@ export function branchMet(world: World, beat: BeatDef): boolean {
   if (!medicineBranchMet(world)) return false;
   // M36e: the microgrid stabilized, the three robots saved.
   if (!stage6BranchMet(world, beat)) return false;
+  // M37d: the Survey branch's room cleared and its artifacts sealed.
+  if (!surveyBranchMet(world, beat)) return false;
   const assets = world.greenhouse?.assets ?? [];
   return b.assets.every((name) => {
     const a = assets.find((x) => x.name === name);
@@ -831,6 +865,8 @@ export function restoreCheckpoint(world: World): void {
     // M37a: nothing of The Vanishing Survey's record improves, repeats or reopens (§21).
     if (now.vs && back.vs) back.vs = mergeRunSurvey(back.vs, now.vs);
     else if (now.vs) back.vs = copyRunSurvey(now.vs);
+    // M37d: written property clusters, attribution, Highlights and time never reverse.
+    if (now.vsr) back.vsr = mergeVsRoute(back.vsr ?? now.vsr, now.vsr);
     run.journey = back;
   }
   run.capture = null;
@@ -1008,6 +1044,8 @@ export function exitOpen(world: World): boolean {
   // M36e (Stage 6): corridors safe, the courier captured, the loads recovered, the custody
   // done, and a branch left behind only after the confirmation at the exit.
   if (!stage6ExitOpen(world, STAGES[run.stage]!, beat, nextBeat(world))) return false;
+  // M37d (The Vanishing Survey §9–§14): no case carried, every item tagged or waiting on.
+  if (!surveyExitOpen(world, STAGES[run.stage]!, nextBeat(world))) return false;
   return true;
 }
 
@@ -1130,6 +1168,7 @@ export function stepRunLate(world: World): void {
       centreX(world) >= fx(b.width - def.rules.exitMargin);
     stepStage6(world, def, atExit, nextBeat(world));
   }
+  stepSurvey(world, def);
   countOutcomes(world);
   if (run.phase === RunPhase.Defeat || run.phase === RunPhase.Complete) return;
   for (const h of all)
@@ -1221,7 +1260,7 @@ function targets(world: World, f: Fighter): Target[] {
     if (w.state === WorkerState.Bound)
       out.push({ kind: ChannelKind.Worker, target: i, need: r.workerFrames, x: w.x, z: w.z });
   });
-  if (run.evidence === 1 && beat.evidence && anchorsSealed(world))
+  if (run.evidence === 1 && beat.evidence && anchorsSealed(world) && surveyEvidenceReady(world))
     out.push({
       kind: ChannelKind.Evidence,
       target: 0,
@@ -1330,6 +1369,8 @@ function complete(world: World, f: Fighter, c: ChannelState): void {
       run.evidence = 2;
       run.stats.evidence += 1;
       recordRoom(world);
+      // M37d: Pan Yue signs for the five cases.
+      finishSurvey(world);
       run.phase = RunPhase.Complete;
       run.phaseFrame = world.frame;
       event(world, RunEvent.Complete, 0);
@@ -1433,6 +1474,8 @@ export interface JourneyResult {
   medicine?: MedicineResult;
   /** M36e (Stage 6 §23): assets with causes, optional results, cargo, loads, pressure, integrity. */
   stage6?: Stage6Result;
+  /** M37d (The Vanishing Survey §22, §23): the Survey Report, Protective Duty and integrity. */
+  survey?: SurveyResult;
 }
 
 export interface PreservationResult {
@@ -1598,6 +1641,11 @@ function measure(
       }).find((i) => i.id === id)!;
       return { pct: x.share, value: x.value };
     }
+    // --- M37d (The Vanishing Survey §22) ---
+    case 'integrity':
+    case 'recovery':
+    case 'care':
+      return surveyMeasure(c.measure, run) ?? { pct: 0, value: '-' };
   }
 }
 
@@ -1891,7 +1939,7 @@ export function stageResults(world: World): StageResults | null {
   const c = world.cheats;
   // M36e (Stage 6 §23): the five categories read the live record and the route's measures.
   const cheat6 = c.marked || c.used !== 0 || c.session !== 0 || c.hero.some((x) => x !== 0);
-  const s6 = stage6RunInputs(run, cheat6);
+  const s6 = stage6RunInputs(run, cheat6) ?? surveyRunInputs(run, cheat6);
   const inputs: GradeInput[] = s6
     ? s6.map((x) => ({ id: x.id, weight: x.weight, share: x.share, value: x.value }))
     : g.categories.map((c) => {
@@ -1928,10 +1976,20 @@ export function stageResults(world: World): StageResults | null {
   }
   // M34d (Medicine Road §18.3): the Ledger's caps, each with its cause.
   if (run.journey?.mr) conditions.push(...medicineRunCaps(run));
+  // M37d (The Vanishing Survey §22): the record's caps, each with its own cause.
+  if (run.journey?.vsr) conditions.push(...surveyRunCaps(run));
   // M36e (§22.4, §23): Cheat-Assisted and Party Changed runs get no grade (Guo 2026-12-23: a
   // continued run is ranked, as on every other stage).
   const m6 = stage6Measures(run, cheat6);
-  const noGrade = m6 ? m6.cheat || m6.partyChanged : g.cheat === 'none' && world.cheats.marked;
+  // M37d (§21, §22, §27): Cheat-Assisted, Continued and Party Changed runs, and an invalid
+  // clear, get no grade.
+  const mv = surveyMeasures(run, cheat6);
+  const gradeV = surveyRunGrade(run, cheat6);
+  const noGrade = m6
+    ? m6.cheat || m6.partyChanged
+    : mv && gradeV
+      ? gradeV.overall === '-'
+      : g.cheat === 'none' && world.cheats.marked;
   const result = grade100(g, inputs, conditions, noGrade);
   const grades: Grade[] = result.lines;
   const { points, overall, capped } = result;
@@ -1950,7 +2008,15 @@ export function stageResults(world: World): StageResults | null {
     points,
     capped,
     // M36e (§35.6): Stage 6 shows grade points × 1,000 (0 when unranked).
-    score: grade6 ? (noGrade ? 0 : grade6.score) : runScore(run, def),
+    score: grade6
+      ? noGrade
+        ? 0
+        : grade6.score
+      : gradeV
+        ? noGrade
+          ? 0
+          : gradeV.leaderboard * 1000
+        : runScore(run, def),
     stats: { ...run.stats },
     continuesUsed: run.continuesUsed,
     workersTotal: run.workersTotal,
@@ -1989,6 +2055,7 @@ export function stageResults(world: World): StageResults | null {
           ...(run.journey.s6r
             ? { stage6: stage6Result(world, run, cheat6, heroes(world).length)! }
             : {}),
+          ...(run.journey.vsr ? { survey: surveyResult(run, cheat6, heroes(world).length)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),

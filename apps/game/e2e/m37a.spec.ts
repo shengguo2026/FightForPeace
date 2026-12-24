@@ -2,13 +2,13 @@ import { expect, test } from '@playwright/test';
 
 /**
  * M37a *The Vanishing Survey* frame in the browser: the Hub case page loops VS-F01 over the
- * key art and cannot launch until M37d; the Lab's *Vanishing Survey* panel plays both still
+ * key art (M37d installed it: the button launches now); the Lab's *Vanishing Survey* panel plays both still
  * sequences to the end with tap to advance and skip, and opens the briefing with its drawn
  * labels. The headless parts are packages/sim/test/m37a.test.ts and tests/media/m37a.test.ts.
  */
 test.describe.configure({ timeout: 180_000 });
 
-test('the case page loops VS-F01 and cannot launch yet', async ({ page }) => {
+test('the case page loops VS-F01 and launches (M37d)', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/?hublab=all');
@@ -18,8 +18,8 @@ test('the case page loops VS-F01 and cannot launch yet', async ({ page }) => {
   await expect(page.getByTestId('mission-card')).toBeVisible();
   await expect(page.getByTestId('card-title')).toContainText('Vanishing Survey');
   await expect(page.getByTestId('vs-f01-loop')).toHaveCount(1);
-  // Not installed until M37d: the button shows but is disabled.
-  await expect(page.getByTestId('card-play-solo')).toBeDisabled();
+  // M37d installed the mission: the button is enabled.
+  await expect(page.getByTestId('card-play-solo')).toBeEnabled();
   await page.screenshot({ path: 'test-results/m37a-case.png' });
   expect(errors).toEqual([]);
 });

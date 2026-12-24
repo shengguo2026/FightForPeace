@@ -103,12 +103,18 @@ describe('M25: Stage 1 and Stage 2 grades on the shared module', () => {
     // M30: neither does Storm over Qinglan (spec §17).
     // M31b: nor Stage 4 (spec §15).
     // M32b: nor Stage 5. M33b: nor No Escape at Reedwater (spec §21). M36a: nor Stage 6 (§23).
-    for (const s of STAGES.filter(
-      (x) =>
-        !['stage3', 'storm', 'stage4', 'stage5', 'reedwater', 'medicineroad', 'stage6'].includes(
-          x.id,
-        ),
-    ))
+    // M37d: nor The Vanishing Survey (§27).
+    const ungraded = [
+      'stage3',
+      'storm',
+      'stage4',
+      'stage5',
+      'reedwater',
+      'medicineroad',
+      'stage6',
+      'vanishingsurvey',
+    ];
+    for (const s of STAGES.filter((x) => !ungraded.includes(x.id)))
       expect(s.grade.cheat).toBe('grade');
   });
 

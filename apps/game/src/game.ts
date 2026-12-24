@@ -90,6 +90,10 @@ import {
   marshalCheckpoint,
   restartMarshal,
   revealDue,
+  exitOpen,
+  nextBeat,
+  RunPhase,
+  surveyExitShut,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
 import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
@@ -159,6 +163,9 @@ export interface RenderSnapshot {
   coop: CoopState;
   /** M9 stage journey: beat, locks, workers, food, checkpoint and counters (or null). */
   run: StageRun | null;
+  /** M37d: the sim's own exit test (every stage gate, the survey's included), so the GO arrow
+   * never points at a closed exit (Guo, M37d test). */
+  exitOpen: boolean;
   /** M17 mounted pursuit (or null). */
   pursuit: Pursuit | null;
   /** M18 greenhouse room (or null) and each standing hero's Interact prompt there. */
@@ -718,6 +725,7 @@ export class GameSession {
       generation: this.generation,
       coop: this.world.coop,
       run: this.world.run,
+      exitOpen: this.world.run ? exitOpen(this.world) : false,
       pursuit: this.world.pursuit,
       greenhouse: this.world.greenhouse,
       greenhouseHints: this.world.greenhouse
@@ -797,6 +805,11 @@ export class GameSession {
       tray: surveyTray(w),
       poses: m37Poses(w),
       cranePreview: cranePreview(w),
+      exitShut:
+        w.run && w.run.phase === RunPhase.Walk && STAGES[w.run.stage]
+          ? surveyExitShut(w, STAGES[w.run.stage]!, nextBeat(w))
+          : 0,
+      exitX: Math.round(w.bounds.maxX / 256),
       heroes: heroes.map((f) => ({
         id: f.id,
         slot: f.slot,

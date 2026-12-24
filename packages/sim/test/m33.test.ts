@@ -592,7 +592,7 @@ describe('M33a Cassian Rook', () => {
 
 describe('M33a determinism and the snapshot', () => {
   test('rules m33a; worlds without M33 systems have no m33 state', () => {
-    expect(RULES_VERSION).toBe('m37c');
+    expect(RULES_VERSION).toBe('m37d');
     const plain = createWorld(1, { arena: 'lab-m32-torch', heroes: ['mountain'] });
     arrive(plain);
     expect(plain.m33).toBeUndefined();

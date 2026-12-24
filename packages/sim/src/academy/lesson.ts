@@ -19,6 +19,9 @@ import { WeaponEvent, EnvEvent } from '../world/types';
 import { CustodyState, GateState, M33Event, ZoneState } from '../shared/m33state';
 import { M34Event } from '../shared/m34state';
 import { HoldKind, UnitPhase } from '../objectives/state';
+import { Evidence, GroupState, ItemCondition, VsCustody } from '../objectives/vsledger';
+import { LiftPhase } from '../shared/m37state';
+import { caseEvidence } from '../shared/m37';
 
 /**
  * M11 Academy lesson goals, read from the world state every simulation step (the lesson
@@ -100,6 +103,26 @@ export function drillCounters(world: World): Record<string, number> {
     safeDismount: world.bodies.filter(
       (b) => b.team === 'enemy' && b.ext?.rider?.phase === PassPhase.Dismounted,
     ).length,
+    // M37d Survey Recovery Drill: candidates verified (a reference copy's own evidence),
+    // cases tagged (and Intact), market groups Cleared undisrupted, Ivo stopped before the cage.
+    ...surveyCounters(world),
+  };
+}
+
+function surveyCounters(world: World): Record<string, number> {
+  const s = world.m37;
+  if (!s) return { caseVerify: 0, caseTag: 0, caseIntact: 0, groupClear: 0, liftStop: 0 };
+  const r = s.record;
+  const tagged = r.items.filter(
+    (i) => i.custody === VsCustody.Tagged || i.custody === VsCustody.Council,
+  );
+  return {
+    caseVerify: s.cases.filter((c) => caseEvidence(world, c).evidence === Evidence.Verified).length,
+    caseTag: tagged.length,
+    caseIntact: tagged.filter((i) => i.condition === ItemCondition.Intact).length,
+    groupClear: r.groups.filter((g) => g.state === GroupState.Cleared && !g.disrupted).length,
+    // Stopped before the cage: the lift attempt ended in the stagger (not the safety brake).
+    liftStop: s.ivo && s.ivo.lift === LiftPhase.Done && s.ivo.step < 3 ? 1 : 0,
   };
 }
 

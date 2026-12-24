@@ -1197,6 +1197,7 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (Guo, M36e test):** the Get Ready screen showed Stage 1's village path with the elder for Stage 6, and for every stage except Reedwater and the Medicine Road; the briefing and Get Ready screens also played the village title music instead of the picked stage's. Each stage had added its own exception to a Stage 1 default, so a stage that forgot one fell back silently.
 - **Fix:** `readyStill(stage)` names the picture for every stage and mission (its last briefing picture; a mission on an arena gets the menu picture), and `STAGE_BRIEF_MUSIC` names the briefing music for every stage; the browser test checks Stage 6's.
 - **Rule:** when a new stage arrives, list every screen between the stage select and the first room (stage select, intro, briefing, Get Ready, loading) and check its picture and music for the new stage; a default that belongs to Stage 1 is a bug waiting for the next stage.
+- **Again in M37d (Guo):** *The Vanishing Survey* showed the Stage 1 elder on Get Ready, because `readyStill` still ended in `default: return 's1-intro-06'` and the rule above was a note, not a test. See AP4: the check is now `tests/shell/stage-screens.test.ts`.
 
 ### AM10 · A custody target must leave every other system's control
 
@@ -1261,3 +1262,53 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** Ivo's pry bar attacks showed the guard stance through startup and recovery and the strike cell only for its four active frames, so the hit seemed to land while he did nothing.
 - **Fix:** the strike cell shows from mid-startup to mid-recovery.
 - **Rule:** when a kit has one cell per strike, split startup and recovery between the ready cell and the strike cell.
+
+## AP · Found while assembling *The Vanishing Survey* (M37d)
+
+### AP1 · A blocking prop on an enemy route traps the fight behind it
+
+- **What happened:** in *Shutter Transfer* the shutter crossed the carriers' route. The ring closed it with enemies still on the far side; they hit the hero through it and the bot (and a player) could not reach them. The stage sweep stalled there in every configuration.
+- **Fix:** the shutter moved to the upper service lane only, off every carrier route; its lever stays in reach.
+- **Rule:** a closable barrier never sits on a route an enemy uses to reach a hero or an exit; check a barrier's line against every waypoint of the room's carriers.
+
+### AP2 · A room exit that waits on objects needs a rule for each object state
+
+- **What happened:** the first exit rule waited on "every case tagged", which blocked the room whenever a carrier had already taken a case on to the next link (the case was neither here nor tagged).
+- **Fix:** the exit waits only for no case Carried or loose in this room; a case that will meet the heroes in the next room of the same link (`waitsIn`) counts as settled.
+- **Rule:** write an exit condition per object state (here, carried, dropped, ahead, tagged, Council) and prove each with a test before the sweep.
+
+### AP3 · An after-clear package needs its own gate
+
+- **What happened:** the Academy package gates knew a stage reached or completed and a mission open, but not a mission cleared; *Break the Broker's Escape* would have opened with the mission instead of after it.
+- **Fix:** a `cleared: <mission>` gate reads the profile's clear record.
+- **Rule:** when the spec says "after a clear", gate on the clear record, never on access.
+
+### AP4 · A lesson that a new stage can forget must be a test
+
+- **What happened (Guo, M37d test):** the Get Ready screen of *The Vanishing Survey* showed Stage 1's village path with the elder, and its briefing music fell back too, the same bug AM9 fixed for Stage 6. AM9 fixed every stage that existed then, but the picture and music tables still fell back to Stage 1 for any stage not listed, and nothing failed when the new mission was missing.
+- **Fix:** `apps/game/src/shell/stageScreens.ts` holds the Get Ready picture and the briefing music for every stage, and its fallback is the neutral menu picture, never Stage 1's. `tests/shell/stage-screens.test.ts` walks every playable stage file and fails if one has no Get Ready picture of its own (or shows Stage 1's), if the picture file is missing, or if it has no briefing music or plays Stage 1's.
+- **Rule:** when a finding comes back for a new stage after a lesson already covered it, turn the lesson's rule into a test that loops over every stage, so the next stage fails the build instead of a manual test.
+
+### AP5 · A closed exit must never show the way on
+
+- **What happened (Guo, M37d test):** in the Depot the hero inspected the reference case but did not finish marking it, walked right under a blinking GO arrow, and could not leave. The arrow only checked the room's locks; the Survey's own exit rule (every Depot case marked, nothing carried, every genuine item tagged) was never asked, and nothing said what was missing.
+- **Fix:** the GO arrow in the Survey now waits for the sim's whole exit test, and at the closed exit the hero is told what still holds it (mark every case, stop the carrier, clear the market, tag the genuine cases). The unrelated crate is drawn from its approved sheet instead of a plain box, and the survey status strip moved off the Evidence Tray.
+- **Rule:** every exit condition a stage adds must also drive the GO arrow and a short reason at the exit; play each new room once by keyboard as a person would, stopping half-way through each two-step action.
+
+### AP6 · A label key built from data needs a test over the data
+
+- **What happened (Guo, M37d test):** the Margin Folios in *Routes in the Margin* lay on the floor as a grey box labelled "m25.case.margin-folios", and stayed there after they were collected. The objective view builds the label key from the case id, so no catalogue test knew the four new branch ids; it draws every case without its own art as a placeholder box, and keeps a collected case on the floor because a Stage 5 anchor is sealed in place after it is collected.
+- **Fix:** the branch objects are drawn from their approved sheet (PROP-VS-BRANCH) and leave the floor once a hero takes them; their names exist in all three languages; `tests/lint/objective-names.test.ts` checks every objective case and unit of every arena.
+- **Rule:** when a view builds a text key or a picture from a data id, add a test that walks every id in the data; and when a new stage reuses an old object kind, check that the old kind's "after" state (stays, sealed in place) fits the new object.
+
+### AP7 · An attack reached only after a hit lands hides from a size check
+
+- **What happened (Guo, M37d test):** River grew when her hit landed. Her third chain hit, Open Channel Kick, is only reached when the earlier hits connect, and its sheet was drawn at scale 1.0 while her other attacks sit near 0.85 (head 1.10 x idle, height 1.15 x). `fit_head_scale.py` missed it: its kick cells matched the idle head with a score just under its 0.85 confidence bar.
+- **Fix:** the kick takes the scale that puts the head at the idle size in both outfits. A sweep of every founder hero at a lower confidence bar (`HEAD_MIN_SCORE=0.78`), checked by eye on head crops, found one more and fixed it: Fire's Hammer Cross. Mountain's Pry Bar sheet reads large by head but its upright cells stand at his idle height (checked in M37a), so it keeps its scale; the other reported sheets (jumps, aerial kicks, the low sweep) read within the size by eye.
+- **Rule:** after importing attack sheets, run the head check at the lower bar too and look at the head crops of every sheet it reports; test with a hero chaining hits on an enemy, not only on air, because chain enders only play after contact.
+
+### AP8 · A fix that names one stage is a fix for one stage
+
+- **What happened (Guo, M37d test):** after Ivo, the evidence box stayed on the floor once it was collected, the bug Guo found on Stage 6 in M36e. That fix tested `stage === 'stage6'`, so the next stage with an evidence point kept the old behaviour.
+- **Fix:** every stage except Stage 1 (whose evidence crate stays where it lies, by design) takes the evidence when it is collected.
+- **Rule:** when a finding is fixed for one stage, write the condition as the rule (which stages are the exception), not as the stage that was reported; see also AP4.

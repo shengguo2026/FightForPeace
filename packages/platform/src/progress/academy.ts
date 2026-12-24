@@ -87,6 +87,8 @@ export function packageOpen(p: Profile | null | undefined, route: AcademyRouteDe
     const m = missionPackage(opens.mission);
     return !!m && missionState(p, m) === 'open';
   }
+  // M37d: after the mission's first clear (any valid clear, Cheat-Assisted included).
+  if ('cleared' in opens) return (p.progress.progress[`clears:${opens.cleared}`] ?? []).length > 0;
   return unlockedGuests(p).includes(opens.hero);
 }
 

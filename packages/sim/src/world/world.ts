@@ -42,6 +42,7 @@ import { custodyActor } from '../combat/custody';
 import { encodeObjectives, setupObjectives } from '../objectives/state';
 import { encodeRunMedicine } from '../objectives/medledger';
 import { encodeRunSurvey } from '../objectives/vsledger';
+import { encodeVsRoute } from '../stage/vsroute';
 import { encodeRunStage6 } from '../objectives/s6ledger';
 import { encodeS6Route } from '../stage/s6route';
 import { stepObjectives } from '../objectives/results';
@@ -1202,6 +1203,8 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
   if (j.s6r) encodeS6Route(w, j.s6r);
   // M37a: The Vanishing Survey's records (absent elsewhere: nothing written; lesson P2).
   if (j.vs) encodeRunSurvey(w, j.vs);
+  // M37d: The Vanishing Survey's route facts (absent elsewhere: nothing written).
+  if (j.vsr) encodeVsRoute(w, j.vsr);
 }
 
 function encodeRecords(

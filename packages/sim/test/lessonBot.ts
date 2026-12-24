@@ -1,4 +1,7 @@
 import { ActionBit, DirBit } from '../src/input/bits';
+import { surveyHoldFor } from '../src/shared/m37';
+import { SurveyHold } from '../src/shared/m37state';
+import { surveyBotInput } from './surveyBot';
 import { fx } from '../src/math/fixed';
 import { actionOf } from '../src/combat/actions';
 import { nonCombatant } from '../src/combat/damage';
@@ -548,6 +551,66 @@ function lessonBotInner(
       const want = b.x >= h.x ? 1 : -1;
       if (want !== h.facing && free(h)) return { ...IDLE, moveX: want };
       return bot.tick % 12 === 0 ? { ...IDLE, pressed: ActionBit.Attack } : IDLE;
+    }
+    // M37d Survey Recovery Drill: the survey bot works the room's cases, terraces and Ivo.
+    case 'caseVerify':
+    case 'caseTag':
+    case 'caseIntact':
+    case 'groupClear':
+    case 'liftStop': {
+      // The room's fight first (the stage bot's fight needs a stage run), then the cases.
+      const busy = (w.m37?.hold[0]?.kind ?? 0) !== 0;
+      // A carrier holding a genuine case: catch him before he loads it or leaves.
+      const held = w.m37?.cases.find((c) => !c.decoy && c.carrier !== 0 && !c.gone);
+      // Ivo going for the lift: catch him before the cage.
+      const lift = w.m37?.ivo?.lift ?? 0;
+      const ivo =
+        goal === 'liftStop' && (lift === 1 || lift === 2)
+          ? w.bodies.find((b) => b.id === w.encounter?.boss?.id && !b.ko)
+          : undefined;
+      const carrier =
+        ivo ?? (held ? w.bodies.find((b) => b.id === held.carrier && !b.ko) : undefined);
+      if (!busy && carrier) {
+        const side = carrier.x >= h.x ? -1 : 1;
+        const go = walkTo(h, carrier.x + side * fx(60), carrier.z, fx(24), fx(10));
+        if (go && free(h)) return go;
+        const want = carrier.x >= h.x ? 1 : -1;
+        if (want !== h.facing && free(h)) return { ...IDLE, moveX: want };
+        return bot.tick % 8 === 0 ? { ...IDLE, pressed: ActionBit.Attack } : IDLE;
+      }
+      // A case left to work comes first unless an enemy is close (one stuck at the far
+      // station never holds the drill up).
+      const work =
+        goal === 'caseTag' &&
+        !!w.m37?.cart &&
+        (w.m37?.cases ?? []).some(
+          (c, i) => c.carrier === 0 && !c.gone && surveyHoldFor(w, h, i) !== SurveyHold.None,
+        );
+      const near = w.bodies.some(
+        (e) =>
+          e.team === 'enemy' &&
+          !e.ko &&
+          !nonCombatant(e) &&
+          Math.abs(e.x - h.x) < fx(work ? 300 : 900),
+      );
+      if (!busy && near) return botInput(w, 0);
+      // The case to tag, worked directly (the survey bot would turn to a distant fight).
+      const ci = work
+        ? (w.m37?.cases ?? []).findIndex(
+            (c, i) => c.carrier === 0 && !c.gone && surveyHoldFor(w, h, i) !== SurveyHold.None,
+          )
+        : -1;
+      if (!busy && ci >= 0) {
+        const c = w.m37!.cases[ci]!;
+        const go = walkTo(h, c.x - fx(40), c.z, fx(20), fx(30));
+        if (go && free(h)) return go;
+        return {
+          ...IDLE,
+          pressed: bot.tick % 2 === 0 ? ActionBit.Interact : 0,
+          held: ActionBit.Interact,
+        };
+      }
+      return surveyBotInput(w, 0);
     }
     default:
       return drillInput(w);

@@ -151,6 +151,9 @@ describe('No Credits (AC-6, review 24 check 5)', () => {
       'academy.reedwater',
       'academy.medicine-road',
       'academy.acquisition',
+      // M37d: the Survey Recovery Drill pays none either (Vanishing Survey §26).
+      'academy.vanishing-survey',
+      'academy.vanishing-survey-after',
     ];
     for (const r of ROUTES) expect(paysCredits(r), r.id).toBe(!unpaid.includes(r.id));
     const route = ROUTES.find((r) => r.id === 'academy.first-steps')!;

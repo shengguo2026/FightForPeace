@@ -1363,6 +1363,8 @@ export interface RunJourney {
   s6r?: RunS6Route;
   /** M37a: The Vanishing Survey's records (absent elsewhere; written from M37d; lesson P2). */
   vs?: RunSurvey;
+  /** M37d: The Vanishing Survey's route facts beside the record (absent elsewhere; lesson P2). */
+  vsr?: RunVsRoute;
 }
 
 /**
@@ -1391,6 +1393,29 @@ export interface RunS6Route {
   /** The beat where the second player rejoined at an anchor (-1: never). */
   rejoin: number;
   /** Frames played with one and with two heroes (the Archive's time per player count). */
+  solo: number;
+  coop: number;
+}
+
+/**
+ * M37d (The Vanishing Survey plan decisions): what the run keeps beside the Survey record for
+ * the grade's active time, Property Care across continues, attribution, Highlights and the
+ * integrity paths. Encoded only on The Vanishing Survey.
+ */
+export interface RunVsRoute {
+  /** Frames in branch beats (compensated, §19) and in the untimed Depot exercise (§7). */
+  branchFrames: number;
+  depotFrames: number;
+  /** Per beat: the property clusters already written (bits; §17 one cluster counts once). */
+  counted: number[];
+  /** Per player slot: inspections, marks and tags completed (co-op attribution, no winner). */
+  work: number[];
+  /** Highlight candidates (family index, beat, frame; at most three, one per family, §25). */
+  highlights: { family: number; beat: number; frame: number }[];
+  /** The beat solo continuation was confirmed (-1 never) and the rejoin (Party Changed). */
+  party: number;
+  rejoin: number;
+  /** Frames played solo and in co-op (the Archive). */
   solo: number;
   coop: number;
 }

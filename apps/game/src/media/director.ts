@@ -32,6 +32,9 @@ import {
   STAGE6_ROOM_AREA,
   stage6Ambience,
   stage6BeatMusic,
+  VS_ROOM_AREA,
+  vanishingSurveyAmbience,
+  vanishingSurveyBeatMusic,
   CASSIAN_PHASE_STATES,
   REEDWATER_BEAT_LINES,
   ACADEMY_MENU_MUSIC,
@@ -54,6 +57,16 @@ import type { Screen } from '../shell/shell';
 import { activeCinematic } from './Cinematic';
 import { audio } from './audio';
 import { museumListen } from '../shell/screens/Museum';
+import {
+  MR_BRIEF,
+  RW_BRIEF,
+  S6_BRIEF,
+  S6_TITLE,
+  STAGE_BRIEF_MUSIC,
+  VS_BRIEF,
+} from '../shell/stageScreens';
+
+export { STAGE_BRIEF_MUSIC };
 
 export interface MusicContext {
   screen: Screen;
@@ -88,33 +101,6 @@ const MISSION_MENUS: ReadonlySet<Screen> = new Set([
   'briefing',
   'ready',
 ]);
-const RW_BRIEF = { cue: 'mus.reedwater.before-the-bell', state: 'brief' };
-/** M34a: *Dawn Dispatch* under the Medicine Road case page and briefing. */
-const MR_BRIEF = { cue: 'mus.medicine-road.dawn-dispatch', state: 'brief' };
-/** M36a: *Renewal in Motion* behind the Stage 6 entry on the stage select, and its briefing. */
-const S6_TITLE = { cue: 'mus.stage6.renewal-in-motion', state: 'title' };
-const S6_BRIEF = { cue: 'mus.stage6.renewal-in-motion', state: 'brief' };
-/** M37a: *The Missing Measure* under the Vanishing Survey case page and briefing. */
-const VS_BRIEF = { cue: 'mus.vanishing-survey.missing-measure', state: 'brief' };
-/**
- * Guo 2026-12-23 (M36e): the briefing and readiness screens play the picked stage's own
- * music (its briefing cue, or its opening theme where it has none). Before, every stage but
- * Reedwater and the Medicine Road played the village title music there.
- */
-export const STAGE_BRIEF_MUSIC: Readonly<Record<string, { cue: string; state: string }>> = {
-  stage1: { cue: 'mus.stage1.river-before-silence', state: 'title' },
-  stage2: { cue: 'mus.stage2.water-became-a-future', state: 'interlude' },
-  stage3: { cue: 'mus.stage3.silver-veins-in-morning-mist', state: 'title' },
-  stage4: { cue: 'mus.stage4.records-in-transit', state: 'brief' },
-  storm: { cue: 'mus.storm.rain-over-qinglan', state: 'brief' },
-  stage5: { cue: 'mus.stage5.before-the-bell', state: 'brief' },
-  reedwater: RW_BRIEF,
-  medicineroad: MR_BRIEF,
-  'medicine-road': MR_BRIEF,
-  stage6: S6_BRIEF,
-  // M37a: a package with no stage file is named by its id (app.ts menuStageOf).
-  'curated.vanishing-survey': VS_BRIEF,
-};
 const BRIEF_SCREENS: ReadonlySet<Screen> = new Set(['briefing', 'ready']);
 /** M36a: the Stage 6 briefing preview is open on the stage select. */
 export const stage6Preview = signal(false);
@@ -311,7 +297,11 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
     MISSION_MENUS.has(screen)
   )
     return MR_BRIEF;
-  if (screen !== 'game' && c.menuStage === 'curated.vanishing-survey' && MISSION_MENUS.has(screen))
+  if (
+    screen !== 'game' &&
+    (c.menuStage === 'curated.vanishing-survey' || c.menuStage === 'vanishingsurvey') &&
+    MISSION_MENUS.has(screen)
+  )
     return VS_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
@@ -329,6 +319,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'stage5') return beat ? stage5Music(c, beat.id) : null;
   // M36e: Stage 6's *A Village Tested Again* (the M36a cue map, Brandt's phases).
   if (STAGES[run.stage]?.id === 'stage6') return beat ? stage6Music(c, beat.id) : null;
+  // M37d: The Vanishing Survey by beat; Ivo's room follows his phase and his custody.
+  if (STAGES[run.stage]?.id === 'vanishingsurvey')
+    return beat ? vanishingSurveyMusic(c, beat.id) : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;
@@ -422,6 +415,32 @@ export function stage6Music(
   });
 }
 
+/**
+ * M37d: The Vanishing Survey by beat (§29); in Ivo's room his phase (Reinforced Inventory,
+ * Appraiser's Counter, The Last Cable, Final Appraisal) and his custody; the results play
+ * *Every Line Restored*.
+ */
+export function vanishingSurveyMusic(
+  c: MusicContext,
+  beatId: string,
+): { cue: string; state: string } | null {
+  const w = c.world;
+  const boss = w.encounter?.boss;
+  const body = boss ? w.bodies.find((b) => b.id === boss.id) : undefined;
+  const custody = !!w.m37?.record.captured;
+  return vanishingSurveyBeatMusic(beatId, {
+    ...(c.results ? { results: true } : {}),
+    ...(boss && body && beatId === 'ivo' ? { phase: boss.phase } : {}),
+    custody,
+  });
+}
+
+/** M37d: The Vanishing Survey area of the arena the world is in (null: none). */
+export function vanishingSurveyArea(world: World): string | null {
+  const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
+  return arena ? (VS_ROOM_AREA[arena] ?? null) : null;
+}
+
 /** M36e: the Stage 6 area of the arena or corridor the world is in (null: none). */
 export function stage6Area(world: World): string | null {
   const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
@@ -493,6 +512,9 @@ export function ambienceFor(c: MusicContext): string | null {
   // M36e: Stage 6's beds by link.
   const s6 = stage6Area(c.world);
   if (s6) return stage6Ambience(s6);
+  // M37d: The Vanishing Survey's beds by link.
+  const vs = vanishingSurveyArea(c.world);
+  if (vs) return vanishingSurveyAmbience(vs);
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

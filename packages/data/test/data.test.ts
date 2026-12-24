@@ -838,7 +838,17 @@ describe('M26 missions.yaml', () => {
   const heroes = ['mountain', 'river', 'wind', 'fire', 'young-sheng-guo', 'liang-zhen', 'lin-lan'];
   const arenas = ['lab-m25-objectives'];
   // M30: Storm over Qinglan launches its stage file.
-  const stages = ['stage1', 'stage2', 'stage3', 'storm', 'stage5', 'reedwater', 'medicineroad'];
+  const stages = [
+    'stage1',
+    'stage2',
+    'stage3',
+    'storm',
+    'stage5',
+    'reedwater',
+    'medicineroad',
+    // M37d: The Vanishing Survey launches its stage file.
+    'vanishingsurvey',
+  ];
   const ok = () =>
     loadMissions(source, ['stage1', 'stage2'], heroes, arenas, 'missions.yaml', stages);
 

@@ -23,6 +23,8 @@ const EMBLEM_ART: Record<string, string> = {
   'emblem.six-case-convoy': 'badge-six-case',
   // M36e: the text-free bridge-and-sun emblem (UI-BADGE-BRIDGE-SUN).
   'emblem.bridge-sun': 'badge-bridge-sun',
+  // M37d: the text-free Survey Triangle emblem (UI-BADGE-SURVEY-TRIANGLE).
+  'emblem.survey-triangle': 'badge-survey-triangle',
 };
 
 /**
@@ -53,6 +55,15 @@ const ACH_ICON: Record<string, readonly [string, number, number, number?, number
   'ach.stage6.close-pursuit': ['icons-ach-s6-b', 0, 1, 2, 2],
   'ach.stage6.leverage-reversed': ['icons-ach-s6-b', 1, 1, 2, 2],
   // M35b: the four Academy achievements (UI-AC-ACH, 2 x 2).
+  // M37d: The Vanishing Survey's two 2 × 2 sheets (UI-VS-ACHIEVEMENTS A and B).
+  'ach.vanishing-survey.clear': ['icons-ach-vs-a', 0, 0, 2, 2],
+  'ach.vanishing-survey.warning-bench': ['icons-ach-vs-a', 1, 0, 2, 2],
+  'ach.vanishing-survey.every-route': ['icons-ach-vs-a', 0, 1, 2, 2],
+  'ach.vanishing-survey.routes-margin': ['icons-ach-vs-a', 1, 1, 2, 2],
+  'ach.vanishing-survey.every-case-intact': ['icons-ach-vs-b', 0, 0, 2, 2],
+  'ach.vanishing-survey.no-false-trail': ['icons-ach-vs-b', 1, 0, 2, 2],
+  'ach.vanishing-survey.market-without-harm': ['icons-ach-vs-b', 0, 1, 2, 2],
+  'ach.vanishing-survey.last-lift-stopped': ['icons-ach-vs-b', 1, 1, 2, 2],
   'ach.academy.seven-courses': ['icons-ach-ac', 0, 0, 2, 2],
   'ach.academy.two-paths': ['icons-ach-ac', 1, 0, 2, 2],
   'ach.academy.every-drill': ['icons-ach-ac', 0, 1, 2, 2],

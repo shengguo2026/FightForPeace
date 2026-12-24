@@ -3864,6 +3864,510 @@
         "tool": "Codex image generation"
       }
     },
+    "bg.vanishing-survey.bench.far": {
+      "url": "art/bg-vs-bench-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-BENCH-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.bench.fg": {
+      "url": "art/bg-vs-bench-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-BENCH-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.bench.floor": {
+      "url": "art/bg-vs-bench-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-BENCH-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.bench.mid": {
+      "url": "art/bg-vs-bench-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 641,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-BENCH-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.depot.far": {
+      "url": "art/bg-vs-depot-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-DEPOT-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.depot.fg": {
+      "url": "art/bg-vs-depot-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-DEPOT-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.depot.floor": {
+      "url": "art/bg-vs-depot-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-DEPOT-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.depot.mid": {
+      "url": "art/bg-vs-depot-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 385,
+        "bottom": 641,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-DEPOT-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.incline.far": {
+      "url": "art/bg-vs-incline-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-INCLINE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.incline.fg": {
+      "url": "art/bg-vs-incline-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-INCLINE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.incline.floor": {
+      "url": "art/bg-vs-incline-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-INCLINE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.incline.mid": {
+      "url": "art/bg-vs-incline-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 183,
+        "bottom": 648,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-INCLINE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.lift.far": {
+      "url": "art/bg-vs-lift-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-LIFT-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.lift.fg": {
+      "url": "art/bg-vs-lift-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-LIFT-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.lift.floor": {
+      "url": "art/bg-vs-lift-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-LIFT-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.lift.mid": {
+      "url": "art/bg-vs-lift-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 644,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-LIFT-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.margin.far": {
+      "url": "art/bg-vs-margin-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-MARGIN-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.margin.fg": {
+      "url": "art/bg-vs-margin-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-MARGIN-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.margin.floor": {
+      "url": "art/bg-vs-margin-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-MARGIN-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.margin.mid": {
+      "url": "art/bg-vs-margin-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 641,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-MARGIN-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.market.far": {
+      "url": "art/bg-vs-market-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-MARKET-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.market.fg": {
+      "url": "art/bg-vs-market-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-MARKET-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.market.floor": {
+      "url": "art/bg-vs-market-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-MARKET-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.market.mid": {
+      "url": "art/bg-vs-market-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 641,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-MARKET-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.station.far": {
+      "url": "art/bg-vs-station-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-STATION-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.station.fg": {
+      "url": "art/bg-vs-station-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-STATION-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.station.floor": {
+      "url": "art/bg-vs-station-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-STATION-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.station.mid": {
+      "url": "art/bg-vs-station-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 239,
+        "bottom": 642,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-STATION-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.switchback.far": {
+      "url": "art/bg-vs-switchback-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-SWITCHBACK-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.switchback.fg": {
+      "url": "art/bg-vs-switchback-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-SWITCHBACK-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.switchback.floor": {
+      "url": "art/bg-vs-switchback-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-SWITCHBACK-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.switchback.mid": {
+      "url": "art/bg-vs-switchback-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 96,
+        "bottom": 641,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-SWITCHBACK-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.yard.far": {
+      "url": "art/bg-vs-yard-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-YARD-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.yard.fg": {
+      "url": "art/bg-vs-yard-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 167,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-YARD-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.yard.floor": {
+      "url": "art/bg-vs-yard-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-YARD-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.vanishing-survey.yard.mid": {
+      "url": "art/bg-vs-yard-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 415,
+        "bottom": 641,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/vanishingsurvey/ENV-VS-YARD-MID.png",
+        "tool": "Google Flow"
+      }
+    },
     "cine.academy.title-loop": {
       "url": "media/cine/ac-f01-loop.mp4",
       "video": {
@@ -15424,6 +15928,218 @@
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-IDLE.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.guard.sheet.noshield": {
+      "url": "art/guard-noshield.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 33,
+            "y0": 60,
+            "x1": 350,
+            "foot": 353
+          },
+          {
+            "x0": 33,
+            "y0": 78,
+            "x1": 351,
+            "foot": 353
+          },
+          {
+            "x0": 34,
+            "y0": 12,
+            "x1": 350,
+            "foot": 353
+          },
+          {
+            "x0": 36,
+            "y0": 21,
+            "x1": 347,
+            "foot": 353
+          },
+          {
+            "x0": 22,
+            "y0": 67,
+            "x1": 363,
+            "foot": 353
+          },
+          {
+            "x0": 9,
+            "y0": 250,
+            "x1": 375,
+            "foot": 353
+          }
+        ],
+        "scale": 0.902
+      },
+      "provenance": {
+        "source": "enemies/guard/ENM-GUARD-NOSHIELD-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
+    },
+    "enemy.guard.sheet.noshield-attack": {
+      "url": "art/guard-noshield-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 54,
+            "y0": 9,
+            "x1": 329,
+            "foot": 360
+          },
+          {
+            "x0": 33,
+            "y0": 84,
+            "x1": 351,
+            "foot": 359
+          },
+          {
+            "x0": 15,
+            "y0": 90,
+            "x1": 369,
+            "foot": 360
+          },
+          {
+            "x0": 22,
+            "y0": 70,
+            "x1": 363,
+            "foot": 360
+          },
+          {
+            "x0": 65,
+            "y0": 35,
+            "x1": 318,
+            "foot": 359
+          },
+          {
+            "x0": 47,
+            "y0": 31,
+            "x1": 336,
+            "foot": 359
+          }
+        ],
+        "scale": 0.82
+      },
+      "provenance": {
+        "source": "enemies/guard/ENM-GUARD-NOSHIELD-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
+    },
+    "enemy.guard.sheet.noshield-flee": {
+      "url": "art/guard-noshield-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 365,
+        "cells": [
+          {
+            "x0": 33,
+            "y0": 64,
+            "x1": 351,
+            "foot": 365
+          },
+          {
+            "x0": 39,
+            "y0": 55,
+            "x1": 345,
+            "foot": 365
+          },
+          {
+            "x0": 34,
+            "y0": 40,
+            "x1": 350,
+            "foot": 337
+          },
+          {
+            "x0": 28,
+            "y0": 67,
+            "x1": 355,
+            "foot": 364
+          },
+          {
+            "x0": 34,
+            "y0": 54,
+            "x1": 350,
+            "foot": 365
+          },
+          {
+            "x0": 27,
+            "y0": 43,
+            "x1": 357,
+            "foot": 339
+          }
+        ],
+        "scale": 0.82
+      },
+      "provenance": {
+        "source": "enemies/guard/ENM-GUARD-NOSHIELD-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
+    },
+    "enemy.guard.sheet.noshield-walk": {
+      "url": "art/guard-noshield-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 365,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 10,
+            "x1": 297,
+            "foot": 365
+          },
+          {
+            "x0": 104,
+            "y0": 17,
+            "x1": 280,
+            "foot": 365
+          },
+          {
+            "x0": 99,
+            "y0": 10,
+            "x1": 284,
+            "foot": 365
+          },
+          {
+            "x0": 88,
+            "y0": 15,
+            "x1": 296,
+            "foot": 365
+          },
+          {
+            "x0": 108,
+            "y0": 19,
+            "x1": 275,
+            "foot": 365
+          },
+          {
+            "x0": 106,
+            "y0": 12,
+            "x1": 278,
+            "foot": 365
+          }
+        ],
+        "scale": 0.835
+      },
+      "provenance": {
+        "source": "enemies/guard/ENM-GUARD-NOSHIELD-WALK.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
       }
     },
     "enemy.guard.sheet.protect": {
@@ -30547,6 +31263,218 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.tollenforcer.sheet.noshield": {
+      "url": "art/tollenforcer-noshield.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 375,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 13,
+            "x1": 315,
+            "foot": 375
+          },
+          {
+            "x0": 61,
+            "y0": 34,
+            "x1": 323,
+            "foot": 375
+          },
+          {
+            "x0": 52,
+            "y0": 18,
+            "x1": 332,
+            "foot": 375
+          },
+          {
+            "x0": 35,
+            "y0": 5,
+            "x1": 349,
+            "foot": 362
+          },
+          {
+            "x0": 61,
+            "y0": 41,
+            "x1": 323,
+            "foot": 362
+          },
+          {
+            "x0": 9,
+            "y0": 212,
+            "x1": 374,
+            "foot": 375
+          }
+        ],
+        "scale": 0.818
+      },
+      "provenance": {
+        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
+    },
+    "enemy.tollenforcer.sheet.noshield-attack": {
+      "url": "art/tollenforcer-noshield-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 370,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 25,
+            "x1": 305,
+            "foot": 370
+          },
+          {
+            "x0": 66,
+            "y0": 5,
+            "x1": 317,
+            "foot": 369
+          },
+          {
+            "x0": 28,
+            "y0": 31,
+            "x1": 355,
+            "foot": 370
+          },
+          {
+            "x0": 54,
+            "y0": 28,
+            "x1": 329,
+            "foot": 370
+          },
+          {
+            "x0": 31,
+            "y0": 43,
+            "x1": 353,
+            "foot": 369
+          },
+          {
+            "x0": 50,
+            "y0": 9,
+            "x1": 333,
+            "foot": 370
+          }
+        ],
+        "scale": 0.818
+      },
+      "provenance": {
+        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
+    },
+    "enemy.tollenforcer.sheet.noshield-flee": {
+      "url": "art/tollenforcer-noshield-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 370,
+        "cells": [
+          {
+            "x0": 38,
+            "y0": 32,
+            "x1": 345,
+            "foot": 371
+          },
+          {
+            "x0": 58,
+            "y0": 25,
+            "x1": 326,
+            "foot": 367
+          },
+          {
+            "x0": 61,
+            "y0": 7,
+            "x1": 324,
+            "foot": 349
+          },
+          {
+            "x0": 38,
+            "y0": 29,
+            "x1": 346,
+            "foot": 371
+          },
+          {
+            "x0": 54,
+            "y0": 22,
+            "x1": 328,
+            "foot": 370
+          },
+          {
+            "x0": 61,
+            "y0": 5,
+            "x1": 323,
+            "foot": 345
+          }
+        ],
+        "scale": 0.818
+      },
+      "provenance": {
+        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
+    },
+    "enemy.tollenforcer.sheet.noshield-walk": {
+      "url": "art/tollenforcer-noshield-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 372,
+        "cells": [
+          {
+            "x0": 68,
+            "y0": 9,
+            "x1": 316,
+            "foot": 372
+          },
+          {
+            "x0": 88,
+            "y0": 15,
+            "x1": 296,
+            "foot": 372
+          },
+          {
+            "x0": 90,
+            "y0": 6,
+            "x1": 293,
+            "foot": 372
+          },
+          {
+            "x0": 77,
+            "y0": 22,
+            "x1": 306,
+            "foot": 371
+          },
+          {
+            "x0": 90,
+            "y0": 29,
+            "x1": 293,
+            "foot": 372
+          },
+          {
+            "x0": 102,
+            "y0": 15,
+            "x1": 283,
+            "foot": 371
+          }
+        ],
+        "scale": 0.818
+      },
+      "provenance": {
+        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-WALK.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
+    },
     "enemy.tollenforcer.sheet.walk": {
       "url": "art/tollenforcer-walk.webp",
       "sheet": {
@@ -34115,7 +35043,8 @@
           null,
           null,
           null
-        ]
+        ],
+        "scale": 0.909
       }
     },
     "hero.fire.pose.standing.rising-brand": {
@@ -34949,7 +35878,7 @@
           null,
           null
         ],
-        "scale": 0.98
+        "scale": 0.907
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-S3-HAMMER-CROSS.png",
@@ -60028,7 +60957,8 @@
           },
           null,
           null
-        ]
+        ],
+        "scale": 0.909
       }
     },
     "hero.river.pose.standing.rapids-step": {
@@ -60855,7 +61785,7 @@
           null,
           null
         ],
-        "scale": 0.991
+        "scale": 0.9
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-S3-OPEN-CHANNEL-KICK.png",
@@ -91826,6 +92756,58 @@
         "edits": "75 %"
       }
     },
+    "prop.vs-branch": {
+      "url": "art/prop-vs-branch.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 11,
+            "y0": 108,
+            "x1": 373,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 87,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 20,
+            "y0": 102,
+            "x1": 363,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 51,
+            "x1": 322,
+            "foot": 354
+          },
+          {
+            "x0": 9,
+            "y0": 50,
+            "x1": 375,
+            "foot": 354
+          },
+          {
+            "x0": 40,
+            "y0": 108,
+            "x1": 343,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-VS-BRANCH.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; 75 %"
+      }
+    },
     "prop.vs-break-a": {
       "url": "art/prop-vs-break-a.webp",
       "sheet": {
@@ -92139,6 +93121,58 @@
         "source": "props/PROP-VS-DECOYS-B.png",
         "tool": "Google Flow",
         "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
+      }
+    },
+    "prop.vs-depot": {
+      "url": "art/prop-vs-depot.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 9,
+            "y0": 95,
+            "x1": 375,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 171,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 29,
+            "y0": 155,
+            "x1": 354,
+            "foot": 353
+          },
+          {
+            "x0": 24,
+            "y0": 161,
+            "x1": 360,
+            "foot": 353
+          },
+          {
+            "x0": 48,
+            "y0": 146,
+            "x1": 336,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 90,
+            "x1": 273,
+            "foot": 352
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-VS-DEPOT.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; 75 %"
       }
     },
     "prop.vs-food": {
@@ -96087,430 +97121,6 @@
         "source": "vfx/VFX-VS-SHEET.png",
         "tool": "Google Flow",
         "edits": "keyed by Claude; 75 %"
-      }
-    },
-    "enemy.guard.sheet.noshield": {
-      "url": "art/guard-noshield.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 353,
-        "cells": [
-          {
-            "x0": 33,
-            "y0": 60,
-            "x1": 350,
-            "foot": 353
-          },
-          {
-            "x0": 33,
-            "y0": 78,
-            "x1": 351,
-            "foot": 353
-          },
-          {
-            "x0": 34,
-            "y0": 12,
-            "x1": 350,
-            "foot": 353
-          },
-          {
-            "x0": 36,
-            "y0": 21,
-            "x1": 347,
-            "foot": 353
-          },
-          {
-            "x0": 22,
-            "y0": 67,
-            "x1": 363,
-            "foot": 353
-          },
-          {
-            "x0": 9,
-            "y0": 250,
-            "x1": 375,
-            "foot": 353
-          }
-        ],
-        "scale": 0.902
-      },
-      "provenance": {
-        "source": "enemies/guard/ENM-GUARD-NOSHIELD-IDLE.png",
-        "tool": "Google Flow",
-        "edits": "magenta keyed, 3 x 2 reseated"
-      }
-    },
-    "enemy.guard.sheet.noshield-walk": {
-      "url": "art/guard-noshield-walk.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 365,
-        "cells": [
-          {
-            "x0": 87,
-            "y0": 10,
-            "x1": 297,
-            "foot": 365
-          },
-          {
-            "x0": 104,
-            "y0": 17,
-            "x1": 280,
-            "foot": 365
-          },
-          {
-            "x0": 99,
-            "y0": 10,
-            "x1": 284,
-            "foot": 365
-          },
-          {
-            "x0": 88,
-            "y0": 15,
-            "x1": 296,
-            "foot": 365
-          },
-          {
-            "x0": 108,
-            "y0": 19,
-            "x1": 275,
-            "foot": 365
-          },
-          {
-            "x0": 106,
-            "y0": 12,
-            "x1": 278,
-            "foot": 365
-          }
-        ],
-        "scale": 0.835
-      },
-      "provenance": {
-        "source": "enemies/guard/ENM-GUARD-NOSHIELD-WALK.png",
-        "tool": "Google Flow",
-        "edits": "magenta keyed, 3 x 2 reseated"
-      }
-    },
-    "enemy.guard.sheet.noshield-attack": {
-      "url": "art/guard-noshield-attack.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 360,
-        "cells": [
-          {
-            "x0": 54,
-            "y0": 9,
-            "x1": 329,
-            "foot": 360
-          },
-          {
-            "x0": 33,
-            "y0": 84,
-            "x1": 351,
-            "foot": 359
-          },
-          {
-            "x0": 15,
-            "y0": 90,
-            "x1": 369,
-            "foot": 360
-          },
-          {
-            "x0": 22,
-            "y0": 70,
-            "x1": 363,
-            "foot": 360
-          },
-          {
-            "x0": 65,
-            "y0": 35,
-            "x1": 318,
-            "foot": 359
-          },
-          {
-            "x0": 47,
-            "y0": 31,
-            "x1": 336,
-            "foot": 359
-          }
-        ],
-        "scale": 0.82
-      },
-      "provenance": {
-        "source": "enemies/guard/ENM-GUARD-NOSHIELD-ATTACK.png",
-        "tool": "Google Flow",
-        "edits": "magenta keyed, 3 x 2 reseated"
-      }
-    },
-    "enemy.guard.sheet.noshield-flee": {
-      "url": "art/guard-noshield-flee.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 365,
-        "cells": [
-          {
-            "x0": 33,
-            "y0": 64,
-            "x1": 351,
-            "foot": 365
-          },
-          {
-            "x0": 39,
-            "y0": 55,
-            "x1": 345,
-            "foot": 365
-          },
-          {
-            "x0": 34,
-            "y0": 40,
-            "x1": 350,
-            "foot": 337
-          },
-          {
-            "x0": 28,
-            "y0": 67,
-            "x1": 355,
-            "foot": 364
-          },
-          {
-            "x0": 34,
-            "y0": 54,
-            "x1": 350,
-            "foot": 365
-          },
-          {
-            "x0": 27,
-            "y0": 43,
-            "x1": 357,
-            "foot": 339
-          }
-        ],
-        "scale": 0.82
-      },
-      "provenance": {
-        "source": "enemies/guard/ENM-GUARD-NOSHIELD-FLEE.png",
-        "tool": "Google Flow",
-        "edits": "magenta keyed, 3 x 2 reseated"
-      }
-    },
-    "enemy.tollenforcer.sheet.noshield": {
-      "url": "art/tollenforcer-noshield.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 375,
-        "cells": [
-          {
-            "x0": 70,
-            "y0": 13,
-            "x1": 315,
-            "foot": 375
-          },
-          {
-            "x0": 61,
-            "y0": 34,
-            "x1": 323,
-            "foot": 375
-          },
-          {
-            "x0": 52,
-            "y0": 18,
-            "x1": 332,
-            "foot": 375
-          },
-          {
-            "x0": 35,
-            "y0": 5,
-            "x1": 349,
-            "foot": 362
-          },
-          {
-            "x0": 61,
-            "y0": 41,
-            "x1": 323,
-            "foot": 362
-          },
-          {
-            "x0": 9,
-            "y0": 212,
-            "x1": 374,
-            "foot": 375
-          }
-        ],
-        "scale": 0.818
-      },
-      "provenance": {
-        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-IDLE.png",
-        "tool": "Google Flow",
-        "edits": "magenta keyed, 3 x 2 reseated"
-      }
-    },
-    "enemy.tollenforcer.sheet.noshield-walk": {
-      "url": "art/tollenforcer-noshield-walk.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 372,
-        "cells": [
-          {
-            "x0": 68,
-            "y0": 9,
-            "x1": 316,
-            "foot": 372
-          },
-          {
-            "x0": 88,
-            "y0": 15,
-            "x1": 296,
-            "foot": 372
-          },
-          {
-            "x0": 90,
-            "y0": 6,
-            "x1": 293,
-            "foot": 372
-          },
-          {
-            "x0": 77,
-            "y0": 22,
-            "x1": 306,
-            "foot": 371
-          },
-          {
-            "x0": 90,
-            "y0": 29,
-            "x1": 293,
-            "foot": 372
-          },
-          {
-            "x0": 102,
-            "y0": 15,
-            "x1": 283,
-            "foot": 371
-          }
-        ],
-        "scale": 0.818
-      },
-      "provenance": {
-        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-WALK.png",
-        "tool": "Google Flow",
-        "edits": "magenta keyed, 3 x 2 reseated"
-      }
-    },
-    "enemy.tollenforcer.sheet.noshield-attack": {
-      "url": "art/tollenforcer-noshield-attack.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 370,
-        "cells": [
-          {
-            "x0": 78,
-            "y0": 25,
-            "x1": 305,
-            "foot": 370
-          },
-          {
-            "x0": 66,
-            "y0": 5,
-            "x1": 317,
-            "foot": 369
-          },
-          {
-            "x0": 28,
-            "y0": 31,
-            "x1": 355,
-            "foot": 370
-          },
-          {
-            "x0": 54,
-            "y0": 28,
-            "x1": 329,
-            "foot": 370
-          },
-          {
-            "x0": 31,
-            "y0": 43,
-            "x1": 353,
-            "foot": 369
-          },
-          {
-            "x0": 50,
-            "y0": 9,
-            "x1": 333,
-            "foot": 370
-          }
-        ],
-        "scale": 0.818
-      },
-      "provenance": {
-        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-ATTACK.png",
-        "tool": "Google Flow",
-        "edits": "magenta keyed, 3 x 2 reseated"
-      }
-    },
-    "enemy.tollenforcer.sheet.noshield-flee": {
-      "url": "art/tollenforcer-noshield-flee.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 370,
-        "cells": [
-          {
-            "x0": 38,
-            "y0": 32,
-            "x1": 345,
-            "foot": 371
-          },
-          {
-            "x0": 58,
-            "y0": 25,
-            "x1": 326,
-            "foot": 367
-          },
-          {
-            "x0": 61,
-            "y0": 7,
-            "x1": 324,
-            "foot": 349
-          },
-          {
-            "x0": 38,
-            "y0": 29,
-            "x1": 346,
-            "foot": 371
-          },
-          {
-            "x0": 54,
-            "y0": 22,
-            "x1": 328,
-            "foot": 370
-          },
-          {
-            "x0": 61,
-            "y0": 5,
-            "x1": 323,
-            "foot": 345
-          }
-        ],
-        "scale": 0.818
-      },
-      "provenance": {
-        "source": "enemies/tollenforcer/ENM-TOLLENF-NOSHIELD-FLEE.png",
-        "tool": "Google Flow",
-        "edits": "magenta keyed, 3 x 2 reseated"
       }
     }
   }

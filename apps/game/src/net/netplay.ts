@@ -34,6 +34,7 @@ import {
   rulesHash,
   STAGES,
   confirmSoloContinuation,
+  confirmSurveySolo,
 } from '@ffp/sim';
 import type { NetDriver } from '../game';
 import type { Shell } from '../shell/shell';
@@ -872,12 +873,16 @@ export class NetPlay {
     const w = this.shell.session.world;
     if (!lock || !lock.authority || !lock.partnerAbsent) return false;
     const r = w.run;
-    return !!r && STAGES[r.stage]?.id === 'stage6' && (r.journey?.s6r?.party ?? 0) < 0;
+    if (!r) return false;
+    if (STAGES[r.stage]?.id === 'stage6') return (r.journey?.s6r?.party ?? 0) < 0;
+    // M37d (Vanishing Survey §21): the same choice on the survey's own record.
+    return STAGES[r.stage]?.id === 'vanishingsurvey' && (r.journey?.vsr?.party ?? 0) < 0;
   }
 
   continueSolo(): void {
     if (!this.soloOffered()) return;
     confirmSoloContinuation(this.shell.session.world);
+    confirmSurveySolo(this.shell.session.world);
     this.refreshView();
   }
 
