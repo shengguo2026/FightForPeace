@@ -590,6 +590,7 @@ export class StageScene extends Phaser.Scene {
       snap.run,
       stage2AreaOf(snap.greenhouse?.room, snap.pursuit?.corridor, snap.encounter) ??
         (this.yardShown(snap) ? YARD_AREA : null),
+      snap.exitOpen,
     );
     // M27: the Stage 3 rooms and the horse corridors dress the heroes in the Stage 3
     // outfit, which their Stage 3 weapon and horse sheets are drawn in.

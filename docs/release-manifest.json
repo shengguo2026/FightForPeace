@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 4,
   "rulesHash": 4127667207,
-  "contentHash": 828367946,
+  "contentHash": 2376264127,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-courses": 1542080906,
@@ -2105,6 +2105,7 @@
     "prop.vs-cases": "props/PROP-VS-CASES.png",
     "prop.vs-decoys-a": "props/PROP-VS-DECOYS-A.png",
     "prop.vs-decoys-b": "props/PROP-VS-DECOYS-B.png",
+    "prop.vs-depot": "props/PROP-VS-DEPOT.png",
     "prop.vs-food": "props/PROP-VS-FOOD.png",
     "prop.vs-market": "props/PROP-VS-MARKET.png",
     "prop.vs-tools": "props/PROP-VS-TOOLS.png",

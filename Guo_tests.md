@@ -4006,3 +4006,22 @@ Open `http://localhost:5173/` (if Vite prints another port, use that one). The m
 24. **Earlier content unchanged:** an M37c Lab room and a Stage 6 run start as before.
 
 Write down anything that does not match a step, and any label that reads wrong.
+
+### M37d re-test after your findings (same branch)
+
+Fixed: (1) the Get Ready screen now shows the depot office and the briefing music is the Survey's own, not Stage 1's. A new test fails the build if any stage is missing its own Get Ready picture or briefing music (lessons AP4 and AP5). (2) In the Depot the exit waits until both cases are marked, and the left case in your screenshot was only inspected. The GO arrow no longer shows while the exit is closed, and at the closed exit the hero is told what is still missing. The crate now uses its art (the blue produce crate on a shelf), and the status strip moved to the left, under the hero panel, so it no longer covers the Evidence Tray.
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git checkout claude/project-thread-qe107x
+git pull origin claude/project-thread-qe107x
+pnpm install
+pnpm dev
+```
+
+1. Start *The Vanishing Survey* (Chinese is fine). The **Get Ready** screen shows the depot office with the map, not the elder. The music on the briefing and Get Ready screens is the Survey's, not the village title music.
+2. In the Depot, the status strip (Cases, Condition, Terraces, Last lift) sits on the left under your hero panel and does not overlap the Evidence Tray.
+3. The crate right of the cases is the blue produce crate on a wooden shelf, not a plain blue box. Interact beside it: "Not a survey case".
+4. Inspect the left case (hold Interact) but leave the mark panel with Guard. Walk to the right edge: no GO arrow, and an orange line says "Mark every case first: Interact, then Left = genuine or Right = decoy, then Interact". The hero cannot leave.
+5. Go back, press Interact at the left case, press Left (Genuine), press Interact. Do the same at the right case and press Right (Decoy). The GO arrow appears and the hero walks on into *The False Consignment*.
+6. Carry on with steps 7 onwards of the M37d list above.

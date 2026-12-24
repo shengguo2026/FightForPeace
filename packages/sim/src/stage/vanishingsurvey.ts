@@ -231,22 +231,41 @@ function waitsIn(next: SurveyRoomDef | undefined, r: VsRecord, i: number): boole
  * in the Lift Cage, or waiting in the link's next room.
  */
 export function surveyExitOpen(world: World, def: StageDef, next: number): boolean {
+  return surveyExitShut(world, def, next) === SurveyExitShut.Open;
+}
+
+/** Why the Survey holds the exit (M37d, Guo: the hero must be told what is missing). */
+export const SurveyExitShut = {
+  Open: 0,
+  /** A case is in a carrier's hands or riding the cable car. */
+  Carried: 1,
+  /** A Depot case is not yet marked genuine or decoy. */
+  Mark: 2,
+  /** A market group is not yet Cleared. */
+  Market: 3,
+  /** A genuine item still needs its recovery tag. */
+  Tag: 4,
+} as const;
+
+export function surveyExitShut(world: World, def: StageDef, next: number): number {
   const j = world.run?.journey;
   const s = world.m37;
   const v = surveyOf(world);
-  if (!j?.vsr || !s || !v) return true;
-  if (s.cases.some((c) => !c.gone && (c.carrier !== 0 || c.cart))) return false;
+  if (!j?.vsr || !s || !v) return SurveyExitShut.Open;
+  if (s.cases.some((c) => !c.gone && (c.carrier !== 0 || c.cart))) return SurveyExitShut.Carried;
   if (
     v.link === DEPOT &&
     s.cases.some((c) => caseEvidence(world, c).evidence !== Evidence.Verified)
   )
-    return false;
+    return SurveyExitShut.Mark;
   const r = s.record;
-  if (v.market?.groups.some((g) => r.groups[g.group]?.state !== GroupState.Cleared)) return false;
+  if (v.market?.groups.some((g) => r.groups[g.group]?.state !== GroupState.Cleared))
+    return SurveyExitShut.Market;
   const after = next >= 0 ? surveyAt(def, next) : undefined;
-  return s.cases.every(
+  const done = s.cases.every(
     (c) => c.decoy || c.reference || c.gone || settled(r, c.index) || waitsIn(after, r, c.index),
   );
+  return done ? SurveyExitShut.Open : SurveyExitShut.Tag;
 }
 
 /** A branch beat's goal: the room cleared and every branch artifact taken (§19; an optional

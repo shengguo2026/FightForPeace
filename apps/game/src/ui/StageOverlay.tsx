@@ -48,7 +48,10 @@ export function StageHud({ state }: { state: LabState }) {
       {hud.ledgers ? <LedgerStrip l={hud.ledgers} /> : null}
       {hud.medicine ? <MedicineStrip m={hud.medicine} /> : null}
       {hud.stage6 ? <MedicineStrip m={hud.stage6} id="stage6" /> : null}
-      {hud.survey ? <MedicineStrip m={hud.survey} id="survey" /> : null}
+      {hud.survey ? (
+        // M37d (Guo): on the left under the hero panels, clear of the Evidence Tray (top right).
+        <MedicineStrip m={hud.survey} id="survey" place={{ left: '16px', top: '250px' }} />
+      ) : null}
       <SoundCaption />
       {hud.remix ? (
         <div
@@ -281,17 +284,18 @@ function LedgerStrip({ l }: { l: NonNullable<StageHudView['ledgers']> }) {
 function MedicineStrip({
   m,
   id = 'medicine',
+  place = { right: '16px', top: '150px' },
 }: {
   m: NonNullable<StageHudView['medicine']>;
   id?: string;
+  place?: { left?: string; right?: string; top: string };
 }) {
   return (
     <div
       data-testid={`hud-${id}`}
       style={{
         position: 'absolute',
-        right: '16px',
-        top: '150px',
+        ...place,
         display: 'flex',
         gap: '4px',
         alignItems: 'flex-start',

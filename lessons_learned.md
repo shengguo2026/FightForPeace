@@ -1197,6 +1197,7 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (Guo, M36e test):** the Get Ready screen showed Stage 1's village path with the elder for Stage 6, and for every stage except Reedwater and the Medicine Road; the briefing and Get Ready screens also played the village title music instead of the picked stage's. Each stage had added its own exception to a Stage 1 default, so a stage that forgot one fell back silently.
 - **Fix:** `readyStill(stage)` names the picture for every stage and mission (its last briefing picture; a mission on an arena gets the menu picture), and `STAGE_BRIEF_MUSIC` names the briefing music for every stage; the browser test checks Stage 6's.
 - **Rule:** when a new stage arrives, list every screen between the stage select and the first room (stage select, intro, briefing, Get Ready, loading) and check its picture and music for the new stage; a default that belongs to Stage 1 is a bug waiting for the next stage.
+- **Again in M37d (Guo):** *The Vanishing Survey* showed the Stage 1 elder on Get Ready, because `readyStill` still ended in `default: return 's1-intro-06'` and the rule above was a note, not a test. See AP4: the check is now `tests/shell/stage-screens.test.ts`.
 
 ### AM10 · A custody target must leave every other system's control
 
@@ -1281,3 +1282,15 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the Academy package gates knew a stage reached or completed and a mission open, but not a mission cleared; *Break the Broker's Escape* would have opened with the mission instead of after it.
 - **Fix:** a `cleared: <mission>` gate reads the profile's clear record.
 - **Rule:** when the spec says "after a clear", gate on the clear record, never on access.
+
+### AP4 · A lesson that a new stage can forget must be a test
+
+- **What happened (Guo, M37d test):** the Get Ready screen of *The Vanishing Survey* showed Stage 1's village path with the elder, and its briefing music fell back too, the same bug AM9 fixed for Stage 6. AM9 fixed every stage that existed then, but the picture and music tables still fell back to Stage 1 for any stage not listed, and nothing failed when the new mission was missing.
+- **Fix:** `apps/game/src/shell/stageScreens.ts` holds the Get Ready picture and the briefing music for every stage, and its fallback is the neutral menu picture, never Stage 1's. `tests/shell/stage-screens.test.ts` walks every playable stage file and fails if one has no Get Ready picture of its own (or shows Stage 1's), if the picture file is missing, or if it has no briefing music or plays Stage 1's.
+- **Rule:** when a finding comes back for a new stage after a lesson already covered it, turn the lesson's rule into a test that loops over every stage, so the next stage fails the build instead of a manual test.
+
+### AP5 · A closed exit must never show the way on
+
+- **What happened (Guo, M37d test):** in the Depot the hero inspected the reference case but did not finish marking it, walked right under a blinking GO arrow, and could not leave. The arrow only checked the room's locks; the Survey's own exit rule (every Depot case marked, nothing carried, every genuine item tagged) was never asked, and nothing said what was missing.
+- **Fix:** the GO arrow in the Survey now waits for the sim's whole exit test, and at the closed exit the hero is told what still holds it (mark every case, stop the carrier, clear the market, tag the genuine cases). The unrelated crate is drawn from its approved sheet instead of a plain box, and the survey status strip moved off the Evidence Tray.
+- **Rule:** every exit condition a stage adds must also drive the GO arrow and a short reason at the exit; play each new room once by keyboard as a person would, stopping half-way through each two-step action.

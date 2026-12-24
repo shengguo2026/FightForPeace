@@ -93069,6 +93069,58 @@
         "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
       }
     },
+    "prop.vs-depot": {
+      "url": "art/prop-vs-depot.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 9,
+            "y0": 95,
+            "x1": 375,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 171,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 29,
+            "y0": 155,
+            "x1": 354,
+            "foot": 353
+          },
+          {
+            "x0": 24,
+            "y0": 161,
+            "x1": 360,
+            "foot": 353
+          },
+          {
+            "x0": 48,
+            "y0": 146,
+            "x1": 336,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 90,
+            "x1": 273,
+            "foot": 352
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-VS-DEPOT.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; 75 %"
+      }
+    },
     "prop.vs-food": {
       "url": "art/prop-vs-food.webp",
       "sheet": {

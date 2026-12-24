@@ -52,6 +52,7 @@ import { stage6Preview } from '../../media/director';
 import { MissionTitleLoop } from './MissionLoop';
 import { Stage6Briefing } from './Stage6Briefing';
 import { VanishingSurveyBriefing } from './VanishingSurveyBriefing';
+import { readyStill } from '../stageScreens';
 import { Cinematic } from '../../media/Cinematic';
 import { MissionSetupScreen, missionName } from './MissionHub';
 import { promptContext } from '../../ui/views';
@@ -1026,38 +1027,6 @@ function StageBriefing({ shell }: { shell: Shell }) {
 }
 
 /** Readiness: every player confirms on their own device, then the stage starts. */
-/**
- * Guo 2026-12-23 (M36e): the readiness screen shows the picked stage's own place, the last
- * picture of its briefing (Stage 1 the village path with the elder). Before, every stage but
- * Reedwater and the Medicine Road fell back to Stage 1's picture. A mission on an arena (no
- * stage file) shows the menu picture. Reedwater (Guo 2026-12-13, M33b) gets ready at its own
- * command post (Lin at the map, or the dispatcher when Lin plays).
- */
-export function readyStill(stage: string | null, lin: boolean): string {
-  switch (stage) {
-    case null:
-      return 'menu-bg';
-    case 'stage2':
-      return STAGE2_BRIEF_STILLS.at(-1)!;
-    case 'stage3':
-      return STAGE3_BRIEF_STILLS.at(-1)!;
-    case 'stage4':
-      return STAGE4_BRIEF_STILLS.at(-1)!;
-    case 'storm':
-      return STORM_BRIEF_STILLS.at(-1)!;
-    case 'stage5':
-      return STAGE5_BRIEF_STILLS.at(-1)!;
-    case 'reedwater':
-      return reedwaterBriefStills(lin).at(-1)!;
-    case 'medicineroad':
-      return 'mr-bl04';
-    case 'stage6':
-      return 's6-brief';
-    default:
-      return 's1-intro-06';
-  }
-}
-
 export function ReadyScreen({ shell }: { shell: Shell }) {
   void locale.value;
   const ready = shell.ready.value;

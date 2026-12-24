@@ -341,6 +341,8 @@ export class ArenaView {
     /** M22: the Stage 2 area of the room or corridor being played (its own art); M28: as
      * `stage2.<area>` or `stage3.<area>`. */
     stage2Area: string | null = null,
+    /** M37d: the sim's exit test (the snapshot's `exitOpen`). */
+    simExitOpen = true,
   ): void {
     const arena = enc ? ARENAS[enc.arena] : undefined;
     // Keyed by what is drawn, so the camera locks of one stage beat share one backdrop.
@@ -389,14 +391,14 @@ export class ArenaView {
       this.soundUntil = 0;
     }
     this.drawHud(enc, bodies, frame);
-    this.drawStage(run, frame);
+    this.drawStage(run, frame, simExitOpen);
   }
 
   /**
    * M9 stage HUD on the canvas: stage, beat and continues, the objective, banners for the
    * beat title, a cleared lock, defeat and the river, the GO arrow and the beat fade.
    */
-  private drawStage(run: StageRun | null, frame: number): void {
+  private drawStage(run: StageRun | null, frame: number, simExitOpen = true): void {
     this.fade.clear();
     if (!run) {
       this.objective.setText('');
@@ -456,7 +458,10 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
     const ahead =
       run.phase === RunPhase.Walk &&
       run.workers.every((w) => w.state !== 0) &&
-      (run.locksDone < lockCount(beat) || exitOpenRun(run));
+      (run.locksDone < lockCount(beat) || exitOpenRun(run)) &&
+      // M37d (Guo): in the Survey the arrow waits for the sim's whole exit test (every case
+      // verified in the Depot, nothing carried, every item tagged).
+      (!run.journey?.vsr || run.locksDone < lockCount(beat) || simExitOpen);
     const blink = Math.floor(frame / 20) % 2 === 0;
     this.go.setText(ahead && blink && banner === '' ? `${S('go')} →` : '');
     // M20: a two-way exit names both lanes (the optional branch above, the spine below).

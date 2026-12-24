@@ -39,6 +39,10 @@ test('the Hub case, Lines That Protect, the briefing, the run, the ending and th
   await expect(page.getByTestId('briefing-guide-survey')).toBeVisible();
   await page.getByTestId('briefing-continue').click();
   await expect(page.getByTestId('ready')).toBeVisible();
+  // Guo (M37d): the Get Ready screen shows the depot office, never Stage 1's elder (lesson AP4).
+  const readyBg = await page.getByTestId('ready').evaluate((el) => el.style.backgroundImage);
+  expect(readyBg).toContain('vs-brief');
+  expect(readyBg).not.toContain('s1-intro-06');
   await page.getByTestId('ready-start').click();
   await page.waitForFunction(() => window.__ffp!.shell.screen() === 'game');
   await page.waitForFunction(() => window.__ffp!.run()?.beatId === 'depot');

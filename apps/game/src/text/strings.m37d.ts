@@ -8,6 +8,11 @@ import type { Catalog } from '@ffp/platform';
  * Every caption goes through the prompt-text lint (lesson AC3): no key names.
  */
 export const M37D_EN = {
+  'm37d.exit.1': 'A case is being carried away: stop the carrier first',
+  'm37d.exit.2':
+    'Mark every case first: Interact, then Left = genuine or Right = decoy, then Interact',
+  'm37d.exit.3': 'Clear every market group first',
+  'm37d.exit.4': 'Fit a recovery tag to every genuine case first',
   'm37d.goal.caseVerify': 'Verify a candidate case from its own evidence',
   'm37d.goal.caseTag': 'Put a recovery tag on a genuine case',
   'm37d.goal.caseIntact': 'Tag a case that is still Intact',
@@ -136,6 +141,10 @@ export const M37D_EN = {
 } as const;
 
 export const M37D_ZH: Catalog = {
+  'm37d.exit.1': '有箱子正被搬走：先拦下搬运者',
+  'm37d.exit.2': '先标记每个箱子：按互动，再按 左＝真品 或 右＝诱饵，然后按互动确认',
+  'm37d.exit.3': '先清理每个市场小队',
+  'm37d.exit.4': '先给每个真品箱装上回收标签',
   'm37d.goal.caseVerify': '根据箱体自身的证据核实一个候选箱',
   'm37d.goal.caseTag': '给一只真箱挂上追回标签',
   'm37d.goal.caseIntact': '给一只仍然完好的箱体挂上标签',
@@ -257,6 +266,11 @@ export const M37D_ZH: Catalog = {
 };
 
 export const M37D_DE: Catalog = {
+  'm37d.exit.1': 'Ein Koffer wird weggetragen: erst den Träger stoppen',
+  'm37d.exit.2':
+    'Erst jeden Koffer markieren: Interaktion, dann Links = echt oder Rechts = Attrappe, dann Interaktion',
+  'm37d.exit.3': 'Erst jede Marktgruppe räumen',
+  'm37d.exit.4': 'Erst jeden echten Koffer mit einer Bergungsmarke versehen',
   'm37d.goal.caseVerify': 'Bestätige einen Kandidatenkoffer anhand seiner eigenen Merkmale',
   'm37d.goal.caseTag': 'Bringe an einem echten Koffer eine Bergungsmarke an',
   'm37d.goal.caseIntact': 'Markiere einen Koffer, der noch unversehrt ist',

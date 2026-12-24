@@ -33,6 +33,8 @@ import {
   VS_BRANCHES,
   keepsSurvey,
   surveyExitOpen,
+  surveyExitShut,
+  SurveyExitShut,
   surveyIntegrity,
 } from '../src/stage/vanishingsurvey';
 import { surveyBotInput } from './surveyBot';
@@ -131,6 +133,8 @@ describe('M37d room exits and the record across rooms', () => {
       step(w, [{ moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 }]);
     expect(VS.beats[w.run!.beat]!.id).toBe('depot');
     expect(exitOpen(w)).toBe(false);
+    // Guo (M37d): the closed exit says why, so the hero is told to mark the cases.
+    expect(surveyExitShut(w, VS, beatIndex('false-consignment'))).toBe(SurveyExitShut.Mark);
   });
 
   test('an untagged item may wait for the link next room, never cross to another link', () => {
