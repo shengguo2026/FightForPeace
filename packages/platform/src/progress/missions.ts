@@ -507,6 +507,14 @@ export const MISSION_REWARDS: Readonly<
     { id: 'fact.clinic-route-patrol', rank: 'S', kind: 'fact' },
     { id: 'title.road-of-care', rank: 'clear', kind: 'title', ultimate: true },
   ],
+  // M37d (Vanishing Survey §23): the Survey Triangle emblem at the first A, the Survey Line
+  // Patrol fact (the four heroes' cosmetic colourway, a Wardrobe preview) at the first S, and
+  // the Keeper of the Safe Routes title at the first Ultimate clear; only a Standard run.
+  'curated.vanishing-survey': [
+    { id: 'emblem.survey-triangle', rank: 'A', kind: 'emblem' },
+    { id: 'fact.survey-line-patrol', rank: 'S', kind: 'fact' },
+    { id: 'title.keeper-of-the-safe-routes', rank: 'clear', kind: 'title', ultimate: true },
+  ],
 };
 
 /** M34d: the Ultimate difficulty's index (the first-Ultimate reward). */
@@ -555,6 +563,9 @@ export function grantRankRewards(p: Profile, id: string, results: StageResults):
   // M36e (Stage 6 §24.3): a Continued or Party Changed Stage 6 run has no rank to reward.
   const integrity = results.journey?.stage6?.integrity;
   if (integrity === 'cheat' || integrity === 'party') return rewards;
+  // M37d (Vanishing Survey §21): only a Standard survey run has a grade to reward.
+  const survey = results.journey?.survey?.integrity;
+  if (survey !== undefined && survey !== 'standard') return rewards;
   const rank = results.overall;
   const got = p.progress.progress[`rewards:${id}`] ?? [];
   for (const r of MISSION_REWARDS[id] ?? []) {
@@ -588,6 +599,11 @@ export function profileRewards(p: Profile): { id: string; kind: 'emblem' | 'titl
  */
 export function clinicPatrolPreview(p: Profile): boolean {
   return missionRewards(p, 'curated.medicine-road').includes('fact.clinic-route-patrol');
+}
+
+/** M37d (§23): the Survey Line Patrol colourway preview, after the survey's first S. */
+export function surveyPatrolPreview(p: Profile): boolean {
+  return missionRewards(p, 'curated.vanishing-survey').includes('fact.survey-line-patrol');
 }
 
 export interface MissionCompletion {
@@ -625,6 +641,8 @@ export function completeMissionStage(
     if (u.branch && !branches.includes(u.branch)) continue;
     // M33b: the Reedwater archive opens with either branch.
     if (u.anyBranch && !u.anyBranch.some((b) => branches.includes(b))) continue;
+    // M37d: the restored Hazard Atlas needs both branches in the same run.
+    if (u.allBranches && !u.allBranches.every((b) => branches.includes(b))) continue;
     p.museum.unlocked[e.id] = now;
     unlocked.push(e.id);
   }

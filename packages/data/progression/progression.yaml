@@ -953,6 +953,50 @@ achievements:
     credits: 300
     rule: { kind: clear, content: curated.medicine-road, rank: S, difficulty: hard }
 
+  # --- M37d · the eight The Vanishing Survey achievements (Vanishing Survey spec §23) --------
+  # Profile-once; never Cheat-Assisted, Continued or Party Changed (those runs are ineligible:
+  # §21, §27). None needs a hero, a partner, a purchase or a combo route.
+  - id: ach.vanishing-survey.clear
+    group: story
+    name: The Vanishing Survey
+    credits: 150
+    rule: { kind: clear, content: curated.vanishing-survey }
+  - id: ach.vanishing-survey.warning-bench
+    group: discovery
+    name: The Warning Bench
+    credits: 150
+    rule: { kind: branch, content: curated.vanishing-survey, branch: warning-bench }
+  - id: ach.vanishing-survey.routes-margin
+    group: discovery
+    name: Routes in the Margin
+    credits: 150
+    rule: { kind: branch, content: curated.vanishing-survey, branch: routes-margin }
+  - id: ach.vanishing-survey.every-route
+    group: discovery
+    name: Every Route Remembered
+    credits: 250
+    rule: { kind: branches, content: curated.vanishing-survey, count: 2 }
+  - id: ach.vanishing-survey.every-case-intact
+    group: stageMastery
+    name: Every Case Intact
+    credits: 300
+    rule: { kind: intact, content: curated.vanishing-survey }
+  - id: ach.vanishing-survey.no-false-trail
+    group: stageMastery
+    name: No False Trail
+    credits: 250
+    rule: { kind: trail, content: curated.vanishing-survey }
+  - id: ach.vanishing-survey.market-without-harm
+    group: stageMastery
+    name: Market without Harm
+    credits: 250
+    rule: { kind: market, content: curated.vanishing-survey }
+  - id: ach.vanishing-survey.last-lift-stopped
+    group: combatTechnique
+    name: The Last Lift Stopped
+    credits: 250
+    rule: { kind: lift, content: curated.vanishing-survey }
+
 # One representative Academy route (spec §14.2): every lesson runs Demonstration, Guided
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,
 # recipe (the hero's recipe id), guard, exact, counter, special, ultimate. `frames` is a
@@ -1551,6 +1595,63 @@ academy:
         guided: [guard, exact]
         trial: { goals: [exact], count: 1, frames: 0 }
         mastery: { goals: [exact], count: 2, frames: 2400 }
+
+  # --- M37d · The Vanishing Survey (Vanishing Survey spec §26) ----------------------------
+  # Survey Recovery Drill: five spoiler-safe lessons in the M37 Lab rooms (their synthetic cases
+  # differ from the mission's), Break the Broker's Escape after the clear. No Credits; training
+  # transfers nothing and grants no access, power, economy, rank, achievement or Highlight.
+  - id: academy.vanishing-survey
+    name: Survey Recovery Drill
+    opens: { mission: curated.vanishing-survey }
+    credits: false
+    lessons:
+      - id: academy.vanishing-survey.read-case
+        course: resources
+        name: Read the Case
+        drill: { arena: lab-m37-depot }
+        guided: [caseVerify]
+        trial: { goals: [caseVerify], count: 1, frames: 0 }
+        mastery: { goals: [caseVerify], count: 2, frames: 2400 }
+      - id: academy.vanishing-survey.stop-carrier
+        course: defense
+        name: Stop the Carrier
+        drill: { arena: lab-m37-carrier }
+        guided: [caseTag]
+        trial: { goals: [caseTag], count: 1, frames: 0 }
+        mastery: { goals: [caseTag], count: 1, frames: 3600 }
+      - id: academy.vanishing-survey.protect-condition
+        course: defense
+        name: Protect the Condition
+        drill: { arena: lab-m37-hookrunner }
+        guided: [caseIntact]
+        trial: { goals: [caseIntact], count: 1, frames: 0 }
+        mastery: { goals: [caseIntact], count: 1, frames: 3600 }
+      - id: academy.vanishing-survey.clear-market
+        course: specialization
+        name: Clear the Market
+        drill: { arena: lab-m37-market }
+        guided: [groupClear]
+        trial: { goals: [groupClear], count: 1, frames: 0 }
+        mastery: { goals: [groupClear], count: 1, frames: 3600 }
+      - id: academy.vanishing-survey.work-cableway
+        course: resources
+        name: Work the Cableway
+        drill: { arena: lab-m37-cablecar }
+        guided: [caseTag]
+        trial: { goals: [caseTag], count: 1, frames: 0 }
+        mastery: { goals: [caseTag], count: 1, frames: 3600 }
+  - id: academy.vanishing-survey-after
+    name: 'Survey Recovery Drill: after the clear'
+    opens: { cleared: curated.vanishing-survey }
+    credits: false
+    lessons:
+      - id: academy.vanishing-survey.broker-escape
+        course: mastery
+        name: "Break the Broker's Escape"
+        drill: { arena: vs-drill-lift }
+        guided: [liftStop]
+        trial: { goals: [liftStop], count: 1, frames: 0 }
+        mastery: { goals: [liftStop], count: 1, frames: 3600 }
 
   # Lin Lan (AC-5): opens with her unlock; her circular redirect and a restraint.
   - id: academy.lin-lan
@@ -2284,6 +2385,66 @@ museum:
       stage: stage5,
       asset: 'mus.medicine-road.roadmasters-demand:run',
       unlock: { mission: curated.medicine-road },
+    }
+  # M37d: The Vanishing Survey's Museum record (Vanishing Survey spec §19, §23), on the Stage 6
+  # pages (the side story follows it): the base Hazard Atlas opens with any valid clear, the
+  # calibration bench and the margin folios with their completed branches, the restored Atlas
+  # with both branches in one run; the two chapters and the score with the clear.
+  - {
+      id: collection.vanishing-survey-hazard-atlas,
+      section: collection,
+      stage: stage6,
+      asset: 'vs-hazard-atlas',
+      unlock: { mission: curated.vanishing-survey },
+    }
+  - {
+      id: collection.vanishing-survey-calibration-bench,
+      section: collection,
+      stage: stage6,
+      asset: 'vs-calibration-bench',
+      unlock: { mission: curated.vanishing-survey, branch: warning-bench },
+    }
+  - {
+      id: collection.vanishing-survey-margin-folios,
+      section: collection,
+      stage: stage6,
+      asset: 'vs-margin-folios',
+      unlock: { mission: curated.vanishing-survey, branch: routes-margin },
+    }
+  - {
+      id: collection.vanishing-survey-atlas-restoration,
+      section: collection,
+      stage: stage6,
+      asset: 'vs-atlas-restoration',
+      unlock: { mission: curated.vanishing-survey, allBranches: [warning-bench, routes-margin] },
+    }
+  - {
+      id: cinema.vanishing-survey.lines-that-protect,
+      section: cinema,
+      stage: stage6,
+      asset: 'cine.vanishing-survey.lines-that-protect',
+      unlock: { mission: curated.vanishing-survey },
+    }
+  - {
+      id: cinema.vanishing-survey.every-line-restored,
+      section: cinema,
+      stage: stage6,
+      asset: 'cine.vanishing-survey.every-line-restored',
+      unlock: { mission: curated.vanishing-survey },
+    }
+  - {
+      id: music.vanishing-survey.missing-measure,
+      section: music,
+      stage: stage6,
+      asset: 'mus.vanishing-survey.missing-measure:depot',
+      unlock: { mission: curated.vanishing-survey },
+    }
+  - {
+      id: music.vanishing-survey.brokers-last-lift,
+      section: music,
+      stage: stage6,
+      asset: 'mus.vanishing-survey.brokers-last-lift:inventory',
+      unlock: { mission: curated.vanishing-survey },
     }
   # M31c: Stage 4 pictures, the three chapters of The Weight of Inheritance, the Burden of
   # Blood score, The Four Seals and the road-guardian training token (upgraded once both

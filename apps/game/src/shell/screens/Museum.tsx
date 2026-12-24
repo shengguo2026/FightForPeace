@@ -33,6 +33,8 @@ import {
   researchView,
   type MuseumSection,
   STAGE6_CHAPTERS,
+  VANISHING_SURVEY_CHAPTERS,
+  VANISHING_SURVEY_MUSIC,
 } from '@ffp/platform';
 import { Cinematic } from '../../media/Cinematic';
 import { audio } from '../../media/audio';
@@ -55,6 +57,7 @@ const SCORE = [
   ...REEDWATER_MUSIC,
   ...MEDICINE_ROAD_MUSIC,
   ...ACADEMY_MUSIC,
+  ...VANISHING_SURVEY_MUSIC,
 ];
 
 /** The localized name of a Museum entry. */
@@ -78,6 +81,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(MEDICINE_ROAD_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(ACADEMY_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE6_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(VANISHING_SURVEY_CHAPTERS.map((c) => [c.id, c])),
   [S5_F01.id]: S5_F01,
 };
 

@@ -52,8 +52,29 @@ Roadmap row M37d (Vanishing Survey spec §34.10).
 
 ## Tasks
 
-- [ ] Stage file, run, checkpoints, branches.
-- [ ] Grade, results, rewards, Museum, Atlas, Chronicle.
-- [ ] Guide, Academy package, Highlights, cheats.
-- [ ] Environments, UI, portraits, music switching.
-- [ ] Acceptance review; README, lessons, `Guo_tests.md` M37d; rules `m37d`, version 0.37.3.
+- [x] Stage file, run, checkpoints, branches.
+- [x] Grade, results, rewards, Museum, Atlas, Chronicle.
+- [x] Guide, Academy package, Highlights, cheats.
+- [x] Environments, UI, portraits, music switching.
+- [x] Acceptance review; README, lessons, `Guo_tests.md` M37d; rules `m37d`, version 0.37.3.
+
+## Builder decisions taken while building
+
+- **Room exits.** A room's exit opens when no case is Carried or loose in it (the Depot: all three exercise candidates
+  verified; the market: every group Cleared). A case a carrier took on waits in the next room of the same link
+  (`waitsIn`) and counts as settled for the room it left.
+- **Handoff and branch writes.** Pan Yue's handoff runs when a beat is left and at the finale; a branch writes its bit
+  on leaving when the branch encounter is Cleared and none of its optional cases is left Present.
+- **Untimed time.** The Depot exercise and branch rooms are not active time; the Evidence Tray's open time is (deviation).
+- **Mastery** follows Stage 6: 70 + 30·min(12, best combo)/12 − 5 per down.
+- **Integrity.** Continued, Cheat-Assisted and Party Changed survey runs have no grade (`surveyGrade`), and settlement
+  pays and records nothing for them (`economy.ts`, `missions.ts`).
+- **Property clusters** are counted bits per beat, kept across continues.
+- **The shutter** in *Shutter Transfer* sits on the upper service lane only (lessons AP1).
+- **Academy.** The drill lessons read new goals from the room's record (`caseVerify`, `caseTag`, `caseIntact`,
+  `groupClear`, `liftStop`); *Break the Broker's Escape* runs in `vs-drill-lift` (a training room with the hero near the
+  lift) and opens on the mission's clear (`opens: { cleared: … }`). Neither package pays Credits.
+- **Museum.** The restoration exhibit needs both branches in one run (`allBranches` on a mission unlock).
+- **Deviations:** the *Warning Bench* Rigger has no harness target; the *two threats* Highlight is never detected; the
+  hold-or-toggle option is not applied to survey holds; the Survey Line Patrol is a profile fact without a wardrobe
+  preview yet. See `docs/review/43-vanishing-survey-acceptance.md`.

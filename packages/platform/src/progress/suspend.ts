@@ -4,9 +4,9 @@ import type { Profile, SuspendRecord } from '../save/schema';
  * M32c Suspend Stage (Stage 5 spec §19.1, M32b plan decision 16): one transactional record of
  * a whole running world in the profile, created from the pause menu outside a locked fight
  * and consumed when the run is resumed. Built for every journey stage, offered first for
- * Stage 5 and (M36e) Stage 6. Solo, local play only (a Wi-Fi or local co-op run is not suspended).
+ * Stage 5, (M36e) Stage 6 and (M37d) The Vanishing Survey. Solo, local play only (a Wi-Fi or local co-op run is not suspended).
  */
-export const SUSPEND_STAGES: readonly string[] = ['stage5', 'stage6'];
+export const SUSPEND_STAGES: readonly string[] = ['stage5', 'stage6', 'vanishingsurvey'];
 
 /** Whether the pause menu offers Suspend Stage now. */
 export function canSuspend(o: {

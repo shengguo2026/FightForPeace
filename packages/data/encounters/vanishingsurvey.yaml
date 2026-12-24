@@ -1,0 +1,551 @@
+# M37d · *The Vanishing Survey*: the mission's encounters (Vanishing Survey spec 1.1 §6–§19,
+# §24; plan docs/superpowers/plans/2026-12-23-m37d-vanishing-survey-mission.md, decisions 1–3).
+# Each arena is one arena beat of stages/vanishingsurvey.yaml. Loaded right before that stage
+# file, after the M37 Lab rooms (arena indices only ever append, lessons G1 and K1). Each arena
+# stands on its Vanishing Survey backdrop by its `vs-` id (VANISHING_SURVEY_ROOM_AREA in
+# packages/platform/src/media/vanishingsurvey.ts). Pixels and frames at 60 Hz; every number is
+# a Combat Lab candidate.
+#
+# The evidence chase on the route (M37b and M37c systems, the run record as the authority):
+# - The mission record (`RunSurvey`) decides which case lies where: a genuine item in Council
+#   custody is never placed again; an item carried out of a link (a counted advance) waits in an
+#   authored slot of the next link's rooms (never a wave); at the Incline an item arriving at
+#   count two lies in the Terminal Recovery Bay (§9).
+# - An `onward` exit moves a case to the next room of the same link (the Yard's Sensor A into
+#   Shutter Transfer, the Incline's items from Freight on the Rise to Counterweight Crossing): a
+#   within-link relocation, no advance (§9). At the Station a carrier never leaves: `platform`
+#   (the Sorting Hall's upper platform) records one Station Transfer Incident and `cage` (Seal
+#   the Lift) one Secured in Lift Cage (§14).
+# - A room's exit waits for no case left Carried, every genuine item in the room tagged (Pan Yue
+#   collects the tagged cases at the transition) and, in the market, every group Cleared.
+# - Only the listed roles run objective channels: one pressure event solo, two staggered in
+#   co-op (§15.3); every mission room applies the active caps (`caps: true`).
+#
+# Provisions (§24): Medium solo two of each common item across the Yard, the Market and the
+# Incline (bun, tea, bar), one Survey Crew Lunchbox after Seal the Lift (Ivo's room). Co-op one
+# more of each; Easy one more of each; Hard, Extreme and Ultimate one, two and three fewer (the
+# `maxDifficulty` items). Tools (§16): the first Tripod (the Yard rack) and the first Pry Bar
+# (the switchback) on every difficulty; a second of each on Easy and Medium, a third of each in
+# co-op on Easy and Medium, one more Tripod on Easy. Branches add no resource.
+arenas:
+  # --- Link 1 · Cuiling Regional Civil-Works Depot ------------------------------------------
+  # The safe, untimed identification exercise (§7): one genuine reference copy, one decoy and
+  # one unrelated container. No hostile; the exit never waits for it.
+  - id: vs-depot
+    name: 'Depot Exercise'
+    area: courtyard
+    width: 3200
+    heroX: 500
+    survey:
+      link: depot
+      cases:
+        - { id: case.sensor-a, reference: true, x: 1200, z: 820, drop: { x: 1200, z: 820 } }
+        - { id: decoy.depot-1, x: 1550, z: 820, drop: { x: 1550, z: 820 } }
+      containers:
+        - { kind: crate, x: 1900, z: 780 }
+    waves: []
+
+  # --- Link 2 · Tram Maintenance Yard --------------------------------------------------------
+  # E1 The False Consignment (§10.1): Sensor A, two decoys and one unrelated container; the
+  # Decoy Carrier takes Sensor A on into Shutter Transfer (an `onward` relocation, no advance).
+  - id: vs-false-consignment
+    name: 'The False Consignment'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    survey:
+      link: yard
+      caps: true
+      cases:
+        - { id: case.sensor-a, x: 1600, z: 820, drop: { x: 1700, z: 860 }, exit: 0, haul: 1 }
+        - { id: decoy.yard-1, x: 1900, z: 930, drop: { x: 2000, z: 930 }, exit: 2 }
+        - { id: decoy.yard-2, x: 2200, z: 780, drop: { x: 2300, z: 780 }, exit: 2 }
+      containers:
+        - { kind: crate, x: 2500, z: 740 }
+      exits:
+        - kind: onward
+          path: [{ x: 3000, z: 860 }, { x: 3780, z: 860 }]
+        - kind: onward
+          path: [{ x: 3780, z: 760 }]
+        - kind: advance
+          path: [{ x: 3000, z: 920 }, { x: 3780, z: 920 }]
+    scenery:
+      items:
+        - { weapon: surveyor-tripod, x: 800, z: 760 }
+        - { weapon: surveyor-tripod, x: 900, z: 960, coop: true, maxDifficulty: medium }
+        - { weapon: terrace-vegetable-bun, x: 1200, z: 960 }
+    waves:
+      - enemies:
+          - { kit: decoycarrier, x: 2700, z: 860 }
+          - { kit: salvbrawler, x: 2500, z: 780 }
+          - { kit: eqguard, x: 2900, z: 940 }
+          - { kit: salvbrawler, x: 3100, z: 820, coop: true }
+      - enemies: []
+        formation: { id: false-escort, x: 2900 }
+
+  # E2 Shutter Transfer (§10.2): Sensor B, two decoys and an onward Sensor A; Hook Runners work
+  # the service shutter. Escaped genuine items advance unchanged to the Market.
+  - id: vs-shutter-transfer
+    name: 'Shutter Transfer'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    survey:
+      link: yard
+      caps: true
+      cases:
+        - { id: case.sensor-a, x: 1300, z: 820, drop: { x: 1400, z: 860 }, exit: 0 }
+        - { id: case.sensor-b, x: 1700, z: 800, drop: { x: 1800, z: 860 }, exit: 0, haul: 1 }
+        - { id: decoy.yard-3, x: 2000, z: 930, drop: { x: 2100, z: 930 }, exit: 0 }
+        - { id: decoy.yard-4, x: 2300, z: 780, drop: { x: 2400, z: 780 }, exit: 0 }
+      exits:
+        - kind: advance
+          path: [{ x: 3100, z: 860 }, { x: 3780, z: 860 }]
+        - kind: advance
+          path: [{ x: 3780, z: 760 }]
+      # The service shutter closes the upper service lane only: it redirects a chase around
+      # the stacks and never stands across the carriers' route (§10.2: never a trap).
+      shutters:
+        - { x: 2700, z: 690, hw: 20, hd: 70, h: 220, lever: { x: 2600, z: 900 } }
+    scenery:
+      items:
+        - { weapon: mineral-barley-tea, x: 1100, z: 960, maxDifficulty: extreme }
+        - { weapon: terrace-vegetable-bun, x: 1250, z: 700, maxDifficulty: easy }
+    waves:
+      - enemies:
+          - { kit: hookrunner, x: 2900, z: 820 }
+          - { kit: decoycarrier, x: 3100, z: 880 }
+          - { kit: salvbrawler, x: 2500, z: 940 }
+          - { kit: hookrunner, x: 3200, z: 760, coop: true }
+      - enemies: []
+        formation: { id: rigged-transfer, x: 3000 }
+
+  # The Warning Bench (§19.1, optional): a bounded Brawler and Guard group with a Case Rigger,
+  # then the retired calibration plates, the reference housing and the notes are tagged.
+  - id: vs-warning-bench
+    name: 'The Warning Bench'
+    area: courtyard
+    width: 3360
+    heroX: 600
+    survey:
+      link: yard
+      caps: true
+      cases: []
+    objectives:
+      cases:
+        - {
+            id: bench-plates,
+            outcome: anchor5,
+            optional: true,
+            x: 1500,
+            z: 760,
+            collect: 45,
+            seal: 60,
+            recover: 45,
+          }
+        - {
+            id: bench-housing,
+            outcome: anchor5,
+            optional: true,
+            x: 1900,
+            z: 760,
+            collect: 45,
+            seal: 60,
+            recover: 45,
+          }
+        - {
+            id: bench-notes,
+            outcome: anchor5,
+            optional: true,
+            x: 2300,
+            z: 760,
+            collect: 45,
+            seal: 60,
+            recover: 45,
+          }
+    waves:
+      - enemies:
+          - { kit: salvbrawler, x: 2400, z: 820 }
+          - { kit: eqguard, x: 2600, z: 920 }
+          - { kit: caserigger, x: 2800, z: 860 }
+          - { kit: salvbrawler, x: 2900, z: 760, coop: true }
+
+  # --- Link 3 · Terraced Salvage Market --------------------------------------------------------
+  # E3 Clear the Terraces (§11.1): Sensor C, two decoys, advanced Sensors A and B at the holding
+  # markers; the three groups walk out with Pan Yue once their terrace is free of hostiles.
+  - id: vs-clear-the-terraces
+    name: 'Clear the Terraces'
+    area: fields
+    width: 3840
+    heroX: 500
+    survey:
+      link: market
+      caps: true
+      cases:
+        - { id: case.sensor-c, x: 2700, z: 780, drop: { x: 2800, z: 820 }, exit: 0 }
+        - { id: decoy.market-1, x: 2450, z: 930, drop: { x: 2550, z: 930 }, exit: 0 }
+        - { id: decoy.market-2, x: 3000, z: 930, drop: { x: 3100, z: 930 }, exit: 0 }
+      slots:
+        - { x: 1500, z: 780, drop: { x: 1600, z: 800 }, exit: 0 }
+        - { x: 1800, z: 940, drop: { x: 1900, z: 940 }, exit: 0 }
+      exits:
+        - kind: advance
+          path: [{ x: 3300, z: 860 }, { x: 3780, z: 860 }]
+      market:
+        pan: { x: 700, z: 900 }
+        groups:
+          - group: lower
+            zone: { x: 1300, z: 920, hw: 220, hd: 90 }
+            people:
+              - { who: vendor, x: 1250, z: 920 }
+              - { who: tinker, x: 1350, z: 950 }
+            route: [{ x: 900, z: 960 }, { x: 120, z: 960 }]
+          - group: central
+            zone: { x: 1900, z: 820, hw: 220, hd: 90 }
+            people:
+              - { who: customer, x: 1850, z: 820 }
+              - { who: stall, x: 1950, z: 840 }
+            route: [{ x: 1500, z: 760 }, { x: 120, z: 760 }]
+          - group: upper
+            zone: { x: 2400, z: 720, hw: 220, hd: 60 }
+            people:
+              - { who: porter, x: 2350, z: 720 }
+              - { who: traveller, x: 2450, z: 730 }
+            route: [{ x: 2000, z: 690 }, { x: 120, z: 690 }]
+      property:
+        - { cluster: 1, ledger: market }
+        - { cluster: 2, ledger: market }
+    scenery:
+      items:
+        - { weapon: dried-fruit-seed-bar, x: 1000, z: 960 }
+        - { weapon: mineral-barley-tea, x: 1100, z: 700, maxDifficulty: easy }
+        - { weapon: terrace-vegetable-bun, x: 1200, z: 960, coop: true }
+        - { weapon: surveyor-tripod, x: 950, z: 960, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 1650,
+            z: 700,
+            hw: 70,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 2950,
+            z: 700,
+            hw: 70,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 2,
+          }
+        - {
+            x: 3250,
+            z: 720,
+            hw: 70,
+            hd: 20,
+            h: 110,
+            thresholds: [80, 160, 240],
+            tags: [ring-crate],
+            property: expendable,
+          }
+    waves:
+      - enemies:
+          - { kit: salvbrawler, x: 1900, z: 820 }
+          - { kit: hookrunner, x: 2400, z: 720 }
+          - { kit: decoycarrier, x: 2900, z: 860 }
+          - { kit: eqguard, x: 3100, z: 860, coop: true }
+      - enemies: []
+        formation: { id: decoy-split, x: 2800 }
+
+  # E4 Archive at the Switchback (§11.2): the Hazard-Map Archive, two matching decoys, a Hook
+  # Runner pallet route, Guards, the first Salvage Pry Bar. A genuine exit advances unchanged
+  # to the Incline (a Decoy Carrier's warned Rough Transfer at the edge).
+  - id: vs-archive-switchback
+    name: 'Archive at the Switchback'
+    area: fields
+    width: 3840
+    heroX: 500
+    survey:
+      link: market
+      caps: true
+      cases:
+        - { id: case.hazard-archive, x: 1700, z: 820, drop: { x: 1750, z: 860 }, exit: 0 }
+        - { id: decoy.market-3, x: 2100, z: 940, drop: { x: 2200, z: 940 }, exit: 0 }
+        - { id: decoy.market-4, x: 2400, z: 780, drop: { x: 2500, z: 780 }, exit: 0 }
+      slots:
+        - { x: 1300, z: 800, drop: { x: 1350, z: 820 }, exit: 0 }
+        - { x: 2700, z: 920, drop: { x: 2750, z: 920 }, exit: 0 }
+      drags:
+        - { x: 1850, z: 820, reach: 220, to: { x: 2050, z: 760 } }
+      exits:
+        - kind: advance
+          path: [{ x: 3200, z: 860 }, { x: 3780, z: 860 }]
+          rough: 150
+    scenery:
+      items:
+        - { weapon: salvage-pry-bar, x: 900, z: 900 }
+        - { weapon: terrace-vegetable-bun, x: 1100, z: 700, maxDifficulty: hard }
+        - { weapon: dried-fruit-seed-bar, x: 1200, z: 960, coop: true }
+    waves:
+      - enemies:
+          - { kit: hookrunner, x: 2700, z: 820 }
+          - { kit: eqguard, x: 2900, z: 900 }
+          - { kit: decoycarrier, x: 2500, z: 760 }
+          - { kit: hookrunner, x: 3100, z: 900, coop: true }
+      - enemies: []
+        formation: { id: hooked-route, x: 2900 }
+
+  # --- Link 4 · Cableway Service Incline -------------------------------------------------------
+  # E5 Freight on the Rise (§12.1): the Market-advanced items, three cableway decoys, Carriers,
+  # Hook Runners and Guards. An item below two advances may be carried on to Counterweight
+  # Crossing (`onward`); one arriving at count two lies in the Terminal Recovery Bay.
+  - id: vs-freight-rise
+    name: 'Freight on the Rise'
+    area: fields
+    width: 3840
+    heroX: 500
+    survey:
+      link: incline
+      caps: true
+      bay: { x: 1200, z: 760 }
+      cases:
+        - { id: decoy.incline-1, x: 2100, z: 930, drop: { x: 2200, z: 930 }, exit: 1 }
+        - { id: decoy.incline-2, x: 2400, z: 780, drop: { x: 2500, z: 780 }, exit: 1 }
+        - { id: decoy.incline-3, x: 2700, z: 930, drop: { x: 2800, z: 930 }, exit: 1 }
+      slots:
+        - { x: 1600, z: 860, drop: { x: 1650, z: 880 }, exit: 0 }
+        - { x: 1900, z: 780, drop: { x: 1950, z: 800 }, exit: 0 }
+        - { x: 1450, z: 950, drop: { x: 1500, z: 950 }, exit: 0 }
+        - { x: 2250, z: 860, drop: { x: 2300, z: 880 }, exit: 0 }
+      drags:
+        - { x: 1750, z: 860, reach: 200, to: { x: 1950, z: 820 } }
+      exits:
+        - kind: onward
+          path: [{ x: 3100, z: 860 }, { x: 3780, z: 860 }]
+        - kind: advance
+          path: [{ x: 3100, z: 930 }, { x: 3780, z: 930 }]
+    scenery:
+      # The Bay's cage is solid: its back half, so a hero standing in front reaches the case.
+      surfaces:
+        - { x: 1200, z: 756, hw: 100, hd: 16, h: 200 }
+      items:
+        - { weapon: mineral-barley-tea, x: 900, z: 960 }
+        - { weapon: dried-fruit-seed-bar, x: 1000, z: 700, maxDifficulty: easy }
+        - { weapon: mineral-barley-tea, x: 1050, z: 960, coop: true }
+        - { weapon: surveyor-tripod, x: 800, z: 880, maxDifficulty: medium }
+    waves:
+      - enemies:
+          - { kit: decoycarrier, x: 2500, z: 860 }
+          - { kit: hookrunner, x: 2800, z: 820 }
+          - { kit: eqguard, x: 3000, z: 900 }
+          - { kit: decoycarrier, x: 3100, z: 760, coop: true }
+      - enemies: []
+        formation: { id: counterfeit-screen, x: 3000 }
+
+  # E6 Counterweight Crossing (§12.2): guarded stairs, the outbound cable car (an eligible
+  # item it carries advances to the Station unchanged), tagged obstacle drags and the jib crane.
+  - id: vs-counterweight
+    name: 'Counterweight Crossing'
+    area: fields
+    width: 3840
+    heroX: 500
+    survey:
+      link: incline
+      caps: true
+      bay: { x: 1100, z: 760 }
+      cases: []
+      slots:
+        - { x: 1400, z: 820, drop: { x: 1450, z: 840 }, exit: 0 }
+        - { x: 1700, z: 940, drop: { x: 1750, z: 940 }, exit: 0 }
+        - { x: 1950, z: 780, drop: { x: 2000, z: 800 }, exit: 0 }
+        - { x: 1250, z: 950, drop: { x: 1300, z: 950 }, exit: 0 }
+      drags:
+        - { x: 1550, z: 820, reach: 200, to: { x: 1750, z: 780 } }
+      exits:
+        - kind: cart
+          path: [{ x: 2400, z: 860 }, { x: 2700, z: 820 }]
+      cart: { platform: { x: 2800, z: 820 }, to: { x: 3600, z: 820 }, hw: 120, hd: 60, speed: 3 }
+      crane:
+        control: { x: 800, z: 760 }
+        positions: [{ x: 800, z: 700 }, { x: 1900, z: 860 }, { x: 2400, z: 900 }]
+        radius: 120
+        cargo: 3
+        damage: 60
+    scenery:
+      surfaces:
+        - { x: 1100, z: 756, hw: 100, hd: 16, h: 200 }
+      items:
+        - { weapon: dried-fruit-seed-bar, x: 900, z: 960, maxDifficulty: medium }
+        - { weapon: salvage-pry-bar, x: 1000, z: 900, coop: true, maxDifficulty: medium }
+    waves:
+      - enemies:
+          - { kit: decoycarrier, x: 2200, z: 860 }
+          - { kit: eqguard, x: 2500, z: 940 }
+          - { kit: hookrunner, x: 2700, z: 780 }
+          - { kit: decoycarrier, x: 2900, z: 900, coop: true }
+      - enemies:
+          - { kit: salvbrawler, x: 2900, z: 820 }
+          - { kit: salvbrawler, x: 3100, z: 940 }
+          - { kit: eqguard, x: 3200, z: 780, coop: true }
+
+  # Routes in the Margin (§19.2, optional): the protected-shelf route opens past a ring crate,
+  # a bounded Hook Runner and Guard group, then the three folios in one custody interaction.
+  - id: vs-routes-margin
+    name: 'Routes in the Margin'
+    area: fields
+    width: 3360
+    heroX: 600
+    survey:
+      link: incline
+      caps: true
+      cases: []
+    objectives:
+      cases:
+        - {
+            id: margin-folios,
+            outcome: anchor5,
+            optional: true,
+            x: 2200,
+            z: 760,
+            collect: 60,
+            seal: 90,
+            recover: 60,
+          }
+    scenery:
+      breakables:
+        - {
+            x: 1500,
+            z: 720,
+            hw: 70,
+            hd: 20,
+            h: 110,
+            thresholds: [80, 160, 240],
+            tags: [ring-crate],
+            property: expendable,
+          }
+    waves:
+      - enemies:
+          - { kit: hookrunner, x: 2300, z: 820 }
+          - { kit: eqguard, x: 2500, z: 920 }
+          - { kit: hookrunner, x: 2700, z: 760, coop: true }
+
+  # --- Link 5 · Abandoned Cableway Station -------------------------------------------------------
+  # E7 The Sorting Hall (§14.1): every Incline-advanced item, three station decoys, the Tablet's
+  # tracking signal. A carrier reaching the upper platform records a Station Transfer Incident
+  # (the case waits there: never a loss, never an advance).
+  - id: vs-sorting-hall
+    name: 'The Sorting Hall'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    survey:
+      link: station
+      caps: true
+      cases:
+        - { id: decoy.station-1, x: 2100, z: 930, drop: { x: 2100, z: 930 } }
+        - { id: decoy.station-2, x: 2400, z: 780, drop: { x: 2400, z: 780 } }
+        - { id: decoy.station-3, x: 2700, z: 930, drop: { x: 2700, z: 930 } }
+      slots:
+        - { x: 1300, z: 820, drop: { x: 1350, z: 840 }, exit: 0 }
+        - { x: 1600, z: 940, drop: { x: 1650, z: 940 }, exit: 0 }
+        - { x: 1900, z: 780, drop: { x: 1950, z: 800 }, exit: 0 }
+        - { x: 1150, z: 950, drop: { x: 1200, z: 950 }, exit: 0 }
+      exits:
+        - kind: platform
+          path: [{ x: 2900, z: 760 }, { x: 3400, z: 700 }]
+    scenery:
+      items:
+        - { weapon: salvage-pry-bar, x: 900, z: 900, maxDifficulty: medium }
+    waves:
+      - enemies:
+          - { kit: decoycarrier, x: 2500, z: 860 }
+          - { kit: salvbrawler, x: 2700, z: 820 }
+          - { kit: eqguard, x: 2900, z: 900 }
+          - { kit: salvbrawler, x: 3100, z: 760, coop: true }
+      - enemies: []
+        formation: { id: false-escort, x: 3000 }
+
+  # E8 Seal the Lift (§14.2): the transfer team, the controls, every sensor and map item tagged.
+  # A case reaching the lift cage is Secured in Lift Cage and transfers after the clear with one
+  # retained incident. Every non-Tablet item reaches Council custody before the boss.
+  - id: vs-seal-lift
+    name: 'Seal the Lift'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    survey:
+      link: station
+      caps: true
+      cases: []
+      slots:
+        - { x: 1300, z: 820, drop: { x: 1350, z: 840 }, exit: 0 }
+        - { x: 1600, z: 940, drop: { x: 1650, z: 940 }, exit: 0 }
+        - { x: 1900, z: 780, drop: { x: 1950, z: 800 }, exit: 0 }
+        - { x: 1150, z: 950, drop: { x: 1200, z: 950 }, exit: 0 }
+      exits:
+        - kind: cage
+          path: [{ x: 2900, z: 820 }, { x: 3500, z: 780 }]
+    waves:
+      - enemies:
+          - { kit: decoycarrier, x: 2600, z: 860 }
+          - { kit: hookrunner, x: 2800, z: 780 }
+          - { kit: eqguard, x: 3000, z: 900 }
+          - { kit: decoycarrier, x: 3200, z: 820, coop: true }
+      - enemies:
+          - { kit: salvbrawler, x: 2800, z: 820 }
+          - { kit: eqguard, x: 3100, z: 900 }
+          - { kit: salvbrawler, x: 3000, z: 760, coop: true }
+
+  # Ivo Serrin (§18): Reinforced Inventory, Appraiser's Counter, The Last Cable and Final
+  # Appraisal; no adds. Live custody, Deng Hao's assessment, then the Tablet case is inspected,
+  # marked and tagged at its cradle and Pan Yue takes the five cases.
+  - id: vs-ivo
+    name: 'The Broker at the Lift'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    survey:
+      link: station
+      cradle: { x: 1000, z: 740 }
+      cases:
+        - { id: case.survey-tablet, x: 1000, z: 740, drop: { x: 1000, z: 740 } }
+      lift:
+        gate: { x: 3100, z: 760 }
+        platform: { x: 3300, z: 760 }
+        cage: { x: 3500, z: 760 }
+        back: { x: 2600, z: 820 }
+    scenery:
+      items:
+        - { weapon: survey-crew-lunchbox, x: 800, z: 960 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: ivo, x: 2200, z: 820 }
+
+  # --- M37d Survey Recovery Drill: Break the Broker's Escape (§26) ----------------------------
+  # A training room after the mission's rooms (never a stage beat): Ivo starts The Last Cable at
+  # once with the hero close enough to stop him at the gate or the platform, before the cage.
+  - id: vs-drill-lift
+    name: "Drill: The Broker's Escape"
+    area: courtyard
+    width: 3840
+    heroX: 1900
+    food: stage
+    survey:
+      link: station
+      cradle: { x: 1000, z: 740 }
+      cases:
+        - { id: case.survey-tablet, x: 1000, z: 740, drop: { x: 1000, z: 740 } }
+      lift:
+        gate: { x: 3100, z: 760 }
+        platform: { x: 3300, z: 760 }
+        cage: { x: 3500, z: 760 }
+        back: { x: 2600, z: 820 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: ivo, x: 2200, z: 820, phase: 2 }

@@ -141713,6 +141713,2784 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         }
       }
     }
+  },
+  {
+    "id": "vs-depot",
+    "name": "Depot Exercise",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 0,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 0,
+          "reference": true,
+          "x": 1200,
+          "z": 820,
+          "drop": {
+            "x": 1200,
+            "z": 820
+          },
+          "exit": -1,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 0,
+          "reference": false,
+          "x": 1550,
+          "z": 820,
+          "drop": {
+            "x": 1550,
+            "z": 820
+          },
+          "exit": -1,
+          "haul": -1
+        }
+      ],
+      "slots": [],
+      "containers": [
+        {
+          "kind": "crate",
+          "x": 1900,
+          "z": 780
+        }
+      ],
+      "exits": [],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": false,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-false-consignment",
+    "name": "The False Consignment",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2700,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 2500,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2900,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3100,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2900,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2740,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3120,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3280,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "hookrunner",
+            "x": 3420,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "surveyor-tripod",
+          "x": 800,
+          "z": 760
+        },
+        {
+          "weapon": "surveyor-tripod",
+          "x": 900,
+          "z": 960,
+          "max": 1,
+          "coop": true
+        },
+        {
+          "weapon": "terrace-vegetable-bun",
+          "x": 1200,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 1,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 0,
+          "reference": false,
+          "x": 1600,
+          "z": 820,
+          "drop": {
+            "x": 1700,
+            "z": 860
+          },
+          "exit": 0,
+          "haul": 1
+        },
+        {
+          "kind": "decoy",
+          "index": 1,
+          "reference": false,
+          "x": 1900,
+          "z": 930,
+          "drop": {
+            "x": 2000,
+            "z": 930
+          },
+          "exit": 2,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 2,
+          "reference": false,
+          "x": 2200,
+          "z": 780,
+          "drop": {
+            "x": 2300,
+            "z": 780
+          },
+          "exit": 2,
+          "haul": -1
+        }
+      ],
+      "slots": [],
+      "containers": [
+        {
+          "kind": "crate",
+          "x": 2500,
+          "z": 740
+        }
+      ],
+      "exits": [
+        {
+          "kind": "onward",
+          "path": [
+            {
+              "x": 3000,
+              "z": 860
+            },
+            {
+              "x": 3780,
+              "z": 860
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        },
+        {
+          "kind": "onward",
+          "path": [
+            {
+              "x": 3780,
+              "z": 760
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        },
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 3000,
+              "z": 920
+            },
+            {
+              "x": 3780,
+              "z": 920
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": true,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-shutter-transfer",
+    "name": "Shutter Transfer",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hookrunner",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 3100,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 2500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 3000,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2840,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3240,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 3420,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3560,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "from": "salvbrawler",
+        "to": "caserigger",
+        "minDifficulty": 3,
+        "count": 1
+      }
+    ],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mineral-barley-tea",
+          "x": 1100,
+          "z": 960,
+          "max": 3
+        },
+        {
+          "weapon": "terrace-vegetable-bun",
+          "x": 1250,
+          "z": 700,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 1,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 0,
+          "reference": false,
+          "x": 1300,
+          "z": 820,
+          "drop": {
+            "x": 1400,
+            "z": 860
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "item",
+          "index": 1,
+          "reference": false,
+          "x": 1700,
+          "z": 800,
+          "drop": {
+            "x": 1800,
+            "z": 860
+          },
+          "exit": 0,
+          "haul": 1
+        },
+        {
+          "kind": "decoy",
+          "index": 3,
+          "reference": false,
+          "x": 2000,
+          "z": 930,
+          "drop": {
+            "x": 2100,
+            "z": 930
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 4,
+          "reference": false,
+          "x": 2300,
+          "z": 780,
+          "drop": {
+            "x": 2400,
+            "z": 780
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "slots": [],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 3100,
+              "z": 860
+            },
+            {
+              "x": 3780,
+              "z": 860
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        },
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 3780,
+              "z": 760
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": true,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [
+        {
+          "x": 2700,
+          "z": 690,
+          "hw": 20,
+          "hd": 70,
+          "h": 220,
+          "lever": {
+            "x": 2600,
+            "z": 900
+          },
+          "closed": false
+        }
+      ],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-warning-bench",
+    "name": "The Warning Bench",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "salvbrawler",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2600,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "caserigger",
+            "x": 2800,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 2900,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "bench-plates",
+          "outcome": "anchor5",
+          "optional": true,
+          "x": 1500,
+          "z": 760,
+          "collect": 45,
+          "seal": 60,
+          "recover": 45
+        },
+        {
+          "id": "bench-housing",
+          "outcome": "anchor5",
+          "optional": true,
+          "x": 1900,
+          "z": 760,
+          "collect": 45,
+          "seal": 60,
+          "recover": 45
+        },
+        {
+          "id": "bench-notes",
+          "outcome": "anchor5",
+          "optional": true,
+          "x": 2300,
+          "z": 760,
+          "collect": 45,
+          "seal": 60,
+          "recover": 45
+        }
+      ],
+      "channels": []
+    },
+    "grade": null,
+    "survey": {
+      "link": 1,
+      "cases": [],
+      "slots": [],
+      "containers": [],
+      "exits": [],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": true,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-clear-the-terraces",
+    "name": "Clear the Terraces",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "salvbrawler",
+            "x": 1900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 2400,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 2900,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 3100,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2800,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 3000,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3160,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 3300,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3440,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "dried-fruit-seed-bar",
+          "x": 1000,
+          "z": 960
+        },
+        {
+          "weapon": "mineral-barley-tea",
+          "x": 1100,
+          "z": 700,
+          "max": 0
+        },
+        {
+          "weapon": "terrace-vegetable-bun",
+          "x": 1200,
+          "z": 960,
+          "coop": true
+        },
+        {
+          "weapon": "surveyor-tripod",
+          "x": 950,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1650,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 2950,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 2
+        },
+        {
+          "x": 3250,
+          "z": 720,
+          "hw": 70,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "ring-crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 2,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 2,
+          "reference": false,
+          "x": 2700,
+          "z": 780,
+          "drop": {
+            "x": 2800,
+            "z": 820
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 5,
+          "reference": false,
+          "x": 2450,
+          "z": 930,
+          "drop": {
+            "x": 2550,
+            "z": 930
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 6,
+          "reference": false,
+          "x": 3000,
+          "z": 930,
+          "drop": {
+            "x": 3100,
+            "z": 930
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "slots": [
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1500,
+          "z": 780,
+          "drop": {
+            "x": 1600,
+            "z": 800
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1800,
+          "z": 940,
+          "drop": {
+            "x": 1900,
+            "z": 940
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 3300,
+              "z": 860
+            },
+            {
+              "x": 3780,
+              "z": 860
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": true,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": {
+        "groups": [
+          {
+            "group": 0,
+            "zone": {
+              "x": 1300,
+              "z": 920,
+              "hw": 220,
+              "hd": 90
+            },
+            "people": [
+              {
+                "who": 0,
+                "x": 1250,
+                "z": 920
+              },
+              {
+                "who": 1,
+                "x": 1350,
+                "z": 950
+              }
+            ],
+            "route": [
+              {
+                "x": 900,
+                "z": 960
+              },
+              {
+                "x": 120,
+                "z": 960
+              }
+            ]
+          },
+          {
+            "group": 1,
+            "zone": {
+              "x": 1900,
+              "z": 820,
+              "hw": 220,
+              "hd": 90
+            },
+            "people": [
+              {
+                "who": 2,
+                "x": 1850,
+                "z": 820
+              },
+              {
+                "who": 3,
+                "x": 1950,
+                "z": 840
+              }
+            ],
+            "route": [
+              {
+                "x": 1500,
+                "z": 760
+              },
+              {
+                "x": 120,
+                "z": 760
+              }
+            ]
+          },
+          {
+            "group": 2,
+            "zone": {
+              "x": 2400,
+              "z": 720,
+              "hw": 220,
+              "hd": 60
+            },
+            "people": [
+              {
+                "who": 4,
+                "x": 2350,
+                "z": 720
+              },
+              {
+                "who": 5,
+                "x": 2450,
+                "z": 730
+              }
+            ],
+            "route": [
+              {
+                "x": 2000,
+                "z": 690
+              },
+              {
+                "x": 120,
+                "z": 690
+              }
+            ]
+          }
+        ],
+        "pan": {
+          "x": 700,
+          "z": 900
+        }
+      },
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 1
+        },
+        {
+          "cluster": 2,
+          "ledger": 1
+        }
+      ],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-archive-switchback",
+    "name": "Archive at the Switchback",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hookrunner",
+            "x": 2700,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2900,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 3100,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hookrunner",
+            "x": 2900,
+            "z": 840,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 3160,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 3040,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3320,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 3460,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "salvage-pry-bar",
+          "x": 900,
+          "z": 900
+        },
+        {
+          "weapon": "terrace-vegetable-bun",
+          "x": 1100,
+          "z": 700,
+          "max": 2
+        },
+        {
+          "weapon": "dried-fruit-seed-bar",
+          "x": 1200,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 2,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 3,
+          "reference": false,
+          "x": 1700,
+          "z": 820,
+          "drop": {
+            "x": 1750,
+            "z": 860
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 7,
+          "reference": false,
+          "x": 2100,
+          "z": 940,
+          "drop": {
+            "x": 2200,
+            "z": 940
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 8,
+          "reference": false,
+          "x": 2400,
+          "z": 780,
+          "drop": {
+            "x": 2500,
+            "z": 780
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "slots": [
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1300,
+          "z": 800,
+          "drop": {
+            "x": 1350,
+            "z": 820
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 2700,
+          "z": 920,
+          "drop": {
+            "x": 2750,
+            "z": 920
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 3200,
+              "z": 860
+            },
+            {
+              "x": 3780,
+              "z": 860
+            }
+          ],
+          "rough": 150,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": true,
+      "drags": [
+        {
+          "x": 1850,
+          "z": 820,
+          "reach": 220,
+          "to": {
+            "x": 2050,
+            "z": 760
+          }
+        }
+      ],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-freight-rise",
+    "name": "Freight on the Rise",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2500,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 2800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 3100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 3000,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3200,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2840,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3380,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 3540,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "from": "salvbrawler",
+        "to": "caserigger",
+        "minDifficulty": 3,
+        "count": 1
+      },
+      {
+        "from": "salvbrawler",
+        "to": "forger",
+        "minDifficulty": 4,
+        "count": 2
+      }
+    ],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mineral-barley-tea",
+          "x": 900,
+          "z": 960
+        },
+        {
+          "weapon": "dried-fruit-seed-bar",
+          "x": 1000,
+          "z": 700,
+          "max": 0
+        },
+        {
+          "weapon": "mineral-barley-tea",
+          "x": 1050,
+          "z": 960,
+          "coop": true
+        },
+        {
+          "weapon": "surveyor-tripod",
+          "x": 800,
+          "z": 880,
+          "max": 1
+        }
+      ],
+      "surfaces": [
+        {
+          "x": 1200,
+          "z": 756,
+          "hw": 100,
+          "hd": 16,
+          "h": 200
+        }
+      ],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 3,
+      "cases": [
+        {
+          "kind": "decoy",
+          "index": 9,
+          "reference": false,
+          "x": 2100,
+          "z": 930,
+          "drop": {
+            "x": 2200,
+            "z": 930
+          },
+          "exit": 1,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 10,
+          "reference": false,
+          "x": 2400,
+          "z": 780,
+          "drop": {
+            "x": 2500,
+            "z": 780
+          },
+          "exit": 1,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 11,
+          "reference": false,
+          "x": 2700,
+          "z": 930,
+          "drop": {
+            "x": 2800,
+            "z": 930
+          },
+          "exit": 1,
+          "haul": -1
+        }
+      ],
+      "slots": [
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1600,
+          "z": 860,
+          "drop": {
+            "x": 1650,
+            "z": 880
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1900,
+          "z": 780,
+          "drop": {
+            "x": 1950,
+            "z": 800
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1450,
+          "z": 950,
+          "drop": {
+            "x": 1500,
+            "z": 950
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 2250,
+          "z": 860,
+          "drop": {
+            "x": 2300,
+            "z": 880
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "onward",
+          "path": [
+            {
+              "x": 3100,
+              "z": 860
+            },
+            {
+              "x": 3780,
+              "z": 860
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        },
+        {
+          "kind": "advance",
+          "path": [
+            {
+              "x": 3100,
+              "z": 930
+            },
+            {
+              "x": 3780,
+              "z": 930
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": {
+        "x": 1200,
+        "z": 760
+      },
+      "preset": [],
+      "caps": true,
+      "drags": [
+        {
+          "x": 1750,
+          "z": 860,
+          "reach": 200,
+          "to": {
+            "x": 1950,
+            "z": 820
+          }
+        }
+      ],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-counterweight",
+    "name": "Counterweight Crossing",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2200,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 2700,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 2900,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "salvbrawler",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3100,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 3200,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "dried-fruit-seed-bar",
+          "x": 900,
+          "z": 960,
+          "max": 1
+        },
+        {
+          "weapon": "salvage-pry-bar",
+          "x": 1000,
+          "z": 900,
+          "max": 1,
+          "coop": true
+        }
+      ],
+      "surfaces": [
+        {
+          "x": 1100,
+          "z": 756,
+          "hw": 100,
+          "hd": 16,
+          "h": 200
+        }
+      ],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 3,
+      "cases": [],
+      "slots": [
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1400,
+          "z": 820,
+          "drop": {
+            "x": 1450,
+            "z": 840
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1700,
+          "z": 940,
+          "drop": {
+            "x": 1750,
+            "z": 940
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1950,
+          "z": 780,
+          "drop": {
+            "x": 2000,
+            "z": 800
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1250,
+          "z": 950,
+          "drop": {
+            "x": 1300,
+            "z": 950
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "cart",
+          "path": [
+            {
+              "x": 2400,
+              "z": 860
+            },
+            {
+              "x": 2700,
+              "z": 820
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": {
+        "x": 1100,
+        "z": 760
+      },
+      "preset": [],
+      "caps": true,
+      "drags": [
+        {
+          "x": 1550,
+          "z": 820,
+          "reach": 200,
+          "to": {
+            "x": 1750,
+            "z": 780
+          }
+        }
+      ],
+      "cart": {
+        "platform": {
+          "x": 2800,
+          "z": 820
+        },
+        "to": {
+          "x": 3600,
+          "z": 820
+        },
+        "hw": 120,
+        "hd": 60,
+        "speed": 3
+      },
+      "crane": {
+        "control": {
+          "x": 800,
+          "z": 760
+        },
+        "positions": [
+          {
+            "x": 800,
+            "z": 700
+          },
+          {
+            "x": 1900,
+            "z": 860
+          },
+          {
+            "x": 2400,
+            "z": 900
+          }
+        ],
+        "radius": 120,
+        "cargo": 3,
+        "damage": 60
+      },
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-routes-margin",
+    "name": "Routes in the Margin",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "hookrunner",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2500,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 2700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 720,
+          "hw": 70,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "ring-crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [
+        {
+          "id": "margin-folios",
+          "outcome": "anchor5",
+          "optional": true,
+          "x": 2200,
+          "z": 760,
+          "collect": 60,
+          "seal": 90,
+          "recover": 60
+        }
+      ],
+      "channels": []
+    },
+    "grade": null,
+    "survey": {
+      "link": 3,
+      "cases": [],
+      "slots": [],
+      "containers": [],
+      "exits": [],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": true,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-sorting-hall",
+    "name": "The Sorting Hall",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2500,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 2700,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2900,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 3000,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 2840,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3220,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3380,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "hookrunner",
+            "x": 3520,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "salvage-pry-bar",
+          "x": 900,
+          "z": 900,
+          "max": 1
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 4,
+      "cases": [
+        {
+          "kind": "decoy",
+          "index": 12,
+          "reference": false,
+          "x": 2100,
+          "z": 930,
+          "drop": {
+            "x": 2100,
+            "z": 930
+          },
+          "exit": -1,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 13,
+          "reference": false,
+          "x": 2400,
+          "z": 780,
+          "drop": {
+            "x": 2400,
+            "z": 780
+          },
+          "exit": -1,
+          "haul": -1
+        },
+        {
+          "kind": "decoy",
+          "index": 14,
+          "reference": false,
+          "x": 2700,
+          "z": 930,
+          "drop": {
+            "x": 2700,
+            "z": 930
+          },
+          "exit": -1,
+          "haul": -1
+        }
+      ],
+      "slots": [
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1300,
+          "z": 820,
+          "drop": {
+            "x": 1350,
+            "z": 840
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1600,
+          "z": 940,
+          "drop": {
+            "x": 1650,
+            "z": 940
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1900,
+          "z": 780,
+          "drop": {
+            "x": 1950,
+            "z": 800
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1150,
+          "z": 950,
+          "drop": {
+            "x": 1200,
+            "z": 950
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "platform",
+          "path": [
+            {
+              "x": 2900,
+              "z": 760
+            },
+            {
+              "x": 3400,
+              "z": 700
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": true,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-seal-lift",
+    "name": "Seal the Lift",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "decoycarrier",
+            "x": 2600,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "hookrunner",
+            "x": 2800,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 3000,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "decoycarrier",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "salvbrawler",
+            "x": 2800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eqguard",
+            "x": 3100,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "salvbrawler",
+            "x": 3000,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "survey": {
+      "link": 4,
+      "cases": [],
+      "slots": [
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1300,
+          "z": 820,
+          "drop": {
+            "x": 1350,
+            "z": 840
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1600,
+          "z": 940,
+          "drop": {
+            "x": 1650,
+            "z": 940
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1900,
+          "z": 780,
+          "drop": {
+            "x": 1950,
+            "z": 800
+          },
+          "exit": 0,
+          "haul": -1
+        },
+        {
+          "kind": "slot",
+          "index": -1,
+          "reference": false,
+          "x": 1150,
+          "z": 950,
+          "drop": {
+            "x": 1200,
+            "z": 950
+          },
+          "exit": 0,
+          "haul": -1
+        }
+      ],
+      "containers": [],
+      "exits": [
+        {
+          "kind": "cage",
+          "path": [
+            {
+              "x": 2900,
+              "z": 820
+            },
+            {
+              "x": 3500,
+              "z": 780
+            }
+          ],
+          "rough": 0,
+          "to": null,
+          "then": -1
+        }
+      ],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": true,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": null,
+      "lift": null
+    }
+  },
+  {
+    "id": "vs-ivo",
+    "name": "The Broker at the Lift",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "ivo",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "survey-crew-lunchbox",
+          "x": 800,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "survey": {
+      "link": 4,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 4,
+          "reference": false,
+          "x": 1000,
+          "z": 740,
+          "drop": {
+            "x": 1000,
+            "z": 740
+          },
+          "exit": -1,
+          "haul": -1
+        }
+      ],
+      "slots": [],
+      "containers": [],
+      "exits": [],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": false,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": {
+        "x": 1000,
+        "z": 740
+      },
+      "lift": {
+        "gate": {
+          "x": 3100,
+          "z": 760
+        },
+        "platform": {
+          "x": 3300,
+          "z": 760
+        },
+        "cage": {
+          "x": 3500,
+          "z": 760
+        },
+        "back": {
+          "x": 2600,
+          "z": 820
+        }
+      }
+    }
+  },
+  {
+    "id": "vs-drill-lift",
+    "name": "Drill: The Broker's Escape",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 1900,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "ivo",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "survey": {
+      "link": 4,
+      "cases": [
+        {
+          "kind": "item",
+          "index": 4,
+          "reference": false,
+          "x": 1000,
+          "z": 740,
+          "drop": {
+            "x": 1000,
+            "z": 740
+          },
+          "exit": -1,
+          "haul": -1
+        }
+      ],
+      "slots": [],
+      "containers": [],
+      "exits": [],
+      "pickup": 90,
+      "bay": null,
+      "preset": [],
+      "caps": false,
+      "drags": [],
+      "cart": null,
+      "crane": null,
+      "shutters": [],
+      "market": null,
+      "property": [],
+      "cradle": {
+        "x": 1000,
+        "z": 740
+      },
+      "lift": {
+        "gate": {
+          "x": 3100,
+          "z": 760
+        },
+        "platform": {
+          "x": 3300,
+          "z": 760
+        },
+        "cage": {
+          "x": 3500,
+          "z": 760
+        },
+        "back": {
+          "x": 2600,
+          "z": 820
+        }
+      }
+    }
+  },
+  {
+    "id": "vanishingsurvey.depot",
+    "name": "Depot Exercise",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.false-consignment",
+    "name": "The False Consignment",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.shutter-transfer",
+    "name": "Shutter Transfer",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.warning-bench",
+    "name": "The Warning Bench",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.clear-the-terraces",
+    "name": "Clear the Terraces",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.archive-switchback",
+    "name": "Archive at the Switchback",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.freight-rise",
+    "name": "Freight on the Rise",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.counterweight",
+    "name": "Counterweight Crossing",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.routes-margin",
+    "name": "Routes in the Margin",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.sorting-hall",
+    "name": "The Sorting Hall",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.seal-lift",
+    "name": "Seal the Lift",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "vanishingsurvey.ivo",
+    "name": "The Broker at the Lift",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -147124,6 +149902,504 @@ export const STAGE_DATA: readonly StageDef[] = [
       "pointScale": 1000,
       "branchPoints": 2500
     }
+  },
+  {
+    "id": "vanishingsurvey",
+    "name": "The Vanishing Survey",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "mountain",
+      "river",
+      "wind",
+      "fire"
+    ],
+    "guests": [
+      "lin-lan"
+    ],
+    "timePar": [
+      1860,
+      2280,
+      2580
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "integrity",
+          "measure": "integrity",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "custody",
+          "measure": "recovery",
+          "weight": 20,
+          "allowance": 3
+        },
+        {
+          "id": "care",
+          "measure": "care",
+          "weight": 20,
+          "allowance": 3
+        },
+        {
+          "id": "mastery",
+          "measure": "mastery",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "efficiency",
+          "measure": "efficiency",
+          "weight": 10,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": []
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 1500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [
+      {
+        "id": "depot",
+        "name": "Depot Exercise",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Compare the reference case, the decoy and the crate, then set out",
+        "base": 408,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 395,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "false-consignment",
+        "name": "The False Consignment",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop the carriers, read the cases and tag Sensor A",
+        "base": 409,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 396,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          2
+        ]
+      },
+      {
+        "id": "shutter-transfer",
+        "name": "Shutter Transfer",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Keep the shutters open and tag Sensor B",
+        "base": 410,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 397,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": "warning-bench",
+        "name": "The Warning Bench",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Tag the retired calibration plates, the housing and the notes",
+        "base": 411,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 398,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": {
+          "id": "warning-bench",
+          "name": "The Warning Bench",
+          "artifact": "calibration-bench",
+          "artifactName": "The Calibration Bench",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          4
+        ]
+      },
+      {
+        "id": "clear-the-terraces",
+        "name": "Clear the Terraces",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Clear the three terraces and tag Sensor C",
+        "base": 412,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 399,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          5
+        ]
+      },
+      {
+        "id": "archive-switchback",
+        "name": "Archive at the Switchback",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Tag the Hazard-Map Archive at the switchback",
+        "base": 413,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 400,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          6
+        ]
+      },
+      {
+        "id": "freight-rise",
+        "name": "Freight on the Rise",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Recover the freight on the rise",
+        "base": 414,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 401,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          7
+        ]
+      },
+      {
+        "id": "counterweight",
+        "name": "Counterweight Crossing",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Stop the outbound cable car and tag every case",
+        "base": 415,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 402,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          8,
+          9
+        ]
+      },
+      {
+        "id": "routes-margin",
+        "name": "Routes in the Margin",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Secure the three annotation folios",
+        "base": 416,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 403,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": {
+          "id": "routes-margin",
+          "name": "Routes in the Margin",
+          "artifact": "margin-folios",
+          "artifactName": "The Margin Folios",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          9
+        ]
+      },
+      {
+        "id": "sorting-hall",
+        "name": "The Sorting Hall",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Sort the cases in the hall and tag every genuine one",
+        "base": 417,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 404,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          10
+        ]
+      },
+      {
+        "id": "seal-lift",
+        "name": "Seal the Lift",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Seal the lift and hand every case to the Council",
+        "base": 418,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 405,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          11
+        ]
+      },
+      {
+        "id": "ivo",
+        "name": "The Broker at the Lift",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Take Ivo Serrin into custody alive and tag the Tablet case",
+        "base": 419,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 1300,
+          "z": 860,
+          "text": "Pan Yue signs for the five cases."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 406,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": []
+      }
+    ],
+    "epilogue": [],
+    "branchBonus": 5,
+    "notApplicable": [
+      "STEADYRIDE",
+      "SAFEPASSAGE"
+    ]
   }
 ];
 
@@ -150321,6 +153597,246 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "branch": null,
         "entry": null
       }
+    },
+    {
+      "id": "ach.vanishing-survey.clear",
+      "group": "story",
+      "name": "The Vanishing Survey",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "clear",
+        "content": "curated.vanishing-survey",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.vanishing-survey.warning-bench",
+      "group": "discovery",
+      "name": "The Warning Bench",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branch",
+        "content": "curated.vanishing-survey",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "warning-bench",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.vanishing-survey.routes-margin",
+      "group": "discovery",
+      "name": "Routes in the Margin",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branch",
+        "content": "curated.vanishing-survey",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "routes-margin",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.vanishing-survey.every-route",
+      "group": "discovery",
+      "name": "Every Route Remembered",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branches",
+        "content": "curated.vanishing-survey",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.vanishing-survey.every-case-intact",
+      "group": "stageMastery",
+      "name": "Every Case Intact",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "intact",
+        "content": "curated.vanishing-survey",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.vanishing-survey.no-false-trail",
+      "group": "stageMastery",
+      "name": "No False Trail",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "trail",
+        "content": "curated.vanishing-survey",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.vanishing-survey.market-without-harm",
+      "group": "stageMastery",
+      "name": "Market without Harm",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "market",
+        "content": "curated.vanishing-survey",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.vanishing-survey.last-lift-stopped",
+      "group": "combatTechnique",
+      "name": "The Last Lift Stopped",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "lift",
+        "content": "curated.vanishing-survey",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
     }
   ],
   "academy": [
@@ -153154,6 +156670,280 @@ export const PROGRESSION_DATA: ProgressionDef = {
       ]
     },
     {
+      "id": "academy.vanishing-survey",
+      "name": "Survey Recovery Drill",
+      "credits": false,
+      "guestOnly": false,
+      "opens": {
+        "mission": "curated.vanishing-survey"
+      },
+      "lessons": [
+        {
+          "id": "academy.vanishing-survey.read-case",
+          "course": "resources",
+          "name": "Read the Case",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m37-depot"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "caseVerify"
+          ],
+          "trial": {
+            "goals": [
+              "caseVerify"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "caseVerify"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.vanishing-survey.stop-carrier",
+          "course": "defense",
+          "name": "Stop the Carrier",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m37-carrier"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "caseTag"
+          ],
+          "trial": {
+            "goals": [
+              "caseTag"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "caseTag"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.vanishing-survey.protect-condition",
+          "course": "defense",
+          "name": "Protect the Condition",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m37-hookrunner"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "caseIntact"
+          ],
+          "trial": {
+            "goals": [
+              "caseIntact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "caseIntact"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.vanishing-survey.clear-market",
+          "course": "specialization",
+          "name": "Clear the Market",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m37-market"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "groupClear"
+          ],
+          "trial": {
+            "goals": [
+              "groupClear"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "groupClear"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        },
+        {
+          "id": "academy.vanishing-survey.work-cableway",
+          "course": "resources",
+          "name": "Work the Cableway",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m37-cablecar"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "caseTag"
+          ],
+          "trial": {
+            "goals": [
+              "caseTag"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "caseTag"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.vanishing-survey-after",
+      "name": "Survey Recovery Drill: after the clear",
+      "credits": false,
+      "guestOnly": false,
+      "opens": {
+        "cleared": "curated.vanishing-survey"
+      },
+      "lessons": [
+        {
+          "id": "academy.vanishing-survey.broker-escape",
+          "course": "mastery",
+          "name": "Break the Broker's Escape",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "vs-drill-lift"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "liftStop"
+          ],
+          "trial": {
+            "goals": [
+              "liftStop"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "liftStop"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        }
+      ]
+    },
+    {
       "id": "academy.lin-lan",
       "name": "Lin Lan: the circle",
       "credits": true,
@@ -154828,6 +158618,98 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "kind": "mission",
         "branch": null,
         "mission": "curated.medicine-road"
+      }
+    },
+    {
+      "id": "collection.vanishing-survey-hazard-atlas",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "vs-hazard-atlas",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.vanishing-survey"
+      }
+    },
+    {
+      "id": "collection.vanishing-survey-calibration-bench",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "vs-calibration-bench",
+      "unlock": {
+        "kind": "mission",
+        "branch": "warning-bench",
+        "mission": "curated.vanishing-survey"
+      }
+    },
+    {
+      "id": "collection.vanishing-survey-margin-folios",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "vs-margin-folios",
+      "unlock": {
+        "kind": "mission",
+        "branch": "routes-margin",
+        "mission": "curated.vanishing-survey"
+      }
+    },
+    {
+      "id": "collection.vanishing-survey-atlas-restoration",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "vs-atlas-restoration",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.vanishing-survey",
+        "allBranches": [
+          "warning-bench",
+          "routes-margin"
+        ]
+      }
+    },
+    {
+      "id": "cinema.vanishing-survey.lines-that-protect",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.vanishing-survey.lines-that-protect",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.vanishing-survey"
+      }
+    },
+    {
+      "id": "cinema.vanishing-survey.every-line-restored",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.vanishing-survey.every-line-restored",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.vanishing-survey"
+      }
+    },
+    {
+      "id": "music.vanishing-survey.missing-measure",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.vanishing-survey.missing-measure:depot",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.vanishing-survey"
+      }
+    },
+    {
+      "id": "music.vanishing-survey.brokers-last-lift",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.vanishing-survey.brokers-last-lift:inventory",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "curated.vanishing-survey"
       }
     },
     {
@@ -162259,10 +166141,10 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M37",
+      "status": "available",
+      "milestone": null,
       "arena": null,
-      "stage": null,
+      "stage": "vanishingsurvey",
       "rules": null,
       "lab": false
     },

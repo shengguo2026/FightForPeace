@@ -956,8 +956,11 @@ export interface SurveyExitDef {
   /**
    * `advance` leaves the link (a counted advance); `relocate` moves within it (§9); M37c
    * `cart` ends at the cable car's platform, where the carrier channels the loading (§13).
+   * M37d: `onward` carries the case on to the link's next room (a relocation, no advance);
+   * at the Station, `platform` writes one Station Transfer Incident and `cage` one Secured in
+   * Lift Cage, and the case waits where the path ends (§14).
    */
-  kind: 'advance' | 'relocate' | 'cart';
+  kind: 'advance' | 'relocate' | 'cart' | 'onward' | 'platform' | 'cage';
   /** The carrier's path; its last point is the exit. */
   path: readonly FloorPointDef[];
   /** Frames of the warned Rough Transfer at the path's end (0: none). */
@@ -1465,7 +1468,11 @@ export interface GradeCategoryDef {
     | 'infrastructure'
     | 'emergency'
     | 'discipline'
-    | 'resilience';
+    | 'resilience'
+    // M37d (The Vanishing Survey §22): Integrity, Custody and Recovery, Civilian and Property Care.
+    | 'integrity'
+    | 'recovery'
+    | 'care';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -1665,7 +1672,11 @@ export interface AchievementDef {
       | 'lanes'
       | 'renewal'
       | 'pursuit'
-      | 'reversed';
+      | 'reversed'
+      | 'intact'
+      | 'trail'
+      | 'market'
+      | 'lift';
     content: string | null;
     rank: string | null;
     difficulty: string | null;
@@ -1765,7 +1776,13 @@ export type LessonGoal =
   | 'barrierClear'
   | 'caseRecover'
   | 'repairGuard'
-  | 'safeDismount';
+  | 'safeDismount'
+  // M37d Survey Recovery Drill.
+  | 'caseVerify'
+  | 'caseTag'
+  | 'caseIntact'
+  | 'groupClear'
+  | 'liftStop';
 
 export interface LessonPhaseDef {
   goals: readonly LessonGoal[];
@@ -1824,7 +1841,13 @@ export interface LessonDef {
 
 /** M35b (plan decision 1): when an Academy package opens on a profile. */
 export type PackageOpens =
-  'start' | { stage: string } | { complete: string } | { mission: string } | { hero: string };
+  | 'start'
+  | { stage: string }
+  | { complete: string }
+  | { mission: string }
+  | { hero: string }
+  // M37d: a Curated Mission cleared on the profile (the after-clear lessons).
+  | { cleared: string };
 
 export interface AcademyRouteDef {
   id: string;

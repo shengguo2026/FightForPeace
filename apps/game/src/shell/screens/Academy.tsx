@@ -465,6 +465,12 @@ const GOAL_KEY: Record<LessonGoal, TextId> = {
   caseRecover: 'm35b.goal.caseRecover',
   repairGuard: 'm35b.goal.repairGuard',
   safeDismount: 'm35b.goal.safeDismount',
+  // M37d: the Survey Recovery Drill goals.
+  caseVerify: 'm37d.goal.caseVerify',
+  caseTag: 'm37d.goal.caseTag',
+  caseIntact: 'm37d.goal.caseIntact',
+  groupClear: 'm37d.goal.groupClear',
+  liftStop: 'm37d.goal.liftStop',
 };
 
 const PHASE_KEY: Record<string, TextId> = {

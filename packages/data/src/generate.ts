@@ -2893,7 +2893,16 @@ const SurveyRoom = T.Object(
       T.Array(
         T.Object(
           {
-            kind: T.Union([T.Literal('advance'), T.Literal('relocate'), T.Literal('cart')]),
+            kind: T.Union([
+              T.Literal('advance'),
+              T.Literal('relocate'),
+              T.Literal('cart'),
+              // M37d: on to the next room of the link (a relocation, no advance), and the
+              // Station's upper platform and lift cage (§14: an incident, never an exit).
+              T.Literal('onward'),
+              T.Literal('platform'),
+              T.Literal('cage'),
+            ]),
             path: T.Array(FloorPoint, { minItems: 1, maxItems: 8 }),
             rough: T.Optional(T.Integer({ minimum: 30, maximum: 600 })),
             to: T.Optional(FloorPoint),
@@ -3952,6 +3961,11 @@ export const StageSchema = T.Object(
                 T.Literal('emergency'),
                 T.Literal('discipline'),
                 T.Literal('resilience'),
+                // M37d (The Vanishing Survey §22): Survey Item Integrity, Custody and Recovery
+                // Efficiency and Civilian and Property Care (Mastery and Efficiency as above).
+                T.Literal('integrity'),
+                T.Literal('recovery'),
+                T.Literal('care'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -4674,6 +4688,14 @@ function surveyProblems(a: ArenaYaml): string[] {
     if (e.kind === 'advance' && e.to) out.push(`${a.id}: an advance leaves the room (no to)`);
     if (e.kind === 'advance' && (v.link === 'depot' || v.link === 'station'))
       out.push(`${a.id}: the ${v.link} has no item exit (§9)`);
+    // M37d: only the Station has its upper platform and lift cage; `onward` stays in a link
+    // that has a next room (the Yard and the Incline).
+    if ((e.kind === 'platform' || e.kind === 'cage') && v.link !== 'station')
+      out.push(`${a.id}: only the Station has the ${e.kind} (§14)`);
+    if (e.kind === 'onward' && (v.link === 'depot' || v.link === 'station'))
+      out.push(`${a.id}: the ${v.link} has no next room to carry a case on to`);
+    if (e.kind !== 'relocate' && e.kind !== 'advance' && e.to)
+      out.push(`${a.id}: only a relocation names its slot (to)`);
   }
   if (v.bay && v.link !== 'incline') out.push(`${a.id}: only the Incline holds the Bay (§9)`);
   // M37c: a Rigger's quick-haul names an exit; the cable car needs its platform exit and the
@@ -5758,6 +5780,12 @@ const GOAL_NAMES = [
   'caseRecover',
   'repairGuard',
   'safeDismount',
+  // M37d Survey Recovery Drill goals (Vanishing Survey §26), each read from the room's record.
+  'caseVerify',
+  'caseTag',
+  'caseIntact',
+  'groupClear',
+  'liftStop',
 ] as const;
 const GoalName = T.Union(GOAL_NAMES.map((g) => T.Literal(g)));
 const StageRef = T.String({ pattern: '^stage[0-9]+$' });
@@ -5781,6 +5809,8 @@ const MuseumUnlock = T.Union([
       branch: T.Optional(KitId),
       // M33b: any one of these completed branches (the Reedwater archive: either branch).
       anyBranch: T.Optional(T.Array(KitId, { minItems: 2, maxItems: 4 })),
+      // M37d: every one of these branches completed in one run (the restored Hazard Atlas).
+      allBranches: T.Optional(T.Array(KitId, { minItems: 2, maxItems: 4 })),
     },
     { additionalProperties: false },
   ),
@@ -5969,6 +5999,12 @@ const ProgressionYaml = T.Object(
                   'renewal',
                   'pursuit',
                   'reversed',
+                  // M37d Vanishing Survey rules (spec §23): every genuine item Intact, no wrong
+                  // mark, every market group Cleared without harm, the last lift stopped.
+                  'intact',
+                  'trail',
+                  'market',
+                  'lift',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),
@@ -6051,6 +6087,8 @@ const ProgressionYaml = T.Object(
               T.Object({ complete: StageRef }, { additionalProperties: false }),
               T.Object({ mission: ContentId }, { additionalProperties: false }),
               T.Object({ hero: KitId }, { additionalProperties: false }),
+              // M37d: a Curated Mission cleared on the profile.
+              T.Object({ cleared: ContentId }, { additionalProperties: false }),
             ]),
           ),
           lessons: T.Array(
@@ -6210,15 +6248,16 @@ function unlockOf(u: Static<typeof MuseumUnlock>): {
   allBranches?: string[];
 } {
   if (typeof u === 'string') return { kind: u, branch: null };
-  if ('allBranches' in u)
-    return { kind: 'branch', branch: u.allBranches[0]!, allBranches: [...u.allBranches] };
   if ('mission' in u)
     return {
       kind: 'mission',
       branch: u.branch ?? null,
       mission: u.mission,
       ...(u.anyBranch ? { anyBranch: [...u.anyBranch] } : {}),
+      ...(u.allBranches ? { allBranches: [...u.allBranches] } : {}),
     };
+  if ('allBranches' in u)
+    return { kind: 'branch', branch: u.allBranches[0]!, allBranches: [...u.allBranches] };
   return { kind: 'branch', branch: u.branch };
 }
 

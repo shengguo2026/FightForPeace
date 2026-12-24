@@ -35,6 +35,8 @@ import {
   REEDWATER_ENDING,
   REEDWATER_INTRO,
   MR_ROAD_REACHES_THEM,
+  VS_EVERY_LINE_RESTORED,
+  linesThatProtect,
   beforeTheLongRoad,
   reedwaterBriefSpeaker,
   reedwaterBriefStills,
@@ -49,6 +51,7 @@ import {
 import { stage6Preview } from '../../media/director';
 import { MissionTitleLoop } from './MissionLoop';
 import { Stage6Briefing } from './Stage6Briefing';
+import { VanishingSurveyBriefing } from './VanishingSurveyBriefing';
 import { Cinematic } from '../../media/Cinematic';
 import { MissionSetupScreen, missionName } from './MissionHub';
 import { promptContext } from '../../ui/views';
@@ -545,35 +548,40 @@ export function IntroScreen({ shell }: { shell: Shell }) {
     intro === 'medicineroad' ||
     intro === 'stage4' ||
     intro === 'stage5' ||
-    intro === 'stage6'
+    intro === 'stage6' ||
+    intro === 'vanishingsurvey'
   )
     return (
       <Chapters
         shell={shell}
         defs={
-          intro === 'stage6'
-            ? // M36e: Morning of Renewal, the silent montage before the briefing.
-              [S6_MORNING_OF_RENEWAL]
-            : intro === 'stage5'
-              ? remix
-                ? [S5_REMIX_OPENING]
-                : STAGE5_INTRO
-              : intro === 'stage4'
-                ? STAGE4_INTRO
-                : intro === 'storm'
-                  ? STORM_INTRO
-                  : intro === 'reedwater'
-                    ? REEDWATER_INTRO
-                    : intro === 'medicineroad'
-                      ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
-                        [beforeTheLongRoad(shell.chosenHeroes())]
-                      : intro === 'stage3'
-                        ? STAGE3_INTRO
-                        : STAGE2_INTRO
+          intro === 'vanishingsurvey'
+            ? // M37d: Lines That Protect, the route traced with the selected heroes' lines.
+              [linesThatProtect(shell.chosenHeroes())]
+            : intro === 'stage6'
+              ? // M36e: Morning of Renewal, the silent montage before the briefing.
+                [S6_MORNING_OF_RENEWAL]
+              : intro === 'stage5'
+                ? remix
+                  ? [S5_REMIX_OPENING]
+                  : STAGE5_INTRO
+                : intro === 'stage4'
+                  ? STAGE4_INTRO
+                  : intro === 'storm'
+                    ? STORM_INTRO
+                    : intro === 'reedwater'
+                      ? REEDWATER_INTRO
+                      : intro === 'medicineroad'
+                        ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
+                          [beforeTheLongRoad(shell.chosenHeroes())]
+                        : intro === 'stage3'
+                          ? STAGE3_INTRO
+                          : STAGE2_INTRO
         }
         testId="intro"
         onDone={() => {
           s6MapDone.value = false;
+          vsMapDone.value = false;
           shell.go('briefing');
         }}
       />
@@ -625,28 +633,32 @@ export function EndingScreen({ shell }: { shell: Shell }) {
       state.stage === 'medicineroad' ||
       state.stage === 'stage4' ||
       state.stage === 'stage5' ||
-      state.stage === 'stage6' ? (
+      state.stage === 'stage6' ||
+      state.stage === 'vanishingsurvey' ? (
         <Chapters
           shell={shell}
           defs={
-            state.stage === 'stage6'
-              ? // M36e: Leverage Retained with the record's inserts.
-                [S6_LEVERAGE_RETAINED]
-              : state.stage === 'stage5'
-                ? state.remix
-                  ? [S5_REMIX_ENDING]
-                  : STAGE5_ENDING
-                : state.stage === 'stage4'
-                  ? STAGE4_ENDING
-                  : state.stage === 'storm'
-                    ? STORM_ENDING
-                    : state.stage === 'reedwater'
-                      ? REEDWATER_ENDING
-                      : state.stage === 'medicineroad'
-                        ? [MR_ROAD_REACHES_THEM]
-                        : state.stage === 'stage3'
-                          ? STAGE3_ENDING
-                          : STAGE2_ENDING
+            state.stage === 'vanishingsurvey'
+              ? // M37d: Every Line Restored with the record's inserts.
+                [VS_EVERY_LINE_RESTORED]
+              : state.stage === 'stage6'
+                ? // M36e: Leverage Retained with the record's inserts.
+                  [S6_LEVERAGE_RETAINED]
+                : state.stage === 'stage5'
+                  ? state.remix
+                    ? [S5_REMIX_ENDING]
+                    : STAGE5_ENDING
+                  : state.stage === 'stage4'
+                    ? STAGE4_ENDING
+                    : state.stage === 'storm'
+                      ? STORM_ENDING
+                      : state.stage === 'reedwater'
+                        ? REEDWATER_ENDING
+                        : state.stage === 'medicineroad'
+                          ? [MR_ROAD_REACHES_THEM]
+                          : state.stage === 'stage3'
+                            ? STAGE3_ENDING
+                            : STAGE2_ENDING
           }
           state={state}
           testId="ending"
@@ -671,6 +683,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
 const BRIEF = [1, 2, 3, 4, 5] as const;
 /** The briefing lines of a stage (M21: Stage 2 has its own). */
 function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
+  if (stage === 'vanishingsurvey') return `m37d.brief.${n}` as TextId;
   if (stage === 'stage6') return `m36e.brief.${n}` as TextId;
   if (stage === 'stage5') return `m32b.brief.${n}`;
   if (stage === 'stage4') return `m31b.brief.${n}`;
@@ -732,7 +745,26 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   // map over S6-BRIEF) first, then the briefing panel (loadout, transcript, Guide, cheats).
   if (shell.stagePick.value.stage === 'stage6' && !s6MapDone.value)
     return <Stage6MapScreen onDone={() => (s6MapDone.value = true)} />;
+  // M37d (plan decision 5): The Vanishing Survey opens its depot-office briefing (the
+  // manifest board, the route map and Wen Shuyi's three priorities) first.
+  if (shell.stagePick.value.stage === 'vanishingsurvey' && !vsMapDone.value)
+    return <SurveyBriefingScreen onDone={() => (vsMapDone.value = true)} />;
   return <StageBriefing shell={shell} />;
+}
+
+/** M37d: the survey briefing was shown for this launch. */
+const vsMapDone = signal(false);
+
+function SurveyBriefingScreen({ onDone }: { onDone: () => void }) {
+  useNav(onDone, (e) => {
+    if (e.confirm || e.back) onDone();
+    return true;
+  });
+  return (
+    <Screen testId="vs-briefing-map">
+      <VanishingSurveyBriefing onClose={onDone} />
+    </Screen>
+  );
 }
 
 /** M36e: the Stage 6 map was shown for this launch (a Guide visit does not show it again). */
@@ -789,6 +821,8 @@ function StageBriefing({ shell }: { shell: Shell }) {
   const rw = stage === 'reedwater';
   // M34d: the Medicine Road briefing over the route map (MR-BRIEF), Su Wanqing at dispatch.
   const mr = stage === 'medicineroad';
+  // M37d: the survey briefing over the depot office (VS-BRIEF), Wen Shuyi at the manifest.
+  const vs = stage === 'vanishingsurvey';
   const lin = heroes.includes('lin-lan');
   const bgUrl = s5
     ? ART(STAGE5_BRIEF_STILLS[at]!)
@@ -798,7 +832,9 @@ function StageBriefing({ shell }: { shell: Shell }) {
         ? ART(reedwaterBriefStills(lin)[at]!)
         : mr
           ? ART('mr-brief')
-          : ART(bg);
+          : vs
+            ? ART('vs-brief')
+            : ART(bg);
   return (
     <Screen bg={bgUrl} testId="briefing">
       <div
@@ -812,7 +848,7 @@ function StageBriefing({ shell }: { shell: Shell }) {
           maxWidth: '520px',
           maxHeight: '520px',
           // M33b: Reedwater's briefer is in the backdrop itself.
-          display: rw || mr ? 'none' : undefined,
+          display: rw || mr || vs ? 'none' : undefined,
           backgroundImage: `url(${ART('elder-briefing')})`,
           backgroundSize: '300% 200%',
           backgroundPosition: `${(pose % 3) * 50}% ${Math.floor(pose / 3) * 100}%`,
@@ -864,21 +900,23 @@ function StageBriefing({ shell }: { shell: Shell }) {
             <h3>{t('play.objective')}</h3>
             <p data-testid="briefing-objective">
               {t(
-                storm
-                  ? 'm30.brief.objective'
-                  : rw
-                    ? 'm33b.brief.objective'
-                    : mr
-                      ? 'm34d.brief.objective'
-                      : s5
-                        ? 'm32b.brief.objective'
-                        : stage === 'stage4'
-                          ? 'm31b.brief.objective'
-                          : stage === 'stage3'
-                            ? 'm28.brief.objective'
-                            : stage === 'stage2'
-                              ? 'm21.brief.stage2.objective'
-                              : 'brief.objective',
+                vs
+                  ? ('m37d.brief.objective' as TextId)
+                  : storm
+                    ? 'm30.brief.objective'
+                    : rw
+                      ? 'm33b.brief.objective'
+                      : mr
+                        ? 'm34d.brief.objective'
+                        : s5
+                          ? 'm32b.brief.objective'
+                          : stage === 'stage4'
+                            ? 'm31b.brief.objective'
+                            : stage === 'stage3'
+                              ? 'm28.brief.objective'
+                              : stage === 'stage2'
+                                ? 'm21.brief.stage2.objective'
+                                : 'brief.objective',
               )}
             </p>
             {s5 ? (
@@ -932,6 +970,17 @@ function StageBriefing({ shell }: { shell: Shell }) {
                 testId="briefing-guide-escort"
                 onPress={() => {
                   shell.guideChapter.value = 'escort';
+                  shell.guideFrom.value = 'briefing';
+                  shell.go('guide');
+                }}
+              />
+            ) : null}
+            {vs ? (
+              <Button
+                label={t('guide.survey.title' as TextId)}
+                testId="briefing-guide-survey"
+                onPress={() => {
+                  shell.guideChapter.value = 'survey';
                   shell.guideFrom.value = 'briefing';
                   shell.go('guide');
                 }}

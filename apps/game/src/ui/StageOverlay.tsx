@@ -48,6 +48,7 @@ export function StageHud({ state }: { state: LabState }) {
       {hud.ledgers ? <LedgerStrip l={hud.ledgers} /> : null}
       {hud.medicine ? <MedicineStrip m={hud.medicine} /> : null}
       {hud.stage6 ? <MedicineStrip m={hud.stage6} id="stage6" /> : null}
+      {hud.survey ? <MedicineStrip m={hud.survey} id="survey" /> : null}
       <SoundCaption />
       {hud.remix ? (
         <div

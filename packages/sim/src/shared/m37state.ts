@@ -145,6 +145,13 @@ export const M37Event = {
   LiftStagger: 46,
   LiftBrake: 47,
   Captured: 48,
+  // --- M37d (a: the case, b: the carrier) ---
+  /** Carried on to the link's next room (a within-link relocation, §9). */
+  Onward: 49,
+  /** A Station Transfer Incident at the upper platform (§14.1). */
+  StationTransfer: 50,
+  /** Secured in Lift Cage (§14.2). */
+  LiftCaged: 51,
 } as const;
 
 /** One survey case on the floor (a candidate of the record, or a reference copy). */

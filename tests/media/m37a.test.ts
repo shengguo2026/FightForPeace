@@ -49,7 +49,8 @@ describe('M37a who can play (§34.1, review 28 check 2)', () => {
   const fresh = () => createProfile('Guo', 'en');
 
   test('the four heroes always; Lin Lan only after her unlock; Sheng and Liang never', () => {
-    expect(m.status).toBe('planned');
+    // M37d: the mission launches (status available).
+    expect(m.status).toBe('available');
     const before = missionHeroes(m, 1, guestFacts(fresh())).eligible;
     expect(before).toEqual(['mountain', 'river', 'wind', 'fire']);
     const p = fresh();

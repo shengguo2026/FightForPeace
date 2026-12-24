@@ -138,6 +138,10 @@ const EVENT_WORDS: Partial<Record<number, string>> = {
   [M37Event.LiftStagger]: 'm37c.event.lift-stagger',
   [M37Event.LiftBrake]: 'm37c.event.lift-brake',
   [M37Event.Captured]: 'm37c.event.captured',
+  // M37d: a case carried on to the next room, into the Station, into the lift cage.
+  [M37Event.Onward]: 'm37d.event.onward',
+  [M37Event.StationTransfer]: 'm37d.event.station',
+  [M37Event.LiftCaged]: 'm37d.event.caged',
 };
 
 /** M37c: the warned ring job words (RingJob) over its actor. */

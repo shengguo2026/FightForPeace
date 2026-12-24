@@ -3947,3 +3947,62 @@ Pull the branch again (`git pull origin claude/project-thread-er22xa`, then `pnp
 2. **Brandt, Ivo and the Equipment Guard** keep their earlier fixes (no shield, case or panel after the break).
 3. **Wagon Guard (Stage 5), new art:** in the Lab room ***M32 Trial: Wagon Guard***, break his shield (the small bar under his Health). From then on he never shows the shield again: he stands holding his pole, walks and flees with only the pole, blocks with the pole, and attacks without the shield (the shield bash becomes a two-handed shove with the pole). Hit him, grab him, knock him down and let him get up: no shield in any of these. With the shield still intact, everything looks as before. (Kneeling to surrender still uses his old picture, with the shield lying on the ground beside him.)
 4. **Toll Enforcer (Reedwater), new art:** in the Lab room ***M33 Trial: Toll Enforcer***, break his board shield (the small bar under his Health). From then on he never shows the shield again: he stands with the baton and a raised fist, walks and flees with only the baton, blocks with the baton raised in both hands, and attacks without the shield (an overhead crack, a palm shove instead of the shield shove, a shoulder bash and a low swing), returning to his ready pose after each attack. When he blocks the market stalls (*intimidate*), he holds his palm out instead of the shield. Hit him, grab him, knock him down and let him get up: no shield in any of these, and he wears one orange armband throughout. With the shield still intact, everything looks as before.
+
+## M37d · *The Vanishing Survey* mission (0.37.3)
+
+What's new: *The Vanishing Survey* is playable from the Mission Hub (Curated, after Stage 6). It runs from the Depot exercise through the Yard, the Market, the Incline and the Station to Ivo Serrin at the last lift, with the two optional branches (*The Warning Bench* and *Routes in the Margin*), the Survey Recovery Grade, the Survey Report, eight achievements, the Survey Triangle emblem, the Survey Line Patrol fact and the Keeper of the Safe Routes title, four Museum exhibits, the *Survey Recovery Operations* Guide chapter and the *Survey Recovery Drill* in the Academy. Your M37 test-round findings are part of it: a wrong Genuine or Decoy mark adds 45 seconds and loses *No False Trail*, each lift step Ivo completes lowers the grade, and the Hook Runner, Case Rigger and Equipment Guard fixes hold in every room.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-qe107x
+git pull origin claude/project-thread-qe107x
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` (if Vite prints another port, use that one). The mission needs Stage 6 completed on your profile; for a quick look without that, open `http://localhost:5173/?hublab=stage6` (a temporary Lab profile with Stages 1–6 done). Hold **Interact** means keep the Interact key (J by default) pressed. Your saves are not touched.
+
+### Test steps
+
+1. **Version:** the corner shows 0.37.3.
+2. **Hub:** Missions → Curated → *The Vanishing Survey* is open (after Stage 6) and its page loops the key art. **Play solo** is enabled now.
+3. **Opening:** *Lines That Protect* plays (the emptied rack, the manifest table, the route traced with your hero's line). Skip works.
+4. **Depot-office briefing:** the manifest board shows the five item names, the map the five link names and Wen Shuyi's three priorities, in your language. Click or press confirm: the briefing panel follows with five lines, the objective and a **Survey Recovery Operations** button that opens the new Guide chapter.
+5. **HUD:** in the Depot a strip top right shows Cases (0 of 5 tagged), Condition, Terraces and Last lift. It updates as you play.
+6. **Depot exercise:** inspect the reference copy, the decoy and the crate (hold Interact, then choose Genuine or Decoy). The exit opens only once all three are verified. This room's time is not counted.
+7. **Wrong mark:** in *The False Consignment* mark a decoy Genuine on purpose. The results later show the wrong mark with +45 s, and *No False Trail* is not earned.
+8. **Carriers and exits:** a carrier runs for the room exit with a case; hit him and it drops. A room's exit stays closed while a case is still carried or loose; carry a case on (it waits in the next room) or tag it.
+9. **Shutter Transfer:** the shutter sits on the upper service lane only and never traps enemies behind it; its lever reopens it.
+10. **The Warning Bench** (optional, after the Yard): tag the calibration plates, the housing and the notes. Leaving early is allowed; nothing on the main route needs it.
+11. **Clear the Terraces:** clear all three groups before the ring blocks their route; Pan Yue guides them; the Terraces counter goes to 3 of 3.
+12. **Incline:** the cable car's departure warning, the crane's warned landing ring, *Counterweight Crossing*. **Routes in the Margin** (optional) secures three folios.
+13. **Station:** *The Sorting Hall* and *Seal the Lift*: every non-Tablet case goes to Council Custody before Ivo.
+14. **Ivo:** his four phases. In *The Last Cable* each lift step he completes raises the Last lift counter (escape steps) and lowers the grade; stop him before the cage for *The Last Lift Stopped*. Bring him into custody and tag the Tablet case.
+15. **Ending:** *Every Line Restored* plays with the inserts your run earned (branches, Intact cases).
+16. **Survey Report:** the results show the five grade categories (Survey Item Integrity, Custody and Recovery, Civilian and Property Care, Mastery, Efficiency), each case's custody and condition with its causes, the decoys and wrong marks, the terraces, the three property ledgers, escape pressure, Ivo's custody, both branches, the active time without branch time, and Highlights.
+17. **Rewards:** first clear unlocks the Hazard Atlas in the Museum (Collection, Stage 6 page); each branch its exhibit; both branches in one run *Regional Hazard Atlas Restoration*. Records shows the new achievements with their icons; an A grants the Survey Triangle emblem.
+18. **Cheats:** with any Elder's Secret on, the run is Cheat-Assisted: no grade, Credits, achievements or rewards, but the Museum record still opens. In the Guide's Secrets, STEADYRIDE and SAFEPASSAGE show *Not Applicable* for this mission.
+19. **Continue:** use a continue after a defeat: the run restarts at its last anchor, and the results say *Continued* with no grade.
+20. **Academy:** the Academy shows the *Survey Recovery Drill* with five lessons (Read the Case, Stop the Carrier, Protect the Condition, Clear the Market, Work the Cableway); after a clear, *Break the Broker's Escape* opens. No Credits.
+21. **Pause:** the pause menu's Guide opens on *Survey Recovery Operations*. Suspend Stage is offered in a solo run.
+22. **Co-op:** play with a second hero on the same PC (Num 4 or Start on a second pad): both can inspect, mark, carry and tag; the results add a Team work section.
+23. **Languages:** switch to 简体中文 and Deutsch: the briefing labels, HUD strip, Survey Report, Guide chapter, Academy lessons and achievement names are translated and nothing is cut off.
+24. **Earlier content unchanged:** an M37c Lab room and a Stage 6 run start as before.
+
+Write down anything that does not match a step, and any label that reads wrong.

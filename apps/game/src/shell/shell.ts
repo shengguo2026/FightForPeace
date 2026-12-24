@@ -74,6 +74,7 @@ import {
   reedwaterInserts,
   medicineInsertState,
   stage6InsertState,
+  surveyInsertState,
   settleRun,
   type Settlement,
 } from '@ffp/platform';
@@ -1381,6 +1382,13 @@ export class Shell {
         this.ending.value = {
           stage: 'stage6',
           ...stage6InsertState(results.journey.stage6.inserts),
+        } as StoryState;
+      // M37d: The Vanishing Survey's Every Line Restored plays before the results with the
+      // inserts the run's record earned (`vsInsert.<id>`, Vanishing Survey §28.3).
+      if (!this.net.active && stage.id === 'vanishingsurvey' && results.journey?.survey)
+        this.ending.value = {
+          ...surveyInsertState(results.journey.survey.inserts),
+          stage: 'vanishingsurvey',
         } as StoryState;
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).

@@ -32,6 +32,9 @@ import {
   STAGE6_ROOM_AREA,
   stage6Ambience,
   stage6BeatMusic,
+  VS_ROOM_AREA,
+  vanishingSurveyAmbience,
+  vanishingSurveyBeatMusic,
   CASSIAN_PHASE_STATES,
   REEDWATER_BEAT_LINES,
   ACADEMY_MENU_MUSIC,
@@ -329,6 +332,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'stage5') return beat ? stage5Music(c, beat.id) : null;
   // M36e: Stage 6's *A Village Tested Again* (the M36a cue map, Brandt's phases).
   if (STAGES[run.stage]?.id === 'stage6') return beat ? stage6Music(c, beat.id) : null;
+  // M37d: The Vanishing Survey by beat; Ivo's room follows his phase and his custody.
+  if (STAGES[run.stage]?.id === 'vanishingsurvey')
+    return beat ? vanishingSurveyMusic(c, beat.id) : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;
@@ -422,6 +428,32 @@ export function stage6Music(
   });
 }
 
+/**
+ * M37d: The Vanishing Survey by beat (§29); in Ivo's room his phase (Reinforced Inventory,
+ * Appraiser's Counter, The Last Cable, Final Appraisal) and his custody; the results play
+ * *Every Line Restored*.
+ */
+export function vanishingSurveyMusic(
+  c: MusicContext,
+  beatId: string,
+): { cue: string; state: string } | null {
+  const w = c.world;
+  const boss = w.encounter?.boss;
+  const body = boss ? w.bodies.find((b) => b.id === boss.id) : undefined;
+  const custody = !!w.m37?.record.captured;
+  return vanishingSurveyBeatMusic(beatId, {
+    ...(c.results ? { results: true } : {}),
+    ...(boss && body && beatId === 'ivo' ? { phase: boss.phase } : {}),
+    custody,
+  });
+}
+
+/** M37d: The Vanishing Survey area of the arena the world is in (null: none). */
+export function vanishingSurveyArea(world: World): string | null {
+  const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
+  return arena ? (VS_ROOM_AREA[arena] ?? null) : null;
+}
+
 /** M36e: the Stage 6 area of the arena or corridor the world is in (null: none). */
 export function stage6Area(world: World): string | null {
   const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
@@ -493,6 +525,9 @@ export function ambienceFor(c: MusicContext): string | null {
   // M36e: Stage 6's beds by link.
   const s6 = stage6Area(c.world);
   if (s6) return stage6Ambience(s6);
+  // M37d: The Vanishing Survey's beds by link.
+  const vs = vanishingSurveyArea(c.world);
+  if (vs) return vanishingSurveyAmbience(vs);
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

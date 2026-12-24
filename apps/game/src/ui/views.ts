@@ -75,6 +75,11 @@ import {
   assetCondition,
   stage6Confirming,
   unpackS6Record,
+  unpackVsRecord,
+  VS_ITEMS,
+  VsCustody,
+  ItemCondition,
+  GroupState,
 } from '@ffp/sim';
 import {
   ACTION_NAMES,
@@ -862,6 +867,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     ...stage5LedgerStrip(world),
     ...medicineStrip(world),
     ...stage6Strip(world),
+    ...surveyStrip(world),
   };
   const prev = lab.stage.value;
   if (JSON.stringify(prev) !== JSON.stringify(next)) lab.stage.value = next;
@@ -876,23 +882,25 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'stage6'
-        ? t('m36e.resultsTitle' as TextId)
-        : r.stage === 'medicineroad'
-          ? t('m34d.resultsTitle')
-          : r.stage === 'reedwater'
-            ? t('m33b.resultsTitle')
-            : r.stage === 'stage5'
-              ? t('m32b.resultsTitle')
-              : r.stage === 'stage4'
-                ? t('m31b.resultsTitle')
-                : r.stage === 'storm'
-                  ? t('m30.resultsTitle')
-                  : r.stage === 'stage3'
-                    ? t('m28.resultsTitle')
-                    : stage2
-                      ? t('m20.resultsTitle')
-                      : t('run.resultsTitle'),
+      r.stage === 'vanishingsurvey'
+        ? t('m37d.resultsTitle' as TextId)
+        : r.stage === 'stage6'
+          ? t('m36e.resultsTitle' as TextId)
+          : r.stage === 'medicineroad'
+            ? t('m34d.resultsTitle')
+            : r.stage === 'reedwater'
+              ? t('m33b.resultsTitle')
+              : r.stage === 'stage5'
+                ? t('m32b.resultsTitle')
+                : r.stage === 'stage4'
+                  ? t('m31b.resultsTitle')
+                  : r.stage === 'storm'
+                    ? t('m30.resultsTitle')
+                    : r.stage === 'stage3'
+                      ? t('m28.resultsTitle')
+                      : stage2
+                        ? t('m20.resultsTitle')
+                        : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
@@ -901,21 +909,23 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
       // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
       label:
-        r.stage === 'stage6'
-          ? dt(`m36e.grade.${g.id}`, g.id)
-          : r.stage === 'medicineroad'
-            ? dt(`m34d.grade.${g.id}`, g.id)
-            : r.stage === 'reedwater'
-              ? dt(`m33b.grade.${g.id}`, g.id)
-              : r.stage === 'stage5'
-                ? dt(`m32b.grade.${g.id}`, g.id)
-                : r.stage === 'stage4'
-                  ? dt(`m31b.grade.${g.id}`, g.id)
-                  : r.stage === 'storm'
-                    ? dt(`m30.grade.${g.id}`, g.id)
-                    : r.stage === 'stage3'
-                      ? dt(`m28.grade.${g.id}`, g.id)
-                      : dt(`grade.${g.id}`, g.id),
+        r.stage === 'vanishingsurvey'
+          ? dt(`m37d.grade.${g.id}`, g.id)
+          : r.stage === 'stage6'
+            ? dt(`m36e.grade.${g.id}`, g.id)
+            : r.stage === 'medicineroad'
+              ? dt(`m34d.grade.${g.id}`, g.id)
+              : r.stage === 'reedwater'
+                ? dt(`m33b.grade.${g.id}`, g.id)
+                : r.stage === 'stage5'
+                  ? dt(`m32b.grade.${g.id}`, g.id)
+                  : r.stage === 'stage4'
+                    ? dt(`m31b.grade.${g.id}`, g.id)
+                    : r.stage === 'storm'
+                      ? dt(`m30.grade.${g.id}`, g.id)
+                      : r.stage === 'stage3'
+                        ? dt(`m28.grade.${g.id}`, g.id)
+                        : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
@@ -930,6 +940,11 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     (r.journey.stage6.integrity === 'cheat' || r.journey.stage6.integrity === 'party')
       ? { rankNote: t(`m36e.integrity.${r.journey.stage6.integrity}` as TextId) }
       : {}),
+    ...(r.journey?.survey && r.journey.survey.integrity !== 'standard'
+      ? { rankNote: t(`m37d.integrity.${r.journey.survey.integrity}` as TextId) }
+      : r.journey?.survey && !r.journey.survey.valid
+        ? { rankNote: t('m37d.invalid' as TextId) }
+        : {}),
     points: r.points,
     capped: r.capped ? dt(`grade.${r.capped}`, r.capped) : null,
     score: r.score,
@@ -943,36 +958,40 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'stage6'
-        ? t('m36e.closingLine' as TextId)
-        : r.stage === 'medicineroad'
-          ? t('m34d.closingLine')
-          : r.stage === 'reedwater'
-            ? t('m33b.closingLine')
-            : r.stage === 'stage5'
-              ? t('m32b.closingLine')
-              : r.stage === 'stage4'
-                ? t('m31b.closingLine')
-                : r.stage === 'storm'
-                  ? t('m30.sponsorHook')
-                  : r.stage === 'stage3'
-                    ? t('m28.sponsorHook')
-                    : stage2
-                      ? t('m20.sponsorHook')
-                      : t('run.sponsorHook'),
+      r.stage === 'vanishingsurvey'
+        ? t('m37d.closingLine' as TextId)
+        : r.stage === 'stage6'
+          ? t('m36e.closingLine' as TextId)
+          : r.stage === 'medicineroad'
+            ? t('m34d.closingLine')
+            : r.stage === 'reedwater'
+              ? t('m33b.closingLine')
+              : r.stage === 'stage5'
+                ? t('m32b.closingLine')
+                : r.stage === 'stage4'
+                  ? t('m31b.closingLine')
+                  : r.stage === 'storm'
+                    ? t('m30.sponsorHook')
+                    : r.stage === 'stage3'
+                      ? t('m28.sponsorHook')
+                      : stage2
+                        ? t('m20.sponsorHook')
+                        : t('run.sponsorHook'),
     ],
     sections:
-      r.stage === 'stage6'
-        ? stage6Sections(r)
-        : r.stage === 'medicineroad'
-          ? medicineSections(r)
-          : r.stage === 'reedwater'
-            ? reedwaterSections(r)
-            : r.stage === 'stage5'
-              ? stage5Sections(r)
-              : r.stage === 'stage4'
-                ? stage4Sections(r)
-                : stage2Sections(r),
+      r.stage === 'vanishingsurvey'
+        ? surveySections(r)
+        : r.stage === 'stage6'
+          ? stage6Sections(r)
+          : r.stage === 'medicineroad'
+            ? medicineSections(r)
+            : r.stage === 'reedwater'
+              ? reedwaterSections(r)
+              : r.stage === 'stage5'
+                ? stage5Sections(r)
+                : r.stage === 'stage4'
+                  ? stage4Sections(r)
+                  : stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
     epilogueIds: [...r.epilogue],
   };
@@ -1583,7 +1602,8 @@ function stage2Lines(r: StageResults): string[] {
     r.stage === 'stage5' ||
     r.stage === 'reedwater' ||
     r.stage === 'medicineroad' ||
-    r.stage === 'stage6'
+    r.stage === 'stage6' ||
+    r.stage === 'vanishingsurvey'
   )
     return [];
   if (r.journey && r.stage === 'storm') return stormLines(r);
@@ -1932,4 +1952,147 @@ function stage6Strip(world: World): Pick<StageHudView, 'stage6'> {
   });
   const text = icons.map((i) => `${i.name}: ${i.state}`).join('. ');
   return { stage6: { icons, text } };
+}
+
+/**
+ * M37d (Vanishing Survey §22, §20): the Survey Report. Every genuine item's custody, condition
+ * and causes; the decoys and the wrong marks with their time debits; the terraces, the
+ * property ledgers, Ivo's escape pressure; each player's work (no winner) and the Highlights.
+ */
+function surveySections(r: StageResults): { title: string; lines: string[] }[] {
+  const v = r.journey?.survey;
+  if (!v) return [];
+  const report = v.items.map((i) =>
+    t('m37d.itemLine' as TextId, {
+      name: dt(`vs.item.${i.id.replace(/^case\./, '')}`, i.id),
+      custody: dt(`vs.custody.${i.custody}`, i.custody),
+      condition: dt(`vs.condition.${i.condition}`, i.condition),
+      causes: i.causes.length
+        ? i.causes.map((c) => dt(`m37d.cause.${c}`, c)).join(', ')
+        : t('m37d.noCause' as TextId),
+    }),
+  );
+  report.push(
+    t('m37d.decoyLine' as TextId, {
+      n: v.decoysIdentified,
+      of: v.decoys.length,
+      wrong: v.wrongMarks,
+      seconds: v.debitSeconds,
+    }),
+  );
+  const duty: string[] = [
+    ...v.groups.map((g) =>
+      t('m37d.groupLine' as TextId, {
+        name: dt(`m37d.group.${g.id}`, g.id),
+        state: t(
+          (g.disrupted
+            ? 'vs.group.disrupted'
+            : g.cleared
+              ? 'vs.group.cleared'
+              : 'vs.group.occupied') as TextId,
+        ),
+      }),
+    ),
+    ...v.property.map((p) =>
+      t('m37d.propertyLine' as TextId, {
+        name: dt(`m37d.property.${p.id}`, p.id),
+        state: dt(`vs.property.${p.state}`, p.state),
+      }),
+    ),
+    t('m37d.escapeLine' as TextId, { n: v.escape }),
+    t(v.captured ? 'm37d.ivo.custody' : 'm37d.ivo.open'),
+    t(v.branches[0] ? 'm37d.branch.bench.done' : 'm37d.branch.bench.open'),
+    t(v.branches[1] ? 'm37d.branch.margin.done' : 'm37d.branch.margin.open'),
+    t('m37d.timeLine' as TextId, {
+      time: clock(v.seconds * 60),
+      branch: clock(v.branchSeconds * 60),
+    }),
+    ...v.causes.map((c) => t('m37d.capLine' as TextId, { cause: dt(`grade.${c}`, c) })),
+  ];
+  if (v.branchPoints > 0) duty.push(t('m37d.bonusLine' as TextId, { n: v.branchPoints }));
+  duty.push(t(`m37d.integrity.${v.integrity}` as TextId));
+  const out = [
+    { title: t('m37d.section.report' as TextId), lines: report },
+    { title: t('m37d.section.duty' as TextId), lines: duty },
+  ];
+  if (v.players > 1)
+    out.push({
+      title: t('m37d.section.team' as TextId),
+      lines: v.work.slice(0, v.players).map((w, slot) =>
+        t('m37d.workLine' as TextId, {
+          n: slot + 1,
+          inspected: w.inspected,
+          marked: w.marked,
+          tagged: w.tagged,
+        }),
+      ),
+    });
+  out.push({
+    title: t('m37d.section.highlights' as TextId),
+    lines:
+      v.highlights.length > 0
+        ? v.highlights.map((h) => t(`m34d.highlight.${h.family}` as TextId))
+        : [t('m34d.highlight.none')],
+  });
+  return out;
+}
+
+/**
+ * M37d (Vanishing Survey §20): the survey strip from the UI-VS icon sheets (3 × 2 cells):
+ * the genuine items' custody, their condition, the market terraces and Ivo's lift, each with
+ * its name and state, and the sentence for a screen reader.
+ */
+function surveyStrip(world: World): Pick<StageHudView, 'survey'> {
+  const run = world.run;
+  const j = run?.journey;
+  if (!run || !j?.vs || !j.vsr || STAGES[run.stage]?.id !== 'vanishingsurvey') return {};
+  const rec = world.m37?.record ?? unpackVsRecord(j.vs);
+  const tagged = rec.items.filter(
+    (i) => i.custody === VsCustody.Tagged || i.custody === VsCustody.Council,
+  ).length;
+  const carried = rec.items.some((i) => i.custody === VsCustody.Carried);
+  const worst = Math.max(0, ...rec.items.map((i) => i.condition));
+  const cleared = rec.groups.filter((g) => g.state === GroupState.Cleared).length;
+  const disrupted = rec.groups.some((g) => g.disrupted && g.state !== GroupState.Cleared);
+  const moving = rec.groups.some((g) => g.state === GroupState.Evacuating);
+  const icons = [
+    {
+      id: 'items',
+      sheet: 'icons-vs-custody',
+      col: tagged === VS_ITEMS.length ? 1 : carried ? 0 : 2,
+      row: tagged === VS_ITEMS.length ? 1 : 0,
+      name: t('m37d.hud.items' as TextId),
+      state: t('m37d.hud.itemsState' as TextId, { n: tagged, of: VS_ITEMS.length }),
+    },
+    {
+      id: 'condition',
+      sheet: 'icons-vs-condition',
+      col: worst,
+      row: 0,
+      name: t('m37d.hud.condition' as TextId),
+      state: t(
+        `vs.condition.${worst === ItemCondition.Damaged ? 'damaged' : worst === ItemCondition.Scuffed ? 'scuffed' : 'intact'}` as TextId,
+      ),
+    },
+    {
+      id: 'market',
+      sheet: 'icons-vs-civic',
+      col: disrupted ? 0 : moving ? 1 : 0,
+      row: disrupted ? 1 : 0,
+      name: t('m37d.hud.market' as TextId),
+      state: t('m37d.hud.marketState' as TextId, { n: cleared, of: rec.groups.length }),
+    },
+    {
+      id: 'lift',
+      sheet: 'icons-vs-machine',
+      col: 2,
+      row: 1,
+      name: t('m37d.hud.lift' as TextId),
+      state: rec.captured
+        ? t('m37d.ivo.custody' as TextId)
+        : t('m37d.hud.liftState' as TextId, { n: rec.escape }),
+    },
+  ];
+  const text = icons.map((i) => `${i.name}: ${i.state}`).join('. ');
+  return { survey: { icons, text } };
 }

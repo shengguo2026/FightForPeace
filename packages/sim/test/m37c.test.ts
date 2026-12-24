@@ -144,7 +144,7 @@ const boss = (w: World) => w.bodies.find((b) => b.id === w.encounter!.boss!.id)!
 
 describe('M37c data', () => {
   test('rules m37c; the rooms append after M37b in order; six roles and Ivo', () => {
-    expect(RULES_VERSION).toBe('m37c');
+    expect(RULES_VERSION).toBe('m37d');
     const ids = ARENAS.map((a) => a.id);
     const first = ids.indexOf('lab-m37-brawler');
     expect(first).toBeGreaterThan(ids.indexOf('lab-m37-tools'));

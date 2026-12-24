@@ -1,0 +1,217 @@
+# M37d · *The Vanishing Survey* (Curated Mission `curated.vanishing-survey`; Vanishing Survey
+# spec 1.1 §5–§28, plan docs/superpowers/plans/2026-12-23-m37d-vanishing-survey-mission.md).
+# Five links, eight mandatory encounters and Ivo Serrin, two optional branches; twelve beats.
+#
+#   1 Cuiling Regional Civil-Works   Depot Exercise (the safe, untimed identification
+#     Depot                          exercise; its time is not active time)
+#   2 Tram Maintenance Yard          E1 The False Consignment (CP Depot Departure), E2 Shutter
+#                                    Transfer, optional The Warning Bench
+#   3 Terraced Salvage Market        E3 Clear the Terraces (CP Yard Cleared), E4 Archive at the
+#                                    Switchback
+#   4 Cableway Service Incline       E5 Freight on the Rise (CP Market Cleared), E6 Counterweight
+#                                    Crossing, optional Routes in the Margin
+#   5 Abandoned Cableway Station     E7 The Sorting Hall (CP Incline Cleared), E8 Seal the Lift,
+#                                    Ivo Serrin (CP Station Sealed: he restarts Phase 1 from its
+#                                    exact resources; no mid-boss checkpoint)
+#
+# A checkpoint named after a link is taken as the heroes leave it (the next beat's start). A
+# branch beat takes its link's anchor too, so a defeat there never sends the heroes back a
+# whole link. The branches are optional exit lanes (the upper half of the floor) and reconnect
+# at the next mandatory beat; their time is compensated (not active time, §19).
+#
+# The mission record (`RunSurvey`, M37a) is the authority across beats (§21): a restore never
+# improves, rerolls, erases, replenishes, duplicates, reverses or reopens anything in it.
+# Loaded after the M37 Lab rooms (`STAGES_AFTER_M36`; arena indices are encoded, lesson G1).
+id: vanishingsurvey
+name: 'The Vanishing Survey'
+roster: [mountain, river, wind, fire]
+guests: [lin-lan]
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds without the Depot exercise and branch time (first clear 35–43 minutes);
+# the grade reads VANISHING_SURVEY.grade.timePar, the same values.
+timePar: [1860, 2280, 2580]
+# §22, M37a: the 100-point Survey Recovery Grade on the mission record (vanishingsurvey.yaml
+# `grade`): Survey Item Integrity 25, Custody and Recovery Efficiency 20, Civilian and Property
+# Care 20, Combat and Nonlethal Mastery 25, Resource and Active-Time Efficiency 10. The caps of
+# §22 are the record's. Cheat-Assisted, Continued and Party Changed runs get no grade (§21).
+grade:
+  categories:
+    - { id: integrity, measure: integrity, weight: 25 }
+    - { id: custody, measure: recovery, weight: 20 }
+    - { id: care, measure: care, weight: 20 }
+    - { id: mastery, measure: mastery, weight: 25 }
+    - { id: efficiency, measure: efficiency, weight: 10 }
+  ranks: { S: 90, A: 75, B: 60 }
+  cheat: none
+# Each completed branch: five leaderboard points beside the grade (never in the rank, §22).
+branchBonus: 5
+# §27: STEADYRIDE and SAFEPASSAGE have nothing to act on here.
+notApplicable: [STEADYRIDE, SAFEPASSAGE]
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 1500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+beats:
+  # --- Link 1 · Cuiling Regional Civil-Works Depot ----------------------------------------
+  - id: depot
+    name: 'Depot Exercise'
+    area: courtyard
+    width: 3200
+    heroX: 500
+    segment: 1
+    arena: vs-depot
+    objective: 'Compare the reference case, the decoy and the crate, then set out'
+
+  # --- Link 2 · Tram Maintenance Yard -------------------------------------------------------
+  - id: false-consignment
+    name: 'The False Consignment'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    segment: 2
+    checkpoint: true
+    arena: vs-false-consignment
+    objective: 'Stop the carriers, read the cases and tag Sensor A'
+
+  - id: shutter-transfer
+    name: 'Shutter Transfer'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    segment: 2
+    arena: vs-shutter-transfer
+    objective: 'Keep the shutters open and tag Sensor B'
+    next: [warning-bench, clear-the-terraces]
+
+  - id: warning-bench
+    name: 'The Warning Bench'
+    area: courtyard
+    width: 3360
+    heroX: 600
+    segment: 2
+    checkpoint: true
+    arena: vs-warning-bench
+    objective: 'Tag the retired calibration plates, the housing and the notes'
+    branch:
+      id: warning-bench
+      name: 'The Warning Bench'
+      artifact: calibration-bench
+      artifactName: 'The Calibration Bench'
+    next: [clear-the-terraces]
+
+  # --- Link 3 · Terraced Salvage Market -------------------------------------------------------
+  - id: clear-the-terraces
+    name: 'Clear the Terraces'
+    area: fields
+    width: 3840
+    heroX: 500
+    segment: 3
+    checkpoint: true
+    arena: vs-clear-the-terraces
+    objective: 'Clear the three terraces and tag Sensor C'
+
+  - id: archive-switchback
+    name: 'Archive at the Switchback'
+    area: fields
+    width: 3840
+    heroX: 500
+    segment: 3
+    arena: vs-archive-switchback
+    objective: 'Tag the Hazard-Map Archive at the switchback'
+
+  # --- Link 4 · Cableway Service Incline ------------------------------------------------------
+  - id: freight-rise
+    name: 'Freight on the Rise'
+    area: fields
+    width: 3840
+    heroX: 500
+    segment: 4
+    checkpoint: true
+    arena: vs-freight-rise
+    objective: 'Recover the freight on the rise'
+
+  - id: counterweight
+    name: 'Counterweight Crossing'
+    area: fields
+    width: 3840
+    heroX: 500
+    segment: 4
+    arena: vs-counterweight
+    objective: 'Stop the outbound cable car and tag every case'
+    next: [routes-margin, sorting-hall]
+
+  - id: routes-margin
+    name: 'Routes in the Margin'
+    area: fields
+    width: 3360
+    heroX: 600
+    segment: 4
+    checkpoint: true
+    arena: vs-routes-margin
+    objective: 'Secure the three annotation folios'
+    branch:
+      id: routes-margin
+      name: 'Routes in the Margin'
+      artifact: margin-folios
+      artifactName: 'The Margin Folios'
+    next: [sorting-hall]
+
+  # --- Link 5 · Abandoned Cableway Station ----------------------------------------------------
+  - id: sorting-hall
+    name: 'The Sorting Hall'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    segment: 5
+    checkpoint: true
+    arena: vs-sorting-hall
+    objective: 'Sort the cases in the hall and tag every genuine one'
+
+  - id: seal-lift
+    name: 'Seal the Lift'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    segment: 5
+    arena: vs-seal-lift
+    objective: 'Seal the lift and hand every case to the Council'
+
+  - id: ivo
+    name: 'The Broker at the Lift'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    segment: 5
+    checkpoint: true
+    arena: vs-ivo
+    objective: 'Take Ivo Serrin into custody alive and tag the Tablet case'
+    # Appears once Ivo is in custody and the Tablet case is tagged; examining it ends the mission.
+    evidence:
+      x: 1300
+      z: 860
+      text: 'Pan Yue signs for the five cases.'

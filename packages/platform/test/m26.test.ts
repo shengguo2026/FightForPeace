@@ -167,7 +167,8 @@ test('hero eligibility: fixed participants, a pool, any unique hero', () => {
       pkg('curated.vanishing-survey'),
       1,
     ),
-  ).toBe('notInstalled');
+    // M37d installs The Vanishing Survey.
+  ).toBeNull();
   // M34d installs The Medicine Road.
   expect(
     launchBlock(

@@ -161,6 +161,8 @@ export class ArenaView {
         !l.id.startsWith('bg.medicineroad.') &&
         // M36e: Stage 6's B10 areas.
         !l.id.startsWith('bg.stage6.') &&
+        // M37d: The Vanishing Survey's places.
+        !l.id.startsWith('bg.vanishing-survey.') &&
         // M35a: the training yard loads with the Academy (artPlan YARD_AREA).
         !l.id.startsWith('bg.academy.')
       )

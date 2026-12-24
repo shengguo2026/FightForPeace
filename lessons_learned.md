@@ -1261,3 +1261,23 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** Ivo's pry bar attacks showed the guard stance through startup and recovery and the strike cell only for its four active frames, so the hit seemed to land while he did nothing.
 - **Fix:** the strike cell shows from mid-startup to mid-recovery.
 - **Rule:** when a kit has one cell per strike, split startup and recovery between the ready cell and the strike cell.
+
+## AP · Found while assembling *The Vanishing Survey* (M37d)
+
+### AP1 · A blocking prop on an enemy route traps the fight behind it
+
+- **What happened:** in *Shutter Transfer* the shutter crossed the carriers' route. The ring closed it with enemies still on the far side; they hit the hero through it and the bot (and a player) could not reach them. The stage sweep stalled there in every configuration.
+- **Fix:** the shutter moved to the upper service lane only, off every carrier route; its lever stays in reach.
+- **Rule:** a closable barrier never sits on a route an enemy uses to reach a hero or an exit; check a barrier's line against every waypoint of the room's carriers.
+
+### AP2 · A room exit that waits on objects needs a rule for each object state
+
+- **What happened:** the first exit rule waited on "every case tagged", which blocked the room whenever a carrier had already taken a case on to the next link (the case was neither here nor tagged).
+- **Fix:** the exit waits only for no case Carried or loose in this room; a case that will meet the heroes in the next room of the same link (`waitsIn`) counts as settled.
+- **Rule:** write an exit condition per object state (here, carried, dropped, ahead, tagged, Council) and prove each with a test before the sweep.
+
+### AP3 · An after-clear package needs its own gate
+
+- **What happened:** the Academy package gates knew a stage reached or completed and a mission open, but not a mission cleared; *Break the Broker's Escape* would have opened with the mission instead of after it.
+- **Fix:** a `cleared: <mission>` gate reads the profile's clear record.
+- **Rule:** when the spec says "after a clear", gate on the clear record, never on access.

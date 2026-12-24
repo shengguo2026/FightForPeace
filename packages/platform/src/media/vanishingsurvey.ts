@@ -378,3 +378,93 @@ export function vanishingSurveyMediaIds(): string[] {
   );
   return [...new Set([...shots, 'story.vanishing-survey.brief', VS_F01.still])];
 }
+
+// --- M37d: the route's places, music by beat and ambience by link ------------------------------
+
+/**
+ * The backdrop area of each Vanishing Survey arena and of the M37 Lab rooms of the same places
+ * (`bg.vanishing-survey.<area>.<layer>`, imported by tools/art/import_vanishingsurvey_m37d.py
+ * from environments/vanishingsurvey).
+ */
+export const VS_ROOM_AREA: Readonly<Record<string, string>> = {
+  'vs-depot': 'depot',
+  'vs-false-consignment': 'yard',
+  'vs-shutter-transfer': 'yard',
+  'vs-warning-bench': 'bench',
+  'vs-clear-the-terraces': 'market',
+  'vs-archive-switchback': 'switchback',
+  'vs-freight-rise': 'incline',
+  'vs-counterweight': 'incline',
+  'vs-routes-margin': 'margin',
+  'vs-sorting-hall': 'station',
+  'vs-seal-lift': 'station',
+  'vs-ivo': 'lift',
+  // M37d: the Survey Recovery Drill's lift room.
+  'vs-drill-lift': 'lift',
+  // The M37 Lab rooms of the same places.
+  'lab-m37-depot': 'depot',
+  'lab-m37-market': 'market',
+  'lab-m37-property': 'market',
+  'lab-m37-cablecar': 'incline',
+  'lab-m37-crane': 'incline',
+  'lab-m37-ivo-1': 'lift',
+  'lab-m37-ivo-2': 'lift',
+  'lab-m37-ivo-3': 'lift',
+  'lab-m37-ivo': 'lift',
+};
+
+/** Every backdrop layer id the route draws (the manifest test). */
+export function vanishingSurveyLayerIds(): string[] {
+  const areas = [...new Set(Object.values(VS_ROOM_AREA))];
+  return areas.flatMap((a) =>
+    ['far', 'mid', 'floor', 'fg'].map((x) => `bg.vanishing-survey.${a}.${x}`),
+  );
+}
+
+/** The ambience bed of an area (each place rides with its link's bed, VS-25). */
+export function vanishingSurveyAmbience(area: string | undefined): string | null {
+  const link: Record<string, string> = {
+    depot: 'depot',
+    yard: 'yard',
+    bench: 'yard',
+    market: 'market',
+    switchback: 'market',
+    incline: 'incline',
+    margin: 'incline',
+    station: 'station',
+    lift: 'station',
+  };
+  const l = area ? link[area] : undefined;
+  return l ? (VANISHING_SURVEY_AMBIENCE[l] ?? null) : null;
+}
+
+/** §29's cue map by beat (explore and fight share the part; Ivo's room follows his phase). */
+export const VS_BEAT_MUSIC: Readonly<Record<string, { cue: string; state: string }>> = {
+  depot: { cue: 'mus.vanishing-survey.missing-measure', state: 'depot' },
+  'false-consignment': { cue: 'mus.vanishing-survey.false-consignment', state: 'yard' },
+  'shutter-transfer': { cue: 'mus.vanishing-survey.false-consignment', state: 'yard' },
+  'warning-bench': { cue: 'mus.vanishing-survey.false-consignment', state: 'yard' },
+  'clear-the-terraces': { cue: 'mus.vanishing-survey.false-consignment', state: 'market' },
+  'archive-switchback': { cue: 'mus.vanishing-survey.false-consignment', state: 'market' },
+  'freight-rise': { cue: 'mus.vanishing-survey.above-the-old-cable', state: 'incline' },
+  counterweight: { cue: 'mus.vanishing-survey.above-the-old-cable', state: 'incline' },
+  'routes-margin': { cue: 'mus.vanishing-survey.above-the-old-cable', state: 'incline' },
+  'sorting-hall': { cue: 'mus.vanishing-survey.above-the-old-cable', state: 'station' },
+  'seal-lift': { cue: 'mus.vanishing-survey.above-the-old-cable', state: 'station' },
+  ivo: { cue: IVO_CUE, state: 'inventory' },
+};
+
+/**
+ * The cue of a beat now: the map above; in Ivo's room his phase, his custody once he is
+ * captured; the results play *Every Line Restored*.
+ */
+export function vanishingSurveyBeatMusic(
+  beatId: string,
+  o: { results?: boolean; phase?: number; custody?: boolean },
+): { cue: string; state: string } | null {
+  if (o.results) return { cue: 'mus.vanishing-survey.every-line-restored', state: 'ending' };
+  if (beatId === 'ivo' && o.custody) return { cue: IVO_CUE, state: 'custody' };
+  if (beatId === 'ivo' && o.phase !== undefined)
+    return { cue: IVO_CUE, state: IVO_PHASE_STATES[o.phase] ?? 'inventory' };
+  return VS_BEAT_MUSIC[beatId] ?? null;
+}
