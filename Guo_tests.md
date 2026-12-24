@@ -3935,3 +3935,8 @@ Pull the branch again (`git pull origin claude/project-thread-er22xa`, then `pnp
 6. **Ivo's pry bar attacks:** in Phase 2 each bar attack shows its swing for longer (from the middle of the wind-up), so the hit matches what you see.
 7. **Ivo's size:** beat him: kneeling and in custody he is the same size as before.
 8. **Evidence Tray:** in every Ivo room the Tray sits below Ivo's Health bar.
+
+### Re-test after Guo's second findings (2026-12-24)
+
+1. **Grabbed without the panel:** in ***Equipment Guard*** break her panel, then grab her and hit her: she stays without the panel (forearms up) while grabbed and hit.
+2. **Everywhere in M37:** the fixes are part of each enemy, not of a room: check the Hook Runner's pull in ***Hooked Route***, the Rigger's rope haul in ***Rigged Transfer*** (Extreme), and the Equipment Guard without her panel in ***False Escort***.

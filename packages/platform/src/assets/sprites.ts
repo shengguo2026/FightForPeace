@@ -2589,11 +2589,15 @@ export class SpritePicker {
       return s('hit', 4);
     if (c) return s('hit', 5);
     const broken = (f.ext?.gear?.[0] ?? 1) <= 0;
+    // The Equipment Guard without her panel: HIT 0 and 1 draw it (Guo 2026-12-24: it came
+    // back while she was grabbed), so she takes hits and grabs in her forearm guard.
+    const bare = art === 'eqguard' && broken;
     switch (f.state) {
       case MoveState.Hitstun:
       case MoveState.Recoil:
       case MoveState.Grabbed:
       case MoveState.Restrained:
+        if (bare) return s('guard', 5);
         return s('hit', f.stateFrame < 6 ? 0 : 1);
       case MoveState.Launched:
       case MoveState.Down:
@@ -2619,9 +2623,8 @@ export class SpritePicker {
       default:
         break;
     }
-    // The Equipment Guard without her panel (it broke): forearms, and the mallet run and swing
-    // of her FLEE sheet (every ATTACK and WALK cell draws the panel).
-    const bare = art === 'eqguard' && broken;
+    // Without her panel: forearms, and the mallet run and swing of her FLEE sheet (every ATTACK
+    // and WALK cell draws the panel).
     if (f.state === MoveState.Attack)
       return bare ? (f.stateFrame < 6 ? s('guard', 5) : s('flee', 0)) : undefined;
     const walk = this.has(`enemy.${art}.sheet.${bare ? 'flee' : 'walk'}`);
