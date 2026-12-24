@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 4,
   "rulesHash": 891343584,
-  "contentHash": 3055900893,
+  "contentHash": 3268582984,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-courses": 1542080906,
@@ -547,6 +547,7 @@
     "enemy.guard.sheet.hit": "enemies/guard/ENM-GUARD-HIT.png",
     "enemy.guard.sheet.idle": "enemies/guard/ENM-GUARD-IDLE.png",
     "enemy.guard.sheet.noshield": "enemies/guard/ENM-GUARD-NOSHIELD-IDLE.png",
+    "enemy.guard.sheet.noshield-attack": "enemies/guard/ENM-GUARD-NOSHIELD-ATTACK.png",
     "enemy.guard.sheet.noshield-walk": "enemies/guard/ENM-GUARD-NOSHIELD-WALK.png",
     "enemy.guard.sheet.protect": "enemies/guard/ENM-GUARD-PROTECT.png",
     "enemy.guard.sheet.walk": "enemies/guard/ENM-GUARD-WALK.png",

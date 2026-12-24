@@ -96194,6 +96194,59 @@
         "tool": "Google Flow",
         "edits": "magenta keyed, 3 x 2 reseated"
       }
+    },
+    "enemy.guard.sheet.noshield-attack": {
+      "url": "art/guard-noshield-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 54,
+            "y0": 9,
+            "x1": 329,
+            "foot": 360
+          },
+          {
+            "x0": 33,
+            "y0": 84,
+            "x1": 351,
+            "foot": 359
+          },
+          {
+            "x0": 15,
+            "y0": 90,
+            "x1": 369,
+            "foot": 360
+          },
+          {
+            "x0": 22,
+            "y0": 70,
+            "x1": 363,
+            "foot": 360
+          },
+          {
+            "x0": 65,
+            "y0": 35,
+            "x1": 318,
+            "foot": 359
+          },
+          {
+            "x0": 47,
+            "y0": 31,
+            "x1": 336,
+            "foot": 359
+          }
+        ],
+        "scale": 0.82
+      },
+      "provenance": {
+        "source": "enemies/guard/ENM-GUARD-NOSHIELD-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "magenta keyed, 3 x 2 reseated"
+      }
     }
   }
 }
