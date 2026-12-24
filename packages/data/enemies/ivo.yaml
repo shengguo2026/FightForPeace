@@ -1,0 +1,257 @@
+# Ivo Serrin, the Salvage Appraiser (The Vanishing Survey spec §18, §34.7; M37c plan decision 5,
+# review 28 checks 8–9): the salvage ring's quiet appraiser in a stone-grey work coat with reading
+# glasses, a scuffed tablet case and the magenta ribbon on the left forearm. Four phases on a
+# visible Resolve and Defense bar; live custody only (`custody: key`): Resolve 0, a Stagger final
+# blow or Health 0 puts him in ResolveBroken; restraint, Deng Hao's assessment and the Council
+# officer's hand-off follow. No hidden armour, no silent refill, no reinforcements.
+#
+# Reinforced Inventory (100 %, `require: gear`): the tablet case is finite gear with its own
+# Guard; Exact Blocks take a visible bite out of it (`exact`). Broken, it is set into the cradle
+# as a survey case of its own (packages/sim/src/enemies/ivo.ts) that heroes inspect, mark and tag.
+# Appraiser's Counter (66 %, `armed: salvage-pry-bar`, one full cycle): the bar, a warned disarm
+# counter (`safeDisarm`; only against a hero holding a weapon, which lands at a safe spot within
+# reach) and, once unarmed, a walk to a pry bar on the floor after its reservation lapses.
+# The Last Cable (30 %, `require: lift`): a scripted escape attempt to the cable lift (gate,
+# platform, cage), each step warned and written to the ledger as `escape`; any hit before the cage
+# closes is a short stagger, the cage reached throws the brake and he walks back. Final Appraisal
+# (28 %, `keep: salvage-pry-bar`): empty-hand strikes, the bar while he still holds it.
+#
+# Sheets: see packages/platform/src/assets/sprites.ts (ivo). M37c candidates.
+id: ivo
+name: Ivo Serrin
+bodyWidth: 70
+actions:
+  # --- Reinforced Inventory (CASE-A, CASE-B) ---
+  - id: ivo-case-push
+    name: Case Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 120, h: 150, depth: 36 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 10, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ivo-case-low
+    name: Low Case Push
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 20, w: 115, y: 0, h: 80, depth: 34 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ivo-case-overhead
+    name: Overhead Case Drop
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 4, recovery: 30, blockstun: 16 }
+    hitbox: { x: 20, w: 120, y: 150, h: 150, depth: 34 }
+    damage: 54
+    reaction: { kind: knockdown, hitstun: 24, push: 6, lift: 3 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 22 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ivo-case-edge
+    name: Case-Edge Turn
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 120, depth: 34 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 20, push: 4 }
+    costs: { stun: 12, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ivo-case-throw
+    name: Case Grab and Throw
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 3, recovery: 30 }
+    hitbox: { x: 20, w: 105, y: 100, h: 170, depth: 40 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 40, escapeFrom: 14, escapeWindow: 12 }
+
+  - id: ivo-case-jump
+    name: Jumping Case Press
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 28, active: 5, recovery: 34, blockstun: 18 }
+    hitbox: { x: 10, w: 130, y: 0, h: 260, depth: 38 }
+    damage: 54
+    reaction: { kind: knockdown, hitstun: 28, push: 7, lift: 5 }
+    costs: { stun: 16, scale: 14, starter: 10, guard: 24 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 1, to: 26, forward: 3 }
+
+  # --- Appraiser's Counter (BAR-A, BAR-B) ---
+  - id: ivo-disarm
+    name: Warned Disarm Flick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 110, h: 150, depth: 36 }
+    damage: 24
+    reaction: { kind: stagger, hitstun: 22, push: 4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    disarmPower: 999
+    tags: [counterable, safeDisarm]
+    note: Only against a hero holding a weapon; the weapon lands at a safe spot within reach.
+
+  # --- Final Appraisal (FINAL) ---
+  - id: ivo-palm
+    name: Palm Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 15, blockstun: 12 }
+    hitbox: { x: 20, w: 105, y: 150, h: 90, depth: 32 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 4 }
+    costs: { stun: 10, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ivo-grab
+    name: Collar Grab
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 3, recovery: 28 }
+    hitbox: { x: 20, w: 95, y: 110, h: 160, depth: 40 }
+    damage: 44
+    reaction: { kind: knockdown, hitstun: 26, push: 7, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 38, escapeFrom: 14, escapeWindow: 12 }
+
+  - id: ivo-low-kick
+    name: Low Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 15, w: 115, y: 0, h: 70, depth: 32 }
+    damage: 30
+    reaction: { kind: trip, hitstun: 22, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: ivo-shoulder
+    name: Shoulder Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 15, w: 105, y: 100, h: 170, depth: 38 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 18, push: 11 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: boss
+  health: 2400
+  walk: { x: 3, z: 2.2 }
+  perception: 0
+  ring: 300
+  defense:
+    tier: boss
+    guard: { every: 3, of: 1 }
+    exact: true
+    guardHold: 24
+    cooldown: 170
+  weapons: never
+  firearms: false
+  custody: key
+  gear:
+    - { id: ivo-tablet-case, name: Tablet Case, guard: 280, benefit: front, stagger: 50, exact: 60 }
+  attacks: []
+  boss:
+    flinchCap: 3
+    budgets: { stun: 70, juggle: 70 }
+    stagger: { telegraph: 30, duration: 300, reentry: 40 }
+    transition: { grace: 180, carryCap: 120, shift: 100 }
+    share: 40
+    surrender: 20
+    capture: true
+    phases:
+      - name: Reinforced Inventory
+        from: 100
+        resolve: 260
+        look: 1
+        require: gear
+        attacks:
+          - { action: ivo-case-push, threat: 14, cooldown: 100 }
+          - { action: ivo-case-edge, threat: 16, cooldown: 130 }
+          - { action: ivo-case-low, threat: 16, cooldown: 160 }
+          - { action: ivo-case-overhead, threat: 18, cooldown: 220 }
+          - { action: ivo-case-throw, threat: 26, cooldown: 300, minDifficulty: medium }
+          - { action: ivo-case-jump, threat: 22, cooldown: 320, minDifficulty: medium }
+          - {
+              action: ivo-case-push,
+              threat: 14,
+              cooldown: 180,
+              minDifficulty: hard,
+              feint: { at: 6, delay: 24 },
+            }
+      - name: Appraiser's Counter
+        from: 66
+        resolve: 300
+        look: 2
+        armed: salvage-pry-bar
+        minCycles: 1
+        breaker: true
+        breakers: 1
+        attacks:
+          - { action: prybar-hook, threat: 16, cooldown: 100, when: armed }
+          - { action: prybar-pull, threat: 18, cooldown: 150, when: armed }
+          - { action: prybar-low, threat: 18, cooldown: 160, when: armed }
+          - { action: prybar-push, threat: 16, cooldown: 130, when: armed }
+          - { action: prybar-air, threat: 18, cooldown: 220, when: armed, minDifficulty: medium }
+          - { action: ivo-disarm, threat: 18, cooldown: 360 }
+          - { action: ivo-palm, threat: 14, cooldown: 90, when: unarmed }
+          - { action: ivo-low-kick, threat: 16, cooldown: 140, when: unarmed }
+      - name: The Last Cable
+        from: 30
+        resolve: 320
+        look: 3
+        require: lift
+        keep: salvage-pry-bar
+        attacks:
+          - { action: ivo-palm, threat: 14, cooldown: 120 }
+      - name: Final Appraisal
+        from: 28
+        resolve: 340
+        look: 3
+        counter: true
+        breaker: true
+        breakers: 2
+        keep: salvage-pry-bar
+        attacks:
+          - { action: prybar-hook, threat: 16, cooldown: 110, when: armed }
+          - { action: prybar-low, threat: 18, cooldown: 160, when: armed }
+          - { action: ivo-palm, threat: 14, cooldown: 80, when: unarmed }
+          - { action: ivo-low-kick, threat: 16, cooldown: 130, when: unarmed }
+          - { action: ivo-shoulder, threat: 16, cooldown: 150 }
+          - { action: ivo-grab, threat: 26, cooldown: 300, minDifficulty: medium }
+          - {
+              action: ivo-palm,
+              threat: 14,
+              cooldown: 160,
+              minDifficulty: hard,
+              feint: { at: 6, delay: 24 },
+            }

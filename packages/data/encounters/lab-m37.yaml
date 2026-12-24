@@ -181,3 +181,489 @@ arenas:
           - { kit: recruit, x: 2900, z: 820 }
           - { kit: recruit, x: 3100, z: 920 }
           - { kit: recruit, x: 3300, z: 760, coop: true }
+
+  # --- M37c (plan docs/superpowers/plans/2026-12-23-m37c-vanishing-survey-ring-machinery-and-ivo.md,
+  # decision 8): the salvage ring's roles and specialists, the five formations, the cableway
+  # machinery, the market, Property Care and Ivo Serrin. `caps: true` rooms apply the §15.3
+  # active caps (the rest wait as reserves).
+
+  # --- Salvage Brawler (§15.1): close pressure, no objective authority -----------------------
+  - id: lab-m37-brawler
+    name: 'M37 Lab: Salvage Brawler'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      cases:
+        - { id: case.sensor-a, x: 1300, z: 800, drop: { x: 1300, z: 800 } }
+    waves:
+      - enemies:
+          - { kit: salvbrawler, x: 2200, z: 820 }
+          - { kit: salvbrawler, x: 2500, z: 920, coop: true }
+
+  # --- Hook Runner (§15.1, §10.2): the warned pull, the tagged drag and the service shutter ----
+  - id: lab-m37-hookrunner
+    name: 'M37 Lab: Hook Runner'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      cases:
+        - { id: case.sensor-b, x: 1500, z: 800, drop: { x: 1500, z: 800 } }
+        - { id: decoy.yard-4, x: 2500, z: 900, drop: { x: 2500, z: 900 } }
+      # A tagged pallet: a case lying beside it is dragged across to the far side.
+      drags:
+        - { x: 1650, z: 800, reach: 220, to: { x: 1850, z: 800 } }
+      shutters:
+        - { x: 2200, z: 860, hw: 20, hd: 140, h: 220, lever: { x: 2100, z: 700 } }
+    waves:
+      - enemies:
+          - { kit: hookrunner, x: 2800, z: 820 }
+          - { kit: hookrunner, x: 3000, z: 920, coop: true }
+
+  # --- Equipment Guard (§15.1): the case-lid panel and the escort of a carrier ----------------
+  - id: lab-m37-eqguard
+    name: 'M37 Lab: Equipment Guard'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      cases:
+        - { id: case.sensor-a, x: 1600, z: 800, drop: { x: 1700, z: 860 }, exit: 0 }
+      exits:
+        - kind: advance
+          path: [{ x: 2600, z: 860 }, { x: 3500, z: 860 }]
+    waves:
+      - enemies:
+          - { kit: eqguard, x: 1900, z: 820 }
+          - { kit: decoycarrier, x: 2300, z: 860 }
+          - { kit: eqguard, x: 2400, z: 940, coop: true }
+
+  # --- Case Rigger (§15.2, Extreme): one harness on a case with a faster exit -----------------
+  - id: lab-m37-rigger
+    name: 'M37 Lab: Case Rigger'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      cases:
+        - { id: case.sensor-a, x: 1500, z: 800, drop: { x: 1600, z: 860 }, exit: 0, haul: 1 }
+        - { id: decoy.yard-2, x: 1800, z: 920, drop: { x: 1900, z: 920 }, exit: 0, haul: 1 }
+      exits:
+        - kind: advance
+          path: [{ x: 2400, z: 760 }, { x: 3500, z: 760 }]
+        # The quick haul: a shorter rope line straight to the edge.
+        - kind: advance
+          path: [{ x: 3500, z: 860 }]
+    waves:
+      - enemies:
+          - { kit: caserigger, x: 2300, z: 860 }
+          - { kit: salvbrawler, x: 2600, z: 940, coop: true }
+
+  # --- Manifest Forger (§15.2, Ultimate): one sleeve on an eligible Unknown decoy -------------
+  - id: lab-m37-forger
+    name: 'M37 Lab: Manifest Forger'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      cases:
+        - { id: case.sensor-a, x: 1300, z: 780, drop: { x: 1300, z: 780 } }
+        - { id: decoy.yard-1, x: 1700, z: 900, drop: { x: 1700, z: 900 } }
+        - { id: decoy.yard-4, x: 2100, z: 780, drop: { x: 2100, z: 780 } }
+    waves:
+      - enemies:
+          - { kit: forger, x: 2600, z: 860 }
+          - { kit: salvbrawler, x: 2900, z: 940, coop: true }
+
+  # --- Both specialists (§15.2): one after the other with a neutral gap, never one case ------
+  - id: lab-m37-specialists
+    name: 'M37 Lab: Rigger and Forger'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      caps: true
+      cases:
+        - { id: case.sensor-a, x: 1400, z: 800, drop: { x: 1500, z: 860 }, exit: 0, haul: 1 }
+        - { id: decoy.yard-1, x: 1800, z: 920, drop: { x: 1800, z: 920 } }
+      exits:
+        - kind: advance
+          path: [{ x: 2400, z: 760 }, { x: 3500, z: 760 }]
+        - kind: advance
+          path: [{ x: 3500, z: 860 }]
+    waves:
+      - enemies:
+          - { kit: caserigger, x: 2300, z: 860 }
+          - { kit: forger, x: 2600, z: 780 }
+          - { kit: salvbrawler, x: 2800, z: 940, coop: true }
+
+  # --- The five formations (§15.3) with the active caps ---------------------------------------
+  - id: lab-m37-false-escort
+    name: 'M37 Lab: False Escort'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      caps: true
+      cases:
+        - { id: case.sensor-a, x: 1400, z: 820, drop: { x: 1500, z: 860 }, exit: 0 }
+        - { id: decoy.yard-1, x: 1700, z: 920, drop: { x: 1800, z: 920 }, exit: 0 }
+      exits:
+        - kind: advance
+          path: [{ x: 2700, z: 860 }, { x: 3500, z: 860 }]
+    waves:
+      - enemies: []
+        formation: { id: false-escort, x: 2400 }
+
+  - id: lab-m37-hooked-route
+    name: 'M37 Lab: Hooked Route'
+    area: fields
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: market
+      caps: true
+      cases:
+        - { id: case.sensor-c, x: 1500, z: 820, drop: { x: 1500, z: 820 }, exit: 0 }
+        - { id: decoy.market-1, x: 1900, z: 920, drop: { x: 1900, z: 920 }, exit: 0 }
+      drags:
+        - { x: 1650, z: 820, reach: 220, to: { x: 1850, z: 760 } }
+      exits:
+        - kind: advance
+          path: [{ x: 2800, z: 860 }, { x: 3500, z: 860 }]
+    waves:
+      - enemies: []
+        formation: { id: hooked-route, x: 2400 }
+
+  - id: lab-m37-decoy-split
+    name: 'M37 Lab: Decoy Split'
+    area: fields
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: market
+      caps: true
+      cases:
+        - { id: case.hazard-archive, x: 1300, z: 820, drop: { x: 1400, z: 860 }, exit: 0 }
+        - { id: decoy.market-3, x: 1600, z: 940, drop: { x: 1700, z: 940 }, exit: 0 }
+        - { id: decoy.market-4, x: 1900, z: 780, drop: { x: 2000, z: 780 }, exit: 0 }
+      exits:
+        - kind: advance
+          path: [{ x: 2800, z: 860 }, { x: 3500, z: 860 }]
+          rough: 150
+    waves:
+      - enemies: []
+        formation: { id: decoy-split, x: 2300 }
+
+  - id: lab-m37-rigged-transfer
+    name: 'M37 Lab: Rigged Transfer'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      caps: true
+      cases:
+        - { id: case.sensor-b, x: 1400, z: 820, drop: { x: 1500, z: 860 }, exit: 0, haul: 1 }
+        - { id: decoy.yard-3, x: 1700, z: 920, drop: { x: 1800, z: 920 }, exit: 0 }
+      exits:
+        - kind: advance
+          path: [{ x: 2700, z: 860 }, { x: 3500, z: 860 }]
+        - kind: advance
+          path: [{ x: 3500, z: 760 }]
+    waves:
+      - enemies: []
+        formation: { id: rigged-transfer, x: 2400 }
+
+  - id: lab-m37-counterfeit-screen
+    name: 'M37 Lab: Counterfeit Screen'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: yard
+      caps: true
+      cases:
+        - { id: case.sensor-a, x: 1400, z: 820, drop: { x: 1500, z: 860 }, exit: 0, haul: 1 }
+        - { id: decoy.yard-2, x: 1700, z: 920, drop: { x: 1800, z: 920 } }
+        - { id: decoy.yard-3, x: 2000, z: 780, drop: { x: 2000, z: 780 }, exit: 0 }
+      exits:
+        - kind: advance
+          path: [{ x: 2700, z: 860 }, { x: 3500, z: 860 }]
+        - kind: advance
+          path: [{ x: 3500, z: 760 }]
+    waves:
+      - enemies: []
+        formation: { id: counterfeit-screen, x: 2500 }
+
+  # --- The cable car (§13, §12.2): Parked, Loading, Departure Warning, Moving, Destination Lock -
+  - id: lab-m37-cablecar
+    name: 'M37 Lab: The Cable Car'
+    area: fields
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: incline
+      # Sensor C came up from the Market (one advance); the outbound cart takes it on.
+      preset:
+        - { item: case.sensor-c, advances: 1 }
+      slots:
+        - { x: 1300, z: 820, drop: { x: 1400, z: 860 }, exit: 0 }
+      cases:
+        - { id: decoy.incline-1, x: 1600, z: 920, drop: { x: 1700, z: 920 }, exit: 0 }
+      exits:
+        - kind: cart
+          path: [{ x: 2300, z: 860 }, { x: 2600, z: 820 }]
+      cart: { platform: { x: 2700, z: 820 }, to: { x: 3450, z: 820 }, hw: 120, hd: 60, speed: 3 }
+    waves:
+      - enemies:
+          - { kit: decoycarrier, x: 2100, z: 860 }
+          - { kit: eqguard, x: 2400, z: 940 }
+          - { kit: decoycarrier, x: 2500, z: 760, coop: true }
+
+  # --- The jib crane (§13): previewed positions, a warned landing ring, eligible enemies only --
+  - id: lab-m37-crane
+    name: 'M37 Lab: The Jib Crane'
+    area: fields
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: incline
+      cases:
+        - { id: decoy.incline-2, x: 1400, z: 900, drop: { x: 1400, z: 900 } }
+      crane:
+        control: { x: 900, z: 760 }
+        positions: [{ x: 900, z: 700 }, { x: 1800, z: 840 }, { x: 2400, z: 880 }]
+        radius: 120
+        cargo: 3
+        damage: 60
+    scenery:
+      # Counterweight Crossing (§12.2): a capped platform with catches.
+      platforms:
+        - { x0: 2700, x1: 3200, z: 860, hw: 160, hd: 80, speed: 2, wait: 150 }
+    waves:
+      - enemies:
+          - { kit: salvbrawler, x: 1800, z: 840 }
+          - { kit: hookrunner, x: 2400, z: 880 }
+          - { kit: salvbrawler, x: 2600, z: 760, coop: true }
+
+  # --- The market (§11): three groups, Pan Yue, a marked route block ---------------------------
+  - id: lab-m37-market
+    name: 'M37 Lab: Clear the Terraces'
+    area: fields
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: market
+      caps: true
+      cases:
+        - { id: case.sensor-c, x: 2600, z: 820, drop: { x: 2600, z: 820 } }
+      market:
+        pan: { x: 700, z: 900 }
+        groups:
+          - group: lower
+            zone: { x: 1300, z: 920, hw: 220, hd: 90 }
+            people:
+              - { who: vendor, x: 1250, z: 920 }
+              - { who: tinker, x: 1350, z: 950 }
+            route: [{ x: 900, z: 960 }, { x: 120, z: 960 }]
+          - group: central
+            zone: { x: 1900, z: 820, hw: 220, hd: 90 }
+            people:
+              - { who: customer, x: 1850, z: 820 }
+              - { who: stall, x: 1950, z: 840 }
+            route: [{ x: 1500, z: 760 }, { x: 120, z: 760 }]
+          - group: upper
+            zone: { x: 2500, z: 720, hw: 220, hd: 60 }
+            people:
+              - { who: porter, x: 2450, z: 720 }
+              - { who: traveller, x: 2550, z: 730 }
+            route: [{ x: 2000, z: 700 }, { x: 120, z: 700 }]
+    waves:
+      - enemies:
+          - { kit: salvbrawler, x: 1900, z: 820 }
+          - { kit: hookrunner, x: 2500, z: 720 }
+          - { kit: eqguard, x: 2900, z: 860, coop: true }
+
+  # --- Property Care (§17): two protected clusters on two ledgers, one ring crate ------------
+  - id: lab-m37-property
+    name: 'M37 Lab: Property Care'
+    area: fields
+    width: 3600
+    heroX: 500
+    food: stage
+    survey:
+      link: market
+      cases:
+        - { id: decoy.market-2, x: 2900, z: 900, drop: { x: 2900, z: 900 } }
+      property:
+        - { cluster: 1, ledger: market }
+        - { cluster: 2, ledger: civil-works }
+    scenery:
+      breakables:
+        - {
+            x: 1200,
+            z: 740,
+            hw: 70,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 1500,
+            z: 740,
+            hw: 70,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 2000,
+            z: 740,
+            hw: 60,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 2,
+          }
+        - {
+            x: 2400,
+            z: 740,
+            hw: 70,
+            hd: 20,
+            h: 110,
+            thresholds: [80, 160, 240],
+            tags: [ring-crate],
+            property: expendable,
+          }
+    waves:
+      - enemies:
+          - { kit: recruit, x: 2600, z: 820 }
+          - { kit: recruit, x: 2800, z: 920, coop: true }
+
+  # --- Ivo Serrin (§18): his phases one by one, the lift, the whole fight with custody -------
+  - id: lab-m37-ivo-1
+    name: 'M37 Lab: Ivo, Reinforced Inventory'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    survey:
+      link: station
+      cradle: { x: 1000, z: 740 }
+      cases:
+        - { id: case.survey-tablet, x: 1000, z: 740, drop: { x: 1000, z: 740 } }
+      lift:
+        gate: { x: 3100, z: 760 }
+        platform: { x: 3300, z: 760 }
+        cage: { x: 3500, z: 760 }
+        back: { x: 2600, z: 820 }
+    scenery:
+      items:
+        - { weapon: surveyor-tripod, x: 760, z: 940 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: ivo, x: 2200, z: 820 }
+
+  - id: lab-m37-ivo-2
+    name: "M37 Lab: Ivo, Appraiser's Counter"
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    survey:
+      link: station
+      cradle: { x: 1000, z: 740 }
+      cases:
+        - { id: case.survey-tablet, x: 1000, z: 740, drop: { x: 1000, z: 740 } }
+      lift:
+        gate: { x: 3100, z: 760 }
+        platform: { x: 3300, z: 760 }
+        cage: { x: 3500, z: 760 }
+        back: { x: 2600, z: 820 }
+    scenery:
+      items:
+        - { weapon: surveyor-tripod, x: 760, z: 940 }
+        - { weapon: salvage-pry-bar, x: 900, z: 760 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: ivo, x: 2200, z: 820, phase: 1 }
+
+  - id: lab-m37-ivo-3
+    name: 'M37 Lab: Ivo, The Last Cable'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    survey:
+      link: station
+      cradle: { x: 1000, z: 740 }
+      cases:
+        - { id: case.survey-tablet, x: 1000, z: 740, drop: { x: 1000, z: 740 } }
+      lift:
+        gate: { x: 3100, z: 760 }
+        platform: { x: 3300, z: 760 }
+        cage: { x: 3500, z: 760 }
+        back: { x: 2600, z: 820 }
+    scenery:
+      items:
+        - { weapon: salvage-pry-bar, x: 900, z: 760 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: ivo, x: 2200, z: 820, phase: 2 }
+
+  - id: lab-m37-ivo
+    name: 'M37 Lab: Ivo, the Whole Fight'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    survey:
+      link: station
+      cradle: { x: 1000, z: 740 }
+      cases:
+        - { id: case.survey-tablet, x: 1000, z: 740, drop: { x: 1000, z: 740 } }
+      lift:
+        gate: { x: 3100, z: 760 }
+        platform: { x: 3300, z: 760 }
+        cage: { x: 3500, z: 760 }
+        back: { x: 2600, z: 820 }
+    scenery:
+      items:
+        - { weapon: surveyor-tripod, x: 760, z: 940 }
+        - { weapon: salvage-pry-bar, x: 1700, z: 900 }
+        - { weapon: ginger-chicken-congee, x: 900, z: 720 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: ivo, x: 2200, z: 820 }

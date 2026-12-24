@@ -1,5 +1,6 @@
 import { brandtSkips, brandtSpecialDone, brandtSpecialStopped, grenadeCommitted } from './brandt';
 import { fx } from '../math/fixed';
+import { ivoSkips } from './ivo';
 import {
   AiMode,
   type Axis,
@@ -131,9 +132,11 @@ export function firearmOf(world: World, f: Fighter): Item | undefined {
  */
 export function phaseWeapon(world: World, f: Fighter): Item | undefined {
   const ph = bossPhase(world, f);
-  if (!ph?.armed) return undefined;
+  // M37c: a phase that keeps the previous phase's weapon counts it while he still holds it.
+  const weapon = ph?.armed || ph?.keep;
+  if (!weapon) return undefined;
   const item = heldItem(world, f);
-  return item && WEAPONS[item.def]?.id === ph.armed ? item : undefined;
+  return item && WEAPONS[item.def]?.id === weapon ? item : undefined;
 }
 
 /** M27: does an armed-phase weapon still work (rounds left; a melee weapon unbroken)? */
@@ -183,6 +186,8 @@ export function attackSkipped(world: World, f: Fighter, at: AiAttackDef, a: Acti
   if (!ph && a.tags.includes('command')) return true;
   // M36d: Brandt's one grenade, the disarm counter and the firearm each shot needs.
   if (brandtSkips(world, f, a)) return true;
+  // M37c: Ivo's disarm only against a hero holding a weapon.
+  if (ivoSkips(world, f, a)) return true;
   return false;
 }
 

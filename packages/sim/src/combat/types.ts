@@ -535,7 +535,9 @@ export interface BossPhaseDef {
    * M24: what else the phase needs before it ends. 'gear': its Health threshold holds until
    * every gear piece is broken; 'dismount': it ends when the boss is dismounted.
    */
-  require: 'none' | 'gear' | 'dismount' | 'ride';
+  require: 'none' | 'gear' | 'dismount' | 'ride' | 'lift';
+  /** M37c: the phase keeps this weapon if the boss still holds it (no new one, no reset). */
+  keep?: string;
   /** M32: the phase ends with a withdrawal (carried-boss record) instead of a transition. */
   withdraw?: boolean;
   /** M32: its device is worked only at or below this Health percent. */
@@ -640,7 +642,12 @@ export interface EnemyProfile {
   carries?: 'load' | 'survey-case';
   /** M36c (Stage 6 §15.5, §15.6): the Recovery Specialist's or the Systems Breacher's action. */
   specialist?: 'recover' | 'breacher';
+  /** M37c (The Vanishing Survey §15): the salvage ring's objective jobs besides carrying. */
+  vs?: readonly RingRole[];
 }
+
+/** M37c: a salvage-ring objective job a role may be offered (EnemyProfile.ring). */
+export type RingRole = 'intimidate' | 'drag' | 'shutter' | 'escort' | 'harness' | 'sleeve';
 
 /** M24 gear benefits. Numbers are data codes; never renumber. */
 export const GearBenefit = { Front: 0, Counter: 1, AntiAir: 2, LowResist: 3 } as const;
@@ -654,6 +661,8 @@ export interface GearDef {
   benefit: number;
   /** Frames of the one stagger when it breaks. */
   stagger: number;
+  /** M37c: Guard an Exact Block of the bearer's attack takes from the piece (absent: none). */
+  exact?: number;
 }
 
 /** M24 mount kinds. Numbers are data codes; never renumber. */
@@ -839,6 +848,93 @@ export interface SurveyRoomDef {
   bay: FloorPointDef | null;
   /** Lab: what earlier links wrote before this room (the item's counted advances). */
   preset: readonly { item: number; advances: number }[];
+  // --- M37c (plan decisions 3–7) -------------------------------------------------------------
+  /** §15.3, §20: the active caps apply here (the lowest ids act, the rest are reserves). */
+  caps: boolean;
+  /**
+   * Tagged obstacles (review 28 check 6): a Hook Runner drags an untagged case lying within
+   * `reach` px of one across it to `to` (a warned channel, one downgrade of a genuine item).
+   */
+  drags: readonly { x: number; z: number; reach: number; to: FloorPointDef }[];
+  /** §13: the cable car (an exit of kind `cart` ends at its platform), or null. */
+  cart: SurveyCartDef | null;
+  /** §13: the jib crane, or null. */
+  crane: SurveyCraneDef | null;
+  /** §10.2: service shutters (solid while closed; they redirect and never trap). */
+  shutters: readonly SurveyShutterDef[];
+  /** §11: the market groups and Pan Yue, or null. */
+  market: SurveyMarketDef | null;
+  /** §17: the room's protected-property clusters by ledger (index into the mission's ledgers). */
+  property: readonly { cluster: number; ledger: number }[];
+  /** §18.1: Ivo's room: the protected cradle the Tablet case goes to after Phase 1. */
+  cradle: FloorPointDef | null;
+  /** §14.2, §18.3: the emergency lift (gate, platform and cage of *The Last Cable*), or null. */
+  lift: SurveyLiftDef | null;
+}
+
+/** M37c: the cable car (§13): Parked, Loading, Departure Warning, Moving, Destination Lock. */
+export interface SurveyCartDef {
+  /** The loading platform (where a `cart` exit's path ends) and the destination. */
+  platform: FloorPointDef;
+  to: FloorPointDef;
+  /** Half width and depth of the marked boarding area (px). */
+  hw: number;
+  hd: number;
+  /** Speed while moving (px per frame). */
+  speed: number;
+}
+
+/** M37c: the jib crane (§13): previewed positions, tagged ring cargo, a control. */
+export interface SurveyCraneDef {
+  control: FloorPointDef;
+  /** Where the suspended ring cargo can be lowered, in order (the first is at rest). */
+  positions: readonly FloorPointDef[];
+  /** Landing ring radius (px), the cargo drops left and the hit's damage. */
+  radius: number;
+  cargo: number;
+  damage: number;
+}
+
+/** M37c: a service shutter (§10.2). */
+export interface SurveyShutterDef {
+  x: number;
+  z: number;
+  hw: number;
+  hd: number;
+  h: number;
+  /** The lever a Hook Runner (or a hero) works. */
+  lever: FloorPointDef;
+  closed: boolean;
+}
+
+/** M37c: one market person (§34.5). Numbers index MARKET_PEOPLE in m37market.ts. */
+export interface SurveyPersonDef {
+  who: number;
+  x: number;
+  z: number;
+}
+
+/** M37c: the market (§11): three groups on the M25 protected-unit rule and Pan Yue. */
+export interface SurveyMarketDef {
+  groups: readonly {
+    /** Index into the mission's civilian groups (0 lower, 1 central, 2 upper). */
+    group: number;
+    zone: AreaDef;
+    people: readonly SurveyPersonDef[];
+    /** Their walk out (the last point is off the terraces). */
+    route: readonly FloorPointDef[];
+  }[];
+  /** Where Pan Yue waits and guides from. */
+  pan: FloorPointDef;
+}
+
+/** M37c: the emergency lift (§14.2, §18.3): the three warned steps and the return point. */
+export interface SurveyLiftDef {
+  gate: FloorPointDef;
+  platform: FloorPointDef;
+  cage: FloorPointDef;
+  /** Where the safety brake returns Ivo to the arena. */
+  back: FloorPointDef;
 }
 
 export interface SurveyCaseDef {
@@ -852,11 +948,16 @@ export interface SurveyCaseDef {
   drop: FloorPointDef;
   /** The exit a carrier takes it to (-1: never carried). */
   exit: number;
+  /** M37c: the Case Rigger's faster quick-haul exit (§15.2; -1: none). */
+  haul: number;
 }
 
 export interface SurveyExitDef {
-  /** `advance` leaves the link (a counted advance); `relocate` moves within it (§9). */
-  kind: 'advance' | 'relocate';
+  /**
+   * `advance` leaves the link (a counted advance); `relocate` moves within it (§9); M37c
+   * `cart` ends at the cable car's platform, where the carrier channels the loading (§13).
+   */
+  kind: 'advance' | 'relocate' | 'cart';
   /** The carrier's path; its last point is the exit. */
   path: readonly FloorPointDef[];
   /** Frames of the warned Rough Transfer at the path's end (0: none). */
@@ -2308,4 +2409,31 @@ export interface VanishingSurveyDef {
    * stopped carrier job, and the pressure events at once (solo, co-op; §15.3, §20).
    */
   holds?: { inspect: number; mark: number; tag: number; rest: number; events: readonly number[] };
+  /** M37c: the salvage ring's caps (easy … ultimate), channel frames and formations. */
+  ring?: VsRingDef;
+}
+
+/** M37c: vanishingsurvey.yaml `ring` (plan decisions 1–5). Frames at 60 Hz. */
+export interface VsRingDef {
+  caps: { solo: readonly number[]; coop: readonly number[] };
+  frames: {
+    drag: number;
+    lever: number;
+    harness: number;
+    sleeve: number;
+    unsleeve: number;
+    intimidate: number;
+    load: number;
+    warn: number;
+    lock: number;
+    swing: number;
+    drop: number;
+    gap: number;
+    stagger: number;
+  };
+  formations: readonly {
+    id: string;
+    members: readonly { kit: string; dx: number; z: number; coop: boolean }[];
+    specialists: readonly { from: string; to: string; minDifficulty: string }[];
+  }[];
 }

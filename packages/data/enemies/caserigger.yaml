@@ -1,0 +1,79 @@
+# Case Rigger (The Vanishing Survey spec §15.2, §34.7; M37c plan decision 2): the Extreme
+# specialist in stone grey with a rope coil, a chest winch and the magenta ribbon on the left
+# forearm. One visible, local, interruptible quick-haul harness attempt (`vs: [harness]`): she
+# clips a case at its spot, cranks the winch (the channel) and hauls it on the rope along the
+# case's faster exit (`haul`); a hit pops the clip and the case stays where it is. She replaces
+# an ordinary slot (a formation's specialist substitution, never an extra body) and never
+# channels on the case the Forger works. Rough close pressure otherwise. Resolve 0: surrender and
+# group custody. M37c Combat Lab candidates.
+id: caserigger
+name: Case Rigger
+bodyWidth: 68
+actions:
+  - id: caserigger-rope
+    name: Rope-Coil Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 140, y: 110, h: 110, depth: 32 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 18, push: 6 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: caserigger-push
+    name: Two-Handed Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 105, y: 140, h: 110, depth: 34 }
+    damage: 32
+    reaction: { kind: knockback, hitstun: 16, push: 9 }
+    costs: { stun: 8, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: caserigger-kick
+    name: Low Sweeping Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 15, w: 125, y: 0, h: 70, depth: 32 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 22, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: caserigger-grab
+    name: Harness Grab
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 17, active: 3, recovery: 26 }
+    hitbox: { x: 20, w: 95, y: 120, h: 140, depth: 40 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible, terminalKnockdown]
+    grab: { hold: 38, escapeFrom: 16, escapeWindow: 12 }
+
+profile:
+  role: pressure
+  health: 280
+  walk: { x: 3.4, z: 2.4 }
+  perception: 6
+  ring: 320
+  defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 22, cooldown: 360 }
+  morale: { breakAt: 12, shaken: 24 }
+  weapons: never
+  firearms: false
+  custody: group
+  carries: survey-case
+  vs: [harness]
+  attacks:
+    - { action: caserigger-push, threat: 10, cooldown: 90 }
+    - { action: caserigger-rope, threat: 12, cooldown: 120 }
+    - { action: caserigger-kick, threat: 12, cooldown: 150 }
+    - { action: caserigger-grab, threat: 18, cooldown: 280 }
