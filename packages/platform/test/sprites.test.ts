@@ -86,7 +86,8 @@ test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', ()
     expect([s.sheet.cols, s.sheet.rows, s.sheet.cell]).toEqual([
       3,
       2,
-      s.id.startsWith('vfx.') ? 256 : 384,
+      // M37c: the Vanishing Survey warnings (landing ring, cage outline) keep 384 px cells.
+      s.id.startsWith('vfx.') && s.id !== 'vfx.vs.sheet' ? 256 : 384,
     ]);
   }
 });

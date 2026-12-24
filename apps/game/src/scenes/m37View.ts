@@ -1,5 +1,10 @@
 import * as Phaser from 'phaser';
 import {
+  CartState,
+  GroupState,
+  CraneState,
+  LiftPhase,
+  RingJob,
   CarryPhase,
   Evidence,
   HoldKind,
@@ -82,6 +87,8 @@ export interface M37Snapshot {
   heroes: readonly { id: number; slot: number; x: number; z: number; hint: number; near: number }[];
   /** The sprite picker's view: holds and carrier jobs. */
   poses: M37Poses | null;
+  /** M37c: the crane's previewed next position (index into its positions). */
+  cranePreview: number;
 }
 
 const EVENT_WORDS: Partial<Record<number, string>> = {
@@ -101,7 +108,51 @@ const EVENT_WORDS: Partial<Record<number, string>> = {
   [M37Event.DecoyLeft]: 'm37b.event.decoy-left',
   [M37Event.NotACase]: 'm37b.event.not-a-case',
   [M37Event.Busy]: 'm37b.event.busy',
+  [M37Event.DragWarn]: 'm37c.event.drag-warn',
+  [M37Event.Dragged]: 'm37c.event.dragged',
+  [M37Event.LeverWarn]: 'm37c.event.lever-warn',
+  [M37Event.ShutterClosed]: 'm37c.event.shutter-closed',
+  [M37Event.ShutterOpened]: 'm37c.event.shutter-opened',
+  [M37Event.HarnessWarn]: 'm37c.event.harness-warn',
+  [M37Event.Harnessed]: 'm37c.event.harnessed',
+  [M37Event.SleeveWarn]: 'm37c.event.sleeve-warn',
+  [M37Event.Sleeved]: 'm37c.event.sleeved',
+  [M37Event.Unsleeved]: 'm37c.event.unsleeved',
+  [M37Event.IntimidateWarn]: 'm37c.event.intimidate-warn',
+  [M37Event.Disrupted]: 'm37c.event.disrupted',
+  [M37Event.Evacuating]: 'm37c.event.evacuating',
+  [M37Event.GroupCleared]: 'm37c.event.group-cleared',
+  [M37Event.CartLoading]: 'm37c.event.cart-loading',
+  [M37Event.CartWarn]: 'm37c.event.cart-warn',
+  [M37Event.CartMoving]: 'm37c.event.cart-moving',
+  [M37Event.CartLock]: 'm37c.event.cart-lock',
+  [M37Event.CraneSwing]: 'm37c.event.crane-swing',
+  [M37Event.CraneWarn]: 'm37c.event.crane-warn',
+  [M37Event.CraneDrop]: 'm37c.event.crane-drop',
+  [M37Event.Property]: 'm37c.event.property',
+  [M37Event.RingStopped]: 'm37c.event.ring-stopped',
+  [M37Event.TabletCradle]: 'm37c.event.tablet-cradle',
+  [M37Event.LiftWarn]: 'm37c.event.lift-warn',
+  [M37Event.LiftStep]: 'm37c.event.lift-step',
+  [M37Event.LiftStagger]: 'm37c.event.lift-stagger',
+  [M37Event.LiftBrake]: 'm37c.event.lift-brake',
+  [M37Event.Captured]: 'm37c.event.captured',
 };
+
+/** M37c: the warned ring job words (RingJob) over its actor. */
+const RING_WORDS: Record<number, string> = {
+  [RingJob.Drag]: 'm37c.ring.drag',
+  [RingJob.Shutter]: 'm37c.ring.shutter',
+  [RingJob.Harness]: 'm37c.ring.harness',
+  [RingJob.Sleeve]: 'm37c.ring.sleeve',
+  [RingJob.Intimidate]: 'm37c.ring.intimidate',
+};
+/** M37c: the market people's sheets in VS_PEOPLE order (the stall and alarm cells too). */
+const PEOPLE = ['vendor', 'tinker', 'customer', 'stall', 'porter', 'traveller'] as const;
+/** M37c VFX cells (vfx.vs.sheet): chevrons on the cable, the landing ring, the cage outline. */
+const VFX_CHEVRONS = 3;
+const VFX_LANDING = 4;
+const VFX_CAGE = 5;
 
 const ITEM_WORD = [
   'vs.item.sensor-a',
@@ -302,6 +353,7 @@ export class M37View {
       if (c.inspect > 0 && e.evidence === Evidence.Unknown)
         this.bar(x, z - 100, c.inspect / VS_HOLDS.inspect, 0xffe7a3);
     });
+    this.machinery(m, bodies, frame, used);
     // --- the carriers -------------------------------------------------------------------------
     for (const j of s.jobs) {
       const f = bodies.find((b) => b.id === j.actor);
@@ -345,6 +397,10 @@ export class M37View {
         if (hold.kind === SurveyHold.Mark)
           this.bar(x, z - 330, hold.progress / VS_HOLDS.mark, 0xcfe0ff);
         if (hold.kind === SurveyHold.Choose) this.choice(x, z - 380, hold.choice);
+        const share = m.poses?.holds.get(h.id)?.share ?? 0;
+        if (hold.kind === SurveyHold.Unsleeve) this.bar(x, z - 330, share, 0xcfe0ff);
+        if (hold.kind === SurveyHold.Lever || hold.kind === SurveyHold.Crane)
+          this.bar(x, z - 330, share, 0xffb347);
         continue;
       }
       if (h.hint !== HoldKind.None) label(x, z - 340, `m37b.hint.${h.hint}`, '#ffe7a3', 17);
@@ -359,6 +415,238 @@ export class M37View {
       this.words.put(x, y, t(ev as TextId), 22, '#ffb347');
     }
     this.tray(m, width);
+  }
+
+  /** Draws cell `cell` of any sheet at a floor point (px), the foot on it. */
+  private prop(
+    id: number,
+    sheet: string,
+    cell: number,
+    x: number,
+    z: number,
+    k = 1,
+    flip = false,
+    depth?: number,
+  ): boolean {
+    const meta = this.assets.sheet(sheet)?.sheet;
+    const c = meta?.cells[cell];
+    if (!meta || !c || !this.loaded(sheet)) return false;
+    let sp = this.sprites.get(id);
+    if (!sp) {
+      sp = this.scene.add.sprite(0, 0, sheet, cell);
+      this.sprites.set(id, sp);
+    }
+    sp.setVisible(true);
+    sp.setTexture(sheet, cell);
+    sp.setOrigin(0.5, c.foot / meta.cell);
+    sp.setScale((meta.scale ?? 1) * k);
+    sp.setFlipX(flip);
+    sp.setAlpha(1);
+    sp.setPosition(x, z);
+    sp.setDepth(depth ?? this.depthAt(z));
+    return true;
+  }
+
+  /** The number of cells of a sheet (a walk cycle), 0 when not loaded. */
+  private cells(sheet: string): number {
+    return this.loaded(sheet) ? (this.assets.sheet(sheet)?.sheet?.cells.length ?? 0) : 0;
+  }
+
+  /**
+   * M37c: the room's machinery and people: shutters and their levers, the cable car and its
+   * departure warning, the jib crane with the previewed and the warned landing ring, the market
+   * groups and Pan Yue, Ivo's cradle and the lift, and each warned ring job over its actor (words,
+   * a progress bar and a shape, never colour alone).
+   */
+  private machinery(
+    m: M37Snapshot,
+    bodies: readonly Fighter[],
+    frame: number,
+    used: Set<number>,
+  ): void {
+    const s = m.state;
+    const v = m.survey;
+    const g = this.g;
+    const label = (x: number, y: number, key: string, color: string, size = 16) =>
+      this.words.put(x, y, t(key as TextId), size, color);
+    const flash = Math.floor(frame / 8) % 2 === 0;
+    // --- shutters ----------------------------------------------------------------------------
+    (v.shutters ?? []).forEach((d, i) => {
+      const closed = s.shutters[i] ?? d.closed;
+      const top = d.z - d.h;
+      g.lineStyle(3, 0x2a2a2a, 1);
+      g.strokeRect(d.x - d.hw, top, d.hw * 2, d.h);
+      if (closed) {
+        g.fillStyle(0x7d8388, 0.95);
+        g.fillRect(d.x - d.hw, top, d.hw * 2, d.h);
+        g.lineStyle(2, 0x50565a, 1);
+        for (let y = top + 14; y < d.z; y += 16) g.lineBetween(d.x - d.hw, y, d.x + d.hw, y);
+      } else {
+        g.fillStyle(0x7d8388, 1);
+        g.fillRect(d.x - d.hw, top, d.hw * 2, 18);
+      }
+      g.fillStyle(0xffb347, 1);
+      g.fillRect(d.lever.x - 6, d.lever.z - 70, 12, 70);
+      g.fillCircle(d.lever.x, d.lever.z - 74, 10);
+      label(d.x, top - 24, closed ? 'm37c.shutter.closed' : 'm37c.shutter.open', '#dddddd', 14);
+    });
+    // --- the cable car -----------------------------------------------------------------------
+    if (v.cart && s.cart) {
+      const c = v.cart;
+      g.lineStyle(4, 0x303030, 1);
+      g.lineBetween(c.platform.x - 200, c.platform.z - 330, c.to.x + 200, c.to.z - 330);
+      const x = px(s.cart.x);
+      const z = px(s.cart.z);
+      const cell =
+        s.cart.state === CartState.Loading
+          ? 1
+          : s.cart.state === CartState.DepartureWarning
+            ? 2
+            : 0;
+      if (this.prop(4000, 'vehicle.vs-cart.states', cell, x, z)) used.add(4000);
+      else {
+        g.fillStyle(0x5a6b3a, 1);
+        g.fillRect(x - c.hw, z - 90, c.hw * 2, 90);
+      }
+      // The front panel over anyone riding (cell 3).
+      if (this.prop(4001, 'vehicle.vs-cart.states', 3, x, z, 1, false, this.depthAt(z + 40)))
+        used.add(4001);
+      const warn = s.cart.state === CartState.DepartureWarning;
+      if (warn) {
+        for (let i = 0; i < 3; i++) {
+          const cx = x + 160 + i * 120;
+          if (this.prop(4010 + i, 'vfx.vs.sheet', VFX_CHEVRONS, cx, z - 300, 0.5))
+            used.add(4010 + i);
+        }
+        label(x, z - 380, 'm37c.cart.warn', flash ? '#ff6a4d' : '#ffd0c0', 18);
+        this.bar(x, z - 360, s.cart.timer / 150, 0xff6a4d);
+      } else if (s.cart.state === CartState.Loading) {
+        label(x, z - 380, 'm37c.cart.loading', '#ffb347', 16);
+      } else if (s.cart.state === CartState.Moving) {
+        label(x, z - 380, 'm37c.cart.moving', '#ffb347', 16);
+      } else if (s.cart.state === CartState.DestinationLock) {
+        label(x, z - 380, 'm37c.cart.lock', '#ffb347', 16);
+      }
+    }
+    // --- the jib crane -----------------------------------------------------------------------
+    if (v.crane && s.crane) {
+      const c = v.crane;
+      const r = s.crane;
+      const cell =
+        r.cargo <= 0 ? 3 : r.state === CraneState.Warn ? 2 : r.state === CraneState.Swing ? 1 : 0;
+      if (this.prop(4100, 'vehicle.vs-crane', cell, c.control.x + 120, c.control.z - 20))
+        used.add(4100);
+      g.fillStyle(0xffb347, 1);
+      g.fillRoundedRect(c.control.x - 18, c.control.z - 90, 36, 50, 6);
+      label(c.control.x, c.control.z - 110, 'm37c.crane.control', '#ffe7a3', 14);
+      const ring = (at: number, id: number, alpha: number) => {
+        const p = c.positions[at];
+        if (!p) return;
+        if (this.prop(id, 'vfx.vs.sheet', VFX_LANDING, p.x, p.z + 20, 0.7, false, 1.25)) {
+          this.sprites.get(id)?.setAlpha(alpha);
+          used.add(id);
+        } else {
+          g.lineStyle(3, 0xffb347, alpha);
+          g.strokeEllipse(p.x, p.z, c.radius * 2, c.radius * 0.6);
+        }
+      };
+      if (r.state === CraneState.Warn) {
+        ring(r.next, 4101, flash ? 1 : 0.6);
+        const p = c.positions[r.next];
+        if (p) label(p.x, p.z - 80, 'm37c.crane.warn', flash ? '#ff6a4d' : '#ffd0c0', 18);
+      } else if (r.state === CraneState.Rest && r.cargo > 0) {
+        const near = m.heroes.some((h) => h.hint === HoldKind.Operate);
+        if (near) ring(m.cranePreview, 4101, 0.45);
+      }
+      label(c.control.x, c.control.z - 130, 'm37c.crane.cargo', '#cccccc', 13);
+      this.words.put(c.control.x + 60, c.control.z - 130, `${r.cargo}`, 13, '#cccccc');
+    }
+    // --- the market and Pan Yue --------------------------------------------------------------
+    if (v.market) {
+      s.people.forEach((p, i) => {
+        const group = v.market!.groups[p.group];
+        if (!group) return;
+        const who = PEOPLE[p.who] ?? 'vendor';
+        const x = px(p.x);
+        const z = px(p.z);
+        const id = 4200 + i;
+        const still = (s.pause[p.group] ?? 0) > frame;
+        const leaving = s.record.groups[group.group]?.state === GroupState.Evacuating;
+        const walk = `npc.vs-market.${who}-walk`;
+        const n = this.cells(walk);
+        const sheet = still ? 'npc.vs-market.alarm' : 'npc.vs-market.stalls';
+        const ok =
+          leaving && !still && n
+            ? this.prop(id, walk, Math.floor(frame / 9) % n, x, z)
+            : this.prop(id, sheet, p.who, x, z);
+        if (ok) used.add(id);
+      });
+      if (s.pan) {
+        const x = px(s.pan.x);
+        const z = px(s.pan.z);
+        const sheet =
+          s.pan.task === 2
+            ? 'npc.vs-pan.carry-walk'
+            : s.pan.task === 1
+              ? 'npc.vs-pan.walk'
+              : 'npc.vs-pan.guide';
+        const n = this.cells(sheet);
+        const cell =
+          sheet === 'npc.vs-pan.guide'
+            ? Math.floor(frame / 60) % 3
+            : n
+              ? Math.floor(frame / 9) % n
+              : 0;
+        if (this.prop(4300, sheet, cell, x, z)) used.add(4300);
+        label(x, z - 330, 'm37c.pan', '#bfe8c4', 15);
+      }
+    }
+    // --- Ivo's cradle and the lift -----------------------------------------------------------
+    if (v.cradle) {
+      const c = v.cradle;
+      g.fillStyle(0x2d3b44, 1);
+      g.fillRoundedRect(c.x - 60, c.z - 40, 120, 40, 6);
+      g.lineStyle(2, 0xbfe8c4, 1);
+      g.strokeRoundedRect(c.x - 60, c.z - 40, 120, 40, 6);
+      label(c.x, c.z - 160, s.ivo?.cradle ? 'm37c.cradle.held' : 'm37c.cradle', '#bfe8c4', 14);
+    }
+    if (v.lift && s.ivo) {
+      const l = v.lift;
+      const ivo = s.ivo;
+      const braked = ivo.lift === LiftPhase.Brake || (ivo.lift === LiftPhase.Done && ivo.step >= 3);
+      const cell = braked ? 3 : ivo.step >= 2 ? 2 : ivo.step >= 1 ? 1 : 0;
+      if (this.prop(4400, 'vehicle.vs-lift', cell, l.cage.x, l.cage.z)) used.add(4400);
+      g.fillStyle(0x8a8f94, 1);
+      g.fillRect(l.gate.x - 6, l.gate.z - 80, 12, 80);
+      if (ivo.lift === LiftPhase.Walk || ivo.lift === LiftPhase.Step) {
+        if (this.prop(4401, 'vfx.vs.sheet', VFX_CAGE, l.cage.x, l.cage.z, 0.9, false, 1.25)) {
+          this.sprites.get(4401)?.setAlpha(flash ? 1 : 0.6);
+          used.add(4401);
+        }
+        label(l.cage.x, l.cage.z - 420, 'm37c.lift.warn', flash ? '#ff6a4d' : '#ffd0c0', 18);
+        if (ivo.lift === LiftPhase.Step)
+          this.bar(
+            l.cage.x,
+            l.cage.z - 400,
+            (ivo.step + Math.min(1, ivo.timer / 60)) / 3,
+            0xff6a4d,
+          );
+      } else if (braked) {
+        label(l.cage.x, l.cage.z - 420, 'm37c.lift.brake', '#bfe8c4', 16);
+      }
+    }
+    // --- the warned ring jobs ----------------------------------------------------------------
+    for (const j of s.ring) {
+      if (j.phase !== 1) continue;
+      const f = bodies.find((b) => b.id === j.actor);
+      const key = RING_WORDS[j.kind];
+      if (!f || !key) continue;
+      const x = px(f.x);
+      const z = px(f.z);
+      label(x, z - 380, key, flash ? '#ff6a4d' : '#ffd0c0', 17);
+      const need = m.poses?.ring?.get(j.actor)?.share ?? 0;
+      this.bar(x, z - 360, need, 0xff6a4d);
+    }
   }
 
   /** The case sheet cell of a case: its decoy design, or its item in its condition. */

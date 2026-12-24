@@ -57,9 +57,45 @@ Roadmap row M37c (Vanishing Survey spec §34.10).
 
 ## Tasks
 
-- [ ] Five roles beside the Decoy Carrier; surrender and group custody.
-- [ ] Case Rigger and Manifest Forger; formations and caps.
-- [ ] Cable car, crane, shutters, counterweights, lift.
-- [ ] Market groups, Pan Yue, Property Care.
-- [ ] Ivo's three phases, *Final Appraisal*, custody.
-- [ ] Art and scale check; Lab rooms; tests; rules `m37c`, version 0.37.2, `Guo_tests.md` M37c.
+- [x] Five roles beside the Decoy Carrier; surrender and group custody.
+- [x] Case Rigger and Manifest Forger; formations and caps.
+- [x] Cable car, crane, shutters, lift (counterweights: see As built 20).
+- [x] Market groups, Pan Yue, Property Care.
+- [x] Ivo's three phases, *Final Appraisal*, custody.
+- [x] Art and scale check; Lab rooms; tests; rules `m37c`, version 0.37.2, `Guo_tests.md` M37c.
+
+### As built (2026-12-24)
+
+9. **Ring jobs are records, not states.** `world.m37.ring` holds each ring actor's job (drag, shutter, harness,
+   sleeve, intimidate): it walks to its spot, then runs one warned channel (`ring.frames` in
+   `vanishingsurvey.yaml`); a hit, a grab or a stagger stops it (*Stopped*) and the actor rests. Jobs are offered
+   through the M37b event budget (one solo, two staggered in co-op, never on the same target), so the Brawler (no
+   `vs` roles) never gets one. `packages/sim/src/shared/m37c.ts`.
+10. **Profiles list their roles** as `vs: [...]` (the field `ring` was already the numeric ring); the formations'
+    specialist swaps (Extreme: a Brawler becomes a Rigger; Ultimate: also a Forger) are applied by the generator,
+    so a formation wave is `enemies: []` beside `formation: {id, x}`.
+11. **Caps** go through the director's verdict (`vsVerdict`): over the active cap the spawn waits as a reserve;
+    melee still respects the per-hero limit.
+12. **Shutters** are M24 surfaces (`0x3700 + i`) that close only when no body stands in them; a hero reopens one
+    from its lever or beside it (`Operate`, HoldKind 19, the lever's 60 frames).
+13. **The cable car** stays Parked at its destination after its one commit; once loading finishes the departure
+    is committed, so the heroes counter by interrupting the loading channel. Heroes on the platform ride it.
+14. **The crane** uses the lever hold for its control; a dropped load is an M24 hazard strike on standing non-boss
+    hostiles only (heroes, people and cases are never hit).
+15. **The market** evacuates only once the room's fight has begun (wave 0) and the group's zone holds no standing
+    hostile; people walk their route at 2 px a frame; a Disruption stops them for 120 frames. Pan Yue is a story
+    actor without a body; after the handoff she collects the handed cases.
+16. **Property** is the M24 shared incidents mapped to the room's clusters, written once per cluster to its ledger.
+17. **Unsleeve** is HoldKind 18 (48 frames); the sleeved decoy shows its false sleeve until then.
+18. **Ivo's phases.** *The Last Cable* starts at Health 30 % (not a Resolve line), and keeps the Pry Bar (`keep`,
+    so the phase start does not disarm him); once the lift is resolved (an interruption or the brake) the boss goes
+    straight to *Final Appraisal*. Phase 1 needs the Tablet case's Guard broken (`require: gear`); the case then
+    goes to its cradle. Phase 3 needs the lift resolved (`require: lift`).
+19. **Records.** `encodeM37` appends the M37c fields, so the M37b Lab rooms' hashes change; the golden replays have
+    no survey and keep their hashes.
+20. **Counterweights** are not authored in these rooms: the Lab's lift and cable car platforms are the capped
+    platforms, and no M37c room needs a counterweight catch. M37d places them on the mission route if the stage
+    art asks for one.
+21. **Art.** `tools/art/import_vanishingsurvey.py --m37c` imports 63 sheets at their idle's scale (Ivo's approved
+    `_v2` walks), Pan Yue and the six market people, the cable car's states, the crane, the lift, four props and the
+    VFX sheet (384 px cells); line-up `docs/art/m37c-lineup.png`.

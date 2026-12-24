@@ -88,7 +88,13 @@ export function ivoFrame(world: World): void {
     }
   }
   // The lift resolved: Final Appraisal follows at once (whatever his Health).
-  if (bossNow && b!.phase === IVO.liftPhase && r.lift === LiftPhase.Done && !b!.pending && b!.shift === 0) {
+  if (
+    bossNow &&
+    b!.phase === IVO.liftPhase &&
+    r.lift === LiftPhase.Done &&
+    !b!.pending &&
+    b!.shift === 0
+  ) {
     b!.pending = true;
     b!.pendingSince = world.frame;
   }
@@ -128,7 +134,12 @@ const POINTS = ['gate', 'platform', 'cage'] as const;
  * One actionable frame of Ivo before his defense planning and attacks: the lift sequence, the
  * Pry Bar pickup and steering the disarm. True while he is busy with one of them.
  */
-export function stepIvo(world: World, f: Fighter, prof: EnemyProfile, target: Fighter | undefined): boolean {
+export function stepIvo(
+  world: World,
+  f: Fighter,
+  prof: EnemyProfile,
+  target: Fighter | undefined,
+): boolean {
   const b = world.encounter?.boss;
   const r = ivoRec(world);
   if (!b || !r || !bossIvo(world, f) || b.pending || b.shift > 0 || b.stagger > 0) return false;

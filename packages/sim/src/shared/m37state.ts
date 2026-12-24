@@ -399,7 +399,8 @@ function encodeM37c(w: ByteWriter, s: M37State): void {
   w.u32(s.shutters.length);
   for (const c of s.shutters) w.u8(c ? 1 : 0);
   w.u8(s.cart ? 1 : 0);
-  if (s.cart) for (const v of [s.cart.state, s.cart.timer, s.cart.x, s.cart.z, s.cart.load]) w.i32(v);
+  if (s.cart)
+    for (const v of [s.cart.state, s.cart.timer, s.cart.x, s.cart.z, s.cart.load]) w.i32(v);
   w.u8(s.crane ? 1 : 0);
   if (s.crane)
     for (const v of [s.crane.state, s.crane.pos, s.crane.next, s.crane.timer, s.crane.cargo])

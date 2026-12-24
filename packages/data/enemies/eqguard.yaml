@@ -82,7 +82,14 @@ profile:
   firearms: false
   custody: group
   gear:
-    - { id: case-lid-panel, name: Case-Lid Panel, guard: 200, benefit: front, stagger: 50, exact: 70 }
+    - {
+        id: case-lid-panel,
+        name: Case-Lid Panel,
+        guard: 200,
+        benefit: front,
+        stagger: 50,
+        exact: 70,
+      }
   vs: [escort, intimidate]
   attacks:
     - { action: eqguard-panel-push, threat: 10, cooldown: 100 }

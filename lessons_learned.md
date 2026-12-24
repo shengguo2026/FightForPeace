@@ -1229,3 +1229,23 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the cable-car sheet draws the cable across the whole cell, so its bounding box is as wide as the cell and says nothing about the car.
 - **Fix:** the Phase A fit measures the car body in the lower part of each cell only and fits that width (1.4 adult heights).
 - **Rule:** when a sheet draws a fixed part that spans the cell (a cable, a rail, a ground strip), the fit measures the moving body alone.
+
+## AO · Found while building the salvage ring and Ivo Serrin (M37c)
+
+### AO1 · A data field name can already mean something else
+
+- **What happened:** a profile's ring roles were first written as `ring: [...]`, but `ring` was already the numeric ring (the lane band) of every profile, so the generator accepted neither.
+- **Fix:** the list is `vs: [...]`.
+- **Rule:** before adding a field to a shared schema, search the schema and the generated types for the name; a short name is often taken.
+
+### AO2 · A phase that keeps a weapon must say so
+
+- **What happened:** *The Last Cable* followed an armed phase, and the phase start disarmed Ivo, so his Pry Bar attacks were unknown in that phase.
+- **Fix:** the phase says `keep: salvage-pry-bar`; the generator claims the kept weapon's actions, and the phase start does not disarm when the kept weapon is the one in hand.
+- **Rule:** any boss phase that continues with the previous phase's weapon names it explicitly; "armed" means "draws it", not "still holds it".
+
+### AO3 · Civilians wait for the fight, not for the room
+
+- **What happened:** the market groups evacuated before the first wave arrived, because their zones held no hostile yet.
+- **Fix:** evacuation starts only once the encounter's wave 0 has begun.
+- **Rule:** anything that reacts to "no hostile near" must also check that the encounter has started; an empty room is not a safe room.

@@ -17,7 +17,7 @@ import { createWorld, hashWorld, heroOf, step } from '../src/world/world';
 import { ARENAS, actionIndex, enemyKitIndex, profileOf } from '../src/enemies/data';
 import { ENEMIES } from '../src/combat/roster';
 import { weaponIndex } from '../src/combat/armory';
-import { claim, spawnItem } from '../src/combat/held';
+import { claim } from '../src/combat/held';
 import { dealDamage } from '../src/combat/damage';
 import { enter } from '../src/combat/reactions';
 import { addBreakPower } from '../src/combat/environment';
@@ -39,13 +39,7 @@ import {
   applyVs,
   newVsRecord,
 } from '../src/objectives/vsledger';
-import {
-  CartState,
-  CraneState,
-  LiftPhase,
-  M37Event,
-  RingJob,
-} from '../src/shared/m37state';
+import { CartState, CraneState, LiftPhase, M37Event, RingJob } from '../src/shared/m37state';
 import { m37Hint } from '../src/shared/m37';
 import { SHUTTER_ID, VS_RING, vsCap, vsEvents } from '../src/shared/m37c';
 import { IVO, ivoSkips } from '../src/enemies/ivo';
@@ -161,7 +155,14 @@ describe('M37c data', () => {
     expect(vs('eqguard').vs).toEqual(['escort', 'intimidate']);
     expect(vs('caserigger').vs).toEqual(['harness']);
     expect(vs('forger').vs).toEqual(['sleeve']);
-    for (const id of ['decoycarrier', 'salvbrawler', 'hookrunner', 'eqguard', 'caserigger', 'forger'])
+    for (const id of [
+      'decoycarrier',
+      'salvbrawler',
+      'hookrunner',
+      'eqguard',
+      'caserigger',
+      'forger',
+    ])
       expect(vs(id).custody).toBe('group');
     const ivo = vs('ivo');
     expect(ivo.custody).toBe('key');
@@ -188,10 +189,15 @@ describe('M37c data', () => {
     expect(ok({ kind: 'pickup', item: 0 }, 'caserigger')).toBe(true);
     expect(ok({ kind: 'pickup', item: 0 }, 'salvbrawler')).toBe(false);
     expect(ok({ kind: 'rough-transfer', item: 0 }, 'caserigger')).toBe(false);
-    const sleeve = { kind: 'sleeve', decoy: VS_DECOYS.indexOf('decoy.yard-1'), field: 'band' } as const;
+    const sleeve = {
+      kind: 'sleeve',
+      decoy: VS_DECOYS.indexOf('decoy.yard-1'),
+      field: 'band',
+    } as const;
     expect(ok(sleeve, 'forger')).toBe(true);
     expect(ok(sleeve, 'hookrunner')).toBe(false);
-    for (const s of ['salvbrawler', 'hookrunner', 'eqguard']) expect(ok({ kind: 'disrupt', group: 0 }, s)).toBe(true);
+    for (const s of ['salvbrawler', 'hookrunner', 'eqguard'])
+      expect(ok({ kind: 'disrupt', group: 0 }, s)).toBe(true);
     expect(ok({ kind: 'disrupt', group: 0 }, 'forger')).toBe(false);
     expect(ok({ kind: 'escape' }, 'ivo')).toBe(true);
     expect(ok({ kind: 'escape' }, 'hero')).toBe(false);
@@ -205,7 +211,9 @@ describe('M37c data', () => {
     const diffs = ['easy', 'medium', 'hard', 'extreme', 'ultimate'];
     diffs.forEach((d, i) => {
       expect(vsCap(lab('lab-m37-false-escort', ['mountain'], d))).toBe(VS_RING.caps.solo[i]);
-      expect(vsCap(lab('lab-m37-false-escort', ['mountain', 'river'], d))).toBe(VS_RING.caps.coop[i]);
+      expect(vsCap(lab('lab-m37-false-escort', ['mountain', 'river'], d))).toBe(
+        VS_RING.caps.coop[i],
+      );
     });
     // A room without `caps` has none.
     expect(vsCap(lab('lab-m37-brawler'))).toBe(0);
@@ -299,7 +307,11 @@ describe('Ring jobs', () => {
     until(w, () => ring(w, RingJob.Harness)?.phase === 1, 1200);
     const j = ring(w, RingJob.Harness)!;
     const before = JSON.stringify(w.m37!.record);
-    enter(w.bodies.find((b) => b.id === j.actor)!, MoveState.Hitstun, 20);
+    enter(
+      w.bodies.find((b) => b.id === j.actor)!,
+      MoveState.Hitstun,
+      20,
+    );
     idle(w, 1);
     expect(JSON.stringify(w.m37!.record)).toBe(before);
     expect(w.m37!.spent).toContain(j.actor);
@@ -335,7 +347,9 @@ describe('Ring jobs', () => {
     for (let i = 0; i < 3000 && sleeveStart < 0; i += 1) {
       frame(w, IDLE);
       const s = w.m37!;
-      const specials = s.ring.filter((j) => j.kind === RingJob.Harness || j.kind === RingJob.Sleeve);
+      const specials = s.ring.filter(
+        (j) => j.kind === RingJob.Harness || j.kind === RingJob.Sleeve,
+      );
       expect(specials.length).toBeLessThanOrEqual(1);
       const h = specials.find((j) => j.kind === RingJob.Harness);
       if (h) harnessCase = h.target;
@@ -418,7 +432,11 @@ describe('Machinery', () => {
     until(w, () => w.m37!.cart!.state === CartState.Loading, 1500);
     const j = w.m37!.jobs[0]!;
     const c = w.m37!.cases[j.target]!;
-    enter(w.bodies.find((b) => b.id === j.actor)!, MoveState.Hitstun, 20);
+    enter(
+      w.bodies.find((b) => b.id === j.actor)!,
+      MoveState.Hitstun,
+      20,
+    );
     idle(w, 1);
     expect(w.m37!.cart!.state).toBe(CartState.Parked);
     expect(c.carrier).toBe(0);
@@ -638,4 +656,3 @@ describe('Determinism and the snapshot', () => {
     }
   });
 });
-

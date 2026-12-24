@@ -127,14 +127,16 @@ export function setupM37c(world: World, s: M37State, v: SurveyRoomDef): void {
       z: fx(v.cart.platform.z),
       load: -1,
     };
-  if (v.crane) s.crane = { state: CraneState.Rest, pos: 0, next: 0, timer: 0, cargo: v.crane.cargo };
+  if (v.crane)
+    s.crane = { state: CraneState.Rest, pos: 0, next: 0, timer: 0, cargo: v.crane.cargo };
   if (v.cradle || v.lift) s.ivo = { cradle: false, lift: 0, step: 0, timer: 0, captured: false };
   if (v.market) {
     v.market.groups.forEach((g, gi) => {
       const rec = s.record.groups[g.group];
       // A group the record already cleared never returns (§11).
       if (rec?.state === GroupState.Cleared) return;
-      for (const p of g.people) s.people.push({ group: gi, who: p.who, x: fx(p.x), z: fx(p.z), leg: 0 });
+      for (const p of g.people)
+        s.people.push({ group: gi, who: p.who, x: fx(p.x), z: fx(p.z), leg: 0 });
     });
     s.pause = v.market.groups.map(() => 0);
     s.pan = { x: fx(v.market.pan.x), z: fx(v.market.pan.z), task: 0, target: -1 };
@@ -170,7 +172,12 @@ function updateReserves(world: World, s: M37State): void {
 }
 
 /** The director's Survey rules (null: no objection): reserves never commit; melee per hero. */
-export function vsVerdict(world: World, e: Fighter, target: number, aim: boolean): 'reserve' | 'melee' | null {
+export function vsVerdict(
+  world: World,
+  e: Fighter,
+  target: number,
+  aim: boolean,
+): 'reserve' | 'melee' | null {
   if (vsCap(world) <= 0) return null;
   if (vsReserve(world, e)) return 'reserve';
   if (aim) return null;
@@ -229,7 +236,9 @@ function roles(f: Fighter): readonly RingRole[] {
 }
 
 function ringResting(world: World, kind: number, target: number): boolean {
-  return vsOf(world).ringRest.some((r) => r.kind === kind && r.target === target && world.frame < r.until);
+  return vsOf(world).ringRest.some(
+    (r) => r.kind === kind && r.target === target && world.frame < r.until,
+  );
 }
 
 function rest(world: World, kind: number, target: number, frames = RING_REST): void {
@@ -300,7 +309,11 @@ function blockable(world: World, gi: number): boolean {
   return vsOf(world).people.some((p) => p.group === gi && p.leg < g.route.length);
 }
 
-function nearestCase(world: World, f: Fighter, ok: (c: SurveyCaseRec, i: number) => boolean): number {
+function nearestCase(
+  world: World,
+  f: Fighter,
+  ok: (c: SurveyCaseRec, i: number) => boolean,
+): number {
   let best = -1;
   let bestD = 0;
   vsOf(world).cases.forEach((c, i) => {
@@ -324,11 +337,19 @@ function pickJob(world: World, f: Fighter): { kind: number; target: number } | n
     world.frame >= s.gapUntil &&
     !s.ring.some((j) => SPECIALIST.includes(j.kind));
   if (rs.includes('harness') && specialOk) {
-    const i = nearestCase(world, f, (c, k) => haulable(world, c) && !ringResting(world, RingJob.Harness, k));
+    const i = nearestCase(
+      world,
+      f,
+      (c, k) => haulable(world, c) && !ringResting(world, RingJob.Harness, k),
+    );
     if (i >= 0) return { kind: RingJob.Harness, target: i };
   }
   if (rs.includes('sleeve') && specialOk) {
-    const i = nearestCase(world, f, (c, k) => sleevable(world, c) && !ringResting(world, RingJob.Sleeve, k));
+    const i = nearestCase(
+      world,
+      f,
+      (c, k) => sleevable(world, c) && !ringResting(world, RingJob.Sleeve, k),
+    );
     if (i >= 0) return { kind: RingJob.Sleeve, target: i };
   }
   if (rs.includes('drag')) {
@@ -367,7 +388,14 @@ function offerRing(world: World, budget: number): void {
     if (!freeRingActor(world, f)) continue;
     const job = pickJob(world, f);
     if (!job) continue;
-    s.ring.push({ actor: f.id, kind: job.kind, target: job.target, phase: 0, progress: 0, since: world.frame });
+    s.ring.push({
+      actor: f.id,
+      kind: job.kind,
+      target: job.target,
+      phase: 0,
+      progress: 0,
+      since: world.frame,
+    });
     eventStarted(world);
   }
 }
@@ -442,7 +470,13 @@ function stepRing(world: World): void {
   const s = vsOf(world);
   for (const j of [...s.ring]) {
     const f = world.bodies.find((b) => b.id === j.actor);
-    if (!f || !standing(f) || !WORKING.includes(f.state) || inReaction(f) || !stillValid(world, j)) {
+    if (
+      !f ||
+      !standing(f) ||
+      !WORKING.includes(f.state) ||
+      inReaction(f) ||
+      !stillValid(world, j)
+    ) {
       endRing(world, j, false);
       continue;
     }
@@ -602,9 +636,7 @@ function bodyIn(world: World, i: number): boolean {
   const d = surveyOf(world)!.shutters[i]!;
   return world.bodies.some(
     (b) =>
-      !b.ko &&
-      Math.abs(b.x - fx(d.x)) <= fx(d.hw + 30) &&
-      Math.abs(b.z - fx(d.z)) <= fx(d.hd + 14),
+      !b.ko && Math.abs(b.x - fx(d.x)) <= fx(d.hw + 30) && Math.abs(b.z - fx(d.z)) <= fx(d.hd + 14),
   );
 }
 
@@ -625,9 +657,11 @@ export function shutterInReach(world: World, f: Fighter): number {
   if (!s || !v) return -1;
   return v.shutters.findIndex((d, i) => {
     if (!s.shutters[i]) return false;
-    const atLever = Math.abs(fx(d.lever.x) - f.x) <= LEVER_X && Math.abs(fx(d.lever.z) - f.z) <= LEVER_Z;
+    const atLever =
+      Math.abs(fx(d.lever.x) - f.x) <= LEVER_X && Math.abs(fx(d.lever.z) - f.z) <= LEVER_Z;
     const beside =
-      Math.abs(fx(d.x) - f.x) <= fx(d.hw) + LEVER_X && Math.abs(fx(d.z) - f.z) <= fx(d.hd) + LEVER_Z;
+      Math.abs(fx(d.x) - f.x) <= fx(d.hw) + LEVER_X &&
+      Math.abs(fx(d.z) - f.z) <= fx(d.hd) + LEVER_Z;
     return atLever || beside;
   });
 }
@@ -847,17 +881,22 @@ function stepPan(world: World, s: M37State): void {
   let to: { x: number; z: number } = { x: fx(m.pan.x), z: fx(m.pan.z) };
   pan.task = 0;
   pan.target = -1;
-  const gi = m.groups.findIndex(
-    (g) => s.record.groups[g.group]?.state === GroupState.Evacuating,
-  );
-  const lead = gi >= 0 ? s.people.find((p) => p.group === gi && p.leg < m.groups[gi]!.route.length) : undefined;
+  const gi = m.groups.findIndex((g) => s.record.groups[g.group]?.state === GroupState.Evacuating);
+  const lead =
+    gi >= 0
+      ? s.people.find((p) => p.group === gi && p.leg < m.groups[gi]!.route.length)
+      : undefined;
   if (lead) {
     pan.task = 1;
     pan.target = gi;
     to = { x: lead.x - fx(50), z: lead.z };
   } else if (s.handed) {
     const i = s.cases.findIndex(
-      (c) => !c.decoy && !c.reference && s.record.items[c.index]?.custody === VsCustody.Council && !c.gone,
+      (c) =>
+        !c.decoy &&
+        !c.reference &&
+        s.record.items[c.index]?.custody === VsCustody.Council &&
+        !c.gone,
     );
     if (i >= 0) {
       pan.task = 2;
@@ -900,9 +939,15 @@ export function stepM37c(world: World, budget: number): void {
 }
 
 /** What the renderer reads of the ring jobs: actor -> kind, phase and share done. */
-export function ringPoses(world: World): Map<number, { kind: number; phase: number; share: number }> {
+export function ringPoses(
+  world: World,
+): Map<number, { kind: number; phase: number; share: number }> {
   const out = new Map<number, { kind: number; phase: number; share: number }>();
   for (const j of world.m37?.ring ?? [])
-    out.set(j.actor, { kind: j.kind, phase: j.phase, share: Math.min(1, j.progress / need(j.kind)) });
+    out.set(j.actor, {
+      kind: j.kind,
+      phase: j.phase,
+      share: Math.min(1, j.progress / need(j.kind)),
+    });
   return out;
 }

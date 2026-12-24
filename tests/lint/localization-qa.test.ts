@@ -51,6 +51,9 @@ const SAME_EVERYWHERE = [
   // M37a: Ivo Serrin and the Vanishing Survey people in pinyin (§34.5).
   /^speaker\.(vs-wenshuyi|panyue|ivo)$/,
   /^vs\.(boss\.ivo|place\.cuiling)$/,
+  // M37c: Ivo's kit and Pan Yue's label over her.
+  /^enemy\.ivo\.name$/,
+  /^m37c\.pan$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

@@ -80,6 +80,7 @@ import {
   eventAllowed,
   eventStarted,
   openShutter,
+  ringPoses,
   setupM37c,
   shutterInReach,
   stepM37c,
@@ -304,7 +305,9 @@ export function m37Hint(world: World, f: Fighter): number {
   if (!world.m37 || f.team !== 'hero' || f.ko) return HoldKind.None;
   const i = caseInReach(world, f);
   if (i < 0)
-    return shutterInReach(world, f) >= 0 || craneInReach(world, f) ? HoldKind.Operate : HoldKind.None;
+    return shutterInReach(world, f) >= 0 || craneInReach(world, f)
+      ? HoldKind.Operate
+      : HoldKind.None;
   const h = holdFor(world, f, world.m37.cases[i]!);
   return h === SurveyHold.Inspect
     ? HoldKind.Inspect
@@ -589,7 +592,12 @@ function offerJobs(world: World): void {
     // M37c: carrier and ring jobs share the budget; a co-op second event is staggered.
     if (!eventAllowed(world, surveyBudget(world))) return;
     if (!carriable(world, c) || resting(world, i) || c.worker !== 0) return;
-    if (s.jobs.some((j) => j.target === i) || s.ring.some((j) => j.target === i && j.kind !== RingJob.Shutter && j.kind !== RingJob.Intimidate))
+    if (
+      s.jobs.some((j) => j.target === i) ||
+      s.ring.some(
+        (j) => j.target === i && j.kind !== RingJob.Shutter && j.kind !== RingJob.Intimidate,
+      )
+    )
       return;
     let best: Fighter | null = null;
     let bestD = 0;
@@ -680,7 +688,11 @@ function stepJobs(world: World): void {
         continue;
       }
     }
-    if (j.phase === CarryPhase.Carry || j.phase === CarryPhase.Rough || j.phase === CarryPhase.Load) {
+    if (
+      j.phase === CarryPhase.Carry ||
+      j.phase === CarryPhase.Rough ||
+      j.phase === CarryPhase.Load
+    ) {
       c.x = f.x;
       c.z = f.z;
     }
@@ -904,6 +916,10 @@ export interface M37Poses {
   holds: ReadonlyMap<number, { kind: number; share: number }>;
   /** Carrier id -> the job phase, its share done and the shell it carries. */
   carriers: ReadonlyMap<number, { phase: number; share: number; shell: string }>;
+  /** M37c: ring actor -> its job (RingJob), phase (1 the warned channel) and share done. */
+  ring: ReadonlyMap<number, { kind: number; phase: number; share: number }>;
+  /** M37c: Ivo's lift attempt (LiftPhase) and steps done, in his room. */
+  lift?: { lift: number; step: number };
 }
 
 export function m37Poses(world: World): M37Poses | null {
@@ -946,5 +962,6 @@ export function m37Poses(world: World): M37Poses | null {
       shell: caseShell(c),
     });
   }
-  return { holds, carriers };
+  const lift = s.ivo ? { lift: s.ivo.lift, step: s.ivo.step } : undefined;
+  return { holds, carriers, ring: ringPoses(world), lift };
 }

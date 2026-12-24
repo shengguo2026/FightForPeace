@@ -3866,3 +3866,59 @@ Pull the branch again (`git pull origin claude/project-thread-zh9q36`, then `pnp
 2. **Walks forwards:** while she walks to a case and while she carries it, she faces the way she walks.
 3. **Never vanishes:** watch her until both cases have left the room and she stands still: she stays visible standing (before, only her name was left).
 4. **No Escape Network list:** the *Escape Network* list (Relay, Winch, Motorbike) no longer shows in the M37 rooms; the Evidence Tray is uncovered.
+
+## M37c · *The Vanishing Survey* salvage ring, machinery and Ivo Serrin (0.37.2)
+
+What's new: the rest of the salvage ring, its machines and its leader, proved in nineteen new Combat Lab rooms before the mission uses them (M37d). Five roles beside the Decoy Carrier (Salvage Brawler, Hook Runner, Equipment Guard, Case Rigger, Manifest Forger), each with warned jobs you can stop; the five formations and the active caps; shutters, the cable car, the jib crane, the market terraces with Pan Yue and Property Care; and Ivo Serrin's four phases with the Tablet case, the Pry Bar, the lift and his custody.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-er22xa
+git pull origin claude/project-thread-er22xa
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+In the Lab pick each room in the **Arena** list (the new ones follow the M37b rooms, named *M37 Lab: …*); **Restart** replays a room; **F1** hides the Lab panels. Hold **Interact** means keep the Interact key (J by default) pressed. Press `Num 4` (or Start on a second pad) to add a second hero for the co-op checks.
+
+### Test steps
+
+1. **Version:** the corner shows 0.37.2.
+2. ***Salvage Brawler*:** he fights with his forearm, a low shoulder charge, a lifting throw and a stamp, and never touches a case. Bring his Resolve to zero: he raises his hands, then sits in group custody.
+3. ***Hook Runner*:** he walks to a case, *Hook drag: stop it now!* flashes over him with a bar, and he hooks and pulls the case along (*The case was dragged along*). Restart and hit him during the bar: *Stopped*, the case stays. Later he walks to the shutter lever: *Closing the shutter: stop it!*; if the bar fills, the shutter comes down (*The shutter came down*). Stand at the lever or beside the shutter: *Hold Interact: work the control* opens it again. A shutter never closes on anybody standing in it.
+4. ***Equipment Guard*:** he blocks with his case-lid panel (high and low guard pictures). Break it with a throw, from behind or with an Exact Block: his panel is dropped and he fights with his forearms.
+5. ***Case Rigger*:** he clips a harness to a case (*Clipping a harness: stop it!*, a bar); if it fills he hauls the case on the rope towards the exit. Hit him while he clips: *Stopped*.
+6. ***Manifest Forger*:** she fits a false sleeve over an Unknown decoy (*Fitting a false sleeve: stop it!*). If it finishes (*A false sleeve covers the case*), stand at the case: *Hold Interact: peel the false sleeve* removes it (*False sleeve peeled off*).
+7. ***Rigger and Forger*:** the two never work at the same time; after one job there is a short pause before the next.
+8. **The five formations** (*False Escort*, *Hooked Route*, *Decoy Split*, *Rigged Transfer*, *Counterfeit Screen*): each plays as its name says. Switch Difficulty to Extreme: in *Rigged Transfer* a Case Rigger replaces a Brawler; on Ultimate *Counterfeit Screen* also has a Forger. Solo only one warned job runs at a time; with a second hero two may run, never on the same case.
+9. ***The Cable Car*:** a Decoy Carrier takes Sensor C to the green cable car: *Loading the cable car*, then *Departure warning: stop the loading!* with chevrons on the cable. Hit him while he loads: the case is not loaded. Let it finish: the car moves right with the case (*The cable car is moving*) and stops at the far station. Stand on the car platform: Mountain rides with it, behind its front panel.
+10. ***The Jib Crane*:** stand at the orange control: *Hold Interact: work the control*, and a faint ring shows where the load will land. Hold it: the crane swings, a flashing amber ring and *Load coming down: clear the ring!* appear, then the load lands and staggers enemies in the ring. Mountain standing in the ring is never hurt. *Loads left* counts down from 3.
+11. ***Clear the Terraces*:** three market groups stand at their stalls. Once the fight starts and a group's area is free of enemies, they walk away (*The terrace is moving to safety*) with Pan Yue guiding them; *Terrace cleared* when they are gone. An enemy in the area keeps them waiting; a Brawler blocking a route (*Blocking the route: drive them off!*) makes them stop (*The people stopped: clear the route*).
+12. ***Property Care*:** knocking crates and stall items over writes *Property damaged: noted in the ledger* once per stall cluster.
+13. ***Ivo, Reinforced Inventory*:** Ivo fights with the Tablet case (pushes, low push, overhead drop, edge turn, grab and throw, jumping press) and guards with it. Break its Guard (throws, flanks, Exact Block): he staggers, sets the case in its cradle (*The Tablet case is safe in its cradle*), draws the Pry Bar and Phase 2 begins.
+14. ***Ivo, Appraiser's Counter*:** he counters close attacks with the Pry Bar and once uses a warned disarm that knocks Mountain's weapon to the floor. If you knock his Pry Bar away he fights unarmed (palm, collar grab, low kick, shoulder check) and walks to pick up only a Pry Bar.
+15. ***Ivo, The Last Cable*:** at low Health he goes for the lift: *Ivo is going for the lift!*, an amber cage outline, and he works the gate lever, steps on the platform and puts a foot in the cage. Hit him before the cage: *Stopped him at the lift* and he staggers. Let him reach the cage: the safety brake holds (*Safety brake on*) and he walks back. Either way *Final Appraisal* follows.
+16. ***Ivo, the Whole Fight*:** all four phases in one go; bring his Resolve to zero: he kneels, Deng Hao assesses him, the Tablet is checked, and the officer leads him off (*Ivo Serrin is in custody*). Repeat with a second hero (co-op).
+17. **Line-up picture:** open `docs/art/m37c-lineup.png`. Each role with its sheets, Ivo with all fourteen, Pan Yue and the six market people, the cable car's states, the crane and the lift stand beside Mountain at their idle's height. Tell me any picture that looks too big or too small.
+18. **Languages:** switch to 简体中文 and Deutsch and repeat steps 3 and 10: the warnings, prompts and call-outs are translated and nothing is cut off.
+19. **Earlier content unchanged:** an M37b room (*Stop the Carrier*) and a Stage 6 Lab room play as before.
+
+Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
