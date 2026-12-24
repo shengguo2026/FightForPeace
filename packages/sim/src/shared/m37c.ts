@@ -395,6 +395,7 @@ function offerRing(world: World, budget: number): void {
       phase: 0,
       progress: 0,
       since: world.frame,
+      aux: -1,
     });
     eventStarted(world);
   }
@@ -414,8 +415,22 @@ function ringSpot(world: World, j: RingJobRec, f: Fighter): { x: number; z: numb
     return { x: fx(z.x) + side * fx(z.hw + 30), z: fx(z.z) };
   }
   const c = s.cases[j.target]!;
+  if (j.kind === RingJob.Drag) {
+    // He hooks from the side he pulls towards, so he walks backwards with the case.
+    const d = v.drags[dragObstacle(world, c)];
+    if (d) return { x: c.x + dragSide(c, d) * HOOK_REACH, z: c.z };
+  }
   const side = f.x <= c.x ? -1 : 1;
   return { x: c.x + side * fx(40), z: c.z };
+}
+
+/** How far ahead of the case the Hook Runner stands while hooking and pulling it. */
+const HOOK_REACH = fx(90);
+/** The pull's speed (px a frame). */
+const PULL_SPEED = fx(2);
+
+function dragSide(c: SurveyCaseRec, d: { to: { x: number } }): number {
+  return fx(d.to.x) >= c.x ? 1 : -1;
 }
 
 /** The job's frames. */
@@ -439,7 +454,9 @@ function stillValid(world: World, j: RingJobRec): boolean {
   const s = vsOf(world);
   switch (j.kind) {
     case RingJob.Drag:
-      return dragObstacle(world, s.cases[j.target]!) >= 0;
+      return j.phase === 2
+        ? draggable(world, s.cases[j.target]!)
+        : dragObstacle(world, s.cases[j.target]!) >= 0;
     case RingJob.Harness:
       return haulable(world, s.cases[j.target]!);
     case RingJob.Sleeve:
@@ -480,6 +497,10 @@ function stepRing(world: World): void {
       endRing(world, j, false);
       continue;
     }
+    if (j.phase === 2) {
+      pullCase(world, j, f);
+      continue;
+    }
     if (j.phase !== 1) continue;
     j.progress += 1;
     if (j.progress < need(j.kind)) continue;
@@ -493,14 +514,10 @@ function finishRing(world: World, j: RingJobRec, f: Fighter): void {
   const role = vsRoleOf(f);
   switch (j.kind) {
     case RingJob.Drag: {
-      const c = s.cases[j.target]!;
-      const d = v.drags[dragObstacle(world, c)]!;
-      c.x = fx(d.to.x);
-      c.z = fx(d.to.z);
-      // One downgrade of a genuine item (the record caps it); a decoy only moves.
-      if (!c.decoy) writeVs(world, { kind: 'hook-drag', item: c.index }, role);
-      m37Log(world, M37Event.Dragged, j.target, f.id);
-      endRing(world, j, true);
+      // Hooked: he now walks backwards pulling the case to the far side (the pull).
+      j.aux = dragObstacle(world, s.cases[j.target]!);
+      j.phase = 2;
+      j.progress = 0;
       return;
     }
     case RingJob.Shutter: {
@@ -549,6 +566,38 @@ function finishRing(world: World, j: RingJobRec, f: Fighter): void {
   }
 }
 
+/**
+ * One frame of the Hook Runner's pull: the case slides towards the far side of the tagged
+ * obstacle at the hook's end and he walks backwards ahead of it. A hit stops it where it is
+ * (no record change); the record's one downgrade is written when it arrives.
+ */
+function pullCase(world: World, j: RingJobRec, f: Fighter): void {
+  const s = vsOf(world);
+  const c = s.cases[j.target]!;
+  const d = surveyOf(world)!.drags[j.aux];
+  if (!d) {
+    endRing(world, j, false);
+    return;
+  }
+  const side = dragSide(c, d);
+  const tx = fx(d.to.x);
+  const tz = fx(d.to.z);
+  c.x += Math.max(-PULL_SPEED, Math.min(PULL_SPEED, tx - c.x));
+  c.z += Math.max(-PULL_SPEED, Math.min(PULL_SPEED, tz - c.z));
+  f.x = c.x + side * HOOK_REACH;
+  f.z = c.z;
+  f.facing = side > 0 ? -1 : 1;
+  j.progress += 1;
+  if (c.x !== tx || c.z !== tz) return;
+  // One downgrade of a genuine item (the record caps it); a decoy only moves.
+  if (!c.decoy) writeVs(world, { kind: 'hook-drag', item: c.index }, vsRoleOf(f));
+  m37Log(world, M37Event.Dragged, j.target, f.id);
+  endRing(world, j, true);
+}
+
+/** Jobs worked on a case. */
+const CASE_JOBS: readonly number[] = [RingJob.Drag, RingJob.Harness, RingJob.Sleeve];
+
 const WARN: Record<number, number> = {
   [RingJob.Drag]: M37Event.DragWarn,
   [RingJob.Shutter]: M37Event.LeverWarn,
@@ -577,6 +626,9 @@ export function stepRingActor(world: World, f: Fighter, prof: EnemyProfile): boo
     j.progress = 0;
     m37Log(world, WARN[j.kind] ?? M37Event.None, j.target, f.id);
   }
+  // He works facing the case he hooks, clips or sleeves.
+  const c = CASE_JOBS.includes(j.kind) && j.phase === 1 ? s.cases[j.target] : undefined;
+  if (c && c.x !== f.x) f.facing = c.x > f.x ? 1 : -1;
   f.vx = 0;
   f.vz = 0;
   f.state = MoveState.Idle;

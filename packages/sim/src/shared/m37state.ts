@@ -187,11 +187,13 @@ export interface RingJobRec {
   kind: number;
   /** A case, a shutter or a market group (index), by kind. */
   target: number;
-  /** 0: walking to its spot, 1: the warned channel. */
+  /** 0: walking to its spot, 1: the warned channel, 2: the Hook Runner's pull. */
   phase: number;
   progress: number;
   /** The frame it was offered (co-op events are staggered). */
   since: number;
+  /** The pull's tagged obstacle (index into the room's drags), -1 otherwise. */
+  aux: number;
 }
 
 export interface VsCartRec {
@@ -387,7 +389,7 @@ export function encodeM37(w: ByteWriter, world: World): void {
 function encodeM37c(w: ByteWriter, s: M37State): void {
   w.u32(s.ring.length);
   for (const j of s.ring)
-    for (const v of [j.actor, j.kind, j.target, j.phase, j.progress, j.since]) w.i32(v);
+    for (const v of [j.actor, j.kind, j.target, j.phase, j.progress, j.since, j.aux]) w.i32(v);
   w.u32(s.ringRest.length);
   for (const r of s.ringRest) for (const v of [r.kind, r.target, r.until]) w.i32(v);
   for (const list of [s.spent, s.reserves, s.pause, s.counted]) {

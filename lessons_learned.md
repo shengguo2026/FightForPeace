@@ -1249,3 +1249,15 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened:** the market groups evacuated before the first wave arrived, because their zones held no hostile yet.
 - **Fix:** evacuation starts only once the encounter's wave 0 has begun.
 - **Rule:** anything that reacts to "no hostile near" must also check that the encounter has started; an empty room is not a safe room.
+
+### AO4 · A warned effect needs a visible motion, not a jump
+
+- **What happened:** the Hook Runner's drag moved the case to the far side in one frame when its warning ended; on screen he hooked a case and it appeared some steps away (Guo 2026-12-24). The Case Rigger's hauled case was not drawn at all, because only the Decoy Carrier's sheets hold a case.
+- **Fix:** the drag has a pull step in which he walks backwards and the case slides; the hauled case slides on the floor behind the Rigger with a rope line.
+- **Rule:** every record change that moves an object shows the motion that caused it; a warning followed by a teleport reads as a bug.
+
+### AO5 · Four active frames are not enough to see a strike
+
+- **What happened:** Ivo's pry bar attacks showed the guard stance through startup and recovery and the strike cell only for its four active frames, so the hit seemed to land while he did nothing.
+- **Fix:** the strike cell shows from mid-startup to mid-recovery.
+- **Rule:** when a kit has one cell per strike, split startup and recovery between the ready cell and the strike cell.

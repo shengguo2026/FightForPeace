@@ -99,3 +99,10 @@ Roadmap row M37c (Vanishing Survey spec §34.10).
 21. **Art.** `tools/art/import_vanishingsurvey.py --m37c` imports 63 sheets at their idle's scale (Ivo's approved
     `_v2` walks), Pan Yue and the six market people, the cable car's states, the crane, the lift, four props and the
     VFX sheet (384 px cells); line-up `docs/art/m37c-lineup.png`.
+22. **Guo's findings (2026-12-24).** The Hook Runner's drag is two steps: the warned hook (the case stays), then a
+    pull (`RingJob` phase 2) in which he walks backwards and the case slides 2 px a frame to the far side; a hit stops it
+    where it is and only the arrival writes `hook-drag`. The Case Rigger's hauled case slides on the floor 170 px
+    behind him (`HAUL_ROPE`) and stays there when he is stopped. *Reinforced Inventory* ends as soon as the case's Guard
+    breaks, whatever his Health. The ring's and Ivo's strike cells show from mid-startup to mid-recovery. The Equipment
+    Guard without her panel uses her FLEE (mallet) and GUARD 5 (forearms) cells. Market people and Pan Yue face their
+    walk. Ivo's HIT 5 is drawn smaller than his other cells, so his kneel uses HIT 4.

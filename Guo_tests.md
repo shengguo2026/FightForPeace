@@ -3922,3 +3922,16 @@ In the Lab pick each room in the **Arena** list (the new ones follow the M37b ro
 19. **Earlier content unchanged:** an M37b room (*Stop the Carrier*) and a Stage 6 Lab room play as before.
 
 Write down anything that does not match a step, any picture that is wrong or the wrong size, and any label that reads wrong.
+
+### Re-test after Guo's findings (2026-12-24)
+
+Pull the branch again (`git pull origin claude/project-thread-er22xa`, then `pnpm install` and `pnpm dev`).
+
+1. **Hook Runner pull:** in ***Hook Runner*** he walks to the far side of Sensor B, crouches and hooks it (*Hook drag: stop it now!*), then walks backwards pulling the case along on his hook until it is past the post (*The case was dragged along*). Hit him while he pulls: the case stays where it is. At the shutter lever he now pulls the lever (no reaching up).
+2. **Case Rigger haul:** in ***Case Rigger*** once he has clipped the case, it slides on the floor behind him on his rope while he walks to the exit. Hit him: it stays where it is. Each Rigger clips only one case per room (by design: one harness opportunity), then he fights.
+3. **Equipment Guard without her panel:** in ***Equipment Guard*** break the panel: from then on she stands with her forearms up, walks and runs with only the mallet, and attacks without the panel.
+4. **Market people:** in ***Clear the Terraces*** every person and Pan Yue faces the way they walk, left or right.
+5. **Ivo's case:** in ***Ivo, Reinforced Inventory*** break the case's Guard (the small bar under his Health): Phase 2 starts at once, even with most of his Health left. He no longer attacks with a broken case.
+6. **Ivo's pry bar attacks:** in Phase 2 each bar attack shows its swing for longer (from the middle of the wind-up), so the hit matches what you see.
+7. **Ivo's size:** beat him: kneeling and in custody he is the same size as before.
+8. **Evidence Tray:** in every Ivo room the Tray sits below Ivo's Health bar.

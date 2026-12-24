@@ -40,7 +40,7 @@ import {
   newVsRecord,
 } from '../src/objectives/vsledger';
 import { CartState, CraneState, LiftPhase, M37Event, RingJob } from '../src/shared/m37state';
-import { m37Hint } from '../src/shared/m37';
+import { HAUL_ROPE, m37Hint } from '../src/shared/m37';
 import { SHUTTER_ID, VS_RING, vsCap, vsEvents } from '../src/shared/m37c';
 import { IVO, ivoSkips } from '../src/enemies/ivo';
 import { HoldKind } from '../src/objectives/state';
@@ -243,7 +243,12 @@ describe('Ring jobs', () => {
     until(w, () => ring(w, RingJob.Drag)?.phase === 1, 1200);
     expect(logged(w, M37Event.DragWarn)).toBe(true);
     const i = caseOf(w, 'case.sensor-b');
-    until(w, () => logged(w, M37Event.Dragged), F.drag + 10);
+    // Hooked, then pulled: he walks backwards and the case slides after him (2 px a frame).
+    until(w, () => ring(w, RingJob.Drag)?.phase === 2, F.drag + 10);
+    const x0 = w.m37!.cases[i]!.x;
+    idle(w, 10);
+    expect(w.m37!.cases[i]!.x).not.toBe(x0);
+    until(w, () => logged(w, M37Event.Dragged), 400);
     const it = item(w, 'case.sensor-b');
     expect(it.condition).toBe(ItemCondition.Scuffed);
     expect(it.causes).toEqual([Downgrade.HookDrag]);
@@ -263,6 +268,20 @@ describe('Ring jobs', () => {
     idle(w, 1);
     expect(ring(w, RingJob.Drag)).toBeUndefined();
     expect(logged(w, M37Event.RingStopped)).toBe(true);
+    expect(item(w, 'case.sensor-b').condition).toBe(ItemCondition.Intact);
+  });
+
+  test('Hook Runner: a hit during the pull leaves the case where it is, unrecorded', () => {
+    const w = lab('lab-m37-hookrunner');
+    until(w, () => ring(w, RingJob.Drag)?.phase === 2, 1400);
+    const f = w.bodies.find((b) => b.id === ring(w, RingJob.Drag)!.actor)!;
+    idle(w, 20);
+    const i = caseOf(w, 'case.sensor-b');
+    const x = w.m37!.cases[i]!.x;
+    enter(f, MoveState.Hitstun, 20);
+    idle(w, 1);
+    expect(ring(w, RingJob.Drag)).toBeUndefined();
+    expect(w.m37!.cases[i]!.x).toBe(x);
     expect(item(w, 'case.sensor-b').condition).toBe(ItemCondition.Intact);
   });
 
@@ -296,6 +315,12 @@ describe('Ring jobs', () => {
     until(w, () => logged(w, M37Event.Harnessed), F.harness + 10);
     expect(c.carrier).toBe(j.actor);
     expect(c.exit).toBe(1);
+    // The hauled case slides on the floor behind him, at the rope's end (Guo 2026-12-24).
+    idle(w, 30);
+    const rig = w.bodies.find((b) => b.id === j.actor)!;
+    if (c.carrier === rig.id)
+      // (Set before his step this frame: within one frame's walk.)
+      expect(Math.abs(c.x - (rig.x - rig.facing * HAUL_ROPE))).toBeLessThanOrEqual(fx(8));
     expect(w.m37!.spent).toContain(j.actor);
     // Never a second harness by the same Rigger.
     idle(w, 1500);
@@ -548,6 +573,15 @@ describe('Ivo Serrin', () => {
     park(w);
     put(w, 0, tab.x - fx(40), tab.z);
     expect(m37Hint(w, heroOf(w, 0)!)).toBe(HoldKind.Inspect);
+  });
+
+  test('Reinforced Inventory ends when the case breaks, at full Health too (Guo 2026-12-24)', () => {
+    const w = lab('lab-m37-ivo-1');
+    const b = boss(w);
+    const hp = b.health;
+    b.ext!.gear[0] = 0;
+    until(w, () => w.encounter!.boss!.phase === 1, 900);
+    expect(b.health).toBeGreaterThan((hp * 66) / 100);
   });
 
   test("Appraiser's Counter: the Pry Bar in hand; the disarm only against a held weapon", () => {

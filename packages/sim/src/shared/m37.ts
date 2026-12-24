@@ -527,6 +527,14 @@ export function stepM37Hold(world: World, f: Fighter, input: FrameInput): void {
 // --- carriers ----------------------------------------------------------------------------------
 
 /** The base kit id of an enemy (variants share it). */
+/** How far behind the Case Rigger his hauled case slides (the rope). */
+export const HAUL_ROPE = fx(170);
+
+/** The Case Rigger hauls on the rope (the case is not in his hands). */
+export function hauls(f: Fighter): boolean {
+  return vsRoleOf(f) === 'caserigger';
+}
+
 export function vsRoleOf(f: Fighter): string {
   const k = ENEMIES[f.hero];
   return k?.art ?? k?.id ?? '';
@@ -636,10 +644,10 @@ function stopJob(world: World, j: CarryJob): void {
   const f = world.bodies.find((b) => b.id === c.carrier);
   c.carrier = 0;
   const d = caseDef(world, c);
-  if (f) {
+  if (f && !hauls(f)) {
     c.x = f.x;
     c.z = f.z;
-  } else if (d) {
+  } else if (!f && d) {
     c.x = fx(d.drop.x);
     c.z = fx(d.drop.z);
   }
@@ -693,7 +701,8 @@ function stepJobs(world: World): void {
       j.phase === CarryPhase.Rough ||
       j.phase === CarryPhase.Load
     ) {
-      c.x = f.x;
+      // The Case Rigger hauls the clipped case on his rope: it slides on the floor behind him.
+      c.x = f.x - (hauls(f) ? f.facing * HAUL_ROPE : 0);
       c.z = f.z;
     }
     if (j.phase === CarryPhase.Load) {

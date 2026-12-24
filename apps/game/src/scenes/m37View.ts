@@ -23,6 +23,7 @@ import {
   VsMark,
   decoyDesign,
   fxToPixels,
+  hauls,
 } from '@ffp/sim';
 import type { AssetRegistry } from '@ffp/platform';
 import { t, type TextId } from '../text/i18n';
@@ -321,7 +322,14 @@ export class M37View {
       }
     }
     s.cases.forEach((c, i) => {
-      if (c.gone || c.carrier !== 0 || inHands.has(i)) return;
+      // A case the Case Rigger hauls slides on the floor at his rope's end.
+      const hauler = c.carrier !== 0 ? bodies.find((b) => b.id === c.carrier) : undefined;
+      const hauled = !!hauler && hauls(hauler);
+      if (c.gone || (c.carrier !== 0 && !hauled) || inHands.has(i)) return;
+      if (hauler && hauled) {
+        g.lineStyle(3, 0x8a7a5a, 1);
+        g.lineBetween(px(hauler.x) - hauler.facing * 40, px(hauler.z) - 150, px(c.x), px(c.z) - 40);
+      }
       const e = m.tray[i];
       if (!e) return;
       const x = px(c.x);
@@ -445,6 +453,17 @@ export class M37View {
     sp.setPosition(x, z);
     sp.setDepth(depth ?? this.depthAt(z));
     return true;
+  }
+
+  /** Last drawn x and facing of each story actor (they have no body to face with). */
+  private readonly lastX = new Map<number, { x: number; left: boolean }>();
+
+  /** True when the actor drawn as `id` now walks (or last walked) to the left. */
+  private facesLeft(id: number, x: number): boolean {
+    const was = this.lastX.get(id);
+    const left = was ? (x < was.x ? true : x > was.x ? false : was.left) : false;
+    this.lastX.set(id, { x, left });
+    return left;
   }
 
   /** The number of cells of a sheet (a walk cycle), 0 when not loaded. */
@@ -575,10 +594,12 @@ export class M37View {
         const walk = `npc.vs-market.${who}-walk`;
         const n = this.cells(walk);
         const sheet = still ? 'npc.vs-market.alarm' : 'npc.vs-market.stalls';
+        // The sheets face right: a person walking left is mirrored (Guo 2026-12-24).
+        const flip = this.facesLeft(id, x);
         const ok =
           leaving && !still && n
-            ? this.prop(id, walk, Math.floor(frame / 9) % n, x, z)
-            : this.prop(id, sheet, p.who, x, z);
+            ? this.prop(id, walk, Math.floor(frame / 9) % n, x, z, 1, flip)
+            : this.prop(id, sheet, p.who, x, z, 1, flip);
         if (ok) used.add(id);
       });
       if (s.pan) {
@@ -597,7 +618,7 @@ export class M37View {
             : n
               ? Math.floor(frame / 9) % n
               : 0;
-        if (this.prop(4300, sheet, cell, x, z)) used.add(4300);
+        if (this.prop(4300, sheet, cell, x, z, 1, this.facesLeft(4300, x))) used.add(4300);
         label(x, z - 330, 'm37c.pan', '#bfe8c4', 15);
       }
     }
@@ -748,7 +769,8 @@ export class M37View {
     const e = m.tray[show];
     const g = this.panel;
     const x0 = width - 600;
-    const y0 = 110;
+    // Below the boss bar in Ivo's rooms (it covered the bar's right end, 2026-12-24).
+    const y0 = m.state.ivo ? 200 : 110;
     const lines: [string, string][] = [];
     if (!e) {
       lines.push([t('m37b.tray.empty'), '#cccccc']);

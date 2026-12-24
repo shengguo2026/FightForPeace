@@ -1343,41 +1343,43 @@ const ENEMY_POSES: Record<
     'brandt-counter-throw': { sheet: 'line', cells: [4, 4, 4] },
     'brandt-extract': { sheet: 'extract', cells: [1, 1, 1] },
   },
+  // M37c (Guo 2026-12-24): each strike shows from the middle of its startup to the middle of
+  // its recovery; a four-frame active cell alone flashed by as if nothing happened.
   // M37c salvage ring (ATTACK sheets, one per role; cell 5 the ready stance or the beckon).
   // Brawler: 0 forearm, 1 shoulder charge, 2 grab, 3 lifting throw, 4 stamp, 5 beckon.
   salvbrawler: {
-    'salvbrawler-forearm': { sheet: 'attack', cells: [5, 0, 5] },
-    'salvbrawler-charge': { sheet: 'attack', cells: [5, 1, 5] },
-    'salvbrawler-throw': { sheet: 'attack', cells: [2, 3, 5] },
-    'salvbrawler-stamp': { sheet: 'attack', cells: [5, 4, 5] },
+    'salvbrawler-forearm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'salvbrawler-charge': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'salvbrawler-throw': { sheet: 'attack', cells: [[2, 3], 3, [3, 5]] },
+    'salvbrawler-stamp': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
   },
   // Hook Runner: 0 reach, 1 pull, 2 low reach, 3 blunt push, 4 hop back, 5 ready.
   hookrunner: {
-    'hookrunner-pull': { sheet: 'attack', cells: [0, 1, 5] },
-    'hookrunner-low': { sheet: 'attack', cells: [5, 2, 5] },
-    'hookrunner-push': { sheet: 'attack', cells: [5, 3, 5] },
+    'hookrunner-pull': { sheet: 'attack', cells: [[0, 1], 1, [1, 5]] },
+    'hookrunner-low': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'hookrunner-push': { sheet: 'attack', cells: [[5, 3], 3, [3, 5]] },
     'hookrunner-hop': { sheet: 'attack', cells: [4, 4, 4] },
   },
   // Equipment Guard: 0 panel push, 1 mallet, 2 low sweep, 3 overhead mallet, 4 shoulder, 5 guard.
   eqguard: {
-    'eqguard-panel-push': { sheet: 'attack', cells: [5, 0, 5] },
-    'eqguard-mallet': { sheet: 'attack', cells: [5, 1, 5] },
-    'eqguard-low-sweep': { sheet: 'attack', cells: [5, 2, 5] },
-    'eqguard-overhead': { sheet: 'attack', cells: [5, 3, 5] },
-    'eqguard-shoulder': { sheet: 'attack', cells: [5, 4, 5] },
+    'eqguard-panel-push': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'eqguard-mallet': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'eqguard-low-sweep': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'eqguard-overhead': { sheet: 'attack', cells: [[5, 3], 3, [3, 5]] },
+    'eqguard-shoulder': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
   },
   // Case Rigger: 0 rope swing, 1 push, 2 low kick, 3 grab, 4 shoulder, 5 ready.
   caserigger: {
-    'caserigger-rope': { sheet: 'attack', cells: [5, 0, 5] },
-    'caserigger-push': { sheet: 'attack', cells: [5, 1, 5] },
-    'caserigger-kick': { sheet: 'attack', cells: [5, 2, 5] },
-    'caserigger-grab': { sheet: 'attack', cells: [5, 3, 5] },
+    'caserigger-rope': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'caserigger-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'caserigger-kick': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'caserigger-grab': { sheet: 'attack', cells: [[5, 3], 3, [3, 5]] },
   },
   // Manifest Forger: 0 shove, 1 sidestep, 2 shin kick, 3 grab and turn, 4 backing, 5 ready.
   forger: {
-    'forger-shove': { sheet: 'attack', cells: [5, 0, 5] },
-    'forger-kick': { sheet: 'attack', cells: [5, 2, 5] },
-    'forger-grab': { sheet: 'attack', cells: [5, 3, 5] },
+    'forger-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'forger-kick': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'forger-grab': { sheet: 'attack', cells: [[5, 3], 3, [3, 5]] },
     'forger-backstep': { sheet: 'attack', cells: [4, 4, 4] },
   },
   // M37c Ivo Serrin. CASE-A: 0 push, 1 low push, 2 overhead, 3 edge turn, 4 shoulder, 5 guard;
@@ -1385,22 +1387,22 @@ const ENEMY_POSES: Record<
   // 1 counter, 2 hook pull, 3 low sweep, 4 air, 5 ground press; BAR-B: 0 warned disarm,
   // 1 flick; FINAL: 0 stance, 1 palm, 2 grab, 3 low kick, 4 shoulder, 5 breathing.
   ivo: {
-    'ivo-case-push': { sheet: 'case-a', cells: [5, 0, 5] },
-    'ivo-case-low': { sheet: 'case-a', cells: [5, 1, 5] },
-    'ivo-case-overhead': { sheet: 'case-a', cells: [5, 2, 5] },
-    'ivo-case-edge': { sheet: 'case-a', cells: [5, 3, 5] },
-    'ivo-case-throw': { sheet: 'case-b', cells: [1, 2, 5] },
-    'ivo-case-jump': { sheet: 'case-b', cells: [0, 4, 5] },
-    'ivo-disarm': { sheet: 'bar-b', cells: [0, 1, 0] },
-    'prybar-hook': { sheet: 'bar-a', cells: [0, 2, 0] },
-    'prybar-pull': { sheet: 'bar-a', cells: [0, 2, 0] },
-    'prybar-low': { sheet: 'bar-a', cells: [0, 3, 0] },
-    'prybar-push': { sheet: 'bar-a', cells: [0, 1, 0] },
-    'prybar-air': { sheet: 'bar-a', cells: [0, 4, 0] },
-    'ivo-palm': { sheet: 'final', cells: [0, 1, 0] },
-    'ivo-grab': { sheet: 'final', cells: [0, 2, 0] },
-    'ivo-low-kick': { sheet: 'final', cells: [0, 3, 0] },
-    'ivo-shoulder': { sheet: 'final', cells: [0, 4, 0] },
+    'ivo-case-push': { sheet: 'case-a', cells: [[5, 0], 0, [0, 5]] },
+    'ivo-case-low': { sheet: 'case-a', cells: [[5, 1], 1, [1, 5]] },
+    'ivo-case-overhead': { sheet: 'case-a', cells: [[5, 2], 2, [2, 5]] },
+    'ivo-case-edge': { sheet: 'case-a', cells: [[5, 3], 3, [3, 5]] },
+    'ivo-case-throw': { sheet: 'case-b', cells: [[1, 2], 2, [2, 5]] },
+    'ivo-case-jump': { sheet: 'case-b', cells: [[0, 4], 4, [4, 5]] },
+    'ivo-disarm': { sheet: 'bar-b', cells: [[0, 1], 1, [1, 0]] },
+    'prybar-hook': { sheet: 'bar-a', cells: [[0, 2], 2, [2, 0]] },
+    'prybar-pull': { sheet: 'bar-a', cells: [[0, 2], 2, [2, 0]] },
+    'prybar-low': { sheet: 'bar-a', cells: [[0, 3], 3, [3, 0]] },
+    'prybar-push': { sheet: 'bar-a', cells: [[0, 1], 1, [1, 0]] },
+    'prybar-air': { sheet: 'bar-a', cells: [[0, 4], 4, [4, 0]] },
+    'ivo-palm': { sheet: 'final', cells: [[0, 1], 1, [1, 0]] },
+    'ivo-grab': { sheet: 'final', cells: [[0, 2], 2, [2, 0]] },
+    'ivo-low-kick': { sheet: 'final', cells: [[0, 3], 3, [3, 0]] },
+    'ivo-shoulder': { sheet: 'final', cells: [[0, 4], 4, [4, 0]] },
   },
 };
 
@@ -2617,8 +2619,12 @@ export class SpritePicker {
       default:
         break;
     }
-    if (f.state === MoveState.Attack) return undefined;
-    const walk = this.has(`enemy.${art}.sheet.walk`);
+    // The Equipment Guard without her panel (it broke): forearms, and the mallet run and swing
+    // of her FLEE sheet (every ATTACK and WALK cell draws the panel).
+    const bare = art === 'eqguard' && broken;
+    if (f.state === MoveState.Attack)
+      return bare ? (f.stateFrame < 6 ? s('guard', 5) : s('flee', 0)) : undefined;
+    const walk = this.has(`enemy.${art}.sheet.${bare ? 'flee' : 'walk'}`);
     const moving = f.state === MoveState.Walk;
     // The Rigger hauling a clipped case on the rope.
     const carry = this.m37?.carriers.get(f.id);
@@ -2627,17 +2633,20 @@ export class SpritePicker {
       if (haul) return s('haul-walk', moving ? loop(haul, frame, 9) : 0);
     }
     const j = this.m37?.ring?.get(f.id);
+    // The pull: he walks backwards dragging the hooked case.
+    if (j && j.phase === 2 && j.kind === 1 && art === 'hookrunner') return s('machine', 3);
     if (j && j.phase === 1) {
       const t = j.share;
-      if (j.kind === 1 && art === 'hookrunner') return s('machine', t < 0.3 ? 2 : 3);
-      if (j.kind === 2 && art === 'hookrunner') return s('machine', t < 0.5 ? 0 : 1);
+      if (j.kind === 1 && art === 'hookrunner') return s('machine', 2);
+      // At the shutter's lever (Guo 2026-12-24: the chain cell read as hooking overhead).
+      if (j.kind === 2 && art === 'hookrunner') return s('machine', 1);
       if (j.kind === 3 && art === 'caserigger') return s('harness', t < 0.25 ? 0 : t < 0.8 ? 1 : 2);
       if (j.kind === 4 && art === 'forger') return s('sleeve', t < 0.3 ? 0 : t < 0.75 ? 1 : 2);
       // A marked route block: the ready stance (the Brawler beckons).
       if (j.kind === 5) return art === 'eqguard' ? s('guard', broken ? 5 : 0) : s('attack', 5);
     }
-    if (moving && walk) return s('walk', loop(walk, frame, 10));
-    if (art === 'eqguard' && broken) return s('guard', 4);
+    if (moving && walk) return s(bare ? 'flee' : 'walk', loop(walk, frame, 10));
+    if (bare) return s('guard', 5);
     return undefined;
   }
 
@@ -2663,7 +2672,8 @@ export class SpritePicker {
         case CustodyState.ResolveBroken:
           return s('hit', 4);
         case CustodyState.ControlledIncapacitation:
-          return s('hit', 5);
+          // HIT 5 (palms raised) is drawn smaller than his other cells (Guo 2026-12-24).
+          return s('hit', 4);
         case CustodyState.RestraintProtected:
           return s('custody', 0);
         case CustodyState.Assessment:
@@ -2709,7 +2719,7 @@ export class SpritePicker {
       case MoveState.Recover:
         return s('hit', 3);
       case MoveState.Surrender:
-        return s('hit', 5);
+        return s('hit', 4);
       case MoveState.Guard:
         return s('guard', caseUp ? 0 : armed ? 2 : 4);
       case MoveState.Blockstun:

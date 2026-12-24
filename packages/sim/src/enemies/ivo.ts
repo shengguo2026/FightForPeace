@@ -28,6 +28,7 @@ import { CustodyState, custodyRecord } from '../shared/m33state';
 import { LiftPhase, M37Event, type IvoRec, m37Log } from '../shared/m37state';
 import { VS_RING } from '../shared/m37c';
 import { surveyOf, vsRoleOf, writeVs } from '../shared/m37';
+import { gearBroken } from '../shared/fighters';
 import { walkTo } from './ai';
 import { profileOf } from './data';
 
@@ -87,14 +88,13 @@ export function ivoFrame(world: World): void {
       m37Log(world, M37Event.TabletCradle, s.cases.indexOf(c), f.id);
     }
   }
+  // The Tablet case's Guard broke: Reinforced Inventory ends at once, whatever his Health
+  // (Guo 2026-12-24: he kept fighting with a broken case until the Health line).
+  const caseBroken = b?.phase === 0 && gearBroken(f) && !b.pending && b.shift === 0;
   // The lift resolved: Final Appraisal follows at once (whatever his Health).
-  if (
-    bossNow &&
-    b!.phase === IVO.liftPhase &&
-    r.lift === LiftPhase.Done &&
-    !b!.pending &&
-    b!.shift === 0
-  ) {
+  const liftDone =
+    b?.phase === IVO.liftPhase && r.lift === LiftPhase.Done && !b.pending && b.shift === 0;
+  if (bossNow && (caseBroken || liftDone)) {
     b!.pending = true;
     b!.pendingSince = world.frame;
   }
