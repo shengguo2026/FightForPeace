@@ -32,6 +32,14 @@ SIZE_FIX: dict[str, float] = {
     # idle's scale (lesson AL3); the importer measures them at 0.990-1.010 x the idle's height.
     # The fallen shield is lifted from SHIELD-BREAK cell 2 at the same scale. Line-up:
     # docs/art/m36d-lineup.png.
+    # M39a Stage 7 (Phase A scale check, 2026-12-27): no fix. Silas Kern's idle stands 300 px in
+    # cell 0 and is fitted to 1.06 x Mountain's idle (314 px); the six crew roles stand 301-304 px
+    # and are fitted to 296 px (the Shield Escort measured by his figure, the panel below his
+    # head). The courier's ride and the Mountain Guardian's cargo-bike ride (the anchor of the 56
+    # cargo-bike sheets) are 421 and 422 px long at 75 %, drawn like the Stage 6 bike rider: both
+    # riders sit at his height in the line-up. Wenshou is fitted to one adult height long (296 px):
+    # it then stands 0.61 adults tall, its lamp top just above the hip line (spec §25.3 waist
+    # high). Line-up: docs/art/m39a-lineup.png.
     # M38a The Road Between (Phase A scale check, 2026-12-27): no fix. The founders' playable
     # idles stand 300, 300 and 283 px in cell 0 and are fitted to their Stage 4 enemy idles' drawn
     # heights (Kael 315, Soren 312, Chen Yue 296 px: the same people side by side in the line-up).
