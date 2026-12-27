@@ -66,12 +66,13 @@ describe('M38a the founders as heroes', () => {
     expect(FOUNDERS.map((h) => heroIndex(h))).toEqual([7, 8, 9]);
   });
 
-  test('wayfarer access of the road-between package, planned until M38b; Kael waits for Stage 7', () => {
+  // M38b imported the sheets and removed `planned` (lesson AC2: this test follows it).
+  test('wayfarer access of the road-between package, no longer planned after M38b; Kael waits for Stage 7', () => {
     for (const id of FOUNDERS) {
       const h = HEROES[heroIndex(id)]!;
       expect(h.access).toBe('wayfarer');
       expect(h.package).toBe('road-between');
-      expect(h.planned).toBe('M38b');
+      expect(h.planned).toBeUndefined();
       expect(pickable(h)).toBe(false);
       expect(PICKABLE_HEROES).not.toContain(id);
     }
@@ -90,7 +91,8 @@ describe('M38a the founders as heroes', () => {
       expect(by('special')).toBe(3);
       expect(by('ultimate')).toBe(1);
       expect(by('grab') + by('grabExtension') + by('grabRelease') + by('grabThrow')).toBe(5);
-      expect(by('team')).toBe(1);
+      // M38b: Wayfarer Strike (with another founder) beside Confluence Strike.
+      expect(by('team')).toBe(2);
     }
     // Review 29 §4 names (one per founder).
     const names = (id: string) => HEROES[heroIndex(id)]!.actions.map((a) => a.name);
@@ -101,8 +103,9 @@ describe('M38a the founders as heroes', () => {
 
   test('the offer rule: planned hides everywhere; then package and lab, unlock, Kael after Stage 7', () => {
     const def = (id: string) => ({ ...HEROES[heroIndex(id)]!, planned: undefined });
+    const planned = (id: string) => ({ ...HEROES[heroIndex(id)]!, planned: 'M38b' });
     for (const id of FOUNDERS)
-      for (const mode of MODES) expect(heroOffered(HEROES[heroIndex(id)]!, mode, {})).toBe(false);
+      for (const mode of MODES) expect(heroOffered(planned(id), mode, {})).toBe(false);
     const locked = { package: 'road-between' };
     const unlocked = { unlocked: [...FOUNDERS] };
     for (const id of FOUNDERS) {

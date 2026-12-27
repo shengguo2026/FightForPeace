@@ -111,9 +111,12 @@ test('character sheets share one ground line (aerial sheets are drawn in the air
     // sheet on its own ground line, so only feet touching the cell edge would be wrong.
     // M27: Mountain's S3 Brace Elbow stands on 380 (its feet 6 px above the source cell).
     // M33a: Cassian's HIT (seated, giving up) stands on 381, his MOUNT-ATTACK braking sweep
-    // on 382 (the bike's tyre at the cell edge).
+    // on 382 (the bike's tyre at the cell edge). M38b: Chen Yue's motorbike ride stands the
+    // tyres on 381 (2 x 2 grid, 3 px above the cell edge), Soren's motorbike Ultimate too.
     const low: Record<string, number> = {
       'enemy.cassian.sheet.hit': 382,
+      'hero.chen-yue.sheet.mount-ride': 382,
+      'hero.soren.sheet.mount-ultimate': 382,
       'enemy.cassian.sheet.mount-attack': 383,
     };
     expect(s.sheet.ground, s.id).toBeLessThan(low[s.id] ?? 381);

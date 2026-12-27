@@ -10,10 +10,12 @@ import { createProfile, lessonHeroes, missionHeroes } from '../src/index';
 const road = MISSIONS.packages.find((m) => m.id === 'chronicle.road-between')!;
 
 describe('M38a the fixed trio', () => {
-  test('solo and co-op offer the three to choose from; planned founders are not eligible yet', () => {
+  // M38b removed `planned` from the founders (lesson AC2: this test follows it).
+  test('solo and co-op offer the three to choose from once their sheets exist (M38b)', () => {
     expect(road.heroes.coopPick).toBe(true);
-    expect(missionHeroes(road, 1)).toEqual({ fixed: null, eligible: [] });
-    expect(missionHeroes(road, 2)).toEqual({ fixed: null, eligible: [] });
+    const trio = ['kael', 'soren', 'chen-yue'];
+    expect(missionHeroes(road, 1)).toEqual({ fixed: null, eligible: trio });
+    expect(missionHeroes(road, 2)).toEqual({ fixed: null, eligible: trio });
   });
 
   test('once the sheets exist: solo any one of three, co-op two different (three pairs)', () => {

@@ -1326,3 +1326,29 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M38a):** appending three heroes to `ROSTER_ORDER` failed the roster-order, mounted-slot and founder-name tests of M16, M17, M32, M33 and the data package, each with its own copy of the roster list, although the heroes are hidden from every picker (`planned`).
 - **Fix:** each list test gained the three ids; pickers and coverage tests skip a `planned` hero.
 - **Rule:** when adding a hero, search the tests for the last roster id (`'lin-lan'`) and update every list in the same commit; a hero without sheets carries `planned` so coverage tests skip it.
+
+## AR · The three Wayfarer kits (M38b)
+
+### AR1 · One character's idle can be the odd sheet out
+
+- **What happened (M38b):** every Chen Yue sheet but the idle was drawn at about 380 px; her approved idle stands 283 px in cell 0 against her siblings' 300. At the idle's scale (lesson AL3) her carries, restraint, weapon walks and bucket stood 6 to 10 % taller than her idle (the cargo carry 1.08 x). The head tool (`fit_head_scale.py`) gave the opposite answer for her (heads 0.85 to 0.92 x) and contradicted the heights for Soren too, so it could not decide.
+- **Fix:** `tools/art/import_roadbetween_heroes.py` keeps the idle's scale and refits only a sheet whose upright cell (the weapon's ready stance, the carry, the finished restraint, or the median cell of a walk) stands more than 3 % taller than idle cell 0: 25 of Chen's sheets and 8 of Soren's, none of Kael's. A shorter ready stance is a bent-knee pose and keeps the scale. The line-up `docs/art/m38b-lineup.png` shows the result; `tests/media/m38b.test.ts` holds every refit within 10 % of the idle scale.
+- **Rule:** in the Phase A check of a new batch, measure the upright cell of every sheet against the idle, not only the head; when the head and the height disagree, the height of an upright cell decides, and the line-up is checked by eye.
+
+### AR2 · A shell picture named by hero id meets the enemy of the same name
+
+- **What happened (M38b):** the in-game HUD drew `portrait-<hero>`, which for Kael, Soren and Chen Yue would have shown their Stage 4 enemy portraits (`portrait-kael` and its kin). Lesson AQ1 had renamed the files, but only the cinematic asked `shellPortrait`.
+- **Fix:** the HUD asks `shellPortrait(hero)` too; the media test checks the select render, expressions and portrait of each founder.
+- **Rule:** when a file is renamed to avoid a clash (AQ1), search every screen that builds the old name from an id and point it at the one mapping function.
+
+### AR3 · A pose file can be named otherwise than its action
+
+- **What happened (M38b):** the Ultimates' files are `HERO-KAEL-CHOSEN-ROAD` and `HERO-SOREN-CLEAR-ROAD`, the action ids `the-chosen-road` and `clear-road-ahead`. The importers look a pose file up by the action id and skip a missing one silently, because counters, grabs and follow-ups are drawn from shared sheets; the two Ultimates would have drawn a fallback pose.
+- **Fix:** `POSE_FILE` in the importer names the two; `tests/media/m38b.test.ts` asserts that every move of a category with its own sheets (normals, air, ground, dash, low, Specials, Ultimate) has a `pose.` key.
+- **Rule:** a silent skip in an importer needs a test of what it was meant to import; compare the prompt file's names with the data ids before importing a new hero.
+
+### AR4 · A cut-out with a hard edge can still carry the white it was cut from
+
+- **What happened (M38b, Guo 2026-12-27):** every founder sheet made from a Google Flow white-background picture (all weapons and their walks, the rescues, the inspection, horse and motorbike: 190 files) kept a one-pixel light ring where the white had been removed. Alpha was clean (no half-transparent pixels), so no alpha check found it; in play it read as a white border the moment a founder picked up any weapon. Guo also saw Chen Yue standing as tall as Mountain and the handwheel's normals drawn as empty-handed punches.
+- **Fix:** the importer measures the darkest channel of each sheet's outer pixel ring (clean sheets about 20, Flow sheets 110 to 150) and drops that ring and the light pixels of the next one (`defringe`); Chen Yue is fitted to 0.875 of Mountain's idle (`HEIGHT`) and every run to at most 0.97 of the idle (`RUN_MAX`); a founder holding the handwheel shoves with it (`WHEEL_NORMALS`).
+- **Rule:** check a new sheet's edge colour against a dark background, not only its alpha, and look at a hero in play with a weapon, not only empty-handed. Size a new hero against Mountain in the line-up, not only against their own enemy sheet.

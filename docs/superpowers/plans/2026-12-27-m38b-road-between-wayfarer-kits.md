@@ -1,5 +1,7 @@
 # M38b · The three Wayfarer kits in the Combat Lab (0.38.1)
 
+**Status: done (2026-12-27).** Sheets imported with `tools/art/import_roadbetween_heroes.py` (33 refits, lesson AR1), kits tuned, Wayfarer Strike added (coop.yaml), `planned` removed, tests and line-up as below; review 10 has the M38b audit rows. One change to the plan: the browser test checks the move list names both team attacks, and the team attack itself with every partner is tested headless (it needs two live players).
+
 Roadmap row M38b. Spec `docs/superpowers/specs/2026-12-27-fight-for-peace-the-road-between-specification.md` §3, §8,
 §9; builder review `docs/review/30-road-between-builder-review.md` checks 3 and 5. Starts after M38a has merged and Guo
 has started M38b.

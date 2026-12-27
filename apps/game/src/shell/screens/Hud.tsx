@@ -1,5 +1,6 @@
 import { signal } from '@preact/signals';
 import { HEROES, METER, STAGES, heroOf } from '@ffp/sim';
+import { shellPortrait } from '@ffp/platform';
 import type { GameSession } from '../../game';
 import { PLAYER_COLORS } from '../../ui/InputPrompt';
 import { dt, heroName, locale, t } from '../../text/i18n';
@@ -85,7 +86,8 @@ export function HudClusters() {
           data-testid={`hud-p${p.slot + 1}`}
         >
           <img
-            src={ART(`portrait-${p.hero}`)}
+            // M38b: a founder's playable portrait, not the Stage 4 enemy's (lesson AQ1).
+            src={ART(shellPortrait(p.hero))}
             alt=""
             width={72}
             height={72}
