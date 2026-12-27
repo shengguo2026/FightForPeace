@@ -7,6 +7,7 @@ import { HoldKind } from '../src/objectives/state';
 import { convoyOf, truckMoving } from '../src/objectives/convoy';
 import { carryingObjective, caseOf, holdSpots } from '../src/shared/m34';
 import { reedwaterBotInput } from './reedwaterBot';
+import { riderEdge, riderLane } from './arenaBot';
 import { beatOf, exitOpen } from '../src/stage/run';
 import { medicineBranchMet } from '../src/stage/medicineroad';
 import { stage6BranchMet } from '../src/stage/stage6';
@@ -95,14 +96,9 @@ export function medicineBotInput(
     (here.branch.id === 'keep-the-current'
       ? w.m36?.result === 0
       : (w.m36?.crew?.robots ?? 0) === 0);
-  if (
-    style.branches &&
-    here?.branch &&
-    (!medicineBranchMet(w) || s6open) &&
-    h.x > w.bounds.maxX - fx(260) &&
-    !carryingObjective(w, h)
-  )
-    return { ...IDLE, moveX: -1 };
+  const keepOut =
+    style.branches && here?.branch && (!medicineBranchMet(w) || s6open) && !carryingObjective(w, h);
+  if (keepOut && h.x > w.bounds.maxX - fx(260)) return { ...IDLE, moveX: -1 };
   const spots = holdSpots(w);
   if (carryingObjective(w, h)) {
     const item = w.items.find((i) => i.id === h.item);
@@ -116,6 +112,10 @@ export function medicineBotInput(
     }
     return reedwaterBotInput(w, slot, style);
   }
+  // Guo 2026-12-27: a warned lane is left first; with only riders left, the hero keeps to
+  // the nearer edge and strikes them as they rest there (a pass cannot be ridden along).
+  const ride = riderLane(w, h) ?? riderEdge(w, h, keepOut ? w.bounds.maxX - fx(270) : Infinity);
+  if (ride) return ride;
   // Fighting: a combatant within reach of the floor around the hero (a rider resting at the
   // far edge behind a standing obstruction waits; the obstruction comes first).
   const fighting = w.bodies.some(

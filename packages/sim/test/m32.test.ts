@@ -390,6 +390,34 @@ describe('M32a Rovan Kest', () => {
     expect(loose.holder).not.toBe(r.id);
   });
 
+  test('his pass runs down a hero in the lane, even one hitting him at the edge (Guo 2026-12-27)', () => {
+    for (const attacking of [false, true]) {
+      const w = createWorld(32, {
+        arena: 'lab-m32-rovan-mounted',
+        difficulty: 'easy',
+        heroes: ['young-sheng-guo'],
+        cheats: { hero: [0, 0], session: 0 },
+      });
+      arrive(w);
+      const r = boss(w);
+      const h = heroOf(w, 0)!;
+      const rd = r.ext!.rider!;
+      const ATTACK: FrameInput = { ...IDLE, pressed: ActionBit.Attack };
+      let hit = false;
+      for (let i = 0; i < 600 && !hit; i += 1) {
+        // Beside the resting rider, toward the arena, in the lane he will take.
+        if (rd.phase === PassPhase.Rest && rd.frame === 5) {
+          h.x = r.x + (r.x < w.bounds.maxX / 2 ? 1 : -1) * fx(234);
+          h.z = r.z;
+        }
+        step(w, [attacking && i % 6 === 0 ? ATTACK : IDLE]);
+        hit = rd.hitIds.includes(h.id);
+      }
+      expect(hit, attacking ? 'attacking' : 'standing').toBe(true);
+      expect(h.health).toBeLessThan(h.maxHealth);
+    }
+  });
+
   test('at the 70 % line he dismounts safely while still mounted', () => {
     const w = lab('lab-m32-rovan-mounted');
     arrive(w);

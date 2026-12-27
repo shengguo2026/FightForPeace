@@ -67,7 +67,7 @@ profile:
   firearms: false
   custody: group
   mount:
-    { kind: bike, stability: 110, share: 60, speed: 16, warn: 70, rest: 100, damage: 40, push: 10, lane: 60 }
+    { kind: bike, stability: 80, share: 60, speed: 16, warn: 70, rest: 100, damage: 40, push: 10, lane: 60 }
   attacks:
     - { action: int-swing, threat: 12, cooldown: 90 }
     - { action: int-backhand, threat: 12, cooldown: 120 }

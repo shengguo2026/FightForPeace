@@ -68,7 +68,7 @@ profile:
   custody: key
   resolve: 420
   mount:
-    { kind: bike, stability: 150, share: 60, speed: 17, warn: 70, rest: 90, damage: 45, push: 10, lane: 60 }
+    { kind: bike, stability: 115, share: 60, speed: 17, warn: 70, rest: 90, damage: 45, push: 10, lane: 60 }
   attacks:
     - { action: nadia-swing, threat: 12, cooldown: 80 }
     - { action: nadia-backhand, threat: 12, cooldown: 110 }

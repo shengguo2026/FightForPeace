@@ -167,7 +167,7 @@ profile:
   firearms: false
   custody: key
   mount:
-    { kind: bike, stability: 200, share: 60, speed: 17, warn: 80, rest: 100, damage: 55, push: 12, lane: 70 }
+    { kind: bike, stability: 170, share: 60, speed: 17, warn: 80, rest: 100, damage: 55, push: 12, lane: 70 }
   attacks: []
   boss:
     flinchCap: 3
