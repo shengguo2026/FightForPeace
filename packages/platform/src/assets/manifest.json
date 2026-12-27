@@ -16465,7 +16465,7 @@
             "foot": 360
           }
         ],
-        "scale": 0.82
+        "scale": 0.951
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-ATTACK.png",
@@ -16517,7 +16517,7 @@
             "foot": 334
           }
         ],
-        "scale": 0.82
+        "scale": 0.951
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-FLEE.png",
@@ -16569,7 +16569,7 @@
             "foot": 357
           }
         ],
-        "scale": 0.805
+        "scale": 0.934
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-HIT.png",
@@ -16621,7 +16621,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.902
+        "scale": 0.94
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-IDLE.png",
@@ -16673,7 +16673,7 @@
             "foot": 353
           }
         ],
-        "scale": 0.902
+        "scale": 0.94
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-NOSHIELD-IDLE.png",
@@ -16726,7 +16726,7 @@
             "foot": 359
           }
         ],
-        "scale": 0.82
+        "scale": 0.951
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-NOSHIELD-ATTACK.png",
@@ -16779,7 +16779,7 @@
             "foot": 339
           }
         ],
-        "scale": 0.82
+        "scale": 0.951
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-NOSHIELD-FLEE.png",
@@ -16832,7 +16832,7 @@
             "foot": 365
           }
         ],
-        "scale": 0.835
+        "scale": 0.969
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-NOSHIELD-WALK.png",
@@ -16885,7 +16885,7 @@
             "foot": 359
           }
         ],
-        "scale": 0.835
+        "scale": 0.969
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-PROTECT.png",
@@ -16937,7 +16937,7 @@
             "foot": 362
           }
         ],
-        "scale": 0.835
+        "scale": 0.969
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-WALK.png",
@@ -54711,7 +54711,8 @@
             "foot": 359
           }
         ],
-        "scale": 1.013
+        "scale": 0.93,
+        "cellScale": [1, 1, 1, 1, 0.96, 1]
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-BREAKER-PICKUP.png",

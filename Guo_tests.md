@@ -4312,3 +4312,44 @@ Open `http://localhost:5173/?stage=5&difficulty=easy&beat=1` to start Stage 5 at
 11. **Earlier stages:** a Stage 4 room (`?stage=4&difficulty=easy&beat=1`) and a Stage 3 room still show their evidence pictures as before.
 
 Write down any item that still shows a grey box, any picture at a wrong size, and any moment where Rovan shows a weapon he no longer holds.
+
+## Fix · Stage 5 retest: the convoy guard's size, Liang Zhen collecting, Rovan's run (after 0.38.2)
+
+What's new: no new feature, and the version stays 0.38.2. These are fixes for your Stage 5 retest findings of 2026-12-27. The convoy guard (护车守卫) is now about as tall as Liang Zhen and keeps one size whether he stands, walks, guards, attacks or is hit (his standing picture was drawn about 11 % larger than his others, and all of them were small). Liang Zhen no longer grows while he collects an item (that picture was drawn about 13 % larger than his idle). Rovan now always faces the way he runs. Before he withdraws from *Storehouse Interception* he keeps his coat on (the torn-shirt picture belongs to his Last Stand only, so no new picture is needed for that). His empty-handed run is still the stand-in until the corrected Codex sheet arrives (prompt revised in `art/prompts/codex_rovan_withdraw_empty.md`).
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-x7w5k8
+git pull origin claude/project-thread-x7w5k8
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?stage=5&difficulty=easy&beat=12` (*Storehouse Interception*). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`.
+
+### Test steps
+
+1. **Guard size:** play as Liang Zhen. Walk right until the False Merchant and the convoy guard (护车守卫) arrive. Standing next to Liang Zhen, the guard's head is at about the same height as Liang Zhen's.
+2. **Guard stays one size:** watch the guard stand, walk, raise his shield, strike with the staff and take a hit. He never jumps in size between these.
+3. **Liang Zhen collecting:** after the fight, collect an item (hold **J** next to it). Liang Zhen bends and stands with the item at his normal size, never taller than when he stands idle.
+4. **Rovan keeps his coat:** fight Rovan until he withdraws. During the pause before he runs he keeps his brown road coat (pointing with the saber, or in a fist guard if the saber is gone). The torn shirt never appears in this room.
+5. **Rovan faces the way he runs:** when he runs off, he faces the direction he is running, left or right.
+6. **Last Stand unchanged:** in *The Road-Cutter Stopped* (`beat=15`), Rovan's Last Stand still shows his torn shirt.
+
+Write down any character that still changes size between poses, and any runner who faces backwards.

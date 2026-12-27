@@ -54,6 +54,9 @@ export interface BossView {
   capture?: number;
   /** Frames since the capture began. */
   captureAge?: number;
+  /** The phase shift under way ends with the boss withdrawing (Rovan after Convoy Weapon
+   * Control), not with his next phase. */
+  withdrawing?: boolean;
   /** M36d: Brandt's record and the frame it was read on (his fight only). */
   brandt?: BrandtRec;
   frame?: number;
@@ -3580,7 +3583,16 @@ export class SpritePicker {
       // The shift out of the mounted phase starts after he is already off the horse (the
       // dismount knocks him down first), so MOUNT-DISMOUNT drew the horse back under him
       // (Guo 2026-12-06): he stands and points the raiders on (IDLE 3) instead.
-      if (boss.shift > 0) return s('idle', boss.phase > 0 ? 5 : 3);
+      // The coat comes off (IDLE 5) only on the way into the Last Stand. When the shift ends
+      // with him withdrawing he keeps his coat (Guo 2026-12-27: he lost it, then ran off in
+      // it): armed, he points the raiders on (SABER-IDLE 3); disarmed, the rough guard.
+      if (boss.shift > 0) {
+        if (boss.phase === 0) return s('idle', 3);
+        if (!boss.withdrawing) return s('idle', 5);
+        return f.item === 0
+          ? (s('laststand-a', 5) ?? s('idle', 3))
+          : (s('saber-idle', 3) ?? s('idle', 3));
+      }
       if ((boss.capture ?? 0) > 0 && f.state === MoveState.Surrender) {
         const age = boss.captureAge ?? f.stateFrame;
         if (boss.capture === 1)

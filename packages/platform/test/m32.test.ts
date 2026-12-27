@@ -195,6 +195,20 @@ describe('M32a Stage 5 art', () => {
     expect(sheetOf(2, MoveState.Guard, 1).name).toBe('saber-idle');
   });
 
+  test('Rovan keeps his coat when the shift ends in his withdrawal (Guo 2026-12-27)', () => {
+    const shift = (item: number, withdrawing: boolean) => {
+      const f = enemy('rovan', MoveState.PhaseShift);
+      f.item = item;
+      const boss = { id: f.id, phase: 1, shift: 40, shiftFrames: 100, stagger: 0, look: 2 };
+      const s = pick.fighter(f, 30, { ...boss, withdrawing } as never)!;
+      return `${s.sheet.replace('enemy.rovan.sheet.', '')}#${s.cell}`;
+    };
+    // IDLE 5 (the torn shirt) only on the way into the Last Stand.
+    expect(shift(1, false)).toBe('idle#5');
+    expect(shift(1, true)).toBe('saber-idle#3');
+    expect(shift(0, true)).toBe('laststand-a#5');
+  });
+
   test('the False Merchant walks in disguise until he reveals', () => {
     const f = enemy('merchant', MoveState.Walk);
     f.ext = { ...(f.ext ?? {}), disguised: true } as Fighter['ext'];

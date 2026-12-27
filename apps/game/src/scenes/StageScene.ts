@@ -380,6 +380,8 @@ export class StageScene extends Phaser.Scene {
   /** Drawn above every body: hitboxes, projectiles, tethers. */
   private overlay!: Phaser.GameObjects.Graphics;
   private sprites = new Map<number, Phaser.GameObjects.Sprite>();
+  /** Where each fighter was drawn last, and the way it last moved (for runners' facing). */
+  private lastDrawn = new Map<number, { x: number; way: number }>();
   private itemSprites = new Map<number, Phaser.GameObjects.Sprite>();
   private propSprites = new Map<number, Phaser.GameObjects.Sprite>();
   /** The movers' and moving platforms' pictures (dropped with their room). */
@@ -1146,6 +1148,7 @@ export class StageScene extends Phaser.Scene {
       map.clear();
     }
     this.lastHits.clear();
+    this.lastDrawn.clear();
     this.lastDefense.clear();
     this.lastGrab.clear();
     this.lastWeapon.clear();
@@ -1211,6 +1214,20 @@ export class StageScene extends Phaser.Scene {
    * facing left, feet on the ground line. Returns the top of the drawn figure, or null
    * when this fighter has no art yet (the greybox body is drawn instead).
    */
+  /**
+   * The way a fighter faces on screen. A runner (Flee) faces the way it is actually going:
+   * Guo 2026-12-27, Rovan ran off to the left while facing right. Standing still it keeps
+   * the way it last ran.
+   */
+  private facingOf(f: Fighter): number {
+    const last = this.lastDrawn.get(f.id);
+    const dx = last ? f.x - last.x : 0;
+    const way = dx > 64 ? 1 : dx < -64 ? -1 : (last?.way ?? 0);
+    this.lastDrawn.set(f.id, { x: f.x, way });
+    if (f.state !== MoveState.Flee || way === 0) return f.facing;
+    return way;
+  }
+
   private drawSprite(f: Fighter, p: Pos, frame: number): number | null {
     const pick = this.picker.fighter(f, frame, this.boss);
     const meta = pick ? this.assets.sheet(pick.sheet)?.sheet : undefined;
@@ -1221,7 +1238,7 @@ export class StageScene extends Phaser.Scene {
     const sp = this.sprite(this.sprites, f.id, pick.sheet);
     sp.setVisible(true);
     sp.setTexture(pick.sheet, pick.cell);
-    sp.setFlipX(pick.drawnLeft ? f.facing === 1 : f.facing === -1);
+    sp.setFlipX(pick.drawnLeft ? this.facingOf(f) === 1 : this.facingOf(f) === -1);
     sp.setOrigin(0.5, meta.ground / meta.cell);
     // Sheets drawn at another figure size are corrected so the hero keeps one size, and a
     // hero drawn larger than the others is brought to their size (Wind, 2026-11-29).
