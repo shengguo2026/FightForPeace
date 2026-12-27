@@ -12,6 +12,7 @@ import type { AssetRegistry } from '@ffp/platform';
 import { t, type TextId } from '../text/i18n';
 import type { ObjectivesSnapshot } from '../game';
 import { TextPool } from './pursuitView';
+import { S5_CASE_ART, type CaseArt } from './caseArt';
 
 const px = fxToPixels;
 /** Condition icons beside the text (never colour alone): full, half and empty shields. */
@@ -266,6 +267,44 @@ export class ObjectivesView {
     return true;
   }
 
+  /**
+   * Draws a Stage 5 case picture (S5_CASE_ART), a piece of a cell where named; its drawn
+   * height in pixels, or 0 without its art.
+   */
+  private caseArt(i: number, art: CaseArt, x: number, z: number): number {
+    const meta = this.assets?.sheet(art.sheet)?.sheet;
+    const c = meta?.cells[art.cell];
+    if (!meta || !c || !this.scene.textures.exists(art.sheet)) return 0;
+    let frame: string | number = art.cell;
+    let foot = c.foot / meta.cell;
+    if (art.piece) {
+      const tex = this.scene.textures.get(art.sheet);
+      const [px0, py0, w, h] = art.piece.rect;
+      frame = `${art.cell}:${px0},${py0}`;
+      if (!tex.has(frame)) {
+        const cols = meta.cols;
+        const cx = (art.cell % cols) * meta.cell;
+        const cy = Math.floor(art.cell / cols) * meta.cell;
+        tex.add(frame, 0, cx + px0, cy + py0, w, h);
+      }
+      foot = art.piece.foot / h;
+    }
+    let sp = this.cases.get(i);
+    if (!sp) {
+      sp = this.scene.add.sprite(x, z, art.sheet, frame);
+      this.cases.set(i, sp);
+    }
+    sp.setVisible(true);
+    sp.setTexture(art.sheet, frame);
+    sp.setOrigin(0.5, foot);
+    const scale = (art.scale ?? 0.5) * (meta.scale ?? 1);
+    sp.setScale(scale);
+    sp.setPosition(x, z);
+    sp.setDepth(1 + z / 2000);
+    sp.setAlpha(1);
+    return (art.piece ? art.piece.foot : c.foot - c.y0) * scale;
+  }
+
   private dropCases(keep: Set<number>): void {
     for (const [i, sp] of this.cases) {
       if (keep.has(i)) continue;
@@ -397,7 +436,21 @@ export class ObjectivesView {
         return;
       }
       const s4 = d.outcome ? S4_CASE_CELL[d.outcome] : undefined;
-      if (
+      const s5 = S5_CASE_ART[d.id];
+      const s5art = s5
+        ? ((disturbed ? s5.disturbed : c.state === CaseState.Sealed ? s5.sealed : undefined) ??
+          s5.intact)
+        : undefined;
+      const tall = s5art ? this.caseArt(i, s5art, d.x, d.z) : 0;
+      // The words stand above the picture (the grey box they replace was 50 px tall).
+      const wz = d.z - Math.max(0, tall - 40);
+      if (tall > 0) {
+        drawnCases.add(i);
+        if (c.state === CaseState.Sealed) {
+          g.lineStyle(3, 0x9be8b0, 0.9);
+          g.strokeEllipse(d.x, d.z, 130, 30);
+        }
+      } else if (
         s4 &&
         this.evidence(
           i,
@@ -418,7 +471,7 @@ export class ObjectivesView {
         g.lineStyle(3, c.state === CaseState.Sealed ? 0x9be8b0 : 0x000000, 0.9);
         g.strokeRect(d.x - 40, d.z - 50, 80, 50);
       }
-      if (disturbed && !s4) {
+      if (disturbed && !s4 && tall === 0) {
         // Scattered papers beside the case.
         g.fillStyle(0xf0e8d0, 0.9);
         for (const [ox, oz] of [
@@ -428,7 +481,7 @@ export class ObjectivesView {
         ] as const)
           g.fillRect(d.x + ox, d.z + oz, 22, 10);
       }
-      label(d.x, d.z - 104, say(`m25.case.${d.id}`), '#ffffff', 18);
+      label(d.x, wz - 104, say(`m25.case.${d.id}`), '#ffffff', 18);
       // Guo 2026-12-01: a disturbed Stage 4 case read "Disturbed" twice (state and outcome);
       // its state line names what to do instead (hold Interact to recover, then seal).
       // Guo 2026-12-07 (M32b): a Stage 5 evidence anchor holds the exit until it is sealed
@@ -437,7 +490,7 @@ export class ObjectivesView {
         d.required && (c.state === CaseState.Collected || c.state === CaseState.Recovered);
       label(
         d.x,
-        d.z - 82,
+        wz - 82,
         say(
           toSeal
             ? 'm32b.case.seal'
@@ -462,7 +515,7 @@ export class ObjectivesView {
       else if (c.state !== CaseState.Present && !disturbed && !toSeal)
         label(
           d.x,
-          d.z - 60,
+          wz - 60,
           say(
             d.outcome === 'anchor'
               ? `m30.anchor.${caseOutcome(c)}`

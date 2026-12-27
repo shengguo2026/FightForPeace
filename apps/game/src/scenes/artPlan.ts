@@ -252,9 +252,10 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
   if (corridor !== undefined) {
     const c = CORRIDORS[corridor];
     // M31a: and the Council bike (Stage 4 is played in the Stage 3 outfit, spec §24.1).
-    return (
-      c !== undefined && (mountOf(c).id === 'mountain-horse' || mountOf(c).id === 'council-bike')
-    );
+    // Guo 2026-12-27: and the Stage 5 village horse (the modern heroes play the Stage 5
+    // Remix in the Stage 3 outfit; the relay ride put them back in their base clothes).
+    const id = c === undefined ? '' : mountOf(c).id;
+    return id === 'mountain-horse' || id === 'council-bike' || id === 'village-horse';
   }
   // M28: and every Stage 3 arena (the s3- encounters of the stage).
   const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';

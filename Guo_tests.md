@@ -4264,3 +4264,51 @@ Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 
 5. **Ren Qiao kneeling** (*M38 Lab: Ren Qiao, No Guide Left*): bring her down. Kneeling with hands up, then for the restraint, she is clearly smaller than Mountain standing, with her head and body the same size as when she stands.
 6. **The crate and the truck:** the seed crate's two rope handles are open loops with no grey inside, on the truck, on the road and in your hands. The truck's headlight has no light square beside it.
 7. **Double tap and hold:** in *M38 Lab: Pass Tout*, beat the Pass Tout so he sits in custody. Then stand to his right facing right, double-tap **D** and hold it: the hero dashes and runs right without turning left. Do the same next to a Lab dummy that is still standing: double-tapping away from it and letting go is still the backstep dodge (facing the dummy).
+
+## Fix · Stage 5 playtest: item pictures, the relay ride, Rovan's weapons and the ghost wagon (after 0.38.2)
+
+What's new: no new feature, and the version stays 0.38.2. These are fixes for your Stage 5 findings 1 to 5 of 2026-12-27. All twelve Stage 5 evidence and reserve items now show their pictures instead of grey boxes (Su Yan's receipts, the concealed weapons, Brann Holt's testimony, grain, seed, medicine, the annex ledgers, the tools, the trade strongbox, Qiao Lan's mallet, the warning catch and the route records). A disturbed item shows its damaged picture (toppled sacks, scorched ledger, cut rope), and the sealed receipts lie on their cloth with the seal. After the relay ride the hero keeps the Stage 5 outfit and stands beside a saddled horse instead of a grey bike. Rovan no longer shows a weapon that has left his hands: without the hook pole he guards with the saber, without the saber he fights and runs with empty hands. The carriage you could walk through was the reserve wagon from *The Reserve Wagon Passage*, whose picture was never removed when the run moved on. It is gone from every later room, and so are other leftover props.
+
+Still to come: Rovan's empty-handed run is a stand-in (he steps between two empty-handed poses) until the new picture is made. The Codex prompt is `art/prompts/codex_rovan_withdraw_empty.md` in the project files. The game uses the picture as soon as it is imported as `rovan-withdraw-empty.webp`.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-x7w5k8
+git pull origin claude/project-thread-x7w5k8
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?stage=5&difficulty=easy&beat=1` to start Stage 5 at a beat (change the last number: 1 is *The Ledger Annex*, 15 is *The Road-Cutter Stopped*). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Ledger Annex** (`beat=1`): Su Yan's receipts are a bundle tied with red string on a crate, not a grey box. Collect them (hold **J**) and seal them: they lie on a cloth beside a wax seal.
+2. **False Colours Fall** (`beat=3`): the concealed weapons show the merchant wagon with its opened hidden panel, and Brann Holt's testimony is a sealed paper on a stool.
+3. **Grain, Seed and Medicine** (`beat=6`): grain is a stack of sacks, seed a stack of sacks and baskets, medicine a tagged crate. If a raider spoils one, it shows its toppled picture.
+4. **The Ledger Holds** (`beat=7`): the annex ledgers are a closed book; once disturbed, the scorched one.
+5. **Buckets against Torches** (`beat=8`): the tools are a rack with a staff and an axe, the trade strongbox is a pile of bales with an iron-bound box.
+6. **The Warning Endures** (`beat=13`): Qiao Lan's mallet and the original warning catch (a pulley with its rope) show their pictures. The names and states stand above each picture, not over it.
+7. **Relay ride outfit and horse:** play the Stage 5 Remix as Mountain from the menu. Ride to the end of *The Reserve Relay Ride*. When the record panel shows, Mountain wears the same dark jacket and boots as in the rooms before, and stands beside a saddled horse, with no grey bike.
+8. **Rovan without the hook pole** (`beat=12`, *Storehouse Interception*): knock the hook pole out of his hands. While you hit him and while he guards, he holds only the saber, never the pole.
+9. **Rovan without the saber:** in his second phase, knock the saber away. He guards and fights with empty hands. When he withdraws, the saber lies on the road and he runs off with empty hands (two poses for now, see above).
+10. **No ghost wagon:** play from *The Reserve Wagon Passage* (`beat=9`) through to *The Road-Cutter Stopped*. The reserve wagon with its horses appears only in the Wagon Passage and the Broken Wagon only in *Storehouse Interception*. In Rovan's last stand there is no wagon in front of the evidence box, and nothing you can walk through.
+11. **Earlier stages:** a Stage 4 room (`?stage=4&difficulty=easy&beat=1`) and a Stage 3 room still show their evidence pictures as before.
+
+Write down any item that still shows a grey box, any picture at a wrong size, and any moment where Rovan shows a weapon he no longer holds.

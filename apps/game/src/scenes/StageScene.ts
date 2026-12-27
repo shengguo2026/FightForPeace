@@ -382,6 +382,8 @@ export class StageScene extends Phaser.Scene {
   private sprites = new Map<number, Phaser.GameObjects.Sprite>();
   private itemSprites = new Map<number, Phaser.GameObjects.Sprite>();
   private propSprites = new Map<number, Phaser.GameObjects.Sprite>();
+  /** The movers' and moving platforms' pictures (dropped with their room). */
+  private moverSprites = new Map<number, Phaser.GameObjects.Sprite>();
   /** M32a: whether this arena's moving platforms are drawn as the reserve wagon. */
   private wagonPlatforms = false;
   /** Placeholder weapons in the hands of heroes without weapon sheets (by fighter id). */
@@ -674,6 +676,9 @@ export class StageScene extends Phaser.Scene {
       this.m38View.hide();
       this.m34GangView.hide();
       this.brandtView.hide();
+      // The last room's props and movers are not on the road.
+      this.dropStale(this.propSprites, new Set());
+      this.dropStale(this.moverSprites, new Set());
       this.drawPursuit(snap, time);
       return;
     }
@@ -957,6 +962,23 @@ export class StageScene extends Phaser.Scene {
         mountKeep.add(1000 + f.id);
         art.add(`h${r.slot}`);
       }
+      // Guo 2026-12-27 (Stage 5 relay ride): after the dismount the horse vanished and the
+      // grey placeholder bike stood in its place; the rider now stands beside the saddled
+      // riderless horse (VEH-S5-HORSES 0, drawn at the ridden horse's size).
+      if (
+        r.state === RiderState.Done &&
+        horse &&
+        this.mountSprite(
+          1000 + f.id,
+          { sheet: 'prop.s5-horses', cell: 0 },
+          fxToPixels(r.x),
+          fxToPixels(r.z),
+          scale * 0.83,
+        )
+      ) {
+        mountKeep.add(1000 + f.id);
+        art.add(`h${r.slot}`);
+      }
       const down = r.state === RiderState.Crash || r.state === RiderState.Downed;
       const pos = {
         x: fxToPixels(r.x) - (r.state === RiderState.Done || down ? 110 : 0),
@@ -1105,6 +1127,7 @@ export class StageScene extends Phaser.Scene {
       this.itemSprites,
       this.heldSprites,
       this.propSprites,
+      this.moverSprites,
       this.runSprites,
       this.npcSprites,
     ]) {
@@ -1532,6 +1555,11 @@ export class StageScene extends Phaser.Scene {
    * net, the sliding cover panel); the warning band and labels stay in the shared view.
    */
   private drawMoverArt(shared: SharedState | null, frame: number): void {
+    // Guo 2026-12-27 (Stage 5): a stage run keeps one world from room to room, so a mover's
+    // or platform's picture outlived its room: the reserve wagon of the Wagon Passage stood,
+    // with nothing solid under it, in every later room up to Rovan's last stand. Only the
+    // current room's movers and platforms keep their pictures.
+    const keep = new Set<number>();
     for (const m of shared?.movers ?? []) {
       const art = m.tags.includes('cart')
         ? (['prop.s3-quarry', 0] as const)
@@ -1556,7 +1584,8 @@ export class StageScene extends Phaser.Scene {
       const meta = this.assets.sheet(art[0])?.sheet;
       const c = meta?.cells[art[1]];
       if (!meta || !c) continue;
-      const sp = this.sprite(this.propSprites, m.id, art[0]);
+      const sp = this.sprite(this.moverSprites, m.id, art[0]);
+      keep.add(m.id);
       sp.setVisible(m.phase !== MoverPhase.Done || art[0] === 'prop.s5-wagon');
       sp.setTexture(art[0], art[1]);
       sp.setOrigin(0.5, c.foot / meta.cell);
@@ -1580,7 +1609,8 @@ export class StageScene extends Phaser.Scene {
       const cell = p.moved !== 0 ? Math.floor(frame / 12) % 2 : 0;
       const c = meta?.cells[cell];
       if (!meta || !c) continue;
-      const sp = this.sprite(this.propSprites, PLATFORM_ART + p.id, sheet);
+      const sp = this.sprite(this.moverSprites, PLATFORM_ART + p.id, sheet);
+      keep.add(PLATFORM_ART + p.id);
       sp.setTexture(sheet, cell);
       sp.setOrigin(0.5, c.foot / meta.cell);
       // The wagon body (source x 20 to 290 of the 576-wide cell) spans the platform; the
@@ -1593,15 +1623,19 @@ export class StageScene extends Phaser.Scene {
       sp.setFlipX(dir < 0);
       sp.setDepth(this.depthAt(fxToPixels(p.z) - fxToPixels(p.hd)));
     }
+    this.dropStale(this.moverSprites, keep);
   }
 
   private drawScenery(env: Environment, frame: number, collision: boolean): void {
     const g = this.gfx;
+    // Guo 2026-12-27: as with the movers, a prop's picture is dropped with its room.
+    const keep = new Set<number>();
     const place = (id: number, sheet: string, cell: number, x: number, z: number, h: number) => {
       const meta = this.assets.sheet(sheet)?.sheet;
       const c = meta?.cells[cell];
       if (!meta || !c || !this.art.has(sheet)) return false;
       const sp = this.sprite(this.propSprites, id, sheet);
+      keep.add(id);
       sp.setTexture(sheet, cell);
       sp.setOrigin(0.5, c.foot / meta.cell);
       sp.setScale(Math.max(0.4, h / Math.max(1, c.foot - c.y0)));
@@ -1725,6 +1759,7 @@ export class StageScene extends Phaser.Scene {
       const cell = 2 + (speed === 0 ? 0 : Math.floor(frame / speed) % 4);
       place(hz.id, 'prop.impact-hazard', cell, x!, z! + hd!, h!);
     }
+    this.dropStale(this.propSprites, keep);
   }
 
   /** IMPACT (or a separation) and break call-outs at the scenery. */
