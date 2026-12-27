@@ -18817,9 +18817,8 @@ export const HERO_DATA: readonly HeroDef[] = [
     ],
     "access": "wayfarer",
     "package": "road-between",
-    "planned": "M38b",
     "storyAfter": "stage7",
-    "health": 1000,
+    "health": 1050,
     "actions": [
       {
         "id": "measured-jab",
@@ -18827,7 +18826,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "category": "standing",
         "context": "neutral",
         "dir": 0,
-        "startup": 5,
+        "startup": 4,
         "active": [
           3
         ],
@@ -18836,13 +18835,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 14,
         "hitbox": {
           "x": 5120,
-          "w": 24576,
+          "w": 22016,
           "y": 38400,
           "h": 23040,
           "depth": 8192
         },
         "hurtbox": "standing",
-        "damage": 26,
+        "damage": 29,
         "reaction": {
           "kind": "stagger",
           "hitstun": 18,
@@ -18874,7 +18873,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 13,
+        "breakPower": 14,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -18938,7 +18937,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "category": "standing",
         "context": "chain",
         "dir": 0,
-        "startup": 7,
+        "startup": 6,
         "active": [
           3
         ],
@@ -18947,13 +18946,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 16,
         "hitbox": {
           "x": 5120,
-          "w": 23552,
+          "w": 21248,
           "y": 35840,
           "h": 25600,
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 34,
+        "damage": 38,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -18985,7 +18984,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 17,
+        "breakPower": 19,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -19066,13 +19065,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 22,
         "hitbox": {
           "x": 3840,
-          "w": 28672,
+          "w": 25856,
           "y": 30720,
           "h": 35840,
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 58,
+        "damage": 65,
         "reaction": {
           "kind": "knockback",
           "hitstun": 26,
@@ -19104,7 +19103,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 29,
+        "breakPower": 32,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -19164,13 +19163,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 18,
         "hitbox": {
           "x": 3840,
-          "w": 26624,
+          "w": 24064,
           "y": 28160,
           "h": 38400,
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 44,
+        "damage": 49,
         "reaction": {
           "kind": "stagger",
           "hitstun": 22,
@@ -19202,7 +19201,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 22,
+        "breakPower": 24,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -19273,13 +19272,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 16,
         "hitbox": {
           "x": 2560,
-          "w": 28160,
+          "w": 25344,
           "y": 28160,
           "h": 33280,
           "depth": 8192
         },
         "hurtbox": "standing",
-        "damage": 30,
+        "damage": 34,
         "reaction": {
           "kind": "knockback",
           "hitstun": 20,
@@ -19311,7 +19310,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 40,
-        "breakPower": 15,
+        "breakPower": 17,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -19371,13 +19370,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 26,
         "hitbox": {
           "x": 3840,
-          "w": 23552,
+          "w": 21248,
           "y": 28160,
           "h": 48640,
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 42,
+        "damage": 47,
         "reaction": {
           "kind": "launch",
           "hitstun": 30,
@@ -19409,7 +19408,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 21,
+        "breakPower": 23,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -19458,13 +19457,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 26,
         "hitbox": {
           "x": 3840,
-          "w": 28160,
+          "w": 25344,
           "y": 30720,
           "h": 33280,
           "depth": 11264
         },
         "hurtbox": "standing",
-        "damage": 46,
+        "damage": 52,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -19496,7 +19495,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 23,
+        "breakPower": 26,
         "pull": 768,
         "ammo": 0,
         "armed": "default",
@@ -19528,7 +19527,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "active": [
           4
         ],
-        "recovery": 8,
+        "recovery": 10,
         "landing": true,
         "blockstun": 14,
         "hitbox": {
@@ -19539,7 +19538,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 30,
+        "damage": 26,
         "reaction": {
           "kind": "stagger",
           "hitstun": 18,
@@ -19571,7 +19570,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 15,
+        "breakPower": 13,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -19616,7 +19615,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "active": [
           6
         ],
-        "recovery": 13,
+        "recovery": 15,
         "landing": true,
         "blockstun": 22,
         "hitbox": {
@@ -19627,7 +19626,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 48,
+        "damage": 41,
         "reaction": {
           "kind": "knockback",
           "hitstun": 26,
@@ -19659,7 +19658,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 24,
+        "breakPower": 20,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -19703,7 +19702,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "active": [
           5
         ],
-        "recovery": 12,
+        "recovery": 14,
         "landing": true,
         "blockstun": 16,
         "hitbox": {
@@ -19714,7 +19713,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 15360
         },
         "hurtbox": "standing",
-        "damage": 38,
+        "damage": 32,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -19746,7 +19745,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 19,
+        "breakPower": 16,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -20020,13 +20019,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 20,
         "hitbox": {
           "x": 3840,
-          "w": 26624,
+          "w": 24064,
           "y": 25600,
           "h": 43520,
           "depth": 9728
         },
         "hurtbox": "standing",
-        "damage": 44,
+        "damage": 49,
         "reaction": {
           "kind": "stagger",
           "hitstun": 24,
@@ -20058,7 +20057,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 22,
+        "breakPower": 24,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -20123,13 +20122,13 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 26,
         "hitbox": {
           "x": 0,
-          "w": 31232,
+          "w": 28160,
           "y": 0,
           "h": 15360,
           "depth": 9216
         },
         "hurtbox": "low",
-        "damage": 36,
+        "damage": 40,
         "reaction": {
           "kind": "trip",
           "hitstun": 30,
@@ -20161,7 +20160,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 18,
+        "breakPower": 20,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -20401,7 +20400,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           {
             "from": 1,
             "to": 20,
-            "forward": 1536,
+            "forward": 1792,
             "depth": 512,
             "depthFromInput": true,
             "vy": null
@@ -20503,7 +20502,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 60,
+        "damage": 66,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -20535,7 +20534,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 30,
+        "breakPower": 33,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -20566,14 +20565,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 26,
         "hitbox": {
-          "x": -15360,
-          "w": 66560,
+          "x": -5120,
+          "w": 51200,
           "y": 10240,
           "h": 64000,
           "depth": 17920
         },
         "hurtbox": "standing",
-        "damage": 240,
+        "damage": 260,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -20607,7 +20606,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 120,
+        "breakPower": 130,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -20635,7 +20634,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "category": "grab",
         "context": "grab",
         "dir": 0,
-        "startup": 6,
+        "startup": 5,
         "active": [
           2
         ],
@@ -20722,7 +20721,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 7680
         },
         "hurtbox": "standing",
-        "damage": 36,
+        "damage": 40,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -20754,7 +20753,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 18,
+        "breakPower": 20,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -20785,7 +20784,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 52,
+        "damage": 57,
         "reaction": {
           "kind": "knockback",
           "hitstun": 26,
@@ -20817,7 +20816,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 26,
+        "breakPower": 28,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -20850,7 +20849,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 50,
+        "damage": 55,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -20879,10 +20878,10 @@ export const HERO_DATA: readonly HeroDef[] = [
         "hurtShift": null,
         "projectile": null,
         "grab": null,
-        "bodyDamage": 40,
+        "bodyDamage": 44,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 25,
+        "breakPower": 27,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -20916,7 +20915,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 54,
+        "damage": 59,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -20945,10 +20944,10 @@ export const HERO_DATA: readonly HeroDef[] = [
         "hurtShift": null,
         "projectile": null,
         "grab": null,
-        "bodyDamage": 40,
+        "bodyDamage": 44,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 27,
+        "breakPower": 29,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -21027,6 +21026,75 @@ export const HERO_DATA: readonly HeroDef[] = [
         ],
         "links": [],
         "pose": "hero.kael.pose.team.confluence-strike"
+      },
+      {
+        "id": "wayfarer-strike",
+        "name": "Wayfarer Strike",
+        "category": "team",
+        "context": "team",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3,
+          3,
+          4
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 46080,
+          "y": 10240,
+          "h": 66560,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 155,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 2560,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 77,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "teamFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.team.wayfarer-strike"
       }
     ],
     "recipes": [
@@ -21273,8 +21341,7 @@ export const HERO_DATA: readonly HeroDef[] = [
     ],
     "access": "wayfarer",
     "package": "road-between",
-    "planned": "M38b",
-    "health": 1000,
+    "health": 950,
     "actions": [
       {
         "id": "lead-fouette",
@@ -21290,14 +21357,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 14,
         "hitbox": {
-          "x": 5120,
-          "w": 24576,
+          "x": 10240,
+          "w": 33280,
           "y": 38400,
           "h": 23040,
           "depth": 8192
         },
         "hurtbox": "standing",
-        "damage": 26,
+        "damage": 24,
         "reaction": {
           "kind": "stagger",
           "hitstun": 18,
@@ -21329,7 +21396,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 13,
+        "breakPower": 12,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -21401,14 +21468,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 16,
         "hitbox": {
-          "x": 5120,
-          "w": 23552,
+          "x": 10240,
+          "w": 31744,
           "y": 35840,
           "h": 25600,
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 34,
+        "damage": 31,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -21440,7 +21507,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 17,
+        "breakPower": 15,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -21512,7 +21579,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "category": "standing",
         "context": "chain",
         "dir": 0,
-        "startup": 10,
+        "startup": 11,
         "active": [
           4
         ],
@@ -21520,14 +21587,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 22,
         "hitbox": {
-          "x": 3840,
-          "w": 28672,
+          "x": 8960,
+          "w": 38656,
           "y": 30720,
           "h": 35840,
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 58,
+        "damage": 53,
         "reaction": {
           "kind": "knockback",
           "hitstun": 26,
@@ -21559,7 +21626,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 29,
+        "breakPower": 26,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -21618,14 +21685,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 18,
         "hitbox": {
-          "x": 3840,
-          "w": 26624,
+          "x": 8960,
+          "w": 35840,
           "y": 28160,
           "h": 38400,
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 44,
+        "damage": 40,
         "reaction": {
           "kind": "stagger",
           "hitstun": 22,
@@ -21657,7 +21724,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 22,
+        "breakPower": 20,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -21727,14 +21794,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 16,
         "hitbox": {
-          "x": 2560,
-          "w": 28160,
+          "x": 7680,
+          "w": 37888,
           "y": 28160,
           "h": 33280,
           "depth": 8192
         },
         "hurtbox": "standing",
-        "damage": 30,
+        "damage": 28,
         "reaction": {
           "kind": "knockback",
           "hitstun": 20,
@@ -21766,7 +21833,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 40,
-        "breakPower": 15,
+        "breakPower": 14,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -21774,7 +21841,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           {
             "from": 1,
             "to": 9,
-            "forward": -768,
+            "forward": -1536,
             "depth": 0,
             "depthFromInput": false,
             "vy": null
@@ -21825,14 +21892,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 26,
         "hitbox": {
-          "x": 3840,
-          "w": 23552,
+          "x": 8960,
+          "w": 31744,
           "y": 28160,
           "h": 48640,
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 42,
+        "damage": 39,
         "reaction": {
           "kind": "launch",
           "hitstun": 30,
@@ -21864,7 +21931,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 21,
+        "breakPower": 19,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -21904,7 +21971,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "category": "standing",
         "context": "neutral",
         "dir": 4,
-        "startup": 11,
+        "startup": 12,
         "active": [
           5
         ],
@@ -21912,14 +21979,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 26,
         "hitbox": {
-          "x": 3840,
-          "w": 28160,
+          "x": 8960,
+          "w": 37888,
           "y": 30720,
           "h": 33280,
           "depth": 11264
         },
         "hurtbox": "standing",
-        "damage": 46,
+        "damage": 42,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -21951,7 +22018,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 23,
+        "breakPower": 21,
         "pull": 768,
         "ammo": 0,
         "armed": "default",
@@ -21987,14 +22054,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": true,
         "blockstun": 14,
         "hitbox": {
-          "x": 2560,
-          "w": 25088,
+          "x": 7680,
+          "w": 33792,
           "y": -5120,
           "h": 35840,
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 30,
+        "damage": 28,
         "reaction": {
           "kind": "stagger",
           "hitstun": 18,
@@ -22026,7 +22093,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 15,
+        "breakPower": 14,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -22075,14 +22142,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": true,
         "blockstun": 22,
         "hitbox": {
-          "x": -2560,
-          "w": 31744,
+          "x": 2560,
+          "w": 42752,
           "y": -10240,
           "h": 35840,
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 48,
+        "damage": 44,
         "reaction": {
           "kind": "knockback",
           "hitstun": 26,
@@ -22114,7 +22181,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 24,
+        "breakPower": 22,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -22162,14 +22229,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": true,
         "blockstun": 16,
         "hitbox": {
-          "x": 0,
-          "w": 30720,
+          "x": 5120,
+          "w": 41472,
           "y": -15360,
           "h": 35840,
           "depth": 15360
         },
         "hurtbox": "standing",
-        "damage": 38,
+        "damage": 35,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -22201,7 +22268,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 19,
+        "breakPower": 17,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -22249,7 +22316,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 16,
         "hitbox": {
           "x": 2560,
-          "w": 33280,
+          "w": 39936,
           "y": 0,
           "h": 17920,
           "depth": 9216
@@ -22340,7 +22407,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 26,
         "hitbox": {
           "x": 2560,
-          "w": 33280,
+          "w": 39936,
           "y": 0,
           "h": 20480,
           "depth": 9216
@@ -22407,7 +22474,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 22,
         "hitbox": {
           "x": 2560,
-          "w": 33280,
+          "w": 39936,
           "y": 0,
           "h": 38400,
           "depth": 9216
@@ -22474,14 +22541,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 20,
         "hitbox": {
-          "x": 3840,
-          "w": 26624,
+          "x": 8960,
+          "w": 35840,
           "y": 25600,
           "h": 43520,
           "depth": 9728
         },
         "hurtbox": "standing",
-        "damage": 44,
+        "damage": 40,
         "reaction": {
           "kind": "stagger",
           "hitstun": 24,
@@ -22513,7 +22580,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 22,
+        "breakPower": 20,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -22577,14 +22644,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 26,
         "hitbox": {
-          "x": 0,
-          "w": 31232,
+          "x": 5120,
+          "w": 42240,
           "y": 0,
           "h": 15360,
           "depth": 9216
         },
         "hurtbox": "low",
-        "damage": 36,
+        "damage": 33,
         "reaction": {
           "kind": "trip",
           "hitstun": 30,
@@ -22616,7 +22683,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 18,
+        "breakPower": 16,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -22808,7 +22875,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 22,
         "hitbox": {
           "x": 2560,
-          "w": 30720,
+          "w": 43520,
           "y": 25600,
           "h": 43520,
           "depth": 11264
@@ -22914,7 +22981,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         ],
         "invulnerable": [
           1,
-          9
+          12
         ],
         "hurtShift": null,
         "projectile": null,
@@ -23021,14 +23088,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 26,
         "hitbox": {
-          "x": -15360,
-          "w": 66560,
+          "x": 0,
+          "w": 92160,
           "y": 10240,
           "h": 64000,
           "depth": 17920
         },
         "hurtbox": "standing",
-        "damage": 240,
+        "damage": 220,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -23062,7 +23129,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 120,
+        "breakPower": 110,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -23099,7 +23166,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 6,
         "hitbox": {
           "x": 5120,
-          "w": 24576,
+          "w": 21504,
           "y": 30720,
           "h": 35840,
           "depth": 10240
@@ -23177,7 +23244,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 7680
         },
         "hurtbox": "standing",
-        "damage": 36,
+        "damage": 31,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -23209,7 +23276,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 18,
+        "breakPower": 15,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -23240,7 +23307,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 52,
+        "damage": 44,
         "reaction": {
           "kind": "knockback",
           "hitstun": 26,
@@ -23272,7 +23339,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 26,
+        "breakPower": 22,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -23305,7 +23372,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 50,
+        "damage": 42,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -23337,7 +23404,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 40,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 25,
+        "breakPower": 21,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -23371,7 +23438,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 54,
+        "damage": 46,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -23403,7 +23470,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 40,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 27,
+        "breakPower": 23,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -23482,6 +23549,75 @@ export const HERO_DATA: readonly HeroDef[] = [
         ],
         "links": [],
         "pose": "hero.soren.pose.team.confluence-strike"
+      },
+      {
+        "id": "wayfarer-strike",
+        "name": "Wayfarer Strike",
+        "category": "team",
+        "context": "team",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3,
+          3,
+          4
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 46080,
+          "y": 10240,
+          "h": 66560,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 155,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 2560,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 77,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "teamFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.team.wayfarer-strike"
       }
     ],
     "recipes": [
@@ -23728,7 +23864,6 @@ export const HERO_DATA: readonly HeroDef[] = [
     ],
     "access": "wayfarer",
     "package": "road-between",
-    "planned": "M38b",
     "health": 1000,
     "actions": [
       {
@@ -23752,7 +23887,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 8192
         },
         "hurtbox": "standing",
-        "damage": 26,
+        "damage": 23,
         "reaction": {
           "kind": "stagger",
           "hitstun": 18,
@@ -23784,7 +23919,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 13,
+        "breakPower": 11,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -23863,7 +23998,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 34,
+        "damage": 31,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -23895,7 +24030,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 17,
+        "breakPower": 15,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -23982,7 +24117,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 58,
+        "damage": 52,
         "reaction": {
           "kind": "knockback",
           "hitstun": 26,
@@ -24014,7 +24149,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 29,
+        "breakPower": 26,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -24080,7 +24215,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 44,
+        "damage": 40,
         "reaction": {
           "kind": "stagger",
           "hitstun": 22,
@@ -24112,7 +24247,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 22,
+        "breakPower": 20,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -24189,7 +24324,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 8192
         },
         "hurtbox": "standing",
-        "damage": 30,
+        "damage": 27,
         "reaction": {
           "kind": "knockback",
           "hitstun": 20,
@@ -24221,7 +24356,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 40,
-        "breakPower": 15,
+        "breakPower": 13,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -24287,7 +24422,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 42,
+        "damage": 38,
         "reaction": {
           "kind": "launch",
           "hitstun": 30,
@@ -24319,7 +24454,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 21,
+        "breakPower": 19,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -24374,7 +24509,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 11264
         },
         "hurtbox": "standing",
-        "damage": 46,
+        "damage": 53,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -24406,7 +24541,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 23,
+        "breakPower": 26,
         "pull": 768,
         "ammo": 0,
         "armed": "default",
@@ -24449,7 +24584,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 30,
+        "damage": 27,
         "reaction": {
           "kind": "stagger",
           "hitstun": 18,
@@ -24481,7 +24616,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 15,
+        "breakPower": 13,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -24537,7 +24672,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 48,
+        "damage": 43,
         "reaction": {
           "kind": "knockback",
           "hitstun": 26,
@@ -24569,7 +24704,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 24,
+        "breakPower": 21,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -24624,7 +24759,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 15360
         },
         "hurtbox": "standing",
-        "damage": 38,
+        "damage": 34,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -24656,7 +24791,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 19,
+        "breakPower": 17,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -24936,7 +25071,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9728
         },
         "hurtbox": "standing",
-        "damage": 44,
+        "damage": 40,
         "reaction": {
           "kind": "stagger",
           "hitstun": 24,
@@ -24968,7 +25103,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 22,
+        "breakPower": 20,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -25039,7 +25174,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "low",
-        "damage": 36,
+        "damage": 32,
         "reaction": {
           "kind": "trip",
           "hitstun": 30,
@@ -25071,7 +25206,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 18,
+        "breakPower": 16,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -25254,7 +25389,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "category": "special",
         "context": "special",
         "dir": 1,
-        "startup": 12,
+        "startup": 8,
         "active": [
           8
         ],
@@ -25294,8 +25429,8 @@ export const HERO_DATA: readonly HeroDef[] = [
           -1
         ],
         "invulnerable": [
-          0,
-          -1
+          1,
+          10
         ],
         "hurtShift": null,
         "projectile": null,
@@ -25311,7 +25446,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           {
             "from": 1,
             "to": 20,
-            "forward": 1536,
+            "forward": 2048,
             "depth": 512,
             "depthFromInput": true,
             "vy": null
@@ -25330,7 +25465,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "dir": 2,
         "startup": 4,
         "active": [
-          8
+          10
         ],
         "recovery": 32,
         "landing": false,
@@ -25413,7 +25548,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 10240
         },
         "hurtbox": "standing",
-        "damage": 60,
+        "damage": 69,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -25445,7 +25580,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 30,
+        "breakPower": 34,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -25476,14 +25611,14 @@ export const HERO_DATA: readonly HeroDef[] = [
         "landing": false,
         "blockstun": 26,
         "hitbox": {
-          "x": -15360,
-          "w": 66560,
+          "x": -5120,
+          "w": 61440,
           "y": 10240,
           "h": 64000,
           "depth": 17920
         },
         "hurtbox": "standing",
-        "damage": 240,
+        "damage": 200,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -25504,8 +25639,8 @@ export const HERO_DATA: readonly HeroDef[] = [
         ],
         "catalogue": false,
         "armor": [
-          0,
-          -1
+          1,
+          8
         ],
         "invulnerable": [
           0,
@@ -25517,7 +25652,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 120,
+        "breakPower": 100,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -25534,7 +25669,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "convert": null,
         "tags": [
           "finalReaction",
-          "terminalKnockdown"
+          "opensGroundWindow"
         ],
         "links": [],
         "pose": "hero.chen-yue.pose.ultimate.steady-hands"
@@ -25545,7 +25680,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "category": "grab",
         "context": "grab",
         "dir": 0,
-        "startup": 6,
+        "startup": 5,
         "active": [
           2
         ],
@@ -25554,7 +25689,7 @@ export const HERO_DATA: readonly HeroDef[] = [
         "blockstun": 6,
         "hitbox": {
           "x": 5120,
-          "w": 24576,
+          "w": 28160,
           "y": 30720,
           "h": 35840,
           "depth": 10240
@@ -25760,7 +25895,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 50,
+        "damage": 57,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -25789,10 +25924,10 @@ export const HERO_DATA: readonly HeroDef[] = [
         "hurtShift": null,
         "projectile": null,
         "grab": null,
-        "bodyDamage": 40,
+        "bodyDamage": 56,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 25,
+        "breakPower": 28,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -25826,7 +25961,7 @@ export const HERO_DATA: readonly HeroDef[] = [
           "depth": 9216
         },
         "hurtbox": "standing",
-        "damage": 54,
+        "damage": 62,
         "reaction": {
           "kind": "knockdown",
           "hitstun": 30,
@@ -25855,10 +25990,10 @@ export const HERO_DATA: readonly HeroDef[] = [
         "hurtShift": null,
         "projectile": null,
         "grab": null,
-        "bodyDamage": 40,
+        "bodyDamage": 56,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 27,
+        "breakPower": 31,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -25937,6 +26072,75 @@ export const HERO_DATA: readonly HeroDef[] = [
         ],
         "links": [],
         "pose": "hero.chen-yue.pose.team.confluence-strike"
+      },
+      {
+        "id": "wayfarer-strike",
+        "name": "Wayfarer Strike",
+        "category": "team",
+        "context": "team",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3,
+          3,
+          4
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 46080,
+          "y": 10240,
+          "h": 66560,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 155,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 2560,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 77,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "teamFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.team.wayfarer-strike"
       }
     ],
     "recipes": [
@@ -106523,11 +106727,14 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
     ],
     "bossOnly": false,
     "art": {
+      "chen-yue": "quarry-hookstaff",
       "fire": "quarry-hookstaff",
+      "kael": "quarry-hookstaff",
       "liang-zhen": "quarry-hookstaff",
       "lin-lan": "quarry-hookstaff",
       "mountain": "quarry-hookstaff",
       "river": "quarry-hookstaff",
+      "soren": "quarry-hookstaff",
       "wind": "quarry-hookstaff",
       "young-sheng-guo": "quarry-hookstaff"
     },
@@ -107295,11 +107502,14 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
     "redirects": [],
     "bossOnly": false,
     "art": {
+      "chen-yue": "road-baton",
       "fire": "road-baton",
+      "kael": "road-baton",
       "liang-zhen": "road-baton",
       "lin-lan": "road-baton",
       "mountain": "road-baton",
       "river": "road-baton",
+      "soren": "road-baton",
       "wind": "road-baton",
       "young-sheng-guo": "road-baton"
     },
@@ -152010,6 +152220,27 @@ export const COOP_DATA: CoopDef = {
         1
       ],
       "move": "two-defenders",
+      "rangeX": 97280,
+      "rangeZ": 28160,
+      "place": 28160,
+      "cost": 50,
+      "confirm": 30,
+      "minScale": 50,
+      "bossStrike": true,
+      "first": true
+    },
+    {
+      "id": "wayfarer-strike",
+      "name": "Wayfarer Strike",
+      "pair": [
+        "wayfarer",
+        "wayfarer"
+      ],
+      "targets": [
+        2,
+        1
+      ],
+      "move": "wayfarer-strike",
       "rangeX": 97280,
       "rangeZ": 28160,
       "place": 28160,

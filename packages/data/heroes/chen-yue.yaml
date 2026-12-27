@@ -4,19 +4,23 @@
 # Ultimate Steady Hands restrains and steadies, it never restores Health.
 #
 # Playable hero `chen-yue` (the Stage 4 enemy kit `chenyue` is a separate namespace). `access:
-# wayfarer` of the `road-between` package (M38a plan decision 2); `planned: M38b` until her
-# sheets are imported (review 30 reading b).
+# wayfarer` of the `road-between` package (M38a plan decision 2); M38b imported her sheets and
+# removed `planned`: the Lab offers her.
 #
-# M38a: the structure and names are final; every number is a PLACEHOLDER copied from Lin Lan's
-# kit and is tuned in M38b in the Combat Lab. Specials: `U` Safe-Fall Redirect, `Forward + U`
+# M38b balance (from the M38a placeholders; builder review 30 check 5): the thrower and
+# protector. Her strikes hit 10 % softer; Sleeve Grip starts on frame 5 and reaches 110 px; the
+# throws (Body Drop, Rear Turn, Shoulder Throw, Pinning Takedown) hit 15 % harder and the thrown
+# body 56; Rescue Step starts on frame 8, untouchable to frame 10, and covers more ground (the
+# rescue speed); Pinning Hold catches for 10 frames; Steady Hands holds her line with armour
+# through the startup, catches the crowd in front (240 px, 200) and opens the ground window for
+# a restraint. Nothing restores Health. Specials: `U` Safe-Fall Redirect, `Forward + U`
 # Rescue Step, `Backward + U` Pinning Hold (a catch into Pinning Takedown). Ultimate `H` Steady
-# Hands. Team attack: Confluence Strike with any partner (M38b adds Wayfarer Strike).
+# Hands. Team attacks: Wayfarer Strike with another founder, Confluence Strike with anyone else.
 id: chen-yue
 name: Chen Yue
 tags: [wayfarer, guardian]
 access: wayfarer
 package: road-between
-planned: M38b
 health: 1000
 bodyWidth: 64
 actions:
@@ -26,7 +30,7 @@ actions:
     input: { context: neutral, dir: neutral }
     frames: { startup: 5, active: 3, recovery: 9 }
     hitbox: { x: 20, w: 96, y: 150, h: 90, depth: 32 }
-    damage: 26
+    damage: 23
     reaction: { kind: stagger, hitstun: 18, push: 1.5 }
     costs: { stun: 10, scale: 10, starter: 15, guard: 12 }
     meter: 3
@@ -43,7 +47,7 @@ actions:
     input: { context: chain, dir: neutral }
     frames: { startup: 7, active: 3, recovery: 12 }
     hitbox: { x: 20, w: 92, y: 140, h: 100, depth: 34 }
-    damage: 34
+    damage: 31
     reaction: { kind: stagger, hitstun: 20, push: 2 }
     costs: { stun: 12, scale: 10, guard: 14 }
     meter: 4
@@ -62,7 +66,7 @@ actions:
     input: { context: chain, dir: neutral }
     frames: { startup: 10, active: 4, recovery: 18 }
     hitbox: { x: 15, w: 112, y: 120, h: 140, depth: 40 }
-    damage: 58
+    damage: 52
     reaction: { kind: knockback, hitstun: 26, push: 12 }
     costs: { stun: 16, scale: 15, guard: 22 }
     meter: 6
@@ -79,7 +83,7 @@ actions:
     input: { context: neutral, dir: forward }
     frames: { startup: 9, active: 4, recovery: 16 }
     hitbox: { x: 15, w: 104, y: 110, h: 150, depth: 40 }
-    damage: 44
+    damage: 40
     reaction: { kind: stagger, hitstun: 22, push: 3 }
     costs: { stun: 13, scale: 12, guard: 18 }
     meter: 5
@@ -97,7 +101,7 @@ actions:
     input: { context: neutral, dir: backward }
     frames: { startup: 7, active: 3, recovery: 13 }
     hitbox: { x: 10, w: 110, y: 110, h: 130, depth: 32 }
-    damage: 30
+    damage: 27
     reaction: { kind: knockback, hitstun: 20, push: 6 }
     costs: { stun: 10, scale: 10, starter: 10, guard: 14 }
     meter: 3
@@ -115,7 +119,7 @@ actions:
     input: { context: neutral, dir: up }
     frames: { startup: 9, active: 4, recovery: 19 }
     hitbox: { x: 15, w: 92, y: 110, h: 190, depth: 40 }
-    damage: 42
+    damage: 38
     reaction: { kind: launch, hitstun: 30, push: 1.5, lift: 14 }
     costs: { stun: 15, scale: 12, juggle: 30, guard: 12 }
     meter: 5
@@ -131,7 +135,7 @@ actions:
     input: { context: neutral, dir: down }
     frames: { startup: 11, active: 5, recovery: 18 }
     hitbox: { x: 15, w: 110, y: 120, h: 130, depth: 44 }
-    damage: 46
+    damage: 53
     reaction: { kind: knockdown, hitstun: 30, push: 3, lift: 4 }
     costs: { stun: 18, scale: 12, guard: 20 }
     meter: 5
@@ -146,7 +150,7 @@ actions:
     input: { context: air, dir: neutral }
     frames: { startup: 5, active: 4, recovery: 8, landing: true }
     hitbox: { x: 10, w: 98, y: -20, h: 140, depth: 36 }
-    damage: 30
+    damage: 27
     reaction: { kind: stagger, hitstun: 18, push: 2, airPop: 7 }
     costs: { stun: 10, scale: 10, juggle: 10 }
     meter: 3
@@ -161,7 +165,7 @@ actions:
     input: { context: air, dir: forward }
     frames: { startup: 8, active: 6, recovery: 13, landing: true }
     hitbox: { x: -10, w: 124, y: -40, h: 140, depth: 40 }
-    damage: 48
+    damage: 43
     reaction: { kind: knockback, hitstun: 26, push: 8, lift: 3, airPop: -6 }
     costs: { stun: 16, scale: 15, juggle: 25 }
     meter: 5
@@ -177,7 +181,7 @@ actions:
     input: { context: air, dir: vertical }
     frames: { startup: 7, active: 5, recovery: 12, landing: true }
     hitbox: { x: 0, w: 120, y: -60, h: 140, depth: 60 }
-    damage: 38
+    damage: 34
     reaction: { kind: stagger, hitstun: 20, push: 3, airPop: 6 }
     costs: { stun: 12, scale: 10, juggle: 15 }
     meter: 4
@@ -235,7 +239,7 @@ actions:
     input: { context: dash, dir: neutral }
     frames: { startup: 8, active: 5, recovery: 18 }
     hitbox: { x: 15, w: 104, y: 100, h: 170, depth: 38 }
-    damage: 44
+    damage: 40
     reaction: { kind: stagger, hitstun: 24, push: 3 }
     costs: { stun: 14, scale: 12, guard: 18 }
     meter: 5
@@ -253,7 +257,7 @@ actions:
     frames: { startup: 8, active: 4, recovery: 22 }
     hitbox: { x: 0, w: 122, y: 0, h: 60, depth: 36 }
     hurtbox: low
-    damage: 36
+    damage: 32
     reaction: { kind: trip, hitstun: 30, push: 2, lift: 5 }
     costs: { stun: 15, scale: 12 }
     meter: 5
@@ -294,20 +298,21 @@ actions:
     name: Rescue Step
     category: special
     input: { context: special, dir: forward }
-    frames: { startup: 12, active: 8, recovery: 30 }
+    frames: { startup: 8, active: 8, recovery: 30 }
     hitbox: { x: 10, w: 120, y: 100, h: 170, depth: 44 }
     damage: 62
     reaction: { kind: knockback, hitstun: 26, push: 13 }
     costs: { stun: 15, scale: 12, starter: 15, guard: 20 }
     meter: 6
+    invulnerable: { from: 1, to: 10 }
     moves:
-      - { from: 1, to: 20, forward: 6, depth: 2, depthFrom: input }
+      - { from: 1, to: 20, forward: 8, depth: 2, depthFrom: input }
 
   - id: pinning-hold
     name: Pinning Hold
     category: special
     input: { context: special, dir: backward }
-    frames: { startup: 4, active: 8, recovery: 32 }
+    frames: { startup: 4, active: 10, recovery: 32 }
     hitbox: { x: 10, w: 115, y: 100, h: 180, depth: 42 }
     damage: 28
     reaction: { kind: stagger, hitstun: 30, push: 1 }
@@ -323,7 +328,7 @@ actions:
     input: { context: script, dir: neutral }
     frames: { startup: 5, active: [3, 4], recovery: 22 }
     hitbox: { x: 0, w: 140, y: 0, h: 220, depth: 40 }
-    damage: 60
+    damage: 69
     reaction: { kind: knockdown, hitstun: 30, push: 4, lift: 4 }
     costs: { stun: 15, scale: 12 }
     meter: 5
@@ -334,12 +339,13 @@ actions:
     category: ultimate
     input: { context: ultimate, dir: neutral }
     frames: { startup: 8, active: [3, 3, 3, 4, 8], recovery: 40 }
-    hitbox: { x: -60, w: 260, y: 40, h: 250, depth: 70 }
-    damage: 240
+    hitbox: { x: -20, w: 240, y: 40, h: 250, depth: 70 }
+    damage: 200
     reaction: { kind: knockdown, hitstun: 30, push: 16, lift: 6 }
     costs: { stun: 10, scale: 0, juggle: 10, guard: 40 }
     meter: 0
-    tags: [finalReaction, terminalKnockdown]
+    armor: { from: 1, to: 8 }
+    tags: [finalReaction, opensGroundWindow]
     moves:
       - { from: 1, to: 8, forward: 3 }
 
@@ -347,8 +353,8 @@ actions:
     name: Sleeve Grip
     category: grab
     input: { context: grab, dir: neutral }
-    frames: { startup: 6, active: 2, recovery: 22 }
-    hitbox: { x: 20, w: 96, y: 120, h: 140, depth: 40 }
+    frames: { startup: 5, active: 2, recovery: 22 }
+    hitbox: { x: 20, w: 110, y: 120, h: 140, depth: 40 }
     damage: 0
     reaction: { kind: stagger, hitstun: 0 }
     costs: { stun: 0, scale: 0 }
@@ -385,8 +391,8 @@ actions:
     input: { context: grabThrow, dir: neutral }
     frames: { startup: 8, active: 3, recovery: 20 }
     hitbox: { x: 20, w: 100, y: 100, h: 160, depth: 36 }
-    damage: 50
-    bodyDamage: 40
+    damage: 57
+    bodyDamage: 56
     reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 6 }
     costs: { stun: 15, scale: 12, starter: 15 }
     meter: 6
@@ -398,8 +404,8 @@ actions:
     input: { context: grabThrow, dir: backward }
     frames: { startup: 10, active: 3, recovery: 22 }
     hitbox: { x: 20, w: 100, y: 100, h: 160, depth: 36 }
-    damage: 54
-    bodyDamage: 40
+    damage: 62
+    bodyDamage: 56
     reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 7 }
     costs: { stun: 15, scale: 12, starter: 15 }
     meter: 6
@@ -416,6 +422,20 @@ actions:
     costs: { stun: 10, scale: 10 }
     meter: 0
     tags: [teamFinisher, terminalKnockdown]
+
+  # M38b (spec §8): the founders' own team attack with another founder, matched before the
+  # generic Confluence Strike (coop.yaml `first`); with any other partner they use Confluence.
+  - id: wayfarer-strike
+    name: Wayfarer Strike
+    category: team
+    input: { context: team, dir: neutral }
+    frames: { startup: 14, active: [3, 3, 4], recovery: 30 }
+    hitbox: { x: 0, w: 180, y: 40, h: 260, depth: 60 }
+    damage: 155
+    reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 10 }
+    costs: { stun: 10, scale: 10 }
+    meter: 0
+    tags: [teamFinisher, terminalKnockdown, finalReaction]
 
 recipes:
   - id: foundation

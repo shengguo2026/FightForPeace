@@ -8,7 +8,7 @@
  *
  * `M38_HERO_ZH` and `M38_HERO_DE` are the founders' data names (hero, moves, recipes,
  * showcases, mounted moves) from review 29 §4 and spec §8; their English comes from the data
- * files. The team attack is the shared Confluence Strike until M38b adds the Wayfarer Strike.
+ * files. M38b: two founders together use the Wayfarer Strike, with any other partner Confluence Strike.
  */
 
 export const M38_EN = {
@@ -531,6 +531,8 @@ export const M38_HERO_ZH: Record<string, string> = {
   'hero.kael.action.lane-toss': '截道摔',
   'hero.kael.action.turning-clinch': '转身缠摔',
   'hero.kael.action.confluence-strike': '汇流击',
+  'hero.kael.action.wayfarer-strike': '行者合击',
+  'coop.finisher.wayfarer-strike': '行者合击',
   'hero.kael.recipe.foundation': '基础',
   'hero.kael.recipe.aerial-conversion': '空中转换',
   'hero.kael.recipe.low-to-ground': '低位转地面',
@@ -561,6 +563,7 @@ export const M38_HERO_ZH: Record<string, string> = {
   'hero.soren.action.long-push': '长推',
   'hero.soren.action.pivot-throw': '转体送',
   'hero.soren.action.confluence-strike': '汇流击',
+  'hero.soren.action.wayfarer-strike': '行者合击',
   'hero.soren.recipe.foundation': '基础',
   'hero.soren.recipe.aerial-conversion': '空中转换',
   'hero.soren.recipe.low-to-ground': '低位转地面',
@@ -591,6 +594,7 @@ export const M38_HERO_ZH: Record<string, string> = {
   'hero.chen-yue.action.body-drop': '体落',
   'hero.chen-yue.action.rear-turn': '后转摔',
   'hero.chen-yue.action.confluence-strike': '汇流击',
+  'hero.chen-yue.action.wayfarer-strike': '行者合击',
   'hero.chen-yue.recipe.foundation': '基础',
   'hero.chen-yue.recipe.aerial-conversion': '空中转换',
   'hero.chen-yue.recipe.low-to-ground': '低位转地面',
@@ -658,6 +662,8 @@ export const M38_HERO_DE: Record<string, string> = {
   'hero.kael.action.lane-toss': 'Spurwurf',
   'hero.kael.action.turning-clinch': 'Drehclinch',
   'hero.kael.action.confluence-strike': 'Zusammenfluss-Schlag',
+  'hero.kael.action.wayfarer-strike': 'Wanderschlag',
+  'coop.finisher.wayfarer-strike': 'Wanderschlag',
   'hero.kael.recipe.foundation': 'Grundlage',
   'hero.kael.recipe.aerial-conversion': 'Luftumwandlung',
   'hero.kael.recipe.low-to-ground': 'Tief zum Boden',
@@ -688,6 +694,7 @@ export const M38_HERO_DE: Record<string, string> = {
   'hero.soren.action.long-push': 'Weiter Stoß',
   'hero.soren.action.pivot-throw': 'Drehwurf',
   'hero.soren.action.confluence-strike': 'Zusammenfluss-Schlag',
+  'hero.soren.action.wayfarer-strike': 'Wanderschlag',
   'hero.soren.recipe.foundation': 'Grundlage',
   'hero.soren.recipe.aerial-conversion': 'Luftumwandlung',
   'hero.soren.recipe.low-to-ground': 'Tief zum Boden',
@@ -718,6 +725,7 @@ export const M38_HERO_DE: Record<string, string> = {
   'hero.chen-yue.action.body-drop': 'Körperfall',
   'hero.chen-yue.action.rear-turn': 'Rückwärtsdrehung',
   'hero.chen-yue.action.confluence-strike': 'Zusammenfluss-Schlag',
+  'hero.chen-yue.action.wayfarer-strike': 'Wanderschlag',
   'hero.chen-yue.recipe.foundation': 'Grundlage',
   'hero.chen-yue.recipe.aerial-conversion': 'Luftumwandlung',
   'hero.chen-yue.recipe.low-to-ground': 'Tief zum Boden',

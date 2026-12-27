@@ -225,3 +225,20 @@ arena's `objectives` and `grade`, Lab room `lab-m25-objectives`).
 
 Open question 5 above (attribution of throws and redirected hazards) moves with the property
 ledgers to their first user.
+
+## M38b status (2026-12-27): the three Wayfarer kits
+
+M38b tuned Kael, Soren and Chen Yue (row 7.3) from their M38a placeholders in the Combat Lab
+(plan `docs/superpowers/plans/2026-12-27-m38b-road-between-wayfarer-kits.md`, builder review 30
+check 5; data `packages/data/heroes/kael.yaml`, `soren.yaml`, `chen-yue.yaml`; tests
+`packages/sim/test/m38b.test.ts`).
+
+| Check | Kael | Soren | Chen Yue |
+|---|---|---|---|
+| Full structure (15 normals, guard, exact counter, breaker, grab family, three Specials, Ultimate, team) | **Pass** | **Pass** | **Pass** |
+| Every action reachable (own input, chain link, conversion or team row) | **Pass** | **Pass** | **Pass** |
+| No action restores Health (kit, weapons, mounted moves) | **Pass** | **Pass** | **Pass** (*Steady Hands* is armour and a ground window, never a heal) |
+| Role as data | pressure: shortest reach, hardest standing hits, frame-4 jab, air weaker than Wind's | reach: standing kicks 30 % further than Kael's, weaker grab family, retreating kicks | control: strongest throws and thrown body, frame-5 grab, fast untouchable Rescue Step |
+| Team attack with every partner | Wayfarer Strike with a founder, Confluence Strike otherwise | same | same |
+| Every weapon and both mounts | **Pass** | **Pass** | **Pass** |
+| Determinism across a snapshot | **Pass** (co-op pair test) | | |

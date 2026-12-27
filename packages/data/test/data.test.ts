@@ -343,6 +343,8 @@ describe('co-op rules (M8)', () => {
       ['confluence', ['guardian', 'guardian']],
       // M32: Sheng Guo and Liang Zhen (tag `defender`) before the generic rows.
       ['two-defenders', ['defender', 'defender']],
+      // M38b: two founders of the Wayfarer Watch (tag `wayfarer`).
+      ['wayfarer-strike', ['wayfarer', 'wayfarer']],
     ]);
     expect(coop).not.toMatch(/\bmountain\b|\briver\b|\bwind\b|\bfire\b/);
   });

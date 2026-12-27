@@ -309,20 +309,28 @@ const WEAPON_POSES: Record<
  * M33a: a hero whose sheet for a weapon has another cell order. Lin Lan's HOOKSTAFF:
  * 0 pick-up, 1 ready, 2 pull, 3 sweep, 4 air down strike, 5 throw.
  */
+const LIN_HOOKSTAFF: Record<string, (typeof WEAPON_POSES)[string]> = {
+  'mooring-sweep': { sheet: 'hookstaff', cells: [1, 3, 3] },
+  'mooring-check': { sheet: 'hookstaff', cells: [1, 3, 1] },
+  'mooring-pull': { sheet: 'hookstaff', cells: [1, 2, 2] },
+  'mooring-low': { sheet: 'hookstaff', cells: [1, 3, 3] },
+  'mooring-air': { sheet: 'hookstaff', cells: [4, 4, 4] },
+  'mooring-ground': { sheet: 'hookstaff', cells: [4, 4, 4] },
+  'mooring-throw': { sheet: 'hookstaff', cells: [5, 5, 5] },
+};
 const HERO_WEAPON_POSES: Record<string, Record<string, (typeof WEAPON_POSES)[string]>> = {
-  'lin-lan': {
-    'mooring-sweep': { sheet: 'hookstaff', cells: [1, 3, 3] },
-    'mooring-check': { sheet: 'hookstaff', cells: [1, 3, 1] },
-    'mooring-pull': { sheet: 'hookstaff', cells: [1, 2, 2] },
-    'mooring-low': { sheet: 'hookstaff', cells: [1, 3, 3] },
-    'mooring-air': { sheet: 'hookstaff', cells: [4, 4, 4] },
-    'mooring-ground': { sheet: 'hookstaff', cells: [4, 4, 4] },
-    'mooring-throw': { sheet: 'hookstaff', cells: [5, 5, 5] },
-  },
+  'lin-lan': LIN_HOOKSTAFF,
+  // M38b: the founders' HOOKSTAFF sheets are swaps of Lin's, cell for cell (lesson U1).
+  kael: LIN_HOOKSTAFF,
+  soren: LIN_HOOKSTAFF,
+  'chen-yue': LIN_HOOKSTAFF,
 };
 /** M33a: Lin Lan holds the hookstaff ready in cell 1 (cell 0 is her pick-up). */
 const HERO_STANCE: Record<string, Record<string, { sheet: string; cell: number; walk: string }>> = {
   'lin-lan': { 'quarry-hookstaff': { sheet: 'hookstaff', cell: 1, walk: 'hookstaff-walk' } },
+  kael: { 'quarry-hookstaff': { sheet: 'hookstaff', cell: 1, walk: 'hookstaff-walk' } },
+  soren: { 'quarry-hookstaff': { sheet: 'hookstaff', cell: 1, walk: 'hookstaff-walk' } },
+  'chen-yue': { 'quarry-hookstaff': { sheet: 'hookstaff', cell: 1, walk: 'hookstaff-walk' } },
 };
 
 /**
@@ -431,6 +439,10 @@ const FRONT_HAND: Record<string, { dx: number; dy: number }> = {
   'liang-zhen': { dx: 58, dy: 222 },
   // M33a: Lin Lan's open-palm guard (HERO-LIN-IDLE 0).
   'lin-lan': { dx: 62, dy: 200 },
+  // M38b: the founders' guards (HERO-KAEL-IDLE, HERO-SOREN-IDLE, HERO-CHEN-IDLE cell 0).
+  kael: { dx: 50, dy: 175 },
+  soren: { dx: 80, dy: 178 },
+  'chen-yue': { dx: 68, dy: 196 },
 };
 const BACK_HAND_Y: Record<string, number> = {
   mountain: 150,
@@ -440,6 +452,9 @@ const BACK_HAND_Y: Record<string, number> = {
   'young-sheng-guo': 160,
   'liang-zhen': 170,
   'lin-lan': 158,
+  kael: 160,
+  soren: 162,
+  'chen-yue': 152,
 };
 const WALK_BACK_HAND_X = [-85, -68, -40, -88, -70, -42];
 const WALK_SWING = [0.3, 0.15, -0.1, 0.3, 0.15, -0.1];
@@ -638,6 +653,12 @@ type Posed = {
   cells: readonly [Cells, Cells, Cells];
   fallback?: { sheet: string; cells: readonly [Cells, Cells, Cells] };
 };
+const FOUNDER_BACK_THROW: Posed = {
+  sheet: 'sheet.back-throw',
+  cells: [[1, 2], [3], [4, 5]],
+  fallback: { sheet: 'sheet.grab-throw', cells: [3, [3], 3] },
+};
+const FOUNDER_TEAM: Posed = { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] };
 const HERO_POSES: Record<string, Record<string, Posed>> = {
   wind: {
     'open-gate-return': { sheet: 'sheet.exact-counter', cells: [1, [2, 3], 5] },
@@ -700,6 +721,27 @@ const HERO_POSES: Record<string, Record<string, Posed>> = {
       fallback: { sheet: 'sheet.grab-throw', cells: [3, [3], 3] },
     },
     'confluence-strike': { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] },
+  },
+  // M38b the founders: each Special follow-up plays the rest of its catch sheet; the back
+  // throws are BACK-THROW; both team attacks TEAM-ATTACK (signal, run in, plant, joint strike,
+  // follow-through, guard).
+  kael: {
+    'counter-takedown': { sheet: 'pose.special.body-counter', cells: [2, [3, 4], 5] },
+    'turning-clinch': FOUNDER_BACK_THROW,
+    'confluence-strike': FOUNDER_TEAM,
+    'wayfarer-strike': FOUNDER_TEAM,
+  },
+  soren: {
+    'guarding-sweep': { sheet: 'pose.special.withdrawal-step', cells: [2, [3, 4], 5] },
+    'pivot-throw': FOUNDER_BACK_THROW,
+    'confluence-strike': FOUNDER_TEAM,
+    'wayfarer-strike': FOUNDER_TEAM,
+  },
+  'chen-yue': {
+    'pinning-takedown': { sheet: 'pose.special.pinning-hold', cells: [2, [3, 4], 5] },
+    'rear-turn': FOUNDER_BACK_THROW,
+    'confluence-strike': FOUNDER_TEAM,
+    'wayfarer-strike': FOUNDER_TEAM,
   },
   'liang-zhen': {
     'confluence-rise': { sheet: 'pose.special.confluence-guard', cells: [3, [4], 5] },
@@ -2007,7 +2049,15 @@ const S3_NATIVE_WALKS = new Set([
  * M32a: the historical heroes (Stage 5) have one outfit: their sheets are drawn as they are
  * in every outfit setting (no base or S3 twins, every walk and run their own).
  */
-const ONE_OUTFIT = new Set(['young-sheng-guo', 'liang-zhen', 'lin-lan']);
+const ONE_OUTFIT = new Set([
+  'young-sheng-guo',
+  'liang-zhen',
+  'lin-lan',
+  // M38b: the founders of the Wayfarer Watch (one outfit, spec §9).
+  'kael',
+  'soren',
+  'chen-yue',
+]);
 /** M32a: the six-pose move sheets of the historical heroes, by phase (startup, active, recovery). */
 const SIX_POSES: readonly [Cells, Cells, Cells] = [
   [0, 1],

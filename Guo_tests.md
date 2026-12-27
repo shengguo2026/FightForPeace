@@ -4088,3 +4088,47 @@ Open `http://localhost:5173/` for the game and `http://localhost:5173/?lab` for 
 10. **Line-up picture:** open `docs/art/m38a-lineup.png`. Each founder stands at the same height as their Stage 4 enemy self beside them (Kael 315, Soren 312, Chen Yue 296 px); Ren Qiao is a little taller than Mountain; the four racket roles stand at Mountain's height (the red line). The truck is 2.4 adults long, which puts its cab roof at about 1.3 adults (a real light truck); tell me if you want it smaller (2.0 adults long puts the roof just above Mountain's head) or any figure resized before M38b imports their other sheets.
 11. **Languages:** switch to 简体中文 and Deutsch and repeat steps 5 to 7: the subtitles, speaker names (马丽华, 姚顺, 任峭), briefing labels and panel are translated and nothing is cut off.
 12. **Earlier content unchanged:** the Vanishing Survey Lab panel, a Vanishing Survey run and the Kael Matchup lesson in the Academy look and play as before.
+
+## M38b · The three Wayfarer kits (0.38.1)
+
+What's new: Kael, Soren and Chen Yue are playable in the Combat Lab with all their pictures (101 each: every move, every weapon with its walk, horse and motorbike, the select picture and expressions). Kael is the pressure grappler (short reach, hard punches, weaker in the air), Soren the long-range kicker (longest reach, weaker up close), Chen Yue the thrower and protector (strongest throws, a fast covering Rescue Step, *Steady Hands* holds her line and puts the crowd down; nothing heals). Two founders together use their own team attack, **Wayfarer Strike**; with any other partner, Confluence Strike. Outside the Lab they stay hidden until the Chronicle unlocks them (M38d).
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-yblz94
+git pull origin claude/project-thread-yblz94
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Version:** the corner shows 0.38.1.
+2. **Line-up picture:** open `docs/art/m38b-lineup.png`. In each row the founder's idle, walk, run, guard, staff, hiking staff, pry bar, cargo carry and restraint stand at one height (the red line is the idle top). Chen Yue's carries and weapon walks were drawn a little larger than her idle and are now scaled to it. Tell me any picture that still looks bigger or smaller.
+3. **Lab hero list:** press **F2**: *Player 1 hero* now lists kael, soren and chen-yue. Pick **kael**, press **F2** to close, then pick an arena in the right panel (for example Stage 1, Medium) and **Start**.
+4. **Kael's kit:** press **F5** for the move list (it names *The Chosen Road*, *Wayfarer Strike* and *Confluence Strike*; F5 closes it). Try the three-hit chain (**T T T**: Measured Jab, Pressure Cross, Body Hook), forward + T, back + T, up + T, hold T, the air moves, the low and ground moves, the dash attack, guard, exact counter, grab (**J**) and both throws, and the three Specials (**U**, forward + U, back + U: Body Counter catches into Counter Takedown). Kael stays the same size in every move and never turns into a placeholder.
+5. **The Ultimate:** in **F2** tick *Infinite attack meter*, close F2, then **H**: *The Chosen Road*. Repeat steps 3 to 5 with **soren** (*Clear Road Ahead* reaches far ahead; his kicks hit from further away than Kael's punches) and **chen-yue** (*Steady Hands*: she is not knocked out of it while it starts; her throws hit hardest; forward + U *Rescue Step* closes in quickly).
+6. **Weapons:** open the browser console (**F12** → Console) and type, one at a time: `__ffp.giveItem(0,'hiking-staff')`, then the same with `'service-lance'`, `'six-round-sidearm'`, `'wood-axe'`, `'quarry-hammer'`, `'road-baton'`, `'salvage-pry-bar'`, `'restraint-baton'`, `'mooring-hook'`. Each time the founder holds the weapon in their own hands, walks with it (**A/D**, the legs alternate) and swings it with **T**, at the same size as when idle. **F10** names what they hold.
+7. **Horse and motorbike:** in the arena panel pick *Horse Test Track*, then *Broken-Road Test Track*: each founder rides with their own pictures; try **T**, **U**, **H** (with a full meter), duck and lean. Nothing hovers or slides.
+8. **Team attacks:** press **Num 4** on the split keyboard (or Start on a second gamepad) to join Player 2; in F2 set Player 2 to another founder. Stagger a dummy and press **B** with both: **Wayfarer Strike**. Set Player 2 to Mountain (or any other hero) and repeat: Confluence Strike.
+9. **HUD portrait:** outside the Lab panels the top-left portrait shows the founder's playable portrait (Kael with his rust scarf), not the Stage 4 enemy portrait.
+10. **Still hidden elsewhere:** the story hero select, Academy Free Practice and the Mission Hub pickers do not offer the founders yet.
+11. **Earlier heroes unchanged:** Mountain, River, Wind, Fire and Lin Lan play and look as before; Lin's team attack with a founder is Confluence Strike.

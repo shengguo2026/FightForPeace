@@ -41,6 +41,16 @@ test('aerial actions, and only aerial actions, use the aerial placeholder', () =
       'stonefall-knee',
       'tailwind-chase',
       'wading-heron',
+      // M38b: the founders' air moves.
+      'collar-drag',
+      'dropping-grip',
+      'dropping-hammer',
+      'dropping-heel',
+      'flying-shoulder',
+      'gliding-sleeve',
+      'hopping-chasse',
+      'landing-pin',
+      'scissor-step',
     ].sort(),
   );
 });
