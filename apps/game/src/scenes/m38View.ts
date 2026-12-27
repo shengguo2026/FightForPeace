@@ -28,6 +28,11 @@ export interface M38Snapshot {
   caravan: boolean;
   /** Frames since Ren Qiao's staff guard broke (-1: no warned disarm window). */
   jarred: number;
+  /** M38d (lesson AP5): what still holds a Chronicle room's exit (0 open), the exit in px. */
+  exitShut: number;
+  exitX: number;
+  /** M38d: the standing heroes' positions (fixed point) for the exit hint. */
+  heroes: readonly { x: number; z: number }[];
 }
 
 /**
@@ -176,6 +181,17 @@ export class M38View {
     const ev = EVENT_WORDS[s.log.kind];
     if (ev && frame - s.log.frame < CALLOUT)
       this.hud.put(Math.round(width / 2), 210, t(ev as TextId), 22, '#ffe7a3');
+    // --- M38d (lesson AP5): at the closed exit, say what still holds it --------------------
+    if (m.exitShut !== 0)
+      for (const h of m.heroes)
+        if (px(h.x) > m.exitX - 520)
+          this.words.put(
+            Math.min(px(h.x), m.exitX - 420),
+            px(h.z) - 470,
+            t(`m38d.exit.${m.exitShut}` as TextId),
+            20,
+            '#ffb347',
+          );
     this.panel(m, width);
     for (const [id, sp] of this.sprites) if (!used.has(id)) sp.setVisible(false);
     this.words.end();

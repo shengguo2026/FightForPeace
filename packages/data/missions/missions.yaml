@@ -56,10 +56,11 @@ packages:
     objective: escort
     players: [1, 2]
     # M38a (spec 1.0 §3, RB-3): solo picks one of the three founders, co-op two different ones.
+    # M38d: playable from the Hub; its clear unlocks the three founders (review 30 check 12).
     heroes: { fixed: [kael, soren, chen-yue], soloPick: true, coopPick: true }
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M38
+    status: available
+    launch: { stage: roadbetween }
 
   # --- Mission Remix (non-canonical, opens when its Chronicle is authenticated) ----------
   - id: remix.bell-before-dawn
@@ -88,8 +89,10 @@ packages:
     players: [1, 2]
     heroes: any
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M38
+    # M38d: any unique unlocked heroes (the three founders once the Chronicle unlocked them);
+    # nobody is injured (the `remix` rule flag).
+    status: available
+    launch: { stage: roadbetween, rules: remix }
 
   # --- Curated Missions (canon-compatible side stories, spec §5.4.3 gates) ---------------
   - id: curated.storm-over-qinglan

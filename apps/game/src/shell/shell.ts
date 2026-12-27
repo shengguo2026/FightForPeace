@@ -75,6 +75,7 @@ import {
   medicineInsertState,
   stage6InsertState,
   surveyInsertState,
+  roadInsertState,
   settleRun,
   type Settlement,
 } from '@ffp/platform';
@@ -1389,6 +1390,13 @@ export class Shell {
         this.ending.value = {
           ...surveyInsertState(results.journey.survey.inserts),
           stage: 'vanishingsurvey',
+        } as StoryState;
+      // M38d: The Road Between's Nothing Taken, Nothing Owed plays before the results with the
+      // inserts the run's record earned (`rbInsert.<id>`, Road Between §11).
+      if (!this.net.active && stage.id === 'roadbetween' && results.journey?.road)
+        this.ending.value = {
+          ...roadInsertState(results.journey.road.inserts),
+          stage: 'roadbetween',
         } as StoryState;
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).

@@ -6,7 +6,13 @@ import type { Profile, SuspendRecord } from '../save/schema';
  * and consumed when the run is resumed. Built for every journey stage, offered first for
  * Stage 5, (M36e) Stage 6 and (M37d) The Vanishing Survey. Solo, local play only (a Wi-Fi or local co-op run is not suspended).
  */
-export const SUSPEND_STAGES: readonly string[] = ['stage5', 'stage6', 'vanishingsurvey'];
+export const SUSPEND_STAGES: readonly string[] = [
+  'stage5',
+  'stage6',
+  'vanishingsurvey',
+  // M38d: The Road Between (about 25 minutes on a first clear).
+  'roadbetween',
+];
 
 /** Whether the pause menu offers Suspend Stage now. */
 export function canSuspend(o: {

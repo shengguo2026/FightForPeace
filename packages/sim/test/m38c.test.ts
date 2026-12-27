@@ -84,7 +84,7 @@ const groupOf = (id: string) => RB_TRAVELLERS.indexOf(id);
 
 describe('M38c data and setup', () => {
   test('the rules version and the M38c rooms', () => {
-    expect(RULES_VERSION).toBe('m38c');
+    expect(RULES_VERSION).toBe('m38d');
     expect(ROOMS.length).toBeGreaterThanOrEqual(12);
     // Loaded after The Vanishing Survey: every earlier arena keeps its index.
     const vs = ARENAS.findIndex((a) => a.id === 'vanishingsurvey');
@@ -210,6 +210,10 @@ describe('The racket', () => {
     const w = lab('lab-m38-custody');
     const b = enemies(w, 'passtout')[0]!;
     enter(b, MoveState.Flee, 0);
+    idle(w, 1);
+    // M38d: counted only once the member reaches the room's edge.
+    expect(w.m38!.record.fled).toBe(0);
+    b.x = w.bounds.maxX - 10 * 256;
     idle(w, 1);
     expect(w.m38!.record.fled).toBe(1);
     idle(w, 30);

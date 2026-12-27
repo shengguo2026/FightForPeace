@@ -6,6 +6,7 @@ import type { M34State } from '../shared/m34state';
 import type { M36State } from '../shared/m36state';
 import type { M37State } from '../shared/m37state';
 import type { M38State } from '../shared/m38state';
+import type { RbRecord } from '../objectives/rbledger';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -1368,6 +1369,35 @@ export interface RunJourney {
   vs?: RunSurvey;
   /** M37d: The Vanishing Survey's route facts beside the record (absent elsewhere; lesson P2). */
   vsr?: RunVsRoute;
+  /** M38d: The Road Between's Chronicle record (the M38a RbRecord; absent elsewhere). */
+  rb?: RbRecord;
+  /** M38d: The Road Between's route facts beside the record (absent elsewhere; lesson P2). */
+  rbr?: RunRbRoute;
+}
+
+/**
+ * M38d (The Road Between plan): what the run keeps beside the Chronicle record for the grade's
+ * active time, Property and Conduct across continues, the Highlights and the integrity paths.
+ * Encoded only on The Road Between.
+ */
+export interface RunRbRoute {
+  /** Frames in the branch beat (not active time, §10). */
+  branchFrames: number;
+  /** Per beat: the property clusters already written (bits; one cluster counts once). */
+  counted: number[];
+  /** Per beat: the most racket members any attempt put in custody, and the most who fled. */
+  custody: number[];
+  fled: number[];
+  /** The record's custody and fled totals when the current room began. */
+  entry: [number, number];
+  /** Highlight candidates (family index, beat, frame; at most three, one per family). */
+  highlights: { family: number; beat: number; frame: number }[];
+  /** The beat solo continuation was confirmed (-1 never) and the rejoin (Party Changed). */
+  party: number;
+  rejoin: number;
+  /** Frames played solo and in co-op (the Archive). */
+  solo: number;
+  coop: number;
 }
 
 /**

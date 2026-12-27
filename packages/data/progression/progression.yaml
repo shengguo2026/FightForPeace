@@ -485,6 +485,28 @@ store:
     reveal: { clear: story.stage6.price-of-leverage }
     soon: true
 
+  # --- M38d · The Road Between (Road Between spec §9) --------------------------------------
+  # Kael's two Store alternatives, shown as Coming-soon previews after the first eligible
+  # Chronicle clear (their renders HERO-KAEL-OUTFIT-S4-ROADGUARD and -CHOSENROAD).
+  - id: store.wardrobe.kael.road-guard
+    group: wardrobe
+    hero: kael
+    kind: outfit
+    name: Road Guard
+    tint: '#5d6e7a'
+    band: medium
+    reveal: { clear: chronicle.road-between }
+    soon: true
+  - id: store.wardrobe.kael.chosen-road
+    group: wardrobe
+    hero: kael
+    kind: outfit
+    name: Chosen Road
+    tint: '#3f6b4c'
+    band: medium
+    reveal: { clear: chronicle.road-between }
+    soon: true
+
 # Achievement foundation: data-defined tracks by group, keyed by content ID. Only
 # `narrative` achievements can be earned in a Cheat-Assisted run, and then without Credits.
 achievements:
@@ -996,6 +1018,30 @@ achievements:
     name: The Last Lift Stopped
     credits: 250
     rule: { kind: lift, content: curated.vanishing-survey }
+
+  # --- M38d · the four The Road Between achievements (Road Between spec §13) ----------------
+  # Profile-once; never Cheat-Assisted or Party Changed (a Continued run counts, as on the
+  # Vanishing Survey). Three Who Walk Together counts the founders who cleared it (P1's hero).
+  - id: ach.road-between.clear
+    group: story
+    name: The Road Between
+    credits: 150
+    rule: { kind: clear, content: chronicle.road-between }
+  - id: ach.road-between.returned-fees
+    group: discovery
+    name: The Returned Fees
+    credits: 150
+    rule: { kind: branch, content: chronicle.road-between, branch: returned-fees }
+  - id: ach.road-between.clean-hands
+    group: stageMastery
+    name: Clean Hands
+    credits: 250
+    rule: { kind: cleanHands, content: chronicle.road-between }
+  - id: ach.road-between.three-together
+    group: heroMastery
+    name: Three Who Walk Together
+    credits: 250
+    rule: { kind: heroes, content: chronicle.road-between, count: 3 }
 
 # One representative Academy route (spec §14.2): every lesson runs Demonstration, Guided
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,
@@ -1654,6 +1700,23 @@ academy:
         guided: [liftStop]
         trial: { goals: [liftStop], count: 1, frames: 0 }
         mastery: { goals: [liftStop], count: 1, frames: 3600 }
+
+  # M38d (Road Between §13): Kael's Chosen Road after the Chronicle's first clear, in Free
+  # Practice, played as Kael (his signature ultimate in the Academy drill room).
+  - id: academy.road-between-after
+    name: "Kael's Chosen Road"
+    opens: { cleared: chronicle.road-between }
+    credits: false
+    lessons:
+      - id: academy.road-between.chosen-road
+        course: specialization
+        name: "Kael's Chosen Road"
+        hero: kael
+        meter: 100
+        drill: { arena: rb-drill-chosen-road }
+        guided: [ultimate]
+        trial: { goals: [ultimate], count: 1, frames: 0 }
+        mastery: { goals: [ultimate], count: 1, frames: 3600 }
 
   # Lin Lan (AC-5): opens with her unlock; her circular redirect and a restraint.
   - id: academy.lin-lan
@@ -2447,6 +2510,59 @@ museum:
       stage: stage6,
       asset: 'mus.vanishing-survey.brokers-last-lift:inventory',
       unlock: { mission: curated.vanishing-survey },
+    }
+  # M38d: The Road Between's Museum record (Road Between spec §13), on the Stage 6 pages (the
+  # Chronicle follows Stage 6): the Watch's first logbook and Ren Qiao's staff with any valid
+  # clear, the returned fee pouches with the branch; both chapters and the score with the clear.
+  # The Stage 4 road-guardian token gains its commentary after the clear (Museum.tsx).
+  - {
+      id: collection.road-between-logbook,
+      section: collection,
+      stage: stage6,
+      asset: 'rb-logbook',
+      unlock: { mission: chronicle.road-between },
+    }
+  - {
+      id: collection.road-between-staff,
+      section: collection,
+      stage: stage6,
+      asset: 'rb-staff',
+      unlock: { mission: chronicle.road-between },
+    }
+  - {
+      id: collection.road-between-pouches,
+      section: collection,
+      stage: stage6,
+      asset: 'rb-pouches',
+      unlock: { mission: chronicle.road-between, branch: returned-fees },
+    }
+  - {
+      id: cinema.road-between.first-contract,
+      section: cinema,
+      stage: stage6,
+      asset: 'cine.road-between.first-contract',
+      unlock: { mission: chronicle.road-between },
+    }
+  - {
+      id: cinema.road-between.nothing-taken,
+      section: cinema,
+      stage: stage6,
+      asset: 'cine.road-between.nothing-taken',
+      unlock: { mission: chronicle.road-between },
+    }
+  - {
+      id: music.road-between.first-contract,
+      section: music,
+      stage: stage6,
+      asset: 'mus.road-between.first-contract:intro',
+      unlock: { mission: chronicle.road-between },
+    }
+  - {
+      id: music.road-between.pass-keeper,
+      section: music,
+      stage: stage6,
+      asset: 'mus.road-between.pass-keeper:toll',
+      unlock: { mission: chronicle.road-between },
     }
   # M31c: Stage 4 pictures, the three chapters of The Weight of Inheritance, the Burden of
   # Blood score, The Four Seals and the road-guardian training token (upgraded once both

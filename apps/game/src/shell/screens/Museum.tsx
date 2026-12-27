@@ -358,6 +358,13 @@ function EntryDetail({
                 : t('m31c.tokenPartial')}
             </p>
           ) : null}
+          {e.id === 'collection.road-guardian-token' &&
+          shell.active.value?.progress.achievements['ach.road-between.clear'] !== undefined ? (
+            // M38d (Road Between §13): the token's new commentary after the Chronicle.
+            <p class="ffp-hint" data-testid="museum-token-road-between">
+              {t('m38d.tokenCommentary' as TextId)}
+            </p>
+          ) : null}
         </>
       ) : null}
     </div>

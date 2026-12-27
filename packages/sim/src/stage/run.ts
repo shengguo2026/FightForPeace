@@ -70,7 +70,6 @@ import {
   surveyEvidenceReady,
   surveyExitOpen,
   surveyMeasure,
-  surveyMeasures,
   surveyResult,
   surveyRunCaps,
   surveyRunGrade,
@@ -78,6 +77,26 @@ import {
   withSurvey,
   type SurveyResult,
 } from './vanishingsurvey';
+import {
+  enterRoad,
+  finishRoad,
+  keepsRoad,
+  leaveRoad,
+  mergeRbRoute,
+  mergeRoadRecord,
+  newRoadJourney,
+  roadBranchMet,
+  roadEvidenceReady,
+  roadExitOpen,
+  roadMeasure,
+  roadResult,
+  roadRunCaps,
+  roadRunGrade,
+  roadRunInputs,
+  stepRoad,
+  withRoad,
+  type RoadResult,
+} from './roadbetween';
 import {
   copyRunStage6,
   mergeRunStage6,
@@ -289,6 +308,8 @@ export function newJourney(def?: StageDef, picks: readonly number[] = []): RunJo
   if (def && keepsStage6(def)) Object.assign(j, newStage6Journey());
   // M37d: The Vanishing Survey's record and route facts (absent elsewhere: hashes unchanged).
   if (def && keepsSurvey(def)) Object.assign(j, newSurveyJourney());
+  // M38d: The Road Between's record and route facts (absent elsewhere: hashes unchanged).
+  if (def && keepsRoad(def)) Object.assign(j, newRoadJourney());
   return j;
 }
 
@@ -310,6 +331,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...withStage6(j),
     ...(j.vs ? { vs: copyRunSurvey(j.vs) } : {}),
     ...withSurvey(j),
+    ...withRoad(j),
   };
 }
 
@@ -454,6 +476,11 @@ export function enterBeat(world: World, n: number, record = true): void {
       delete world.m37;
       delete world.m33;
     }
+    // M38d: the last arena's caravan, racket and custody stay behind (the run record keeps them).
+    if (run.journey.rbr) {
+      delete world.m38;
+      delete world.m33;
+    }
   }
   const layout: StageLayout | null = beat.layout === 'mill' ? LAB_LAYOUT : null;
   world.environment = layout ? createEnvironment(layout) : emptyEnvironment();
@@ -544,6 +571,8 @@ function enterArena(world: World, beat: BeatDef): void {
   if (run.journey?.s6r) enterStage6(world);
   // M37d: the evidence, custody and machinery systems, with The Vanishing Survey's run record.
   if (run.journey?.vsr) enterSurvey(world);
+  // M38d: custody, the caravan and the racket, with The Road Between's run record.
+  if (run.journey?.rbr) enterRoad(world);
   const o = world.objectives;
   const defs = objectiveDefs(world);
   const j = run.journey;
@@ -670,6 +699,8 @@ function leaveBeat(world: World, next = -1): number {
   leaveMedicine(world);
   // M37d: the Council handoff at the room's transition, a completed branch's record bit.
   leaveSurvey(world, STAGES[run.stage]!);
+  // M38d: groups left behind at a link's end, the branch's record bit.
+  leaveRoad(world, STAGES[run.stage]!);
   for (const h of heroes(world)) {
     const item = h.item !== 0 ? world.items.find((i) => i.id === h.item) : undefined;
     run.carry[h.slot] =
@@ -722,6 +753,8 @@ export function branchMet(world: World, beat: BeatDef): boolean {
   if (!stage6BranchMet(world, beat)) return false;
   // M37d: the Survey branch's room cleared and its artifacts sealed.
   if (!surveyBranchMet(world, beat)) return false;
+  // M38d: the Cache Hut cleared and its chest opened.
+  if (!roadBranchMet(world)) return false;
   const assets = world.greenhouse?.assets ?? [];
   return b.assets.every((name) => {
     const a = assets.find((x) => x.name === name);
@@ -867,6 +900,9 @@ export function restoreCheckpoint(world: World): void {
     else if (now.vs) back.vs = copyRunSurvey(now.vs);
     // M37d: written property clusters, attribution, Highlights and time never reverse.
     if (now.vsr) back.vsr = mergeVsRoute(back.vsr ?? now.vsr, now.vsr);
+    // M38d: nothing of The Road Between's record improves; racket counts never repeat.
+    if (now.rb) back.rb = mergeRoadRecord(back.rb ?? now.rb, now.rb);
+    if (now.rbr) back.rbr = mergeRbRoute(back.rbr ?? now.rbr, now.rbr);
     run.journey = back;
   }
   run.capture = null;
@@ -1046,6 +1082,8 @@ export function exitOpen(world: World): boolean {
   if (!stage6ExitOpen(world, STAGES[run.stage]!, beat, nextBeat(world))) return false;
   // M37d (The Vanishing Survey §9–§14): no case carried, every item tagged or waiting on.
   if (!surveyExitOpen(world, STAGES[run.stage]!, nextBeat(world))) return false;
+  // M38d (The Road Between): every crate back on the truck, the rocks cleared, the truck through.
+  if (!roadExitOpen(world)) return false;
   return true;
 }
 
@@ -1169,6 +1207,7 @@ export function stepRunLate(world: World): void {
     stepStage6(world, def, atExit, nextBeat(world));
   }
   stepSurvey(world, def);
+  stepRoad(world, def);
   countOutcomes(world);
   if (run.phase === RunPhase.Defeat || run.phase === RunPhase.Complete) return;
   for (const h of all)
@@ -1260,7 +1299,13 @@ function targets(world: World, f: Fighter): Target[] {
     if (w.state === WorkerState.Bound)
       out.push({ kind: ChannelKind.Worker, target: i, need: r.workerFrames, x: w.x, z: w.z });
   });
-  if (run.evidence === 1 && beat.evidence && anchorsSealed(world) && surveyEvidenceReady(world))
+  if (
+    run.evidence === 1 &&
+    beat.evidence &&
+    anchorsSealed(world) &&
+    surveyEvidenceReady(world) &&
+    roadEvidenceReady(world)
+  )
     out.push({
       kind: ChannelKind.Evidence,
       target: 0,
@@ -1371,6 +1416,8 @@ function complete(world: World, f: Fighter, c: ChannelState): void {
       recordRoom(world);
       // M37d: Pan Yue signs for the five cases.
       finishSurvey(world);
+      // M38d: the Council officer takes Ren Qiao.
+      finishRoad(world);
       run.phase = RunPhase.Complete;
       run.phaseFrame = world.frame;
       event(world, RunEvent.Complete, 0);
@@ -1476,6 +1523,8 @@ export interface JourneyResult {
   stage6?: Stage6Result;
   /** M37d (The Vanishing Survey §22, §23): the Survey Report, Protective Duty and integrity. */
   survey?: SurveyResult;
+  /** M38d (The Road Between §10): the caravan report, conduct and integrity. */
+  road?: RoadResult;
 }
 
 export interface PreservationResult {
@@ -1646,6 +1695,11 @@ function measure(
     case 'recovery':
     case 'care':
       return surveyMeasure(c.measure, run) ?? { pct: 0, value: '-' };
+    // --- M38d (The Road Between §10) ---
+    case 'caravan':
+    case 'travellers':
+    case 'conduct':
+      return roadMeasure(c.measure, run) ?? { pct: 0, value: '-' };
   }
 }
 
@@ -1939,7 +1993,8 @@ export function stageResults(world: World): StageResults | null {
   const c = world.cheats;
   // M36e (Stage 6 §23): the five categories read the live record and the route's measures.
   const cheat6 = c.marked || c.used !== 0 || c.session !== 0 || c.hero.some((x) => x !== 0);
-  const s6 = stage6RunInputs(run, cheat6) ?? surveyRunInputs(run, cheat6);
+  const s6 =
+    stage6RunInputs(run, cheat6) ?? surveyRunInputs(run, cheat6) ?? roadRunInputs(run, cheat6);
   const inputs: GradeInput[] = s6
     ? s6.map((x) => ({ id: x.id, weight: x.weight, share: x.share, value: x.value }))
     : g.categories.map((c) => {
@@ -1978,16 +2033,18 @@ export function stageResults(world: World): StageResults | null {
   if (run.journey?.mr) conditions.push(...medicineRunCaps(run));
   // M37d (The Vanishing Survey §22): the record's caps, each with its own cause.
   if (run.journey?.vsr) conditions.push(...surveyRunCaps(run));
+  // M38d (The Road Between §10): the record's caps, each with its own cause.
+  if (run.journey?.rbr) conditions.push(...roadRunCaps(run));
   // M36e (§22.4, §23): Cheat-Assisted and Party Changed runs get no grade (Guo 2026-12-23: a
   // continued run is ranked, as on every other stage).
   const m6 = stage6Measures(run, cheat6);
   // M37d (§21, §22, §27): Cheat-Assisted, Continued and Party Changed runs, and an invalid
   // clear, get no grade.
-  const mv = surveyMeasures(run, cheat6);
-  const gradeV = surveyRunGrade(run, cheat6);
+  // M38d (The Road Between §10): Cheat-Assisted and Party Changed runs and an invalid clear.
+  const gradeV = surveyRunGrade(run, cheat6) ?? roadRunGrade(run, cheat6);
   const noGrade = m6
     ? m6.cheat || m6.partyChanged
-    : mv && gradeV
+    : gradeV
       ? gradeV.overall === '-'
       : g.cheat === 'none' && world.cheats.marked;
   const result = grade100(g, inputs, conditions, noGrade);
@@ -2056,6 +2113,7 @@ export function stageResults(world: World): StageResults | null {
             ? { stage6: stage6Result(world, run, cheat6, heroes(world).length)! }
             : {}),
           ...(run.journey.vsr ? { survey: surveyResult(run, cheat6, heroes(world).length)! } : {}),
+          ...(run.journey.rbr ? { road: roadResult(run, cheat6, heroes(world).length)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),

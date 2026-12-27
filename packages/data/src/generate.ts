@@ -3806,6 +3806,11 @@ export const ArenaSchema = T.Object(
                 x: T.Optional(T.Integer({ minimum: 0, maximum: 7680 })),
                 z: T.Optional(T.Integer({ minimum: 0, maximum: 2000 })),
                 truck: T.Optional(T.Integer({ minimum: 0, maximum: 2 })),
+                /**
+                 * M38d: the truck parked at its last anchor delivers the crates here (default
+                 * true: a Lab room); a Chronicle room before the depot sets false.
+                 */
+                depot: T.Optional(T.Boolean()),
               },
               { additionalProperties: false },
             ),
@@ -4179,6 +4184,11 @@ export const StageSchema = T.Object(
                 T.Literal('integrity'),
                 T.Literal('recovery'),
                 T.Literal('care'),
+                // M38d (The Road Between §10): the Wayfarer Escort Grade's Caravan, Travellers
+                // and Conduct (Efficiency as above).
+                T.Literal('caravan'),
+                T.Literal('travellers'),
+                T.Literal('conduct'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -4737,6 +4747,7 @@ function convertArenas(
             x: a.road.x ?? 600,
             z: a.road.z ?? 760,
             truck: a.road.truck ?? 0,
+            depot: a.road.depot ?? true,
           },
         }
       : {}),
@@ -6237,6 +6248,9 @@ const ProgressionYaml = T.Object(
                   'trail',
                   'market',
                   'lift',
+                  // M38d The Road Between rule (spec §13): no property damaged and every
+                  // racket member and Ren Qiao in custody.
+                  'cleanHands',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),

@@ -361,3 +361,40 @@ export function roadBetweenMediaIds(): string[] {
   );
   return [...new Set([...shots, 'story.road-between.brief', RB_F01.still])];
 }
+
+/**
+ * M38d (spec §12): the Chronicle's link per beat (the ambience bed and the score's part):
+ * the Caravan Camp, the Meltwater Gorge with the bridge and the Cache Hut, the Lantern Pass.
+ */
+export const ROAD_BETWEEN_BEAT_LINK: Readonly<Record<string, 'camp' | 'gorge' | 'pass'>> = {
+  'fee-at-dawn': 'camp',
+  'scattered-crates': 'gorge',
+  'rockfall-detour': 'gorge',
+  'old-arch-bridge': 'gorge',
+  'returned-fees': 'gorge',
+  'shelter-ambush': 'pass',
+  'lantern-post': 'pass',
+  'pass-gate': 'pass',
+};
+
+/**
+ * M38d (spec §12): the score in a Chronicle run. M01 *The First Contract* in the Caravan Camp,
+ * M02 *Over the Old Pass* part 1 in the gorge and on the bridge and part 2 (*Lantern Shelter*)
+ * on the pass, M03 at the Pass Gate (*Toll of the Staff*, *No Guide Left* by Ren Qiao's phase,
+ * *Custody* once she is held) and M04 *Nothing Taken, Nothing Owed* on the results.
+ */
+export function roadBetweenBeatMusic(
+  beatId: string,
+  o: { results?: boolean; phase?: number; custody?: boolean } = {},
+): { cue: string; state: string } | null {
+  if (o.results) return { cue: 'mus.road-between.nothing-taken', state: 'ending' };
+  if (beatId === 'pass-gate') {
+    if (o.custody) return { cue: REN_QIAO_CUE, state: 'custody' };
+    if (o.phase !== undefined)
+      return { cue: REN_QIAO_CUE, state: REN_QIAO_PHASE_STATES[o.phase] ?? 'toll' };
+  }
+  const link = ROAD_BETWEEN_BEAT_LINK[beatId];
+  if (!link) return null;
+  if (link === 'camp') return { cue: 'mus.road-between.first-contract', state: 'camp' };
+  return { cue: 'mus.road-between.old-pass', state: link === 'gorge' ? 'gorge' : 'shelter' };
+}

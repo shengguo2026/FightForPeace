@@ -94,11 +94,17 @@ const ROSTER = HEROES.filter((h) => !h.planned).map((h) => h.id);
 export function guestFacts(...profiles: readonly (Profile | null | undefined)[]): GuestFacts {
   const unlocked = new Set<string>();
   for (const p of profiles) if (p) for (const h of unlockedGuests(p)) unlocked.add(h);
+  // M38d (review 30 check 12): a wayfarer hero's `storyAfter` stage cleared on a local profile
+  // (Kael in Curated Missions once Stage 7 is cleared).
+  const cleared = new Set<string>();
+  for (const p of profiles)
+    if (p) for (const s of STORY_TIMELINE) if (storyCompleted(p, s)) cleared.add(s);
   return {
     unlocked: [...unlocked],
     installed: MISSION_PACKAGES.filter((m) => m.status === 'available' && m.stage).map(
       (m) => m.stage!,
     ),
+    cleared: [...cleared],
   };
 }
 
@@ -118,7 +124,10 @@ export function offerModeOf(m: MissionPackageDef): OfferMode {
 export function guestsOffered(m: MissionPackageDef, facts: GuestFacts = {}): string[] {
   const mode = m.stage && HEROES.some((h) => h.guest === m.stage) ? 'package' : offerModeOf(m);
   const f = { ...facts, package: m.stage ?? undefined };
-  return HEROES.filter((h) => h.access === 'guest' && heroOffered(h, mode, f)).map((h) => h.id);
+  // M38d: and the Wayfarer Watch founders once the Chronicle's clear unlocked them.
+  return HEROES.filter(
+    (h) => (h.access === 'guest' || h.access === 'wayfarer') && heroOffered(h, mode, f),
+  ).map((h) => h.id);
 }
 
 /**
@@ -244,7 +253,9 @@ export function operationPool(p: Profile): OperationPool {
   // M33c (§6.2): an unlocked guest whose package is installed joins the pool (data only; the
   // generator is M41).
   const f = guestFacts(p);
-  const guests = HEROES.filter((h) => h.access === 'guest' && heroOffered(h, 'random', f));
+  const guests = HEROES.filter(
+    (h) => (h.access === 'guest' || h.access === 'wayfarer') && heroOffered(h, 'random', f),
+  );
   return {
     stages,
     arenas: arenas.length,
@@ -519,6 +530,12 @@ export const MISSION_REWARDS: Readonly<
     { id: 'fact.survey-line-patrol', rank: 'S', kind: 'fact' },
     { id: 'title.keeper-of-the-safe-routes', rank: 'clear', kind: 'title', ultimate: true },
   ],
+  // M38d (Road Between §10): the Three Paths emblem at the first A and the title Keeper of the
+  // Open Road at the first S; never Cheat-Assisted or Party Changed.
+  'chronicle.road-between': [
+    { id: 'emblem.three-paths', rank: 'A', kind: 'emblem' },
+    { id: 'title.keeper-of-the-open-road', rank: 'S', kind: 'title' },
+  ],
 };
 
 /** M34d: the Ultimate difficulty's index (the first-Ultimate reward). */
@@ -530,6 +547,11 @@ const ULTIMATE = 4;
  * package launches.
  */
 export function guestsOfPackage(m: MissionPackageDef): string[] {
+  // M38d (Road Between §3): the Chronicle's clear unlocks its three founders (`package`).
+  if (m.family === 'chronicle')
+    return HEROES.filter((h) => h.access === 'wayfarer' && `chronicle.${h.package}` === m.id).map(
+      (h) => h.id,
+    );
   return m.stage
     ? HEROES.filter((h) => h.access === 'guest' && h.guest === m.stage).map((h) => h.id)
     : [];
@@ -540,8 +562,11 @@ export const unlockFact = (hero: string): string => `heroes.${hero}.unlocked`;
 
 /** Guest heroes whose unlock fact is on the profile (the GuestFacts `unlocked` list). */
 export function unlockedGuests(p: Profile): string[] {
+  // M38d: the Wayfarer Watch founders' unlock facts too (`heroes.kael.unlocked` and kin).
   return HEROES.filter(
-    (h) => h.access === 'guest' && (p.progress.progress[unlockFact(h.id)] ?? []).length > 0,
+    (h) =>
+      (h.access === 'guest' || h.access === 'wayfarer') &&
+      (p.progress.progress[unlockFact(h.id)] ?? []).length > 0,
   ).map((h) => h.id);
 }
 
@@ -571,6 +596,9 @@ export function grantRankRewards(p: Profile, id: string, results: StageResults):
   // reward; a continued one does (Guo, as Stage 6).
   const survey = results.journey?.survey?.integrity;
   if (survey === 'cheat' || survey === 'party') return rewards;
+  // M38d (Road Between §10): the same for the Chronicle's record.
+  const road = results.journey?.road?.integrity;
+  if (road === 'cheat' || road === 'party') return rewards;
   const rank = results.overall;
   const got = p.progress.progress[`rewards:${id}`] ?? [];
   for (const r of MISSION_REWARDS[id] ?? []) {
@@ -650,6 +678,13 @@ export function completeMissionStage(
     if (u.allBranches && !u.allBranches.every((b) => branches.includes(b))) continue;
     p.museum.unlocked[e.id] = now;
     unlocked.push(e.id);
+  }
+  // M38d (Road Between §3): a Character Chronicle played as a stage file authenticates itself
+  // with its first valid clear (Cheat-Assisted included: access is narrative) and opens its
+  // Remix at once (Record Authenticated on the results).
+  if (m.family === 'chronicle' && m.stage && !chronicleAuthenticated(p, m.id)) {
+    p.chronicles[m.id] = now;
+    unlocked.push(`chronicle:${m.id}`, ...gatedBy(m.id).map((g) => `opened:${g.id}`));
   }
   const rewards = grantRankRewards(p, m.id, results);
   // M33b: every valid clear (Cheat-Assisted included) writes the guest's unlock fact once.

@@ -282,7 +282,10 @@ export function practiceHeroes(
   facts: GuestFacts = {},
 ): string[] {
   const extra = p && stageCompleted(p, 'stage5') ? HISTORICAL_HEROES : [];
-  const guests = HEROES.filter((h) => h.access === 'guest' && heroOffered(h, 'academy', facts));
+  // M38d: the Wayfarer Watch founders join Free Practice once the Chronicle's clear unlocks them.
+  const guests = HEROES.filter(
+    (h) => (h.access === 'guest' || h.access === 'wayfarer') && heroOffered(h, 'academy', facts),
+  );
   const all = [...base, ...extra.filter((h) => !base.includes(h))];
   return [...all, ...guests.map((h) => h.id).filter((h) => !all.includes(h))];
 }

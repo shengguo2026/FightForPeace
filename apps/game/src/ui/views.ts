@@ -882,25 +882,27 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'vanishingsurvey'
-        ? t('m37d.resultsTitle' as TextId)
-        : r.stage === 'stage6'
-          ? t('m36e.resultsTitle' as TextId)
-          : r.stage === 'medicineroad'
-            ? t('m34d.resultsTitle')
-            : r.stage === 'reedwater'
-              ? t('m33b.resultsTitle')
-              : r.stage === 'stage5'
-                ? t('m32b.resultsTitle')
-                : r.stage === 'stage4'
-                  ? t('m31b.resultsTitle')
-                  : r.stage === 'storm'
-                    ? t('m30.resultsTitle')
-                    : r.stage === 'stage3'
-                      ? t('m28.resultsTitle')
-                      : stage2
-                        ? t('m20.resultsTitle')
-                        : t('run.resultsTitle'),
+      r.stage === 'roadbetween'
+        ? t('m38d.resultsTitle' as TextId)
+        : r.stage === 'vanishingsurvey'
+          ? t('m37d.resultsTitle' as TextId)
+          : r.stage === 'stage6'
+            ? t('m36e.resultsTitle' as TextId)
+            : r.stage === 'medicineroad'
+              ? t('m34d.resultsTitle')
+              : r.stage === 'reedwater'
+                ? t('m33b.resultsTitle')
+                : r.stage === 'stage5'
+                  ? t('m32b.resultsTitle')
+                  : r.stage === 'stage4'
+                    ? t('m31b.resultsTitle')
+                    : r.stage === 'storm'
+                      ? t('m30.resultsTitle')
+                      : r.stage === 'stage3'
+                        ? t('m28.resultsTitle')
+                        : stage2
+                          ? t('m20.resultsTitle')
+                          : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
@@ -909,23 +911,25 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
       // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
       label:
-        r.stage === 'vanishingsurvey'
-          ? dt(`m37d.grade.${g.id}`, g.id)
-          : r.stage === 'stage6'
-            ? dt(`m36e.grade.${g.id}`, g.id)
-            : r.stage === 'medicineroad'
-              ? dt(`m34d.grade.${g.id}`, g.id)
-              : r.stage === 'reedwater'
-                ? dt(`m33b.grade.${g.id}`, g.id)
-                : r.stage === 'stage5'
-                  ? dt(`m32b.grade.${g.id}`, g.id)
-                  : r.stage === 'stage4'
-                    ? dt(`m31b.grade.${g.id}`, g.id)
-                    : r.stage === 'storm'
-                      ? dt(`m30.grade.${g.id}`, g.id)
-                      : r.stage === 'stage3'
-                        ? dt(`m28.grade.${g.id}`, g.id)
-                        : dt(`grade.${g.id}`, g.id),
+        r.stage === 'roadbetween'
+          ? dt(`rb.grade.${g.id}`, g.id)
+          : r.stage === 'vanishingsurvey'
+            ? dt(`m37d.grade.${g.id}`, g.id)
+            : r.stage === 'stage6'
+              ? dt(`m36e.grade.${g.id}`, g.id)
+              : r.stage === 'medicineroad'
+                ? dt(`m34d.grade.${g.id}`, g.id)
+                : r.stage === 'reedwater'
+                  ? dt(`m33b.grade.${g.id}`, g.id)
+                  : r.stage === 'stage5'
+                    ? dt(`m32b.grade.${g.id}`, g.id)
+                    : r.stage === 'stage4'
+                      ? dt(`m31b.grade.${g.id}`, g.id)
+                      : r.stage === 'storm'
+                        ? dt(`m30.grade.${g.id}`, g.id)
+                        : r.stage === 'stage3'
+                          ? dt(`m28.grade.${g.id}`, g.id)
+                          : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
@@ -946,6 +950,13 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       : r.journey?.survey && !r.journey.survey.valid
         ? { rankNote: t('m37d.invalid' as TextId) }
         : {}),
+    // M38d (Road Between §10): the Chronicle's integrity, or why a clear is not valid.
+    ...(r.journey?.road &&
+    (r.journey.road.integrity === 'cheat' || r.journey.road.integrity === 'party')
+      ? { rankNote: t(`m38d.integrity.${r.journey.road.integrity}` as TextId) }
+      : r.journey?.road && !r.journey.road.valid
+        ? { rankNote: t('m38d.invalid' as TextId) }
+        : {}),
     points: r.points,
     capped: r.capped ? dt(`grade.${r.capped}`, r.capped) : null,
     score: r.score,
@@ -959,40 +970,44 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'vanishingsurvey'
-        ? t('m37d.closingLine' as TextId)
-        : r.stage === 'stage6'
-          ? t('m36e.closingLine' as TextId)
-          : r.stage === 'medicineroad'
-            ? t('m34d.closingLine')
-            : r.stage === 'reedwater'
-              ? t('m33b.closingLine')
-              : r.stage === 'stage5'
-                ? t('m32b.closingLine')
-                : r.stage === 'stage4'
-                  ? t('m31b.closingLine')
-                  : r.stage === 'storm'
-                    ? t('m30.sponsorHook')
-                    : r.stage === 'stage3'
-                      ? t('m28.sponsorHook')
-                      : stage2
-                        ? t('m20.sponsorHook')
-                        : t('run.sponsorHook'),
+      r.stage === 'roadbetween'
+        ? t('m38d.closingLine' as TextId)
+        : r.stage === 'vanishingsurvey'
+          ? t('m37d.closingLine' as TextId)
+          : r.stage === 'stage6'
+            ? t('m36e.closingLine' as TextId)
+            : r.stage === 'medicineroad'
+              ? t('m34d.closingLine')
+              : r.stage === 'reedwater'
+                ? t('m33b.closingLine')
+                : r.stage === 'stage5'
+                  ? t('m32b.closingLine')
+                  : r.stage === 'stage4'
+                    ? t('m31b.closingLine')
+                    : r.stage === 'storm'
+                      ? t('m30.sponsorHook')
+                      : r.stage === 'stage3'
+                        ? t('m28.sponsorHook')
+                        : stage2
+                          ? t('m20.sponsorHook')
+                          : t('run.sponsorHook'),
     ],
     sections:
-      r.stage === 'vanishingsurvey'
-        ? surveySections(r)
-        : r.stage === 'stage6'
-          ? stage6Sections(r)
-          : r.stage === 'medicineroad'
-            ? medicineSections(r)
-            : r.stage === 'reedwater'
-              ? reedwaterSections(r)
-              : r.stage === 'stage5'
-                ? stage5Sections(r)
-                : r.stage === 'stage4'
-                  ? stage4Sections(r)
-                  : stage2Sections(r),
+      r.stage === 'roadbetween'
+        ? roadSections(r)
+        : r.stage === 'vanishingsurvey'
+          ? surveySections(r)
+          : r.stage === 'stage6'
+            ? stage6Sections(r)
+            : r.stage === 'medicineroad'
+              ? medicineSections(r)
+              : r.stage === 'reedwater'
+                ? reedwaterSections(r)
+                : r.stage === 'stage5'
+                  ? stage5Sections(r)
+                  : r.stage === 'stage4'
+                    ? stage4Sections(r)
+                    : stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
     epilogueIds: [...r.epilogue],
   };
@@ -2036,6 +2051,62 @@ function surveySections(r: StageResults): { title: string; lines: string[] }[] {
         : [t('m34d.highlight.none')],
   });
   return out;
+}
+
+/**
+ * M38d (Road Between §10): the Caravan Report. The truck and each crate with its state and
+ * condition, each traveller group; conduct (custody, fled, the disarm, the route and the
+ * Cache Hut); the branch, the active time, the caps and the integrity; Highlights.
+ */
+function roadSections(r: StageResults): { title: string; lines: string[] }[] {
+  const v = r.journey?.road;
+  if (!v) return [];
+  const caravan = [
+    t('m38d.truckLine' as TextId, { state: dt(`m38d.truck.${v.truck}`, v.truck) }),
+    ...v.crates.map((c) =>
+      t('m38d.crateLine' as TextId, {
+        name: dt(`rb.crate.${c.id.replace(/^crate\./, '')}`, c.id),
+        state: dt(`m38d.crate.${c.state}`, c.state),
+        condition: dt(`rb.crate.state.${c.condition}`, c.condition),
+      }),
+    ),
+    ...v.travellers.map((g) =>
+      t('m38d.groupLine' as TextId, {
+        name: dt(`rb.group.${g.id.replace(/^group\./, '')}`, g.id),
+        state: t(`rb.group.state.${g.left ? 'left' : g.stumbled ? 'stumbled' : 'with'}` as TextId),
+      }),
+    ),
+  ];
+  const conduct: string[] = [
+    t('m38d.custodyLine' as TextId, { n: v.custody, fled: v.fled }),
+    t(`m38d.disarm.${v.disarm}` as TextId),
+    t(v.captured ? 'm38d.renqiao.custody' : 'm38d.renqiao.open'),
+    ...v.property.map((p) =>
+      t('m38d.propertyLine' as TextId, {
+        name: dt(`rb.property.${p.id}`, p.id),
+        state: dt(`m38d.property.${p.state}`, p.state),
+      }),
+    ),
+    t(v.branch ? 'm38d.branch.done' : 'm38d.branch.open'),
+    t('m38d.timeLine' as TextId, {
+      time: clock(v.seconds * 60),
+      branch: clock(v.branchSeconds * 60),
+    }),
+    ...v.causes.map((c) => t('m38d.capLine' as TextId, { cause: dt(`grade.${c}`, c) })),
+  ];
+  if (v.branchPoints > 0) conduct.push(t('m38d.bonusLine' as TextId, { n: v.branchPoints }));
+  conduct.push(t(`m38d.integrity.${v.integrity}` as TextId));
+  return [
+    { title: t('m38d.section.caravan' as TextId), lines: caravan },
+    { title: t('m38d.section.conduct' as TextId), lines: conduct },
+    {
+      title: t('m38d.section.highlights' as TextId),
+      lines:
+        v.highlights.length > 0
+          ? v.highlights.map((h) => t(`m34d.highlight.${h.family}` as TextId))
+          : [t('m34d.highlight.none')],
+    },
+  ];
 }
 
 /**
