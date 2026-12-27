@@ -4224,3 +4224,43 @@ Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 
 16. **Earlier content unchanged:** a Medicine Road convoy room (*M34 Lab*) and the founders from M38b play as before.
 
 Write down any picture with a light border or at the wrong size, any warning you could not stop, and any record line that looks wrong.
+
+## Fix · M38c review: backdrops, sounds, Ren Qiao, the crate and double-tap running (after 0.38.2)
+
+What's new: no new feature, and the version stays 0.38.2. These are fixes for your M38c findings of 2026-12-27. Every *M38 Lab* room now stands on one of the six *Road Between* places (Caravan Camp, Meltwater Gorge, Old Arch Bridge, Cache Hut, Lantern Pass Shelter, Pass Gate), and the record panel sits on a dark card. The Crate Lifter faces the way he runs on every run. The whistle call has its sound, and so do the crate snatch, set-down, pickup and loading, the truck hit and repair, the staff landing and custody. Ren Qiao's dropped staff lies at the length it has in her hands. After the disarm she reels back empty-handed when hit, and she kneels at her own size. The seed crate's rope handles are cut out whole, and the light patch at the truck's headlight is gone. Finally, a double tap away from an enemy who is beaten, seated, surrendering or fleeing is a dash (held, a run) and no longer a backstep that turns the hero round.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-5klaxz
+git pull origin claude/project-thread-5klaxz
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Backdrops:** open each *M38 Lab* room. Pass Tout, Staff Guide and *The Truck Repaired and Escorted* are in the Meltwater Gorge. Crate Lifter and *A Snatched Crate Recovered* are in the Caravan Camp. Whistle Spotter is at the Lantern Pass Shelter and *The Racket* at the Old Arch Bridge. The three Ren Qiao rooms are at the Pass Gate, and the two custody rooms at the Cache Hut. The record panel at the upper right stays readable on its dark card.
+2. **Crate Lifter** (*M38 Lab: Crate Lifter*): let him snatch a crate, walk back and snatch again. He faces the edge he runs to every time, never the hero behind him.
+3. **Sounds** (*M38 Lab: Whistle Spotter*): the whistle sounds as he starts the call, once per call. In the crate rooms the snatch, the set-down, your pickup and the loading each have a sound. So do the truck being struck and repaired in the escort room.
+4. **Ren Qiao's staff** (*M38 Lab: Ren Qiao, Toll of the Staff*): break her guard. The staff lands behind her at about her own height in length, not longer. Hit her afterwards: she reels back with empty hands, and no staff appears in her hands.
+5. **Ren Qiao kneeling** (*M38 Lab: Ren Qiao, No Guide Left*): bring her down. Kneeling with hands up, then for the restraint, she is clearly smaller than Mountain standing, with her head and body the same size as when she stands.
+6. **The crate and the truck:** the seed crate's two rope handles are open loops with no grey inside, on the truck, on the road and in your hands. The truck's headlight has no light square beside it.
+7. **Double tap and hold:** in *M38 Lab: Pass Tout*, beat the Pass Tout so he sits in custody. Then stand to his right facing right, double-tap **D** and hold it: the hero dashes and runs right without turning left. Do the same next to a Lab dummy that is still standing: double-tapping away from it and letting go is still the backstep dodge (facing the dummy).

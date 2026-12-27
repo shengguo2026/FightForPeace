@@ -63,10 +63,10 @@ exports[`Stage 2 from the pursuit to the crate, without cheats > easy, wind + fi
 exports[`Stage 2 from the pursuit to the crate, without cheats > easy, wind 1`] = `
 {
   "continues": 5,
-  "habit": 0,
-  "lastRunMinutes": 7,
-  "restarts": 15,
-  "totalMinutes": 87,
+  "habit": 1,
+  "lastRunMinutes": 8,
+  "restarts": 2,
+  "totalMinutes": 19,
 }
 `;
 
@@ -94,9 +94,9 @@ exports[`Stage 2 from the pursuit to the crate, without cheats > hard, wind + fi
 {
   "continues": 2,
   "habit": 0,
-  "lastRunMinutes": 7,
-  "restarts": 7,
-  "totalMinutes": 39,
+  "lastRunMinutes": 5,
+  "restarts": 22,
+  "totalMinutes": 107,
 }
 `;
 

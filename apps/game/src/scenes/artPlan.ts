@@ -14,6 +14,7 @@ import {
   MEDICINE_ROAD_ROOM_AREA,
   STAGE6_ROOM_AREA,
   VS_ROOM_AREA,
+  RB_ROOM_AREA,
   STAGE2_ROOM_AREA,
   STAGE3_ROOM_AREA,
   STAGE4_ROOM_AREA,
@@ -232,6 +233,8 @@ export function stage2AreaOf(
   if (STAGE6_ROOM_AREA[id]) return `stage6.${STAGE6_ROOM_AREA[id]}`;
   // M37d: a Vanishing Survey arena or an M37 Lab room of the same places.
   if (VS_ROOM_AREA[id]) return `vanishing-survey.${VS_ROOM_AREA[id]}`;
+  // M38c: an M38 Lab room on its Road Between place (Guo 2026-12-27).
+  if (RB_ROOM_AREA[id]) return `road-between.${RB_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 

@@ -27,6 +27,7 @@ import {
 } from '../combat/actions';
 import { activeSpan, totalFrames } from '../combat/roster';
 import { groundFocus } from '../combat/ground';
+import { nonCombatant } from '../combat/damage';
 import { groundAllows } from '../combat/hits';
 import {
   DEFENSE,
@@ -658,7 +659,9 @@ function toIdle(f: Fighter): void {
  */
 function startDash(world: World, f: Fighter, dx: Axis, dz: Axis, p: MovementProfile): void {
   const now = world.frame;
-  const foe = dx !== 0 ? nearestEnemy(world, f, p) : null;
+  // Guo 2026-12-27: only a foe still in the fight makes a backstep; away from a seated,
+  // surrendered, fleeing or knocked-out one the double tap is a dash (and, held, a run).
+  const foe = dx !== 0 ? nearestEnemy(world, f, p, true) : null;
   const back = foe !== null && Math.sign(foe.x - f.x) === -dx;
   f.state = MoveState.Dash;
   f.stateFrame = 0;
@@ -897,11 +900,17 @@ function frame(world: World): number {
 }
 
 /** Nearest enemy inside the Assisted Facing box; ties go to the lower id. */
-export function nearestEnemy(world: World, f: Fighter, p: MovementProfile): Fighter | null {
+export function nearestEnemy(
+  world: World,
+  f: Fighter,
+  p: MovementProfile,
+  fighting = false,
+): Fighter | null {
   let best: Fighter | null = null;
   let bestD = 0;
   for (const e of world.bodies) {
     if (e.team !== 'enemy') continue;
+    if (fighting && (e.ko || nonCombatant(e))) continue;
     const dx = e.x - f.x;
     const dz = e.z - f.z;
     if (Math.abs(dx) > p.assistRangeX || Math.abs(dz) > p.assistRangeZ) continue;

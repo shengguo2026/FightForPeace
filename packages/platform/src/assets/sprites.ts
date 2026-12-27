@@ -2940,12 +2940,13 @@ export class SpritePicker {
       return s('disarm', Math.max(0, Math.min(5, n)));
     }
     const down = f.state === MoveState.Launched || f.state === MoveState.Down;
-    if (boss && boss.stagger > 0 && !down) return s('hit', 1);
+    if (boss && boss.stagger > 0 && !down) return armed ? s('hit', 1) : s('guard', 5);
     switch (f.state) {
       case MoveState.Hitstun:
       case MoveState.Recoil:
       case MoveState.Grabbed:
-        return s('hit', f.stateFrame < 6 ? 0 : 1);
+        // HIT 0 and 1 hold the staff; without it she reels back empty-handed (GUARD 5).
+        return armed ? s('hit', f.stateFrame < 6 ? 0 : 1) : s('guard', 5);
       case MoveState.GuardCrush:
         return s('guard', armed ? 3 : 5);
       case MoveState.Launched:
@@ -3100,7 +3101,7 @@ export class SpritePicker {
       return s('case-break', Math.max(0, Math.min(5, n)));
     }
     const down = f.state === MoveState.Launched || f.state === MoveState.Down;
-    if (boss && boss.stagger > 0 && !down) return s('hit', 1);
+    if (boss && boss.stagger > 0 && !down) return armed ? s('hit', 1) : s('guard', 5);
     const lift = this.m37?.lift;
     if (phase === 2 && lift) {
       if (lift.lift === 4 && f.state === MoveState.Hitstun) return s('lift', 4);

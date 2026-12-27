@@ -229,6 +229,23 @@ describe('The seed crates', () => {
     expect(pickupEligible(w, heroOf(w, 0)!, itemOf(w, 0))).toBe(false);
   });
 
+  test('a Crate Lifter runs facing the edge he runs to, every run (Guo 2026-12-27)', () => {
+    const w = lab('lab-m38-cratelifter');
+    put(w, 0, fx(1300), fx(900));
+    // Two runs to the left edge: the second starts facing right (he walked back to the rack).
+    let runs = 0;
+    let backwards = 0;
+    for (let i = 0; i < 2400; i += 1) {
+      idle(w, 1);
+      const l = enemies(w, 'cratelifter')[0];
+      if (!l || !w.m34!.cases.some((k) => k.carrier === l.id)) continue;
+      runs += 1;
+      if (l.state === MoveState.Walk && l.vx !== 0 && Math.sign(l.vx) !== l.facing) backwards += 1;
+    }
+    expect(runs).toBeGreaterThan(600);
+    expect(backwards).toBe(0);
+  });
+
   test('a one-stop room never delivers (lesson AT2)', () => {
     const w = lab('lab-m38-passtout');
     expect(ARENAS.find((a) => a.id === 'lab-m38-passtout')!.convoy?.legs.length ?? 0).toBe(0);
