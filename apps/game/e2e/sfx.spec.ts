@@ -27,6 +27,8 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
   await page.getByTestId('sfx-sfx.vs.recovery-tag').click();
   await page.getByTestId('sfx-group').selectOption('roadbetween');
   await page.getByTestId('sfx-sfx.rb.whistle-call').click();
+  await page.getByTestId('sfx-group').selectOption('stage7');
+  await page.getByTestId('sfx-sfx.ledger.erasure-warn').click();
   // Headless Firefox and WebKit may keep Web Audio suspended (autoplay policy): the
   // sounds are then checked only where audio runs, as in the M13 audio test.
   const running = await page.evaluate(() => window.__ffp!.media.state().audioRunning);
@@ -43,6 +45,7 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
           'sfx:sfx.rw.lin-palm',
           'sfx:sfx.leverage.robot-confirm',
           'sfx:sfx.vs.recovery-tag',
+          'sfx:sfx.ledger.erasure-warn',
         ]),
       );
   expect(errors).toEqual([]);

@@ -117,6 +117,8 @@ describe('the campaign layer', () => {
       'stage4',
       'stage5',
       'stage6',
+      // M39a: Stage 7 (planned until M39e).
+      'stage7',
     ]);
     expect(contentIdOf('stage1')).toBe(STORY_STAGE1);
     expect(contentIdOf('stage2')).toBe(STAGE2);
@@ -124,7 +126,15 @@ describe('the campaign layer', () => {
 
   test('Stage 2 is locked until Stage 1 was completed once (Cheat-Assisted counts)', () => {
     const p = createProfile('Guo', 'en');
-    expect(campaignList(p).map((c) => c.open)).toEqual([true, false, false, false, false, false]);
+    expect(campaignList(p).map((c) => c.open)).toEqual([
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
     const c = completeStage(p, 'stage1', results({ stage: 'stage1', cheatAssisted: true }), 5);
     expect(c.first).toBe(true);
     expect(c.opened).toEqual(['stage2']);

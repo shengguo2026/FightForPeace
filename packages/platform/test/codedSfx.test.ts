@@ -18,6 +18,7 @@ import {
   STAGE6_SFX,
   VANISHING_SURVEY_SFX,
   ROAD_BETWEEN_SFX,
+  STAGE7_SFX,
 } from '../src/index';
 
 describe('Sound effects made in code', () => {
@@ -32,7 +33,8 @@ describe('Sound effects made in code', () => {
         ACADEMY_SFX.length +
         STAGE6_SFX.length +
         VANISHING_SURVEY_SFX.length +
-        ROAD_BETWEEN_SFX.length,
+        ROAD_BETWEEN_SFX.length +
+        STAGE7_SFX.length,
     );
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^sfx\.[a-z]+\.[a-z-]+$/);

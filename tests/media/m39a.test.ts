@@ -165,7 +165,7 @@ describe('M39a music and sound (decisions 7 and 8)', () => {
       'purge-warn',
       'wenshou-suppressed',
     ])
-      expect(warns).toContain(`sfx.s7.${w}`);
+      expect(warns).toContain(`sfx.ledger.${w}`);
     expect(new Set(Object.values(STAGE7_AMBIENCE))).toEqual(new Set(STAGE7_AMBIENCE_BEDS));
     for (const s of Object.keys(STAGE7_STINGERS)) expect(en[`s7.caption.${s}`], s).toBeTruthy();
   });

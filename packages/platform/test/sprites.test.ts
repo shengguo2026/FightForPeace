@@ -67,8 +67,9 @@ test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () =>
 // Pursuer's mounted sheets and the convoy van states; M32a: the Stage 5 horses and wagon;
 // M33a: the Reedwater bikes (Cassian, the Bike Interceptor and Nadia Sorel); M34a: Luo Jian's
 // and the Bike Harrier's rides and the clinic truck. (M34c: the riderless bikes are a 3x2 sheet.)
+// M39a: the cargo-bike rides and the credential courier's ride.
 const TWO_BY_TWO =
-  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier|striker|courier)\.sheet\.mount-|enemy\.marek\.sheet\.mounted|vehicle\.(?!mr-bikes)|robot\.)/;
+  /^(hero\.[\w-]+\.((s3|base)\.)?sheet\.(mount|horse|cbike)-|prop\.s2-bike-|prop\.s4-convoy|prop\.s5-(horses|wagon)$|enemy\.(rider3?|pursuer|raidrider|rovan|bikeint|bikecpt|cassian|luojian|harrier|striker|courier)\.sheet\.mount-|enemy\.credcourier\.sheet\.ride$|enemy\.marek\.sheet\.mounted|vehicle\.(?!mr-bikes)|robot\.)/;
 
 test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', () => {
   for (const s of reg.sheets()) {

@@ -94,7 +94,7 @@ describe('M36a the Stage 6 frame data', () => {
     ]);
     expect(S6_RANKS).toEqual([90, 78, 65, 50]);
     expect(STAGE6.grade.cheat).toBe('none');
-    expect(RULES_VERSION).toBe('m38d-rider');
+    expect(RULES_VERSION).toBe('m39a');
   });
 
   test('§35.3 ids in encoded order', () => {
@@ -144,6 +144,8 @@ describe('M36a the Stage 6 frame data', () => {
       // M37d: The Vanishing Survey's stage file appends after Stage 6.
       'vanishingsurvey',
       'roadbetween',
+      // M39a: the planned Stage 7 file (no arenas yet).
+      'stage7',
     ]);
     // 0.35.2 had 323 arenas, the last The Medicine Road's Clinic Gate; M36 rooms and the
     // Stage 6 arenas only ever append after it.

@@ -144,6 +144,8 @@ describe('M32b campaign', () => {
       'stage4',
       'stage5',
       'stage6',
+      // M39a: Stage 7 (planned until M39e).
+      'stage7',
     ]);
     expect(contentIdOf('stage5')).toBe(STAGE5);
     const p = createProfile('Guo', 'en');
