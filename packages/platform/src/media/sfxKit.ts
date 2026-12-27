@@ -41,7 +41,8 @@ export type SfxGroup =
   | 'medicineroad'
   | 'academy'
   | 'stage6'
-  | 'vanishingsurvey';
+  | 'vanishingsurvey'
+  | 'roadbetween';
 
 export interface SfxDef {
   /** Logical asset id (`sfx.horse.gallop`). */

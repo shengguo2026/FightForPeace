@@ -64,6 +64,7 @@ import {
   S6_TITLE,
   STAGE_BRIEF_MUSIC,
   VS_BRIEF,
+  RB_BRIEF,
 } from '../shell/stageScreens';
 
 export { STAGE_BRIEF_MUSIC };
@@ -303,6 +304,12 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
     MISSION_MENUS.has(screen)
   )
     return VS_BRIEF;
+  if (
+    screen !== 'game' &&
+    (c.menuStage === 'chronicle.road-between' || c.menuStage === 'roadbetween') &&
+    MISSION_MENUS.has(screen)
+  )
+    return RB_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
   if (!run) return null;

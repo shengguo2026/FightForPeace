@@ -339,7 +339,7 @@ export const M26_ZH: Catalog = {
     '第 5 关的历史章节以正史重温方式呈现，人物为历史上的真实参与者。',
   'mission.chronicle.bell-before-dawn.era': '村庄的过去，于第 5 关中讲述',
   'mission.chronicle.bell-before-dawn.clue': '档案馆里的一口旧钟在等待它的故事。完成第 5 关。',
-  'mission.chronicle.road-between.name': '路在其间',
+  'mission.chronicle.road-between.name': '行路之间',
   'mission.chronicle.road-between.desc':
     '行旅守望队在没有村庄监督的情况下保护一支山间商队，抵御沿路劫匪。',
   'mission.chronicle.road-between.era': '第 4 关与第 7 关之间',
@@ -348,7 +348,7 @@ export const M26_ZH: Catalog = {
   'mission.remix.bell-before-dawn.desc': '以任何符合条件的英雄重玩已认证的纪事。不会改写历史。',
   'mission.remix.bell-before-dawn.era': '纪事的重构',
   'mission.remix.bell-before-dawn.clue': '请先认证对应的档案记录。',
-  'mission.remix.road-between.name': '重演：路在其间',
+  'mission.remix.road-between.name': '重演：行路之间',
   'mission.remix.road-between.desc': '以任何符合条件的英雄重玩已认证的纪事。不会改写历史。',
   'mission.remix.road-between.era': '纪事的重构',
   'mission.remix.road-between.clue': '请先认证对应的档案记录。',

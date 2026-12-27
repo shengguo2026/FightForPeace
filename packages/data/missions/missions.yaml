@@ -55,7 +55,8 @@ packages:
     gate: { stage: stage6 }
     objective: escort
     players: [1, 2]
-    heroes: { fixed: [kael, soren, chen-yue] }
+    # M38a (spec 1.0 §3, RB-3): solo picks one of the three founders, co-op two different ones.
+    heroes: { fixed: [kael, soren, chen-yue], soloPick: true, coopPick: true }
     difficulties: [easy, medium, hard, extreme, ultimate]
     status: planned
     milestone: M38

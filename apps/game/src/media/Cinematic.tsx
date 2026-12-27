@@ -13,6 +13,7 @@ import {
   type StoryState,
   narrationStep,
   resolveCinematic,
+  shellPortrait,
   stillMix,
 } from '@ffp/platform';
 import { locale, t, tIn, type TextId } from '../text/i18n';
@@ -361,7 +362,7 @@ export function Cinematic({
         >
           {shot.portraits.map((h) => (
             <img
-              src={h === 'elder' ? 'art/shell/elder-portrait.webp' : `art/shell/portrait-${h}.webp`}
+              src={`art/shell/${shellPortrait(h)}.webp`}
               alt=""
               data-testid={`${testId}-portrait-${h}`}
               style={{

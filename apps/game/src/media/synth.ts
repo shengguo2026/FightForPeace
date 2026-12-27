@@ -273,6 +273,23 @@ export function synthAmbience(ctx: BaseAudioContext, id: string): AudioBuffer {
       const drip = (t / 1.5) % 1;
       v = 0.16 * lp2 * (0.9 + 0.1 * cyc(1)) + 0.012 * Math.sin(2 * Math.PI * 62 * t);
       v += 0.035 * Math.exp(-drip * 90) * Math.sin(2 * Math.PI * 1900 * t);
+    } else if (kind === 'camp-murmur') {
+      // M38a: the caravan camp before dawn: voices with no words, a kettle, a far mule bell.
+      v = 0.18 * lp * (0.8 + 0.2 * cyc(3)) + 0.08 * lp2 * (0.7 + 0.3 * cyc(6));
+      v += 0.01 * (1 + cyc(5)) * Math.sin(2 * Math.PI * (190 + 30 * cyc(4)) * t) * lp * 4;
+      const bell = (t / 4) % 1;
+      v += 0.007 * (bell < 0.04 ? 1 : 0) * Math.sin(2 * Math.PI * 1320 * t);
+    } else if (kind === 'meltwater') {
+      // M38a: the gorge: meltwater rushing over stones, bright and close.
+      v = 0.34 * (n - lp) * 0.3 * (0.8 + 0.2 * cyc(7)) + 0.16 * lp * (0.85 + 0.15 * cyc(2));
+      const plink = (t * 1.3) % 1;
+      v += 0.02 * Math.exp(-plink * 60) * Math.sin(2 * Math.PI * (900 + 300 * cyc(5)) * t);
+    } else if (kind === 'pass-wind') {
+      // M38a: the high pass: thin cold wind in long gusts, a low moan across the rocks.
+      v =
+        0.3 * (n - lp) * 0.22 * (0.5 + 0.5 * cyc(1)) +
+        0.18 * lp * (0.6 + 0.4 * cyc(1)) +
+        0.012 * (0.5 + 0.5 * cyc(2)) * Math.sin(2 * Math.PI * 140 * t);
     } else if (kind === 'night-yard') {
       const chirp = (t * 3) % 1;
       v += 0.015 * (chirp < 0.08 ? 1 : 0) * Math.sin(2 * Math.PI * 4200 * t);

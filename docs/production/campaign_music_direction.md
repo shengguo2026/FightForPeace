@@ -134,6 +134,21 @@ These are the spec §29 names (review 27, VS-12, decided 2026-12-19). They are m
 
 Fifteen stingers under 3 s (checkpoint, manifest read, encounter cleared, case resolved, recovery tagged, group cleared, branch complete, cart locked, Station Sealed, phase change, safety brake, Resolve broken, rank awarded, Atlas layer added, preview recorded) are cut from M01–M05, each with a caption; none sounds like a warning. The files were approved at about −14.5 LUFS and are lowered to −16 LUFS like the other scores, limited to −1 dBFS; none is pitch-shifted. Evidence, custody, carrier, tool, Case Guard, cart, crane, shutter, counterweight and lift sounds and the five ambience beds (depot hum, tram yard, market murmur without words, incline wind and cable hum, the empty station) are coded and stay separate from the music.
 
+## Chronicle — The Road Between
+
+**Musical family:** **Three Paths, One Road** / 三径一路 / *Drei Wege, eine Straße*
+
+**Palette:** A walking pulse for a mountain road: plucked strings, hand drum and soft brass over warm pads, with a lighter, hopeful colour than the Curated Missions; the Pass Keeper's cue is tighter and percussive without ever turning cruel. No lyrics or voices. The racket's whistle call is a sound effect, never part of the music.
+
+These are spec 1.0 §12's names (review 29, RB-16, approved 2026-12-22). They are made from four generations, M03 as the standalone 03A–03C sections (`music/roadbetween/` in the Pictures repository), and built by `tools/audio/build_roadbetween_score.py` (M38a). The delivered keys are kept (lesson C4); only 03B is shifted down one semitone so that it meets 03A's B minor at the disarm.
+
+1. **The First Contract** (M01, 80 BPM) — the Hub Chronicle page and the briefing (the quiet opening), *The First Contract* (the first 30 s, faded) and the Caravan Camp (the steadier middle).
+2. **Over the Old Pass** · **Lantern Shelter** (M02 parts 1 and 2, 110 BPM, part 2 after the lift at 1:30) — the Meltwater Gorge, the Old Arch Bridge and the Cache Hut, then the Lantern Pass.
+3. **Ren Qiao · The Pass Keeper's Toll** (03A at 128 BPM, 03B and 03C at 130 BPM) — *Toll of the Staff*, *No Guide Left* and 29 s of custody.
+4. **Nothing Taken, Nothing Owed** (M04, 72 BPM) — the ending sequence (the whole cue, 3:26), then the results and the Museum from its second part.
+
+Twelve stingers under 3 s (checkpoint, encounter cleared, crate secured, crate recovered, rocks cleared, truck repaired, travellers safe, branch complete, phase change, disarm, Resolve broken, rank awarded) are cut from M01–M04 as whole bars at the cue's tempo, faded, each with a caption; none sounds like a warning. The files are levelled to −16 LUFS like the other scores and limited to −1 dBFS. The crate, truck, rock, repair, staff, whistle, custody, chest, fee-pouch and pennant sounds and the three ambience beds (the camp murmur without words, meltwater in the gorge, wind on the pass) are coded (`packages/platform/src/media/roadbetweensfx.ts`) and stay separate from the music.
+
 ## The Academy — Stone and Current
 
 **Musical family:** **Stone and Current**

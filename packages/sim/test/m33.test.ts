@@ -93,6 +93,10 @@ describe('M33a Lin Lan: roster, guest access, kit', () => {
       'young-sheng-guo',
       'liang-zhen',
       'lin-lan',
+      // M38a: the Wayfarer Watch founders, appended.
+      'kael',
+      'soren',
+      'chen-yue',
     ]);
     const lin = HEROES[heroIndex('lin-lan')]!;
     expect(lin.access).toBe('guest');
@@ -592,7 +596,7 @@ describe('M33a Cassian Rook', () => {
 
 describe('M33a determinism and the snapshot', () => {
   test('rules m33a; worlds without M33 systems have no m33 state', () => {
-    expect(RULES_VERSION).toBe('m37d');
+    expect(RULES_VERSION).toBe('m38a');
     const plain = createWorld(1, { arena: 'lab-m32-torch', heroes: ['mountain'] });
     arrive(plain);
     expect(plain.m33).toBeUndefined();

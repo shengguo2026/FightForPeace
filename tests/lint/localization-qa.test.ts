@@ -54,6 +54,10 @@ const SAME_EVERYWHERE = [
   // M37c: Ivo's kit and Pan Yue's label over her.
   /^enemy\.ivo\.name$/,
   /^m37c\.pan$/,
+  // M38a: the founders and the Road Between people in pinyin (spec §14).
+  /^speaker\.(chen-yue|malihua|yaoshun|renqiao)$/,
+  /^hero\.chen-yue\.name$/,
+  /^rb\.(boss\.renqiao|group\.wen-jia|group\.lu-family)$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

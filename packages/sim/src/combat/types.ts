@@ -220,9 +220,15 @@ export interface HeroDef {
    * M32a: 'historical' heroes (young Sheng Guo, Liang Zhen) appear only in a stage
    * `roster:`, the Stage 5 Remix and Academy Free Practice after the Stage 5 clear.
    */
-  access?: 'historical' | 'guest';
+  access?: 'historical' | 'guest' | 'wayfarer';
   /** M33a: a guest hero's package (`access: guest`; Lin Lan: `reedwater`). */
   guest?: string;
+  /** M38a: a wayfarer hero's Chronicle package (`access: wayfarer`; `road-between`). */
+  package?: string;
+  /** M38a: the milestone that imports the hero's sheets; until then no picker offers it. */
+  planned?: string;
+  /** M38a: Curated Missions offer the hero only after this story stage is cleared (Kael). */
+  storyAfter?: string;
   /** M32a: Health maximum of a hero with its own (default HERO_HEALTH). */
   health?: number;
   actions: readonly ActionDef[];
@@ -1856,6 +1862,8 @@ export interface AcademyRouteDef {
   credits?: boolean;
   /** M35a (AC-5): a guest hero is offered in this package before the unlock (no Mastery). */
   guestOnly?: boolean;
+  /** M38a: heroes this package never offers (no playable Kael in the Kael Matchup Lab). */
+  excludeHeroes?: readonly string[];
   /** M35b: when the package opens (default `start`). */
   opens?: PackageOpens;
   lessons: readonly LessonDef[];
@@ -2315,6 +2323,8 @@ export interface MissionPackageDef {
     rule: 'any' | 'pool' | 'fixed' | string;
     list: readonly string[];
     soloPick?: boolean;
+    /** M38a: co-op picks two different heroes of the list (The Road Between's founders). */
+    coopPick?: boolean;
   };
   difficulties: readonly string[];
   status: 'available' | 'planned' | string;
@@ -2405,6 +2415,34 @@ export interface VsCapDef {
 }
 
 /** M37a: packages/data/missions/vanishingsurvey.yaml (review 28 checks 3, 4, 7, 8, 11, 12). */
+/**
+ * M38a · The Road Between (spec 1.0 §5, §10; review 30 reading c): the escort's crates,
+ * traveller groups, property ledgers, who may write each record change, and the Wayfarer
+ * Escort Grade's numbers (packages/data/missions/roadbetween.yaml).
+ */
+export interface RoadBetweenDef {
+  links: readonly string[];
+  crates: readonly string[];
+  travellers: readonly string[];
+  property: readonly string[];
+  authority: Readonly<Record<string, readonly string[]>>;
+  grade: {
+    ranks: readonly number[];
+    categories: readonly { id: string; weight: number }[];
+    /** Points by the truck's end condition (Sound, Worn, Damaged). */
+    truck: readonly number[];
+    /** Points per crate delivered (Intact, Scuffed). */
+    crate: readonly number[];
+    /** A traveller group's share (With, Stumbled, Left behind). */
+    travellers: readonly number[];
+    conduct: { custody: number; fled: number; disarm: number; property: number };
+    propertyBands: { disturbed: number; damaged: number };
+    timePar: readonly number[];
+    caps: readonly { id: string; fact: string; min: number; rank: string }[];
+    branchPoints: number;
+  };
+}
+
 export interface VanishingSurveyDef {
   links: readonly { id: string; exit: boolean; bay?: string }[];
   fields: readonly string[];

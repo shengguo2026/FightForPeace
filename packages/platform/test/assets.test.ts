@@ -13,7 +13,10 @@ test('every hero action resolves to its approved sheet or a placeholder of its o
 });
 
 test('aerial actions, and only aerial actions, use the aerial placeholder', () => {
-  const aerial = HEROES.flatMap((h) => h.actions).filter((a) => familyOf(a.pose) === 'aerial');
+  // M38a: a planned hero (the founders until M38b) has no poses yet.
+  const aerial = HEROES.filter((h) => !h.planned)
+    .flatMap((h) => h.actions)
+    .filter((a) => familyOf(a.pose) === 'aerial');
   expect(aerial.map((a) => a.id).sort()).toEqual(
     [
       'bank-switch-arc',

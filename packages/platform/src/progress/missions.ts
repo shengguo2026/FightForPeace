@@ -83,7 +83,8 @@ export function missionState(p: Profile, m: MissionPackageDef): MissionState {
 }
 
 /** Playable roster ids (unique heroes, spec §3.2). */
-const ROSTER = HEROES.map((h) => h.id);
+// M38a: a hero whose sheets are not imported yet (`planned`) is never eligible.
+const ROSTER = HEROES.filter((h) => !h.planned).map((h) => h.id);
 
 /**
  * M33c (Reedwater §6.2, review 19 check 2): the guest facts of the local profiles: the guests
@@ -135,6 +136,9 @@ export function missionHeroes(
   if (r.rule === 'fixed') {
     // M32c (Stage 5 §4): `soloPick` lets one player pick any one of the fixed heroes.
     if (r.soloPick && players === 1)
+      return { fixed: null, eligible: r.list.filter((h) => ROSTER.includes(h)) };
+    // M38a (Road Between §3, review 30 check 2): co-op picks two different heroes of the list.
+    if (r.coopPick && players === 2)
       return { fixed: null, eligible: r.list.filter((h) => ROSTER.includes(h)) };
     const fixed = r.list.slice(0, players);
     return { fixed, eligible: fixed.filter((h) => ROSTER.includes(h)) };

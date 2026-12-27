@@ -978,7 +978,10 @@ export class GameSession {
     else {
       const f = heroOf(w, 0);
       if (!f) return;
-      const next = HEROES[(f.hero + 1) % HEROES.length]!;
+      // M38a: skip heroes whose sheets are not imported yet (`planned`).
+      const live = HEROES.filter((h) => !h.planned);
+      const at = live.findIndex((h) => h.id === HEROES[f.hero]?.id);
+      const next = live[(at + 1) % live.length]!;
       handOver(w, 0, next.id);
     }
   }

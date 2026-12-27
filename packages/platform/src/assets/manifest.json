@@ -4413,6 +4413,21 @@
         "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
       }
     },
+    "cine.road-between.f01": {
+      "url": "media/cine/rb-f01-loop.mp4",
+      "video": {
+        "mp4": "media/cine/rb-f01-loop.mp4",
+        "ms": 8000,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/roadbetween/RB-F01-lantern-pass-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (first and last frames match at approval)"
+      }
+    },
     "cine.stage1.end.01": {
       "url": "media/cine/s1-end-01.webm",
       "video": {
@@ -12117,6 +12132,58 @@
         "source": "enemies/courier/ENM-COURIER-WALK.png",
         "tool": "Codex image generation",
         "edits": "colours matched to the idle sheet (Guo 2026-12-23)"
+      }
+    },
+    "enemy.cratelifter.sheet.idle": {
+      "url": "art/cratelifter-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 91,
+            "y0": 132,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 118,
+            "y0": 54,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 54,
+            "x1": 248,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 52,
+            "x1": 331,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 38,
+            "x1": 262,
+            "foot": 326
+          },
+          {
+            "x0": 90,
+            "y0": 132,
+            "x1": 294,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/cratelifter/ENM-CRATELFT-IDLE.png",
+        "tool": "Codex image generation"
       }
     },
     "enemy.decoycarrier.sheet.carry": {
@@ -23158,6 +23225,58 @@
         ]
       }
     },
+    "enemy.passtout.sheet.idle": {
+      "url": "art/passtout-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 52,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 54,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 56,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 54,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 54,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 53,
+            "x1": 268,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/passtout/ENM-PASSTOUT-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.pursuer.sheet.foot": {
       "url": "art/pursuer-foot.webp",
       "sheet": {
@@ -25220,6 +25339,58 @@
       },
       "provenance": {
         "source": "enemies/relaylt/ENM-RELAYLT-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.idle": {
+      "url": "art/renqiao-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 126,
+            "y0": 52,
+            "x1": 238,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 54,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 57,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 53,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 54,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 51,
+            "x1": 239,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -30297,6 +30468,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.staffguide.sheet.idle": {
+      "url": "art/staffguide-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 128,
+            "y0": 53,
+            "x1": 248,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 66,
+            "x1": 340,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 81,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 67,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 88,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 54,
+            "x1": 249,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/staffguide/ENM-STAFFGD-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.stalker.sheet.feint": {
       "url": "art/stalker-feint.webp",
       "sheet": {
@@ -32912,6 +33135,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.whistle.sheet.idle": {
+      "url": "art/whistle-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 134,
+            "y0": 54,
+            "x1": 239,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 55,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 54,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 38,
+            "x1": 241,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 54,
+            "x1": 240,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 52,
+            "x1": 240,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/whistlespot/ENM-WHISTLE-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.winchlt.sheet.attack": {
       "url": "art/winchlt-attack.webp",
       "sheet": {
@@ -33273,6 +33548,58 @@
       },
       "provenance": {
         "source": "enemies/winchlt/ENM-WINCHLT-WINCH.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.chen-yue.sheet.idle": {
+      "url": "art/wayfarer-chen-yue-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 71,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 61,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 70,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 66,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 60,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 71,
+            "x1": 291,
+            "foot": 354
+          }
+        ],
+        "scale": 1.046
+      },
+      "provenance": {
+        "source": "heroes/chenyue/HERO-CHEN-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -41361,6 +41688,58 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BASE-WORK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "hero.kael.sheet.idle": {
+      "url": "art/wayfarer-kael-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 131,
+            "y0": 54,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 59,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 54,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 55,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 55,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 55,
+            "x1": 254,
+            "foot": 354
+          }
+        ],
+        "scale": 1.05
+      },
+      "provenance": {
+        "source": "heroes/kael/HERO-KAEL-IDLE.png",
         "tool": "Codex image generation"
       }
     },
@@ -67286,6 +67665,58 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.soren.sheet.idle": {
+      "url": "art/wayfarer-soren-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 54,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 51,
+            "x1": 264,
+            "foot": 348
+          },
+          {
+            "x0": 119,
+            "y0": 57,
+            "x1": 266,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 51,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 52,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 54,
+            "x1": 280,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "heroes/soren/HERO-SOREN-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
     "hero.wind.base.sheet.axe": {
       "url": "art/wind-base-axe.webp",
       "sheet": {
@@ -80977,6 +81408,248 @@
         "edits": "32 bars from 12.225 s, the bar before blended into the last bar; +2.0 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.road-between.first-contract.brief": {
+      "url": "media/music/rb-first-contract-brief.mp3",
+      "audio": {
+        "ms": 23998
+      },
+      "provenance": {
+        "source": "music/roadbetween/01_The First Contract.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 10.565 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.first-contract.camp": {
+      "url": "media/music/rb-first-contract-camp.mp3",
+      "audio": {
+        "ms": 47996
+      },
+      "provenance": {
+        "source": "music/roadbetween/01_The First Contract.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 60.07 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.first-contract.intro": {
+      "url": "media/music/rb-first-contract-intro.mp3",
+      "audio": {
+        "ms": 30000
+      },
+      "provenance": {
+        "source": "music/roadbetween/01_The First Contract.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 30 s, faded out over 3 s; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.nothing-taken.coda": {
+      "url": "media/music/rb-nothing-taken-coda.mp3",
+      "audio": {
+        "ms": 206500
+      },
+      "provenance": {
+        "source": "music/roadbetween/04_Nothing Taken, Nothing Owed.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 206 s, faded out over 3 s; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.nothing-taken.ending": {
+      "url": "media/music/rb-nothing-taken-ending.mp3",
+      "audio": {
+        "ms": 40008
+      },
+      "provenance": {
+        "source": "music/roadbetween/04_Nothing Taken, Nothing Owed.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "12 bars from 100.043 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.old-pass.gorge": {
+      "url": "media/music/rb-old-pass-gorge.mp3",
+      "audio": {
+        "ms": 69822
+      },
+      "provenance": {
+        "source": "music/roadbetween/02_Over the Old Pass.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 10.403 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.old-pass.shelter": {
+      "url": "media/music/rb-old-pass-shelter.mp3",
+      "audio": {
+        "ms": 69799
+      },
+      "provenance": {
+        "source": "music/roadbetween/02_Over the Old Pass.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 92.23 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.pass-keeper.custody": {
+      "url": "media/music/rb-pass-keeper-custody.mp3",
+      "audio": {
+        "ms": 28800
+      },
+      "provenance": {
+        "source": "music/roadbetween/03C_Custody.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 29 s, faded out over 3 s; -1.4 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.pass-keeper.no-guide": {
+      "url": "media/music/rb-pass-keeper-no-guide.mp3",
+      "audio": {
+        "ms": 59083
+      },
+      "provenance": {
+        "source": "music/roadbetween/03B_No Guide Left.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "pitch -1 semitones (tempo kept); 32 bars from 15.372 s, the bar before blended into the last bar; -1.0 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.pass-keeper.toll": {
+      "url": "media/music/rb-pass-keeper-toll.mp3",
+      "audio": {
+        "ms": 60000
+      },
+      "provenance": {
+        "source": "music/roadbetween/03A_Toll of the Staff.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 5.178 s, the bar before blended into the last bar; -1.9 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.branch": {
+      "url": "media/music/rb-sting-branch.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/roadbetween/04_Nothing Taken, Nothing Owed.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 72 BPM from the onset at 160.879 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.checkpoint": {
+      "url": "media/music/rb-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/roadbetween/01_The First Contract.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 80 BPM from the onset at 64.563 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.cleared": {
+      "url": "media/music/rb-sting-cleared.mp3",
+      "audio": {
+        "ms": 2182
+      },
+      "provenance": {
+        "source": "music/roadbetween/02_Over the Old Pass.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 110 BPM from the onset at 45.314 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.crate-recovered": {
+      "url": "media/music/rb-sting-crate-recovered.mp3",
+      "audio": {
+        "ms": 2182
+      },
+      "provenance": {
+        "source": "music/roadbetween/02_Over the Old Pass.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 110 BPM from the onset at 157.396 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.crate-secured": {
+      "url": "media/music/rb-sting-crate-secured.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/roadbetween/01_The First Contract.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 80 BPM from the onset at 132.063 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.disarm": {
+      "url": "media/music/rb-sting-disarm.mp3",
+      "audio": {
+        "ms": 1860
+      },
+      "provenance": {
+        "source": "music/roadbetween/03_Ren Qiao_The Pass Keeper's Toll.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 129 BPM from the onset at 131.344 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.phase": {
+      "url": "media/music/rb-sting-phase.mp3",
+      "audio": {
+        "ms": 1860
+      },
+      "provenance": {
+        "source": "music/roadbetween/03_Ren Qiao_The Pass Keeper's Toll.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 129 BPM from the onset at 66.502 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.rank": {
+      "url": "media/music/rb-sting-rank.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/roadbetween/04_Nothing Taken, Nothing Owed.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 72 BPM from the onset at 187.548 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.repaired": {
+      "url": "media/music/rb-sting-repaired.mp3",
+      "audio": {
+        "ms": 2182
+      },
+      "provenance": {
+        "source": "music/roadbetween/02_Over the Old Pass.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 110 BPM from the onset at 176.228 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.resolve": {
+      "url": "media/music/rb-sting-resolve.mp3",
+      "audio": {
+        "ms": 1860
+      },
+      "provenance": {
+        "source": "music/roadbetween/03_Ren Qiao_The Pass Keeper's Toll.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 129 BPM from the onset at 202.536 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.rocks": {
+      "url": "media/music/rb-sting-rocks.mp3",
+      "audio": {
+        "ms": 2182
+      },
+      "provenance": {
+        "source": "music/roadbetween/02_Over the Old Pass.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 110 BPM from the onset at 66.316 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.road-between.sting.travellers": {
+      "url": "media/music/rb-sting-travellers.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/roadbetween/01_The First Contract.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 80 BPM from the onset at 99.068 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.stage1.river-returned.victory": {
       "url": "media/music/river-returned-victory.mp3",
       "audio": {
@@ -94232,6 +94905,174 @@
         "tool": "Codex image generation"
       }
     },
+    "story.road-between.brief": {
+      "url": "art/shell/rb-brief.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-BRIEF-tea-stall-map-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.f01-start": {
+      "url": "art/shell/rb-f01-start.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-F01-lantern-pass-title-loop-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.fc01": {
+      "url": "art/shell/rb-fc01.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-FC01-first-contract-room-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.fc01-end": {
+      "url": "art/shell/rb-fc01-end.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-FC01-first-contract-room-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.fc02": {
+      "url": "art/shell/rb-fc02.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-FC02-first-contract-request-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.fc02-end": {
+      "url": "art/shell/rb-fc02-end.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-FC02-first-contract-request-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.fc03": {
+      "url": "art/shell/rb-fc03.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-FC03-first-contract-caravan-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.fc03-end": {
+      "url": "art/shell/rb-fc03-end.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-FC03-first-contract-caravan-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.fc04": {
+      "url": "art/shell/rb-fc04.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-FC04-first-contract-fee-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.fc04-end": {
+      "url": "art/shell/rb-fc04-end.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-FC04-first-contract-fee-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.i01": {
+      "url": "art/shell/rb-i01.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-I01-crates-delivered-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.i02": {
+      "url": "art/shell/rb-i02.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-I02-crate-retied-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.i03": {
+      "url": "art/shell/rb-i03.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-I03-fees-returned-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.i04": {
+      "url": "art/shell/rb-i04.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-I04-first-logbook-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.i05": {
+      "url": "art/shell/rb-i05.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-I05-museum-token-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.keyart": {
+      "url": "art/shell/keyart-rb-card.webp",
+      "provenance": {
+        "source": "ui/KEYART-RB-TITLE.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.road-between.rb01": {
+      "url": "art/shell/rb-rb01.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-RB01-nothing-taken-assessed-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.rb01-end": {
+      "url": "art/shell/rb-rb01-end.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-RB01-nothing-taken-assessed-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.rb02": {
+      "url": "art/shell/rb-rb02.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-RB02-nothing-taken-handoff-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.rb02-end": {
+      "url": "art/shell/rb-rb02-end.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-RB02-nothing-taken-handoff-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.rb03": {
+      "url": "art/shell/rb-rb03.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-RB03-nothing-taken-fee-start-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.rb03-end": {
+      "url": "art/shell/rb-rb03-end.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-RB03-nothing-taken-fee-end-v2.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.rb04": {
+      "url": "art/shell/rb-rb04.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-RB04-nothing-taken-road-start-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "story.road-between.rb04-end": {
+      "url": "art/shell/rb-rb04-end.webp",
+      "provenance": {
+        "source": "story/roadbetween/RB-RB04-nothing-taken-road-end-v1.png",
+        "tool": "Codex image generation"
+      }
+    },
     "story.stage1.end.01": {
       "url": "art/shell/s1-end-01.webp",
       "provenance": {
@@ -96013,6 +96854,48 @@
       },
       "provenance": {
         "source": "vehicles/VEH-MR-CLINIC-STATES.png",
+        "tool": "Codex image generation",
+        "edits": "75 %"
+      }
+    },
+    "vehicle.rb-truck.move": {
+      "url": "art/rb-truck-move.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 20,
+            "y0": 46,
+            "x1": 530,
+            "foot": 354
+          },
+          {
+            "x0": 20,
+            "y0": 35,
+            "x1": 539,
+            "foot": 354
+          },
+          {
+            "x0": 22,
+            "y0": 38,
+            "x1": 528,
+            "foot": 354
+          },
+          {
+            "x0": 21,
+            "y0": 46,
+            "x1": 525,
+            "foot": 354
+          }
+        ],
+        "w": 576,
+        "scale": 1.368
+      },
+      "provenance": {
+        "source": "vehicles/VEH-RB-TRUCK-MOVE.png",
         "tool": "Codex image generation",
         "edits": "75 %"
       }

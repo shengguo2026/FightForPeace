@@ -38,6 +38,7 @@ import { M37_ZH } from './strings.m37';
 import { M37B_ZH } from './strings.m37b';
 import { M37C_ZH } from './strings.m37c';
 import { M37D_STAGE_ZH, M37D_ZH } from './strings.m37d';
+import { M38_HERO_ZH, M38_ZH } from './strings.m38';
 import { M35_ZH } from './strings.m35';
 import { M35B_ZH } from './strings.m35b';
 import { LOADING_ZH } from './strings.loading';
@@ -672,6 +673,8 @@ export const ZH_CN: Catalog = {
   ...M37C_ZH,
   ...M37D_ZH,
   ...M37D_STAGE_ZH,
+  ...M38_ZH,
+  ...M38_HERO_ZH,
   ...LOADING_ZH,
   ...MOVES_ZH,
 };

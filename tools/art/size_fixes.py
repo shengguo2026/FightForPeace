@@ -32,6 +32,16 @@ SIZE_FIX: dict[str, float] = {
     # idle's scale (lesson AL3); the importer measures them at 0.990-1.010 x the idle's height.
     # The fallen shield is lifted from SHIELD-BREAK cell 2 at the same scale. Line-up:
     # docs/art/m36d-lineup.png.
+    # M38a The Road Between (Phase A scale check, 2026-12-27): no fix. The founders' playable
+    # idles stand 300, 300 and 283 px in cell 0 and are fitted to their Stage 4 enemy idles' drawn
+    # heights (Kael 315, Soren 312, Chen Yue 296 px: the same people side by side in the line-up).
+    # Ren Qiao stands 302 px and is fitted to 1.06 x Mountain's idle (314 px); the four roles
+    # stand 300-302 px and are fitted to 296 px (the Crate Lifter from cell 3, his only upright
+    # pose). The truck is fitted to 2.4 adult heights long (710 px at its widest frame, the pennant
+    # out; 698 px in frame 0): its cab roof then stands at 1.3 adults and its wheels at half an
+    # adult, the proportions of a real light cab-over truck (about 2.2 m to the roof beside a
+    # 1.7 m adult). The plan's "roof just above an adult's head" would need 2.0 adults long;
+    # Guo judges it in the line-up (Guo_tests.md M38a). Line-up: docs/art/m38a-lineup.png.
     # M37a The Vanishing Survey (Phase A scale check, 2026-12-23): no fix. Ivo's idle and the six
     # ring roles stand 299-302 px in cell 0 and are fitted to 296 px (Ivo 1.0 x, slim and medium
     # height as asked). Mountain's Tripod (v2), Pry Bar and inspection sheets keep his idle's

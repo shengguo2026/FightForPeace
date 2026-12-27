@@ -60,6 +60,10 @@ describe('M32a heroes: roster, historical access, kits', () => {
       'young-sheng-guo',
       'liang-zhen',
       'lin-lan',
+      // M38a: the Wayfarer Watch founders, appended.
+      'kael',
+      'soren',
+      'chen-yue',
     ]);
     expect(HEROES[4]!.access).toBe('historical');
     expect(HEROES[5]!.access).toBe('historical');
@@ -451,7 +455,7 @@ describe('M32a determinism and registry order', () => {
       c.filter((x) => x !== 's5-relay-ride' && !x.startsWith('mr-') && x !== 'pursuit-s6').at(-1),
     ).toBe('relay-test-ride');
     // M32c: the Remix rule flag.
-    expect(RULES_VERSION).toBe('m37d');
+    expect(RULES_VERSION).toBe('m38a');
   });
 
   test('two runs of a room hash the same; a snapshot round trip continues identically', () => {
