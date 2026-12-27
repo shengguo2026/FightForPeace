@@ -390,6 +390,35 @@ export const STAGE3_RECIPES: readonly Recipe[] = [
       hooves(s, gallopTimes(0.55, 2, 0.4), (i) => 0.6 * Math.pow(0.8, i));
     },
   ),
+  // Guo 2026-12-27: a mount's pass runs down a hero standing in its lane (not when guarded).
+  R(
+    'sfx.raider.run-down',
+    'enemies',
+    'contact',
+    900,
+    'A horse runs down a hero in its lane',
+    (s) => {
+      hooves(s, [0, 0.09, 0.18], (i) => 0.55 + i * 0.1);
+      snort(s, 0.05, 0.4);
+      s.thud({ at: 0.2, f0: 140, f1: 55, dur: 0.22, gain: 0.9 });
+      leather(s, 0.2, 0.2, 0.4);
+      bodyFall(s, 0.42, 0.6);
+    },
+  ),
+  R(
+    'sfx.raider.bike-hit',
+    'enemies',
+    'contact',
+    900,
+    'A motorbike runs down a hero in its lane',
+    (s) => {
+      s.tone({ dur: 0.35, f0: 95, f1: 150, wave: 'saw', gain: 0.22, bell: 0.5 });
+      s.noise({ dur: 0.3, c0: 600, c1: 1400, q: 1.2, gain: 0.25, bell: 0.5 });
+      s.thud({ at: 0.18, f0: 150, f1: 60, dur: 0.2, gain: 0.9 });
+      iron(s, 0.19, 520, 0.4, 0.35, 8);
+      bodyFall(s, 0.42, 0.6);
+    },
+  ),
   R(
     'sfx.stalker.feint',
     'enemies',

@@ -1416,3 +1416,9 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M38d, Guo 2026-12-27):** the traveller groups chose between the walk sheet and a standing cell by comparing their place with the last draw. On Guo's high-refresh screen the view draws two or three times per simulation frame, so every second draw saw no movement: the groups flashed between walking and standing and their legs froze.
 - **Fix:** `M38View.standing` keys each group by index and calls it standing only after it kept its place for 8 simulation frames (`STILL`).
 - **Rule:** a view that infers motion compares simulation frames, never draw calls, and gives the state a few frames of hold.
+
+### AT9 · A hit test that collision can never pass is no hit test
+
+- **What happened (Guo 2026-12-27):** a hero attacking a mounted rider at the arena edge kept attacking as it turned and rode off, and was never hit: collision runs before the pass's strike and parts a hero in the lane to exactly two half-widths, and the strike asked for strictly less. The hero was pushed ahead of the mount for the whole crossing, untouched, and the test bots had learned to win that way, so 82 sweeps and balance tables leaned on the bug.
+- **Fix:** touching counts (`riderHits` in `packages/sim/src/shared/riders.ts`); the bots leave a warned lane and strike riders where they rest; rider Stability was lowered to make up for the lost free hits.
+- **Rule:** a contact test that follows a collision push uses `<=` at the push distance, and has a test where the target is pushed against it.

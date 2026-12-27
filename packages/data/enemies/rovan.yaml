@@ -141,7 +141,7 @@ profile:
   mount:
     {
       kind: horse,
-      stability: 260,
+      stability: 220,
       share: 60,
       speed: 15,
       warn: 80,

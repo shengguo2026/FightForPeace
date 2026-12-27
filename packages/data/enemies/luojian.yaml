@@ -180,7 +180,7 @@ profile:
   mount:
     {
       kind: bike,
-      stability: 180,
+      stability: 150,
       share: 60,
       speed: 15,
       warn: 80,

@@ -9,7 +9,7 @@ import { stageBotInput } from './stageBot';
 import { STAGES, beatOf } from '../src/stage/run';
 import { WEAPONS } from '../src/combat/armory';
 import { PassPhase } from '../src/shared/state';
-import { profileOf } from '../src/enemies/data';
+import { riderEdge, riderLane } from './arenaBot';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 
@@ -83,69 +83,15 @@ function unstick(w: World, slot: number, input: FrameInput): FrameInput {
 }
 
 /**
- * M31b: mounted riders in an on-foot arena (the Bike Pursuers). The bot guards a pass in its
- * lane, facing the bike, and strikes a rider resting at the arena edge, as a player learns
- * to; it used to stand mid-floor while the passes wore it down.
+ * M31b: mounted riders in an on-foot arena (the Bike Pursuers). Guo 2026-12-27: a pass runs
+ * down a hero who stays in its lane, so the bot leaves a warned lane (or guards a pass on top
+ * of it) and, with only riders left, keeps to the nearer edge and strikes a rider resting
+ * there (the shared habits in the arena bot).
  */
 function riders(w: World, slot: number): FrameInput | null {
   const h = heroOf(w, slot);
   if (!h) return null;
-  const mounted = w.bodies.filter(
-    (e) =>
-      e.team === 'enemy' && !e.ko && e.ext?.rider && e.ext.rider.phase !== PassPhase.Dismounted,
-  );
-  if (mounted.length === 0) return null;
-  for (const e of mounted) {
-    const r = e.ext!.rider!;
-    const m = profileOf(e)?.mount;
-    if (!m || (r.phase !== PassPhase.Warn && r.phase !== PassPhase.Pass)) continue;
-    if (Math.abs(h.z - r.lane) > fx(m.lane + 10)) continue;
-    const late = r.phase === PassPhase.Pass || r.frame >= m.warn - 24;
-    const coming = r.phase === PassPhase.Warn || (e.x - h.x) * r.dir < 0;
-    if (late && coming && Math.abs(e.x - h.x) < fx(420)) {
-      const side = e.x >= h.x ? 1 : -1;
-      return {
-        ...IDLE,
-        held: ActionBit.Guard,
-        moveX: (h.facing === side ? 0 : side) as FrameInput['moveX'],
-      };
-    }
-  }
-  // Only riders left on the floor: go to the nearest one at rest and strike it.
-  const onFoot = w.bodies.some(
-    (e) => e.team === 'enemy' && !e.ko && !nonCombatant(e) && !mounted.includes(e),
-  );
-  if (onFoot) return null;
-  const still = mounted.filter((e) => e.ext!.rider!.phase !== PassPhase.Pass);
-  if (still.length === 0) return null;
-  let best = still[0]!;
-  const far = (e: (typeof still)[number]) => Math.abs(e.x - h.x) + Math.abs(e.z - h.z);
-  for (const e of still) if (far(e) < far(best)) best = e;
-  // M32b (Stage 5, and Reedwater's bikes in M33b): a pass that pushed the bot behind a rider
-  // resting at the edge leaves it there; it strikes from where it stands instead of walking
-  // into the horse.
-  const s5 = w.run
-    ? ['stage5', 'reedwater', 'medicineroad'].includes(STAGES[w.run.stage]?.id ?? '')
-    : false;
-  if (s5 && Math.abs(best.x - h.x) < fx(120) && Math.abs(best.z - h.z) < fx(30)) {
-    const side = best.x >= h.x ? 1 : -1;
-    if (h.facing !== side) return { ...IDLE, moveX: side as FrameInput['moveX'] };
-    return { ...IDLE, pressed: w.frame % 8 === 0 ? ActionBit.Attack : 0 };
-  }
-  // Stand on the floor side of a rider resting at the edge, facing it.
-  const inward = best.x < (w.bounds.minX + w.bounds.maxX) / 2 ? 1 : -1;
-  const spotX = best.x + inward * fx(85);
-  const dx = spotX - h.x;
-  if (Math.abs(dx) < fx(25) && Math.abs(best.z - h.z) < fx(16)) {
-    const side = -inward;
-    if (h.facing !== side) return { ...IDLE, moveX: side as FrameInput['moveX'] };
-    return { ...IDLE, pressed: w.frame % 8 === 0 ? ActionBit.Attack : 0 };
-  }
-  return {
-    ...IDLE,
-    moveX: Math.abs(dx) >= fx(25) ? (dx > 0 ? 1 : -1) : 0,
-    moveZ: Math.abs(best.z - h.z) >= fx(16) ? (best.z > h.z ? 1 : -1) : 0,
-  };
+  return riderLane(w, h) ?? riderEdge(w, h);
 }
 
 export function stage3BotInput(
