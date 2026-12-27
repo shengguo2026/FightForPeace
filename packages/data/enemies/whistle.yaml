@@ -1,0 +1,37 @@
+# Whistle Spotter (The Road Between spec §6, RB-12; review 30 check 7; M38c plan, the racket): an
+# older lookout in a long charcoal coat and oxblood hat with a brass whistle, a signal flag and the
+# lime-green cord. He never fights hand to hand: a flag flick keeps a hero back. His warned whistle
+# call (SIGNAL 0 to 2, a sound effect and never music) brings one Pass Tout in from the far edge, two
+# in co-op, once per Spotter; any hit, grab or knock-down during the call stops it and nothing comes.
+# His marked shove makes a traveller group stumble once (`stumble`). Health 0: surrender and group
+# custody (seated). Sheets: IDLE, SIGNAL (0 whistle up, 1 blowing, 2 flag wave, 3 ducking,
+# 4 sidestep, 5 on watch), HIT, WALK, FLEE. M38c candidates.
+id: whistle
+name: Whistle Spotter
+bodyWidth: 62
+actions:
+  - id: whistle-flick
+    name: Flag Flick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 120, y: 140, h: 110, depth: 32 }
+    damage: 20
+    reaction: { kind: knockback, hitstun: 14, push: 9 }
+    costs: { stun: 8, scale: 10, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: commander
+  health: 240
+  walk: { x: 3, z: 2.1 }
+  perception: 5
+  ring: 520
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 22 }
+  morale: { breakAt: 22, shaken: 44 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: whistle-flick, threat: 8, cooldown: 120 }

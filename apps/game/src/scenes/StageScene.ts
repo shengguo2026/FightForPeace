@@ -84,6 +84,7 @@ import { BrandtView } from './brandtView';
 import { M34View } from './m34View';
 import { M36View } from './m36View';
 import { M37View } from './m37View';
+import { M38View } from './m38View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { YARD_AREA, artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
@@ -236,6 +237,14 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'mineral-barley-tea': 0.21,
   'dried-fruit-seed-bar': 0.18,
   'survey-crew-lunchbox': 0.26,
+  // M38c *The Road Between*: the seed crates as big as the case in the CARGO arms; Ren Qiao's
+  // staff lying full length (about 230 px); the provisions about a hand's size.
+  'seed-crate': 1,
+  'pass-keeper-staff': 1.25,
+  'barley-cake': 0.2,
+  'ginger-jujube-tea': 0.24,
+  'walnut-brittle': 0.2,
+  'caravan-rice-parcel': 0.26,
 };
 
 /** M34b: the broken cell of a Medicine Road prop (PROP-MR-YARD 0 crate -> 1 broken crate). */
@@ -422,6 +431,13 @@ export class StageScene extends Phaser.Scene {
     (z) => this.depthAt(z),
     (id) => this.sprites.get(id),
   );
+  /** M38c: the traveller groups, the racket's marked warnings and the Road Between record. */
+  private readonly m38View = new M38View(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   private readonly m34GangView = new M34GangView(
     this,
     this.assets,
@@ -519,6 +535,7 @@ export class StageScene extends Phaser.Scene {
     this.m34View.create();
     this.m36View.create();
     this.m37View.create();
+    this.m38View.create();
     this.m34GangView.create();
     this.brandtView.create();
     this.effects.create();
@@ -609,8 +626,11 @@ export class StageScene extends Phaser.Scene {
         },
         snap.objectives?.state,
         snap.objectives?.defs,
+        snap.m38?.caravan ? snap.m38.state.record.crates : null,
       ),
     );
+    // M38c: the racket's jobs and Ren Qiao's warned disarm window pick their poses.
+    this.picker.setM38(snap.m38 ? { jobs: snap.m38.jobs, jarred: snap.m38.jarred } : null);
     // M36c: the crew's jobs, carried loads and the heavy gun's holder pick their poses.
     const crewDef = snap.encounter ? ARENAS[snap.encounter.arena]?.district?.crew : undefined;
     this.picker.setM36(
@@ -650,6 +670,7 @@ export class StageScene extends Phaser.Scene {
       this.m34View.hide();
       this.m36View.hide();
       this.m37View.hide();
+      this.m38View.hide();
       this.m34GangView.hide();
       this.brandtView.hide();
       this.drawPursuit(snap, time);
@@ -762,6 +783,8 @@ export class StageScene extends Phaser.Scene {
     // after the bodies: a carried case is drawn in the carrier's hands of this frame.
     if (snap.m37) this.m37View.draw(snap.m37, current, snap.frame, VIEW_WIDTH);
     else this.m37View.hide();
+    if (snap.m38) this.m38View.draw(snap.m38, current, snap.frame, VIEW_WIDTH);
+    else this.m38View.hide();
     this.drawTethers(drawn);
     this.coopCues(snap.coop, drawn, snap.frame, time);
     for (const pr of snap.projectiles) this.drawProjectile(pr);

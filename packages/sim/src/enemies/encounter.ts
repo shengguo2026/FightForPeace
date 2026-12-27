@@ -10,6 +10,7 @@ import { consequenceOwed, setupM33, waveConsequence } from '../shared/m33';
 import { setupM34 } from '../shared/m34';
 import { m36WaveHeld, m36WaveNext, setupM36 } from '../shared/m36';
 import { setupM37 } from '../shared/m37';
+import { setupM38 } from '../shared/m38';
 import { escortCame } from '../shared/m36crew';
 import { custodyPending, m33Hooks } from '../shared/m33state';
 import { custodyOwed } from '../combat/custody';
@@ -78,6 +79,7 @@ export function setupArena(world: World): void {
   setupM34(world);
   setupM36(world);
   setupM37(world);
+  setupM38(world);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */

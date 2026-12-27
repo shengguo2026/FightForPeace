@@ -3793,6 +3793,24 @@ export const ArenaSchema = T.Object(
             ),
           ),
           /**
+           * M38c (The Road Between §5–§7): the room keeps the M38a record (`world.m38`): the
+           * traveller groups it has (standing from `x`, `z` or walking behind the caravan
+           * truck), the truck's condition it starts at, and crates already scuffed.
+           */
+          road: T.Optional(
+            T.Object(
+              {
+                travellers: T.Optional(
+                  T.Array(T.String({ pattern: '^group\\.[a-z]+(-[a-z]+)*$' }), { maxItems: 4 }),
+                ),
+                x: T.Optional(T.Integer({ minimum: 0, maximum: 7680 })),
+                z: T.Optional(T.Integer({ minimum: 0, maximum: 2000 })),
+                truck: T.Optional(T.Integer({ minimum: 0, maximum: 2 })),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+          /**
            * M33a (Reedwater §11): the room's custody anchor (where a key target in custody is
            * set if its place becomes invalid) and where the Council officer and medic enter.
            */
@@ -3808,6 +3826,11 @@ export const ArenaSchema = T.Object(
                 ),
                 officer: KitId,
                 medic: KitId,
+                /**
+                 * M38c (The Road Between §7): the medic is this playable hero (Chen Yue's
+                 * check): when a player plays them, the medic actor stays away.
+                 */
+                medicHero: T.Optional(T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
               },
               { additionalProperties: false },
             ),
@@ -3867,9 +3890,18 @@ export const ArenaSchema = T.Object(
                 ),
                 hatch: T.Optional(T.Integer({ minimum: -600, maximum: 600 })),
                 cases: T.Optional(
-                  T.Array(T.String({ pattern: '^case\\.[a-z]+-[12]$' }), { maxItems: 6 }),
+                  T.Array(
+                    T.String({ pattern: '^(case\\.[a-z]+-[12]|crate\\.(seed-[1-4]|cracked))$' }),
+                    { maxItems: 6 },
+                  ),
                 ),
                 driver: T.Optional(T.Boolean()),
+                /**
+                 * M38c (The Road Between §5, M38c plan): the caravan truck. Its condition and
+                 * the seed crates (`crate.*` in `cases`) live in the M38a record (`applyRb`),
+                 * not the Four-Part Ledger; a repair opens only once the truck is Damaged.
+                 */
+                road: T.Optional(T.Boolean()),
               },
               { additionalProperties: false },
             ),
@@ -4698,6 +4730,16 @@ function convertArenas(
         }
       : {}),
     ...(a.custody ? { custody: { ...a.custody, anchor: { ...a.custody.anchor } } } : {}),
+    ...(a.road
+      ? {
+          road: {
+            travellers: [...(a.road.travellers ?? [])],
+            x: a.road.x ?? 600,
+            z: a.road.z ?? 760,
+            truck: a.road.truck ?? 0,
+          },
+        }
+      : {}),
     ...(a.marshal ? { marshal: { gate: { ...a.marshal.gate } } } : {}),
     ...(a.convoy ? { convoy: convertConvoy(a.convoy) } : {}),
     ...(a.holds
@@ -5113,6 +5155,8 @@ function convertConvoy(c: NonNullable<ArenaYaml['convoy']>): unknown {
     hatch: c.hatch ?? -120,
     cases: [...(c.cases ?? [])],
     driver: c.driver ?? false,
+    // M38c: only the caravan carries the flag (every earlier room's data stays as it was).
+    ...(c.road ? { road: true } : {}),
   };
 }
 
@@ -5165,6 +5209,9 @@ function medicineRoadProblems(a: ArenaYaml): string[] {
   const cases = c.cases ?? [];
   if (new Set(cases).size !== cases.length) out.push(`${a.id}: a case repeats`);
   if (cases.length > 0 && !a.recovery) out.push(`${a.id}: cases need a recovery node`);
+  // M38c: the caravan carries seed crates only; the clinic truck carries marked cases only.
+  if (cases.some((k) => k.startsWith('crate.') !== !!c.road))
+    out.push(`${a.id}: the caravan carries seed crates, the clinic truck marked cases`);
   return out;
 }
 
@@ -7947,6 +7994,13 @@ export const FROZEN_WEAPONS = [
   'tool-case-lid.yaml',
   'village-meal-half.yaml',
   'village-meal.yaml',
+  // M37 and M38a/b (frozen by M38c: The Road Between's weapons append after them).
+  'dried-fruit-seed-bar.yaml',
+  'mineral-barley-tea.yaml',
+  'salvage-pry-bar.yaml',
+  'survey-crew-lunchbox.yaml',
+  'surveyor-tripod.yaml',
+  'terrace-vegetable-bun.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -8054,6 +8108,14 @@ export const FROZEN_ENEMIES = [
   'striker.yaml',
   // M36d Hollis Brandt (frozen by M37b: The Vanishing Survey's kits append after him).
   'brandt.yaml',
+  // M37 The Vanishing Survey (frozen by M38c: The Road Between's kits append after them).
+  'caserigger.yaml',
+  'decoycarrier.yaml',
+  'eqguard.yaml',
+  'forger.yaml',
+  'hookrunner.yaml',
+  'ivo.yaml',
+  'salvbrawler.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */
@@ -8468,6 +8530,18 @@ export function generate(
   const afterM36 = newest37.filter((f) => STAGES_AFTER_M36.includes(basename(f) as never));
   const newest38 = newest37.filter((f) => !STAGES_AFTER_M36.includes(basename(f) as never));
   for (const f of afterM36) loadLate(f);
+  // M38c: the M38 Lab rooms follow The Vanishing Survey; later stage files load after them
+  // (append only, lesson G1).
+  const lab38 = encounters ? join(encounters, 'lab-m38.yaml') : null;
+  if (lab38 && existsSync(lab38) && !/^arenas:\s*\[\]\s*$/m.test(readFileSync(lab38, 'utf8')))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab38, 'utf8'),
+        kitIds,
+        'lab-m38.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
   for (const f of newest38) loadLate(f);
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])

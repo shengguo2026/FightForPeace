@@ -36,6 +36,8 @@ import { applyBikes, stepM34 } from '../shared/m34';
 import { encodeM36 } from '../shared/m36state';
 import { encodeM37 } from '../shared/m37state';
 import { stepM37 } from '../shared/m37';
+import { encodeM38 } from '../shared/m38state';
+import { stepM38 } from '../shared/m38';
 import { denyYard, m36Join, stepM36 } from '../shared/m36';
 import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
@@ -690,6 +692,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   if (world.m36) stepM36(world);
   // M37b: The Vanishing Survey's hold interruptions, Decoy Carriers and the Council handoff.
   if (world.m37) stepM37(world);
+  // M38c: The Road Between's travellers, racket jobs, Ren Qiao's disarm and the delivery.
+  if (world.m38) stepM38(world);
   stepBoss(world);
   // Team Attack: invitations, confirmations and the atomic commit, before anyone moves.
   stepTeam(world, inputs);
@@ -1045,6 +1049,8 @@ export function encodeWorld(world: World): Uint8Array {
   encodeM36(w, world);
   // M37b: The Vanishing Survey state, only when present.
   encodeM37(w, world);
+  // M38c: The Road Between state, only when present.
+  encodeM38(w, world);
   return w.bytes();
 }
 

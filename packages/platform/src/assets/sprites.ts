@@ -1461,6 +1461,46 @@ const ENEMY_POSES: Record<
     'ivo-low-kick': { sheet: 'final', cells: [[0, 3], 3, [3, 0]] },
     'ivo-shoulder': { sheet: 'final', cells: [[0, 4], 4, [4, 0]] },
   },
+  // M38c the pass racket (ATTACK sheets; cell 5 the open palm or the empty hands).
+  // Pass Tout: 0 shove, 1 forearm, 2 grab, 3 pulling throw, 4 stamp, 5 open palm demand.
+  passtout: {
+    'passtout-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'passtout-forearm': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'passtout-throw': { sheet: 'attack', cells: [[2, 3], 3, [3, 5]] },
+    'passtout-stamp': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
+  },
+  // Staff Guide with the Hiking Staff: 0 thrust, 1 low sweep, 2 rising push, 3 high block,
+  // 4 flat two-hand push, 5 staff knocked away (hands empty: her open-hand push).
+  staffguide: {
+    'hike-thrust': { sheet: 'attack', cells: [[3, 0], 0, [0, 3]] },
+    'hike-sweep': { sheet: 'attack', cells: [[3, 1], 1, [1, 3]] },
+    'hike-rise': { sheet: 'attack', cells: [[3, 2], 2, [2, 3]] },
+    'hike-lunge': { sheet: 'attack', cells: [[3, 4], 4, [4, 3]] },
+    'staffgd-shove': { sheet: 'attack', cells: [5, 5, 5] },
+  },
+  // Crate Lifter: his one quick shove from the standing IDLE cell.
+  cratelifter: {
+    'cratelifter-shove': { sheet: 'idle', cells: [0, 3, 3] },
+  },
+  // Whistle Spotter: the flag flick (SIGNAL 2).
+  whistle: {
+    'whistle-flick': { sheet: 'signal', cells: [5, 2, 2] },
+  },
+  // M38c Ren Qiao. STAFF-A: 0 thrust, 1 low sweep, 2 rising push, 3 hook pull, 4 planted kick,
+  // 5 guard; STAFF-B: 0 wind-up, 1 long sweep, 2 off balance, 3 two-finger whistle, 4 pointing,
+  // 5 guard; EMPTY: 0 shove, 1 collar grab, 2 hip throw, 3 low trip, 4 whistle, 5 guard.
+  renqiao: {
+    'tollstaff-thrust': { sheet: 'staff-a', cells: [[5, 0], 0, [0, 5]] },
+    'tollstaff-sweep': { sheet: 'staff-a', cells: [[5, 1], 1, [1, 5]] },
+    'tollstaff-rise': { sheet: 'staff-a', cells: [[5, 2], 2, [2, 5]] },
+    'tollstaff-hook': { sheet: 'staff-a', cells: [[5, 3], 3, [3, 5]] },
+    'tollstaff-plant-kick': { sheet: 'staff-a', cells: [[5, 4], 4, [4, 5]] },
+    'tollstaff-long-sweep': { sheet: 'staff-b', cells: [0, 1, 2] },
+    'renq-whistle': { sheet: 'staff-b', cells: [3, 3, 4] },
+    'renq-shove': { sheet: 'empty', cells: [[5, 0], 0, [0, 5]] },
+    'renq-collar': { sheet: 'empty', cells: [[5, 1], 2, [2, 5]] },
+    'renq-trip': { sheet: 'empty', cells: [[5, 3], 3, [3, 5]] },
+  },
 };
 
 /**
@@ -1605,6 +1645,13 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   caserigger: { sheet: 'idle', idle: [0, 1], walk: [0] },
   forger: { sheet: 'idle', idle: [0, 1], walk: [0] },
   ivo: { sheet: 'idle', idle: [0, 1, 0, 3], walk: [0] },
+  // M38c: the pass racket and Ren Qiao (separate WALK and FLEE cycles; the Crate Lifter waits
+  // crouched, IDLE 0).
+  passtout: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  staffguide: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  cratelifter: { sheet: 'idle', idle: [0, 1, 0, 2], walk: [0] },
+  whistle: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  renqiao: { sheet: 'idle', idle: [0, 1], walk: [0] },
 };
 
 /**
@@ -1731,6 +1778,20 @@ export interface M37PoseView {
   lift?: { lift: number; step: number };
 }
 
+/**
+ * M38c: the racket's marked jobs and Ren Qiao's warned disarm window this frame (rendering
+ * only): racket actor -> its job (RacketJob 1 the shove, 2 the whistle call), whether it is
+ * being worked and the share of its tell done; `jarred` frames since her staff guard broke
+ * (-1: no window).
+ */
+export interface M38PoseView {
+  jobs: ReadonlyMap<number, { kind: number; working: boolean; share: number }>;
+  jarred: number;
+}
+
+/** M38c: the racket roles (HIT 0 hit, 1 body hit, 2 down, 3 surrender, 4 seated, 5 restrained). */
+const RB_ROLES = new Set(['passtout', 'staffguide', 'cratelifter', 'whistle']);
+
 /** M37c: the ring roles with the shared HIT sheet (0 hit, 1 body hit, 2 down, 3 surrender,
  * 4 group custody seated, 5 restrained). */
 /**
@@ -1834,6 +1895,8 @@ export function m34View(
   frameRepair: (target: number) => boolean = () => false,
   objectives?: ObjectiveState | null,
   defs?: ArenaObjectivesDef | null,
+  /** M38c: the caravan's crate conditions (indices of the M38a record), else the Ledger's. */
+  crates?: readonly { condition: number }[] | null,
 ): M34View | null {
   if (!m34) return null;
   const gang = new Map<number, { target: GangTarget; share: number }>();
@@ -1872,6 +1935,11 @@ export function m34View(
   for (const k of m34.cases) {
     if (k.ledger < 0) {
       cases.set(k.item, 5);
+      continue;
+    }
+    // M38c: PROP-RB-CRATES 0 the crate, 1 Scuffed.
+    if (crates) {
+      cases.set(k.item, (crates[k.ledger]?.condition ?? 0) > 0 ? 1 : 0);
       continue;
     }
     const c = m34.ledger.cases[k.ledger];
@@ -2110,6 +2178,13 @@ export class SpritePicker {
   /** M37b: the survey holds and carrier jobs of this frame (null outside survey rooms). */
   setM37(view: M37PoseView | null): void {
     this.m37 = view;
+  }
+
+  private m38: M38PoseView | null = null;
+
+  /** M38c: the racket's jobs and Ren Qiao's disarm window (null outside Road Between rooms). */
+  setM38(view: M38PoseView | null): void {
+    this.m38 = view;
   }
 
   private riders: ReadonlyMap<number, RiderPose> = new Map();
@@ -2739,6 +2814,172 @@ export class SpritePicker {
    * Rigger's HARNESS: 0 clip, 1 winch, 2 taut, 3 interrupted, and HAUL-WALK; the Forger's
    * SLEEVE: 0 unroll, 1 slide, 2 press). Undefined lets the shared enemy poses decide.
    */
+  /**
+   * M38c: the racket (custody, the channels at the truck and the tailgate, the carry, the marked
+   * shove, the whistle call), Ren Qiao (STAFF, DISARM, EMPTY, GUARD, HIT, CUSTODY) and Chen Yue
+   * at her check (her own WORK, WALK and IDLE). Undefined lets ENEMY_POSES and IDLE_SHEETS decide.
+   */
+  private roadBetween(
+    f: Fighter,
+    art: string,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+    boss?: BossView,
+  ): SpriteFrame | null | undefined {
+    const moving = f.state === MoveState.Walk || f.state === MoveState.Flee;
+    if (art === 'rb-chen') {
+      const walk = this.has('hero.chen-yue.sheet.walk');
+      if (moving && walk) return { sheet: 'hero.chen-yue.sheet.walk', cell: loop(walk, frame, 9) };
+      const c = this.m33?.medics.get(f.id);
+      if (c?.state === CustodyState.Assessment && this.has('hero.chen-yue.sheet.work'))
+        return { sheet: 'hero.chen-yue.sheet.work', cell: 0 };
+      return this.has('hero.chen-yue.sheet.idle')
+        ? { sheet: 'hero.chen-yue.sheet.idle', cell: 0 }
+        : null;
+    }
+    if (art === 'renqiao') return this.renQiao(f, s, frame, boss);
+    const c = this.m33?.custody.get(f.id);
+    if (c?.state === CustodyState.GroupSurrender) return s('hit', 3);
+    if (c?.state === CustodyState.GroupSeated || c?.state === CustodyState.GroupLeaving)
+      return s('hit', 4);
+    if (c) return s('hit', 5);
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.Restrained:
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.GetUp:
+      case MoveState.Recover:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.Surrender:
+        return s('hit', 3);
+      case MoveState.Flee: {
+        const run = this.has(`enemy.${art}.sheet.flee`);
+        return run ? s('flee', loop(run, frame, 12)) : undefined;
+      }
+      default:
+        break;
+    }
+    if (f.state === MoveState.Attack) return undefined;
+    // The Crate Lifter with a crate in both arms (CARRY-RUN; CARRY 2 standing).
+    if (art === 'cratelifter' && this.m34?.carrying.has(f.id)) {
+      const run = this.has('enemy.cratelifter.sheet.carry-run');
+      if (moving && run) return s('carry-run', loop(run, frame, 12));
+      return s('carry', 2);
+    }
+    const ch = this.m34?.gang.get(f.id);
+    if (ch && (f.state === MoveState.Idle || f.state === MoveState.Walk)) {
+      const t = ch.share;
+      // At the truck: the open palm (the demand), then the stamp; the Staff Guide's pry push.
+      if (ch.target === 'vehicle' && art === 'passtout') return s('attack', t < 0.6 ? 5 : 4);
+      if (ch.target === 'vehicle' && art === 'staffguide') return s('attack', t < 0.6 ? 3 : 4);
+      if (ch.target === 'case' && art === 'cratelifter') return s('carry', t < 0.5 ? 0 : 1);
+    }
+    const j = this.m38?.jobs.get(f.id);
+    if (j && j.working && (f.state === MoveState.Idle || f.state === MoveState.Walk)) {
+      const t = j.share;
+      if (j.kind === 2) return s('signal', t < 0.15 ? 0 : loop(undefined, frame, 8, [1, 2]));
+      if (art === 'passtout') return s('attack', t < 0.7 ? 5 : 0);
+      if (art === 'staffguide') return f.item !== 0 ? s('attack', 4) : s('attack', 5);
+      if (art === 'whistle') return s('signal', t < 0.7 ? 5 : 2);
+    }
+    // The Staff Guide empty-handed: hands open (ATTACK 5), the FLEE run as her walk.
+    if (art === 'staffguide' && f.item === 0) {
+      const run = this.has('enemy.staffguide.sheet.flee');
+      if (moving && run) return s('flee', loop(run, frame, 10));
+      if (f.state === MoveState.Idle) return s('attack', 5);
+    }
+    const walk = this.has(`enemy.${art}.sheet.walk`);
+    if (moving && walk) return s('walk', loop(walk, frame, 10));
+    return undefined;
+  }
+
+  /** M38c: Ren Qiao where her phase, the disarm window or custody decides the pose. */
+  private renQiao(
+    f: Fighter,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+    boss?: BossView,
+  ): SpriteFrame | null | undefined {
+    const moving = f.state === MoveState.Walk || f.state === MoveState.Flee;
+    // Live custody: HIT 4 the Resolve kneel, 5 hands up; CUSTODY 0 kneeling, 1 strapped wrists,
+    // 2 seated on the stone, 3 the blanket, 4 the cup (Chen's tea), 5 standing ready.
+    const c = this.m33?.custody.get(f.id);
+    if (c) {
+      const walk = this.has('enemy.renqiao.sheet.custody-walk');
+      switch (c.state) {
+        case CustodyState.ResolveBroken:
+          return s('hit', 4);
+        case CustodyState.ControlledIncapacitation:
+          return s('hit', 5);
+        case CustodyState.RestraintProtected:
+          return s('custody', c.age < 30 ? 0 : 1);
+        case CustodyState.Assessment: {
+          const t = c.age / CUSTODY.assessment;
+          return s('custody', t < 0.3 ? 2 : t < 0.65 ? 3 : 4);
+        }
+        case CustodyState.DocumentedCustody:
+          return s('custody', 4);
+        case CustodyState.HandedOff:
+          return moving && walk ? s('custody-walk', loop(walk, frame, 9)) : s('custody', 5);
+        default:
+          return s('custody', 2);
+      }
+    }
+    const phase = boss?.phase ?? 0;
+    const armed = f.item !== 0;
+    // The warned disarm: jarred, knocked from her grip, reaching after it, turning back empty.
+    const jar = this.m38?.jarred ?? -1;
+    if (jar >= 0) return s('disarm', Math.min(3, Math.floor(jar / 10)));
+    if (boss && boss.shift > 0 && phase === 0) {
+      const n = Math.floor(((boss.shiftFrames - boss.shift) * 6) / Math.max(1, boss.shiftFrames));
+      return s('disarm', Math.max(0, Math.min(5, n)));
+    }
+    const down = f.state === MoveState.Launched || f.state === MoveState.Down;
+    if (boss && boss.stagger > 0 && !down) return s('hit', 1);
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.GuardCrush:
+        return s('guard', armed ? 3 : 5);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return s('hit', 3);
+      case MoveState.Surrender:
+        return s('hit', 4);
+      case MoveState.Guard:
+        return s('guard', armed ? (f.guardZ > 0 ? 2 : f.guardZ < 0 ? 1 : 0) : 4);
+      case MoveState.Blockstun:
+        return s('guard', armed ? 0 : 4);
+      case MoveState.Breaker:
+      case MoveState.Counter:
+      case MoveState.CounterMiss:
+        return armed ? s('staff-a', 5) : s('empty', 5);
+      case MoveState.Walk:
+      case MoveState.Flee: {
+        const key = armed ? 'walk' : 'walk-empty';
+        const walk = this.has(`enemy.renqiao.sheet.${key}`);
+        return walk ? s(key, loop(walk, frame, 9)) : undefined;
+      }
+      case MoveState.Idle:
+      case MoveState.Pickup:
+      case MoveState.PhaseShift:
+        return armed ? undefined : s('empty', 5);
+      default:
+        return undefined;
+    }
+  }
+
   private ringRole(
     f: Fighter,
     art: string,
@@ -3267,6 +3508,12 @@ export class SpritePicker {
     const br = art === 'brandt' ? this.brandt(f, s, frame, isBoss ? boss : undefined) : undefined;
     if (br !== undefined) return br;
     // M37b: the Decoy Carrier (pickup, carry, Rough Transfer, custody, flight).
+    // M38c: the pass racket, Ren Qiao and Chen Yue's check.
+    const rb =
+      RB_ROLES.has(art) || art === 'renqiao' || art === 'rb-chen'
+        ? this.roadBetween(f, art, s, frame, isBoss ? boss : undefined)
+        : undefined;
+    if (rb !== undefined) return rb;
     const vs = art === 'decoycarrier' ? this.decoyCarrier(f, s, frame) : undefined;
     if (vs !== undefined) return vs;
     // M37c: the salvage ring's roles (jobs, guard, custody) and Ivo Serrin.
@@ -3634,6 +3881,13 @@ export class SpritePicker {
     // M34b: the CARGO sheets draw the case in both hands; a hero without them holds the
     // picture of the case (or the parcel) in front of the chest.
     if (weapon.class === 'objective') {
+      // M38c: a seed crate is drawn over the case the CARGO sheets hold (PROP-RB-CRATES, the
+      // crate a little wider than the case so the case never shows round it).
+      if (weapon.id === 'seed-crate' && this.has('prop.rb-crate')) {
+        const cell = this.m34?.cases.get(f.item) ?? 0;
+        const carry = f.state === MoveState.Walk ? { dx: 46, dy: 178 } : { dx: 44, dy: 186 };
+        return { sheet: 'prop.rb-crate', cell, scale: 1, angle: 0, ...carry, oy: 0.82 };
+      }
       if (this.has(`${base}.cargo`) || !this.has('prop.mr-cases')) return null;
       const cell = weapon.objective?.ledger === 'none' ? 5 : 0;
       return { sheet: 'prop.mr-cases', cell, scale: 0.3, angle: 0, dx: 50, dy: 190 };
@@ -3816,6 +4070,19 @@ export class SpritePicker {
     };
     const mr = MR_ITEM[def.id];
     if (mr && this.has(mr.sheet)) return mr;
+    // M38c *The Road Between*: the seed crates (PROP-RB-CRATES 0, 1 Scuffed), Ren Qiao's staff
+    // on the ground (PROP-RB-BRANCH 4, never a pickup) and the provisions (PROP-RB-FOOD:
+    // 0 barley cake, 1 ginger-jujube tea, 2 walnut brittle, 3 rice parcel).
+    const RB_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'seed-crate': { sheet: 'prop.rb-crate', cell: this.m34?.cases.get(item.id) ?? 0 },
+      'pass-keeper-staff': { sheet: 'prop.rb-branch', cell: 4 },
+      'barley-cake': { sheet: 'prop.rb-food', cell: 0 },
+      'ginger-jujube-tea': { sheet: 'prop.rb-food', cell: 1 },
+      'walnut-brittle': { sheet: 'prop.rb-food', cell: 2 },
+      'caravan-rice-parcel': { sheet: 'prop.rb-food', cell: 3 },
+    };
+    const rb = RB_ITEM[def.id];
+    if (rb && this.has(rb.sheet)) return rb;
     return null;
   }
 }

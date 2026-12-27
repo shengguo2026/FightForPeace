@@ -1365,3 +1365,24 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Caught:** Guo's question on 2026-12-27, confirmed by measuring the outer three pixels of every cut-out (light, low-colour pixels clearly lighter than the picture just inside) and by before-and-after crops over each area's own floor.
 - **Fix:** `tools/art/defringe_env.py` recolours, on the 75 pictures it names (15 M37 props and machines; 17 Stage 6 and 11 Medicine Road props and vehicles; 17 Stage 6 and 15 Medicine Road backdrop mid and foreground layers), every light, low-colour rim pixel (and every small light patch reaching into the rim) that is at least 25 levels lighter than its surroundings with the colour of the nearest pixel inside. Alpha is kept, so the cell boxes and the manifest's sheet data do not change; a white object keeps its colour because its inside is white too. The VFX sheets, the thin pale grass of the Stage 6 service road's and the Medicine Road turnout's foregrounds, and the Medicine Road food sheet (its steam fades into the bowls) are left out on purpose, because recolouring took real colour from them. Each treated asset's provenance says so.
 - **Rule:** a fix found on one kind of picture is checked on every kind cut the same way: hero sheets, enemy sheets, props, machines and backdrop layers (AP8). Edge colour is part of every art review (checklist item 28), and an environment import runs `defringe_env.py --check` on its cut-outs.
+
+## AT · The racket, Ren Qiao and the caravan (M38c)
+
+### AT1 · A drawing over a pose meets the "nothing over the pose" coverage tests
+
+- **What happened (M38c):** the seed crate is drawn over the case of every hero's cargo poses by design (the plan's sage crate). Lin Lan's (M33c) and the founders' (M38b) coverage tests assert that no item is laid over their poses, so the first full run failed on two older test files that the new item never named.
+- **Fix:** both tests carry a named exception for `seed-crate` with the reason; every other item is still checked.
+- **Rule:** before drawing an item over a hero pose, search the coverage tests for `heldProp(...).toBeNull()` and add the exception with its reason in the same change, so a later item cannot slip through the same door unnamed.
+
+### AT2 · A convoy rule keyed on "the last stop" fires at once in a one-stop room
+
+- **What happened (M38c):** delivery was written as "the truck stands at its last anchor". The single-role Lab rooms have one anchor, so every crate was *Delivered* in the first frame and the crate tests passed for the wrong reason.
+- **Fix:** delivery needs a convoy with legs (more than one anchor), and a test checks that a one-stop room never delivers.
+- **Rule:** for every end condition of a moving objective, write the degenerate room (one stop, no legs, nothing to carry) into a test before trusting the happy path.
+
+### AT3 · A call for help needs a limit on how many run together
+
+- **What happened (M38c):** each Whistle Spotter's call was its own job; in co-op two spotters (or one spotter re-offered the job) stacked calls and four Pass Touts walked in, which no tell had warned of.
+- **Fix:** one call job at a time across the room, and a spotter's call is spent once offered; the test counts the arrivals (one solo, two in co-op, once).
+- **Rule:** a reinforcement mechanic is capped in the room, not per caller, and its co-op test counts the arrivals.
+

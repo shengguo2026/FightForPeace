@@ -1,0 +1,45 @@
+# Crate Lifter (The Road Between spec §5, §6, RB-12; review 30 check 7; M38c plan, the racket): a
+# quick young lifter in an oatmeal hoodie with an empty back frame and the lime-green cord, on the
+# M34 Cargo Snatcher template. A warned channel at the truck's tailgate (or beside a crate set down
+# on the road) lifts one seed crate (`snatch`); he runs with it in both arms (CARRY-RUN). Interrupted
+# (any hit, a grab, a surrender), he sets it down safely, upright and unharmed (`set-down`). A
+# completed run sets an Intact crate down at the room's stash, Scuffed (`rough`); a crate already
+# Scuffed that he carries to the road's edge is Lost (`escape`, a counted escape). He never fights to
+# keep a crate and never uses one as a shield. His only strike is a quick shove (IDLE 3). Health 0:
+# surrender and group custody (seated). Sheets: IDLE (0 crouch, 3 standing), CARRY (0 reach, 1 lift,
+# 2 carry, 3 turn, 4 safe set-down, 5 backing away), CARRY-RUN, HIT, WALK, FLEE. M38c candidates.
+id: cratelifter
+name: Crate Lifter
+bodyWidth: 60
+actions:
+  - id: cratelifter-shove
+    name: Quick Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 16, blockstun: 12 }
+    hitbox: { x: 20, w: 100, y: 120, h: 130, depth: 34 }
+    damage: 22
+    reaction: { kind: knockback, hitstun: 16, push: 8 }
+    costs: { stun: 8, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: flanker
+  health: 240
+  walk: { x: 3.5, z: 2.5 }
+  perception: 7
+  ring: 340
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 18 }
+  morale: { breakAt: 22, shaken: 42 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: cratelifter-shove, threat: 8, cooldown: 110 }
+
+variants:
+  - id: cratelifter-elite
+    name: Quick-Hand Lifter
+    minDifficulty: hard
+    defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 18 }

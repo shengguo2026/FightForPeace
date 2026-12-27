@@ -88,7 +88,7 @@ function clean(w: World) {
 
 describe('M37d the mission as data', () => {
   test('rules m37d; the stage file loads after Stage 6 and keeps the Survey record', () => {
-    expect(RULES_VERSION).toBe('m38b');
+    expect(RULES_VERSION).toBe('m38c');
     expect(STAGES.map((s) => s.id).slice(-2)).toEqual(['stage6', 'vanishingsurvey']);
     expect(keepsSurvey(VS)).toBe(true);
     for (const s of STAGES) if (s.id !== 'vanishingsurvey') expect(keepsSurvey(s)).toBe(false);

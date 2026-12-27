@@ -58,6 +58,8 @@ const SAME_EVERYWHERE = [
   /^speaker\.(chen-yue|malihua|yaoshun|renqiao)$/,
   /^hero\.chen-yue\.name$/,
   /^rb\.(boss\.renqiao|group\.wen-jia|group\.lu-family)$/,
+  // M38c: Ren Qiao and Chen Yue at her check, in pinyin.
+  /^enemy\.(renqiao|rb-chen)\.name$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

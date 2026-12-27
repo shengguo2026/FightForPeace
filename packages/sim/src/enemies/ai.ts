@@ -5,6 +5,7 @@ import { stepHostileChannel } from '../objectives/channels';
 import { stepEscapeRun } from '../shared/m33';
 import { stepCaseCarrier } from '../shared/m34';
 import { stepSurveyCarrier } from '../shared/m37';
+import { stepRacketJob } from '../shared/m38';
 import { stepRingActor } from '../shared/m37c';
 import { stepIvo } from './ivo';
 import { m33Hooks } from '../shared/m33state';
@@ -294,6 +295,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   if (world.m37 && stepSurveyCarrier(world, f, prof)) return;
   // M37c: a ring job (a drag, a lever, the harness, the sleeve, a route block) or the escort.
   if (world.m37 && stepRingActor(world, f, prof)) return;
+  // M38c: a racket member's marked job (a shove at a traveller group, the whistle call).
+  if (world.m38 && stepRacketJob(world, f, prof)) return;
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
   if (world.objectives && stepHostileChannel(world, f, prof)) return;
   // M33a: a lieutenant's warned escape run toward its asset.

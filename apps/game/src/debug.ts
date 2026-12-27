@@ -595,6 +595,25 @@ export function installDebugHook(
         log: { kind: s.log.kind, frame: s.log.frame },
       };
     },
+    m38: () => {
+      const s = session.world.m38;
+      if (!s) return null;
+      const r = s.record;
+      return {
+        truck: r.truck,
+        crates: r.crates.map((c) => ({ ...c })),
+        travellers: s.travellers.map((t) =>
+          t ? { x: t.x / 256, z: t.z / 256, mode: t.mode } : null,
+        ),
+        stumbled: r.travellers.filter((g) => g.stumbled).length,
+        custody: r.custody,
+        disarm: r.disarm,
+        captured: r.captured,
+        delivered: r.delivered,
+        jobs: s.jobs.map((j) => ({ kind: j.kind, working: j.working })),
+        carried: (session.world.m34?.cases ?? []).filter((k) => k.carrier !== 0).length,
+      };
+    },
     setYardDenied: (denied) => void (session.labYardDenied = denied),
     s6ride: () => {
       const r = session.world.pursuit?.s6;

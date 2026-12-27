@@ -1,0 +1,339 @@
+# M38c *The Road Between* racket, Ren Qiao and the caravan in the Combat Lab (plan
+# docs/superpowers/plans/2026-12-27-m38c-road-between-racket-and-caravan.md; spec §5–§7, review 30
+# checks 6–9). Loaded right after vanishingsurvey.yaml (arena indices are encoded: append only,
+# lesson G1). Every room keeps the M38a record (`road`): its traveller groups stand at `x` or walk
+# behind the caravan truck (`convoy.road`, the M34 truck in its road mode: the condition and the
+# seed crates live in the record). Hostiles marked `coop: true` join for a second hero. Pixels and
+# frames at 60 Hz; Combat Lab candidates.
+arenas:
+  - id: lab-m38-passtout
+    name: 'M38 Lab: Pass Tout'
+    area: switchback
+    width: 3360
+    heroX: 600
+    food: stage
+    road:
+      travellers: [group.granny-hu, group.lu-family]
+      x: 2300
+      z: 760
+    convoy:
+      road: true
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 360,
+            cooldown: 300,
+            kits: [passtout],
+            role: passtout,
+          }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 2500, z: 820 }
+          - { kit: passtout, x: 2700, z: 940, coop: true }
+  - id: lab-m38-staffguide
+    name: 'M38 Lab: Staff Guide'
+    area: switchback
+    width: 3360
+    heroX: 600
+    food: stage
+    road:
+      travellers: [group.wen-jia, group.old-kang]
+      x: 2300
+      z: 760
+    convoy:
+      road: true
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 360,
+            cooldown: 300,
+            kits: [staffguide],
+            role: staffguide,
+          }
+    waves:
+      - enemies:
+          - { kit: staffguide, x: 2500, z: 820 }
+          - { kit: staffguide, x: 2700, z: 940, coop: true }
+  - id: lab-m38-cratelifter
+    name: 'M38 Lab: Crate Lifter'
+    area: switchback
+    width: 3360
+    heroX: 600
+    food: stage
+    convoy:
+      road: true
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 2950, z: 900 }
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 240,
+            cooldown: 300,
+            kits: [cratelifter],
+            role: cratelifter,
+          }
+    waves:
+      - enemies:
+          - { kit: cratelifter, x: 2300, z: 820 }
+          - { kit: cratelifter, x: 2600, z: 940, coop: true }
+  - id: lab-m38-whistle
+    name: 'M38 Lab: Whistle Spotter'
+    area: switchback
+    width: 3360
+    heroX: 600
+    food: stage
+    road:
+      travellers: [group.granny-hu, group.wen-jia]
+      x: 1500
+      z: 760
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    waves:
+      - enemies:
+          - { kit: whistle, x: 2400, z: 820 }
+          - { kit: whistle, x: 2700, z: 940, coop: true }
+  - id: lab-m38-racket
+    name: 'M38 Lab: The Racket'
+    area: switchback
+    width: 3840
+    heroX: 600
+    food: stage
+    road:
+      travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+      x: 2400
+      z: 760
+    convoy:
+      road: true
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 3000, z: 900 }
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 360,
+            cooldown: 300,
+            kits: [passtout, staffguide],
+            role: passtout,
+          }
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 480,
+            cooldown: 300,
+            kits: [cratelifter],
+            role: cratelifter,
+          }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 2500, z: 820 }
+          - { kit: staffguide, x: 2700, z: 900 }
+          - { kit: cratelifter, x: 2900, z: 820 }
+          - { kit: whistle, x: 3100, z: 940 }
+          - { kit: passtout, x: 2800, z: 980, coop: true }
+  - id: lab-m38-ren-1
+    name: 'M38 Lab: Ren Qiao, Toll of the Staff'
+    area: switchback
+    width: 3840
+    heroX: 600
+    food: stage
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    waves:
+      - enemies:
+          - { kit: renqiao, x: 2200, z: 820 }
+  - id: lab-m38-ren-2
+    name: 'M38 Lab: Ren Qiao, No Guide Left'
+    area: switchback
+    width: 3840
+    heroX: 600
+    food: stage
+    road: { x: 600, z: 760 }
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    waves:
+      - enemies:
+          - { kit: renqiao, x: 2200, z: 820, phase: 1 }
+  - id: lab-m38-ren
+    name: 'M38 Lab: Ren Qiao'
+    area: switchback
+    width: 3840
+    heroX: 600
+    food: stage
+    road:
+      travellers: [group.granny-hu, group.lu-family]
+      x: 1200
+      z: 760
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    waves:
+      - enemies:
+          - { kit: renqiao, x: 2400, z: 820 }
+  - id: lab-m38-crate-recovered
+    name: 'M38 Lab: A Snatched Crate Recovered'
+    area: switchback
+    width: 3360
+    heroX: 600
+    food: stage
+    convoy:
+      road: true
+      anchors:
+        - { x: 1500, z: 730, secure: true }
+      hatch: -40
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 2950, z: 900 }
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1460,
+            z: 790,
+            tell: 180,
+            start: 180,
+            cooldown: 600,
+            kits: [cratelifter],
+            role: cratelifter,
+          }
+    waves:
+      - enemies:
+          - { kit: cratelifter, x: 2100, z: 820 }
+  - id: lab-m38-escort
+    name: 'M38 Lab: The Truck Repaired and Escorted'
+    area: switchback
+    width: 7200
+    heroX: 900
+    food: stage
+    road:
+      travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+    convoy:
+      road: true
+      anchors:
+        - { x: 1300, z: 730, secure: true }
+        - { x: 3300, z: 730, secure: true }
+        - { x: 6200, z: 730, secure: true }
+      legs:
+        - { speed: 1.6, regroup: 900, zone: 600, obstruction: pass-rocks }
+        - { speed: 1.6, regroup: 900, zone: 600 }
+      start: 120
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 5600, z: 900 }
+    holds:
+      - kind: clear
+        id: pass-rocks
+        x: 2600
+        z: 860
+        need: 150
+        fallback: { x: 2300, z: 780, need: 240 }
+    scenery:
+      items:
+        - { weapon: barley-cake, x: 2000, z: 940 }
+        - { weapon: ginger-jujube-tea, x: 3600, z: 960 }
+        - { weapon: walnut-brittle, x: 4600, z: 940 }
+        - { weapon: caravan-rice-parcel, x: 5400, z: 960 }
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 3400,
+            z: 790,
+            tell: 180,
+            start: 600,
+            cooldown: 300,
+            kits: [passtout],
+            role: passtout,
+          }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 3800, z: 820 }
+          - { kit: cratelifter, x: 4200, z: 900 }
+          - { kit: passtout, x: 4000, z: 960, coop: true }
+  - id: lab-m38-custody
+    name: 'M38 Lab: Racket Custody'
+    area: switchback
+    width: 3360
+    heroX: 600
+    food: stage
+    road:
+      travellers: [group.old-kang]
+      x: 1400
+      z: 760
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 2300, z: 820 }
+          - { kit: staffguide, x: 2500, z: 940 }
+  - id: lab-m38-custody-coop
+    name: 'M38 Lab: Racket Custody (Co-op)'
+    area: switchback
+    width: 3360
+    heroX: 600
+    food: stage
+    road:
+      travellers: [group.old-kang]
+      x: 1400
+      z: 760
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 2300, z: 820 }
+          - { kit: staffguide, x: 2500, z: 940 }
+          - { kit: whistle, x: 2800, z: 820 }
+          - { kit: cratelifter, x: 2900, z: 960, coop: true }

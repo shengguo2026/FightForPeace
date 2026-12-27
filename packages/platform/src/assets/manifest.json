@@ -12166,6 +12166,216 @@
         "edits": "colours matched to the idle sheet (Guo 2026-12-23)"
       }
     },
+    "enemy.cratelifter.sheet.carry": {
+      "url": "art/cratelifter-carry.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 44,
+            "y0": 124,
+            "x1": 340,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 80,
+            "x1": 291,
+            "foot": 352
+          },
+          {
+            "x0": 112,
+            "y0": 53,
+            "x1": 272,
+            "foot": 351
+          },
+          {
+            "x0": 87,
+            "y0": 50,
+            "x1": 297,
+            "foot": 353
+          },
+          {
+            "x0": 81,
+            "y0": 84,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 51,
+            "x1": 298,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/cratelifter/ENM-CRATELFT-CARRY.png",
+        "tool": "Codex image generation",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "enemy.cratelifter.sheet.carry-run": {
+      "url": "art/cratelifter-carry-run.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 36,
+            "y0": 77,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 66,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 74,
+            "x1": 278,
+            "foot": 329
+          },
+          {
+            "x0": 62,
+            "y0": 70,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 61,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 82,
+            "x1": 284,
+            "foot": 329
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/cratelifter/ENM-CRATELFT-CARRY-RUN.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.cratelifter.sheet.flee": {
+      "url": "art/cratelifter-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 64,
+            "y0": 68,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 60,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 82,
+            "y0": 45,
+            "x1": 275,
+            "foot": 329
+          },
+          {
+            "x0": 61,
+            "y0": 66,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 57,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 36,
+            "x1": 288,
+            "foot": 329
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/cratelifter/ENM-CRATELFT-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.cratelifter.sheet.hit": {
+      "url": "art/cratelifter-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 351,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 77,
+            "x1": 274,
+            "foot": 351
+          },
+          {
+            "x0": 102,
+            "y0": 76,
+            "x1": 282,
+            "foot": 351
+          },
+          {
+            "x0": 54,
+            "y0": 171,
+            "x1": 330,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 104,
+            "x1": 286,
+            "foot": 343
+          },
+          {
+            "x0": 93,
+            "y0": 140,
+            "x1": 291,
+            "foot": 349
+          },
+          {
+            "x0": 129,
+            "y0": 55,
+            "x1": 255,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/cratelifter/ENM-CRATELFT-HIT.png",
+        "tool": "Codex image generation",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
     "enemy.cratelifter.sheet.idle": {
       "url": "art/cratelifter-idle.webp",
       "sheet": {
@@ -12216,6 +12426,59 @@
       "provenance": {
         "source": "enemies/cratelifter/ENM-CRATELFT-IDLE.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.cratelifter.sheet.walk": {
+      "url": "art/cratelifter-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 54,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 57,
+            "x1": 252,
+            "foot": 352
+          },
+          {
+            "x0": 133,
+            "y0": 50,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 58,
+            "x1": 281,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 58,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 53,
+            "x1": 269,
+            "foot": 353
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/cratelifter/ENM-CRATELFT-WALK.png",
+        "tool": "Codex image generation",
+        "edits": "light outer ring dropped by Claude"
       }
     },
     "enemy.decoycarrier.sheet.carry": {
@@ -23257,6 +23520,162 @@
         ]
       }
     },
+    "enemy.passtout.sheet.attack": {
+      "url": "art/passtout-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 66,
+            "y0": 62,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 61,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 60,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 55,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 52,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 54,
+            "x1": 309,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/passtout/ENM-PASSTOUT-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.passtout.sheet.flee": {
+      "url": "art/passtout-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 64,
+            "y0": 77,
+            "x1": 319,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 72,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 51,
+            "x1": 307,
+            "foot": 329
+          },
+          {
+            "x0": 68,
+            "y0": 69,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 70,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 46,
+            "x1": 321,
+            "foot": 329
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/passtout/ENM-PASSTOUT-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.passtout.sheet.hit": {
+      "url": "art/passtout-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 78,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 93,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 54,
+            "y0": 192,
+            "x1": 330,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 123,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 150,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 54,
+            "x1": 249,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/passtout/ENM-PASSTOUT-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.passtout.sheet.idle": {
       "url": "art/passtout-idle.webp",
       "sheet": {
@@ -23306,6 +23725,58 @@
       },
       "provenance": {
         "source": "enemies/passtout/ENM-PASSTOUT-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.passtout.sheet.walk": {
+      "url": "art/passtout-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 69,
+            "y0": 54,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 59,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 51,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 54,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 59,
+            "x1": 266,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 51,
+            "x1": 276,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "enemies/passtout/ENM-PASSTOUT-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -25374,6 +25845,318 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.renqiao.sheet.custody": {
+      "url": "art/renqiao-custody.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 128,
+            "y0": 155,
+            "x1": 256,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 155,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 138,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 138,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 138,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 143,
+            "y0": 53,
+            "x1": 241,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-CUSTODY.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.custody-walk": {
+      "url": "art/renqiao-custody-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 59,
+            "x1": 245,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 51,
+            "x1": 238,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 54,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 59,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 51,
+            "x1": 294,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-CUSTODY-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.disarm": {
+      "url": "art/renqiao-disarm.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 49,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 63,
+            "y0": 60,
+            "x1": 321,
+            "foot": 354
+          },
+          {
+            "x0": 25,
+            "y0": 87,
+            "x1": 359,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 53,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 53,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 60,
+            "x1": 285,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-DISARM.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.empty": {
+      "url": "art/renqiao-empty.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 66,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 62,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 73,
+            "y0": 98,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 108,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 53,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 69,
+            "x1": 281,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-EMPTY.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.guard": {
+      "url": "art/renqiao-guard.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 53,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 61,
+            "y0": 64,
+            "x1": 323,
+            "foot": 354
+          },
+          {
+            "x0": 56,
+            "y0": 113,
+            "x1": 328,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 74,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 71,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 94,
+            "x1": 303,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-GUARD.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.hit": {
+      "url": "art/renqiao-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 51,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 58,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 205,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 140,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 158,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 108,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.renqiao.sheet.idle": {
       "url": "art/renqiao-idle.webp",
       "sheet": {
@@ -25423,6 +26206,214 @@
       },
       "provenance": {
         "source": "enemies/renqiao/ENM-RENQ-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.staff-a": {
+      "url": "art/renqiao-staff-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 16,
+            "y0": 78,
+            "x1": 367,
+            "foot": 354
+          },
+          {
+            "x0": 37,
+            "y0": 153,
+            "x1": 346,
+            "foot": 354
+          },
+          {
+            "x0": 45,
+            "y0": 48,
+            "x1": 339,
+            "foot": 354
+          },
+          {
+            "x0": 26,
+            "y0": 64,
+            "x1": 357,
+            "foot": 354
+          },
+          {
+            "x0": 38,
+            "y0": 45,
+            "x1": 346,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 57,
+            "x1": 325,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-STAFF-A.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.staff-b": {
+      "url": "art/renqiao-staff-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 55,
+            "y0": 78,
+            "x1": 329,
+            "foot": 354
+          },
+          {
+            "x0": 68,
+            "y0": 85,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 44,
+            "y0": 54,
+            "x1": 339,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 52,
+            "x1": 264,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-STAFF-B.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.walk": {
+      "url": "art/renqiao-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 54,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 59,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 146,
+            "y0": 51,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 54,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 59,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 143,
+            "y0": 51,
+            "x1": 283,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-WALK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.renqiao.sheet.walk-empty": {
+      "url": "art/renqiao-walk-empty.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 63,
+            "y0": 54,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 59,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 51,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 54,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 59,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 51,
+            "x1": 268,
+            "foot": 354
+          }
+        ],
+        "scale": 1.04
+      },
+      "provenance": {
+        "source": "enemies/renqiao/ENM-RENQ-WALK-EMPTY.png",
         "tool": "Codex image generation"
       }
     },
@@ -30500,6 +31491,162 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.staffguide.sheet.attack": {
+      "url": "art/staffguide-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 27,
+            "y0": 78,
+            "x1": 357,
+            "foot": 354
+          },
+          {
+            "x0": 39,
+            "y0": 117,
+            "x1": 345,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 45,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 21,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 28,
+            "y0": 69,
+            "x1": 356,
+            "foot": 354
+          },
+          {
+            "x0": 27,
+            "y0": 74,
+            "x1": 357,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/staffguide/ENM-STAFFGD-ATTACK.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.staffguide.sheet.flee": {
+      "url": "art/staffguide-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 77,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 72,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 57,
+            "x1": 288,
+            "foot": 329
+          },
+          {
+            "x0": 77,
+            "y0": 75,
+            "x1": 307,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 87,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 55,
+            "y0": 56,
+            "x1": 329,
+            "foot": 329
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/staffguide/ENM-STAFFGD-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.staffguide.sheet.hit": {
+      "url": "art/staffguide-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 104,
+            "y0": 76,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 93,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 206,
+            "x1": 313,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 127,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 153,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 54,
+            "x1": 245,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/staffguide/ENM-STAFFGD-HIT.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.staffguide.sheet.idle": {
       "url": "art/staffguide-idle.webp",
       "sheet": {
@@ -30549,6 +31696,58 @@
       },
       "provenance": {
         "source": "enemies/staffguide/ENM-STAFFGD-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.staffguide.sheet.walk": {
+      "url": "art/staffguide-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 93,
+            "y0": 54,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 59,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 51,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 54,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 59,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 51,
+            "x1": 278,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/staffguide/ENM-STAFFGD-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -33167,6 +34366,111 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.whistle.sheet.flee": {
+      "url": "art/whistle-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 61,
+            "y0": 68,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 73,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 54,
+            "x1": 259,
+            "foot": 329
+          },
+          {
+            "x0": 72,
+            "y0": 75,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 74,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 37,
+            "x1": 276,
+            "foot": 329
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/whistlespot/ENM-WHISTLE-FLEE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.whistle.sheet.hit": {
+      "url": "art/whistle-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 69,
+            "x1": 269,
+            "foot": 351
+          },
+          {
+            "x0": 87,
+            "y0": 80,
+            "x1": 297,
+            "foot": 350
+          },
+          {
+            "x0": 68,
+            "y0": 152,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 123,
+            "x1": 269,
+            "foot": 350
+          },
+          {
+            "x0": 88,
+            "y0": 153,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 242,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/whistlespot/ENM-WHISTLE-HIT.png",
+        "tool": "Codex image generation",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
     "enemy.whistle.sheet.idle": {
       "url": "art/whistle-idle.webp",
       "sheet": {
@@ -33216,6 +34520,111 @@
       },
       "provenance": {
         "source": "enemies/whistlespot/ENM-WHISTLE-IDLE.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.whistle.sheet.signal": {
+      "url": "art/whistle-signal.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 54,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 30,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 69,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 78,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 58,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 352
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/whistlespot/ENM-WHISTLE-SIGNAL.png",
+        "tool": "Codex image generation",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "enemy.whistle.sheet.walk": {
+      "url": "art/whistle-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 55,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 60,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 54,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 55,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 60,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 54,
+            "x1": 286,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/whistlespot/ENM-WHISTLE-WALK.png",
         "tool": "Codex image generation"
       }
     },
@@ -98662,6 +100071,483 @@
         "edits": "75 %"
       }
     },
+    "npc.rb-father.walk": {
+      "url": "art/npc-rb-father-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 104,
+            "y0": 49,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 51,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 49,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 55,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 55,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 55,
+            "x1": 273,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-FATHER-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.rb-granny.walk": {
+      "url": "art/npc-rb-granny-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 90,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 90,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 92,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 84,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 90,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 84,
+            "x1": 256,
+            "foot": 354
+          }
+        ],
+        "scale": 1.009
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-GRAN-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.rb-ma.sheet": {
+      "url": "art/npc-rb-ma.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 129,
+            "y0": 78,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 79,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 141,
+            "y0": 80,
+            "x1": 243,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 75,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 75,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 75,
+            "x1": 261,
+            "foot": 354
+          }
+        ],
+        "scale": 1.019
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-MA.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.rb-porter.walk": {
+      "url": "art/npc-rb-porter-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 57,
+            "y0": 60,
+            "x1": 326,
+            "foot": 354
+          },
+          {
+            "x0": 57,
+            "y0": 61,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 57,
+            "y0": 60,
+            "x1": 326,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 65,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 66,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 65,
+            "x1": 322,
+            "foot": 354
+          }
+        ],
+        "scale": 1.01
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-PORTER-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.rb-student.walk": {
+      "url": "art/npc-rb-student-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 113,
+            "y0": 64,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 65,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 65,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 64,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 64,
+            "x1": 256,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 63,
+            "x1": 276,
+            "foot": 354
+          }
+        ],
+        "scale": 0.97
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-STUDENT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.rb-tan.sheet": {
+      "url": "art/npc-rb-tan.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 137,
+            "y0": 61,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 60,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 61,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 60,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 64,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 62,
+            "x1": 246,
+            "foot": 354
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-TAN.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.rb-travellers.sheet": {
+      "url": "art/npc-rb-travellers.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 145,
+            "y0": 88,
+            "x1": 238,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 102,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 49,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 66,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 64,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 57,
+            "y0": 94,
+            "x1": 327,
+            "foot": 354
+          }
+        ],
+        "scale": 0.97
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-TRAVELLERS.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.rb-yao.walk": {
+      "url": "art/npc-rb-yao-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 48,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 51,
+            "x1": 258,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 44,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 49,
+            "x1": 300,
+            "foot": 353
+          },
+          {
+            "x0": 119,
+            "y0": 51,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 45,
+            "x1": 280,
+            "foot": 352
+          }
+        ],
+        "scale": 0.967
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-YAO-WALK_v2.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.rb-yao.work": {
+      "url": "art/npc-rb-yao-work.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 74,
+            "y0": 150,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 108,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 44,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 48,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 49,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 75,
+            "x1": 274,
+            "foot": 354
+          }
+        ],
+        "scale": 0.955
+      },
+      "provenance": {
+        "source": "npcs/NPC-RB-YAO-WORK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
     "npc.rw-ada.walk": {
       "url": "art/npc-rw-ada-walk.webp",
       "sheet": {
@@ -104141,6 +106027,298 @@
         "source": "props/PROP-MR-YARD.png",
         "tool": "Codex image generation",
         "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.rb-branch": {
+      "url": "art/prop-rb-branch.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 105,
+            "y0": 201,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 161,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 218,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 205,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 6,
+            "y0": 194,
+            "x1": 378,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 93,
+            "x1": 276,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-RB-BRANCH.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.rb-break": {
+      "url": "art/prop-rb-break.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 118,
+            "y0": 156,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 51,
+            "y0": 182,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 27,
+            "y0": 146,
+            "x1": 357,
+            "foot": 354
+          },
+          {
+            "x0": 25,
+            "y0": 183,
+            "x1": 358,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 162,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 186,
+            "x1": 324,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-RB-BREAK.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.rb-camp": {
+      "url": "art/prop-rb-camp.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 159,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 56,
+            "y0": 228,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 57,
+            "y0": 156,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 156,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 8,
+            "y0": 182,
+            "x1": 375,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 153,
+            "x1": 273,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-RB-CAMP.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.rb-crate": {
+      "url": "art/prop-rb-crate.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 132,
+            "y0": 290,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 287,
+            "x1": 251,
+            "foot": 354
+          },
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-RB-CRATES.png",
+        "tool": "Codex image generation",
+        "edits": "the front view and its Scuffed state keyed out by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.rb-food": {
+      "url": "art/prop-rb-food.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 63,
+            "y0": 189,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 128,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 70,
+            "y0": 172,
+            "x1": 313,
+            "foot": 354
+          },
+          {
+            "x0": 82,
+            "y0": 174,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 174,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 167,
+            "x1": 291,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-RB-FOOD.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.rb-pass": {
+      "url": "art/prop-rb-pass.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 46,
+            "y0": 207,
+            "x1": 337,
+            "foot": 354
+          },
+          {
+            "x0": 23,
+            "y0": 225,
+            "x1": 360,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 306,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 171,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 30,
+            "x1": 239,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 30,
+            "x1": 240,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-RB-PASS.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.rw-bikes": {
@@ -111620,6 +113798,48 @@
         "edits": "75 %"
       }
     },
+    "vehicle.rb-truck.states": {
+      "url": "art/rb-truck-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 40,
+            "y0": 53,
+            "x1": 535,
+            "foot": 354
+          },
+          {
+            "x0": 9,
+            "y0": 41,
+            "x1": 567,
+            "foot": 354
+          },
+          {
+            "x0": 23,
+            "y0": 43,
+            "x1": 552,
+            "foot": 353
+          },
+          {
+            "x0": 41,
+            "y0": 54,
+            "x1": 534,
+            "foot": 354
+          }
+        ],
+        "w": 576,
+        "scale": 1.368
+      },
+      "provenance": {
+        "source": "vehicles/VEH-RB-TRUCK-STATES.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "vehicle.s6-cart.drive": {
       "url": "art/s6-cart-drive.webp",
       "sheet": {
@@ -112204,6 +114424,58 @@
         "source": "vfx/VFX-HIT-SPARKS.png",
         "tool": "Codex image generation",
         "edits": "scaled to 50 %"
+      }
+    },
+    "vfx.rb.sheet": {
+      "url": "art/vfx-rb-sheet.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 299,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 84,
+            "x1": 300,
+            "foot": 300
+          },
+          {
+            "x0": 95,
+            "y0": 93,
+            "x1": 288,
+            "foot": 290
+          },
+          {
+            "x0": 95,
+            "y0": 98,
+            "x1": 288,
+            "foot": 286
+          },
+          {
+            "x0": 86,
+            "y0": 85,
+            "x1": 298,
+            "foot": 299
+          },
+          {
+            "x0": 86,
+            "y0": 85,
+            "x1": 298,
+            "foot": 299
+          },
+          {
+            "x0": 116,
+            "y0": 93,
+            "x1": 268,
+            "foot": 291
+          }
+        ]
+      },
+      "provenance": {
+        "source": "vfx/VFX-RB-SHEET.png",
+        "tool": "Google Flow",
+        "edits": "keyed by Claude; light outer ring dropped; 75 %"
       }
     },
     "vfx.s2-fire.sheet": {

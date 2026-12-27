@@ -64,8 +64,14 @@ MR = [
     "prop-mr-forest", "prop-mr-tunnel", "prop-mr-viaduct", "prop-mr-yard",
     "vehicle-mr-bikes", "vehicle-mr-clinic-truck-rear", "vehicle-mr-clinic-truck-states",
 ]
+# M38c (The Road Between props, the truck's states and the seed crate, checklist item 28): run
+# by tools/art/import_roadbetween_m38c.py on every import.
+RB = [
+    "prop-rb-branch", "prop-rb-break", "prop-rb-camp", "prop-rb-crate", "prop-rb-food",
+    "prop-rb-pass", "rb-truck-states",
+]
 # The VFX sheets (sparks, dust, flashes) are left alone: their light edges are the effect.
-TARGETS = M37 + S6 + MR
+TARGETS = M37 + S6 + MR + RB
 NOTE = "light cut-out rim recoloured by Claude (defringe_env)"
 
 
