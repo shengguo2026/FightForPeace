@@ -43,6 +43,7 @@ export * from './media/academy';
 export * from './media/stage6';
 export * from './media/vanishingsurvey';
 export * from './media/roadbetween';
+export * from './media/stage7';
 export * from './media/codedSfx';
 export * from './media/stage3Sounds';
 export * from './media/voice';

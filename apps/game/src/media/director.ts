@@ -63,9 +63,8 @@ import { museumListen } from '../shell/screens/Museum';
 import {
   MR_BRIEF,
   RW_BRIEF,
-  S6_BRIEF,
-  S6_TITLE,
   STAGE_BRIEF_MUSIC,
+  STAGE_TITLE_MUSIC,
   VS_BRIEF,
   RB_BRIEF,
 } from '../shell/stageScreens';
@@ -106,8 +105,8 @@ const MISSION_MENUS: ReadonlySet<Screen> = new Set([
   'ready',
 ]);
 const BRIEF_SCREENS: ReadonlySet<Screen> = new Set(['briefing', 'ready']);
-/** M36a: the Stage 6 briefing preview is open on the stage select. */
-export const stage6Preview = signal(false);
+/** M36a: a planned stage's briefing preview is open on the stage select (M39a: any stage). */
+export const plannedPreview = signal(false);
 
 /** M34a: the cue and state the Lab's Medicine Road panel is listening to (null: quiet). */
 export const labListen = signal<{ cue: string; state: string } | null>(null);
@@ -288,8 +287,11 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   // M32c: the F01 title loop carries its own approved sound, so the title music rests while
   // it plays (with video off its still and Before the Bell play instead).
   // M33c (§34.6): Reedwater's case page, set-up and briefing play *Reedwater Before the Bell*.
-  if (screen === 'stage' && c.storyStage === 'stage6')
-    return stage6Preview.value ? S6_BRIEF : S6_TITLE;
+  // M39a: a planned stage's entry plays its title music, and its briefing music with the preview.
+  if (screen === 'stage' && c.storyStage && STAGE_TITLE_MUSIC[c.storyStage])
+    return plannedPreview.value
+      ? STAGE_BRIEF_MUSIC[c.storyStage]!
+      : STAGE_TITLE_MUSIC[c.storyStage]!;
   const briefStage = c.menuStage ?? c.storyStage;
   if (BRIEF_SCREENS.has(screen) && briefStage && STAGE_BRIEF_MUSIC[briefStage])
     return STAGE_BRIEF_MUSIC[briefStage];

@@ -99494,6 +99494,237 @@
         "edits": "whole bars at 133 BPM from the onset at 176.924 s, under 3 s, faded; +2.3 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.stage7.converging-testimony.intro": {
+      "url": "media/music/s7-converging-testimony-intro.mp3",
+      "audio": {
+        "ms": 30000
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 30 s, faded out over 3 s; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.converging-testimony.office": {
+      "url": "media/music/s7-converging-testimony-office.mp3",
+      "audio": {
+        "ms": 50515
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 68.719 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.converging-testimony.title": {
+      "url": "media/music/s7-converging-testimony-title.mp3",
+      "audio": {
+        "ms": 25263
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 13.444 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.ledger-lines.freight-under-seal": {
+      "url": "media/music/s7-ledger-lines-freight-under-seal.mp3",
+      "audio": {
+        "ms": 66781
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 150.454 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.ledger-lines.locked-offices": {
+      "url": "media/music/s7-ledger-lines-locked-offices.mp3",
+      "audio": {
+        "ms": 66781
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 52.373 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.name-behind.coda": {
+      "url": "media/music/s7-name-behind-coda.mp3",
+      "audio": {
+        "ms": 207000
+      },
+      "provenance": {
+        "source": "music/stage7/05_The Name behind the Ledger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 207 s, faded out over 3 s; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.name-behind.ending": {
+      "url": "media/music/s7-name-behind-ending.mp3",
+      "audio": {
+        "ms": 27492
+      },
+      "provenance": {
+        "source": "music/stage7/05_The Name behind the Ledger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 178.0 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.public-face.public-face": {
+      "url": "media/music/s7-public-face-public-face.mp3",
+      "audio": {
+        "ms": 64006
+      },
+      "provenance": {
+        "source": "music/stage7/03_The Public Face_Three Keys Aligned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.051 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.public-face.three-keys": {
+      "url": "media/music/s7-public-face-three-keys.mp3",
+      "audio": {
+        "ms": 64006
+      },
+      "provenance": {
+        "source": "music/stage7/03_The Public Face_Three Keys Aligned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 142.048 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.authenticated": {
+      "url": "media/music/s7-sting-authenticated.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage7/03_The Public Face_Three Keys Aligned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 156.038 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.branch": {
+      "url": "media/music/s7-sting-branch.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage7/05_The Name behind the Ledger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 70 BPM from the onset at 122.764 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.checkpoint": {
+      "url": "media/music/s7-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 76 BPM from the onset at 64.749 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.cleared": {
+      "url": "media/music/s7-sting-cleared.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 80.538 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.gate": {
+      "url": "media/music/s7-sting-gate.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 209.665 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.phase": {
+      "url": "media/music/s7-sting-phase.mp3",
+      "audio": {
+        "ms": 1765
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 136 BPM from the onset at 105.07 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.rank": {
+      "url": "media/music/s7-sting-rank.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage7/05_The Name behind the Ledger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 70 BPM from the onset at 150.187 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.record-secured": {
+      "url": "media/music/s7-sting-record-secured.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 123.577 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.resolve": {
+      "url": "media/music/s7-sting-resolve.mp3",
+      "audio": {
+        "ms": 1765
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 136 BPM from the onset at 232.095 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.robot": {
+      "url": "media/music/s7-sting-robot.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage7/03_The Public Face_Three Keys Aligned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 46.544 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.route": {
+      "url": "media/music/s7-sting-route.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 182.799 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.witnesses": {
+      "url": "media/music/s7-sting-witnesses.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 76 BPM from the onset at 101.866 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.storm.guide-them-home.danger": {
       "url": "media/music/sq-guide-them-home-danger.mp3",
       "audio": {

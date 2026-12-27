@@ -290,6 +290,33 @@ export function synthAmbience(ctx: BaseAudioContext, id: string): AudioBuffer {
         0.3 * (n - lp) * 0.22 * (0.5 + 0.5 * cyc(1)) +
         0.18 * lp * (0.6 + 0.4 * cyc(1)) +
         0.012 * (0.5 + 0.5 * cyc(2)) * Math.sin(2 * Math.PI * 140 * t);
+    } else if (kind === 'rain-glass') {
+      // M39a: rain on tall windows: a soft wash and scattered drops on the glass.
+      v = 0.3 * (n - lp) * 0.18 * (0.85 + 0.15 * cyc(3)) + 0.14 * lp * (0.9 + 0.1 * cyc(1));
+      const drop = (t * 2.7) % 1;
+      v += 0.018 * Math.exp(-drop * 80) * Math.sin(2 * Math.PI * (2600 + 500 * cyc(7)) * t);
+    } else if (kind === 'office-hum') {
+      // M39a: the consultancy floor: ventilation, a mains hum and far rain.
+      v =
+        0.14 * lp2 * (0.9 + 0.1 * cyc(1)) +
+        0.02 * Math.sin(2 * Math.PI * 100 * t) +
+        0.006 * Math.sin(2 * Math.PI * 200 * t) +
+        0.05 * (n - lp) * 0.2;
+    } else if (kind === 'freight-hall') {
+      // M39a: the Exchange: rollers turning, a regular clack and a lift's slow whine.
+      const clack = (t * 1.5) % 1;
+      v = 0.2 * lp2 * (0.85 + 0.15 * cyc(2)) + 0.025 * Math.sin(2 * Math.PI * 70 * t);
+      v += 0.04 * Math.exp(-clack * 45) * Math.sin(2 * Math.PI * 600 * t);
+      v += 0.006 * (0.5 + 0.5 * cyc(1)) * Math.sin(2 * Math.PI * (380 + 60 * cyc(1)) * t);
+    } else if (kind === 'concourse') {
+      // M39a: the Forum concourse: a murmur of many voices with no words, footsteps on stone.
+      v = 0.2 * lp * (0.8 + 0.2 * cyc(2)) + 0.08 * lp2 * (0.7 + 0.3 * cyc(5));
+      v += 0.012 * (1 + cyc(3)) * Math.sin(2 * Math.PI * (240 + 30 * cyc(4)) * t) * lp * 4;
+      const step = (t * 1.8) % 1;
+      v += 0.015 * Math.exp(-step * 70) * Math.sin(2 * Math.PI * 1100 * t);
+    } else if (kind === 'archive') {
+      // M39a: the branch archive at night: a hushed room tone and a far ventilation sigh.
+      v = 0.1 * lp2 * (0.85 + 0.15 * cyc(1)) + 0.008 * Math.sin(2 * Math.PI * 55 * t);
     } else if (kind === 'night-yard') {
       const chirp = (t * 3) % 1;
       v += 0.015 * (chirp < 0.08 ? 1 : 0) * Math.sin(2 * Math.PI * 4200 * t);

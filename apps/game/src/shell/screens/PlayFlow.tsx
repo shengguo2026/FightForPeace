@@ -46,13 +46,14 @@ import {
   type StoryState,
   campaignList,
   campaignStage,
-  S6_F01,
+  S7_F01,
   S6_LEVERAGE_RETAINED,
   S6_MORNING_OF_RENEWAL,
 } from '@ffp/platform';
-import { stage6Preview } from '../../media/director';
+import { plannedPreview } from '../../media/director';
 import { MissionTitleLoop } from './MissionLoop';
 import { Stage6Briefing } from './Stage6Briefing';
+import { Stage7Briefing } from './Stage7Briefing';
 import { VanishingSurveyBriefing } from './VanishingSurveyBriefing';
 import { RoadBetweenBriefing } from './RoadBetweenBriefing';
 import { readyStill } from '../stageScreens';
@@ -258,6 +259,26 @@ export function StageScreen({ shell }: { shell: Shell }) {
   return <StoryStageScreen shell={shell} />;
 }
 
+/**
+ * M39a (lesson AP8): what the stage select shows for a planned stage (one the data lists with
+ * `status: planned`, which cannot launch yet): its title loop, the picture behind it with video
+ * off, the briefing preview and the text prefix of its notes (`<code>.planned`,
+ * `<code>.planned.note`, `<code>.preview`). Stage 6 was planned until M36e.
+ */
+const PLANNED_STAGES: Readonly<
+  Record<
+    string,
+    {
+      code: string;
+      loop: typeof S7_F01;
+      bg: string;
+      Briefing: (p: { onClose?: () => void }) => preact.JSX.Element;
+    }
+  >
+> = {
+  stage7: { code: 's7', loop: S7_F01, bg: 's7-title-loop', Briefing: Stage7Briefing },
+};
+
 function StoryStageScreen({ shell }: { shell: Shell }) {
   void locale.value;
   const pick = shell.stagePick.value;
@@ -277,24 +298,34 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
   }, [pick.stage, open.join()]);
   // M36a: a planned stage shows with its title loop and briefing preview but cannot launch.
   // M36e: Stage 6 launches; its stage select shows the KEYART-S6-TITLE key art.
+  // M39a (lesson AP8): every planned stage names its loop, picture and briefing in PLANNED_STAGES.
+  const plannedDef =
+    campaignStage(pick.stage)?.status === 'planned' ? PLANNED_STAGES[pick.stage] : undefined;
   const planned = campaignStage(pick.stage)?.status === 'planned';
   const s6 = pick.stage === 'stage6';
-  const preview = planned && stage6Preview.value;
+  const preview = planned && plannedPreview.value;
   useLayoutEffect(() => {
-    if (!planned) stage6Preview.value = false;
+    if (!planned) plannedPreview.value = false;
     return () => {
-      stage6Preview.value = false;
+      plannedPreview.value = false;
     };
   }, [planned]);
+  const Briefing = plannedDef?.Briefing;
   return (
     <Screen
-      bg={ART(s6 ? 'keyart-s6' : planned ? 's6-title-loop' : 's1-intro-01')}
+      bg={ART(s6 ? 'keyart-s6' : plannedDef ? plannedDef.bg : 's1-intro-01')}
       dim
       align="start"
       testId="stage-select"
     >
-      {planned ? <MissionTitleLoop shell={shell} loop={S6_F01} testId="s6-f01-loop" /> : null}
-      {preview ? <Stage6Briefing onClose={() => (stage6Preview.value = false)} /> : null}
+      {plannedDef ? (
+        <MissionTitleLoop
+          shell={shell}
+          loop={plannedDef.loop}
+          testId={`${plannedDef.code}-f01-loop`}
+        />
+      ) : null}
+      {preview && Briefing ? <Briefing onClose={() => (plannedPreview.value = false)} /> : null}
       <Panel style={{ width: '640px' }}>
         <h1 class="ffp-title">{t('play.stageTitle')}</h1>
         <Choice
@@ -321,14 +352,16 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
         {planned ? (
           <>
             <p class="ffp-hint" data-testid="stage-planned">
-              {t('s6.planned' as TextId)}
+              {t(`${plannedDef?.code ?? 's6'}.planned` as TextId)}
             </p>
-            <p class="ffp-hint">{t('s6.planned.note' as TextId)}</p>
-            <Button
-              label={t('s6.preview' as TextId)}
-              onPress={() => (stage6Preview.value = true)}
-              testId="s6-preview"
-            />
+            <p class="ffp-hint">{t(`${plannedDef?.code ?? 's6'}.planned.note` as TextId)}</p>
+            {plannedDef ? (
+              <Button
+                label={t(`${plannedDef.code}.preview` as TextId)}
+                onPress={() => (plannedPreview.value = true)}
+                testId={`${plannedDef.code}-preview`}
+              />
+            ) : null}
           </>
         ) : (
           <p class="ffp-hint">{t('play.continues', { n: continues })}</p>
