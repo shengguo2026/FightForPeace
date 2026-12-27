@@ -434,6 +434,10 @@ Run this for Stage 4 onwards, each Curated Mission and every other mode. Stage 4
 
 27. Every prompt with a weapon, a fight move, a uniformed team or a custody pose has passed the **refusal check** (lesson AE1): no "Movement character" sentence, no attack verbs (bash, strike, burst, aim at), plain workwear wording for opposing teams, and each armed hero sheet written as a swap of an approved anchor sheet that is attached. Each such entry already says what to do if Codex refuses it (the Flow fallback).
 
+**Every art import (props, machines and backdrop layers as well as characters)**
+
+28. Every cut-out picture is checked against a **dark** background at 3x zoom before it is merged, not only its alpha, and the import runs the edge check on it: `python3 tools/art/defringe_env.py --check <name>` for props, machines and backdrop mid and foreground layers, and the importer's `defringe` for hero sheets. A light rim found there is cleaned in the same PR (AR4, AS1).
+
 ## N · Found while building the Stage 3 journey (M28)
 
 ### N1 · A scenery surface across the whole floor depth walls off an arena exit
@@ -1352,3 +1356,12 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M38b, Guo 2026-12-27):** every founder sheet made from a Google Flow white-background picture (all weapons and their walks, the rescues, the inspection, horse and motorbike: 190 files) kept a one-pixel light ring where the white had been removed. Alpha was clean (no half-transparent pixels), so no alpha check found it; in play it read as a white border the moment a founder picked up any weapon. Guo also saw Chen Yue standing as tall as Mountain and the handwheel's normals drawn as empty-handed punches.
 - **Fix:** the importer measures the darkest channel of each sheet's outer pixel ring (clean sheets about 20, Flow sheets 110 to 150) and drops that ring and the light pixels of the next one (`defringe`); Chen Yue is fitted to 0.875 of Mountain's idle (`HEIGHT`) and every run to at most 0.97 of the idle (`RUN_MAX`); a founder holding the handwheel shoves with it (`WHEEL_NORMALS`).
 - **Rule:** check a new sheet's edge colour against a dark background, not only its alpha, and look at a hero in play with a weapon, not only empty-handed. Size a new hero against Mountain in the line-up, not only against their own enemy sheet.
+
+## AS · Found after The Medicine Road, Stage 6 and The Vanishing Survey shipped (Guo 2026-12-27)
+
+### AS1 · Props and backdrops carry the white they were cut from too
+
+- **What happened:** after the founder sheets' light ring (AR4), Guo remembered a white border in the M37 environment. A scan of every M37 picture found the 36 backdrop layers clean (their cut edge is the dark outline), but 15 prop and machine sheets (the market stairs, yard railing, tools, crane, lift, cart and their kin) kept a one-to-two-pixel light rim, mostly half transparent. The same scan found it on the Stage 6 props and machines and on the Stage 6 backdrop mid and foreground layers (railings, fences, bike racks), which have no dark outline and do have genuinely white objects. The Medicine Road props, vehicles and backdrop mid and foreground layers have the same rim; Reedwater's props do not. No check looked at edge colour, because AR4's fix lived in one hero importer and the rim on props was soft, not a solid ring.
+- **Caught:** Guo's question on 2026-12-27, confirmed by measuring the outer three pixels of every cut-out (light, low-colour pixels clearly lighter than the picture just inside) and by before-and-after crops over each area's own floor.
+- **Fix:** `tools/art/defringe_env.py` recolours, on the 75 pictures it names (15 M37 props and machines; 17 Stage 6 and 11 Medicine Road props and vehicles; 17 Stage 6 and 15 Medicine Road backdrop mid and foreground layers), every light, low-colour rim pixel (and every small light patch reaching into the rim) that is at least 25 levels lighter than its surroundings with the colour of the nearest pixel inside. Alpha is kept, so the cell boxes and the manifest's sheet data do not change; a white object keeps its colour because its inside is white too. The VFX sheets, the thin pale grass of the Stage 6 service road's and the Medicine Road turnout's foregrounds, and the Medicine Road food sheet (its steam fades into the bowls) are left out on purpose, because recolouring took real colour from them. Each treated asset's provenance says so.
+- **Rule:** a fix found on one kind of picture is checked on every kind cut the same way: hero sheets, enemy sheets, props, machines and backdrop layers (AP8). Edge colour is part of every art review (checklist item 28), and an environment import runs `defringe_env.py --check` on its cut-outs.

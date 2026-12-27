@@ -82,7 +82,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-BEACON-FG.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.beacon.floor": {
@@ -110,7 +111,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-BEACON-MID.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.clinic.far": {
@@ -138,7 +140,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-CLINIC-FG.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.clinic.floor": {
@@ -166,7 +169,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-CLINIC-MID.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.footpath.far": {
@@ -194,7 +198,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-FOOTPATH-FG.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.footpath.floor": {
@@ -222,7 +227,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-FOOTPATH-MID.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.switchbacks.far": {
@@ -250,7 +256,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-SWITCHBACKS-FG.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.switchbacks.floor": {
@@ -278,7 +285,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-SWITCHBACKS-MID.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.tunnel.far": {
@@ -306,7 +314,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-TUNNEL-FG.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.tunnel.floor": {
@@ -334,7 +343,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-TUNNEL-MID.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.turnout.far": {
@@ -390,7 +400,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-TURNOUT-MID.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.viaduct.far": {
@@ -418,7 +429,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-VIADUCT-FG.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.viaduct.floor": {
@@ -446,7 +458,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-VIADUCT-MID.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.yard.far": {
@@ -474,7 +487,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-YARD-FG.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.medicineroad.yard.floor": {
@@ -502,7 +516,8 @@
       },
       "provenance": {
         "source": "environments/medicineroad/ENV-MR-YARD-MID.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.reedwater.craneyard.far": {
@@ -3049,7 +3064,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-APRON-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.apron.floor": {
@@ -3077,7 +3093,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-APRON-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.bridge.far": {
@@ -3105,7 +3122,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-BRIDGE-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.bridge.floor": {
@@ -3133,7 +3151,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-BRIDGE-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.concourse.far": {
@@ -3161,7 +3180,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-CONCOURSE-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.concourse.floor": {
@@ -3189,7 +3209,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-CONCOURSE-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.district.far": {
@@ -3217,7 +3238,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-DISTRICT-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.district.floor": {
@@ -3245,7 +3267,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-DISTRICT-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.perimeter.far": {
@@ -3273,7 +3296,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-PERIMETER-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.perimeter.floor": {
@@ -3301,7 +3325,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-PERIMETER-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.robotbay.far": {
@@ -3329,7 +3354,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-ROBOTBAY-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.robotbay.floor": {
@@ -3357,7 +3383,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-ROBOTBAY-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.serviceroad.far": {
@@ -3413,7 +3440,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-SERVICEROAD-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.solar.far": {
@@ -3441,7 +3469,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-SOLAR-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.solar.floor": {
@@ -3469,7 +3498,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-SOLAR-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.terminal.far": {
@@ -3497,7 +3527,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-TERMINAL-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage6.terminal.floor": {
@@ -3525,7 +3556,8 @@
       },
       "provenance": {
         "source": "environments/stage6/ENV-S6-TERMINAL-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.storm.runoff.far": {
@@ -103640,7 +103672,7 @@
       "provenance": {
         "source": "props/PROP-MR-BARRIERS.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.mr-branch": {
@@ -103692,7 +103724,7 @@
       "provenance": {
         "source": "props/PROP-MR-BRANCH.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.mr-cases": {
@@ -103744,7 +103776,7 @@
       "provenance": {
         "source": "props/PROP-MR-CASES.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.mr-clinic": {
@@ -103796,7 +103828,7 @@
       "provenance": {
         "source": "props/PROP-MR-CLINIC.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.mr-food": {
@@ -103900,7 +103932,7 @@
       "provenance": {
         "source": "props/PROP-MR-FOREST.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.mr-tunnel": {
@@ -103952,7 +103984,7 @@
       "provenance": {
         "source": "props/PROP-MR-TUNNEL.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.mr-vfx": {
@@ -104056,7 +104088,7 @@
       "provenance": {
         "source": "props/PROP-MR-VIADUCT.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.mr-yard": {
@@ -104108,7 +104140,7 @@
       "provenance": {
         "source": "props/PROP-MR-YARD.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.rw-bikes": {
@@ -106836,7 +106868,7 @@
       "provenance": {
         "source": "vehicles/VEH-S6-BIKES.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-brandt-shield": {
@@ -106916,7 +106948,7 @@
       "provenance": {
         "source": "props/PROP-S6-BREAK-A.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-breakb": {
@@ -106968,7 +107000,7 @@
       "provenance": {
         "source": "props/PROP-S6-BREAK-B.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-breakb-pairs": {
@@ -107032,7 +107064,7 @@
       "provenance": {
         "source": "props/PROP-S6-BREAK-B.png",
         "tool": "Google Flow",
-        "edits": "each intact/broken pair split into its own cell by Claude; 75 %"
+        "edits": "each intact/broken pair split into its own cell by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-bridge": {
@@ -107084,7 +107116,7 @@
       "provenance": {
         "source": "props/PROP-S6-BRIDGE.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-cargo": {
@@ -107136,7 +107168,7 @@
       "provenance": {
         "source": "props/PROP-S6-CARGO.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-district": {
@@ -107188,7 +107220,7 @@
       "provenance": {
         "source": "props/PROP-S6-DISTRICT.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-food": {
@@ -107240,7 +107272,7 @@
       "provenance": {
         "source": "props/PROP-S6-FOOD.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-logistics": {
@@ -107292,7 +107324,7 @@
       "provenance": {
         "source": "props/PROP-S6-LOGISTICS.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-robot-vfx": {
@@ -107396,7 +107428,7 @@
       "provenance": {
         "source": "props/PROP-S6-ROBOTBAY.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-solar": {
@@ -107448,7 +107480,7 @@
       "provenance": {
         "source": "props/PROP-S6-SOLAR.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-terminal": {
@@ -107500,7 +107532,7 @@
       "provenance": {
         "source": "props/PROP-S6-TERMINAL.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-throwables": {
@@ -107547,7 +107579,7 @@
       "provenance": {
         "source": "props/PROP-S6-BREAK-A.png, PROP-S6-BREAK-B.png, vehicles/VEH-S6-CART-STATES.png",
         "tool": "Google Flow",
-        "edits": "the throwables lifted out of their broken props by Claude; 75 %"
+        "edits": "the throwables lifted out of their broken props by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s6-vfx": {
@@ -108166,7 +108198,7 @@
       "provenance": {
         "source": "props/PROP-VS-BRANCH.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-break-a": {
@@ -108218,7 +108250,7 @@
       "provenance": {
         "source": "props/PROP-VS-BREAK-A.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-break-b": {
@@ -108270,7 +108302,7 @@
       "provenance": {
         "source": "props/PROP-VS-BREAK-B.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-cableway": {
@@ -108322,7 +108354,7 @@
       "provenance": {
         "source": "props/PROP-VS-CABLEWAY.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-cases": {
@@ -108375,7 +108407,7 @@
       "provenance": {
         "source": "props/PROP-VS-CASES.png",
         "tool": "Codex image generation",
-        "edits": "cut out of the model sheet and keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
+        "edits": "cut out of the model sheet and keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-decoys-a": {
@@ -108481,7 +108513,7 @@
       "provenance": {
         "source": "props/PROP-VS-DECOYS-B.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
+        "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-depot": {
@@ -108533,7 +108565,7 @@
       "provenance": {
         "source": "props/PROP-VS-DEPOT.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-food": {
@@ -108585,7 +108617,7 @@
       "provenance": {
         "source": "props/PROP-VS-FOOD.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-market": {
@@ -108637,7 +108669,7 @@
       "provenance": {
         "source": "props/PROP-VS-MARKET.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-tools": {
@@ -108685,7 +108717,7 @@
       "provenance": {
         "source": "props/PROP-VS-TOOLS.png",
         "tool": "Codex image generation",
-        "edits": "the loose tools and the ring crate cut out of the model sheet and keyed by Claude; 75 %"
+        "edits": "the loose tools and the ring crate cut out of the model sheet and keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-wear-a": {
@@ -108791,7 +108823,7 @@
       "provenance": {
         "source": "props/PROP-VS-CASES-WEAR-A.png, props/PROP-VS-CASES-WEAR-B.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %"
+        "edits": "keyed by Claude; each case fitted to its drawn width (CASE_WIDE); 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.vs-yard": {
@@ -108843,7 +108875,7 @@
       "provenance": {
         "source": "props/PROP-VS-YARD.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.workstaff": {
@@ -111417,7 +111449,7 @@
       "provenance": {
         "source": "vehicles/VEH-MR-BIKES.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.mr-clinic-truck.drive": {
@@ -111501,7 +111533,7 @@
       "provenance": {
         "source": "vehicles/VEH-MR-CLINIC-REAR.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.mr-clinic-truck.states": {
@@ -111543,7 +111575,7 @@
       "provenance": {
         "source": "vehicles/VEH-MR-CLINIC-STATES.png",
         "tool": "Codex image generation",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.rb-truck.move": {
@@ -111669,7 +111701,7 @@
       "provenance": {
         "source": "vehicles/VEH-S6-CART-STATES.png",
         "tool": "Google Flow",
-        "edits": "keyed and fitted by Claude; 75 %"
+        "edits": "keyed and fitted by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.s6-civic.drive": {
@@ -111711,7 +111743,7 @@
       "provenance": {
         "source": "vehicles/VEH-S6-CIVIC-DRIVE.png",
         "tool": "Google Flow",
-        "edits": "keyed and fitted by Claude; 75 %"
+        "edits": "keyed and fitted by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.s6-extract.states": {
@@ -111753,7 +111785,7 @@
       "provenance": {
         "source": "vehicles/VEH-S6-EXTRACT-STATES.png",
         "tool": "Google Flow",
-        "edits": "keyed and fitted by Claude; 75 %"
+        "edits": "keyed and fitted by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.s6-response.drive": {
@@ -111795,7 +111827,7 @@
       "provenance": {
         "source": "vehicles/VEH-S6-RESPONSE-DRIVE.png",
         "tool": "Google Flow",
-        "edits": "keyed and fitted by Claude; 75 %"
+        "edits": "keyed and fitted by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.vs-cart.move": {
@@ -111879,7 +111911,7 @@
       "provenance": {
         "source": "vehicles/VEH-VS-CART-STATES.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.vs-crane": {
@@ -111921,7 +111953,7 @@
       "provenance": {
         "source": "vehicles/VEH-VS-CRANE.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vehicle.vs-lift": {
@@ -111963,7 +111995,7 @@
       "provenance": {
         "source": "vehicles/VEH-VS-LIFT.png",
         "tool": "Google Flow",
-        "edits": "keyed by Claude; 75 %"
+        "edits": "keyed by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "vfx.breaker-team.sheet": {
