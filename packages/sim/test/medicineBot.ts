@@ -21,7 +21,7 @@ const STUCK = new WeakMap<
   { x: number; z: number; still: number; until: number; side: number }[]
 >();
 
-function unstuck(w: World, slot: number, input: FrameInput): FrameInput {
+export function unstuck(w: World, slot: number, input: FrameInput): FrameInput {
   const h = heroOf(w, slot)!;
   let all = STUCK.get(w);
   if (!all) STUCK.set(w, (all = []));
@@ -39,7 +39,7 @@ function unstuck(w: World, slot: number, input: FrameInput): FrameInput {
   return input;
 }
 
-function walk(w: World, slot: number, x: number, z: number, near = 40): FrameInput | null {
+export function walk(w: World, slot: number, x: number, z: number, near = 40): FrameInput | null {
   const r = walkInner(w, slot, x, z, near);
   return r ? unstuck(w, slot, r) : null;
 }
@@ -60,7 +60,7 @@ function walkInner(w: World, slot: number, x: number, z: number, near: number): 
   };
 }
 
-function press(w: World, slot: number): FrameInput {
+export function press(w: World, slot: number): FrameInput {
   const h = heroOf(w, slot)!;
   const ready = h.state === MoveState.Idle || h.state === MoveState.Walk;
   return {

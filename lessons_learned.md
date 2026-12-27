@@ -1398,3 +1398,21 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** only an enemy still in the fight makes a backstep (`nearestEnemy(..., fighting)` skips knocked-out and non-combatant bodies). The dash test covers it. Every bot journey still finishes; the bots' balance and path snapshots (m14, m23, m29, m35c) were re-recorded, because any change to a bot's dashes reshuffles their runs.
 - **Rule:** a rule keyed on "the nearest enemy" says which enemies count. Before changing movement, run the bot journeys (m30, m37d), not only the golden replays.
 
+
+### AT6 · A morale flee is not a getaway until the body reaches the edge
+
+- **What happened (M38d):** the racket's morale rule turns a beaten member to flee at once, and the first Chronicle record counted every flee start as *Fled*. A whole room of members who were about to sit down for custody cost Conduct points before anyone had left the road.
+- **Fix:** *Fled* is written only when a fleeing body is within `RB.fledEdge` (60 px) of the room's bounds (`shared/m38.ts`); the M38c test walks a fleeing member to the edge before it counts.
+- **Rule:** a record line that punishes escape reads where the body is, not the state it entered.
+
+### AT7 · A stage room inherits the Lab room's end conditions unless it says otherwise
+
+- **What happened (M38d):** the Chronicle's rooms reuse the M38c convoy, where reaching the last anchor delivers every crate. In a stage that would deliver the crates in the first room of three.
+- **Fix:** `arena.road.depot` (default true for the Lab) says which room is the depot; only *Hold the Lantern Post* has it in the Chronicle, and the exit test of each room (`roadExitShut`) asks for the truck at its last stop, no crate off the truck and the rocks cleared, with the reason drawn at the exit (lesson AP5).
+- **Rule:** when a Lab mechanic moves into a multi-room stage, list each of its end conditions and decide per room which ones fire.
+
+### AT8 · "Did it move since the last draw?" is wrong on a fast screen
+
+- **What happened (M38d, Guo 2026-12-27):** the traveller groups chose between the walk sheet and a standing cell by comparing their place with the last draw. On Guo's high-refresh screen the view draws two or three times per simulation frame, so every second draw saw no movement: the groups flashed between walking and standing and their legs froze.
+- **Fix:** `M38View.standing` keys each group by index and calls it standing only after it kept its place for 8 simulation frames (`STILL`).
+- **Rule:** a view that infers motion compares simulation frames, never draw calls, and gives the state a few frames of hold.

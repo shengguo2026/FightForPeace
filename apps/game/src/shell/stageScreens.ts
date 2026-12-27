@@ -41,7 +41,7 @@ export const STAGE_BRIEF_MUSIC: Readonly<Record<string, { cue: string; state: st
   // it its stage file (Guo 2026-12-24: the Get Ready screen played the village music).
   'curated.vanishing-survey': VS_BRIEF,
   vanishingsurvey: VS_BRIEF,
-  // M38a: the Chronicle has no stage file until M38d.
+  // M38a: the Chronicle page (its package id) and, from M38d, its stage file.
   'chronicle.road-between': RB_BRIEF,
   roadbetween: RB_BRIEF,
 };
@@ -76,6 +76,9 @@ export function readyStill(stage: string | null, lin: boolean): string {
     // M37d: the depot office before dawn (VS-BRIEF).
     case 'vanishingsurvey':
       return 'vs-brief';
+    // M38d: the tea-stall table with the blank map (RB-BRIEF).
+    case 'roadbetween':
+      return 'rb-brief';
     case 'stage1':
       return 's1-intro-06';
     default:

@@ -41,9 +41,9 @@ const en = M38_EN as Record<string, string>;
 const shotIds = (shots: readonly { id: string }[]) => shots.map((s) => s.id.split('.').pop());
 
 describe('M38a the Chronicle page (decision 8)', () => {
-  test('the Chronicle is still planned (M38d launches it) and keeps the fixed trio', () => {
+  test('the Chronicle is available (M38d launches it) and keeps the fixed trio', () => {
     const m = missionPackage(ROAD_BETWEEN_ID)!;
-    expect(m.status).toBe('planned');
+    expect(m.status).toBe('available');
     expect(m.heroes).toMatchObject({
       rule: 'fixed',
       list: [...RB_HEROES],

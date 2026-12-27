@@ -1,10 +1,10 @@
 {
-  "game": "0.38.2",
+  "game": "0.38.3",
   "release": "Release 2: Stages 1-5, Storm over Qinglan, No Escape at Reedwater and The Medicine Road",
-  "rulesVersion": "m38c",
+  "rulesVersion": "m38d",
   "stateFormat": 19,
   "netProtocol": 4,
-  "rulesHash": 1645743550,
+  "rulesHash": 4062442352,
   "contentHash": 2479226006,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
@@ -33,6 +33,7 @@
     "pursuit-fire": 746955087,
     "pursuit-mountain-wind": 3885581456,
     "reedwater-mission": 1196465737,
+    "road-between-chronicle": 435948081,
     "specials-grabs": 3229184213,
     "stage-rescue": 1936984782,
     "stage2-journey": 2742343020,

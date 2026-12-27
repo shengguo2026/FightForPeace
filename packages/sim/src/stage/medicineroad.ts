@@ -81,7 +81,10 @@ const secs = (frames: number) => Math.trunc(frames / 60);
 
 /** Does a stage keep the Medicine Road record (an arena beat with the clinic truck)? */
 export function keepsMedicine(def: StageDef): boolean {
-  return def.beats.some((b) => b.arena >= 0 && !!ARENAS[b.arena]?.convoy);
+  // M38d: The Road Between's caravan (`convoy.road`) keeps its own record.
+  return def.beats.some(
+    (b) => b.arena >= 0 && !!ARENAS[b.arena]?.convoy && !ARENAS[b.arena]!.convoy!.road,
+  );
 }
 
 /** Clearance holds of a beat's arena (the obstructions it adds to the route, in order). */

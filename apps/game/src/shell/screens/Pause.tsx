@@ -277,6 +277,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
                 if (stage?.id === 'stage6') shell.guideChapter.value = 'infrastructure';
                 // M37d: a Vanishing Survey run opens it on Survey Recovery Operations.
                 if (stage?.id === 'vanishingsurvey') shell.guideChapter.value = 'survey';
+                // M38d: a Road Between run opens it on the Wayfarer Watch.
+                if (stage?.id === 'roadbetween') shell.guideChapter.value = 'wayfarer';
                 shell.go('guide');
               })
             : null}

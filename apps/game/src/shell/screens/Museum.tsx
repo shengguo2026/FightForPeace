@@ -35,6 +35,8 @@ import {
   STAGE6_CHAPTERS,
   VANISHING_SURVEY_CHAPTERS,
   VANISHING_SURVEY_MUSIC,
+  ROAD_BETWEEN_CHAPTERS,
+  ROAD_BETWEEN_MUSIC,
 } from '@ffp/platform';
 import { Cinematic } from '../../media/Cinematic';
 import { audio } from '../../media/audio';
@@ -58,6 +60,7 @@ const SCORE = [
   ...MEDICINE_ROAD_MUSIC,
   ...ACADEMY_MUSIC,
   ...VANISHING_SURVEY_MUSIC,
+  ...ROAD_BETWEEN_MUSIC,
 ];
 
 /** The localized name of a Museum entry. */
@@ -82,6 +85,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(ACADEMY_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE6_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(VANISHING_SURVEY_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(ROAD_BETWEEN_CHAPTERS.map((c) => [c.id, c])),
   [S5_F01.id]: S5_F01,
 };
 
@@ -356,6 +360,13 @@ function EntryDetail({
               {shell.active.value?.progress.achievements[PEOPLE_AND_PROOF] !== undefined
                 ? t('m31c.tokenComplete')
                 : t('m31c.tokenPartial')}
+            </p>
+          ) : null}
+          {e.id === 'collection.road-guardian-token' &&
+          shell.active.value?.progress.achievements['ach.road-between.clear'] !== undefined ? (
+            // M38d (Road Between §13): the token's new commentary after the Chronicle.
+            <p class="ffp-hint" data-testid="museum-token-road-between">
+              {t('m38d.tokenCommentary' as TextId)}
             </p>
           ) : null}
         </>

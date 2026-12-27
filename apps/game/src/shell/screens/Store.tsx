@@ -289,6 +289,9 @@ const OUTFIT_ART: ReadonlySet<string> = new Set(
       `${h}.infrastructure-response`,
       `${h}.renewal-festival`,
     ]),
+    // M38d: Kael's two Coming-soon alternatives (HERO-KAEL-OUTFIT-S4-*).
+    'kael.road-guard',
+    'kael.chosen-road',
   ].map((o) => `store.wardrobe.${o}`),
 );
 

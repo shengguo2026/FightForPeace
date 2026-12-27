@@ -155370,7 +155370,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "x": 2300,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     },
     "convoy": {
       "anchors": [
@@ -155471,7 +155472,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "x": 2300,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     },
     "convoy": {
       "anchors": [
@@ -155648,7 +155650,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "x": 1500,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     }
   },
   {
@@ -155766,7 +155769,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "x": 2400,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     },
     "convoy": {
       "anchors": [
@@ -155891,7 +155895,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "travellers": [],
       "x": 600,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     }
   },
   {
@@ -155943,7 +155948,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "x": 1200,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     }
   },
   {
@@ -156149,7 +156155,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "x": 600,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     },
     "convoy": {
       "anchors": [
@@ -156277,7 +156284,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "x": 1400,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     }
   },
   {
@@ -156349,8 +156357,1574 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       ],
       "x": 1400,
       "z": 760,
-      "truck": 0
+      "truck": 0,
+      "depot": true
     }
+  },
+  {
+    "id": "rb-fee-at-dawn",
+    "name": "The Fee at Dawn",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "passtout",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "whistle",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 2700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "barley-cake",
+          "x": 500,
+          "z": 960
+        },
+        {
+          "weapon": "barley-cake",
+          "x": 600,
+          "z": 960,
+          "coop": true
+        },
+        {
+          "weapon": "ginger-jujube-tea",
+          "x": 2200,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 400,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "passtout",
+          "kind": "mallet",
+          "x": 1600,
+          "z": 790,
+          "tell": 180,
+          "start": 480,
+          "cooldown": 420,
+          "kits": [
+            "passtout"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 700,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rb-chen",
+      "medicHero": "chen-yue"
+    },
+    "road": {
+      "travellers": [
+        "group.granny-hu",
+        "group.lu-family",
+        "group.wen-jia",
+        "group.old-kang"
+      ],
+      "x": 600,
+      "z": 760,
+      "truck": 0,
+      "depot": false
+    },
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1100,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 3300,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.6,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        }
+      ],
+      "start": 120,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "crate.seed-1",
+        "crate.seed-2",
+        "crate.seed-3",
+        "crate.seed-4",
+        "crate.cracked"
+      ],
+      "driver": false,
+      "road": true
+    },
+    "recovery": {
+      "x": 3500,
+      "z": 900
+    }
+  },
+  {
+    "id": "rb-scattered-crates",
+    "name": "Scattered Crates",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cratelifter",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "staffguide",
+            "x": 2700,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cratelifter",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "cratelifter",
+            "x": 2900,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "ginger-jujube-tea",
+          "x": 1900,
+          "z": 960
+        },
+        {
+          "weapon": "walnut-brittle",
+          "x": 2000,
+          "z": 960,
+          "coop": true
+        },
+        {
+          "weapon": "barley-cake",
+          "x": 3000,
+          "z": 960,
+          "max": 1
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2400,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "cratelifter",
+          "kind": "snatch",
+          "x": 1060,
+          "z": 790,
+          "tell": 180,
+          "start": 300,
+          "cooldown": 480,
+          "kits": [
+            "cratelifter"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 700,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rb-chen",
+      "medicHero": "chen-yue"
+    },
+    "road": {
+      "travellers": [
+        "group.granny-hu",
+        "group.lu-family",
+        "group.wen-jia",
+        "group.old-kang"
+      ],
+      "x": 600,
+      "z": 760,
+      "truck": 0,
+      "depot": false
+    },
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1100,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 3800,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.6,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        }
+      ],
+      "start": 120,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "crate.seed-1",
+        "crate.seed-2",
+        "crate.seed-3",
+        "crate.seed-4",
+        "crate.cracked"
+      ],
+      "driver": false,
+      "road": true
+    },
+    "recovery": {
+      "x": 4000,
+      "z": 900
+    }
+  },
+  {
+    "id": "rb-rockfall-detour",
+    "name": "Rockfall Detour",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "staffguide",
+            "x": 2800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 3100,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "staffguide",
+            "x": 3300,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 3000,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "walnut-brittle",
+          "x": 1700,
+          "z": 960
+        },
+        {
+          "weapon": "caravan-rice-parcel",
+          "x": 3100,
+          "z": 960,
+          "max": 2
+        },
+        {
+          "weapon": "caravan-rice-parcel",
+          "x": 3200,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3300,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "staffguide",
+          "kind": "mallet",
+          "x": 1600,
+          "z": 790,
+          "tell": 180,
+          "start": 600,
+          "cooldown": 480,
+          "kits": [
+            "staffguide"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 700,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rb-chen",
+      "medicHero": "chen-yue"
+    },
+    "road": {
+      "travellers": [
+        "group.granny-hu",
+        "group.lu-family",
+        "group.wen-jia",
+        "group.old-kang"
+      ],
+      "x": 600,
+      "z": 760,
+      "truck": 0,
+      "depot": false
+    },
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1100,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 3800,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.6,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": "gorge-rocks"
+        }
+      ],
+      "start": 120,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "crate.seed-1",
+        "crate.seed-2",
+        "crate.seed-3",
+        "crate.seed-4",
+        "crate.cracked"
+      ],
+      "driver": false,
+      "road": true
+    },
+    "holds": [
+      {
+        "kind": "clear",
+        "id": "gorge-rocks",
+        "x": 2400,
+        "z": 860,
+        "need": 180,
+        "segments": 1,
+        "fallback": {
+          "x": 2150,
+          "z": 790,
+          "need": 300
+        }
+      }
+    ],
+    "recovery": {
+      "x": 4000,
+      "z": 900
+    }
+  },
+  {
+    "id": "rb-old-arch-bridge",
+    "name": "The Old Arch Bridge",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "passtout",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "staffguide",
+            "x": 2800,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 2700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cratelifter",
+            "x": 3400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "whistle",
+            "x": 3700,
+            "z": 900,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "staffguide",
+            "x": 3600,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "barley-cake",
+          "x": 1500,
+          "z": 960
+        },
+        {
+          "weapon": "ginger-jujube-tea",
+          "x": 2600,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "passtout",
+          "kind": "mallet",
+          "x": 1600,
+          "z": 790,
+          "tell": 180,
+          "start": 480,
+          "cooldown": 480,
+          "kits": [
+            "passtout",
+            "staffguide"
+          ]
+        },
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "cratelifter",
+          "kind": "snatch",
+          "x": 1060,
+          "z": 790,
+          "tell": 180,
+          "start": 900,
+          "cooldown": 600,
+          "kits": [
+            "cratelifter"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 700,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rb-chen",
+      "medicHero": "chen-yue"
+    },
+    "road": {
+      "travellers": [
+        "group.granny-hu",
+        "group.lu-family",
+        "group.wen-jia",
+        "group.old-kang"
+      ],
+      "x": 600,
+      "z": 760,
+      "truck": 0,
+      "depot": false
+    },
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1100,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 3800,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.6,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        }
+      ],
+      "start": 120,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "crate.seed-1",
+        "crate.seed-2",
+        "crate.seed-3",
+        "crate.seed-4",
+        "crate.cracked"
+      ],
+      "driver": false,
+      "road": true
+    },
+    "recovery": {
+      "x": 4000,
+      "z": 900
+    }
+  },
+  {
+    "id": "rb-returned-fees",
+    "name": "The Returned Fees",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "staffguide",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 2500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "whistle",
+            "x": 2700,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "walnut-brittle",
+          "x": 900,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1800,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 2800,
+          "z": 700,
+          "hw": 60,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 2
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 700,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rb-chen",
+      "medicHero": "chen-yue"
+    },
+    "road": {
+      "travellers": [],
+      "x": 600,
+      "z": 760,
+      "truck": 0,
+      "depot": false
+    },
+    "holds": [
+      {
+        "kind": "beacon",
+        "id": "cache-chest",
+        "x": 2300,
+        "z": 860,
+        "need": 180,
+        "segments": 1,
+        "fallback": null
+      }
+    ]
+  },
+  {
+    "id": "rb-shelter-ambush",
+    "name": "Shelter Ambush",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "passtout",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cratelifter",
+            "x": 2700,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "staffguide",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "whistle",
+            "x": 3300,
+            "z": 900,
+            "minDifficulty": 2,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 2900,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "caravan-rice-parcel",
+          "x": 1500,
+          "z": 960
+        },
+        {
+          "weapon": "barley-cake",
+          "x": 1600,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2600,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 130,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "medcase": true,
+          "role": "cratelifter",
+          "kind": "snatch",
+          "x": 1060,
+          "z": 790,
+          "tell": 180,
+          "start": 600,
+          "cooldown": 600,
+          "kits": [
+            "cratelifter"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 700,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rb-chen",
+      "medicHero": "chen-yue"
+    },
+    "road": {
+      "travellers": [
+        "group.granny-hu",
+        "group.lu-family",
+        "group.wen-jia",
+        "group.old-kang"
+      ],
+      "x": 600,
+      "z": 760,
+      "truck": 0,
+      "depot": false
+    },
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1100,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 3800,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.6,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        }
+      ],
+      "start": 120,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "crate.seed-1",
+        "crate.seed-2",
+        "crate.seed-3",
+        "crate.seed-4",
+        "crate.cracked"
+      ],
+      "driver": false,
+      "road": true
+    },
+    "recovery": {
+      "x": 4000,
+      "z": 900
+    }
+  },
+  {
+    "id": "rb-lantern-post",
+    "name": "Hold the Lantern Post",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 5280,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "passtout",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "staffguide",
+            "x": 2600,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 2500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "whistle",
+            "x": 4300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cratelifter",
+            "x": 4500,
+            "z": 940,
+            "minDifficulty": 1,
+            "coop": false
+          },
+          {
+            "kit": "staffguide",
+            "x": 4600,
+            "z": 820,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "staffguide",
+            "x": 4400,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "ginger-jujube-tea",
+          "x": 2000,
+          "z": 960
+        },
+        {
+          "weapon": "walnut-brittle",
+          "x": 3600,
+          "z": 960
+        },
+        {
+          "weapon": "caravan-rice-parcel",
+          "x": 3700,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3300,
+          "z": 700,
+          "hw": 60,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": {
+      "units": [],
+      "cases": [],
+      "channels": [
+        {
+          "unit": false,
+          "target": -1,
+          "vehicle": true,
+          "role": "passtout",
+          "kind": "mallet",
+          "x": 1600,
+          "z": 790,
+          "tell": 180,
+          "start": 600,
+          "cooldown": 480,
+          "kits": [
+            "passtout",
+            "staffguide"
+          ]
+        }
+      ]
+    },
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 700,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rb-chen",
+      "medicHero": "chen-yue"
+    },
+    "road": {
+      "travellers": [
+        "group.granny-hu",
+        "group.lu-family",
+        "group.wen-jia",
+        "group.old-kang"
+      ],
+      "x": 600,
+      "z": 760,
+      "truck": 0,
+      "depot": true
+    },
+    "convoy": {
+      "anchors": [
+        {
+          "x": 1100,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 2900,
+          "z": 730,
+          "secure": true
+        },
+        {
+          "x": 4800,
+          "z": 730,
+          "secure": true
+        }
+      ],
+      "legs": [
+        {
+          "speed": 1.6,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        },
+        {
+          "speed": 1.6,
+          "regroup": 900,
+          "zone": 600,
+          "obstruction": ""
+        }
+      ],
+      "start": 120,
+      "repairs": [
+        {
+          "id": "wheel",
+          "dx": -220,
+          "need": 240
+        }
+      ],
+      "hatch": -40,
+      "cases": [
+        "crate.seed-1",
+        "crate.seed-2",
+        "crate.seed-3",
+        "crate.seed-4",
+        "crate.cracked"
+      ],
+      "driver": false,
+      "road": true
+    },
+    "recovery": {
+      "x": 5000,
+      "z": 900
+    }
+  },
+  {
+    "id": "rb-pass-gate",
+    "name": "The Pass Gate",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "renqiao",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "caravan-rice-parcel",
+          "x": 800,
+          "z": 960
+        },
+        {
+          "weapon": "caravan-rice-parcel",
+          "x": 900,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "rb-chen",
+      "medicHero": "chen-yue"
+    },
+    "road": {
+      "travellers": [],
+      "x": 600,
+      "z": 760,
+      "truck": 0,
+      "depot": false
+    }
+  },
+  {
+    "id": "rb-drill-chosen-road",
+    "name": "Drill: Kael's Chosen Road",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 900,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "passtout",
+            "x": 1800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "passtout",
+            "x": 2100,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "roadbetween.fee-at-dawn",
+    "name": "The Fee at Dawn",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "roadbetween.scattered-crates",
+    "name": "Scattered Crates",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "roadbetween.rockfall-detour",
+    "name": "Rockfall Detour",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "roadbetween.old-arch-bridge",
+    "name": "The Old Arch Bridge",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "roadbetween.returned-fees",
+    "name": "The Returned Fees",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "roadbetween.shelter-ambush",
+    "name": "Shelter Ambush",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4320,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "roadbetween.lantern-post",
+    "name": "Hold the Lantern Post",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5280,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "roadbetween.pass-gate",
+    "name": "The Pass Gate",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -162281,6 +163855,363 @@ export const STAGE_DATA: readonly StageDef[] = [
       "STEADYRIDE",
       "SAFEPASSAGE"
     ]
+  },
+  {
+    "id": "roadbetween",
+    "name": "The Road Between",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "kael",
+      "soren",
+      "chen-yue"
+    ],
+    "guests": [],
+    "timePar": [
+      1140,
+      1440,
+      1680
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "caravan",
+          "measure": "caravan",
+          "weight": 40,
+          "allowance": 3
+        },
+        {
+          "id": "travellers",
+          "measure": "travellers",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "conduct",
+          "measure": "conduct",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "efficiency",
+          "measure": "efficiency",
+          "weight": 10,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": []
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 1500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [
+      {
+        "id": "fee-at-dawn",
+        "name": "The Fee at Dawn",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the road out of the camp and keep the truck rolling",
+        "base": 441,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 432,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "scattered-crates",
+        "name": "Scattered Crates",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 4320,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop the Crate Lifters and load every crate again",
+        "base": 442,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 433,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          2
+        ]
+      },
+      {
+        "id": "rockfall-detour",
+        "name": "Rockfall Detour",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 4320,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the rocks off the road",
+        "base": 443,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 434,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          3
+        ]
+      },
+      {
+        "id": "old-arch-bridge",
+        "name": "The Old Arch Bridge",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 4320,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Bring the caravan over the bridge approach",
+        "base": 444,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 435,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": "returned-fees",
+        "name": "The Returned Fees",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Open the cache and take the fees back to Old Tan",
+        "base": 445,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 436,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": {
+          "id": "returned-fees",
+          "name": "The Returned Fees",
+          "artifact": "returned-fees",
+          "artifactName": "The Returned Fees",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          5
+        ]
+      },
+      {
+        "id": "shelter-ambush",
+        "name": "Shelter Ambush",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4320,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Keep the travellers with the truck at the shelter",
+        "base": 446,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 437,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          6
+        ]
+      },
+      {
+        "id": "lantern-post",
+        "name": "Hold the Lantern Post",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 5280,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Bring the caravan to the waystation",
+        "base": 447,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 438,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          7
+        ]
+      },
+      {
+        "id": "pass-gate",
+        "name": "The Pass Gate",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Take Ren Qiao into custody alive",
+        "base": 448,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 1300,
+          "z": 860,
+          "text": "The Council officer takes Ren Qiao down the pass."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 439,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": []
+      }
+    ],
+    "epilogue": [],
+    "branchBonus": 5,
+    "notApplicable": [
+      "STEADYRIDE"
+    ]
   }
 ];
 
@@ -163122,6 +165053,38 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "price": 800,
       "band": "medium",
       "reveal": "story.stage6.price-of-leverage",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.kael.road-guard",
+      "group": "wardrobe",
+      "hero": "kael",
+      "kind": "outfit",
+      "action": null,
+      "name": "Road Guard",
+      "tint": "#5d6e7a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "chronicle.road-between",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.kael.chosen-road",
+      "group": "wardrobe",
+      "hero": "kael",
+      "kind": "outfit",
+      "action": null,
+      "name": "Chosen Road",
+      "tint": "#3f6b4c",
+      "price": 800,
+      "band": "medium",
+      "reveal": "chronicle.road-between",
       "revealStage": null,
       "requires": null,
       "mastery": 0,
@@ -165702,6 +167665,126 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "rank": null,
         "difficulty": null,
         "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.road-between.clear",
+      "group": "story",
+      "name": "The Road Between",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "clear",
+        "content": "chronicle.road-between",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.road-between.returned-fees",
+      "group": "discovery",
+      "name": "The Returned Fees",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "branch",
+        "content": "chronicle.road-between",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "returned-fees",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.road-between.clean-hands",
+      "group": "stageMastery",
+      "name": "Clean Hands",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "cleanHands",
+        "content": "chronicle.road-between",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.road-between.three-together",
+      "group": "heroMastery",
+      "name": "Three Who Walk Together",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "rule": {
+        "kind": "heroes",
+        "content": "chronicle.road-between",
+        "rank": null,
+        "difficulty": null,
+        "count": 3,
         "stat": null,
         "min": 1,
         "coop": false,
@@ -168828,6 +170911,59 @@ export const PROGRESSION_DATA: ProgressionDef = {
       ]
     },
     {
+      "id": "academy.road-between-after",
+      "name": "Kael's Chosen Road",
+      "credits": false,
+      "guestOnly": false,
+      "opens": {
+        "cleared": "chronicle.road-between"
+      },
+      "lessons": [
+        {
+          "id": "academy.road-between.chosen-road",
+          "course": "specialization",
+          "name": "Kael's Chosen Road",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 100,
+          "hero": "kael",
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "rb-drill-chosen-road"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "ultimate"
+          ],
+          "trial": {
+            "goals": [
+              "ultimate"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "ultimate"
+            ],
+            "count": 1,
+            "frames": 3600
+          }
+        }
+      ]
+    },
+    {
       "id": "academy.lin-lan",
       "name": "Lin Lan: the circle",
       "credits": true,
@@ -170594,6 +172730,83 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "kind": "mission",
         "branch": null,
         "mission": "curated.vanishing-survey"
+      }
+    },
+    {
+      "id": "collection.road-between-logbook",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "rb-logbook",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "chronicle.road-between"
+      }
+    },
+    {
+      "id": "collection.road-between-staff",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "rb-staff",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "chronicle.road-between"
+      }
+    },
+    {
+      "id": "collection.road-between-pouches",
+      "section": "collection",
+      "stage": "stage6",
+      "asset": "rb-pouches",
+      "unlock": {
+        "kind": "mission",
+        "branch": "returned-fees",
+        "mission": "chronicle.road-between"
+      }
+    },
+    {
+      "id": "cinema.road-between.first-contract",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.road-between.first-contract",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "chronicle.road-between"
+      }
+    },
+    {
+      "id": "cinema.road-between.nothing-taken",
+      "section": "cinema",
+      "stage": "stage6",
+      "asset": "cine.road-between.nothing-taken",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "chronicle.road-between"
+      }
+    },
+    {
+      "id": "music.road-between.first-contract",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.road-between.first-contract:intro",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "chronicle.road-between"
+      }
+    },
+    {
+      "id": "music.road-between.pass-keeper",
+      "section": "music",
+      "stage": "stage6",
+      "asset": "mus.road-between.pass-keeper:toll",
+      "unlock": {
+        "kind": "mission",
+        "branch": null,
+        "mission": "chronicle.road-between"
       }
     },
     {
@@ -178217,10 +180430,10 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M38",
+      "status": "available",
+      "milestone": null,
       "arena": null,
-      "stage": null,
+      "stage": "roadbetween",
       "rules": null,
       "lab": false
     },
@@ -178288,11 +180501,11 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M38",
+      "status": "available",
+      "milestone": null,
       "arena": null,
-      "stage": null,
-      "rules": null,
+      "stage": "roadbetween",
+      "rules": "remix",
       "lab": false
     },
     {

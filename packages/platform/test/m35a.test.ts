@@ -154,6 +154,8 @@ describe('No Credits (AC-6, review 24 check 5)', () => {
       // M37d: the Survey Recovery Drill pays none either (Vanishing Survey §26).
       'academy.vanishing-survey',
       'academy.vanishing-survey-after',
+      // M38d: Kael's Chosen Road after the Chronicle pays none either.
+      'academy.road-between-after',
     ];
     for (const r of ROUTES) expect(paysCredits(r), r.id).toBe(!unpaid.includes(r.id));
     const route = ROUTES.find((r) => r.id === 'academy.first-steps')!;

@@ -34,7 +34,13 @@ import { face, walkTo } from '../enemies/ai';
 import { spawnEnemy } from '../enemies/boss';
 import { armOnSpawn, dropHeld, variantKit } from '../enemies/stage2';
 import { ENEMIES } from '../combat/roster';
-import { RB_TRAVELLERS, RbCrateState, RbTruck } from '../objectives/rbledger';
+import {
+  RB_TRAVELLERS,
+  RbCrateState,
+  RbTruck,
+  type RbRecord,
+  copyRbRecord,
+} from '../objectives/rbledger';
 import { convoyOf } from '../objectives/convoy';
 import { CustodyState, custodyRecord, restraining } from './m33state';
 import { gangRole } from './m34gang';
@@ -80,6 +86,8 @@ export const RB = {
   jar: 40,
   /** How far behind her the staff lands. */
   staffBack: 170,
+  /** M38d: a fleeing racket member this close to the edge has fled (`fled`). */
+  fledEdge: 60,
 } as const;
 
 /** The racket's roles (record sources) and who may shove a group. */
@@ -106,7 +114,7 @@ export function usesM38(world: World): boolean {
   );
 }
 
-const NO_ROAD = { travellers: [] as readonly string[], x: 600, z: 760, truck: 0 };
+const NO_ROAD = { travellers: [] as readonly string[], x: 600, z: 760, truck: 0, depot: true };
 
 /** The racket role of an enemy ('' for anyone else). */
 export function rbRole(f: Fighter): string {
@@ -137,16 +145,20 @@ function travellerGoal(world: World, order: number): { x: number; z: number } {
   return { x: Math.max(world.bounds.minX + fx(40), Math.min(world.bounds.maxX - fx(40), x)), z };
 }
 
-/** Arena setup: the record, its starting truck condition and the room's traveller groups. */
-export function setupM38(world: World): void {
+/**
+ * Arena setup: the record, its starting truck condition and the room's traveller groups. M38d:
+ * a Chronicle room passes the run's record instead (the truck keeps its condition, a group left
+ * behind stays behind).
+ */
+export function setupM38(world: World, record?: RbRecord): void {
   if (!usesM38(world)) return;
   const a = arenaOf(world)!.road ?? NO_ROAD;
-  const s = newM38();
-  s.record.truck = Math.max(RbTruck.Sound, Math.min(RbTruck.Damaged, a.truck));
+  const s = newM38(record ? copyRbRecord(record) : undefined);
+  if (!record) s.record.truck = Math.max(RbTruck.Sound, Math.min(RbTruck.Damaged, a.truck));
   world.m38 = s;
   let order = 0;
-  s.travellers = RB_TRAVELLERS.map((id) => {
-    if (!a.travellers.includes(id)) return null;
+  s.travellers = RB_TRAVELLERS.map((id, i) => {
+    if (!a.travellers.includes(id) || s.record.travellers[i]?.left) return null;
     const g = travellerGoal(world, order);
     order += 1;
     return { x: g.x, z: g.z, mode: TravMode.Walk, since: world.frame, facing: routeDir(world) };
@@ -166,7 +178,14 @@ export function stepM38(world: World): void {
   offerJobs(world);
   const c = convoyOf(world);
   const t = world.m34?.truck;
-  if (c?.road && c.legs.length > 0 && t && !s.record.delivered && t.anchor >= c.anchors.length - 1)
+  if (
+    c?.road &&
+    c.legs.length > 0 &&
+    t &&
+    !s.record.delivered &&
+    t.anchor >= c.anchors.length - 1 &&
+    (arenaOf(world)?.road ?? NO_ROAD).depot
+  )
     deliver(world);
 }
 
@@ -178,6 +197,10 @@ function standingHostile(world: World, f: Fighter): boolean {
   return !c || c.state === CustodyState.Combatant;
 }
 
+/** A fleeing member this close to the room's edge has left it. */
+const atEdge = (world: World, f: Fighter) =>
+  f.x <= world.bounds.minX + fx(RB.fledEdge) || f.x >= world.bounds.maxX - fx(RB.fledEdge);
+
 /** Each racket member counted once: seated in custody (`custody`) or fled (`fled`). */
 function countRacket(world: World): void {
   const s = world.m38!;
@@ -188,7 +211,9 @@ function countRacket(world: World): void {
     if (c && c.state === CustodyState.GroupSeated) {
       s.counted.push(f.id);
       writeRb(world, { kind: 'custody' }, 'hero');
-    } else if (f.state === MoveState.Flee) {
+    } else if (f.state === MoveState.Flee && atEdge(world, f)) {
+      // M38d: counted once the member reaches the room's edge (a fleeing member a hero catches
+      // and brings down is still taken into custody).
       s.counted.push(f.id);
       writeRb(world, { kind: 'fled' }, 'canon');
     }

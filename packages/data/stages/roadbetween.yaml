@@ -1,0 +1,165 @@
+# M38d · *The Road Between* (Character Chronicle `chronicle.road-between`; spec docs/superpowers/
+# specs/2026-12-27-fight-for-peace-the-road-between-specification.md §3–§10, plan docs/superpowers/
+# plans/2026-12-27-m38d-road-between-chronicle.md). Three links, six encounters, the optional
+# branch The Returned Fees and Ren Qiao at the Pass Gate; eight beats.
+#
+#   1 Caravan Camp      The Fee at Dawn
+#   2 Meltwater Gorge   Scattered Crates (checkpoint Camp Left), Rockfall Detour, The Old Arch
+#                       Bridge, optional The Returned Fees at the Cache Hut
+#   3 Lantern Pass      Shelter Ambush (checkpoint Gorge Crossed), Hold the Lantern Post (the
+#                       crates delivered at the waystation), Ren Qiao at the Pass Gate
+#                       (checkpoint Caravan Delivered)
+#
+# A checkpoint is taken as the heroes enter its beat. The branch beat takes its link's anchor
+# too, so a defeat there never sends the heroes back a whole link; it is an optional exit lane
+# (the upper half of the floor) after the bridge and reconnects at the Shelter Ambush. Its time
+# is not active time.
+#
+# The Chronicle record (`RunJourney.rb`, the M38a RbRecord) is the authority across beats: a
+# restore never improves it (a Lost crate, a Worn truck, a stumble, a group left behind, a
+# fled racket member and the disarm stay as they were). Loaded after the M38 Lab rooms
+# (arena indices are encoded, lesson G1).
+id: roadbetween
+name: 'The Road Between'
+roster: [kael, soren, chen-yue]
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds without branch time (spec §10: first clear about 22–28 minutes); the
+# grade reads ROAD_BETWEEN.grade.timePar, the same values.
+timePar: [1140, 1440, 1680]
+# §10: the 100-point Wayfarer Escort Grade on the Chronicle record (missions/roadbetween.yaml
+# `grade`): Caravan 40, Travellers 25, Conduct 25, Efficiency 10. The caps are the record's.
+# Cheat-Assisted and Party Changed runs and an invalid clear get no grade; a Continued run is
+# ranked.
+grade:
+  categories:
+    - { id: caravan, measure: caravan, weight: 40 }
+    - { id: travellers, measure: travellers, weight: 25 }
+    - { id: conduct, measure: conduct, weight: 25 }
+    - { id: efficiency, measure: efficiency, weight: 10 }
+  ranks: { S: 90, A: 75, B: 60 }
+  cheat: none
+# The branch: five leaderboard points beside the grade (never in the rank, §10).
+branchBonus: 5
+# STEADYRIDE has nothing to act on here (no mount section).
+notApplicable: [STEADYRIDE]
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 1500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+beats:
+  # --- Link 1 · Caravan Camp ------------------------------------------------------------------
+  - id: fee-at-dawn
+    name: 'The Fee at Dawn'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    segment: 1
+    arena: rb-fee-at-dawn
+    objective: 'Clear the road out of the camp and keep the truck rolling'
+
+  # --- Link 2 · Meltwater Gorge ---------------------------------------------------------------
+  - id: scattered-crates
+    name: 'Scattered Crates'
+    area: fields
+    width: 4320
+    heroX: 600
+    segment: 2
+    checkpoint: true
+    arena: rb-scattered-crates
+    objective: 'Stop the Crate Lifters and load every crate again'
+
+  - id: rockfall-detour
+    name: 'Rockfall Detour'
+    area: fields
+    width: 4320
+    heroX: 600
+    segment: 2
+    arena: rb-rockfall-detour
+    objective: 'Clear the rocks off the road'
+
+  - id: old-arch-bridge
+    name: 'The Old Arch Bridge'
+    area: fields
+    width: 4320
+    heroX: 600
+    segment: 2
+    arena: rb-old-arch-bridge
+    objective: 'Bring the caravan over the bridge approach'
+    next: [returned-fees, shelter-ambush]
+
+  - id: returned-fees
+    name: 'The Returned Fees'
+    area: fields
+    width: 3360
+    heroX: 600
+    segment: 2
+    checkpoint: true
+    arena: rb-returned-fees
+    objective: 'Open the cache and take the fees back to Old Tan'
+    branch:
+      id: returned-fees
+      name: 'The Returned Fees'
+      artifact: returned-fees
+      artifactName: 'The Returned Fees'
+    next: [shelter-ambush]
+
+  # --- Link 3 · Lantern Pass -------------------------------------------------------------------
+  - id: shelter-ambush
+    name: 'Shelter Ambush'
+    area: courtyard
+    width: 4320
+    heroX: 600
+    segment: 3
+    checkpoint: true
+    arena: rb-shelter-ambush
+    objective: 'Keep the travellers with the truck at the shelter'
+
+  - id: lantern-post
+    name: 'Hold the Lantern Post'
+    area: courtyard
+    width: 5280
+    heroX: 600
+    segment: 3
+    arena: rb-lantern-post
+    objective: 'Bring the caravan to the waystation'
+
+  - id: pass-gate
+    name: 'The Pass Gate'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    segment: 3
+    checkpoint: true
+    arena: rb-pass-gate
+    objective: 'Take Ren Qiao into custody alive'
+    # Appears once Ren Qiao is in custody and the crates are delivered; the handoff ends the
+    # Chronicle.
+    evidence:
+      x: 1300
+      z: 860
+      text: 'The Council officer takes Ren Qiao down the pass.'
