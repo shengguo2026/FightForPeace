@@ -13,6 +13,8 @@ import {
 } from '@ffp/sim';
 import type { AssetRegistry } from '@ffp/platform';
 import { t, type TextId } from '../text/i18n';
+import { audio } from '../media/audio';
+import { m38Sounds } from './m38Sounds';
 import { TextPool } from './pursuitView';
 
 const px = fxToPixels;
@@ -61,9 +63,13 @@ const EVENT_WORDS: Partial<Record<number, string>> = {
  */
 export class M38View {
   private g!: Phaser.GameObjects.Graphics;
+  private card!: Phaser.GameObjects.Graphics;
   private words!: TextPool;
   private hud!: TextPool;
   private readonly sprites = new Map<number, Phaser.GameObjects.Sprite>();
+  /** The whistle calls already sounded (actor ids) and the last log frame heard. */
+  private readonly calls = new Set<number>();
+  private lastLog = -1;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -74,12 +80,15 @@ export class M38View {
 
   create(): void {
     this.g = this.scene.add.graphics().setDepth(1.25);
+    // Guo 2026-12-27: the record panel on a dark card, readable over the bright backdrops.
+    this.card = this.scene.add.graphics().setDepth(29.5).setScrollFactor(0);
     this.words = new TextPool(this.scene, false, 7);
     this.hud = new TextPool(this.scene, true, 30);
   }
 
   hide(): void {
     this.g.clear();
+    this.card.clear();
     for (const p of [this.words, this.hud]) {
       p.begin();
       p.end();
@@ -172,6 +181,10 @@ export class M38View {
       const blink = Math.floor(frame / 8) % 2 === 0;
       this.words.put(x, z - 400, `${t(key as TextId)}${pct}`, 16, blink ? '#ff9a7a' : '#ffd27a');
     }
+    // --- sounds (whistle call, crates, truck, custody) -----------------------------------
+    if (s.log.frame < this.lastLog) this.lastLog = -1;
+    for (const [id, cat] of m38Sounds(m, this.calls, this.lastLog)) audio.sfx(id, cat);
+    this.lastLog = s.log.frame;
     // --- event call-outs -----------------------------------------------------------------
     const ev = EVENT_WORDS[s.log.kind];
     if (ev && frame - s.log.frame < CALLOUT)
@@ -195,8 +208,11 @@ export class M38View {
     const r = m.state.record;
     const x = width - 24;
     let y = 150;
+    const top = y;
+    let wide = 0;
     const line = (text: string, color = '#ffffff', size = 18) => {
       this.hud.put(x, y, text, size, color, 1);
+      wide = Math.max(wide, [...text].reduce((n, c) => n + (c > '\u2e80' ? 1 : 0.52), 0) * size);
       y += size + 8;
     };
     line(t('m38c.hud.title'), '#ffe7a3', 20);
@@ -239,5 +255,8 @@ export class M38View {
         16,
       );
     if (r.delivered) line(t('m38c.hud.delivered'), '#a8f0b0', 16);
+    this.card.clear();
+    this.card.fillStyle(0x0b0d12, 0.6);
+    this.card.fillRoundedRect(x - wide - 16, top - 18, wide + 28, y - top + 14, 8);
   }
 }

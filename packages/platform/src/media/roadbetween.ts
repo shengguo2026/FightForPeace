@@ -361,3 +361,30 @@ export function roadBetweenMediaIds(): string[] {
   );
   return [...new Set([...shots, 'story.road-between.brief', RB_F01.still])];
 }
+
+/**
+ * M38c (Guo 2026-12-27): the place (backdrop area) of each M38 Lab room, `bg.road-between.<area>.<layer>`
+ * (tools/art/import_roadbetween_backdrops.py, APPROVED_VARIANTS #215 to #238): the Caravan Camp, the
+ * Meltwater Gorge, the Old Arch Bridge, the Cache Hut, the Lantern Pass Shelter and the Pass Gate.
+ */
+export const RB_ROOM_AREA: Readonly<Record<string, string>> = {
+  'lab-m38-passtout': 'gorge',
+  'lab-m38-staffguide': 'gorge',
+  'lab-m38-cratelifter': 'camp',
+  'lab-m38-crate-recovered': 'camp',
+  'lab-m38-whistle': 'shelter',
+  'lab-m38-racket': 'bridge',
+  'lab-m38-ren-1': 'gate',
+  'lab-m38-ren-2': 'gate',
+  'lab-m38-ren': 'gate',
+  'lab-m38-escort': 'gorge',
+  'lab-m38-custody': 'cache',
+  'lab-m38-custody-coop': 'cache',
+};
+
+/** Every backdrop layer id of the six places (the manifest test). */
+export function roadBetweenLayerIds(): string[] {
+  return ['camp', 'gorge', 'bridge', 'cache', 'shelter', 'gate'].flatMap((a) =>
+    ['far', 'mid', 'floor', 'fg'].map((x) => `bg.road-between.${a}.${x}`),
+  );
+}

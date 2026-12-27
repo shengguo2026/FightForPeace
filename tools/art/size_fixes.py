@@ -356,6 +356,9 @@ CELL_FIX: dict[str, list[float]] = {
     # M34c riderless bikes: parked ones with the wheels of the ridden ones, laid ones as long as in the
     # dismount pictures (0 Harrier parked, 1 laid, 2 Luo parked, 3 laid, 4 Harrier taped).
     "vehicle.mr-bikes": [1.1, 1.02, 1.2, 0.95, 1.1, 1],
+    # M38c (Guo 2026-12-27): Ren Qiao's kneels (HIT 3 brace, 4 Resolve kneel, 5 hands up) were drawn
+    # with a larger body than her idle (head 1.28 x); scaled to the idle's head.
+    "enemy.renqiao.sheet.hit": [1, 1, 1, 0.8, 0.8, 0.78],
 }
 
 
