@@ -4456,3 +4456,47 @@ If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+
 7. **Medicine Road** (`http://localhost:5173/?stage=medicineroad&difficulty=medium&beat=4`, *Harrier Run*): the Bike Harriers' braking feint still stops short of you (no hit while it stands), and a lane change still leans first. Luo Jian (`beat=12`, *The Roadmaster Stopped*) can still be redirected into a road barrier.
 8. **Crash sound** (Guo 2026-12-27, follow-up): in step 1, when the horse runs you down you hear hooves, a heavy thud and a body fall. In step 5 a bike hit sounds like a short engine snarl, a thud with a metal clank and the fall. A pass you guard plays only the guard sound, no crash. Both sounds are in the Lab's sound list (*enemies* group): `sfx.raider.run-down` and `sfx.raider.bike-hit`.
 9. **Feel of the fights:** play one rider room per stage on Medium. Write down any rider fight that now feels too long, too short or unfair, with the stage, room and difficulty.
+
+## M39a · Stage 7 frame (0.39.0)
+
+What's new: the frame of Stage 7 *The Hidden Ledger*. After a Stage 6 clear the stage select offers Stage 7 with the Meridian Forum at grey dawn looping behind it under *Converging Testimony*; it says "Coming in a later update", cannot be launched yet (M39e) and previews its briefing. The Lab's new *Stage 7* panel plays both still sequences (*Converging Testimony* and *The Name behind the Ledger* with the record's inserts), the Forward Office briefing, the *Lines behind the Ledger* music, twelve stingers and five ambience beds; 26 new coded sounds form the *Stage 7* sound group. The stage's record and its 100-point grade exist as tested data. The ten Part A anchor sheets are imported for the scale check.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-8y0x8j
+git pull origin claude/project-thread-8y0x8j
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab. For the stage select with Stage 6 cleared without touching your saves, open `http://localhost:5173/?hublab=stage6`, go back to the main menu, then **Play → Solo**. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Version:** the corner shows 0.39.0.
+2. **Stage select:** with Stage 6 cleared, pick *The Hidden Ledger* in the stage list. The Forum's empty colonnade in the rain loops behind the panel and *Converging Testimony* plays quietly. The panel says "Coming in a later update" and **Next** is greyed out. With Settings → reduced motion on, the still shows instead of the clip. Before a Stage 6 clear it shows as locked ("The Hidden Ledger · complete The Price of Leverage first").
+3. **Briefing preview:** press **Preview the briefing**. The Forward Office table at grey dawn shows the card *The route* (the six places from the Forward Office to the Forum Branch Archive), the three records over the three grey crates by their neutral names (*Acquisition Ledger*, *Operations Register*, *Strategy Memorandum*) and the card *Sheng Guo's priorities* (four lines). Nothing names the Compact or any leader. Click to close.
+4. **Lab panel:** open the Lab; the *Stage 7 stills* panel is in the left column under *Road Between stills*.
+5. ***Converging Testimony*:** press it. Four pictures in about 30 seconds (records locked in an empty office at night, freight diverted in the rain, Tomas arriving unarmed at the Council checkpoint, the Wayfarer Watch taking witness calls). On the fourth your Lab hero's portrait lights with their line (Mountain, River, Wind, Fire or Kael; with another hero, Kael speaks). **T** steps, **Skip** ends it.
+6. ***The Name behind the Ledger*:** pick each record in turn and play it. *Clean run* shows I01 (the three keys), I02 (all three preserved) and I04 (every voice safe) after the proof secured; *A reconstructed record, a disrupted group* shows I01 and I03; *Essential Core, emergency exit, one purge step* shows the sealed archive (I08) right after Silas in custody, then I01, I03 and I05; *Both branches* adds I06 and I07 to the clean run; *Everything at once* shows I08, I01, I03, I05, I06 and I07. The end shows Tomas's statement, Kael's own road, Xu Lian's notice and preparing for what comes next, with the elder's portrait and your hero's on the last.
+7. **Music, stingers, ambience:** play each cue state (*Converging Testimony* title, intro, office; *Locked Offices* locked-offices, freight-under-seal; *The Public Face* public-face, three-keys; *The Name behind the Ledger* ending, coda). Loops repeat without a jump. Each of the twelve stinger buttons is a short accent under 3 s, none like a warning beep. The five beds (rain on glass, office hum, freight hall, Forum concourse, archive) loop quietly; the concourse murmur has no words.
+8. **Coded sounds:** Lab → *Sound effects* → group *Stage 7*: the 26 sounds play; the five warnings (record being erased, witness route control, emitter lane, purge step, Wenshou suppressed) each sound different.
+9. **Line-up picture:** open `docs/art/m39a-lineup.png`. Silas is a little taller than Mountain (314 px); the six cleanup-crew roles stand at Mountain's height (the red line); the courier and Mountain on the cargo bike sit at the height of Mountain on his Stage 6 bike; Wenshou is about one adult long with its lamp top just above the blue hip line. Tell me if any figure should be resized before M39b imports their other sheets.
+10. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 3, 5 and 6: the stage reads 隐秘账簿 / *Das verborgene Hauptbuch*, and the subtitles, briefing labels and panel are translated and nothing is cut off.
+11. **Earlier content unchanged:** Stage 6 and *The Road Between* still launch from their menus as before.

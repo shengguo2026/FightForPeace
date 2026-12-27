@@ -199,15 +199,17 @@ Seven stingers under 3 s (checkpoint, corridor open, pressure gate, branch done,
 
 **Musical family:** **Lines behind the Ledger**
 
-**Palette:** Muted piano, precise strings, quiet document-like percussion, freight rhythm, controlled electronics, and a sponsor motif that becomes recognizable only as the evidence converges.
+**Palette:** Muted piano, precise strings, quiet document-like percussion, freight rhythm, controlled electronics, and a three-note sponsor motif that becomes recognizable first in *Three Keys Aligned*, as the evidence converges.
 
-1. **Yunzhou under Glass** — city arrival and legitimate public activity.
-2. **Witnesses behind Closed Doors** — protection and intimidation pressure.
-3. **Freight Lines** — regional exchange and logistics pursuit.
-4. **Erasure in Progress** — cleanup teams and archive danger.
-5. **The Erasure Chief** — defensive-technology and area-denial boss family.
-6. **Three Records, One Pattern** — evidence matching and two-of-three approval proof.
-7. **Meridian Named** — Compact reveal, Tomas's surrender, and immediate intervention mandate.
+The seven names are the specification's (Stage 7 spec 1.1 §20; review 31 H7-12 replaced this section's older draft names at M39a). Five generations carry them; M39a builds the in-game files (`tools/audio/build_stage7_score.py`, keys kept as delivered: M01 to M03 all in C-sharp minor).
+
+1. **Converging Testimony** — the opening still sequence, the stage select and briefing, and the Forward Office (M01).
+2. **Locked Offices** — the Shell Consultancy Office (M02, part 1).
+3. **Freight under Seal** — the freight corridor and the Regional Freight Exchange (M02, part 2).
+4. **The Public Face** — the Meridian Forum Public Wing and the branch archive (M03, part 1).
+5. **Three Keys Aligned** — *Hold the Three Keys* and the reveal; the sponsor motif (M03, part 2).
+6. **Silas Kern · The Erasure Chief** — the boss in four layers and custody (M04, cut in M39d).
+7. **The Name behind the Ledger** — the ending, results and Museum (M05).
 
 ## Stage 8 — Fight for Peace
 

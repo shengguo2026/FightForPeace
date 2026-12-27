@@ -191,15 +191,25 @@ needs from the one before. M39a takes everything that needs no new system in the
 - **M39d:** the nodes, the reveal, Silas and custody, Tomas's statement.
 - **M39e:** the stage, the record in the run, Kael's offer rule, unlocks, rewards, Museum, Academy and acceptance.
 
+## Results (2026-12-27)
+
+- **0a.** Every system review 32 names exists on `main` at 0.38.3 as listed. PR 144 (rules `m38d-rider`) merged into the branch before the version bump.
+- **0b.** The Stage 7 sound family is `sfx.ledger.*` (lesson AU3), the Lab group `stage7` (*Stage 7*).
+- **0c.** The briefing's six links sit on a route card on the glass wall: the drawn map on the table is too small at 16:9 for six legible names. The three records are labelled over the three document crates.
+- **0d.** *Converging Testimony* is 30 s (CT01 and CT02 7 s, CT03 7.5 s, CT04 8.5 s). With no Stage 7 hero chosen (the Museum, a Lab preview with another hero) Kael speaks over CT04, NB02 and NB06.
+- **Scale check:** no fix (see `tools/art/size_fixes.py`). Silas 314 px, the six roles 296 px, the courier and the cargo-bike rider at the Stage 6 bike rider's height, Wenshou 296 px long and 0.61 adults tall. Line-up `docs/art/m39a-lineup.png`.
+- **Score:** nine cue states and twelve stingers (Silas's phase and Resolve stingers from M04); every loop within 2 % of its bars at its tempo.
+- **Rules `m39a`, 0.39.0;** every golden replay keeps its hash (only the version line changed).
+
 ## Tasks
 
-- [ ] Spec 1.1 §25, review 32, the five plans.
-- [ ] `stage7.yaml` (planned) and the campaign entry.
-- [ ] `hiddenledger.yaml`, its loader; `hlledger.ts`; the grade; the enumeration test.
-- [ ] Stage select entry with S7-F01; briefing with drawn labels.
-- [ ] Both still sequences with the heroes' lines and the inserts; the Lab panel.
-- [ ] Score build script, cue map, stingers; music direction section *Lines behind the Ledger*.
-- [ ] `stage7sfx.ts`, ambience beds, captions, Lab sound group.
-- [ ] Phase A scale check on the A3 anchors; line-up picture.
-- [ ] Strings EN/ZH-CN/DE; spoiler lint.
-- [ ] Tests, rules `m39a`, version 0.39.0, README, lessons, `Guo_tests.md` M39a.
+- [x] Spec 1.1 §25, review 32, the five plans.
+- [x] `stage7.yaml` (planned) and the campaign entry.
+- [x] `hiddenledger.yaml`, its loader; `hlledger.ts`; the grade; the enumeration test.
+- [x] Stage select entry with S7-F01; briefing with drawn labels.
+- [x] Both still sequences with the heroes' lines and the inserts; the Lab panel.
+- [x] Score build script, cue map, stingers; music direction section *Lines behind the Ledger*.
+- [x] `stage7sfx.ts`, ambience beds, captions, Lab sound group.
+- [x] Phase A scale check on the A3 anchors; line-up picture.
+- [x] Strings EN/ZH-CN/DE; spoiler lint.
+- [x] Tests, rules `m39a`, version 0.39.0, README, lessons, `Guo_tests.md` M39a.
