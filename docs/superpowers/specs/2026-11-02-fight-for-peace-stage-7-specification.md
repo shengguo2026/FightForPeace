@@ -1,10 +1,10 @@
 # Fight for Peace — Stage 7: The Hidden Ledger Specification
 
-**Version:** 1.0 approved  
-**Date:** 2026-11-02  
+**Version:** 1.1 approved (production decisions of 2026-12-20 added in §25)  
+**Date:** 2026-11-02, updated 2026-12-27  
 **Stage ID:** `story.stage7.hidden_ledger`  
-**Status:** Approved on 2026-11-02; fresh builder review passed; implementation planning has not begun  
-**Implementation planning:** Not started  
+**Status:** Approved on 2026-11-02; production decisions H7-1 to H7-27 approved on 2026-12-20 (review 31) and added in §25; builder review 32 and the M39a to M39e plans written on 2026-12-27  
+**Implementation planning:** Done (§25.10); implementation starts with M39a  
 
 ## 1. Authority and title
 
@@ -260,3 +260,75 @@ Feature design is complete when this specification passes fresh builder review, 
 Fresh builder review completed on 2026-11-02. Seven material clarifications were approved and integrated: Protected Transfer downgrade triggers; Technology Disabler targets; optional-branch insertion sequences; exact robot-supported encounters and boss allocation; exclusive property attribution; Tomas's enumerated admissions; and exact achievement predicates.
 
 The final follow-up returned **nothing important left**. The specification was approved on 2026-11-02. Implementation planning has not begun.
+
+## 25. Production decisions of 2026-12-20
+
+Review 31 (`docs/review/31-stage7-production-readiness.md`) proposed twenty-seven production decisions (H7-1 to H7-27). Guo accepted all of them unchanged on 2026-12-20, including the Council cargo bike for all fourteen playable looks. They are added here at the start of M39, and where they are more specific than §1–§24 they control. None of them changes the story, the canonical outcome, the six links, the nine encounters, the three ledgers, the witness groups, the robot, the boss or the score categories.
+
+### 25.1 Who can play and what they wear (H7-1, H7-2, H7-22)
+
+- §4 stands: the story stage and its Chapter Challenge offer the four village heroes and Kael Rell. Coverage is 5 solo heroes and 10 pairs (§22).
+- Stage 7 is Kael's first story access. He is selectable once *The Road Between* is cleared and, because §4 lists him, as a canonical guest even when it is not. Clearing Stage 7 opens him in Curated Missions and the Chapter Challenge and activates Soren's and Chen Yue's Remix and Random Operations path (§17).
+- Lin Lan, young Sheng Guo, Liang Zhen, Soren and Chen Yue are not offered in Stage 7, but they get the cargo-bike sheets (§25.2), because Academy Free Practice opens the M39 Combat Lab rooms and Remix may borrow the corridor.
+- **§18 is read as follows (campaign decision 6).** Stage 7 is played in the Stage 3 outfit, and the base outfit can be selected; Kael, Soren and Chen Yue wear their *Traveler Protector* outfit and Lin Lan hers. The *Evidence and Witness-Protection Outfit* and the *Yunzhou Cooperative Formal Attire* are **Coming soon** previews for the four heroes, Kael, Soren, Chen Yue and Lin Lan (16 pictures). Their visibility is recorded at the first eligible clear, so the later outfit pipeline needs only data and art. Young Sheng Guo and Liang Zhen get none.
+
+### 25.2 Pickups and the cargo bike (H7-3, H7-4, H7-17)
+
+- **No new hero weapon sheet.** The Expandable Control Baton (`control-baton`) is drawn as the Folding Road Baton (`art: road-baton`), with a slate-grey grip band on its floor sprite only. The Compact Sidearm is the Stage 2 six-round sidearm with a Stage 7 load of one magazine (`REVOLVER` sheets). The Compact Automatic is the Stage 6 model (`AUTO`, `AUTO-WALK`). The Concussion Device is the Stage 6 concussion grenade (`HEAVY` poses 5 and 6). Floor sprites: `PROP-S7-WEAPONS`.
+- **Pickup rule (lesson T3).** The four provisions are eaten by walking over them; the four pickups are taken only with Grab.
+- **The Council cargo bike** is a new mount family of four sheets per look: `CBIKE-RIDE` (pedalling loop), `CBIKE-ACTION` (push a screen, pull a release, close a transfer case, shoulder check), `CBIKE-DEFENSE` (lean back, duck, hard brake, swerve) and `CBIKE-STABILITY` (wobble, skid with a foot down, safe step-off, standing beside the bike). Fourteen looks make 56 sheets; the Mountain Guardian's Stage 3 ride is the anchor and every other sheet is a swap of his (lesson AE1). The bike is a Council longtail electric cargo bike (理事会货运自行车, *Rats-Lastenrad*).
+
+### 25.3 Factions, people and names (H7-5, H7-7, H7-8, H7-9, H7-13, H7-14, H7-19)
+
+- **Rhea's cleanup crew** wear charcoal and slate-violet facility-services workwear with two shape signs on every member: a dark one-ear headset and a flat black hip case with a pale square catch. **Ordinary Forum security** wear light-grey suits with a pale teal lanyard, no headset, no hip case, hands open. The game draws the Council's hollow-diamond marker over every marked hostile; the sprites never carry it (§20's non-colour rule).
+- **Silas Kern** (西拉斯·克恩), 44: tall and spare, close-shaved head, heavy straight eyebrows, a thin pale scar along the left jaw, a charcoal technical jacket with slate-violet panels, a harness with three emitter pucks, the crew's headset. Phase 1 carries the projection shield (a black forearm unit on the LEFT arm with a smoked panel and pale cyan edge lines) and the baton in the RIGHT hand; Phase 2 folds the shield away and plants the emitters; Phase 3 works the purge console; *Closed File* has the headset off and the collar open.
+- **The steering circle** (Han Weiming, about 64; Rhea Calder, about 48; Damon Kess, about 56) is fixed in one model sheet and one dossier portrait sheet; Stage 8 inherits the looks. In Stage 7 they appear only as dossier portraits in the reveal, on the reveal insert and in the ending, never on the title art, key art or anything shown before authentication.
+- **Xu Lian**, about 54, stands only (stills and portrait). **Tomas** keeps his Stage 3 look, unarmed, in a plain dark overcoat, with one handover pose sheet and one escorted walk (documented protective custody, no restraints).
+- **Names.** Consultancy auditor **Zhou Yiran** (周怡然), junior analyst **Tian Hao** (田浩, the supplemental witness), freight dispatcher **Qin Dewei** (秦德伟), senior Forum archivist **Xie Huiyin** (谢慧音), Forum security supervisor **Kong Rui** (孔睿); the Forward Office is run by **Ruan Qiu**. The robot is **Wenshou** (稳守, *Standhalter*; "Steady Keeper" only in the English Museum text): a waist-high four-wheeled unit in Council blue-grey and white with amber lamps, no face or screen, a mast that unfolds the cover panel, a padded arm that holds a latch still and a rear drum of barrier tape; suppressed, its lamps go dark and its arm folds, never damaged. German keeps Chinese names in pinyin.
+- **Ordinary enemies after defeat.** Every role's hit sheet ends in surrender, group custody and standing to be led away. Only Silas uses the M33 custody pipeline (non-QTE disarm, Deng Hao's assessment, restraint, the Council handoff).
+
+### 25.4 Records, spoilers and ids (H7-6, H7-15, H7-16, H7-20)
+
+- **Identity by shape.** Acquisition Ledger: a thick bound account book with a brass corner guard, a round signed token disc and a slim mirror drive. Operations Register: a squat grey command terminal, three square dispatch seals and a tall route-history mirror. Strategy Memorandum: a flat leather policy folio with a strap, a T-shaped approval key and a round meeting mirror. Tomas's annex is the Stage 6 annex case. The open-triangle-in-ring mark is on all three; at authentication the game names it the Compact's approval mark. Every page, screen and label stays blank.
+- **§5's names are read as follows.** Before authentication the game shows neutral names: *Acquisition Ledger* 收购账簿 *Erwerbsbuch*, *Operations Register* 行动登记册 *Einsatzregister*, *Strategy Memorandum* 战略备忘录 *Strategiememorandum*. Damon, Rhea and Han are attached at the reveal and in post-clear text. The Meridian Forum is named from the start (it is public); the Compact and the three names only after authentication.
+- **Ids (lesson T4).** Kits `silas`, `suppressor`, `grabber`, `escort`, `disabler`, `eraser`, `cntrcpt`, `credcourier`; robot `wenshou`. Ledgers `ledger.acquisition`, `ledger.operations`, `ledger.strategy`; groups `group.consultancy`, `group.freight`, `group.forum`, `group.supplemental`; property `property.consultancy`, `property.freight`, `property.forum`; branches `branch.stage7.voices-behind-the-door`, `branch.stage7.routes-of-the-forgotten`; nodes `node.stage7.key-1` to `-3`; robot allocations `robot.stage7.acquisition`, `.dispatch`, `.index`, `.hidden-ledger`, `.silas`; Museum `museum.stage7.public-history`, `.accountability-gallery`, `.three-ledgers`; cinematics `cine.stage7.converging-testimony`, `cine.stage7.name-behind-the-ledger`, `cine.stage7.title-loop`. Provisions `yunzhou-rice-bowl`, `mineral-hydration`, `cocoa-nut-bar`, `coop-meal-box`; weapon `control-baton`. Folders `environments/stage7/`, `story/stage7/`, `music/stage7/` and the `-S7-` prefix.
+
+### 25.5 Media (H7-10, H7-11, H7-12, H7-18, H7-26, H7-27)
+
+- **Pictures.** `codex_prompts_stage7.md` on Pictures `main` lists 272 pictures: Part A anchors (#001–#033) and Batches B1–B12. The approved "Use" file of each entry is the one imported.
+- **§20 is read as follows (campaign decision 5).** *Converging Testimony* is a still sequence of four pairs (records locked in an empty office at night; freight diverted in the rain; Tomas arriving unarmed at the Council checkpoint; the Wayfarer Watch taking witness calls). The briefing uses a backdrop with no people. *The Name behind the Ledger* is six pairs (Silas in custody; the proof secured; Tomas's statement; Kael's own road; Xu Lian's notice; preparing for Stage 8) with eight condition inserts (the three keys aligned, all three ledgers preserved, a reconstructed record, every voice safe, the emergency exit, each branch, the supplemental archive sealed). Kael is canonical in every still; the four village heroes are never shown, and the game lays the selected heroes' portraits and lines over the shots. Nobody is hurt in any picture.
+- **Title loop.** **S7-F01**, the Meridian Forum's empty colonnade and wet plaza at grey dawn in late-winter rain, is the only clip. It loops behind the Stage 7 entry on the stage select and behind the briefing menu.
+- **Music.** §20's names stand; the direction document is corrected to them. Five generations, family *Lines behind the Ledger*: M01 *Converging Testimony*; M02 *Locked Offices* and *Freight under Seal* (one piece in two parts); M03 *The Public Face* and *Three Keys Aligned* (one piece in two parts); M04 *Silas Kern · The Erasure Chief* (one long cue cut into the four layers and custody, with five spares); M05 *The Name behind the Ledger*. The three-note sponsor motif becomes recognizable first in *Three Keys Aligned*. Stingers are cut from these files.
+- **Movement coverage (lesson T1).** Walks and flee runs for the six roles; the Shield Escort's walk behind the shield and its flee without it; the courier's ride, transfer and walk; Silas's walk with the shield, walk in *Closed File* and escorted walk; walks for the witness groups, the supplemental witness, Forum security and Tomas; drive loops for Wenshou and the freight cart. Xu Lian, Ruan Qiu and the steering circle stand only.
+- **Sound (lesson J1).** Sound effects and the ambience beds (rain on glass, office hum, freight hall rollers and lifts, Forum concourse murmur without words, archive quiet) are coded recipes. Erasure, transfer, robot, shield, emitter and bike sounds are distinct and captioned. The optional narration is a placeholder until M43.
+- **Season and light.** Late winter in the city, a rainy week: grey drizzle at dawn at the Forward Office and the consultancy, steady rain in the freight corridor, a dry grey afternoon in the Exchange, dusk with lit windows at the Forum, night in the archive; the ending moves to a clear cold dawn.
+
+### 25.6 Academy, Guide and later milestones (H7-21, H7-23)
+
+- M39 adds the package `academy.stage7` on the M35 course tags: six synthetic lessons open with the stage, the Silas lesson after the clear. They run in the M39 Lab rooms and pay Credits like the other stage packages. The *Evidence, Witnesses, and Field Support* Guide card comes with the stage; its Compact detail unlocks after the clear.
+- §17's unlocks of Stage 8 (M40), the Stage 7 Chapter Challenge (M42) and the Random Operations path (M41) are recorded as profile facts and shown as "coming in a later update" until their milestones exist.
+
+### 25.7 Score and rank on the shared grade
+
+§16 is built on the shared 100-point grade (M25 `grade100`): Evidence Preservation and Authentication 35, Witness and Civilian Protection 25, Combat and Nonlethal Mastery 20, Property and Operational Discipline 10, Resource and Active-Time Efficiency 10. Thresholds are S 90, A 75 and B 60; below B is C. Each ledger gives 10, 7 or 4 by integrity and 5 points cover clean nodes and custody; each mandatory group gives 8, 5 or 2 by condition and 1 point rewards all first routes. The two branches add 5 leaderboard points each after the rank and never gate S. Cheat-Assisted and Party Changed runs and an invalid clear have no grade. **§15's Continue is read as follows:** a Continued run is ranked, as Guo decided for Stage 6 on 2026-12-23 and as The Vanishing Survey and The Road Between do; its rewards follow Stage 6's rule for a Continued run (M39e). The exact sub-measures of the Combat, Property and Efficiency categories are fixed in the M39a plan as data candidates.
+
+### 25.8 Builder review (H7-25)
+
+`docs/review/32-stage7-builder-review.md`.
+
+### 25.9 Milestones (H7-24)
+
+M39 is built in five parts. Guo made every Stage 7 picture, the clip and the music before M39a started (all approved by 2026-12-23).
+
+| Part | Version | Contents | Media it imports |
+|---|---|---|---|
+| **M39a** Stage 7 frame | 0.39.0 | the three ledgers, integrity, witness groups, property ledgers, robot allocations and the score as tested data; neutral record names; stage select entry with S7-F01; the briefing and both still sequences with every insert; the five music files, cue map and stingers; coded sounds and ambience; strings; the Phase A scale check on the A3 anchors | Part A, B1, S7-F01, M01–M05 |
+| **M39b** Evidence, witnesses and Wenshou | 0.39.1 | the ledger lifecycle and warned erasure, safe review, the witness groups and routes, Wenshou's effects and allocations, property ledgers and cleanup objects, the four pickups and provisions, Tomas's handover, in the Combat Lab | B5–B8 |
+| **M39c** The corridor, the cleanup crew and the Forum | 0.39.2 | the cargo bike for every look, Pressure Gates and the Exchange setup, the six roles and the courier, formation caps, Forum security, lifts and carts, the Strategy Index handshake, in the Combat Lab | B2, B4, B7 |
+| **M39d** Silas Kern, the Three Keys and the reveal | 0.39.3 | the three nodes, the reveal, Silas's four parts, the boss allocation, live custody, Tomas's statement | B3 |
+| **M39e** The stage and acceptance | 0.39.4 | six links, nine encounters, two branches, five checkpoints, Suspend, Continue and Party Changed, results, achievements, rewards, previews, Museum, Chronicle, Guide, Academy, cheats, unlocks; acceptance against §22 | B9–B12 |
+
+### 25.10 Implementation plans
+
+`docs/superpowers/plans/2026-12-27-m39a-stage7-frame.md` and the four M39b–M39e plans beside it.
+

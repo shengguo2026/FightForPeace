@@ -122,3 +122,5 @@ About 19 weeks, one week under the roadmap's 20. The roadmap now lists M39a to M
 ## 8 · Decision
 
 **Approved** by Guo on 2026-12-20: all recommendations H7-1 to H7-27 (including the Council cargo bike for all fourteen playable looks) and the five sub-milestones in §6. Guo makes all the media first (every picture in `codex_prompts_stage7.md`, the S7-F01 clip and the five music generations, each reviewed and approved by Claude); implementation does not start until every M39 media file is delivered and approved, after M38d, and Guo then starts M39. At the start of M39 the decisions are folded into the specification as version 1.1 (a new §25 *Production decisions*), the builder review (H7-25, review 32) is written, and the M39a plan follows.
+
+**Done (2026-12-27, M39a):** spec 1.1 §25, `docs/review/32-stage7-builder-review.md` and the plans `docs/superpowers/plans/2026-12-27-m39a-stage7-frame.md` to `…-m39e-stage7-stage-and-acceptance.md`.
