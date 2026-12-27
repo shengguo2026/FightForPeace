@@ -22,6 +22,9 @@ const px = fxToPixels;
 const CALLOUT = 120;
 
 /** What the renderer reads of a Road Between room each frame. */
+/** Simulation frames a walking group may keep its place before it is drawn standing. */
+const STILL = 8;
+
 export interface M38Snapshot {
   state: M38State;
   /** Shares (0 to 1) of each racket job's tell, by actor id. */
@@ -144,7 +147,7 @@ export class M38View {
       const flip = tr.facing < 0;
       const id = 10 + i;
       const walking =
-        tr.mode === TravMode.Walk && frame - tr.since > 2 && !this.standing(tr, frame);
+        tr.mode === TravMode.Walk && frame - tr.since > 2 && !this.standing(i, tr, frame);
       const ok = walking
         ? this.place(id, art.walk, Math.floor(frame / 7) % 6, x, z, flip)
         : this.place(
@@ -212,12 +215,22 @@ export class M38View {
   }
 
   /** A walking group that has caught up stands (no walk on the spot). */
-  private standing(tr: { x: number; z: number; since: number }, frame: number): boolean {
-    const prev = this.last.get(tr);
-    this.last.set(tr, { x: tr.x, z: tr.z, frame });
-    return !!prev && prev.x === tr.x && prev.z === tr.z;
+  /**
+   * Guo (M38d): a group stands only when it has not moved for STILL simulation frames. The
+   * view draws more often than the simulation steps (a 120 or 144 Hz screen draws two or three
+   * times per frame) and the group keeps its place on a frame between two steps, so comparing
+   * with the last draw switched between the walk sheet and the standing cell and froze the legs.
+   * Keyed by the group's index: the snapshot hands a new object each frame.
+   */
+  private standing(i: number, tr: { x: number; z: number }, frame: number): boolean {
+    const prev = this.last.get(i);
+    if (!prev || prev.x !== tr.x || prev.z !== tr.z) {
+      this.last.set(i, { x: tr.x, z: tr.z, frame });
+      return !prev;
+    }
+    return frame - prev.frame > STILL;
   }
-  private readonly last = new WeakMap<object, { x: number; z: number; frame: number }>();
+  private readonly last = new Map<number, { x: number; z: number; frame: number }>();
 
   /** The record panel (upper right): the truck, the crates, the travellers, conduct. */
   private panel(m: M38Snapshot, width: number): void {

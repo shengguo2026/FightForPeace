@@ -4316,3 +4316,8 @@ Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop 
 17. **Languages:** in Deutsch and 简体中文 the briefing, the exit lines, the Caravan Report, the Guide card, achievements and Museum texts are translated.
 
 Write down any room where the bot-free run got stuck, any exit line that stayed after the reason was gone, and any record line that looks wrong.
+
+### M38d re-test: the travellers' walk (Guo 2026-12-27)
+
+1. In *The Fee at Dawn* (or *M38 Lab: The Truck Repaired and Escorted*), let the truck drive: the four traveller groups walk behind it with moving legs, without flashing between walking and standing pictures.
+2. When the truck stops at a stop or at the rocks, the groups stop with it and stand after a moment.
