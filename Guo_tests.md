@@ -4236,8 +4236,8 @@ Before it is merged:
 ```powershell
 cd C:\AI\Claude\FightForPeace
 git fetch origin
-git checkout claude/project-thread-5klaxz
-git pull origin claude/project-thread-5klaxz
+git checkout claude/m38c-review-fixes-179838193418704
+git pull origin claude/m38c-review-fixes-179838193418704
 pnpm install
 pnpm dev
 ```
