@@ -1,0 +1,64 @@
+# Stage 7 · The Hidden Ledger (Stage 7 spec 1.1 with the §25 production decisions; plan
+# docs/superpowers/plans/2026-12-27-m39a-stage7-frame.md, decision 1). M39a starts the file with the
+# frame only: the roster and the grade's categories. It has no beats and is `planned`, so the stage
+# select shows it and cannot launch it; M39e adds the six links and nine encounters
+# (`encounters/stage7.yaml`) and makes it available.
+#
+# The stage's record and the grade's numbers are packages/data/missions/hiddenledger.yaml (the
+# Hidden Ledger record, M39a); M39e measures these categories on it. A stage with no arenas
+# changes no arena index (review 32 check 14). Every number is a Combat Lab candidate.
+id: stage7
+name: 'The Hidden Ledger'
+status: planned
+# §4, §25.1: the four village heroes and Kael Rell (5 solo heroes, 10 pairs). Kael's story offer
+# rule comes with M39e; while the stage is planned no picker reads this list.
+roster: [mountain, river, wind, fire, kael]
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds (§3: first clear 48–56 minutes, replay 33–41); the grade reads
+# HIDDEN_LEDGER.grade.timePar, the same values.
+timePar: [2460, 3000, 3360]
+# §16, §25.7 on the shared M25 grade: Evidence Preservation and Authentication 35, Witness and
+# Civilian Protection 25, Combat and Nonlethal Mastery 20, Property and Operational Discipline 10,
+# Resource and Active-Time Efficiency 10; S 90, A 75, B 60. The caps are the record's.
+# Cheat-Assisted and Party Changed runs and an invalid clear get no grade; a Continued run is
+# ranked (§25.7).
+grade:
+  categories:
+    - { id: evidence, measure: evidence, weight: 35 }
+    - { id: witnesses, measure: witnesses, weight: 25 }
+    - { id: combat, measure: combat, weight: 20 }
+    - { id: property, measure: property, weight: 10 }
+    - { id: efficiency, measure: efficiency, weight: 10 }
+  ranks: { S: 90, A: 75, B: 60 }
+  cheat: none
+# The shown run score's parts (candidates; M39e settles them with the route).
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 2500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+beats: []

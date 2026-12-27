@@ -2489,6 +2489,205 @@ export function loadRoadBetween(source: string, file = 'roadbetween.yaml'): unkn
   };
 }
 
+/** M39a (Stage 7 spec §5–§16, §25; review 32 reading a): the Hidden Ledger record changes. */
+export const HL_CHANGES = [
+  'identify',
+  'erasure-start',
+  'erasure-interrupt',
+  'erasure-complete',
+  'stabilize',
+  'secure',
+  'authenticate',
+  'node-incident',
+  'route-authorize',
+  'route-action',
+  'transfer',
+  'council-safe',
+  'property',
+  'robot-request',
+  'robot-disrupt',
+  'robot-activate',
+  'robot-end',
+  'robot-suppress',
+  'gate',
+  'branch-step',
+  'branch-skip',
+  'purge-step',
+  'capture',
+  'custody',
+  'fled',
+] as const;
+const HlId = T.String({ pattern: '^[a-z]+(\\.[a-z0-9]+(-[a-z0-9]+)*)+$' });
+const HlSlug = T.String({ pattern: '^[a-z]+(-[a-z0-9]+)*$' });
+export const HiddenLedgerSchema = T.Object(
+  {
+    links: T.Array(HlSlug, { minItems: 6, maxItems: 6 }),
+    ledgers: T.Array(HlId, { minItems: 3, maxItems: 3 }),
+    groups: T.Array(HlId, { minItems: 1, maxItems: 6 }),
+    mandatoryGroups: T.Integer({ minimum: 1, maximum: 6 }),
+    property: T.Array(HlId, { minItems: 1, maxItems: 4 }),
+    robot: T.Array(
+      T.Object(
+        {
+          id: HlId,
+          encounter: HlSlug,
+          effects: T.Array(
+            T.Union(['cover', 'interference', 'delay'].map((x) => T.Literal(x))),
+            { minItems: 1, maxItems: 3 },
+          ),
+        },
+        { additionalProperties: false },
+      ),
+      { minItems: 1, maxItems: 8 },
+    ),
+    gates: T.Array(HlId, { minItems: 3, maxItems: 3 }),
+    nodes: T.Array(HlId, { minItems: 3, maxItems: 3 }),
+    branches: T.Array(
+      T.Object(
+        { id: HlId, steps: T.Array(HlSlug, { minItems: 2, maxItems: 8 }) },
+        { additionalProperties: false },
+      ),
+      { minItems: 1, maxItems: 4 },
+    ),
+    purge: T.Array(HlSlug, { minItems: 3, maxItems: 3 }),
+    authority: T.Record(
+      T.String(),
+      T.Array(T.String({ pattern: '^[a-z]+$' }), { minItems: 1, maxItems: 8 }),
+    ),
+    grade: T.Object(
+      {
+        ranks: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        categories: T.Array(
+          T.Object(
+            {
+              id: T.Union(
+                ['evidence', 'witnesses', 'combat', 'property', 'efficiency'].map((x) =>
+                  T.Literal(x),
+                ),
+              ),
+              weight: T.Integer({ minimum: 1, maximum: 100 }),
+            },
+            { additionalProperties: false },
+          ),
+          { minItems: 5, maxItems: 5 },
+        ),
+        ledger: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        nodes: T.Integer({ minimum: 0 }),
+        custody: T.Integer({ minimum: 0 }),
+        group: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        firstRoutes: T.Integer({ minimum: 0 }),
+        combat: T.Object(
+          {
+            custody: T.Integer({ minimum: 0 }),
+            fled: T.Integer({ minimum: 0 }),
+            mastery: T.Integer({ minimum: 0 }),
+          },
+          { additionalProperties: false },
+        ),
+        property: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        propertyBands: T.Object(
+          { disturbed: T.Integer({ minimum: 1 }), damaged: T.Integer({ minimum: 2 }) },
+          { additionalProperties: false },
+        ),
+        timePar: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        nodeIncident: T.Integer({ minimum: 0 }),
+        caps: T.Array(
+          T.Object(
+            {
+              id: T.String({ pattern: '^[a-z]+(-[a-z]+)*$' }),
+              fact: T.Union(
+                ['core', 'notPreserved', 'disrupted', 'extracted', 'damaged', 'purge'].map((x) =>
+                  T.Literal(x),
+                ),
+              ),
+              min: T.Integer({ minimum: 1 }),
+              rank: MedRank,
+            },
+            { additionalProperties: false },
+          ),
+        ),
+        branchPoints: T.Integer({ minimum: 0 }),
+      },
+      { additionalProperties: false },
+    ),
+  },
+  { additionalProperties: false },
+);
+
+/**
+ * M39a: validates hiddenledger.yaml: the six links in route order; unique ledgers, groups,
+ * property ledgers, robot allocations, gates, nodes and branches; the mandatory groups come first
+ * and leave the supplemental group; the Silas allocation (the last) may not run Reserve Delay;
+ * every branch ends on `rejoined`; every record change has an authority list and only known
+ * changes are listed; the weights make 100; every point ladder falls with condition and the full
+ * points make each category's weight; the thresholds fall S > A > B and the time par rises.
+ */
+export function loadHiddenLedger(source: string, file = 'hiddenledger.yaml'): unknown {
+  const d = validate(HiddenLedgerSchema, source, file) as Static<typeof HiddenLedgerSchema>;
+  const problems: string[] = [];
+  const route = 'forward-office,consultancy,corridor,exchange,forum,archive';
+  if (d.links.join(',') !== route) problems.push(`links: ${route.replaceAll(',', ', ')}`);
+  if (d.ledgers.join(',') !== 'ledger.acquisition,ledger.operations,ledger.strategy')
+    problems.push('ledgers: acquisition, operations, strategy (neutral ids, spec §25.4)');
+  for (const [name, list] of [
+    ['groups', d.groups],
+    ['property', d.property],
+    ['robot', d.robot.map((r) => r.id)],
+    ['gates', d.gates],
+    ['nodes', d.nodes],
+    ['branches', d.branches.map((b) => b.id)],
+    ['purge', d.purge],
+  ] as const)
+    if (new Set(list).size !== list.length) problems.push(`${name}: ids repeat`);
+  if (d.mandatoryGroups >= d.groups.length)
+    problems.push('groups: the supplemental group follows the mandatory ones');
+  const silas = d.robot.at(-1)!;
+  if (silas.encounter !== 'silas-kern' || silas.effects.includes('delay'))
+    problems.push('robot: the last allocation is Silas Kern without Reserve Delay (spec §8)');
+  for (const b of d.branches)
+    if (b.steps.at(-1) !== 'rejoined') problems.push(`${b.id}: the last step is rejoined`);
+  for (const k of Object.keys(d.authority))
+    if (!(HL_CHANGES as readonly string[]).includes(k))
+      problems.push(`authority: unknown record change "${k}"`);
+  for (const k of HL_CHANGES) if (!d.authority[k]) problems.push(`authority: "${k}" has no list`);
+  const g = d.grade;
+  const w = (id: string) => g.categories.find((c) => c.id === id)?.weight ?? 0;
+  const falls = (x: readonly number[]) => x[0]! > x[1]! && x[1]! > x[2]! && x[2]! >= 0;
+  if (g.categories.reduce((n, c) => n + c.weight, 0) !== 100)
+    problems.push('grade: weights make 100');
+  if (!falls(g.ledger)) problems.push('grade.ledger: Preserved > Reconstructed > Essential Core');
+  if (!falls(g.group)) problems.push('grade.group: Protected > Disrupted > Emergency Extracted');
+  if (!falls(g.property) || g.property[0] !== 100)
+    problems.push('grade.property: 100 > Disturbed > Damaged');
+  if (g.ledger[0] * d.ledgers.length + g.nodes + g.custody !== w('evidence'))
+    problems.push('grade: every ledger Preserved, clean nodes and custody make the evidence weight');
+  if (g.group[0] * d.mandatoryGroups + g.firstRoutes !== w('witnesses'))
+    problems.push('grade: every mandatory group Protected and first routes make the witness weight');
+  if (g.combat.custody + g.combat.mastery !== w('combat'))
+    problems.push('grade.combat: custody and mastery make the combat weight');
+  if (!(g.ranks[0] > g.ranks[1] && g.ranks[1] > g.ranks[2]))
+    problems.push('grade.ranks: S > A > B');
+  if (!(g.timePar[0] < g.timePar[1] && g.timePar[1] < g.timePar[2]))
+    problems.push('grade.timePar rises');
+  if (g.propertyBands.damaged <= g.propertyBands.disturbed)
+    problems.push('grade.propertyBands: damaged after disturbed');
+  if (problems.length > 0) throw new HeroDataError(problems.map((p) => `${file}: ${p}`).join('\n'));
+  return {
+    links: [...d.links],
+    ledgers: [...d.ledgers],
+    groups: [...d.groups],
+    mandatoryGroups: d.mandatoryGroups,
+    property: [...d.property],
+    robot: d.robot.map((r) => ({ id: r.id, encounter: r.encounter, effects: [...r.effects] })),
+    gates: [...d.gates],
+    nodes: [...d.nodes],
+    branches: d.branches.map((b) => ({ id: b.id, steps: [...b.steps] })),
+    purge: [...d.purge],
+    authority: Object.fromEntries(HL_CHANGES.map((k) => [k, [...d.authority[k]!]])),
+    grade: structuredClone(g),
+  };
+}
+
 /**
  * M37a: validates vanishingsurvey.yaml (review 28 check 3, the manifest proof): five links in
  * route order with exits only between links (never from the Depot or the Station) and the Bay
@@ -4189,6 +4388,12 @@ export const StageSchema = T.Object(
                 T.Literal('caravan'),
                 T.Literal('travellers'),
                 T.Literal('conduct'),
+                // M39a (Stage 7 §16, §25.7): Evidence Preservation and Authentication, Witness
+                // and Civilian Protection, Property and Operational Discipline (Combat and
+                // Efficiency as above). M39e measures them on the Hidden Ledger record.
+                T.Literal('evidence'),
+                T.Literal('witnesses'),
+                T.Literal('property'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -7865,6 +8070,7 @@ const MISSIONS_FILE = fileURLToPath(new URL('../missions/missions.yaml', import.
 const MEDICINE_FILE = fileURLToPath(new URL('../missions/medicineroad.yaml', import.meta.url));
 const SURVEY_FILE = fileURLToPath(new URL('../missions/vanishingsurvey.yaml', import.meta.url));
 const ROAD_FILE = fileURLToPath(new URL('../missions/roadbetween.yaml', import.meta.url));
+const LEDGER_FILE = fileURLToPath(new URL('../missions/hiddenledger.yaml', import.meta.url));
 const STAGES_DIR = fileURLToPath(new URL('../stages/', import.meta.url));
 
 /** Stage files (M9), in file-name order (stage1.yaml first). */
@@ -8242,6 +8448,7 @@ export function generate(
   medicineFile: string | null = encounters === ENCOUNTERS_DIR ? MEDICINE_FILE : null,
   surveyFile: string | null = encounters === ENCOUNTERS_DIR ? SURVEY_FILE : null,
   roadFile: string | null = encounters === ENCOUNTERS_DIR ? ROAD_FILE : null,
+  ledgerFile: string | null = encounters === ENCOUNTERS_DIR ? LEDGER_FILE : null,
 ): string {
   const load = (f: string, kind: 'hero' | 'enemy') =>
     loadHero(readFileSync(f, 'utf8'), basename(f), kind);
@@ -8696,13 +8903,18 @@ export function generate(
   const road = roadFile
     ? loadRoadBetween(readFileSync(roadFile, 'utf8'), basename(roadFile))
     : null;
+  // M39a: Stage 7's Hidden Ledger record and grade.
+  const ledger = ledgerFile
+    ? loadHiddenLedger(readFileSync(ledgerFile, 'utf8'), basename(ledgerFile))
+    : null;
   return `// GENERATED by packages/data/src/generate.ts from packages/data/heroes/*.yaml,
 // packages/data/enemies/*.yaml, packages/data/weapons/*.yaml,
 // packages/data/encounters/*.yaml, packages/data/stages/*.yaml, packages/data/coop/coop.yaml,
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
 // packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml,
-// packages/data/missions/vanishingsurvey.yaml and packages/data/missions/roadbetween.yaml.
+// packages/data/missions/vanishingsurvey.yaml, packages/data/missions/roadbetween.yaml and
+// packages/data/missions/hiddenledger.yaml.
 // Do not edit by hand:
 // change the YAML and run \`pnpm gen:heroes\`.
 import type {
@@ -8712,6 +8924,7 @@ import type {
   EnemyProfile,
   GreenhouseDef,
   HeroDef,
+  HiddenLedgerDef,
   MedicineRoadDef,
   MissionsDef,
   MountedDef,
@@ -8759,6 +8972,8 @@ export const MEDICINE_ROAD_DATA: MedicineRoadDef | null = ${JSON.stringify(medic
 export const VANISHING_SURVEY_DATA: VanishingSurveyDef | null = ${JSON.stringify(survey, null, 2)};
 
 export const ROAD_BETWEEN_DATA: RoadBetweenDef | null = ${JSON.stringify(road, null, 2)};
+
+export const HIDDEN_LEDGER_DATA: HiddenLedgerDef | null = ${JSON.stringify(ledger, null, 2)};
 `;
 }
 

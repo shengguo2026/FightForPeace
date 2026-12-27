@@ -1714,6 +1714,11 @@ function measure(
     case 'travellers':
     case 'conduct':
       return roadMeasure(c.measure, run) ?? { pct: 0, value: '-' };
+    // --- M39a (Stage 7 §16): the stage is planned; M39e measures the Hidden Ledger record ---
+    case 'evidence':
+    case 'witnesses':
+    case 'property':
+      return { pct: 0, value: '-' };
   }
 }
 

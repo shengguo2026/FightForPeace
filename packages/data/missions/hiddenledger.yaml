@@ -1,0 +1,126 @@
+# M39a · Stage 7 The Hidden Ledger: the stage's record (the three ledgers, the witness groups, the
+# property ledgers, Wenshou's allocations, the Pressure Gates, the branches, Silas's purge) and the
+# 100-point grade as data (spec docs/superpowers/specs/2026-11-02-fight-for-peace-stage-7-
+# specification.md §5–§16 and §25; builder review 32 checks 3–7, 10, 11, reading a; plan
+# docs/superpowers/plans/2026-12-27-m39a-stage7-frame.md decisions 2 and 3).
+#
+# The ladders are code (packages/sim/src/objectives/hlledger.ts); this file names what the code may
+# not decide on its own: the ids, who may write each change, and every number of the grade. Every
+# number is a Combat Lab candidate.
+#
+# Ids are stable (spec §25.4) and their order is encoded in the run record (M39e): append only.
+
+# The six links in route order (spec §3).
+links: [forward-office, consultancy, corridor, exchange, forum, archive]
+
+# The three indispensable records (spec §5), by neutral id: the leaders' names are attached only at
+# authentication (spec §25.4).
+ledgers: [ledger.acquisition, ledger.operations, ledger.strategy]
+
+# The witness groups (spec §6): the three mandatory groups, then the supplemental group of Voices
+# Behind the Door (scored by its branch, never by the grade).
+groups: [group.consultancy, group.freight, group.forum, group.supplemental]
+mandatoryGroups: 3
+
+# The three exclusive property ledgers (spec §9).
+property: [property.consultancy, property.freight, property.forum]
+
+# Wenshou's five allocations (spec §8), each with its encounter and the effects it may run.
+robot:
+  - { id: robot.stage7.acquisition, encounter: the-acquisition-ledger, effects: [cover, interference, delay] }
+  - { id: robot.stage7.dispatch, encounter: hold-the-dispatch-floor, effects: [cover, interference, delay] }
+  - { id: robot.stage7.index, encounter: the-strategy-index, effects: [cover, interference, delay] }
+  - { id: robot.stage7.hidden-ledger, encounter: the-hidden-ledger, effects: [cover, interference, delay] }
+  # Spec §8: during Silas Reserve Delay is Not Applicable; one allocation spans every phase.
+  - { id: robot.stage7.silas, encounter: silas-kern, effects: [cover, interference] }
+
+# The three Pressure Gates of Intercept the Cleanup Convoy (spec §7.3), in route order.
+gates: [gate.break-the-screen, gate.clear-the-barrier, gate.stop-the-credential-transfer]
+
+# The three authentication nodes (spec §7.9).
+nodes: [node.stage7.key-1, node.stage7.key-2, node.stage7.key-3]
+
+# The two optional branches (spec §13), each with its authored steps after Accepted; the last step is
+# Rejoined.
+branches:
+  - id: branch.stage7.voices-behind-the-door
+    steps: [maintenance-access, cleared, annex-relay, supplemental-transfer, rejoined]
+  - id: branch.stage7.routes-of-the-forgotten
+    steps: [dispatch-bay, cleared, folios-stabilized, custody-transfer, rejoined]
+
+# Silas's Last Redaction (spec §11), in sequence; the last step is the emergency isolation.
+purge: [seal-supplemental-archive, divert-emergency-power, trigger-purge]
+
+# Who may write each change (review 32 reading a). `hero` is a player action, `canon` the stage
+# itself (a node finishing, a handoff, a link ending), and the cleanup crew and Silas by their kit
+# ids (M39b to M39d).
+authority:
+  identify: [hero]
+  erasure-start: [suppressor, eraser]
+  erasure-interrupt: [hero]
+  erasure-complete: [suppressor, eraser]
+  stabilize: [hero]
+  secure: [hero]
+  authenticate: [canon]
+  node-incident: [suppressor, grabber, escort, disabler, eraser, cntrcpt]
+  route-authorize: [hero]
+  route-action: [grabber]
+  transfer: [canon]
+  council-safe: [canon]
+  property: [hero]
+  robot-request: [hero]
+  robot-disrupt: [suppressor, grabber, escort, disabler, eraser, cntrcpt, silas]
+  robot-activate: [canon]
+  robot-end: [canon]
+  robot-suppress: [disabler, silas]
+  gate: [hero]
+  branch-step: [hero, canon]
+  branch-skip: [hero]
+  purge-step: [silas]
+  capture: [hero]
+  custody: [hero]
+  fled: [canon]
+
+grade:
+  # Rank thresholds on the 100-point total: S, A, B (below B is C).
+  ranks: [90, 75, 60]
+  # Spec §16: five categories and their weights.
+  categories:
+    - { id: evidence, weight: 35 }
+    - { id: witnesses, weight: 25 }
+    - { id: combat, weight: 20 }
+    - { id: property, weight: 10 }
+    - { id: efficiency, weight: 10 }
+  # Evidence 35: each ledger by integrity (Preserved, Reconstructed, Essential Core); clean nodes 3,
+  # minus 1 per node incident; Silas in live custody 2. 3 x 10 + 3 + 2 = 35.
+  ledger: [10, 7, 4]
+  nodes: 3
+  custody: 2
+  # Witnesses 25: each mandatory group by condition (Protected, Disrupted, Emergency Extracted); 1
+  # when every mandatory group took its first route. 3 x 8 + 1 = 25.
+  group: [8, 5, 2]
+  firstRoutes: 1
+  # Combat 20: ordinary hostiles in custody 10 minus `fled` per member who fled (never below 0);
+  # mastery 10 from the run's combat share (M39e measures it on the route).
+  combat: { custody: 10, fled: 2, mastery: 10 }
+  # Property 10: each ledger's share (Protected, Disturbed, Damaged), averaged.
+  property: [100, 50, 0]
+  propertyBands: { disturbed: 1, damaged: 3 }
+  # Efficiency 10: active-time par in seconds (spec §3: 48-56 min first clear, 33-41 min replay);
+  # shares 100, 75, 50, else 25; minus `nodeIncident` points per node incident (spec §7.9).
+  timePar: [2460, 3000, 3360]
+  nodeIncident: 1
+  # Caps (spec §16): order-independent, each with its own cause. `notPreserved`, `disrupted` and
+  # `purge` are the S rule (two Preserved and the third Reconstructed or better, every mandatory
+  # group Protected, at most one purge step) as caps at A.
+  caps:
+    - { id: core, fact: core, min: 1, rank: A }
+    - { id: core-two, fact: core, min: 2, rank: B }
+    - { id: not-preserved, fact: notPreserved, min: 2, rank: A }
+    - { id: disrupted, fact: disrupted, min: 1, rank: A }
+    - { id: extracted, fact: extracted, min: 1, rank: B }
+    - { id: damaged, fact: damaged, min: 1, rank: A }
+    - { id: damaged-two, fact: damaged, min: 2, rank: B }
+    - { id: purge, fact: purge, min: 2, rank: A }
+  # Each completed branch adds leaderboard points after the rank (it never gates S).
+  branchPoints: 5

@@ -1801,6 +1801,18 @@ campaign:
       still: story.stage6.title-loop
       menuBg: menu-bg-s6
       music: { cue: mus.stage6.renewal-in-motion, state: title }
+  # M39a: Stage 7 opens after Stage 6 and shows on the stage select with the S7-F01 Forum loop
+  # and *Converging Testimony*; it is planned (cannot launch) until M39e. Its title screen is the
+  # S7-F01 loop, the S7-F01 start still and *Converging Testimony*.
+  - id: stage7
+    content: story.stage7.hidden-ledger
+    opens: { complete: stage6 }
+    status: planned
+    titleScreen:
+      clip: cine.stage7.title-loop
+      still: story.stage7.title-loop
+      menuBg: menu-bg-s7
+      music: { cue: mus.stage7.converging-testimony, state: title }
 
 # --- M21 Village Museum and Archive (Stage 2 spec §14.2, F&D §9.1) ------------------------
 # Every entry has a stable ID, a section, the stage whose pages it belongs to (pages of a
