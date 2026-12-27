@@ -321,7 +321,21 @@ const LIN_HOOKSTAFF: Record<string, (typeof WEAPON_POSES)[string]> = {
   'mooring-ground': { sheet: 'hookstaff', cells: [4, 4, 4] },
   'mooring-throw': { sheet: 'hookstaff', cells: [5, 5, 5] },
 };
+/**
+ * Guo 2026-12-27: young Sheng Guo's WHOOK sweep (cell 4) was drawn with a coil of rope hanging
+ * from the hook head, which the Wagon Hook Pole does not have (rope only at the two grips). His
+ * sweeps use the clean level reach (cell 2) instead.
+ */
+const SHG_WHOOK: Record<string, (typeof WEAPON_POSES)[string]> = Object.fromEntries(
+  Object.entries(WEAPON_POSES)
+    .filter(([, v]) => v.sheet === 'whook' && v.cells.includes(4))
+    .map(([k, v]) => [
+      k,
+      { sheet: v.sheet, cells: v.cells.map((c) => (c === 4 ? 2 : c)) as unknown as Phased },
+    ]),
+) as Record<string, (typeof WEAPON_POSES)[string]>;
 const HERO_WEAPON_POSES: Record<string, Record<string, (typeof WEAPON_POSES)[string]>> = {
+  'young-sheng-guo': SHG_WHOOK,
   'lin-lan': LIN_HOOKSTAFF,
   // M38b: the founders' HOOKSTAFF sheets are swaps of Lin's, cell for cell (lesson U1).
   kael: LIN_HOOKSTAFF,
@@ -3468,11 +3482,14 @@ export class SpritePicker {
     const rovanBare = art === 'rovan' && look === 2 && f.item === 0;
     const idle =
       // M32a: the False Merchant in disguise (IDLE 0 and 1, his own disguised walk) and Rovan
-      // in his Last Stand (coat off, empty hands: IDLE 5).
+      // in his Last Stand: empty hands, his rough guard (LASTSTAND-A 5). Guo 2026-12-27: IDLE 5
+      // (coat off) and IDLE 0 (pole and saber) were shown here, so he changed outfits between
+      // standing and fighting (every Last Stand, hit and capture picture keeps the coat) and
+      // walked with the hook pole he had lost long before.
       art === 'merchant' && f.ext?.disguised
         ? { sheet: 'idle', idle: [0, 1], walk: [0] }
         : art === 'rovan' && look === 3
-          ? { sheet: 'idle', idle: [5], walk: [0] }
+          ? { sheet: 'laststand-a', idle: [5], walk: [5] }
           : // Guo 2026-12-27: knocked out of his hands, the saber lies on the road too: his
             // rough guard with empty hands (LASTSTAND-A 5).
             rovanBare
@@ -3583,13 +3600,12 @@ export class SpritePicker {
       // The shift out of the mounted phase starts after he is already off the horse (the
       // dismount knocks him down first), so MOUNT-DISMOUNT drew the horse back under him
       // (Guo 2026-12-06): he stands and points the raiders on (IDLE 3) instead.
-      // The coat comes off (IDLE 5) only on the way into the Last Stand. When the shift ends
-      // with him withdrawing he keeps his coat (Guo 2026-12-27: he lost it, then ran off in
-      // it): armed, he points the raiders on (SABER-IDLE 3); disarmed, the rough guard.
+      // Guo 2026-12-27: he keeps his coat (IDLE 5, coat off, is never shown: he lost it, then
+      // fought and ran off in it). Into the Last Stand, or withdrawing disarmed: the rough guard;
+      // withdrawing armed, he points the raiders on (SABER-IDLE 3).
       if (boss.shift > 0) {
         if (boss.phase === 0) return s('idle', 3);
-        if (!boss.withdrawing) return s('idle', 5);
-        return f.item === 0
+        return f.item === 0 || !boss.withdrawing
           ? (s('laststand-a', 5) ?? s('idle', 3))
           : (s('saber-idle', 3) ?? s('idle', 3));
       }
@@ -3703,7 +3719,7 @@ export class SpritePicker {
       case MoveState.Walk:
         // Guo 2026-12-27: Rovan with empty hands (his saber knocked away) walks on his
         // empty-handed run, or its stand-in (see Flee).
-        if (rovanBare) {
+        if (rovanBare || (art === 'rovan' && look === 3)) {
           const bare = this.has(`${base}.withdraw-empty`);
           if (bare) return s('withdraw-empty', loop(bare, frame, 9));
           return s('laststand-b', loop(undefined, frame, 8, [2, 1]));

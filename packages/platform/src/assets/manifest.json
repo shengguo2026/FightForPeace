@@ -28586,7 +28586,8 @@
             "foot": 360
           }
         ],
-        "scale": 0.965
+        "scale": 0.965,
+        "cellScale": [0.78, 0.97, 0.97, 0.79, 0.77, 0.8]
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-CAPTURE.png",

@@ -195,7 +195,7 @@ describe('M32a Stage 5 art', () => {
     expect(sheetOf(2, MoveState.Guard, 1).name).toBe('saber-idle');
   });
 
-  test('Rovan keeps his coat when the shift ends in his withdrawal (Guo 2026-12-27)', () => {
+  test('Rovan keeps his coat through his shifts (Guo 2026-12-27)', () => {
     const shift = (item: number, withdrawing: boolean) => {
       const f = enemy('rovan', MoveState.PhaseShift);
       f.item = item;
@@ -203,8 +203,8 @@ describe('M32a Stage 5 art', () => {
       const s = pick.fighter(f, 30, { ...boss, withdrawing } as never)!;
       return `${s.sheet.replace('enemy.rovan.sheet.', '')}#${s.cell}`;
     };
-    // IDLE 5 (the torn shirt) only on the way into the Last Stand.
-    expect(shift(1, false)).toBe('idle#5');
+    // IDLE 5 (the torn shirt) never: into the Last Stand he takes his rough guard.
+    expect(shift(1, false)).toBe('laststand-a#5');
     expect(shift(1, true)).toBe('saber-idle#3');
     expect(shift(0, true)).toBe('laststand-a#5');
   });
@@ -245,10 +245,13 @@ describe('M32a Stage 5 art', () => {
     f.state = MoveState.Idle;
     expect(pick.fighter(f, 0, saber as never)!.sheet).toBe('enemy.rovan.sheet.saber-idle');
     const last = { ...boss, phase: 2, shift: 0, look: 3 };
+    // Guo 2026-12-27: in his coat and with empty hands, standing and walking alike.
     expect(pick.fighter(f, 0, last as never)).toMatchObject({
-      sheet: 'enemy.rovan.sheet.idle',
+      sheet: 'enemy.rovan.sheet.laststand-a',
       cell: 5,
     });
+    f.state = MoveState.Walk;
+    expect(pick.fighter(f, 0, last as never)!.sheet).toMatch(/withdraw-empty|laststand-b/);
     f.state = MoveState.Guard;
     expect(pick.fighter(f, 0, last as never)!.sheet).toBe('enemy.rovan.sheet.laststand-b');
     f.state = MoveState.Surrender;
@@ -363,6 +366,24 @@ describe('M32a Stage 5 art', () => {
           expect(pick.fighter(f, 0)!.sheet, `${id} ${a.id}`).toBe(`hero.${id}.sheet.${sheet}`);
         });
       }
+  });
+
+  test("Sheng Guo's hook pole swings never show the rope-coiled hook (WHOOK 4, Guo 2026-12-27)", () => {
+    const f = hero('young-sheng-guo');
+    f.wkit = WEAPONS.findIndex((x) => x.id === 'wagon-hook');
+    f.state = MoveState.Attack;
+    const shown: string[] = [];
+    kitOf(f)!.actions.forEach((a, i) => {
+      if (!a.pose.startsWith('weapon.')) return;
+      f.action = i;
+      for (let t = 0; t < totalFrames(a); t += 1) {
+        f.stateFrame = t;
+        const s = pick.fighter(f, 0)!;
+        shown.push(`${s.sheet}#${s.cell}`);
+      }
+    });
+    expect(shown.length).toBeGreaterThan(0);
+    expect(shown).not.toContain('hero.young-sheng-guo.sheet.whook#4');
   });
 
   test('the modern heroes draw the Stage 5 weapons in both outfits', () => {

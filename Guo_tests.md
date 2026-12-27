@@ -4313,9 +4313,9 @@ Open `http://localhost:5173/?stage=5&difficulty=easy&beat=1` to start Stage 5 at
 
 Write down any item that still shows a grey box, any picture at a wrong size, and any moment where Rovan shows a weapon he no longer holds.
 
-## Fix · Stage 5 retest: the convoy guard's size, Liang Zhen collecting, Rovan's run (after 0.38.2)
+## Fix · Stage 5 retest: the convoy guard's size, Liang Zhen collecting, Rovan's run, coat and seated size (after 0.38.2)
 
-What's new: no new feature, and the version stays 0.38.2. These are fixes for your Stage 5 retest findings of 2026-12-27. The convoy guard (护车守卫) is now about as tall as Liang Zhen and keeps one size whether he stands, walks, guards, attacks or is hit (his standing picture was drawn about 11 % larger than his others, and all of them were small). Liang Zhen no longer grows while he collects an item (that picture was drawn about 13 % larger than his idle). Rovan now always faces the way he runs. Before he withdraws from *Storehouse Interception* he keeps his coat on (the torn-shirt picture belongs to his Last Stand only, so no new picture is needed for that). When he runs off without his saber he now uses the new Codex run sheet (second version, trousers one colour in every pose): a full six-pose run with the sack and the records satchel, and no weapon.
+What's new: no new feature, and the version stays 0.38.2. These are fixes for your Stage 5 retest findings of 2026-12-27. The convoy guard (护车守卫) is now about as tall as Liang Zhen and keeps one size whether he stands, walks, guards, attacks or is hit (his standing picture was drawn about 11 % larger than his others, and all of them were small). Liang Zhen no longer grows while he collects an item (that picture was drawn about 13 % larger than his idle). Rovan now always faces the way he runs. He keeps his coat on throughout, before he withdraws and in his Last Stand (the torn-shirt picture was the only one without the coat, so it is no longer used and no new picture is needed). In the Last Stand he walks empty-handed instead of with the hook pole, he is no longer too big when kneeling and seated after his capture, and Sheng Guo's hook pole swing no longer shows a coil of rope on the hook. When he runs off without his saber he now uses the new Codex run sheet (second version, trousers one colour in every pose): a full six-pose run with the sack and the records satchel, and no weapon.
 
 ### Commands (PowerShell)
 
@@ -4350,6 +4350,8 @@ Open `http://localhost:5173/?stage=5&difficulty=easy&beat=12` (*Storehouse Inter
 3. **Liang Zhen collecting:** after the fight, collect an item (hold **J** next to it). Liang Zhen bends and stands with the item at his normal size, never taller than when he stands idle.
 4. **Rovan keeps his coat:** fight Rovan until he withdraws. During the pause before he runs he keeps his brown road coat (pointing with the saber, or in a fist guard if the saber is gone). The torn shirt never appears in this room.
 5. **Rovan faces the way he runs:** when he runs off, he faces the direction he is running, left or right. Without the saber he runs with the new six-pose run (sack in one hand, satchel on his side, no weapon), with dark trousers in every step.
-6. **Last Stand unchanged:** in *The Road-Cutter Stopped* (`beat=15`), Rovan's Last Stand still shows his torn shirt.
+6. **Last Stand in his coat, empty-handed** (`beat=15`, *The Road-Cutter Stopped*): Rovan keeps his brown coat the whole fight, standing, walking, fighting and when hit (the torn-shirt picture is no longer used, because every Last Stand fighting picture shows the coat). When he walks, he uses the empty-handed run, never the hook pole or the saber.
+7. **Rovan seated after his capture** (`beat=15`): when he kneels and sits bound, he is clearly smaller than when standing: seated, his head is at about the height of Sheng Guo's chest, not his shoulders.
+8. **Sheng Guo's hook pole** (`beat=12`): pick up the Wagon Hook Pole as Sheng Guo and attack with it (light, heavy, low and air). The hook head never has a coil of rope on it; rope appears only at the two grips.
 
 Write down any character that still changes size between poses, and any runner who faces backwards.

@@ -376,6 +376,10 @@ CELL_FIX: dict[str, list[float]] = {
     # Guo 2026-12-27: Liang Zhen's standing pickup (cell 4, held while he collects an item) stood
     # a further 4 % taller than the sheet's other cells.
     "hero.liang-zhen.sheet.breaker-pickup": [1, 1, 1, 1, 0.96, 1],
+    # Guo 2026-12-27: seated after his capture, Rovan looked too big beside Sheng Guo. His kneeling
+    # and seated cells were drawn with a larger body (head 1.22-1.30 x idle by fit_head_scale's
+    # head_ratio, weak matches); scaled by eye beside idle and Cassian's seated custody cells.
+    "enemy.rovan.sheet.capture": [0.78, 0.97, 0.97, 0.79, 0.77, 0.8],
 }
 
 
