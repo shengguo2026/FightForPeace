@@ -4133,3 +4133,43 @@ Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 
 10. **Still hidden elsewhere:** the story hero select, Academy Free Practice and the Mission Hub pickers do not offer the founders yet.
 11. **Earlier heroes unchanged:** Mountain, River, Wind, Fire and Lin Lan play and look as before; Lin's team attack with a founder is Confluence Strike.
 12. **Your findings of 2026-12-27 (fixed):** (a) In the line-up, Chen Yue now stands at about 87 % of Mountain, and her run is no taller than her idle. (b) Give each founder the handwheel, staff, axe, baton and any other weapon (step 6): there is no white border around them any more, on foot, on the horse or on the motorbike. (c) While holding the handwheel, **T** shoves with the wheel (drawn back, pushed out). **J** still throws it, and Specials and the Ultimate keep their own pictures. (d) The hero-select pictures `apps/game/public/art/shell/select-kael.webp`, `select-soren.webp` and `select-chen-yue.webp` are clean full-body renders in the same format as Mountain's. The story hero select shows them from M38d.
+
+## Fix · White borders on the M37, Stage 6 and Medicine Road environment (after 0.38.1)
+
+What's new: no new feature, and the version stays 0.38.1. The light rim left where the white background was cut away is gone from 75 environment pictures. That is 15 props and machines of *The Vanishing Survey* (market stairs, yard railing, tools, crane, lift, cart, cases, depot crates, provisions, breakables, branch, cableway), plus 13 Stage 6 props, the 4 Stage 6 vehicles and the mid and foreground layers of the nine Stage 6 areas, plus 8 *Medicine Road* props, its bikes and clinic truck, and the mid and foreground layers of its eight areas. The rim pixels now take the colour of the picture just inside them. No outline, size or position changed. The Vanishing Survey's backdrop layers (and its foreground occluders) had no rim and are unchanged. Some pictures are left as they were on purpose: the effects sheets, the Stage 6 service road's pampas grass, the Medicine Road turnout's pale grass in front, and the Medicine Road food (its steam).
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-aoac9k
+git pull origin claude/project-thread-aoac9k
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. **F1** hides the debug panels for a clean look.
+
+### Test steps
+
+1. **Vanishing Survey props:** in the Lab, pick *The Vanishing Survey (full journey)* in the **Arena** list. If it is not listed, open `http://localhost:5173/?hublab=stage6` and start the mission from Missions → Curated. In the Depot, the Market (the stone stairs), the Yard (the yellow railing), the bench with the loose tools, the Lift (the cage) and the crane rooms, look at the edges of the props and machines. You should see no white or light outline against the floor, only the dark drawn outline.
+2. **Vanishing Survey backdrops unchanged:** the posts, shelves, railings and plants in front of the fight look exactly as before.
+3. **Stage 6 backdrops:** pick *Stage 6: The Price of Leverage (full journey)* and use **Start at beat** to visit the bridge, the concourse (the yellow railing in front and the silver railing behind), the district (the bike racks), the solar yard (the fence), the perimeter (the chain-link fence), the robot bay, the terminal and the apron. The railings, fences and racks have no white rim. The silver railing behind the concourse now looks a little greyer, because its white rim is gone.
+4. **Stage 6 props and vehicles:** the cargo pallets, food, breakables, throwables, logistics and terminal props, the bikes and the four carts and vehicles have no white rim. White objects (the white charging posts, the white cart body, the white boxes) are still white.
+5. **Medicine Road:** pick *The Medicine Road (full journey)* in the **Arena** list. If it is not listed, open `http://localhost:5173/?hublab=stage6` and start it from Missions → Curated. In the yard (the chain-link fence and the barriers), the footpath (the log rails), the switchbacks, the tunnel, the viaduct, the clinic and the beacon, the fences, rails, barriers, cases, the bikes and the clinic truck have no white rim.
+6. **Unchanged on purpose:** the Stage 6 service road's pampas grass, the Medicine Road turnout's pale grass in front, the steaming bowls, and sparks, dust and flashes, all look as before.
+7. **Your finding of 2026-12-27 (fixed):** tell me any prop, machine or backdrop in *The Vanishing Survey*, Stage 6 or *The Medicine Road* that still shows a light border, with the room name.
