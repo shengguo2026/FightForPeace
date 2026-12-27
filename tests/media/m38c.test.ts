@@ -2,6 +2,9 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ARENAS, ENEMIES } from '../../packages/sim/src/index';
 import manifest from '../../packages/platform/src/assets/manifest.json';
+import { M38Event, RB_KINDS, RacketJob, newM38 } from '../../packages/sim/src/index';
+import { RB_ROOM_AREA, roadBetweenLayerIds } from '../../packages/platform/src/media/roadbetween';
+import { m38Sounds } from '../../apps/game/src/scenes/m38Sounds';
 
 /**
  * M38c *The Road Between* racket, Ren Qiao and caravan art (plan "Art"; lessons W2, A2, B2,
@@ -119,5 +122,44 @@ describe('M38c people, truck, props and effects', () => {
     const rooms = ids.filter((id) => id.startsWith('lab-m38-'));
     expect(rooms).toHaveLength(12);
     expect(ids.indexOf(rooms[0]!)).toBeGreaterThan(ids.indexOf('vanishingsurvey'));
+  });
+});
+
+describe("M38c Guo's review (2026-12-27)", () => {
+  test('every M38 Lab room stands on a Road Between place with its four layers', () => {
+    const rooms = ARENAS.map((a) => a.id).filter((id) => id.startsWith('lab-m38-'));
+    for (const id of rooms) expect(RB_ROOM_AREA[id], id).toBeDefined();
+    const ids = roadBetweenLayerIds();
+    expect(ids).toHaveLength(24);
+    for (const id of ids) {
+      const e = assets[id];
+      expect(e, id).toBeDefined();
+      expect(existsSync(pub(e!.url)), id).toBe(true);
+      expect(e!.provenance?.source).toMatch(/^environments\/roadbetween\/ENV-RB-/);
+    }
+    for (const area of Object.values(RB_ROOM_AREA))
+      expect(ids).toContain(`bg.road-between.${area}.floor`);
+  });
+
+  test('the whistle call sounds once when it starts; record writes sound', () => {
+    const state = newM38();
+    const seen = new Set<number>();
+    const call = new Map([[7, { kind: RacketJob.Call }]]);
+    expect(m38Sounds({ state, jobs: call }, seen, -1)).toEqual([
+      ['sfx.rb.whistle-call', 'critical'],
+    ]);
+    expect(m38Sounds({ state, jobs: call }, seen, -1)).toEqual([]);
+    state.log = { kind: M38Event.Write, frame: 50, a: RB_KINDS.indexOf('snatch'), b: 0 };
+    expect(m38Sounds({ state, jobs: new Map() }, seen, 49)).toEqual([
+      ['sfx.rb.crate-snatch', 'critical'],
+    ]);
+    expect(m38Sounds({ state, jobs: new Map() }, seen, 50)).toEqual([]);
+    // A new call by the same spotter later sounds again.
+    expect(m38Sounds({ state, jobs: call }, seen, 50)).toHaveLength(1);
+  });
+
+  test("Ren Qiao's kneels are scaled to her standing body", () => {
+    const hit = assets['enemy.renqiao.sheet.hit'] as Entry & { sheet: { cellScale?: number[] } };
+    expect(hit.sheet.cellScale).toEqual([1, 1, 1, 0.8, 0.8, 0.78]);
   });
 });

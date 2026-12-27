@@ -40,7 +40,7 @@ import { inReaction } from '../combat/reactions';
 import { claim, heldItem, spawnItem } from '../combat/held';
 import { correctedRest, validRest } from '../combat/environment';
 import { ARENAS } from '../enemies/data';
-import { walkTo } from '../enemies/ai';
+import { face, walkTo } from '../enemies/ai';
 import { HoldKind } from '../objectives/state';
 import { OBJECTIVE_REACH_X, OBJECTIVE_REACH_Z } from '../objectives/units';
 import {
@@ -720,6 +720,8 @@ export function stepCaseCarrier(world: World, f: Fighter, prof: EnemyProfile): b
   const left = f.x - world.bounds.minX <= world.bounds.maxX - f.x;
   const x = left ? world.bounds.minX + fx(20) : world.bounds.maxX - fx(20);
   f.threat = 0;
+  // M38c (Guo 2026-12-27): a carrier runs facing the edge it runs to, not the hero behind it.
+  face(f, x);
   walkTo(f, prof, x, f.z, fx(4), fx(400));
   return true;
 }

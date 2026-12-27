@@ -238,9 +238,10 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'dried-fruit-seed-bar': 0.18,
   'survey-crew-lunchbox': 0.26,
   // M38c *The Road Between*: the seed crates as big as the case in the CARGO arms; Ren Qiao's
-  // staff lying full length (about 230 px); the provisions about a hand's size.
+  // staff lying full length, as long as in her hands (Guo 2026-12-27: 1.25 drew it far longer than
+  // her); the provisions about a hand's size.
   'seed-crate': 1,
-  'pass-keeper-staff': 1.25,
+  'pass-keeper-staff': 0.66,
   'barley-cake': 0.2,
   'ginger-jujube-tea': 0.24,
   'walnut-brittle': 0.2,

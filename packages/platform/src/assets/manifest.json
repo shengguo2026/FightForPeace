@@ -912,6 +912,342 @@
         "tool": "Codex image generation"
       }
     },
+    "bg.road-between.bridge.far": {
+      "url": "art/bg-rb-bridge-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-BRIDGE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.bridge.fg": {
+      "url": "art/bg-rb-bridge-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 650,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-BRIDGE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.bridge.floor": {
+      "url": "art/bg-rb-bridge-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-BRIDGE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.bridge.mid": {
+      "url": "art/bg-rb-bridge-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 682,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-BRIDGE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.cache.far": {
+      "url": "art/bg-rb-cache-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-CACHE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.cache.fg": {
+      "url": "art/bg-rb-cache-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 736,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-CACHE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.cache.floor": {
+      "url": "art/bg-rb-cache-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-CACHE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.cache.mid": {
+      "url": "art/bg-rb-cache-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 681,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-CACHE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.camp.far": {
+      "url": "art/bg-rb-camp-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-CAMP-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.camp.fg": {
+      "url": "art/bg-rb-camp-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 793,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-CAMP-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.camp.floor": {
+      "url": "art/bg-rb-camp-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-CAMP-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.camp.mid": {
+      "url": "art/bg-rb-camp-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 712,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-CAMP-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.gate.far": {
+      "url": "art/bg-rb-gate-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-GATE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.gate.fg": {
+      "url": "art/bg-rb-gate-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 816,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-GATE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.gate.floor": {
+      "url": "art/bg-rb-gate-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-GATE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.gate.mid": {
+      "url": "art/bg-rb-gate-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 172,
+        "bottom": 685,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-GATE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.gorge.far": {
+      "url": "art/bg-rb-gorge-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-GORGE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.gorge.fg": {
+      "url": "art/bg-rb-gorge-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 799,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-GORGE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.gorge.floor": {
+      "url": "art/bg-rb-gorge-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-GORGE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.gorge.mid": {
+      "url": "art/bg-rb-gorge-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 60,
+        "bottom": 686,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-GORGE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.shelter.far": {
+      "url": "art/bg-rb-shelter-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-SHELTER-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.shelter.fg": {
+      "url": "art/bg-rb-shelter-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 819,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-SHELTER-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.shelter.floor": {
+      "url": "art/bg-rb-shelter-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-SHELTER-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.road-between.shelter.mid": {
+      "url": "art/bg-rb-shelter-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 303,
+        "bottom": 671,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/roadbetween/ENV-RB-SHELTER-MID.png",
+        "tool": "Google Flow"
+      }
+    },
     "bg.stage1.bridge.far": {
       "url": "art/bg-bridge-far.webp",
       "layer": {
@@ -26150,7 +26486,8 @@
             "foot": 354
           }
         ],
-        "scale": 1.04
+        "scale": 1.04,
+        "cellScale": [1, 1, 1, 0.8, 0.8, 0.78]
       },
       "provenance": {
         "source": "enemies/renqiao/ENM-RENQ-HIT.png",
@@ -106194,16 +106531,16 @@
         "ground": 354,
         "cells": [
           {
-            "x0": 132,
+            "x0": 130,
             "y0": 290,
-            "x1": 251,
+            "x1": 254,
             "foot": 354
           },
           {
-            "x0": 132,
-            "y0": 287,
-            "x1": 251,
-            "foot": 354
+            "x0": 130,
+            "y0": 286,
+            "x1": 254,
+            "foot": 353
           },
           null,
           null,

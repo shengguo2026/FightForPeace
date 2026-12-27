@@ -1386,3 +1386,15 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **Fix:** one call job at a time across the room, and a spotter's call is spent once offered; the test counts the arrivals (one solo, two in co-op, once).
 - **Rule:** a reinforcement mechanic is capped in the room, not per caller, and its co-op test counts the arrivals.
 
+### AT4 · A Lab room without its place looks unfinished, whatever the plan says
+
+- **What happened (M38c, Guo 2026-12-27):** the plan left the six *Road Between* places to the Chronicle (M38d), so every M38 Lab room stood on black. Guo read it as a bug. The same review found that a carrier who walked back to the rack ran his next snatch facing the hero (an AI that walks never turns by itself), a whistle call with no sound (the coded sounds of M38a were never played), Ren Qiao's kneels drawn 1.28 times larger than her idle and her dropped staff drawn far longer than in her hands, and the crate's rope loops filled with the model sheet's grey.
+- **Fix:** the backdrops are imported now (`tools/art/import_roadbetween_backdrops.py`, `RB_ROOM_AREA`); the carrier faces the edge (`stepCaseCarrier`); `m38Sounds` plays the whistle and the record's sounds; `cellScale` for her kneels; the staff's item scale; `open_holes` and `peel_light` in the M38c importer.
+- **Rule:** when approved place art exists, a Lab room uses it, even if the plan gives the place to a later milestone. Each warned action gets its approved sound in the milestone that adds the action. Compare every pose's head size with the idle's (not only the height), and walk an AI through its job twice, not once.
+
+### AT5 · "Backstep from the nearest enemy" counted enemies who had left the fight
+
+- **What happened (Guo 2026-12-27):** a double tap away from the nearest enemy is a backstep (the hero faces the enemy). The nearest enemy could be a seated, surrendered or knocked-out one, so after a fight a double tap and hold turned the hero round for the whole dash before the run. Making every held double tap a run instead (the first attempt) also changed the bots' Storm over Qinglan run so that it no longer finished, because the bots' turns count as double taps.
+- **Fix:** only an enemy still in the fight makes a backstep (`nearestEnemy(..., fighting)` skips knocked-out and non-combatant bodies). The dash test covers it. Every bot journey still finishes; the bots' balance and path snapshots (m14, m23, m29, m35c) were re-recorded, because any change to a bot's dashes reshuffles their runs.
+- **Rule:** a rule keyed on "the nearest enemy" says which enemies count. Before changing movement, run the bot journeys (m30, m37d), not only the golden replays.
+

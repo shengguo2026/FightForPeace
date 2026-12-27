@@ -141,6 +141,21 @@ test('a dash away from the nearest enemy is a backstep: facing kept, evade frame
   expect(seen.filter(Boolean)).toHaveLength(6);
 });
 
+test('away from a foe out of the fight a double tap is a dash, held a run: no backstep turn (Guo 2026-12-27)', () => {
+  const { w, foe } = facingFoe();
+  // A foe out of the fight (here knocked out; surrendered, seated or fleeing count the same).
+  foe.ko = true;
+  run(w, doubleTap('left', 4, tapDir('left')));
+  expect(hero(w).state).toBe(MoveState.Dash);
+  expect(hero(w).facing).toBe(-1);
+  expect(hero(w).dashEvade).toBe(false);
+  const held = inp({ moveX: -1 });
+  for (let i = 0; i < P.dashFrames + 4; i += 1) {
+    run(w, [held]);
+    expect(hero(w).facing).toBe(-1);
+  }
+});
+
 test('a forward dash never evades (F&D Module 1, amended 2026-11-18)', () => {
   const { w, foe } = facingFoe();
   run(w, [press('Dash', { moveX: 1 }), idle, idle, idle]);

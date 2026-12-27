@@ -36,6 +36,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -104,13 +105,52 @@ TRUCK_STATES = ("vehicle.rb-truck.states", "vehicles/VEH-RB-TRUCK-STATES.png", "
 # state, keyed from the light grey. Drawn 100 px wide: the crate in the Crate Lifter's arms
 # (ENM-CRATELFT-CARRY cell 2, about 160 px of a 400 px figure, lesson AD8).
 CRATE_SRC = "props/PROP-RB-CRATES.png"
-CRATE_BOXES = [(380, 70, 742, 285), (380, 300, 742, 512)]
-CRATE_WIDE = 118
+# Guo 2026-12-27: wide enough for both rope handles (the first boxes cut the left loop).
+CRATE_BOXES = [(352, 62, 766, 290), (352, 292, 766, 520)]
+CRATE_WIDE = 124
 SHELL = [
     ("enemies/renqiao/ENM-RENQ-PORTRAIT.png", "portrait-renqiao", 384, 88),
     ("enemies/renqiao/ENM-RENQ-EXPRESSIONS.png", "expressions-renqiao", 768, 88),
     ("npcs/NPC-RB-PORTRAITS.png", "portraits-rb-cast", 768, 88),
 ]
+
+
+def _grow(m: np.ndarray) -> np.ndarray:
+    g = m.copy()
+    g[1:] |= m[:-1]
+    g[:-1] |= m[1:]
+    g[:, 1:] |= m[:, :-1]
+    g[:, :-1] |= m[:, 1:]
+    return g
+
+
+def peel_light(src: Path) -> Path:
+    """Guo 2026-12-27: the truck states kept light patches outside their outline (the headlight's
+    glow cut square, background under the bumper). Light, low-colour pixels reached from the
+    transparent background without crossing the drawn outline are made transparent."""
+    a = np.asarray(Image.open(src).convert("RGBA")).copy()
+    lo = a[..., :3].min(axis=2).astype(int)
+    hi = a[..., :3].max(axis=2).astype(int)
+    cand = (a[..., 3] > 0) & (lo > 185) & (hi - lo < 70)
+    out = a[..., 3] == 0
+    while True:
+        new = _grow(out) & cand & ~out
+        if not new.any():
+            break
+        out |= new
+    a[out, 3] = 0
+    tmp = Path(tempfile.mkdtemp()) / src.name
+    Image.fromarray(a, "RGBA").save(tmp)
+    return tmp
+
+
+def open_holes(p: Image.Image, tol: int = 16) -> Image.Image:
+    """Guo 2026-12-27: the model sheet's light grey (216, 214, 215) left inside the rope handles
+    is made transparent wherever it is (the crate has no neutral light grey of its own)."""
+    a = np.asarray(p.convert("RGBA")).copy()
+    d = np.abs(a[..., :3].astype(int) - np.array([216, 214, 215])).max(axis=2)
+    a[d <= tol, 3] = 0
+    return Image.fromarray(a, "RGBA")
 
 
 def name_of(key: str) -> str:
@@ -180,7 +220,7 @@ def import_machines(base: Path, assets: dict, tmp: Path) -> list[str]:
     missing: list[str] = []
     key, rel, name = TRUCK_STATES
     if (base / rel).exists():
-        e = import_stage2.grid_sheet(defringe(base / rel), name, 2, 2, False)
+        e = import_stage2.grid_sheet(peel_light(defringe(base / rel)), name, 2, 2, False)
         e["sheet"]["scale"] = assets[TRUCK_MOVE]["sheet"]["scale"]
         print(f"{key}: scale {e['sheet']['scale']} (the drive loop's)")
         assets[key] = prov(e, rel, tool="Google Flow", edits="keyed by Claude; light outer ring dropped; 75 %")
@@ -197,7 +237,7 @@ def import_machines(base: Path, assets: dict, tmp: Path) -> list[str]:
     if (base / CRATE_SRC).exists():
         parts: list[Image.Image | None] = []
         for box in CRATE_BOXES:
-            p = keyed(base / CRATE_SRC, box)
+            p = open_holes(keyed(base / CRATE_SRC, box))
             k = CRATE_WIDE / import_art.SCALE / p.width
             parts.append(p.resize((round(p.width * k), round(p.height * k)), Image.Resampling.LANCZOS))
         out = tmp / "PROP-RB-CRATE.png"

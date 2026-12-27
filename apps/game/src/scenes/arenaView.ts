@@ -163,6 +163,8 @@ export class ArenaView {
         !l.id.startsWith('bg.stage6.') &&
         // M37d: The Vanishing Survey's places.
         !l.id.startsWith('bg.vanishing-survey.') &&
+        // M38c: The Road Between's places.
+        !l.id.startsWith('bg.road-between.') &&
         // M35a: the training yard loads with the Academy (artPlan YARD_AREA).
         !l.id.startsWith('bg.academy.')
       )
