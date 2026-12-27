@@ -54,6 +54,9 @@ export interface BossView {
   capture?: number;
   /** Frames since the capture began. */
   captureAge?: number;
+  /** The phase shift under way ends with the boss withdrawing (Rovan after Convoy Weapon
+   * Control), not with his next phase. */
+  withdrawing?: boolean;
   /** M36d: Brandt's record and the frame it was read on (his fight only). */
   brandt?: BrandtRec;
   frame?: number;
@@ -318,7 +321,21 @@ const LIN_HOOKSTAFF: Record<string, (typeof WEAPON_POSES)[string]> = {
   'mooring-ground': { sheet: 'hookstaff', cells: [4, 4, 4] },
   'mooring-throw': { sheet: 'hookstaff', cells: [5, 5, 5] },
 };
+/**
+ * Guo 2026-12-27: young Sheng Guo's WHOOK sweep (cell 4) was drawn with a coil of rope hanging
+ * from the hook head, which the Wagon Hook Pole does not have (rope only at the two grips). His
+ * sweeps use the clean level reach (cell 2) instead.
+ */
+const SHG_WHOOK: Record<string, (typeof WEAPON_POSES)[string]> = Object.fromEntries(
+  Object.entries(WEAPON_POSES)
+    .filter(([, v]) => v.sheet === 'whook' && v.cells.includes(4))
+    .map(([k, v]) => [
+      k,
+      { sheet: v.sheet, cells: v.cells.map((c) => (c === 4 ? 2 : c)) as unknown as Phased },
+    ]),
+) as Record<string, (typeof WEAPON_POSES)[string]>;
 const HERO_WEAPON_POSES: Record<string, Record<string, (typeof WEAPON_POSES)[string]>> = {
+  'young-sheng-guo': SHG_WHOOK,
   'lin-lan': LIN_HOOKSTAFF,
   // M38b: the founders' HOOKSTAFF sheets are swaps of Lin's, cell for cell (lesson U1).
   kael: LIN_HOOKSTAFF,
@@ -3460,42 +3477,53 @@ export class SpritePicker {
     const exitSheet = p2 && this.has(`${base}.exit-p2`) ? 'exit-p2' : 'exit';
     const exit = EXIT_CELLS[art] ?? EXIT_DEFAULT;
     const look = isBoss ? (boss.look ?? 1) : 1;
+    // Guo 2026-12-27: Rovan with his saber out of his hands in Convoy Weapon Control (the
+    // pole already lies on the road): no picture may show either weapon.
+    const rovanBare = art === 'rovan' && look === 2 && f.item === 0;
     const idle =
       // M32a: the False Merchant in disguise (IDLE 0 and 1, his own disguised walk) and Rovan
-      // in his Last Stand (coat off, empty hands: IDLE 5).
+      // in his Last Stand: empty hands, his rough guard (LASTSTAND-A 5). Guo 2026-12-27: IDLE 5
+      // (coat off) and IDLE 0 (pole and saber) were shown here, so he changed outfits between
+      // standing and fighting (every Last Stand, hit and capture picture keeps the coat) and
+      // walked with the hook pole he had lost long before.
       art === 'merchant' && f.ext?.disguised
         ? { sheet: 'idle', idle: [0, 1], walk: [0] }
         : art === 'rovan' && look === 3
-          ? { sheet: 'idle', idle: [5], walk: [0] }
-          : // In Convoy Weapon Control his pole lies on the road as evidence: the saber-only
-            // idle and walk (#293, #294; SABER-IDLE 0 idle, 1 and 5 idle beats, 2 taunt,
-            // 3 command, 4 guard), not the IDLE and WALK that carry the pole (Guo 2026-12-06).
-            art === 'rovan' && look === 2 && this.has(`${base}.saber-idle`)
-            ? { sheet: 'saber-idle', idle: [0, 1, 0, 5], walk: [0] }
-            : // M31a: Kael in Burdened Resolve (jacket tied round the waist) rests between
-              // exchanges.
-              art === 'kael' && look === 3 && this.has(`${base}.resolve`)
-              ? { sheet: 'resolve', idle: [4], walk: [4] }
-              : look === 3 && this.has(`${base}.scorched`)
-                ? { sheet: 'scorched', idle: [0], walk: [1] }
-                : look >= 2 && this.has(`${base}.unbound-idle-walk`)
-                  ? { sheet: 'unbound-idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] }
-                  : art === 'marauder' && f.item === 0 && this.has(`${base}.disarm`)
-                    ? { sheet: 'disarm', idle: [3], walk: [3] }
-                    : // M27: Garran without the Hookstaff stands in his forearm guard.
-                      art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
-                      ? { sheet: 'defense', idle: [4], walk: [4, 5] }
-                      : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
-                        // stance (Brake Release); with the hook she uses her idle and walk.
-                        art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
-                        ? { sheet: 'brake', idle: [4], walk: [4] }
-                        : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
-                          ? { sheet: 'hook-jam', idle: [5], walk: [5] }
-                          : (IDLE_SHEETS[art] ?? {
-                              sheet: 'idle-walk',
-                              idle: [0, 1],
-                              walk: [2, 3, 4, 5],
-                            });
+          ? { sheet: 'laststand-a', idle: [5], walk: [5] }
+          : // Guo 2026-12-27: knocked out of his hands, the saber lies on the road too: his
+            // rough guard with empty hands (LASTSTAND-A 5).
+            rovanBare
+            ? { sheet: 'laststand-a', idle: [5], walk: [5] }
+            : // In Convoy Weapon Control his pole lies on the road as evidence: the saber-only
+              // idle and walk (#293, #294; SABER-IDLE 0 idle, 1 and 5 idle beats, 2 taunt,
+              // 3 command, 4 guard), not the IDLE and WALK that carry the pole (Guo
+              // 2026-12-06). Guo 2026-12-27: so once the pole is knocked out of his hands.
+              art === 'rovan' && (look === 2 || f.item === 0) && this.has(`${base}.saber-idle`)
+              ? { sheet: 'saber-idle', idle: [0, 1, 0, 5], walk: [0] }
+              : // M31a: Kael in Burdened Resolve (jacket tied round the waist) rests between
+                // exchanges.
+                art === 'kael' && look === 3 && this.has(`${base}.resolve`)
+                ? { sheet: 'resolve', idle: [4], walk: [4] }
+                : look === 3 && this.has(`${base}.scorched`)
+                  ? { sheet: 'scorched', idle: [0], walk: [1] }
+                  : look >= 2 && this.has(`${base}.unbound-idle-walk`)
+                    ? { sheet: 'unbound-idle-walk', idle: [0, 1], walk: [2, 3, 4, 5] }
+                    : art === 'marauder' && f.item === 0 && this.has(`${base}.disarm`)
+                      ? { sheet: 'disarm', idle: [3], walk: [3] }
+                      : // M27: Garran without the Hookstaff stands in his forearm guard.
+                        art === 'garran' && f.item === 0 && this.has(`${base}.defense`)
+                        ? { sheet: 'defense', idle: [4], walk: [4, 5] }
+                        : // M30: Mara with the short handle (Pry-Bar Clinch), then her desperation
+                          // stance (Brake Release); with the hook she uses her idle and walk.
+                          art === 'mara' && isBoss && boss.phase >= 2 && this.has(`${base}.brake`)
+                          ? { sheet: 'brake', idle: [4], walk: [4] }
+                          : art === 'mara' && (f.item === 0 || (isBoss && boss.phase >= 1))
+                            ? { sheet: 'hook-jam', idle: [5], walk: [5] }
+                            : (IDLE_SHEETS[art] ?? {
+                                sheet: 'idle-walk',
+                                idle: [0, 1],
+                                walk: [2, 3, 4, 5],
+                              });
     // Guo 2026-12-24: a broken shield never comes back, in any state (the NOSHIELD sheets).
     const ns = NOSHIELD[art] ? this.noShield(f, art, s, frame) : undefined;
     if (ns !== undefined) return ns;
@@ -3572,7 +3600,15 @@ export class SpritePicker {
       // The shift out of the mounted phase starts after he is already off the horse (the
       // dismount knocks him down first), so MOUNT-DISMOUNT drew the horse back under him
       // (Guo 2026-12-06): he stands and points the raiders on (IDLE 3) instead.
-      if (boss.shift > 0) return s('idle', boss.phase > 0 ? 5 : 3);
+      // Guo 2026-12-27: he keeps his coat (IDLE 5, coat off, is never shown: he lost it, then
+      // fought and ran off in it). Into the Last Stand, or withdrawing disarmed: the rough guard;
+      // withdrawing armed, he points the raiders on (SABER-IDLE 3).
+      if (boss.shift > 0) {
+        if (boss.phase === 0) return s('idle', 3);
+        return f.item === 0 || !boss.withdrawing
+          ? (s('laststand-a', 5) ?? s('idle', 3))
+          : (s('saber-idle', 3) ?? s('idle', 3));
+      }
       if ((boss.capture ?? 0) > 0 && f.state === MoveState.Surrender) {
         const age = boss.captureAge ?? f.stateFrame;
         if (boss.capture === 1)
@@ -3681,6 +3717,13 @@ export class SpritePicker {
       case MoveState.Pickup:
         return s(idle.sheet, loop(undefined, frame, 3, idle.idle));
       case MoveState.Walk:
+        // Guo 2026-12-27: Rovan with empty hands (his saber knocked away) walks on his
+        // empty-handed run, or its stand-in (see Flee).
+        if (rovanBare || (art === 'rovan' && look === 3)) {
+          const bare = this.has(`${base}.withdraw-empty`);
+          if (bare) return s('withdraw-empty', loop(bare, frame, 9));
+          return s('laststand-b', loop(undefined, frame, 8, [2, 1]));
+        }
         // M19 Lockstep Escort: the screening steps of the Stage 2 Enforcer.
         if (f.order === 2 && this.has(`${base}.stance`))
           return s('stance', loop(undefined, frame, 4, [3, 4]));
@@ -3735,6 +3778,11 @@ export class SpritePicker {
         if (art === 'chenyue') return s('idle', 2);
         if (art === 'mara') return s('defense', maraHook ? 0 : f.item !== 0 ? 4 : 5);
         if (art === 'rovan' && look === 3) return s('laststand-b', 3);
+        // Guo 2026-12-27: his guard (IDLE 4) holds the pole and the saber; without the pole
+        // he guards with the saber (SABER-IDLE 4), without both with his hands (LASTSTAND-A 5).
+        if (rovanBare) return s('laststand-a', 5);
+        if (art === 'rovan' && (look === 2 || f.item === 0))
+          return s('saber-idle', 4) ?? s('saber', 3);
         if (S5_GUARD[art]) return s(S5_GUARD[art][0], S5_GUARD[art][1]);
         return (
           s('guard', 0) ??
@@ -3761,7 +3809,7 @@ export class SpritePicker {
         // M19 visible counter stances (Iron Measure, Jackal's Measure) before an action runs.
         if (f.state === MoveState.Counter && art === 'kael') return s('resolve', 0);
         if (f.state === MoveState.Counter && art === 'rovan')
-          return look === 3 ? s('laststand-b', 3) : s('saber', 3);
+          return look === 3 || rovanBare ? s('laststand-b', 3) : s('saber', 3);
         if (f.state === MoveState.Counter)
           return (
             s('stance', 0) ??
@@ -3792,7 +3840,7 @@ export class SpritePicker {
         if (art === 'kael') return s('defense', 1);
         if (art === 'mara') return s('defense', maraHook ? 1 : 5);
         if (art === 'rider3') return s('foot', RIDER3_FOOT.hit);
-        if (art === 'rovan') return look === 3 ? s('laststand-b', 3) : s('saber', 3);
+        if (art === 'rovan') return look === 3 || rovanBare ? s('laststand-b', 3) : s('saber', 3);
         if (S5_GUARD[art]) return s(S5_GUARD[art][0], S5_GUARD[art][1]);
         return s('guard', 1) ?? s('armor', 1) ?? s(react, 0);
       case MoveState.GuardCrush:
@@ -3837,6 +3885,16 @@ export class SpritePicker {
           if (this.has(`${base}.withdraw`)) return s('withdraw', 0);
         }
         // M32a: Rovan withdraws on his WITHDRAW run cycle (records and goods under his arm).
+        // Guo 2026-12-27: that cycle holds the saber, which he leaves on the road as evidence
+        // when he withdraws (or lost before). With empty hands he runs on WITHDRAW-EMPTY
+        // (ENM-ROVAN-WITHDRAW-EMPTY, prompted); until it is drawn, between turning to run and
+        // the escape step (LASTSTAND-B 2 and 1), so his legs still change.
+        if (art === 'rovan' && f.item === 0) {
+          const bare = this.has(`${base}.withdraw-empty`);
+          if (bare) return s('withdraw-empty', loop(bare, frame, 12));
+          if (this.has(`${base}.laststand-b`))
+            return s('laststand-b', loop(undefined, frame, 10, [2, 1]));
+        }
         const away = art === 'rovan' ? this.has(`${base}.withdraw`) : undefined;
         if (away) return s('withdraw', loop(away, frame, 12));
         // M22: a six-pose flee run where delivered (drawn facing right like every cell).

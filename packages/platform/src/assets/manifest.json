@@ -16465,7 +16465,7 @@
             "foot": 360
           }
         ],
-        "scale": 0.82
+        "scale": 0.951
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-ATTACK.png",
@@ -16517,7 +16517,7 @@
             "foot": 334
           }
         ],
-        "scale": 0.82
+        "scale": 0.951
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-FLEE.png",
@@ -16569,7 +16569,7 @@
             "foot": 357
           }
         ],
-        "scale": 0.805
+        "scale": 0.934
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-HIT.png",
@@ -16621,7 +16621,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.902
+        "scale": 0.94
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-IDLE.png",
@@ -16673,7 +16673,7 @@
             "foot": 353
           }
         ],
-        "scale": 0.902
+        "scale": 0.94
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-NOSHIELD-IDLE.png",
@@ -16726,7 +16726,7 @@
             "foot": 359
           }
         ],
-        "scale": 0.82
+        "scale": 0.951
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-NOSHIELD-ATTACK.png",
@@ -16779,7 +16779,7 @@
             "foot": 339
           }
         ],
-        "scale": 0.82
+        "scale": 0.951
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-NOSHIELD-FLEE.png",
@@ -16832,7 +16832,7 @@
             "foot": 365
           }
         ],
-        "scale": 0.835
+        "scale": 0.969
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-NOSHIELD-WALK.png",
@@ -16885,7 +16885,7 @@
             "foot": 359
           }
         ],
-        "scale": 0.835
+        "scale": 0.969
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-PROTECT.png",
@@ -16937,7 +16937,7 @@
             "foot": 362
           }
         ],
-        "scale": 0.835
+        "scale": 0.969
       },
       "provenance": {
         "source": "enemies/guard/ENM-GUARD-WALK.png",
@@ -28586,7 +28586,8 @@
             "foot": 360
           }
         ],
-        "scale": 0.965
+        "scale": 0.965,
+        "cellScale": [0.78, 0.97, 0.97, 0.79, 0.77, 0.8]
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-CAPTURE.png",
@@ -29274,6 +29275,58 @@
       },
       "provenance": {
         "source": "enemies/rovan/ENM-ROVAN-WITHDRAW.png",
+        "tool": "Codex image generation"
+      }
+    },
+    "enemy.rovan.sheet.withdraw-empty": {
+      "url": "art/rovan-withdraw-empty.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 55,
+            "y0": 53,
+            "x1": 326,
+            "foot": 356
+          },
+          {
+            "x0": 62,
+            "y0": 47,
+            "x1": 321,
+            "foot": 356
+          },
+          {
+            "x0": 42,
+            "y0": 27,
+            "x1": 342,
+            "foot": 310
+          },
+          {
+            "x0": 57,
+            "y0": 54,
+            "x1": 327,
+            "foot": 357
+          },
+          {
+            "x0": 58,
+            "y0": 37,
+            "x1": 327,
+            "foot": 357
+          },
+          {
+            "x0": 34,
+            "y0": 28,
+            "x1": 348,
+            "foot": 275
+          }
+        ],
+        "scale": 0.938
+      },
+      "provenance": {
+        "source": "enemies/rovan/ENM-ROVAN-WITHDRAW-EMPTY.png",
         "tool": "Codex image generation"
       }
     },
@@ -54711,7 +54764,8 @@
             "foot": 359
           }
         ],
-        "scale": 1.013
+        "scale": 0.93,
+        "cellScale": [1, 1, 1, 1, 0.96, 1]
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-BREAKER-PICKUP.png",

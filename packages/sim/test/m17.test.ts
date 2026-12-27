@@ -807,6 +807,8 @@ describe('M17 Response Record, completion and determinism', () => {
     },
   );
 
+  // Every pair of the whole roster rides the course (one ride per pair): with the M32-M38 heroes
+  // it takes about 5 s on a CI runner, at the 5 s default limit (it timed out on 2026-12-27).
   test('every pair completes in co-op; no rider is ever off the shared screen', () => {
     const ids = HEROES.map((h) => h.id);
     for (let a = 0; a < ids.length; a += 1)
@@ -823,7 +825,7 @@ describe('M17 Response Record, completion and determinism', () => {
         }
         expect(P(w).phase).toBe(PursuitPhase.Complete);
       }
-  });
+  }, 60_000);
 
   test('a Cheat-Assisted STEADYRIDE run completes with no crash', () => {
     const steady = cheatMask(['STEADYRIDE'], 'hero');

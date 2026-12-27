@@ -361,12 +361,16 @@ function stepShift(world: World, f: Fighter): void {
  * name the phases (`withdraw: [...]`), replacing the phases' own flags.
  */
 function withdrawsAfter(world: World, f: Fighter, n: number): boolean {
-  const enc = world.encounter!;
-  const entry = ARENAS[enc.arena]?.waves
+  return bossWithdrawsAfter(world.encounter!.arena, f, n);
+}
+
+/** The same question for the renderer (it has the arena and the boss, not the world). */
+export function bossWithdrawsAfter(arena: number, f: Fighter, n: number): boolean {
+  const entry = ARENAS[arena]?.waves
     .flatMap((w) => w.enemies)
     .find((e) => e.withdraw !== undefined);
   if (entry?.withdraw) return entry.withdraw.includes(n);
-  return !!profileOf(f)!.boss!.phases[n]!.withdraw;
+  return !!profileOf(f)?.boss?.phases[n]?.withdraw;
 }
 
 /**

@@ -142,14 +142,71 @@ describe('M32a Stage 5 art', () => {
         }
         if (cells.size < 4) held.push(`${id} state ${state}: ${[...cells].join(' ')}`);
       }
-    expect(held).toEqual([]);
-    // The raiders flee on their FLEE runs, Rovan withdraws on his WITHDRAW run.
+    // Rovan withdraws with empty hands (Guo 2026-12-27): until ENM-ROVAN-WITHDRAW-EMPTY is
+    // drawn he steps between two empty-handed poses, never the saber on WITHDRAW.
+    const interim = reg.sheet('enemy.rovan.sheet.withdraw-empty')
+      ? []
+      : [
+          `rovan state ${MoveState.Flee}: enemy.rovan.sheet.laststand-b#2 enemy.rovan.sheet.laststand-b#1`,
+        ];
+    expect(held).toEqual(interim);
+    // The raiders flee on their FLEE runs, Rovan withdraws on his WITHDRAW run while he
+    // still holds the saber.
     for (const id of S5.filter((k) => k !== 'raidrider' && k !== 'rovan'))
       expect(pick.fighter(enemy(id, MoveState.Flee), 0)!.sheet).toBe(`enemy.${id}.sheet.flee`);
-    expect(pick.fighter(enemy('rovan', MoveState.Flee), 0)!.sheet).toBe(
-      'enemy.rovan.sheet.withdraw',
-    );
+    const armed = enemy('rovan', MoveState.Flee);
+    armed.item = 1;
+    expect(pick.fighter(armed, 0)!.sheet).toBe('enemy.rovan.sheet.withdraw');
     expect(pick.fighter(enemy('qiao', MoveState.Walk), 0)!.sheet).toBe('npc.s5-qiao.walk');
+  });
+
+  test('Rovan never shows a weapon that has left his hands (Guo 2026-12-27)', () => {
+    // POLE, SABER, WALK, WITHDRAW, SABER-IDLE and SABER-WALK hold a weapon; IDLE 0-4 the pole.
+    const poleSheets = ['pole', 'walk', 'idle'];
+    const saberSheets = ['saber', 'saber-idle', 'saber-walk', 'withdraw'];
+    const states = [
+      MoveState.Idle,
+      MoveState.Walk,
+      MoveState.Guard,
+      MoveState.Blockstun,
+      MoveState.Counter,
+      MoveState.Hitstun,
+      MoveState.Flee,
+    ];
+    const sheetOf = (look: number, state: number, item: number) => {
+      const f = enemy('rovan', state);
+      f.item = item;
+      const boss = { id: f.id, phase: look - 1, shift: 0, shiftFrames: 100, stagger: 0, look };
+      const s = pick.fighter(f, 30, boss as never)!;
+      expect(s, `look ${look} state ${state}`).not.toBeNull();
+      return { name: s.sheet.replace('enemy.rovan.sheet.', ''), cell: s.cell };
+    };
+    for (const state of states) {
+      // Mounted Road-Cutter on foot after the pole was knocked away: no pole.
+      const a = sheetOf(1, state, 0);
+      expect(poleSheets.includes(a.name) && !(a.name === 'idle' && a.cell === 5), `${state}`).toBe(
+        false,
+      );
+      // Convoy Weapon Control without the saber: no weapon at all.
+      const b = sheetOf(2, state, 0);
+      expect([...poleSheets, ...saberSheets], `${state} ${b.name}`).not.toContain(b.name);
+    }
+    // With the saber in hand he guards with it, not with the pole and saber of IDLE 4.
+    expect(sheetOf(2, MoveState.Guard, 1).name).toBe('saber-idle');
+  });
+
+  test('Rovan keeps his coat through his shifts (Guo 2026-12-27)', () => {
+    const shift = (item: number, withdrawing: boolean) => {
+      const f = enemy('rovan', MoveState.PhaseShift);
+      f.item = item;
+      const boss = { id: f.id, phase: 1, shift: 40, shiftFrames: 100, stagger: 0, look: 2 };
+      const s = pick.fighter(f, 30, { ...boss, withdrawing } as never)!;
+      return `${s.sheet.replace('enemy.rovan.sheet.', '')}#${s.cell}`;
+    };
+    // IDLE 5 (the torn shirt) never: into the Last Stand he takes his rough guard.
+    expect(shift(1, false)).toBe('laststand-a#5');
+    expect(shift(1, true)).toBe('saber-idle#3');
+    expect(shift(0, true)).toBe('laststand-a#5');
   });
 
   test('the False Merchant walks in disguise until he reveals', () => {
@@ -173,6 +230,8 @@ describe('M32a Stage 5 art', () => {
     f.ext = rider(PassPhase.Pass);
     expect(pick.fighter(f, 0)!.sheet).toBe('enemy.rovan.sheet.mount-gallop');
     f.ext = rider(PassPhase.Dismounted);
+    // On foot with the pole in hand.
+    f.item = 1;
     expect(pick.fighter(f, 0)!.sheet).toBe('enemy.rovan.sheet.walk');
     // He is already off the horse when the shift starts: no horse under him (Guo 2026-12-06).
     const boss = { id: f.id, phase: 0, shift: 50, shiftFrames: 100, stagger: 0, look: 1 };
@@ -186,10 +245,13 @@ describe('M32a Stage 5 art', () => {
     f.state = MoveState.Idle;
     expect(pick.fighter(f, 0, saber as never)!.sheet).toBe('enemy.rovan.sheet.saber-idle');
     const last = { ...boss, phase: 2, shift: 0, look: 3 };
+    // Guo 2026-12-27: in his coat and with empty hands, standing and walking alike.
     expect(pick.fighter(f, 0, last as never)).toMatchObject({
-      sheet: 'enemy.rovan.sheet.idle',
+      sheet: 'enemy.rovan.sheet.laststand-a',
       cell: 5,
     });
+    f.state = MoveState.Walk;
+    expect(pick.fighter(f, 0, last as never)!.sheet).toMatch(/withdraw-empty|laststand-b/);
     f.state = MoveState.Guard;
     expect(pick.fighter(f, 0, last as never)!.sheet).toBe('enemy.rovan.sheet.laststand-b');
     f.state = MoveState.Surrender;
@@ -304,6 +366,24 @@ describe('M32a Stage 5 art', () => {
           expect(pick.fighter(f, 0)!.sheet, `${id} ${a.id}`).toBe(`hero.${id}.sheet.${sheet}`);
         });
       }
+  });
+
+  test("Sheng Guo's hook pole swings never show the rope-coiled hook (WHOOK 4, Guo 2026-12-27)", () => {
+    const f = hero('young-sheng-guo');
+    f.wkit = WEAPONS.findIndex((x) => x.id === 'wagon-hook');
+    f.state = MoveState.Attack;
+    const shown: string[] = [];
+    kitOf(f)!.actions.forEach((a, i) => {
+      if (!a.pose.startsWith('weapon.')) return;
+      f.action = i;
+      for (let t = 0; t < totalFrames(a); t += 1) {
+        f.stateFrame = t;
+        const s = pick.fighter(f, 0)!;
+        shown.push(`${s.sheet}#${s.cell}`);
+      }
+    });
+    expect(shown.length).toBeGreaterThan(0);
+    expect(shown).not.toContain('hero.young-sheng-guo.sheet.whook#4');
   });
 
   test('the modern heroes draw the Stage 5 weapons in both outfits', () => {

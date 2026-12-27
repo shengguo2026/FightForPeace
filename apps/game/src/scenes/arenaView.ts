@@ -6,6 +6,7 @@ import {
   ENEMIES,
   WEAPONS,
   DEFENSE,
+  bossWithdrawsAfter,
   EncEvent,
   type Encounter,
   type Fighter,
@@ -307,6 +308,7 @@ export class ArenaView {
     const b = enc?.boss;
     if (!b) return undefined;
     const prof = this.bossProfile(enc, bodies);
+    const boss = bodies.find((x) => x.id === b.id);
     const ph = prof?.phases[b.phase];
     // M19 looks: the phase's, Scorched Claim's once tried, captured last.
     const look =
@@ -320,6 +322,8 @@ export class ArenaView {
       look,
       capture: b.capture,
       captureAge: frame - b.captureAt,
+      withdrawing:
+        b.shift > 0 && boss !== undefined && bossWithdrawsAfter(enc.arena, boss, b.phase),
       ...(b.brandt ? { brandt: b.brandt, frame } : {}),
     };
   }

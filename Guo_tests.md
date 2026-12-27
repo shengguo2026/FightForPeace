@@ -4323,3 +4323,94 @@ Write down any room where the bot-free run got stuck, any exit line that stayed 
 2. When the truck stops at a stop or at the rocks, the groups stop with it and stand after a moment.
 3. Start *The Road Between* solo as Søren. Halfway, let Player 2 join with Numpad 4: Player 2 gets Kael or Chen Yue, never a second Søren. The same holds for any stage with a fixed hero list.
 4. Museum → Music: *The First Contract*, *The Old Pass*, *The Pass Keeper* and *Nothing Taken* show their names (no `museum.music…` keys), and the two Road Between films play from Museum → Cinema.
+
+## Fix · Stage 5 playtest: item pictures, the relay ride, Rovan's weapons and the ghost wagon (after 0.38.3)
+
+What's new: no new feature, and the version stays 0.38.3. These are fixes for your Stage 5 findings 1 to 5 of 2026-12-27. All twelve Stage 5 evidence and reserve items now show their pictures instead of grey boxes (Su Yan's receipts, the concealed weapons, Brann Holt's testimony, grain, seed, medicine, the annex ledgers, the tools, the trade strongbox, Qiao Lan's mallet, the warning catch and the route records). A disturbed item shows its damaged picture (toppled sacks, scorched ledger, cut rope), and the sealed receipts lie on their cloth with the seal. After the relay ride the hero keeps the Stage 5 outfit and stands beside a saddled horse instead of a grey bike. Rovan no longer shows a weapon that has left his hands: without the hook pole he guards with the saber, without the saber he fights and runs with empty hands. The carriage you could walk through was the reserve wagon from *The Reserve Wagon Passage*, whose picture was never removed when the run moved on. It is gone from every later room, and so are other leftover props.
+
+Still to come: Rovan's empty-handed run is a stand-in (he steps between two empty-handed poses) until the new picture is made. The Codex prompt is `art/prompts/codex_rovan_withdraw_empty.md` in the project files. The game uses the picture as soon as it is imported as `rovan-withdraw-empty.webp`.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-x7w5k8
+git pull origin claude/project-thread-x7w5k8
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?stage=5&difficulty=easy&beat=1` to start Stage 5 at a beat (change the last number: 1 is *The Ledger Annex*, 15 is *The Road-Cutter Stopped*). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Ledger Annex** (`beat=1`): Su Yan's receipts are a bundle tied with red string on a crate, not a grey box. Collect them (hold **J**) and seal them: they lie on a cloth beside a wax seal.
+2. **False Colours Fall** (`beat=3`): the concealed weapons show the merchant wagon with its opened hidden panel, and Brann Holt's testimony is a sealed paper on a stool.
+3. **Grain, Seed and Medicine** (`beat=6`): grain is a stack of sacks, seed a stack of sacks and baskets, medicine a tagged crate. If a raider spoils one, it shows its toppled picture.
+4. **The Ledger Holds** (`beat=7`): the annex ledgers are a closed book; once disturbed, the scorched one.
+5. **Buckets against Torches** (`beat=8`): the tools are a rack with a staff and an axe, the trade strongbox is a pile of bales with an iron-bound box.
+6. **The Warning Endures** (`beat=13`): Qiao Lan's mallet and the original warning catch (a pulley with its rope) show their pictures. The names and states stand above each picture, not over it.
+7. **Relay ride outfit and horse:** play the Stage 5 Remix as Mountain from the menu. Ride to the end of *The Reserve Relay Ride*. When the record panel shows, Mountain wears the same dark jacket and boots as in the rooms before, and stands beside a saddled horse, with no grey bike.
+8. **Rovan without the hook pole** (`beat=12`, *Storehouse Interception*): knock the hook pole out of his hands. While you hit him and while he guards, he holds only the saber, never the pole.
+9. **Rovan without the saber:** in his second phase, knock the saber away. He guards and fights with empty hands. When he withdraws, the saber lies on the road and he runs off with empty hands (two poses for now, see above).
+10. **No ghost wagon:** play from *The Reserve Wagon Passage* (`beat=9`) through to *The Road-Cutter Stopped*. The reserve wagon with its horses appears only in the Wagon Passage and the Broken Wagon only in *Storehouse Interception*. In Rovan's last stand there is no wagon in front of the evidence box, and nothing you can walk through.
+11. **Earlier stages:** a Stage 4 room (`?stage=4&difficulty=easy&beat=1`) and a Stage 3 room still show their evidence pictures as before.
+
+Write down any item that still shows a grey box, any picture at a wrong size, and any moment where Rovan shows a weapon he no longer holds.
+
+## Fix · Stage 5 retest: the convoy guard's size, Liang Zhen collecting, Rovan's run, coat and seated size (after 0.38.3)
+
+What's new: no new feature, and the version stays 0.38.3. These are fixes for your Stage 5 retest findings of 2026-12-27. The convoy guard (护车守卫) is now about as tall as Liang Zhen and keeps one size whether he stands, walks, guards, attacks or is hit (his standing picture was drawn about 11 % larger than his others, and all of them were small). Liang Zhen no longer grows while he collects an item (that picture was drawn about 13 % larger than his idle). Rovan now always faces the way he runs. He keeps his coat on throughout, before he withdraws and in his Last Stand (the torn-shirt picture was the only one without the coat, so it is no longer used and no new picture is needed). In the Last Stand he walks empty-handed instead of with the hook pole, he is no longer too big when kneeling and seated after his capture, and Sheng Guo's hook pole swing no longer shows a coil of rope on the hook. When he runs off without his saber he now uses the new Codex run sheet (second version, trousers one colour in every pose): a full six-pose run with the sack and the records satchel, and no weapon.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-x7w5k8
+git pull origin claude/project-thread-x7w5k8
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?stage=5&difficulty=easy&beat=12` (*Storehouse Interception*). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`.
+
+### Test steps
+
+1. **Guard size:** play as Liang Zhen. Walk right until the False Merchant and the convoy guard (护车守卫) arrive. Standing next to Liang Zhen, the guard's head is at about the same height as Liang Zhen's.
+2. **Guard stays one size:** watch the guard stand, walk, raise his shield, strike with the staff and take a hit. He never jumps in size between these.
+3. **Liang Zhen collecting:** after the fight, collect an item (hold **J** next to it). Liang Zhen bends and stands with the item at his normal size, never taller than when he stands idle.
+4. **Rovan keeps his coat:** fight Rovan until he withdraws. During the pause before he runs he keeps his brown road coat (pointing with the saber, or in a fist guard if the saber is gone). The torn shirt never appears in this room.
+5. **Rovan faces the way he runs:** when he runs off, he faces the direction he is running, left or right. Without the saber he runs with the new six-pose run (sack in one hand, satchel on his side, no weapon), with dark trousers in every step.
+6. **Last Stand in his coat, empty-handed** (`beat=15`, *The Road-Cutter Stopped*): Rovan keeps his brown coat the whole fight, standing, walking, fighting and when hit (the torn-shirt picture is no longer used, because every Last Stand fighting picture shows the coat). When he walks, he uses the empty-handed run, never the hook pole or the saber.
+7. **Rovan seated after his capture** (`beat=15`): when he kneels and sits bound, he is clearly smaller than when standing: seated, his head is at about the height of Sheng Guo's chest, not his shoulders.
+8. **Sheng Guo's hook pole** (`beat=12`): pick up the Wagon Hook Pole as Sheng Guo and attack with it (light, heavy, low and air). The hook head never has a coil of rope on it; rope appears only at the two grips.
+
+Write down any character that still changes size between poses, and any runner who faces backwards.

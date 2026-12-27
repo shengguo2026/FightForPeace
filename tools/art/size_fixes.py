@@ -289,6 +289,9 @@ SIZE_FIX: dict[str, float] = {
     "hero.liang-zhen.sheet.dash": 0.929,
     "hero.liang-zhen.sheet.grab-throw": 0.938,
     "hero.liang-zhen.sheet.guard": 0.956,
+    # Guo 2026-12-27 (Stage 5 retest): Liang Zhen grew when he picked up an item. The whole sheet
+    # was drawn about 9 % larger than his idle (by eye in a strip beside idle cell 0); was 1.013.
+    "hero.liang-zhen.sheet.breaker-pickup": 0.93,
     "hero.liang-zhen.sheet.run": 0.956,
     "hero.liang-zhen.sheet.saber-walk": 0.909,
     "hero.liang-zhen.sheet.support": 0.844,
@@ -318,11 +321,20 @@ SIZE_FIX: dict[str, float] = {
     "enemy.torch.sheet.hit": 0.903,
     "enemy.torch.sheet.sabotage": 0.945,
     "enemy.torch.sheet.walk": 0.903,
-    "enemy.guard.sheet.attack": 0.82,
-    "enemy.guard.sheet.flee": 0.82,
-    "enemy.guard.sheet.hit": 0.805,
-    "enemy.guard.sheet.protect": 0.835,
-    "enemy.guard.sheet.walk": 0.835,
+    # Guo 2026-12-27 (Stage 5 retest): the convoy guard stood a head shorter than Liang Zhen and
+    # shrank when he started walking or fighting (his idle was drawn about 11 % larger than his
+    # other sheets). Checked by eye in a strip beside Liang Zhen's and Mountain's idle: idle up
+    # 4 %, every other sheet up 16 % (one figure size in every pose, about Liang Zhen's height).
+    "enemy.guard.sheet.idle": 0.94,
+    "enemy.guard.sheet.noshield": 0.94,
+    "enemy.guard.sheet.attack": 0.951,
+    "enemy.guard.sheet.flee": 0.951,
+    "enemy.guard.sheet.hit": 0.934,
+    "enemy.guard.sheet.protect": 0.969,
+    "enemy.guard.sheet.walk": 0.969,
+    "enemy.guard.sheet.noshield-attack": 0.951,
+    "enemy.guard.sheet.noshield-flee": 0.951,
+    "enemy.guard.sheet.noshield-walk": 0.969,
     "enemy.veteran.sheet.feint": 0.881,
     "enemy.veteran.sheet.flee": 0.881,
     "enemy.veteran.sheet.hit": 0.844,
@@ -337,6 +349,8 @@ SIZE_FIX: dict[str, float] = {
     "enemy.rovan.sheet.saber": 0.904,
     "enemy.rovan.sheet.walk": 0.965,
     "enemy.rovan.sheet.withdraw": 0.938,
+    # Guo 2026-12-27: the empty-handed run, drawn at the armed run's size (heights 0.98-1.04 x).
+    "enemy.rovan.sheet.withdraw-empty": 0.938,
     "enemy.rovan.sheet.laststand-a": 0.881,
     "enemy.rovan.sheet.laststand-b": 0.904,
 }
@@ -359,6 +373,13 @@ CELL_FIX: dict[str, list[float]] = {
     # M38c (Guo 2026-12-27): Ren Qiao's kneels (HIT 3 brace, 4 Resolve kneel, 5 hands up) were drawn
     # with a larger body than her idle (head 1.28 x); scaled to the idle's head.
     "enemy.renqiao.sheet.hit": [1, 1, 1, 0.8, 0.8, 0.78],
+    # Guo 2026-12-27: Liang Zhen's standing pickup (cell 4, held while he collects an item) stood
+    # a further 4 % taller than the sheet's other cells.
+    "hero.liang-zhen.sheet.breaker-pickup": [1, 1, 1, 1, 0.96, 1],
+    # Guo 2026-12-27: seated after his capture, Rovan looked too big beside Sheng Guo. His kneeling
+    # and seated cells were drawn with a larger body (head 1.22-1.30 x idle by fit_head_scale's
+    # head_ratio, weak matches); scaled by eye beside idle and Cassian's seated custody cells.
+    "enemy.rovan.sheet.capture": [0.78, 0.97, 0.97, 0.79, 0.77, 0.8],
 }
 
 
