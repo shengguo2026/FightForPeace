@@ -24,6 +24,9 @@ import {
   VANISHING_SURVEY_ID,
   VS_CARD_STILL,
   VS_F01,
+  ROAD_BETWEEN_ID,
+  RB_CARD_STILL,
+  RB_F01,
   type MissionState,
   type Profile,
   type RunArchiveEntry,
@@ -40,6 +43,7 @@ import {
   RW_F01_STILL,
   ReedwaterLoop,
   VS_F01_STILL,
+  RB_F01_STILL,
   loopMoves,
 } from './MissionLoop';
 
@@ -261,6 +265,9 @@ export function MissionScreen({ shell }: { shell: Shell }) {
   // M37a (plan decision 5): The Vanishing Survey's case page loops VS-F01 under M01 over its
   // key art.
   const vs = m.id === VANISHING_SURVEY_ID;
+  // M38a (plan decision 8): The Road Between's Chronicle page loops RB-F01 under M01 over its
+  // key art.
+  const rb = m.id === ROAD_BETWEEN_ID;
   return (
     <Screen
       bg={ART(
@@ -281,7 +288,11 @@ export function MissionScreen({ shell }: { shell: Shell }) {
                   ? loopMoves(shell)
                     ? VS_CARD_STILL
                     : VS_F01_STILL
-                  : 'menu-bg',
+                  : rb
+                    ? loopMoves(shell)
+                      ? RB_CARD_STILL
+                      : RB_F01_STILL
+                    : 'menu-bg',
       )}
       dim
       align="start"
@@ -290,6 +301,7 @@ export function MissionScreen({ shell }: { shell: Shell }) {
       {m.stage === 'reedwater' ? <ReedwaterLoop shell={shell} /> : null}
       {mr ? <MissionTitleLoop shell={shell} loop={MR_F01} testId="mr-f01-loop" /> : null}
       {vs ? <MissionTitleLoop shell={shell} loop={VS_F01} testId="vs-f01-loop" /> : null}
+      {rb ? <MissionTitleLoop shell={shell} loop={RB_F01} testId="rb-f01-loop" /> : null}
       <Panel style={{ ...FRAME[m.family], width: '760px', maxHeight: '88vh', overflow: 'auto' }}>
         <div class="ffp-hint">{familyName(m.family)}</div>
         <h1 class="ffp-title" data-testid="card-title">

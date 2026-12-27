@@ -138,6 +138,24 @@ describe('M17 data: bike, kits, Road Rider and corridor', () => {
         'Wake Pass',
         'Open Passage Ride',
       ],
+      // M38a: the Wayfarer Watch founders (review 29 §4).
+      kael: ['Road Jab', 'Shoulder Check', 'Duck', 'Lean', 'Lane-Cut Pass', 'Chosen Road Ride'],
+      soren: [
+        'Stirrup Flick',
+        'Shin Check',
+        'Tuck',
+        'Lean Back',
+        'Long-Line Pass',
+        'Clear Road Ride',
+      ],
+      'chen-yue': [
+        'Rein-Hand Push',
+        'Sleeve Check',
+        'Tuck',
+        'Lean',
+        'Grip Pass',
+        'Steady Hands Ride',
+      ],
     };
     HEROES.forEach((h, i) => {
       const kit = mountedKit(i);

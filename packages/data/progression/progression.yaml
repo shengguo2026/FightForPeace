@@ -1216,6 +1216,8 @@ academy:
         mastery: { goals: [escape], count: 3, frames: 2400 }
   - id: academy.kael-matchup
     name: Kael Matchup Lab
+    # M38a (review 30 check 4): no mirror match for the playable Kael.
+    excludeHeroes: [kael]
     opens: { complete: stage4 }
     lessons:
       - id: academy.kael-matchup.pursuit

@@ -1,0 +1,78 @@
+# M38a · The Road Between (Character Chronicle `chronicle.road-between`): the escort's records and
+# the 100-point Wayfarer Escort Grade as data (spec docs/superpowers/specs/2026-12-27-fight-for-
+# peace-the-road-between-specification.md §5, §10; builder review 30 checks 6 and 10, reading c;
+# plan docs/superpowers/plans/2026-12-27-m38a-road-between-frame.md decisions 5 and 6).
+#
+# The ladders are code (packages/sim/src/objectives/rbledger.ts); this file names what the code may
+# not decide on its own: the crates, the traveller groups, the property ledgers, who may write
+# each change, and every number of the grade. Every number is a Combat Lab candidate.
+#
+# Ids are stable and their order is encoded in the run record (M38d): append only.
+
+# The three links in route order (spec §4).
+links: [camp, gorge, pass]
+
+# The five seed crates on the truck bed (spec §5). `crate.cracked` is the story's crate: its
+# cracked shell is part of the story and counts as Intact.
+crates: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+
+# The four traveller groups walking with the truck (spec §5, §14). Ma Lihua and Yao Shun ride in
+# the truck; Old Tan waits at the waystation.
+travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+
+# Property ledgers of player-attributed incident clusters (spec §10): the road and the Cache Hut.
+property: [route, cache-hut]
+
+# Who may write each change (review 30 reading c). `hero` is a player action, `canon` the mission
+# itself (a link ends, the delivery), `rockfall` the warned rockfall of Rockfall Detour, and the
+# racket's roles and Ren Qiao by their kit ids (M38c).
+authority:
+  truck-hit: [passtout, staffguide, rockfall, renqiao]
+  truck-repair: [hero]
+  snatch: [cratelifter]
+  rough: [cratelifter]
+  set-down: [cratelifter, hero]
+  escape: [cratelifter]
+  pickup: [hero]
+  load: [hero]
+  deliver: [canon]
+  stumble: [passtout, staffguide, cratelifter, whistle]
+  left: [canon]
+  custody: [hero]
+  fled: [canon]
+  disarm: [hero]
+  capture: [hero]
+  property: [hero]
+  branch: [hero]
+
+grade:
+  # Rank thresholds on the 100-point total: S, A, B (below B is C).
+  ranks: [90, 75, 60]
+  # Spec §10: four categories and their weights.
+  categories:
+    - { id: caravan, weight: 40 }
+    - { id: travellers, weight: 25 }
+    - { id: conduct, weight: 25 }
+    - { id: efficiency, weight: 10 }
+  # Caravan: the truck by its end condition (Sound, Worn, Damaged) and each crate (Delivered
+  # Intact, Delivered Scuffed; Lost or not delivered gives 0). 15 + 5 x 5 = 40.
+  truck: [15, 9, 3]
+  crate: [5, 3]
+  # Travellers: each group's share (With the caravan, Stumbled, Left behind), averaged.
+  travellers: [100, 50, 0]
+  # Conduct 25: live custody 12 minus `fled` per racket member who fled (never below 0), the
+  # warned disarm 5, property 8 (Protected 100, Disturbed 50, Damaged 0, averaged).
+  conduct: { custody: 12, fled: 3, disarm: 5, property: 8 }
+  # Property ledger bands by player-attributed incident clusters.
+  propertyBands: { disturbed: 1, damaged: 3 }
+  # Active-time par in seconds (spec §10: about 22–28 min first clear, 15–19 min replay); shares
+  # 100, 75, 50, else 25. No hidden timer: the results show the time.
+  timePar: [1140, 1440, 1680]
+  # Caps: order-independent, each with its own cause.
+  caps:
+    - { id: lost, fact: lost, min: 1, rank: A }
+    - { id: lost-two, fact: lost, min: 2, rank: B }
+    - { id: left, fact: left, min: 1, rank: B }
+    - { id: property, fact: property, min: 1, rank: A }
+  # The branch adds leaderboard points after the rank (it never gates S).
+  branchPoints: 5

@@ -38,6 +38,7 @@ import { M37_EN } from './strings.m37';
 import { M37B_EN } from './strings.m37b';
 import { M37C_EN } from './strings.m37c';
 import { M37D_EN } from './strings.m37d';
+import { M38_EN } from './strings.m38';
 import { M35_EN } from './strings.m35';
 import { M35B_EN } from './strings.m35b';
 import { LOADING_EN } from './strings.loading';
@@ -387,6 +388,7 @@ export const EN = {
   ...M37B_EN,
   ...M37C_EN,
   ...M37D_EN,
+  ...M38_EN,
   ...LOADING_EN,
   ...MOVES_EN,
   ...LABELS_EN,

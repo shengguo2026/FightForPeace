@@ -2,7 +2,7 @@
  * The game's sound effects made in code (decided 2026-11-16: every sound effect is coded;
  * pictures, music cues and title loops are delivered files). One list for all stages:
  * the shared fight sounds, Stage 1, Stage 2, Stage 3, Stage 5 (M32a), Reedwater (M33a) and
- * The Medicine Road (M34a), the Academy (M35a), Stage 6 (M36a) and The Vanishing Survey (M37a).
+ * The Medicine Road (M34a), the Academy (M35a), Stage 6 (M36a), The Vanishing Survey (M37a) and The Road Between (M38a).
  * See sfxKit.ts for
  * the rules.
  */
@@ -15,6 +15,7 @@ import { MEDICINE_ROAD_RECIPES } from './medicineroadsfx.ts';
 import { ACADEMY_RECIPES } from './academysfx.ts';
 import { STAGE6_RECIPES } from './stage6sfx.ts';
 import { VANISHING_SURVEY_RECIPES } from './vanishingsurveysfx.ts';
+import { ROAD_BETWEEN_RECIPES } from './roadbetweensfx.ts';
 
 export { SFX_RATE, SFX3_RATE, type SfxDef, type SfxGroup } from './sfxKit.ts';
 
@@ -41,6 +42,7 @@ export const SFX_GROUPS: readonly { group: SfxGroup; stage: 0 | 1 | 2 | 3 | 5; l
     // M36a: labelled like a package group until the stage is playable (M36e).
     { group: 'stage6', stage: 0, label: 'Stage 6' },
     { group: 'vanishingsurvey', stage: 0, label: 'Vanishing Survey' },
+    { group: 'roadbetween', stage: 0, label: 'Road Between' },
   ];
 
 const def = ({ id, group, category, ms, use }: Recipe): SfxDef => ({
@@ -61,6 +63,7 @@ export const CODED_SFX: readonly SfxDef[] = [
   ...ACADEMY_RECIPES,
   ...STAGE6_RECIPES,
   ...VANISHING_SURVEY_RECIPES,
+  ...ROAD_BETWEEN_RECIPES,
 ].map(def);
 /** The Stage 3 sounds. */
 export const STAGE3_SFX: readonly SfxDef[] = STAGE3_RECIPES.map(def);
@@ -78,6 +81,8 @@ export const ACADEMY_SFX: readonly SfxDef[] = ACADEMY_RECIPES.map(def);
 export const STAGE6_SFX: readonly SfxDef[] = STAGE6_RECIPES.map(def);
 /** M37a: the Vanishing Survey sounds. */
 export const VANISHING_SURVEY_SFX: readonly SfxDef[] = VANISHING_SURVEY_RECIPES.map(def);
+/** M38a: the Road Between sounds. */
+export const ROAD_BETWEEN_SFX: readonly SfxDef[] = ROAD_BETWEEN_RECIPES.map(def);
 
 const BY_ID = new Map(
   [
@@ -89,6 +94,7 @@ const BY_ID = new Map(
     ...ACADEMY_RECIPES,
     ...STAGE6_RECIPES,
     ...VANISHING_SURVEY_RECIPES,
+    ...ROAD_BETWEEN_RECIPES,
   ].map((r) => [r.id, r]),
 );
 

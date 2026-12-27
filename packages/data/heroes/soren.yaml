@@ -1,0 +1,452 @@
+# Soren Beck (索伦·贝克), co-founder of the Wayfarer Watch: The Road Between spec 1.0 §3, §8;
+# review 29 RB-2, RB-6 (§4 kit table); builder review 30 checks 3 and 5. Defensive savate:
+# long-range precision kicks and evasive footwork (story_line §8.6); strong at range, weaker up
+# close. No healing anywhere.
+#
+# Playable hero `soren` (the Stage 4 enemy kit `soren` is a separate namespace). `access:
+# wayfarer` of the `road-between` package (M38a plan decision 2); `planned: M38b` until his
+# sheets are imported (review 30 reading b).
+#
+# M38a: the structure and names are final; every number is a PLACEHOLDER copied from Lin Lan's
+# kit and is tuned in M38b in the Combat Lab. Specials: `U` Long Guard, `Forward + U` Fouetté
+# Chain, `Backward + U` Withdrawal Step (a catch into Guarding Sweep). Ultimate `H` Clear Road
+# Ahead. Team attack: Confluence Strike with any partner (M38b adds Wayfarer Strike).
+id: soren
+name: Soren Beck
+tags: [wayfarer, guardian]
+access: wayfarer
+package: road-between
+planned: M38b
+health: 1000
+bodyWidth: 60
+actions:
+  - id: lead-fouette
+    name: Lead Fouetté
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 5, active: 3, recovery: 9 }
+    hitbox: { x: 20, w: 96, y: 150, h: 90, depth: 32 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 18, push: 1.5 }
+    costs: { stun: 10, scale: 10, starter: 15, guard: 12 }
+    meter: 3
+    tags: [receiveStagger, grabAssistEligible]
+    links:
+      - { to: jab-cover, category: chain, on: [hit, guard] }
+      - { to: sliding-chasse, category: chain, on: [hit, guard] }
+      - { to: high-fouette, category: chain, on: [hit, guard] }
+      - { to: turning-chasse, category: chain, on: [hit, guard] }
+
+  - id: jab-cover
+    name: Jab Cover
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 7, active: 3, recovery: 12 }
+    hitbox: { x: 20, w: 92, y: 140, h: 100, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 20, push: 2 }
+    costs: { stun: 12, scale: 10, guard: 14 }
+    meter: 4
+    tags: [grabAssistEligible]
+    moves:
+      - { from: 1, to: 7, forward: 1.5 }
+    links:
+      - { to: long-chasse, category: chain, on: [hit, guard] }
+      - { to: high-fouette, category: chain, on: [hit, guard] }
+      - { to: special, input: neutral, category: special, on: [hit, guard] }
+      - { to: grab, category: grab, on: [hit] }
+
+  - id: long-chasse
+    name: Long Chassé
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 10, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 112, y: 120, h: 140, depth: 40 }
+    damage: 58
+    reaction: { kind: knockback, hitstun: 26, push: 12 }
+    costs: { stun: 16, scale: 15, guard: 22 }
+    meter: 6
+    tags: [wallBounce, handoffStagger]
+    moves:
+      - { from: 1, to: 10, forward: 1 }
+    links:
+      - { to: ultimate, input: neutral, category: ultimate, on: [hit] }
+      - { to: dash, input: forward, category: dashBridge, on: [hit], premium: 25 }
+
+  - id: sliding-chasse
+    name: Sliding Chassé
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 9, active: 4, recovery: 16 }
+    hitbox: { x: 15, w: 104, y: 110, h: 150, depth: 40 }
+    damage: 44
+    reaction: { kind: stagger, hitstun: 22, push: 3 }
+    costs: { stun: 13, scale: 12, guard: 18 }
+    meter: 5
+    tags: [receiveStagger, guardPressure]
+    moves:
+      - { from: 1, to: 12, forward: 5, depth: 1, depthFrom: input }
+    links:
+      - { to: grab, category: grab, on: [hit] }
+      - { to: jab-cover, category: chain, on: [hit, guard] }
+      - { to: special, input: forward, category: special, on: [hit] }
+
+  - id: retreat-revers
+    name: Retreat Revers
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 7, active: 3, recovery: 13 }
+    hitbox: { x: 10, w: 110, y: 110, h: 130, depth: 32 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 20, push: 6 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 14 }
+    meter: 3
+    disarmPower: 40
+    tags: [receiveStagger, grabAssistEligible]
+    moves:
+      - { from: 1, to: 9, forward: -3 }
+    links:
+      - { to: lead-fouette, category: chain, on: [hit] }
+      - { to: long-chasse, category: chain, on: [punish] }
+
+  - id: high-fouette
+    name: High Fouetté
+    category: standing
+    input: { context: neutral, dir: up }
+    frames: { startup: 9, active: 4, recovery: 19 }
+    hitbox: { x: 15, w: 92, y: 110, h: 190, depth: 40 }
+    damage: 42
+    reaction: { kind: launch, hitstun: 30, push: 1.5, lift: 14 }
+    costs: { stun: 15, scale: 12, juggle: 30, guard: 12 }
+    meter: 5
+    tags: [handoffAirborne, receiveAirborne]
+    moves:
+      - { from: 1, to: 9, depth: -2, depthFrom: fixed }
+    links:
+      - { to: jump, input: neutral, category: jumpChase, on: [hit] }
+
+  - id: turning-chasse
+    name: Turning Chassé
+    category: standing
+    input: { context: neutral, dir: down }
+    frames: { startup: 11, active: 5, recovery: 18 }
+    hitbox: { x: 15, w: 110, y: 120, h: 130, depth: 44 }
+    damage: 46
+    reaction: { kind: knockdown, hitstun: 30, push: 3, lift: 4 }
+    costs: { stun: 18, scale: 12, guard: 20 }
+    meter: 5
+    pull: 3
+    tags: [opensGroundWindow, handoffDown]
+    moves:
+      - { from: 1, to: 11, depth: 2, depthFrom: fixed }
+
+  - id: hopping-chasse
+    name: Hopping Chassé
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 5, active: 4, recovery: 8, landing: true }
+    hitbox: { x: 10, w: 98, y: -20, h: 140, depth: 36 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 18, push: 2, airPop: 7 }
+    costs: { stun: 10, scale: 10, juggle: 10 }
+    meter: 3
+    tags: [receiveAirborne]
+    links:
+      - { to: scissor-step, category: air, on: [hit] }
+      - { to: dropping-heel, category: air, on: [hit] }
+
+  - id: scissor-step
+    name: Scissor Step
+    category: aerial
+    input: { context: air, dir: forward }
+    frames: { startup: 8, active: 6, recovery: 13, landing: true }
+    hitbox: { x: -10, w: 124, y: -40, h: 140, depth: 40 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 26, push: 8, lift: 3, airPop: -6 }
+    costs: { stun: 16, scale: 15, juggle: 25 }
+    meter: 5
+    tags: [terminalKnockdown, receiveAirborne]
+    moves:
+      - { from: 9, to: 14, forward: 3, vy: -5 }
+    links:
+      - { to: ultimate, input: neutral, category: ultimate, on: [hit] }
+
+  - id: dropping-heel
+    name: Dropping Heel
+    category: aerial
+    input: { context: air, dir: vertical }
+    frames: { startup: 7, active: 5, recovery: 12, landing: true }
+    hitbox: { x: 0, w: 120, y: -60, h: 140, depth: 60 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 20, push: 3, airPop: 6 }
+    costs: { stun: 12, scale: 10, juggle: 15 }
+    meter: 4
+    tags: [receiveAirborne]
+    moves:
+      - { from: 1, to: 12, depth: 4, depthFrom: input }
+    links:
+      - { to: scissor-step, category: air, on: [hit] }
+
+  - id: low-push-kick
+    name: Low Push Kick
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 7, active: 4, recovery: 13 }
+    hitbox: { x: 10, w: 130, y: 0, h: 70, depth: 36 }
+    damage: 26
+    reaction: { kind: stagger, hitstun: 20 }
+    costs: { stun: 10, scale: 10 }
+    meter: 3
+    tags: [groundExtension, receiveDown]
+    note: Needs Ground-Opportunity Focus.
+    links:
+      - { to: ankle-check, category: chain, on: [hit] }
+      - { to: spring-up-revers, category: chain, on: [hit] }
+
+  - id: ankle-check
+    name: Ankle Check
+    category: ground
+    input: { context: groundFocus, dir: forward }
+    frames: { startup: 10, active: [5, 1, 5], recovery: 20 }
+    hitbox: { x: 10, w: 130, y: 0, h: 80, depth: 36 }
+    damage: 50
+    reaction: { kind: knockdown, hitstun: 30 }
+    costs: { stun: 20, scale: 15 }
+    meter: 5
+    tags: [terminalKnockdown, groundFinisher, receiveDown]
+    note: Needs Ground-Opportunity Focus.
+
+  - id: spring-up-revers
+    name: Spring-Up Revers
+    category: ground
+    input: { context: groundFocus, dir: backward }
+    frames: { startup: 10, active: 5, recovery: 18 }
+    hitbox: { x: 10, w: 130, y: 0, h: 150, depth: 36 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 26, push: 2 }
+    costs: { stun: 15, scale: 14 }
+    meter: 5
+    tags: [groundFinisher, standRelease, handoffStagger, receiveDown]
+    note: Needs Ground-Opportunity Focus.
+
+  - id: low-line-dash
+    name: Low-Line Dash
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 8, active: 5, recovery: 18 }
+    hitbox: { x: 15, w: 104, y: 100, h: 170, depth: 38 }
+    damage: 44
+    reaction: { kind: stagger, hitstun: 24, push: 3 }
+    costs: { stun: 14, scale: 12, guard: 18 }
+    meter: 5
+    moves:
+      - { from: 1, to: 8, forward: 7 }
+      - { from: 9, to: 13, forward: 2 }
+    links:
+      - { to: grab, category: grab, on: [hit] }
+      - { to: special, input: forward, category: special, on: [hit] }
+
+  - id: low-sweep
+    name: Low Sweep
+    category: low
+    input: { context: dashLow, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 22 }
+    hitbox: { x: 0, w: 122, y: 0, h: 60, depth: 36 }
+    hurtbox: low
+    damage: 36
+    reaction: { kind: trip, hitstun: 30, push: 2, lift: 5 }
+    costs: { stun: 15, scale: 12 }
+    meter: 5
+    tags: [opensGroundWindow]
+    moves:
+      - { from: 1, to: 8, forward: 3 }
+
+  - id: parry-kick
+    name: Parry Kick
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 3, active: 4, recovery: 16 }
+    hitbox: { x: 10, w: 125, y: 110, h: 160, depth: 40 }
+    damage: 90
+    reaction: { kind: knockback, hitstun: 30, push: 10 }
+    costs: { stun: 16, scale: 12, starter: 20, guard: 20 }
+    meter: 5
+    disarmPower: 60
+    links:
+      - { to: dash, input: forward, category: dashBridge, on: [hit], premium: 25 }
+
+  - id: long-guard
+    name: Long Guard
+    category: special
+    input: { context: special, dir: neutral }
+    frames: { startup: 6, active: [3, 2, 4], recovery: 22 }
+    hitbox: { x: 0, w: 136, y: 60, h: 220, depth: 46 }
+    damage: 64
+    reaction: { kind: launch, hitstun: 28, push: 4, lift: 10, airPop: 8 }
+    costs: { stun: 15, scale: 12, starter: 15, juggle: 25, guard: 24 }
+    meter: 6
+    invulnerable: { from: 1, to: 6 }
+    tags: [handoffAirborne]
+    links:
+      - { to: jump, input: neutral, category: jumpChase, on: [hit] }
+
+  - id: fouette-chain
+    name: Fouetté Chain
+    category: special
+    input: { context: special, dir: forward }
+    frames: { startup: 12, active: 8, recovery: 30 }
+    hitbox: { x: 10, w: 120, y: 100, h: 170, depth: 44 }
+    damage: 62
+    reaction: { kind: knockback, hitstun: 26, push: 13 }
+    costs: { stun: 15, scale: 12, starter: 15, guard: 20 }
+    meter: 6
+    moves:
+      - { from: 1, to: 20, forward: 6, depth: 2, depthFrom: input }
+
+  - id: withdrawal-step
+    name: Withdrawal Step
+    category: special
+    input: { context: special, dir: backward }
+    frames: { startup: 4, active: 8, recovery: 32 }
+    hitbox: { x: 10, w: 115, y: 100, h: 180, depth: 42 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 30, push: 1 }
+    costs: { stun: 12, scale: 10, starter: 15, guard: 14 }
+    meter: 5
+    disarmPower: 120
+    invulnerable: { from: 1, to: 9 }
+    convert: { to: guarding-sweep }
+
+  - id: guarding-sweep
+    name: Guarding Sweep
+    category: special
+    input: { context: script, dir: neutral }
+    frames: { startup: 5, active: [3, 4], recovery: 22 }
+    hitbox: { x: 0, w: 140, y: 0, h: 220, depth: 40 }
+    damage: 60
+    reaction: { kind: knockdown, hitstun: 30, push: 4, lift: 4 }
+    costs: { stun: 15, scale: 12 }
+    meter: 5
+    tags: [finalReaction, opensGroundWindow]
+
+  - id: clear-road-ahead
+    name: Clear Road Ahead
+    category: ultimate
+    input: { context: ultimate, dir: neutral }
+    frames: { startup: 8, active: [3, 3, 3, 4, 8], recovery: 40 }
+    hitbox: { x: -60, w: 260, y: 40, h: 250, depth: 70 }
+    damage: 240
+    reaction: { kind: knockdown, hitstun: 30, push: 16, lift: 6 }
+    costs: { stun: 10, scale: 0, juggle: 10, guard: 40 }
+    meter: 0
+    tags: [finalReaction, terminalKnockdown]
+    moves:
+      - { from: 1, to: 8, forward: 3 }
+
+  - id: shoulder-catch
+    name: Shoulder Catch
+    category: grab
+    input: { context: grab, dir: neutral }
+    frames: { startup: 6, active: 2, recovery: 22 }
+    hitbox: { x: 20, w: 96, y: 120, h: 140, depth: 40 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 0 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+    moves:
+      - { from: 1, to: 6, forward: 2 }
+
+  - id: shin-check
+    name: Shin Check
+    category: grabStrike
+    input: { context: grabExtension, dir: neutral }
+    frames: { startup: 6, active: 3, recovery: 10 }
+    hitbox: { x: 20, w: 80, y: 100, h: 120, depth: 30 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 20 }
+    costs: { stun: 11, scale: 10, starter: 15 }
+    meter: 4
+
+  - id: push-away
+    name: Push Away
+    category: grabStrike
+    input: { context: grabRelease, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 18 }
+    hitbox: { x: 20, w: 110, y: 120, h: 140, depth: 36 }
+    damage: 52
+    reaction: { kind: knockback, hitstun: 26, push: 10 }
+    costs: { stun: 15, scale: 12, starter: 15 }
+    meter: 5
+    tags: [handoffStagger]
+
+  - id: long-push
+    name: Long Push
+    category: throw
+    input: { context: grabThrow, dir: neutral }
+    frames: { startup: 8, active: 3, recovery: 20 }
+    hitbox: { x: 20, w: 100, y: 100, h: 160, depth: 36 }
+    damage: 50
+    bodyDamage: 40
+    reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 6 }
+    costs: { stun: 15, scale: 12, starter: 15 }
+    meter: 6
+    tags: [bodyProjectile, opensGroundWindow]
+
+  - id: pivot-throw
+    name: Pivot Throw
+    category: throw
+    input: { context: grabThrow, dir: backward }
+    frames: { startup: 10, active: 3, recovery: 22 }
+    hitbox: { x: 20, w: 100, y: 100, h: 160, depth: 36 }
+    damage: 54
+    bodyDamage: 40
+    reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 7 }
+    costs: { stun: 15, scale: 12, starter: 15 }
+    meter: 6
+    tags: [bodyProjectile, throwBack, terminalKnockdown]
+
+  - id: confluence-strike
+    name: Confluence Strike
+    category: team
+    input: { context: team, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 30 }
+    hitbox: { x: 0, w: 170, y: 40, h: 260, depth: 60 }
+    damage: 140
+    reaction: { kind: knockdown, hitstun: 30, push: 9, lift: 10 }
+    costs: { stun: 10, scale: 10 }
+    meter: 0
+    tags: [teamFinisher, terminalKnockdown]
+
+recipes:
+  - id: foundation
+    name: Foundation
+    family: foundation
+    steps: [lead-fouette, jab-cover, long-chasse]
+  - id: aerial-conversion
+    name: Aerial conversion
+    family: aerial
+    tags: [launch]
+    steps: [high-fouette, jump, hopping-chasse, scissor-step]
+  - id: low-to-ground
+    name: Low to ground
+    family: ground
+    tags: [low-ground]
+    steps: [low-sweep, low-push-kick, ankle-check|spring-up-revers]
+    setup: { counterHit: true }
+  - id: cancel-route
+    name: 'Jab Cover into Long Guard'
+    family: cancel
+    tags: [cancel]
+    steps: [lead-fouette, jab-cover, long-guard]
+
+showcases:
+  - id: lead-fouette-to-long-chasse
+    name: Lead Fouetté to Long Chassé
+    steps: [lead-fouette, jab-cover, long-chasse]
+  - id: jab-cover-into-long-guard
+    name: Jab Cover into Long Guard
+    meter: 50
+    steps: [lead-fouette, jab-cover, long-guard]
+  - id: high-fouette-relay
+    name: High Fouetté Relay
+    steps: [lead-fouette, high-fouette, jump, hopping-chasse, scissor-step]

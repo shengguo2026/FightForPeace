@@ -69,6 +69,10 @@ describe('the four-hero roster (spec §7)', () => {
       'young-sheng-guo',
       'liang-zhen',
       'lin-lan',
+      // M38a: the Wayfarer Watch founders, appended.
+      'kael',
+      'soren',
+      'chen-yue',
     ]);
     for (const h of HEROES) expect(h.tags).toContain('guardian');
     expect(HEROES.filter((h) => h.tags.includes('twin')).map((h) => h.id)).toEqual([

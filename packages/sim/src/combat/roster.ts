@@ -12,7 +12,7 @@ export const ENEMIES: readonly HeroDef[] = ENEMY_DATA;
  * Free Practice after the first Stage 5 clear, and the Combat Lab (the systems test bench).
  */
 export function pickable(h: HeroDef): boolean {
-  return h.access !== 'historical' && h.access !== 'guest';
+  return h.access !== 'historical' && h.access !== 'guest' && h.access !== 'wayfarer';
 }
 
 /**
@@ -42,6 +42,8 @@ export interface GuestFacts {
   installed?: readonly string[];
   /** The package being played (mode `package`). */
   package?: string;
+  /** M38a: story stages cleared (a wayfarer hero's `storyAfter`). */
+  cleared?: readonly string[];
 }
 
 /** The four §6.2 states of a guest hero. Numbers are stable; never renumber. */
@@ -64,13 +66,31 @@ export function guestState(h: HeroDef, facts: GuestFacts): number {
 
 /** Is `h` offered in `mode`? Every hero picker asks this instead of reading `access`. */
 export function heroOffered(h: HeroDef, mode: OfferMode, facts: GuestFacts = {}): boolean {
+  // M38a (review 30 reading b): a hero whose sheets are not imported yet is offered nowhere.
+  if (h.planned) return false;
   if (mode === 'lab') return true;
   if (h.access === 'historical') return false;
+  if (h.access === 'wayfarer') return wayfarerOffered(h, mode, facts);
   if (h.access !== 'guest') return true;
   if (mode === 'story' || mode === 'challenge') return false;
   const state = guestState(h, facts);
   if (mode === 'package') return facts.package === h.guest && state !== GuestState.Unavailable;
   return state === GuestState.UnlockedAssetsInstalled;
+}
+
+/**
+ * M38a (Road Between spec 1.0 §3, RB-4, review 30 check 12): the Wayfarer Watch founders are
+ * offered in their own Chronicle (`package`) in every state; never in Story or Chapter
+ * Challenge; in the other modes once their unlock fact (`heroes.<id>.unlocked`, written by the
+ * Chronicle clear in M38d) is on the profile; and in Curated Missions only after their
+ * `storyAfter` stage is cleared too (Kael, spoiler rule Y2).
+ */
+function wayfarerOffered(h: HeroDef, mode: OfferMode, facts: GuestFacts): boolean {
+  if (mode === 'package') return facts.package === h.package;
+  if (mode === 'story' || mode === 'challenge') return false;
+  if (!(facts.unlocked ?? []).includes(h.id)) return false;
+  if (mode === 'curated' && h.storyAfter) return (facts.cleared ?? []).includes(h.storyAfter);
+  return true;
 }
 
 /** Ids of the heroes every ordinary picker offers, in roster order. */

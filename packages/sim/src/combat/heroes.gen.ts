@@ -3,8 +3,9 @@
 // packages/data/encounters/*.yaml, packages/data/stages/*.yaml, packages/data/coop/coop.yaml,
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
-// packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml and
-// packages/data/missions/vanishingsurvey.yaml. Do not edit by hand:
+// packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml,
+// packages/data/missions/vanishingsurvey.yaml and packages/data/missions/roadbetween.yaml.
+// Do not edit by hand:
 // change the YAML and run `pnpm gen:heroes`.
 import type {
   ArenaDef,
@@ -18,6 +19,7 @@ import type {
   MountedDef,
   ObjectivesDef,
   ProgressionDef,
+  RoadBetweenDef,
   StageDef,
   VanishingSurveyDef,
   WeaponDef,
@@ -18760,6 +18762,7372 @@ export const HERO_DATA: readonly HeroDef[] = [
       {
         "id": "heron-relay",
         "name": "Heron Relay",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": true,
+            "team": false,
+            "any": []
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kael",
+    "name": "Kael Rell",
+    "bodyWidth": 74,
+    "tags": [
+      "guardian",
+      "wayfarer"
+    ],
+    "access": "wayfarer",
+    "package": "road-between",
+    "planned": "M38b",
+    "storyAfter": "stage7",
+    "health": 1000,
+    "actions": [
+      {
+        "id": "measured-jab",
+        "name": "Measured Jab",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3
+        ],
+        "recovery": 9,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 24576,
+          "y": 38400,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 384,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 3,
+            "dir": 1,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 5,
+            "dir": 3,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 6,
+            "dir": 4,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.standing.measured-jab"
+      },
+      {
+        "id": "pressure-cross",
+        "name": "Pressure Cross",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 23552,
+          "y": 35840,
+          "h": 25600,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 7,
+            "forward": 384,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 2,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 5,
+            "dir": 3,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 0,
+            "category": "special",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.standing.pressure-cross"
+      },
+      {
+        "id": "body-hook",
+        "name": "Body Hook",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 28672,
+          "y": 30720,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 58,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 22,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 29,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 10,
+            "forward": 256,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffStagger",
+          "wallBounce"
+        ],
+        "links": [
+          {
+            "kind": "ultimate",
+            "to": -1,
+            "dir": 0,
+            "category": "ultimate",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "dash",
+            "to": -1,
+            "dir": 1,
+            "category": "dashBridge",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 25
+          }
+        ],
+        "pose": "hero.kael.pose.standing.body-hook"
+      },
+      {
+        "id": "lane-cutter",
+        "name": "Lane Cutter",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 3840,
+          "w": 26624,
+          "y": 28160,
+          "h": 38400,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 13,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": 1280,
+            "depth": 256,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "guardPressure",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 1,
+            "category": "special",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.standing.lane-cutter"
+      },
+      {
+        "id": "shell-counter",
+        "name": "Shell Counter",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 2,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 28160,
+          "y": 28160,
+          "h": 33280,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 1536,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 40,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": -768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 0,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 2,
+            "dir": 0,
+            "category": "chain",
+            "onHit": false,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": true,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.standing.shell-counter"
+      },
+      {
+        "id": "rising-uppercut",
+        "name": "Rising Uppercut",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 3,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 23552,
+          "y": 28160,
+          "h": 48640,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 30,
+          "push": 384,
+          "lift": 3584,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 30,
+        "guardCost": 12,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": null,
+            "depth": -512,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffAirborne",
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.standing.rising-uppercut"
+      },
+      {
+        "id": "clinch-knee",
+        "name": "Clinch Knee",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 11,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 28160,
+          "y": 30720,
+          "h": 33280,
+          "depth": 11264
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 18,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 768,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 11,
+            "forward": null,
+            "depth": 512,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffDown",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.standing.clinch-knee"
+      },
+      {
+        "id": "dropping-hammer",
+        "name": "Dropping Hammer",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          4
+        ],
+        "recovery": 8,
+        "landing": true,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 25088,
+          "y": -5120,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 512,
+          "lift": 0,
+          "airPop": 1792,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 8,
+            "dir": 1,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 9,
+            "dir": 5,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.aerial.dropping-hammer"
+      },
+      {
+        "id": "flying-shoulder",
+        "name": "Flying Shoulder",
+        "category": "aerial",
+        "context": "air",
+        "dir": 1,
+        "startup": 8,
+        "active": [
+          6
+        ],
+        "recovery": 13,
+        "landing": true,
+        "blockstun": 22,
+        "hitbox": {
+          "x": -2560,
+          "w": 31744,
+          "y": -10240,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 768,
+          "airPop": -1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 25,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 9,
+            "to": 14,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": -1280
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "receiveAirborne",
+          "terminalKnockdown"
+        ],
+        "links": [
+          {
+            "kind": "ultimate",
+            "to": -1,
+            "dir": 0,
+            "category": "ultimate",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.aerial.flying-shoulder"
+      },
+      {
+        "id": "collar-drag",
+        "name": "Collar Drag",
+        "category": "aerial",
+        "context": "air",
+        "dir": 5,
+        "startup": 7,
+        "active": [
+          5
+        ],
+        "recovery": 12,
+        "landing": true,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 0,
+          "w": 30720,
+          "y": -15360,
+          "h": 35840,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 15,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": null,
+            "depth": 1024,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 8,
+            "dir": 1,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.aerial.collar-drag"
+      },
+      {
+        "id": "ground-control",
+        "name": "Ground Control",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          4
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundExtension",
+          "receiveDown"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 11,
+            "dir": 1,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 12,
+            "dir": 2,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.ground.ground-control"
+      },
+      {
+        "id": "chain-roll",
+        "name": "Chain Roll",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 1,
+        "startup": 10,
+        "active": [
+          5,
+          1,
+          5
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 20480,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 20,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "receiveDown",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.ground.chain-roll"
+      },
+      {
+        "id": "stand-up-frame",
+        "name": "Stand-Up Frame",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 26,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 14,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "handoffStagger",
+          "receiveDown",
+          "standRelease"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.ground.stand-up-frame"
+      },
+      {
+        "id": "blitz-double",
+        "name": "Blitz Double",
+        "category": "dash",
+        "context": "dash",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 3840,
+          "w": 26624,
+          "y": 25600,
+          "h": 43520,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 24,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 1792,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          },
+          {
+            "from": 9,
+            "to": 13,
+            "forward": 512,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 1,
+            "category": "special",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.dash.blitz-double"
+      },
+      {
+        "id": "low-calf-kick",
+        "name": "Low Calf Kick",
+        "category": "low",
+        "context": "dashLow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 31232,
+          "y": 0,
+          "h": 15360,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 36,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 30,
+          "push": 512,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.low.low-calf-kick"
+      },
+      {
+        "id": "guard-return",
+        "name": "Guard Return",
+        "category": "counter",
+        "context": "counter",
+        "dir": 0,
+        "startup": 3,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 32000,
+          "y": 28160,
+          "h": 40960,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 90,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 30,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 12,
+        "starterProration": 20,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 60,
+        "breakPower": 45,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "dash",
+            "to": -1,
+            "dir": 1,
+            "category": "dashBridge",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 25
+          }
+        ],
+        "pose": "hero.kael.pose.counter.guard-return"
+      },
+      {
+        "id": "chain-entry",
+        "name": "Chain Entry",
+        "category": "special",
+        "context": "special",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3,
+          2,
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 0,
+          "w": 34816,
+          "y": 15360,
+          "h": 56320,
+          "depth": 11776
+        },
+        "hurtbox": "standing",
+        "damage": 64,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 28,
+          "push": 1024,
+          "lift": 2560,
+          "airPop": 2048,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 25,
+        "guardCost": 24,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [
+          0
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          1,
+          6
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 32,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "handoffAirborne"
+        ],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.kael.pose.special.chain-entry"
+      },
+      {
+        "id": "pursuit-combination",
+        "name": "Pursuit Combination",
+        "category": "special",
+        "context": "special",
+        "dir": 1,
+        "startup": 12,
+        "active": [
+          8
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 30720,
+          "y": 25600,
+          "h": 43520,
+          "depth": 11264
+        },
+        "hurtbox": "standing",
+        "damage": 62,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 3328,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [
+          1
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 31,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 20,
+            "forward": 1536,
+            "depth": 512,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.kael.pose.special.pursuit-combination"
+      },
+      {
+        "id": "body-counter",
+        "name": "Body Counter",
+        "category": "special",
+        "context": "special",
+        "dir": 2,
+        "startup": 4,
+        "active": [
+          8
+        ],
+        "recovery": 32,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 29440,
+          "y": 25600,
+          "h": 46080,
+          "depth": 10752
+        },
+        "hurtbox": "standing",
+        "damage": 28,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 30,
+          "push": 256,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [
+          2
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          1,
+          9
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 120,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": {
+          "to": 19,
+          "large": -1,
+          "unarmed": false
+        },
+        "tags": [],
+        "links": [],
+        "pose": "hero.kael.pose.special.body-counter"
+      },
+      {
+        "id": "counter-takedown",
+        "name": "Counter Takedown",
+        "category": "special",
+        "context": "script",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3,
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 35840,
+          "y": 0,
+          "h": 56320,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 60,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1024,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.special.counter-takedown"
+      },
+      {
+        "id": "the-chosen-road",
+        "name": "The Chosen Road",
+        "category": "ultimate",
+        "context": "ultimate",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3,
+          3,
+          3,
+          4,
+          8
+        ],
+        "recovery": 40,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": -15360,
+          "w": 66560,
+          "y": 10240,
+          "h": 64000,
+          "depth": 17920
+        },
+        "hurtbox": "standing",
+        "damage": 240,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 4096,
+          "lift": 1536,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 40,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [
+          0
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 120,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.ultimate.the-chosen-road"
+      },
+      {
+        "id": "collar-tie",
+        "name": "Collar Tie",
+        "category": "grab",
+        "context": "grab",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          2
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 5120,
+          "w": 24576,
+          "y": 30720,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 0,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 6,
+            "forward": 512,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.kael.pose.grab.collar-tie"
+      },
+      {
+        "id": "short-knee",
+        "name": "Short Knee",
+        "category": "grabStrike",
+        "context": "grabExtension",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3
+        ],
+        "recovery": 10,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 20480,
+          "y": 25600,
+          "h": 30720,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 11,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.kael.pose.grabStrike.short-knee"
+      },
+      {
+        "id": "frame-off",
+        "name": "Frame Off",
+        "category": "grabStrike",
+        "context": "grabRelease",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 30720,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "handoffStagger"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.grabStrike.frame-off"
+      },
+      {
+        "id": "lane-toss",
+        "name": "Lane Toss",
+        "category": "throw",
+        "context": "grabThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 25600,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 1536,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 40,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "bodyProjectile",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.throw.lane-toss"
+      },
+      {
+        "id": "turning-clinch",
+        "name": "Turning Clinch",
+        "category": "throw",
+        "context": "grabThrow",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 25600,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 54,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 1792,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 40,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 27,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "bodyProjectile",
+          "terminalKnockdown",
+          "throwBack"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.throw.turning-clinch"
+      },
+      {
+        "id": "confluence-strike",
+        "name": "Confluence Strike",
+        "category": "team",
+        "context": "team",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 43520,
+          "y": 10240,
+          "h": 66560,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 140,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 2560,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 70,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "teamFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.kael.pose.team.confluence-strike"
+      }
+    ],
+    "recipes": [
+      {
+        "id": "foundation",
+        "name": "Foundation",
+        "family": "foundation",
+        "tags": [],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              2
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "aerial-conversion",
+        "name": "Aerial conversion",
+        "family": "aerial",
+        "tags": [
+          "launch"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "jump": true,
+            "any": []
+          },
+          {
+            "jump": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              8
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "low-to-ground",
+        "name": "Low to ground",
+        "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              14
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              10
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              11,
+              12
+            ]
+          }
+        ],
+        "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Pressure Cross into Chain Entry",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              16
+            ]
+          }
+        ],
+        "counterHit": false
+      }
+    ],
+    "showcases": [
+      {
+        "id": "measured-jab-to-body-hook",
+        "name": "Measured Jab to Body Hook",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pressure-cross-into-chain-entry",
+        "name": "Pressure Cross into Chain Entry",
+        "meter": 50,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rising-uppercut-relay",
+        "name": "Rising Uppercut Relay",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": true,
+            "team": false,
+            "any": []
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soren",
+    "name": "Soren Beck",
+    "bodyWidth": 60,
+    "tags": [
+      "guardian",
+      "wayfarer"
+    ],
+    "access": "wayfarer",
+    "package": "road-between",
+    "planned": "M38b",
+    "health": 1000,
+    "actions": [
+      {
+        "id": "lead-fouette",
+        "name": "Lead Fouetté",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3
+        ],
+        "recovery": 9,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 24576,
+          "y": 38400,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 384,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 3,
+            "dir": 1,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 5,
+            "dir": 3,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 6,
+            "dir": 4,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.standing.lead-fouette"
+      },
+      {
+        "id": "jab-cover",
+        "name": "Jab Cover",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 23552,
+          "y": 35840,
+          "h": 25600,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 7,
+            "forward": 384,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 2,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 5,
+            "dir": 3,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 0,
+            "category": "special",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.standing.jab-cover"
+      },
+      {
+        "id": "long-chasse",
+        "name": "Long Chassé",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 28672,
+          "y": 30720,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 58,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 22,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 29,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 10,
+            "forward": 256,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffStagger",
+          "wallBounce"
+        ],
+        "links": [
+          {
+            "kind": "ultimate",
+            "to": -1,
+            "dir": 0,
+            "category": "ultimate",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "dash",
+            "to": -1,
+            "dir": 1,
+            "category": "dashBridge",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 25
+          }
+        ],
+        "pose": "hero.soren.pose.standing.long-chasse"
+      },
+      {
+        "id": "sliding-chasse",
+        "name": "Sliding Chassé",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 3840,
+          "w": 26624,
+          "y": 28160,
+          "h": 38400,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 13,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": 1280,
+            "depth": 256,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "guardPressure",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 1,
+            "category": "special",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.standing.sliding-chasse"
+      },
+      {
+        "id": "retreat-revers",
+        "name": "Retreat Revers",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 2,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 28160,
+          "y": 28160,
+          "h": 33280,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 1536,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 40,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": -768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 0,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 2,
+            "dir": 0,
+            "category": "chain",
+            "onHit": false,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": true,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.standing.retreat-revers"
+      },
+      {
+        "id": "high-fouette",
+        "name": "High Fouetté",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 3,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 23552,
+          "y": 28160,
+          "h": 48640,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 30,
+          "push": 384,
+          "lift": 3584,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 30,
+        "guardCost": 12,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": null,
+            "depth": -512,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffAirborne",
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.standing.high-fouette"
+      },
+      {
+        "id": "turning-chasse",
+        "name": "Turning Chassé",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 11,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 28160,
+          "y": 30720,
+          "h": 33280,
+          "depth": 11264
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 18,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 768,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 11,
+            "forward": null,
+            "depth": 512,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffDown",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.standing.turning-chasse"
+      },
+      {
+        "id": "hopping-chasse",
+        "name": "Hopping Chassé",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          4
+        ],
+        "recovery": 8,
+        "landing": true,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 25088,
+          "y": -5120,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 512,
+          "lift": 0,
+          "airPop": 1792,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 8,
+            "dir": 1,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 9,
+            "dir": 5,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.aerial.hopping-chasse"
+      },
+      {
+        "id": "scissor-step",
+        "name": "Scissor Step",
+        "category": "aerial",
+        "context": "air",
+        "dir": 1,
+        "startup": 8,
+        "active": [
+          6
+        ],
+        "recovery": 13,
+        "landing": true,
+        "blockstun": 22,
+        "hitbox": {
+          "x": -2560,
+          "w": 31744,
+          "y": -10240,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 768,
+          "airPop": -1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 25,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 9,
+            "to": 14,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": -1280
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "receiveAirborne",
+          "terminalKnockdown"
+        ],
+        "links": [
+          {
+            "kind": "ultimate",
+            "to": -1,
+            "dir": 0,
+            "category": "ultimate",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.aerial.scissor-step"
+      },
+      {
+        "id": "dropping-heel",
+        "name": "Dropping Heel",
+        "category": "aerial",
+        "context": "air",
+        "dir": 5,
+        "startup": 7,
+        "active": [
+          5
+        ],
+        "recovery": 12,
+        "landing": true,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 0,
+          "w": 30720,
+          "y": -15360,
+          "h": 35840,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 15,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": null,
+            "depth": 1024,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 8,
+            "dir": 1,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.aerial.dropping-heel"
+      },
+      {
+        "id": "low-push-kick",
+        "name": "Low Push Kick",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          4
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundExtension",
+          "receiveDown"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 11,
+            "dir": 1,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 12,
+            "dir": 2,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.ground.low-push-kick"
+      },
+      {
+        "id": "ankle-check",
+        "name": "Ankle Check",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 1,
+        "startup": 10,
+        "active": [
+          5,
+          1,
+          5
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 20480,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 20,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "receiveDown",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.ground.ankle-check"
+      },
+      {
+        "id": "spring-up-revers",
+        "name": "Spring-Up Revers",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 26,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 14,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "handoffStagger",
+          "receiveDown",
+          "standRelease"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.ground.spring-up-revers"
+      },
+      {
+        "id": "low-line-dash",
+        "name": "Low-Line Dash",
+        "category": "dash",
+        "context": "dash",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 3840,
+          "w": 26624,
+          "y": 25600,
+          "h": 43520,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 24,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 1792,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          },
+          {
+            "from": 9,
+            "to": 13,
+            "forward": 512,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 1,
+            "category": "special",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.dash.low-line-dash"
+      },
+      {
+        "id": "low-sweep",
+        "name": "Low Sweep",
+        "category": "low",
+        "context": "dashLow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 31232,
+          "y": 0,
+          "h": 15360,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 36,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 30,
+          "push": 512,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.low.low-sweep"
+      },
+      {
+        "id": "parry-kick",
+        "name": "Parry Kick",
+        "category": "counter",
+        "context": "counter",
+        "dir": 0,
+        "startup": 3,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 32000,
+          "y": 28160,
+          "h": 40960,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 90,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 30,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 12,
+        "starterProration": 20,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 60,
+        "breakPower": 45,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "dash",
+            "to": -1,
+            "dir": 1,
+            "category": "dashBridge",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 25
+          }
+        ],
+        "pose": "hero.soren.pose.counter.parry-kick"
+      },
+      {
+        "id": "long-guard",
+        "name": "Long Guard",
+        "category": "special",
+        "context": "special",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3,
+          2,
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 0,
+          "w": 34816,
+          "y": 15360,
+          "h": 56320,
+          "depth": 11776
+        },
+        "hurtbox": "standing",
+        "damage": 64,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 28,
+          "push": 1024,
+          "lift": 2560,
+          "airPop": 2048,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 25,
+        "guardCost": 24,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [
+          0
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          1,
+          6
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 32,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "handoffAirborne"
+        ],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.soren.pose.special.long-guard"
+      },
+      {
+        "id": "fouette-chain",
+        "name": "Fouetté Chain",
+        "category": "special",
+        "context": "special",
+        "dir": 1,
+        "startup": 12,
+        "active": [
+          8
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 30720,
+          "y": 25600,
+          "h": 43520,
+          "depth": 11264
+        },
+        "hurtbox": "standing",
+        "damage": 62,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 3328,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [
+          1
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 31,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 20,
+            "forward": 1536,
+            "depth": 512,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.soren.pose.special.fouette-chain"
+      },
+      {
+        "id": "withdrawal-step",
+        "name": "Withdrawal Step",
+        "category": "special",
+        "context": "special",
+        "dir": 2,
+        "startup": 4,
+        "active": [
+          8
+        ],
+        "recovery": 32,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 29440,
+          "y": 25600,
+          "h": 46080,
+          "depth": 10752
+        },
+        "hurtbox": "standing",
+        "damage": 28,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 30,
+          "push": 256,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [
+          2
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          1,
+          9
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 120,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": {
+          "to": 19,
+          "large": -1,
+          "unarmed": false
+        },
+        "tags": [],
+        "links": [],
+        "pose": "hero.soren.pose.special.withdrawal-step"
+      },
+      {
+        "id": "guarding-sweep",
+        "name": "Guarding Sweep",
+        "category": "special",
+        "context": "script",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3,
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 35840,
+          "y": 0,
+          "h": 56320,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 60,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1024,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.special.guarding-sweep"
+      },
+      {
+        "id": "clear-road-ahead",
+        "name": "Clear Road Ahead",
+        "category": "ultimate",
+        "context": "ultimate",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3,
+          3,
+          3,
+          4,
+          8
+        ],
+        "recovery": 40,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": -15360,
+          "w": 66560,
+          "y": 10240,
+          "h": 64000,
+          "depth": 17920
+        },
+        "hurtbox": "standing",
+        "damage": 240,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 4096,
+          "lift": 1536,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 40,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [
+          0
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 120,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.ultimate.clear-road-ahead"
+      },
+      {
+        "id": "shoulder-catch",
+        "name": "Shoulder Catch",
+        "category": "grab",
+        "context": "grab",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          2
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 5120,
+          "w": 24576,
+          "y": 30720,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 0,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 6,
+            "forward": 512,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.soren.pose.grab.shoulder-catch"
+      },
+      {
+        "id": "shin-check",
+        "name": "Shin Check",
+        "category": "grabStrike",
+        "context": "grabExtension",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3
+        ],
+        "recovery": 10,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 20480,
+          "y": 25600,
+          "h": 30720,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 11,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.soren.pose.grabStrike.shin-check"
+      },
+      {
+        "id": "push-away",
+        "name": "Push Away",
+        "category": "grabStrike",
+        "context": "grabRelease",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 30720,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "handoffStagger"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.grabStrike.push-away"
+      },
+      {
+        "id": "long-push",
+        "name": "Long Push",
+        "category": "throw",
+        "context": "grabThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 25600,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 1536,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 40,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "bodyProjectile",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.throw.long-push"
+      },
+      {
+        "id": "pivot-throw",
+        "name": "Pivot Throw",
+        "category": "throw",
+        "context": "grabThrow",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 25600,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 54,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 1792,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 40,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 27,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "bodyProjectile",
+          "terminalKnockdown",
+          "throwBack"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.throw.pivot-throw"
+      },
+      {
+        "id": "confluence-strike",
+        "name": "Confluence Strike",
+        "category": "team",
+        "context": "team",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 43520,
+          "y": 10240,
+          "h": 66560,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 140,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 2560,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 70,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "teamFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.soren.pose.team.confluence-strike"
+      }
+    ],
+    "recipes": [
+      {
+        "id": "foundation",
+        "name": "Foundation",
+        "family": "foundation",
+        "tags": [],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              2
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "aerial-conversion",
+        "name": "Aerial conversion",
+        "family": "aerial",
+        "tags": [
+          "launch"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "jump": true,
+            "any": []
+          },
+          {
+            "jump": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              8
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "low-to-ground",
+        "name": "Low to ground",
+        "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              14
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              10
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              11,
+              12
+            ]
+          }
+        ],
+        "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Jab Cover into Long Guard",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              16
+            ]
+          }
+        ],
+        "counterHit": false
+      }
+    ],
+    "showcases": [
+      {
+        "id": "lead-fouette-to-long-chasse",
+        "name": "Lead Fouetté to Long Chassé",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "jab-cover-into-long-guard",
+        "name": "Jab Cover into Long Guard",
+        "meter": 50,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "id": "high-fouette-relay",
+        "name": "High Fouetté Relay",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": true,
+            "team": false,
+            "any": []
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chen-yue",
+    "name": "Chen Yue",
+    "bodyWidth": 64,
+    "tags": [
+      "guardian",
+      "wayfarer"
+    ],
+    "access": "wayfarer",
+    "package": "road-between",
+    "planned": "M38b",
+    "health": 1000,
+    "actions": [
+      {
+        "id": "grip-break-palm",
+        "name": "Grip-Break Palm",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3
+        ],
+        "recovery": 9,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 24576,
+          "y": 38400,
+          "h": 23040,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 384,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 3,
+            "dir": 1,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 5,
+            "dir": 3,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 6,
+            "dir": 4,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.standing.grip-break-palm"
+      },
+      {
+        "id": "collar-grip",
+        "name": "Collar Grip",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 12,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 23552,
+          "y": 35840,
+          "h": 25600,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 7,
+            "forward": 384,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 2,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 5,
+            "dir": 3,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 0,
+            "category": "special",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.standing.collar-grip"
+      },
+      {
+        "id": "inner-reap",
+        "name": "Inner Reap",
+        "category": "standing",
+        "context": "chain",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 3840,
+          "w": 28672,
+          "y": 30720,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 58,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 22,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 29,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 10,
+            "forward": 256,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffStagger",
+          "wallBounce"
+        ],
+        "links": [
+          {
+            "kind": "ultimate",
+            "to": -1,
+            "dir": 0,
+            "category": "ultimate",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "dash",
+            "to": -1,
+            "dir": 1,
+            "category": "dashBridge",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 25
+          }
+        ],
+        "pose": "hero.chen-yue.pose.standing.inner-reap"
+      },
+      {
+        "id": "off-balance-step",
+        "name": "Off-Balance Step",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 1,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 3840,
+          "w": 26624,
+          "y": 28160,
+          "h": 38400,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 22,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 13,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": 1280,
+            "depth": 256,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "guardPressure",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 1,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": true,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 1,
+            "category": "special",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.standing.off-balance-step"
+      },
+      {
+        "id": "hip-turn",
+        "name": "Hip Turn",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 2,
+        "startup": 7,
+        "active": [
+          3
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 28160,
+          "y": 28160,
+          "h": 33280,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 1536,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 40,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": -768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "grabAssistEligible",
+          "receiveStagger"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 0,
+            "dir": 0,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 2,
+            "dir": 0,
+            "category": "chain",
+            "onHit": false,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": true,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.standing.hip-turn"
+      },
+      {
+        "id": "sleeve-lift",
+        "name": "Sleeve Lift",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 3,
+        "startup": 9,
+        "active": [
+          4
+        ],
+        "recovery": 19,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 23552,
+          "y": 28160,
+          "h": 48640,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 30,
+          "push": 384,
+          "lift": 3584,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 30,
+        "guardCost": 12,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 9,
+            "forward": null,
+            "depth": -512,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffAirborne",
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.standing.sleeve-lift"
+      },
+      {
+        "id": "shoulder-throw",
+        "name": "Shoulder Throw",
+        "category": "standing",
+        "context": "neutral",
+        "dir": 4,
+        "startup": 11,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 3840,
+          "w": 28160,
+          "y": 30720,
+          "h": 33280,
+          "depth": 11264
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 768,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 18,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 768,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 11,
+            "forward": null,
+            "depth": 512,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "handoffDown",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.standing.shoulder-throw"
+      },
+      {
+        "id": "dropping-grip",
+        "name": "Dropping Grip",
+        "category": "aerial",
+        "context": "air",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          4
+        ],
+        "recovery": 8,
+        "landing": true,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 2560,
+          "w": 25088,
+          "y": -5120,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 512,
+          "lift": 0,
+          "airPop": 1792,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 8,
+            "dir": 1,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 9,
+            "dir": 5,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.aerial.dropping-grip"
+      },
+      {
+        "id": "gliding-sleeve",
+        "name": "Gliding Sleeve",
+        "category": "aerial",
+        "context": "air",
+        "dir": 1,
+        "startup": 8,
+        "active": [
+          6
+        ],
+        "recovery": 13,
+        "landing": true,
+        "blockstun": 22,
+        "hitbox": {
+          "x": -2560,
+          "w": 31744,
+          "y": -10240,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 48,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 768,
+          "airPop": -1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 25,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 24,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 9,
+            "to": 14,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": -1280
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "receiveAirborne",
+          "terminalKnockdown"
+        ],
+        "links": [
+          {
+            "kind": "ultimate",
+            "to": -1,
+            "dir": 0,
+            "category": "ultimate",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.aerial.gliding-sleeve"
+      },
+      {
+        "id": "landing-pin",
+        "name": "Landing Pin",
+        "category": "aerial",
+        "context": "air",
+        "dir": 5,
+        "startup": 7,
+        "active": [
+          5
+        ],
+        "recovery": 12,
+        "landing": true,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 0,
+          "w": 30720,
+          "y": -15360,
+          "h": 35840,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 1536,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 15,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 12,
+            "forward": null,
+            "depth": 1024,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "receiveAirborne"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 8,
+            "dir": 1,
+            "category": "air",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.aerial.landing-pin"
+      },
+      {
+        "id": "side-control",
+        "name": "Side Control",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 0,
+        "startup": 7,
+        "active": [
+          4
+        ],
+        "recovery": 13,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 26,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 3,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 13,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundExtension",
+          "receiveDown"
+        ],
+        "links": [
+          {
+            "kind": "action",
+            "to": 11,
+            "dir": 1,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "action",
+            "to": 12,
+            "dir": 2,
+            "category": "chain",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.ground.side-control"
+      },
+      {
+        "id": "hold-down-turn",
+        "name": "Hold-Down Turn",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 1,
+        "startup": 10,
+        "active": [
+          5,
+          1,
+          5
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 20480,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 20,
+        "damageScaleCost": 15,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "receiveDown",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.ground.hold-down-turn"
+      },
+      {
+        "id": "technical-stand",
+        "name": "Technical Stand",
+        "category": "ground",
+        "context": "groundFocus",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 38400,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 26,
+          "push": 512,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 14,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "groundFinisher",
+          "handoffStagger",
+          "receiveDown",
+          "standRelease"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.ground.technical-stand"
+      },
+      {
+        "id": "grip-and-go",
+        "name": "Grip and Go",
+        "category": "dash",
+        "context": "dash",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          5
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 20,
+        "hitbox": {
+          "x": 3840,
+          "w": 26624,
+          "y": 25600,
+          "h": 43520,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 24,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 1792,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          },
+          {
+            "from": 9,
+            "to": 13,
+            "forward": 512,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "grab",
+            "to": -1,
+            "dir": 0,
+            "category": "grab",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          },
+          {
+            "kind": "special",
+            "to": -1,
+            "dir": 1,
+            "category": "special",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.dash.grip-and-go"
+      },
+      {
+        "id": "foot-sweep",
+        "name": "Foot Sweep",
+        "category": "low",
+        "context": "dashLow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 31232,
+          "y": 0,
+          "h": 15360,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 36,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 30,
+          "push": 512,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.low.foot-sweep"
+      },
+      {
+        "id": "soft-catch",
+        "name": "Soft Catch",
+        "category": "counter",
+        "context": "counter",
+        "dir": 0,
+        "startup": 3,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 32000,
+          "y": 28160,
+          "h": 40960,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 90,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 30,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 12,
+        "starterProration": 20,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 60,
+        "breakPower": 45,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [
+          {
+            "kind": "dash",
+            "to": -1,
+            "dir": 1,
+            "category": "dashBridge",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 25
+          }
+        ],
+        "pose": "hero.chen-yue.pose.counter.soft-catch"
+      },
+      {
+        "id": "safe-fall-redirect",
+        "name": "Safe-Fall Redirect",
+        "category": "special",
+        "context": "special",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3,
+          2,
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 24,
+        "hitbox": {
+          "x": 0,
+          "w": 34816,
+          "y": 15360,
+          "h": 56320,
+          "depth": 11776
+        },
+        "hurtbox": "standing",
+        "damage": 64,
+        "reaction": {
+          "kind": "launch",
+          "hitstun": 28,
+          "push": 1024,
+          "lift": 2560,
+          "airPop": 2048,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 25,
+        "guardCost": 24,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [
+          0
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          1,
+          6
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 32,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "handoffAirborne"
+        ],
+        "links": [
+          {
+            "kind": "jump",
+            "to": -1,
+            "dir": 0,
+            "category": "jumpChase",
+            "onHit": true,
+            "onGuard": false,
+            "onWhiff": false,
+            "onPunish": false,
+            "premium": 0
+          }
+        ],
+        "pose": "hero.chen-yue.pose.special.safe-fall-redirect"
+      },
+      {
+        "id": "rescue-step",
+        "name": "Rescue Step",
+        "category": "special",
+        "context": "special",
+        "dir": 1,
+        "startup": 12,
+        "active": [
+          8
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 2560,
+          "w": 30720,
+          "y": 25600,
+          "h": 43520,
+          "depth": 11264
+        },
+        "hurtbox": "standing",
+        "damage": 62,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 3328,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 20,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [
+          1
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 31,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 20,
+            "forward": 1536,
+            "depth": 512,
+            "depthFromInput": true,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.chen-yue.pose.special.rescue-step"
+      },
+      {
+        "id": "pinning-hold",
+        "name": "Pinning Hold",
+        "category": "special",
+        "context": "special",
+        "dir": 2,
+        "startup": 4,
+        "active": [
+          8
+        ],
+        "recovery": 32,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 2560,
+          "w": 29440,
+          "y": 25600,
+          "h": 46080,
+          "depth": 10752
+        },
+        "hurtbox": "standing",
+        "damage": 28,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 30,
+          "push": 256,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [
+          2
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          1,
+          9
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 120,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": {
+          "to": 19,
+          "large": -1,
+          "unarmed": false
+        },
+        "tags": [],
+        "links": [],
+        "pose": "hero.chen-yue.pose.special.pinning-hold"
+      },
+      {
+        "id": "pinning-takedown",
+        "name": "Pinning Takedown",
+        "category": "special",
+        "context": "script",
+        "dir": 0,
+        "startup": 5,
+        "active": [
+          3,
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 35840,
+          "y": 0,
+          "h": 56320,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 60,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 1024,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 30,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.special.pinning-takedown"
+      },
+      {
+        "id": "steady-hands",
+        "name": "Steady Hands",
+        "category": "ultimate",
+        "context": "ultimate",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3,
+          3,
+          3,
+          4,
+          8
+        ],
+        "recovery": 40,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": -15360,
+          "w": 66560,
+          "y": 10240,
+          "h": 64000,
+          "depth": 17920
+        },
+        "hurtbox": "standing",
+        "damage": 240,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 4096,
+          "lift": 1536,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 10,
+        "guardCost": 40,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [
+          0
+        ],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 120,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 8,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "finalReaction",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.ultimate.steady-hands"
+      },
+      {
+        "id": "sleeve-grip",
+        "name": "Sleeve Grip",
+        "category": "grab",
+        "context": "grab",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          2
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 6,
+        "hitbox": {
+          "x": 5120,
+          "w": 24576,
+          "y": 30720,
+          "h": 35840,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 0,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 0,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 0,
+        "damageScaleCost": 0,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 0,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 6,
+            "forward": 512,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.chen-yue.pose.grab.sleeve-grip"
+      },
+      {
+        "id": "balance-break",
+        "name": "Balance Break",
+        "category": "grabStrike",
+        "context": "grabExtension",
+        "dir": 0,
+        "startup": 6,
+        "active": [
+          3
+        ],
+        "recovery": 10,
+        "landing": false,
+        "blockstun": 16,
+        "hitbox": {
+          "x": 5120,
+          "w": 20480,
+          "y": 25600,
+          "h": 30720,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 0,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 11,
+        "damageScaleCost": 10,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 4,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [],
+        "links": [],
+        "pose": "hero.chen-yue.pose.grabStrike.balance-break"
+      },
+      {
+        "id": "safe-release",
+        "name": "Safe Release",
+        "category": "grabStrike",
+        "context": "grabRelease",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 28160,
+          "y": 30720,
+          "h": 35840,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 26,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 5,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "handoffStagger"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.grabStrike.safe-release"
+      },
+      {
+        "id": "body-drop",
+        "name": "Body Drop",
+        "category": "throw",
+        "context": "grabThrow",
+        "dir": 0,
+        "startup": 8,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 25600,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 1536,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 40,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "bodyProjectile",
+          "opensGroundWindow"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.throw.body-drop"
+      },
+      {
+        "id": "rear-turn",
+        "name": "Rear Turn",
+        "category": "throw",
+        "context": "grabThrow",
+        "dir": 2,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 25600,
+          "h": 40960,
+          "depth": 9216
+        },
+        "hurtbox": "standing",
+        "damage": 54,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 1792,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 15,
+        "damageScaleCost": 12,
+        "starterProration": 15,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 6,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 40,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 27,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "bodyProjectile",
+          "terminalKnockdown",
+          "throwBack"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.throw.rear-turn"
+      },
+      {
+        "id": "confluence-strike",
+        "name": "Confluence Strike",
+        "category": "team",
+        "context": "team",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 26,
+        "hitbox": {
+          "x": 0,
+          "w": 43520,
+          "y": 10240,
+          "h": 66560,
+          "depth": 15360
+        },
+        "hurtbox": "standing",
+        "damage": 140,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 30,
+          "push": 2304,
+          "lift": 2560,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 70,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "teamFinisher",
+          "terminalKnockdown"
+        ],
+        "links": [],
+        "pose": "hero.chen-yue.pose.team.confluence-strike"
+      }
+    ],
+    "recipes": [
+      {
+        "id": "foundation",
+        "name": "Foundation",
+        "family": "foundation",
+        "tags": [],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              2
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "aerial-conversion",
+        "name": "Aerial conversion",
+        "family": "aerial",
+        "tags": [
+          "launch"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              5
+            ]
+          },
+          {
+            "jump": true,
+            "any": []
+          },
+          {
+            "jump": false,
+            "any": [
+              7
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              8
+            ]
+          }
+        ],
+        "counterHit": false
+      },
+      {
+        "id": "low-to-ground",
+        "name": "Low to ground",
+        "family": "ground",
+        "tags": [
+          "low-ground"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              14
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              10
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              11,
+              12
+            ]
+          }
+        ],
+        "counterHit": true
+      },
+      {
+        "id": "cancel-route",
+        "name": "Collar Grip into Safe-Fall Redirect",
+        "family": "cancel",
+        "tags": [
+          "cancel"
+        ],
+        "steps": [
+          {
+            "jump": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "jump": false,
+            "any": [
+              16
+            ]
+          }
+        ],
+        "counterHit": false
+      }
+    ],
+    "showcases": [
+      {
+        "id": "grip-break-palm-to-inner-reap",
+        "name": "Grip-Break Palm to Inner Reap",
+        "meter": 0,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "collar-grip-into-safe-fall-redirect",
+        "name": "Collar Grip into Safe-Fall Redirect",
+        "meter": 50,
+        "partner": null,
+        "steps": [
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              0
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              1
+            ]
+          },
+          {
+            "slot": 0,
+            "jump": false,
+            "team": false,
+            "any": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sleeve-lift-relay",
+        "name": "Sleeve Lift Relay",
         "meter": 0,
         "partner": null,
         "steps": [
@@ -154872,6 +162240,9 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "name": "Kael Matchup Lab",
       "credits": true,
       "guestOnly": false,
+      "excludeHeroes": [
+        "kael"
+      ],
       "opens": {
         "complete": "stage4"
       },
@@ -161737,6 +169108,426 @@ export const MOUNTED_DATA: MountedDef | null = {
         "boost": 0,
         "radius": 194560
       }
+    ],
+    [
+      {
+        "id": "road-jab",
+        "name": "Road Jab",
+        "slot": 0,
+        "startup": 6,
+        "active": 3,
+        "recovery": 12,
+        "reachX": 33280,
+        "reachZ": 26880,
+        "near": 0,
+        "far": 0,
+        "damage": 30,
+        "stability": 34,
+        "meter": 55,
+        "miss": 0,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "shoulder-check",
+        "name": "Shoulder Check",
+        "slot": 1,
+        "startup": 9,
+        "active": 5,
+        "recovery": 17,
+        "reachX": 38400,
+        "reachZ": 0,
+        "near": 12800,
+        "far": 51200,
+        "damage": 38,
+        "stability": 40,
+        "meter": 65,
+        "miss": 28,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "duck",
+        "name": "Duck",
+        "slot": 2,
+        "startup": 0,
+        "active": 0,
+        "recovery": 3,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 0,
+        "stability": 0,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 2,
+        "evadeTo": 13,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "lean",
+        "name": "Lean",
+        "slot": 3,
+        "startup": 0,
+        "active": 12,
+        "recovery": 12,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 0,
+        "stability": 0,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 1,
+        "evadeTo": 12,
+        "restore": 16,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "lane-cut-pass",
+        "name": "Lane-Cut Pass",
+        "slot": 4,
+        "startup": 14,
+        "active": 6,
+        "recovery": 20,
+        "reachX": 42240,
+        "reachZ": 28160,
+        "near": 0,
+        "far": 0,
+        "damage": 46,
+        "stability": 46,
+        "meter": 60,
+        "miss": 0,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 1,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "chosen-road-ride",
+        "name": "Chosen Road Ride",
+        "slot": 5,
+        "startup": 18,
+        "active": 26,
+        "recovery": 16,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 85,
+        "stability": 80,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 1,
+        "evadeTo": 62,
+        "restore": 0,
+        "seek": 0,
+        "guard": 130,
+        "boost": 0,
+        "radius": 194560
+      }
+    ],
+    [
+      {
+        "id": "stirrup-flick",
+        "name": "Stirrup Flick",
+        "slot": 0,
+        "startup": 6,
+        "active": 3,
+        "recovery": 12,
+        "reachX": 33280,
+        "reachZ": 26880,
+        "near": 0,
+        "far": 0,
+        "damage": 30,
+        "stability": 34,
+        "meter": 55,
+        "miss": 0,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "shin-check",
+        "name": "Shin Check",
+        "slot": 1,
+        "startup": 9,
+        "active": 5,
+        "recovery": 17,
+        "reachX": 38400,
+        "reachZ": 0,
+        "near": 12800,
+        "far": 51200,
+        "damage": 38,
+        "stability": 40,
+        "meter": 65,
+        "miss": 28,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "tuck",
+        "name": "Tuck",
+        "slot": 2,
+        "startup": 0,
+        "active": 0,
+        "recovery": 3,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 0,
+        "stability": 0,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 2,
+        "evadeTo": 13,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "lean-back",
+        "name": "Lean Back",
+        "slot": 3,
+        "startup": 0,
+        "active": 12,
+        "recovery": 12,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 0,
+        "stability": 0,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 1,
+        "evadeTo": 12,
+        "restore": 16,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "long-line-pass",
+        "name": "Long-Line Pass",
+        "slot": 4,
+        "startup": 14,
+        "active": 6,
+        "recovery": 20,
+        "reachX": 42240,
+        "reachZ": 28160,
+        "near": 0,
+        "far": 0,
+        "damage": 46,
+        "stability": 46,
+        "meter": 60,
+        "miss": 0,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 1,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "clear-road-ride",
+        "name": "Clear Road Ride",
+        "slot": 5,
+        "startup": 18,
+        "active": 26,
+        "recovery": 16,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 85,
+        "stability": 80,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 1,
+        "evadeTo": 62,
+        "restore": 0,
+        "seek": 0,
+        "guard": 130,
+        "boost": 0,
+        "radius": 194560
+      }
+    ],
+    [
+      {
+        "id": "rein-hand-push",
+        "name": "Rein-Hand Push",
+        "slot": 0,
+        "startup": 6,
+        "active": 3,
+        "recovery": 12,
+        "reachX": 33280,
+        "reachZ": 26880,
+        "near": 0,
+        "far": 0,
+        "damage": 30,
+        "stability": 34,
+        "meter": 55,
+        "miss": 0,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "sleeve-check",
+        "name": "Sleeve Check",
+        "slot": 1,
+        "startup": 9,
+        "active": 5,
+        "recovery": 17,
+        "reachX": 38400,
+        "reachZ": 0,
+        "near": 12800,
+        "far": 51200,
+        "damage": 38,
+        "stability": 40,
+        "meter": 65,
+        "miss": 28,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "tuck",
+        "name": "Tuck",
+        "slot": 2,
+        "startup": 0,
+        "active": 0,
+        "recovery": 3,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 0,
+        "stability": 0,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 2,
+        "evadeTo": 13,
+        "restore": 0,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "lean",
+        "name": "Lean",
+        "slot": 3,
+        "startup": 0,
+        "active": 12,
+        "recovery": 12,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 0,
+        "stability": 0,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 1,
+        "evadeTo": 12,
+        "restore": 16,
+        "seek": 0,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "grip-pass",
+        "name": "Grip Pass",
+        "slot": 4,
+        "startup": 14,
+        "active": 6,
+        "recovery": 20,
+        "reachX": 42240,
+        "reachZ": 28160,
+        "near": 0,
+        "far": 0,
+        "damage": 46,
+        "stability": 46,
+        "meter": 60,
+        "miss": 0,
+        "evadeFrom": 0,
+        "evadeTo": -1,
+        "restore": 0,
+        "seek": 1,
+        "guard": 0,
+        "boost": 0,
+        "radius": 0
+      },
+      {
+        "id": "steady-hands-ride",
+        "name": "Steady Hands Ride",
+        "slot": 5,
+        "startup": 18,
+        "active": 26,
+        "recovery": 16,
+        "reachX": 0,
+        "reachZ": 0,
+        "near": 0,
+        "far": 0,
+        "damage": 85,
+        "stability": 80,
+        "meter": 0,
+        "miss": 0,
+        "evadeFrom": 1,
+        "evadeTo": 62,
+        "restore": 0,
+        "seek": 0,
+        "guard": 130,
+        "boost": 0,
+        "radius": 194560
+      }
     ]
   ],
   "corridors": [
@@ -165902,7 +173693,9 @@ export const MISSIONS_DATA: MissionsDef = {
           "kael",
           "soren",
           "chen-yue"
-        ]
+        ],
+        "soloPick": true,
+        "coopPick": true
       },
       "difficulties": [
         "easy",
@@ -167213,5 +175006,171 @@ export const VANISHING_SURVEY_DATA: VanishingSurveyDef | null = {
         ]
       }
     ]
+  }
+};
+
+export const ROAD_BETWEEN_DATA: RoadBetweenDef | null = {
+  "links": [
+    "camp",
+    "gorge",
+    "pass"
+  ],
+  "crates": [
+    "crate.seed-1",
+    "crate.seed-2",
+    "crate.seed-3",
+    "crate.seed-4",
+    "crate.cracked"
+  ],
+  "travellers": [
+    "group.granny-hu",
+    "group.lu-family",
+    "group.wen-jia",
+    "group.old-kang"
+  ],
+  "property": [
+    "route",
+    "cache-hut"
+  ],
+  "authority": {
+    "truck-hit": [
+      "passtout",
+      "staffguide",
+      "rockfall",
+      "renqiao"
+    ],
+    "truck-repair": [
+      "hero"
+    ],
+    "snatch": [
+      "cratelifter"
+    ],
+    "rough": [
+      "cratelifter"
+    ],
+    "set-down": [
+      "cratelifter",
+      "hero"
+    ],
+    "escape": [
+      "cratelifter"
+    ],
+    "pickup": [
+      "hero"
+    ],
+    "load": [
+      "hero"
+    ],
+    "deliver": [
+      "canon"
+    ],
+    "stumble": [
+      "passtout",
+      "staffguide",
+      "cratelifter",
+      "whistle"
+    ],
+    "left": [
+      "canon"
+    ],
+    "custody": [
+      "hero"
+    ],
+    "fled": [
+      "canon"
+    ],
+    "disarm": [
+      "hero"
+    ],
+    "capture": [
+      "hero"
+    ],
+    "property": [
+      "hero"
+    ],
+    "branch": [
+      "hero"
+    ]
+  },
+  "grade": {
+    "ranks": [
+      90,
+      75,
+      60
+    ],
+    "categories": [
+      {
+        "id": "caravan",
+        "weight": 40
+      },
+      {
+        "id": "travellers",
+        "weight": 25
+      },
+      {
+        "id": "conduct",
+        "weight": 25
+      },
+      {
+        "id": "efficiency",
+        "weight": 10
+      }
+    ],
+    "truck": [
+      15,
+      9,
+      3
+    ],
+    "crate": [
+      5,
+      3
+    ],
+    "travellers": [
+      100,
+      50,
+      0
+    ],
+    "conduct": {
+      "custody": 12,
+      "fled": 3,
+      "disarm": 5,
+      "property": 8
+    },
+    "propertyBands": {
+      "disturbed": 1,
+      "damaged": 3
+    },
+    "timePar": [
+      1140,
+      1440,
+      1680
+    ],
+    "caps": [
+      {
+        "id": "lost",
+        "fact": "lost",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "lost-two",
+        "fact": "lost",
+        "min": 2,
+        "rank": "B"
+      },
+      {
+        "id": "left",
+        "fact": "left",
+        "min": 1,
+        "rank": "B"
+      },
+      {
+        "id": "property",
+        "fact": "property",
+        "min": 1,
+        "rank": "A"
+      }
+    ],
+    "branchPoints": 5
   }
 };

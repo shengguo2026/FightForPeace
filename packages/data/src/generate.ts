@@ -748,7 +748,25 @@ export const HeroSchema = T.Object(
      * stage `roster:`, the Stage 5 Remix and (after the first Stage 5 clear) Academy Free
      * Practice. Absent: an ordinary hero.
      */
-    access: T.Optional(T.Union([T.Literal('historical'), T.Literal('guest')])),
+    access: T.Optional(
+      T.Union([T.Literal('historical'), T.Literal('guest'), T.Literal('wayfarer')]),
+    ),
+    /**
+     * M38a (Road Between spec 1.0 §3, review 30 reading a): the Chronicle package a `wayfarer`
+     * hero (the Wayfarer Watch founders) belongs to; offered there and in the Lab, elsewhere
+     * only once unlocked, never in Story or Chapter Challenge.
+     */
+    package: T.Optional(T.String({ pattern: '^[a-z][a-z0-9-]*$' })),
+    /**
+     * M38a (review 30 reading b): the milestone that imports the hero's sheets. Until then the
+     * hero holds its roster index but no picker offers it, not even the Combat Lab's.
+     */
+    planned: T.Optional(T.String({ pattern: '^M[0-9]+[a-z]?$' })),
+    /**
+     * M38a (spec §3, RB-4): a story stage that must be cleared before Curated Missions offer the
+     * hero (spoiler rule Y2: Kael returns as an ally in Stage 7).
+     */
+    storyAfter: T.Optional(T.String({ pattern: '^stage[0-9]+$' })),
     /**
      * M33a (Reedwater plan decision 2, review 19 check 2): the package a guest hero belongs
      * to (`access: guest`); offered there in every state and elsewhere only once unlocked.
@@ -1112,6 +1130,10 @@ export function loadHero(
   if (kind === 'hero' && hero.profile) problems.push('only enemy kits have an AI profile');
   if ((hero.access === 'guest') !== Boolean(hero.guest))
     problems.push('a guest hero (and only one) names its package with `guest`');
+  if ((hero.access === 'wayfarer') !== Boolean(hero.package))
+    problems.push('a wayfarer hero (and only one) names its Chronicle with `package`');
+  if (hero.storyAfter && hero.access !== 'wayfarer')
+    problems.push('only a wayfarer hero waits for a story stage (`storyAfter`)');
   if (kind === 'enemy' && (hero.access || hero.health !== undefined))
     problems.push('access and health are hero fields (enemy kits use profile.health)');
   if (hero.variants && !hero.profile) problems.push('variants need a base profile');
@@ -2318,6 +2340,155 @@ export const VanishingSurveySchema = T.Object(
   { additionalProperties: false },
 );
 
+/** M38a (Road Between spec 1.0 §5, §10; review 30 reading c): the escort's record changes. */
+export const RB_CHANGES = [
+  'truck-hit',
+  'truck-repair',
+  'snatch',
+  'rough',
+  'set-down',
+  'escape',
+  'pickup',
+  'load',
+  'deliver',
+  'stumble',
+  'left',
+  'custody',
+  'fled',
+  'disarm',
+  'capture',
+  'property',
+  'branch',
+] as const;
+const RbId = T.String({ pattern: '^[a-z]+(\\.[a-z0-9]+(-[a-z0-9]+)*)?$' });
+export const RoadBetweenSchema = T.Object(
+  {
+    links: T.Array(T.String({ pattern: '^[a-z]+$' }), { minItems: 3, maxItems: 3 }),
+    crates: T.Array(RbId, { minItems: 1, maxItems: 8 }),
+    travellers: T.Array(RbId, { minItems: 1, maxItems: 8 }),
+    property: T.Array(T.String({ pattern: '^[a-z]+(-[a-z]+)*$' }), { minItems: 1, maxItems: 4 }),
+    authority: T.Record(
+      T.String(),
+      T.Array(T.String({ pattern: '^[a-z]+$' }), { minItems: 1, maxItems: 8 }),
+    ),
+    grade: T.Object(
+      {
+        ranks: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        categories: T.Array(
+          T.Object(
+            {
+              id: T.Union(
+                ['caravan', 'travellers', 'conduct', 'efficiency'].map((x) => T.Literal(x)),
+              ),
+              weight: T.Integer({ minimum: 1, maximum: 100 }),
+            },
+            { additionalProperties: false },
+          ),
+          { minItems: 4, maxItems: 4 },
+        ),
+        truck: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        crate: T.Tuple([T.Integer(), T.Integer()]),
+        travellers: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        conduct: T.Object(
+          {
+            custody: T.Integer({ minimum: 0 }),
+            fled: T.Integer({ minimum: 0 }),
+            disarm: T.Integer({ minimum: 0 }),
+            property: T.Integer({ minimum: 0 }),
+          },
+          { additionalProperties: false },
+        ),
+        propertyBands: T.Object(
+          { disturbed: T.Integer({ minimum: 1 }), damaged: T.Integer({ minimum: 2 }) },
+          { additionalProperties: false },
+        ),
+        timePar: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        caps: T.Array(
+          T.Object(
+            {
+              id: T.String({ pattern: '^[a-z]+(-[a-z]+)*$' }),
+              fact: T.Union(['lost', 'left', 'property'].map((x) => T.Literal(x))),
+              min: T.Integer({ minimum: 1 }),
+              rank: MedRank,
+            },
+            { additionalProperties: false },
+          ),
+        ),
+        branchPoints: T.Integer({ minimum: 0 }),
+      },
+      { additionalProperties: false },
+    ),
+  },
+  { additionalProperties: false },
+);
+
+/**
+ * M38a: validates roadbetween.yaml: the three links in route order; unique crates (the story's
+ * `crate.cracked` among them), traveller groups and property ledgers; every record change has
+ * an authority list and only known changes are listed; the weights make 100; the truck and
+ * crate points fall with condition and make the caravan weight with every crate Intact; the
+ * traveller shares fall from 100; the conduct parts make the conduct weight; the thresholds
+ * fall S > A > B and the time par rises.
+ */
+export function loadRoadBetween(source: string, file = 'roadbetween.yaml'): unknown {
+  const d = validate(RoadBetweenSchema, source, file) as Static<typeof RoadBetweenSchema>;
+  const problems: string[] = [];
+  if (d.links.join(',') !== 'camp,gorge,pass')
+    problems.push('links: camp, gorge, pass in route order');
+  for (const [name, list] of [
+    ['crates', d.crates],
+    ['travellers', d.travellers],
+    ['property', d.property],
+  ] as const)
+    if (new Set(list).size !== list.length) problems.push(`${name}: ids repeat`);
+  if (!d.crates.includes('crate.cracked'))
+    problems.push("crates: the story's crate.cracked is listed");
+  for (const k of Object.keys(d.authority))
+    if (!(RB_CHANGES as readonly string[]).includes(k))
+      problems.push(`authority: unknown record change "${k}"`);
+  for (const k of RB_CHANGES) if (!d.authority[k]) problems.push(`authority: "${k}" has no list`);
+  const g = d.grade;
+  const w = (id: string) => g.categories.find((c) => c.id === id)?.weight ?? 0;
+  if (g.categories.reduce((n, c) => n + c.weight, 0) !== 100)
+    problems.push('grade: weights make 100');
+  if (!(g.truck[0] > g.truck[1] && g.truck[1] > g.truck[2] && g.truck[2] >= 0))
+    problems.push('grade.truck: Sound > Worn > Damaged >= 0');
+  if (!(g.crate[0] > g.crate[1] && g.crate[1] >= 0))
+    problems.push('grade.crate: Intact > Scuffed >= 0');
+  if (g.truck[0] + g.crate[0] * d.crates.length !== w('caravan'))
+    problems.push('grade: a Sound truck and every crate Intact make the caravan weight');
+  if (!(g.travellers[0] === 100 && g.travellers[1] < 100 && g.travellers[2] < g.travellers[1]))
+    problems.push('grade.travellers: 100 > Stumbled > Left behind');
+  if (g.conduct.custody + g.conduct.disarm + g.conduct.property !== w('conduct'))
+    problems.push('grade.conduct: custody, disarm and property make the conduct weight');
+  if (!(g.ranks[0] > g.ranks[1] && g.ranks[1] > g.ranks[2]))
+    problems.push('grade.ranks: S > A > B');
+  if (!(g.timePar[0] < g.timePar[1] && g.timePar[1] < g.timePar[2]))
+    problems.push('grade.timePar rises');
+  if (g.propertyBands.damaged <= g.propertyBands.disturbed)
+    problems.push('grade.propertyBands: damaged after disturbed');
+  if (problems.length > 0) throw new HeroDataError(problems.map((p) => `${file}: ${p}`).join('\n'));
+  return {
+    links: [...d.links],
+    crates: [...d.crates],
+    travellers: [...d.travellers],
+    property: [...d.property],
+    authority: Object.fromEntries(RB_CHANGES.map((k) => [k, [...d.authority[k]!]])),
+    grade: {
+      ranks: [...g.ranks],
+      categories: g.categories.map((c) => ({ id: c.id, weight: c.weight })),
+      truck: [...g.truck],
+      crate: [...g.crate],
+      travellers: [...g.travellers],
+      conduct: { ...g.conduct },
+      propertyBands: { ...g.propertyBands },
+      timePar: [...g.timePar],
+      caps: g.caps.map((c) => ({ ...c })),
+      branchPoints: g.branchPoints,
+    },
+  };
+}
+
 /**
  * M37a: validates vanishingsurvey.yaml (review 28 check 3, the manifest proof): five links in
  * route order with exits only between links (never from the Depot or the Station) and the Bay
@@ -2525,6 +2696,9 @@ export const MissionsSchema = T.Object(
                 // M32c (Stage 5 §4): solo picks any one of the fixed heroes; co-op takes them
                 // in order.
                 soloPick: T.Optional(T.Boolean()),
+                // M38a (Road Between spec 1.0 §3, review 30 check 2): co-op picks two different
+                // heroes of the list instead of taking the first two (needs three or more).
+                coopPick: T.Optional(T.Boolean()),
               },
               { additionalProperties: false },
             ),
@@ -2631,6 +2805,12 @@ export function loadMissions(
       }
     } else {
       if (m.launch) at('a planned package launches nothing yet');
+    }
+    if (typeof m.heroes === 'object' && 'fixed' in m.heroes && m.heroes.coopPick) {
+      if (m.heroes.fixed.length < 3) at('coopPick needs three or more fixed heroes');
+      if (!m.players.includes(2)) at('coopPick needs a co-op package');
+    }
+    if (m.status !== 'available') {
       if (!m.milestone) at('a planned package names its milestone');
     }
   }
@@ -2669,6 +2849,7 @@ export function loadMissions(
                   rule: 'fixed',
                   list: [...m.heroes.fixed],
                   ...(m.heroes.soloPick ? { soloPick: true } : {}),
+                  ...(m.heroes.coopPick ? { coopPick: true } : {}),
                 },
       difficulties: [...m.difficulties],
       status: m.status,
@@ -5323,6 +5504,10 @@ export function compileHero(hero: HeroYaml, kind: 'hero' | 'enemy' = 'hero'): un
     // M32a: only historical heroes carry these (every earlier kit compiles as before).
     ...(hero.access ? { access: hero.access } : {}),
     ...(hero.guest ? { guest: hero.guest } : {}),
+    // M38a: only the Wayfarer Watch founders carry these.
+    ...(hero.package ? { package: hero.package } : {}),
+    ...(hero.planned ? { planned: hero.planned } : {}),
+    ...(hero.storyAfter ? { storyAfter: hero.storyAfter } : {}),
     ...(hero.health !== undefined ? { health: hero.health } : {}),
     actions: hero.actions.map((a) =>
       compileAction(a, index, hero.actions, `${kind}.${hero.id}.pose.${a.category}.${a.id}`),
@@ -6076,6 +6261,11 @@ const ProgressionYaml = T.Object(
           /** M35a (AC-5): a guest hero is offered here before the unlock (no Mastery). */
           guestOnly: T.Optional(T.Boolean()),
           /**
+           * M38a (review 30 check 4): heroes this package never offers (a playable Kael in
+           * `academy.kael-matchup` would fight himself).
+           */
+          excludeHeroes: T.Optional(T.Array(KitId, { minItems: 1, maxItems: 4 })),
+          /**
            * M35b (plan decision 1): when the package opens on a profile. `start` (first
            * launch, the default), a campaign stage open (`stage`) or completed (`complete`), a
            * Curated Mission open on the Hub (`mission`), or a guest hero unlocked (`hero`).
@@ -6469,6 +6659,7 @@ export function loadProgression(
         name: r.name,
         credits: r.credits ?? true,
         guestOnly: r.guestOnly ?? false,
+        ...(r.excludeHeroes ? { excludeHeroes: [...r.excludeHeroes] } : {}),
         opens: r.opens ?? 'start',
         lessons: r.lessons.map((l) => ({
           id: l.id,
@@ -7612,6 +7803,7 @@ const OBJECTIVES_FILE = fileURLToPath(new URL('../objectives/objectives.yaml', i
 const MISSIONS_FILE = fileURLToPath(new URL('../missions/missions.yaml', import.meta.url));
 const MEDICINE_FILE = fileURLToPath(new URL('../missions/medicineroad.yaml', import.meta.url));
 const SURVEY_FILE = fileURLToPath(new URL('../missions/vanishingsurvey.yaml', import.meta.url));
+const ROAD_FILE = fileURLToPath(new URL('../missions/roadbetween.yaml', import.meta.url));
 const STAGES_DIR = fileURLToPath(new URL('../stages/', import.meta.url));
 
 /** Stage files (M9), in file-name order (stage1.yaml first). */
@@ -7946,6 +8138,10 @@ const ROSTER_ORDER = [
   'liang-zhen.yaml',
   // M33a (Reedwater plan decision 1): Lin Lan, the guest hero of No Escape at Reedwater.
   'lin-lan.yaml',
+  // M38a (review 30 check 3): the Wayfarer Watch founders of The Road Between.
+  'kael.yaml',
+  'soren.yaml',
+  'chen-yue.yaml',
 ];
 function order(file: string): number {
   const i = ROSTER_ORDER.indexOf(file);
@@ -7969,6 +8165,7 @@ export function generate(
   missionsFile: string | null = encounters === ENCOUNTERS_DIR ? MISSIONS_FILE : null,
   medicineFile: string | null = encounters === ENCOUNTERS_DIR ? MEDICINE_FILE : null,
   surveyFile: string | null = encounters === ENCOUNTERS_DIR ? SURVEY_FILE : null,
+  roadFile: string | null = encounters === ENCOUNTERS_DIR ? ROAD_FILE : null,
 ): string {
   const load = (f: string, kind: 'hero' | 'enemy') =>
     loadHero(readFileSync(f, 'utf8'), basename(f), kind);
@@ -8407,13 +8604,18 @@ export function generate(
   const survey = surveyFile
     ? loadVanishingSurvey(readFileSync(surveyFile, 'utf8'), basename(surveyFile))
     : null;
+  // M38a: The Road Between's escort records and grade.
+  const road = roadFile
+    ? loadRoadBetween(readFileSync(roadFile, 'utf8'), basename(roadFile))
+    : null;
   return `// GENERATED by packages/data/src/generate.ts from packages/data/heroes/*.yaml,
 // packages/data/enemies/*.yaml, packages/data/weapons/*.yaml,
 // packages/data/encounters/*.yaml, packages/data/stages/*.yaml, packages/data/coop/coop.yaml,
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
-// packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml and
-// packages/data/missions/vanishingsurvey.yaml. Do not edit by hand:
+// packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml,
+// packages/data/missions/vanishingsurvey.yaml and packages/data/missions/roadbetween.yaml.
+// Do not edit by hand:
 // change the YAML and run \`pnpm gen:heroes\`.
 import type {
   ArenaDef,
@@ -8427,6 +8629,7 @@ import type {
   MountedDef,
   ObjectivesDef,
   ProgressionDef,
+  RoadBetweenDef,
   StageDef,
   VanishingSurveyDef,
   WeaponDef,
@@ -8466,6 +8669,8 @@ export const MISSIONS_DATA: MissionsDef = ${JSON.stringify(missions, null, 2)};
 export const MEDICINE_ROAD_DATA: MedicineRoadDef | null = ${JSON.stringify(medicine, null, 2)};
 
 export const VANISHING_SURVEY_DATA: VanishingSurveyDef | null = ${JSON.stringify(survey, null, 2)};
+
+export const ROAD_BETWEEN_DATA: RoadBetweenDef | null = ${JSON.stringify(road, null, 2)};
 `;
 }
 

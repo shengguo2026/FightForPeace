@@ -128,7 +128,9 @@ export function lessonHeroes(
 ): string[] {
   if (lesson.hero) return [lesson.hero];
   if (lesson.heroes && lesson.heroes.length > 0) return [...lesson.heroes];
-  const list = practiceHeroes(p ?? null, base, facts);
+  // M38a (review 30 check 4): a package may leave heroes out (no Kael in the Kael Matchup Lab).
+  const out = new Set(route?.excludeHeroes ?? []);
+  const list = practiceHeroes(p ?? null, base, facts).filter((h) => !out.has(h));
   if (route?.guestOnly) {
     // The package's own guest (its route names her package: academy.reedwater -> reedwater).
     const pkg = route.id.replace(/^academy\./, '');

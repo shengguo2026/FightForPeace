@@ -4043,3 +4043,48 @@ pnpm dev
 3. With River, land three Attack hits in a row on an enemy: her size stays the same on the third hit (the kick). With Fire, his Hammer Cross keeps his size too.
 4. After Ivo, collect the evidence: it leaves the floor.
 5. Finish a run with at least one continue: the Survey Report shows an overall rank and says "已续关：已评级并记录。".
+
+## M38a · *The Road Between* frame (0.38.0)
+
+What's new: the frame of the third Chronicle. Kael, Soren and Chen Yue exist as playable-hero data (names, moves, placeholder balance) but stay hidden from every picker until their sheets arrive in M38b. The Chronicle page in the Mission Hub loops the Lantern Pass at dawn over the key art under *The First Contract*, and still cannot be launched (M38d). The Lab's new *Road Between* panel plays both still sequences, the tea-stall briefing, the *Three Paths, One Road* music, twelve stingers and three ambience beds; 22 new coded sounds form the *Road Between* sound group. The Hub's Chinese title is now 行路之间. The nine Part A anchor sheets are imported for the scale check.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-esg6ge
+git pull origin claude/project-thread-esg6ge
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` for the game and `http://localhost:5173/?lab` for the Lab. For the Chronicle page without a Stage 6 clear, open `http://localhost:5173/?hublab=stage6`. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Version:** the corner shows 0.38.0.
+2. **Chronicle page:** Mission Hub → Chronicles → *The Road Between*. The empty Lantern Pass at dawn loops behind the card with its quiet wind, *The First Contract* plays, the heroes line reads "Fixed participants: Kael Rell, Soren Beck, Chen Yue", and **Play solo** / **Play co-op** are greyed out with "not installed in this version". With Settings → reduced motion on, the start still shows instead of the clip. In 简体中文 the title reads 行路之间.
+3. **No founder in any picker yet:** the Lab's hero list, the story hero select and the Academy still show only the earlier heroes (the founders arrive in M38b).
+4. **Lab panel:** open the Lab; the *Road Between stills* panel is in the left column under *Vanishing Survey stills*.
+5. ***The First Contract*:** press it. Four pictures (the room above the tea house, Ma Lihua's request, the caravan at dawn, the "fee" at the bend); on the second, Kael's portrait (his playable look, not the Stage 4 enemy portrait) lights while he answers Ma Lihua. **T** steps, **Skip** ends it.
+6. ***Nothing Taken, Nothing Owed*:** pick each record in turn and play it: *Clean run* and *A lost crate, route disturbed* show I01, I04 and I05 between the refused envelope and the evening walk; *A scuffed crate* adds the retied crate (I02); *The Returned Fees* adds the fees returned (I03); *Everything at once* shows all five. Subtitles are white on a dark band.
+7. **Briefing:** press *Briefing*. The tea-stall table shows 1 · Caravan Camp, 2 · Meltwater Gorge and 3 · Lantern Pass beside the three tokens on the dashed route, the card *The five seed crates* (Seed Crate 1 to 4 and The Cracked Crate) and the card *The Watch's three rules*. Click to close.
+8. **Music, stingers, ambience:** play each cue state (*The First Contract* brief, intro, camp; *Over the Old Pass* gorge, shelter; *Ren Qiao · The Pass Keeper's Toll* toll, no-guide, custody; *Nothing Taken, Nothing Owed* ending, coda). Loops repeat without a jump, and toll → no-guide meets in the same key. Each of the twelve stinger buttons is a short accent under 3 s, none like a warning beep. The three beds (camp murmur, meltwater, pass wind) loop quietly; the camp murmur has no words.
+9. **Coded sounds:** Lab → *Sound effects (322)* → group *Road Between*: the 22 sounds play; the five warnings (crate snatched, truck struck, rockfall, Ren Qiao's guard about to break, the whistle call) each sound different, and the whistle call is clearly a sound effect, not music.
+10. **Line-up picture:** open `docs/art/m38a-lineup.png`. Each founder stands at the same height as their Stage 4 enemy self beside them (Kael 315, Soren 312, Chen Yue 296 px); Ren Qiao is a little taller than Mountain; the four racket roles stand at Mountain's height (the red line). The truck is 2.4 adults long, which puts its cab roof at about 1.3 adults (a real light truck); tell me if you want it smaller (2.0 adults long puts the roof just above Mountain's head) or any figure resized before M38b imports their other sheets.
+11. **Languages:** switch to 简体中文 and Deutsch and repeat steps 5 to 7: the subtitles, speaker names (马丽华, 姚顺, 任峭), briefing labels and panel are translated and nothing is cut off.
+12. **Earlier content unchanged:** the Vanishing Survey Lab panel, a Vanishing Survey run and the Kael Matchup lesson in the Academy look and play as before.

@@ -1312,3 +1312,17 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (Guo, M37d test):** after Ivo, the evidence box stayed on the floor once it was collected, the bug Guo found on Stage 6 in M36e. That fix tested `stage === 'stage6'`, so the next stage with an evidence point kept the old behaviour.
 - **Fix:** every stage except Stage 1 (whose evidence crate stays where it lies, by design) takes the evidence when it is collected.
 - **Rule:** when a finding is fixed for one stage, write the condition as the rule (which stages are the exception), not as the stage that was reported; see also AP4.
+
+## AQ · The Road Between frame (M38a)
+
+### AQ1 · A person who is both an enemy and a hero needs separate file names
+
+- **What happened (M38a):** Kael, Soren and Chen Yue are Stage 4 enemy kits (`kael`, `soren`, `chenyue`) and now playable heroes. The hero and enemy ids are separate namespaces, but art file names are not: the importers name a sheet after its key's last parts (`art/kael-idle.webp`) and the shell portraits `art/shell/portrait-<id>.webp`, which already hold the enemy pictures. Importing the playable idle or portrait under the same name would have replaced the Stage 4 enemy's art silently.
+- **Fix:** the founders' playable art is imported as `wayfarer-<id>` (`art/wayfarer-kael-idle.webp`, `art/shell/portrait-wayfarer-kael.webp`); `shellPortrait(hero)` maps a hero to its shell portrait; `tests/media/m38a.test.ts` checks the mapping and that both files exist.
+- **Rule:** before importing art for a new id, check the manifest for the output file name under every key prefix (hero, enemy, npc), not only for the key.
+
+### AQ2 · A new roster hero breaks every list test at once
+
+- **What happened (M38a):** appending three heroes to `ROSTER_ORDER` failed the roster-order, mounted-slot and founder-name tests of M16, M17, M32, M33 and the data package, each with its own copy of the roster list, although the heroes are hidden from every picker (`planned`).
+- **Fix:** each list test gained the three ids; pickers and coverage tests skip a `planned` hero.
+- **Rule:** when adding a hero, search the tests for the last roster id (`'lin-lan'`) and update every list in the same commit; a hero without sheets carries `planned` so coverage tests skip it.

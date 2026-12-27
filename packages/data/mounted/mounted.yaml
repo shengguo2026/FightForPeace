@@ -884,6 +884,222 @@ heroes:
         evade: { from: 1, to: 62 },
       }
 
+  # M38a (Road Between spec 1.0 §8, review 29 §4): the Wayfarer Watch founders' mounted moves
+  # (attack, check, hop, lean, special, ultimate). Numbers are PLACEHOLDERS copied from Lin
+  # Lan's kit; M38b tunes them with the horse and motorbike sheets.
+  kael:
+    - {
+        id: road-jab,
+        name: Road Jab,
+        slot: neutral,
+        startup: 6,
+        active: 3,
+        recovery: 12,
+        reach: { x: 130, z: 105 },
+        damage: 30,
+        stability: 34,
+        meter: 55,
+      }
+    - {
+        id: shoulder-check,
+        name: Shoulder Check,
+        slot: directional,
+        startup: 9,
+        active: 5,
+        recovery: 17,
+        reach: { x: 150, near: 50, far: 200 },
+        damage: 38,
+        stability: 40,
+        meter: 65,
+        miss: 28,
+      }
+    - {
+        id: duck,
+        name: Duck,
+        slot: hop,
+        startup: 0,
+        active: 0,
+        recovery: 3,
+        evade: { from: 2, to: 13 },
+      }
+    - {
+        id: lean,
+        name: Lean,
+        slot: lean,
+        startup: 0,
+        active: 12,
+        recovery: 12,
+        evade: { from: 1, to: 12 },
+        restore: 16,
+      }
+    - {
+        id: lane-cut-pass,
+        name: Lane-Cut Pass,
+        slot: special,
+        startup: 14,
+        active: 6,
+        recovery: 20,
+        reach: { x: 165, z: 110 },
+        damage: 46,
+        stability: 46,
+        meter: 60,
+        seek: threat,
+      }
+    - {
+        id: chosen-road-ride,
+        name: Chosen Road Ride,
+        slot: ultimate,
+        startup: 18,
+        active: 26,
+        recovery: 16,
+        radius: 760,
+        damage: 85,
+        stability: 80,
+        guard: 130,
+        evade: { from: 1, to: 62 },
+      }
+  soren:
+    - {
+        id: stirrup-flick,
+        name: Stirrup Flick,
+        slot: neutral,
+        startup: 6,
+        active: 3,
+        recovery: 12,
+        reach: { x: 130, z: 105 },
+        damage: 30,
+        stability: 34,
+        meter: 55,
+      }
+    - {
+        id: shin-check,
+        name: Shin Check,
+        slot: directional,
+        startup: 9,
+        active: 5,
+        recovery: 17,
+        reach: { x: 150, near: 50, far: 200 },
+        damage: 38,
+        stability: 40,
+        meter: 65,
+        miss: 28,
+      }
+    - {
+        id: tuck,
+        name: Tuck,
+        slot: hop,
+        startup: 0,
+        active: 0,
+        recovery: 3,
+        evade: { from: 2, to: 13 },
+      }
+    - {
+        id: lean-back,
+        name: Lean Back,
+        slot: lean,
+        startup: 0,
+        active: 12,
+        recovery: 12,
+        evade: { from: 1, to: 12 },
+        restore: 16,
+      }
+    - {
+        id: long-line-pass,
+        name: Long-Line Pass,
+        slot: special,
+        startup: 14,
+        active: 6,
+        recovery: 20,
+        reach: { x: 165, z: 110 },
+        damage: 46,
+        stability: 46,
+        meter: 60,
+        seek: threat,
+      }
+    - {
+        id: clear-road-ride,
+        name: Clear Road Ride,
+        slot: ultimate,
+        startup: 18,
+        active: 26,
+        recovery: 16,
+        radius: 760,
+        damage: 85,
+        stability: 80,
+        guard: 130,
+        evade: { from: 1, to: 62 },
+      }
+  chen-yue:
+    - {
+        id: rein-hand-push,
+        name: Rein-Hand Push,
+        slot: neutral,
+        startup: 6,
+        active: 3,
+        recovery: 12,
+        reach: { x: 130, z: 105 },
+        damage: 30,
+        stability: 34,
+        meter: 55,
+      }
+    - {
+        id: sleeve-check,
+        name: Sleeve Check,
+        slot: directional,
+        startup: 9,
+        active: 5,
+        recovery: 17,
+        reach: { x: 150, near: 50, far: 200 },
+        damage: 38,
+        stability: 40,
+        meter: 65,
+        miss: 28,
+      }
+    - {
+        id: tuck,
+        name: Tuck,
+        slot: hop,
+        startup: 0,
+        active: 0,
+        recovery: 3,
+        evade: { from: 2, to: 13 },
+      }
+    - {
+        id: lean,
+        name: Lean,
+        slot: lean,
+        startup: 0,
+        active: 12,
+        recovery: 12,
+        evade: { from: 1, to: 12 },
+        restore: 16,
+      }
+    - {
+        id: grip-pass,
+        name: Grip Pass,
+        slot: special,
+        startup: 14,
+        active: 6,
+        recovery: 20,
+        reach: { x: 165, z: 110 },
+        damage: 46,
+        stability: 46,
+        meter: 60,
+        seek: threat,
+      }
+    - {
+        id: steady-hands-ride,
+        name: Steady Hands Ride,
+        slot: ultimate,
+        startup: 18,
+        active: 26,
+        recovery: 16,
+        radius: 760,
+        damage: 85,
+        stability: 80,
+        guard: 130,
+        evade: { from: 1, to: 62 },
+      }
 # The greybox Guided Pursuit Corridor (Segment 1's teaching pursuit in miniature): the
 # first stretch has no enemies, then obstacles, mounted attacks, Road Riders and rescue
 # are layered. Road edges are control points (top and bottom of the road at `at`).

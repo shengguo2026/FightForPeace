@@ -33,8 +33,9 @@ needs from the one before. M38a takes everything that needs no new system in the
 1. **The founders as heroes (review 30 checks 3 and 5, readings a and b).** `packages/data/heroes/kael.yaml`,
    `soren.yaml`, `chen-yue.yaml`, appended to `ROSTER_ORDER` after `lin-lan.yaml` (roster indices 7, 8, 9). Each has
    the full structure of a hero with review 29 §4's names and spec §8's names for the grab family, exact counter and
-   team attack. Balance is a placeholder copied from the closest structure (Kael from Fire, Soren from Wind, Chen from
-   Lin Lan), every number a candidate for M38b; nothing restores Health. Each file carries `access: wayfarer`,
+   team attack (the shared Confluence Strike stays the team attack until M38b adds the Wayfarer Strike). Balance is a
+   placeholder copied from Lin Lan's structure for all three (body widths 74, 60 and 64; Health 1000), every number a
+   candidate for M38b; nothing restores Health. Each file carries `access: wayfarer`,
    `package: road-between` and `planned: M38b`.
 2. **The offer rule (review 30 check 12).** `heroOffered` for a `wayfarer` hero: never while `planned`; `lab` and its
    own `package` always; `story` and `challenge` never; `academy`, `remix`, `random`, `wifi`, `ordinary` once
@@ -172,13 +173,25 @@ needs from the one before. M38a takes everything that needs no new system in the
 
 ## Tasks
 
-- [ ] Spec 1.0, review 30, the four plans.
-- [ ] The founders' hero files; `wayfarer`, `planned`, `heroOffered`; the Lab list; `coopPick`; `excludeHeroes`.
-- [ ] `roadbetween.yaml`, its loader; `rbledger.ts`; the grade; the enumeration test.
-- [ ] Chronicle page with RB-F01 and M01; briefing with drawn labels.
-- [ ] Both still sequences with the heroes' lines and the inserts; the Lab panel.
-- [ ] Score build script, cue map, stingers; music direction section *Three Paths, One Road*.
-- [ ] `roadbetweensfx.ts`, ambience beds, captions, Lab sound group.
-- [ ] Phase A scale check on the A3 anchors; line-up picture.
-- [ ] Strings EN/ZH-CN/DE.
-- [ ] Tests, rules `m38a`, version 0.38.0, README, lessons, `Guo_tests.md` M38a.
+- [x] Spec 1.0, review 30, the four plans.
+- [x] The founders' hero files; `wayfarer`, `planned`, `heroOffered`; the Lab list; `coopPick`; `excludeHeroes`.
+- [x] `roadbetween.yaml`, its loader; `rbledger.ts`; the grade; the enumeration test.
+- [x] Chronicle page with RB-F01 and M01; briefing with drawn labels.
+- [x] Both still sequences with the heroes' lines and the inserts; the Lab panel.
+- [x] Score build script, cue map, stingers; music direction section *Three Paths, One Road*.
+- [x] `roadbetweensfx.ts`, ambience beds, captions, Lab sound group.
+- [x] Phase A scale check on the A3 anchors; line-up picture.
+- [x] Strings EN/ZH-CN/DE.
+- [x] Tests, rules `m38a`, version 0.38.0, README, lessons, `Guo_tests.md` M38a.
+
+## Results (2026-12-27)
+
+- **Scale check.** The founders' idles stand 300, 300 and 283 px in cell 0 and are fitted to their enemy idles (315,
+  312, 296 px); Ren Qiao 302 px to 314 px; the roles 300–302 px to 296 px (the Crate Lifter from cell 3, his only
+  upright pose). The truck at 2.4 adults long (710 px) stands 1.3 adults to the cab roof with wheels half an adult
+  tall, a real light cab-over truck's proportions; "the roof just above an adult's head" would need 2.0 adults long.
+  No fix; Guo judges the truck in the line-up (`Guo_tests.md` M38a step 9).
+- **Art names.** The founders' playable art uses `wayfarer-<id>` file names (`art/wayfarer-kael-idle.webp`,
+  `art/shell/portrait-wayfarer-kael.webp`) because the Stage 4 enemy kits own `kael-idle` and `portrait-kael`;
+  `shellPortrait(hero)` maps a hero to its shell portrait for the cinematics.
+- **Golden replays.** Rules `m38a`; re-recording changed only the rules version, every hash is kept.

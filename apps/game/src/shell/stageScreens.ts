@@ -19,6 +19,8 @@ export const S6_TITLE = { cue: 'mus.stage6.renewal-in-motion', state: 'title' };
 export const S6_BRIEF = { cue: 'mus.stage6.renewal-in-motion', state: 'brief' };
 /** M37a: *The Missing Measure* under the Vanishing Survey case page and briefing. */
 export const VS_BRIEF = { cue: 'mus.vanishing-survey.missing-measure', state: 'brief' };
+/** M38a: *The First Contract* under the Road Between Chronicle page and briefing. */
+export const RB_BRIEF = { cue: 'mus.road-between.first-contract', state: 'brief' };
 /**
  * Guo 2026-12-23 (M36e): the briefing and readiness screens play the picked stage's own
  * music (its briefing cue, or its opening theme where it has none). Before, every stage but
@@ -39,6 +41,9 @@ export const STAGE_BRIEF_MUSIC: Readonly<Record<string, { cue: string; state: st
   // it its stage file (Guo 2026-12-24: the Get Ready screen played the village music).
   'curated.vanishing-survey': VS_BRIEF,
   vanishingsurvey: VS_BRIEF,
+  // M38a: the Chronicle has no stage file until M38d.
+  'chronicle.road-between': RB_BRIEF,
+  roadbetween: RB_BRIEF,
 };
 
 /**

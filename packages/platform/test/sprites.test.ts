@@ -34,6 +34,9 @@ function expectDrawable(f: Fighter, frame = 0): void {
   expect(meta.cells[s!.cell], `${s!.sheet} cell ${s!.cell}`).toBeTruthy();
 }
 
+/** M38a: a hero still `planned` (no sheets yet: the founders until M38b) is not drawn. */
+const DRAWN = HEROES.filter((h) => !h.planned);
+
 test('Stage 1 founder, dummy, weapon and prop sheets are in the manifest', () => {
   const ids = reg.sheets().map((s) => s.id);
   for (const h of ['mountain', 'river'])
@@ -118,7 +121,7 @@ test('character sheets share one ground line (aerial sheets are drawn in the air
 });
 
 test('every movement and reaction state of every hero has a drawable pose', () => {
-  for (const h of HEROES) {
+  for (const h of DRAWN) {
     const f = hero(h.id);
     for (const state of Object.values(MoveState)) {
       f.state = state;
@@ -131,7 +134,7 @@ test('every movement and reaction state of every hero has a drawable pose', () =
 });
 
 test('every action of every hero, with and without a weapon, is drawable in every phase', () => {
-  for (const h of HEROES) {
+  for (const h of DRAWN) {
     for (const weapon of [-1, ...WEAPONS.map((_, i) => i)]) {
       const w = createWorld(1, { heroes: [h.id, 'river'] });
       const f = heroOf(w, 0)!;
@@ -400,7 +403,7 @@ test('a rescued worker running home is drawn running left, the way it moves', ()
 });
 
 test('2026-11-18: a running hero uses the RUN sheet; guard into depth shows the high guard', () => {
-  for (const h of HEROES) {
+  for (const h of DRAWN) {
     const f = hero(h.id);
     f.state = MoveState.Walk;
     f.dirX = 1;

@@ -3,6 +3,7 @@ import {
   ENEMIES,
   type FacingMode,
   HEROES,
+  heroOffered,
   type HeroDef,
   TRAINER_INTERVALS,
   type TrainerSettings,
@@ -29,6 +30,7 @@ import { audio } from '../media/audio';
 import { MedicineRoadPanel, MedicineRoadScreen } from './MedicineRoadLab';
 import { Stage6Panel, Stage6Screen } from './Stage6Lab';
 import { VanishingSurveyPanel, VanishingSurveyScreen } from './VanishingSurveyLab';
+import { RoadBetweenPanel, RoadBetweenScreen } from './RoadBetweenLab';
 import { LINK_TEXT, moveInputText, profileText } from '../text/en';
 import { dt, t as tx } from '../text/i18n';
 import { InputPrompt, PLAYER_COLORS, PromptText } from './InputPrompt';
@@ -182,7 +184,8 @@ function Settings({ state, actions }: { state: LabState; actions: LabActions }) 
         <Select
           label={`Player ${slot + 1} hero`}
           value={players[slot]?.heroId ?? 'mountain'}
-          options={HEROES.map((h) => h.id)}
+          // M38a: the Lab asks the offer rule (a hero still `planned` has no sheets yet).
+          options={HEROES.filter((h) => heroOffered(h, 'lab')).map((h) => h.id)}
           onChange={(v) => actions.setHero(slot, v)}
           testId={`set-hero-p${slot + 1}`}
         />
@@ -1079,6 +1082,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
           <MedicineRoadPanel players={players} />
           <Stage6Panel />
           <VanishingSurveyPanel players={players} />
+          <RoadBetweenPanel players={players} />
           <CoopPanel state={state} actions={actions} />
           {state.settingsOpen.value ? <Settings state={state} actions={actions} /> : null}
           {state.moveListOpen.value ? <MoveList players={players} /> : null}
@@ -1097,6 +1101,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
       <MedicineRoadScreen players={players} />
       <Stage6Screen players={players} />
       <VanishingSurveyScreen players={players} />
+      <RoadBetweenScreen players={players} />
       <GrabCues players={players} grab={state.grab.value} />
       <TeamCue state={state} />
       <HintBar players={players} riding={state.riding.value} />

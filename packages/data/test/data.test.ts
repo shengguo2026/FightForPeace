@@ -45,6 +45,10 @@ test('roster order puts the founders first, then the twins (M16), then Stage 5 (
     'liang-zhen.yaml',
     // M33a: Lin Lan, the Reedwater guest hero, appended.
     'lin-lan.yaml',
+    // M38a: the Wayfarer Watch founders of The Road Between, appended.
+    'kael.yaml',
+    'soren.yaml',
+    'chen-yue.yaml',
   ]);
 });
 
@@ -532,7 +536,19 @@ describe('Stage 2 journey (M20)', () => {
 
 describe('mounted system (M17)', () => {
   const MOUNTED = readFileSync(new URL('../mounted/mounted.yaml', import.meta.url), 'utf8');
-  const IDS = ['mountain', 'river', 'wind', 'fire', 'young-sheng-guo', 'liang-zhen', 'lin-lan'];
+  // M38a: the founders appended.
+  const IDS = [
+    'mountain',
+    'river',
+    'wind',
+    'fire',
+    'young-sheng-guo',
+    'liang-zhen',
+    'lin-lan',
+    'kael',
+    'soren',
+    'chen-yue',
+  ];
   const mounted = (src = MOUNTED) =>
     loadMounted(src, IDS) as {
       heroes: { slot: number }[][];
@@ -541,7 +557,7 @@ describe('mounted system (M17)', () => {
 
   test('mounted.yaml compiles: six slots per hero in roster order, the Stage 2 corridors first, then the M24 Lab corridor', () => {
     const m = mounted();
-    expect(m.heroes).toHaveLength(7);
+    expect(m.heroes).toHaveLength(10);
     for (const kit of m.heroes) expect(kit.map((a) => a.slot)).toEqual([0, 1, 2, 3, 4, 5]);
     expect(m.corridors.map((c) => c.id)).toEqual([
       'perimeter-pursuit',

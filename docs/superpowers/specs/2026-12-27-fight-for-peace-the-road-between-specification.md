@@ -85,6 +85,7 @@ Each founder has the full playable structure of every hero (15 normals, guard, e
 | Chen Yue | Soft Catch 柔接 *Weiches Fangen* | Sleeve Grip 抓袖 *Ärmelgriff* | Balance Break 破势 *Gleichgewichtsbruch* | Safe Release 安全放开 *Sicheres Lösen* | Body Drop 体落 *Körperfall* | Rear Turn 后转摔 *Rückwärtsdrehung* | Wayfarer Strike 行者合击 *Wanderschlag* |
 
 - Kael is the pressure grappler (short reach, strong single-target control, committed air moves weaker than Wind's); Soren the long-range kicker (evasive footwork, weaker up close); Chen the thrower and protector (safe throws, restraint, rescue speed). **No healing**: Chen's *Steady Hands* restrains and steadies, it never restores Health.
+- Until M38b builds the Wayfarer Strike, the three use the shared team attack (*Confluence Strike*) like every hero.
 - M38a writes the three hero files with these names and **placeholder balance** (copied from the closest existing structure and marked as candidates); M38b tunes them in the Lab with builder review 30's checks.
 
 ## 9. Outfits and looks (RB-7, RB-22)

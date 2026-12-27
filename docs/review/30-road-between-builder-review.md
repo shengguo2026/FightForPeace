@@ -80,8 +80,9 @@ Three answers needed a builder reading. They are recorded here and in the plans,
    unlocked.
 5. **Kits.** Each file has the full structure of a hero (the 15 normals, exact counter, three specials, ultimate, grab
    family, team attack) with review 29 §4's names and the spec §8 names for the parts §4 left open. Balance is a
-   placeholder copied from the closest existing kit (Kael from Fire's pressure structure, Soren from Wind's kicks, Chen
-   from Lin Lan's control) and marked as candidates. Condition (M38b): no action restores Health; the Combat
+   placeholder copied from one existing kit for all three (Lin Lan's: the newest hero, already a 27-action
+   structure with the grab family and the shared Confluence Strike team attack, so the three files differ only in
+   names and body width) and marked as candidates; M38b gives Kael pressure, Soren reach and Chen control. Condition (M38b): no action restores Health; the Combat
    Constitution audit's checks run on the three kits.
 6. **Caravan.** The truck is the M34 clinic truck (driving, waiting, regrouping, a condition in the ledger, changed only
    by a designated warned action); the crates are M34 objective items carried with `CARGO`; travellers are M25 escort
