@@ -1,0 +1,256 @@
+import type { Catalog } from '@ffp/platform';
+import { ENEMIES } from '@ffp/sim';
+
+/**
+ * M38c *The Road Between* racket, Ren Qiao and the caravan (plan
+ * docs/superpowers/plans/2026-12-27-m38c-road-between-racket-and-caravan.md): the twelve Combat
+ * Lab rooms, the racket's marked warnings, the record panel (truck, crates, travellers,
+ * conduct) and the event call-outs; the kits, Ren Qiao's phases, the moves and the new items in
+ * Chinese and German (their English comes from the data). German keeps the Chinese names in
+ * pinyin. The group and crate names and the truck's condition are M38a's (strings.m38.ts).
+ */
+export const M38C_EN = {
+  'm38c.warn.shove': 'Shove at the travellers: stop it!',
+  'm38c.warn.call': 'Whistle call: stop it before help comes!',
+  'm38c.event.stumbled': 'A traveller group stumbled (nobody hurt)',
+  'm38c.event.called': 'The whistle brought a Pass Tout',
+  'm38c.event.stopped': 'Stopped',
+  'm38c.event.jarred': 'Her staff guard broke: she is jarred',
+  'm38c.event.disarmed': 'The staff is down, out of reach',
+  'm38c.event.captured': 'Ren Qiao is in custody',
+  'm38c.event.delivered': 'The truck reached the depot',
+  'm38c.event.left': 'A traveller group was left behind',
+  'm38c.mode.1': 'sheltering',
+  'm38c.mode.2': 'stumbled',
+  'm38c.mode.3': 'arrived',
+  'm38c.mode.4': 'left behind',
+  'm38c.hud.title': 'The Road Between',
+  'm38c.hud.truck': 'Truck',
+  'm38c.hud.crates': 'Seed crates',
+  'm38c.hud.travellers': 'Travellers',
+  'm38c.hud.conduct': 'Conduct',
+  'm38c.hud.custody': 'In custody',
+  'm38c.hud.fled': 'Fled',
+  'm38c.hud.captured': 'Ren Qiao in custody',
+  'm38c.hud.delivered': 'Delivered at the depot',
+  'm38c.crate-state.0': 'On the truck',
+  'm38c.crate-state.1': 'Snatched',
+  'm38c.crate-state.2': 'On the road',
+  'm38c.crate-state.3': 'Carried',
+  'm38c.crate-state.4': 'Delivered',
+  'm38c.crate-state.5': 'Lost',
+  'm38c.disarm.1': 'Disarmed at the warned break',
+  'm38c.disarm.2': 'Disarmed by force',
+  'weapon.seed-crate.name': 'Seed Crate',
+  'weapon.pass-keeper-staff.name': "Pass Keeper's Staff",
+  'weapon.barley-cake.name': 'Barley Cake',
+  'weapon.ginger-jujube-tea.name': 'Ginger-Jujube Tea',
+  'weapon.walnut-brittle.name': 'Walnut Brittle',
+  'weapon.caravan-rice-parcel.name': 'Caravan Rice Parcel',
+  'arena.lab-m38-passtout.name': 'M38 Lab: Pass Tout',
+  'arena.lab-m38-staffguide.name': 'M38 Lab: Staff Guide',
+  'arena.lab-m38-cratelifter.name': 'M38 Lab: Crate Lifter',
+  'arena.lab-m38-whistle.name': 'M38 Lab: Whistle Spotter',
+  'arena.lab-m38-racket.name': 'M38 Lab: The Racket',
+  'arena.lab-m38-ren-1.name': 'M38 Lab: Ren Qiao, Toll of the Staff',
+  'arena.lab-m38-ren-2.name': 'M38 Lab: Ren Qiao, No Guide Left',
+  'arena.lab-m38-ren.name': 'M38 Lab: Ren Qiao',
+  'arena.lab-m38-crate-recovered.name': 'M38 Lab: A Snatched Crate Recovered',
+  'arena.lab-m38-escort.name': 'M38 Lab: The Truck Repaired and Escorted',
+  'arena.lab-m38-custody.name': 'M38 Lab: Racket Custody',
+  'arena.lab-m38-custody-coop.name': 'M38 Lab: Racket Custody (Co-op)',
+} as const;
+
+/** Moves by kit: every variant shares its base role's moves. */
+type Moves = Record<string, Record<string, string>>;
+
+function moves(table: Moves): Catalog {
+  const out: Record<string, string> = {};
+  for (const k of ENEMIES) {
+    const own = table[k.id] ?? table[k.art ?? ''];
+    if (!own) continue;
+    for (const a of k.actions) {
+      const text = own[a.id];
+      if (text) out[`enemy.${k.id}.action.${a.id}`] = text;
+    }
+  }
+  return out;
+}
+
+const ZH_MOVES: Moves = {
+  passtout: {
+    'passtout-shove': '双掌推',
+    'passtout-forearm': '甩臂',
+    'passtout-throw': '拉扯摔',
+    'passtout-stamp': '重踩',
+  },
+  staffguide: {
+    'staffgd-shove': '空手推',
+  },
+  cratelifter: {
+    'cratelifter-shove': '快推',
+  },
+  whistle: {
+    'whistle-flick': '旗甩',
+  },
+  renqiao: {
+    'renq-whistle': '两指哨',
+    'renq-shove': '向导推',
+    'renq-collar': '抓领过腰摔',
+    'renq-trip': '低绊',
+  },
+  'rb-chen': { 'rb-chen-wait': '等候' },
+};
+
+const DE_MOVES: Moves = {
+  passtout: {
+    'passtout-shove': 'Beidhändiger Stoß',
+    'passtout-forearm': 'Schwingender Unterarm',
+    'passtout-throw': 'Ziehwurf',
+    'passtout-stamp': 'Schweres Stampfen',
+  },
+  staffguide: {
+    'staffgd-shove': 'Stoß mit offener Hand',
+  },
+  cratelifter: {
+    'cratelifter-shove': 'Schneller Schubser',
+  },
+  whistle: {
+    'whistle-flick': 'Fahnenschlag',
+  },
+  renqiao: {
+    'renq-whistle': 'Zwei-Finger-Pfiff',
+    'renq-shove': 'Stoß der Führerin',
+    'renq-collar': 'Kragengriff mit Hüftwurf',
+    'renq-trip': 'Tiefer Fußfeger',
+  },
+  'rb-chen': { 'rb-chen-wait': 'Wartet' },
+};
+
+export const M38C_ZH: Catalog = {
+  ...moves(ZH_MOVES),
+  'enemy.passtout.name': '拦路掮客',
+  'enemy.passtout-elite.name': '老练拦路掮客',
+  'enemy.staffguide.name': '杖手向导',
+  'enemy.staffguide-elite.name': '老练杖手向导',
+  'enemy.cratelifter.name': '抢箱手',
+  'enemy.cratelifter-elite.name': '快手抢箱手',
+  'enemy.whistle.name': '哨探',
+  'enemy.renqiao.name': '任峭',
+  'enemy.renqiao.phase.0': '杖下收费',
+  'enemy.renqiao.phase.1': '无人带路',
+  'enemy.rb-chen.name': '陈悦',
+  'm38c.warn.shove': '正在推搡旅人：阻止他！',
+  'm38c.warn.call': '正在吹哨叫人：趁援兵未到阻止他！',
+  'm38c.event.stumbled': '一组旅人被推得踉跄（没人受伤）',
+  'm38c.event.called': '哨声叫来了拦路掮客',
+  'm38c.event.stopped': '已阻止',
+  'm38c.event.jarred': '她的杖防被破：她被震得一晃',
+  'm38c.event.disarmed': '木杖落地，无人可拿',
+  'm38c.event.captured': '任峭已被拘押',
+  'm38c.event.delivered': '卡车到达了仓库',
+  'm38c.event.left': '一组旅人被落在了后面',
+  'm38c.mode.1': '躲避中',
+  'm38c.mode.2': '踉跄',
+  'm38c.mode.3': '已到达',
+  'm38c.mode.4': '被落下',
+  'm38c.hud.title': '行路之间',
+  'm38c.hud.truck': '卡车',
+  'm38c.hud.crates': '种子箱',
+  'm38c.hud.travellers': '旅人',
+  'm38c.hud.conduct': '行事',
+  'm38c.hud.custody': '已拘押',
+  'm38c.hud.fled': '逃走',
+  'm38c.hud.captured': '任峭已拘押',
+  'm38c.hud.delivered': '已送达仓库',
+  'm38c.crate-state.0': '在车上',
+  'm38c.crate-state.1': '被抢',
+  'm38c.crate-state.2': '在路上',
+  'm38c.crate-state.3': '被搬运',
+  'm38c.crate-state.4': '已送达',
+  'm38c.crate-state.5': '丢失',
+  'm38c.disarm.1': '在预警破绽时缴械',
+  'm38c.disarm.2': '强行缴械',
+  'weapon.seed-crate.name': '种子箱',
+  'weapon.pass-keeper-staff.name': '守关人的木杖',
+  'weapon.barley-cake.name': '青稞饼',
+  'weapon.ginger-jujube-tea.name': '姜枣茶',
+  'weapon.walnut-brittle.name': '核桃糖',
+  'weapon.caravan-rice-parcel.name': '商队饭包',
+  'arena.lab-m38-passtout.name': 'M38 实验室：拦路掮客',
+  'arena.lab-m38-staffguide.name': 'M38 实验室：杖手向导',
+  'arena.lab-m38-cratelifter.name': 'M38 实验室：抢箱手',
+  'arena.lab-m38-whistle.name': 'M38 实验室：哨探',
+  'arena.lab-m38-racket.name': 'M38 实验室：拦路团伙',
+  'arena.lab-m38-ren-1.name': 'M38 实验室：任峭，杖下收费',
+  'arena.lab-m38-ren-2.name': 'M38 实验室：任峭，无人带路',
+  'arena.lab-m38-ren.name': 'M38 实验室：任峭，完整战斗',
+  'arena.lab-m38-crate-recovered.name': 'M38 实验室：夺回被抢的种子箱',
+  'arena.lab-m38-escort.name': 'M38 实验室：修好卡车并护送',
+  'arena.lab-m38-custody.name': 'M38 实验室：团伙拘押',
+  'arena.lab-m38-custody-coop.name': 'M38 实验室：团伙拘押（合作）',
+};
+
+export const M38C_DE: Catalog = {
+  ...moves(DE_MOVES),
+  'enemy.passtout.name': 'Passschlepper',
+  'enemy.passtout-elite.name': 'Erfahrener Passschlepper',
+  'enemy.staffguide.name': 'Stabführer',
+  'enemy.staffguide-elite.name': 'Erfahrener Stabführer',
+  'enemy.cratelifter.name': 'Kistenräuber',
+  'enemy.cratelifter-elite.name': 'Flinker Kistenräuber',
+  'enemy.whistle.name': 'Pfeifenspäher',
+  'enemy.renqiao.name': 'Ren Qiao',
+  'enemy.renqiao.phase.0': 'Zoll des Stabes',
+  'enemy.renqiao.phase.1': 'Kein Führer mehr',
+  'enemy.rb-chen.name': 'Chen Yue',
+  'm38c.warn.shove': 'Stoß gegen die Reisenden: stoppen!',
+  'm38c.warn.call': 'Pfiff nach Verstärkung: vorher stoppen!',
+  'm38c.event.stumbled': 'Eine Reisegruppe ist gestolpert (niemand verletzt)',
+  'm38c.event.called': 'Der Pfiff hat einen Passschlepper gerufen',
+  'm38c.event.stopped': 'Gestoppt',
+  'm38c.event.jarred': 'Ihre Stabdeckung ist gebrochen: sie taumelt',
+  'm38c.event.disarmed': 'Der Stab liegt am Boden, außer Reichweite',
+  'm38c.event.captured': 'Ren Qiao ist in Gewahrsam',
+  'm38c.event.delivered': 'Der Laster hat das Depot erreicht',
+  'm38c.event.left': 'Eine Reisegruppe wurde zurückgelassen',
+  'm38c.mode.1': 'sucht Schutz',
+  'm38c.mode.2': 'gestolpert',
+  'm38c.mode.3': 'angekommen',
+  'm38c.mode.4': 'zurückgelassen',
+  'm38c.hud.title': 'Der Weg dazwischen',
+  'm38c.hud.truck': 'Laster',
+  'm38c.hud.crates': 'Saatkisten',
+  'm38c.hud.travellers': 'Reisende',
+  'm38c.hud.conduct': 'Verhalten',
+  'm38c.hud.custody': 'In Gewahrsam',
+  'm38c.hud.fled': 'Geflohen',
+  'm38c.hud.captured': 'Ren Qiao in Gewahrsam',
+  'm38c.hud.delivered': 'Im Depot abgeliefert',
+  'm38c.crate-state.0': 'Auf dem Laster',
+  'm38c.crate-state.1': 'Geraubt',
+  'm38c.crate-state.2': 'Auf der Straße',
+  'm38c.crate-state.3': 'Getragen',
+  'm38c.crate-state.4': 'Abgeliefert',
+  'm38c.crate-state.5': 'Verloren',
+  'm38c.disarm.1': 'Beim angekündigten Bruch entwaffnet',
+  'm38c.disarm.2': 'Mit Gewalt entwaffnet',
+  'weapon.seed-crate.name': 'Saatkiste',
+  'weapon.pass-keeper-staff.name': 'Stab der Passhüterin',
+  'weapon.barley-cake.name': 'Gerstenfladen',
+  'weapon.ginger-jujube-tea.name': 'Ingwer-Jujube-Tee',
+  'weapon.walnut-brittle.name': 'Walnusskrokant',
+  'weapon.caravan-rice-parcel.name': 'Reispäckchen der Karawane',
+  'arena.lab-m38-passtout.name': 'M38 Labor: Passschlepper',
+  'arena.lab-m38-staffguide.name': 'M38 Labor: Stabführer',
+  'arena.lab-m38-cratelifter.name': 'M38 Labor: Kistenräuber',
+  'arena.lab-m38-whistle.name': 'M38 Labor: Pfeifenspäher',
+  'arena.lab-m38-racket.name': 'M38 Labor: Die Passbande',
+  'arena.lab-m38-ren-1.name': 'M38 Labor: Ren Qiao, Zoll des Stabes',
+  'arena.lab-m38-ren-2.name': 'M38 Labor: Ren Qiao, kein Führer mehr',
+  'arena.lab-m38-ren.name': 'M38 Labor: Ren Qiao, der ganze Kampf',
+  'arena.lab-m38-crate-recovered.name': 'M38 Labor: Eine geraubte Kiste zurückholen',
+  'arena.lab-m38-escort.name': 'M38 Labor: Den Laster reparieren und begleiten',
+  'arena.lab-m38-custody.name': 'M38 Labor: Gewahrsam der Passbande',
+  'arena.lab-m38-custody-coop.name': 'M38 Labor: Gewahrsam der Passbande (Koop)',
+};

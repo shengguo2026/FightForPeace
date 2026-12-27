@@ -82,6 +82,8 @@ export * from './shared/m34state';
 export * from './shared/m34';
 export * from './shared/m36';
 export * from './shared/m37';
+export * from './shared/m38state';
+export * from './shared/m38';
 export * from './shared/m37state';
 export * from './shared/m37c';
 export * from './shared/m36state';

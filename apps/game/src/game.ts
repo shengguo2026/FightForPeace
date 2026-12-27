@@ -74,6 +74,9 @@ import {
   surveyOf,
   surveyTray,
   m37Poses,
+  jobProgress,
+  renJarred,
+  roadConvoy,
   cranePreview,
   cartInReach,
   collateralCare,
@@ -98,6 +101,7 @@ import {
 import type { M34Snapshot } from './scenes/m34View';
 import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
 import type { M37Snapshot } from './scenes/m37View';
+import type { M38Snapshot } from './scenes/m38View';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 /** M19: Marek's mounted intercept and the greenhouse room it leads into. */
@@ -186,6 +190,8 @@ export interface RenderSnapshot {
   m36: M36Snapshot | null;
   /** M37b *The Vanishing Survey* cases, holds, carriers and the Evidence Tray, or null. */
   m37: M37Snapshot | null;
+  /** M38c *The Road Between* record, travellers and racket jobs, or null. */
+  m38: M38Snapshot | null;
   /** M35a: the practice place (the Academy's training yard or the Lab's mill corner), or null. */
   place: PracticePlace | null;
 }
@@ -741,8 +747,21 @@ export class GameSession {
       m34: this.m34Snapshot(),
       m36: this.m36Snapshot(),
       m37: this.m37Snapshot(),
+      m38: this.m38Snapshot(),
       place: this.place,
     };
+  }
+
+  /** M38c: The Road Between's record, travellers, racket jobs and Ren Qiao's disarm window. */
+  private m38Snapshot(): M38Snapshot | null {
+    const w = this.world;
+    if (!w.m38) return null;
+    const jobs = new Map<number, { kind: number; working: boolean; share: number }>();
+    for (const j of w.m38.jobs)
+      jobs.set(j.actor, { kind: j.kind, working: j.working, share: jobProgress(j) / 1000 });
+    // The panel names the crates only where the caravan carries them.
+    const caravan = roadConvoy(w) && w.m34!.cases.length > 0;
+    return { state: w.m38, jobs, caravan, jarred: renJarred(w) };
   }
 
   /** M34b: the Medicine Road state, its hold spots and the Lab hints over each hero. */
@@ -751,6 +770,15 @@ export class GameSession {
     if (!w.m34 || !w.encounter) return null;
     return {
       state: w.m34,
+      // M38c: the caravan truck's condition and a hero at its repair.
+      ...(w.m38 && roadConvoy(w)
+        ? {
+            roadTruck: w.m38.record.truck,
+            repairing: w.bodies.some(
+              (f) => f.team === 'hero' && (w.m34!.hold[f.slot]?.target ?? -1) >= 0,
+            ),
+          }
+        : {}),
       spots: holdSpots(w),
       hints: w.bodies
         .filter((f) => f.team === 'hero' && !f.ko && !w.run)

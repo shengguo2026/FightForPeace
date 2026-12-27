@@ -1,0 +1,48 @@
+# Staff Guide (The Road Between spec §6, RB-12; review 30 check 7; M38c plan, the racket): a former
+# trail guide in a faded oxblood shell with the lime-green cord, reach with the existing Hiking Staff
+# (`armed: hiking-staff`, the shared Stage 3 staff and its actions). Her warned pry at the truck's
+# side boards (a channel, ATTACK 4) writes one condition step (`truck-hit`); her marked shove makes
+# a traveller group stumble once (`stumble`). Knocked loose, surrendered or in custody, she drops the
+# staff on the floor for any hero to take (the M19 weapon rules); empty-handed she takes the nearest
+# staff again (`weapons: preferred`). Health 0: surrender and group custody (seated). Sheets: IDLE,
+# ATTACK (0 thrust, 1 low sweep, 2 rising push, 3 high block, 4 flat push, 5 staff knocked away),
+# HIT, WALK (with the staff), FLEE (empty-handed). M38c Combat Lab candidates.
+id: staffguide
+name: Staff Guide
+bodyWidth: 66
+actions:
+  - id: staffgd-shove
+    name: Open-Hand Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 105, y: 120, h: 130, depth: 34 }
+    damage: 28
+    reaction: { kind: knockback, hitstun: 16, push: 8 }
+    costs: { stun: 8, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: flanker
+  health: 280
+  walk: { x: 3.2, z: 2.3 }
+  perception: 6
+  ring: 360
+  defense: { tier: basic, guard: { every: 4, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 12, shaken: 24 }
+  weapons: preferred
+  firearms: false
+  custody: group
+  armed: { weapon: hiking-staff, ammo: [0, 0, 0, 0, 0] }
+  attacks:
+    - { action: hike-thrust, threat: 10, cooldown: 100, when: armed }
+    - { action: hike-sweep, threat: 12, cooldown: 140, when: armed }
+    - { action: hike-rise, threat: 12, cooldown: 160, when: armed, minDifficulty: medium }
+    - { action: staffgd-shove, threat: 10, cooldown: 110, when: unarmed }
+
+variants:
+  - id: staffguide-elite
+    name: Staff Guide Veteran
+    minDifficulty: hard
+    defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 22, cooldown: 360 }

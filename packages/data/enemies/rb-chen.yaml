@@ -1,0 +1,31 @@
+# Chen Yue as the custody check of The Road Between (spec §7; M38c plan, Ren Qiao's custody): she
+# walks in after Ren Qiao's restraint, checks her pulse and gives her tea before the Reedwater Council
+# officer takes her. A noncombatant story actor: never a target, no Health, collision, grab or follow
+# state. Drawn from Chen Yue's playable sheets (WORK 0 kneeling for the check, her walk and idle). In
+# a room where a player plays Chen Yue the room's custody names her (`medicHero`) and this actor stays
+# away. M38c candidate.
+id: rb-chen
+name: Chen Yue
+bodyWidth: 56
+actions:
+  - id: rb-chen-wait
+    name: Waiting
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 1, active: 1, recovery: 1 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0
+profile:
+  role: pressure
+  health: 100
+  walk: { x: 3, z: 2 }
+  perception: 0
+  ring: 300
+  defense: { tier: basic, guard: { every: 9, of: 1 }, guardHold: 1 }
+  weapons: never
+  firearms: false
+  noncombatant: true
+  attacks: []

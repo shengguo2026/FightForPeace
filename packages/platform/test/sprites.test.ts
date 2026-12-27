@@ -90,7 +90,8 @@ test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', ()
       3,
       2,
       // M37c: the Vanishing Survey warnings (landing ring, cage outline) keep 384 px cells.
-      s.id.startsWith('vfx.') && s.id !== 'vfx.vs.sheet' ? 256 : 384,
+      // M38c: so do the Road Between effects.
+      s.id.startsWith('vfx.') && s.id !== 'vfx.vs.sheet' && s.id !== 'vfx.rb.sheet' ? 256 : 384,
     ]);
   }
 });
@@ -480,6 +481,8 @@ test('every enemy kit and variant has approved sheets', () => {
       if (k.id === 'qiao') return !reg.sheet('npc.s5-qiao.sheet');
       // M34c: Deng Hao (NPC-MR-DENGHAO).
       if (k.id === 'mr-denghao') return !reg.sheet('npc.mr-denghao');
+      // M38c: Chen Yue at Ren Qiao's check is drawn with her own hero sheets.
+      if (k.id === 'rb-chen') return !reg.sheet('hero.chen-yue.sheet.work');
       // M33a: the Reedwater civilians, witnesses and Council team (npc.rw-* sheets).
       if (k.id.startsWith('rw-'))
         return !reg.sheet(`npc.${k.id}.walk`) && !reg.sheet('npc.rw-council');

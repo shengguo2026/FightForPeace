@@ -276,6 +276,19 @@ export interface FfpDebugHook {
     hold: number[];
     log: { kind: number; frame: number };
   } | null;
+  /** M38c: the Road Between record, the travellers and the racket's jobs, or null. */
+  m38(): {
+    truck: number;
+    crates: { state: number; condition: number }[];
+    travellers: ({ x: number; z: number; mode: number } | null)[];
+    stumbled: number;
+    custody: number;
+    disarm: number;
+    captured: boolean;
+    delivered: boolean;
+    jobs: { kind: number; working: boolean }[];
+    carried: number;
+  } | null;
   /**
    * M36d: Brandt's fight (null outside his rooms): his record, the reveal hold, the CP7
    * restarts, and the Lab's chain and restore buttons.

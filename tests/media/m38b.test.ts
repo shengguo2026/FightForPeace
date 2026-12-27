@@ -116,11 +116,14 @@ describe('M38b the founders are drawn from their own sheets', () => {
         const idle = sheetOf(f);
         expect(idle, `${w.id} idle`).toMatch(new RegExp(`^hero\\.${id}\\.sheet\\.`));
         expect(idle, `${w.id} idle`).not.toBe(`hero.${id}.sheet.idle`);
-        expect(pick.heldProp(f), `${w.id} drawn over the pose`).toBeNull();
+        // M38c: the seed crate is drawn over the case of the CARGO poses (PROP-RB-CRATES).
+        if (w.id !== 'seed-crate')
+          expect(pick.heldProp(f), `${w.id} drawn over the pose`).toBeNull();
         f.state = MoveState.Walk;
         const walk = sheetOf(f);
         expect(walk, `${w.id} walk`).toMatch(new RegExp(`^hero\\.${id}\\.sheet\\.[a-z-]+-walk$`));
-        expect(pick.heldProp(f), `${w.id} carried over the walk`).toBeNull();
+        if (w.id !== 'seed-crate')
+          expect(pick.heldProp(f), `${w.id} carried over the walk`).toBeNull();
       }
     });
 

@@ -36,6 +36,7 @@ import {
   repairWindow,
 } from '../shared/m34';
 import { gangBusy, gangChannel } from '../shared/m34gang';
+import { racketBusy, roadConvoy } from '../shared/m38';
 import {
   districtChannel,
   m36Busy,
@@ -88,7 +89,9 @@ function free(world: World, f: Fighter): boolean {
     !f.ext?.disguised &&
     !f.ext?.rider &&
     // M36c (§16): a reserve may reposition but never channels; a crew job holds its actor.
-    !(world.m36?.crew && (crewReserve(world, f) || !!jobOf(world, f)))
+    !(world.m36?.crew && (crewReserve(world, f) || !!jobOf(world, f))) &&
+    // M38c: a racket member busy with a marked job.
+    !(world.m38 && racketBusy(world, f))
   );
 }
 
@@ -153,7 +156,8 @@ function complete(world: World, i: number): void {
   if (gangChannel(d)) {
     m34ChannelDone(world, d, actor);
     objectiveLog(world, ObjEvent.ChannelDone, i, actor);
-    if (!d.vehicle && !m34TargetLocked(world, d)) {
+    // M38c: the caravan truck may be struck again (Sound, Worn, Damaged; again after a repair).
+    if ((!d.vehicle || roadConvoy(world)) && !m34TargetLocked(world, d)) {
       c.phase = ChannelPhase.Idle;
       c.progress = 0;
       c.readyAt = world.frame + d.cooldown;

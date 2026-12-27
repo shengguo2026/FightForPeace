@@ -67,6 +67,8 @@ describe('M33c Lin Lan everywhere (decision 5: the coverage check)', () => {
   // M36b (Guo 2026-12-23): the flat cart door and polymer panel are carried as their own
   // pictures by every hero (a staff pose made the door look like a staff).
   const FLAT = new Set(['cart-door', 'polymer-panel']);
+  // M38c: the seed crate is drawn over the case of her CARGO poses (PROP-RB-CRATES).
+  const OVER_CARGO = new Set(['seed-crate']);
   const HELD = WEAPONS.map((w, i) => ({ w, i })).filter(
     ({ w }) => w.class !== 'provision' && !FLAT.has(w.id),
   );
@@ -80,12 +82,13 @@ describe('M33c Lin Lan everywhere (decision 5: the coverage check)', () => {
       const idle = sheetOf(f);
       expect(idle, `${w.id} idle`).toMatch(/^hero\.lin-lan\.sheet\./);
       expect(idle, `${w.id} idle`).not.toBe('hero.lin-lan.sheet.idle');
-      expect(pick.heldProp(f), `${w.id} drawn over her pose`).toBeNull();
+      if (!OVER_CARGO.has(w.id)) expect(pick.heldProp(f), `${w.id} drawn over her pose`).toBeNull();
       f.state = MoveState.Walk;
       const walk = sheetOf(f);
       expect(walk, `${w.id} walk`).toMatch(/^hero\.lin-lan\.sheet\.[a-z-]+-walk$/);
       expect(walk, `${w.id} walk`).not.toBe('hero.lin-lan.sheet.walk');
-      expect(pick.heldProp(f), `${w.id} carried over her walk`).toBeNull();
+      if (!OVER_CARGO.has(w.id))
+        expect(pick.heldProp(f), `${w.id} carried over her walk`).toBeNull();
     }
   });
 

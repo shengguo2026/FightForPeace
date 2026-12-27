@@ -5,6 +5,7 @@ import type { M33State } from '../shared/m33state';
 import type { M34State } from '../shared/m34state';
 import type { M36State } from '../shared/m36state';
 import type { M37State } from '../shared/m37state';
+import type { M38State } from '../shared/m38state';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -1225,6 +1226,8 @@ export interface World {
   m36?: M36State;
   /** M37b: The Vanishing Survey's cases, holds and carriers, only when used. */
   m37?: M37State;
+  /** M38c: The Road Between's record, travellers, racket jobs and Ren Qiao (absent elsewhere). */
+  m38?: M38State;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

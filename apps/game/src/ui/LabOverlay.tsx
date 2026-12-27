@@ -492,7 +492,9 @@ function ArenaPanel({ state, actions }: { state: LabState; actions: LabActions }
         a.id.startsWith('lab-m34-') ||
         a.id.startsWith('lab-m36-') ||
         // M37b: the Vanishing Survey evidence and custody rooms.
-        a.id.startsWith('lab-m37-'),
+        a.id.startsWith('lab-m37-') ||
+        // M38c: the Road Between racket, Ren Qiao and the caravan.
+        a.id.startsWith('lab-m38-'),
     })),
   ];
   const isPursuit = CORRIDORS.some((c) => c.id === pick.arena);

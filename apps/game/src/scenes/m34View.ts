@@ -39,6 +39,9 @@ export interface M34Snapshot {
    * by target, with the line that says why (Guo 2026-12-23: a locked lever looked ready).
    */
   waiting?: ReadonlyMap<number, string>;
+  /** M38c: the caravan truck's condition (RbTruck) and a hero at its repair. */
+  roadTruck?: number;
+  repairing?: boolean;
 }
 
 /** Picture heights on screen (px): one adult is 296 px. */
@@ -166,10 +169,27 @@ export class M34View {
                 ? 3
                 : 1
               : 0;
-        const ok = rolling
-          ? this.place(1, 'vehicle.mr-clinic-truck.drive', Math.floor(frame / 6) % 4, x, z, 0)
-          : this.place(1, 'vehicle.mr-clinic-truck.states', cell, x, z, 0) ||
-            this.place(1, 'vehicle.mr-clinic-truck.drive', 0, x, z, 0);
+        // M38c: the caravan truck (VEH-RB-TRUCK-STATES 0 stopped with the chock, 1 damaged
+        // against the rock, 2 being repaired on the jack, 3 repaired and rolling; the condition
+        // itself is the M38a record's, drawn on the Road Between panel).
+        const road = c.road
+          ? rolling
+            ? this.place(1, 'vehicle.rb-truck.move', Math.floor(frame / 6) % 4, x, z, 0)
+            : this.place(
+                1,
+                'vehicle.rb-truck.states',
+                m.roadTruck === 2 ? (m.repairing ? 2 : 1) : m.roadTruck === 1 ? 3 : 0,
+                x,
+                z,
+                0,
+              )
+          : false;
+        const ok = c.road
+          ? road
+          : rolling
+            ? this.place(1, 'vehicle.mr-clinic-truck.drive', Math.floor(frame / 6) % 4, x, z, 0)
+            : this.place(1, 'vehicle.mr-clinic-truck.states', cell, x, z, 0) ||
+              this.place(1, 'vehicle.mr-clinic-truck.drive', 0, x, z, 0);
         put(1, ok);
         if (!ok) {
           // Greybox: a 750 x 518 px box with the cab forward.
@@ -180,7 +200,7 @@ export class M34View {
         }
         if (tr.state === DriveState.Regrouping || tr.state === DriveState.Waiting)
           label(x, z - 560, `m34.drive.${tr.state}`, '#ffd27a', 20);
-        label(x, z - 535, 'm34.truck', '#cfe0ff', 14);
+        label(x, z - 535, c.road ? 'rb.truck' : 'm34.truck', '#cfe0ff', 14);
         const b = s.bai;
         if (b && b.mode !== BaiMode.Cab) {
           const bx = px(b.x);
@@ -226,7 +246,14 @@ export class M34View {
         const z = px(sp.z);
         const id = 100 + sp.target * 2 + (sp.fallback ? 1 : 0);
         const done = tg.state === 2;
-        if (sp.fallback) put(id, this.place(id, 'prop.mr-barriers', 4, x, z - 20, H.winch));
+        // M38c: the caravan's repair waits for a Damaged truck (no ring before that); the rock
+        // fall on the pass (PROP-RB-PASS 0 blocked, 1 being cleared, 2 reopened; the fixed
+        // fallback is the rope barrier, 3).
+        if (c?.road && tg.kind === HoldKind.Repair && m.roadTruck !== 2) continue;
+        if (c?.road && tg.kind === HoldKind.Clear) {
+          const cell = sp.fallback ? 3 : done ? 2 : tg.state === 1 ? 1 : 0;
+          put(id, this.place(id, 'prop.rb-pass', cell, sp.fallback ? x : x + 120, z - 20, 0));
+        } else if (sp.fallback) put(id, this.place(id, 'prop.mr-barriers', 4, x, z - 20, H.winch));
         else if (tg.kind === HoldKind.Clear)
           put(
             id,
@@ -355,7 +382,8 @@ export class M34View {
   private panel(s: M34State, arena: ArenaDef, width: number): void {
     const c = arena.convoy;
     // M34d: on the route the convoy strip (StageOverlay `hud-medicine`) replaces the panel.
-    if (!c || arena.id.startsWith('mr-')) return;
+    // M38c: the caravan's record has its own panel (m38View.ts).
+    if (!c || c.road || arena.id.startsWith('mr-')) return;
     const x = width - 24;
     let y = 150;
     const line = (text: string, color = '#ffffff', size = 18) => {

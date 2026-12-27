@@ -1,0 +1,110 @@
+# Ren Qiao's iron-shod guide's staff (The Road Between spec §7, RB-9, RB-12; review 30 check 8; M38c
+# plan): boss-only equipment, never a hero pickup (`bossOnly`). She holds it through *Toll of the
+# Staff*: wide arcs, a hooked pull and one long warned sweep with a punish window. When her staff
+# guard breaks (her gear), the warned disarm follows: the staff is jarred, knocked from her grip and
+# lands at a safe distance, where it lies as evidence that nobody picks up
+# (packages/sim/src/enemies/renqiao.ts). It never breaks in play. Sheets: ENM-RENQ-STAFF-A (0 thrust,
+# 1 low sweep, 2 rising push, 3 hook pull, 4 planted kick, 5 guard), ENM-RENQ-STAFF-B (0 wind-up,
+# 1 long sweep, 2 off balance, 3 two-finger whistle, 4 pointing, 5 guard). M38c candidates.
+id: pass-keeper-staff
+name: Pass Keeper's Staff
+class: temporaryMelee
+hands: 2
+integrity: { max: 1000, worn: 900, critical: 800, hit: 0, guard: 0, clash: 0, throw: 0, deflect: 0 }
+gripResistance: 999
+pickup: 10
+bossOnly: true
+throw:
+  speed: 13
+  lift: 1
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+actions:
+  - id: tollstaff-thrust
+    name: Toll Thrust
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 220, y: 150, h: 80, depth: 34 }
+    damage: 48
+    reaction: { kind: stagger, hitstun: 22, push: 6 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 4
+    clash: light
+    tags: [counterable]
+
+  - id: tollstaff-sweep
+    name: Ankle Sweep
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 14, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 10, w: 220, y: 0, h: 80, depth: 42 }
+    damage: 44
+    reaction: { kind: trip, hitstun: 26, push: 3, lift: 3 }
+    costs: { stun: 14, scale: 12, guard: 10 }
+    meter: 4
+    tags: [counterable]
+
+  - id: tollstaff-rise
+    name: Rising Push
+    category: standing
+    input: { context: neutral, dir: up }
+    frames: { startup: 14, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 170, y: 100, h: 200, depth: 36 }
+    damage: 52
+    reaction: { kind: knockback, hitstun: 22, push: 10 }
+    costs: { stun: 14, scale: 12, guard: 14 }
+    meter: 4
+    clash: heavy
+    tags: [counterable]
+
+  - id: tollstaff-hook
+    name: Lantern-Hook Pull
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 12 }
+    hitbox: { x: 60, w: 200, y: 140, h: 120, depth: 36 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 26 }
+    costs: { stun: 12, scale: 10, guard: 10 }
+    meter: 4
+    pull: 10
+    tags: [counterable]
+    note: The lantern hook catches a sleeve and draws the hero in; it never takes a weapon.
+
+  - id: tollstaff-plant-kick
+    name: Planted-Staff Kick
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 18, active: 5, recovery: 24, blockstun: 16 }
+    hitbox: { x: 20, w: 150, y: 40, h: 160, depth: 38 }
+    damage: 58
+    reaction: { kind: knockdown, hitstun: 28, push: 7, lift: 4 }
+    costs: { stun: 16, scale: 14, guard: 18 }
+    meter: 5
+    tags: [counterable]
+    moves:
+      - { from: 1, to: 16, forward: 2 }
+
+  - id: tollstaff-long-sweep
+    name: Long Toll Sweep
+    category: low
+    input: { context: chain, dir: neutral }
+    frames: { startup: 30, active: 6, recovery: 44, blockstun: 16 }
+    hitbox: { x: 0, w: 260, y: 0, h: 110, depth: 46 }
+    damage: 64
+    reaction: { kind: knockdown, hitstun: 30, push: 6, lift: 4 }
+    costs: { stun: 16, scale: 14, guard: 20 }
+    meter: 6
+    tags: [counterable]
+    note: The warned committed move (STAFF-B 0 to 2); the long recovery is the punish window.
+
+  - id: tollstaff-throw
+    name: Staff Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 12, active: 1, recovery: 16 }
+    hitbox: { x: 0, w: 130, y: 120, h: 40, depth: 30 }
+    damage: 40
+    reaction: { kind: knockdown, hitstun: 30, push: 6, lift: 5 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4

@@ -81,6 +81,9 @@ import {
   openClearance,
   stepFang,
 } from './m34gang';
+import { RB_CRATES, RbCrateCondition, RbCrateState, RbTruck } from '../objectives/rbledger';
+import { writeRb } from './m38state';
+import { liftable, rbCrate, roadConvoy } from './m38';
 
 /** Weapons whose hold is the Hook-Opportunity on the road (half the frames, §14.1). */
 const ROAD_TOOLS: ReadonlySet<string> = new Set(['tire-iron']);
@@ -136,9 +139,10 @@ export function setupM34(world: World, form = HoldForm.Hold): void {
     s.truck = newTruck(c, world.frame);
     if (c.driver)
       s.bai = { x: s.truck.x, z: s.truck.z, mode: BaiMode.Cab, since: world.frame, facing: 1 };
-    const caseDef = weaponIndex('medicine-case');
+    // M38c: the caravan carries the seed crates (indices into the M38a record's crates).
+    const caseDef = weaponIndex(c.road ? 'seed-crate' : 'medicine-case');
     c.cases.forEach((id) => {
-      const ledger = MED_CASES.indexOf(id);
+      const ledger = c.road ? RB_CRATES.indexOf(id) : MED_CASES.indexOf(id);
       if (ledger < 0 || caseDef < 0) return;
       const item = spawnItem(world, caseDef, s.truck!.x, s.truck!.z);
       s.cases.push({ ledger, item: item.id, racked: true, carrier: 0 });
@@ -146,7 +150,7 @@ export function setupM34(world: World, form = HoldForm.Hold): void {
     c.repairs.forEach(() => s.targets.push(target(HoldKind.Repair)));
     // A Lab room isolates one repair: the truck's other repair is already done there (so
     // completing this one stabilizes a Damaged truck, as the full route does).
-    if (c.repairs.length > 0)
+    if (c.repairs.length > 0 && !c.road)
       [WHEEL, FRAME].forEach((repair) => {
         const id = repair === FRAME ? 'frame' : 'wheel';
         if (!c.repairs.some((r) => r.id === id))
@@ -212,6 +216,13 @@ export function objectivePickup(world: World, f: Fighter, item: Item): boolean |
 export function objectiveTaken(world: World, f: Fighter, item: Item): void {
   const c = caseOf(world, item.id);
   if (!c || c.ledger < 0 || f.team !== 'hero') return;
+  // M38c: a crate set down on the road is picked up (Carried) by its hero.
+  const crate = rbCrate(world, c.ledger);
+  if (crate) {
+    if (crate.state === RbCrateState.Dropped)
+      writeRb(world, { kind: 'pickup', crate: c.ledger }, 'hero');
+    return;
+  }
   const s = world.m34!;
   if (s.ledger.cases[c.ledger]?.custody !== Custody.Displaced) return;
   if (write(world, { kind: 'case-recover', case: c.ledger }, 'hero'))
@@ -255,6 +266,10 @@ export function setDown(world: World, f: Fighter, ahead = 50): void {
   f.breakPending = false;
   placeItem(world, item, f.x + f.facing * fx(ahead), f.z);
   m34Log(world, M34Event.SetDown, item.id, f.id);
+  // M38c: a hero sets a carried crate down on the road (Dropped, unharmed).
+  const k = caseOf(world, item.id);
+  if (k && f.team === 'hero' && rbCrate(world, k.ledger)?.state === RbCrateState.Carried)
+    writeRb(world, { kind: 'set-down', crate: k.ledger }, 'hero');
 }
 
 /** Puts racked cases on their rack slots beside the side hatch (they ride with the truck). */
@@ -335,7 +350,11 @@ function holdOpen(world: World, f: Fighter, i: number): boolean {
   const s = world.m34!;
   const t = s.targets[i]!;
   if (t.state === 2) return false;
-  if (t.kind === HoldKind.Repair) return !truckMoving(s.truck) && !carryingObjective(world, f);
+  if (t.kind === HoldKind.Repair) {
+    // M38c: the caravan's repair opens only once the truck is Damaged.
+    if (roadConvoy(world) && world.m38!.record.truck !== RbTruck.Damaged) return false;
+    return !truckMoving(s.truck) && !carryingObjective(world, f);
+  }
   if (t.kind === HoldKind.Deliver) {
     const item = heldItem(world, f);
     return !!item && caseOf(world, item.id)?.ledger === -1;
@@ -465,6 +484,8 @@ export function stepM34Hold(world: World, f: Fighter, input: FrameInput): void {
     k.racked = true;
     syncRack(world);
     m34Log(world, M34Event.Racked, k.ledger, f.id);
+    // M38c: a crate set back on the truck bed (OnTruck again).
+    if (rbCrate(world, k.ledger)) writeRb(world, { kind: 'load', crate: k.ledger }, 'hero');
     return stop();
   }
   const i = h.target;
@@ -487,7 +508,13 @@ export function stepM34Hold(world: World, f: Fighter, input: FrameInput): void {
   if (t.progress < holdNeed(world, f, i, h.fallback)) return;
   t.state = 2;
   t.fallback = h.fallback;
-  if (t.kind === HoldKind.Repair) {
+  if (t.kind === HoldKind.Repair && roadConvoy(world)) {
+    // M38c: the caravan's repair (Damaged to Worn); it opens again if the truck is hit again.
+    writeRb(world, { kind: 'truck-repair' }, 'hero');
+    t.state = 0;
+    t.progress = 0;
+    m34Log(world, M34Event.Stabilized);
+  } else if (t.kind === HoldKind.Repair) {
     const repair = repairIndex(world, i);
     write(world, { kind: 'repair-complete', repair }, 'hero');
     if (s.ledger.vehicle === VehicleState.Stabilized) m34Log(world, M34Event.Stabilized);
@@ -583,7 +610,10 @@ export function stepM34(world: World): void {
   const c = convoyOf(world);
   const nRepairs = c?.repairs.length ?? 0;
   if (c && s.truck) {
-    const open = s.targets.slice(0, nRepairs).some((t) => t.state !== 2);
+    // M38c: the caravan stays parked while it is Damaged (until a hero's repair).
+    const open = roadConvoy(world)
+      ? world.m38!.record.truck === RbTruck.Damaged
+      : s.targets.slice(0, nRepairs).some((t) => t.state !== 2);
     stepTruck(world, c, s.truck, (id) => blocked(world, id), open);
     syncRack(world);
     if (s.bai) stepBai(world, c, s);
@@ -601,7 +631,7 @@ export function stepM34(world: World): void {
         t.interrupts += 1;
         if (t.kind === HoldKind.Repair) {
           t.state = 1;
-          const role = interruptRole(world, f, 'repair-interrupt');
+          const role = roadConvoy(world) ? null : interruptRole(world, f, 'repair-interrupt');
           if (role)
             write(world, { kind: 'repair-interrupt', repair: repairIndex(world, h.target) }, role);
         }
@@ -639,6 +669,9 @@ function stepCarriers(world: World): void {
       placeItem(world, item, f ? f.x : item.x, f ? f.z : item.z);
       k.carrier = 0;
       m34Log(world, M34Event.Dropped, k.ledger, f?.id ?? 0);
+      // M38c: set down safely, upright and unharmed (Dropped).
+      if (rbCrate(world, k.ledger))
+        writeRb(world, { kind: 'set-down', crate: k.ledger }, 'cratelifter');
       continue;
     }
     const atEdge = f.x <= world.bounds.minX + EDGE || f.x >= world.bounds.maxX - EDGE;
@@ -646,6 +679,24 @@ function stepCarriers(world: World): void {
     // The warned escape consequence: the case goes to the recovery node, Scuffed for good.
     f.item = 0;
     f.wkit = -1;
+    const crate = rbCrate(world, k.ledger);
+    if (crate) {
+      // M38c: an Intact crate is set down at the stash, Scuffed; one already Scuffed is Lost.
+      const role = gangRole(f);
+      k.carrier = 0;
+      if (crate.condition === RbCrateCondition.Scuffed) {
+        writeRb(world, { kind: 'escape', crate: k.ledger }, role);
+        item.state = ItemState.Gone;
+        item.holder = 0;
+      } else {
+        writeRb(world, { kind: 'rough', crate: k.ledger }, role);
+        writeRb(world, { kind: 'set-down', crate: k.ledger }, role);
+        const node = a?.recovery ?? { x: Math.trunc((a?.width ?? 2000) / 2), z: 860 };
+        placeItem(world, item, fx(node.x), fx(node.z));
+      }
+      m34Log(world, M34Event.Escaped, k.ledger, f.id);
+      continue;
+    }
     const role = roleOfCarrier(world);
     if (role) write(world, { kind: 'case-scuff', case: k.ledger }, role);
     const node = a?.recovery ?? { x: Math.trunc((a?.width ?? 2000) / 2), z: 860 };
@@ -683,6 +734,11 @@ export function m34TargetLocked(
   const s = world.m34;
   if (!s) return true;
   if (d.obstruction) return clearanceDone(world);
+  // M38c: the caravan can be hit again after a repair; a crate is liftable on the truck or road.
+  if (roadConvoy(world)) {
+    if (d.vehicle) return world.m38!.record.truck === RbTruck.Damaged;
+    if (d.medcase) return !s.cases.some((k) => k.ledger >= 0 && crateOpen(world, k));
+  }
   if (d.vehicle)
     return (
       s.ledger.vehicle !== VehicleState.Roadworthy ||
@@ -690,6 +746,26 @@ export function m34TargetLocked(
     );
   if (d.medcase) return !s.cases.some((k) => k.racked && k.ledger >= 0 && secured(world, k.ledger));
   return false;
+}
+
+/** M38c: a crate the Crate Lifter may lift now (racked on the truck, or loose on the road). */
+function crateOpen(
+  world: World,
+  k: { ledger: number; item: number; racked: boolean; carrier: number },
+): boolean {
+  if (k.carrier !== 0 || !liftable(world, k.ledger)) return false;
+  if (k.racked) return true;
+  const item = world.items.find((i) => i.id === k.item);
+  return !!item && item.state === ItemState.Ground;
+}
+
+/** The crate the Crate Lifter goes for: one on the truck bed first, else one on the road. */
+function crateTarget(world: World) {
+  const s = world.m34!;
+  return (
+    s.cases.find((k) => k.ledger >= 0 && k.racked && crateOpen(world, k)) ??
+    s.cases.find((k) => k.ledger >= 0 && crateOpen(world, k))
+  );
 }
 
 function secured(world: World, ledger: number): boolean {
@@ -739,6 +815,11 @@ export function m34ChannelSpot(
   const t = world.m34?.truck;
   const c = convoyOf(world);
   if (!t || !c) return { x: fx(d.x), z: fx(d.z) };
+  if (d.medcase && roadConvoy(world)) {
+    const k = crateTarget(world);
+    const item = k && !k.racked ? world.items.find((i) => i.id === k.item) : undefined;
+    if (item) return { x: item.x, z: item.z };
+  }
   if (d.medcase) return { x: t.x + fx(c.hatch), z: t.z + fx(50) };
   return { x: t.x + fx(d.x - c.anchors[0]!.x), z: t.z + fx(50) };
 }
@@ -771,8 +852,28 @@ export function m34ChannelDone(
     return;
   }
   if (d.loose) return haul(world, d, actor);
+  if (d.vehicle && roadConvoy(world)) {
+    // M38c: one condition step (Sound to Worn to Damaged), by the role that struck.
+    if (writeRb(world, { kind: 'truck-hit' }, d.role)) m34Log(world, M34Event.Damaged, actor);
+    return;
+  }
   if (d.vehicle) {
     if (write(world, { kind: 'vehicle-damage' }, d.role)) m34Log(world, M34Event.Damaged, actor);
+    return;
+  }
+  if (roadConvoy(world)) {
+    // M38c: the Crate Lifter lifts one crate (Snatched) and runs with it.
+    const k = crateTarget(world);
+    const f = world.bodies.find((b) => b.id === actor);
+    const item = k ? world.items.find((i) => i.id === k.item) : undefined;
+    if (!k || !f || !item || f.item !== 0) return;
+    if (!writeRb(world, { kind: 'snatch', crate: k.ledger }, d.role)) return;
+    k.racked = false;
+    k.carrier = f.id;
+    claim(world, f, item);
+    f.wkit = -1;
+    syncRack(world);
+    m34Log(world, M34Event.Snatched, k.ledger, actor);
     return;
   }
   const k = s.cases.find((x) => x.racked && x.ledger >= 0 && secured(world, x.ledger));

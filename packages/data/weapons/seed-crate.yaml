@@ -1,0 +1,32 @@
+# Seed Crate (The Road Between spec §5; M38c plan, the caravan): the five seed-stock crates on the
+# cooperative truck's bed share one shell (PROP-RB-CRATES: slatted wood, rope handles, a sage-green
+# cover with two buckled straps); the room names each instance (crate.seed-1 … crate.cracked, whose
+# cracked shell counts as Intact). An objective item on the M34 rules: taken only with Grab, carried
+# with both hands at walking pace (the shared CARGO sheets, the crate drawn over the case), set down
+# by the throw input, loaded back into the truck at its tailgate; never eaten, thrown, swung, used as
+# a shield or a fragment. Its throw action exists only because every item has one; the engine never
+# runs it.
+id: seed-crate
+name: Seed Crate
+class: objective
+hands: 2
+objective: { ledger: case }
+integrity: { max: 1000, worn: 0, critical: 0, hit: 0, guard: 0, clash: 0, throw: 0 }
+gripResistance: 1000
+pickup: 10
+throw:
+  speed: 1
+  lift: 0
+  responses: []
+restrict: { jump: true, grab: true, mount: true, carry: true, speed: 70 }
+actions:
+  - id: seed-crate-set-down
+    name: Seed Crate Set Down
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 8, active: 1, recovery: 12 }
+    hitbox: { x: 0, w: 1, y: 0, h: 1, depth: 1 }
+    damage: 0
+    reaction: { kind: stagger, hitstun: 1, push: 0 }
+    costs: { stun: 0, scale: 0 }
+    meter: 0

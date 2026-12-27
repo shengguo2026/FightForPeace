@@ -18,7 +18,7 @@
  */
 import { fx } from '../math/fixed';
 import { type Fighter, ItemState, MoveState, type World } from '../world/types';
-import { ENEMIES } from './roster';
+import { ENEMIES, HEROES } from './roster';
 import { enter, interrupt, toActionable } from './reactions';
 import { validRest } from './environment';
 import { ARENAS, livingHeroes, profileOf } from '../enemies/data';
@@ -317,6 +317,11 @@ function returnTool(world: World, c: CustodyRec): void {
   c.tool = 0;
 }
 
+/** A living player plays this hero. */
+function playsHero(world: World, id: string): boolean {
+  return world.bodies.some((b) => b.team === 'hero' && !b.ko && HEROES[b.hero]?.id === id);
+}
+
 /** The medic and the officer walk in from the nearer edge. */
 function spawnTeam(world: World, c: CustodyRec): void {
   const def = ARENAS[world.encounter!.arena]?.custody;
@@ -330,6 +335,8 @@ function spawnTeam(world: World, c: CustodyRec): void {
   ] as const) {
     const k = ENEMIES.findIndex((e) => e.id === kit);
     if (k < 0) continue;
+    // M38c: Chen Yue checks Ren Qiao herself when a player plays her (§7).
+    if (slot === 'medic' && def.medicHero && playsHero(world, def.medicHero)) continue;
     const f = m32Hooks.spawn(world, k, x, t.z + (slot === 'medic' ? fx(30) : -fx(30)));
     const enc = world.encounter!;
     enc.waveIds = enc.waveIds.filter((id) => id !== f.id);

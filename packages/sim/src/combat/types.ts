@@ -805,7 +805,15 @@ export interface ArenaDef {
   /** M33a: civilian zones. */
   zones?: readonly ZoneDef[];
   /** M33a: the custody anchor and the Council officer and medic kits. */
-  custody?: { anchor: { x: number; z: number }; officer: string; medic: string };
+  /** M38c: the room keeps the M38a record (travellers, the truck's starting condition). */
+  road?: { travellers: readonly string[]; x: number; z: number; truck: number };
+  custody?: {
+    anchor: { x: number; z: number };
+    officer: string;
+    medic: string;
+    /** M38c: the medic is this playable hero; played, the medic actor stays away. */
+    medicHero?: string;
+  };
   /** M34b: the clinic truck (Medicine Road §10.2). */
   convoy?: ConvoyDef;
   /** M34b: hero hold targets other than the truck's repairs (§8.4, §17). */
@@ -1110,6 +1118,8 @@ export interface ConvoyDef {
   hatch: number;
   cases: readonly string[];
   driver: boolean;
+  /** M38c: the caravan truck (record and crates in the M38a record, `applyRb`). */
+  road?: boolean;
 }
 
 /** M34b: a hero hold target (clearance with its fixed fallback, lights, beacon, delivery). */

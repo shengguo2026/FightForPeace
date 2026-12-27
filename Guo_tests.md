@@ -4173,3 +4173,54 @@ Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 
 5. **Medicine Road:** pick *The Medicine Road (full journey)* in the **Arena** list. If it is not listed, open `http://localhost:5173/?hublab=stage6` and start it from Missions → Curated. In the yard (the chain-link fence and the barriers), the footpath (the log rails), the switchbacks, the tunnel, the viaduct, the clinic and the beacon, the fences, rails, barriers, cases, the bikes and the clinic truck have no white rim.
 6. **Unchanged on purpose:** the Stage 6 service road's pampas grass, the Medicine Road turnout's pale grass in front, the steaming bowls, and sparks, dust and flashes, all look as before.
 7. **Your finding of 2026-12-27 (fixed):** tell me any prop, machine or backdrop in *The Vanishing Survey*, Stage 6 or *The Medicine Road* that still shows a light border, with the room name.
+
+## M38c · The racket, Ren Qiao and the caravan in the Combat Lab (0.38.2)
+
+What's new: twelve *M38 Lab* rooms for the third Chronicle's road. The four racket roles fight in them: the **Pass Tout** shoves travellers, the **Staff Guide** fights with a hiking staff, the **Crate Lifter** snatches seed crates and the **Whistle Spotter** calls for help. Each one surrenders into group custody. **Ren Qiao** fights in two phases: *Toll of the Staff* with her staff, where breaking her guard makes the warned disarm, then *No Guide Left* bare-handed. After her restraint, Chen Yue checks her and the Reedwater Council officer takes her. The **cooperative truck** drives the road with its own condition pictures. It carries five seed crates (your hero carries them on the cargo poses), and four traveller groups walk with it. You can clear the rocks and repair the truck, and the room has the four new provisions. A panel at the upper right keeps *The Road Between* record. The full Chronicle comes in M38d.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-5klaxz
+git pull origin claude/project-thread-5klaxz
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. **F1** hides the debug panels for a clean look. Pick each room in the Lab's **Arena** list (they all start with *M38 Lab:*) and press **Start** or **Restart**. Interact is your Grab key (**J**).
+
+### Test steps
+
+1. **Version:** the corner shows 0.38.2.
+2. **Line-up picture:** open `docs/art/m38c-lineup.png`. Ren Qiao, the four roles, the travellers, the truck and the props stand at the M38a scale next to Mountain. Tell me any picture that looks too big or too small, or has a light border.
+3. **Pass Tout** (*M38 Lab: Pass Tout*): he walks to the travellers beside the truck. A red marker and *Shove at the travellers: stop it!* show above him before he shoves. Hit him during the warning: *Stopped*. Let him finish: one group stumbles (*A traveller group stumbled (nobody hurt)*), and the panel shows that group as *stumbled*. The other groups move to shelter behind the truck. Beat him down: he surrenders and is counted *In custody*.
+4. **Staff Guide** (*M38 Lab: Staff Guide*): she fights with her hiking staff (thrust, sweep, rising strike) and, after a warning, pries at the truck (stop her, or the panel's *Truck* line drops to *Worn*). Knock her down: the staff falls on the road and any hero can pick it up (**J**). If you leave it there she takes it back; without it she only shoves.
+5. **Crate Lifter** (*M38 Lab: Crate Lifter*): he works the crate rack on the truck (*Seed Crate · Ready* bar), then runs off with a crate. He holds it on his carry pictures, and the panel shows *Snatched*. Hit him before the edge: he sets the crate down safely (*On the road*). Pick it up (**J**), walk it back to the truck ring and press **J**: *On the truck* again. In *M38 Lab: A Snatched Crate Recovered*, let him reach the edge once: the crate is put down at the recovery spot, now *Scuffed*. If a scuffed crate gets away again, it is *Lost*.
+6. **Carrying a crate:** your hero carries the seed crate on the cargo carry and cargo walk, with the green-covered crate drawn over the case. You only walk. Press **J** away from the truck to set it down. Try Mountain, Lin Lan and Chen Yue: each carries it on their own pictures.
+7. **Whistle Spotter** (*M38 Lab: Whistle Spotter*): he raises the whistle with *Whistle call: stop it before help comes!* above him. Hit him during the call: *Stopped*, and nobody comes. Let it finish: *The whistle brought a Pass Tout*, and one Pass Tout walks in (two in co-op). He calls only once, and only one call runs at a time.
+8. **The Racket** (*M38 Lab: The Racket*): all four roles together. Each one does its own job (shove, staff, crates, whistle) and each surrenders. The panel counts *In custody* and *Fled*.
+9. **Ren Qiao, Toll of the Staff** (*M38 Lab: Ren Qiao, Toll of the Staff*): she holds the Pass Keeper's Staff (the boss bar names it), and the *Gear* bar is her staff guard. Hit her from the front until the guard breaks: *Her staff guard broke: she is jarred*. A moment later she lets the staff fall behind her (*The staff is down, out of reach*). You cannot pick it up. The panel says *Disarmed at the warned break*. Her whistle brings one helper, and a Pass Tout supports her.
+10. **Ren Qiao, No Guide Left** (*M38 Lab: Ren Qiao, No Guide Left*): she fights bare-handed (shove, trip, collar grab). Bring her down: she sits for the restraint. **Chen Yue** walks in and kneels for the check, then the Council officer leads Ren Qiao away: *Ren Qiao is in custody*. Then play *M38 Lab: Ren Qiao* (both phases) once more and beat her so hard in phase 1 that she drops to phase 2 before her guard breaks: the panel says *Disarmed by force*.
+11. **Chen Yue as a player:** in **F2** set Player 1 to **chen-yue** and repeat step 10. The Chen Yue actor stays away, because you are playing her.
+12. **Truck repaired and escorted** (*M38 Lab: The Truck Repaired and Escorted*): the truck drives from stop to stop with the four traveller groups walking behind it. At the rocks it stops (*Stopped: road not clear*). Hold **J** in the *Clear the road* ring: the rocks go (their pictures change), and the truck drives on. When a Pass Tout hits the truck it becomes *Worn*, then *Damaged* with its damaged picture. Only then does the repair ring appear: hold **J** there and the truck is *Worn* again. Bring the truck to the last stop: *The truck reached the depot*, and the crates on it are *Delivered*. Walk far ahead without the travellers: a group that falls far behind is *left behind*.
+13. **Provisions:** in the escort room, walk over the barley cake, ginger-jujube tea, walnut brittle and caravan rice parcel. Each one is taken by walking over it and shows its own picture.
+14. **Custody solo and co-op** (*M38 Lab: Racket Custody*, then *(Co-op)* with Player 2 joined on **Num 4**): beaten roles surrender together, sit, and are handed over as a group.
+15. **Languages:** in Deutsch and 简体中文, the room names, role names, Ren Qiao's phases, the warnings, the call-outs and the record panel are translated.
+16. **Earlier content unchanged:** a Medicine Road convoy room (*M34 Lab*) and the founders from M38b play as before.
+
+Write down any picture with a light border or at the wrong size, any warning you could not stop, and any record line that looks wrong.

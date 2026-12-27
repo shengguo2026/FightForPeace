@@ -1,5 +1,7 @@
 # M38c · The racket, Ren Qiao and the caravan in the Combat Lab (0.38.2)
 
+**Status: done (2026-12-27).** Built as scoped: roles, Ren Qiao, the caravan and the twelve Lab rooms, with `packages/sim/test/m38c.test.ts` (35 tests), `tests/media/m38c.test.ts`, `apps/game/e2e/m38c.spec.ts`, line-up `docs/art/m38c-lineup.png` and the Guo_tests section. Three choices made while building: a Lab room that starts Ren Qiao in phase 2 counts her disarm as warned (nothing could break the guard there); the crate ladder's delivery needs a room with more than one truck stop (a one-stop room never delivers); only one whistle call runs at a time, so co-op cannot stack reinforcements. Chen Yue's check uses her playable sheets, and stays away when a player plays her (custody `medicHero`). Lessons AT1 to AT3.
+
 Roadmap row M38c. Spec §5 to §7; builder review 30 checks 6 to 9. Starts after M38b has merged and Guo has started
 M38c.
 
