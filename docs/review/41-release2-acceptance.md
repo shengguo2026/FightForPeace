@@ -46,19 +46,19 @@ Windows).
   is open, Lin Lan is unlocked and the Remix is open. **Passes.**
 - **Balance harness:** every beat from its own start with full Health, four bot habits, a solo hero and a pair per
   content, all five difficulties, no cheats. Full tables: the snapshot
-  `packages/sim/test/__snapshots__/m35c-sweeps.test.ts.snap`. Totals over all beats (beats cleared · Health left):
+  `packages/sim/test/__snapshots__/m35c-sweeps.test.ts.snap` (re-recorded 2026-12-27 after the rider crash fix and rebalance). Totals over all beats (beats cleared · Health left):
 
 | Line-up | Easy | Medium | Hard | Extreme | Ultimate |
 |---|---|---|---|---|---|
-| Stage 4, Fire Warden | 49 · 8512 | 49 · 9006 | 48 · 8023 | 48 · 8536 | 48 · 8590 |
-| Stage 4, Mountain + River | 54 · 11461 | 54 · 10991 | 56 · 11013 | 53 · 11277 | 54 · 11445 |
-| Stage 5, young Sheng Guo | 59 · 11553 | 54 · 10598 | 55 · 10444 | 58 · 10799 | 54 · 9782 |
-| Stage 5, Sheng Guo + Liang Zhen | 57 · 12960 | 60 · 13082 | 59 · 12446 | 58 · 12495 | 58 · 12708 |
-| Reedwater, Lin Lan | 23 · 3792 | 21 · 2969 | 16 · 2275 | 19 · 2560 | 17 · 2396 |
-| Reedwater, Wind + Lin Lan | 39 · 7424 | 41 · 7030 | 38 · 6028 | 36 · 6149 | 38 · 6577 |
-| Medicine Road, River Shield | 39 · 6488 | 36 · 5812 | 30 · 5056 | 27 · 4083 | 25 · 3843 |
-| Medicine Road, Fire + Lin Lan | 45 · 8469 | 44 · 8429 | 42 · 8045 | 45 · 7475 | 41 · 7283 |
-| **All** | 365 · 70659 | 359 · 67917 | 344 · 63330 | 344 · 63374 | 335 · 62624 |
+| Stage 4, Fire Warden | 49 · 8560 | 49 · 9014 | 48 · 7838 | 48 · 8317 | 47 · 8190 |
+| Stage 4, Mountain + River | 55 · 11451 | 54 · 10663 | 56 · 10805 | 53 · 11120 | 54 · 11161 |
+| Stage 5, young Sheng Guo | 56 · 11324 | 54 · 10590 | 54 · 10548 | 56 · 10555 | 54 · 9799 |
+| Stage 5, Sheng Guo + Liang Zhen | 58 · 13043 | 60 · 13068 | 59 · 12545 | 58 · 12391 | 58 · 12832 |
+| Reedwater, Lin Lan | 23 · 3646 | 19 · 2434 | 14 · 2044 | 18 · 2491 | 17 · 2341 |
+| Reedwater, Wind + Lin Lan | 40 · 7207 | 42 · 6653 | 37 · 5825 | 34 · 5606 | 34 · 6274 |
+| Medicine Road, River Shield | 39 · 6139 | 38 · 5990 | 28 · 4747 | 19 · 3178 | 23 · 3977 |
+| Medicine Road, Fire + Lin Lan | 43 · 8260 | 45 · 8412 | 42 · 8145 | 43 · 6796 | 39 · 6644 |
+| **All** | 363 · 69630 | 361 · 66824 | 338 · 62497 | 329 · 60454 | 326 · 61218 |
 
   Held by the test: over all Release 2 content each step from Easy to Hard costs Health and Ultimate costs more than
   Easy; for both Curated Missions Ultimate costs more than Easy for each line-up; every pair, and every solo hero
