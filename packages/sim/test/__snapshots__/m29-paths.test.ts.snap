@@ -79,12 +79,12 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > easy,
 
 exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard, mountain + river 1`] = `
 {
-  "continues": 2,
+  "continues": 1,
   "habit": 0,
   "lastRunMinutes": 10,
   "overall": "C",
-  "restarts": 0,
-  "totalMinutes": 10,
+  "restarts": 2,
+  "totalMinutes": 32,
 }
 `;
 
@@ -92,10 +92,10 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard,
 {
   "continues": 2,
   "habit": 0,
-  "lastRunMinutes": 10,
+  "lastRunMinutes": 12,
   "overall": "C",
   "restarts": 0,
-  "totalMinutes": 10,
+  "totalMinutes": 12,
 }
 `;
 
@@ -103,32 +103,32 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > hard,
 {
   "continues": 2,
   "habit": 0,
-  "lastRunMinutes": 10,
+  "lastRunMinutes": 11,
   "overall": "C",
-  "restarts": 2,
-  "totalMinutes": 35,
+  "restarts": 1,
+  "totalMinutes": 23,
 }
 `;
 
 exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, fire 1`] = `
 {
   "continues": 3,
-  "habit": 1,
+  "habit": 0,
   "lastRunMinutes": 9,
   "overall": "C",
-  "restarts": 6,
-  "totalMinutes": 63,
+  "restarts": 10,
+  "totalMinutes": 96,
 }
 `;
 
 exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, mountain + fire 1`] = `
 {
-  "continues": 3,
+  "continues": 2,
   "habit": 0,
-  "lastRunMinutes": 11,
+  "lastRunMinutes": 10,
   "overall": "C",
   "restarts": 0,
-  "totalMinutes": 11,
+  "totalMinutes": 10,
 }
 `;
 
@@ -158,10 +158,10 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > mediu
 {
   "continues": 3,
   "habit": 0,
-  "lastRunMinutes": 9,
+  "lastRunMinutes": 10,
   "overall": "C",
-  "restarts": 13,
-  "totalMinutes": 123,
+  "restarts": 4,
+  "totalMinutes": 47,
 }
 `;
 
@@ -190,11 +190,11 @@ exports[`Stage 3 from the switchback ride to the invoice, without cheats > mediu
 exports[`Stage 3 from the switchback ride to the invoice, without cheats > medium, river 1`] = `
 {
   "continues": 3,
-  "habit": 0,
-  "lastRunMinutes": 9,
+  "habit": 1,
+  "lastRunMinutes": 10,
   "overall": "C",
-  "restarts": 0,
-  "totalMinutes": 9,
+  "restarts": 4,
+  "totalMinutes": 49,
 }
 `;
 

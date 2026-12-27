@@ -89,7 +89,7 @@ function clean(w: World) {
 
 describe('M38d the Chronicle as data', () => {
   test('rules m38d; the stage file loads after The Vanishing Survey and keeps the record', () => {
-    expect(RULES_VERSION).toBe('m38d');
+    expect(RULES_VERSION).toBe('m38d-rider');
     expect(STAGES.map((s) => s.id).slice(-2)).toEqual(['vanishingsurvey', 'roadbetween']);
     expect(keepsRoad(RB)).toBe(true);
     // The caravan keeps its own record, not the Medicine Road's (builder review 30 check 1).
