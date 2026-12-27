@@ -9,7 +9,7 @@
 | All four heroes complete Medium solo | `packages/sim/test/m29-paths.test.ts`: the whole stage from the switchback ride to the invoice, no cheats, continues and stage restarts as a player would use them: Mountain, River and Fire. Wind reaches Garran (known issue K1) | step 4 (Wind on Medium by hand) |
 | All six pairs complete Medium (hot-seat) | `m29-paths.test.ts`, all six pairs on Medium | — |
 | All six pairs over local Wi-Fi | `packages/platform/test/m29-net.test.ts`: each pair rides the switchback and fights into the first arenas through two rollback sessions over a jittery link; both end on the offline replay's hash, rollbacks inside the window, no resync; a 150 s soak | step 3 |
-| Easy, Hard, Extreme, Ultimate: solo and representative co-op | Easy: 4 solo + 3 pairs complete paths; Hard: 3 pairs complete paths; every difficulty × every hero and pair: `m29-progression.test.ts` (every beat to the results) and `m29-balance.test.ts` (every beat cleared by some bot variant, except Wind alone at the Ultimate Outer Fence). Extreme and Ultimate in one sitting are beyond the bot, as in M23 | step 8 |
+| Easy, Hard, Extreme, Ultimate: solo and representative co-op | Easy: 4 solo + 3 pairs complete paths; Hard: 3 pairs complete paths; every difficulty × every hero and pair: `m29-progression.test.ts` (every beat to the results) and `m29-balance.test.ts` (every beat cleared by some bot variant, except Mountain and Wind alone at the Ultimate Outer Fence). Extreme and Ultimate in one sitting are beyond the bot, as in M23 | step 8 |
 | Every mandatory rescue commits and restores at Secure, Strained and Critical | `m29-outcomes.test.ts`: Gao Wen and Tao Min at each band commit when safe, survive a continue (waiting at shelter, locked) and are never recorded twice | step 5 |
 | Every captive survives; no hidden timer, downgrade, escort softlock or inaccessible shelter | `m29-outcomes.test.ts`: a captive left alone ten minutes is still there to be freed; `m29-progression.test.ts`: every run from the start ends with four main-route rescues and no case left behind, 17 beats × 5 difficulties × 10 line-ups | — |
 | Both branches, Museum discovery, replay recovery, unlock clues | `m29-progression.test.ts` (upper lane takes both branches at every difficulty); `m28.test.ts` (branch artifacts, Folio); `packages/platform/test/m29.test.ts` (a branch done on a later run unlocks just its artifact) | step 6 |
@@ -55,24 +55,24 @@ Every clean bot clear grades C: the bot never interrupts hostile actions on purp
 
 ## 3. Balance (harness snapshot)
 
-Each cell: beats cleared by the 12 bot variants · mean Health left (of 1000). Founders = Mountain + River, twins = Wind + Fire. Full table: `packages/sim/test/__snapshots__/m29-balance.test.ts.snap`. Invariants that hold: Medium is harder than Easy (Health; clears within two); each step above Medium costs Health and clears fewer beats than Medium; co-op on Medium never clears fewer beats than solo; no ordinary Medium beat is cleared by fewer than 3 of 12; Garran is the hardest solo Medium fight (at most one clear above the fewest, and then the least Health).
+Each cell: beats cleared by the 12 bot variants · mean Health left (of 1000). Founders = Mountain + River, twins = Wind + Fire. Full table: `packages/sim/test/__snapshots__/m29-balance.test.ts.snap` (re-recorded 2026-12-27 after the rider crash fix and rebalance). Invariants that hold: Medium is harder than Easy (Health; clears within two); each step above Medium costs Health and clears fewer beats than Medium; co-op on Medium never clears fewer beats than solo; no ordinary Medium beat is cleared by fewer than 3 of 12; Garran is the hardest solo Medium fight (at most one clear above the fewest, and then the least Health).
 
 | Line-up | Rope across the Trail | Two Voices | Loose Scaffold | Hammer Line | Outer Fence | Ren Xia's Enclosure | Terrace (Garran) |
 |---|---|---|---|---|---|---|---|
 | Mountain medium | 8 · 375 | 11 · 819 | 10 · 497 | 12 · 779 | 9 · 317 | 11 · 552 | 8 · 253 |
-| Mountain hard | 6 · 252 | 7 · 407 | 8 · 290 | 7 · 207 | 8 · 338 | 9 · 312 | 7 · 244 |
-| Mountain ultimate | 4 · 126 | 7 · 418 | 6 · 201 | 3 · 61 | 5 · 111 | 6 · 246 | 6 · 306 |
-| River medium | 8 · 524 | 11 · 772 | 9 · 499 | 12 · 780 | 8 · 370 | 9 · 510 | 8 · 261 |
-| Wind medium | 8 · 486 | 11 · 841 | 11 · 575 | 12 · 738 | 7 · 338 | 8 · 465 | 3 · 82 |
-| Wind hard | 6 · 287 | 8 · 469 | 5 · 161 | 8 · 235 | 7 · 212 | 7 · 328 | 7 · 237 |
+| Mountain hard | 6 · 252 | 7 · 407 | 8 · 290 | 7 · 207 | 8 · 283 | 9 · 312 | 7 · 244 |
+| Mountain ultimate | 4 · 126 | 7 · 418 | 6 · 201 | 3 · 61 | 0 · 0 | 6 · 246 | 6 · 306 |
+| River medium | 8 · 524 | 11 · 772 | 8 · 484 | 12 · 780 | 8 · 370 | 9 · 510 | 8 · 261 |
+| Wind medium | 8 · 486 | 11 · 841 | 11 · 554 | 12 · 738 | 7 · 338 | 8 · 465 | 3 · 82 |
+| Wind hard | 6 · 287 | 8 · 469 | 6 · 173 | 8 · 235 | 5 · 78 | 7 · 328 | 7 · 237 |
 | Wind ultimate | 3 · 142 | 8 · 412 | 5 · 140 | 2 · 43 | 0 · 0 | 7 · 233 | 5 · 164 |
-| Fire medium | 8 · 407 | 10 · 758 | 11 · 545 | 12 · 742 | 8 · 417 | 10 · 530 | 7 · 205 |
-| Founders medium | 11 · 744 | 12 · 890 | 12 · 819 | 12 · 785 | 12 · 771 | 12 · 810 | 10 · 644 |
-| Founders hard | 12 · 690 | 8 · 583 | 8 · 520 | 12 · 633 | 8 · 538 | 12 · 804 | 12 · 749 |
-| Founders ultimate | 12 · 739 | 9 · 602 | 9 · 486 | 10 · 608 | 9 · 389 | 9 · 586 | 11 · 708 |
-| Twins medium | 12 · 827 | 12 · 876 | 11 · 683 | 12 · 819 | 12 · 723 | 12 · 876 | 12 · 693 |
-| Twins hard | 10 · 726 | 10 · 729 | 9 · 617 | 12 · 700 | 9 · 629 | 10 · 720 | 12 · 622 |
-| Twins ultimate | 11 · 662 | 8 · 602 | 8 · 587 | 11 · 580 | 8 · 494 | 10 · 582 | 12 · 654 |
+| Fire medium | 8 · 407 | 10 · 758 | 11 · 544 | 12 · 742 | 8 · 417 | 10 · 530 | 7 · 205 |
+| Founders medium | 11 · 744 | 12 · 890 | 12 · 817 | 12 · 792 | 12 · 771 | 12 · 810 | 10 · 644 |
+| Founders hard | 12 · 690 | 8 · 583 | 8 · 491 | 10 · 603 | 8 · 550 | 12 · 804 | 12 · 749 |
+| Founders ultimate | 12 · 739 | 9 · 600 | 8 · 488 | 9 · 507 | 9 · 298 | 9 · 586 | 11 · 708 |
+| Twins medium | 12 · 827 | 12 · 876 | 11 · 660 | 12 · 813 | 12 · 723 | 12 · 876 | 12 · 693 |
+| Twins hard | 10 · 726 | 10 · 729 | 9 · 617 | 12 · 696 | 10 · 587 | 10 · 720 | 12 · 622 |
+| Twins ultimate | 11 · 662 | 8 · 602 | 8 · 590 | 8 · 473 | 8 · 493 | 10 · 569 | 12 · 654 |
 
 ## 4. What the harnesses found and what changed
 
@@ -99,7 +99,7 @@ Each cell: beats cleared by the 12 bot variants · mean Health left (of 1000). F
 |---|---|---|---|
 | K1 | Low (test coverage) | Wind Sentinel alone on Medium: the bot reaches Garran but does not finish the stage within six habits and three hours of game time. River and Fire needed 7 and 16 restarts. | Guo's manual run (Guo_tests M29 step 4); revisit if a human finds Medium solo too long. |
 | K2 | Low (balance) | In co-op the bot pairs capture Garran on Hard and Ultimate in 11–12 of 12 runs, more than ordinary beats: two heroes share his Stagger windows well. | A look in Guo's co-op run (step 8); tuning is production data (§20). |
-| K3 | Low (balance) | Wind alone on Ultimate never clears the Outer Fence (0 of 12) and Hammer Line is 2–3 of 12 for every solo hero on Ultimate. | Ultimate is the hardest tier; kept unless Guo finds it unfair. |
+| K3 | Low (balance) | Wind alone on Ultimate never clears the Outer Fence (0 of 12; Mountain alone too since the rider crash fix of 2026-12-27, when a pass started to run down a hero in its lane) and Hammer Line is 2–3 of 12 for every solo hero on Ultimate. | Ultimate is the hardest tier; kept unless Guo finds it unfair. |
 
 No Critical or High defect is open.
 

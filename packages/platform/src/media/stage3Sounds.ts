@@ -19,6 +19,7 @@ import {
   WEAPONS,
   kitOf,
   phaseOf,
+  profileOf,
   routeAction,
 } from '@ffp/sim';
 import type { SfxCategory } from './mixer';
@@ -412,6 +413,18 @@ export class Stage3SoundTracker {
             const f = s.fighters.find((x) => x.id === l.a);
             if (f && kitOf(f)?.id.startsWith('stalker'))
               play(`${l.frame}:feint:${l.a}`, 'sfx.stalker.feint');
+            break;
+          }
+          // Guo 2026-12-27: a pass ran down a hero in its lane (a guarded pass has its guard).
+          case SharedEvent.PassHit: {
+            const h = s.fighters.find((x) => x.id === l.b);
+            const r = s.fighters.find((x) => x.id === l.a);
+            if (!h || h.state === MoveState.Blockstun) break;
+            const bike = (r && profileOf(r)?.mount?.kind) === 1;
+            play(
+              `${l.frame}:runover:${l.a}:${l.b}`,
+              bike ? 'sfx.raider.bike-hit' : 'sfx.raider.run-down',
+            );
             break;
           }
           case SharedEvent.Opened:

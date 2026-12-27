@@ -4414,3 +4414,45 @@ Open `http://localhost:5173/?stage=5&difficulty=easy&beat=12` (*Storehouse Inter
 8. **Sheng Guo's hook pole** (`beat=12`): pick up the Wagon Hook Pole as Sheng Guo and attack with it (light, heavy, low and air). The hook head never has a coil of rope on it; rope appears only at the two grips.
 
 Write down any character that still changes size between poses, and any runner who faces backwards.
+
+## Fix · Mounted riders crash into a hero who stays in their lane, and the rider rebalance (after 0.38.3)
+
+What's new: no new feature, and the version stays 0.38.3 (rules `m38d-rider`; the name M38e stays free for the planned milestone). Your finding of 2026-12-27: when a mounted enemy reached the edge of an encounter and turned, a hero who kept attacking it was pushed ahead of the horse or bike for the whole ride and never got hit. Now a pass runs down every hero standing in its marked lane, also one who is touching the mount or attacking it at the edge. The lane warning still shows first, and **guarding (facing the mount), jumping or stepping out of the lane** still avoids the hit. Because a hero can no longer ride along and hit the rider all the way across, the riders' Stability is about a quarter lower (Mounted Raiders 130 → 100, Bike Pursuers 120 → 90, Bike Interceptors 110 → 80, Bike Harriers 100 → 75, Nadia Sorel 150 → 115) and the mounted bosses' about 15 % lower (Rovan Kest 260 → 220, Cassian Rook 200 → 170, Luo Jian 180 → 150). The way to unseat a rider is now to strike it while it rests at the edge, then leave the lane when the warning comes.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-g5rnmi
+git pull origin claude/project-thread-g5rnmi
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Your case, Stage 5** (`http://localhost:5173/?stage=5&difficulty=easy&beat=10`, *Riders at the Platforms*): walk up to a mounted raider resting at the left or right edge and keep attacking it. When its lane warning shows and it rides off, stay where you are and keep attacking. The horse now hits you once (you take damage and are knocked back) instead of carrying you along untouched.
+2. **The warning still saves you:** in the same room, when the warning shows, either step up or down out of the marked lane, or hold **Guard** facing the horse, or jump as it arrives. Each of the three avoids the hit (with Guard you take only a guard push).
+3. **Rovan mounted** (`beat=12`, *Storehouse Interception*): stand in his lane next to him at the edge and attack as he sets off. He runs you down. Unseat him by striking him while he rests and stepping out of the lane at each warning; it should take noticeably fewer rests than before.
+4. **Stage 3 Mounted Raiders** (`http://localhost:5173/?stage=3&difficulty=medium&beat=14`, *The Outer Fence*): the same rule. The raider still turns at the timber in its lane, and striking it while it rests there or at the edge unseats it.
+5. **Stage 4 Bike Pursuers** (`http://localhost:5173/?stage=4&difficulty=medium&beat=9`, *Riders on the Broken Road*): a bike's pass hits you if you stand in its lane, also when you are touching it.
+6. **Reedwater bikes** (`http://localhost:5173/?stage=reedwater&difficulty=medium&beat=10`, *Bike Captain* with Nadia Sorel, then `beat=12`, *Secured Ferry Deck* with Cassian): Nadia's and Cassian's passes run you down in their lane; both can still be unseated.
+7. **Medicine Road** (`http://localhost:5173/?stage=medicineroad&difficulty=medium&beat=4`, *Harrier Run*): the Bike Harriers' braking feint still stops short of you (no hit while it stands), and a lane change still leans first. Luo Jian (`beat=12`, *The Roadmaster Stopped*) can still be redirected into a road barrier.
+8. **Crash sound** (Guo 2026-12-27, follow-up): in step 1, when the horse runs you down you hear hooves, a heavy thud and a body fall. In step 5 a bike hit sounds like a short engine snarl, a thud with a metal clank and the fall. A pass you guard plays only the guard sound, no crash. Both sounds are in the Lab's sound list (*enemies* group): `sfx.raider.run-down` and `sfx.raider.bike-hit`.
+9. **Feel of the fights:** play one rider room per stage on Medium. Write down any rider fight that now feels too long, too short or unfair, with the stage, room and difficulty.

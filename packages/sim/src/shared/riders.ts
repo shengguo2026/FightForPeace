@@ -251,7 +251,11 @@ export function riderHits(world: World): void {
     if (!m) continue;
     for (const h of world.bodies) {
       if (h.team !== 'hero' || h.ko || r.hitIds.includes(h.id)) continue;
-      if (Math.abs(h.x - f.x) >= BODY_HALF_W * 2 || Math.abs(h.z - r.lane) > m.lane) continue;
+      // Guo 2026-12-27: contact counts. Collision (which runs first) parts a hero in the lane
+      // from the mount to exactly two half-widths, so the strict test let a hero pushed ahead
+      // of the pass (one attacking it at the arena edge, or simply standing there) ride along
+      // untouched for the whole crossing.
+      if (Math.abs(h.x - f.x) > BODY_HALF_W * 2 || Math.abs(h.z - r.lane) > m.lane) continue;
       if (h.y > fx(60)) continue;
       if (hazardStrike(world, h, f.x, f.z, m.damage, f.id)) {
         r.hitIds.push(h.id);

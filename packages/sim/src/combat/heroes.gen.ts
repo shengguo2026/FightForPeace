@@ -81029,7 +81029,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 0,
-      "stability": 130,
+      "stability": 100,
       "share": 60,
       "speed": 3328,
       "warn": 80,
@@ -81103,7 +81103,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 0,
-      "stability": 130,
+      "stability": 100,
       "share": 60,
       "speed": 3328,
       "warn": 80,
@@ -83913,7 +83913,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 1,
-      "stability": 120,
+      "stability": 90,
       "share": 60,
       "speed": 3840,
       "warn": 80,
@@ -83998,7 +83998,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 1,
-      "stability": 120,
+      "stability": 90,
       "share": 60,
       "speed": 3840,
       "warn": 80,
@@ -84769,7 +84769,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 0,
-      "stability": 130,
+      "stability": 100,
       "share": 60,
       "speed": 3584,
       "warn": 70,
@@ -84854,7 +84854,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 0,
-      "stability": 130,
+      "stability": 100,
       "share": 60,
       "speed": 3584,
       "warn": 70,
@@ -84905,7 +84905,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 0,
-      "stability": 260,
+      "stability": 220,
       "share": 60,
       "speed": 3840,
       "warn": 80,
@@ -85527,7 +85527,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 1,
-      "stability": 150,
+      "stability": 115,
       "share": 60,
       "speed": 4352,
       "warn": 70,
@@ -85625,7 +85625,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 1,
-      "stability": 110,
+      "stability": 80,
       "share": 60,
       "speed": 4096,
       "warn": 70,
@@ -85764,7 +85764,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 1,
-      "stability": 200,
+      "stability": 170,
       "share": 60,
       "speed": 4352,
       "warn": 80,
@@ -87370,7 +87370,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 1,
-      "stability": 100,
+      "stability": 75,
       "share": 60,
       "speed": 3840,
       "warn": 75,
@@ -87461,7 +87461,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 1,
-      "stability": 100,
+      "stability": 75,
       "share": 60,
       "speed": 3840,
       "warn": 75,
@@ -87518,7 +87518,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "gear": [],
     "mount": {
       "kind": 1,
-      "stability": 180,
+      "stability": 150,
       "share": 60,
       "speed": 3840,
       "warn": 80,
