@@ -5526,6 +5526,21 @@
         "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
       }
     },
+    "cine.stage7.title-loop": {
+      "url": "media/cine/s7-title-loop.mp4",
+      "video": {
+        "mp4": "media/cine/s7-title-loop.mp4",
+        "ms": 7958,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/stage7/S7-F01-forum-dawn-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+      }
+    },
     "cine.storm.w01": {
       "url": "media/cine/sq-w01.mp4",
       "video": {
@@ -113690,6 +113705,224 @@
       "url": "art/shell/s6-title-loop.webp",
       "provenance": {
         "source": "story/stage6/S6-F01-bridge-dawn-title-loop-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.brief": {
+      "url": "art/shell/s7-brief.webp",
+      "provenance": {
+        "source": "story/stage7/S7-BRIEF-forward-office-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct01": {
+      "url": "art/shell/s7-ct01.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT01-records-locked-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct01-end": {
+      "url": "art/shell/s7-ct01-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT01-records-locked-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct02": {
+      "url": "art/shell/s7-ct02.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT02-freight-diverted-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct02-end": {
+      "url": "art/shell/s7-ct02-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT02-freight-diverted-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct03": {
+      "url": "art/shell/s7-ct03.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT03-tomas-arrives-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct03-end": {
+      "url": "art/shell/s7-ct03-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT03-tomas-arrives-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct04": {
+      "url": "art/shell/s7-ct04.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT04-witness-calls-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct04-end": {
+      "url": "art/shell/s7-ct04-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT04-witness-calls-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i01": {
+      "url": "art/shell/s7-i01.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I01-three-keys-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i02": {
+      "url": "art/shell/s7-i02.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I02-nothing-erased-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i03": {
+      "url": "art/shell/s7-i03.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I03-reconstructed-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i04": {
+      "url": "art/shell/s7-i04.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I04-every-voice-safe-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i05": {
+      "url": "art/shell/s7-i05.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I05-emergency-exit-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i06": {
+      "url": "art/shell/s7-i06.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I06-voices-behind-the-door-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i07": {
+      "url": "art/shell/s7-i07.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I07-routes-of-the-forgotten-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i08": {
+      "url": "art/shell/s7-i08.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I08-supplemental-sealed-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.menu-bg": {
+      "url": "art/shell/menu-bg-s7.webp",
+      "provenance": {
+        "source": "story/stage7/S7-F01-forum-dawn-title-loop-start-v1.png",
+        "tool": "Google Flow",
+        "edits": "the S7-F01 start still as the Stage 7 menu picture until the B12 key art (M39e)"
+      }
+    },
+    "story.stage7.nb01": {
+      "url": "art/shell/s7-nb01.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB01-silas-custody-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb01-end": {
+      "url": "art/shell/s7-nb01-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB01-silas-custody-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb02": {
+      "url": "art/shell/s7-nb02.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB02-proof-secured-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb02-end": {
+      "url": "art/shell/s7-nb02-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB02-proof-secured-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb03": {
+      "url": "art/shell/s7-nb03.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB03-tomas-statement-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb03-end": {
+      "url": "art/shell/s7-nb03-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB03-tomas-statement-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb04": {
+      "url": "art/shell/s7-nb04.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB04-kael-own-road-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb04-end": {
+      "url": "art/shell/s7-nb04-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB04-kael-own-road-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb05": {
+      "url": "art/shell/s7-nb05.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB05-xu-lian-notice-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb05-end": {
+      "url": "art/shell/s7-nb05-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB05-xu-lian-notice-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb06": {
+      "url": "art/shell/s7-nb06.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB06-preparing-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb06-end": {
+      "url": "art/shell/s7-nb06-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB06-preparing-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.title-loop": {
+      "url": "art/shell/s7-title-loop.webp",
+      "provenance": {
+        "source": "story/stage7/S7-F01-forum-dawn-title-loop-start-v1.png",
         "tool": "Google Flow"
       }
     },
