@@ -45,6 +45,7 @@ import stage4JourneyJson from './stage4-journey.json';
 import stage5JourneyJson from './stage5-journey.json';
 import reedwaterMissionJson from './reedwater-mission.json';
 import medicineRoadMissionJson from './medicine-road-mission.json';
+import roadBetweenChronicleJson from './road-between-chronicle.json';
 import academyCoursesJson from './academy-courses.json';
 import { COURSE_SET, type CoursePhase, courseHash, playCoursePhase } from './courses';
 import { PAIRS, SCRIPTS } from './scripts';
@@ -87,6 +88,7 @@ const LOGS: [string, ReplayLog][] = [
   ['stage5-journey', stage5JourneyJson as ReplayLog],
   ['reedwater-mission', reedwaterMissionJson as ReplayLog],
   ['medicine-road-mission', medicineRoadMissionJson as ReplayLog],
+  ['road-between-chronicle', roadBetweenChronicleJson as ReplayLog],
 ];
 
 /** Plays a log to its last frame. */
@@ -119,6 +121,12 @@ describe('M35c Release 2 golden replays', () => {
   test('medicine-road-mission takes the convoy through the first bend', () => {
     const w = finalWorld(medicineRoadMissionJson as ReplayLog);
     expect(w.run!.beat).toBe(2);
+  });
+
+  test('road-between-chronicle brings the caravan through the camp and the gorge', () => {
+    const w = finalWorld(roadBetweenChronicleJson as ReplayLog);
+    expect(w.run!.beat).toBe(2);
+    expect(w.run!.journey?.rb).toBeTruthy();
   });
 
   const courses = academyCoursesJson as unknown as {

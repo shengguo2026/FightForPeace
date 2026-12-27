@@ -125,7 +125,7 @@ describe('M38a the founders as heroes', () => {
     expect(heroOffered(def('soren'), 'curated', unlocked)).toBe(true);
   });
 
-  test('the Chronicle: fixed trio, solo and co-op pick, still planned; no mirror match in the Kael lab', () => {
+  test('the Chronicle: fixed trio, solo and co-op pick, available since M38d; no mirror match in the Kael lab', () => {
     const m = MISSIONS.packages.find((p) => p.id === 'chronicle.road-between')!;
     expect(m.heroes).toEqual({
       rule: 'fixed',
@@ -133,7 +133,7 @@ describe('M38a the founders as heroes', () => {
       soloPick: true,
       coopPick: true,
     });
-    expect(m.status).toBe('planned');
+    expect(m.status).toBe('available');
     expect(m.objective).toBe('escort');
   });
 });

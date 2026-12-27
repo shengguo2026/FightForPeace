@@ -4264,3 +4264,62 @@ Open `http://localhost:5173/?lab` for the Lab. If Vite prints another port than 
 5. **Ren Qiao kneeling** (*M38 Lab: Ren Qiao, No Guide Left*): bring her down. Kneeling with hands up, then for the restraint, she is clearly smaller than Mountain standing, with her head and body the same size as when she stands.
 6. **The crate and the truck:** the seed crate's two rope handles are open loops with no grey inside, on the truck, on the road and in your hands. The truck's headlight has no light square beside it.
 7. **Double tap and hold:** in *M38 Lab: Pass Tout*, beat the Pass Tout so he sits in custody. Then stand to his right facing right, double-tap **D** and hold it: the hero dashes and runs right without turning left. Do the same next to a Lab dummy that is still standing: double-tapping away from it and letting go is still the backstep dodge (facing the dummy).
+
+## M38d · The Road Between Chronicle (0.38.3)
+
+What's new: the third Chronicle is playable from the Mission Hub once Stage 6 is complete. Solo you pick one of **Kael, Soren and Chen Yue**, in co-op two different ones. *The First Contract* opens it, then the tea-stall briefing. You escort the cooperative truck with its five seed crates and four traveller groups over three links (Caravan Camp, Meltwater Gorge, Lantern Pass) through six encounters, the optional *The Returned Fees* at the Cache Hut, and Ren Qiao at the Pass Gate. *Nothing Taken, Nothing Owed* and the **Caravan Report** with the Wayfarer Escort Grade close it. The clear unlocks the three founders elsewhere and opens *Remix: The Road Between*.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-h9lwhi
+git pull origin claude/project-thread-h9lwhi
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop the server with `Ctrl+C`. Your saves are not touched. To reach the Chronicle without replaying the story, open `http://localhost:5173/?hublab=stage6` (a test profile with Stage 6 complete).
+
+### Test steps
+
+1. **Version:** the corner shows 0.38.3.
+2. **The Hub:** in the Mission Hub, *Chronicles* shows *The Road Between* open, with the moving pass behind the key art. Before Stage 6 is complete it is locked.
+3. **Who plays:** press **Play solo**. The hero picker offers only Kael, Soren and Chen Yue. In co-op each player picks a different one.
+4. **Opening:** *The First Contract* plays; the request picture shows your founder's portrait and line. Then the tea-stall map with the three links, the five crates and the three rules. Click it: Ma Lihua's five briefing lines, then the panel with the objective, the **Wayfarer Watch** button (opens the Guide card) and **Next**. Get Ready shows the tea-stall table, not Stage 1.
+5. **The Fee at Dawn (Caravan Camp):** the camp backdrop, the truck with the crates and the four traveller groups. The record panel at the upper right lists the truck, the five crates, the travellers and conduct. Beaten racket members surrender and are counted *In custody*.
+6. **Room exits:** try to leave while a crate is off the truck, while rocks block the road, or before the truck reaches its stop: the GO arrow waits, and at the exit a line says what still holds it.
+7. **Scattered Crates and the gorge:** stop a Crate Lifter, pick up the crate (**J**), carry it to the truck ring and press **J**. In *Rockfall Detour* hold **J** in the *Clear the road* ring. In *The Old Arch Bridge* the bridge stands behind the road.
+8. **The branch:** after the bridge, take the upper half of the exit to the Cache Hut (*The Returned Fees*), open the chest and finish the room; it leads to *Shelter Ambush*. The lower half skips it.
+9. **Lantern Pass:** at *Hold the Lantern Post* the truck reaches the waystation: *The truck reached the depot*, crates on it are *Delivered*.
+10. **Ren Qiao at the Pass Gate:** break her staff guard for the warned disarm, then *No Guide Left*, restraint, Chen Yue's check (not shown if you play Chen Yue) and the officer's handoff. The music changes with her phase and her custody.
+11. **Ending and results:** *Nothing Taken, Nothing Owed* with the inserts your run earned (a scuffed crate, the returned fees), then the **Caravan Report**: the grade categories (Caravan, Travellers, Conduct, Efficiency), each crate, each group, custody, the disarm, the route and the Cache Hut, branch points, Highlights.
+12. **Unlocks:** after the clear, Free Practice and the Remix offer Kael, Soren and Chen Yue; *Remix: The Road Between* is open; Curated Missions offer Soren and Chen Yue, but not Kael.
+13. **Rewards and records:** the first A grants the Three Paths emblem, the first S the title *Keeper of the Open Road*. Records shows the four achievements with their medallions. The Museum (Stage 6 page) has the first logbook, Ren Qiao's staff, the fee pouches (after the branch), both chapters and two score entries; the Stage 4 road-guardian token shows its new commentary.
+14. **Academy and Store:** *Kael's Chosen Road* opens in the Academy after the clear (played as Kael). The Store's wardrobe shows Kael's *Road Guard* and *Chosen Road* as Coming soon with their pictures.
+15. **Suspend:** pause in a quiet moment and choose *Suspend Stage*; resume from the village: the run continues where it was.
+16. **Co-op and Wi-Fi:** play with two founders; on two PCs, if the partner drops, *Continue alone* marks the run Party Changed (no grade).
+17. **Languages:** in Deutsch and 简体中文 the briefing, the exit lines, the Caravan Report, the Guide card, achievements and Museum texts are translated.
+
+Write down any room where the bot-free run got stuck, any exit line that stayed after the reason was gone, and any record line that looks wrong.
+
+### M38d re-test: the travellers' walk (Guo 2026-12-27)
+
+1. In *The Fee at Dawn* (or *M38 Lab: The Truck Repaired and Escorted*), let the truck drive: the four traveller groups walk behind it with moving legs, without flashing between walking and standing pictures.
+2. When the truck stops at a stop or at the rocks, the groups stop with it and stand after a moment.
+3. Start *The Road Between* solo as Søren. Halfway, let Player 2 join with Numpad 4: Player 2 gets Kael or Chen Yue, never a second Søren. The same holds for any stage with a fixed hero list.
+4. Museum → Music: *The First Contract*, *The Old Pass*, *The Pass Keeper* and *Nothing Taken* show their names (no `museum.music…` keys), and the two Road Between films play from Museum → Cinema.

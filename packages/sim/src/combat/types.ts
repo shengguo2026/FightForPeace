@@ -806,7 +806,14 @@ export interface ArenaDef {
   zones?: readonly ZoneDef[];
   /** M33a: the custody anchor and the Council officer and medic kits. */
   /** M38c: the room keeps the M38a record (travellers, the truck's starting condition). */
-  road?: { travellers: readonly string[]; x: number; z: number; truck: number };
+  road?: {
+    travellers: readonly string[];
+    x: number;
+    z: number;
+    truck: number;
+    /** M38d: the truck at its last anchor delivers the crates here (false: a room before). */
+    depot: boolean;
+  };
   custody?: {
     anchor: { x: number; z: number };
     officer: string;
@@ -1488,7 +1495,11 @@ export interface GradeCategoryDef {
     // M37d (The Vanishing Survey §22): Integrity, Custody and Recovery, Civilian and Property Care.
     | 'integrity'
     | 'recovery'
-    | 'care';
+    | 'care'
+    // M38d (The Road Between §10)
+    | 'caravan'
+    | 'travellers'
+    | 'conduct';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -1692,7 +1703,9 @@ export interface AchievementDef {
       | 'intact'
       | 'trail'
       | 'market'
-      | 'lift';
+      | 'lift'
+      // M38d The Road Between (spec §13): Clean Hands.
+      | 'cleanHands';
     content: string | null;
     rank: string | null;
     difficulty: string | null;

@@ -146,12 +146,16 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
   // M37d (Vanishing Survey §21, §27): a Cheat-Assisted or Party Changed survey run keeps
   // access and narrative records only; a continued one is ranked and paid (Guo, as Stage 6).
   const survey = r.journey?.survey?.integrity;
+  // M38d (Road Between §10): the same for the Chronicle's own record.
+  const road = r.journey?.road?.integrity;
   const suppressed =
     r.cheatAssisted ||
     integrity === 'cheat' ||
     integrity === 'party' ||
     survey === 'cheat' ||
-    survey === 'party';
+    survey === 'party' ||
+    road === 'cheat' ||
+    road === 'party';
   const line = (id: string, amount: number, ref?: string) => {
     if (amount > 0) out.lines.push({ id, amount, ref, suppressed });
   };
@@ -501,6 +505,10 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
     case 'lift':
       // The Last Lift Stopped: Ivo caught before any escape step completed.
       return !!r.journey?.survey?.awards.lastLiftStopped;
+    // --- M38d The Road Between rule (spec §13) ---
+    case 'cleanHands':
+      // Clean Hands: no property damaged and every racket member and Ren Qiao in custody.
+      return !!r.journey?.road?.awards.cleanHands;
     default:
       return false;
   }

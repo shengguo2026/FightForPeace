@@ -37,6 +37,8 @@ import {
   MR_ROAD_REACHES_THEM,
   VS_EVERY_LINE_RESTORED,
   linesThatProtect,
+  firstContract,
+  nothingTaken,
   beforeTheLongRoad,
   reedwaterBriefSpeaker,
   reedwaterBriefStills,
@@ -52,6 +54,7 @@ import { stage6Preview } from '../../media/director';
 import { MissionTitleLoop } from './MissionLoop';
 import { Stage6Briefing } from './Stage6Briefing';
 import { VanishingSurveyBriefing } from './VanishingSurveyBriefing';
+import { RoadBetweenBriefing } from './RoadBetweenBriefing';
 import { readyStill } from '../stageScreens';
 import { Cinematic } from '../../media/Cinematic';
 import { MissionSetupScreen, missionName } from './MissionHub';
@@ -550,39 +553,44 @@ export function IntroScreen({ shell }: { shell: Shell }) {
     intro === 'stage4' ||
     intro === 'stage5' ||
     intro === 'stage6' ||
-    intro === 'vanishingsurvey'
+    intro === 'vanishingsurvey' ||
+    intro === 'roadbetween'
   )
     return (
       <Chapters
         shell={shell}
         defs={
-          intro === 'vanishingsurvey'
-            ? // M37d: Lines That Protect, the route traced with the selected heroes' lines.
-              [linesThatProtect(shell.chosenHeroes())]
-            : intro === 'stage6'
-              ? // M36e: Morning of Renewal, the silent montage before the briefing.
-                [S6_MORNING_OF_RENEWAL]
-              : intro === 'stage5'
-                ? remix
-                  ? [S5_REMIX_OPENING]
-                  : STAGE5_INTRO
-                : intro === 'stage4'
-                  ? STAGE4_INTRO
-                  : intro === 'storm'
-                    ? STORM_INTRO
-                    : intro === 'reedwater'
-                      ? REEDWATER_INTRO
-                      : intro === 'medicineroad'
-                        ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
-                          [beforeTheLongRoad(shell.chosenHeroes())]
-                        : intro === 'stage3'
-                          ? STAGE3_INTRO
-                          : STAGE2_INTRO
+          intro === 'roadbetween'
+            ? // M38d: The First Contract with the selected founders' portraits and lines.
+              [firstContract(shell.chosenHeroes())]
+            : intro === 'vanishingsurvey'
+              ? // M37d: Lines That Protect, the route traced with the selected heroes' lines.
+                [linesThatProtect(shell.chosenHeroes())]
+              : intro === 'stage6'
+                ? // M36e: Morning of Renewal, the silent montage before the briefing.
+                  [S6_MORNING_OF_RENEWAL]
+                : intro === 'stage5'
+                  ? remix
+                    ? [S5_REMIX_OPENING]
+                    : STAGE5_INTRO
+                  : intro === 'stage4'
+                    ? STAGE4_INTRO
+                    : intro === 'storm'
+                      ? STORM_INTRO
+                      : intro === 'reedwater'
+                        ? REEDWATER_INTRO
+                        : intro === 'medicineroad'
+                          ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
+                            [beforeTheLongRoad(shell.chosenHeroes())]
+                          : intro === 'stage3'
+                            ? STAGE3_INTRO
+                            : STAGE2_INTRO
         }
         testId="intro"
         onDone={() => {
           s6MapDone.value = false;
           vsMapDone.value = false;
+          rbMapDone.value = false;
           shell.go('briefing');
         }}
       />
@@ -635,31 +643,35 @@ export function EndingScreen({ shell }: { shell: Shell }) {
       state.stage === 'stage4' ||
       state.stage === 'stage5' ||
       state.stage === 'stage6' ||
-      state.stage === 'vanishingsurvey' ? (
+      state.stage === 'vanishingsurvey' ||
+      state.stage === 'roadbetween' ? (
         <Chapters
           shell={shell}
           defs={
-            state.stage === 'vanishingsurvey'
-              ? // M37d: Every Line Restored with the record's inserts.
-                [VS_EVERY_LINE_RESTORED]
-              : state.stage === 'stage6'
-                ? // M36e: Leverage Retained with the record's inserts.
-                  [S6_LEVERAGE_RETAINED]
-                : state.stage === 'stage5'
-                  ? state.remix
-                    ? [S5_REMIX_ENDING]
-                    : STAGE5_ENDING
-                  : state.stage === 'stage4'
-                    ? STAGE4_ENDING
-                    : state.stage === 'storm'
-                      ? STORM_ENDING
-                      : state.stage === 'reedwater'
-                        ? REEDWATER_ENDING
-                        : state.stage === 'medicineroad'
-                          ? [MR_ROAD_REACHES_THEM]
-                          : state.stage === 'stage3'
-                            ? STAGE3_ENDING
-                            : STAGE2_ENDING
+            state.stage === 'roadbetween'
+              ? // M38d: Nothing Taken, Nothing Owed with the record's inserts.
+                [nothingTaken(shell.chosenHeroes())]
+              : state.stage === 'vanishingsurvey'
+                ? // M37d: Every Line Restored with the record's inserts.
+                  [VS_EVERY_LINE_RESTORED]
+                : state.stage === 'stage6'
+                  ? // M36e: Leverage Retained with the record's inserts.
+                    [S6_LEVERAGE_RETAINED]
+                  : state.stage === 'stage5'
+                    ? state.remix
+                      ? [S5_REMIX_ENDING]
+                      : STAGE5_ENDING
+                    : state.stage === 'stage4'
+                      ? STAGE4_ENDING
+                      : state.stage === 'storm'
+                        ? STORM_ENDING
+                        : state.stage === 'reedwater'
+                          ? REEDWATER_ENDING
+                          : state.stage === 'medicineroad'
+                            ? [MR_ROAD_REACHES_THEM]
+                            : state.stage === 'stage3'
+                              ? STAGE3_ENDING
+                              : STAGE2_ENDING
           }
           state={state}
           testId="ending"
@@ -684,6 +696,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
 const BRIEF = [1, 2, 3, 4, 5] as const;
 /** The briefing lines of a stage (M21: Stage 2 has its own). */
 function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
+  if (stage === 'roadbetween') return `m38d.brief.${n}` as TextId;
   if (stage === 'vanishingsurvey') return `m37d.brief.${n}` as TextId;
   if (stage === 'stage6') return `m36e.brief.${n}` as TextId;
   if (stage === 'stage5') return `m32b.brief.${n}`;
@@ -750,7 +763,25 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   // manifest board, the route map and Wen Shuyi's three priorities) first.
   if (shell.stagePick.value.stage === 'vanishingsurvey' && !vsMapDone.value)
     return <SurveyBriefingScreen onDone={() => (vsMapDone.value = true)} />;
+  // M38d (Road Between §11): the tea-stall map (RB-BRIEF with its drawn labels) first.
+  if (shell.stagePick.value.stage === 'roadbetween' && !rbMapDone.value)
+    return <RoadBriefingScreen onDone={() => (rbMapDone.value = true)} />;
   return <StageBriefing shell={shell} />;
+}
+
+/** M38d: the Road Between map was shown for this launch. */
+const rbMapDone = signal(false);
+
+function RoadBriefingScreen({ onDone }: { onDone: () => void }) {
+  useNav(onDone, (e) => {
+    if (e.confirm || e.back) onDone();
+    return true;
+  });
+  return (
+    <Screen testId="rb-briefing-map">
+      <RoadBetweenBriefing onClose={onDone} />
+    </Screen>
+  );
 }
 
 /** M37d: the survey briefing was shown for this launch. */
@@ -824,6 +855,8 @@ function StageBriefing({ shell }: { shell: Shell }) {
   const mr = stage === 'medicineroad';
   // M37d: the survey briefing over the depot office (VS-BRIEF), Wen Shuyi at the manifest.
   const vs = stage === 'vanishingsurvey';
+  // M38d: the Road Between briefing over the tea-stall table (RB-BRIEF), Ma Lihua speaking.
+  const rb = stage === 'roadbetween';
   const lin = heroes.includes('lin-lan');
   const bgUrl = s5
     ? ART(STAGE5_BRIEF_STILLS[at]!)
@@ -835,7 +868,9 @@ function StageBriefing({ shell }: { shell: Shell }) {
           ? ART('mr-brief')
           : vs
             ? ART('vs-brief')
-            : ART(bg);
+            : rb
+              ? ART('rb-brief')
+              : ART(bg);
   return (
     <Screen bg={bgUrl} testId="briefing">
       <div
@@ -849,7 +884,7 @@ function StageBriefing({ shell }: { shell: Shell }) {
           maxWidth: '520px',
           maxHeight: '520px',
           // M33b: Reedwater's briefer is in the backdrop itself.
-          display: rw || mr || vs ? 'none' : undefined,
+          display: rw || mr || vs || rb ? 'none' : undefined,
           backgroundImage: `url(${ART('elder-briefing')})`,
           backgroundSize: '300% 200%',
           backgroundPosition: `${(pose % 3) * 50}% ${Math.floor(pose / 3) * 100}%`,
@@ -871,7 +906,9 @@ function StageBriefing({ shell }: { shell: Shell }) {
                     ? reedwaterBriefSpeaker(lin)
                     : mr
                       ? 'speaker.suwanqing'
-                      : 'speaker.elder') as TextId,
+                      : rb
+                        ? 'speaker.malihua'
+                        : 'speaker.elder') as TextId,
                 )}
                 :{' '}
               </b>
@@ -901,23 +938,25 @@ function StageBriefing({ shell }: { shell: Shell }) {
             <h3>{t('play.objective')}</h3>
             <p data-testid="briefing-objective">
               {t(
-                vs
-                  ? ('m37d.brief.objective' as TextId)
-                  : storm
-                    ? 'm30.brief.objective'
-                    : rw
-                      ? 'm33b.brief.objective'
-                      : mr
-                        ? 'm34d.brief.objective'
-                        : s5
-                          ? 'm32b.brief.objective'
-                          : stage === 'stage4'
-                            ? 'm31b.brief.objective'
-                            : stage === 'stage3'
-                              ? 'm28.brief.objective'
-                              : stage === 'stage2'
-                                ? 'm21.brief.stage2.objective'
-                                : 'brief.objective',
+                rb
+                  ? ('m38d.brief.objective' as TextId)
+                  : vs
+                    ? ('m37d.brief.objective' as TextId)
+                    : storm
+                      ? 'm30.brief.objective'
+                      : rw
+                        ? 'm33b.brief.objective'
+                        : mr
+                          ? 'm34d.brief.objective'
+                          : s5
+                            ? 'm32b.brief.objective'
+                            : stage === 'stage4'
+                              ? 'm31b.brief.objective'
+                              : stage === 'stage3'
+                                ? 'm28.brief.objective'
+                                : stage === 'stage2'
+                                  ? 'm21.brief.stage2.objective'
+                                  : 'brief.objective',
               )}
             </p>
             {s5 ? (
@@ -943,7 +982,9 @@ function StageBriefing({ shell }: { shell: Shell }) {
             <h3>{t('play.transcript')}</h3>
             {BRIEF.map((n) => (
               <p class="ffp-hint">
-                {speaker ? <b>{t('speaker.elder')}: </b> : null}
+                {speaker ? (
+                  <b>{t((rb ? 'speaker.malihua' : 'speaker.elder') as TextId)}: </b>
+                ) : null}
                 {t(briefKey(stage, n))}
               </p>
             ))}
@@ -971,6 +1012,17 @@ function StageBriefing({ shell }: { shell: Shell }) {
                 testId="briefing-guide-escort"
                 onPress={() => {
                   shell.guideChapter.value = 'escort';
+                  shell.guideFrom.value = 'briefing';
+                  shell.go('guide');
+                }}
+              />
+            ) : null}
+            {rb ? (
+              <Button
+                label={t('guide.wayfarer.title' as TextId)}
+                testId="briefing-guide-wayfarer"
+                onPress={() => {
+                  shell.guideChapter.value = 'wayfarer';
                   shell.guideFrom.value = 'briefing';
                   shell.go('guide');
                 }}

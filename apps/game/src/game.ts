@@ -76,6 +76,7 @@ import {
   m37Poses,
   jobProgress,
   renJarred,
+  roadExitShut,
   roadConvoy,
   cranePreview,
   cartInReach,
@@ -761,7 +762,16 @@ export class GameSession {
       jobs.set(j.actor, { kind: j.kind, working: j.working, share: jobProgress(j) / 1000 });
     // The panel names the crates only where the caravan carries them.
     const caravan = roadConvoy(w) && w.m34!.cases.length > 0;
-    return { state: w.m38, jobs, caravan, jarred: renJarred(w) };
+    const walk = !!w.run && w.run.phase === RunPhase.Walk;
+    return {
+      state: w.m38,
+      jobs,
+      caravan,
+      jarred: renJarred(w),
+      exitShut: walk ? roadExitShut(w) : 0,
+      exitX: Math.round(w.bounds.maxX / 256),
+      heroes: w.bodies.filter((f) => f.team === 'hero' && !f.ko).map((f) => ({ x: f.x, z: f.z })),
+    };
   }
 
   /** M34b: the Medicine Road state, its hold spots and the Lab hints over each hero. */

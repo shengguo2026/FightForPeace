@@ -1,0 +1,502 @@
+# M38d · *The Road Between*: the Chronicle's encounters (spec docs/superpowers/specs/2026-12-27-
+# fight-for-peace-the-road-between-specification.md §4–§7, §10; plan docs/superpowers/plans/
+# 2026-12-27-m38d-road-between-chronicle.md; builder review 30 checks 6–11). Each arena is one
+# arena beat of stages/roadbetween.yaml, loaded right before it and after the M38 Lab rooms
+# (arena indices only ever append, lesson G1). Each arena stands on its Road Between place by
+# its `rb-` id (RB_ROOM_AREA in packages/platform). Pixels and frames at 60 Hz; every number is a
+# Combat Lab candidate.
+#
+# The caravan on the route (M38c systems in a stage room, the run record as the authority):
+# - The cooperative truck drives each convoy room's legs while no standing hostile blocks it,
+#   stops while Damaged until a hero repairs it (back to Worn, never Sound) and parks at its
+#   last anchor. Only *Hold the Lantern Post* is the depot (`road.depot`): the truck parked
+#   there delivers every crate on its bed. Every other room keeps `depot: false`.
+# - The five seed crates ride on the truck in every convoy room; the record decides which are
+#   still there (a Lost crate never comes back).
+# - The four traveller groups walk behind the truck; a group too far behind when the truck
+#   leaves a link (or reaches the depot) is Left behind for good.
+# - The racket's jobs (a marked shove, the whistle call) and the channels against the truck and
+#   the crates are M38c's: at most one job solo, two in co-op; one whistle call at a time.
+# - Protected breakables (`cluster`) write the property ledgers: the road in every room, the
+#   Cache Hut in the branch.
+#
+# Holds and recovery nodes sit in front of the truck line (lesson AF1); breakables stand at the
+# back edge; nothing that closes stands on an enemy route (lesson AP1).
+arenas:
+  # --- Link 1 · Caravan Camp -----------------------------------------------------------------
+  # The Fee at Dawn: two Pass Touts block the road out of the camp and strike the truck while it
+  # waits; a Whistle Spotter calls one more from Medium. The caravan sets off once the road is
+  # clear.
+  - id: rb-fee-at-dawn
+    name: 'The Fee at Dawn'
+    area: switchback
+    width: 3840
+    heroX: 600
+    road:
+      travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+      depot: false
+    convoy:
+      road: true
+      anchors:
+        - { x: 1100, z: 730, secure: true }
+        - { x: 3300, z: 730, secure: true }
+      legs:
+        - { speed: 1.6, regroup: 900, zone: 600 }
+      start: 120
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 3500, z: 900 }
+    custody:
+      { anchor: { x: 700, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    scenery:
+      items:
+        - { weapon: barley-cake, x: 500, z: 960 }
+        - { weapon: barley-cake, x: 600, z: 960, coop: true }
+        - { weapon: ginger-jujube-tea, x: 2200, z: 960, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 400,
+            z: 700,
+            hw: 70,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 480,
+            cooldown: 420,
+            kits: [passtout],
+            role: passtout,
+          }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 2300, z: 820 }
+          - { kit: passtout, x: 2600, z: 940 }
+          - { kit: whistle, x: 2900, z: 820, minDifficulty: medium }
+          - { kit: passtout, x: 2700, z: 760, coop: true }
+
+  # --- Link 2 · Meltwater Gorge ----------------------------------------------------------------
+  # Scattered Crates: Crate Lifters snatch from the bed and run for the gorge edge; a crate set
+  # down is picked up and loaded again. A Staff Guide covers them.
+  - id: rb-scattered-crates
+    name: 'Scattered Crates'
+    area: switchback
+    width: 4320
+    heroX: 600
+    road:
+      travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+      depot: false
+    convoy:
+      road: true
+      anchors:
+        - { x: 1100, z: 730, secure: true }
+        - { x: 3800, z: 730, secure: true }
+      legs:
+        - { speed: 1.6, regroup: 900, zone: 600 }
+      start: 120
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 4000, z: 900 }
+    custody:
+      { anchor: { x: 700, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    scenery:
+      items:
+        - { weapon: ginger-jujube-tea, x: 1900, z: 960 }
+        - { weapon: walnut-brittle, x: 2000, z: 960, coop: true }
+        - { weapon: barley-cake, x: 3000, z: 960, maxDifficulty: medium }
+      breakables:
+        - {
+            x: 2400,
+            z: 700,
+            hw: 70,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1060,
+            z: 790,
+            tell: 180,
+            start: 300,
+            cooldown: 480,
+            kits: [cratelifter],
+            role: cratelifter,
+          }
+    waves:
+      - enemies:
+          - { kit: cratelifter, x: 2400, z: 820 }
+          - { kit: staffguide, x: 2700, z: 940 }
+          - { kit: cratelifter, x: 3000, z: 820, minDifficulty: hard }
+          - { kit: cratelifter, x: 2900, z: 960, coop: true }
+
+  # Rockfall Detour: rocks across the road stop the truck; three stones are cleared by a work
+  # channel (or the slower way round) while Staff Guides and a Pass Tout press the heroes.
+  - id: rb-rockfall-detour
+    name: 'Rockfall Detour'
+    area: switchback
+    width: 4320
+    heroX: 600
+    road:
+      travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+      depot: false
+    convoy:
+      road: true
+      anchors:
+        - { x: 1100, z: 730, secure: true }
+        - { x: 3800, z: 730, secure: true }
+      legs:
+        - { speed: 1.6, regroup: 900, zone: 600, obstruction: gorge-rocks }
+      start: 120
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 4000, z: 900 }
+    holds:
+      - kind: clear
+        id: gorge-rocks
+        x: 2400
+        z: 860
+        need: 180
+        fallback: { x: 2150, z: 790, need: 300 }
+    custody:
+      { anchor: { x: 700, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    scenery:
+      items:
+        - { weapon: walnut-brittle, x: 1700, z: 960 }
+        - { weapon: caravan-rice-parcel, x: 3100, z: 960, maxDifficulty: hard }
+        - { weapon: caravan-rice-parcel, x: 3200, z: 960, coop: true }
+      breakables:
+        - {
+            x: 3300,
+            z: 700,
+            hw: 70,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 600,
+            cooldown: 480,
+            kits: [staffguide],
+            role: staffguide,
+          }
+    waves:
+      - enemies:
+          - { kit: staffguide, x: 2800, z: 820 }
+          - { kit: passtout, x: 3100, z: 940 }
+          - { kit: staffguide, x: 3300, z: 820, minDifficulty: medium }
+          - { kit: passtout, x: 3000, z: 760, coop: true }
+
+  # The Old Arch Bridge: the caravan crosses the approach to the old bridge; the racket strikes
+  # the truck and snatches, a Whistle Spotter calls help. Two waves.
+  - id: rb-old-arch-bridge
+    name: 'The Old Arch Bridge'
+    area: switchback
+    width: 4320
+    heroX: 600
+    road:
+      travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+      depot: false
+    convoy:
+      road: true
+      anchors:
+        - { x: 1100, z: 730, secure: true }
+        - { x: 3800, z: 730, secure: true }
+      legs:
+        - { speed: 1.6, regroup: 900, zone: 600 }
+      start: 120
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 4000, z: 900 }
+    custody:
+      { anchor: { x: 700, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    scenery:
+      items:
+        - { weapon: barley-cake, x: 1500, z: 960 }
+        - { weapon: ginger-jujube-tea, x: 2600, z: 960, coop: true }
+      breakables:
+        - {
+            x: 2000,
+            z: 700,
+            hw: 70,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 480,
+            cooldown: 480,
+            kits: [passtout, staffguide],
+            role: passtout,
+          }
+        - {
+            target: case,
+            kind: snatch,
+            x: 1060,
+            z: 790,
+            tell: 180,
+            start: 900,
+            cooldown: 600,
+            kits: [cratelifter],
+            role: cratelifter,
+          }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 2500, z: 820 }
+          - { kit: staffguide, x: 2800, z: 940 }
+          - { kit: passtout, x: 2700, z: 760, coop: true }
+        next: 0
+      - enemies:
+          - { kit: cratelifter, x: 3400, z: 820 }
+          - { kit: whistle, x: 3700, z: 900, minDifficulty: medium }
+          - { kit: staffguide, x: 3600, z: 960, coop: true }
+
+  # Optional branch The Returned Fees (Cache Hut): the racket's cache of "fees" in a padlocked
+  # chest. Two guards; then the chest is opened by a work channel and the pouches go back to
+  # Old Tan. The hut is protected property (the Cache Hut ledger). The truck waits on the road.
+  - id: rb-returned-fees
+    name: 'The Returned Fees'
+    area: switchback
+    width: 3360
+    heroX: 600
+    road: { depot: false }
+    holds:
+      - kind: beacon
+        id: cache-chest
+        x: 2300
+        z: 860
+        need: 180
+    custody:
+      { anchor: { x: 700, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    scenery:
+      items:
+        - { weapon: walnut-brittle, x: 900, z: 960 }
+      breakables:
+        - {
+            x: 1800,
+            z: 700,
+            hw: 70,
+            hd: 20,
+            h: 140,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 2800,
+            z: 700,
+            hw: 60,
+            hd: 20,
+            h: 110,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 2,
+          }
+    waves:
+      - enemies:
+          - { kit: staffguide, x: 2200, z: 820 }
+          - { kit: passtout, x: 2500, z: 940 }
+          - { kit: whistle, x: 2700, z: 820, coop: true }
+
+  # --- Link 3 · Lantern Pass -------------------------------------------------------------------
+  # Shelter Ambush: the racket waits at the shelter hut; shoves at the travellers and a snatch.
+  - id: rb-shelter-ambush
+    name: 'Shelter Ambush'
+    area: switchback
+    width: 4320
+    heroX: 600
+    road:
+      travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+      depot: false
+    convoy:
+      road: true
+      anchors:
+        - { x: 1100, z: 730, secure: true }
+        - { x: 3800, z: 730, secure: true }
+      legs:
+        - { speed: 1.6, regroup: 900, zone: 600 }
+      start: 120
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 4000, z: 900 }
+    custody:
+      { anchor: { x: 700, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    scenery:
+      items:
+        - { weapon: caravan-rice-parcel, x: 1500, z: 960 }
+        - { weapon: barley-cake, x: 1600, z: 960, coop: true }
+      breakables:
+        - {
+            x: 2600,
+            z: 700,
+            hw: 70,
+            hd: 20,
+            h: 130,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    objectives:
+      channels:
+        - {
+            target: case,
+            kind: snatch,
+            x: 1060,
+            z: 790,
+            tell: 180,
+            start: 600,
+            cooldown: 600,
+            kits: [cratelifter],
+            role: cratelifter,
+          }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 2300, z: 820 }
+          - { kit: cratelifter, x: 2700, z: 940 }
+          - { kit: staffguide, x: 3000, z: 820, minDifficulty: medium }
+          - { kit: whistle, x: 3300, z: 900, minDifficulty: hard }
+          - { kit: passtout, x: 2900, z: 760, coop: true }
+
+  # Hold the Lantern Post: the last climb to the waystation. The truck drives two legs and parks
+  # at the depot (`depot: true`): every crate on its bed is Delivered; a group too far behind is
+  # Left behind.
+  - id: rb-lantern-post
+    name: 'Hold the Lantern Post'
+    area: switchback
+    width: 5280
+    heroX: 600
+    road:
+      travellers: [group.granny-hu, group.lu-family, group.wen-jia, group.old-kang]
+      depot: true
+    convoy:
+      road: true
+      anchors:
+        - { x: 1100, z: 730, secure: true }
+        - { x: 2900, z: 730, secure: true }
+        - { x: 4800, z: 730, secure: true }
+      legs:
+        - { speed: 1.6, regroup: 900, zone: 600 }
+        - { speed: 1.6, regroup: 900, zone: 600 }
+      start: 120
+      hatch: -40
+      repairs:
+        - { id: wheel, dx: -220, need: 240 }
+      cases: [crate.seed-1, crate.seed-2, crate.seed-3, crate.seed-4, crate.cracked]
+    recovery: { x: 5000, z: 900 }
+    custody:
+      { anchor: { x: 700, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    scenery:
+      items:
+        - { weapon: ginger-jujube-tea, x: 2000, z: 960 }
+        - { weapon: walnut-brittle, x: 3600, z: 960 }
+        - { weapon: caravan-rice-parcel, x: 3700, z: 960, coop: true }
+      breakables:
+        - {
+            x: 3300,
+            z: 700,
+            hw: 60,
+            hd: 20,
+            h: 150,
+            thresholds: [60, 120, 180],
+            property: protected,
+            cluster: 1,
+          }
+    objectives:
+      channels:
+        - {
+            target: vehicle,
+            kind: mallet,
+            x: 1600,
+            z: 790,
+            tell: 180,
+            start: 600,
+            cooldown: 480,
+            kits: [passtout, staffguide],
+            role: passtout,
+          }
+    waves:
+      - enemies:
+          - { kit: passtout, x: 2300, z: 820 }
+          - { kit: staffguide, x: 2600, z: 940 }
+          - { kit: passtout, x: 2500, z: 760, coop: true }
+        next: 0
+      - enemies:
+          - { kit: whistle, x: 4300, z: 820 }
+          - { kit: cratelifter, x: 4500, z: 940, minDifficulty: medium }
+          - { kit: staffguide, x: 4600, z: 820, minDifficulty: extreme }
+          - { kit: staffguide, x: 4400, z: 960, coop: true }
+
+  # The Pass Gate: Ren Qiao, the Pass Keeper. Toll of the Staff with the warned disarm (her
+  # staff lands out of reach and is never a hero's), No Guide Left bare-handed, her restraint,
+  # Chen's check and the Council officer's handoff. No adds.
+  - id: rb-pass-gate
+    name: 'The Pass Gate'
+    area: switchback
+    width: 3840
+    heroX: 600
+    road: { x: 600, z: 760, depot: false }
+    custody:
+      { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: rb-chen, medicHero: chen-yue }
+    scenery:
+      items:
+        - { weapon: caravan-rice-parcel, x: 800, z: 960 }
+        - { weapon: caravan-rice-parcel, x: 900, z: 960, coop: true }
+    waves:
+      - enemies:
+          - { kit: renqiao, x: 2400, z: 820 }
+
+  # --- M38d Academy: Kael's Chosen Road (spec §13) ----------------------------------------------
+  # A training room after the Chronicle's rooms (never a stage beat): two Pass Touts to practise
+  # Kael's Specials and The Chosen Road on. Nobody is hurt; the room grants nothing.
+  - id: rb-drill-chosen-road
+    name: "Drill: Kael's Chosen Road"
+    area: switchback
+    width: 3360
+    heroX: 900
+    food: stage
+    waves:
+      - enemies:
+          - { kit: passtout, x: 1800, z: 820 }
+          - { kit: passtout, x: 2100, z: 940 }

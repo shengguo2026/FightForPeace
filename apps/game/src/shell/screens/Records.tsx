@@ -25,6 +25,8 @@ const EMBLEM_ART: Record<string, string> = {
   'emblem.bridge-sun': 'badge-bridge-sun',
   // M37d: the text-free Survey Triangle emblem (UI-BADGE-SURVEY-TRIANGLE).
   'emblem.survey-triangle': 'badge-survey-triangle',
+  // M38d: the text-free Three Paths emblem (UI-BADGE-THREE-PATHS).
+  'emblem.three-paths': 'badge-three-paths',
 };
 
 /**
@@ -64,6 +66,11 @@ const ACH_ICON: Record<string, readonly [string, number, number, number?, number
   'ach.vanishing-survey.no-false-trail': ['icons-ach-vs-b', 1, 0, 2, 2],
   'ach.vanishing-survey.market-without-harm': ['icons-ach-vs-b', 0, 1, 2, 2],
   'ach.vanishing-survey.last-lift-stopped': ['icons-ach-vs-b', 1, 1, 2, 2],
+  // M38d: The Road Between's four medallions (UI-RB-ACH, 2 x 2).
+  'ach.road-between.clear': ['icons-ach-rb', 0, 0, 2, 2],
+  'ach.road-between.returned-fees': ['icons-ach-rb', 1, 0, 2, 2],
+  'ach.road-between.clean-hands': ['icons-ach-rb', 0, 1, 2, 2],
+  'ach.road-between.three-together': ['icons-ach-rb', 1, 1, 2, 2],
   'ach.academy.seven-courses': ['icons-ach-ac', 0, 0, 2, 2],
   'ach.academy.two-paths': ['icons-ach-ac', 1, 0, 2, 2],
   'ach.academy.every-drill': ['icons-ach-ac', 0, 1, 2, 2],

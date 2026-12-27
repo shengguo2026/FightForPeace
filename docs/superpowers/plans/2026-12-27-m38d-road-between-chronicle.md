@@ -3,6 +3,8 @@
 Roadmap row M38d. Spec §3, §4, §10 to §15; builder review 30 checks 11 and 12. Starts after M38c has merged and Guo
 has started M38d.
 
+**Status:** done (0.38.3, rules `m38d`); acceptance `docs/review/44-road-between-acceptance.md`.
+
 ## Scope
 
 - **The Chronicle** on the stage engine (`stages/roadbetween.yaml`, rooms in `encounters/roadbetween.yaml`): the three

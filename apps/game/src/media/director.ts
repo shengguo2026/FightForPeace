@@ -35,6 +35,9 @@ import {
   VS_ROOM_AREA,
   vanishingSurveyAmbience,
   vanishingSurveyBeatMusic,
+  ROAD_BETWEEN_AMBIENCE,
+  ROAD_BETWEEN_BEAT_LINK,
+  roadBetweenBeatMusic,
   CASSIAN_PHASE_STATES,
   REEDWATER_BEAT_LINES,
   ACADEMY_MENU_MUSIC,
@@ -329,6 +332,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   // M37d: The Vanishing Survey by beat; Ivo's room follows his phase and his custody.
   if (STAGES[run.stage]?.id === 'vanishingsurvey')
     return beat ? vanishingSurveyMusic(c, beat.id) : null;
+  // M38d: The Road Between by link; Ren Qiao's room follows her phase and her custody.
+  if (STAGES[run.stage]?.id === 'roadbetween') return beat ? roadBetweenMusic(c, beat.id) : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;
@@ -442,6 +447,31 @@ export function vanishingSurveyMusic(
   });
 }
 
+/** M38d: *Three Paths, One Road* in a Chronicle run (spec §12). */
+export function roadBetweenMusic(
+  c: MusicContext,
+  beatId: string,
+): { cue: string; state: string } | null {
+  const w = c.world;
+  const boss = w.encounter?.boss;
+  const body = boss ? w.bodies.find((b) => b.id === boss.id) : undefined;
+  const custody =
+    !!boss &&
+    (boss.capture > 0 || body?.state === MoveState.Surrender || (!!body && body.health <= 0));
+  return roadBetweenBeatMusic(beatId, {
+    ...(c.results ? { results: true } : {}),
+    ...(boss && body ? { phase: boss.phase } : {}),
+    custody,
+  });
+}
+
+/** M38d: the Chronicle link of the beat the world is in (null: not a Chronicle run). */
+export function roadBetweenLink(world: World): string | null {
+  const run = world.run;
+  if (!run || STAGES[run.stage]?.id !== 'roadbetween') return null;
+  return ROAD_BETWEEN_BEAT_LINK[STAGES[run.stage]!.beats[run.beat]?.id ?? ''] ?? null;
+}
+
 /** M37d: The Vanishing Survey area of the arena the world is in (null: none). */
 export function vanishingSurveyArea(world: World): string | null {
   const arena = world.encounter ? ARENAS[world.encounter.arena]?.id : undefined;
@@ -522,6 +552,9 @@ export function ambienceFor(c: MusicContext): string | null {
   // M37d: The Vanishing Survey's beds by link.
   const vs = vanishingSurveyArea(c.world);
   if (vs) return vanishingSurveyAmbience(vs);
+  // M38d: The Road Between's beds by link.
+  const rb = roadBetweenLink(c.world);
+  if (rb) return ROAD_BETWEEN_AMBIENCE[rb] ?? null;
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

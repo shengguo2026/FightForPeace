@@ -127,6 +127,15 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['m37d.card.carry', '{action:Interact}'],
     ],
   },
+  // M38d (Road Between §13): the Wayfarer Watch, in the Guide and pause once The Road Between
+  // is open (Stage 6 complete): the three founders' styles, the caravan, the racket, custody.
+  {
+    id: 'wayfarer',
+    cards: [
+      ['m38d.card.crate', '{action:Interact}'],
+      ['m38d.card.road', '{action:Interact}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -168,7 +177,8 @@ export function GuideScreen({ shell }: { shell: Shell }) {
       (c.id !== 'apprehension' || (!!me && stageCompleted(me, 'stage3'))) &&
       (c.id !== 'escort' || (!!me && stageCompleted(me, 'stage5'))) &&
       (c.id !== 'infrastructure' || (!!me && stageOpen(me, 'stage6'))) &&
-      (c.id !== 'survey' || (!!me && stageCompleted(me, 'stage6'))),
+      (c.id !== 'survey' || (!!me && stageCompleted(me, 'stage6'))) &&
+      (c.id !== 'wayfarer' || (!!me && stageCompleted(me, 'stage6'))),
   );
   // Answer the Bell adds the full context once Stage 5 was completed.
   const text = (id: string) =>
