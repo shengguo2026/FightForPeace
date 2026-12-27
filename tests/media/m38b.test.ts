@@ -26,7 +26,8 @@ import manifest from '../../packages/platform/src/assets/manifest.json';
  * mounts in every slot and rider state, and the shell pictures. Their art files never share a
  * name with the Stage 4 enemies' (lesson AQ1).
  */
-type Entry = { url: string; sheet?: { cells: unknown[]; scale?: number } };
+type Cell = { y0: number; foot: number } | null;
+type Entry = { url: string; sheet?: { cells: Cell[]; scale?: number } };
 const assets = (manifest as { assets: Record<string, Entry> }).assets;
 const pub = (url: string) => join(__dirname, '../../apps/game/public', url);
 const reg = new AssetRegistry();
@@ -182,6 +183,46 @@ describe('M38b the founders are drawn from their own sheets', () => {
         }
     });
   }
+
+  test('Guo 2026-12-27: Chen Yue stands at 85-90 % of Mountain; no run is taller than its idle', () => {
+    const drawn = (k: string, c?: number): number => {
+      const e = assets[k]!.sheet!;
+      const hs = e.cells.filter((x): x is NonNullable<Cell> => !!x).map((x) => x.foot - x.y0);
+      const h = c === undefined ? hs.sort((a, b) => a - b)[hs.length >> 1]! : hs[c]!;
+      return h * (e.scale ?? 1);
+    };
+    const mountain = drawn('hero.mountain.sheet.idle', 0);
+    const chen = drawn('hero.chen-yue.sheet.idle', 0) / mountain;
+    expect(chen).toBeGreaterThanOrEqual(0.85);
+    expect(chen).toBeLessThanOrEqual(0.9);
+    for (const id of RB_HEROES)
+      expect(drawn(`hero.${id}.sheet.run`) / drawn(`hero.${id}.sheet.idle`, 0), id).toBeLessThan(
+        0.975,
+      );
+  });
+
+  test('Guo 2026-12-27: holding the handwheel, the normals shove with the wheel', () => {
+    const wheel = WEAPONS.findIndex((w) => w.id === 'handwheel');
+    for (const id of RB_HEROES) {
+      const f = founder(id, wheel);
+      const kit = kitOf(f)!;
+      kit.actions.forEach((a, k) => {
+        if (!['standing', 'aerial', 'low', 'dash', 'ground'].includes(a.category)) return;
+        if (a.context === 'script') return;
+        f.state = MoveState.Attack;
+        f.action = k;
+        for (const t of [0, Math.floor(totalFrames(a) / 2), totalFrames(a) - 1]) {
+          f.stateFrame = t;
+          expect(sheetOf(f), `${id} ${a.id} @${t}`).toBe(`hero.${id}.sheet.handwheel`);
+        }
+      });
+      // The Specials keep their own pictures.
+      const sp = kit.actions.findIndex((a) => a.category === 'special');
+      f.action = sp;
+      f.stateFrame = 0;
+      expect(sheetOf(f)).toMatch(new RegExp(`^hero\\.${id}\\.pose\\.special\\.`));
+    }
+  });
 
   test('101 pictures per founder, each file present under a wayfarer- name (lesson AQ1)', () => {
     for (const id of RB_HEROES) {

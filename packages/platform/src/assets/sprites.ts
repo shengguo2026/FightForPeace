@@ -659,6 +659,21 @@ const FOUNDER_BACK_THROW: Posed = {
   fallback: { sheet: 'sheet.grab-throw', cells: [3, [3], 3] },
 };
 const FOUNDER_TEAM: Posed = { sheet: 'sheet.team-attack', cells: [0, [1, 2, 3], 4] };
+/**
+ * M38b follow-up (Guo 2026-12-27): the handwheel keeps the holder's own Attack graph (spec
+ * §11.1), so a founder's normals drew the empty-handed punch and the wheel vanished. The
+ * founders' HANDWHEEL sheet (0 held at the chest, 1 drawn back, 2 the throw, 3 a hop with
+ * the wheel up, 4 held) shows the strike as a shove: drawn back, pushed out, held; the air
+ * normals hop with it. Specials, Ultimates, grabs and team attacks keep their own poses.
+ */
+const FOUNDERS = new Set(['kael', 'soren', 'chen-yue']);
+const WHEEL_NORMALS: Record<string, readonly [Cells, Cells, Cells]> = {
+  standing: [1, 0, 4],
+  dash: [1, 0, 4],
+  low: [1, 0, 4],
+  ground: [1, 0, 4],
+  aerial: [3, 3, 3],
+};
 const HERO_POSES: Record<string, Record<string, Posed>> = {
   wind: {
     'open-gate-return': { sheet: 'sheet.exact-counter', cells: [1, [2, 3], 5] },
@@ -2235,6 +2250,8 @@ export class SpritePicker {
             (wp.fallback ? s(wp.fallback.sheet, wp.fallback.cells[p]) : null) ??
             this.starter(hero.actions[0]!, p)
           );
+        const wheelCells = wheel && FOUNDERS.has(hero.id) ? WHEEL_NORMALS[a.category] : undefined;
+        if (wheelCells && meta('handwheel')) return s('handwheel', cellAt(wheelCells[p], f, a));
         const authored = HERO_POSES[hero.id]?.[a.id];
         const posed =
           authored && !this.has(`${base}.${authored.sheet}`) ? authored.fallback : authored;

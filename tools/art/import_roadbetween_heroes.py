@@ -40,8 +40,10 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -157,6 +159,51 @@ UPRIGHT = {
                       "vstaff", "waxe", "whook", "bucket")},
 }
 TOLERANCE = 0.03
+# Guo 2026-12-27: a running figure leans and bends, so its median cell stands lower than the
+# idle (Mountain 0.97 of his idle). A run drawn as tall as the idle reads larger than the hero.
+RUN_MAX = 0.97
+# Guo 2026-12-27 (M38b line-up): Chen Yue stood as tall as Mountain; she is drawn at 0.875 of
+# his idle height (Guo: 85 to 90 %). Kael and Soren keep the M38a fit.
+HEIGHT = {"chen-yue": 0.875}
+
+
+# M38b follow-up (Guo 2026-12-27): every sheet made from a Google Flow white-background picture
+# (all weapons with their walks, the hook and rope rescues, the inspection, horse and
+# motorbike) keeps a one-pixel light ring where the white was cut away; in play it reads as a
+# white border around the founder. The clean sheets' outer ring is the dark outline (darkest
+# channel ~20 on average); the Flow sheets' is ~110-150. Those lose the outer ring, and the
+# light, low-chroma pixels of the next ring.
+FRINGE_LIMIT = 80
+
+
+def _outer(op: np.ndarray) -> np.ndarray:
+    inner = op.copy()
+    inner[1:, :] &= op[:-1, :]
+    inner[:-1, :] &= op[1:, :]
+    inner[:, 1:] &= op[:, :-1]
+    inner[:, :-1] &= op[:, 1:]
+    return op & ~inner
+
+
+def defringe(src: Path) -> Path:
+    """`src`, or a temporary copy without the light ring when its outer ring is light."""
+    img = Image.open(src).convert("RGBA")
+    a = np.asarray(img).copy()
+    op = a[..., 3] > 0
+    if op.all():
+        return src
+    lo = a[..., :3].min(axis=2).astype(int)
+    hi = a[..., :3].max(axis=2).astype(int)
+    ring = _outer(op)
+    if not ring.any() or lo[ring].mean() <= FRINGE_LIMIT:
+        return src
+    a[ring, 3] = 0
+    op &= ~ring
+    ring = _outer(op)
+    a[ring & (lo > 170) & ((hi - lo) < 40), 3] = 0
+    tmp = Path(tempfile.mkdtemp()) / src.name
+    Image.fromarray(a, "RGBA").save(tmp)
+    return tmp
 
 
 def upright_ratio(entry: dict, key: str, idle_h: int) -> float | None:
@@ -187,6 +234,9 @@ def import_hero(base: Path, assets: dict, hero: str) -> tuple[list[str], int]:
     folder, prefix = FOUNDERS[hero]
     prov = import_stage2.provenance
     idle = assets[f"hero.{hero}.sheet.idle"]
+    if hero in HEIGHT:
+        idle["sheet"]["scale"] = round(HEIGHT[hero] * MOUNTAIN_IDLE / height(idle, 0), 3)
+        print(f"hero.{hero}.sheet.idle: {HEIGHT[hero]} x Mountain -> scale {idle['sheet']['scale']}")
     scale = idle["sheet"]["scale"]
     idle_h = height(idle, 0)
     missing: list[str] = []
@@ -201,14 +251,16 @@ def import_hero(base: Path, assets: dict, hero: str) -> tuple[list[str], int]:
                 missing.append(f"{prefix}-{suffix}")
             continue  # follow-ups, counter, grabs and team attacks: drawn from shared sheets
         name = f"wayfarer-{hero}-{key.rsplit('.', 1)[1]}"
-        e = import_art.convert(p, name)
+        e = import_art.convert(defringe(p), name)
         e["sheet"]["scale"] = scale
         # Lesson AL3: the idle's scale, refitted only when an upright cell is drawn larger than
         # the idle by more than 3 %. A shorter ready stance is a bent-knee pose (lance, hammer)
         # and keeps the scale; the line-up shows each.
-        r = upright_ratio(e, key.rsplit(".", 1)[1], idle_h) if ".sheet." in key else None
-        if r is not None and r > 1 + TOLERANCE:
-            e["sheet"]["scale"] = round(scale / r, 3)
+        short = key.rsplit(".", 1)[1]
+        r = upright_ratio(e, short, idle_h) if ".sheet." in key else None
+        goal = RUN_MAX if short == "run" else 1.0
+        if r is not None and r > goal + (0 if short == "run" else TOLERANCE):
+            e["sheet"]["scale"] = round(scale * goal / r, 3)
             print(f"{key}: upright {r:.3f} x idle -> refit {e['sheet']['scale']}")
         assets[key] = prov(e, f"{folder}/{p.name}")
         count += 1
@@ -220,7 +272,7 @@ def import_hero(base: Path, assets: dict, hero: str) -> tuple[list[str], int]:
                 continue
             key = f"{family}-{m.lower()}"
             assets[f"hero.{hero}.sheet.{key}"] = prov(
-                import_stage2.grid_sheet(base / rel, f"wayfarer-{hero}-{key}", 2, 2, False), rel, edits="75 %"
+                import_stage2.grid_sheet(defringe(base / rel), f"wayfarer-{hero}-{key}", 2, 2, False), rel, edits="75 %"
             )
             count += 1
     # Shell pictures: the hero-select render and the expressions (the portrait is M38a's).
