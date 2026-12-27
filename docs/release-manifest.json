@@ -1,10 +1,10 @@
 {
-  "game": "0.38.4",
+  "game": "0.38.3",
   "release": "Release 2: Stages 1-5, Storm over Qinglan, No Escape at Reedwater and The Medicine Road",
-  "rulesVersion": "m38e",
+  "rulesVersion": "m38d",
   "stateFormat": 19,
   "netProtocol": 4,
-  "rulesHash": 3238311320,
+  "rulesHash": 4062442352,
   "contentHash": 2479226006,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
@@ -23,7 +23,7 @@
     "hero-river": 67631299,
     "hero-wind": 605377991,
     "marek-river-fire": 3965896800,
-    "medicine-road-mission": 3858428709,
+    "medicine-road-mission": 1602784829,
     "pair-mountain-fire": 4142909974,
     "pair-mountain-river": 1387271932,
     "pair-mountain-wind": 891976630,
@@ -38,7 +38,7 @@
     "stage-rescue": 1936984782,
     "stage2-journey": 2742343020,
     "stage3-journey": 2481113996,
-    "stage4-journey": 2611234625,
+    "stage4-journey": 991258622,
     "stage5-journey": 730404845,
     "walk-square": 111278467,
     "weapons-environment": 4043799673
