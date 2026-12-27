@@ -349,6 +349,8 @@ SIZE_FIX: dict[str, float] = {
     "enemy.rovan.sheet.saber": 0.904,
     "enemy.rovan.sheet.walk": 0.965,
     "enemy.rovan.sheet.withdraw": 0.938,
+    # Guo 2026-12-27: the empty-handed run, drawn at the armed run's size (heights 0.98-1.04 x).
+    "enemy.rovan.sheet.withdraw-empty": 0.938,
     "enemy.rovan.sheet.laststand-a": 0.881,
     "enemy.rovan.sheet.laststand-b": 0.904,
 }

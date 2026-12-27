@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 4,
   "rulesHash": 1645743550,
-  "contentHash": 3227834359,
+  "contentHash": 3044125443,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-courses": 1542080906,
@@ -825,6 +825,7 @@
     "enemy.rovan.sheet.saber-walk": "enemies/rovan/ENM-ROVAN-SABER-WALK.png",
     "enemy.rovan.sheet.walk": "enemies/rovan/ENM-ROVAN-WALK.png",
     "enemy.rovan.sheet.withdraw": "enemies/rovan/ENM-ROVAN-WITHDRAW.png",
+    "enemy.rovan.sheet.withdraw-empty": "enemies/rovan/ENM-ROVAN-WITHDRAW-EMPTY.png",
     "enemy.saboteur.sheet.flee": "enemies/saboteur/ENM-SABOTEUR-FLEE.png",
     "enemy.saboteur.sheet.walk": "enemies/saboteur/ENM-SABOTEUR-WALK.png",
     "enemy.salvbrawler.sheet.attack": "enemies/salvbrawler/ENM-SALVBRWL-ATTACK.png",

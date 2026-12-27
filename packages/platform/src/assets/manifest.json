@@ -29277,6 +29277,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.rovan.sheet.withdraw-empty": {
+      "url": "art/rovan-withdraw-empty.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 55,
+            "y0": 53,
+            "x1": 326,
+            "foot": 356
+          },
+          {
+            "x0": 62,
+            "y0": 47,
+            "x1": 321,
+            "foot": 356
+          },
+          {
+            "x0": 42,
+            "y0": 27,
+            "x1": 342,
+            "foot": 310
+          },
+          {
+            "x0": 57,
+            "y0": 54,
+            "x1": 327,
+            "foot": 357
+          },
+          {
+            "x0": 58,
+            "y0": 37,
+            "x1": 327,
+            "foot": 357
+          },
+          {
+            "x0": 34,
+            "y0": 28,
+            "x1": 348,
+            "foot": 275
+          }
+        ],
+        "scale": 0.938
+      },
+      "provenance": {
+        "source": "enemies/rovan/ENM-ROVAN-WITHDRAW-EMPTY.png",
+        "tool": "Codex image generation"
+      }
+    },
     "enemy.runner.sheet.air": {
       "url": "art/runner-air.webp",
       "sheet": {
