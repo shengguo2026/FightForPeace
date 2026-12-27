@@ -4321,3 +4321,5 @@ Write down any room where the bot-free run got stuck, any exit line that stayed 
 
 1. In *The Fee at Dawn* (or *M38 Lab: The Truck Repaired and Escorted*), let the truck drive: the four traveller groups walk behind it with moving legs, without flashing between walking and standing pictures.
 2. When the truck stops at a stop or at the rocks, the groups stop with it and stand after a moment.
+3. Start *The Road Between* solo as Søren. Halfway, let Player 2 join with Numpad 4: Player 2 gets Kael or Chen Yue, never a second Søren. The same holds for any stage with a fixed hero list.
+4. Museum → Music: *The First Contract*, *The Old Pass*, *The Pass Keeper* and *Nothing Taken* show their names (no `museum.music…` keys), and the two Road Between films play from Museum → Cinema.

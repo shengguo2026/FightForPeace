@@ -200,10 +200,24 @@ export function stageHeroes(stage: number): readonly string[] {
   return def.roster.length > 0 ? [...def.roster, ...def.guests] : [];
 }
 
-/** The hero a player gets on a stage: their pick if the stage allows it, else a roster hero. */
-export function stageHero(stage: number, slot: number, pick: string): string {
+/**
+ * The hero a player gets on a stage: their pick if the stage allows it, else a roster hero.
+ * M38d (Guo 2026-12-27): never a hero another player already has (`taken`), so a partner who
+ * joins a locked-roster stage gets the next free roster hero, not Player 1's.
+ */
+export function stageHero(
+  stage: number,
+  slot: number,
+  pick: string,
+  taken: readonly string[] = [],
+): string {
   const allowed = stageHeroes(stage);
-  if (allowed.length === 0 || allowed.includes(pick)) return pick;
+  if (allowed.length === 0) return pick;
+  if (allowed.includes(pick) && !taken.includes(pick)) return pick;
+  for (let i = 0; i < allowed.length; i += 1) {
+    const id = allowed[(slot + i) % allowed.length]!;
+    if (!taken.includes(id)) return id;
+  }
   return allowed[slot % allowed.length]!;
 }
 

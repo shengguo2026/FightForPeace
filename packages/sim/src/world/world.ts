@@ -415,10 +415,12 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
   const facing = options.facing ?? [];
   const p1 = HERO_SPAWN[0]!;
   const stage = options.stage !== undefined ? stageIndex(options.stage) : -1;
-  const heroes = [0, 1].map((i) => {
+  const ids: string[] = [];
+  for (const i of [0, 1]) {
     const pick = options.heroes?.[i] ?? DEFAULT_HEROES[i]!;
-    return heroIndex(stage >= 0 && !options.remix ? stageHero(stage, i, pick) : pick);
-  });
+    ids.push(stage >= 0 && !options.remix ? stageHero(stage, i, pick, ids) : pick);
+  }
+  const heroes = ids.map((id) => heroIndex(id));
   const playerLoadout = heroes.map((h, slot) => {
     const loadout = defaultLoadout(kitOf({ team: 'hero', hero: h }));
     for (const c of options.loadouts?.[slot] ?? []) applyChange(loadout, h, c);
@@ -615,7 +617,10 @@ export function setFacingMode(world: World, slot: number, mode: FacingMode): voi
 export function setHero(world: World, slot: number, id: string): void {
   // A stage with a locked roster keeps its heroes.
   // M32c: a Remix run takes any unique heroes.
-  if (world.run && !world.run.remix && stageHero(world.run.stage, slot, id) !== id) return;
+  if (world.run && !world.run.remix) {
+    const taken = world.playerHero.flatMap((h, i) => (i !== slot ? [HEROES[h]?.id ?? ''] : []));
+    if (stageHero(world.run.stage, slot, id, taken) !== id) return;
+  }
   const hero = heroIndex(id);
   if (world.playerHero[slot] === hero) return;
   world.playerHero[slot] = hero;

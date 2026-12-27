@@ -289,3 +289,15 @@ describe('M38d acceptance: three solo founders, three pairs, five difficulties (
       expect(stageResults(w)!.journey!.road!.valid).toBe(true);
     }, 600_000);
 });
+
+describe('M38d · a joining partner never gets Player 1’s hero (Guo 2026-12-27)', () => {
+  test('a solo Søren start gives the partner seat another roster hero', () => {
+    const w = createWorld(38, { stage: 'roadbetween', heroes: ['soren', 'mountain'] });
+    expect(w.playerHero[0]).not.toBe(w.playerHero[1]);
+    const idle: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
+    step(w, [idle, idle]);
+    const heroes = w.bodies.filter((b) => b.team === 'hero');
+    expect(heroes).toHaveLength(2);
+    expect(heroes[0]!.hero).not.toBe(heroes[1]!.hero);
+  });
+});
