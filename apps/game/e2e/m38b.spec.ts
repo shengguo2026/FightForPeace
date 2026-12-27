@@ -37,6 +37,8 @@ for (const [id, name, ultimate] of FOUNDERS)
       .evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
     expect(options).toEqual(expect.arrayContaining(['kael', 'soren', 'chen-yue']));
     await page.getByTestId('set-hero-p1').selectOption(id);
+    // As in m2.spec: the switch shows in the Lab panel before the settings close.
+    await expect(page.getByTestId('lab-p1-hero')).toContainText(name);
     await page.keyboard.press('F2');
     await page.evaluate(() => window.__ffp!.startArena(null, 'medium'));
     await frames(page, 20);
