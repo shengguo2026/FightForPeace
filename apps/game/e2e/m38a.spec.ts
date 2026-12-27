@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test';
 
 /**
  * M38a *The Road Between* frame in the browser: the Hub's Chronicle page loops RB-F01 over the
- * key art and cannot launch yet (M38d installs the Chronicle); the Lab's *Road Between* panel
+ * key art and, since M38d, launches the Chronicle; the Lab's *Road Between* panel
  * plays both still sequences to the end with tap to advance and skip, and opens the briefing
  * with its drawn labels. The headless parts are packages/sim/test/m38a.test.ts and
  * tests/media/m38a.test.ts.
  */
 test.describe.configure({ timeout: 180_000 });
 
-test('the Chronicle page loops RB-F01 and cannot launch yet', async ({ page }) => {
+test('the Chronicle page loops RB-F01 and launches (M38d)', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/?hublab=all');
@@ -18,7 +18,7 @@ test('the Chronicle page loops RB-F01 and cannot launch yet', async ({ page }) =
   await page.getByTestId('hub-entry-chronicle.road-between').click();
   await expect(page.getByTestId('mission-card')).toBeVisible();
   await expect(page.getByTestId('rb-f01-loop')).toHaveCount(1);
-  await expect(page.getByTestId('card-play-solo')).toBeDisabled();
+  await expect(page.getByTestId('card-play-solo')).toBeEnabled();
   await page.screenshot({ path: 'test-results/m38a-chronicle.png' });
   expect(errors).toEqual([]);
 });

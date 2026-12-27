@@ -25,6 +25,7 @@ import { stage3BotInput } from '../../packages/sim/test/stage3Bot';
 import { GreenhouseBot, runBots } from '../../packages/sim/test/greenhouseBot';
 import { reedwaterBotInput } from '../../packages/sim/test/reedwaterBot';
 import { medicineBotInput } from '../../packages/sim/test/medicineBot';
+import { roadBotInput } from '../../packages/sim/test/roadBot';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
 type Act = keyof typeof ActionBit;
@@ -1051,6 +1052,23 @@ export const medicineScript: ReplayScript = {
   frames: journey(34, medicineOptions, (w, s) => medicineBotInput(w, s, { branches: true }), 2),
 };
 
+/**
+ * M38d *The Road Between* with Kael and Chen Yue (Easy), from the start: The Fee at Dawn in the
+ * Caravan Camp and the Scattered Crates in the gorge (the truck, the crates, the travellers and
+ * the racket), into the Rockfall Detour.
+ */
+const roadOptions: WorldOptions = {
+  stage: 'roadbetween',
+  heroes: ['kael', 'chen-yue'],
+  difficulty: 'easy',
+};
+export const roadScript: ReplayScript = {
+  name: 'road-between-chronicle',
+  seed: 38,
+  options: roadOptions,
+  frames: journey(38, roadOptions, (w, s) => roadBotInput(w, s, { branches: true }), 2),
+};
+
 export const SCRIPTS = [
   walkSquare,
   dashJump,
@@ -1075,6 +1093,7 @@ export const SCRIPTS = [
   stage5Script,
   reedwaterScript,
   medicineScript,
+  roadScript,
 ];
 
 export type { ReplayLog };

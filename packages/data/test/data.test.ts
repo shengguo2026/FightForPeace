@@ -853,7 +853,19 @@ describe('M26 missions.yaml', () => {
   const source = readFileSync(join(__dirname, '../missions/missions.yaml'), 'utf8');
   // M32c: the Stage 5 packages name the historical heroes and launch stage5.
   // M33b: Reedwater's pool names the guest Lin Lan.
-  const heroes = ['mountain', 'river', 'wind', 'fire', 'young-sheng-guo', 'liang-zhen', 'lin-lan'];
+  // M38d: the Road Between Chronicle names the three Wayfarer Watch founders.
+  const heroes = [
+    'mountain',
+    'river',
+    'wind',
+    'fire',
+    'young-sheng-guo',
+    'liang-zhen',
+    'lin-lan',
+    'kael',
+    'soren',
+    'chen-yue',
+  ];
   const arenas = ['lab-m25-objectives'];
   // M30: Storm over Qinglan launches its stage file.
   const stages = [
@@ -866,6 +878,8 @@ describe('M26 missions.yaml', () => {
     'medicineroad',
     // M37d: The Vanishing Survey launches its stage file.
     'vanishingsurvey',
+    // M38d: The Road Between launches its stage file.
+    'roadbetween',
   ];
   const ok = () =>
     loadMissions(source, ['stage1', 'stage2'], heroes, arenas, 'missions.yaml', stages);

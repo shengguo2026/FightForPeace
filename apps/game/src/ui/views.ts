@@ -1619,7 +1619,8 @@ function stage2Lines(r: StageResults): string[] {
     r.stage === 'reedwater' ||
     r.stage === 'medicineroad' ||
     r.stage === 'stage6' ||
-    r.stage === 'vanishingsurvey'
+    r.stage === 'vanishingsurvey' ||
+    r.stage === 'roadbetween'
   )
     return [];
   if (r.journey && r.stage === 'storm') return stormLines(r);
