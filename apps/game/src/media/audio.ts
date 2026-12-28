@@ -17,6 +17,7 @@ import {
   STAGE6_MUSIC,
   VANISHING_SURVEY_MUSIC,
   ROAD_BETWEEN_MUSIC,
+  STAGE7_MUSIC,
 } from '@ffp/platform';
 import { synthAmbience, synthMusic, synthSfx } from './synth';
 
@@ -55,6 +56,7 @@ export class AudioEngine {
     ...STAGE6_MUSIC,
     ...VANISHING_SURVEY_MUSIC,
     ...ROAD_BETWEEN_MUSIC,
+    ...STAGE7_MUSIC,
   ]);
   readonly mixer = new SfxMixer();
   private ctx: AudioContext | null = null;

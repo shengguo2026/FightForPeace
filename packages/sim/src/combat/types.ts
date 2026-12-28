@@ -1499,7 +1499,11 @@ export interface GradeCategoryDef {
     // M38d (The Road Between §10)
     | 'caravan'
     | 'travellers'
-    | 'conduct';
+    | 'conduct'
+    // M39a (Stage 7 §16): Evidence, Witnesses, Property (M39e measures them on the record).
+    | 'evidence'
+    | 'witnesses'
+    | 'property';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -2461,6 +2465,50 @@ export interface RoadBetweenDef {
     conduct: { custody: number; fled: number; disarm: number; property: number };
     propertyBands: { disturbed: number; damaged: number };
     timePar: readonly number[];
+    caps: readonly { id: string; fact: string; min: number; rank: string }[];
+    branchPoints: number;
+  };
+}
+
+/**
+ * M39a (Stage 7 spec §5–§16, §25; review 32 reading a): the Hidden Ledger record's ids in encoded
+ * order, who may write each change, and the grade's numbers (packages/data/missions/
+ * hiddenledger.yaml).
+ */
+export interface HiddenLedgerDef {
+  links: readonly string[];
+  ledgers: readonly string[];
+  /** The mandatory groups first, then the supplemental group. */
+  groups: readonly string[];
+  mandatoryGroups: number;
+  property: readonly string[];
+  robot: readonly {
+    id: string;
+    encounter: string;
+    effects: readonly ('cover' | 'interference' | 'delay')[];
+  }[];
+  gates: readonly string[];
+  nodes: readonly string[];
+  /** Each branch's authored steps after Accepted; the last is `rejoined`. */
+  branches: readonly { id: string; steps: readonly string[] }[];
+  purge: readonly string[];
+  authority: Readonly<Record<string, readonly string[]>>;
+  grade: {
+    ranks: readonly number[];
+    categories: readonly { id: string; weight: number }[];
+    /** Points per ledger by integrity (Preserved, Reconstructed, Essential Core). */
+    ledger: readonly number[];
+    nodes: number;
+    custody: number;
+    /** Points per mandatory group by condition (Protected, Disrupted, Emergency Extracted). */
+    group: readonly number[];
+    firstRoutes: number;
+    combat: { custody: number; fled: number; mastery: number };
+    /** A property ledger's share (Protected, Disturbed, Damaged). */
+    property: readonly number[];
+    propertyBands: { disturbed: number; damaged: number };
+    timePar: readonly number[];
+    nodeIncident: number;
     caps: readonly { id: string; fact: string; min: number; rank: string }[];
     branchPoints: number;
   };

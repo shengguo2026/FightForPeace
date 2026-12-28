@@ -141,7 +141,7 @@ function tag(w: World, i: number): void {
 
 describe('M37b data and registry', () => {
   test('rules m37b; six Lab rooms appended after Stage 6', () => {
-    expect(RULES_VERSION).toBe('m38d-rider');
+    expect(RULES_VERSION).toBe('m39a');
     const ids = ARENAS.map((a) => a.id);
     const first = ids.indexOf('lab-m37-depot');
     expect(first).toBeGreaterThan(ids.indexOf('lab-m36-property'));

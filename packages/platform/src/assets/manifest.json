@@ -5526,6 +5526,21 @@
         "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
       }
     },
+    "cine.stage7.title-loop": {
+      "url": "media/cine/s7-title-loop.mp4",
+      "video": {
+        "mp4": "media/cine/s7-title-loop.mp4",
+        "ms": 7958,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/stage7/S7-F01-forum-dawn-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+      }
+    },
     "cine.storm.w01": {
       "url": "media/cine/sq-w01.mp4",
       "video": {
@@ -11739,6 +11754,58 @@
         ]
       }
     },
+    "enemy.cntrcpt.sheet.idle": {
+      "url": "art/cntrcpt-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 53,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 53,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 53,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 51,
+            "x1": 245,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/cntrcpt/ENM-CNTRCPT-IDLE.png",
+        "tool": "Google Flow"
+      }
+    },
     "enemy.commander.sheet.attack-a": {
       "url": "art/commander-attack-a.webp",
       "sheet": {
@@ -12817,6 +12884,47 @@
         "edits": "light outer ring dropped by Claude"
       }
     },
+    "enemy.credcourier.sheet.ride": {
+      "url": "art/credcourier-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 0,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 0,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 0,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 0,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "enemies/credcourier/ENM-CREDCOUR-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "75 %"
+      }
+    },
     "enemy.decoycarrier.sheet.carry": {
       "url": "art/decoycarrier-carry.webp",
       "sheet": {
@@ -13179,6 +13287,58 @@
       "provenance": {
         "source": "enemies/decoycarrier/ENM-DECOYCAR-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.disabler.sheet.idle": {
+      "url": "art/disabler-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 53,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 57,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 53,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 53,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 53,
+            "x1": 246,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/disabler/ENM-DISABLER-IDLE.png",
+        "tool": "Google Flow"
       }
     },
     "enemy.enforcer.sheet.armor": {
@@ -14161,6 +14321,110 @@
       "provenance": {
         "source": "enemies/eqguard/ENM-EQGUARD-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.eraser.sheet.idle": {
+      "url": "art/eraser-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 148,
+            "y0": 53,
+            "x1": 235,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 53,
+            "x1": 248,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 53,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 57,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 56,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 148,
+            "y0": 53,
+            "x1": 235,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/eraser/ENM-ERASER-IDLE.png",
+        "tool": "Google Flow"
+      }
+    },
+    "enemy.escort.sheet.idle": {
+      "url": "art/escort-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 131,
+            "y0": 50,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 77,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 56,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 53,
+            "x1": 256,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 54,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 53,
+            "x1": 258,
+            "foot": 354
+          }
+        ],
+        "scale": 0.974
+      },
+      "provenance": {
+        "source": "enemies/escort/ENM-ESCORT-IDLE.png",
+        "tool": "Google Flow"
       }
     },
     "enemy.ferryfeint.sheet.attack": {
@@ -16210,6 +16474,58 @@
       "provenance": {
         "source": "enemies/glassrunner/ENM-GLASSRUNNER-RUN_v2.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.grabber.sheet.idle": {
+      "url": "art/grabber-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 144,
+            "y0": 51,
+            "x1": 240,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 80,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 53,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 54,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 61,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 242,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/grabber/ENM-GRABBER-IDLE.png",
+        "tool": "Google Flow"
       }
     },
     "enemy.grappler.sheet.counter": {
@@ -31101,6 +31417,58 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.silas.sheet.idle": {
+      "url": "art/silas-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 123,
+            "y0": 54,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 69,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 66,
+            "x1": 284,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 52,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 55,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 52,
+            "x1": 261,
+            "foot": 354
+          }
+        ],
+        "scale": 1.047
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-IDLE.png",
+        "tool": "Google Flow"
+      }
+    },
     "enemy.snatcher.sheet.carry": {
       "url": "art/snatcher-carry.webp",
       "sheet": {
@@ -32845,6 +33213,58 @@
       "provenance": {
         "source": "enemies/striker/ENM-STRIKER-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.suppressor.sheet.idle": {
+      "url": "art/suppressor-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 144,
+            "y0": 51,
+            "x1": 239,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 54,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 134,
+            "y0": 54,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 51,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 54,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 145,
+            "y0": 51,
+            "x1": 239,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-IDLE.png",
+        "tool": "Google Flow"
       }
     },
     "enemy.tollenforcer.sheet.attack": {
@@ -66326,6 +66746,47 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.s3.sheet.cbike-ride": {
+      "url": "art/mountain-s3-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 4,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "75 %"
+      }
+    },
     "hero.mountain.s3.sheet.dash": {
       "url": "art/mountain-s3-dash.webp",
       "sheet": {
@@ -99479,6 +99940,237 @@
         "edits": "whole bars at 133 BPM from the onset at 176.924 s, under 3 s, faded; +2.3 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.stage7.converging-testimony.intro": {
+      "url": "media/music/s7-converging-testimony-intro.mp3",
+      "audio": {
+        "ms": 30000
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 30 s, faded out over 3 s; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.converging-testimony.office": {
+      "url": "media/music/s7-converging-testimony-office.mp3",
+      "audio": {
+        "ms": 50515
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 68.719 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.converging-testimony.title": {
+      "url": "media/music/s7-converging-testimony-title.mp3",
+      "audio": {
+        "ms": 25263
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 13.444 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.ledger-lines.freight-under-seal": {
+      "url": "media/music/s7-ledger-lines-freight-under-seal.mp3",
+      "audio": {
+        "ms": 66781
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 150.454 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.ledger-lines.locked-offices": {
+      "url": "media/music/s7-ledger-lines-locked-offices.mp3",
+      "audio": {
+        "ms": 66781
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 52.373 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.name-behind.coda": {
+      "url": "media/music/s7-name-behind-coda.mp3",
+      "audio": {
+        "ms": 207000
+      },
+      "provenance": {
+        "source": "music/stage7/05_The Name behind the Ledger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 207 s, faded out over 3 s; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.name-behind.ending": {
+      "url": "media/music/s7-name-behind-ending.mp3",
+      "audio": {
+        "ms": 27492
+      },
+      "provenance": {
+        "source": "music/stage7/05_The Name behind the Ledger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 178.0 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.public-face.public-face": {
+      "url": "media/music/s7-public-face-public-face.mp3",
+      "audio": {
+        "ms": 64006
+      },
+      "provenance": {
+        "source": "music/stage7/03_The Public Face_Three Keys Aligned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 12.051 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.public-face.three-keys": {
+      "url": "media/music/s7-public-face-three-keys.mp3",
+      "audio": {
+        "ms": 64006
+      },
+      "provenance": {
+        "source": "music/stage7/03_The Public Face_Three Keys Aligned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 142.048 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.authenticated": {
+      "url": "media/music/s7-sting-authenticated.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage7/03_The Public Face_Three Keys Aligned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 156.038 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.branch": {
+      "url": "media/music/s7-sting-branch.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage7/05_The Name behind the Ledger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 70 BPM from the onset at 122.764 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.checkpoint": {
+      "url": "media/music/s7-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 76 BPM from the onset at 64.749 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.cleared": {
+      "url": "media/music/s7-sting-cleared.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 80.538 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.gate": {
+      "url": "media/music/s7-sting-gate.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 209.665 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.phase": {
+      "url": "media/music/s7-sting-phase.mp3",
+      "audio": {
+        "ms": 1765
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 136 BPM from the onset at 105.07 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.rank": {
+      "url": "media/music/s7-sting-rank.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage7/05_The Name behind the Ledger.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 70 BPM from the onset at 150.187 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.record-secured": {
+      "url": "media/music/s7-sting-record-secured.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 123.577 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.resolve": {
+      "url": "media/music/s7-sting-resolve.mp3",
+      "audio": {
+        "ms": 1765
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 136 BPM from the onset at 232.095 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.robot": {
+      "url": "media/music/s7-sting-robot.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage7/03_The Public Face_Three Keys Aligned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 46.544 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.route": {
+      "url": "media/music/s7-sting-route.mp3",
+      "audio": {
+        "ms": 2087
+      },
+      "provenance": {
+        "source": "music/stage7/02_Locked Offices_Freight under Seal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 115 BPM from the onset at 182.799 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.sting.witnesses": {
+      "url": "media/music/s7-sting-witnesses.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage7/01_Converging Testimony.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 76 BPM from the onset at 101.866 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.storm.guide-them-home.danger": {
       "url": "media/music/sq-guide-them-home-danger.mp3",
       "audio": {
@@ -111788,6 +112480,48 @@
         "edits": "keyed and fitted by Claude; 75 %"
       }
     },
+    "robot.wenshou.drive": {
+      "url": "art/wenshou-drive.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 153,
+            "y0": 184,
+            "x1": 422,
+            "foot": 354
+          },
+          {
+            "x0": 151,
+            "y0": 182,
+            "x1": 424,
+            "foot": 354
+          },
+          {
+            "x0": 154,
+            "y0": 184,
+            "x1": 422,
+            "foot": 354
+          },
+          {
+            "x0": 148,
+            "y0": 184,
+            "x1": 428,
+            "foot": 354
+          }
+        ],
+        "w": 576,
+        "scale": 1.057
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S7-ROBOT-DRIVE.png",
+        "tool": "Google Flow",
+        "edits": "75 %"
+      }
+    },
     "story.academy.f01-start": {
       "url": "art/shell/ac-f01-start.webp",
       "provenance": {
@@ -113690,6 +114424,224 @@
       "url": "art/shell/s6-title-loop.webp",
       "provenance": {
         "source": "story/stage6/S6-F01-bridge-dawn-title-loop-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.brief": {
+      "url": "art/shell/s7-brief.webp",
+      "provenance": {
+        "source": "story/stage7/S7-BRIEF-forward-office-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct01": {
+      "url": "art/shell/s7-ct01.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT01-records-locked-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct01-end": {
+      "url": "art/shell/s7-ct01-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT01-records-locked-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct02": {
+      "url": "art/shell/s7-ct02.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT02-freight-diverted-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct02-end": {
+      "url": "art/shell/s7-ct02-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT02-freight-diverted-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct03": {
+      "url": "art/shell/s7-ct03.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT03-tomas-arrives-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct03-end": {
+      "url": "art/shell/s7-ct03-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT03-tomas-arrives-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct04": {
+      "url": "art/shell/s7-ct04.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT04-witness-calls-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.ct04-end": {
+      "url": "art/shell/s7-ct04-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-CT04-witness-calls-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i01": {
+      "url": "art/shell/s7-i01.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I01-three-keys-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i02": {
+      "url": "art/shell/s7-i02.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I02-nothing-erased-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i03": {
+      "url": "art/shell/s7-i03.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I03-reconstructed-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i04": {
+      "url": "art/shell/s7-i04.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I04-every-voice-safe-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i05": {
+      "url": "art/shell/s7-i05.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I05-emergency-exit-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i06": {
+      "url": "art/shell/s7-i06.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I06-voices-behind-the-door-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i07": {
+      "url": "art/shell/s7-i07.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I07-routes-of-the-forgotten-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.i08": {
+      "url": "art/shell/s7-i08.webp",
+      "provenance": {
+        "source": "story/stage7/S7-I08-supplemental-sealed-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.menu-bg": {
+      "url": "art/shell/menu-bg-s7.webp",
+      "provenance": {
+        "source": "story/stage7/S7-F01-forum-dawn-title-loop-start-v1.png",
+        "tool": "Google Flow",
+        "edits": "the S7-F01 start still as the Stage 7 menu picture until the B12 key art (M39e)"
+      }
+    },
+    "story.stage7.nb01": {
+      "url": "art/shell/s7-nb01.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB01-silas-custody-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb01-end": {
+      "url": "art/shell/s7-nb01-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB01-silas-custody-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb02": {
+      "url": "art/shell/s7-nb02.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB02-proof-secured-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb02-end": {
+      "url": "art/shell/s7-nb02-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB02-proof-secured-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb03": {
+      "url": "art/shell/s7-nb03.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB03-tomas-statement-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb03-end": {
+      "url": "art/shell/s7-nb03-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB03-tomas-statement-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb04": {
+      "url": "art/shell/s7-nb04.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB04-kael-own-road-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb04-end": {
+      "url": "art/shell/s7-nb04-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB04-kael-own-road-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb05": {
+      "url": "art/shell/s7-nb05.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB05-xu-lian-notice-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb05-end": {
+      "url": "art/shell/s7-nb05-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB05-xu-lian-notice-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb06": {
+      "url": "art/shell/s7-nb06.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB06-preparing-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.nb06-end": {
+      "url": "art/shell/s7-nb06-end.webp",
+      "provenance": {
+        "source": "story/stage7/S7-NB06-preparing-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.title-loop": {
+      "url": "art/shell/s7-title-loop.webp",
+      "provenance": {
+        "source": "story/stage7/S7-F01-forum-dawn-title-loop-start-v1.png",
         "tool": "Google Flow"
       }
     },

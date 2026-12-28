@@ -4,7 +4,8 @@
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
 // packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml,
-// packages/data/missions/vanishingsurvey.yaml and packages/data/missions/roadbetween.yaml.
+// packages/data/missions/vanishingsurvey.yaml, packages/data/missions/roadbetween.yaml and
+// packages/data/missions/hiddenledger.yaml.
 // Do not edit by hand:
 // change the YAML and run `pnpm gen:heroes`.
 import type {
@@ -14,6 +15,7 @@ import type {
   EnemyProfile,
   GreenhouseDef,
   HeroDef,
+  HiddenLedgerDef,
   MedicineRoadDef,
   MissionsDef,
   MountedDef,
@@ -164212,6 +164214,114 @@ export const STAGE_DATA: readonly StageDef[] = [
     "notApplicable": [
       "STEADYRIDE"
     ]
+  },
+  {
+    "id": "stage7",
+    "name": "The Hidden Ledger",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "mountain",
+      "river",
+      "wind",
+      "fire",
+      "kael"
+    ],
+    "guests": [],
+    "timePar": [
+      2460,
+      3000,
+      3360
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "evidence",
+          "measure": "evidence",
+          "weight": 35,
+          "allowance": 3
+        },
+        {
+          "id": "witnesses",
+          "measure": "witnesses",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "combat",
+          "measure": "combat",
+          "weight": 20,
+          "allowance": 3
+        },
+        {
+          "id": "property",
+          "measure": "property",
+          "weight": 10,
+          "allowance": 3
+        },
+        {
+          "id": "efficiency",
+          "measure": "efficiency",
+          "weight": 10,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": []
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 2500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [],
+    "epilogue": [],
+    "status": "planned"
   }
 ];
 
@@ -171454,6 +171564,22 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "menuBg": "menu-bg-s6",
         "music": {
           "cue": "mus.stage6.renewal-in-motion",
+          "state": "title"
+        }
+      }
+    },
+    {
+      "id": "stage7",
+      "content": "story.stage7.hidden-ledger",
+      "opens": "stage6",
+      "whatsNew": [],
+      "status": "planned",
+      "titleScreen": {
+        "clip": "cine.stage7.title-loop",
+        "still": "story.stage7.title-loop",
+        "menuBg": "menu-bg-s7",
+        "music": {
+          "cue": "mus.stage7.converging-testimony",
           "state": "title"
         }
       }
@@ -181894,6 +182020,322 @@ export const ROAD_BETWEEN_DATA: RoadBetweenDef | null = {
         "id": "property",
         "fact": "property",
         "min": 1,
+        "rank": "A"
+      }
+    ],
+    "branchPoints": 5
+  }
+};
+
+export const HIDDEN_LEDGER_DATA: HiddenLedgerDef | null = {
+  "links": [
+    "forward-office",
+    "consultancy",
+    "corridor",
+    "exchange",
+    "forum",
+    "archive"
+  ],
+  "ledgers": [
+    "ledger.acquisition",
+    "ledger.operations",
+    "ledger.strategy"
+  ],
+  "groups": [
+    "group.consultancy",
+    "group.freight",
+    "group.forum",
+    "group.supplemental"
+  ],
+  "mandatoryGroups": 3,
+  "property": [
+    "property.consultancy",
+    "property.freight",
+    "property.forum"
+  ],
+  "robot": [
+    {
+      "id": "robot.stage7.acquisition",
+      "encounter": "the-acquisition-ledger",
+      "effects": [
+        "cover",
+        "interference",
+        "delay"
+      ]
+    },
+    {
+      "id": "robot.stage7.dispatch",
+      "encounter": "hold-the-dispatch-floor",
+      "effects": [
+        "cover",
+        "interference",
+        "delay"
+      ]
+    },
+    {
+      "id": "robot.stage7.index",
+      "encounter": "the-strategy-index",
+      "effects": [
+        "cover",
+        "interference",
+        "delay"
+      ]
+    },
+    {
+      "id": "robot.stage7.hidden-ledger",
+      "encounter": "the-hidden-ledger",
+      "effects": [
+        "cover",
+        "interference",
+        "delay"
+      ]
+    },
+    {
+      "id": "robot.stage7.silas",
+      "encounter": "silas-kern",
+      "effects": [
+        "cover",
+        "interference"
+      ]
+    }
+  ],
+  "gates": [
+    "gate.break-the-screen",
+    "gate.clear-the-barrier",
+    "gate.stop-the-credential-transfer"
+  ],
+  "nodes": [
+    "node.stage7.key-1",
+    "node.stage7.key-2",
+    "node.stage7.key-3"
+  ],
+  "branches": [
+    {
+      "id": "branch.stage7.voices-behind-the-door",
+      "steps": [
+        "maintenance-access",
+        "cleared",
+        "annex-relay",
+        "supplemental-transfer",
+        "rejoined"
+      ]
+    },
+    {
+      "id": "branch.stage7.routes-of-the-forgotten",
+      "steps": [
+        "dispatch-bay",
+        "cleared",
+        "folios-stabilized",
+        "custody-transfer",
+        "rejoined"
+      ]
+    }
+  ],
+  "purge": [
+    "seal-supplemental-archive",
+    "divert-emergency-power",
+    "trigger-purge"
+  ],
+  "authority": {
+    "identify": [
+      "hero"
+    ],
+    "erasure-start": [
+      "suppressor",
+      "eraser"
+    ],
+    "erasure-interrupt": [
+      "hero"
+    ],
+    "erasure-complete": [
+      "suppressor",
+      "eraser"
+    ],
+    "stabilize": [
+      "hero"
+    ],
+    "secure": [
+      "hero"
+    ],
+    "authenticate": [
+      "canon"
+    ],
+    "node-incident": [
+      "suppressor",
+      "grabber",
+      "escort",
+      "disabler",
+      "eraser",
+      "cntrcpt"
+    ],
+    "route-authorize": [
+      "hero"
+    ],
+    "route-action": [
+      "grabber"
+    ],
+    "transfer": [
+      "canon"
+    ],
+    "council-safe": [
+      "canon"
+    ],
+    "property": [
+      "hero"
+    ],
+    "robot-request": [
+      "hero"
+    ],
+    "robot-disrupt": [
+      "suppressor",
+      "grabber",
+      "escort",
+      "disabler",
+      "eraser",
+      "cntrcpt",
+      "silas"
+    ],
+    "robot-activate": [
+      "canon"
+    ],
+    "robot-end": [
+      "canon"
+    ],
+    "robot-suppress": [
+      "disabler",
+      "silas"
+    ],
+    "gate": [
+      "hero"
+    ],
+    "branch-step": [
+      "hero",
+      "canon"
+    ],
+    "branch-skip": [
+      "hero"
+    ],
+    "purge-step": [
+      "silas"
+    ],
+    "capture": [
+      "hero"
+    ],
+    "custody": [
+      "hero"
+    ],
+    "fled": [
+      "canon"
+    ]
+  },
+  "grade": {
+    "ranks": [
+      90,
+      75,
+      60
+    ],
+    "categories": [
+      {
+        "id": "evidence",
+        "weight": 35
+      },
+      {
+        "id": "witnesses",
+        "weight": 25
+      },
+      {
+        "id": "combat",
+        "weight": 20
+      },
+      {
+        "id": "property",
+        "weight": 10
+      },
+      {
+        "id": "efficiency",
+        "weight": 10
+      }
+    ],
+    "ledger": [
+      10,
+      7,
+      4
+    ],
+    "nodes": 3,
+    "custody": 2,
+    "group": [
+      8,
+      5,
+      2
+    ],
+    "firstRoutes": 1,
+    "combat": {
+      "custody": 10,
+      "fled": 2,
+      "mastery": 10
+    },
+    "property": [
+      100,
+      50,
+      0
+    ],
+    "propertyBands": {
+      "disturbed": 1,
+      "damaged": 3
+    },
+    "timePar": [
+      2460,
+      3000,
+      3360
+    ],
+    "nodeIncident": 1,
+    "caps": [
+      {
+        "id": "core",
+        "fact": "core",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "core-two",
+        "fact": "core",
+        "min": 2,
+        "rank": "B"
+      },
+      {
+        "id": "not-preserved",
+        "fact": "notPreserved",
+        "min": 2,
+        "rank": "A"
+      },
+      {
+        "id": "disrupted",
+        "fact": "disrupted",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "extracted",
+        "fact": "extracted",
+        "min": 1,
+        "rank": "B"
+      },
+      {
+        "id": "damaged",
+        "fact": "damaged",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "damaged-two",
+        "fact": "damaged",
+        "min": 2,
+        "rank": "B"
+      },
+      {
+        "id": "purge",
+        "fact": "purge",
+        "min": 2,
         "rank": "A"
       }
     ],

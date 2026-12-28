@@ -161,6 +161,8 @@ describe('M27 art', () => {
       // M37a: Mountain's Tripod, Pry Bar and inspection sheets are Phase A anchors; the base
       // twins come with M37b.
       if (/^hero\.mountain\.s3\.sheet\.(tripod|prybar|inspect)$/.test(id)) continue;
+      // M39a: the cargo-bike ride is a Phase A anchor; every look's sheets come with M39c.
+      if (id === 'hero.mountain.s3.sheet.cbike-ride') continue;
       n += 1;
       const orig = reg.sheet(`hero.${m[1]}.${m[2]}`)!.sheet;
       const twin = reg.sheet(id)!.sheet;

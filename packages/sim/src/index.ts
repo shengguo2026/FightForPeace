@@ -98,6 +98,7 @@ export * from './objectives/medledger';
 export * from './objectives/s6ledger';
 export * from './objectives/vsledger';
 export * from './objectives/rbledger';
+export * from './objectives/hlledger';
 export * from './stage/medicineroad';
 export * from './stage/stage6';
 export * from './stage/vanishingsurvey';

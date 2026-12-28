@@ -1422,3 +1422,23 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (Guo 2026-12-27):** a hero attacking a mounted rider at the arena edge kept attacking as it turned and rode off, and was never hit: collision runs before the pass's strike and parts a hero in the lane to exactly two half-widths, and the strike asked for strictly less. The hero was pushed ahead of the mount for the whole crossing, untouched, and the test bots had learned to win that way, so 82 sweeps and balance tables leaned on the bug.
 - **Fix:** touching counts (`riderHits` in `packages/sim/src/shared/riders.ts`); the bots leave a warned lane and strike riders where they rest; rider Stability was lowered to make up for the lost free hits.
 - **Rule:** a contact test that follows a collision push uses `<=` at the push distance, and has a test where the target is pushed against it.
+
+## AU · Stage 7 frame (M39a)
+
+### AU1 · A runtime export name is one namespace across every objectives module
+
+- **What happened (M39a):** `packages/sim/src/index.ts` re-exports every objectives module with `export *`. The new record's helpers first used short names (`MAX_INCIDENTS`, `LedgerGrade`, `ledgerCaps`) that `rbledger.ts`, `greenhouse.ts` and `reedwater.ts` already export. TypeScript reports a clash of types, but a clash of two runtime values in `export *` is silently dropped, so `ledgerCaps` would have resolved to Reedwater's function in the platform.
+- **Fix:** every Stage 7 export carries the record's prefix (`HL_MAX_INCIDENTS`, `HiddenLedgerGrade`, `hiddenLedgerCaps`, `hiddenLedgerInputs`, `hiddenLedgerInserts`).
+- **Rule:** a new objectives module prefixes every export with its record's name; grep the sim exports for a name before using it.
+
+### AU2 · A planned stage's front door is a table, not a copy of the last one
+
+- **What happened (M39a):** the stage select's planned-stage panel still named Stage 6's loop, picture, briefing and strings directly (M36a), although Stage 6 launched in M36e. A second planned stage would have shown Stage 6's loop (lesson AP8).
+- **Fix:** `PLANNED_STAGES` in `PlayFlow.tsx` names each planned stage's loop, still, briefing and text prefix; `STAGE_TITLE_MUSIC` in `stageScreens.ts` its entry music; the preview signal is `plannedPreview`.
+- **Rule:** a screen that shows "the planned stage" reads a per-stage table; adding a planned stage adds one row.
+
+### AU3 · A coded sound id's family is letters only
+
+- **What happened (M39a):** the Stage 7 recipes were first named `sfx.s7.*`; the coded-sound test requires `sfx.<letters>.<variant>`, as Stage 6 uses `sfx.leverage.*`.
+- **Fix:** `sfx.ledger.*`.
+- **Rule:** a stage's sound family is a word of the stage's theme, never a stage code with digits.

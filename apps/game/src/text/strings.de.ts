@@ -41,6 +41,7 @@ import { M37D_DE, M37D_STAGE_DE } from './strings.m37d';
 import { M38_DE, M38_HERO_DE } from './strings.m38';
 import { M38C_DE } from './strings.m38c';
 import { M38D_DE, M38D_STAGE_DE } from './strings.m38d';
+import { M39_DE } from './strings.m39';
 import { M35_DE } from './strings.m35';
 import { M35B_DE } from './strings.m35b';
 import { LOADING_DE } from './strings.loading';
@@ -714,6 +715,7 @@ export const DE: Catalog = {
   ...M38_HERO_DE,
   ...M38D_DE,
   ...M38D_STAGE_DE,
+  ...M39_DE,
   ...LOADING_DE,
   ...MOVES_DE,
 };
