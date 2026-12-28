@@ -4763,9 +4763,9 @@ Commands: as for M39e above (before the merge, branch `claude/project-thread-to3
 
 Commands: as for M39e above (before the merge, branch `claude/project-thread-to3jn4`; after it, `main`).
 
-1. *Voices Behind the Door*: Tian Hao (dark blazer over a grey hoodie) keeps his blazer while he waits, while he walks and once he is safe. He stands in a walking pose until his own picture is made (Codex prompt in the thread).
+1. *Voices Behind the Door*: Tian Hao (dark blazer over a grey hoodie) keeps his blazer while he waits, while he walks and once he is safe. He crouches in his own blazer and hoodie, and stands safe with a blanket (NPC-S7-TIANHAO-STATES).
 2. *The Acquisition Ledger*: the Shield Escort stands a little taller than River and Mountain, in every pose.
 3. Pick up a concussion device: the hero holds a small grenade in the fist (no wheel). **J** throws it.
 4. *Intercept the Cleanup Convoy*: the ride panel sits right of the Hidden Ledger strip, under the progress line, and shows the cargo bike *YC-07*. Stability reads 100 (the cargo bike's 160 is its full bar). At the end the courier stands beside his parked bike. In the next room no bike or courier is left over.
-5. *Separate the Public Wing*: after holding **J** on Kong Rui, his guards step away as men (no walk animation yet: Codex prompt in the thread).
+5. *Separate the Public Wing*: after holding **J** on Kong Rui, Kong and his guards walk away as men with alternating legs (NPC-S7-KONG-WALK).
 6. *The Strategy Index*: the handshake bar and its label sit above the lift door. Walk into the door from the left, straight and diagonally: you stop at its left frame. Walk round in front of it to the keypad side and hold **J**.

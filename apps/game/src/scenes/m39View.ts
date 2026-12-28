@@ -75,18 +75,17 @@ const GROUP_ART: readonly {
   walks: readonly string[];
   shelter: number;
   safe: number;
-  /** Drawn standing from this cell of the first walk sheet instead (no states cell of him). */
-  still?: number;
+  /** Their own states sheet, when not NPC-S7-WITNESS-STATES. */
+  states?: string;
 }[] = [
   { walks: ['npc.s7-auditor.walk', 'npc.s7-staff.walk'], shelter: 0, safe: 4 },
   { walks: ['npc.s7-dispatch.walk', 'npc.s7-worker.walk'], shelter: 1, safe: 5 },
   { walks: ['npc.s7-archivist.walk', 'npc.s7-clerk.walk'], shelter: 2, safe: 2 },
   // M39e playtest (Guo 2026-12-28: "the consultancy staff started without a coat, ... as he
   // reached the end, his coat disappeared"): Tian Hao, the supplemental witness, was drawn with
-  // the contract staffer's states cell (3) while waiting and safe, and with his own walk (dark
-  // blazer over a hoodie) while walking. He stands in his walk's feet-together cell (1) until
-  // his own states sheet exists.
-  { walks: ['npc.s7-analyst.walk'], shelter: 3, safe: 3, still: 1 },
+  // the contract staffer's states cell while waiting and safe. His own sheet (NPC-S7-TIANHAO-
+  // STATES: 0 crouched, 1 waiting, 2 relieved, 3 careful step, 4 blanket, 5 speaking).
+  { walks: ['npc.s7-analyst.walk'], shelter: 0, safe: 4, states: 'npc.s7-tianhao.states' },
 ];
 
 /**
@@ -401,18 +400,16 @@ export class M39View {
         const dx = k * -70 * (flip ? -1 : 1);
         const ok = walking
           ? this.place(fid, walk, (Math.floor(frame / 7) + k * 2) % 6, x + dx, z - k * 12, flip)
-          : k === 0 && art.still !== undefined
-            ? this.place(fid, walk, art.still, x, z, flip)
-            : k === 0
-              ? this.place(
-                  fid,
-                  'npc.s7-witness.states',
-                  w.mode === WitnessMode.Safe ? art.safe : art.shelter,
-                  x,
-                  z,
-                  flip,
-                )
-              : this.place(fid, walk, 0, x + dx, z - k * 12, flip);
+          : k === 0
+            ? this.place(
+                fid,
+                art.states ?? 'npc.s7-witness.states',
+                w.mode === WitnessMode.Safe ? art.safe : art.shelter,
+                x,
+                z,
+                flip,
+              )
+            : this.place(fid, walk, 0, x + dx, z - k * 12, flip);
         if (ok) used.add(fid);
         else if (k === 0) {
           this.g.fillStyle(0xb7c3d0, 1);
@@ -623,8 +620,8 @@ export class M39View {
    * A Forum guard walking away. M39e playtest (Guo 2026-12-28: "all the men became woman and
    * went away with no leg alternating, and at the end they became back to men"): the guards
    * are drawn from Kong Rui's sheet (a man) but walked with NPC-S7-FORUMSEC-WALK, a woman guard.
-   * They walk with Kong's own walk (`npc.s7-kong.walk`) once it is delivered; until then they
-   * step away in his stepping-aside cell (FORUMSEC 2) with a small bob, so they stay men.
+   * They walk with Kong's own walk (NPC-S7-KONG-WALK, Codex 2026-12-28); without it they step
+   * away in his stepping-aside cell (FORUMSEC 2) with a small bob, so they stay men.
    */
   private forumWalk(id: number, frame: number, x: number, z: number, flip: boolean): boolean {
     if (this.assets.sheet('npc.s7-kong.walk'))

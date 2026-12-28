@@ -111698,6 +111698,59 @@
         "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "npc.s7-kong.walk": {
+      "url": "art/npc-s7-kong-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 64,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 68,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 62,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 64,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 68,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 148,
+            "y0": 62,
+            "x1": 246,
+            "foot": 354
+          }
+        ],
+        "scale": 1.021
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-KONG-WALK.png",
+        "tool": "Codex",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "npc.s7-staff.walk": {
       "url": "art/npc-s7-staff-walk.webp",
       "sheet": {
@@ -111749,6 +111802,59 @@
         "source": "npcs/NPC-S7-STAFF-WALK.png",
         "tool": "Google Flow",
         "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s7-tianhao.states": {
+      "url": "art/npc-s7-tianhao-states.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 136,
+            "y0": 193,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 72,
+            "x1": 243,
+            "foot": 354
+          },
+          {
+            "x0": 151,
+            "y0": 63,
+            "x1": 233,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 65,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 63,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 63,
+            "x1": 253,
+            "foot": 354
+          }
+        ],
+        "scale": 1.017
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-TIANHAO-STATES.png",
+        "tool": "Codex",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-witness.states": {
