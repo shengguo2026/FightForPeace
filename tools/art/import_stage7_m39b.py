@@ -228,6 +228,23 @@ def import_props(base: Path, assets: dict, tmp: Path) -> list[str]:
     return missing
 
 
+def clear_holes(img: Image.Image, light: int = 205, chroma: int = 18, least: int = 30) -> Image.Image:
+    """Makes the enclosed light openings of a keyed picture transparent (the automatic's folding
+    stock and trigger guard: the border flood fill cannot reach them; Guo 2026-12-28 saw a white
+    fill in the stock on the floor). Only light, colourless patches of `least` px or more go."""
+    from scipy import ndimage
+
+    a = np.array(img.convert("RGBA"))
+    rgb = a[:, :, :3].astype(int)
+    mask = (rgb.min(axis=2) >= light) & (rgb.max(axis=2) - rgb.min(axis=2) <= chroma) & (a[:, :, 3] > 0)
+    labels, n = ndimage.label(mask)
+    sizes = ndimage.sum(mask, labels, range(1, n + 1))
+    for i, size in enumerate(sizes, start=1):
+        if size >= least:
+            a[labels == i, 3] = 0
+    return Image.fromarray(a)
+
+
 def import_weapons(base: Path, assets: dict, tmp: Path) -> list[str]:
     """`prop.s7-weapons`: the Control Baton open (0) and closed (1), laid flat; M39d playtest
     (Guo 2026-12-28: a dropped Short Automatic was invisible): the compact automatic loaded (2)
@@ -241,7 +258,7 @@ def import_weapons(base: Path, assets: dict, tmp: Path) -> list[str]:
         k = long / import_art.SCALE / p.width
         parts.append(p.resize((round(p.width * k), max(1, round(p.height * k))), Image.Resampling.LANCZOS))
     for box, long, erase in FLOOR_ARMS:
-        p = keyed(base / WEAPONS_SRC, box)
+        p = clear_holes(keyed(base / WEAPONS_SRC, box))
         if erase:
             ImageDraw.Draw(p).rectangle(
                 (erase[0] - box[0], erase[1] - box[1], erase[2] - box[0], erase[3] - box[1]), fill=(0, 0, 0, 0)
