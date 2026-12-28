@@ -263,3 +263,60 @@ function villageRaiderCell(e: EnemyRideView): MountPick {
     cell: e.frame !== undefined && Math.floor(e.frame / 6) % 2 === 1 ? 1 : 0,
   };
 }
+
+/** M39c: simulation frames per pedalling cell of the cargo bike (a 32-frame crank turn). */
+const PEDAL_FRAMES = 8;
+/** M39c: frames the step-off picture holds before the hero is drawn on foot. */
+const STEP_OFF = 40;
+
+/**
+ * M39c (spec §25.2, B2): the hero's cell on the Council cargo bike, `cbike-*` sheets of 2x2
+ * cells each: ride = the four-frame pedalling loop; action = the gate actions (push the
+ * screen, pull the release, press the case, a shoulder push) for Neutral, Directional,
+ * Special and Ultimate; defense = duck (the hop), lean back (the lean), brake hard, swerve
+ * (steering); stability = wobble (low Stability), skid (a crash), the safe step-off and
+ * standing beside the parked bike. Null: on foot (drawn as the hero), after the step-off.
+ */
+export function cargoBikeCell(hero: string, r: HeroRideView): MountPick | null {
+  const sheet = (k: string) => `hero.${hero}.sheet.cbike-${k}`;
+  if (r.state === RiderState.Out) return null;
+  if (r.state === RiderState.Done) return { sheet: sheet('stability'), cell: 3 };
+  if (r.state === RiderState.OnFoot)
+    return r.stateAge < STEP_OFF ? { sheet: sheet('stability'), cell: 2 } : null;
+  if (r.state === RiderState.Crash || r.state === RiderState.Downed)
+    return { sheet: sheet('stability'), cell: 1 };
+  if (r.state === RiderState.Action && r.slot >= 0) {
+    switch (r.slot) {
+      case MountedSlot.Neutral:
+        return { sheet: sheet('action'), cell: 0 };
+      case MountedSlot.Directional:
+        return { sheet: sheet('action'), cell: 1 };
+      case MountedSlot.Special:
+        return { sheet: sheet('action'), cell: 2 };
+      case MountedSlot.Ultimate:
+        return { sheet: sheet('action'), cell: 3 };
+      case MountedSlot.Hop:
+        return { sheet: sheet('defense'), cell: 0 };
+      case MountedSlot.Lean:
+        return { sheet: sheet('defense'), cell: 1 };
+    }
+  }
+  if (r.critical) return { sheet: sheet('stability'), cell: 0 };
+  if (Math.abs(r.steer) > STEER_DEADZONE) return { sheet: sheet('defense'), cell: 3 };
+  if (r.braking) return { sheet: sheet('defense'), cell: 2 };
+  return { sheet: sheet('ride'), cell: Math.floor((r.frame ?? 0) / PEDAL_FRAMES) % 4 };
+}
+
+/**
+ * M39c: the Credential Courier on the corridor. Riding: ENM-CREDCOUR-RIDE (a four-frame pedal
+ * loop). At the reader: ENM-CREDCOUR-TRANSFER (slowing with a hand to the case, holding it
+ * out); startled as the transfer is stopped (TRANSFER 2), then riding on (TRANSFER 3). At the
+ * Exchange: his bike parked (VEH-S7-CREDBIKE 0), the case gone once the transfer was stopped
+ * (1). `state` is the simulation's S7Courier.
+ */
+export function s7CourierCell(state: number, age: number, frame: number, stopped: boolean): MountPick {
+  if (state === 1) return { sheet: 'enemy.credcourier.sheet.transfer', cell: age < 20 ? 0 : 1 };
+  if (state === 2) return { sheet: 'enemy.credcourier.sheet.transfer', cell: age < 30 ? 2 : 3 };
+  if (state === 3) return { sheet: 'vehicle.s7-credbike.states', cell: stopped ? 1 : 0 };
+  return { sheet: 'enemy.credcourier.sheet.ride', cell: Math.floor(frame / PEDAL_FRAMES) % 4 };
+}

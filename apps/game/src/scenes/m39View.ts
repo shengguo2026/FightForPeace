@@ -15,6 +15,10 @@ import {
   TomasStep,
   WenshouMode,
   WitnessMode,
+  GuardMode,
+  LiftMode,
+  HL_C,
+  handshakeNeed,
   fxToPixels,
   hlPropertyBand,
 } from '@ffp/sim';
@@ -73,6 +77,12 @@ const GROUP_ART: readonly { walks: readonly string[]; shelter: number; safe: num
 const ACTIONS_SHIFT = 113 * 0.75;
 
 const EVENT_WORDS: Partial<Record<number, string>> = {
+  [M39Event.Ordered]: 'm39c.event.ordered',
+  [M39Event.FreightPaused]: 'm39c.event.paused',
+  [M39Event.BarrierChanged]: 'm39c.event.barrier',
+  [M39Event.Redirected]: 'm39c.event.redirected',
+  [M39Event.Reset]: 'm39c.event.reset',
+  [M39Event.Command]: 'm39c.event.command',
   [M39Event.Restored]: 'm39b.event.restored',
   [M39Event.Rerouted]: 'm39b.event.rerouted',
   [M39Event.RobotRefused]: 'm39b.event.refused',
@@ -87,6 +97,28 @@ const STATE_COLOR: Record<number, string> = {
   [HlLedgerState.Stabilized]: '#cfe0ff',
   [HlLedgerState.Secured]: '#a8f0b0',
   [HlLedgerState.Authenticated]: '#a8f0b0',
+};
+
+/** The label of a hold or its hint (M39b kinds 1 to 6, M39c 7 to 10). */
+function holdKey(kind: 'hold' | 'hint', hold: number): TextId {
+  return `${hold >= HlHold.Handshake ? 'm39c' : 'm39b'}.${kind}.${hold}` as TextId;
+}
+
+/** The marked warning of a crew job (M39b kinds 1 to 4, M39c 5 to 8). */
+function warnKey(job: number): TextId {
+  return `${job >= HlJob.Freight ? 'm39c' : 'm39b'}.warn.${job}` as TextId;
+}
+
+/**
+ * Forum security on NPC-S7-FORUMSEC (Kong Rui's sheet, worn by his guards too): 0 at the post,
+ * 2 withdrawing, 3 surrendering politely, 4 holding a door; Kong raises his palm (1) as the
+ * order is given. Walking on NPC-S7-FORUMSEC-WALK.
+ */
+const GUARD_CELL: Record<number, number> = {
+  [GuardMode.Post]: 0,
+  [GuardMode.Withdrawn]: 2,
+  [GuardMode.Surrendered]: 3,
+  [GuardMode.Assisting]: 4,
 };
 
 /**
@@ -287,6 +319,8 @@ export class M39View {
       }
       this.words.put(ox, oz - 320, t('m39b.officer'), 14, '#cfe0ff');
     }
+    // --- M39c: Forum security, the lifts, carts and barriers, the Strategy Index -------------
+    if (s.c) this.drawC(m, bodies, frame, put);
     // --- the crew's marked warnings ---------------------------------------------------------
     for (const f of bodies) {
       const j = m.jobs.get(f.id);
@@ -295,7 +329,7 @@ export class M39View {
       const z = px(f.z);
       const pct = j.working ? ` ${Math.round(j.share * 100)}%` : '';
       const blink = Math.floor(frame / 8) % 2 === 0;
-      const text = j.paused ? t('m39b.warn.paused') : `${t(`m39b.warn.${j.kind}` as TextId)}${pct}`;
+      const text = j.paused ? t('m39b.warn.paused') : `${t(warnKey(j.kind))}${pct}`;
       this.words.put(x, z - 380, text, 16, j.paused ? '#cfe0ff' : blink ? '#ff9a7a' : '#ffd27a');
       if (j.working && !j.paused) {
         this.g.lineStyle(4, 0xff7a5a, blink ? 0.9 : 0.5);
@@ -311,16 +345,22 @@ export class M39View {
         if (hold.kind === HlHold.Review) this.review(m, hold.target, width);
         else if (hold.kind === HlHold.Choose) this.choose(m, hold.target, width);
         else {
-          const need = { 1: 60, 3: 72, 4: 60, 5: 60 }[hold.kind] ?? 60;
-          const share = Math.min(1, hold.progress / need);
+          const need =
+            hold.kind === HlHold.Handshake
+              ? handshakeNeed(s, v)
+              : ({ 1: 60, 3: 72, 4: 60, 5: 60, 8: HL_C.order, 9: HL_C.reset, 10: HL_C.redirect }[
+                  hold.kind
+                ] ?? 60);
+          const progress = hold.kind === HlHold.Handshake ? (s.c?.index?.progress ?? 0) : hold.progress;
+          const share = Math.min(1, progress / need);
           this.g.fillStyle(0x0b0d12, 0.7);
           this.g.fillRect(x - 60, z - 360, 120, 12);
           this.g.fillStyle(0xa8f0b0, 1);
           this.g.fillRect(x - 60, z - 360, 120 * share, 12);
-          this.words.put(x, z - 384, t(`m39b.hold.${hold.kind}` as TextId), 16, '#a8f0b0');
+          this.words.put(x, z - 384, t(holdKey('hold', hold.kind)), 16, '#a8f0b0');
         }
       } else if (h.hint !== HlHold.None)
-        this.words.put(x, z - 360, t(`m39b.hint.${h.hint}` as TextId), 16, '#ffe7a3');
+        this.words.put(x, z - 360, t(holdKey('hint', h.hint)), 16, '#ffe7a3');
     }
     // --- sounds ------------------------------------------------------------------------------
     if (s.log.frame < this.lastLog) this.lastLog = -1;
@@ -330,6 +370,8 @@ export class M39View {
     let ev = EVENT_WORDS[s.log.kind];
     if (s.log.kind === M39Event.JobStopped && s.log.a !== HlJob.Accelerate)
       ev = 'm39b.event.stopped';
+    if (s.log.kind === M39Event.Handshake)
+      ev = s.log.a === 2 ? 'm39c.event.corrupted' : 'm39c.event.handshake';
     if (ev && frame - s.log.frame < CALLOUT)
       this.hud.put(Math.round(width / 2), 210, t(ev as TextId), 22, '#ffe7a3');
     this.panel(m, width);
@@ -397,6 +439,168 @@ export class M39View {
         : t(`m39b.robot.${a.state}` as TextId);
     const effect = a.effect >= 0 ? ` · ${t(`s7.robot.${HL_EFFECTS[a.effect]}` as TextId)}` : '';
     this.words.put(x, z - 200, `${t('s7.robot.wenshou')} · ${state}${effect}`, 14, '#cfe0ff');
+  }
+
+  /**
+   * M39c: Forum security and Kong Rui (never bodies: drawn here), the pallet lifts and their
+   * control pedestals, the automatic carts with their tagged redirect dotted, the temporary
+   * barriers, the Strategy Index's archive lift and handshake, the reserves' hollow marker
+   * (holding back under the formation cap) and the Captain's command.
+   */
+  private drawC(
+    m: M39Snapshot,
+    bodies: readonly Fighter[],
+    frame: number,
+    put: (id: number, ok: boolean) => void,
+  ): void {
+    const c = m.state.c!;
+    const v = m.room;
+    // Forum security: the guards, then Kong Rui (the last one).
+    c.guards.forEach((gd, i) => {
+      const id = 200 + i;
+      const x = px(gd.x);
+      const z = px(gd.z);
+      const kong = i === c.guards.length - 1;
+      const flip = gd.facing < 0;
+      const ok =
+        gd.mode === GuardMode.Going
+          ? kong && frame - gd.since < 40
+            ? this.place(id, 'npc.s7-forumsec.sheet', 1, x, z, flip)
+            : this.place(id, 'npc.s7-forumsec.walk', Math.floor(frame / 7) % 6, x, z, flip)
+          : this.place(id, 'npc.s7-forumsec.sheet', GUARD_CELL[gd.mode] ?? 0, x, z, flip);
+      put(id, ok);
+      if (!ok) {
+        this.g.fillStyle(0xc8ccd2, 1);
+        this.g.fillRect(x - 24, z - 260, 48, 260);
+      }
+      const name = kong ? t('m39c.forum.kong') : t('m39c.forum.guard');
+      this.words.put(x, z - 320, `${name} · ${t(`m39c.forum.${gd.mode}` as TextId)}`, 14, '#cfe0ff');
+    });
+    // The pallet lifts.
+    v.lifts.forEach((l, i) => {
+      const r = c.lifts[i]!;
+      const id = 220 + i;
+      const cell =
+        r.mode === LiftMode.Down ? 0 : r.mode === LiftMode.Up ? 2 : 1;
+      const ok = this.place(id, 'vehicle.s7-lift.states', cell, l.x, l.z + l.hd, false, 1, true);
+      put(id, ok);
+      if (!ok) {
+        this.g.fillStyle(0x8c949c, 1);
+        const h = r.mode === LiftMode.Up ? l.h : r.mode === LiftMode.Down ? 20 : l.h / 2;
+        this.g.fillRect(l.x - l.hw, l.z + l.hd - h, l.hw * 2, h);
+      }
+      this.freightControl(240 + i, l.control, r.paused, put);
+      this.words.put(
+        l.x,
+        l.z - l.h - 90,
+        `${t('m39c.lift')} · ${t(r.paused ? 'm39c.paused' : (`m39c.lift.${r.mode}` as TextId))}`,
+        14,
+        r.paused ? '#ffb3a3' : '#cfe0ff',
+      );
+    });
+    // The automatic carts: the tagged redirect dotted on the floor when called.
+    v.carts.forEach((k, i) => {
+      const r = c.carts[i]!;
+      const id = 250 + i;
+      const x = px(r.x);
+      const z = px(r.z);
+      if (r.want !== r.route) {
+        const pts = r.want === 1 ? k.redirect : k.track;
+        this.g.lineStyle(3, 0x9fc6ff, 0.6);
+        for (let n = 1; n < pts.length; n += 1)
+          this.g.lineBetween(pts[n - 1]!.x, pts[n - 1]!.z, pts[n]!.x, pts[n]!.z);
+      }
+      const stopped = r.paused || r.held;
+      const cell = stopped ? 3 : Math.floor(frame / 8) % 3;
+      const ok = this.place(id, 'vehicle.s7-cart.loop', cell, x, z + HL_C.cartHalfD, r.facing < 0, 1, true);
+      put(id, ok);
+      if (!ok) {
+        this.g.fillStyle(0xd0a040, 1);
+        this.g.fillRect(x - HL_C.cartHalfW, z - 70, HL_C.cartHalfW * 2, 70);
+      }
+      this.freightControl(260 + i, k.control, r.paused, put);
+      const state = r.paused ? 'm39c.paused' : r.held ? 'm39c.cart.held' : 'm39c.cart.moving';
+      this.words.put(x, z - 140, `${t('m39c.cart')} · ${t(state as TextId)}`, 14, r.paused ? '#ffb3a3' : '#cfe0ff');
+    });
+    // Temporary barriers (a surface while up).
+    v.barriers.forEach((b, i) => {
+      const r = c.barriers[i]!;
+      const id = 270 + i;
+      if (!r.up) {
+        this.g.lineStyle(2, 0x9fc6ff, 0.5);
+        this.g.strokeRect(b.x - b.hw, b.z - b.hd, b.hw * 2, b.hd * 2);
+        return;
+      }
+      const ok = this.place(id, 'prop.s7-breaka', 3, b.x, b.z + b.hd, false, 1, true);
+      put(id, ok);
+      if (!ok) {
+        this.g.fillStyle(b.council ? 0x6c88a8 : 0x5c5470, 1);
+        this.g.fillRect(b.x - b.hw, b.z - b.h, b.hw * 2, b.h);
+      }
+      this.words.put(
+        b.x,
+        b.z - b.h - 40,
+        t(b.council ? 'm39c.barrier.council' : 'm39c.barrier.cleanup'),
+        14,
+        b.council ? '#cfe0ff' : '#ffd27a',
+      );
+    });
+    // The Strategy Index: the archive lift door and its handshake panel.
+    if (v.index && c.index) {
+      const ix = c.index;
+      const p = v.index.panel;
+      const ok = this.place(280, 'prop.s7-forum', 4, p.x, p.z, false, 1, true);
+      put(280, ok);
+      if (!ok) {
+        this.g.fillStyle(0x7a8290, 1);
+        this.g.fillRect(p.x - 60, p.z - 240, 120, 240);
+      }
+      const need = handshakeNeed(m.state, v);
+      const share = Math.min(1, ix.progress / need);
+      this.g.fillStyle(0x0b0d12, 0.7);
+      this.g.fillRect(p.x - 80, p.z - 300, 160, 12);
+      this.g.fillStyle(ix.manual ? 0xffd27a : 0xa8f0b0, 1);
+      this.g.fillRect(p.x - 80, p.z - 300, 160 * share, 12);
+      const state = ix.done ? 'm39c.index.done' : ix.manual ? 'm39c.index.manual' : 'm39c.index.ready';
+      this.words.put(p.x, p.z - 324, `${t('m39c.index')} · ${t(state)}`, 15, ix.done ? '#a8f0b0' : '#ffe7a3');
+      if (ix.debit > 0)
+        this.words.put(
+          p.x,
+          p.z - 346,
+          t('m39c.index.debit', { n: String(Math.round(ix.debit / 60)) }),
+          14,
+          '#ffd27a',
+        );
+    }
+    // Reserves hold back under the formation cap: a hollow diamond over each one.
+    for (const f of bodies) {
+      if (!c.reserves.includes(f.id)) continue;
+      const x = px(f.x);
+      const y = px(f.z) - 330;
+      this.g.lineStyle(3, 0xcfe0ff, 0.8);
+      this.g.beginPath();
+      this.g.moveTo(x, y - 14);
+      this.g.lineTo(x + 10, y);
+      this.g.lineTo(x, y + 14);
+      this.g.lineTo(x - 10, y);
+      this.g.closePath();
+      this.g.strokePath();
+    }
+  }
+
+  /** A freight control pedestal (PROP-S7-FREIGHT 0 running, 1 paused). */
+  private freightControl(
+    id: number,
+    at: { x: number; z: number },
+    paused: boolean,
+    put: (id: number, ok: boolean) => void,
+  ): void {
+    const ok = this.place(id, 'prop.s7-freight', paused ? 1 : 0, at.x, at.z, false, 0.8, true);
+    put(id, ok);
+    if (!ok) {
+      this.g.fillStyle(paused ? 0xd09040 : 0x8c9aa6, 1);
+      this.g.fillRect(at.x - 16, at.z - 110, 32, 110);
+    }
   }
 
   /** The untimed safe review (spec §5): every field compared for the player; nothing to guess. */

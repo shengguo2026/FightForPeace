@@ -880,6 +880,67 @@ export interface HiddenRoomDef {
   cleanup: readonly number[];
   /** Tomas's handover at the Forward Office table, and where his escorted walk ends (or null). */
   tomas: { x: number; z: number; exit: FloorPointDef } | null;
+  /**
+   * M39c (spec §7.6, review 32 check 9): ordinary Forum security and Kong Rui (or null). Never
+   * bodies: no attack reaches them and none is counted. On the Council's authenticated order
+   * (a hero at Kong Rui) each guard gives its authored answer and walks to its spot.
+   */
+  forum: {
+    kong: FloorPointDef & { to: FloorPointDef };
+    guards: readonly (FloorPointDef & { answer: number; to: FloorPointDef })[];
+  } | null;
+  /** M39c (spec §7.5): deterministic pallet lifts, automatic freight carts and the temporary
+   *  barriers of the room (each list may be empty). */
+  lifts: readonly HiddenLiftDef[];
+  carts: readonly HiddenCartDef[];
+  barriers: readonly HiddenBarrierDef[];
+  /** M39c (spec §7.7): the Strategy Index's archive-lift handshake (or null). */
+  index: {
+    panel: FloorPointDef;
+    /** Hold frames of the normal handshake and of the longer manual route. */
+    need: number;
+    manual: number;
+    /** The active-time debit (frames) a completed corruption adds (never a loss). */
+    debit: number;
+    /** Where an Archive Suppressor works the warned corruption, its tell and its retry. */
+    corrupt: FloorPointDef;
+    tell: number;
+    start: number;
+  } | null;
+}
+
+/** M39c: a pallet lift on a fixed cycle (frames down, then up); safe cover while it is up. */
+export interface HiddenLiftDef {
+  x: number;
+  z: number;
+  hw: number;
+  hd: number;
+  h: number;
+  /** Its maintenance control: a hero's manual reset after a Disabler paused it. */
+  control: FloorPointDef;
+  down: number;
+  up: number;
+}
+
+/** M39c: an automatic freight cart on its authored track and its tagged redirect track. */
+export interface HiddenCartDef {
+  track: readonly FloorPointDef[];
+  redirect: readonly FloorPointDef[];
+  /** Its dispatch control: a hero redirects it there (or resets it after a pause). */
+  control: FloorPointDef;
+  speed: number;
+}
+
+/** M39c: a temporary barrier (cleanup or Council) a Disabler may change once (spec §10). */
+export interface HiddenBarrierDef {
+  x: number;
+  z: number;
+  hw: number;
+  hd: number;
+  h: number;
+  council: boolean;
+  /** Standing at the start. */
+  up: boolean;
 }
 
 /** M39b: a witness group in a room (spec §6). */
@@ -2177,6 +2238,8 @@ export interface CorridorDef {
   boss: { at: number; stability: number; lane: number } | null;
   /** M36c (Stage 6 §9): the courier pursuit and its three Pressure Gates (fixed point). */
   s6?: S6RideDef;
+  /** M39c (Stage 7 §7.3): the cleanup convoy corridor's Pressure Gates (only that corridor). */
+  s7?: S7RideDef;
   waves: {
     at: number;
     /** Lowest difficulty index that has this wave. */
@@ -2197,6 +2260,25 @@ export interface S6RideDef {
     to: number;
     lane: number;
     screen: number;
+    control: number;
+    need: number;
+  }[];
+}
+
+/** M39c: the Freight Service Corridor's data (positions fixed point, times frames). */
+export interface S7RideDef {
+  courier: { lead: number; lane: number };
+  /** Frames of Interact held at the slowest pace for the voluntary safe step-off. */
+  dismount: number;
+  /** In gate order; `gate` indexes the M39a record's gates (HL_GATES). */
+  gates: {
+    gate: number;
+    from: number;
+    to: number;
+    lane: number;
+    /** The screen line, the barrier or the transfer reader (x; its lane's depth). */
+    target: number;
+    /** The on-foot path's marked control (x) and its hold. */
     control: number;
     need: number;
   }[];

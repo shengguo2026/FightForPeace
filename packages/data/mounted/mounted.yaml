@@ -289,6 +289,30 @@ mounts:
     tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
     hop: { frames: 28, height: 70, rampFrames: 44, rampHeight: 120, shift: 110, shiftFrames: 14 }
 
+  # M39c (Stage 7 §7.3, §25.2): the Council cargo bike, a longtail electric cargo bike, one per
+  # hero in the Freight Service Corridor. Finite Stability (no regeneration while pressed; the
+  # usual slow recovery when left alone); at zero it is set down safely and the hero goes on on
+  # foot. Heavier and slower than the utility bike. Appended (mount indices are encoded).
+  - id: cargo-bike
+    name: Council Cargo Bike
+    plates: [YC-07, YC-12]
+    kind: bike
+    atZero: dismount
+    fallback: 4
+    speed: { base: 7, min: 4, max: 9, accel: 0.16, brake: 0.4 }
+    steer: 5
+    laneDrift: 1
+    assistDrift: 3
+    stability: 160
+    recover: { delay: 180, every: 8, amount: 1 }
+    wobble: 18
+    impact: { barrier: 24, gate: 30, push: 60 }
+    crash: 60
+    protect: 120
+    rescue: { window: 180, x: 220, z: 140, restore: 40 }
+    tether: { soft: 600, hard: 1000, slow: 3, assist: 2 }
+    hop: { frames: 28, height: 60, rampFrames: 44, rampHeight: 100, shift: 110, shiftFrames: 14 }
+
 roadRider:
   id: road-rider
   name: Road Rider
@@ -1597,3 +1621,69 @@ corridors:
       - { at: 3800, min: medium, riders: [{ from: behind, lane: 2 }] }
       - { at: 7000, min: hard, riders: [{ from: ahead, lane: 1 }] }
       - { at: 9600, min: extreme, riders: [{ from: behind, lane: 1 }] }
+
+  # --- M39c · Stage 7: Intercept the Cleanup Convoy (spec §7.3, plan "the corridor") ------------
+  # Appended after the Courier Pursuit (corridor indices are encoded; lesson G1). The evacuated
+  # Freight Service Corridor in steady rain on the Council cargo bike, about 70 s ridden and about
+  # two minutes on foot (the on-foot path is the same road). The courier rides ahead to the
+  # Exchange (his arrival is fixed). Each Pressure Gate succeeds once, on its first valid action:
+  # a mounted move reaching the gate's target (the Shield Escort's screen line, the cleanup
+  # barrier, the courier holding his case at the reader) or an on-foot hero holding Interact at
+  # its marked control. Three successes deny the Exchange setup, two leave one barrier, zero or
+  # one the reinforced shutters and one ordinary slot (exchangeSetup). No hostile riders: the
+  # gates are the pressure. Holding Interact at the slowest pace steps off safely.
+  - id: pursuit-s7
+    name: Intercept the Cleanup Convoy
+    goal: Break the screen, clear the barrier and stop the credential transfer before the Exchange
+    mount: cargo-bike
+    start: 300
+    finish: 28000
+    length: 28800
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 6000, top: 640, bottom: 980 }
+      - { at: 6800, top: 680, bottom: 960 }
+      - { at: 12000, top: 680, bottom: 960 }
+      - { at: 12800, top: 640, bottom: 980 }
+      - { at: 19000, top: 640, bottom: 980 }
+      - { at: 19800, top: 660, bottom: 960 }
+      - { at: 28800, top: 660, bottom: 960 }
+    obstacles:
+      - { at: 2400, z: 900, kind: barrier }
+      - { at: 9600, z: 720, kind: barrier }
+      - { at: 17400, z: 880, kind: barrier }
+      - { at: 25600, z: 760, kind: barrier }
+    equipment: []
+    checkpoints: [10000, 19000]
+    s7:
+      courier: { lead: 1100, lane: 1 }
+      dismount: 40
+      gates:
+        - {
+            id: gate.break-the-screen,
+            from: 4000,
+            to: 7200,
+            lane: 0,
+            target: 6200,
+            control: 5600,
+            need: 120,
+          }
+        - {
+            id: gate.clear-the-barrier,
+            from: 12400,
+            to: 15600,
+            lane: 2,
+            target: 14600,
+            control: 14000,
+            need: 120,
+          }
+        - {
+            id: gate.stop-the-credential-transfer,
+            from: 20600,
+            to: 23800,
+            lane: 1,
+            target: 22800,
+            control: 22200,
+            need: 120,
+          }
+    waves: []

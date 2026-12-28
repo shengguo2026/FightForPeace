@@ -1,51 +1,62 @@
-# Witness Grabber (Stage 7 spec §10, §25.3, §25.4; M39b plan decision 8): the M39b Combat Lab stand-in.
-# The kit id is the record's source for tampering with a witness group's route control (`route-action`); never a person. Until M39c gives the role its
-# own sheets, attacks and formation rules, it fights and is drawn as the Pressed Recruit (`art`)
-# and is named on screen as a stand-in. Health 0: surrender and group custody (seated, spec
-# §25.3), counted once (`custody`); a flee to the room's edge is `fled` (lesson AT6).
+# Witness Grabber (Stage 7 spec §10, §25.3, §25.4; M39c plan "the cleanup crew"): charcoal and
+# slate-violet facility workwear, the one-ear headset and the flat black hip case (§25.3); the
+# game draws the Council's hollow-diamond marker over it. The kit id is the record's source for
+# tampering with a witness group's route control (`route-action`); never a person.
+# Sheets: ATTACK (0 palm push, 1 duck under, 2 grab, 3 pulling throw, 4 low sweep, 5 hop back to guard), CHANNEL (the multitool at a door panel), HIT, WALK, FLEE.
+# Resolve 0: surrender and group custody (seated, spec §25.3), counted once (`custody`); a flee to
+# the room's edge is `fled` (lesson AT6). M39c Combat Lab candidates.
 id: grabber
 name: Witness Grabber
-art: recruit
-bodyWidth: 70
+bodyWidth: 66
 actions:
-  - id: grabber-swing
-    name: Club Swing
+  - id: grabber-palm
+    name: Palm Push
     category: standing
     input: { context: script, dir: neutral }
-    frames: { startup: 18, active: 4, recovery: 22, blockstun: 14 }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
     hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
-    damage: 50
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: grabber-throw
+    name: Pulling Throw
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: grabber-sweep
+    name: Low Sweep
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 40, h: 110, depth: 34 }
+    damage: 34
     reaction: { kind: stagger, hitstun: 18, push: 3 }
     costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
     meter: 0
     tags: [counterable]
-    note: 'pose enemy.recruit.sheet.attack cells 0/1/2'
-
-  - id: grabber-rush
-    name: Wild Rush
-    category: standing
-    input: { context: script, dir: neutral }
-    frames: { startup: 16, active: [3, 6, 3], recovery: 26, blockstun: 14 }
-    hitbox: { x: 20, w: 115, y: 140, h: 120, depth: 34 }
-    damage: 70
-    reaction: { kind: stagger, hitstun: 20, push: 3 }
-    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
-    meter: 0
-    tags: [counterable, deflectBreak]
-    moves:
-      - { from: 8, to: 28, forward: 3 }
 
 profile:
-  role: pressure
-  health: 300
-  walk: { x: 3, z: 2 }
-  perception: 6
+  role: flanker
+  health: 280
+  walk: { x: 3.4, z: 2.4 }
+  perception: 7
   ring: 300
   defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
-  morale: { breakAt: 35 }
+  morale: { breakAt: 30, shaken: 50 }
   weapons: never
   firearms: false
   custody: group
   attacks:
-    - { action: grabber-swing, threat: 12, cooldown: 70 }
-    - { action: grabber-rush, threat: 20, cooldown: 120, minDifficulty: medium }
+    - { action: grabber-palm, threat: 10, cooldown: 80 }
+    - { action: grabber-sweep, threat: 12, cooldown: 120, minDifficulty: medium }
+    - { action: grabber-throw, threat: 16, cooldown: 170, minDifficulty: hard }

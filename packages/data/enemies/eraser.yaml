@@ -1,51 +1,75 @@
-# Erasure Specialist (Stage 7 spec §10, §25.3, §25.4; M39b plan decision 8): the M39b Combat Lab stand-in.
-# The kit id is the record's source for on Extreme and Ultimate, speeding up one working erasure (never one at Essential Core). Until M39c gives the role its
-# own sheets, attacks and formation rules, it fights and is drawn as the Pressed Recruit (`art`)
-# and is named on screen as a stand-in. Health 0: surrender and group custody (seated, spec
-# §25.3), counted once (`custody`); a flee to the room's edge is `fled` (lesson AT6).
+# Erasure Specialist (Stage 7 spec §10, §25.3, §25.4; M39c plan "the cleanup crew"): charcoal and
+# slate-violet facility workwear, the one-ear headset and the flat black hip case (§25.3); the
+# game draws the Council's hollow-diamond marker over it. The kit id is the record's source for
+# on Extreme and Ultimate, speeding up one working erasure (never one at Essential Core).
+# Sheets: ATTACK (0 palm push, 1 two-hand hold, 2 step aside, 3 low kick, 4 shoulder push, 5 guard), CHANNEL (the grey unit laid on the console), HIT, WALK, FLEE.
+# Resolve 0: surrender and group custody (seated, spec §25.3), counted once (`custody`); a flee to
+# the room's edge is `fled` (lesson AT6). M39c Combat Lab candidates.
 id: eraser
 name: Erasure Specialist
-art: recruit
-bodyWidth: 70
+bodyWidth: 66
 actions:
-  - id: eraser-swing
-    name: Club Swing
+  - id: eraser-palm
+    name: Palm Push
     category: standing
     input: { context: script, dir: neutral }
-    frames: { startup: 18, active: 4, recovery: 22, blockstun: 14 }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
     hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
-    damage: 50
-    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
     costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
     meter: 0
     tags: [counterable]
-    note: 'pose enemy.recruit.sheet.attack cells 0/1/2'
 
-  - id: eraser-rush
-    name: Wild Rush
+  - id: eraser-hold
+    name: Two-Hand Hold
     category: standing
     input: { context: script, dir: neutral }
-    frames: { startup: 16, active: [3, 6, 3], recovery: 26, blockstun: 14 }
-    hitbox: { x: 20, w: 115, y: 140, h: 120, depth: 34 }
-    damage: 70
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 36
     reaction: { kind: stagger, hitstun: 20, push: 3 }
     costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
     meter: 0
-    tags: [counterable, deflectBreak]
-    moves:
-      - { from: 8, to: 28, forward: 3 }
+    tags: [counterable]
+
+  - id: eraser-kick
+    name: Low Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 60, h: 120, depth: 34 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: eraser-shoulder
+    name: Shoulder Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 20, push: 11 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
 
 profile:
   role: pressure
   health: 300
-  walk: { x: 3, z: 2 }
-  perception: 6
+  walk: { x: 3, z: 2.2 }
+  perception: 7
   ring: 300
   defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
-  morale: { breakAt: 35 }
+  morale: { breakAt: 30, shaken: 50 }
   weapons: never
   firearms: false
   custody: group
   attacks:
-    - { action: eraser-swing, threat: 12, cooldown: 70 }
-    - { action: eraser-rush, threat: 20, cooldown: 120, minDifficulty: medium }
+    - { action: eraser-palm, threat: 10, cooldown: 90 }
+    - { action: eraser-kick, threat: 12, cooldown: 110 }
+    - { action: eraser-hold, threat: 12, cooldown: 130 }
+    - { action: eraser-shoulder, threat: 16, cooldown: 180 }

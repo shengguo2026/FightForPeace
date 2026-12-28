@@ -1,0 +1,79 @@
+# Shield Escort (Stage 7 spec §10, §25.3, §25.4; M39c plan "the cleanup crew"): charcoal and
+# slate-violet facility workwear, the one-ear headset and the flat black hip case (§25.3); the
+# game draws the Council's hollow-diamond marker over it. The kit id is the record's source for
+# none: it screens the crew behind a safety panel with finite, non-regenerating Guard (`gear`).
+# Sheets: ATTACK (0 panel push, 1 low rod flick, 2 panel edge raised, 3 heavy step, 4 turned behind the panel, 5 guard), GUARD (0 behind the panel, 1 jolted, 2 guard broken, 3 rod across, 4 rod shove, 5 fists up), SCREEN (the corridor screen line), HIT, WALK (behind the panel), FLEE (without it).
+# Resolve 0: surrender and group custody (seated, spec §25.3), counted once (`custody`); a flee to
+# the room's edge is `fled` (lesson AT6). M39c Combat Lab candidates.
+id: escort
+name: Shield Escort
+bodyWidth: 80
+actions:
+  - id: escort-panel
+    name: Panel Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 100, h: 180, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: escort-flick
+    name: Low Rod Flick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 50, h: 120, depth: 34 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: escort-edge
+    name: Panel Edge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 170, h: 110, depth: 34 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: escort-step
+    name: Heavy Step
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 20, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [guardPressure, counterable]
+
+profile:
+  role: pressure
+  health: 340
+  walk: { x: 2.4, z: 1.8 }
+  perception: 7
+  ring: 300
+  defense: { tier: specialist, guard: { every: 2, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 15, shaken: 50 }
+  weapons: never
+  firearms: false
+  custody: group
+  # Finite, non-regenerating Guard on the panel (M24 E5 `gear`): front only; broken, it falls
+  # and he fights on with the rod and his fists (GUARD 3 to 5).
+  gear:
+    - { id: safety-panel, name: Safety Panel, guard: 200, benefit: front, stagger: 50 }
+  attacks:
+    - { action: escort-panel, threat: 10, cooldown: 100 }
+    - { action: escort-flick, threat: 10, cooldown: 110 }
+    - { action: escort-edge, threat: 12, cooldown: 130, minDifficulty: medium }
+    - { action: escort-step, threat: 16, cooldown: 220, minDifficulty: hard }

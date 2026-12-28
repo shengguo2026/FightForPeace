@@ -85,17 +85,9 @@ export const M39B_EN = {
   'arena.lab-m39-property.name': 'M39 Lab: Property, Pickups and Provisions',
   'arena.lab-m39-handover.name': "M39 Lab: Tomas's Handover",
   'enemy.suppressor.name': 'Archive Suppressor',
-  'enemy.suppressor.action.suppressor-swing': 'Club Swing',
-  'enemy.suppressor.action.suppressor-rush': 'Wild Rush',
   'enemy.grabber.name': 'Witness Grabber',
-  'enemy.grabber.action.grabber-swing': 'Club Swing',
-  'enemy.grabber.action.grabber-rush': 'Wild Rush',
   'enemy.disabler.name': 'Technology Disabler',
-  'enemy.disabler.action.disabler-swing': 'Club Swing',
-  'enemy.disabler.action.disabler-rush': 'Wild Rush',
   'enemy.eraser.name': 'Erasure Specialist',
-  'enemy.eraser.action.eraser-swing': 'Club Swing',
-  'enemy.eraser.action.eraser-rush': 'Wild Rush',
 } as const;
 
 export const M39B_ZH: Record<keyof typeof M39B_EN, string> = {
@@ -178,17 +170,9 @@ export const M39B_ZH: Record<keyof typeof M39B_EN, string> = {
   'arena.lab-m39-property.name': 'M39 实验室：财物、拾取物与补给',
   'arena.lab-m39-handover.name': 'M39 实验室：托马斯的移交',
   'enemy.suppressor.name': '档案压制员',
-  'enemy.suppressor.action.suppressor-swing': '挥棍',
-  'enemy.suppressor.action.suppressor-rush': '猛冲',
   'enemy.grabber.name': '证人抓捕员',
-  'enemy.grabber.action.grabber-swing': '挥棍',
-  'enemy.grabber.action.grabber-rush': '猛冲',
   'enemy.disabler.name': '技术干扰员',
-  'enemy.disabler.action.disabler-swing': '挥棍',
-  'enemy.disabler.action.disabler-rush': '猛冲',
   'enemy.eraser.name': '抹除专员',
-  'enemy.eraser.action.eraser-swing': '挥棍',
-  'enemy.eraser.action.eraser-rush': '猛冲',
 };
 
 export const M39B_DE: Record<keyof typeof M39B_EN, string> = {
@@ -272,15 +256,7 @@ export const M39B_DE: Record<keyof typeof M39B_EN, string> = {
   'arena.lab-m39-property.name': 'M39 Labor: Eigentum, Fundstücke und Proviant',
   'arena.lab-m39-handover.name': 'M39 Labor: Tomas’ Übergabe',
   'enemy.suppressor.name': 'Archivunterdrücker',
-  'enemy.suppressor.action.suppressor-swing': 'Knüppelschwung',
-  'enemy.suppressor.action.suppressor-rush': 'Wilder Ansturm',
   'enemy.grabber.name': 'Zeugengreifer',
-  'enemy.grabber.action.grabber-swing': 'Knüppelschwung',
-  'enemy.grabber.action.grabber-rush': 'Wilder Ansturm',
   'enemy.disabler.name': 'Technikstörer',
-  'enemy.disabler.action.disabler-swing': 'Knüppelschwung',
-  'enemy.disabler.action.disabler-rush': 'Wilder Ansturm',
   'enemy.eraser.name': 'Löschspezialistin',
-  'enemy.eraser.action.eraser-swing': 'Knüppelschwung',
-  'enemy.eraser.action.eraser-rush': 'Wilder Ansturm',
 };

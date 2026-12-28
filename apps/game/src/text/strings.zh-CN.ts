@@ -43,6 +43,7 @@ import { M38C_ZH } from './strings.m38c';
 import { M38D_STAGE_ZH, M38D_ZH } from './strings.m38d';
 import { M39_ZH } from './strings.m39';
 import { M39B_ZH } from './strings.m39b';
+import { M39C_ZH } from './strings.m39c';
 import { M35_ZH } from './strings.m35';
 import { M35B_ZH } from './strings.m35b';
 import { LOADING_ZH } from './strings.loading';
@@ -684,6 +685,7 @@ export const ZH_CN: Catalog = {
   ...M38D_STAGE_ZH,
   ...M39_ZH,
   ...M39B_ZH,
+  ...M39C_ZH,
   ...LOADING_ZH,
   ...MOVES_ZH,
 };

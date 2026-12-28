@@ -3240,6 +3240,8 @@ const HlPoint = T.Object(
   { x: T.Integer({ minimum: 0, maximum: 7680 }), z: T.Integer({ minimum: 0, maximum: 2000 }) },
   { additionalProperties: false },
 );
+const HlCoord = T.Integer({ minimum: 0, maximum: 7680 });
+const HlDepth = T.Integer({ minimum: 0, maximum: 2000 });
 const HiddenRoom = T.Object(
   {
     preset: T.Optional(
@@ -3368,6 +3370,98 @@ const HiddenRoom = T.Object(
           x: T.Integer({ minimum: 0, maximum: 7680 }),
           z: T.Integer({ minimum: 0, maximum: 2000 }),
           exit: HlPoint,
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    // M39c (spec §7.5 to §7.7, §10): Forum security and Kong Rui, the freight lifts, carts and
+    // temporary barriers, and the Strategy Index handshake.
+    forum: T.Optional(
+      T.Object(
+        {
+          kong: T.Object(
+            { x: HlCoord, z: HlDepth, to: HlPoint },
+            { additionalProperties: false },
+          ),
+          guards: T.Array(
+            T.Object(
+              {
+                x: HlCoord,
+                z: HlDepth,
+                answer: T.Union([
+                  T.Literal('withdraw'),
+                  T.Literal('surrender'),
+                  T.Literal('assist'),
+                ]),
+                to: HlPoint,
+              },
+              { additionalProperties: false },
+            ),
+            { minItems: 1, maxItems: 6 },
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    lifts: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            x: HlCoord,
+            z: HlDepth,
+            hw: T.Integer({ minimum: 20, maximum: 200 }),
+            hd: T.Integer({ minimum: 5, maximum: 100 }),
+            h: T.Integer({ minimum: 40, maximum: 300 }),
+            control: HlPoint,
+            down: T.Integer({ minimum: 60, maximum: 1800 }),
+            up: T.Integer({ minimum: 60, maximum: 1800 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    carts: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            track: T.Array(HlPoint, { minItems: 2, maxItems: 6 }),
+            redirect: T.Array(HlPoint, { minItems: 2, maxItems: 6 }),
+            control: HlPoint,
+            speed: T.Number({ minimum: 0.5, maximum: 6 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    barriers: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            x: HlCoord,
+            z: HlDepth,
+            hw: T.Integer({ minimum: 20, maximum: 300 }),
+            hd: T.Integer({ minimum: 5, maximum: 100 }),
+            h: T.Integer({ minimum: 40, maximum: 300 }),
+            owner: T.Union([T.Literal('cleanup'), T.Literal('council')]),
+            up: T.Optional(T.Boolean()),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 4 },
+      ),
+    ),
+    index: T.Optional(
+      T.Object(
+        {
+          panel: HlPoint,
+          need: T.Integer({ minimum: 30, maximum: 1200 }),
+          manual: T.Integer({ minimum: 60, maximum: 2400 }),
+          debit: T.Integer({ minimum: 0, maximum: 7200 }),
+          corrupt: HlPoint,
+          tell: T.Integer({ minimum: 120, maximum: 1800 }),
+          start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
         },
         { additionalProperties: false },
       ),
@@ -5210,8 +5304,49 @@ function convertHidden(a: ArenaYaml): unknown {
     })),
     cleanup: [...(v.cleanup ?? [])],
     tomas: v.tomas ? { x: v.tomas.x, z: v.tomas.z, exit: point(v.tomas.exit) } : null,
+    forum: v.forum
+      ? {
+          kong: { x: v.forum.kong.x, z: v.forum.kong.z, to: point(v.forum.kong.to) },
+          guards: v.forum.guards.map((g) => ({
+            x: g.x,
+            z: g.z,
+            answer: FORUM_ANSWERS.indexOf(g.answer),
+            to: point(g.to),
+          })),
+        }
+      : null,
+    lifts: (v.lifts ?? []).map((l) => ({ ...l, control: point(l.control) })),
+    carts: (v.carts ?? []).map((c) => ({
+      track: c.track.map(point),
+      redirect: c.redirect.map(point),
+      control: point(c.control),
+      speed: c.speed,
+    })),
+    barriers: (v.barriers ?? []).map((b) => ({
+      x: b.x,
+      z: b.z,
+      hw: b.hw,
+      hd: b.hd,
+      h: b.h,
+      council: b.owner === 'council',
+      up: b.up ?? true,
+    })),
+    index: v.index
+      ? {
+          panel: point(v.index.panel),
+          need: v.index.need,
+          manual: v.index.manual,
+          debit: v.index.debit,
+          corrupt: point(v.index.corrupt),
+          tell: v.index.tell,
+          start: v.index.start ?? 300,
+        }
+      : null,
   };
 }
+
+/** M39c: Forum security's three answers to the Council's order, in encoded order. */
+const FORUM_ANSWERS = ['withdraw', 'surrender', 'assist'] as const;
 
 /**
  * M39b (review 32 checks 3 to 6): every id names hiddenledger.yaml; a record lies in the room
@@ -5265,6 +5400,15 @@ function hiddenProblems(a: ArenaYaml): string[] {
     claim(p.cluster, p.ledger);
   }
   for (const c of v.cleanup ?? []) claim(c, 'cleanup');
+  // M39c: the manual route is longer than the handshake (a time debit, never a loss); a cart's
+  // tagged redirect leaves its track at the track's first point (no free driving).
+  if (v.index && v.index.manual <= v.index.need)
+    out.push(`${a.id}: the Strategy Index's manual route must be longer than its handshake`);
+  for (const c of v.carts ?? []) {
+    const [t, r] = [c.track[0]!, c.redirect[0]!];
+    if (t.x !== r.x || t.z !== r.z)
+      out.push(`${a.id}: a cart's redirect must start where its track starts`);
+  }
   for (const b of a.scenery?.breakables ?? []) {
     const c = b.cluster ?? 0;
     const by = owner.get(c);
@@ -5517,6 +5661,12 @@ const S6_LOADS = ['load.surveillance-1', 'load.surveillance-2', 'load.surveillan
 const S6_AREAS = ['calibration', 'charging', 'gate'] as const;
 /** M36c: the Stage 6 Pressure Gates (the stage file's `ledger.gates`, in encoded order). */
 const S6_GATES = ['gate.bridge-exit', 'gate.service-bend', 'gate.yard-approach'] as const;
+/** M39c: the Stage 7 Pressure Gates (hiddenledger.yaml `gates`, in the record's order). */
+const S7_GATES = [
+  'gate.break-the-screen',
+  'gate.clear-the-barrier',
+  'gate.stop-the-credential-transfer',
+] as const;
 
 /** M36c: a room's crew systems in simulation shape (breakables by index). */
 function convertCrew(a: ArenaYaml): unknown {
@@ -7544,6 +7694,36 @@ export const MountedSchema = T.Object(
               { additionalProperties: false },
             ),
           ),
+          // M39c (Stage 7 §7.3): the cleanup convoy corridor: the courier rides ahead to the
+          // Exchange (fixed arrival); three Pressure Gates, each with a target in one lane (a
+          // mounted move reaching it) and an on-foot control (a hold); a voluntary step-off.
+          s7: T.Optional(
+            T.Object(
+              {
+                courier: T.Object(
+                  { lead: T.Integer({ minimum: 200, maximum: 2000 }), lane: T.Integer({ minimum: 0, maximum: 2 }) },
+                  { additionalProperties: false },
+                ),
+                dismount: T.Integer({ minimum: 10, maximum: 180 }),
+                gates: T.Array(
+                  T.Object(
+                    {
+                      id: T.String({ pattern: '^gate\\.[a-z0-9-]+$' }),
+                      from: Dist,
+                      to: Dist,
+                      lane: T.Integer({ minimum: 0, maximum: 2 }),
+                      target: Dist,
+                      control: Dist,
+                      need: T.Integer({ minimum: 30, maximum: 600 }),
+                    },
+                    { additionalProperties: false },
+                  ),
+                  { minItems: 3, maxItems: 3 },
+                ),
+              },
+              { additionalProperties: false },
+            ),
+          ),
           waves: T.Array(
             T.Object(
               {
@@ -7645,6 +7825,21 @@ export function loadMounted(
     for (let i = 1; i < c.checkpoints.length; i += 1)
       if (c.checkpoints[i]! <= c.checkpoints[i - 1]!)
         problems.push(`${file}: ${c.id} checkpoints must run forward`);
+    // M39c: the Stage 7 gates are the M39a record's three, in order, each inside the ride with
+    // its target and control inside it, never overlapping.
+    if (c.s7) {
+      if (c.s7.gates.map((g) => g.id).join() !== S7_GATES.join())
+        problems.push(`${file}: ${c.id} gates are ${S7_GATES.join(', ')} in order`);
+      c.s7.gates.forEach((g, i) => {
+        if (!(c.start <= g.from && g.from < g.to && g.to <= c.finish))
+          problems.push(`${file}: ${c.id} gate ${g.id} must lie inside the ride`);
+        for (const x of [g.control, g.target])
+          if (x < g.from || x > g.to)
+            problems.push(`${file}: ${c.id} gate ${g.id} target and control must lie inside it`);
+        const prev = c.s7!.gates[i - 1];
+        if (prev && g.from <= prev.to) problems.push(`${file}: ${c.id} gates must not overlap`);
+      });
+    }
     // M36c: the three Pressure Gates in order, each inside the ride, its control inside it.
     if (c.s6) {
       if (c.s6.gates.map((g) => g.id).join() !== S6_GATES.join())
@@ -7802,6 +7997,23 @@ export function loadMounted(
                 to: fx(g.to),
                 lane: g.lane,
                 screen: g.screen,
+                control: fx(g.control),
+                need: g.need,
+              })),
+            },
+          }
+        : {}),
+      ...(c.s7
+        ? {
+            s7: {
+              courier: { lead: fx(c.s7.courier.lead), lane: c.s7.courier.lane },
+              dismount: c.s7.dismount,
+              gates: c.s7.gates.map((g) => ({
+                gate: S7_GATES.indexOf(g.id as never),
+                from: fx(g.from),
+                to: fx(g.to),
+                lane: g.lane,
+                target: fx(g.target),
                 control: fx(g.control),
                 need: g.need,
               })),
@@ -8649,6 +8861,12 @@ export const FROZEN_ENEMIES = [
   'renqiao.yaml',
   'staffguide.yaml',
   'whistle.yaml',
+  // M39b Stage 7's first four roles (frozen by M39c: the Shield Escort, the Counter-Intelligence
+  // Captain and the credential courier append after them).
+  'disabler.yaml',
+  'eraser.yaml',
+  'grabber.yaml',
+  'suppressor.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */

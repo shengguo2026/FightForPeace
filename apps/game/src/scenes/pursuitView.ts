@@ -21,6 +21,11 @@ import {
   CourierRide,
   EscortState,
   yardState,
+  S7Courier,
+  S7Gate,
+  s7AtControl,
+  s7Setup,
+  s7Target,
 } from '@ffp/sim';
 import { difficultyName, dt, heroName, t, type TextId } from '../text/i18n';
 import { type SfxCategory } from '@ffp/platform';
@@ -358,6 +363,7 @@ export class PursuitView {
       this.callout(r.event, r.eventFrame, frame, x, top - 160);
     }
     this.drawS6(p, frame);
+    this.drawS7(p, frame);
     this.drawHud(p, heroes, frame, cheatAssisted, infiniteMeter, inRun);
     this.words.end();
     this.hudWords.end();
@@ -554,6 +560,87 @@ export class PursuitView {
     for (const r of p.riders)
       if (atControl(p, r.slot) >= 0)
         this.words.put(px(r.x), px(r.z) - 260, t('m36c.ride.control'), 16, '#ffe7a3');
+  }
+
+  /**
+   * M39c (Stage 7 §7.3): the cleanup convoy corridor: each Pressure Gate's span with its name,
+   * its target (greybox when its picture is missing) and its marked control for heroes on
+   * foot; the courier's name and state; the HUD lines: gates won and the Exchange opening,
+   * the voluntary step-off and the hold prompt. Reads the simulation only.
+   */
+  private drawS7(p: Pursuit, frame: number): void {
+    const s = p.s7;
+    const c = CORRIDORS[p.corridor]!;
+    const d = c.s7;
+    if (!s || !d) return;
+    const g = this.back;
+    d.gates.forEach((gate, i) => {
+      const from = px(gate.from);
+      const to = px(gate.to);
+      const road = roadAt(c, gate.from);
+      const won = s.gates[i] === S7Gate.Won;
+      g.lineStyle(4, won ? 0x7dffa8 : 0xffb020, 0.7);
+      for (const x of [from, to]) g.lineBetween(x, px(road.top), x, px(road.bottom));
+      this.words.put(
+        from + 20,
+        px(road.top) - 40,
+        t(`m39c.gate.${gate.gate}` as TextId),
+        18,
+        won ? '#9be8b0' : '#ffd27a',
+      );
+      // The target: the screen line, the barrier, the reader (the courier holds his case out).
+      const at = s7Target(p, i);
+      const tx = px(at.x);
+      const tz = px(at.z);
+      this.front.lineStyle(3, won ? 0x7dffa8 : 0xffd27a, 0.8);
+      this.front.strokeEllipse(tx, tz + 4, 170, 36);
+      if (i < 2 && !this.mountArt.has(`gate${i}`)) {
+        this.front.fillStyle(won ? 0x5a6a5a : 0x5c5470, 1);
+        this.front.fillRect(tx - 70, tz - (i === 0 ? 220 : 110), 140, i === 0 ? 220 : 110);
+      }
+      if (i === 2) {
+        this.front.fillStyle(0x8c9aa6, 1);
+        this.front.fillRect(tx - 8, tz - 150, 16, 150);
+        this.front.fillStyle(won ? 0x7dffa8 : 0xffd27a, 1);
+        this.front.fillRect(tx - 22, tz - 176, 44, 28);
+      }
+      // The marked control at the road's edge (the on-foot path).
+      const cx = px(gate.control);
+      const top = px(roadAt(c, gate.control).top);
+      g.fillStyle(won ? 0x4a7a5a : 0x8c9aa6, 1);
+      g.fillRect(cx - 10, top - 90, 20, 90);
+      g.fillStyle(0x9fc6ff, 1);
+      g.fillRect(cx - 18, top - 110, 36, 22);
+      const held = s.control[i] ?? 0;
+      if (held > 0) this.bar(this.front, cx - 60, top - 130, 120, 10, held, gate.need, 0x9fc6ff);
+    });
+    // The courier.
+    const x = px(s.x);
+    const z = px(s.z);
+    if (!this.mountArt.has('courier')) {
+      this.bike(x, z, 0, 0x4a4060, 0x2a2a2a, false);
+      this.front.fillStyle(0x5c5470, 1);
+      this.front.fillRect(x - 18, z - 120, 36, 72);
+    }
+    this.words.put(x, z - 190, t('m39c.ride.courier'), 18, '#ffd27a');
+    if (s.state === S7Courier.Transfer && Math.floor(frame / 8) % 2 === 0)
+      this.words.put(x, z - 214, t('m39c.ride.transfer'), 15, '#ffb347');
+    // HUD: the gates won and what the Exchange will be; the step-off and the hold prompts.
+    const won = s.gates.filter((v) => v === S7Gate.Won).length;
+    this.hudWords.put(
+      VIEW_W / 2,
+      98,
+      t('m39c.ride.gates', { n: String(won) }),
+      20,
+      '#ffe7a3',
+    );
+    this.hudWords.put(VIEW_W / 2, 124, t(`m39c.ride.setup.${s7Setup(p)}` as TextId), 17, '#cfe0ff');
+    for (const r of p.riders) {
+      if (s7AtControl(p, r.slot) >= 0)
+        this.words.put(px(r.x), px(r.z) - 260, t('m39c.ride.control'), 16, '#ffe7a3');
+      else if ((s.stepOff[r.slot] ?? 0) > 0)
+        this.words.put(px(r.x), px(r.z) - 260, t('m39c.ride.stepoff'), 16, '#cfe0ff');
+    }
   }
 
   private bike(x: number, z: number, y: number, color: number, mark: number, down: boolean): void {

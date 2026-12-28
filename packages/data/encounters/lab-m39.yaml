@@ -323,3 +323,144 @@ arenas:
     waves:
       - enemies:
           - { kit: suppressor, x: 3300, z: 900 }
+
+  # ===========================================================================================
+  # M39c (plan docs/superpowers/plans/2026-12-27-m39c-stage7-corridor-crew-and-forum.md): the
+  # crew in their own sheets (B4), the formation caps, Forum security and Kong Rui, the freight
+  # lifts, carts and barriers, the Captain and the Strategy Index. The corridor
+  # (`pursuit-s7`, the cargo bike) is listed by the Lab's corridor picker.
+
+  # --- The cleanup crew (§10, §25.3): every role on its own sheet, one wave each ---------------
+  - id: lab-m39-crew
+    name: 'M39 Lab: The Cleanup Crew'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden:
+      preset:
+        ledgers:
+          - { ledger: ledger.operations, state: identified }
+      records:
+        - { ledger: ledger.operations, x: 1900, z: 760 }
+      erasures:
+        - { record: 0, x: 2020, z: 780, tell: 420, start: 480, cooldown: 600 }
+      barriers:
+        - { x: 2900, z: 860, hw: 90, hd: 16, h: 130, owner: cleanup }
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 2600, z: 800 }
+          - { kit: escort, x: 2400, z: 900 }
+      - enemies:
+          - { kit: grabber, x: 3300, z: 820 }
+          - { kit: disabler, x: 3500, z: 920 }
+          - { kit: credcourier, x: 3700, z: 860 }
+
+  # --- Formation caps (§10): eight hostiles, at most 4/5/6/6/6 act solo (6/7/8/8/8 co-op) -------
+  - id: lab-m39-formation
+    name: 'M39 Lab: Formation Caps and Reserves'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden: {}
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 2200, z: 760 }
+          - { kit: suppressor, x: 2400, z: 940 }
+          - { kit: suppressor, x: 2600, z: 820, coop: true }
+          - { kit: grabber, x: 2800, z: 900 }
+          - { kit: grabber, x: 3000, z: 760 }
+          - { kit: escort, x: 3200, z: 860 }
+          - { kit: escort, x: 3400, z: 960 }
+          - { kit: disabler, x: 3600, z: 780 }
+
+  # --- Forum security and Kong Rui (§7.6): never bodies; the Council's order, three answers ---
+  - id: lab-m39-forum
+    name: 'M39 Lab: Forum Security and the Council Order'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden:
+      forum:
+        kong: { x: 1800, z: 720, to: { x: 1500, z: 640 } }
+        guards:
+          - { x: 2100, z: 700, answer: withdraw, to: { x: 4100, z: 640 } }
+          - { x: 2300, z: 860, answer: surrender, to: { x: 2400, z: 980 } }
+          - { x: 2500, z: 740, answer: assist, to: { x: 3000, z: 640 } }
+          - { x: 2700, z: 920, answer: withdraw, to: { x: 4100, z: 980 } }
+    waves:
+      - enemies:
+          - { kit: grabber, x: 3400, z: 820 }
+          - { kit: suppressor, x: 3700, z: 900, coop: true }
+
+  # --- Freight (§7.5, §10): a pallet lift, an automatic cart, a Council barrier; the Disabler --
+  - id: lab-m39-freight
+    name: 'M39 Lab: Lifts, Carts and Barriers'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden:
+      lifts:
+        - { x: 1500, z: 820, hw: 90, hd: 40, h: 120, control: { x: 1300, z: 700 }, down: 240, up: 300 }
+      carts:
+        - track: [{ x: 1900, z: 940 }, { x: 3300, z: 940 }]
+          redirect: [{ x: 1900, z: 940 }, { x: 1900, z: 680 }, { x: 3300, z: 680 }]
+          control: { x: 1750, z: 720 }
+          speed: 2
+      barriers:
+        - { x: 2600, z: 780, hw: 80, hd: 16, h: 140, owner: council }
+        - { x: 3600, z: 860, hw: 90, hd: 16, h: 130, owner: cleanup, up: false }
+    waves:
+      - enemies:
+          - { kit: disabler, x: 2900, z: 820 }
+          - { kit: grabber, x: 3200, z: 760 }
+          - { kit: disabler, x: 3500, z: 940, coop: true }
+
+  # --- The Strategy Index (§7.7): the handshake hold, warned corruption, the manual route ------
+  - id: lab-m39-index
+    name: 'M39 Lab: The Strategy Index Handshake'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    hidden:
+      index:
+        panel: { x: 1700, z: 720 }
+        need: 240
+        manual: 600
+        debit: 1800
+        corrupt: { x: 2100, z: 760 }
+        tell: 360
+        start: 240
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 2500, z: 820 }
+          - { kit: escort, x: 2700, z: 920, coop: true }
+
+  # --- The Counter-Intelligence Captain (Ultimate): one command, the waiting jobs start --------
+  - id: lab-m39-captain
+    name: 'M39 Lab: The Counter-Intelligence Captain (Ultimate)'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    minDifficulty: ultimate
+    food: stage
+    hidden:
+      preset:
+        ledgers:
+          - { ledger: ledger.strategy, state: identified }
+      records:
+        - { ledger: ledger.strategy, x: 1900, z: 760 }
+      erasures:
+        - { record: 0, x: 2020, z: 780, tell: 480, start: 900, cooldown: 600 }
+      barriers:
+        - { x: 2800, z: 900, hw: 80, hd: 16, h: 130, owner: cleanup }
+    waves:
+      - enemies:
+          - { kit: cntrcpt, x: 3000, z: 820 }
+          - { kit: suppressor, x: 3200, z: 760 }
+          - { kit: eraser, x: 3400, z: 900 }
+          - { kit: disabler, x: 3600, z: 960 }

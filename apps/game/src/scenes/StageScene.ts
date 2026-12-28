@@ -44,6 +44,8 @@ import {
   ARENAS,
   crewJobNeed,
   EscortState,
+  S7Gate,
+  s7Target,
   CORRIDORS,
   mountOf,
   ROOMS,
@@ -57,6 +59,8 @@ import {
   RENDER_SCALE,
   enemyMountCell,
   heroMountCell,
+  cargoBikeCell,
+  s7CourierCell,
   raiderHorseCell,
   type MountPick,
   type QualityLevel,
@@ -927,6 +931,8 @@ export class StageScene extends Phaser.Scene {
     const raider = mountId === 'village-horse' ? 'raidrider' : 'rider3';
     // M31a: the Council bike is the Stage 2 hero bike ridden in the Stage 3 outfit.
     const s3bike = mountOf(CORRIDORS[p.corridor]!).id === 'council-bike';
+    // M39c: the Council cargo bike (B2), in the Stage 3 outfit where the look has one.
+    const cargo = mountId === 'cargo-bike';
     for (const f of snap.current) {
       if (f.team !== 'hero') continue;
       const r = p.riders.find((x) => x.slot === f.slot);
@@ -934,9 +940,7 @@ export class StageScene extends Phaser.Scene {
       // M22: the hero on the Stage 2 mounted sheets when the hero has them.
       const kit = mountedKit(f.hero);
       const a = r.action >= 0 ? kit[r.action] : undefined;
-      const pick = heroMountCell(
-        HEROES[f.hero]?.id ?? '',
-        {
+      const view = {
           state: r.state,
           critical: r.critical,
           slot: a?.slot ?? -1,
@@ -946,12 +950,13 @@ export class StageScene extends Phaser.Scene {
           braking: r.speed < MOUNTED.bike.base * 0.85,
           stateAge: snap.frame - r.since,
           frame: snap.frame,
-          gallop:
-            this.assets.sheet(`hero.${HEROES[f.hero]?.id ?? ''}.sheet.horse-gallop`) !== undefined,
-        },
-        horse,
-      );
-      if (pick && s3bike) {
+        gallop:
+          this.assets.sheet(`hero.${HEROES[f.hero]?.id ?? ''}.sheet.horse-gallop`) !== undefined,
+      };
+      const pick = cargo
+        ? cargoBikeCell(HEROES[f.hero]?.id ?? '', view)
+        : heroMountCell(HEROES[f.hero]?.id ?? '', view, horse);
+      if (pick && (s3bike || cargo)) {
         const twin = pick.sheet.replace('.sheet.', '.s3.sheet.');
         if (this.assets.sheet(twin)) pick.sheet = twin;
       }
@@ -1005,7 +1010,9 @@ export class StageScene extends Phaser.Scene {
       const down = r.state === RiderState.Crash || r.state === RiderState.Downed;
       const pos = {
         x: fxToPixels(r.x) - (r.state === RiderState.Done || down ? 110 : 0),
-        z: fxToPixels(r.z) - (r.state === RiderState.Done || down ? 0 : 46),
+        z:
+          fxToPixels(r.z) -
+          (r.state === RiderState.Done || r.state === RiderState.OnFoot || down ? 0 : 46),
         y: fxToPixels(r.y),
       };
       if (this.drawSprite(f, pos, snap.frame) !== null) {
@@ -1043,6 +1050,35 @@ export class StageScene extends Phaser.Scene {
         art.add('courier');
       }
     }
+    // M39c: the cleanup convoy corridor: the courier on his bike, the Shield Escort's screen
+    // at the first gate and the cleanup barrier at the second (each drawn broken once won).
+    const s7 = p.s7;
+    if (s7) {
+      const pick = s7CourierCell(
+        s7.state,
+        snap.frame - s7.since,
+        snap.frame,
+        s7.gates[2] === S7Gate.Won,
+      );
+      if (this.mountSprite(-100001, pick, fxToPixels(s7.x), fxToPixels(s7.z), scale)) {
+        mountKeep.add(-100001);
+        art.add('courier');
+      }
+      const targets: readonly [string, number, string, number][] = [
+        ['enemy.escort.sheet.screen', 0, 'enemy.escort.sheet.screen', 3],
+        ['prop.s7-breaka', 3, 'prop.s7-breaka-broken', 3],
+      ];
+      targets.forEach(([sheet, cell, broken, done], i) => {
+        const at = s7Target(p, i);
+        const won = s7.gates[i] === S7Gate.Won;
+        const key = -100010 - i;
+        const pick = { sheet: won ? broken : sheet, cell: won ? done : cell };
+        if (this.figureSprite(key, pick, fxToPixels(at.x), fxToPixels(at.z), scale)) {
+          mountKeep.add(key);
+          art.add(`gate${i}`);
+        }
+      });
+    }
     this.dropStale(this.mountSprites, mountKeep);
     this.pursuit.mountArt = art;
     this.dropStale(this.sprites, keep);
@@ -1051,6 +1087,25 @@ export class StageScene extends Phaser.Scene {
 
   /** M22: mounted sprites (riders on their bikes), keyed apart from the fighters'. */
   private mountSprites = new Map<number, Phaser.GameObjects.Sprite>();
+
+  /**
+   * M39c: one standing figure or prop cell on the corridor (a pose sheet's foot line, at its
+   * sheet scale against the mounted scale); false when the sheet is missing.
+   */
+  private figureSprite(key: number, pick: MountPick, x: number, z: number, scale: number): boolean {
+    const meta = this.assets.sheet(pick.sheet)?.sheet;
+    const cell = meta?.cells[pick.cell];
+    if (!meta || !cell || !this.art.has(pick.sheet)) return false;
+    const sp = this.sprite(this.mountSprites, key, pick.sheet);
+    sp.setVisible(true);
+    sp.setTexture(pick.sheet, pick.cell);
+    sp.setOrigin(0.5, cell.foot / meta.cell);
+    sp.setScale((pick.sheet.startsWith('prop.') ? 296 / 300 : (meta.scale ?? 1)) * scale);
+    sp.setFlipX(pick.sheet.startsWith('enemy.'));
+    sp.setPosition(x, z);
+    sp.setDepth(2);
+    return true;
+  }
 
   /** Draws one mounted cell at a rider's road position; false when the sheet is missing. */
   private mountSprite(key: number, pick: MountPick, x: number, z: number, scale: number): boolean {

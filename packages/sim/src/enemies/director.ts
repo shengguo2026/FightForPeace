@@ -1,3 +1,4 @@
+import { m39Verdict } from '../shared/m39c';
 import { fx } from '../math/fixed';
 import { type Fighter, MoveState, Order, Threat, Verdict, type World } from '../world/types';
 import type { ActionDef } from '../combat/types';
@@ -140,6 +141,12 @@ export function judge(
     const why = vsVerdict(world, e, target, (flags & Threat.Aim) !== 0);
     if (why === 'reserve') return Verdict.Reserve;
     if (why === 'melee') return Verdict.Cap;
+  }
+  // M39c (Stage 7 §10): the formation cap's reserves and the ranged aims (solo one, co-op two).
+  if (world.m39?.c) {
+    const why = m39Verdict(world, e, target, (flags & Threat.Aim) !== 0);
+    if (why === 'reserve') return Verdict.Reserve;
+    if (why === 'aim') return Verdict.Aims;
   }
   if (u.group && extra === 0 && cost >= 26) return Verdict.Group;
   if (u.total + total > d.budget[co]) return Verdict.Budget;
