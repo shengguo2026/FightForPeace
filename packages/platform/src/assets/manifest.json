@@ -117866,16 +117866,31 @@
             "x1": 267,
             "foot": 353
           },
-          null,
-          null,
-          null,
+          {
+            "x0": 42,
+            "y0": 205,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 239,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 161,
+            "y0": 273,
+            "x1": 222,
+            "foot": 354
+          },
           null
         ]
       },
       "provenance": {
         "source": "props/PROP-S7-WEAPONS.png",
         "tool": "Google Flow",
-        "edits": "the open and closed baton keyed out and laid flat by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "the open and closed baton laid flat, the automatic (loaded, empty) and the concussion device keyed out by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.sluiceboards": {

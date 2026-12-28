@@ -257,6 +257,9 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   // is laid out at the Stage 4 baton's size, so the same 0.4; 1 drew it as long as a hero, Guo
   // 2026-12-28); the provisions about a hand's size.
   'control-baton': 0.4,
+  // M39d playtest: the compact automatic about half a figure long, the device a fist.
+  'compact-auto': 0.5,
+  'm24-concussion': 0.5,
   'yunzhou-rice-bowl': 0.22,
   'mineral-hydration': 0.22,
   'cocoa-nut-bar': 0.2,

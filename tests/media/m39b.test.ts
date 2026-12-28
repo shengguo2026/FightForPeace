@@ -118,6 +118,13 @@ describe('M39b art', () => {
     }
   });
 
+  test('the compact automatic and the concussion device have floor pictures (playtest M39d)', () => {
+    // Guo 2026-12-28: a dropped Short Automatic was invisible (no floor picture), in every room.
+    const e = assets['prop.s7-weapons']!;
+    for (const c of [2, 3, 4]) expect(e.sheet!.cells[c], `cell ${c}`).not.toBeNull();
+    expect(familyOf('prop.s7-weapons')).toBe('core');
+  });
+
   test('every Control Baton action swings the baton (playtest M39b)', () => {
     const baton = WEAPONS.find((w) => w.id === 'control-baton')!;
     for (const a of baton.actions) expect(hasWeaponPose(a.id), a.id).toBe(true);

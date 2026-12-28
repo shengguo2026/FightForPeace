@@ -4508,6 +4508,10 @@ export class SpritePicker {
     // bowl, 1 hydration drink, 2 cocoa-nut bar, 3 meal box).
     const S7_ITEM: Partial<Record<string, SpriteFrame>> = {
       'control-baton': { sheet: 'prop.s7-weapons', cell: 0 },
+      // M39d playtest (Guo 2026-12-28: a dropped Short Automatic was invisible): the compact
+      // automatic (2 loaded, 3 empty with its magazine out) and the concussion device (4).
+      'compact-auto': { sheet: 'prop.s7-weapons', cell: item.ammo > 0 ? 2 : 3 },
+      'm24-concussion': { sheet: 'prop.s7-weapons', cell: 4 },
       'yunzhou-rice-bowl': { sheet: 'prop.s7-food', cell: 0 },
       'mineral-hydration': { sheet: 'prop.s7-food', cell: 1 },
       'cocoa-nut-bar': { sheet: 'prop.s7-food', cell: 2 },
