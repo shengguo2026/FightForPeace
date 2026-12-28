@@ -60,7 +60,7 @@ CBIKE = ["RIDE", "ACTION", "DEFENSE", "STABILITY"]
 
 # kit -> (folder, file prefix, 3 x 2 sheets).
 ROLES: dict[str, tuple[str, str, list[str]]] = {
-    "suppressor": ("suppressor", "ENM-SUPPR", ["ATTACK", "AIM", "CHANNEL", "HIT", "WALK", "FLEE"]),
+    "suppressor": ("suppressor", "ENM-SUPPR", ["ATTACK", "AIM", "CHANNEL", "HIT", "WALK", "FLEE", "HIT-UNARMED", "FLEE-UNARMED"]),
     "grabber": ("grabber", "ENM-GRABBER", ["ATTACK", "CHANNEL", "HIT", "WALK", "FLEE"]),
     "escort": ("escort", "ENM-ESCORT", ["ATTACK", "GUARD", "SCREEN", "HIT", "WALK", "FLEE"]),
     "disabler": ("disabler", "ENM-DISABLER", ["ATTACK", "CHANNEL", "HIT", "WALK", "FLEE"]),
@@ -70,7 +70,7 @@ ROLES: dict[str, tuple[str, str, list[str]]] = {
 COURIER_FOOT = ["WALK", "HIT"]
 COURIER_RIDE = "enemy.credcourier.sheet.ride"
 # The upright cell of each sheet the scale check reads.
-CHECK_CELL = {"ATTACK": 0, "AIM": 0, "CHANNEL": 0, "GUARD": 0, "SCREEN": 0, "COMMAND": 0, "HIT": 0, "WALK": 0, "FLEE": 0}
+CHECK_CELL = {"ATTACK": 0, "AIM": 0, "CHANNEL": 0, "GUARD": 0, "SCREEN": 0, "COMMAND": 0, "HIT": 0, "WALK": 0, "FLEE": 0, "HIT-UNARMED": 0, "FLEE-UNARMED": 0}
 B7 = ["vehicle.s7-cbike.states", "vehicle.s7-credbike.states", "vehicle.s7-cart.loop", "vehicle.s7-lift.states", "vehicle.s7-van.states"]
 
 

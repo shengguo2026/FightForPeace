@@ -2863,9 +2863,18 @@ export class SpritePicker {
   private stage7(
     f: Fighter,
     art: string,
-    s: (key: string, cell: number) => SpriteFrame | null,
+    sheet: (key: string, cell: number) => SpriteFrame | null,
     frame: number,
   ): SpriteFrame | null | undefined {
+    // M39d playtest (Guo 2026-12-28): the Suppressor drops his automatic when his morale
+    // breaks; without it his hit, surrender, custody and flee pictures show no gun or strap.
+    const unarmed = art === 'suppressor' && f.item === 0;
+    const s = (key: string, cell: number) =>
+      unarmed &&
+      (key === 'hit' || key === 'flee') &&
+      this.has(`enemy.suppressor.sheet.${key}-unarmed`)
+        ? sheet(`${key}-unarmed`, cell)
+        : sheet(key, cell);
     const c = this.m33?.custody.get(f.id);
     if (c?.state === CustodyState.GroupSurrender) return s('hit', 3);
     if (c?.state === CustodyState.GroupSeated) return s('hit', 4);

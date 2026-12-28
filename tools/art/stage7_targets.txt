@@ -134,7 +134,9 @@ suppressor-aim
 suppressor-attack
 suppressor-channel
 suppressor-flee
+suppressor-flee-unarmed
 suppressor-hit
+suppressor-hit-unarmed
 suppressor-idle
 suppressor-walk
 vehicle-s7-cart-loop

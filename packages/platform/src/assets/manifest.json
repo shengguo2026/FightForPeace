@@ -36349,6 +36349,59 @@
         "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "enemy.suppressor.sheet.flee-unarmed": {
+      "url": "art/suppressor-flee-unarmed.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 62,
+            "x1": 304,
+            "foot": 356
+          },
+          {
+            "x0": 100,
+            "y0": 64,
+            "x1": 306,
+            "foot": 356
+          },
+          {
+            "x0": 97,
+            "y0": 47,
+            "x1": 326,
+            "foot": 329
+          },
+          {
+            "x0": 79,
+            "y0": 69,
+            "x1": 305,
+            "foot": 356
+          },
+          {
+            "x0": 82,
+            "y0": 67,
+            "x1": 308,
+            "foot": 356
+          },
+          {
+            "x0": 81,
+            "y0": 34,
+            "x1": 318,
+            "foot": 329
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-FLEE-UNARMED.png",
+        "tool": "Codex",
+        "edits": "background haze cleared and alpha made solid by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.suppressor.sheet.hit": {
       "url": "art/suppressor-hit.webp",
       "sheet": {
@@ -36401,6 +36454,60 @@
         "source": "enemies/suppressor/ENM-SUPPR-HIT.png",
         "tool": "Google Flow",
         "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.suppressor.sheet.hit-unarmed": {
+      "url": "art/suppressor-hit-unarmed.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 46,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 85,
+            "x1": 287,
+            "foot": 353
+          },
+          {
+            "x0": 45,
+            "y0": 193,
+            "x1": 339,
+            "foot": 353
+          },
+          {
+            "x0": 101,
+            "y0": 105,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 116,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 54,
+            "x1": 274,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977,
+        "cellScale": [1.0, 1.0, 1.0, 0.88, 0.738, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-HIT-UNARMED.png",
+        "tool": "Codex",
+        "edits": "background haze cleared and alpha made solid by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.suppressor.sheet.idle": {

@@ -408,6 +408,8 @@ CELL_FIX: dict[str, list[float]] = {
     # Mountain's idle height (checked by eye in a strip beside Mountain). Zhou Yiran crouched
     # (NPC-S7-WITNESS-STATES 0) to 0.6.
     "enemy.suppressor.sheet.hit": [1.0, 1.0, 1.0, 0.88, 0.738, 1.0],
+    # M39d playtest: the same poses without the automatic (ENM-SUPPR-HIT-UNARMED).
+    "enemy.suppressor.sheet.hit-unarmed": [1.0, 1.0, 1.0, 0.88, 0.738, 1.0],
     "enemy.grabber.sheet.hit": [1.0, 1.0, 0.875, 0.774, 0.761, 1.0],
     "enemy.escort.sheet.hit": [1.0, 1.0, 1.0, 0.858, 0.852, 1.0],
     "enemy.disabler.sheet.hit": [1.0, 1.0, 0.937, 0.815, 0.832, 1.0],

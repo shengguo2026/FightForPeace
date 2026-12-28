@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 4,
   "rulesHash": 2585427403,
-  "contentHash": 54874666,
+  "contentHash": 1133284392,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-courses": 1542080906,
@@ -978,7 +978,9 @@
     "enemy.suppressor.sheet.attack": "enemies/suppressor/ENM-SUPPR-ATTACK.png",
     "enemy.suppressor.sheet.channel": "enemies/suppressor/ENM-SUPPR-CHANNEL.png",
     "enemy.suppressor.sheet.flee": "enemies/suppressor/ENM-SUPPR-FLEE.png",
+    "enemy.suppressor.sheet.flee-unarmed": "enemies/suppressor/ENM-SUPPR-FLEE-UNARMED.png",
     "enemy.suppressor.sheet.hit": "enemies/suppressor/ENM-SUPPR-HIT.png",
+    "enemy.suppressor.sheet.hit-unarmed": "enemies/suppressor/ENM-SUPPR-HIT-UNARMED.png",
     "enemy.suppressor.sheet.idle": "enemies/suppressor/ENM-SUPPR-IDLE.png",
     "enemy.suppressor.sheet.walk": "enemies/suppressor/ENM-SUPPR-WALK.png",
     "enemy.tollenforcer.sheet.attack": "enemies/tollenforcer/ENM-TOLLENF-ATTACK.png",
