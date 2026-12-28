@@ -279,6 +279,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
                 if (stage?.id === 'vanishingsurvey') shell.guideChapter.value = 'survey';
                 // M38d: a Road Between run opens it on the Wayfarer Watch.
                 if (stage?.id === 'roadbetween') shell.guideChapter.value = 'wayfarer';
+                // M39e: a Stage 7 run opens it on Evidence Protection Operations.
+                if (stage?.id === 'stage7') shell.guideChapter.value = 'evidence';
                 shell.go('guide');
               })
             : null}

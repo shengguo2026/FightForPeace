@@ -163,11 +163,7 @@ export function WifiScreen({ shell }: { shell: Shell }) {
             <p class="ffp-hint">{t('wifi.sameNetwork')}</p>
             <ErrorLine shell={shell} />
             <Button
-              label={
-                status === 'joining'
-                  ? t('wifi.joining')
-                  : t('wifi.connect')
-              }
+              label={status === 'joining' ? t('wifi.joining') : t('wifi.connect')}
               disabled={status === 'joining' || !address.trim() || !code.trim()}
               onPress={join}
               testId="wifi-connect"

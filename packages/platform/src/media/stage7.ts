@@ -479,3 +479,51 @@ export const S7_PLACES = [
 export function stage7LayerIds(): string[] {
   return S7_PLACES.flatMap((a) => ['far', 'mid', 'floor', 'fg'].map((x) => `bg.stage7.${a}.${x}`));
 }
+
+/** M39e: the link each Stage 7 beat belongs to (the ambience bed, spec §3, §25.5). */
+export const STAGE7_BEAT_LINK: Readonly<Record<string, string>> = {
+  'forward-office': 'forward-office',
+  'safe-route': 'consultancy',
+  'voices-behind-the-door': 'consultancy',
+  'acquisition-ledger': 'consultancy',
+  'cleanup-convoy': 'corridor',
+  'dispatch-floor': 'exchange',
+  'orders-in-transit': 'exchange',
+  'routes-of-the-forgotten': 'exchange',
+  'public-wing': 'forum',
+  'strategy-index': 'forum',
+  'hidden-ledger': 'archive',
+  'three-keys': 'archive',
+  'silas-kern': 'archive',
+};
+
+const SILAS_STATES = ['access', 'geometry', 'redaction', 'closed-file'] as const;
+
+/**
+ * M39e (Stage 7 §20, plan decision 9): *Lines behind the Ledger* on the route. The Forward
+ * Office plays *Converging Testimony*'s office loop; the consultancy *Locked Offices*; the
+ * corridor and the exchange *Freight under Seal*; the forum and the Hidden Ledger *The Public
+ * Face*; the Three Keys its own part; Silas's room follows his phase and his custody; the
+ * results play *The Name behind the Ledger*.
+ */
+export function stage7BeatMusic(
+  beatId: string,
+  o: { results?: boolean; phase?: number; custody?: boolean } = {},
+): { cue: string; state: string } | null {
+  if (o.results) return { cue: 'mus.stage7.name-behind', state: 'ending' };
+  if (beatId === 'silas-kern') {
+    if (o.custody) return { cue: 'mus.stage7.erasure-chief', state: 'custody' };
+    return {
+      cue: 'mus.stage7.erasure-chief',
+      state: SILAS_STATES[Math.max(0, Math.min(3, o.phase ?? 0))]!,
+    };
+  }
+  if (beatId === 'three-keys') return { cue: 'mus.stage7.public-face', state: 'three-keys' };
+  const link = STAGE7_BEAT_LINK[beatId];
+  if (!link) return null;
+  if (link === 'forward-office') return { cue: 'mus.stage7.converging-testimony', state: 'office' };
+  if (link === 'consultancy') return { cue: 'mus.stage7.ledger-lines', state: 'locked-offices' };
+  if (link === 'corridor' || link === 'exchange')
+    return { cue: 'mus.stage7.ledger-lines', state: 'freight-under-seal' };
+  return { cue: 'mus.stage7.public-face', state: 'public-face' };
+}

@@ -514,6 +514,14 @@ export const MISSION_REWARDS: Readonly<
     { id: 'emblem.bridge-sun', rank: 'A', kind: 'emblem', unbroken: true },
     { id: 'title.guardian-of-the-renewal', rank: 'S', kind: 'title', unbroken: true },
   ],
+  // M39e (Stage 7 spec §17): the text-free Three Linked Keys emblem at the first eligible A,
+  // Guardian of the Record at the first eligible S and Witness to the Truth at the first
+  // eligible Ultimate clear (never Continued, Cheat-Assisted or Party Changed).
+  'story.stage7.hidden-ledger': [
+    { id: 'emblem.three-keys', rank: 'A', kind: 'emblem', unbroken: true },
+    { id: 'title.guardian-of-the-record', rank: 'S', kind: 'title', unbroken: true },
+    { id: 'title.witness-to-the-truth', rank: 'clear', kind: 'title', unbroken: true, ultimate: true },
+  ],
   // M34d (Medicine Road §19, plan decision 7): the Six-Case Convoy emblem at the first A, the
   // Clinic Route Patrol fact (the Wardrobe "Coming soon" colourway preview) at the first S, and
   // the Road of Care title at the first Ultimate clear; never Cheat-Assisted.
@@ -599,6 +607,9 @@ export function grantRankRewards(p: Profile, id: string, results: StageResults):
   // M38d (Road Between §10): the same for the Chronicle's record.
   const road = results.journey?.road?.integrity;
   if (road === 'cheat' || road === 'party') return rewards;
+  // M39e (Stage 7 §17): and for the Hidden Ledger's (an invalid record rewards nothing).
+  const s7 = results.journey?.stage7;
+  if (s7 && (s7.integrity === 'cheat' || s7.integrity === 'party' || !s7.valid)) return rewards;
   const rank = results.overall;
   const got = p.progress.progress[`rewards:${id}`] ?? [];
   for (const r of MISSION_REWARDS[id] ?? []) {

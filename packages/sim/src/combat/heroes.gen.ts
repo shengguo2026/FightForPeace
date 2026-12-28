@@ -174753,6 +174753,262 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "soon": true
     },
     {
+      "id": "store.wardrobe.mountain.evidence-protection",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Evidence and Witness-Protection Outfit",
+      "tint": "#3f5370",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.cooperative-formal",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Yunzhou Cooperative Formal Attire",
+      "tint": "#3f5a8c",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.evidence-protection",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Evidence and Witness-Protection Outfit",
+      "tint": "#2f6f74",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.cooperative-formal",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Yunzhou Cooperative Formal Attire",
+      "tint": "#2f7f86",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.evidence-protection",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Evidence and Witness-Protection Outfit",
+      "tint": "#4b5d78",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.cooperative-formal",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Yunzhou Cooperative Formal Attire",
+      "tint": "#5a6f99",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.evidence-protection",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Evidence and Witness-Protection Outfit",
+      "tint": "#8a3a2c",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.cooperative-formal",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Yunzhou Cooperative Formal Attire",
+      "tint": "#a8472f",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.kael.evidence-protection",
+      "group": "wardrobe",
+      "hero": "kael",
+      "kind": "outfit",
+      "action": null,
+      "name": "Evidence and Witness-Protection Outfit",
+      "tint": "#2f3a5c",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.kael.cooperative-formal",
+      "group": "wardrobe",
+      "hero": "kael",
+      "kind": "outfit",
+      "action": null,
+      "name": "Yunzhou Cooperative Formal Attire",
+      "tint": "#4a3c5e",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.soren.evidence-protection",
+      "group": "wardrobe",
+      "hero": "soren",
+      "kind": "outfit",
+      "action": null,
+      "name": "Evidence and Witness-Protection Outfit",
+      "tint": "#5b7088",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.soren.cooperative-formal",
+      "group": "wardrobe",
+      "hero": "soren",
+      "kind": "outfit",
+      "action": null,
+      "name": "Yunzhou Cooperative Formal Attire",
+      "tint": "#6f86a0",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.chen-yue.evidence-protection",
+      "group": "wardrobe",
+      "hero": "chen-yue",
+      "kind": "outfit",
+      "action": null,
+      "name": "Evidence and Witness-Protection Outfit",
+      "tint": "#5d5a66",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.chen-yue.cooperative-formal",
+      "group": "wardrobe",
+      "hero": "chen-yue",
+      "kind": "outfit",
+      "action": null,
+      "name": "Yunzhou Cooperative Formal Attire",
+      "tint": "#6e5f73",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.lin-lan.evidence-protection",
+      "group": "wardrobe",
+      "hero": "lin-lan",
+      "kind": "outfit",
+      "action": null,
+      "name": "Evidence and Witness-Protection Outfit",
+      "tint": "#4f6b4a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.lin-lan.cooperative-formal",
+      "group": "wardrobe",
+      "hero": "lin-lan",
+      "kind": "outfit",
+      "action": null,
+      "name": "Yunzhou Cooperative Formal Attire",
+      "tint": "#8a7a4e",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
       "id": "store.wardrobe.kael.road-guard",
       "group": "wardrobe",
       "hero": "kael",
@@ -176756,6 +177012,254 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "rule": {
         "kind": "reversed",
         "content": "story.stage6.price-of-leverage",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage7.hidden-ledger",
+      "group": "story",
+      "name": "The Hidden Ledger",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "clear",
+        "content": "story.stage7.hidden-ledger",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage7.voices-behind-the-door",
+      "group": "discovery",
+      "name": "Voices Behind the Door",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage7.hidden-ledger",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "voices-behind-the-door",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage7.routes-of-the-forgotten",
+      "group": "discovery",
+      "name": "Routes of the Forgotten",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage7.hidden-ledger",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "routes-of-the-forgotten",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage7.many-witnesses",
+      "group": "discovery",
+      "name": "Truth Has Many Witnesses",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branches",
+        "content": "story.stage7.hidden-ledger",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage7.nothing-erased",
+      "group": "stageMastery",
+      "name": "Nothing Erased",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "nothingErased",
+        "content": "story.stage7.hidden-ledger",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage7.every-voice-safe",
+      "group": "stageMastery",
+      "name": "Every Voice Safe",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "everyVoiceSafe",
+        "content": "story.stage7.hidden-ledger",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage7.public-trust",
+      "group": "stageMastery",
+      "name": "Public Trust Preserved",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "publicTrust",
+        "content": "story.stage7.hidden-ledger",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage7.last-redaction",
+      "group": "combatTechnique",
+      "name": "The Last Redaction Stopped",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "lastRedaction",
+        "content": "story.stage7.hidden-ledger",
         "rank": null,
         "difficulty": null,
         "count": 1,
@@ -180331,6 +180835,241 @@ export const PROGRESSION_DATA: ProgressionDef = {
       ]
     },
     {
+      "id": "academy.stage7",
+      "name": "Ledger Protection Drill",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "stage": "stage7"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage7.erasure",
+          "course": "defense",
+          "name": "Stop the Warned Erasure",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m39-eraser"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage7.transfer",
+          "course": "conversion",
+          "name": "Keep the Route Open",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m39-witnesses"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "throw"
+          ],
+          "trial": {
+            "goals": [
+              "throw"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "throw"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage7.robot",
+          "course": "defense",
+          "name": "Cover for the Field Robot",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m39-wenshou"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 3000
+          }
+        },
+        {
+          "id": "academy.stage7.equipment",
+          "course": "resources",
+          "name": "Pick the Right Tool",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m39-property"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "pickup"
+          ],
+          "trial": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 2,
+            "frames": 1800
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.stage7-after",
+      "name": "Ledger Protection Drill: after the clear",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "complete": "stage7"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage7.silas",
+          "course": "mastery",
+          "name": "Break the Projection Shield",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m39-silas-1"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        }
+      ]
+    },
+    {
       "id": "academy.vanishing-survey",
       "name": "Survey Recovery Drill",
       "credits": false,
@@ -183560,6 +184299,334 @@ export const PROGRESSION_DATA: ProgressionDef = {
           "keep-the-current",
           "every-helping-hand"
         ]
+      }
+    },
+    {
+      "id": "picture.keyart-s7",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "keyart-s7",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-brief",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-brief",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-ct01",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-ct01",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-ct02",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-ct02",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-ct03",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-ct03",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-ct04",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-ct04",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-i01",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-i01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-i02",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-i02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-i03",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-i03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-i04",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-i04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-i05",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-i05",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-i06",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-i06",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-i07",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-i07",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-i08",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-i08",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-nb01",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-nb01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-nb02",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-nb02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-nb03",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-nb03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-nb04",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-nb04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-nb05",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-nb05",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s7-nb06",
+      "section": "picture",
+      "stage": "stage7",
+      "asset": "s7-nb06",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage7.converging-testimony",
+      "section": "cinema",
+      "stage": "stage7",
+      "asset": "cine.stage7.converging-testimony",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage7.name-behind-the-ledger",
+      "section": "cinema",
+      "stage": "stage7",
+      "asset": "cine.stage7.name-behind-the-ledger",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage7.converging-testimony",
+      "section": "music",
+      "stage": "stage7",
+      "asset": "mus.stage7.converging-testimony:title",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage7.locked-offices",
+      "section": "music",
+      "stage": "stage7",
+      "asset": "mus.stage7.ledger-lines:locked-offices",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage7.freight-under-seal",
+      "section": "music",
+      "stage": "stage7",
+      "asset": "mus.stage7.ledger-lines:freight-under-seal",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage7.public-face",
+      "section": "music",
+      "stage": "stage7",
+      "asset": "mus.stage7.public-face:public-face",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage7.three-keys",
+      "section": "music",
+      "stage": "stage7",
+      "asset": "mus.stage7.public-face:three-keys",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage7.erasure-chief",
+      "section": "music",
+      "stage": "stage7",
+      "asset": "mus.stage7.erasure-chief:access",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage7.name-behind",
+      "section": "music",
+      "stage": "stage7",
+      "asset": "mus.stage7.name-behind:ending",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.stage7-public-history",
+      "section": "collection",
+      "stage": "stage7",
+      "asset": "stage7-public-history",
+      "unlock": {
+        "kind": "branch",
+        "branch": "voices-behind-the-door",
+        "anyBranch": [
+          "voices-behind-the-door",
+          "routes-of-the-forgotten"
+        ]
+      }
+    },
+    {
+      "id": "collection.stage7-accountability-gallery",
+      "section": "collection",
+      "stage": "stage7",
+      "asset": "stage7-accountability-gallery",
+      "unlock": {
+        "kind": "branch",
+        "branch": "voices-behind-the-door",
+        "allBranches": [
+          "voices-behind-the-door",
+          "routes-of-the-forgotten"
+        ]
+      }
+    },
+    {
+      "id": "collection.stage7-three-ledgers",
+      "section": "collection",
+      "stage": "stage7",
+      "asset": "stage7-three-ledgers",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
       }
     }
   ],

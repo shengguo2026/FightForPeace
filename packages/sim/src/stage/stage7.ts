@@ -477,9 +477,10 @@ export function stage7Result(run: StageRun, cheat: boolean, players = 1): Stage7
   const g = hiddenLedgerGrade(r, m);
   const integrity = stage7Integrity(run, cheat);
   const ranked = g.overall !== '-';
-  // §17, §25.7: Party Changed, Cheat-Assisted and invalid runs award nothing; a Continued run
-  // is ranked and rewarded as on Stage 6 (Guo 2026-12-23).
-  const eligible = (integrity === 'standard' || integrity === 'continued') && f.valid;
+  // §17: Continued, Party Changed, Cheat-Assisted and invalid runs award no achievement. A
+  // Continued run is still ranked and paid, as on Stage 6 (Guo 2026-12-23); its rank rewards
+  // wait for an unbroken run there too (`unbroken`).
+  const eligible = integrity === 'standard' && f.valid;
   const mandatory = r.groups.slice(0, HL_MANDATORY);
   const voices = hlBranchDone(r, 0);
   const routes = hlBranchDone(r, 1);

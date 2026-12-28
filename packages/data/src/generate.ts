@@ -6783,6 +6783,11 @@ const MuseumUnlock = T.Union([
     { allBranches: T.Array(KitId, { minItems: 2, maxItems: 4 }) },
     { additionalProperties: false },
   ),
+  // M39e: any one of these optional branches completed (Stage 7's Forum Public History Exhibit).
+  T.Object(
+    { anyBranch: T.Array(KitId, { minItems: 2, maxItems: 4 }) },
+    { additionalProperties: false },
+  ),
   // M30: unlocked by a Curated Mission's clear (and, with `branch`, its completed branch).
   T.Object(
     {
@@ -6989,6 +6994,13 @@ const ProgressionYaml = T.Object(
                   // M38d The Road Between rule (spec §13): no property damaged and every
                   // racket member and Ren Qiao in custody.
                   'cleanHands',
+                  // M39e Stage 7 rules (spec §17): the three ledgers Preserved, the three
+                  // mandatory groups Protected, the three property ledgers Protected, no purge
+                  // step and Silas in live custody.
+                  'nothingErased',
+                  'everyVoiceSafe',
+                  'publicTrust',
+                  'lastRedaction',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),
@@ -7247,6 +7259,8 @@ function unlockOf(u: Static<typeof MuseumUnlock>): {
     };
   if ('allBranches' in u)
     return { kind: 'branch', branch: u.allBranches[0]!, allBranches: [...u.allBranches] };
+  if ('anyBranch' in u)
+    return { kind: 'branch', branch: u.anyBranch[0]!, anyBranch: [...u.anyBranch] };
   return { kind: 'branch', branch: u.branch };
 }
 

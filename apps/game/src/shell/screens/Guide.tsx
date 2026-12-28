@@ -136,6 +136,15 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['m38d.card.road', '{action:Interact}'],
     ],
   },
+  // M39e (Stage 7 §20): Evidence Protection Operations, in the Guide and pause once Stage 7 is
+  // open: records and erasure, witness routes, the property ledgers, Wenshou, the keys.
+  {
+    id: 'evidence',
+    cards: [
+      ['m39e.card.record', '{action:Interact}'],
+      ['m39e.card.route', '{action:Interact}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -178,7 +187,8 @@ export function GuideScreen({ shell }: { shell: Shell }) {
       (c.id !== 'escort' || (!!me && stageCompleted(me, 'stage5'))) &&
       (c.id !== 'infrastructure' || (!!me && stageOpen(me, 'stage6'))) &&
       (c.id !== 'survey' || (!!me && stageCompleted(me, 'stage6'))) &&
-      (c.id !== 'wayfarer' || (!!me && stageCompleted(me, 'stage6'))),
+      (c.id !== 'wayfarer' || (!!me && stageCompleted(me, 'stage6'))) &&
+      (c.id !== 'evidence' || (!!me && stageOpen(me, 'stage7'))),
   );
   // Answer the Bell adds the full context once Stage 5 was completed.
   const text = (id: string) =>

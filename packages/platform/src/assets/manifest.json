@@ -117953,6 +117953,110 @@
         "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "prop.s7-robot-vfx": {
+      "url": "art/prop-s7-robot-vfx.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 279,
+        "cells": [
+          {
+            "x0": 27,
+            "y0": 156,
+            "x1": 357,
+            "foot": 228
+          },
+          {
+            "x0": 54,
+            "y0": 86,
+            "x1": 329,
+            "foot": 297
+          },
+          {
+            "x0": 72,
+            "y0": 72,
+            "x1": 312,
+            "foot": 311
+          },
+          {
+            "x0": 26,
+            "y0": 119,
+            "x1": 358,
+            "foot": 265
+          },
+          {
+            "x0": 24,
+            "y0": 105,
+            "x1": 360,
+            "foot": 279
+          },
+          {
+            "x0": 24,
+            "y0": 159,
+            "x1": 360,
+            "foot": 225
+          }
+        ]
+      },
+      "provenance": {
+        "source": "vfx/VFX-S7-ROBOT.png",
+        "tool": "Google Flow",
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-vfx": {
+      "url": "art/prop-s7-vfx.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 316,
+        "cells": [
+          {
+            "x0": 68,
+            "y0": 66,
+            "x1": 316,
+            "foot": 318
+          },
+          {
+            "x0": 67,
+            "y0": 68,
+            "x1": 316,
+            "foot": 316
+          },
+          {
+            "x0": 75,
+            "y0": 88,
+            "x1": 309,
+            "foot": 295
+          },
+          {
+            "x0": 104,
+            "y0": 117,
+            "x1": 280,
+            "foot": 267
+          },
+          {
+            "x0": 29,
+            "y0": 99,
+            "x1": 355,
+            "foot": 285
+          },
+          {
+            "x0": 65,
+            "y0": 57,
+            "x1": 319,
+            "foot": 327
+          }
+        ]
+      },
+      "provenance": {
+        "source": "vfx/VFX-S7-SHEET.png",
+        "tool": "Google Flow",
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "prop.s7-weapons": {
       "url": "art/prop-s7-weapons.webp",
       "sheet": {
@@ -121732,6 +121836,13 @@
       "url": "art/shell/s7-i08.webp",
       "provenance": {
         "source": "story/stage7/S7-I08-supplemental-sealed-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage7.keyart": {
+      "url": "art/shell/keyart-s7.webp",
+      "provenance": {
+        "source": "ui/KEYART-S7-TITLE.png",
         "tool": "Google Flow"
       }
     },

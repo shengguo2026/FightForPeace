@@ -61,11 +61,12 @@ const SAME_EVERYWHERE = [
   // M38c: Ren Qiao and Chen Yue at her check, in pinyin.
   /^enemy\.(renqiao|rb-chen)\.name$/,
   // M39a: the Stage 7 people in pinyin (spec §25.3).
-  /^speaker\.xulian$/,
+  /^speaker\.(xulian|shengguo)$/,
   /^s7\.(person\.[a-z]+|boss\.silas)$/,
   /^m39c\.forum\.kong$/, // M39c: Kong Rui's name over him
   // M39d: Silas's kit and the steering circle's dossier names (German and English alike).
   /^enemy\.silas\.name$/,
+  /^(arena\.s7-silas-kern|stage\.stage7\.beat\.silas-kern)\.name$/, // M39e: his room
   /^m39d\.dossier\.[a-z]+\.named$/,
 ];
 

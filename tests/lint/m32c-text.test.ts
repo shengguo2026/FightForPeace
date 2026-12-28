@@ -10,7 +10,7 @@ import { CATALOGS, baseCatalog } from '../../apps/game/src/text/i18n';
  * picture.
  */
 const STAGE5 =
-  /^(s5\.|m32c\.|guide\.bell\.|epilogue\.stage5|dossier\.(page|fact|theory)\.(road-cutter|mountain-depot|old-pattern)|museum\..*(stage5|s5-|warning-bell|trade-ledger|qiao-mallet|warning-catch|young-sheng-guo|liang-zhen|rovan))/;
+  /^(s5\.|m32c\.(?!chron\.s7-)|guide\.bell\.|epilogue\.stage5|dossier\.(page|fact|theory)\.(road-cutter|mountain-depot|old-pattern)|museum\..*(stage5|s5-|warning-bell|trade-ledger|qiao-mallet|warning-catch|young-sheng-guo|liang-zhen|rovan))/;
 
 test('every Stage 5 line, speaker and cue title is translated', () => {
   const base = baseCatalog();

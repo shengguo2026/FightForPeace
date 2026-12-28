@@ -40,10 +40,26 @@ export const CHRONICLE_STAGE6: readonly ChronicleEntry[] = [
 ];
 
 /**
+ * M39e (Stage 7 spec §17, §21): what the Stage 7 clear adds: the three authenticated records
+ * (confirmed), the Meridian Compact behind them (confirmed by the authentication, never
+ * before), Tomas's statement without a pardon (confirmed), and Stage 8's open question, the
+ * steering circle still outside custody (unresolved).
+ */
+export const CHRONICLE_STAGE7: readonly ChronicleEntry[] = [
+  { id: 's7-records', timeline: 'present', label: 'confirmed' },
+  { id: 's7-compact', timeline: 'present', label: 'confirmed' },
+  { id: 's7-statement', timeline: 'present', label: 'confirmed' },
+  { id: 's7-circle', timeline: 'present', label: 'unresolved' },
+];
+
+/**
  * The Chronicle entries the profile can read: all of them once Stage 5 was completed; the
- * Stage 6 entries once Stage 6 was (any canonical clear: mandatory records, §24.2).
+ * Stage 6 entries once Stage 6 was, the Stage 7 entries once Stage 7 was (any canonical clear:
+ * mandatory records, Stage 6 §24.2, Stage 7 §17).
  */
 export function chronicleView(p: Profile): readonly ChronicleEntry[] {
   if (!stageCompleted(p, 'stage5')) return [];
-  return stageCompleted(p, 'stage6') ? [...CHRONICLE, ...CHRONICLE_STAGE6] : CHRONICLE;
+  const out = stageCompleted(p, 'stage6') ? [...CHRONICLE, ...CHRONICLE_STAGE6] : [...CHRONICLE];
+  if (stageCompleted(p, 'stage7')) out.push(...CHRONICLE_STAGE7);
+  return out;
 }

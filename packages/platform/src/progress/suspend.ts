@@ -12,6 +12,8 @@ export const SUSPEND_STAGES: readonly string[] = [
   'vanishingsurvey',
   // M38d: The Road Between (about 25 minutes on a first clear).
   'roadbetween',
+  // M39e: Stage 7 (48 to 56 minutes on a first clear).
+  'stage7',
 ];
 
 /** Whether the pause menu offers Suspend Stage now. */

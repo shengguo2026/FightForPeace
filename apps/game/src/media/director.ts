@@ -36,6 +36,9 @@ import {
   vanishingSurveyAmbience,
   vanishingSurveyBeatMusic,
   ROAD_BETWEEN_AMBIENCE,
+  STAGE7_AMBIENCE,
+  STAGE7_BEAT_LINK,
+  stage7BeatMusic,
   ROAD_BETWEEN_BEAT_LINK,
   roadBetweenBeatMusic,
   CASSIAN_PHASE_STATES,
@@ -336,6 +339,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
     return beat ? vanishingSurveyMusic(c, beat.id) : null;
   // M38d: The Road Between by link; Ren Qiao's room follows her phase and her custody.
   if (STAGES[run.stage]?.id === 'roadbetween') return beat ? roadBetweenMusic(c, beat.id) : null;
+  // M39e: Stage 7 by link; Silas's room follows his phase and his custody.
+  if (STAGES[run.stage]?.id === 'stage7') return beat ? stage7Music(c, beat.id) : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;
@@ -467,6 +472,28 @@ export function roadBetweenMusic(
   });
 }
 
+/** M39e: *Lines behind the Ledger* in a Stage 7 run (spec §20). */
+export function stage7Music(
+  c: MusicContext,
+  beatId: string,
+): { cue: string; state: string } | null {
+  const w = c.world;
+  const boss = w.encounter?.boss;
+  const body = boss ? w.bodies.find((b) => b.id === boss.id) : undefined;
+  return stage7BeatMusic(beatId, {
+    ...(c.results ? { results: true } : {}),
+    ...(boss && body && beatId === 'silas-kern' ? { phase: boss.phase } : {}),
+    custody: !!w.m39?.record.captured,
+  });
+}
+
+/** M39e: the Stage 7 link of the beat the world is in (null: not a Stage 7 run). */
+export function stage7Link(world: World): string | null {
+  const run = world.run;
+  if (!run || STAGES[run.stage]?.id !== 'stage7') return null;
+  return STAGE7_BEAT_LINK[STAGES[run.stage]!.beats[run.beat]?.id ?? ''] ?? null;
+}
+
 /** M38d: the Chronicle link of the beat the world is in (null: not a Chronicle run). */
 export function roadBetweenLink(world: World): string | null {
   const run = world.run;
@@ -557,6 +584,9 @@ export function ambienceFor(c: MusicContext): string | null {
   // M38d: The Road Between's beds by link.
   const rb = roadBetweenLink(c.world);
   if (rb) return ROAD_BETWEEN_AMBIENCE[rb] ?? null;
+  // M39e: Stage 7's beds by link.
+  const s7 = stage7Link(c.world);
+  if (s7) return STAGE7_AMBIENCE[s7] ?? null;
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

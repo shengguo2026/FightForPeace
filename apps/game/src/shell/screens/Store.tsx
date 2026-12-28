@@ -292,6 +292,10 @@ const OUTFIT_ART: ReadonlySet<string> = new Set(
     // M38d: Kael's two Coming-soon alternatives (HERO-KAEL-OUTFIT-S4-*).
     'kael.road-guard',
     'kael.chosen-road',
+    // M39e: the Stage 7 Coming-soon families (HERO-*-OUTFIT-S7 renders).
+    ...['mountain', 'river', 'wind', 'fire', 'kael', 'soren', 'chen-yue', 'lin-lan'].flatMap(
+      (h) => [`${h}.evidence-protection`, `${h}.cooperative-formal`],
+    ),
   ].map((o) => `store.wardrobe.${o}`),
 );
 

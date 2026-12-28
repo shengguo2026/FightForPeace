@@ -148,6 +148,8 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
   const survey = r.journey?.survey?.integrity;
   // M38d (Road Between §10): the same for the Chronicle's own record.
   const road = r.journey?.road?.integrity;
+  // M39e (Stage 7 §17): the same for the Hidden Ledger's record.
+  const s7 = r.journey?.stage7?.integrity;
   const suppressed =
     r.cheatAssisted ||
     integrity === 'cheat' ||
@@ -155,7 +157,9 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
     survey === 'cheat' ||
     survey === 'party' ||
     road === 'cheat' ||
-    road === 'party';
+    road === 'party' ||
+    s7 === 'cheat' ||
+    s7 === 'party';
   const line = (id: string, amount: number, ref?: string) => {
     if (amount > 0) out.lines.push({ id, amount, ref, suppressed });
   };
@@ -509,6 +513,19 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
     case 'cleanHands':
       // Clean Hands: no property damaged and every racket member and Ren Qiao in custody.
       return !!r.journey?.road?.awards.cleanHands;
+    // --- M39e Stage 7 rules (spec §17), the sim's eligible-run verdicts ---
+    case 'nothingErased':
+      // Nothing Erased: all three mandatory ledgers Preserved.
+      return !!r.journey?.stage7?.awards.nothingErased;
+    case 'everyVoiceSafe':
+      // Every Voice Safe: the three mandatory groups Protected (the branch witnesses aside).
+      return !!r.journey?.stage7?.awards.everyVoiceSafe;
+    case 'publicTrust':
+      // Public Trust Preserved: all three property ledgers Protected.
+      return !!r.journey?.stage7?.awards.publicTrust;
+    case 'lastRedaction':
+      // The Last Redaction Stopped: no purge step completed and Silas in live custody.
+      return !!r.journey?.stage7?.awards.lastRedaction;
     default:
       return false;
   }

@@ -1854,7 +1854,12 @@ export interface AchievementDef {
       | 'market'
       | 'lift'
       // M38d The Road Between (spec §13): Clean Hands.
-      | 'cleanHands';
+      | 'cleanHands'
+      // M39e Stage 7 (spec §17).
+      | 'nothingErased'
+      | 'everyVoiceSafe'
+      | 'publicTrust'
+      | 'lastRedaction';
     content: string | null;
     rank: string | null;
     difficulty: string | null;

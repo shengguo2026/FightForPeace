@@ -303,6 +303,11 @@ export interface StageHudView {
     icons: { id: string; sheet: string; col: number; row: number; name: string; state: string }[];
     text: string;
   };
+  /** M39e (Stage 7 §20): the record strip from the B11 sheets, same shape. */
+  stage7?: {
+    icons: { id: string; sheet: string; col: number; row: number; name: string; state: string }[];
+    text: string;
+  };
 }
 
 /** M9 results screen. */
