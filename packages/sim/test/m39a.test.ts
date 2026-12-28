@@ -117,13 +117,15 @@ const M = (seconds = 2000, extra: Partial<HlMeasures> = {}): HlMeasures => ({
 });
 
 describe('M39a the planned stage (decision 1)', () => {
-  test('stage7 is planned with no beats and the four heroes and Kael; it opens after Stage 6', () => {
+  // M39e: the stage is built (its beats and the campaign entry are no longer planned).
+  test('stage7 has the four heroes and Kael; it opens after Stage 6', () => {
     const s = STAGES.find((x) => x.id === 'stage7')!;
-    expect(s.status).toBe('planned');
-    expect(s.beats).toHaveLength(0);
+    expect(s.status).toBeUndefined();
+    expect(s.beats.length).toBeGreaterThan(0);
     expect(s.roster).toEqual(['mountain', 'river', 'wind', 'fire', 'kael']);
     const c = PROGRESSION!.campaign.find((x) => x.id === 'stage7')!;
-    expect(c).toMatchObject({ status: 'planned', opens: 'stage6' });
+    expect(c.status).toBeUndefined();
+    expect(c.opens).toBe('stage6');
     expect(c.content).toBe('story.stage7.hidden-ledger');
     expect(c.titleScreen.clip).toBe('cine.stage7.title-loop');
   });

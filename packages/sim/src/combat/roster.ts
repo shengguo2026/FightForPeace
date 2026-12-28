@@ -44,6 +44,8 @@ export interface GuestFacts {
   package?: string;
   /** M38a: story stages cleared (a wayfarer hero's `storyAfter`). */
   cleared?: readonly string[];
+  /** M39e: the roster of the story stage (or its Chapter Challenge) being picked for. */
+  roster?: readonly string[];
 }
 
 /** The four §6.2 states of a guest hero. Numbers are stable; never renumber. */
@@ -87,7 +89,9 @@ export function heroOffered(h: HeroDef, mode: OfferMode, facts: GuestFacts = {})
  */
 function wayfarerOffered(h: HeroDef, mode: OfferMode, facts: GuestFacts): boolean {
   if (mode === 'package') return facts.package === h.package;
-  if (mode === 'story' || mode === 'challenge') return false;
+  // M39e (Stage 7 §4, §25): a story stage that lists him offers him, in Story and in its
+  // Chapter Challenge, whether or not *The Road Between* is cleared (a canonical guest).
+  if (mode === 'story' || mode === 'challenge') return (facts.roster ?? []).includes(h.id);
   if (!(facts.unlocked ?? []).includes(h.id)) return false;
   if (mode === 'curated' && h.storyAfter) return (facts.cleared ?? []).includes(h.storyAfter);
   return true;

@@ -48,7 +48,7 @@ import { ENEMY_VARIANTS } from '../combat/heroes.gen';
 import { ENEMIES } from '../combat/roster';
 import { nonCombatant } from '../combat/damage';
 import { inReaction } from '../combat/reactions';
-import { ARENAS, livingHeroes } from '../enemies/data';
+import { ARENAS, livingHeroes, profileOf } from '../enemies/data';
 import { face, walkTo } from '../enemies/ai';
 import { onScreen } from '../enemies/director';
 import {
@@ -397,10 +397,16 @@ const atEdge = (world: World, f: Fighter) =>
 /** Each crew member counted once: seated in custody (`custody`) or fled to the edge (`fled`). */
 function countHostiles(world: World, s: M39State): void {
   for (const f of world.bodies) {
-    if (f.team !== 'enemy' || nonCombatant(f) || s.hostiles.includes(f.id)) continue;
+    // M39e: a noncombatant by kit (a civilian), not by state: seated, surrendered and fleeing
+    // crew are out of the fight and are exactly the ones counted here (the M39b check skipped
+    // them all, so nothing was ever counted).
+    if (f.team !== 'enemy' || profileOf(f)?.noncombatant || s.hostiles.includes(f.id)) continue;
     if (world.encounter?.boss?.id === f.id) continue;
     const c = custodyRecord(world, f.id);
-    if (c && c.state === CustodyState.GroupSeated) {
+    // M39e: the last crew member's morale surrender (standing, hands up, never a fight again)
+    // is a custody too: the stage bot runs counted none of them (spec §16 Combat).
+    const gaveUp = !c && f.state === MoveState.Surrender && !f.ko && !!profileOf(f)?.custody;
+    if ((c && c.state === CustodyState.GroupSeated) || gaveUp) {
       s.hostiles.push(f.id);
       writeHl(world, { kind: 'custody' }, 'hero');
     } else if (f.state === MoveState.Flee && atEdge(world, f)) {

@@ -444,6 +444,19 @@ export const S7_ROOM_AREA: Readonly<Record<string, string>> = {
   'lab-m39-silas-3': 'keyhall',
   'lab-m39-silas-4': 'keyhall',
   'lab-m39-silas': 'keyhall',
+  // M39e: the stage's rooms, one place each, in route order (spec §3).
+  's7-forward-office': 'forward',
+  's7-safe-route': 'consult',
+  's7-voices-behind-the-door': 'maint',
+  's7-acquisition-ledger': 'suite',
+  's7-dispatch-floor': 'dispatch',
+  's7-orders-in-transit': 'bay',
+  's7-routes-of-the-forgotten': 'gallery',
+  's7-public-wing': 'forum',
+  's7-strategy-index': 'library',
+  's7-hidden-ledger': 'archive',
+  's7-three-keys': 'keyhall',
+  's7-silas-kern': 'keyhall',
 };
 
 /** The twelve Stage 7 places (spec §2), in route order. */

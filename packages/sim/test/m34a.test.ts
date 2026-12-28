@@ -87,7 +87,7 @@ describe('M34a the Medicine Road data', () => {
       ['efficiency', 10],
     ]);
     expect(MEDICINE_ROAD.grade.ranks).toEqual([90, 75, 60]);
-    expect(RULES_VERSION).toBe('m39d');
+    expect(RULES_VERSION).toBe('m39e');
   });
 });
 
