@@ -4500,3 +4500,53 @@ Open `http://localhost:5173/?lab` for the Lab. For the stage select with Stage 6
 9. **Line-up picture:** open `docs/art/m39a-lineup.png`. Silas is a little taller than Mountain (314 px); the six cleanup-crew roles stand at Mountain's height (the red line); the courier and Mountain on the cargo bike sit at the height of Mountain on his Stage 6 bike; Wenshou is about one adult long with its lamp top just above the blue hip line. Tell me if any figure should be resized before M39b imports their other sheets.
 10. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 3, 5 and 6: the stage reads 隐秘账簿 / *Das verborgene Hauptbuch*, and the subtitles, briefing labels and panel are translated and nothing is cut off.
 11. **Earlier content unchanged:** Stage 6 and *The Road Between* still launch from their menus as before.
+
+## M39b · Stage 7 evidence, witnesses and Wenshou (0.39.1)
+
+What's new: the systems of Stage 7 *The Hidden Ledger*, playable in nine new Lab rooms (`M39 Lab: …` in the Lab's arena list), each on its own Stage 7 backdrop. The three records are searched, reviewed (an untimed safe review that compares everything for you), stabilized and secured by holds; the Archive Suppressor's marked erasure lowers a record's integrity unless you stop it in time, and at Essential Core a completed erasure sends the room back to its checkpoint instead. The witness groups walk to the Council once you authorize their route, and the Witness Grabber can force the alternate route or the emergency exit. Wenshou, the Council robot, brings one effect per room (Mobile Cover, Objective Interference or Reserve Delay); a crew member in its path sends it back once, and the Technology Disabler can jam an active effect. Protected property counts against its ledger once per cluster; cleanup partitions, consoles and crates break in three steps and may drop one throwable piece. The Control Baton and four new provisions lie on the floor; Tomas hands over his annex at the Forward Office. The crew are drawn as Pressed Recruits for now (their own sheets come with M39c).
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-ylhtxm
+git pull origin claude/project-thread-ylhtxm
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab and pick each room under **Stage and arenas → Arena**. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+Keys (keyboard player 1): move **W A S D**, Interact is the Grab key **J** (tap or hold), Guard **G**.
+
+### Test steps
+
+1. **Version:** the corner shows 0.39.1.
+2. **Backdrops:** every `M39 Lab` room stands on a Stage 7 place (consultancy corridor, executive suite, archive, library, freight dispatch floor, unloading bay, Forum concourse, Forward Office), not on a Stage 1 courtyard. The heroes wear their Stage 3 outfit.
+3. ***The Acquisition Ledger*:** walk to the filing cabinet in the middle. "Interact: search" shows above your hero; hold **J** about one second: the record panel (upper right) reads *Acquisition Ledger: Identified · Preserved*. Tap **J**: the *Safe review* card opens with five rows (Record ID, Timestamps, Signatures, Routing, Custody), each "✓ matches the annex". Wait as long as you like: nothing times out and no crew member starts an erasure while the card is open. Tap **J** and keep holding: *Stabilizing* fills and the record reads *Stabilized*. Hold **J** again to secure it (*Secured*, a confirm sound).
+4. **Warned erasure:** restart the room and only search the record, then step away. After a few seconds an Archive Suppressor walks to the cabinet, a red ring and "Erasing NN%" show over him and a warning sound plays. Hit him before 100 %: "Stopped in time", the record stays *Identified · Preserved*. Let the next one finish: the record drops to *Reconstructed*.
+5. ***The Three Records*:** the Operations Register starts *Identified*, the Strategy Memorandum *Stabilized · Reconstructed*. Each can be worked from its own state (review, then secure). A secured record is never erased.
+6. ***Essential Core Restores the Checkpoint*:** stand back and let the Suppressor finish: "Essential Core held: back to the checkpoint" shows, your hero is back at the start, the record is back as it was and *Checkpoint restored: 1* appears in the panel.
+7. ***The Erasure Specialist (Extreme)*:** set Difficulty to Extreme and restart: while a Suppressor erases, the Erasure Specialist joins with "Speeding up the erasure" and the percentage climbs twice as fast. On Hard or lower she never speeds an erasure up.
+8. ***Protected Transfer*:** clear or avoid the Witness Grabbers, then hold **J** at the lever panel beside the sheltering consultancy staff: the group walks its green dotted route to the right and reads *Safe*; the panel shows *Council Safe · Protected*. A standing crew member near the group stops it until you deal with him. Restart and let a Grabber work the lever panel ("Cutting the route NN%"): the route turns amber (*Disrupted*); a second completed tamper turns it red (*Emergency Extracted*, the group leaves left, more slowly).
+9. ***Alternate Route and Emergency Exit*:** authorize all three groups: the consultancy staff walk the first route, the freight workers the alternate, the Forum staff the emergency exit; the panel ends with *Protected*, *Disrupted* and *Emergency Extracted*.
+10. ***Wenshou*:** walk right to the blue ellipse on the floor (Wenshou is parked further left) and tap **J**: the card *Wenshou: one effect for this room* opens; **A**/**D** pick, **J** sends. *Mobile Cover*: Wenshou rolls to its point and unfolds its panel; enemies stop against it; after about ten seconds it folds and rolls home (*Used*). *Objective Interference* (restart): while a Suppressor erases, Wenshou's arm holds the lever and "Held by Wenshou" replaces his percentage until the effect ends, then he carries on. *Reserve Delay* (restart): knock out the first wave; the second wave comes about ten seconds later than usual. Restart and walk an enemy into Wenshou's path: it pulls back (*Pulled back, one more try*), cools down a few seconds, and the second disruption uses it up. The Technology Disabler walks up to an active effect with "Jamming Wenshou NN%"; if he finishes, Wenshou reads *Suppressed*.
+11. ***Property, Pickups and Provisions*:** hit the filing cabinet, the control pedestal and the catalogue desk: each property line in the panel counts once (*Disturbed (1)*). Hit the partition panel, the console and the two-shelf trolley: they show Intact, then cracked, then broken pieces lower down; the partition and the trolley drop one throwable piece; the property lines do not change. Pick up the Control Baton (a road baton with a slate grip), the Compact Sidearm, the Compact Automatic and the Concussion Device with **J**; walk over the rice bowl, the pale-blue drink, the cocoa-nut bar and the meal box to eat them.
+12. ***Tomas's Handover*:** walk toward Tomas at the counter: he offers the annex case, then bends to sign, then walks out to the right; the label under his name follows each step.
+13. **Line-up picture:** open `docs/art/m39b-lineup.png`: the seven witnesses, Kong Rui and Tomas stand at Mountain's height (Xie Huiyin a little shorter), Wenshou's drive, actions and states are one size, the cargo bike, courier bike, freight cart, lift and van keep one scale, the breakable objects show Intact, Damaged and Broken, and the food and the baton read clearly. Tell me if anything should be resized.
+14. **Languages:** switch to 简体中文 and Deutsch and repeat steps 3, 8 and 10: the hold labels, the review card, the Wenshou card, the warnings and the record panel are translated and nothing is cut off; no text names the Compact or any of its leaders.
+15. **Earlier content unchanged:** the M38 Lab rooms, *The Road Between* and Stage 6 play as before.

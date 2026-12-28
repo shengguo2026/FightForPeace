@@ -1442,3 +1442,29 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M39a):** the Stage 7 recipes were first named `sfx.s7.*`; the coded-sound test requires `sfx.<letters>.<variant>`, as Stage 6 uses `sfx.leverage.*`.
 - **Fix:** `sfx.ledger.*`.
 - **Rule:** a stage's sound family is a word of the stage's theme, never a stage code with digits.
+
+## AV · Stage 7 evidence, witnesses and Wenshou (M39b)
+
+### AV1 · A pace below one pixel per frame must be truncated to fixed point
+
+- **What happened (M39b):** the witness groups walk 2.4 px per frame; `fx(2.4)` is 614.4, a fraction in the fixed-point world, which would have broken the world hash on another engine and the encoded state.
+- **Fix:** `Math.trunc(fx(...))` for every fractional pace (`HL.walk`, `HL.emergency`).
+- **Rule:** `fx()` of a non-integer is not fixed point; truncate it where it is made.
+
+### AV2 · A restored checkpoint restarts the room's clocks too
+
+- **What happened (M39b):** the Essential Core restore put the record back to its anchor but kept the erasure timers measured from the room's start, so the next erasure began on the following frame and the record was never seen restored.
+- **Fix:** the restore places the floor again with the room clock starting at the restore (`placeFloor(..., world.frame)`), and no new job before `HL.firstJob`.
+- **Rule:** a restore resets every timer that is measured from the room's start, not only the saved state.
+
+### AV3 · A model sheet with three states per cell is cut by its emptiest columns
+
+- **What happened (M39b):** PROP-S7-BREAK-A and -B hold each object Intact, Damaged and Broken left to right in one cell; some states touch (the broken console leans into the damaged one), so cutting at empty column runs found two objects, and the third of the cell cut through an object.
+- **Fix:** each cut is the emptiest column within 60 px of the even split (`_parts` in `import_stage7_m39b.py`); the three states become three sheets (`prop.s7-breaka`, `-damaged`, `-broken`).
+- **Rule:** cut a multi-state cell where it is emptiest near the expected boundary, and check the line-up.
+
+### AV4 · Lab tests park hostiles every frame, not once
+
+- **What happened (M39b):** the first witness and review tests moved every crew member out of the room once; over the next thousand frames they walked back, hit the reviewing hero (closing the review) and tampered with routes, so the tests failed for reasons that were the AI's, not the rule's.
+- **Fix:** `park()` in `m39b.test.ts` keeps the parked roles out before every frame, and `pin()` holds one body where a test needs it.
+- **Rule:** a Lab test that removes hostiles removes them for its whole length.
