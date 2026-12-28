@@ -741,6 +741,8 @@ export interface ArenaEnemyDef {
    * it comes only if that escort escaped (a stopped escort is absent, never an extra wave).
    */
   escort?: number;
+  /** M39e (Stage 7 §7.3): a slot of the Exchange opening that comes only with this setup. */
+  setup?: 'barrier' | 'reinforced';
 }
 
 /** M32 story actor: a noncombatant kit that walks its route once its trigger fires. */
@@ -968,6 +970,8 @@ export interface HiddenBarrierDef {
   council: boolean;
   /** Standing at the start. */
   up: boolean;
+  /** M39e (§7.3): the Exchange openings it stands in (absent: always). */
+  setup?: readonly ('barrier' | 'reinforced')[];
 }
 
 /** M39b: a witness group in a room (spec §6). */
@@ -1850,7 +1854,12 @@ export interface AchievementDef {
       | 'market'
       | 'lift'
       // M38d The Road Between (spec §13): Clean Hands.
-      | 'cleanHands';
+      | 'cleanHands'
+      // M39e Stage 7 (spec §17).
+      | 'nothingErased'
+      | 'everyVoiceSafe'
+      | 'publicTrust'
+      | 'lastRedaction';
     content: string | null;
     rank: string | null;
     difficulty: string | null;

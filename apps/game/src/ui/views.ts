@@ -74,6 +74,12 @@ import {
   S6_ASSETS,
   assetCondition,
   stage6Confirming,
+  Stage7ExitShut,
+  stage7ExitShut,
+  fx,
+  HlLedgerState,
+  HlGroupState,
+  HL_MANDATORY,
   unpackS6Record,
   unpackVsRecord,
   VS_ITEMS,
@@ -97,6 +103,7 @@ import {
   STAGE5_MOMENT_TRIGGERS,
   REEDWATER_MOMENTS,
   REEDWATER_MOMENT_TRIGGERS,
+  ledgerName,
 } from '@ffp/platform';
 import type { GameSession } from '../game';
 import {
@@ -831,6 +838,19 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   }
   // M36e (plan decision 3): leaving an unfinished Stage 6 side task is confirmed by staying at
   // the exit; the bar shows how far the confirmation has run.
+  // M39e: at a Stage 7 room's closed exit (within 520 px, as M38d), say what still holds it
+  // (lesson AP5).
+  const shut = stage7ExitShut(world);
+  const nearExit = world.bodies.some(
+    (b) => b.team === 'hero' && !b.ko && b.x > world.bounds.maxX - fx(520),
+  );
+  if (
+    shut !== Stage7ExitShut.Open &&
+    run.phase === RunPhase.Walk &&
+    nearExit &&
+    !prompts.some((p) => p.slot === 0)
+  )
+    prompts.push({ slot: 0, text: t(`m39e.exit.${shut}` as TextId), progress: -1 });
   const leaving = stage6Confirming(world);
   if (leaving > 0 && !prompts.some((p) => p.slot === 0))
     prompts.push({ slot: 0, text: t('m36e.leaveBranch' as TextId), progress: leaving / 100 });
@@ -868,6 +888,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     ...medicineStrip(world),
     ...stage6Strip(world),
     ...surveyStrip(world),
+    ...stage7Strip(world),
   };
   const prev = lab.stage.value;
   if (JSON.stringify(prev) !== JSON.stringify(next)) lab.stage.value = next;
@@ -882,27 +903,29 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'roadbetween'
-        ? t('m38d.resultsTitle' as TextId)
-        : r.stage === 'vanishingsurvey'
-          ? t('m37d.resultsTitle' as TextId)
-          : r.stage === 'stage6'
-            ? t('m36e.resultsTitle' as TextId)
-            : r.stage === 'medicineroad'
-              ? t('m34d.resultsTitle')
-              : r.stage === 'reedwater'
-                ? t('m33b.resultsTitle')
-                : r.stage === 'stage5'
-                  ? t('m32b.resultsTitle')
-                  : r.stage === 'stage4'
-                    ? t('m31b.resultsTitle')
-                    : r.stage === 'storm'
-                      ? t('m30.resultsTitle')
-                      : r.stage === 'stage3'
-                        ? t('m28.resultsTitle')
-                        : stage2
-                          ? t('m20.resultsTitle')
-                          : t('run.resultsTitle'),
+      r.stage === 'stage7'
+        ? t('m39e.resultsTitle' as TextId)
+        : r.stage === 'roadbetween'
+          ? t('m38d.resultsTitle' as TextId)
+          : r.stage === 'vanishingsurvey'
+            ? t('m37d.resultsTitle' as TextId)
+            : r.stage === 'stage6'
+              ? t('m36e.resultsTitle' as TextId)
+              : r.stage === 'medicineroad'
+                ? t('m34d.resultsTitle')
+                : r.stage === 'reedwater'
+                  ? t('m33b.resultsTitle')
+                  : r.stage === 'stage5'
+                    ? t('m32b.resultsTitle')
+                    : r.stage === 'stage4'
+                      ? t('m31b.resultsTitle')
+                      : r.stage === 'storm'
+                        ? t('m30.resultsTitle')
+                        : r.stage === 'stage3'
+                          ? t('m28.resultsTitle')
+                          : stage2
+                            ? t('m20.resultsTitle')
+                            : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
@@ -911,25 +934,27 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
       // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
       label:
-        r.stage === 'roadbetween'
-          ? dt(`rb.grade.${g.id}`, g.id)
-          : r.stage === 'vanishingsurvey'
-            ? dt(`m37d.grade.${g.id}`, g.id)
-            : r.stage === 'stage6'
-              ? dt(`m36e.grade.${g.id}`, g.id)
-              : r.stage === 'medicineroad'
-                ? dt(`m34d.grade.${g.id}`, g.id)
-                : r.stage === 'reedwater'
-                  ? dt(`m33b.grade.${g.id}`, g.id)
-                  : r.stage === 'stage5'
-                    ? dt(`m32b.grade.${g.id}`, g.id)
-                    : r.stage === 'stage4'
-                      ? dt(`m31b.grade.${g.id}`, g.id)
-                      : r.stage === 'storm'
-                        ? dt(`m30.grade.${g.id}`, g.id)
-                        : r.stage === 'stage3'
-                          ? dt(`m28.grade.${g.id}`, g.id)
-                          : dt(`grade.${g.id}`, g.id),
+        r.stage === 'stage7'
+          ? dt(`s7.grade.${g.id}`, g.id)
+          : r.stage === 'roadbetween'
+            ? dt(`rb.grade.${g.id}`, g.id)
+            : r.stage === 'vanishingsurvey'
+              ? dt(`m37d.grade.${g.id}`, g.id)
+              : r.stage === 'stage6'
+                ? dt(`m36e.grade.${g.id}`, g.id)
+                : r.stage === 'medicineroad'
+                  ? dt(`m34d.grade.${g.id}`, g.id)
+                  : r.stage === 'reedwater'
+                    ? dt(`m33b.grade.${g.id}`, g.id)
+                    : r.stage === 'stage5'
+                      ? dt(`m32b.grade.${g.id}`, g.id)
+                      : r.stage === 'stage4'
+                        ? dt(`m31b.grade.${g.id}`, g.id)
+                        : r.stage === 'storm'
+                          ? dt(`m30.grade.${g.id}`, g.id)
+                          : r.stage === 'stage3'
+                            ? dt(`m28.grade.${g.id}`, g.id)
+                            : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
@@ -949,6 +974,13 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       ? { rankNote: t(`m37d.integrity.${r.journey.survey.integrity}` as TextId) }
       : r.journey?.survey && !r.journey.survey.valid
         ? { rankNote: t('m37d.invalid' as TextId) }
+        : {}),
+    // M39e (Stage 7 §15, §17): the Hidden Ledger's integrity, or why a clear is not valid.
+    ...(r.journey?.stage7 &&
+    (r.journey.stage7.integrity === 'cheat' || r.journey.stage7.integrity === 'party')
+      ? { rankNote: t(`m39e.integrity.${r.journey.stage7.integrity}` as TextId) }
+      : r.journey?.stage7 && !r.journey.stage7.valid
+        ? { rankNote: t('m39e.invalid' as TextId) }
         : {}),
     // M38d (Road Between §10): the Chronicle's integrity, or why a clear is not valid.
     ...(r.journey?.road &&
@@ -970,44 +1002,50 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'roadbetween'
-        ? t('m38d.closingLine' as TextId)
-        : r.stage === 'vanishingsurvey'
-          ? t('m37d.closingLine' as TextId)
-          : r.stage === 'stage6'
-            ? t('m36e.closingLine' as TextId)
-            : r.stage === 'medicineroad'
-              ? t('m34d.closingLine')
-              : r.stage === 'reedwater'
-                ? t('m33b.closingLine')
-                : r.stage === 'stage5'
-                  ? t('m32b.closingLine')
-                  : r.stage === 'stage4'
-                    ? t('m31b.closingLine')
-                    : r.stage === 'storm'
-                      ? t('m30.sponsorHook')
-                      : r.stage === 'stage3'
-                        ? t('m28.sponsorHook')
-                        : stage2
-                          ? t('m20.sponsorHook')
-                          : t('run.sponsorHook'),
-    ],
+      r.stage === 'stage7'
+        ? r.journey?.stage7?.valid
+          ? t('m39e.closingLine' as TextId)
+          : ''
+        : r.stage === 'roadbetween'
+          ? t('m38d.closingLine' as TextId)
+          : r.stage === 'vanishingsurvey'
+            ? t('m37d.closingLine' as TextId)
+            : r.stage === 'stage6'
+              ? t('m36e.closingLine' as TextId)
+              : r.stage === 'medicineroad'
+                ? t('m34d.closingLine')
+                : r.stage === 'reedwater'
+                  ? t('m33b.closingLine')
+                  : r.stage === 'stage5'
+                    ? t('m32b.closingLine')
+                    : r.stage === 'stage4'
+                      ? t('m31b.closingLine')
+                      : r.stage === 'storm'
+                        ? t('m30.sponsorHook')
+                        : r.stage === 'stage3'
+                          ? t('m28.sponsorHook')
+                          : stage2
+                            ? t('m20.sponsorHook')
+                            : t('run.sponsorHook'),
+    ].filter((l) => l !== ''),
     sections:
-      r.stage === 'roadbetween'
-        ? roadSections(r)
-        : r.stage === 'vanishingsurvey'
-          ? surveySections(r)
-          : r.stage === 'stage6'
-            ? stage6Sections(r)
-            : r.stage === 'medicineroad'
-              ? medicineSections(r)
-              : r.stage === 'reedwater'
-                ? reedwaterSections(r)
-                : r.stage === 'stage5'
-                  ? stage5Sections(r)
-                  : r.stage === 'stage4'
-                    ? stage4Sections(r)
-                    : stage2Sections(r),
+      r.stage === 'stage7'
+        ? stage7Sections(r)
+        : r.stage === 'roadbetween'
+          ? roadSections(r)
+          : r.stage === 'vanishingsurvey'
+            ? surveySections(r)
+            : r.stage === 'stage6'
+              ? stage6Sections(r)
+              : r.stage === 'medicineroad'
+                ? medicineSections(r)
+                : r.stage === 'reedwater'
+                  ? reedwaterSections(r)
+                  : r.stage === 'stage5'
+                    ? stage5Sections(r)
+                    : r.stage === 'stage4'
+                      ? stage4Sections(r)
+                      : stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
     epilogueIds: [...r.epilogue],
   };
@@ -1620,7 +1658,8 @@ function stage2Lines(r: StageResults): string[] {
     r.stage === 'medicineroad' ||
     r.stage === 'stage6' ||
     r.stage === 'vanishingsurvey' ||
-    r.stage === 'roadbetween'
+    r.stage === 'roadbetween' ||
+    r.stage === 'stage7'
   )
     return [];
   if (r.journey && r.stage === 'storm') return stormLines(r);
@@ -1943,6 +1982,120 @@ function stage6Sections(r: StageResults): { title: string; lines: string[] }[] {
       lines: [t('m36e.teamLine' as TextId)],
     });
   return out;
+}
+
+/**
+ * M39e (Stage 7 §16, §17): the Ledger Report. Each record's state and integrity (named only once
+ * authenticated, plan decision 10), each group's state and condition, the property ledgers,
+ * Wenshou's allocations, the ride's gates, the nodes, Silas's purge and custody, the crew's
+ * custody, the branches, active time and the integrity. No Story Highlights (§20).
+ */
+function stage7Sections(r: StageResults): { title: string; lines: string[] }[] {
+  const m = r.journey?.stage7;
+  if (!m) return [];
+  const LEDGER = [
+    'unlocated',
+    'identified',
+    'under-erasure',
+    'stabilized',
+    'secured',
+    'authenticated',
+  ];
+  const INTEG = ['preserved', 'reconstructed', 'essential-core'];
+  const GROUP = ['sheltered', 'route-authorized', 'protected-transfer', 'council-safe'];
+  const COND = ['protected', 'disrupted', 'emergency-extracted'];
+  const records = m.ledgers.map((l) =>
+    t('m39e.ledgerLine' as TextId, {
+      name: t(ledgerName(l.id, l.state === 'authenticated') as TextId),
+      state: t(`s7.ledger.state.${Math.max(0, LEDGER.indexOf(l.state))}` as TextId),
+      integrity: t(`s7.integrity.${Math.max(0, INTEG.indexOf(l.integrity))}` as TextId),
+    }),
+  );
+  const people = m.groups
+    .filter((g) => g.mandatory || g.state !== 'sheltered')
+    .map((g) =>
+      t('m39e.groupLine' as TextId, {
+        name: t(`s7.group.${g.id.replace(/^group\./, '')}` as TextId),
+        state: t(`s7.group.state.${Math.max(0, GROUP.indexOf(g.state))}` as TextId),
+        condition: t(`s7.condition.${Math.max(0, COND.indexOf(g.condition))}` as TextId),
+      }),
+    );
+  const conduct: string[] = [
+    ...m.property.map((p) =>
+      t('m39e.propertyLine' as TextId, {
+        name: dt(`m39e.property.${p.id.replace(/^property\./, '')}`, p.id),
+        state: dt(`m39e.property.state.${p.state}`, p.state),
+      }),
+    ),
+    t('m39e.robotLine' as TextId, {
+      n: m.robot.filter((a) => a.state === 'consumed').length,
+      of: m.robot.length,
+    }),
+    t('m39e.gateLine' as TextId, { n: m.gates, setup: dt(`m39e.setup.${m.setup}`, m.setup) }),
+    t('m39e.nodeLine' as TextId, { n: m.nodeIncidents }),
+    t(m.captured ? 'm39e.silas.custody' : 'm39e.silas.open'),
+    t('m39e.purgeLine' as TextId, { n: m.purge }),
+    t('m39e.custodyLine' as TextId, { n: m.custody, fled: m.fled }),
+    ...m.branches.map((b) =>
+      t(b.done ? 'm39e.branch.done' : b.skipped ? 'm39e.branch.skipped' : 'm39e.branch.open', {
+        name: t(`s7.branch.${b.id.replace(/^branch\.stage7\./, '')}` as TextId),
+      }),
+    ),
+    t('m39e.timeLine' as TextId, {
+      time: clock(m.seconds * 60),
+      branch: clock(m.branchSeconds * 60),
+    }),
+    ...m.causes.map((c) => t('m39e.capLine' as TextId, { cause: dt(`m39e.cap.${c}`, c) })),
+  ];
+  if (m.branchPoints > 0) conduct.push(t('m39e.bonusLine' as TextId, { n: m.branchPoints }));
+  conduct.push(t(`m39e.integrity.${m.integrity}` as TextId));
+  const out = [
+    { title: t('m39e.section.records' as TextId), lines: records },
+    { title: t('m39e.section.people' as TextId), lines: people },
+    { title: t('m39e.section.conduct' as TextId), lines: conduct },
+  ];
+  if (m.players > 1)
+    out.push({ title: t('m39e.section.team' as TextId), lines: [t('m39e.teamLine' as TextId)] });
+  return out;
+}
+
+/**
+ * M39e (Stage 7 §20): the record strip from the B11 sheets (3 × 2 cells): the three records'
+ * states (named only once authenticated) and the mandatory groups, from the live record, and
+ * the sentence for a screen reader.
+ */
+function stage7Strip(world: World): Pick<StageHudView, 'stage7'> {
+  const run = world.run;
+  const j = run?.journey;
+  if (!run || !j?.hl || STAGES[run.stage]?.id !== 'stage7') return {};
+  const rec = world.m39?.record ?? j.hl;
+  const icons = rec.ledgers.map((l, i) => {
+    const id = ['acquisition', 'operations', 'strategy'][i]!;
+    return {
+      id,
+      sheet: 'icons-s7-evidence',
+      col: l.state % 3,
+      row: Math.floor(l.state / 3),
+      name: t(ledgerName(`ledger.${id}`, l.state === HlLedgerState.Authenticated) as TextId),
+      state: t(`s7.ledger.state.${l.state}` as TextId),
+    };
+  });
+  const mandatory = rec.groups.slice(0, HL_MANDATORY);
+  const safe = mandatory.filter((g) => g.state === HlGroupState.CouncilSafe).length;
+  const moving = mandatory.some(
+    (g) => g.state === HlGroupState.RouteAuthorized || g.state === HlGroupState.ProtectedTransfer,
+  );
+  const disrupted = mandatory.some((g) => g.actions > 0 && g.state !== HlGroupState.CouncilSafe);
+  icons.push({
+    id: 'witnesses',
+    sheet: 'icons-s7-witness',
+    col: disrupted ? 1 : safe === mandatory.length ? 0 : moving ? 2 : 0,
+    row: disrupted ? 1 : safe === mandatory.length ? 1 : 0,
+    name: t('m39e.hud.witnesses' as TextId),
+    state: t('m39e.hud.witnessesState' as TextId, { n: safe, of: mandatory.length }),
+  });
+  const text = icons.map((i) => `${i.name}: ${i.state}`).join('. ');
+  return { stage7: { icons, text } };
 }
 
 const S6_CONDITION = ['protected', 'functional', 'bypass'] as const;

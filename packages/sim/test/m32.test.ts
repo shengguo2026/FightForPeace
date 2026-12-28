@@ -491,7 +491,7 @@ describe('M32a determinism and registry order', () => {
         .at(-1),
     ).toBe('relay-test-ride');
     // M32c: the Remix rule flag.
-    expect(RULES_VERSION).toBe('m39d');
+    expect(RULES_VERSION).toBe('m39e');
   });
 
   test('two runs of a room hash the same; a snapshot round trip continues identically', () => {

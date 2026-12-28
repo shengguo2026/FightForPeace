@@ -1558,3 +1558,8 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M39d playtest):** a lane warned with an amber band and then struck everyone in it in the same frame, with only a short tint change. Guo saw "the ground was marked yellow, but nothing came". The lane now fires a beam that runs from the emitter across the band and strikes each hero when its head reaches them; the warning shows arrows running from the emitter.
 - **Rule:** a telegraphed area attack shows its source and a moving front; the strike happens where the player can see the front arrive. Props the player can see in the room (stands, consoles, shutters) are solid (AW9).
+
+### AX7 · A counter that filters by state must match the state it counts
+
+- **What happened (M39e):** the Stage 7 crew's custody and flight counters skipped every fighter for which `nonCombatant(f)` was true. That helper is true exactly for Flee, Surrender and Defeated, the states the counter was written to count, so the Ledger Report always read "In custody: 0 · fled: 0". The M39b and M39c Lab tests only checked the rooms' own objectives, and the first whole-stage bot run showed the zero.
+- **Rule:** a counter tests its own condition directly (here the custody record, a live surrender and a flight at the edge) and has a test that sees it rise above zero in a real run.

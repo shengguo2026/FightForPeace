@@ -37,6 +37,9 @@ import {
   VANISHING_SURVEY_MUSIC,
   ROAD_BETWEEN_CHAPTERS,
   ROAD_BETWEEN_MUSIC,
+  STAGE7_CHAPTERS,
+  STAGE7_MUSIC,
+  STAGE7_CUE_NAMES,
 } from '@ffp/platform';
 import { Cinematic } from '../../media/Cinematic';
 import { audio } from '../../media/audio';
@@ -61,11 +64,16 @@ const SCORE = [
   ...ACADEMY_MUSIC,
   ...VANISHING_SURVEY_MUSIC,
   ...ROAD_BETWEEN_MUSIC,
+  ...STAGE7_MUSIC,
 ];
 
 /** The localized name of a Museum entry. */
 export function entryName(e: MuseumEntryDef): string {
   if (e.section === 'music') {
+    // M39e: Stage 7's cues carry two parts each; the §20 list names every part.
+    const [id, state] = e.asset.split(':');
+    const part = STAGE7_CUE_NAMES.find((n) => n.cue === id && n.state === state);
+    if (part) return t(part.title as TextId);
     const cue = SCORE.find((c) => c.id === e.asset.split(':')[0]);
     if (cue?.title) return t(cue.title as TextId);
   }
@@ -86,6 +94,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(STAGE6_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(VANISHING_SURVEY_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(ROAD_BETWEEN_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(STAGE7_CHAPTERS.map((c) => [c.id, c])),
   [S5_F01.id]: S5_F01,
 };
 

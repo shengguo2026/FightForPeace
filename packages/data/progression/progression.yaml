@@ -485,6 +485,155 @@ store:
     reveal: { clear: story.stage6.price-of-leverage }
     soon: true
 
+  # --- M39e · Stage 7 (Stage 7 spec §18, §25 campaign decision 6) -------------------------
+  # The Evidence and Witness-Protection Outfit and the Yunzhou Cooperative Formal Attire for the
+  # four village heroes, Kael, Soren, Chen Yue and Lin Lan: Coming-soon previews (B12) shown after
+  # the first eligible Stage 7 clear, so the later outfit pipeline needs only data and art.
+  - id: store.wardrobe.mountain.evidence-protection
+    group: wardrobe
+    hero: mountain
+    kind: outfit
+    name: Evidence and Witness-Protection Outfit
+    tint: '#3f5370'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.mountain.cooperative-formal
+    group: wardrobe
+    hero: mountain
+    kind: outfit
+    name: Yunzhou Cooperative Formal Attire
+    tint: '#3f5a8c'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.river.evidence-protection
+    group: wardrobe
+    hero: river
+    kind: outfit
+    name: Evidence and Witness-Protection Outfit
+    tint: '#2f6f74'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.river.cooperative-formal
+    group: wardrobe
+    hero: river
+    kind: outfit
+    name: Yunzhou Cooperative Formal Attire
+    tint: '#2f7f86'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.wind.evidence-protection
+    group: wardrobe
+    hero: wind
+    kind: outfit
+    name: Evidence and Witness-Protection Outfit
+    tint: '#4b5d78'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.wind.cooperative-formal
+    group: wardrobe
+    hero: wind
+    kind: outfit
+    name: Yunzhou Cooperative Formal Attire
+    tint: '#5a6f99'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.fire.evidence-protection
+    group: wardrobe
+    hero: fire
+    kind: outfit
+    name: Evidence and Witness-Protection Outfit
+    tint: '#8a3a2c'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.fire.cooperative-formal
+    group: wardrobe
+    hero: fire
+    kind: outfit
+    name: Yunzhou Cooperative Formal Attire
+    tint: '#a8472f'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.kael.evidence-protection
+    group: wardrobe
+    hero: kael
+    kind: outfit
+    name: Evidence and Witness-Protection Outfit
+    tint: '#2f3a5c'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.kael.cooperative-formal
+    group: wardrobe
+    hero: kael
+    kind: outfit
+    name: Yunzhou Cooperative Formal Attire
+    tint: '#4a3c5e'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.soren.evidence-protection
+    group: wardrobe
+    hero: soren
+    kind: outfit
+    name: Evidence and Witness-Protection Outfit
+    tint: '#5b7088'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.soren.cooperative-formal
+    group: wardrobe
+    hero: soren
+    kind: outfit
+    name: Yunzhou Cooperative Formal Attire
+    tint: '#6f86a0'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.chen-yue.evidence-protection
+    group: wardrobe
+    hero: chen-yue
+    kind: outfit
+    name: Evidence and Witness-Protection Outfit
+    tint: '#5d5a66'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.chen-yue.cooperative-formal
+    group: wardrobe
+    hero: chen-yue
+    kind: outfit
+    name: Yunzhou Cooperative Formal Attire
+    tint: '#6e5f73'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.lin-lan.evidence-protection
+    group: wardrobe
+    hero: lin-lan
+    kind: outfit
+    name: Evidence and Witness-Protection Outfit
+    tint: '#4f6b4a'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+  - id: store.wardrobe.lin-lan.cooperative-formal
+    group: wardrobe
+    hero: lin-lan
+    kind: outfit
+    name: Yunzhou Cooperative Formal Attire
+    tint: '#8a7a4e'
+    band: medium
+    reveal: { clear: story.stage7.hidden-ledger }
+    soon: true
+
   # --- M38d · The Road Between (Road Between spec §9) --------------------------------------
   # Kael's two Store alternatives, shown as Coming-soon previews after the first eligible
   # Chronicle clear (their renders HERO-KAEL-OUTFIT-S4-ROADGUARD and -CHOSENROAD).
@@ -907,6 +1056,59 @@ achievements:
     credits: 250
     unbroken: true
     rule: { kind: reversed, content: story.stage6.price-of-leverage }
+
+  # --- M39e · the eight Stage 7 achievements (Stage 7 spec §17) -----------------------------
+  # None needs co-op, a branch (the four performance ones), a hero, a costume or a purchase.
+  # Each is earned only by an eligible run (never Continued, Cheat-Assisted, Party Changed or
+  # invalid: `unbroken`, the settlement suppresses the rest, and the sim's verdicts say so).
+  - id: ach.stage7.hidden-ledger
+    group: story
+    name: The Hidden Ledger
+    credits: 150
+    unbroken: true
+    rule: { kind: clear, content: story.stage7.hidden-ledger }
+  - id: ach.stage7.voices-behind-the-door
+    group: discovery
+    name: Voices Behind the Door
+    credits: 150
+    unbroken: true
+    rule: { kind: branch, content: story.stage7.hidden-ledger, branch: voices-behind-the-door }
+  - id: ach.stage7.routes-of-the-forgotten
+    group: discovery
+    name: Routes of the Forgotten
+    credits: 150
+    unbroken: true
+    rule: { kind: branch, content: story.stage7.hidden-ledger, branch: routes-of-the-forgotten }
+  - id: ach.stage7.many-witnesses
+    group: discovery
+    name: Truth Has Many Witnesses
+    credits: 250
+    unbroken: true
+    rule: { kind: branches, content: story.stage7.hidden-ledger, count: 2 }
+  - id: ach.stage7.nothing-erased
+    group: stageMastery
+    name: Nothing Erased
+    credits: 300
+    unbroken: true
+    rule: { kind: nothingErased, content: story.stage7.hidden-ledger }
+  - id: ach.stage7.every-voice-safe
+    group: stageMastery
+    name: Every Voice Safe
+    credits: 250
+    unbroken: true
+    rule: { kind: everyVoiceSafe, content: story.stage7.hidden-ledger }
+  - id: ach.stage7.public-trust
+    group: stageMastery
+    name: Public Trust Preserved
+    credits: 250
+    unbroken: true
+    rule: { kind: publicTrust, content: story.stage7.hidden-ledger }
+  - id: ach.stage7.last-redaction
+    group: combatTechnique
+    name: The Last Redaction Stopped
+    credits: 250
+    unbroken: true
+    rule: { kind: lastRedaction, content: story.stage7.hidden-ledger }
 
   # --- M33b · the eight No Escape at Reedwater achievements (Reedwater spec §21) ------------
   # Credit rewards are candidates. Never Cheat-Assisted (no narrative one, §21). The co-op
@@ -1644,6 +1846,55 @@ academy:
         trial: { goals: [exact], count: 1, frames: 0 }
         mastery: { goals: [exact], count: 2, frames: 2400 }
 
+  # --- M39e · Stage 7 (Stage 7 spec §19; plan Results) --------------------------------------
+  # Ledger Protection Drill: four spoiler-safe lessons open with the stage (the erasure crew,
+  # the witness route, the field robot's room, the equipment rack) in the M39 Lab rooms; the
+  # post-clear lesson against Silas is its own package that opens on the clear. They pay
+  # Credits like the other packages and grant no power, access, rank or story.
+  - id: academy.stage7
+    name: Ledger Protection Drill
+    opens: { stage: stage7 }
+    lessons:
+      - id: academy.stage7.erasure
+        course: defense
+        name: Stop the Warned Erasure
+        drill: { arena: lab-m39-eraser }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+      - id: academy.stage7.transfer
+        course: conversion
+        name: Keep the Route Open
+        drill: { arena: lab-m39-witnesses }
+        guided: [throw]
+        trial: { goals: [throw], count: 1, frames: 0 }
+        mastery: { goals: [throw], count: 2, frames: 2400 }
+      - id: academy.stage7.robot
+        course: defense
+        name: Cover for the Field Robot
+        drill: { arena: lab-m39-wenshou }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 3000 }
+      - id: academy.stage7.equipment
+        course: resources
+        name: Pick the Right Tool
+        drill: { arena: lab-m39-property }
+        guided: [pickup]
+        trial: { goals: [pickup], count: 1, frames: 0 }
+        mastery: { goals: [pickup], count: 2, frames: 1800 }
+  - id: academy.stage7-after
+    name: 'Ledger Protection Drill: after the clear'
+    opens: { complete: stage7 }
+    lessons:
+      - id: academy.stage7.silas
+        course: mastery
+        name: Break the Projection Shield
+        drill: { arena: lab-m39-silas-1 }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+
   # --- M37d · The Vanishing Survey (Vanishing Survey spec §26) ----------------------------
   # Survey Recovery Drill: five spoiler-safe lessons in the M37 Lab rooms (their synthetic cases
   # differ from the mission's), Break the Broker's Escape after the clear. No Credits; training
@@ -1802,12 +2053,11 @@ campaign:
       menuBg: menu-bg-s6
       music: { cue: mus.stage6.renewal-in-motion, state: title }
   # M39a: Stage 7 opens after Stage 6 and shows on the stage select with the S7-F01 Forum loop
-  # and *Converging Testimony*; it is planned (cannot launch) until M39e. Its title screen is the
-  # S7-F01 loop, the S7-F01 start still and *Converging Testimony*.
+  # and *Converging Testimony*; M39e launches it. Its title screen is the S7-F01 loop, the S7-F01
+  # start still and *Converging Testimony*.
   - id: stage7
     content: story.stage7.hidden-ledger
     opens: { complete: stage6 }
-    status: planned
     titleScreen:
       clip: cine.stage7.title-loop
       still: story.stage7.title-loop
@@ -3062,6 +3312,116 @@ museum:
       stage: stage6,
       asset: 'stage6-renewal-cooperation',
       unlock: { allBranches: [keep-the-current, every-helping-hand] },
+    }
+  # --- M39e · Stage 7 (Stage 7 spec §13, §17, §20) ----------------------------------------
+  # The stills of *Converging Testimony* and the briefing open with the stage; the ending's
+  # pairs and its inserts, the music and the three records open on the clear. *Forum Public
+  # History Exhibit* comes with either branch, *Forum Accountability Gallery* with both, and
+  # the three authenticated records with the clear. No entry names the Compact before the
+  # clear (spoiler rule Y2: the clear is what opens them).
+  - { id: picture.keyart-s7, section: picture, stage: stage7, asset: 'keyart-s7', unlock: always }
+  - { id: picture.s7-brief, section: picture, stage: stage7, asset: 's7-brief', unlock: start }
+  - { id: picture.s7-ct01, section: picture, stage: stage7, asset: 's7-ct01', unlock: start }
+  - { id: picture.s7-ct02, section: picture, stage: stage7, asset: 's7-ct02', unlock: start }
+  - { id: picture.s7-ct03, section: picture, stage: stage7, asset: 's7-ct03', unlock: start }
+  - { id: picture.s7-ct04, section: picture, stage: stage7, asset: 's7-ct04', unlock: start }
+  - { id: picture.s7-i01, section: picture, stage: stage7, asset: 's7-i01', unlock: complete }
+  - { id: picture.s7-i02, section: picture, stage: stage7, asset: 's7-i02', unlock: complete }
+  - { id: picture.s7-i03, section: picture, stage: stage7, asset: 's7-i03', unlock: complete }
+  - { id: picture.s7-i04, section: picture, stage: stage7, asset: 's7-i04', unlock: complete }
+  - { id: picture.s7-i05, section: picture, stage: stage7, asset: 's7-i05', unlock: complete }
+  - { id: picture.s7-i06, section: picture, stage: stage7, asset: 's7-i06', unlock: complete }
+  - { id: picture.s7-i07, section: picture, stage: stage7, asset: 's7-i07', unlock: complete }
+  - { id: picture.s7-i08, section: picture, stage: stage7, asset: 's7-i08', unlock: complete }
+  - { id: picture.s7-nb01, section: picture, stage: stage7, asset: 's7-nb01', unlock: complete }
+  - { id: picture.s7-nb02, section: picture, stage: stage7, asset: 's7-nb02', unlock: complete }
+  - { id: picture.s7-nb03, section: picture, stage: stage7, asset: 's7-nb03', unlock: complete }
+  - { id: picture.s7-nb04, section: picture, stage: stage7, asset: 's7-nb04', unlock: complete }
+  - { id: picture.s7-nb05, section: picture, stage: stage7, asset: 's7-nb05', unlock: complete }
+  - { id: picture.s7-nb06, section: picture, stage: stage7, asset: 's7-nb06', unlock: complete }
+  - {
+      id: cinema.stage7.converging-testimony,
+      section: cinema,
+      stage: stage7,
+      asset: 'cine.stage7.converging-testimony',
+      unlock: start,
+    }
+  - {
+      id: cinema.stage7.name-behind-the-ledger,
+      section: cinema,
+      stage: stage7,
+      asset: 'cine.stage7.name-behind-the-ledger',
+      unlock: complete,
+    }
+  - {
+      id: music.stage7.converging-testimony,
+      section: music,
+      stage: stage7,
+      asset: 'mus.stage7.converging-testimony:title',
+      unlock: always,
+    }
+  - {
+      id: music.stage7.locked-offices,
+      section: music,
+      stage: stage7,
+      asset: 'mus.stage7.ledger-lines:locked-offices',
+      unlock: start,
+    }
+  - {
+      id: music.stage7.freight-under-seal,
+      section: music,
+      stage: stage7,
+      asset: 'mus.stage7.ledger-lines:freight-under-seal',
+      unlock: complete,
+    }
+  - {
+      id: music.stage7.public-face,
+      section: music,
+      stage: stage7,
+      asset: 'mus.stage7.public-face:public-face',
+      unlock: complete,
+    }
+  - {
+      id: music.stage7.three-keys,
+      section: music,
+      stage: stage7,
+      asset: 'mus.stage7.public-face:three-keys',
+      unlock: complete,
+    }
+  - {
+      id: music.stage7.erasure-chief,
+      section: music,
+      stage: stage7,
+      asset: 'mus.stage7.erasure-chief:access',
+      unlock: complete,
+    }
+  - {
+      id: music.stage7.name-behind,
+      section: music,
+      stage: stage7,
+      asset: 'mus.stage7.name-behind:ending',
+      unlock: complete,
+    }
+  - {
+      id: collection.stage7-public-history,
+      section: collection,
+      stage: stage7,
+      asset: 'stage7-public-history',
+      unlock: { anyBranch: [voices-behind-the-door, routes-of-the-forgotten] },
+    }
+  - {
+      id: collection.stage7-accountability-gallery,
+      section: collection,
+      stage: stage7,
+      asset: 'stage7-accountability-gallery',
+      unlock: { allBranches: [voices-behind-the-door, routes-of-the-forgotten] },
+    }
+  - {
+      id: collection.stage7-three-ledgers,
+      section: collection,
+      stage: stage7,
+      asset: 'stage7-three-ledgers',
+      unlock: complete,
     }
 
 # Sponsor Dossier (Investigation): confirmed facts and the current theory (the newest

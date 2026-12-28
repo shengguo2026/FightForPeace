@@ -303,6 +303,8 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
       id.startsWith('mr-') ||
       // M39b: Stage 7 is played in the Stage 3 outfit (spec §25, campaign decision 6).
       id.startsWith('lab-m39') ||
+      // M39e: and every arena of the stage.
+      id.startsWith('s7-') ||
       // M32c (S5-5): the modern heroes play the Stage 5 Remix in the Stage 3 outfit (young
       // Sheng and Liang have one outfit, so it changes nothing for them).
       id.startsWith('s5-'))

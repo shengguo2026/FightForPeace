@@ -32,6 +32,7 @@ import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
 import { type Fighter, Threat, type World } from '../world/types';
 import type { HiddenRoomDef } from '../combat/types';
 import { livingHeroes } from '../enemies/data';
+import { exchangeSetup } from '../objectives/hlledger';
 import {
   type FreightCartRec,
   ForumAnswer,
@@ -161,7 +162,10 @@ export function placeM39c(world: World, s: M39State, v: HiddenRoomDef): void {
     if (b.surface) dropSurface(world, b.surface);
     b.surface = 0;
     b.up = false;
-    if (v.barriers[i]!.up) raiseBarrier(world, s, v, i);
+    const d = v.barriers[i]!;
+    // M39e (§7.3): a barrier of the Exchange opening stands only with its corridor result.
+    if (d.up && (!d.setup || d.setup.includes(exchangeSetup(s.record) as never)))
+      raiseBarrier(world, s, v, i);
   });
 }
 

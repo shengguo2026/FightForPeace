@@ -76,6 +76,7 @@ import {
   stage6InsertState,
   surveyInsertState,
   roadInsertState,
+  stage7InsertState,
   settleRun,
   type Settlement,
 } from '@ffp/platform';
@@ -644,7 +645,10 @@ export class Shell {
     const roster = STAGES.find((s) => s.id === this.stagePick.value.stage)?.roster ?? [];
     if (this.missionPick.value || roster.length === 0) return null;
     const players = Math.max(1, this.lobby.value.length);
-    return { fixed: players >= 2 ? [...roster].slice(0, players) : null, eligible: [...roster] };
+    // M39e: a roster with more heroes than players (Stage 6, Stage 7's five) is picked freely,
+    // one unique hero each (Stage 7 §22: 5 solo heroes, 10 pairs).
+    const fixed = players >= 2 && roster.length <= players ? [...roster].slice(0, players) : null;
+    return { fixed, eligible: [...roster] };
   }
 
   confirmHero(slot: number): boolean {
@@ -705,7 +709,8 @@ export class Shell {
           stage === 'stage3' ||
           stage === 'stage4' ||
           stage === 'stage5' ||
-          stage === 'stage6'
+          stage === 'stage6' ||
+          stage === 'stage7'
           ? 'intro'
           : 'briefing',
       );
@@ -1397,6 +1402,13 @@ export class Shell {
         this.ending.value = {
           ...roadInsertState(results.journey.road.inserts),
           stage: 'roadbetween',
+        } as StoryState;
+      // M39e: Stage 7's The Name behind the Ledger plays before the results with the
+      // inserts the run's record earned (`hlInsert.<id>`, spec §20, campaign decision 5).
+      if (!this.net.active && stage.id === 'stage7' && results.journey?.stage7)
+        this.ending.value = {
+          ...stage7InsertState(results.journey.stage7.inserts),
+          stage: 'stage7',
         } as StoryState;
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).

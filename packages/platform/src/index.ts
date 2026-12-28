@@ -22,6 +22,7 @@ export * from './progress/missions';
 export * from './progress/chronicle';
 export * from './progress/suspend';
 export * from './progress/stage6';
+export * from './progress/stage7';
 export * from './save/migrate3';
 export * from './net/protocol';
 export * from './net/transport';

@@ -48,6 +48,7 @@ import { encodeRunMedicine } from '../objectives/medledger';
 import { encodeRunSurvey } from '../objectives/vsledger';
 import { encodeVsRoute } from '../stage/vsroute';
 import { encodeRbRecord, encodeRbRoute } from '../stage/rbroute';
+import { encodeHlRoute, encodeHlRun } from '../stage/hlroute';
 import { encodeRunStage6 } from '../objectives/s6ledger';
 import { encodeS6Route } from '../stage/s6route';
 import { stepObjectives } from '../objectives/results';
@@ -1233,6 +1234,9 @@ function encodeJourney(w: ByteWriter, j: RunJourney): void {
   // M38d: The Road Between's record and route facts (absent elsewhere: nothing written).
   if (j.rb) encodeRbRecord(w, j.rb);
   if (j.rbr) encodeRbRoute(w, j.rbr);
+  // M39e: Stage 7's record and route facts (absent elsewhere: nothing written).
+  if (j.hl) encodeHlRun(w, j.hl);
+  if (j.hlr) encodeHlRoute(w, j.hlr);
 }
 
 function encodeRecords(

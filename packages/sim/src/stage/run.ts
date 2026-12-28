@@ -120,6 +120,25 @@ import {
   withStage6,
   type Stage6Result,
 } from './stage6';
+import {
+  type Stage7Result,
+  enterStage7,
+  installStage7Hooks,
+  keepsStage7,
+  leaveStage7,
+  mergeHlRecord,
+  mergeHlRoute,
+  newStage7Journey,
+  stage7BranchMet,
+  stage7ExitOpen,
+  stage7Measure,
+  stage7Result,
+  stage7RunCaps,
+  stage7RunGrade,
+  stage7RunInputs,
+  stepStage7,
+  withStage7,
+} from './stage7';
 import { isObjective } from '../shared/m34';
 import {
   enterMedicine,
@@ -324,6 +343,8 @@ export function newJourney(def?: StageDef, picks: readonly number[] = []): RunJo
   if (def && keepsSurvey(def)) Object.assign(j, newSurveyJourney());
   // M38d: The Road Between's record and route facts (absent elsewhere: hashes unchanged).
   if (def && keepsRoad(def)) Object.assign(j, newRoadJourney());
+  // M39e: Stage 7's Hidden Ledger record and route facts (absent elsewhere: hashes unchanged).
+  if (def && keepsStage7(def)) Object.assign(j, newStage7Journey());
   return j;
 }
 
@@ -346,6 +367,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...(j.vs ? { vs: copyRunSurvey(j.vs) } : {}),
     ...withSurvey(j),
     ...withRoad(j),
+    ...withStage7(j),
   };
 }
 
@@ -495,6 +517,11 @@ export function enterBeat(world: World, n: number, record = true): void {
       delete world.m38;
       delete world.m33;
     }
+    // M39e: the last arena's floor, crew, Wenshou and custody stay behind (the run record keeps them).
+    if (run.journey.hlr) {
+      delete world.m39;
+      delete world.m33;
+    }
   }
   const layout: StageLayout | null = beat.layout === 'mill' ? LAB_LAYOUT : null;
   world.environment = layout ? createEnvironment(layout) : emptyEnvironment();
@@ -587,6 +614,8 @@ function enterArena(world: World, beat: BeatDef): void {
   if (run.journey?.vsr) enterSurvey(world);
   // M38d: custody, the caravan and the racket, with The Road Between's run record.
   if (run.journey?.rbr) enterRoad(world);
+  // M39e: the Hidden Ledger floor, crew, Wenshou, Silas and custody, with Stage 7's run record.
+  if (run.journey?.hlr) enterStage7(world);
   const o = world.objectives;
   const defs = objectiveDefs(world);
   const j = run.journey;
@@ -691,6 +720,8 @@ function leaveBeat(world: World, next = -1): number {
   const beat = beatOf(world)!;
   // M36e: Stage 6's record, the ride's Yard state, a branch left behind.
   leaveStage6(world, STAGES[run.stage]!, next);
+  // M39e: Stage 7's record (the corridor's gates), a branch rejoined or declined.
+  leaveStage7(world, STAGES[run.stage]!, next);
   if (isCorridorBeat(beat)) {
     const p = world.pursuit;
     if (p) {
@@ -769,6 +800,8 @@ export function branchMet(world: World, beat: BeatDef): boolean {
   if (!surveyBranchMet(world, beat)) return false;
   // M38d: the Cache Hut cleared and its chest opened.
   if (!roadBranchMet(world)) return false;
+  // M39e: the Stage 7 branch's authored steps up to its transfer.
+  if (!stage7BranchMet(world, beat)) return false;
   const assets = world.greenhouse?.assets ?? [];
   return b.assets.every((name) => {
     const a = assets.find((x) => x.name === name);
@@ -917,6 +950,12 @@ export function restoreCheckpoint(world: World): void {
     // M38d: nothing of The Road Between's record improves; racket counts never repeat.
     if (now.rb) back.rb = mergeRoadRecord(back.rb ?? now.rb, now.rb);
     if (now.rbr) back.rbr = mergeRbRoute(back.rbr ?? now.rbr, now.rbr);
+    // M39e (§15): nothing of the Hidden Ledger record improves; Silas restarts from the anchor.
+    if (now.hl) {
+      const a = ARENAS[def.beats[cp.beat]?.arena ?? -1];
+      back.hl = mergeHlRecord(back.hl ?? now.hl, now.hl, !!a?.hidden?.silas);
+    }
+    if (now.hlr) back.hlr = mergeHlRoute(back.hlr ?? now.hlr, now.hlr);
     run.journey = back;
   }
   run.capture = null;
@@ -1098,6 +1137,8 @@ export function exitOpen(world: World): boolean {
   if (!surveyExitOpen(world, STAGES[run.stage]!, nextBeat(world))) return false;
   // M38d (The Road Between): every crate back on the truck, the rocks cleared, the truck through.
   if (!roadExitOpen(world)) return false;
+  // M39e (Stage 7): the room's records secured, its groups safe, its own goal done.
+  if (!stage7ExitOpen(world)) return false;
   return true;
 }
 
@@ -1222,6 +1263,7 @@ export function stepRunLate(world: World): void {
   }
   stepSurvey(world, def);
   stepRoad(world, def);
+  stepStage7(world, def);
   countOutcomes(world);
   if (run.phase === RunPhase.Defeat || run.phase === RunPhase.Complete) return;
   for (const h of all)
@@ -1539,6 +1581,8 @@ export interface JourneyResult {
   survey?: SurveyResult;
   /** M38d (The Road Between §10): the caravan report, conduct and integrity. */
   road?: RoadResult;
+  /** M39e (Stage 7 §16, §17): the records, the groups, property, Wenshou, integrity, awards. */
+  stage7?: Stage7Result;
 }
 
 export interface PreservationResult {
@@ -1718,7 +1762,7 @@ function measure(
     case 'evidence':
     case 'witnesses':
     case 'property':
-      return { pct: 0, value: '-' };
+      return stage7Measure(c.measure, run) ?? { pct: 0, value: '-' };
   }
 }
 
@@ -2013,7 +2057,10 @@ export function stageResults(world: World): StageResults | null {
   // M36e (Stage 6 §23): the five categories read the live record and the route's measures.
   const cheat6 = c.marked || c.used !== 0 || c.session !== 0 || c.hero.some((x) => x !== 0);
   const s6 =
-    stage6RunInputs(run, cheat6) ?? surveyRunInputs(run, cheat6) ?? roadRunInputs(run, cheat6);
+    stage6RunInputs(run, cheat6) ??
+    surveyRunInputs(run, cheat6) ??
+    roadRunInputs(run, cheat6) ??
+    stage7RunInputs(run, cheat6);
   const inputs: GradeInput[] = s6
     ? s6.map((x) => ({ id: x.id, weight: x.weight, share: x.share, value: x.value }))
     : g.categories.map((c) => {
@@ -2054,13 +2101,17 @@ export function stageResults(world: World): StageResults | null {
   if (run.journey?.vsr) conditions.push(...surveyRunCaps(run));
   // M38d (The Road Between §10): the record's caps, each with its own cause.
   if (run.journey?.rbr) conditions.push(...roadRunCaps(run));
+  // M39e (Stage 7 §16): the record's caps and the S rule, each with its own cause.
+  if (run.journey?.hlr) conditions.push(...stage7RunCaps(run));
   // M36e (§22.4, §23): Cheat-Assisted and Party Changed runs get no grade (Guo 2026-12-23: a
   // continued run is ranked, as on every other stage).
   const m6 = stage6Measures(run, cheat6);
   // M37d (§21, §22, §27): Cheat-Assisted, Continued and Party Changed runs, and an invalid
   // clear, get no grade.
   // M38d (The Road Between §10): Cheat-Assisted and Party Changed runs and an invalid clear.
-  const gradeV = surveyRunGrade(run, cheat6) ?? roadRunGrade(run, cheat6);
+  // M39e (Stage 7 §16, §25.7): Cheat-Assisted and Party Changed runs and an invalid clear.
+  const gradeV =
+    surveyRunGrade(run, cheat6) ?? roadRunGrade(run, cheat6) ?? stage7RunGrade(run, cheat6);
   const noGrade = m6
     ? m6.cheat || m6.partyChanged
     : gradeV
@@ -2133,6 +2184,7 @@ export function stageResults(world: World): StageResults | null {
             : {}),
           ...(run.journey.vsr ? { survey: surveyResult(run, cheat6, heroes(world).length)! } : {}),
           ...(run.journey.rbr ? { road: roadResult(run, cheat6, heroes(world).length)! } : {}),
+          ...(run.journey.hlr ? { stage7: stage7Result(run, cheat6, heroes(world).length)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),
@@ -2146,3 +2198,5 @@ export function stageNames(): { id: string; name: string; beats: string[] }[] {
 
 // M33b: the Reedwater module reads the current beat and its branch goal late-bound.
 installReedwaterHooks(beatOf, branchMet);
+// M39e: the Stage 7 module reads the run's stage file late-bound.
+installStage7Hooks((w) => (w.run ? STAGES[w.run.stage] : undefined));

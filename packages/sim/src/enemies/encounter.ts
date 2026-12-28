@@ -11,7 +11,7 @@ import { setupM34 } from '../shared/m34';
 import { m36WaveHeld, m36WaveNext, setupM36 } from '../shared/m36';
 import { setupM37 } from '../shared/m37';
 import { setupM38 } from '../shared/m38';
-import { m39WaveHeld, setupM39 } from '../shared/m39';
+import { hlSetupHas, m39WaveHeld, setupM39 } from '../shared/m39';
 import { m39dHoldsResult } from '../shared/m39d';
 import type { HlRecord } from '../objectives/hlledger';
 import { escortCame } from '../shared/m36crew';
@@ -192,6 +192,8 @@ function spawnWave(world: World, n: number): void {
     if (e.minDifficulty > enc.difficulty || (e.coop && !coop)) continue;
     // M36c (§9): an escort's formation slot comes only if that escort escaped the pursuit.
     if (e.escort !== undefined && !escortCame(world, e.escort)) continue;
+    // M39e (Stage 7 §7.3): an Exchange opening slot comes only with its corridor result.
+    if (e.setup && !hlSetupHas(world, [e.setup])) continue;
     // M33b: a key target the run already handed off never comes back (a continue).
     if (m33Hooks.skipSpawn?.(world, e.kit)) continue;
     const kit = kitFor(world, e.kit, used);

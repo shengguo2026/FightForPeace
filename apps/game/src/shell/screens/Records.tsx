@@ -27,6 +27,7 @@ const EMBLEM_ART: Record<string, string> = {
   'emblem.survey-triangle': 'badge-survey-triangle',
   // M38d: the text-free Three Paths emblem (UI-BADGE-THREE-PATHS).
   'emblem.three-paths': 'badge-three-paths',
+  'emblem.three-keys': 'badge-three-keys',
 };
 
 /**
@@ -66,6 +67,15 @@ const ACH_ICON: Record<string, readonly [string, number, number, number?, number
   'ach.vanishing-survey.no-false-trail': ['icons-ach-vs-b', 1, 0, 2, 2],
   'ach.vanishing-survey.market-without-harm': ['icons-ach-vs-b', 0, 1, 2, 2],
   'ach.vanishing-survey.last-lift-stopped': ['icons-ach-vs-b', 1, 1, 2, 2],
+  // M39e: the eight Stage 7 achievements on two 2 x 2 sheets (UI-S7-ACH-A and -B).
+  'ach.stage7.hidden-ledger': ['icons-ach-s7-a', 0, 0, 2, 2],
+  'ach.stage7.voices-behind-the-door': ['icons-ach-s7-a', 1, 0, 2, 2],
+  'ach.stage7.routes-of-the-forgotten': ['icons-ach-s7-a', 0, 1, 2, 2],
+  'ach.stage7.many-witnesses': ['icons-ach-s7-a', 1, 1, 2, 2],
+  'ach.stage7.nothing-erased': ['icons-ach-s7-b', 0, 0, 2, 2],
+  'ach.stage7.every-voice-safe': ['icons-ach-s7-b', 1, 0, 2, 2],
+  'ach.stage7.public-trust': ['icons-ach-s7-b', 0, 1, 2, 2],
+  'ach.stage7.last-redaction': ['icons-ach-s7-b', 1, 1, 2, 2],
   // M38d: The Road Between's four medallions (UI-RB-ACH, 2 x 2).
   'ach.road-between.clear': ['icons-ach-rb', 0, 0, 2, 2],
   'ach.road-between.returned-fees': ['icons-ach-rb', 1, 0, 2, 2],

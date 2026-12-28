@@ -52,6 +52,10 @@ export function StageHud({ state }: { state: LabState }) {
         // M37d (Guo): on the left under the hero panels, clear of the Evidence Tray (top right).
         <MedicineStrip m={hud.survey} id="survey" place={{ left: '16px', top: '250px' }} />
       ) : null}
+      {hud.stage7 ? (
+        // M39e: on the left just under the hero panel, clear of the beat banner.
+        <MedicineStrip m={hud.stage7} id="stage7" place={{ left: '16px', top: '152px' }} />
+      ) : null}
       <SoundCaption />
       {hud.remix ? (
         <div
