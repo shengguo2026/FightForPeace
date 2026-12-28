@@ -1493,3 +1493,30 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M39c):** after `rideTo`, the courier (who closes on the lead at a capped pace) was off screen for hundreds of frames, so the screenshot showed no courier.
 - **Rule:** pictures of people who follow the riders are taken after real riding, not right after a jump.
+
+### AW5 · Every imported cutout is defringed before it ships (checklist 28)
+
+- **What happened (M39c playtest, Guo 2026-12-28):** the 155 Stage 7 pictures added since M39a showed a light border on the dark floors; the defringe pass (lessons AR4, AS1) had not been run on them.
+- **Fix:** `tools/art/defringe_env.py` reads `tools/art/stage7_targets.txt` and cleans them all; the bikes use a 1 px edge so their white rack keeps its colour.
+- **Rule:** an importer's last step is the defringe pass on everything it wrote, checked over a dark background.
+
+### AW6 · Lying, kneeling and seated cells are sized against a standing hero
+
+- **What happened (M39c playtest):** the crew's kneeling and seated cells and the crouching witness were drawn at the sheet's standing scale, so they looked larger than Mountain next to them.
+- **Rule:** every pose sheet gets a `cellScale` for its low poses (kneel about 0.72, seated about 0.58 of the hero's standing height), checked on a strip beside Mountain.
+
+### AW7 · A wide room needs a backdrop that can scroll
+
+- **What happened (M39c playtest):** Stage 7 layers are single 1536 px pictures; in a 4200 px room the floor had nothing left to scroll, so it stood still and the hero looked stuck in the middle of the screen.
+- **Fix:** a Stage 7 layer that cannot cover its parallax range repeats, every other copy mirrored.
+- **Rule:** check a new area by walking across its widest room, not by a still screenshot.
+
+### AW8 · A shot shows where it comes from
+
+- **What happened (M39c playtest):** the warned line showed only during the wind-up; the rounds themselves drew nothing, so a hit seemed to come from nowhere.
+- **Fix:** a muzzle flash and a tracer along the line for each active segment of a `warnedLine` action.
+
+### AW9 · Machines a hero can see are solid
+
+- **What happened (M39c playtest):** the pallet lift was a surface only while up and the archive lift door never was; heroes walked through both.
+- **Rule:** scenery drawn as a solid object is a surface in every state, sized inside Interact's reach when it is worked by hand.

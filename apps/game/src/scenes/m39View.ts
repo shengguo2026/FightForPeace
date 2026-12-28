@@ -184,7 +184,8 @@ export class M39View {
     sp.setTexture(sheet, cell);
     sp.setOrigin(0.5, c.foot / meta.cell);
     // Props are drawn at prop scale (an adult 300 px on the sheet, 296 px in play).
-    sp.setScale((prop ? 296 / 300 : (meta.scale ?? 1)) * size);
+    // M39c: a cell drawn at another figure size (Zhou Yiran crouched) keeps the others' size.
+    sp.setScale((prop ? 296 / 300 : (meta.scale ?? 1)) * (meta.cellScale?.[cell] ?? 1) * size);
     sp.setFlipX(flip);
     sp.setPosition(x, z);
     sp.setDepth(this.depthAt(z));
@@ -570,7 +571,8 @@ export class M39View {
     if (v.index && c.index) {
       const ix = c.index;
       const p = v.index.panel;
-      const ok = this.place(280, 'prop.s7-forum', 4, p.x, p.z, false, 1, true);
+      // Guo 2026-12-28: drawn larger, a door a hero walks through (and solid in the sim).
+      const ok = this.place(280, 'prop.s7-forum', 4, p.x, p.z, false, 1.35, true);
       put(280, ok);
       if (!ok) {
         this.g.fillStyle(0x7a8290, 1);

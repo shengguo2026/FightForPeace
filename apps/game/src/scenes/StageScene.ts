@@ -805,10 +805,22 @@ export class StageScene extends Phaser.Scene {
     // M18: a warned line ahead of a firearm shot while it winds up (spec §9.2).
     for (const { f, p } of drawn) {
       const a = runningAction(f);
-      if (!a || !a.tags.includes('warnedLine') || f.stateFrame >= a.startup) continue;
-      const blink = Math.floor(snap.frame / 6) % 2 === 0;
-      this.overlay.lineStyle(4, 0xff4040, blink ? 0.95 : 0.45);
-      this.overlay.lineBetween(p.x, p.z - 120, p.x + f.facing * 860, p.z - 120);
+      if (!a || !a.tags.includes('warnedLine')) continue;
+      if (f.stateFrame < a.startup) {
+        const blink = Math.floor(snap.frame / 6) % 2 === 0;
+        this.overlay.lineStyle(4, 0xff4040, blink ? 0.95 : 0.45);
+        this.overlay.lineBetween(p.x, p.z - 120, p.x + f.facing * 860, p.z - 120);
+        continue;
+      }
+      // Guo 2026-12-28 (M39c): each round shows as a muzzle flash and a tracer along the
+      // warned line, so a hit from a shot reads as coming from its shooter.
+      if (!activeSegment(a, f.stateFrame - a.startup)) continue;
+      const reach = a.hitbox.x + a.hitbox.w;
+      const muzzle = p.x + f.facing * 70;
+      this.overlay.fillStyle(0xfff1a8, 0.95);
+      this.overlay.fillCircle(muzzle, p.z - 120, 12);
+      this.overlay.lineStyle(3, 0xffe066, 0.9);
+      this.overlay.lineBetween(muzzle, p.z - 120, p.x + f.facing * reach, p.z - 120);
     }
     // M37b *The Vanishing Survey* (cases, holds, the Mark choice, carriers, the Evidence Tray),
     // after the bodies: a carried case is drawn in the carrier's hands of this frame.
@@ -2422,3 +2434,14 @@ function stage5Arena(encounter: Encounter | null): boolean {
 
 /** Kept here for older imports; the function lives in artPlan.ts. */
 export { stage3Outfit };
+
+/** Is `t` frames after the startup inside one of the action's active segments (a round)? */
+function activeSegment(a: { active: readonly number[] }, t: number): boolean {
+  let at = 0;
+  for (let i = 0; i < a.active.length; i += 1) {
+    const n = a.active[i]!;
+    if (t < at + n) return i % 2 === 0;
+    at += n;
+  }
+  return false;
+}

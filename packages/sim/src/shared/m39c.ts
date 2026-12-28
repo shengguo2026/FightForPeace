@@ -79,6 +79,17 @@ export const HL_C = {
 /** Surface ids of the freight lifts and barriers (one block per kind). */
 const LIFT_ID = 0x3910;
 const BARRIER_ID = 0x3920;
+/** The surface id of the Strategy Index's archive lift door. */
+const DOOR_ID = 0x3930;
+/**
+ * The archive lift door's footprint (half width and half depth, px): solid (Guo 2026-12-28),
+ * and kept inside Interact's reach less a body's half width, so a hero against it still holds
+ * the handshake (as a record, M39a).
+ */
+const DOOR_HALF_W = 50;
+const DOOR_HALF_D = 16;
+/** A pallet lift's height while down (px): its frame still stands in the way. */
+const LIFT_DOWN_H = 60;
 
 /** The M39c part of a Stage 7 room (the formation applies in every one). */
 export function newM39c(world: World, v: HiddenRoomDef): M39cState {
@@ -126,16 +137,30 @@ export function newM39c(world: World, v: HiddenRoomDef): M39cState {
 export function placeM39c(world: World, s: M39State, v: HiddenRoomDef): void {
   const c = s.c;
   if (!c) return;
-  for (const l of c.lifts) if (l.cover) dropSurface(world, l.cover);
-  c.lifts.forEach((l) => {
-    l.cover = 0;
+  // Guo 2026-12-28: a lift is solid in every state (low while down, cover height while up),
+  // and so is the Index's archive lift door.
+  c.lifts.forEach((l, i) => {
+    dropSurface(world, LIFT_ID + i);
+    l.cover = LIFT_ID + i;
+    addSurface(world, l.cover, liftShape(v, i, l.mode));
   });
+  dropSurface(world, DOOR_ID);
+  if (v.index) {
+    const p = v.index.panel;
+    addSurface(world, DOOR_ID, { x: p.x, z: p.z, hw: DOOR_HALF_W, hd: DOOR_HALF_D, h: 300 });
+  }
   c.barriers.forEach((b, i) => {
     if (b.surface) dropSurface(world, b.surface);
     b.surface = 0;
     b.up = false;
     if (v.barriers[i]!.up) raiseBarrier(world, s, v, i);
   });
+}
+
+/** A lift's surface for its state: full height while up, its low frame otherwise. */
+function liftShape(v: HiddenRoomDef, i: number, mode: number) {
+  const d = v.lifts[i]!;
+  return mode === LiftMode.Up ? d : { ...d, h: Math.min(d.h, LIFT_DOWN_H) };
 }
 
 function dropSurface(world: World, id: number): void {
@@ -294,14 +319,16 @@ export function stepLifts(world: World, s: M39State, v: HiddenRoomDef): void {
       case LiftMode.Rising:
         if (age < HL_C.liftMove) return;
         go(LiftMode.Up);
+        dropSurface(world, l.cover);
         l.cover = LIFT_ID + i;
-        addSurface(world, l.cover, d);
+        addSurface(world, l.cover, liftShape(v, i, l.mode));
         return;
       case LiftMode.Up:
         if (age < d.up) return;
         go(LiftMode.Lowering);
         dropSurface(world, l.cover);
-        l.cover = 0;
+        l.cover = LIFT_ID + i;
+        addSurface(world, l.cover, liftShape(v, i, l.mode));
         return;
       default:
         if (age >= HL_C.liftMove) go(LiftMode.Down);

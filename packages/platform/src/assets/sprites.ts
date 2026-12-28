@@ -1545,53 +1545,55 @@ const ENEMY_POSES: Record<
     'renq-collar': { sheet: 'empty', cells: [[5, 1], 2, [2, 5]] },
     'renq-trip': { sheet: 'empty', cells: [[5, 3], 3, [3, 5]] },
   },
-  // M39c Stage 7 cleanup crew (codex_prompts_stage7.md #132-#166; the guard cell (5) is the
-  // tell and the recovery). Archive Suppressor ATTACK: 0 two-handed shove, 1 block into a push,
+  // M39c Stage 7 cleanup crew (codex_prompts_stage7.md #132-#166). Guo 2026-12-28: the strike
+  // picture shows from the second half of the tell to the first half of the recovery (it showed for
+  // the three or four active frames only, so the attacks did not read); the guard cell (5) opens
+  // and closes the move. Archive Suppressor ATTACK: 0 two-handed shove, 1 block into a push,
   // 2 two-hand grab, 3 pulling turn, 4 kick, 5 guard; AIM: 0 low ready, 1 level aim (the warned
   // line), 2 recoil, 3 lowering, 4 empty magazine out, 5 back on the strap.
   suppressor: {
-    'suppressor-shove': { sheet: 'attack', cells: [5, 0, 5] },
-    'suppressor-push': { sheet: 'attack', cells: [5, 1, 5] },
-    'suppressor-turn': { sheet: 'attack', cells: [2, 3, 5] },
-    'suppressor-kick': { sheet: 'attack', cells: [5, 4, 5] },
+    'suppressor-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'suppressor-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'suppressor-turn': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'suppressor-kick': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
     'suppressor-aim': { sheet: 'aim', cells: [[0, 1], 2, 3] },
   },
   // Witness Grabber ATTACK: 0 palm push, 1 duck under, 2 grab, 3 pulling throw, 4 low sweep,
   // 5 hop back to guard.
   grabber: {
-    'grabber-palm': { sheet: 'attack', cells: [5, 0, 5] },
-    'grabber-throw': { sheet: 'attack', cells: [2, 3, 5] },
-    'grabber-sweep': { sheet: 'attack', cells: [1, 4, 5] },
+    'grabber-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'grabber-throw': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'grabber-sweep': { sheet: 'attack', cells: [1, 4, [4, 5]] },
   },
   // Shield Escort ATTACK: 0 panel push, 1 low rod flick, 2 panel edge raised, 3 heavy step,
   // 4 turned behind the panel, 5 guard with the rod up.
   escort: {
-    'escort-panel': { sheet: 'attack', cells: [4, 0, 5] },
-    'escort-flick': { sheet: 'attack', cells: [5, 1, 5] },
-    'escort-edge': { sheet: 'attack', cells: [4, 2, 5] },
-    'escort-step': { sheet: 'attack', cells: [4, 3, 5] },
+    'escort-panel': { sheet: 'attack', cells: [4, 0, [0, 5]] },
+    'escort-flick': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'escort-edge': { sheet: 'attack', cells: [4, 2, [2, 5]] },
+    'escort-step': { sheet: 'attack', cells: [4, 3, [3, 5]] },
   },
   // Technology Disabler ATTACK: 0 palm shove, 1 shoulder bump, 2 grab, 3 hop back, 4 low kick,
   // 5 guard with the box.
   disabler: {
-    'disabler-shove': { sheet: 'attack', cells: [5, 0, 5] },
-    'disabler-bump': { sheet: 'attack', cells: [5, 1, 5] },
-    'disabler-kick': { sheet: 'attack', cells: [3, 4, 5] },
+    'disabler-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'disabler-bump': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'disabler-kick': { sheet: 'attack', cells: [3, 4, [4, 5]] },
   },
   // Erasure Specialist ATTACK: 0 palm push, 1 two-hand hold, 2 step aside, 3 low kick,
   // 4 shoulder push, 5 guard.
   eraser: {
-    'eraser-palm': { sheet: 'attack', cells: [5, 0, 5] },
-    'eraser-hold': { sheet: 'attack', cells: [5, 1, 5] },
-    'eraser-kick': { sheet: 'attack', cells: [2, 3, 5] },
-    'eraser-shoulder': { sheet: 'attack', cells: [5, 4, 5] },
+    'eraser-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'eraser-hold': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'eraser-kick': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'eraser-shoulder': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
   },
   // Counter-Intelligence Captain ATTACK: 0 palm push, 1 forearm block, 2 grab, 3 hip throw,
   // 4 low step, 5 guard.
   cntrcpt: {
-    'cntrcpt-palm': { sheet: 'attack', cells: [5, 0, 5] },
-    'cntrcpt-throw': { sheet: 'attack', cells: [2, 3, 5] },
-    'cntrcpt-step': { sheet: 'attack', cells: [1, 4, 5] },
+    'cntrcpt-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'cntrcpt-throw': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'cntrcpt-step': { sheet: 'attack', cells: [1, 4, [4, 5]] },
   },
   // The credential courier on foot (no attack sheet): HIT 0, stepping off startled.
   credcourier: {

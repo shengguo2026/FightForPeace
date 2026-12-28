@@ -275,16 +275,34 @@ describe('Forum security and Kong Rui (§7.6)', () => {
 });
 
 describe('Lifts, carts and barriers (§7.5, §10)', () => {
-  test('the lift cycles and is cover while up; it never rises onto anyone', () => {
+  test('the lift cycles, is solid in every state and cover while up', () => {
     const w = lab('lab-m39-freight');
     park(w);
+    const lift = () => w.environment.surfaces.find((x) => x.id === c(w).lifts[0]!.cover)!;
+    expect(c(w).lifts[0]!.mode).toBe(LiftMode.Down);
+    expect(lift().h).toBeGreaterThan(0);
+    const low = lift().h;
+    // Guo 2026-12-28: walking into the lowered lift stops at its frame.
+    put(w, 0, 1500, 820);
+    idle(w, 2);
+    const h = heroOf(w, 0)!;
+    expect(Math.abs(h.x - fx(1500)) >= fx(90) || Math.abs(h.z - fx(820)) >= fx(40)).toBe(true);
     put(w, 0, 500, 700);
     until(w, () => c(w).lifts[0]!.mode === LiftMode.Up, 900);
-    expect(c(w).lifts[0]!.cover).not.toBe(0);
+    expect(lift().h).toBeGreaterThan(low);
     until(w, () => c(w).lifts[0]!.mode === LiftMode.Down, 900);
-    put(w, 0, 1500, 820);
-    idle(w, 600);
-    expect(c(w).lifts[0]!.mode).toBe(LiftMode.Down);
+    expect(lift().h).toBe(low);
+  });
+
+  test('the archive lift door is solid; the handshake is held against it', () => {
+    const w = lab('lab-m39-index');
+    park(w);
+    const door = w.environment.surfaces.find((x) => x.id === 0x3930);
+    expect(door).toBeDefined();
+    put(w, 0, 1700, 720);
+    idle(w, 2);
+    const h = heroOf(w, 0)!;
+    expect(Math.abs(h.x - fx(1700)) >= fx(50) || Math.abs(h.z - fx(720)) >= fx(16)).toBe(true);
   });
 
   test('a cart stops for a hero in its way (no harm) and takes its redirect at the start', () => {
