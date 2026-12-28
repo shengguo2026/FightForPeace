@@ -11,6 +11,7 @@ import { setupM34 } from '../shared/m34';
 import { m36WaveHeld, m36WaveNext, setupM36 } from '../shared/m36';
 import { setupM37 } from '../shared/m37';
 import { setupM38 } from '../shared/m38';
+import { m39WaveHeld, setupM39 } from '../shared/m39';
 import { escortCame } from '../shared/m36crew';
 import { custodyPending, m33Hooks } from '../shared/m33state';
 import { custodyOwed } from '../combat/custody';
@@ -80,6 +81,7 @@ export function setupArena(world: World): void {
   setupM36(world);
   setupM37(world);
   setupM38(world);
+  setupM39(world);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */
@@ -250,7 +252,13 @@ export function stepEncounter(world: World): void {
   if (enc.wave + 1 < arena.waves.length) {
     // M36b: the interruption team waits for its step; co-op corridors may overlap.
     const next = world.m36 ? m36WaveNext(world, wave?.next ?? 0) : (wave?.next ?? 0);
-    if (left <= next && !waveHeld(world) && !(world.m36 && m36WaveHeld(world, enc.wave + 1)))
+    if (
+      left <= next &&
+      !waveHeld(world) &&
+      !(world.m36 && m36WaveHeld(world, enc.wave + 1)) &&
+      // M39b: Wenshou's Reserve Delay holds the next wave back (never deletes it).
+      !m39WaveHeld(world)
+    )
       spawnWave(world, enc.wave + 1);
     return;
   }

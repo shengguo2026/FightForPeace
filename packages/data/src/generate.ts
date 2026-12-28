@@ -2531,10 +2531,10 @@ export const HiddenLedgerSchema = T.Object(
         {
           id: HlId,
           encounter: HlSlug,
-          effects: T.Array(
-            T.Union(['cover', 'interference', 'delay'].map((x) => T.Literal(x))),
-            { minItems: 1, maxItems: 3 },
-          ),
+          effects: T.Array(T.Union(['cover', 'interference', 'delay'].map((x) => T.Literal(x))), {
+            minItems: 1,
+            maxItems: 3,
+          }),
         },
         { additionalProperties: false },
       ),
@@ -2660,9 +2660,13 @@ export function loadHiddenLedger(source: string, file = 'hiddenledger.yaml'): un
   if (!falls(g.property) || g.property[0] !== 100)
     problems.push('grade.property: 100 > Disturbed > Damaged');
   if (g.ledger[0] * d.ledgers.length + g.nodes + g.custody !== w('evidence'))
-    problems.push('grade: every ledger Preserved, clean nodes and custody make the evidence weight');
+    problems.push(
+      'grade: every ledger Preserved, clean nodes and custody make the evidence weight',
+    );
   if (g.group[0] * d.mandatoryGroups + g.firstRoutes !== w('witnesses'))
-    problems.push('grade: every mandatory group Protected and first routes make the witness weight');
+    problems.push(
+      'grade: every mandatory group Protected and first routes make the witness weight',
+    );
   if (g.combat.custody + g.combat.mastery !== w('combat'))
     problems.push('grade.combat: custody and mastery make the combat weight');
   if (!(g.ranks[0] > g.ranks[1] && g.ranks[1] > g.ranks[2]))
@@ -3223,6 +3227,151 @@ const SurveyCase = T.Object(
     exit: T.Optional(T.Integer({ minimum: 0, maximum: 7 })),
     /** M37c: the Case Rigger's faster quick-haul exit (§15.2). */
     haul: T.Optional(T.Integer({ minimum: 0, maximum: 7 })),
+  },
+  { additionalProperties: false },
+);
+/**
+ * M39b (Stage 7 M39b plan, decisions 1 to 7; review 32 checks 3 to 6): a room's part of the Hidden
+ * Ledger record: the records on its floor and their warned erasures, the witness groups with
+ * their authored routes, Wenshou's allocation, the property clusters by ledger and the cleanup
+ * clusters, and Tomas's handover. Ids name hiddenledger.yaml.
+ */
+const HlPoint = T.Object(
+  { x: T.Integer({ minimum: 0, maximum: 7680 }), z: T.Integer({ minimum: 0, maximum: 2000 }) },
+  { additionalProperties: false },
+);
+const HiddenRoom = T.Object(
+  {
+    preset: T.Optional(
+      T.Object(
+        {
+          ledgers: T.Optional(
+            T.Array(
+              T.Object(
+                {
+                  ledger: T.String({ pattern: '^ledger\\.[a-z]+$' }),
+                  state: T.Union([
+                    T.Literal('identified'),
+                    T.Literal('stabilized'),
+                    T.Literal('secured'),
+                  ]),
+                  integrity: T.Optional(T.Integer({ minimum: 0, maximum: 2 })),
+                },
+                { additionalProperties: false },
+              ),
+              { maxItems: 3 },
+            ),
+          ),
+          groups: T.Optional(
+            T.Array(
+              T.Object(
+                {
+                  group: T.String({ pattern: '^group\\.[a-z]+$' }),
+                  actions: T.Integer({ minimum: 0, maximum: 2 }),
+                },
+                { additionalProperties: false },
+              ),
+              { maxItems: 4 },
+            ),
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    records: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            ledger: T.String({ pattern: '^ledger\\.[a-z]+$' }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 3 },
+      ),
+    ),
+    erasures: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            record: T.Integer({ minimum: 0, maximum: 2 }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            tell: T.Integer({ minimum: 120, maximum: 1800 }),
+            start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+            cooldown: T.Optional(T.Integer({ minimum: 60, maximum: 3600 })),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 6 },
+      ),
+    ),
+    groups: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            group: T.String({ pattern: '^group\\.[a-z]+$' }),
+            x: T.Integer({ minimum: 0, maximum: 7680 }),
+            z: T.Integer({ minimum: 0, maximum: 2000 }),
+            control: HlPoint,
+            /** Protected, Disrupted (the alternate) and Emergency Extracted (the slower exit). */
+            routes: T.Tuple([
+              T.Array(HlPoint, { minItems: 1, maxItems: 6 }),
+              T.Array(HlPoint, { minItems: 1, maxItems: 6 }),
+              T.Array(HlPoint, { minItems: 1, maxItems: 6 }),
+            ]),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 4 },
+      ),
+    ),
+    wenshou: T.Optional(
+      T.Object(
+        {
+          robot: T.String({ pattern: '^robot\\.stage7\\.[a-z-]+$' }),
+          dock: HlPoint,
+          station: HlPoint,
+          cover: T.Object(
+            {
+              x: T.Integer({ minimum: 0, maximum: 7680 }),
+              z: T.Integer({ minimum: 0, maximum: 2000 }),
+              hw: T.Integer({ minimum: 10, maximum: 300 }),
+              hd: T.Integer({ minimum: 5, maximum: 100 }),
+              h: T.Integer({ minimum: 40, maximum: 400 }),
+            },
+            { additionalProperties: false },
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** Every protected cluster names exactly one property ledger (spec §9 attribution). */
+    property: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            cluster: T.Integer({ minimum: 0, maximum: 1000 }),
+            ledger: T.String({ pattern: '^property\\.[a-z]+$' }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 12 },
+      ),
+    ),
+    /** Cleanup-tagged clusters: they belong to no ledger. */
+    cleanup: T.Optional(T.Array(T.Integer({ minimum: 0, maximum: 1000 }), { maxItems: 12 })),
+    tomas: T.Optional(
+      T.Object(
+        {
+          x: T.Integer({ minimum: 0, maximum: 7680 }),
+          z: T.Integer({ minimum: 0, maximum: 2000 }),
+          exit: HlPoint,
+        },
+        { additionalProperties: false },
+      ),
+    ),
   },
   { additionalProperties: false },
 );
@@ -4204,6 +4353,8 @@ export const ArenaSchema = T.Object(
           district: T.Optional(District),
           /** M37b (Vanishing Survey plan decisions 1, 4 and 5): survey cases and exits. */
           survey: T.Optional(SurveyRoom),
+          /** M39b (Stage 7 M39b plan): the room's part of the Hidden Ledger record. */
+          hidden: T.Optional(HiddenRoom),
         },
         { additionalProperties: false },
       ),
@@ -4815,6 +4966,7 @@ function convertArenas(
     problems.push(...districtProblems(a, weapons));
     problems.push(...crewProblems(a));
     problems.push(...surveyProblems(a));
+    problems.push(...hiddenProblems(a));
     for (const w of a.waves) {
       if (w.pattern && !PATTERNS.has(w.pattern.id))
         problems.push(`${a.id}: unknown pattern "${w.pattern.id}"`);
@@ -4976,7 +5128,154 @@ function convertArenas(
     ...(a.cast ? { cast: { ...a.cast } } : {}),
     ...(a.district ? { district: convertDistrict(a) } : {}),
     ...(a.survey ? { survey: convertSurvey(a) } : {}),
+    ...(a.hidden ? { hidden: convertHidden(a) } : {}),
   }));
+}
+
+/** M39b: the Hidden Ledger ids (hiddenledger.yaml), read once. */
+let HIDDEN_IDS: {
+  ledgers: string[];
+  groups: string[];
+  property: string[];
+  robot: string[];
+} | null = null;
+function hiddenIds(): NonNullable<typeof HIDDEN_IDS> {
+  if (!HIDDEN_IDS) {
+    const d = parse(readFileSync(LEDGER_FILE, 'utf8')) as {
+      ledgers: string[];
+      groups: string[];
+      property: string[];
+      robot: { id: string }[];
+    };
+    HIDDEN_IDS = {
+      ledgers: [...d.ledgers],
+      groups: [...d.groups],
+      property: [...d.property],
+      robot: d.robot.map((r) => r.id),
+    };
+  }
+  return HIDDEN_IDS;
+}
+
+const HL_START = { identified: 1, stabilized: 3, secured: 4 } as const;
+
+/** M39b: a room's Hidden Ledger part in simulation shape (record indices). */
+function convertHidden(a: ArenaYaml): unknown {
+  const v = a.hidden!;
+  const ids = hiddenIds();
+  const point = (p: { x: number; z: number }) => ({ x: p.x, z: p.z });
+  return {
+    preset: {
+      ledgers: (v.preset?.ledgers ?? []).map((l) => ({
+        ledger: ids.ledgers.indexOf(l.ledger),
+        state: HL_START[l.state],
+        integrity: l.integrity ?? 0,
+      })),
+      groups: (v.preset?.groups ?? []).map((g) => ({
+        group: ids.groups.indexOf(g.group),
+        actions: g.actions,
+      })),
+    },
+    records: (v.records ?? []).map((r) => ({
+      ledger: ids.ledgers.indexOf(r.ledger),
+      x: r.x,
+      z: r.z,
+    })),
+    erasures: (v.erasures ?? []).map((e) => ({
+      record: e.record,
+      x: e.x,
+      z: e.z,
+      tell: e.tell,
+      start: e.start ?? 300,
+      cooldown: e.cooldown ?? 420,
+    })),
+    groups: (v.groups ?? []).map((g) => ({
+      group: ids.groups.indexOf(g.group),
+      x: g.x,
+      z: g.z,
+      control: point(g.control),
+      routes: g.routes.map((r) => r.map(point)),
+    })),
+    wenshou: v.wenshou
+      ? {
+          robot: ids.robot.indexOf(v.wenshou.robot),
+          dock: point(v.wenshou.dock),
+          station: point(v.wenshou.station),
+          cover: { ...v.wenshou.cover },
+        }
+      : null,
+    property: (v.property ?? []).map((p) => ({
+      cluster: p.cluster,
+      ledger: ids.property.indexOf(p.ledger),
+    })),
+    cleanup: [...(v.cleanup ?? [])],
+    tomas: v.tomas ? { x: v.tomas.x, z: v.tomas.z, exit: point(v.tomas.exit) } : null,
+  };
+}
+
+/**
+ * M39b (review 32 checks 3 to 6): every id names hiddenledger.yaml; a record lies in the room
+ * once and an erasure names a record of the room; a group is in the room once and each of its
+ * three routes ends at a handoff of its own; Wenshou's allocation is not Silas's (M39d); and
+ * every authored breakable names exactly one property ledger or `cleanup` by its cluster: a
+ * cluster on two ledgers (or on a ledger and cleanup) is refused, a protected object is never
+ * cleanup and a cleanup object is never protected (spec §9 attribution).
+ */
+function hiddenProblems(a: ArenaYaml): string[] {
+  const v = a.hidden;
+  if (!v) return [];
+  const out: string[] = [];
+  const ids = hiddenIds();
+  const records = v.records ?? [];
+  for (const l of v.preset?.ledgers ?? [])
+    if (!ids.ledgers.includes(l.ledger)) out.push(`${a.id}: unknown ledger "${l.ledger}"`);
+  for (const g of v.preset?.groups ?? [])
+    if (!ids.groups.includes(g.group)) out.push(`${a.id}: unknown group "${g.group}"`);
+  const seen = new Set<string>();
+  for (const r of records) {
+    if (!ids.ledgers.includes(r.ledger)) out.push(`${a.id}: unknown ledger "${r.ledger}"`);
+    if (seen.has(r.ledger)) out.push(`${a.id}: ledger "${r.ledger}" lies in the room twice`);
+    seen.add(r.ledger);
+  }
+  for (const e of v.erasures ?? [])
+    if (e.record >= records.length) out.push(`${a.id}: an erasure names a missing record`);
+  const groups = new Set<string>();
+  for (const g of v.groups ?? []) {
+    if (!ids.groups.includes(g.group)) out.push(`${a.id}: unknown group "${g.group}"`);
+    if (groups.has(g.group)) out.push(`${a.id}: group "${g.group}" is in the room twice`);
+    groups.add(g.group);
+    const ends = g.routes.map((r) => `${r.at(-1)!.x},${r.at(-1)!.z}`);
+    if (new Set(ends).size !== 3)
+      out.push(`${a.id}: ${g.group}: the primary, alternate and emergency routes must end apart`);
+  }
+  if (v.wenshou) {
+    const i = ids.robot.indexOf(v.wenshou.robot);
+    if (i < 0) out.push(`${a.id}: unknown allocation "${v.wenshou.robot}"`);
+    if (i === ids.robot.length - 1) out.push(`${a.id}: the Silas allocation comes with M39d`);
+  }
+  const owner = new Map<number, string>();
+  const claim = (c: number, by: string) => {
+    const was = owner.get(c);
+    if (was !== undefined) out.push(`${a.id}: cluster ${c} is on ${was} and on ${by}`);
+    owner.set(c, by);
+  };
+  for (const p of v.property ?? []) {
+    if (!ids.property.includes(p.ledger))
+      out.push(`${a.id}: unknown property ledger "${p.ledger}"`);
+    claim(p.cluster, p.ledger);
+  }
+  for (const c of v.cleanup ?? []) claim(c, 'cleanup');
+  for (const b of a.scenery?.breakables ?? []) {
+    const c = b.cluster ?? 0;
+    const by = owner.get(c);
+    if (by === undefined)
+      out.push(`${a.id}: a breakable (cluster ${c}) names no ledger or cleanup`);
+    else if (by === 'cleanup' && b.property === 'protected')
+      out.push(`${a.id}: a cleanup object (cluster ${c}) must not be protected`);
+    else if (by !== 'cleanup' && b.property !== 'protected')
+      out.push(`${a.id}: a ledger object (cluster ${c}) must be protected`);
+  }
+  return out;
 }
 
 /** M37b: the mission's links, genuine items and decoys by id (vanishingsurvey.yaml). */
@@ -8221,6 +8520,13 @@ export const FROZEN_WEAPONS = [
   'survey-crew-lunchbox.yaml',
   'surveyor-tripod.yaml',
   'terrace-vegetable-bun.yaml',
+  // M38c The Road Between (frozen by M39b: Stage 7's weapons append after them).
+  'barley-cake.yaml',
+  'caravan-rice-parcel.yaml',
+  'ginger-jujube-tea.yaml',
+  'pass-keeper-staff.yaml',
+  'seed-crate.yaml',
+  'walnut-brittle.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -8336,6 +8642,13 @@ export const FROZEN_ENEMIES = [
   'hookrunner.yaml',
   'ivo.yaml',
   'salvbrawler.yaml',
+  // M38c The Road Between (frozen by M39b: Stage 7's kits append after them).
+  'cratelifter.yaml',
+  'passtout.yaml',
+  'rb-chen.yaml',
+  'renqiao.yaml',
+  'staffguide.yaml',
+  'whistle.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */
@@ -8764,6 +9077,18 @@ export function generate(
       ),
     );
   for (const f of newest38) loadLate(f);
+  // M39b: the M39 Lab rooms follow every arena of 0.39.0 (The Road Between's included), so
+  // each earlier arena keeps its index (review 32 check 14, lesson G1).
+  const lab39 = encounters ? join(encounters, 'lab-m39.yaml') : null;
+  if (lab39 && existsSync(lab39) && !/^arenas:\s*\[\]\s*$/m.test(readFileSync(lab39, 'utf8')))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab39, 'utf8'),
+        kitIds,
+        'lab-m39.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])
     if (a.injury && !(heroIds.includes(a.injury.injured) && heroIds.includes(a.injury.successor)))

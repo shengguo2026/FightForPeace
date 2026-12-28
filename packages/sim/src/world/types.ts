@@ -6,6 +6,7 @@ import type { M34State } from '../shared/m34state';
 import type { M36State } from '../shared/m36state';
 import type { M37State } from '../shared/m37state';
 import type { M38State } from '../shared/m38state';
+import type { M39State } from '../shared/m39state';
 import type { RbRecord } from '../objectives/rbledger';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
@@ -1229,6 +1230,8 @@ export interface World {
   m37?: M37State;
   /** M38c: The Road Between's record, travellers, racket jobs and Ren Qiao (absent elsewhere). */
   m38?: M38State;
+  /** M39b: Stage 7's record, holds, witness groups, crew jobs, Wenshou and Tomas (absent elsewhere). */
+  m39?: M39State;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

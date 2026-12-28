@@ -1,0 +1,51 @@
+# Archive Suppressor (Stage 7 spec §10, §25.3, §25.4; M39b plan decision 8): the M39b Combat Lab stand-in.
+# The kit id is the record's source for the warned erasure of an Identified or Stabilized record (`erasure-start`, `erasure-complete`). Until M39c gives the role its
+# own sheets, attacks and formation rules, it fights and is drawn as the Pressed Recruit (`art`)
+# and is named on screen as a stand-in. Health 0: surrender and group custody (seated, spec
+# §25.3), counted once (`custody`); a flee to the room's edge is `fled` (lesson AT6).
+id: suppressor
+name: Archive Suppressor
+art: recruit
+bodyWidth: 70
+actions:
+  - id: suppressor-swing
+    name: Club Swing
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 50
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    note: 'pose enemy.recruit.sheet.attack cells 0/1/2'
+
+  - id: suppressor-rush
+    name: Wild Rush
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: [3, 6, 3], recovery: 26, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 140, h: 120, depth: 34 }
+    damage: 70
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable, deflectBreak]
+    moves:
+      - { from: 8, to: 28, forward: 3 }
+
+profile:
+  role: pressure
+  health: 300
+  walk: { x: 3, z: 2 }
+  perception: 6
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 35 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: suppressor-swing, threat: 12, cooldown: 70 }
+    - { action: suppressor-rush, threat: 20, cooldown: 120, minDifficulty: medium }

@@ -614,6 +614,35 @@ export function installDebugHook(
         carried: (session.world.m34?.cases ?? []).filter((k) => k.carrier !== 0).length,
       };
     },
+    m39: () => {
+      const s = session.world.m39;
+      if (!s) return null;
+      const r = s.record;
+      return {
+        ledgers: r.ledgers.map((l) => ({ state: l.state, integrity: l.integrity })),
+        groups: r.groups.map((g) => ({ state: g.state, actions: g.actions })),
+        robot: r.robot.map((a) => ({ state: a.state, effect: a.effect, suppressed: a.suppressed })),
+        property: [...r.property],
+        custody: r.custody,
+        fled: r.fled,
+        hold: s.hold.map((h) => ({ kind: h.kind, target: h.target, progress: h.progress })),
+        jobs: s.jobs.map((j) => ({ kind: j.kind, working: j.working, paused: j.paused })),
+        witnesses: s.witnesses.map((w) => ({
+          x: w.x / 256,
+          z: w.z / 256,
+          mode: w.mode,
+          route: w.route,
+        })),
+        wenshou: s.wenshou
+          ? { x: s.wenshou.x / 256, z: s.wenshou.z / 256, mode: s.wenshou.mode }
+          : null,
+        tomas: s.tomas ? { x: s.tomas.x / 256, step: s.tomas.step } : null,
+        delayUntil: s.delayUntil,
+        restores: s.restores,
+        log: { kind: s.log.kind, frame: s.log.frame },
+        frame: session.world.frame,
+      };
+    },
     setYardDenied: (denied) => void (session.labYardDenied = denied),
     s6ride: () => {
       const r = session.world.pursuit?.s6;

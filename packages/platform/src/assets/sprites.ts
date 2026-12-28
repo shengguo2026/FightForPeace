@@ -379,6 +379,8 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
   'utility-hook': { sheet: 'utilhook', cell: 1, walk: 'utilhook-walk' },
   // M31a Stage 4 tools (spec §24.1: no tool walk sheet; the plain walk with the tool in hand).
   'road-baton': { sheet: 'baton', cell: 1, walk: 'baton-walk' },
+  // M39b: the Control Baton is drawn as the folding road baton in every hand (spec §25.2).
+  'control-baton': { sheet: 'baton', cell: 1, walk: 'baton-walk' },
   'tire-iron': { sheet: 'tireiron', cell: 1, walk: 'tireiron-walk' },
   // M37b: the Surveyor's Tripod braced (TRIPOD 1) and the Salvage Pry Bar on guard (PRYBAR 1),
   // each with its armed walk in every look (lesson A2).
@@ -569,6 +571,17 @@ const S2_HELD: Record<string, HeldProp> = {
   // M31a: the Stage 4 tools while walking (prop.s4-weapons: 0 baton, 2 tire iron).
   // Gripped at the handle (ox, oy) and hanging from the back hand (backHandWalk).
   'road-baton': {
+    sheet: 'prop.s4-weapons',
+    cell: 0,
+    scale: 0.4,
+    angle: 1.3,
+    dx: -80,
+    dy: 150,
+    ox: 0.26,
+    oy: 0.4,
+  },
+  // M39b: the Control Baton while walking, as the road baton.
+  'control-baton': {
     sheet: 'prop.s4-weapons',
     cell: 0,
     scale: 0.4,
@@ -4142,6 +4155,20 @@ export class SpritePicker {
     };
     const rb = RB_ITEM[def.id];
     if (rb && this.has(rb.sheet)) return rb;
+    // M39b *The Hidden Ledger*: the Control Baton on the floor with its slate grip band
+    // (prop.s7-weapons 0, keyed from PROP-S7-WEAPONS) and the provisions (PROP-S7-FOOD: 0 rice
+    // bowl, 1 hydration drink, 2 cocoa-nut bar, 3 meal box).
+    const S7_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'control-baton': { sheet: 'prop.s7-weapons', cell: 0 },
+      'yunzhou-rice-bowl': { sheet: 'prop.s7-food', cell: 0 },
+      'mineral-hydration': { sheet: 'prop.s7-food', cell: 1 },
+      'cocoa-nut-bar': { sheet: 'prop.s7-food', cell: 2 },
+      'coop-meal-box': { sheet: 'prop.s7-food', cell: 3 },
+    };
+    const s7 = S7_ITEM[def.id];
+    if (s7 && this.has(s7.sheet)) return s7;
+    if (def.id === 'control-baton' && this.has('prop.s4-weapons'))
+      return { sheet: 'prop.s4-weapons', cell: cond >= 2 ? 1 : 0 };
     return null;
   }
 }
