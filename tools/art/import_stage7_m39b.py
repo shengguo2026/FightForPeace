@@ -95,6 +95,12 @@ STATES = ["", "-damaged", "-broken"]
 WEAPONS_SRC = "props/PROP-S7-WEAPONS.png"
 BATON_BOXES = [(400, 80, 462, 575), (486, 336, 540, 575)]
 BATON_LONG = [300, 150]
+# The floor arms on the same sheet: (box, longest side in play px at 75 %, erase box or None).
+FLOOR_ARMS = [
+    ((985, 90, 1485, 335), 300, None),
+    ((985, 355, 1485, 545), 300, (1150, 486, 1222, 545)),
+    ((390, 665, 580, 905), 80, None),
+]
 SHELL = [
     ("npcs/NPC-S7-PORTRAITS.png", "portraits-s7-cast", 768, 88),
     ("npcs/NPC-S7-CIRCLE-PORTRAITS.png", "portraits-s7-circle", 768, 88),
@@ -218,22 +224,59 @@ def import_props(base: Path, assets: dict, tmp: Path) -> list[str]:
                 e, rel, tool="Google Flow", edits=f"state {s} of each cell cut out by Claude; light outer ring dropped; 75 %"
             )
             print(key)
-    if (base / WEAPONS_SRC).exists():
-        parts = []
-        for box, long in zip(BATON_BOXES, BATON_LONG):
-            p = keyed(base / WEAPONS_SRC, box).rotate(90, expand=True, resample=Image.Resampling.BICUBIC)
-            k = long / import_art.SCALE / p.width
-            parts.append(p.resize((round(p.width * k), max(1, round(p.height * k))), Image.Resampling.LANCZOS))
-        out = tmp / "PROP-S7-WEAPONS.png"
-        seat3x2(parts + [None] * 4, out)
-        e = import_stage2.grid_sheet(out, "prop-s7-weapons", 3, 2, False)
-        assets["prop.s7-weapons"] = prov(
-            e, WEAPONS_SRC, tool="Google Flow", edits="the open and closed baton keyed out and laid flat by Claude; 75 %"
-        )
-        print("prop.s7-weapons")
-    else:
-        missing.append(WEAPONS_SRC)
+    missing += import_weapons(base, assets, tmp)
     return missing
+
+
+def clear_holes(img: Image.Image, light: int = 205, chroma: int = 18, least: int = 30) -> Image.Image:
+    """Makes the enclosed light openings of a keyed picture transparent (the automatic's folding
+    stock and trigger guard: the border flood fill cannot reach them; Guo 2026-12-28 saw a white
+    fill in the stock on the floor). Only light, colourless patches of `least` px or more go."""
+    from scipy import ndimage
+
+    a = np.array(img.convert("RGBA"))
+    rgb = a[:, :, :3].astype(int)
+    mask = (rgb.min(axis=2) >= light) & (rgb.max(axis=2) - rgb.min(axis=2) <= chroma) & (a[:, :, 3] > 0)
+    labels, n = ndimage.label(mask)
+    sizes = ndimage.sum(mask, labels, range(1, n + 1))
+    for i, size in enumerate(sizes, start=1):
+        if size >= least:
+            a[labels == i, 3] = 0
+    return Image.fromarray(a)
+
+
+def import_weapons(base: Path, assets: dict, tmp: Path) -> list[str]:
+    """`prop.s7-weapons`: the Control Baton open (0) and closed (1), laid flat; M39d playtest
+    (Guo 2026-12-28: a dropped Short Automatic was invisible): the compact automatic loaded (2)
+    and empty with its magazine out (3; the falling magazine erased) and the concussion device
+    (4), all keyed from the same PROP-S7-WEAPONS sheet."""
+    if not (base / WEAPONS_SRC).exists():
+        return [WEAPONS_SRC]
+    parts: list[Image.Image | None] = []
+    for box, long in zip(BATON_BOXES, BATON_LONG):
+        p = keyed(base / WEAPONS_SRC, box).rotate(90, expand=True, resample=Image.Resampling.BICUBIC)
+        k = long / import_art.SCALE / p.width
+        parts.append(p.resize((round(p.width * k), max(1, round(p.height * k))), Image.Resampling.LANCZOS))
+    for box, long, erase in FLOOR_ARMS:
+        p = clear_holes(keyed(base / WEAPONS_SRC, box))
+        if erase:
+            ImageDraw.Draw(p).rectangle(
+                (erase[0] - box[0], erase[1] - box[1], erase[2] - box[0], erase[3] - box[1]), fill=(0, 0, 0, 0)
+            )
+            p = p.crop(p.getbbox())
+        k = long / import_art.SCALE / max(p.width, p.height)
+        parts.append(p.resize((round(p.width * k), max(1, round(p.height * k))), Image.Resampling.LANCZOS))
+    out = tmp / "PROP-S7-WEAPONS.png"
+    seat3x2(parts + [None] * (6 - len(parts)), out)
+    e = import_stage2.grid_sheet(out, "prop-s7-weapons", 3, 2, False)
+    assets["prop.s7-weapons"] = prov(
+        e,
+        WEAPONS_SRC,
+        tool="Google Flow",
+        edits="the open and closed baton laid flat, the automatic (loaded, empty) and the concussion device keyed out by Claude; 75 %",
+    )
+    print("prop.s7-weapons")
+    return []
 
 
 def import_backdrops(base: Path, assets: dict) -> list[str]:

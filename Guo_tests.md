@@ -4633,3 +4633,65 @@ Pull the branch again (`git pull`, then `pnpm install` and `pnpm dev`) and check
 26. **Difficulties in the Lab:** every M39 room now offers all five difficulties. *The Erasure Specialist (Extreme)* offers Extreme and Ultimate, *The Counter-Intelligence Captain (Ultimate)* only Ultimate (the Stage 7 spec: the Erasure Specialist joins on Extreme and stays on Ultimate; the Captain is Ultimate only).
 27. **Wide rooms:** walk across *Formation Caps and Reserves* again: the foreground pillars and crates appear only once each, never in front of a machine.
 
+
+## M39d · Stage 7 Silas Kern, the Three Keys and the reveal (0.39.3)
+
+What's new: *Hold the Three Keys* and the boss Silas Kern, in the Lab. Three key nodes (archive stands) are aligned by holding Interact; a crew member who finishes a reset at a half-done node empties that node's bar and adds one node incident, never touching the records. When all three are aligned, the reveal shows the three dossier portraits and the records take their leaders' names; Silas walks in at once, with no other wave. Silas has four parts: *Controlled Access* (baton and a finite projection shield), *Suppression Geometry* (three emitters, one warned lane solo, two staggered lanes in co-op; he may raise his hand to suppress Wenshou's effect), *Last Redaction* (Seal Supplemental Archive, Divert Emergency Power, Trigger Purge at a console; any hit stops it) and *Closed File* (no shield, no emitters, no adds). Health 0 gives the non-QTE disarm, restraint, Deng Hao's assessment, Silas's confirmation and the hand-off; then Tomas walks in and gives his statement in nine lines. Six new Lab rooms. Silas's music (four layers and custody) is built; the game plays it from M39e.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-t7d6sq
+git pull origin claude/project-thread-t7d6sq
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab and pick each room under **Stage and arenas → Arena** (the six rooms start with *M39 Lab: Hold the Three Keys* and *M39 Lab: Silas*). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+Keys (keyboard player 1): move **W A S D**, Interact is the Grab key **J** (tap or hold), Guard **G**.
+
+### Test steps
+
+1. **Version:** the corner shows 0.39.3.
+2. **The key nodes:** pick *M39 Lab: Hold the Three Keys and Silas Kern*. Three archive stands carry "Key node 1/2/3" with an empty bar. Walk to node 1 and hold **J**: the stand turns amber, the bar fills, after about 5 s it reads "Aligned" and the stand shows all green. Letting go keeps the bar where it was.
+3. **A crew reset:** leave node 2 half done and fight away from it. A crew member walks to it with "Resetting a key node" over him; stop him, or let him finish: node 2's bar empties, "A key node was reset: align it again" shows, and the panel's "Node incidents" goes up by one. The records' states and integrity in the panel do not change.
+4. **The reveal:** align all three nodes. A card shows "The three keys are aligned", "The approval mark of the Meridian Compact" and three portraits fading in one by one with their names (Han Weiming, Rhea Calder, Damon Kess). The record names in the panel and over the records change to their named forms. Any crew still standing sits down in custody.
+5. **Silas enters at once:** after the card, Silas Kern walks in (black technical jacket, violet panels, three pucks on the harness, the shield panel on his left forearm). No other crew wave comes. Next to Mountain he is a little taller, and every picture of him keeps one size (walking, attacking, guarding, kneeling, seated).
+6. **Controlled Access:** pick *M39 Lab: Silas, Controlled Access*. He fights with the baton behind the panel (push, low flick, levelled baton, edge, long lean, grab and throw, jump). Wear the panel down with throws, attacks from behind, Exact Blocks and pushes: the moment it breaks he shakes it off and folds it (six pictures), and the part ends even if his Health is still high.
+7. **Suppression Geometry:** pick *M39 Lab: Silas, Suppression Geometry*. Three emitters sit at the right edge at three depths. A blinking amber band across the room warns one depth, then it lights up white for a moment: anyone standing in it is struck once (Guard blocks it). Step to another depth to stay clear. Solo there is only one lane at a time.
+8. **His raised hand:** in the same room, walk to the blue marker on the floor near the left (Wenshou's station) and tap **J**; pick Mobile Cover with **J**. While the cover stands, Silas stops and raises a flat hand ("Silas raises his hand at Wenshou: hit him to stop it"). Hit him: "His raised hand was stopped" and the cover stays. Restart and let him finish: "Wenshou's effect is suppressed" and the cover goes early.
+9. **Last Redaction completed:** pick *M39 Lab: Silas, Last Redaction* and stay away from him. He walks to the purge console on the right ("Silas goes to seal the supplemental archive: stop him"), a red bar fills ("Seal Supplemental Archive"), then "Divert Emergency Power", then "Trigger Purge"; each completed step shows "Archive Preservation Incident" and adds one to the panel's count. After the third the archive label reads "Emergency isolation". Then *Closed File* begins.
+10. **Last Redaction stopped:** restart that room and hit him while he walks to the console or works it: "Last Redaction stopped", he staggers back (redaction pictures), the count stays where it was, and *Closed File* begins. He never goes back to the console.
+11. **Interference pauses a step:** pick *M39 Lab: Silas, the Whole Fight*, bring him to Last Redaction by fighting, and while he works a step request Objective Interference at the station: the bar turns blue, "Paused by Wenshou", and does not move until the effect ends; it neither finishes nor cancels the step.
+12. **Closed File:** pick *M39 Lab: Silas, Closed File and Custody*. No panel, no emitters, a boxer's guard; baton strike, kick, straight punch and two-hand grab. No other enemy ever joins.
+13. **Custody:** bring his Health to 0. He kneels and slides the baton ahead of him (no button prompt). Walk up to him and tap **J**: his wrists are strapped, Deng Hao checks him seated, then he stands bound and says "Rhea Calder gave the order. I carried it out. The rest you will have to prove yourselves." The officer walks him out.
+14. **Tomas's statement:** Tomas walks in from the left with the officer and stops; a box at the bottom shows "Tomas's statement · 1 / 9" and his nine lines, one every five seconds (the raids, the false accounts, the kidnapping and ransom, Xu Lian's family and Kael's upbringing, the revenge network, the annex, restitution review, "What was done to me as a child does not excuse what I chose as a man"). The room ends only after line 9.
+15. **Wenshou's one allocation:** in *the Whole Fight*, use Wenshou once in Controlled Access. After it is used it cannot be requested again in any later part.
+16. **Co-op:** with a second player, repeat steps 7 and 13. In Suppression Geometry two lanes can be up, warned one after the other, never at the same depth, so one depth is always safe.
+17. **Languages:** switch to 中文 and Deutsch and look at the key node hint, the reveal card and two statement lines.
+
+**Playtest fixes (Guo, 2026-12-28), same branch and commands:**
+
+18. **Key nodes are solid:** in *M39 Lab: Hold the Three Keys*, walk Mountain straight into each node stand from the left and the right: he stops against it and never passes through. Standing against it, hold **J**: the node still aligns.
+19. **The lane comes at you:** in *M39 Lab: Silas, Suppression Geometry* on Easy, stand in the warned depth. While it warns, amber arrows run along the band from the emitter on the right. When it fires, a bright blue beam with a white head runs from the emitter across the whole band in half a second, and Mountain is struck when the head reaches him (Guard blocks it). Step out of the band before it fires and nothing hits you.
+20. **Archive and console bigger and solid:** in *M39 Lab: Silas, Last Redaction*, the supplemental archive's shutter stands about as tall as Mountain and the purge console about shoulder high. Walk into both from either side: Mountain stops against them. Silas still walks to the console and works it from its side (step 9 and 10 still play the same).
+21. **Silas keeps one size:** in any Silas room, watch him walk, push with the panel, flick the baton, raise his hand, guard, get hit and kneel: his head stays the same size in every picture; he no longer grows when he attacks.
+22. **Dropped automatic is visible:** in *M39 Lab: Hold the Three Keys and Silas Kern*, defeat the crew member with the Short Automatic (he surrenders). The gun now lies on the floor where he dropped it, drawn as a compact automatic (with its magazine out once it is empty). Picking it up still needs **J** (Grab) while standing over it, as in Stage 6. Pick it up, then drop or throw it: it lies visible on the floor again. In *M39 Lab: Property, Pickups and Provisions* the automatic and the concussion device on the floor are drawn too (they were thin brown bars before).
+23. **Clean floor automatic:** look closely at the automatic on the floor: the opening in its folding stock and its trigger guard show the floor through them (no white fill).
+24. **Suppressor without his gun:** in *M39 Lab: Hold the Three Keys and Silas Kern*, bring the crew member with the Short Automatic low. When his nerve breaks he drops the gun on the floor and either kneels with his hands up (the last one standing) or runs off. Kneeling, seated in custody, led away and running, he no longer has a gun or strap on him. While he still holds the gun, his hit pictures keep the gun on its strap.

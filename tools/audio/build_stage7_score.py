@@ -5,7 +5,9 @@
 
 Usage (from the repository root, with the pictures repository checked out beside it):
 
-    python3 tools/audio/build_stage7_score.py ../pictures/FightForPeace/music/stage7
+    python3 tools/audio/build_stage7_score.py ../pictures/FightForPeace/music/stage7 [--m39d]
+
+`--m39d` builds only Silas's four layers and custody (M39D below) and keeps every other file.
 
 The same method as tools/audio/build_roadbetween_score.py (and build_storm_score.py, whose
 helpers it uses): loops of whole tracked bars with the bar before blended into the last bar,
@@ -23,7 +25,7 @@ only his two stingers from it.
 | M01 Converging Testimony | C-sharp minor, 76 | C-sharp minor, E major middle, 76 | kept |
 | M02 Locked Offices / Freight under Seal | C-sharp minor, 118 | C-sharp minor, about 115 | kept; both parts from one file |
 | M03 The Public Face / Three Keys Aligned | C-sharp minor, 118 | C-sharp minor, about 120 | kept; both parts from one file |
-| M04 Silas Kern · The Erasure Chief | E-flat minor, 136 | A minor, 136 | two stingers only (M39d) |
+| M04 Silas Kern · The Erasure Chief | E-flat minor, 136 | A minor, 136 | kept; two stingers (M39a), four layers and custody (M39d) |
 | M05 The Name behind the Ledger | C-sharp minor to E major, 70 | E major, C-sharp minor middle, 70 | kept |
 
 | Moment | Cue and state | Source |
@@ -35,6 +37,11 @@ only his two stingers from it.
 | Corridor, Exchange | ledger-lines.freight-under-seal (loop) | M02 part 2 |
 | Forum, archive | public-face.public-face (loop) | M03 part 1 |
 | *Hold the Three Keys*, the reveal | public-face.three-keys (loop) | M03 part 2, after the dip at 2:00 to 2:20 |
+| Silas, Controlled Access | erasure-chief.access (loop) | M04, the steady first section after the 15 s intro |
+| Silas, Suppression Geometry | erasure-chief.geometry (loop) | M04, the rebuild after the dip at 1:40 |
+| Silas, Last Redaction | erasure-chief.redaction (loop) | M04, the loudest section from 2:38 |
+| Silas, Closed File | erasure-chief.closed-file (loop) | M04, the last full section before the fade |
+| Silas in custody | erasure-chief.custody (tail, 30 s) | M04, the quiet end from 4:22, faded |
 | *The Name behind the Ledger* | name-behind.coda (once, whole, the silent tail cut) | M05 |
 | Results, Museum | name-behind.ending (loop) | M05, the quiet end |
 
@@ -95,6 +102,17 @@ PLAN: dict[str, tuple[str, str, float, int | None, float | None]] = {
     "name-behind.coda": ("M05", "once", 0.0, None, 207.0),
     "name-behind.ending": ("M05", "loop", 178.0, 8, None),
 }
+
+# M39d: Silas's four layers and custody, cut from the long M04 (measured: quiet intro to 0:15,
+# steady to 1:40, a dip to 1:55, the rebuild, the loudest section 2:35 to 4:25, the fade to 5:00).
+M39D: dict[str, tuple[str, str, float, int | None, float | None]] = {
+    "erasure-chief.access": ("M04", "loop", 20.0, 32, None),
+    "erasure-chief.geometry": ("M04", "loop", 116.0, 16, None),
+    "erasure-chief.redaction": ("M04", "loop", 158.0, 32, None),
+    "erasure-chief.closed-file": ("M04", "loop", 214.0, 24, None),
+    "erasure-chief.custody": ("M04", "tail", 262.0, None, 30.0),
+}
+PLAN.update(M39D)
 
 # role -> (source, window start s; negative: seconds before the end).
 STINGERS: dict[str, tuple[str, float]] = {
@@ -160,6 +178,7 @@ def main() -> None:
     src = Path(args[0]).resolve()
     plan_only = "--plan" in sys.argv
     no_shift = "--no-shift" in sys.argv
+    only_m39d = "--m39d" in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
     cache: dict[str, tuple] = {}
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -201,7 +220,7 @@ def main() -> None:
     def shift_note(semis: int) -> str:
         return f"pitch {semis:+d} semitones (tempo kept); " if semis else ""
 
-    for key, (code, kind, start, bars, cap) in PLAN.items():
+    for key, (code, kind, start, bars, cap) in (M39D if only_m39d else PLAN).items():
         y, tempo, beats, onset, gain, semis = load(code)
         if kind == "tail":
             # A section from a set time (custody: the quiet end), `cap` s, faded over 3 s.
@@ -240,7 +259,7 @@ def main() -> None:
             f"{shift_note(semis)}{edits}; {20 * np.log10(gain):+.1f} dB to {TARGET_LUFS:.0f} LUFS; MP3 160 kbps",
             info["ms"],
         )
-    for role, (code, start) in STINGERS.items():
+    for role, (code, start) in ({} if only_m39d else STINGERS).items():
         y, tempo, beats, onset, gain, semis = load(code)
         seg, info = sting(y, onset, beats, start, round(tempo))
         report[f"sting.{role}"] = info

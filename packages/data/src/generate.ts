@@ -410,7 +410,13 @@ const BossPhase = T.Object(
      * every gear piece is broken) or 'dismount' (it ends when the boss is dismounted).
      */
     require: T.Optional(
-      T.Union([T.Literal('gear'), T.Literal('dismount'), T.Literal('ride'), T.Literal('lift')]),
+      T.Union([
+        T.Literal('gear'),
+        T.Literal('dismount'),
+        T.Literal('ride'),
+        T.Literal('lift'),
+        T.Literal('purge'),
+      ]),
     ),
     /**
      * M37c (Vanishing Survey §18.3): the phase keeps this weapon if the boss still holds it
@@ -3276,6 +3282,8 @@ const HiddenRoom = T.Object(
               { maxItems: 4 },
             ),
           ),
+          /** M39d: the three records are authenticated already (needs all three secured). */
+          authenticated: T.Optional(T.Boolean()),
         },
         { additionalProperties: false },
       ),
@@ -3459,6 +3467,33 @@ const HiddenRoom = T.Object(
           corrupt: HlPoint,
           tell: T.Integer({ minimum: 120, maximum: 1800 }),
           start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M39d (spec §7.9): the three authentication nodes' stands, in node order. */
+    nodes: T.Optional(
+      T.Object(
+        {
+          stands: T.Array(HlPoint, { minItems: 3, maxItems: 3 }),
+          need: T.Integer({ minimum: 60, maximum: 1800 }),
+          tell: T.Integer({ minimum: 120, maximum: 1800 }),
+          start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+          retry: T.Optional(T.Integer({ minimum: 60, maximum: 3600 })),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M39d (spec §11, §12): Silas's emitters, the purge console, the shutter, the statement. */
+    silas: T.Optional(
+      T.Object(
+        {
+          emitters: T.Array(HlPoint, { minItems: 3, maxItems: 3 }),
+          console: HlPoint,
+          shutter: HlPoint,
+          statement: T.Optional(
+            T.Object({ x: HlCoord, z: HlDepth, from: HlPoint }, { additionalProperties: false }),
+          ),
         },
         { additionalProperties: false },
       ),
@@ -5266,6 +5301,7 @@ function convertHidden(a: ArenaYaml): unknown {
         group: ids.groups.indexOf(g.group),
         actions: g.actions,
       })),
+      authenticated: v.preset?.authenticated ?? false,
     },
     records: (v.records ?? []).map((r) => ({
       ledger: ids.ledgers.indexOf(r.ledger),
@@ -5339,6 +5375,29 @@ function convertHidden(a: ArenaYaml): unknown {
           start: v.index.start ?? 300,
         }
       : null,
+    nodes: v.nodes
+      ? {
+          stands: v.nodes.stands.map(point),
+          need: v.nodes.need,
+          tell: v.nodes.tell,
+          start: v.nodes.start ?? 300,
+          retry: v.nodes.retry ?? 420,
+        }
+      : null,
+    silas: v.silas
+      ? {
+          emitters: v.silas.emitters.map(point),
+          console: point(v.silas.console),
+          shutter: point(v.silas.shutter),
+          statement: v.silas.statement
+            ? {
+                x: v.silas.statement.x,
+                z: v.silas.statement.z,
+                from: point(v.silas.statement.from),
+              }
+            : null,
+        }
+      : null,
   };
 }
 
@@ -5383,7 +5442,20 @@ function hiddenProblems(a: ArenaYaml): string[] {
   if (v.wenshou) {
     const i = ids.robot.indexOf(v.wenshou.robot);
     if (i < 0) out.push(`${a.id}: unknown allocation "${v.wenshou.robot}"`);
-    if (i === ids.robot.length - 1) out.push(`${a.id}: the Silas allocation comes with M39d`);
+    // M39d (spec §8): the boss allocation only in a room with Silas, and his only there.
+    const boss = i === ids.robot.length - 1;
+    if (boss && !v.silas) out.push(`${a.id}: the Silas allocation needs Silas's room`);
+    if (!boss && v.silas) out.push(`${a.id}: Silas's room uses the Silas allocation`);
+  }
+  // M39d: authenticated at the start needs all three records secured; nodes need them too.
+  const secured = (v.preset?.ledgers ?? []).filter((l) => l.state === 'secured').length;
+  if (v.preset?.authenticated && secured < 3)
+    out.push(`${a.id}: an authenticated start needs the three records secured`);
+  if (v.nodes && secured < 3)
+    out.push(`${a.id}: the authentication nodes need the three records secured`);
+  if (v.silas) {
+    const zs = new Set(v.silas.emitters.map((e) => e.z));
+    if (zs.size !== 3) out.push(`${a.id}: Silas's three emitters must stand at three depths`);
   }
   const owner = new Map<number, string>();
   const claim = (c: number, by: string) => {
@@ -8867,6 +8939,10 @@ export const FROZEN_ENEMIES = [
   'eraser.yaml',
   'grabber.yaml',
   'suppressor.yaml',
+  // M39c Stage 7's other roles (frozen by M39d: Silas Kern appends after them).
+  'cntrcpt.yaml',
+  'credcourier.yaml',
+  'escort.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */

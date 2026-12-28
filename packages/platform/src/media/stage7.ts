@@ -296,7 +296,8 @@ const once = (id: string, bars: number, bpm?: number) => ({ ...loop(id, bars, bp
 /**
  * *Lines behind the Ledger* (tools/audio/build_stage7_score.py). Bar counts and tempi are the
  * built loops' (keys as delivered: M01 to M03 in C-sharp minor). M02 and M03 each give two parts
- * in one cue (same tempo, crossfaded on the beat). Silas's cue (M04) comes in M39d.
+ * in one cue (same tempo, crossfaded on the beat). M39d: Silas's cue (M04, A minor, 136 BPM),
+ * one layer for each of his parts and the custody tail.
  */
 export const STAGE7_MUSIC: readonly MusicCueDef[] = [
   {
@@ -331,6 +332,19 @@ export const STAGE7_MUSIC: readonly MusicCueDef[] = [
     },
   },
   {
+    id: 'mus.stage7.erasure-chief',
+    title: 'music.stage7.6',
+    bpm: 136,
+    beatsPerBar: 4,
+    states: {
+      access: loop('erasure-chief.access', 32),
+      geometry: loop('erasure-chief.geometry', 16),
+      redaction: loop('erasure-chief.redaction', 32),
+      'closed-file': loop('erasure-chief.closed-file', 24),
+      custody: once('erasure-chief.custody', 17),
+    },
+  },
+  {
     id: 'mus.stage7.name-behind',
     title: 'music.stage7.7',
     bpm: 70,
@@ -344,7 +358,7 @@ export const STAGE7_MUSIC: readonly MusicCueDef[] = [
 
 /**
  * The §20 names of the score's moments, in order (the Lab's *Music* list and the Museum Music
- * Hall): each is a cue and state. Cue 6, *The Erasure Chief*, comes with Silas in M39d.
+ * Hall): each is a cue and state. Cue 6, *The Erasure Chief*, came with Silas in M39d.
  */
 export const STAGE7_CUE_NAMES: readonly { title: string; cue: string; state: string }[] = [
   { title: 'music.stage7.1', cue: 'mus.stage7.converging-testimony', state: 'title' },
@@ -352,6 +366,7 @@ export const STAGE7_CUE_NAMES: readonly { title: string; cue: string; state: str
   { title: 'music.stage7.3', cue: 'mus.stage7.ledger-lines', state: 'freight-under-seal' },
   { title: 'music.stage7.4', cue: 'mus.stage7.public-face', state: 'public-face' },
   { title: 'music.stage7.5', cue: 'mus.stage7.public-face', state: 'three-keys' },
+  { title: 'music.stage7.6', cue: 'mus.stage7.erasure-chief', state: 'access' },
   { title: 'music.stage7.7', cue: 'mus.stage7.name-behind', state: 'ending' },
 ];
 
@@ -422,6 +437,13 @@ export const S7_ROOM_AREA: Readonly<Record<string, string>> = {
   'lab-m39-index': 'archive',
   'lab-m39-captain': 'library',
   'pursuit-s7': 'corridor',
+  // M39d: the Three Keys and Silas in the key hall.
+  'lab-m39-keys': 'keyhall',
+  'lab-m39-silas-1': 'keyhall',
+  'lab-m39-silas-2': 'keyhall',
+  'lab-m39-silas-3': 'keyhall',
+  'lab-m39-silas-4': 'keyhall',
+  'lab-m39-silas': 'keyhall',
 };
 
 /** The twelve Stage 7 places (spec §2), in route order. */

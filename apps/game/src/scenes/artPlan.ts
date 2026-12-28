@@ -134,6 +134,10 @@ export function familyOf(id: string): string {
   if (p[1]?.startsWith('mr-')) return 'mr';
   // M36b: the Stage 6 district (people, vehicles, props, effects) loads with its rooms.
   if (p[1]?.startsWith('s6-')) return 's6';
+  // M39d playtest: the floor arms sheet (Control Baton, compact automatic, concussion device) is
+  // core: the automatic and the device lie on the floor in Stage 6 rooms too (Guo 2026-12-28: a
+  // dropped Short Automatic was invisible).
+  if (id === 'prop.s7-weapons') return 'core';
   // M39b: the Stage 7 people, Wenshou, the vehicles and props load with the Stage 7 rooms.
   if (p[1]?.startsWith('s7-') || p[1] === 'wenshou' || p[1] === 'tomas-s7') return 's7';
   // M35a: Master Liang's yard sheets load with the training yard.

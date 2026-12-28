@@ -64,6 +64,9 @@ const SAME_EVERYWHERE = [
   /^speaker\.xulian$/,
   /^s7\.(person\.[a-z]+|boss\.silas)$/,
   /^m39c\.forum\.kong$/, // M39c: Kong Rui's name over him
+  // M39d: Silas's kit and the steering circle's dossier names (German and English alike).
+  /^enemy\.silas\.name$/,
+  /^m39d\.dossier\.[a-z]+\.named$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

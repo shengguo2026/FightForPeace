@@ -103,6 +103,8 @@ test('character sheets share one ground line (aerial sheets are drawn in the air
       continue;
     // M36b: the district portraits are busts cut at the cell edge, with no feet.
     if (s.id.endsWith('.s6-portraits')) continue;
+    // M39d: the reveal's dossier portraits and Silas's expressions are busts too.
+    if (s.id.endsWith('.s7-circle-portraits') || s.id === 'enemy.silas.sheet.expressions') continue;
     // The twins' sheets were drawn a few pixels higher (Rising Cast stands on 317).
     // M36a: Tieniu's approved v2 drive sheet (2 x 2) stands its tracks on 302.
     // M36c: Tieniu's other v2 sheets and the robots' (2 x 2) stand on the same line.
@@ -541,4 +543,24 @@ test('Mara steps on her handle walk once the hook is gone', () => {
     expect(picks[0]!.sheet, `phase ${phase}`).toBe('enemy.mara.sheet.walk-handle');
     expect(new Set(picks.map((p) => p.cell)).size, `phase ${phase}`).toBeGreaterThan(2);
   }
+});
+
+test('M39d playtest: the Suppressor without his automatic surrenders and flees with no gun drawn', () => {
+  const enemy = (state: number, armed: boolean) => {
+    const w = createWorld(1, { heroes: ['mountain'] });
+    const f = heroOf(w, 0)!;
+    f.team = 'enemy';
+    f.hero = ENEMIES.findIndex((e) => e.id === 'suppressor');
+    f.wkit = -1;
+    f.item = armed ? 1 : 0;
+    f.state = state as MoveState;
+    return f;
+  };
+  expect(pick.fighter(enemy(MoveState.Surrender, false), 0)!.sheet).toBe(
+    'enemy.suppressor.sheet.hit-unarmed',
+  );
+  expect(pick.fighter(enemy(MoveState.Flee, false), 0)!.sheet).toBe(
+    'enemy.suppressor.sheet.flee-unarmed',
+  );
+  expect(pick.fighter(enemy(MoveState.Hitstun, true), 0)!.sheet).toBe('enemy.suppressor.sheet.hit');
 });

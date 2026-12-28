@@ -318,7 +318,25 @@ export interface FfpDebugHook {
       barriers: boolean[];
       index: { progress: number; manual: boolean; done: boolean } | null;
     } | null;
+    /** M39d: the key nodes, the reveal and Silas's fight. */
+    d: {
+      nodes: { progress: number; done: boolean }[];
+      incidents: number;
+      revealAt: number;
+      phase: number;
+      purge: number;
+      purgeSteps: number;
+      lanes: number;
+      suppress: number;
+      captured: boolean;
+      isolated: boolean;
+      /** Silas's place (null before he enters or once he has left). */
+      at: { x: number; z: number } | null;
+      statement: { step: number; line: number } | null;
+    } | null;
   } | null;
+  /** M39d: deals Health damage to Silas, breaking his projection shield first if asked. */
+  silasDamage(amount: number, breakShield?: boolean): void;
   /**
    * M36d: Brandt's fight (null outside his rooms): his record, the reveal hold, the CP7
    * restarts, and the Lab's chain and restore buttons.

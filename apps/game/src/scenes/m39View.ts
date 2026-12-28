@@ -21,8 +21,13 @@ import {
   handshakeNeed,
   fxToPixels,
   hlPropertyBand,
+  HL_D,
+  LaneMode,
+  PurgeMode,
+  StatementStep,
+  type Item,
 } from '@ffp/sim';
-import { type AssetRegistry, ledgerName } from '@ffp/platform';
+import { type AssetRegistry, type M39PoseView, ledgerName } from '@ffp/platform';
 import { t, type TextId } from '../text/i18n';
 import { audio } from '../media/audio';
 import { m39Sounds } from './m39Sounds';
@@ -44,6 +49,8 @@ export interface M39Snapshot {
   effects: readonly string[];
   /** The standing heroes: where they are and what Interact would start there (HlHold). */
   heroes: readonly { slot: number; x: number; z: number; hint: number }[];
+  /** M39d: Silas's live custody state (CustodyState; 0 while he fights or before he enters). */
+  silasCustody?: number;
 }
 
 /**
@@ -77,6 +84,13 @@ const GROUP_ART: readonly { walks: readonly string[]; shelter: number; safe: num
 const ACTIONS_SHIFT = 113 * 0.75;
 
 const EVENT_WORDS: Partial<Record<number, string>> = {
+  [M39Event.NodeDone]: 'm39d.event.node',
+  [M39Event.NodeReset]: 'm39d.event.reset',
+  [M39Event.LaneWarn]: 'm39d.event.lane',
+  [M39Event.PurgeStep]: 'm39d.event.purge-step',
+  [M39Event.PurgeStopped]: 'm39d.event.stopped',
+  [M39Event.Isolation]: 'm39d.event.isolation',
+  [M39Event.SilasCaptured]: 'm39d.event.captured',
   [M39Event.Ordered]: 'm39c.event.ordered',
   [M39Event.FreightPaused]: 'm39c.event.paused',
   [M39Event.BarrierChanged]: 'm39c.event.barrier',
@@ -99,14 +113,68 @@ const STATE_COLOR: Record<number, string> = {
   [HlLedgerState.Authenticated]: '#a8f0b0',
 };
 
-/** The label of a hold or its hint (M39b kinds 1 to 6, M39c 7 to 10). */
+/** The label of a hold or its hint (M39b kinds 1 to 6, M39c 7 to 10, M39d 11). */
 function holdKey(kind: 'hold' | 'hint', hold: number): TextId {
-  return `${hold >= HlHold.Handshake ? 'm39c' : 'm39b'}.${kind}.${hold}` as TextId;
+  const m = hold >= HlHold.Node ? 'm39d' : hold >= HlHold.Handshake ? 'm39c' : 'm39b';
+  return `${m}.${kind}.${hold}` as TextId;
 }
 
-/** The marked warning of a crew job (M39b kinds 1 to 4, M39c 5 to 8). */
+/** The marked warning of a crew job (M39b kinds 1 to 4, M39c 5 to 8, M39d 9). */
 function warnKey(job: number): TextId {
-  return `${job >= HlJob.Freight ? 'm39c' : 'm39b'}.warn.${job}` as TextId;
+  const m = job >= HlJob.Node ? 'm39d' : job >= HlJob.Freight ? 'm39c' : 'm39b';
+  return `${m}.warn.${job}` as TextId;
+}
+
+/** M39d: the top of the subtitle box (Silas's confirmation, Tomas's statement), screen px. */
+/** M39d playtest: the purge console's and the archive shutter's draw sizes (prop scale). */
+const CONSOLE_SIZE = 1.5;
+const SHUTTER_SIZE = 1.8;
+const SUBTITLE = 790;
+
+/** The reveal's dossiers (NPC-S7-CIRCLE-PORTRAITS top row, front): Han, Rhea, Damon. */
+const DOSSIERS = ['han', 'rhea', 'damon'] as const;
+
+/** Splits a long caption at the space (or, in Chinese, the character) nearest its middle. */
+function wrap(text: string, max: number): string[] {
+  if ([...text].length <= max) return [text];
+  const mid = Math.floor(text.length / 2);
+  let at = -1;
+  for (let d = 0; d < mid; d += 1) {
+    if (text[mid + d] === ' ') at = mid + d;
+    else if (text[mid - d] === ' ') at = mid - d;
+    if (at >= 0) break;
+  }
+  if (at < 0) return [text.slice(0, mid), text.slice(mid)];
+  return [text.slice(0, at), text.slice(at + 1)];
+}
+
+/**
+ * M39c/M39d: what the sprite picker reads of a Hidden Ledger room: the crew's jobs, the
+ * Suppressors holding an empty automatic, and Silas's fight.
+ */
+export function m39PoseView(
+  m: M39Snapshot,
+  bodies: readonly Fighter[],
+  items: readonly Item[],
+): M39PoseView {
+  const empty = new Set<number>();
+  for (const f of bodies)
+    if (f.team === 'enemy' && f.item !== 0 && items.find((i) => i.id === f.item)?.ammo === 0)
+      empty.add(f.id);
+  const r = m.state.d?.silas;
+  return {
+    jobs: m.jobs,
+    empty,
+    silas: r
+      ? {
+          purge: r.purge,
+          step: r.step,
+          suppress: r.suppress,
+          warned: r.lanes.some((l) => l.mode === LaneMode.Warn),
+          stoppedAt: r.purge === PurgeMode.Done && !r.isolated ? 0 : -1,
+        }
+      : undefined,
+  };
 }
 
 /**
@@ -134,6 +202,8 @@ export class M39View {
   private words!: TextPool;
   private hud!: TextPool;
   private readonly sprites = new Map<number, Phaser.GameObjects.Sprite>();
+  /** M39d: the reveal's dossier portraits (screen space). */
+  private readonly screen = new Map<number, Phaser.GameObjects.Sprite>();
   private readonly warned = new Set<number>();
   private lastLog = -1;
 
@@ -159,6 +229,7 @@ export class M39View {
       p.end();
     }
     for (const sp of this.sprites.values()) sp.setVisible(false);
+    for (const sp of this.screen.values()) sp.setVisible(false);
   }
 
   /** Places one picture (sheet cell) standing at (x, z) at its sheet scale; false without art. */
@@ -189,6 +260,35 @@ export class M39View {
     sp.setFlipX(flip);
     sp.setPosition(x, z);
     sp.setDepth(this.depthAt(z));
+    sp.setCrop();
+    return true;
+  }
+
+  /**
+   * M39d: one of the two views drawn side by side in one prop cell (PROP-S7-ARCHIVE 4 the shutter
+   * open and closed, 5 the emitter idle and active): only that half, centred on (x, z).
+   */
+  private placeHalf(
+    id: number,
+    sheet: string,
+    cell: number,
+    half: 0 | 1,
+    x: number,
+    z: number,
+    flip: boolean,
+    size: number,
+  ): boolean {
+    if (!this.place(id, sheet, cell, x, z, flip, size, true)) return false;
+    const meta = this.assets.sheet(sheet)!.sheet;
+    const c = meta.cells[cell]!;
+    const fw = meta.w ?? meta.cell;
+    const mid = Math.round((c.x0 + c.x1) / 2);
+    const a = half === 0 ? c.x0 : mid;
+    const b = half === 0 ? mid : c.x1;
+    const sp = this.sprites.get(id)!;
+    sp.setCrop(a, 0, b - a, meta.cell);
+    const off = ((a + b) / 2 - fw / 2) * sp.scaleX * (flip ? -1 : 1);
+    sp.setPosition(x - off, z);
     return true;
   }
 
@@ -210,7 +310,8 @@ export class M39View {
       const color = STATE_COLOR[l.state] ?? '#ffffff';
       this.g.lineStyle(3, Phaser.Display.Color.HexStringToColor(color).color, 0.9);
       this.g.strokeEllipse(r.x, r.z + 6, 220, 46);
-      const name = t(ledgerName(HL_LEDGERS[r.ledger]!, false) as TextId);
+      const named = l.state === HlLedgerState.Authenticated;
+      const name = t(ledgerName(HL_LEDGERS[r.ledger]!, named) as TextId);
       this.words.put(r.x, r.z - 330, name, 16, '#ffffff');
       this.words.put(
         r.x,
@@ -322,6 +423,8 @@ export class M39View {
     }
     // --- M39c: Forum security, the lifts, carts and barriers, the Strategy Index -------------
     if (s.c) this.drawC(m, bodies, frame, put);
+    // --- M39d: the key nodes, the reveal, the emitters, the purge console, the statement -------
+    if (s.d) this.drawD(m, bodies, frame, width, put);
     // --- the crew's marked warnings ---------------------------------------------------------
     for (const f of bodies) {
       const j = m.jobs.get(f.id);
@@ -349,11 +452,17 @@ export class M39View {
           const need =
             hold.kind === HlHold.Handshake
               ? handshakeNeed(s, v)
-              : ({ 1: 60, 3: 72, 4: 60, 5: 60, 8: HL_C.order, 9: HL_C.reset, 10: HL_C.redirect }[
-                  hold.kind
-                ] ?? 60);
+              : hold.kind === HlHold.Node
+                ? (v.nodes?.need ?? 300)
+                : ({ 1: 60, 3: 72, 4: 60, 5: 60, 8: HL_C.order, 9: HL_C.reset, 10: HL_C.redirect }[
+                    hold.kind
+                  ] ?? 60);
           const progress =
-            hold.kind === HlHold.Handshake ? (s.c?.index?.progress ?? 0) : hold.progress;
+            hold.kind === HlHold.Handshake
+              ? (s.c?.index?.progress ?? 0)
+              : hold.kind === HlHold.Node
+                ? (s.d?.nodes[hold.target]?.progress ?? 0)
+                : hold.progress;
           const share = Math.min(1, progress / need);
           this.g.fillStyle(0x0b0d12, 0.7);
           this.g.fillRect(x - 60, z - 360, 120, 12);
@@ -374,10 +483,14 @@ export class M39View {
       ev = 'm39b.event.stopped';
     if (s.log.kind === M39Event.Handshake)
       ev = s.log.a === 2 ? 'm39c.event.corrupted' : 'm39c.event.handshake';
+    if (s.log.kind === M39Event.SilasSuppress)
+      ev = ['m39d.event.suppress', 'm39d.event.suppressed', 'm39d.event.suppress-stopped'][s.log.a];
+    if (s.log.kind === M39Event.PurgeWarn) ev = `m39d.event.purge.${s.log.a}`;
     if (ev && frame - s.log.frame < CALLOUT)
       this.hud.put(Math.round(width / 2), 210, t(ev as TextId), 22, '#ffe7a3');
     this.panel(m, width);
     for (const [id, sp] of this.sprites) if (!used.has(id)) sp.setVisible(false);
+    for (const [id, sp] of this.screen) if (!used.has(1000 + id)) sp.setVisible(false);
     this.words.end();
     this.hud.end();
   }
@@ -621,6 +734,254 @@ export class M39View {
     }
   }
 
+  /**
+   * M39d: the three key nodes (PROP-S7-ARCHIVE 0 the stand, 1 reading amber while aligning, 2 all
+   * green once aligned) with their progress; the reveal card with the three dossiers; Silas's
+   * emitters (PROP-S7-ARCHIVE 5) and their lanes, warned (blinking amber) then live (a bright
+   * band at that depth); the purge console (3) with the step he works and the supplemental
+   * archive's shutter (4), isolated or not; Tomas walking in for his statement, its lines as
+   * subtitles; Silas's confirmation as he stands in documented custody.
+   */
+  private drawD(
+    m: M39Snapshot,
+    bodies: readonly Fighter[],
+    frame: number,
+    width: number,
+    put: (id: number, ok: boolean) => void,
+  ): void {
+    const d = m.state.d!;
+    const v = m.room;
+    const blink = Math.floor(frame / 8) % 2 === 0;
+    // The key nodes.
+    v.nodes?.stands.forEach((p, i) => {
+      const n = d.nodes[i]!;
+      const id = 300 + i;
+      const working = m.state.hold.some((h) => h.kind === HlHold.Node && h.target === i);
+      const ok = this.place(
+        id,
+        'prop.s7-archive',
+        n.done ? 2 : working ? 1 : 0,
+        p.x,
+        p.z,
+        false,
+        1,
+        true,
+      );
+      put(id, ok);
+      if (!ok) {
+        this.g.fillStyle(n.done ? 0x6fbf7a : 0x8c949c, 1);
+        this.g.fillRect(p.x - 30, p.z - 150, 60, 150);
+      }
+      const share = Math.min(1, n.progress / v.nodes!.need);
+      this.g.fillStyle(0x0b0d12, 0.7);
+      this.g.fillRect(p.x - 70, p.z - 236, 140, 10);
+      this.g.fillStyle(n.done ? 0xa8f0b0 : 0xffd27a, 1);
+      this.g.fillRect(p.x - 70, p.z - 236, 140 * share, 10);
+      const state = n.done
+        ? t('m39d.node.aligned')
+        : frame < n.resetAt
+          ? t('m39d.node.retry')
+          : t('m39d.node.idle');
+      this.words.put(p.x, p.z - 280, t('m39d.node', { n: String(i + 1) }), 16, '#ffffff');
+      this.words.put(p.x, p.z - 258, state, 14, n.done ? '#a8f0b0' : '#ffe7a3');
+    });
+    // The reveal (spec §7.9): the three keys aligned, the mark and the three dossiers.
+    if (d.revealAt >= 0 && frame - d.revealAt < HL_D.reveal)
+      this.reveal(frame - d.revealAt, width, put);
+    const sv = v.silas;
+    if (!sv) return;
+    const r = d.silas;
+    // The emitters and their lanes (fixed points, set down in Suppression Geometry).
+    sv.emitters.forEach((p, i) => {
+      const id = 320 + i;
+      if (!r.planted) return;
+      const lane = r.lanes.find((l) => l.emitter === i);
+      if (lane) {
+        const live = lane.mode === LaneMode.Active;
+        const half = HL_D.laneHalf;
+        // The warned band, its edges and arrows running from the emitter (where it will come from).
+        this.g.fillStyle(0xffb347, live ? 0.12 : blink ? 0.32 : 0.16);
+        this.g.fillRect(0, p.z - half, p.x, half * 2);
+        this.g.lineStyle(2, 0xffd27a, 0.8);
+        this.g.lineBetween(0, p.z - half, p.x, p.z - half);
+        this.g.lineBetween(0, p.z + half, p.x, p.z + half);
+        if (!live) {
+          const run = (frame - lane.since) * 6;
+          this.g.lineStyle(4, 0xffe7a3, 0.85);
+          for (let x = p.x - 60 - (run % 160); x > 0; x -= 160) {
+            this.g.lineBetween(x + 22, p.z - 22, x, p.z);
+            this.g.lineBetween(x, p.z, x + 22, p.z + 22);
+          }
+        } else {
+          // Playtest (Guo 2026-12-28): the firing beam runs out from the emitter across the band.
+          const t = frame - lane.since;
+          const k = Math.min(t, HL_D.laneSweep) / HL_D.laneSweep;
+          const front = Math.round(p.x - p.x * k);
+          const fade =
+            t > HL_D.laneSweep ? 1 - (t - HL_D.laneSweep) / (HL_D.laneActive - HL_D.laneSweep) : 1;
+          this.g.fillStyle(0x7fd4ff, 0.45 * fade);
+          this.g.fillRect(front, p.z - half, p.x - front, half * 2);
+          this.g.fillStyle(0xe8f8ff, 0.9 * fade);
+          this.g.fillRect(front, p.z - 12, p.x - front, 24);
+          this.g.lineStyle(3, 0xffffff, fade);
+          this.g.lineBetween(front, p.z, p.x, p.z);
+          if (t <= HL_D.laneSweep) {
+            this.g.fillStyle(0xffffff, 0.95);
+            this.g.fillCircle(front, p.z, 30);
+            this.g.fillStyle(0x7fd4ff, 0.5);
+            this.g.fillCircle(front, p.z, 52);
+          }
+        }
+      }
+      const ok = this.placeHalf(id, 'prop.s7-archive', 5, lane ? 0 : 1, p.x, p.z, true, 0.7);
+      put(id, ok);
+      if (!ok) {
+        this.g.fillStyle(lane ? 0xffd27a : 0x6c7480, 1);
+        this.g.fillCircle(p.x, p.z - 20, 18);
+      }
+      this.words.put(
+        p.x,
+        p.z - 120,
+        `${t('m39d.lane')} ${i + 1}`,
+        13,
+        lane ? '#ffd27a' : '#cfe0ff',
+      );
+    });
+    // The purge console and the supplemental archive.
+    const c = sv.console;
+    // Playtest (Guo 2026-12-28: both too small beside Mountain): the console stands shoulder
+    // high and the archive's shutter as tall as an adult; both are solid (CONSOLE_HALF,
+    // SHUTTER_HALF in the sim).
+    put(330, this.place(330, 'prop.s7-archive', 3, c.x, c.z, false, CONSOLE_SIZE, true));
+    const sh = sv.shutter;
+    put(
+      331,
+      this.placeHalf(
+        331,
+        'prop.s7-archive',
+        4,
+        r.isolated ? 1 : 0,
+        sh.x,
+        sh.z,
+        false,
+        SHUTTER_SIZE,
+      ),
+    );
+    this.words.put(
+      sh.x,
+      sh.z - 300,
+      r.isolated ? t('m39d.shutter.isolated') : t('m39d.shutter'),
+      14,
+      r.isolated ? '#ffb3a3' : '#cfe0ff',
+    );
+    if (r.purge === PurgeMode.Walk || r.purge === PurgeMode.Step) {
+      const need = HL_D.purge[r.step] ?? 1;
+      const share = r.purge === PurgeMode.Step ? Math.min(1, r.progress / need) : 0;
+      this.g.fillStyle(0x0b0d12, 0.7);
+      this.g.fillRect(c.x - 90, c.z - 262, 180, 12);
+      this.g.fillStyle(r.paused ? 0x9fc6ff : 0xff7a5a, 1);
+      this.g.fillRect(c.x - 90, c.z - 262, 180 * share, 12);
+      this.words.put(
+        c.x,
+        c.z - 288,
+        `${t(`m39d.purge.${r.step}` as TextId)}${r.paused ? ` · ${t('m39d.purge.paused')}` : ''}`,
+        16,
+        r.paused ? '#cfe0ff' : blink ? '#ff9a7a' : '#ffd27a',
+      );
+    } else this.words.put(c.x, c.z - 262, t('m39d.console'), 14, '#cfe0ff');
+    // Silas's confirmation (spec §11), a subtitle from documented custody until Tomas has walked
+    // in for his statement.
+    const cs = m.silasCustody ?? 0;
+    const walking = d.statement?.step === StatementStep.Walking;
+    if (r.captured && (cs === 5 || walking)) {
+      const cx = Math.round(width / 2);
+      this.card.fillStyle(0x0b0d12, 0.7);
+      this.card.fillRoundedRect(cx - 560, SUBTITLE - 20, 1120, 100, 10);
+      this.hud.put(cx, SUBTITLE, t('s7.boss.silas'), 17, '#ffe7a3');
+      wrap(t('m39d.silas.confirm.named'), 70).forEach((ln, k) =>
+        this.hud.put(cx, SUBTITLE + 30 + k * 26, ln, 20, '#ffffff'),
+      );
+    }
+    // Tomas's statement.
+    const st = d.statement;
+    if (st) {
+      const x = px(st.x);
+      const z = px(st.z);
+      const ok =
+        st.step === StatementStep.Walking
+          ? this.place(7, 'npc.tomas-s7.escort-walk', Math.floor(frame / 8) % 6, x, z)
+          : this.place(7, 'npc.tomas-s7.handover', st.step === StatementStep.Done ? 5 : 0, x, z);
+      put(7, ok);
+      if (!ok) {
+        this.g.fillStyle(0x5a5f66, 1);
+        this.g.fillRect(x - 24, z - 260, 48, 260);
+      }
+      this.words.put(x, z - 330, t('speaker.tomas'), 16, '#ffffff');
+      // The officer at his side (the Stage 5 officer's sheets, as at the handover).
+      const officer =
+        st.step === StatementStep.Walking
+          ? this.place(8, 'npc.s7-custody.walk', Math.floor(frame / 8) % 6, x + 110, z + 24)
+          : this.place(8, 'npc.s7-custody', 5, x + 180, z, true);
+      put(8, officer);
+      if (st.step === StatementStep.Speaking) {
+        const cx = Math.round(width / 2);
+        this.card.fillStyle(0x0b0d12, 0.7);
+        this.card.fillRoundedRect(cx - 560, SUBTITLE - 20, 1120, 100, 10);
+        this.hud.put(
+          cx,
+          SUBTITLE,
+          `${t('m39d.statement.title')} · ${st.line + 1} / 9`,
+          17,
+          '#ffe7a3',
+        );
+        wrap(t(`m39d.statement.${st.line}` as TextId), 80).forEach((ln, k) =>
+          this.hud.put(cx, SUBTITLE + 30 + k * 26, ln, 20, '#ffffff'),
+        );
+      }
+    }
+  }
+
+  /** The reveal card: the title, the Compact's mark, the three dossier portraits named. */
+  private reveal(age: number, width: number, put: (id: number, ok: boolean) => void): void {
+    const cx = Math.round(width / 2);
+    const top = 170;
+    this.card.fillStyle(0x0b0d12, Math.min(0.85, age / 30));
+    this.card.fillRoundedRect(cx - 520, top - 40, 1040, 420, 12);
+    this.hud.put(cx, top, t('m39d.reveal.title'), 26, '#ffe7a3');
+    this.hud.put(cx, top + 36, t('m39d.reveal.mark'), 20, '#ffffff');
+    DOSSIERS.forEach((who, i) => {
+      const x = cx + (i - 1) * 320;
+      const ok = this.portrait(i, x, top + 270, Math.min(1, Math.max(0, (age - 30 - i * 30) / 30)));
+      put(1000 + i, ok);
+      if (!ok) {
+        this.card.fillStyle(0x3a3f48, 1);
+        this.card.fillRect(x - 90, top + 70, 180, 200);
+      }
+      this.hud.put(x, top + 300, t(`m39d.dossier.${who}.named` as TextId), 20, '#ffffff');
+    });
+    this.hud.put(cx, top + 346, t('m39d.reveal.note'), 15, '#d8d8d8');
+  }
+
+  /** One dossier portrait (screen space), fading in; false without art. */
+  private portrait(cell: number, x: number, foot: number, alpha: number): boolean {
+    const sheet = 'npc.s7-circle-portraits';
+    const meta = this.assets.sheet(sheet)?.sheet;
+    const c = meta?.cells[cell];
+    if (!meta || !c || !this.loaded(sheet)) return false;
+    let sp = this.screen.get(cell);
+    if (!sp) {
+      sp = this.scene.add.sprite(0, 0, sheet, cell).setScrollFactor(0).setDepth(29.7);
+      this.screen.set(cell, sp);
+    }
+    sp.setVisible(true);
+    sp.setTexture(sheet, cell);
+    sp.setOrigin(0.5, c.foot / meta.cell);
+    sp.setScale(0.6);
+    sp.setAlpha(alpha);
+    sp.setPosition(x, foot);
+    return true;
+  }
+
   /** A freight control pedestal (PROP-S7-FREIGHT 0 running, 1 paused). */
   private freightControl(
     id: number,
@@ -718,7 +1079,7 @@ export class M39View {
       for (const rec of v.records) {
         const l = r.ledgers[rec.ledger]!;
         line(
-          `${t(ledgerName(HL_LEDGERS[rec.ledger]!, false) as TextId)}: ${t(`s7.ledger.state.${l.state}` as TextId)} · ${t(`s7.integrity.${l.integrity}` as TextId)}`,
+          `${t(ledgerName(HL_LEDGERS[rec.ledger]!, l.state === HlLedgerState.Authenticated) as TextId)}: ${t(`s7.ledger.state.${l.state}` as TextId)} · ${t(`s7.integrity.${l.integrity}` as TextId)}`,
           STATE_COLOR[l.state] ?? '#d8d8d8',
           16,
         );
@@ -747,6 +1108,21 @@ export class M39View {
         );
       }
     }
+    if (s.d && v.nodes) {
+      const n = s.d.nodes.filter((x) => x.done).length;
+      line(
+        `${t('m39d.hud.nodes')}: ${n} / ${s.d.nodes.length}`,
+        n === 3 ? '#a8f0b0' : '#ffe7a3',
+        16,
+      );
+      line(
+        `${t('m39d.hud.incidents')}: ${r.nodeIncidents}`,
+        r.nodeIncidents > 0 ? '#ffd27a' : '#d8d8d8',
+        16,
+      );
+    }
+    if (s.d && v.silas)
+      line(`${t('m39d.hud.purge')}: ${r.purge}`, r.purge > 0 ? '#ffd27a' : '#d8d8d8', 16);
     line(t('m39b.hud.conduct'), '#cfe0ff');
     line(
       `${t('m39b.hud.custody')}: ${r.custody} · ${t('m39b.hud.fled')}: ${r.fled}`,

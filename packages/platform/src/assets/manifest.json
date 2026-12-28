@@ -33648,6 +33648,378 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.silas.sheet.closedfile": {
+      "url": "art/silas-closedfile.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 20,
+            "y0": 45,
+            "x1": 364,
+            "foot": 354
+          },
+          {
+            "x0": 44,
+            "y0": 32,
+            "x1": 339,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 28,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 24,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 31,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 32,
+            "x1": 283,
+            "foot": 354
+          }
+        ],
+        "scale": 0.887
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-CLOSEDFILE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.custody": {
+      "url": "art/silas-custody.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 98,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 102,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 97,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 25,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 5,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 6,
+            "x1": 249,
+            "foot": 354
+          }
+        ],
+        "scale": 0.931,
+        "cellScale": [0.845, 0.834, 0.834, 1.0, 1.0, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-CUSTODY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.custody-walk": {
+      "url": "art/silas-custody-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 66,
+            "y0": 44,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 63,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 47,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 46,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 47,
+            "x1": 246,
+            "foot": 354
+          }
+        ],
+        "scale": 0.956
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-CUSTODY-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.emitters": {
+      "url": "art/silas-emitters.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 115,
+            "y0": 24,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 113,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 24,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 18,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 32,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 24,
+            "x1": 288,
+            "foot": 354
+          }
+        ],
+        "scale": 0.877
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-EMITTERS.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.expressions": {
+      "url": "art/silas-expressions.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 384,
+        "cells": [
+          {
+            "x0": 8,
+            "y0": 57,
+            "x1": 376,
+            "foot": 384
+          },
+          {
+            "x0": 28,
+            "y0": 58,
+            "x1": 356,
+            "foot": 384
+          },
+          {
+            "x0": 25,
+            "y0": 58,
+            "x1": 358,
+            "foot": 384
+          },
+          {
+            "x0": 15,
+            "y0": 55,
+            "x1": 369,
+            "foot": 384
+          },
+          {
+            "x0": 23,
+            "y0": 55,
+            "x1": 361,
+            "foot": 384
+          },
+          {
+            "x0": 27,
+            "y0": 55,
+            "x1": 356,
+            "foot": 384
+          }
+        ]
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-EXPRESSIONS.png",
+        "tool": "Google Flow",
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.guard": {
+      "url": "art/silas-guard.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 60,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 58,
+            "y0": 45,
+            "x1": 325,
+            "foot": 354
+          },
+          {
+            "x0": 36,
+            "y0": 57,
+            "x1": 348,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 22,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 19,
+            "y0": 18,
+            "x1": 365,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 24,
+            "x1": 297,
+            "foot": 354
+          }
+        ],
+        "scale": 0.87
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-GUARD.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.hit": {
+      "url": "art/silas-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 106,
+            "y0": 29,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 65,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 27,
+            "y0": 175,
+            "x1": 357,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 82,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 26,
+            "y0": 108,
+            "x1": 357,
+            "foot": 354
+          },
+          {
+            "x0": 67,
+            "y0": 9,
+            "x1": 317,
+            "foot": 354
+          }
+        ],
+        "scale": 0.876,
+        "cellScale": [1.0, 1.0, 1.0, 1.0, 0.97, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.silas.sheet.idle": {
       "url": "art/silas-idle.webp",
       "sheet": {
@@ -33699,6 +34071,324 @@
         "source": "enemies/silas/ENM-SILAS-IDLE.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.redaction": {
+      "url": "art/silas-redaction.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 28,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 36,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 36,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 33,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 44,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 28,
+            "x1": 288,
+            "foot": 354
+          }
+        ],
+        "scale": 0.908
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-REDACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.shield-a": {
+      "url": "art/silas-shield-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 58,
+            "y0": 31,
+            "x1": 326,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 58,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 31,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 61,
+            "y0": 13,
+            "x1": 322,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 33,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 3,
+            "y0": 44,
+            "x1": 381,
+            "foot": 354
+          }
+        ],
+        "scale": 0.877
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-SHIELD-A.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.shield-b": {
+      "url": "art/silas-shield-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 51,
+            "y0": 48,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 50,
+            "y0": 66,
+            "x1": 334,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 119,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 29,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 65,
+            "y0": 6,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 65,
+            "y0": 63,
+            "x1": 318,
+            "foot": 354
+          }
+        ],
+        "scale": 0.897
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-SHIELD-B.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.shield-break": {
+      "url": "art/silas-shield-break.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 85,
+            "y0": 9,
+            "x1": 298,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 37,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 37,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 25,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 27,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 24,
+            "x1": 268,
+            "foot": 354
+          }
+        ],
+        "scale": 0.943
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-SHIELD-BREAK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.walk": {
+      "url": "art/silas-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 66,
+            "y0": 42,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 60,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 53,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 90,
+            "y0": 56,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 60,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 53,
+            "x1": 257,
+            "foot": 354
+          }
+        ],
+        "scale": 0.956
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.silas.sheet.walk-closed": {
+      "url": "art/silas-walk-closed.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 65,
+            "y0": 44,
+            "x1": 318,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 61,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 53,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 46,
+            "x1": 297,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 45,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 46,
+            "x1": 254,
+            "foot": 354
+          }
+        ],
+        "scale": 0.956
+      },
+      "provenance": {
+        "source": "enemies/silas/ENM-SILAS-WALK-CLOSED.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; scale idle / 1.095; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.snatcher.sheet.carry": {
@@ -35659,6 +36349,59 @@
         "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "enemy.suppressor.sheet.flee-unarmed": {
+      "url": "art/suppressor-flee-unarmed.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 62,
+            "x1": 304,
+            "foot": 356
+          },
+          {
+            "x0": 100,
+            "y0": 64,
+            "x1": 306,
+            "foot": 356
+          },
+          {
+            "x0": 97,
+            "y0": 47,
+            "x1": 326,
+            "foot": 329
+          },
+          {
+            "x0": 79,
+            "y0": 69,
+            "x1": 305,
+            "foot": 356
+          },
+          {
+            "x0": 82,
+            "y0": 67,
+            "x1": 308,
+            "foot": 356
+          },
+          {
+            "x0": 81,
+            "y0": 34,
+            "x1": 318,
+            "foot": 329
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-FLEE-UNARMED.png",
+        "tool": "Codex",
+        "edits": "background haze cleared and alpha made solid by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.suppressor.sheet.hit": {
       "url": "art/suppressor-hit.webp",
       "sheet": {
@@ -35711,6 +36454,60 @@
         "source": "enemies/suppressor/ENM-SUPPR-HIT.png",
         "tool": "Google Flow",
         "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.suppressor.sheet.hit-unarmed": {
+      "url": "art/suppressor-hit-unarmed.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 46,
+            "x1": 295,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 85,
+            "x1": 287,
+            "foot": 353
+          },
+          {
+            "x0": 45,
+            "y0": 193,
+            "x1": 339,
+            "foot": 353
+          },
+          {
+            "x0": 101,
+            "y0": 105,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 116,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 54,
+            "x1": 274,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977,
+        "cellScale": [1.0, 1.0, 1.0, 0.88, 0.738, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-HIT-UNARMED.png",
+        "tool": "Codex",
+        "edits": "background haze cleared and alpha made solid by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.suppressor.sheet.idle": {
@@ -104780,6 +105577,61 @@
         "edits": "8 bars from 13.444 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.stage7.erasure-chief.access": {
+      "url": "media/music/s7-erasure-chief-access.mp3",
+      "audio": {
+        "ms": 56483
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 20.329 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.erasure-chief.closed-file": {
+      "url": "media/music/s7-erasure-chief-closed-file.mp3",
+      "audio": {
+        "ms": 42353
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "24 bars from 214.007 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.erasure-chief.custody": {
+      "url": "media/music/s7-erasure-chief-custody.mp3",
+      "audio": {
+        "ms": 30000
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "30 s from 262.0 s, faded out over 3 s; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.erasure-chief.geometry": {
+      "url": "media/music/s7-erasure-chief-geometry.mp3",
+      "audio": {
+        "ms": 28235
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 116.077 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage7.erasure-chief.redaction": {
+      "url": "media/music/s7-erasure-chief-redaction.mp3",
+      "audio": {
+        "ms": 56471
+      },
+      "provenance": {
+        "source": "music/stage7/04_Silas Kern_The Erasure Chief.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 158.43 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.stage7.ledger-lines.freight-under-seal": {
       "url": "media/music/s7-ledger-lines-freight-under-seal.mp3",
       "audio": {
@@ -110450,6 +111302,58 @@
         "source": "npcs/NPC-S7-AUDITOR-WALK.png",
         "tool": "Google Flow",
         "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s7-circle-portraits": {
+      "url": "art/npc-s7-circle-portraits.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 31,
+            "y0": 53,
+            "x1": 353,
+            "foot": 354
+          },
+          {
+            "x0": 45,
+            "y0": 54,
+            "x1": 339,
+            "foot": 354
+          },
+          {
+            "x0": 27,
+            "y0": 53,
+            "x1": 357,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 52,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 51,
+            "x1": 278,
+            "foot": 354
+          },
+          {
+            "x0": 65,
+            "y0": 49,
+            "x1": 318,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-CIRCLE-PORTRAITS.png",
+        "tool": "Google Flow",
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-clerk.walk": {
@@ -117069,16 +117973,31 @@
             "x1": 267,
             "foot": 353
           },
-          null,
-          null,
-          null,
+          {
+            "x0": 44,
+            "y0": 205,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 239,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 161,
+            "y0": 273,
+            "x1": 222,
+            "foot": 354
+          },
           null
         ]
       },
       "provenance": {
         "source": "props/PROP-S7-WEAPONS.png",
         "tool": "Google Flow",
-        "edits": "the open and closed baton keyed out and laid flat by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "the open and closed baton laid flat, the automatic (loaded, empty) and the concussion device keyed out by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.sluiceboards": {

@@ -361,6 +361,21 @@ SIZE_FIX: dict[str, float] = {
     "enemy.rovan.sheet.withdraw-empty": 0.938,
     "enemy.rovan.sheet.laststand-a": 0.881,
     "enemy.rovan.sheet.laststand-b": 0.904,
+    # M39d playtest (Guo, 2026-12-28: "while Silas attacks, he became bigger"): the B3 sheets were
+    # imported at one scale (the idle's / 1.095), but the attack poses were drawn bigger: by head
+    # width (rows 10-26 below the crown, against idle 37.7 px) Shield Push, Closed File, the
+    # emitter call, Redaction, guard and hit read 1.06-1.12 x idle, and their upright cells stand
+    # 1.08 x idle tall. Each takes the scale that puts its head at the idle size. Walk and
+    # Walk-Closed are profile views whose standing height already matches (no fix). Lesson AX5.
+    "enemy.silas.sheet.shield-a": 0.877,
+    "enemy.silas.sheet.shield-b": 0.897,
+    "enemy.silas.sheet.closedfile": 0.887,
+    "enemy.silas.sheet.emitters": 0.877,
+    "enemy.silas.sheet.redaction": 0.908,
+    "enemy.silas.sheet.guard": 0.87,
+    "enemy.silas.sheet.hit": 0.876,
+    "enemy.silas.sheet.shield-break": 0.943,
+    "enemy.silas.sheet.custody": 0.931,
 }
 
 
@@ -393,6 +408,8 @@ CELL_FIX: dict[str, list[float]] = {
     # Mountain's idle height (checked by eye in a strip beside Mountain). Zhou Yiran crouched
     # (NPC-S7-WITNESS-STATES 0) to 0.6.
     "enemy.suppressor.sheet.hit": [1.0, 1.0, 1.0, 0.88, 0.738, 1.0],
+    # M39d playtest: the same poses without the automatic (ENM-SUPPR-HIT-UNARMED).
+    "enemy.suppressor.sheet.hit-unarmed": [1.0, 1.0, 1.0, 0.88, 0.738, 1.0],
     "enemy.grabber.sheet.hit": [1.0, 1.0, 0.875, 0.774, 0.761, 1.0],
     "enemy.escort.sheet.hit": [1.0, 1.0, 1.0, 0.858, 0.852, 1.0],
     "enemy.disabler.sheet.hit": [1.0, 1.0, 0.937, 0.815, 0.832, 1.0],
@@ -400,6 +417,10 @@ CELL_FIX: dict[str, list[float]] = {
     "enemy.cntrcpt.sheet.hit": [1.0, 1.0, 0.975, 0.834, 0.824, 1.0],
     "enemy.credcourier.sheet.hit": [1.0, 1.0, 0.83, 0.857, 0.852, 1.0],
     "npc.s7-witness.states": [0.719, 1, 1, 1, 1, 1],
+    # M39d (AW6): Silas Kern's kneeling (HIT 3, 4) and seated custody cells (CUSTODY 0-2), refitted
+    # on the playtest (AX5) so the head keeps the idle's size under the sheet's SIZE_FIX scale.
+    "enemy.silas.sheet.hit": [1.0, 1.0, 1.0, 1.0, 0.97, 1.0],
+    "enemy.silas.sheet.custody": [0.845, 0.834, 0.834, 1.0, 1.0, 1.0],
 }
 
 

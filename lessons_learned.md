@@ -1526,3 +1526,35 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M39c, Guo's second and third rounds):** StageScene draws every environment surface as the Lab's stone impact pillar unless it is told otherwise. Once the archive lift door became a surface, a stone pillar stood in front of the door; the cleanup and Council barriers (surfaces since M39c) had the same pillar drawn over their own picture. The first fix moved the door, and the sim test that walked up to it passed, but nothing looked at the picture, so the pillar moved with the door.
 - **Fix:** `m39cSurface(id)` marks the lift, barrier and door surfaces; StageScene leaves them to the M39 view (they still show as boxes with F3).
 - **Rule:** a module that adds a surface also adds its id to StageScene's skip list in the same change, and a fix to something Guo saw is confirmed with a browser screenshot at his view, not only with a sim test.
+
+## AX · Stage 7 Silas Kern, the Three Keys and the reveal (M39d)
+
+### AX1 · A batch drawn larger than its anchor is scaled by its upright cells, not by its idle
+
+- **What happened (M39d):** Silas's B3 sheets were refit by Claude to a figure about 9 % larger than his M39a idle; at the idle's scale his upright cells (EMITTERS 0, REDACTION 0, CUSTODY 3) measured 1.087 to 1.100 x idle and he grew between standing and walking.
+- **Rule:** before a batch takes its anchor's scale, measure its upright cells against the anchor; when they agree with each other but not with the anchor, divide the scale by their mean (`DRAWN` in `tools/art/import_stage7_m39d.py`) and check the line-up beside Mountain.
+
+### AX2 · The sprite picker only sees what the scene hands it
+
+- **What happened (M39d):** M39c added `M39PoseView` and the crew's job and empty-magazine poses to the picker, but StageScene never called `setM39`, so none of those poses could show. Found while adding Silas's poses, which read the same view.
+- **Rule:** a new picker view lands with its `set…` call in StageScene and a browser screenshot that shows one of its poses.
+
+### AX3 · A boss part that ends on a sequence keeps the sequence in the record, the stagger in the fighter
+
+- **What happened (M39d):** Last Redaction must end both when completed and when interrupted, and never retry. The phase's `require: purge` reads one resolved flag (`PurgeMode.Done`) that a hit or the third step sets; the incidents themselves live only in the M39a record (`purge-step`), so a restart from the pre-boss anchor restores them exactly.
+- **Rule:** a boss sequence that ends a part is one resolved flag on the fight plus record writes through `applyHl`; never count progress twice.
+
+### AX4 · A Lab room that starts a boss in a later part sets what earlier parts would have spent
+
+- **What happened (M39d):** the Closed File room started Silas with his projection shield whole (Guard 300), because only the shield break in Controlled Access ever emptied it.
+- **Rule:** finite gear that a part consumes is emptied when the fight is at a later part, whatever room it started in.
+
+### AX5 · One import scale per batch is checked pose by pose, by the head
+
+- **What happened (M39d playtest, Guo 2026-12-28: "while Silas attacks, he became bigger"):** every B3 sheet took one scale from the upright cells (AX1), but the attack, guard and hit sheets were drawn about 8-10 % bigger than the walk and idle. `fit_head_scale.py` reported nothing, because its face-match scores for these sheets stayed under its 0.85 threshold. A plain head-width measure (rows 10-26 below the crown) found it, and a side-by-side strip confirmed it.
+- **Rule:** after a batch import, draw a strip of one cell per sheet against idle on one ground line and look at the heads; when the matcher scores low, measure head width directly and record per-sheet scales in `size_fixes.py`.
+
+### AX6 · A floor warning needs something that arrives
+
+- **What happened (M39d playtest):** a lane warned with an amber band and then struck everyone in it in the same frame, with only a short tint change. Guo saw "the ground was marked yellow, but nothing came". The lane now fires a beam that runs from the emitter across the band and strikes each hero when its head reaches them; the warning shows arrows running from the emitter.
+- **Rule:** a telegraphed area attack shows its source and a moving front; the strike happens where the player can see the front arrive. Props the player can see in the room (stands, consoles, shutters) are solid (AW9).

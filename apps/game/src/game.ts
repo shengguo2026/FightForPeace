@@ -102,6 +102,7 @@ import {
   nextBeat,
   RunPhase,
   surveyExitShut,
+  custodyRecord,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
 import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
@@ -785,6 +786,7 @@ export class GameSession {
       heroes: w.bodies
         .filter((f) => f.team === 'hero' && !f.ko)
         .map((f) => ({ slot: f.slot, x: f.x, z: f.z, hint: m39Hint(w, f) })),
+      silasCustody: w.m39.d?.silas.id ? (custodyRecord(w, w.m39.d.silas.id)?.state ?? 0) : 0,
     };
   }
 

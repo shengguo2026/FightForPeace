@@ -118,6 +118,13 @@ describe('M39b art', () => {
     }
   });
 
+  test('the compact automatic and the concussion device have floor pictures (playtest M39d)', () => {
+    // Guo 2026-12-28: a dropped Short Automatic was invisible (no floor picture), in every room.
+    const e = assets['prop.s7-weapons']!;
+    for (const c of [2, 3, 4]) expect(e.sheet!.cells[c], `cell ${c}`).not.toBeNull();
+    expect(familyOf('prop.s7-weapons')).toBe('core');
+  });
+
   test('every Control Baton action swings the baton (playtest M39b)', () => {
     const baton = WEAPONS.find((w) => w.id === 'control-baton')!;
     for (const a of baton.actions) expect(hasWeaponPose(a.id), a.id).toBe(true);
@@ -130,7 +137,7 @@ describe('M39b art', () => {
 
   test('every M39 Lab room stands on a Stage 7 place with its four layers (AT4)', () => {
     const rooms = ARENAS.map((a) => a.id).filter((id) => id.startsWith('lab-m39-'));
-    expect(rooms).toHaveLength(15); // M39c added six
+    expect(rooms).toHaveLength(21); // M39c added six, M39d six more
     for (const id of rooms) expect(S7_ROOM_AREA[id], id).toBeDefined();
     const ids = stage7LayerIds();
     expect(ids).toHaveLength(48);
