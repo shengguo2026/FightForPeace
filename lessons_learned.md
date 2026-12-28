@@ -1494,11 +1494,11 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M39c):** after `rideTo`, the courier (who closes on the lead at a capped pace) was off screen for hundreds of frames, so the screenshot showed no courier.
 - **Rule:** pictures of people who follow the riders are taken after real riding, not right after a jump.
 
-### AW5 · Every imported cutout is defringed before it ships (checklist 28)
+### AW5 · Every imported cutout is defringed before it ships (checklist 28), checked by a test
 
-- **What happened (M39c playtest, Guo 2026-12-28):** the 155 Stage 7 pictures added since M39a showed a light border on the dark floors; the defringe pass (lessons AR4, AS1) had not been run on them.
-- **Fix:** `tools/art/defringe_env.py` reads `tools/art/stage7_targets.txt` and cleans them all; the bikes use a 1 px edge so their white rack keeps its colour.
-- **Rule:** an importer's last step is the defringe pass on everything it wrote, checked over a dark background.
+- **What happened:** the light border round cut-out pictures has come back in every milestone since M38 (M38b founders, M37 and Stage 6 props, then the 155 Stage 7 pictures in M39c), each time found only by Guo in play. The defringe pass (lessons AR4, AS1) was a manual step that each new importer forgot.
+- **Fix (M39c):** `tools/art/defringe_env.py` reads `tools/art/stage7_targets.txt` and cleaned them all; the bikes use a 1 px edge so their white rack keeps its colour. `tests/art/fringe.test.ts` now fails for any cut-out picture (a sheet, a middle or a foreground layer) whose manifest provenance does not say its rim was recoloured. Pictures shipped before the check are frozen in `tests/art/fringe-baseline.json`, which may only shrink.
+- **Rule:** an importer's last step is the defringe pass on everything it wrote, with its provenance note, checked over a dark background. A picture with no cut-out edge goes in the test's `NO_RIM` with a reason; never into the baseline.
 
 ### AW6 · Lying, kneeling and seated cells are sized against a standing hero
 
@@ -1520,3 +1520,9 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M39c playtest):** the pallet lift was a surface only while up and the archive lift door never was; heroes walked through both.
 - **Rule:** scenery drawn as a solid object is a surface in every state, sized inside Interact's reach when it is worked by hand.
+
+### AW10 · New room objects are placed clear of the Lab's own scenery
+
+- **What happened (M39c, Guo's second round):** the Strategy Index door stood at x 1700, right behind the Combat Lab's stone pillar (`LAB_LAYOUT`, x 1720, z 760). Once the door was solid, the hero was held between the two and could not reach the panel.
+- **Fix:** the panel moved to x 1200; a test walks a hero up to the door and holds the handshake.
+- **Rule:** a Lab room's machines, panels and posts keep clear of `LAB_LAYOUT`'s pillar, boards and hazard, and each worked object has a test that walks up to it instead of teleporting onto it.

@@ -605,8 +605,15 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       // Guo 2026-12-28 (M39c): a Stage 7 room wider than its picture held the floor and the
       // middle layer still (one picture, nothing left to scroll), so a hero walking right looked
       // stuck in the middle of the screen. There the picture repeats, every other copy mirrored
-      // so the joins meet, and each layer scrolls at its parallax rate.
-      if (s2?.startsWith('stage7.') && range > 0 && spare < range * PARALLAX[name]) {
+      // so the joins meet, and each layer scrolls at its parallax rate. Never the foreground:
+      // repeated, its pillars and walls landed in front of the room's machines (Guo, second
+      // round: a wall over the archive lift door).
+      if (
+        s2?.startsWith('stage7.') &&
+        name !== 'fg' &&
+        range > 0 &&
+        spare < range * PARALLAX[name]
+      ) {
         const w = meta.w * s;
         const need = VIEW_W + range * PARALLAX[name];
         for (let i = 0; i * w < need; i += 1) {

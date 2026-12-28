@@ -162666,7 +162666,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "barriers": [],
       "index": {
         "panel": {
-          "x": 1700,
+          "x": 1200,
           "z": 720
         },
         "need": 240,

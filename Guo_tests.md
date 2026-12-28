@@ -4626,3 +4626,10 @@ Pull the branch again (`git pull`, then `pnpm install` and `pnpm dev`) and check
 22. **Solid lift:** in *Lifts, Carts and Barriers*, walk into the pallet lift while it is down and while it is up: you stop at it each time. You can still jump over it while it is down.
 23. **Archive lift door:** in *The Strategy Index Handshake*, the door is taller than your hero and you cannot walk through it; standing against it, hold **J**: the handshake still fills.
 24. **Who is shooting:** in *The Counter-Intelligence Captain (Ultimate)*, let the Archive Suppressor aim at you: first the blinking red line, then each of his three rounds shows a bright flash at his gun and a yellow tracer along the line.
+
+### Playtest fixes, second round (Guo, 2026-12-28)
+
+25. **Archive lift door:** in *The Strategy Index Handshake* the door now stands left of the stone pillar, nothing in front of it. Walk up to it from the left and hold **J**: the handshake fills.
+26. **Difficulties in the Lab:** every M39 room now offers all five difficulties. *The Erasure Specialist (Extreme)* offers Extreme and Ultimate, *The Counter-Intelligence Captain (Ultimate)* only Ultimate (the Stage 7 spec: the Erasure Specialist joins on Extreme and stays on Ultimate; the Captain is Ultimate only).
+27. **Wide rooms:** walk across *Formation Caps and Reserves* again: the foreground pillars and crates appear only once each, never in front of a machine.
+

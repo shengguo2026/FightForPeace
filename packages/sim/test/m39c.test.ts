@@ -299,10 +299,10 @@ describe('Lifts, carts and barriers (§7.5, §10)', () => {
     park(w);
     const door = w.environment.surfaces.find((x) => x.id === 0x3930);
     expect(door).toBeDefined();
-    put(w, 0, 1700, 720);
+    put(w, 0, 1200, 720);
     idle(w, 2);
     const h = heroOf(w, 0)!;
-    expect(Math.abs(h.x - fx(1700)) >= fx(50) || Math.abs(h.z - fx(720)) >= fx(16)).toBe(true);
+    expect(Math.abs(h.x - fx(1200)) >= fx(50) || Math.abs(h.z - fx(720)) >= fx(16)).toBe(true);
   });
 
   test('a cart stops for a hero in its way (no harm) and takes its redirect at the start', () => {
@@ -343,10 +343,22 @@ describe('Lifts, carts and barriers (§7.5, §10)', () => {
 });
 
 describe('The Strategy Index (§7.7)', () => {
+  test('a hero who walks up to the door can hold the handshake (Guo, second round)', () => {
+    const w = lab('lab-m39-index');
+    park(w);
+    put(w, 0, 900, 720);
+    for (let i = 0; i < 120; i += 1) frame(w, { ...IDLE, moveX: 1 });
+    // Stopped by the solid door, not by other scenery in front of it.
+    expect(heroOf(w, 0)!.x).toBeLessThan(fx(1200));
+    expect(heroOf(w, 0)!.x).toBeGreaterThan(fx(1100));
+    hold(w, 60);
+    expect(c(w).index!.progress).toBeGreaterThan(40);
+  });
+
   test('the handshake keeps its progress between holds', () => {
     const w = lab('lab-m39-index');
     park(w);
-    put(w, 0, 1700, 720);
+    put(w, 0, 1200, 720);
     hold(w, 100);
     const kept = c(w).index!.progress;
     expect(kept).toBeGreaterThan(90);
@@ -363,7 +375,7 @@ describe('The Strategy Index (§7.7)', () => {
     until(w, () => c(w).index!.manual, 3000);
     expect(c(w).index!.debit).toBe(1800);
     park(w);
-    put(w, 0, 1700, 720);
+    put(w, 0, 1200, 720);
     hold(w, 610);
     expect(c(w).index!.done).toBe(true);
   });

@@ -71,7 +71,7 @@ test('the Strategy Index handshake fills while Interact is held', async ({ page 
   await ready(page);
   await page.evaluate(() => window.__ffp!.startArena('lab-m39-index', 'medium'));
   await page.waitForFunction(() => window.__ffp!.m39()?.c !== null);
-  await page.evaluate(() => window.__ffp!.moveHeroes(1700, 720));
+  await page.evaluate(() => window.__ffp!.moveHeroes(1200, 720));
   await waitFrames(page, 10);
   await page.keyboard.down('KeyJ');
   await page.waitForFunction(() => window.__ffp!.m39()!.c!.index!.progress > 60, undefined, {

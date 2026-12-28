@@ -495,7 +495,10 @@ function ArenaPanel({ state, actions }: { state: LabState; actions: LabActions }
         // M37b: the Vanishing Survey evidence and custody rooms.
         a.id.startsWith('lab-m37-') ||
         // M38c: the Road Between racket, Ren Qiao and the caravan.
-        a.id.startsWith('lab-m38-'),
+        a.id.startsWith('lab-m38-') ||
+        // M39c (Guo 2026-12-28): the Stage 7 rooms too; a room with a minimum difficulty
+        // (the Erasure Specialist from Extreme, the Captain on Ultimate) runs from there up.
+        a.id.startsWith('lab-m39-'),
     })),
   ];
   const isPursuit = CORRIDORS.some((c) => c.id === pick.arena);

@@ -436,8 +436,9 @@ arenas:
     heroX: 500
     food: stage
     hidden:
+      # Clear of the Lab pillar (x 1720, z 760; Guo 2026-12-28: it stood in front of the door).
       index:
-        panel: { x: 1700, z: 720 }
+        panel: { x: 1200, z: 720 }
         need: 240
         manual: 600
         debit: 1800
