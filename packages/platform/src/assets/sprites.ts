@@ -212,6 +212,15 @@ const WEAPON_POSES: Record<
   'baton-air': { sheet: 'baton', cells: [3, 3, 3] },
   'baton-ground': { sheet: 'baton', cells: [4, 4, 4] },
   'baton-throw': { sheet: 'baton', cells: [5, 5, 5] },
+  // M39b: the Control Baton's actions draw the road baton's cells (its actions have their own
+  // ids, so without these a held Control Baton struck with no swing, Guo 2026-12-28).
+  'control-baton-flick': { sheet: 'baton', cells: [1, 2, 2] },
+  'control-baton-check': { sheet: 'baton', cells: [1, 2, 1] },
+  'control-baton-jab': { sheet: 'baton', cells: [1, 2, 2] },
+  'control-baton-low': { sheet: 'baton', cells: [1, 4, 4] },
+  'control-baton-air': { sheet: 'baton', cells: [3, 3, 3] },
+  'control-baton-ground': { sheet: 'baton', cells: [4, 4, 4] },
+  'control-baton-throw': { sheet: 'baton', cells: [5, 5, 5] },
   // Tire Iron (tireiron: 0 pick-up, 1 ready, 2 overhead, 3 horizontal swing, 4 low sweep,
   // 5 throw).
   'tire-overhead': { sheet: 'tireiron', cells: [1, 2, 2] },
@@ -312,6 +321,11 @@ const WEAPON_POSES: Record<
  * M33a: a hero whose sheet for a weapon has another cell order. Lin Lan's HOOKSTAFF:
  * 0 pick-up, 1 ready, 2 pull, 3 sweep, 4 air down strike, 5 throw.
  */
+/** A weapon action has its own hero pose cells (playtest M39b: the Control Baton had none). */
+export function hasWeaponPose(action: string): boolean {
+  return WEAPON_POSES[action] !== undefined;
+}
+
 const LIN_HOOKSTAFF: Record<string, (typeof WEAPON_POSES)[string]> = {
   'mooring-sweep': { sheet: 'hookstaff', cells: [1, 3, 3] },
   'mooring-check': { sheet: 'hookstaff', cells: [1, 3, 1] },

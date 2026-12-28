@@ -194,6 +194,32 @@ describe('The evidence ladder', () => {
     expect(ledger(w, 'ledger.acquisition').state).toBe(HlLedgerState.Identified);
   });
 
+  test('a tap on the review stabilizes on its own; Guard stops it (playtest M39b)', () => {
+    const w = lab('lab-m39-ledger');
+    park(w);
+    put(w, 0, 1700, 760);
+    hold(w, HL.search);
+    frame(w, PRESS);
+    frame(w, IDLE);
+    frame(w, PRESS);
+    expect(w.m39!.hold[0]!.kind).toBe(HlHold.Stabilize);
+    idle(w, HL.stabilize + 2);
+    expect(ledger(w, 'ledger.acquisition').state).toBe(HlLedgerState.Stabilized);
+    // A second record: stepping back mid-way leaves it identified.
+    const v = lab('lab-m39-ledger');
+    park(v);
+    put(v, 0, 1700, 760);
+    hold(v, HL.search);
+    frame(v, PRESS);
+    frame(v, IDLE);
+    frame(v, PRESS);
+    idle(v, 10);
+    frame(v, { ...IDLE, pressed: ActionBit.Guard });
+    expect(v.m39!.hold[0]!.kind).toBe(HlHold.None);
+    idle(v, HL.stabilize);
+    expect(ledger(v, 'ledger.acquisition').state).toBe(HlLedgerState.Identified);
+  });
+
   test('the warned erasure: an interrupt returns the record; a completion lowers integrity', () => {
     const w = lab('lab-m39-ledger');
     put(w, 0, 1700, 760);
@@ -446,6 +472,16 @@ describe('Wenshou (reading c)', () => {
     expect(w.m39!.jobs.includes(j) && !j.paused).toBe(true);
   });
 
+  test('Wenshou is solid: a hero walking into him stops at his side (playtest M39b)', () => {
+    const w = lab('lab-m39-wenshou');
+    park(w);
+    const r = w.m39!.wenshou!;
+    put(w, 0, Math.trunc(r.x / 256) - 300, Math.trunc(r.z / 256));
+    for (let i = 0; i < 120; i += 1) frame(w, { ...IDLE, moveX: 1 });
+    const h = heroOf(w, 0)!;
+    expect(h.x).toBeLessThan(r.x - fx(90));
+  });
+
   test('a crew member on its path disrupts the approach; one retry, then consumed', () => {
     const w = lab('lab-m39-wenshou');
     park(w);
@@ -476,6 +512,8 @@ describe('Wenshou (reading c)', () => {
     }
     request(w, 'cover');
     until(w, () => w.m39!.wenshou!.mode === WenshouMode.Active, 600);
+    // Wenshou is solid and pushed the hero aside; the hero steps away so the box is free.
+    put(w, 0, 1100, 900);
     until(w, () => robotOf(w).suppressed, HL.cover);
     expect(robotOf(w).state).toBe(HlRobotState.Consumed);
     expect(w.environment.surfaces.some((s) => s.id === WENSHOU_COVER_ID)).toBe(false);

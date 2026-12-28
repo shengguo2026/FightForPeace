@@ -289,6 +289,8 @@ export interface FfpDebugHook {
     jobs: { kind: number; working: boolean }[];
     carried: number;
   } | null;
+  /** Playtest M39b: the foreground layer's alpha last drawn (below 1 while it covers a hero). */
+  fgAlpha(): number;
   /** M39b: the Hidden Ledger record, holds, crew jobs, people and Wenshou, or null. */
   m39(): {
     ledgers: { state: number; integrity: number }[];

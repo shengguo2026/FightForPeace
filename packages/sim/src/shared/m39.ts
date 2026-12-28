@@ -40,6 +40,7 @@
  *   room's edge writes `fled` (lesson AT6).
  */
 import { fx } from '../math/fixed';
+import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
 import { ActionBit, DirBit } from '../input/bits';
 import { type Fighter, type FrameInput, MoveState, type World } from '../world/types';
 import type { EnemyProfile, HiddenGroupDef, HiddenRoomDef } from '../combat/types';
@@ -117,8 +118,9 @@ export const HL = {
   interference: 480,
   delay: 600,
   cooldown: 360,
-  /** A crew member this close (x, z) to Wenshou on its approach disrupts it. */
-  disruptX: 90,
+  /** A crew member this close (x, z) to Wenshou on its approach disrupts it (he is solid, so
+   *  this reaches past his footprint and a body standing against him). */
+  disruptX: 140,
   disruptZ: 60,
   /** A Disabler works the signal box this far from Wenshou. */
   suppressReach: 170,
@@ -273,6 +275,32 @@ export function stepM39(world: World): void {
   offerJobs(world, s, v);
   stepWenshou(world, s, v);
   stepTomas(world, s, v);
+}
+
+/** Wenshou's footprint (half width and half depth, px): bodies walk round him, not through. */
+const WENSHOU_HALF_W = 90;
+const WENSHOU_HALF_D = 22;
+
+/**
+ * Playtest M39b: Wenshou is solid. After movement, a standing body inside his footprint is
+ * pushed out along the shorter way (his cover body stays with him).
+ */
+export function m39Collide(world: World): void {
+  const w = world.m39?.wenshou;
+  if (!w) return;
+  const hw = BODY_HALF_W + fx(WENSHOU_HALF_W);
+  const hd = BODY_HALF_D + fx(WENSHOU_HALF_D);
+  for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
+    if (f.id === WENSHOU_COVER_ID || f.y > 0) continue;
+    const dx = f.x - w.x;
+    const dz = f.z - w.z;
+    const px = hw - Math.abs(dx);
+    const pz = hd - Math.abs(dz);
+    if (px <= 0 || pz <= 0) continue;
+    // A body met at his side stops there; one deep inside (he drove onto it) steps to the front.
+    if (px < pz * 2) f.x += dx >= 0 ? px : -px;
+    else f.z += dz >= 0 ? pz : -pz;
+  }
 }
 
 /** A hostile still in the fight (standing, not surrendered, fleeing, seated or a story body). */
@@ -516,7 +544,9 @@ export function stepM39Hold(world: World, f: Fighter, input: FrameInput): void {
     default:
       break;
   }
-  if (!held) return stopHold(world, f);
+  // Playtest M39b: Stabilize follows the review's confirming press and runs on its own (a tap
+  // on the review used to end it at once and reopen the review); Guard or a move still stops it.
+  if (h.kind === HlHold.Stabilize ? cancel : !held) return stopHold(world, f);
   h.progress += 1;
   if (h.kind === HlHold.Authorize) {
     const g = v.groups[h.target]!;

@@ -45,6 +45,25 @@ test('every M39b room starts, runs and draws', async ({ page }, testInfo) => {
   expect(errors).toEqual([]);
 });
 
+test('the foreground turns see-through over a hero (playtest M39b)', async ({ page }, testInfo) => {
+  await ready(page);
+  // The decorative foreground is drawn at High quality only (Auto may drop it headless).
+  await page.evaluate(() => window.__ffp!.setQuality('high'));
+  await page.evaluate(() => window.__ffp!.startArena('lab-m39-ledger', 'medium'));
+  await page.waitForFunction(() => window.__ffp!.m39() !== null);
+  const seen: [number, number][] = [];
+  for (const x of [200, 300, 400, 960]) {
+    await page.evaluate((v) => window.__ffp!.moveHeroes(v, 900), x);
+    await waitFrames(page, 40);
+    seen.push([x, await page.evaluate(() => window.__ffp!.fgAlpha())]);
+    if (x === 300)
+      await page.screenshot({ path: `test-results/m39b-fg-${testInfo.project.name}.png` });
+  }
+  console.log('fg alpha by hero x', JSON.stringify(seen));
+  expect(Math.min(...seen.slice(0, 3).map((s) => s[1]))).toBeLessThan(0.5);
+  expect(seen[3]![1]).toBeGreaterThan(0.9);
+});
+
 test('search, the untimed review and stabilize the Acquisition Ledger', async ({
   page,
 }, testInfo) => {

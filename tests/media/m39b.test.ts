@@ -6,6 +6,8 @@ import { S7_ROOM_AREA, stage7LayerIds } from '../../packages/platform/src/media/
 import { STAGE7_RECIPES } from '../../packages/platform/src/media/stage7sfx';
 import { m39Sounds } from '../../apps/game/src/scenes/m39Sounds';
 import { familyOf } from '../../apps/game/src/scenes/artPlan';
+import { hasWeaponPose } from '../../packages/platform/src/assets/sprites';
+import { WEAPONS } from '../../packages/sim/src/combat/armory';
 
 /**
  * M39b *The Hidden Ledger* art (plan "Art"; lessons W2, AD1, AR4, AS1, AT4): the B5 people at
@@ -104,6 +106,11 @@ describe('M39b art', () => {
       const cell = e.sheet!.cells[c]!;
       expect(cell.foot - cell.y0).toBeLessThan(60);
     }
+  });
+
+  test('every Control Baton action swings the baton (playtest M39b)', () => {
+    const baton = WEAPONS.find((w) => w.id === 'control-baton')!;
+    for (const a of baton.actions) expect(hasWeaponPose(a.id), a.id).toBe(true);
   });
 
   test('the Stage 7 art loads with the Stage 7 rooms (family s7)', () => {

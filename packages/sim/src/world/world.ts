@@ -39,7 +39,7 @@ import { stepM37 } from '../shared/m37';
 import { encodeM38 } from '../shared/m38state';
 import { stepM38 } from '../shared/m38';
 import { encodeM39 } from '../shared/m39state';
-import { stepM39 } from '../shared/m39';
+import { m39Collide, stepM39 } from '../shared/m39';
 import { denyYard, m36Join, stepM36 } from '../shared/m36';
 import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
@@ -744,6 +744,7 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   grabIntegrity(world);
   collide(world, before);
   sceneryCollide(world);
+  if (world.m39) m39Collide(world);
   holdPositions(world);
   hazardHits(world);
   if (world.shared) sharedHits(world);

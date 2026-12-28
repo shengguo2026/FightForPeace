@@ -53,6 +53,7 @@ import { activeCinematic } from './media/Cinematic';
 import { audio } from './media/audio';
 import { narrationLog } from './media/narration';
 import { EFFECT_STATS } from './scenes/effects';
+import { fgShown } from './scenes/arenaView';
 import { capabilities, perf } from './system/probe';
 import { textDiagnostics } from './text/i18n';
 
@@ -614,6 +615,7 @@ export function installDebugHook(
         carried: (session.world.m34?.cases ?? []).filter((k) => k.carrier !== 0).length,
       };
     },
+    fgAlpha: () => fgShown.alpha,
     m39: () => {
       const s = session.world.m39;
       if (!s) return null;

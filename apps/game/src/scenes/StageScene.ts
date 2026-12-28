@@ -248,9 +248,10 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'ginger-jujube-tea': 0.24,
   'walnut-brittle': 0.2,
   'caravan-rice-parcel': 0.26,
-  // M39b *The Hidden Ledger*: the Control Baton as long as the road baton (prop.s7-weapons is
-  // laid out at 300 px, so 1 draws it at that length); the provisions about a hand's size.
-  'control-baton': 1,
+  // M39b *The Hidden Ledger*: the Control Baton as long as the road baton (prop.s7-weapons cell 0
+  // is laid out at the Stage 4 baton's size, so the same 0.4; 1 drew it as long as a hero, Guo
+  // 2026-12-28); the provisions about a hand's size.
+  'control-baton': 0.4,
   'yunzhou-rice-bowl': 0.22,
   'mineral-hydration': 0.22,
   'cocoa-nut-bar': 0.2,
