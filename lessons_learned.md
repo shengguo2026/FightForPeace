@@ -1548,3 +1548,13 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M39d):** the Closed File room started Silas with his projection shield whole (Guard 300), because only the shield break in Controlled Access ever emptied it.
 - **Rule:** finite gear that a part consumes is emptied when the fight is at a later part, whatever room it started in.
+
+### AX5 · One import scale per batch is checked pose by pose, by the head
+
+- **What happened (M39d playtest, Guo 2026-12-28: "while Silas attacks, he became bigger"):** every B3 sheet took one scale from the upright cells (AX1), but the attack, guard and hit sheets were drawn about 8-10 % bigger than the walk and idle. `fit_head_scale.py` reported nothing, because its face-match scores for these sheets stayed under its 0.85 threshold. A plain head-width measure (rows 10-26 below the crown) found it, and a side-by-side strip confirmed it.
+- **Rule:** after a batch import, draw a strip of one cell per sheet against idle on one ground line and look at the heads; when the matcher scores low, measure head width directly and record per-sheet scales in `size_fixes.py`.
+
+### AX6 · A floor warning needs something that arrives
+
+- **What happened (M39d playtest):** a lane warned with an amber band and then struck everyone in it in the same frame, with only a short tint change. Guo saw "the ground was marked yellow, but nothing came". The lane now fires a beam that runs from the emitter across the band and strikes each hero when its head reaches them; the warning shows arrows running from the emitter.
+- **Rule:** a telegraphed area attack shows its source and a moving front; the strike happens where the player can see the front arrive. Props the player can see in the room (stands, consoles, shutters) are solid (AW9).

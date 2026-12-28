@@ -32,6 +32,7 @@
  *   and makes his statement line by line; the room's result waits for it.
  */
 import { fx } from '../math/fixed';
+import { BODY_HALF_W } from '../movement/profile';
 import { type Fighter, MoveState, type World } from '../world/types';
 import type { EnemyProfile, HiddenRoomDef } from '../combat/types';
 import { enter, interrupt } from '../combat/reactions';
@@ -66,7 +67,11 @@ export const HL_D = {
    *  stagger of the second lane's warning, and the damage of a lane's strike. */
   laneHalf: 55,
   laneWarn: 96,
-  laneActive: 36,
+  laneActive: 48,
+  /** Playtest (Guo 2026-12-28: "the ground was marked yellow, but nothing came"): a firing
+   *  lane's beam runs from its emitter to the room's far edge in this long, striking each hero
+   *  in the band as its front passes; the whole band stays live for the rest of laneActive. */
+  laneSweep: 30,
   laneGap: 150,
   laneStagger: 72,
   laneDamage: 40,
@@ -81,12 +86,34 @@ export const HL_D = {
   purge: [150, 150, 180] as readonly number[],
   /** A stopped sequence: the short punishable stagger. */
   purgeStagger: 90,
-  /** He works the console from this far beside it. */
-  consoleGap: 70,
+  /** He works the console from this far beside it (outside its footprint, CONSOLE_HALF). */
+  consoleGap: 145,
   /** Tomas's walk in with the officer, and each line of his statement. */
   tomasWalk: 2,
   line: 300,
 } as const;
+
+/**
+ * Playtest (Guo 2026-12-28: "the hero could go through all key nodes, make them solid"; the
+ * supplemental archive and the purge console too). Footprints (half width and half depth, px)
+ * that m39Collide pushes standing bodies out of. A node stand's stays inside Interact's reach
+ * (HL.reachX 100 less a body's half width 36), so a hero against it still aligns it.
+ */
+export const NODE_HALF = { w: 56, d: 16 } as const;
+export const CONSOLE_HALF = { w: 100, d: 20 } as const;
+export const SHUTTER_HALF = { w: 100, d: 20 } as const;
+
+/** The room's solid M39d props: each footprint's centre and half sizes (px). */
+export function m39dFootprints(v: HiddenRoomDef): { x: number; z: number; w: number; d: number }[] {
+  const out: { x: number; z: number; w: number; d: number }[] = (v.nodes?.stands ?? []).map(
+    (p) => ({ x: p.x, z: p.z, ...NODE_HALF }),
+  );
+  if (v.silas) {
+    out.push({ ...v.silas.console, ...CONSOLE_HALF });
+    out.push({ ...v.silas.shutter, ...SHUTTER_HALF });
+  }
+  return out;
+}
 
 /** The lines of Tomas's statement (spec §12): `s7.statement.<n>`. */
 export const HL_STATEMENT_LINES = 9;
@@ -343,6 +370,13 @@ function bossFrame(world: World, s: M39State, d: M39dState, v: HiddenRoomDef, f:
   if (s.wenshou?.mode !== WenshouMode.Active && r.suppress === 2) r.suppress = 0;
 }
 
+/** Where a firing lane's beam front is `t` frames after it fired (fixed point x). */
+export function laneFront(world: World, emitterX: number, t: number): number {
+  const ex = fx(emitterX);
+  const k = Math.max(0, Math.min(t, HL_D.laneSweep));
+  return ex - Math.trunc(((ex - world.bounds.minX) * k) / HL_D.laneSweep);
+}
+
 // --- Suppression Geometry's lanes --------------------------------------------------------------
 
 function stepLanes(world: World, s: M39State, r: SilasRec, v: HiddenRoomDef): void {
@@ -359,9 +393,11 @@ function stepLanes(world: World, s: M39State, r: SilasRec, v: HiddenRoomDef): vo
       m39Log(world, M39Event.LaneFire, l.emitter);
     } else if (l.mode === LaneMode.Active) {
       const z = fx(em[l.emitter]!.z);
+      const front = laneFront(world, em[l.emitter]!.x, t);
       for (const h of heroes) {
         if (l.hit.includes(h.id) || h.y > fx(120)) continue;
         if (Math.abs(h.z - z) > fx(HL_D.laneHalf)) continue;
+        if (h.x - BODY_HALF_W > fx(em[l.emitter]!.x) || h.x + BODY_HALF_W < front) continue;
         l.hit.push(h.id);
         if (hazardStrike(world, h, h.x, z, HL_D.laneDamage, 0x3940 + l.emitter))
           m39Log(world, M39Event.LaneHit, l.emitter, h.id);
@@ -462,12 +498,14 @@ function stepPurge(
   }
   if (r.purge === PurgeMode.Walk) {
     f.threat = 0;
-    if (!walkTo(f, prof, fx(c.x - HL_D.consoleGap), fx(c.z), fx(14), fx(10))) return true;
+    // The console is solid: he works it from the side he comes from (never walks through it).
+    const side = f.x <= fx(c.x) ? -1 : 1;
+    if (!walkTo(f, prof, fx(c.x + side * HL_D.consoleGap), fx(c.z), fx(14), fx(10))) return true;
     r.purge = PurgeMode.Step;
     r.progress = 0;
   }
   quiet(f);
-  f.facing = 1;
+  f.facing = f.x <= fx(c.x) ? 1 : -1;
   // Objective Interference pauses the step (never cancels or completes it).
   if (r.paused || (world.m33 && restraining(world))) return true;
   r.progress += 1;

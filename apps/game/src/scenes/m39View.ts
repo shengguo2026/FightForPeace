@@ -126,6 +126,9 @@ function warnKey(job: number): TextId {
 }
 
 /** M39d: the top of the subtitle box (Silas's confirmation, Tomas's statement), screen px. */
+/** M39d playtest: the purge console's and the archive shutter's draw sizes (prop scale). */
+const CONSOLE_SIZE = 1.5;
+const SHUTTER_SIZE = 1.8;
 const SUBTITLE = 790;
 
 /** The reveal's dossiers (NPC-S7-CIRCLE-PORTRAITS top row, front): Han, Rhea, Damon. */
@@ -795,10 +798,40 @@ export class M39View {
       const lane = r.lanes.find((l) => l.emitter === i);
       if (lane) {
         const live = lane.mode === LaneMode.Active;
-        this.g.fillStyle(live ? 0xbfe8ff : 0xffb347, live ? 0.55 : blink ? 0.35 : 0.15);
-        this.g.fillRect(0, p.z - HL_D.laneHalf, p.x, HL_D.laneHalf * 2);
-        this.g.lineStyle(2, live ? 0xffffff : 0xffd27a, 0.8);
-        this.g.lineBetween(0, p.z, p.x, p.z);
+        const half = HL_D.laneHalf;
+        // The warned band, its edges and arrows running from the emitter (where it will come from).
+        this.g.fillStyle(0xffb347, live ? 0.12 : blink ? 0.32 : 0.16);
+        this.g.fillRect(0, p.z - half, p.x, half * 2);
+        this.g.lineStyle(2, 0xffd27a, 0.8);
+        this.g.lineBetween(0, p.z - half, p.x, p.z - half);
+        this.g.lineBetween(0, p.z + half, p.x, p.z + half);
+        if (!live) {
+          const run = (frame - lane.since) * 6;
+          this.g.lineStyle(4, 0xffe7a3, 0.85);
+          for (let x = p.x - 60 - (run % 160); x > 0; x -= 160) {
+            this.g.lineBetween(x + 22, p.z - 22, x, p.z);
+            this.g.lineBetween(x, p.z, x + 22, p.z + 22);
+          }
+        } else {
+          // Playtest (Guo 2026-12-28): the firing beam runs out from the emitter across the band.
+          const t = frame - lane.since;
+          const k = Math.min(t, HL_D.laneSweep) / HL_D.laneSweep;
+          const front = Math.round(p.x - p.x * k);
+          const fade =
+            t > HL_D.laneSweep ? 1 - (t - HL_D.laneSweep) / (HL_D.laneActive - HL_D.laneSweep) : 1;
+          this.g.fillStyle(0x7fd4ff, 0.45 * fade);
+          this.g.fillRect(front, p.z - half, p.x - front, half * 2);
+          this.g.fillStyle(0xe8f8ff, 0.9 * fade);
+          this.g.fillRect(front, p.z - 12, p.x - front, 24);
+          this.g.lineStyle(3, 0xffffff, fade);
+          this.g.lineBetween(front, p.z, p.x, p.z);
+          if (t <= HL_D.laneSweep) {
+            this.g.fillStyle(0xffffff, 0.95);
+            this.g.fillCircle(front, p.z, 30);
+            this.g.fillStyle(0x7fd4ff, 0.5);
+            this.g.fillCircle(front, p.z, 52);
+          }
+        }
       }
       const ok = this.placeHalf(id, 'prop.s7-archive', 5, lane ? 0 : 1, p.x, p.z, true, 0.7);
       put(id, ok);
@@ -816,12 +849,27 @@ export class M39View {
     });
     // The purge console and the supplemental archive.
     const c = sv.console;
-    put(330, this.place(330, 'prop.s7-archive', 3, c.x, c.z, false, 1, true));
+    // Playtest (Guo 2026-12-28: both too small beside Mountain): the console stands shoulder
+    // high and the archive's shutter as tall as an adult; both are solid (CONSOLE_HALF,
+    // SHUTTER_HALF in the sim).
+    put(330, this.place(330, 'prop.s7-archive', 3, c.x, c.z, false, CONSOLE_SIZE, true));
     const sh = sv.shutter;
-    put(331, this.placeHalf(331, 'prop.s7-archive', 4, r.isolated ? 1 : 0, sh.x, sh.z, false, 1));
+    put(
+      331,
+      this.placeHalf(
+        331,
+        'prop.s7-archive',
+        4,
+        r.isolated ? 1 : 0,
+        sh.x,
+        sh.z,
+        false,
+        SHUTTER_SIZE,
+      ),
+    );
     this.words.put(
       sh.x,
-      sh.z - 170,
+      sh.z - 300,
       r.isolated ? t('m39d.shutter.isolated') : t('m39d.shutter'),
       14,
       r.isolated ? '#ffb3a3' : '#cfe0ff',
@@ -830,17 +878,17 @@ export class M39View {
       const need = HL_D.purge[r.step] ?? 1;
       const share = r.purge === PurgeMode.Step ? Math.min(1, r.progress / need) : 0;
       this.g.fillStyle(0x0b0d12, 0.7);
-      this.g.fillRect(c.x - 90, c.z - 150, 180, 12);
+      this.g.fillRect(c.x - 90, c.z - 262, 180, 12);
       this.g.fillStyle(r.paused ? 0x9fc6ff : 0xff7a5a, 1);
-      this.g.fillRect(c.x - 90, c.z - 150, 180 * share, 12);
+      this.g.fillRect(c.x - 90, c.z - 262, 180 * share, 12);
       this.words.put(
         c.x,
-        c.z - 176,
+        c.z - 288,
         `${t(`m39d.purge.${r.step}` as TextId)}${r.paused ? ` · ${t('m39d.purge.paused')}` : ''}`,
         16,
         r.paused ? '#cfe0ff' : blink ? '#ff9a7a' : '#ffd27a',
       );
-    } else this.words.put(c.x, c.z - 150, t('m39d.console'), 14, '#cfe0ff');
+    } else this.words.put(c.x, c.z - 262, t('m39d.console'), 14, '#cfe0ff');
     // Silas's confirmation (spec §11), a subtitle from documented custody until Tomas has walked
     // in for his statement.
     const cs = m.silasCustody ?? 0;

@@ -107,6 +107,7 @@ import {
   newM39d,
   nodeForJob,
   nodeInReach,
+  m39dFootprints,
   nodeJobValid,
   nodeSpot,
   nodeTell,
@@ -362,9 +363,11 @@ export function m39Collide(world: World): void {
   const v = hiddenOf(world);
   if (!s || !v) return;
   const w = s.wenshou;
+  const props = m39dFootprints(v);
   for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
     if (f.id === WENSHOU_COVER_ID || f.y > 0) continue;
     for (const r of v.records) pushFrom(f, fx(r.x), fx(r.z), RECORD_HALF_W, RECORD_HALF_D);
+    for (const p of props) pushFrom(f, fx(p.x), fx(p.z), p.w, p.d);
     if (w) pushFrom(f, w.x, w.z, WENSHOU_HALF_W, WENSHOU_HALF_D);
   }
   cartCollide(world, s);

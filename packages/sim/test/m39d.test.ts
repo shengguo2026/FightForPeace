@@ -29,7 +29,17 @@ import {
   StatementStep,
   WenshouMode,
 } from '../src/shared/m39state';
-import { HL_D, HL_STATEMENT_LINES, SilasPhase, pausePurge, silasAnchor } from '../src/shared/m39d';
+import {
+  CONSOLE_HALF,
+  HL_D,
+  HL_STATEMENT_LINES,
+  NODE_HALF,
+  SHUTTER_HALF,
+  SilasPhase,
+  nodeInReach,
+  pausePurge,
+  silasAnchor,
+} from '../src/shared/m39d';
 import { hlRole } from '../src/shared/m39';
 import { restoreWorld, snapshotWorld } from '../src/net/snapshot';
 import { RULES_VERSION } from '../src/replay';
@@ -391,3 +401,59 @@ describe('Determinism and the snapshot', () => {
 });
 
 void DirBit;
+
+describe('Playtest 2026-12-28: solid props and the running lane', () => {
+  const RIGHT: FrameInput = { ...IDLE, moveX: 1 };
+  test('a hero walking into a key node stand stops at it, and can still align it', () => {
+    const w = lab('lab-m39-keys');
+    const p = room('lab-m39-keys').nodes!.stands[0]!;
+    put(w, 0, p.x - 200, p.z);
+    for (let i = 0; i < 120; i += 1) frame(w, RIGHT);
+    const h = heroOf(w, 0)!;
+    expect(h.x).toBeLessThan(fx(p.x - NODE_HALF.w));
+    expect(nodeInReach(w, h, 100, 60)).toBe(0);
+  });
+
+  test('the purge console and the archive shutter are solid', () => {
+    const w = lab('lab-m39-silas-3');
+    const v = room('lab-m39-silas-3').silas!;
+    for (const [c, half] of [
+      [v.console, CONSOLE_HALF],
+      [v.shutter, SHUTTER_HALF],
+    ] as const) {
+      put(w, 0, c.x - 300, c.z);
+      for (let i = 0; i < 160; i += 1) frame(w, RIGHT);
+      expect(heroOf(w, 0)!.x).toBeLessThan(fx(c.x - half.w));
+    }
+  });
+
+  test('Silas works the console from outside its footprint', () => {
+    const w = lab('lab-m39-silas-3');
+    pin(w, { x: 600, z: 900 });
+    until(w, () => d(w).silas.purge === PurgeMode.Step, 1500);
+    const c = room('lab-m39-silas-3').silas!.console;
+    expect(Math.abs(silas(w).x - fx(c.x))).toBeGreaterThanOrEqual(fx(CONSOLE_HALF.w));
+  });
+
+  test('a firing lane runs from its emitter: a far hero is struck later than a near one', () => {
+    const at: number[] = [];
+    const em = room('lab-m39-silas-2').silas!.emitters;
+    for (const x of [em[1]!.x - 300, 400]) {
+      const w = lab('lab-m39-silas-2');
+      pin(w, { x, z: em[1]!.z });
+      let fired = -1;
+      let hit = -1;
+      for (let i = 0; i < 1500 && hit < 0; i += 1) {
+        frame(w, IDLE);
+        const l = d(w).silas.lanes.find((k) => k.mode === LaneMode.Active);
+        if (l && fired < 0) fired = l.since;
+        if (w.m39!.log.kind === M39Event.LaneHit) hit = w.m39!.log.frame;
+      }
+      expect(fired).toBeGreaterThan(0);
+      expect(hit).toBeGreaterThanOrEqual(fired);
+      at.push(hit - fired);
+    }
+    expect(at[1]!).toBeGreaterThan(at[0]! + 10);
+    expect(at[1]!).toBeLessThanOrEqual(HL_D.laneSweep);
+  });
+});

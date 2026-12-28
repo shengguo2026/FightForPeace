@@ -33693,7 +33693,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.956
+        "scale": 0.887
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-CLOSEDFILE.png",
@@ -33746,8 +33746,8 @@
             "foot": 354
           }
         ],
-        "scale": 0.956,
-        "cellScale": [0.744, 0.756, 0.741, 1.0, 1.0, 1.0]
+        "scale": 0.931,
+        "cellScale": [0.845, 0.834, 0.834, 1.0, 1.0, 1.0]
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-CUSTODY.png",
@@ -33853,7 +33853,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.956
+        "scale": 0.877
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-EMITTERS.png",
@@ -33958,7 +33958,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.956
+        "scale": 0.87
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-GUARD.png",
@@ -34011,8 +34011,8 @@
             "foot": 354
           }
         ],
-        "scale": 0.956,
-        "cellScale": [1.0, 1.0, 1.0, 0.87, 0.962, 1.0]
+        "scale": 0.876,
+        "cellScale": [1.0, 1.0, 1.0, 1.0, 0.97, 1.0]
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-HIT.png",
@@ -34118,7 +34118,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.956
+        "scale": 0.908
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-REDACTION.png",
@@ -34171,7 +34171,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.956
+        "scale": 0.877
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-SHIELD-A.png",
@@ -34224,7 +34224,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.956
+        "scale": 0.897
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-SHIELD-B.png",
@@ -34277,7 +34277,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.956
+        "scale": 0.943
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-SHIELD-BREAK.png",

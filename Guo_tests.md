@@ -4685,3 +4685,10 @@ Keys (keyboard player 1): move **W A S D**, Interact is the Grab key **J** (tap 
 15. **Wenshou's one allocation:** in *the Whole Fight*, use Wenshou once in Controlled Access. After it is used it cannot be requested again in any later part.
 16. **Co-op:** with a second player, repeat steps 7 and 13. In Suppression Geometry two lanes can be up, warned one after the other, never at the same depth, so one depth is always safe.
 17. **Languages:** switch to 中文 and Deutsch and look at the key node hint, the reveal card and two statement lines.
+
+**Playtest fixes (Guo, 2026-12-28), same branch and commands:**
+
+18. **Key nodes are solid:** in *M39 Lab: Hold the Three Keys*, walk Mountain straight into each node stand from the left and the right: he stops against it and never passes through. Standing against it, hold **J**: the node still aligns.
+19. **The lane comes at you:** in *M39 Lab: Silas, Suppression Geometry* on Easy, stand in the warned depth. While it warns, amber arrows run along the band from the emitter on the right. When it fires, a bright blue beam with a white head runs from the emitter across the whole band in half a second, and Mountain is struck when the head reaches him (Guard blocks it). Step out of the band before it fires and nothing hits you.
+20. **Archive and console bigger and solid:** in *M39 Lab: Silas, Last Redaction*, the supplemental archive's shutter stands about as tall as Mountain and the purge console about shoulder high. Walk into both from either side: Mountain stops against them. Silas still walks to the console and works it from its side (step 9 and 10 still play the same).
+21. **Silas keeps one size:** in any Silas room, watch him walk, push with the panel, flick the baton, raise his hand, guard, get hit and kneel: his head stays the same size in every picture; he no longer grows when he attacks.
