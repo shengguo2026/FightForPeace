@@ -5,6 +5,7 @@ import { custodyInteract, restrainingHero, stepRestraining } from '../combat/cus
 import { carryingObjective, m34Holding, m34Interact, stepM34Hold } from '../shared/m34';
 import { m36Interact, m36Pushing, stepM36Push } from '../shared/m36';
 import { m37Holding, m37Interact, stepM37Hold } from '../shared/m37';
+import { m39Holding, m39Interact, stepM39Hold } from '../shared/m39';
 import { ActionBit, DirBit, OFFENSIVE_MASK } from '../input/bits';
 import { type Axis, type Fighter, type FrameInput, MoveState, type World } from '../world/types';
 import { bufferPress, takeBuffered } from '../combat/buffer';
@@ -148,6 +149,8 @@ export function stepHero(world: World, f: Fighter, input: FrameInput, p: Movemen
     else if (world.m36 && m36Pushing(world, f)) stepM36Push(world, f, input);
     // M37b: The Vanishing Survey's Inspect, Mark and Tag holds.
     else if (world.m37 && m37Holding(world, f)) stepM37Hold(world, f, input);
+    // M39b: Stage 7's record holds, the safe review, a route control and Wenshou's choice.
+    else if (world.m39 && m39Holding(world, f)) stepM39Hold(world, f, input);
     else if (objectiveChanneling(world, f)) stepObjectiveHold(world, f, input);
     else if (greenhouseChanneling(world, f)) stepGreenhouseChannel(world, f, input);
     else stepChannel(world, f, input);
@@ -789,6 +792,8 @@ function startAttack(
     if (neutral && world.m34 && m34Interact(world, f, input)) return;
     // M37b: a survey case in reach opens its hold (heroes never take one in hand, §34.2).
     if (neutral && world.m37 && m37Interact(world, f)) return;
+    // M39b: a Stage 7 record, route control or Wenshou's point (records never go in a hand).
+    if (neutral && world.m39 && m39Interact(world, f)) return;
     if (neutral && startChannel(world, f)) return;
     // M25: free a captive, collect, seal or recover an evidence case.
     if (neutral && objectiveInteract(world, f)) return;

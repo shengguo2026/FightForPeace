@@ -289,6 +289,26 @@ export interface FfpDebugHook {
     jobs: { kind: number; working: boolean }[];
     carried: number;
   } | null;
+  /** Playtest M39b: the foreground layer's alpha last drawn (below 1 while it covers a hero). */
+  fgAlpha(): number;
+  /** M39b: the Hidden Ledger record, holds, crew jobs, people and Wenshou, or null. */
+  m39(): {
+    ledgers: { state: number; integrity: number }[];
+    groups: { state: number; actions: number }[];
+    robot: { state: number; effect: number; suppressed: boolean }[];
+    property: number[];
+    custody: number;
+    fled: number;
+    hold: { kind: number; target: number; progress: number }[];
+    jobs: { kind: number; working: boolean; paused: boolean }[];
+    witnesses: { x: number; z: number; mode: number; route: number }[];
+    wenshou: { x: number; z: number; mode: number } | null;
+    tomas: { x: number; step: number } | null;
+    delayUntil: number;
+    restores: number;
+    log: { kind: number; frame: number };
+    frame: number;
+  } | null;
   /**
    * M36d: Brandt's fight (null outside his rooms): his record, the reveal hold, the CP7
    * restarts, and the Lab's chain and restore buttons.

@@ -38,6 +38,8 @@ import { encodeM37 } from '../shared/m37state';
 import { stepM37 } from '../shared/m37';
 import { encodeM38 } from '../shared/m38state';
 import { stepM38 } from '../shared/m38';
+import { encodeM39 } from '../shared/m39state';
+import { m39Collide, stepM39 } from '../shared/m39';
 import { denyYard, m36Join, stepM36 } from '../shared/m36';
 import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
@@ -700,6 +702,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   if (world.m37) stepM37(world);
   // M38c: The Road Between's travellers, racket jobs, Ren Qiao's disarm and the delivery.
   if (world.m38) stepM38(world);
+  // M39b: Stage 7's ledgers, witness groups, crew jobs, Wenshou and Tomas's handover.
+  if (world.m39) stepM39(world);
   stepBoss(world);
   // Team Attack: invitations, confirmations and the atomic commit, before anyone moves.
   stepTeam(world, inputs);
@@ -740,6 +744,7 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   grabIntegrity(world);
   collide(world, before);
   sceneryCollide(world);
+  if (world.m39) m39Collide(world);
   holdPositions(world);
   hazardHits(world);
   if (world.shared) sharedHits(world);
@@ -1057,6 +1062,8 @@ export function encodeWorld(world: World): Uint8Array {
   encodeM37(w, world);
   // M38c: The Road Between state, only when present.
   encodeM38(w, world);
+  // M39b: the Stage 7 state, only when present.
+  encodeM39(w, world);
   return w.bytes();
 }
 

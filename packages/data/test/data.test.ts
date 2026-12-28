@@ -923,3 +923,64 @@ describe('M26 missions.yaml', () => {
     ).toThrow(/is labelled "side-story"/);
   });
 });
+
+describe('M39b: the Stage 7 Lab rooms (`hidden`)', () => {
+  const src = readFileSync(new URL('../encounters/lab-m39.yaml', import.meta.url), 'utf8');
+  const kits = enemyFiles().map((f) => basename(f, '.yaml'));
+  const weapons = [
+    'control-baton',
+    'six-round-sidearm',
+    'compact-auto',
+    'm24-concussion',
+    'yunzhou-rice-bowl',
+    'mineral-hydration',
+    'cocoa-nut-bar',
+    'coop-meal-box',
+    'barrier-post',
+  ];
+  const load = (s: string) => loadArenas(s, kits, 'lab-m39.yaml', weapons);
+  const swap = (a: string, b: string) => {
+    expect(src).toContain(a);
+    return load(src.replace(a, b));
+  };
+
+  test('the rooms compile, with the record in simulation shape', () => {
+    const rooms = load(src) as { id: string; hidden?: { records: { ledger: number }[] } }[];
+    expect(rooms.map((r) => r.id)[0]).toBe('lab-m39-ledger');
+    expect(rooms.every((r) => r.hidden)).toBe(true);
+    expect(rooms[1]!.hidden!.records.map((r) => r.ledger)).toEqual([0, 1, 2]);
+  });
+
+  test('unknown ids, a ledger twice and an erasure without its record are refused', () => {
+    expect(() =>
+      swap('- { ledger: ledger.acquisition, x: 1700', '- { ledger: ledger.secret, x: 1700'),
+    ).toThrow(/ledger/);
+    expect(() =>
+      swap('- { ledger: ledger.operations, x: 2300', '- { ledger: ledger.acquisition, x: 2300'),
+    ).toThrow(/lies in the room twice/);
+    expect(() => swap('- { record: 2, x: 3420', '- { record: 5, x: 3420')).toThrow(/record/);
+  });
+
+  test('routes must end apart; the Silas allocation is refused before M39d', () => {
+    expect(() =>
+      swap(
+        '[{ x: 1100, z: 980 }, { x: 300, z: 980 }]',
+        '[{ x: 1100, z: 980 }, { x: 3900, z: 700 }]',
+      ),
+    ).toThrow(/must end apart/);
+    expect(() => swap('robot: robot.stage7.acquisition', 'robot: robot.stage7.nowhere')).toThrow(
+      /allocation/,
+    );
+  });
+
+  test('every breakable names one owner: a ledger (protected) or cleanup (never protected)', () => {
+    expect(() => swap('cleanup: [10, 11, 12]', 'cleanup: [10, 11, 1]')).toThrow(/cluster 1 is on/);
+    expect(() => swap('cleanup: [10, 11, 12]', 'cleanup: [10, 11]')).toThrow(/names no ledger/);
+    expect(() =>
+      swap(
+        'tags: [s7-freight-0],\n            property: protected,',
+        'tags: [s7-freight-0],\n            property: expendable,',
+      ),
+    ).toThrow(/must be protected/);
+  });
+});

@@ -95,6 +95,19 @@ const PARALLAX = { far: 0.25, mid: 0.55, floor: 1, fg: 1.2 } as const;
 /** Bottom of a middle layer's landmark sits this far below the floor's top edge. */
 const MID_BASE = FLOOR_TOP + 40;
 
+/** The foreground's alpha while it covers a hero (playtest M39b). */
+const FG_SEE_THROUGH = 0.3;
+/** The foreground layer's alpha last drawn (1 without one), for the e2e test (`__ffp.fgAlpha`). */
+export const fgShown = { alpha: 1 };
+/** Points sampled on a hero (x offset, height above the feet, px). */
+const FG_PROBES: readonly (readonly [number, number])[] = [
+  [0, 30],
+  [0, 130],
+  [0, 230],
+  [-35, 150],
+  [35, 150],
+];
+
 interface Layer {
   obj: Phaser.GameObjects.TileSprite | Phaser.GameObjects.Image;
   factor: number;
@@ -166,6 +179,8 @@ export class ArenaView {
         !l.id.startsWith('bg.vanishing-survey.') &&
         // M38c: The Road Between's places.
         !l.id.startsWith('bg.road-between.') &&
+        // M39b: the twelve Stage 7 places.
+        !l.id.startsWith('bg.stage7.') &&
         // M35a: the training yard loads with the Academy (artPlan YARD_AREA).
         !l.id.startsWith('bg.academy.')
       )
@@ -297,6 +312,52 @@ export class ArenaView {
     this.soundUntil = now + 1400;
   }
 
+  /**
+   * Playtest M39b (Guo 2026-12-28): the foreground layer turns see-through while it covers a
+   * hero, so a pillar, a plant or a shelf in front never hides the fighter. The layer's own
+   * pixels are sampled down the hero's body; any opaque one fades the whole layer (eased).
+   */
+  private fadeForeground(bodies: readonly Fighter[], scrollX: number): void {
+    fgShown.alpha = 1;
+    for (const l of this.layers) {
+      if (l.name !== 'fg' || !l.obj.visible) continue;
+      const covered = bodies.some(
+        (f) =>
+          f.team === 'hero' && !f.ko && this.fgCovers(l, fxToPixels(f.x) - scrollX, f, scrollX),
+      );
+      const target = covered ? FG_SEE_THROUGH : 1;
+      const a = l.obj.alpha;
+      l.obj.setAlpha(Math.abs(target - a) < 0.02 ? target : a + (target - a) * 0.25);
+      fgShown.alpha = l.obj.alpha;
+    }
+  }
+
+  /** Any of a few points down the hero's body (screen x `sx`) falls on an opaque fg pixel. */
+  private fgCovers(l: Layer, sx: number, f: Fighter, scrollX: number): boolean {
+    const feet = fxToPixels(f.z) - fxToPixels(f.y);
+    const tex = this.scene.textures;
+    const key = l.obj.texture.key;
+    for (const [dx, up] of FG_PROBES) {
+      const x = sx + dx;
+      const y = feet - up;
+      let tx: number;
+      let ty: number;
+      if (l.obj instanceof Phaser.GameObjects.TileSprite) {
+        const w = l.obj.texture.getSourceImage().width;
+        tx = (((x / l.obj.tileScaleX + l.obj.tilePositionX) % w) + w) % w;
+        ty = (y - l.obj.y) / l.obj.tileScaleY;
+      } else {
+        const left = l.obj.x - scrollX * l.obj.scrollFactorX;
+        tx = (x - left) / l.obj.scaleX;
+        ty = (y - l.obj.y) / l.obj.scaleY;
+      }
+      if (tx < 0 || ty < 0) continue;
+      const alpha = tex.getPixelAlpha(Math.floor(tx), Math.floor(ty), key);
+      if (alpha !== null && alpha !== undefined && alpha > 96) return true;
+    }
+    return false;
+  }
+
   /** M18: a greenhouse room draws its own greybox room, so the arena's layers stay hidden. */
   setBackdropVisible(on: boolean): void {
     // The decorative foreground follows the quality setting (update); only hiding touches it.
@@ -392,6 +453,7 @@ export class ArenaView {
         l.obj.setScrollFactor(frozen ? 0 : l.factor, 1);
       }
     }
+    this.fadeForeground(bodies, cam.scrollX);
     if (this.soundUntil > 0 && this.scene.time.now > this.soundUntil) {
       this.soundText.setText('');
       this.soundUntil = 0;

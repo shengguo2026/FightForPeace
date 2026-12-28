@@ -75,6 +75,10 @@ import {
   surveyTray,
   m37Poses,
   jobProgress,
+  hiddenOf,
+  hlJobProgress,
+  m39Hint,
+  wenshouEffects,
   renJarred,
   roadExitShut,
   roadConvoy,
@@ -103,6 +107,7 @@ import type { M34Snapshot } from './scenes/m34View';
 import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
 import type { M37Snapshot } from './scenes/m37View';
 import type { M38Snapshot } from './scenes/m38View';
+import type { M39Snapshot } from './scenes/m39View';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 /** M19: Marek's mounted intercept and the greenhouse room it leads into. */
@@ -193,6 +198,8 @@ export interface RenderSnapshot {
   m37: M37Snapshot | null;
   /** M38c *The Road Between* record, travellers and racket jobs, or null. */
   m38: M38Snapshot | null;
+  /** M39b *The Hidden Ledger* record, holds, people, crew jobs and Wenshou, or null. */
+  m39: M39Snapshot | null;
   /** M35a: the practice place (the Academy's training yard or the Lab's mill corner), or null. */
   place: PracticePlace | null;
 }
@@ -749,7 +756,35 @@ export class GameSession {
       m36: this.m36Snapshot(),
       m37: this.m37Snapshot(),
       m38: this.m38Snapshot(),
+      m39: this.m39Snapshot(),
       place: this.place,
+    };
+  }
+
+  /** M39b: the Hidden Ledger record, the crew's jobs, Wenshou's effects and the hints. */
+  private m39Snapshot(): M39Snapshot | null {
+    const w = this.world;
+    const room = hiddenOf(w);
+    if (!w.m39 || !room) return null;
+    const jobs = new Map<
+      number,
+      { kind: number; working: boolean; share: number; paused: boolean }
+    >();
+    for (const j of w.m39.jobs)
+      jobs.set(j.actor, {
+        kind: j.kind,
+        working: j.working,
+        share: hlJobProgress(w, j) / 1000,
+        paused: j.paused,
+      });
+    return {
+      state: w.m39,
+      room,
+      jobs,
+      effects: wenshouEffects(room),
+      heroes: w.bodies
+        .filter((f) => f.team === 'hero' && !f.ko)
+        .map((f) => ({ slot: f.slot, x: f.x, z: f.z, hint: m39Hint(w, f) })),
     };
   }
 

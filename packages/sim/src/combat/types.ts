@@ -839,6 +839,59 @@ export interface ArenaDef {
   marshal?: { gate: { x: number; z: number } };
   /** M37b: The Vanishing Survey's cases, exits and Bay in the room (or absent). */
   survey?: SurveyRoomDef;
+  /** M39b: Stage 7 *The Hidden Ledger* records, witness groups, Wenshou and property (or absent). */
+  hidden?: HiddenRoomDef;
+}
+
+/**
+ * M39b (Stage 7 plan docs/superpowers/plans/2026-12-27-m39b-stage7-evidence-witnesses-and-wenshou.md):
+ * a room's part of the Hidden Ledger record. Indices name the M39a data (hiddenledger.yaml):
+ * `ledger` into `ledgers`, `group` into `groups`, `robot` into `robot`, `ledger` of a property
+ * cluster into `property`.
+ */
+export interface HiddenRoomDef {
+  /** The record a Lab room starts from (what earlier links wrote). */
+  preset: {
+    ledgers: readonly { ledger: number; state: number; integrity: number }[];
+    groups: readonly { group: number; actions: number }[];
+  };
+  /** The ledger records lying in the room (their device on the floor). */
+  records: readonly { ledger: number; x: number; z: number }[];
+  /** Warned erasure channels against a record (index into `records`), worked from (x, z). */
+  erasures: readonly {
+    record: number;
+    x: number;
+    z: number;
+    tell: number;
+    start: number;
+    cooldown: number;
+  }[];
+  /** Witness groups: their shelter, route control, the three authored routes and handoffs. */
+  groups: readonly HiddenGroupDef[];
+  /** Wenshou's allocation in the room (or null): its dock, marked point and cover panel. */
+  wenshou: {
+    robot: number;
+    dock: FloorPointDef;
+    station: FloorPointDef;
+    cover: { x: number; z: number; hw: number; hd: number; h: number };
+  } | null;
+  /** Protected property clusters by property ledger; the cleanup clusters (no ledger). */
+  property: readonly { cluster: number; ledger: number }[];
+  cleanup: readonly number[];
+  /** Tomas's handover at the Forward Office table, and where his escorted walk ends (or null). */
+  tomas: { x: number; z: number; exit: FloorPointDef } | null;
+}
+
+/** M39b: a witness group in a room (spec §6). */
+export interface HiddenGroupDef {
+  group: number;
+  /** Where the group shelters until its route is authorized. */
+  x: number;
+  z: number;
+  /** The route control a hero authorizes and a Witness Grabber tampers with. */
+  control: FloorPointDef;
+  /** Protected (primary), Disrupted (alternate) and Emergency Extracted (emergency) routes. */
+  routes: readonly (readonly FloorPointDef[])[];
 }
 
 /** M37b: a floor point (pixels). */

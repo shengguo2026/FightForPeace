@@ -397,3 +397,40 @@ export function stage7MediaIds(): string[] {
   );
   return [...new Set([...shots, 'story.stage7.brief', S7_F01.still, 'story.stage7.menu-bg'])];
 }
+
+/**
+ * M39b (lesson AT4): the Stage 7 place (backdrop area) of each M39 Lab room,
+ * `bg.stage7.<place>.<layer>` (tools/art/import_stage7_m39b.py, APPROVED_VARIANTS #198 to #245).
+ */
+export const S7_ROOM_AREA: Readonly<Record<string, string>> = {
+  'lab-m39-ledger': 'consult',
+  'lab-m39-records': 'suite',
+  'lab-m39-core': 'archive',
+  'lab-m39-eraser': 'library',
+  'lab-m39-witnesses': 'consult',
+  'lab-m39-routes': 'dispatch',
+  'lab-m39-wenshou': 'bay',
+  'lab-m39-property': 'forum',
+  'lab-m39-handover': 'forward',
+};
+
+/** The twelve Stage 7 places (spec §2), in route order. */
+export const S7_PLACES = [
+  'forward',
+  'consult',
+  'suite',
+  'corridor',
+  'dispatch',
+  'gallery',
+  'bay',
+  'maint',
+  'forum',
+  'library',
+  'archive',
+  'keyhall',
+] as const;
+
+/** Every backdrop layer id of the twelve places (the manifest test). */
+export function stage7LayerIds(): string[] {
+  return S7_PLACES.flatMap((a) => ['far', 'mid', 'floor', 'fg'].map((x) => `bg.stage7.${a}.${x}`));
+}

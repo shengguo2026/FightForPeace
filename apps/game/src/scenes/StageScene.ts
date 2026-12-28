@@ -6,6 +6,7 @@ import {
   BODY_HALF_D,
   BODY_HALF_W,
   BreakState,
+  WENSHOU_COVER_ID,
   DefEvent,
   EnvEvent,
   type Environment,
@@ -85,6 +86,7 @@ import { M34View } from './m34View';
 import { M36View } from './m36View';
 import { M37View } from './m37View';
 import { M38View } from './m38View';
+import { M39View } from './m39View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { YARD_AREA, artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
@@ -246,6 +248,14 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'ginger-jujube-tea': 0.24,
   'walnut-brittle': 0.2,
   'caravan-rice-parcel': 0.26,
+  // M39b *The Hidden Ledger*: the Control Baton as long as the road baton (prop.s7-weapons cell 0
+  // is laid out at the Stage 4 baton's size, so the same 0.4; 1 drew it as long as a hero, Guo
+  // 2026-12-28); the provisions about a hand's size.
+  'control-baton': 0.4,
+  'yunzhou-rice-bowl': 0.22,
+  'mineral-hydration': 0.22,
+  'cocoa-nut-bar': 0.2,
+  'coop-meal-box': 0.26,
 };
 
 /** M34b: the broken cell of a Medicine Road prop (PROP-MR-YARD 0 crate -> 1 broken crate). */
@@ -443,6 +453,13 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  /** M39b: the records, holds, witness groups, crew warnings, Wenshou and Tomas. */
+  private readonly m39View = new M39View(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   private readonly m34GangView = new M34GangView(
     this,
     this.assets,
@@ -541,6 +558,7 @@ export class StageScene extends Phaser.Scene {
     this.m36View.create();
     this.m37View.create();
     this.m38View.create();
+    this.m39View.create();
     this.m34GangView.create();
     this.brandtView.create();
     this.effects.create();
@@ -676,6 +694,7 @@ export class StageScene extends Phaser.Scene {
       this.m36View.hide();
       this.m37View.hide();
       this.m38View.hide();
+      this.m39View.hide();
       this.m34GangView.hide();
       this.brandtView.hide();
       // The last room's props and movers are not on the road.
@@ -793,6 +812,8 @@ export class StageScene extends Phaser.Scene {
     else this.m37View.hide();
     if (snap.m38) this.m38View.draw(snap.m38, current, snap.frame, VIEW_WIDTH);
     else this.m38View.hide();
+    if (snap.m39) this.m39View.draw(snap.m39, current, snap.frame, VIEW_WIDTH);
+    else this.m39View.hide();
     this.drawTethers(drawn);
     this.coopCues(snap.coop, drawn, snap.frame, time);
     for (const pr of snap.projectiles) this.drawProjectile(pr);
@@ -1663,6 +1684,8 @@ export class StageScene extends Phaser.Scene {
     for (const s of env.surfaces) {
       // M18: the loading shutter's surface is drawn as its Ledger asset.
       if (s.id === this.shutterId) continue;
+      // M39b: Wenshou's Mobile Cover is drawn by the robot's action sheet (its panel).
+      if (s.id === WENSHOU_COVER_ID && !collision) continue;
       if (this.districtSurfaces.has(s.id) && !collision) continue;
       const [x, z, hw, hd, h] = [s.x, s.z, s.hw, s.hd, s.h].map(fxToPixels) as number[];
       if (!place(s.id, 'prop.impact-hazard', s.cracked ? 1 : 0, x!, z! + hd!, h!) || collision) {
@@ -1698,6 +1721,30 @@ export class StageScene extends Phaser.Scene {
           : broken
             ? (S6_BROKEN[`${s6[1]}-${s6[2]}`] ?? Number(s6[2]))
             : Number(s6[2]);
+        const meta = this.assets.sheet(sheetId)?.sheet;
+        const c = meta?.cells[cell];
+        const tall = c ? (c.foot - c.y0) * (296 / 300) : height;
+        if (!place(b.id, sheetId, cell, x!, z! + hd!, tall) || collision) {
+          g.fillStyle(0x8b8f94, collision ? 0.35 : 1);
+          g.fillRect(x! - hw!, z! - height, hw! * 2, height);
+        }
+        continue;
+      }
+      // M39b Stage 7 props: an `s7-<sheet>-<cell>` tag names the PROP-S7 sheet and cell, drawn
+      // at prop scale. The breakable sheets (`breaka`, `breakb`) were cut into their three
+      // states: Intact, Damaged (Loosened or Critical) and Broken.
+      const s7 = b.tags?.map((t) => /^s7-([a-z]+)-([0-5])$/.exec(t)).find((m) => m);
+      if (s7) {
+        const breaks = s7[1] === 'breaka' || s7[1] === 'breakb';
+        const suffix = !breaks
+          ? ''
+          : b.state === BreakState.Broken
+            ? '-broken'
+            : b.state === BreakState.Intact
+              ? ''
+              : '-damaged';
+        const sheetId = `prop.s7-${s7[1]}${suffix}`;
+        const cell = Number(s7[2]);
         const meta = this.assets.sheet(sheetId)?.sheet;
         const c = meta?.cells[cell];
         const tall = c ? (c.foot - c.y0) * (296 / 300) : height;

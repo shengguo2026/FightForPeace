@@ -3896,6 +3896,678 @@
         "edits": "light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "bg.stage7.archive.far": {
+      "url": "art/bg-s7-archive-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-ARCHIVE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.archive.fg": {
+      "url": "art/bg-s7-archive-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1005,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-ARCHIVE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.archive.floor": {
+      "url": "art/bg-s7-archive-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-ARCHIVE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.archive.mid": {
+      "url": "art/bg-s7-archive-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 106,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-ARCHIVE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.bay.far": {
+      "url": "art/bg-s7-bay-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-BAY-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.bay.fg": {
+      "url": "art/bg-s7-bay-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-BAY-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.bay.floor": {
+      "url": "art/bg-s7-bay-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-BAY-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.bay.mid": {
+      "url": "art/bg-s7-bay-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-BAY-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.consult.far": {
+      "url": "art/bg-s7-consult-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-CONSULT-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.consult.fg": {
+      "url": "art/bg-s7-consult-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-CONSULT-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.consult.floor": {
+      "url": "art/bg-s7-consult-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-CONSULT-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.consult.mid": {
+      "url": "art/bg-s7-consult-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 405,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-CONSULT-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.corridor.far": {
+      "url": "art/bg-s7-corridor-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-CORRIDOR-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.corridor.fg": {
+      "url": "art/bg-s7-corridor-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-CORRIDOR-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.corridor.floor": {
+      "url": "art/bg-s7-corridor-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-CORRIDOR-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.corridor.mid": {
+      "url": "art/bg-s7-corridor-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-CORRIDOR-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.dispatch.far": {
+      "url": "art/bg-s7-dispatch-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-DISPATCH-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.dispatch.fg": {
+      "url": "art/bg-s7-dispatch-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1003,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-DISPATCH-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.dispatch.floor": {
+      "url": "art/bg-s7-dispatch-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-DISPATCH-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.dispatch.mid": {
+      "url": "art/bg-s7-dispatch-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 383,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-DISPATCH-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.forum.far": {
+      "url": "art/bg-s7-forum-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-FORUM-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.forum.fg": {
+      "url": "art/bg-s7-forum-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-FORUM-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.forum.floor": {
+      "url": "art/bg-s7-forum-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-FORUM-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.forum.mid": {
+      "url": "art/bg-s7-forum-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 358,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-FORUM-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.forward.far": {
+      "url": "art/bg-s7-forward-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-FORWARD-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.forward.fg": {
+      "url": "art/bg-s7-forward-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-FORWARD-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.forward.floor": {
+      "url": "art/bg-s7-forward-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-FORWARD-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.forward.mid": {
+      "url": "art/bg-s7-forward-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 105,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-FORWARD-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.gallery.far": {
+      "url": "art/bg-s7-gallery-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-GALLERY-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.gallery.fg": {
+      "url": "art/bg-s7-gallery-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-GALLERY-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.gallery.floor": {
+      "url": "art/bg-s7-gallery-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-GALLERY-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.gallery.mid": {
+      "url": "art/bg-s7-gallery-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 189,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-GALLERY-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.keyhall.far": {
+      "url": "art/bg-s7-keyhall-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-KEYHALL-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.keyhall.fg": {
+      "url": "art/bg-s7-keyhall-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-KEYHALL-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.keyhall.floor": {
+      "url": "art/bg-s7-keyhall-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-KEYHALL-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.keyhall.mid": {
+      "url": "art/bg-s7-keyhall-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 295,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-KEYHALL-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.library.far": {
+      "url": "art/bg-s7-library-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-LIBRARY-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.library.fg": {
+      "url": "art/bg-s7-library-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-LIBRARY-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.library.floor": {
+      "url": "art/bg-s7-library-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-LIBRARY-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.library.mid": {
+      "url": "art/bg-s7-library-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 255,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-LIBRARY-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.maint.far": {
+      "url": "art/bg-s7-maint-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-MAINT-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.maint.fg": {
+      "url": "art/bg-s7-maint-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-MAINT-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.maint.floor": {
+      "url": "art/bg-s7-maint-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-MAINT-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.maint.mid": {
+      "url": "art/bg-s7-maint-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 268,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-MAINT-MID.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.suite.far": {
+      "url": "art/bg-s7-suite-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-SUITE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.suite.fg": {
+      "url": "art/bg-s7-suite-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-SUITE-FG.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.suite.floor": {
+      "url": "art/bg-s7-suite-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-SUITE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage7.suite.mid": {
+      "url": "art/bg-s7-suite-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 237,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage7/ENV-S7-SUITE-MID.png",
+        "tool": "Google Flow"
+      }
+    },
     "bg.storm.runoff.far": {
       "url": "art/bg-sq-runoff-far.webp",
       "layer": {
@@ -105486,6 +106158,536 @@
         "edits": "75 %"
       }
     },
+    "npc.s7-analyst.walk": {
+      "url": "art/npc-s7-analyst-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 63,
+            "x1": 297,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 68,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 134,
+            "y0": 64,
+            "x1": 250,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 64,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 120,
+            "y0": 66,
+            "x1": 263,
+            "foot": 353
+          },
+          {
+            "x0": 126,
+            "y0": 64,
+            "x1": 258,
+            "foot": 353
+          }
+        ],
+        "scale": 1.024
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-ANALYST-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-archivist.walk": {
+      "url": "art/npc-s7-archivist-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 63,
+            "x1": 281,
+            "foot": 353
+          },
+          {
+            "x0": 131,
+            "y0": 66,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 137,
+            "y0": 63,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 72,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 72,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 137,
+            "y0": 72,
+            "x1": 247,
+            "foot": 353
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-ARCHIVIST-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-auditor.walk": {
+      "url": "art/npc-s7-auditor-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 66,
+            "x1": 303,
+            "foot": 353
+          },
+          {
+            "x0": 123,
+            "y0": 65,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 136,
+            "y0": 64,
+            "x1": 248,
+            "foot": 353
+          },
+          {
+            "x0": 104,
+            "y0": 63,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 123,
+            "y0": 62,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 62,
+            "x1": 254,
+            "foot": 353
+          }
+        ],
+        "scale": 1.021
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-AUDITOR-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-clerk.walk": {
+      "url": "art/npc-s7-clerk-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 79,
+            "y0": 63,
+            "x1": 305,
+            "foot": 353
+          },
+          {
+            "x0": 122,
+            "y0": 65,
+            "x1": 262,
+            "foot": 353
+          },
+          {
+            "x0": 136,
+            "y0": 63,
+            "x1": 247,
+            "foot": 353
+          },
+          {
+            "x0": 103,
+            "y0": 60,
+            "x1": 281,
+            "foot": 353
+          },
+          {
+            "x0": 123,
+            "y0": 60,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 133,
+            "y0": 60,
+            "x1": 251,
+            "foot": 353
+          }
+        ],
+        "scale": 1.01
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-CLERK-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-dispatch.walk": {
+      "url": "art/npc-s7-dispatch-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 64,
+            "x1": 299,
+            "foot": 353
+          },
+          {
+            "x0": 99,
+            "y0": 71,
+            "x1": 285,
+            "foot": 353
+          },
+          {
+            "x0": 132,
+            "y0": 63,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 102,
+            "y0": 62,
+            "x1": 282,
+            "foot": 353
+          },
+          {
+            "x0": 119,
+            "y0": 63,
+            "x1": 264,
+            "foot": 353
+          },
+          {
+            "x0": 123,
+            "y0": 63,
+            "x1": 261,
+            "foot": 353
+          }
+        ],
+        "scale": 1.021
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-DISPATCH-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-forumsec.sheet": {
+      "url": "art/npc-s7-forumsec.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 88,
+            "y0": 62,
+            "x1": 296,
+            "foot": 353
+          },
+          {
+            "x0": 94,
+            "y0": 63,
+            "x1": 289,
+            "foot": 353
+          },
+          {
+            "x0": 113,
+            "y0": 66,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 113,
+            "y0": 60,
+            "x1": 271,
+            "foot": 353
+          },
+          {
+            "x0": 62,
+            "y0": 60,
+            "x1": 322,
+            "foot": 353
+          },
+          {
+            "x0": 115,
+            "y0": 60,
+            "x1": 264,
+            "foot": 353
+          }
+        ],
+        "scale": 1.017
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-FORUMSEC.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-forumsec.walk": {
+      "url": "art/npc-s7-forumsec-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 66,
+            "x1": 303,
+            "foot": 353
+          },
+          {
+            "x0": 123,
+            "y0": 65,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 66,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 104,
+            "y0": 63,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 123,
+            "y0": 62,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 134,
+            "y0": 63,
+            "x1": 249,
+            "foot": 353
+          }
+        ],
+        "scale": 1.021
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-FORUMSEC-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-staff.walk": {
+      "url": "art/npc-s7-staff-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 86,
+            "y0": 64,
+            "x1": 298,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 70,
+            "x1": 283,
+            "foot": 353
+          },
+          {
+            "x0": 132,
+            "y0": 62,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 103,
+            "y0": 63,
+            "x1": 280,
+            "foot": 353
+          },
+          {
+            "x0": 120,
+            "y0": 63,
+            "x1": 264,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 63,
+            "x1": 260,
+            "foot": 353
+          }
+        ],
+        "scale": 1.021
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-STAFF-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-witness.states": {
+      "url": "art/npc-s7-witness-states.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 115,
+            "y0": 111,
+            "x1": 268,
+            "foot": 353
+          },
+          {
+            "x0": 123,
+            "y0": 63,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 149,
+            "y0": 73,
+            "x1": 234,
+            "foot": 353
+          },
+          {
+            "x0": 102,
+            "y0": 58,
+            "x1": 282,
+            "foot": 353
+          },
+          {
+            "x0": 136,
+            "y0": 60,
+            "x1": 248,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 60,
+            "x1": 259,
+            "foot": 353
+          }
+        ],
+        "scale": 1.021
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-WITNESS-STATES.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.s7-worker.walk": {
+      "url": "art/npc-s7-worker-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 102,
+            "y0": 64,
+            "x1": 281,
+            "foot": 353
+          },
+          {
+            "x0": 121,
+            "y0": 64,
+            "x1": 262,
+            "foot": 353
+          },
+          {
+            "x0": 132,
+            "y0": 64,
+            "x1": 251,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 60,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 121,
+            "y0": 59,
+            "x1": 263,
+            "foot": 353
+          },
+          {
+            "x0": 132,
+            "y0": 60,
+            "x1": 251,
+            "foot": 353
+          }
+        ],
+        "scale": 1.01
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-WORKER-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
     "npc.tomas-exposed.sheet": {
       "url": "art/npc-tomas-exposed.webp",
       "sheet": {
@@ -105578,6 +106780,112 @@
             "foot": 354
           }
         ]
+      }
+    },
+    "npc.tomas-s7.escort-walk": {
+      "url": "art/npc-tomas-s7-escort-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 55,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 55,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 140,
+            "y0": 49,
+            "x1": 244,
+            "foot": 353
+          },
+          {
+            "x0": 101,
+            "y0": 58,
+            "x1": 282,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 51,
+            "x1": 255,
+            "foot": 345
+          },
+          {
+            "x0": 113,
+            "y0": 55,
+            "x1": 271,
+            "foot": 353
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "npcs/NPC-TOMAS-S7-ESCORT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
+      }
+    },
+    "npc.tomas-s7.handover": {
+      "url": "art/npc-tomas-s7-handover.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 103,
+            "y0": 53,
+            "x1": 280,
+            "foot": 353
+          },
+          {
+            "x0": 132,
+            "y0": 58,
+            "x1": 251,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 78,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 104,
+            "y0": 72,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 61,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 147,
+            "y0": 61,
+            "x1": 237,
+            "foot": 353
+          }
+        ],
+        "scale": 1.003
+      },
+      "provenance": {
+        "source": "npcs/NPC-TOMAS-S7-HANDOVER.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude"
       }
     },
     "npc.vs-market.alarm": {
@@ -110895,6 +112203,642 @@
         "edits": "75 %"
       }
     },
+    "prop.s7-archive": {
+      "url": "art/prop-s7-archive.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 150,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 150,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 112,
+            "y0": 150,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 106,
+            "y0": 195,
+            "x1": 278,
+            "foot": 353
+          },
+          {
+            "x0": 66,
+            "y0": 204,
+            "x1": 318,
+            "foot": 353
+          },
+          {
+            "x0": 93,
+            "y0": 248,
+            "x1": 291,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-ARCHIVE.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-breaka": {
+      "url": "art/prop-s7-breaka.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 132,
+            "y0": 157,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 137,
+            "y0": 220,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 141,
+            "y0": 203,
+            "x1": 242,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 237,
+            "x1": 253,
+            "foot": 353
+          },
+          {
+            "x0": 146,
+            "y0": 252,
+            "x1": 238,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 288,
+            "x1": 246,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-BREAK-A.png",
+        "tool": "Google Flow",
+        "edits": "state 0 of each cell cut out by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-breaka-broken": {
+      "url": "art/prop-s7-breaka-broken.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 159,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 127,
+            "y0": 224,
+            "x1": 256,
+            "foot": 353
+          },
+          {
+            "x0": 135,
+            "y0": 273,
+            "x1": 248,
+            "foot": 353
+          },
+          {
+            "x0": 132,
+            "y0": 285,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 258,
+            "x1": 253,
+            "foot": 353
+          },
+          null
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-BREAK-A.png",
+        "tool": "Google Flow",
+        "edits": "state 2 of each cell cut out by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-breaka-damaged": {
+      "url": "art/prop-s7-breaka-damaged.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 156,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 136,
+            "y0": 216,
+            "x1": 247,
+            "foot": 353
+          },
+          {
+            "x0": 141,
+            "y0": 203,
+            "x1": 242,
+            "foot": 353
+          },
+          {
+            "x0": 136,
+            "y0": 244,
+            "x1": 247,
+            "foot": 353
+          },
+          {
+            "x0": 144,
+            "y0": 246,
+            "x1": 240,
+            "foot": 353
+          },
+          null
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-BREAK-A.png",
+        "tool": "Google Flow",
+        "edits": "state 1 of each cell cut out by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-breakb": {
+      "url": "art/prop-s7-breakb.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 127,
+            "y0": 205,
+            "x1": 257,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 207,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 142,
+            "y0": 225,
+            "x1": 242,
+            "foot": 353
+          },
+          {
+            "x0": 133,
+            "y0": 237,
+            "x1": 250,
+            "foot": 353
+          },
+          {
+            "x0": 154,
+            "y0": 132,
+            "x1": 229,
+            "foot": 353
+          },
+          {
+            "x0": 135,
+            "y0": 288,
+            "x1": 248,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-BREAK-B.png",
+        "tool": "Google Flow",
+        "edits": "state 0 of each cell cut out by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-breakb-broken": {
+      "url": "art/prop-s7-breakb-broken.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 133,
+            "y0": 233,
+            "x1": 251,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 218,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 153,
+            "y0": 263,
+            "x1": 231,
+            "foot": 353
+          },
+          {
+            "x0": 128,
+            "y0": 261,
+            "x1": 256,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 245,
+            "x1": 275,
+            "foot": 353
+          },
+          null
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-BREAK-B.png",
+        "tool": "Google Flow",
+        "edits": "state 2 of each cell cut out by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-breakb-damaged": {
+      "url": "art/prop-s7-breakb-damaged.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 134,
+            "y0": 208,
+            "x1": 249,
+            "foot": 353
+          },
+          {
+            "x0": 137,
+            "y0": 210,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 152,
+            "y0": 222,
+            "x1": 231,
+            "foot": 353
+          },
+          {
+            "x0": 134,
+            "y0": 237,
+            "x1": 250,
+            "foot": 353
+          },
+          {
+            "x0": 151,
+            "y0": 141,
+            "x1": 232,
+            "foot": 353
+          },
+          null
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-BREAK-B.png",
+        "tool": "Google Flow",
+        "edits": "state 1 of each cell cut out by Claude; light outer ring dropped; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-city": {
+      "url": "art/prop-s7-city.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 97,
+            "x1": 269,
+            "foot": 353
+          },
+          {
+            "x0": 8,
+            "y0": 121,
+            "x1": 375,
+            "foot": 353
+          },
+          {
+            "x0": 137,
+            "y0": 112,
+            "x1": 247,
+            "foot": 353
+          },
+          {
+            "x0": 71,
+            "y0": 96,
+            "x1": 312,
+            "foot": 353
+          },
+          {
+            "x0": 128,
+            "y0": 114,
+            "x1": 256,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 138,
+            "x1": 269,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-CITY.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-consult": {
+      "url": "art/prop-s7-consult.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 19,
+            "x1": 308,
+            "foot": 353
+          },
+          {
+            "x0": 39,
+            "y0": 9,
+            "x1": 345,
+            "foot": 353
+          },
+          {
+            "x0": 24,
+            "y0": 32,
+            "x1": 360,
+            "foot": 353
+          },
+          {
+            "x0": 94,
+            "y0": 132,
+            "x1": 290,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 139,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 225,
+            "x1": 315,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-CONSULT.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-food": {
+      "url": "art/prop-s7-food.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 347,
+        "cells": [
+          {
+            "x0": 36,
+            "y0": 66,
+            "x1": 348,
+            "foot": 347
+          },
+          {
+            "x0": 134,
+            "y0": 39,
+            "x1": 249,
+            "foot": 347
+          },
+          {
+            "x0": 36,
+            "y0": 158,
+            "x1": 348,
+            "foot": 347
+          },
+          {
+            "x0": 66,
+            "y0": 39,
+            "x1": 317,
+            "foot": 347
+          },
+          {
+            "x0": 36,
+            "y0": 203,
+            "x1": 348,
+            "foot": 347
+          },
+          {
+            "x0": 36,
+            "y0": 46,
+            "x1": 348,
+            "foot": 347
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-FOOD.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-forum": {
+      "url": "art/prop-s7-forum.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 7,
+            "x1": 286,
+            "foot": 353
+          },
+          {
+            "x0": 62,
+            "y0": 9,
+            "x1": 321,
+            "foot": 353
+          },
+          {
+            "x0": 107,
+            "y0": 52,
+            "x1": 277,
+            "foot": 353
+          },
+          {
+            "x0": 93,
+            "y0": 114,
+            "x1": 291,
+            "foot": 353
+          },
+          {
+            "x0": 45,
+            "y0": 57,
+            "x1": 339,
+            "foot": 353
+          },
+          {
+            "x0": 30,
+            "y0": 313,
+            "x1": 354,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-FORUM.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-freight": {
+      "url": "art/prop-s7-freight.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 129,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 129,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 67,
+            "y0": 207,
+            "x1": 317,
+            "foot": 353
+          },
+          {
+            "x0": 30,
+            "y0": 204,
+            "x1": 353,
+            "foot": 353
+          },
+          {
+            "x0": 113,
+            "y0": 255,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 67,
+            "y0": 170,
+            "x1": 317,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-FREIGHT.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s7-weapons": {
+      "url": "art/prop-s7-weapons.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 42,
+            "y0": 324,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 322,
+            "x1": 267,
+            "foot": 353
+          },
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S7-WEAPONS.png",
+        "tool": "Google Flow",
+        "edits": "the open and closed baton keyed out and laid flat by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "prop.sluiceboards": {
       "url": "art/prop-sluiceboards.webp",
       "sheet": {
@@ -112480,6 +114424,48 @@
         "edits": "keyed and fitted by Claude; 75 %"
       }
     },
+    "robot.wenshou.actions": {
+      "url": "art/robot-wenshou-actions.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 69,
+            "y0": 184,
+            "x1": 336,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 68,
+            "x1": 567,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 185,
+            "x1": 396,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 187,
+            "x1": 573,
+            "foot": 353
+          }
+        ],
+        "w": 576,
+        "scale": 1.057
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S7-ROBOT-ACTIONS.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "robot.wenshou.drive": {
       "url": "art/wenshou-drive.webp",
       "sheet": {
@@ -112520,6 +114506,48 @@
         "source": "vehicles/VEH-S7-ROBOT-DRIVE.png",
         "tool": "Google Flow",
         "edits": "75 %"
+      }
+    },
+    "robot.wenshou.states": {
+      "url": "art/robot-wenshou-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 154,
+            "y0": 68,
+            "x1": 421,
+            "foot": 353
+          },
+          {
+            "x0": 154,
+            "y0": 184,
+            "x1": 419,
+            "foot": 353
+          },
+          {
+            "x0": 154,
+            "y0": 185,
+            "x1": 416,
+            "foot": 353
+          },
+          {
+            "x0": 154,
+            "y0": 185,
+            "x1": 456,
+            "foot": 353
+          }
+        ],
+        "w": 576,
+        "scale": 1.057
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S7-ROBOT-STATES.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "story.academy.f01-start": {
@@ -115393,6 +117421,216 @@
         "edits": "keyed and fitted by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env); light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "vehicle.s7-cart.loop": {
+      "url": "art/vehicle-s7-cart-loop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 162,
+            "y0": 189,
+            "x1": 413,
+            "foot": 353
+          },
+          {
+            "x0": 162,
+            "y0": 189,
+            "x1": 413,
+            "foot": 353
+          },
+          {
+            "x0": 163,
+            "y0": 190,
+            "x1": 413,
+            "foot": 353
+          },
+          {
+            "x0": 161,
+            "y0": 190,
+            "x1": 414,
+            "foot": 353
+          }
+        ],
+        "w": 576,
+        "scale": 1
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S7-CART-LOOP.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "vehicle.s7-cbike.states": {
+      "url": "art/vehicle-s7-cbike-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 102,
+            "x1": 499,
+            "foot": 353
+          },
+          {
+            "x0": 78,
+            "y0": 102,
+            "x1": 498,
+            "foot": 353
+          },
+          {
+            "x0": 78,
+            "y0": 85,
+            "x1": 498,
+            "foot": 353
+          },
+          {
+            "x0": 78,
+            "y0": 54,
+            "x1": 498,
+            "foot": 353
+          }
+        ],
+        "w": 576,
+        "scale": 1
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S7-CBIKE-STATES.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "vehicle.s7-credbike.states": {
+      "url": "art/vehicle-s7-credbike-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 102,
+            "x1": 498,
+            "foot": 353
+          },
+          {
+            "x0": 78,
+            "y0": 102,
+            "x1": 498,
+            "foot": 353
+          },
+          {
+            "x0": 75,
+            "y0": 61,
+            "x1": 500,
+            "foot": 353
+          },
+          {
+            "x0": 78,
+            "y0": 85,
+            "x1": 498,
+            "foot": 353
+          }
+        ],
+        "w": 576,
+        "scale": 1
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S7-CREDBIKE.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "vehicle.s7-lift.states": {
+      "url": "art/vehicle-s7-lift-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 131,
+            "y0": 183,
+            "x1": 438,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 127,
+            "x1": 433,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 142,
+            "x1": 448,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 131,
+            "x1": 489,
+            "foot": 353
+          }
+        ],
+        "w": 576,
+        "scale": 1
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S7-LIFT.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "vehicle.s7-van.states": {
+      "url": "art/vehicle-s7-van-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 29,
+            "y0": 108,
+            "x1": 547,
+            "foot": 353
+          },
+          {
+            "x0": 31,
+            "y0": 108,
+            "x1": 544,
+            "foot": 353
+          },
+          {
+            "x0": 40,
+            "y0": 85,
+            "x1": 535,
+            "foot": 353
+          },
+          {
+            "x0": 27,
+            "y0": 106,
+            "x1": 549,
+            "foot": 353
+          }
+        ],
+        "w": 576,
+        "scale": 1
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S7-VAN.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "vehicle.vs-cart.move": {
       "url": "art/vs-cart-move.webp",
       "sheet": {
@@ -116339,6 +118577,112 @@
         "source": "vfx/VFX-VS-SHEET.png",
         "tool": "Google Flow",
         "edits": "keyed by Claude; 75 %"
+      }
+    },
+    "npc.s7-custody": {
+      "url": "art/npc-rw-council.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 18,
+            "x1": 310,
+            "foot": 371
+          },
+          {
+            "x0": 57,
+            "y0": 18,
+            "x1": 325,
+            "foot": 370
+          },
+          {
+            "x0": 66,
+            "y0": 99,
+            "x1": 325,
+            "foot": 361
+          },
+          {
+            "x0": 86,
+            "y0": 110,
+            "x1": 308,
+            "foot": 360
+          },
+          {
+            "x0": 98,
+            "y0": 9,
+            "x1": 282,
+            "foot": 366
+          },
+          {
+            "x0": 111,
+            "y0": 10,
+            "x1": 270,
+            "foot": 366
+          }
+        ],
+        "scale": 0.839
+      },
+      "provenance": {
+        "source": "npcs/NPC-RW-COUNCIL.png",
+        "tool": "Codex image generation",
+        "edits": "the Stage 5 Council sheet (npc.rw-council) reused for Stage 7: cell 5, the custody officer with the tablet"
+      }
+    },
+    "npc.s7-custody.walk": {
+      "url": "art/npc-rw-officer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 377,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 12,
+            "x1": 322,
+            "foot": 377
+          },
+          {
+            "x0": 118,
+            "y0": 14,
+            "x1": 276,
+            "foot": 377
+          },
+          {
+            "x0": 127,
+            "y0": 9,
+            "x1": 267,
+            "foot": 376
+          },
+          {
+            "x0": 88,
+            "y0": 12,
+            "x1": 321,
+            "foot": 378
+          },
+          {
+            "x0": 111,
+            "y0": 14,
+            "x1": 273,
+            "foot": 378
+          },
+          {
+            "x0": 120,
+            "y0": 9,
+            "x1": 297,
+            "foot": 376
+          }
+        ],
+        "scale": 0.811
+      },
+      "provenance": {
+        "source": "npcs/NPC-RW-OFFICER-WALK.png",
+        "tool": "Codex image generation",
+        "edits": "the Stage 5 custody officer's walk (npc.rw-officer.walk) reused for Stage 7"
       }
     }
   }

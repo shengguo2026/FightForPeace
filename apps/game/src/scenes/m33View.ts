@@ -89,7 +89,10 @@ export class M33View {
       // The Medicine Road and Vanishing Survey rooms use the custody rules, but the Ledger is
       // Reedwater's (in the survey rooms it lay over the Evidence Tray; 2026-12-23; M38c: the
       // Road Between rooms have their own record panel).
-      if (enc && /^(lab-m34-|mr-|lab-m37-|vs-|lab-m38-|rb-)/.test(ARENAS[enc.arena]?.id ?? '')) {
+      if (
+        enc &&
+        /^(lab-m34-|mr-|lab-m37-|vs-|lab-m38-|rb-|lab-m39-)/.test(ARENAS[enc.arena]?.id ?? '')
+      ) {
         this.words.end();
         this.hud.end();
         return;
