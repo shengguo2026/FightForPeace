@@ -423,7 +423,12 @@ const LEDGER_STATE_IDS = [
   'authenticated',
 ] as const;
 const INTEGRITY_IDS = ['preserved', 'reconstructed', 'essential-core'] as const;
-const GROUP_STATE_IDS = ['sheltered', 'route-authorized', 'protected-transfer', 'council-safe'] as const;
+const GROUP_STATE_IDS = [
+  'sheltered',
+  'route-authorized',
+  'protected-transfer',
+  'council-safe',
+] as const;
 const CONDITION_IDS = ['protected', 'disrupted', 'emergency-extracted'] as const;
 const PROPERTY_IDS = ['protected', 'disturbed', 'damaged'] as const;
 const ROBOT_IDS = ['available', 'approaching', 'active', 'consumed', 'retracted'] as const;

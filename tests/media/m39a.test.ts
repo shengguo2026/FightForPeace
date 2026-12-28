@@ -41,9 +41,9 @@ const total = (c: { shots: readonly unknown[] }) =>
   c.shots.reduce<number>((n, s) => n + ((s as { ms?: number }).ms ?? 0), 0);
 
 describe('M39a the stage entry (decision 5)', () => {
-  test('Stage 7 is planned, opens after Stage 6 and loops S7-F01', () => {
+  test('Stage 7 opens after Stage 6 (launching since M39e) and loops S7-F01', () => {
     const s = campaignStage('stage7')!;
-    expect(s.status).toBe('planned');
+    expect(s.status).toBeUndefined();
     expect(s.opens).toBe('stage6');
     expect(assets[S7_F01.clip]!.video!.ms).toBeGreaterThan(7000);
     expect(existsSync(pub(assets[S7_F01.clip]!.url))).toBe(true);

@@ -709,7 +709,8 @@ export class Shell {
           stage === 'stage3' ||
           stage === 'stage4' ||
           stage === 'stage5' ||
-          stage === 'stage6'
+          stage === 'stage6' ||
+          stage === 'stage7'
           ? 'intro'
           : 'briefing',
       );

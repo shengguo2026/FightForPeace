@@ -2184,9 +2184,7 @@ export function stageResults(world: World): StageResults | null {
             : {}),
           ...(run.journey.vsr ? { survey: surveyResult(run, cheat6, heroes(world).length)! } : {}),
           ...(run.journey.rbr ? { road: roadResult(run, cheat6, heroes(world).length)! } : {}),
-          ...(run.journey.hlr
-            ? { stage7: stage7Result(run, cheat6, heroes(world).length)! }
-            : {}),
+          ...(run.journey.hlr ? { stage7: stage7Result(run, cheat6, heroes(world).length)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),

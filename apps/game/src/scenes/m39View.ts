@@ -426,11 +426,24 @@ export class M39View {
     // --- M39d: the key nodes, the reveal, the emitters, the purge console, the statement -------
     if (s.d) this.drawD(m, bodies, frame, width, put);
     // --- the crew's marked warnings ---------------------------------------------------------
+    let fx = 0;
     for (const f of bodies) {
       const j = m.jobs.get(f.id);
       if (!j) continue;
       const x = px(f.x);
       const z = px(f.z);
+      // M39e: the VFX-S7 erasure mark over a working crew member's warning, or the robot
+      // sheet's interference pause while Wenshou holds the job (lesson AA5: the tell is drawn).
+      if (j.working && fx < 40) {
+        const id = 900 + fx++;
+        const ok = j.paused
+          ? this.place(id, 'prop.s7-robot-vfx', 2, x, z - 455, false, 0.45, true)
+          : this.place(id, 'prop.s7-vfx', 0, x, z - 455, false, 0.45, true);
+        if (ok) {
+          this.sprites.get(id)!.setDepth(this.depthAt(z) + 1);
+          used.add(id);
+        }
+      }
       const pct = j.working ? ` ${Math.round(j.share * 100)}%` : '';
       const blink = Math.floor(frame / 8) % 2 === 0;
       const text = j.paused ? t('m39b.warn.paused') : `${t(warnKey(j.kind))}${pct}`;

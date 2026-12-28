@@ -53,8 +53,8 @@ export function StageHud({ state }: { state: LabState }) {
         <MedicineStrip m={hud.survey} id="survey" place={{ left: '16px', top: '250px' }} />
       ) : null}
       {hud.stage7 ? (
-        // M39e: on the left under the hero panels, like the survey strip.
-        <MedicineStrip m={hud.stage7} id="stage7" place={{ left: '16px', top: '250px' }} />
+        // M39e: on the left just under the hero panel, clear of the beat banner.
+        <MedicineStrip m={hud.stage7} id="stage7" place={{ left: '16px', top: '152px' }} />
       ) : null}
       <SoundCaption />
       {hud.remix ? (

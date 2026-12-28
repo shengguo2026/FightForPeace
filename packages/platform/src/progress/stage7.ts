@@ -26,7 +26,12 @@ export interface Stage7Unlock {
 
 export const STAGE7_UNLOCKS: readonly Stage7Unlock[] = [
   { id: 'stage8.unlocked', kind: 'stage', target: 'stage8', builtIn: 'M40' },
-  { id: 'challenge.stage7.unlocked', kind: 'challenge', target: 'challenge.stage7', builtIn: 'M42' },
+  {
+    id: 'challenge.stage7.unlocked',
+    kind: 'challenge',
+    target: 'challenge.stage7',
+    builtIn: 'M42',
+  },
   { id: 'random.wayfarers.unlocked', kind: 'path', target: 'soren,chen-yue', builtIn: 'M41' },
   { id: 'curated.kael.unlocked', kind: 'hero', target: 'kael', builtIn: 'M39e' },
 ];

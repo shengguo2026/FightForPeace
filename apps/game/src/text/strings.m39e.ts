@@ -12,6 +12,8 @@ import type { Catalog } from '@ffp/platform';
  * tests/lint/m39e-text.test.ts checks it.
  */
 export const M39E_EN = {
+  'm22.chapter.converging-testimony': 'Converging Testimony',
+  'm22.chapter.name-behind-the-ledger': 'The Name behind the Ledger',
   'speaker.shengguo': 'Sheng Guo',
   'm39e.brief.1':
     'Tomas has handed himself in with an annex that points to three original records, hidden in the Ministry of Accountability and the freight exchange.',
@@ -100,11 +102,11 @@ export const M39E_EN = {
   'ach.stage7.hidden-ledger.name': 'The Hidden Ledger',
   'ach.stage7.voices-behind-the-door.name': 'Voices Behind the Door',
   'ach.stage7.routes-of-the-forgotten.name': 'Routes of the Forgotten',
-  'ach.stage7.many-witnesses.name': 'Many Witnesses',
+  'ach.stage7.many-witnesses.name': 'Truth Has Many Witnesses',
   'ach.stage7.nothing-erased.name': 'Nothing Erased',
   'ach.stage7.every-voice-safe.name': 'Every Voice Safe',
-  'ach.stage7.public-trust.name': 'Public Trust',
-  'ach.stage7.last-redaction.name': 'The Last Redaction',
+  'ach.stage7.public-trust.name': 'Public Trust Preserved',
+  'ach.stage7.last-redaction.name': 'The Last Redaction Stopped',
   'reward.emblem.three-keys': 'Three Keys',
   'reward.title.guardian-of-the-record': 'Guardian of the Record',
   'reward.title.witness-to-the-truth': 'Witness to the Truth',
@@ -180,6 +182,8 @@ export const M39E_EN = {
 } as const;
 
 export const M39E_ZH: Record<keyof typeof M39E_EN, string> = {
+  'm22.chapter.converging-testimony': '汇聚的证词',
+  'm22.chapter.name-behind-the-ledger': '账簿背后的名字',
   'speaker.shengguo': '盛国',
   'm39e.brief.1': '托马斯已经自首，交出一份附件。它指向三份原始记录，藏在问责部和货运交易所里。',
   'm39e.brief.2':
@@ -261,11 +265,11 @@ export const M39E_ZH: Record<keyof typeof M39E_EN, string> = {
   'ach.stage7.hidden-ledger.name': '隐秘账簿',
   'ach.stage7.voices-behind-the-door.name': '门后的声音',
   'ach.stage7.routes-of-the-forgotten.name': '被遗忘者之路',
-  'ach.stage7.many-witnesses.name': '众多证人',
+  'ach.stage7.many-witnesses.name': '真相有众多证人',
   'ach.stage7.nothing-erased.name': '无一抹除',
   'ach.stage7.every-voice-safe.name': '每个声音都安全',
-  'ach.stage7.public-trust.name': '公众信任',
-  'ach.stage7.last-redaction.name': '最后的涂抹',
+  'ach.stage7.public-trust.name': '守住公众信任',
+  'ach.stage7.last-redaction.name': '阻止最后的涂抹',
   'reward.emblem.three-keys': '三把钥匙',
   'reward.title.guardian-of-the-record': '记录守护者',
   'reward.title.witness-to-the-truth': '真相见证者',
@@ -339,6 +343,8 @@ export const M39E_ZH: Record<keyof typeof M39E_EN, string> = {
 };
 
 export const M39E_DE: Record<keyof typeof M39E_EN, string> = {
+  'm22.chapter.converging-testimony': 'Zusammenlaufende Aussagen',
+  'm22.chapter.name-behind-the-ledger': 'Der Name hinter dem Hauptbuch',
   'speaker.shengguo': 'Sheng Guo',
   'm39e.brief.1':
     'Tomas hat sich gestellt, mit einem Anhang, der auf drei Originalakten zeigt, versteckt im Ministerium für Rechenschaft und in der Frachtbörse.',
@@ -427,11 +433,11 @@ export const M39E_DE: Record<keyof typeof M39E_EN, string> = {
   'ach.stage7.hidden-ledger.name': 'Das verborgene Hauptbuch',
   'ach.stage7.voices-behind-the-door.name': 'Stimmen hinter der Tür',
   'ach.stage7.routes-of-the-forgotten.name': 'Wege der Vergessenen',
-  'ach.stage7.many-witnesses.name': 'Viele Zeugen',
+  'ach.stage7.many-witnesses.name': 'Die Wahrheit hat viele Zeugen',
   'ach.stage7.nothing-erased.name': 'Nichts gelöscht',
   'ach.stage7.every-voice-safe.name': 'Jede Stimme sicher',
-  'ach.stage7.public-trust.name': 'Öffentliches Vertrauen',
-  'ach.stage7.last-redaction.name': 'Die letzte Schwärzung',
+  'ach.stage7.public-trust.name': 'Öffentliches Vertrauen bewahrt',
+  'ach.stage7.last-redaction.name': 'Die letzte Schwärzung gestoppt',
   'reward.emblem.three-keys': 'Drei Schlüssel',
   'reward.title.guardian-of-the-record': 'Hüter der Akten',
   'reward.title.witness-to-the-truth': 'Zeuge der Wahrheit',

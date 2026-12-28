@@ -72,10 +72,10 @@ const safeGroup = (group: number, actions = 0): Step[] => [
 const authenticate: Step = [{ kind: 'authenticate' }, 'canon'];
 const capture: Step = [{ kind: 'capture' }, 'hero'];
 const finishBranch = (branch: number): Step[] =>
-  Array.from(
-    { length: 1 + HIDDEN_LEDGER.branches[branch]!.steps.length },
-    (): Step => [{ kind: 'branch-step', branch }, 'hero'],
-  );
+  Array.from({ length: 1 + HIDDEN_LEDGER.branches[branch]!.steps.length }, (): Step => [
+    { kind: 'branch-step', branch },
+    'hero',
+  ]);
 
 /** A valid clear: every ledger and every mandatory group with the given ends, Silas captured. */
 function clear(o: {
@@ -227,7 +227,10 @@ describe('M39a the Hidden Ledger record (decision 2)', () => {
     expect(refusal(r, { kind: 'authenticate' }, 'canon')).toBe('not-secured');
     expect(refusal(r, { kind: 'capture' }, 'hero')).toBe('not-authenticated');
     expect(refusal(r, { kind: 'purge-step' }, 'silas')).toBe('not-authenticated');
-    r = play([[{ kind: 'node-incident', node: 2 }, 'cntrcpt'], ...secureLedger(2), authenticate], r);
+    r = play(
+      [[{ kind: 'node-incident', node: 2 }, 'cntrcpt'], ...secureLedger(2), authenticate],
+      r,
+    );
     expect(r.nodeIncidents).toBe(1);
     expect(r.ledgers.every((l) => l.state === HlLedgerState.Authenticated)).toBe(true);
     // A node incident never lowers integrity.
@@ -278,14 +281,28 @@ describe('M39a the Hidden Ledger record (decision 2)', () => {
     r = play([[{ kind: 'robot-suppress', robot: 1 }, 'disabler']], r);
     expect(r.robot[1]).toMatchObject({ state: HlRobotState.Consumed, suppressed: true });
     expect(refusal(r, { kind: 'robot-suppress', robot: 2 }, 'grabber')).toBe('source');
-    r = play([req(2), [{ kind: 'robot-activate', robot: 2 }, 'canon'], [{ kind: 'robot-end', robot: 2 }, 'canon']], r);
+    r = play(
+      [
+        req(2),
+        [{ kind: 'robot-activate', robot: 2 }, 'canon'],
+        [{ kind: 'robot-end', robot: 2 }, 'canon'],
+      ],
+      r,
+    );
     expect(r.robot[2]).toMatchObject({ state: HlRobotState.Consumed, suppressed: false });
     // Spec §8: Reserve Delay is Not Applicable during Silas.
     const silas = HL_ROBOT.indexOf('robot.stage7.silas');
     expect(refusal(r, { kind: 'robot-request', robot: silas, effect: 'delay' }, 'hero')).toBe(
       'not-applicable',
     );
-    r = play([req(silas, 'interference'), [{ kind: 'robot-activate', robot: silas }, 'canon'], [{ kind: 'robot-suppress', robot: silas }, 'silas']], r);
+    r = play(
+      [
+        req(silas, 'interference'),
+        [{ kind: 'robot-activate', robot: silas }, 'canon'],
+        [{ kind: 'robot-suppress', robot: silas }, 'silas'],
+      ],
+      r,
+    );
     expect(r.robot[silas]!.state).toBe(HlRobotState.Consumed);
   });
 
@@ -306,7 +323,13 @@ describe('M39a the Hidden Ledger record (decision 2)', () => {
     expect(hlBranchDone(r, 0)).toBe(true);
     expect(refusal(r, { kind: 'branch-step', branch: 0 }, 'hero')).toBe('branch-done');
     expect(refusal(r, { kind: 'branch-skip', branch: 0 }, 'hero')).toBe('branch-done');
-    r = play([[{ kind: 'branch-step', branch: 1 }, 'hero'], [{ kind: 'branch-skip', branch: 1 }, 'hero']], r);
+    r = play(
+      [
+        [{ kind: 'branch-step', branch: 1 }, 'hero'],
+        [{ kind: 'branch-skip', branch: 1 }, 'hero'],
+      ],
+      r,
+    );
     expect(hlBranchDone(r, 1)).toBe(false);
     expect(refusal(r, { kind: 'branch-step', branch: 1 }, 'hero')).toBe('branch-done');
     const two = play([
@@ -318,7 +341,10 @@ describe('M39a the Hidden Ledger record (decision 2)', () => {
 
   test('Silas: the purge steps in order and once each, none after his capture', () => {
     let r = play([...HL_LEDGERS.flatMap((_, i) => secureLedger(i)), authenticate]);
-    r = play(Array.from({ length: 3 }, (): Step => [{ kind: 'purge-step' }, 'silas']), r);
+    r = play(
+      Array.from({ length: 3 }, (): Step => [{ kind: 'purge-step' }, 'silas']),
+      r,
+    );
     expect(r.purge).toBe(3);
     expect(refusal(r, { kind: 'purge-step' }, 'silas')).toBe('purge-done');
     r = play([capture], r);
@@ -352,10 +378,20 @@ describe('M39a the Stage 7 grade (decision 3)', () => {
     expect(hiddenLedgerGrade(r, M(2000, { partyChanged: true })).overall).toBe(NO_RANK);
     expect(hiddenLedgerGrade(r, M(2000, { continued: true })).overall).toBe('S');
     // Silas not in custody, a ledger not authenticated, a group not yet safe: invalid.
-    const noSilas = play([...HL_LEDGERS.flatMap((_, i) => secureLedger(i)), ...[0, 1, 2].flatMap((g) => safeGroup(g)), authenticate]);
+    const noSilas = play([
+      ...HL_LEDGERS.flatMap((_, i) => secureLedger(i)),
+      ...[0, 1, 2].flatMap((g) => safeGroup(g)),
+      authenticate,
+    ]);
     expect(hlFacts(noSilas).valid).toBe(false);
     expect(hiddenLedgerGrade(noSilas, M()).overall).toBe(NO_RANK);
-    const noGroup = play([...HL_LEDGERS.flatMap((_, i) => secureLedger(i)), ...safeGroup(0), ...safeGroup(1), authenticate, capture]);
+    const noGroup = play([
+      ...HL_LEDGERS.flatMap((_, i) => secureLedger(i)),
+      ...safeGroup(0),
+      ...safeGroup(1),
+      authenticate,
+      capture,
+    ]);
     expect(hlFacts(noGroup).valid).toBe(false);
     expect(hiddenLedgerGrade(noGroup, M()).leaderboard).toBe(0);
     // The supplemental group is never required.
@@ -399,9 +435,7 @@ describe('M39a the Stage 7 grade (decision 3)', () => {
           const wi =
             actions.reduce((s, x) => s + g.group[x]!, 0) + (actions.every((x) => x === 0) ? 1 : 0);
           const co = Math.max(0, 10 - 2 * fled) + Math.trunc((10 * ((p * 4) % 101)) / 100);
-          const pr = Math.trunc(
-            (10 * bands.reduce((s, b) => s + [100, 50, 0][b]!, 0)) / 3 / 100,
-          );
+          const pr = Math.trunc((10 * bands.reduce((s, b) => s + [100, 50, 0][b]!, 0)) / 3 / 100);
           const tp = seconds <= 2460 ? 10 : seconds <= 3000 ? 7 : seconds <= 3360 ? 5 : 2;
           const ef = Math.max(0, tp - nodes);
           const lines = Object.fromEntries(out.lines.map((l) => [l.id, l.points]));
@@ -452,7 +486,10 @@ describe('M39a the Stage 7 grade (decision 3)', () => {
     ]);
     expect(hiddenLedgerGrade(r, M()).capped).toBe('stage7.core-two');
     const sup = play(
-      [[{ kind: 'route-action', group: 3 }, 'grabber'], [{ kind: 'route-action', group: 3 }, 'grabber']],
+      [
+        [{ kind: 'route-action', group: 3 }, 'grabber'],
+        [{ kind: 'route-action', group: 3 }, 'grabber'],
+      ],
       clear({ custody: 4 }),
     );
     expect(hiddenLedgerGrade(sup, M()).overall).toBe('S');

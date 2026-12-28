@@ -4695,3 +4695,56 @@ Keys (keyboard player 1): move **W A S D**, Interact is the Grab key **J** (tap 
 22. **Dropped automatic is visible:** in *M39 Lab: Hold the Three Keys and Silas Kern*, defeat the crew member with the Short Automatic (he surrenders). The gun now lies on the floor where he dropped it, drawn as a compact automatic (with its magazine out once it is empty). Picking it up still needs **J** (Grab) while standing over it, as in Stage 6. Pick it up, then drop or throw it: it lies visible on the floor again. In *M39 Lab: Property, Pickups and Provisions* the automatic and the concussion device on the floor are drawn too (they were thin brown bars before).
 23. **Clean floor automatic:** look closely at the automatic on the floor: the opening in its folding stock and its trigger guard show the floor through them (no white fill).
 24. **Suppressor without his gun:** in *M39 Lab: Hold the Three Keys and Silas Kern*, bring the crew member with the Short Automatic low. When his nerve breaks he drops the gun on the floor and either kneels with his hands up (the last one standing) or runs off. Kneeling, seated in custody, led away and running, he no longer has a gun or strap on him. While he still holds the gun, his hit pictures keep the gun on its strap.
+
+## M39e · Stage 7 *The Hidden Ledger*, the whole stage (0.39.4)
+
+What's new: Stage 7 is playable. After a Stage 6 clear the stage select launches *The Hidden Ledger* with Mountain, River, Wind, Fire or Kael (in co-op two different heroes). *Converging Testimony* opens it, then the Forward Office briefing. You go through thirteen rooms over six links (Forward Office, consultancy, convoy corridor, freight exchange, Forum, archive), the two optional branches, the Three Keys and Silas Kern. *The Name behind the Ledger* and the **Ledger Report** close it. Silas's music now plays in the game.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-to3jn4
+git pull origin claude/project-thread-to3jn4
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop the server with `Ctrl+C`. Your saves are not touched. To reach Stage 7 without replaying the story, open `http://localhost:5173/?hublab=stage6` (a test profile with Stage 6 complete), go back to the village and choose **Play → Solo → Story**.
+
+### Test steps
+
+1. **Version:** the corner shows 0.39.4.
+2. **Stage select:** Stage 7 *The Hidden Ledger* shows the new key art with the Forum loop behind it, and **Next** is enabled (no "coming in a later update"). Before Stage 6 is complete it is locked.
+3. **Who plays:** solo, the picker offers Mountain, River, Wind, Fire and Kael. In co-op each player picks a different hero.
+4. **Opening:** *Converging Testimony* plays with your heroes' portraits and lines. Then the Forward Office briefing (the six links, the three records by their plain names, Sheng Guo's four priorities). Click it: Sheng Guo's five briefing lines, then the panel with the objective, the **Evidence Protection Operations** button (opens the Guide chapter) and **Next**. Get Ready shows the Forward Office table, not Stage 1.
+5. **Forward Office:** the record strip under your hero panel shows the three records and the witnesses (0 of 3 Council Safe). Walk to the right: at the exit a line says *Finish receiving the handover first* until Tomas's handover is done.
+6. **Consultancy:** open the safe route and walk the staff to the Council; secure the Acquisition Ledger (review, stabilize, secure by holding **J** at its desk). A crew member who starts an erasure shows the warning text with an orange dashed ring and a page above it: hit him to stop it.
+7. **The first branch:** after *Open the Safe Route* you can take *Voices Behind the Door* (the upper lane) or skip it (the lower lane). Both lead on.
+8. **Convoy corridor and freight exchange:** *Intercept the Cleanup Convoy*, then *Hold the Dispatch Floor* and *Orders in Transit* (the Operations Register at the command terminal). *Routes of the Forgotten* is the second optional branch.
+9. **Forum and archive:** present the order to Forum security, finish the archive lift handshake, secure the Strategy Memorandum in *The Hidden Ledger*.
+10. **Three Keys and Silas:** align the three keys, watch the reveal, then fight Silas Kern. The music changes with each of his four parts and plays the custody section when he is taken in. (In any earlier room, when Wenshou interferes with an erasing crew member, a grey pause badge shows above him instead of the orange ring.)
+11. **Ending and results:** *The Name behind the Ledger* with the pictures your run earned (inserts for preserved records, safe witnesses, branches), then the **Ledger Report**: the five grade categories, each record (now with the leaders' names), each witness group, property, Wenshou, the gates, Silas's purge and custody, *In custody* and *fled* for the crew (no longer always 0), the branches, time and the integrity line.
+12. **Continue and integrity:** after a run where you used a continue, the report says *Continued: graded and recorded, but no achievements*. With a cheat it says *Cheat-Assisted* and gives no grade.
+13. **Rewards and records:** the first A grants the Three Keys emblem, the first S the title *Guardian of the Record*. Records shows the eight Stage 7 achievements with their icons (for example *The Hidden Ledger* after a clear).
+14. **Museum and Chronicle:** the Stage 7 page has the key art, the opening and ending pictures, both films, the score entries with their names, *The Three Ledgers* after a clear, *A Public History* after either branch and *The Accountability Gallery* after both. The Chronicle adds four Stage 7 entries after the clear.
+15. **Academy and Store:** *Ledger Protection Drill* opens with Stage 7 (four lessons); *Break the Projection Shield* after the clear. The Store's wardrobe shows the *Evidence-Protection Outfit* and *Cooperative Formal Attire* as Coming soon for eight heroes, with pictures.
+16. **Suspend:** pause in a quiet moment and choose *Suspend Stage*; resume from the village: the run continues where it was.
+17. **Co-op and Wi-Fi:** play with two heroes; on two PCs, if the partner drops, *Continue alone* marks the run Party Changed (no grade).
+18. **Languages:** in Deutsch and 简体中文 the briefing, the exit lines, the Ledger Report, the Guide chapter, achievements and Museum texts are translated.
+
+Write down any room where you got stuck, any exit line that stayed after the reason was gone, any picture with a white edge, and any report line that looks wrong.

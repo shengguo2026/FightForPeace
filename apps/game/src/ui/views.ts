@@ -76,6 +76,7 @@ import {
   stage6Confirming,
   Stage7ExitShut,
   stage7ExitShut,
+  fx,
   HlLedgerState,
   HlGroupState,
   HL_MANDATORY,
@@ -837,11 +838,16 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   }
   // M36e (plan decision 3): leaving an unfinished Stage 6 side task is confirmed by staying at
   // the exit; the bar shows how far the confirmation has run.
-  // M39e: why a Stage 7 room's exit is still shut, once its fight is over (lesson AP5).
+  // M39e: at a Stage 7 room's closed exit (within 520 px, as M38d), say what still holds it
+  // (lesson AP5).
   const shut = stage7ExitShut(world);
+  const nearExit = world.bodies.some(
+    (b) => b.team === 'hero' && !b.ko && b.x > world.bounds.maxX - fx(520),
+  );
   if (
     shut !== Stage7ExitShut.Open &&
     run.phase === RunPhase.Walk &&
+    nearExit &&
     !prompts.some((p) => p.slot === 0)
   )
     prompts.push({ slot: 0, text: t(`m39e.exit.${shut}` as TextId), progress: -1 });
@@ -997,7 +1003,9 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
       r.stage === 'stage7'
-        ? t('m39e.closingLine' as TextId)
+        ? r.journey?.stage7?.valid
+          ? t('m39e.closingLine' as TextId)
+          : ''
         : r.stage === 'roadbetween'
           ? t('m38d.closingLine' as TextId)
           : r.stage === 'vanishingsurvey'
@@ -1019,7 +1027,7 @@ export function refreshStage(session: GameSession, lab: LabState): void {
                           : stage2
                             ? t('m20.sponsorHook')
                             : t('run.sponsorHook'),
-    ],
+    ].filter((l) => l !== ''),
     sections:
       r.stage === 'stage7'
         ? stage7Sections(r)

@@ -520,7 +520,13 @@ export const MISSION_REWARDS: Readonly<
   'story.stage7.hidden-ledger': [
     { id: 'emblem.three-keys', rank: 'A', kind: 'emblem', unbroken: true },
     { id: 'title.guardian-of-the-record', rank: 'S', kind: 'title', unbroken: true },
-    { id: 'title.witness-to-the-truth', rank: 'clear', kind: 'title', unbroken: true, ultimate: true },
+    {
+      id: 'title.witness-to-the-truth',
+      rank: 'clear',
+      kind: 'title',
+      unbroken: true,
+      ultimate: true,
+    },
   ],
   // M34d (Medicine Road §19, plan decision 7): the Six-Case Convoy emblem at the first A, the
   // Clinic Route Patrol fact (the Wardrobe "Coming soon" colourway preview) at the first S, and
