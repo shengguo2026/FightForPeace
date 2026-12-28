@@ -71,7 +71,12 @@ test('the solar yard: the jammer stands unless the Lab denied the preparation', 
   await page.getByTestId('s6-yard').uncheck();
   await page.evaluate(() => window.__ffp!.startArena('lab-m36-solar', 'medium'));
   await page.waitForFunction(() => window.__ffp!.m36()?.jammer === false);
-  await page.getByTestId('s6-yard').check();
+  // The Lab panel redraws while the room starts; in Firefox a click can land on the old box
+  // (red on main 9e3903f too), so the box is ticked again until it stays ticked.
+  await expect(async () => {
+    await page.getByTestId('s6-yard').check({ timeout: 2_000 });
+    await expect(page.getByTestId('s6-yard')).toBeChecked();
+  }).toPass({ timeout: 20_000 });
 });
 
 test('every hero fires, walks with and throws the compact automatic', async ({
