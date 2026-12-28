@@ -271,6 +271,21 @@ export class M39View {
       }
       this.words.put(x, z - 330, t('speaker.tomas'), 16, '#ffffff');
       this.words.put(x, z - 308, t(`m39b.tomas.${tm.step}` as TextId), 14, '#cfe0ff');
+      // Playtest M39b (Guo 2026-12-28): the Council custody officer who takes the annex (spec
+      // §4: Tomas enters documented custody), facing Tomas at the counter, then walking him out
+      // at his side. The Stage 5 officer's sheets (npc.s7-custody*), drawn from Tomas's place.
+      const walking = tm.step === TomasStep.Escort;
+      const ox = walking ? x + 110 : x + 180;
+      const oz = walking ? z + 24 : z;
+      const officer = walking
+        ? this.place(6, 'npc.s7-custody.walk', Math.floor(frame / 8) % 6, ox, oz)
+        : this.place(6, 'npc.s7-custody', 5, ox, oz, true);
+      if (officer) used.add(6);
+      else {
+        this.g.fillStyle(0x4b5a44, 1);
+        this.g.fillRect(ox - 24, oz - 280, 48, 280);
+      }
+      this.words.put(ox, oz - 320, t('m39b.officer'), 14, '#cfe0ff');
     }
     // --- the crew's marked warnings ---------------------------------------------------------
     for (const f of bodies) {

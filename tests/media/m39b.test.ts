@@ -50,6 +50,16 @@ describe('M39b art', () => {
     expect(Math.abs(drawn(assets['npc.tomas-s7.handover']!, 1) - 296)).toBeLessThan(4);
   });
 
+  test("the Council custody officer who takes Tomas's annex (playtest M39b)", () => {
+    // The Stage 5 officer's own pictures, loaded with the Stage 7 rooms.
+    expect(assets['npc.s7-custody']!.url).toBe(assets['npc.rw-council']!.url);
+    expect(assets['npc.s7-custody.walk']!.url).toBe(assets['npc.rw-officer.walk']!.url);
+    expect(Math.abs(drawn(assets['npc.s7-custody']!, 5) - 296)).toBeLessThan(8);
+    expect(Math.abs(median(assets['npc.s7-custody.walk']!) - 296)).toBeLessThan(6);
+    expect(familyOf('npc.s7-custody')).toBe('s7');
+    expect(familyOf('npc.s7-custody.walk')).toBe('s7');
+  });
+
   test("Wenshou's actions and states at the drive loop's scale; the vehicles at the bike's", () => {
     const drive = assets['robot.wenshou.drive']!.sheet!.scale;
     for (const k of ['robot.wenshou.actions', 'robot.wenshou.states'])

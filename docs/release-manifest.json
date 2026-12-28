@@ -5,7 +5,7 @@
   "stateFormat": 19,
   "netProtocol": 4,
   "rulesHash": 1688093563,
-  "contentHash": 2277006515,
+  "contentHash": 102166251,
   "cheatRegistryHash": 1593653293,
   "goldenReplays": {
     "academy-courses": 1542080906,
@@ -2464,6 +2464,8 @@
     "npc.s7-archivist.walk": "npcs/NPC-S7-ARCHIVIST-WALK.png",
     "npc.s7-auditor.walk": "npcs/NPC-S7-AUDITOR-WALK.png",
     "npc.s7-clerk.walk": "npcs/NPC-S7-CLERK-WALK.png",
+    "npc.s7-custody": "npcs/NPC-RW-COUNCIL.png",
+    "npc.s7-custody.walk": "npcs/NPC-RW-OFFICER-WALK.png",
     "npc.s7-dispatch.walk": "npcs/NPC-S7-DISPATCH-WALK.png",
     "npc.s7-forumsec.sheet": "npcs/NPC-S7-FORUMSEC.png",
     "npc.s7-forumsec.walk": "npcs/NPC-S7-FORUMSEC-WALK.png",

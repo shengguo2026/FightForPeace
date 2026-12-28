@@ -35,7 +35,7 @@ import {
   WenshouMode,
   WitnessMode,
 } from '../src/shared/m39state';
-import { HL, WENSHOU_COVER_ID, hlRole } from '../src/shared/m39';
+import { HL, WENSHOU_COVER_ID, hlRole, recordInReach } from '../src/shared/m39';
 import { restoreWorld, snapshotWorld } from '../src/net/snapshot';
 import { RULES_VERSION } from '../src/replay';
 
@@ -218,6 +218,17 @@ describe('The evidence ladder', () => {
     expect(v.m39!.hold[0]!.kind).toBe(HlHold.None);
     idle(v, HL.stabilize);
     expect(ledger(v, 'ledger.acquisition').state).toBe(HlLedgerState.Identified);
+  });
+
+  test('a record is solid, and a hero against it can still work it (playtest M39b)', () => {
+    const w = lab('lab-m39-ledger');
+    park(w);
+    put(w, 0, 1400, 760);
+    for (let i = 0; i < 120; i += 1) frame(w, { ...IDLE, moveX: 1 });
+    expect(heroOf(w, 0)!.x).toBeLessThan(fx(1700 - 50));
+    expect(recordInReach(w, heroOf(w, 0)!)).toBe(0);
+    hold(w, HL.search);
+    expect(ledger(w, 'ledger.acquisition').state).toBe(HlLedgerState.Identified);
   });
 
   test('the warned erasure: an interrupt returns the record; a completion lowers integrity', () => {

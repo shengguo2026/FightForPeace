@@ -280,26 +280,40 @@ export function stepM39(world: World): void {
 /** Wenshou's footprint (half width and half depth, px): bodies walk round him, not through. */
 const WENSHOU_HALF_W = 90;
 const WENSHOU_HALF_D = 22;
+/**
+ * A record's footprint (half width and half depth, px). Kept inside Interact's reach (HL.reachX
+ * less a body's half width), so a hero standing against a record can still work it.
+ */
+const RECORD_HALF_W = 50;
+const RECORD_HALF_D = 16;
+
+/** Pushes a standing body out of a footprint centred on (x, z), along the shorter way. */
+function pushFrom(f: Fighter, x: number, z: number, halfW: number, halfD: number): void {
+  const hw = BODY_HALF_W + fx(halfW);
+  const hd = BODY_HALF_D + fx(halfD);
+  const dx = f.x - x;
+  const dz = f.z - z;
+  const px = hw - Math.abs(dx);
+  const pz = hd - Math.abs(dz);
+  if (px <= 0 || pz <= 0) return;
+  // A body met at the side stops there; one deep inside (Wenshou drove onto it) steps to the front.
+  if (px < pz * 2) f.x += dx >= 0 ? px : -px;
+  else f.z += dz >= 0 ? pz : -pz;
+}
 
 /**
- * Playtest M39b: Wenshou is solid. After movement, a standing body inside his footprint is
- * pushed out along the shorter way (his cover body stays with him).
+ * Playtest M39b (Guo 2026-12-28): Wenshou and the records are solid. After movement, a standing
+ * body inside one's footprint is pushed out (Wenshou's cover body stays with him).
  */
 export function m39Collide(world: World): void {
-  const w = world.m39?.wenshou;
-  if (!w) return;
-  const hw = BODY_HALF_W + fx(WENSHOU_HALF_W);
-  const hd = BODY_HALF_D + fx(WENSHOU_HALF_D);
+  const s = world.m39;
+  const v = hiddenOf(world);
+  if (!s || !v) return;
+  const w = s.wenshou;
   for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
     if (f.id === WENSHOU_COVER_ID || f.y > 0) continue;
-    const dx = f.x - w.x;
-    const dz = f.z - w.z;
-    const px = hw - Math.abs(dx);
-    const pz = hd - Math.abs(dz);
-    if (px <= 0 || pz <= 0) continue;
-    // A body met at his side stops there; one deep inside (he drove onto it) steps to the front.
-    if (px < pz * 2) f.x += dx >= 0 ? px : -px;
-    else f.z += dz >= 0 ? pz : -pz;
+    for (const r of v.records) pushFrom(f, fx(r.x), fx(r.z), RECORD_HALF_W, RECORD_HALF_D);
+    if (w) pushFrom(f, w.x, w.z, WENSHOU_HALF_W, WENSHOU_HALF_D);
   }
 }
 

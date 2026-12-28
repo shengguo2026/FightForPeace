@@ -4557,3 +4557,8 @@ Keys (keyboard player 1): move **W A S D**, Interact is the Grab key **J** (tap 
 17. **Review and stabilize:** in *The Three Records*, beside the Operations Register (yellow ring) tap **J** to open *Safe review*, then tap **J** again: the green bar fills by itself; one more hold of **J** secures it (green ring). Same for the Acquisition Ledger and the Strategy Memorandum.
 18. **Wenshou is solid:** in the *Wenshou* room walk into Wenshou from either side: your hero stops against him instead of walking through.
 19. **Control Baton:** in *Property, Pickups and Provisions* the baton on the floor is as long as a forearm, not a hero. Pick it up with **J** and press **T**: your hero swings the baton and the hits land; its low and jumping attacks swing it too.
+
+#### Playtest fixes, round 2 (Guo, 2026-12-28)
+
+20. **Solid records:** in *The Acquisition Ledger* and *The Three Records* walk into each record (cabinet, terminal, folio stand) from left, right and front: your hero stops against it and "Interact: search / review / secure" still shows, so **J** still works from there.
+21. **Who takes the annex:** in *Tomas's Handover* a *Council custody officer* with a tablet stands facing Tomas at the counter. Walk toward them: Tomas holds the annex out to the officer, signs, and the officer walks him out to the right at his side (documented custody, no restraints).
