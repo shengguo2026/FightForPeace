@@ -9,6 +9,7 @@ import {
   HlHold,
   HlJob,
   HlLedgerState,
+  HlGroupState,
   HlRobotState,
   M39Event,
   type M39State,
@@ -292,6 +293,43 @@ export class M39View {
     return true;
   }
 
+  /**
+   * M39e playtest (Guo 2026-12-28: "I defeated all enemies but cannot enter the next
+   * encounter"): once the room's fight is over, a waiting witness group's route control says
+   * what to do there, and a control or an unsecured record off screen gets an arrow at the
+   * screen edge pointing back to it (lesson AP5).
+   */
+  private todo(m: M39Snapshot, bodies: readonly Fighter[], frame: number): void {
+    const s = m.state;
+    const v = m.room;
+    if (bodies.some((b) => b.team === 'enemy' && !b.ko && b.health > 0)) return;
+    const blink = Math.floor(frame / 20) % 2 === 0;
+    const targets: { x: number; text: string }[] = [];
+    v.groups.forEach((g) => {
+      if (s.record.groups[g.group]!.state !== HlGroupState.Sheltered) return;
+      this.words.put(
+        g.control.x,
+        g.control.z - 400,
+        t('m39e.todo.route' as TextId),
+        17,
+        blink ? '#ffe7a3' : '#ffd27a',
+      );
+      targets.push({ x: g.control.x, text: t('m39e.todo.routeArrow' as TextId) });
+    });
+    v.records.forEach((r) => {
+      if (s.record.ledgers[r.ledger]!.state >= HlLedgerState.Secured) return;
+      targets.push({ x: r.x, text: t('m39e.todo.recordArrow' as TextId) });
+    });
+    const view = this.scene.cameras.main.worldView;
+    const left = [...new Set(targets.filter((x) => x.x < view.x + 60).map((x) => x.text))];
+    const right = [...new Set(targets.filter((x) => x.x > view.right - 60).map((x) => x.text))];
+    // Centred under the objective line, clear of the hero panels and the record strip.
+    const cx = Math.round(view.width / 2);
+    [...left.map((x) => `◀ ${x}`), ...right.map((x) => `${x} ▶`)].forEach((text, k) =>
+      this.hud.put(cx, 108 + k * 36, text, 26, blink ? '#ffe7a3' : '#ffd27a'),
+    );
+  }
+
   draw(m: M39Snapshot, bodies: readonly Fighter[], frame: number, width: number): void {
     this.g.clear();
     this.card.clear();
@@ -325,10 +363,7 @@ export class M39View {
     v.groups.forEach((g, i) => {
       const id = 40 + i;
       const rec = s.record.groups[g.group]!;
-      put(
-        id,
-        this.place(id, 'prop.s7-consult', 5, g.control.x, g.control.z - 60, false, 0.6, true),
-      );
+      put(id, this.place(id, 'prop.s7-consult', 5, g.control.x, g.control.z - 60, false, 1, true));
       // The route the group will take, dotted on the floor.
       const w = s.witnesses[i];
       if (w && w.mode !== WitnessMode.Safe) {
@@ -381,6 +416,8 @@ export class M39View {
         w.mode === WitnessMode.Safe ? '#a8f0b0' : rec.actions > 0 ? '#ffd27a' : '#e8dcc0',
       );
     });
+    // --- M39e playtest (Guo 2026-12-28): what still holds the exit, and where it is ---------
+    this.todo(m, bodies, frame);
     // --- Wenshou ---------------------------------------------------------------------------
     if (v.wenshou && s.wenshou) this.wenshou(m, frame, put);
     // --- Tomas -------------------------------------------------------------------------------
