@@ -400,6 +400,10 @@ CELL_FIX: dict[str, list[float]] = {
     "enemy.cntrcpt.sheet.hit": [1.0, 1.0, 0.975, 0.834, 0.824, 1.0],
     "enemy.credcourier.sheet.hit": [1.0, 1.0, 0.83, 0.857, 0.852, 1.0],
     "npc.s7-witness.states": [0.719, 1, 1, 1, 1, 1],
+    # M39d (AW6): Silas Kern's kneeling (HIT 3, 4) and seated custody cells (CUSTODY 0-2) fitted to
+    # 0.72 and 0.58 of his standing height by tools/art/import_stage7_m39d.py's measurement.
+    "enemy.silas.sheet.hit": [1.0, 1.0, 1.0, 0.87, 0.962, 1.0],
+    "enemy.silas.sheet.custody": [0.744, 0.756, 0.741, 1.0, 1.0, 1.0],
 }
 
 

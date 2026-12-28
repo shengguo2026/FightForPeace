@@ -100,6 +100,24 @@ import {
   stepLifts,
   updateReserves,
 } from './m39c';
+import {
+  completeNodeJob,
+  m39dHooks,
+  m39dWaveHeld,
+  newM39d,
+  nodeForJob,
+  nodeInReach,
+  nodeJobValid,
+  nodeSpot,
+  nodeTell,
+  pausePurge,
+  revealing,
+  stepM39d,
+  stepNodeHold,
+  stopNodeJob,
+  unpausePurge,
+  usesM39d,
+} from './m39d';
 
 /** M39b candidates (frames at 60 Hz, px). Combat Lab numbers; M39e may move them to data. */
 export const HL = {
@@ -210,6 +228,8 @@ export function hlPreset(v: HiddenRoomDef): HlRecord {
   }
   for (const p of v.preset.groups)
     for (let i = 0; i < p.actions; i += 1) put({ kind: 'route-action', group: p.group }, 'grabber');
+  // M39d: a Silas room starts after the reveal (the loader checks the three are secured).
+  if (v.preset.authenticated) put({ kind: 'authenticate' }, 'canon');
   return w.m39!.record;
 }
 
@@ -248,6 +268,8 @@ export function setupM39(world: World, record?: HlRecord): void {
   world.m39 = s;
   // M39c: the formation, Forum security, the freight floor and the Strategy Index.
   s.c = newM39c(world, v);
+  // M39d: the nodes, the reveal and Silas.
+  if (usesM39d(v)) s.d = newM39d(world, v, s.record);
   placeFloor(world, s, v);
   placeM39c(world, s, v);
 }
@@ -304,6 +326,7 @@ export function stepM39(world: World): void {
   offerJobs(world, s, v);
   stepWenshou(world, s, v);
   stepTomas(world, s, v);
+  if (s.d) stepM39d(world);
 }
 
 /** Wenshou's footprint (half width and half depth, px): bodies walk round him, not through. */
@@ -492,6 +515,9 @@ export function m39Interact(world: World, f: Fighter): boolean {
     if (kind === HlHold.None) return false;
     return begin(kind, r, fx(rec.x));
   }
+  // M39d: an authentication node's stand (the three records Secured).
+  const n = nodeInReach(world, f, HL.reachX, HL.reachZ);
+  if (n >= 0) return begin(HlHold.Node, n, fx(v.nodes!.stands[n]!.x));
   const g = v.groups.findIndex((x) => near(f, x.control.x, x.control.z));
   if (g >= 0) {
     const def = v.groups[g]!;
@@ -555,6 +581,7 @@ export function m39Hint(world: World, f: Fighter): number {
   if (!s || !v || f.team !== 'hero' || f.ko) return HlHold.None;
   const r = recordInReach(world, f);
   if (r >= 0) return recordHold(s.record.ledgers[v.records[r]!.ledger]!.state);
+  if (nodeInReach(world, f, HL.reachX, HL.reachZ) >= 0) return HlHold.Node;
   const g = v.groups.findIndex((x) => near(f, x.control.x, x.control.z));
   if (g >= 0)
     return s.record.groups[v.groups[g]!.group]!.state === HlGroupState.Sheltered
@@ -632,6 +659,11 @@ export function stepM39Hold(world: World, f: Fighter, input: FrameInput): void {
   // on the review used to end it at once and reopen the review); Guard or a move still stops it.
   if (h.kind === HlHold.Stabilize ? cancel : !held) return stopHold(world, f);
   h.progress += 1;
+  // M39d: the node's progress is the node's (kept between holds, reset by the crew).
+  if (h.kind === HlHold.Node) {
+    if (stepNodeHold(world, h.target)) stopHold(world, f);
+    return;
+  }
   if (h.kind >= HlHold.Handshake) return stepCHold(world, s, v, f, h);
   if (h.kind === HlHold.Authorize) {
     const g = v.groups[h.target]!;
@@ -792,10 +824,12 @@ export function hlProtected(world: World): boolean {
   const s = world.m39;
   if (!s) return false;
   if (world.m33 && restraining(world)) return true;
+  // M39d: the reveal holds everything hostile.
+  if (revealing(world)) return true;
   return s.hold.some((h) => h.kind === HlHold.Review);
 }
 
-const PRESSURE: readonly number[] = [HlJob.Erasure, HlJob.Route, HlJob.Corrupt];
+const PRESSURE: readonly number[] = [HlJob.Erasure, HlJob.Route, HlJob.Corrupt, HlJob.Node];
 const SPECIAL: readonly number[] = [
   HlJob.Accelerate,
   HlJob.Suppress,
@@ -836,6 +870,8 @@ export function jobTell(v: HiddenRoomDef, j: HlJobRec): number {
       return HL_C.commandTell;
     case HlJob.Corrupt:
       return v.index?.tell ?? 1;
+    case HlJob.Node:
+      return v.nodes?.tell ?? 1;
     default:
       return HL.suppressTell;
   }
@@ -855,6 +891,7 @@ function stopJob(world: World, s: M39State, v: HiddenRoomDef, j: HlJobRec): void
     s.c.commanded.push(j.actor);
   else if (j.kind === HlJob.Corrupt && s.c?.index)
     s.c.index.corruptAt = world.frame + HL_C.corruptRetry;
+  else if (j.kind === HlJob.Node) stopNodeJob(world, j);
   m39Log(world, M39Event.JobStopped, j.kind, j.actor);
 }
 
@@ -876,7 +913,8 @@ function stepJobs(world: World, s: M39State, v: HiddenRoomDef): void {
     if (
       (j.kind === HlJob.Freight && freightPaused(s, j.target)) ||
       (j.kind === HlJob.Barrier && s.c!.barriers[j.target]!.changed) ||
-      (j.kind === HlJob.Corrupt && (s.c!.index!.done || s.c!.index!.manual))
+      (j.kind === HlJob.Corrupt && (s.c!.index!.done || s.c!.index!.manual)) ||
+      (j.kind === HlJob.Node && !nodeJobValid(world, j))
     ) {
       m39Log(world, M39Event.JobStopped, j.kind, j.actor);
       return false;
@@ -918,7 +956,10 @@ function stepJobs(world: World, s: M39State, v: HiddenRoomDef): void {
       s.jobs = s.jobs.filter((x) => x !== j);
       if (writeHl(world, { kind: 'robot-suppress', robot: v.wenshou!.robot }, hlRole(f)) === null)
         endEffect(world, s);
-    } else if (j.kind >= HlJob.Freight && j.progress >= jobTell(v, j)) {
+    } else if (j.kind === HlJob.Node && j.progress >= nodeTell(world)) {
+      s.jobs = s.jobs.filter((x) => x !== j);
+      completeNodeJob(world, j, hlRole(f));
+    } else if (j.kind >= HlJob.Freight && j.kind <= HlJob.Corrupt && j.progress >= jobTell(v, j)) {
       s.jobs = s.jobs.filter((x) => x !== j);
       completeCJob(world, s, v, j);
     }
@@ -965,6 +1006,25 @@ function nearest(world: World, role: string, x: number, z: number): Fighter | un
       bd = d;
       best = f;
     }
+  }
+  return best;
+}
+
+/** M39d: the roles the record lets reset a node (`node-incident`). */
+const NODE_ROLES: readonly string[] = HIDDEN_LEDGER.authority['node-incident'] ?? [];
+
+function nearestOf(
+  world: World,
+  roles: readonly string[],
+  x: number,
+  z: number,
+): Fighter | undefined {
+  let best: Fighter | undefined;
+  for (const r of roles) {
+    const f = nearest(world, r, x, z);
+    if (!f) continue;
+    const d = (g: Fighter) => Math.abs(g.x - fx(x)) + Math.abs(g.z - fx(z));
+    if (!best || d(f) < d(best) || (d(f) === d(best) && f.id < best.id)) best = f;
   }
   return best;
 }
@@ -1018,6 +1078,16 @@ function offerJobs(world: World, s: M39State, v: HiddenRoomDef): void {
       addJob(world, s, f, HlJob.Route, i);
       offered = true;
     });
+    // M39d: the warned reset of an authentication node in progress (§7.9).
+    const node = offered ? -1 : nodeForJob(world);
+    if (node >= 0) {
+      const p = v.nodes!.stands[node]!;
+      const f = nearestOf(world, NODE_ROLES, p.x, p.z);
+      if (f) {
+        addJob(world, s, f, HlJob.Node, node);
+        offered = true;
+      }
+    }
     // M39c: the warned corruption of the Strategy Index handshake (§7.7).
     const ix = s.c?.index;
     if (!offered && v.index && ix && !ix.done && !ix.manual && world.frame >= ix.corruptAt) {
@@ -1120,6 +1190,8 @@ function spotOf(world: World, s: M39State, v: HiddenRoomDef, j: HlJobRec, f: Fig
       const p = v.index!.corrupt;
       return { x: fx(p.x), z: fx(p.z), face: fx(v.index!.panel.x) };
     }
+    case HlJob.Node:
+      return nodeSpot(world, j, f);
     default: {
       const w = s.wenshou!;
       const side = f.x >= w.x ? 1 : -1;
@@ -1191,6 +1263,7 @@ function endEffect(world: World, s: M39State): void {
   const w = s.wenshou!;
   dropCover(world, s);
   for (const j of s.jobs) j.paused = false;
+  unpausePurge(world);
   w.paused = 0;
   s.delayUntil = 0;
   w.mode = WenshouMode.Return;
@@ -1280,6 +1353,10 @@ function stepWenshou(world: World, s: M39State, v: HiddenRoomDef): void {
           best.paused = true;
           w.paused = best.actor;
           m39Log(world, M39Event.Paused, best.kind, best.actor);
+        } else if (s.d && pausePurge(world)) {
+          // M39d (§8): during Silas it pauses the working Last Redaction step instead.
+          w.paused = s.d.silas.id;
+          m39Log(world, M39Event.Paused, 0, s.d.silas.id);
         }
       }
       if (world.frame - w.since < effectFrames(effect)) return;
@@ -1300,8 +1377,14 @@ function stepWenshou(world: World, s: M39State, v: HiddenRoomDef): void {
 
 /** M39b: Reserve Delay holds the next wave back (it never deletes it). */
 export function m39WaveHeld(world: World): boolean {
-  return !!world.m39 && world.frame < world.m39.delayUntil;
+  if (!world.m39) return false;
+  // M39d: the Silas wave waits for the three keys and the reveal.
+  return world.frame < world.m39.delayUntil || m39dWaveHeld(world);
 }
+
+m39dHooks.endEffect = (world) => {
+  if (world.m39?.wenshou?.mode === WenshouMode.Active) endEffect(world, world.m39);
+};
 
 // --- Tomas's handover (§12) --------------------------------------------------------------------
 

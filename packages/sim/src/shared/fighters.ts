@@ -12,6 +12,7 @@ import { PassPhase, SharedEvent, extOf, sharedLog } from './state';
 import { cycleOwed } from './m34gang';
 import { dismounted, mountRider, riderStruck } from './riders';
 import { LiftPhase } from './m37state';
+import { PurgeMode } from './m39state';
 
 /** Push of a gear block (fixed point per frame). */
 const GEAR_PUSH = fx(4);
@@ -245,5 +246,7 @@ export function phaseHeld(world: World, t: Fighter): boolean {
   if (ph.require === 'gear') return !gearBroken(t);
   // M37c: Ivo's *The Last Cable* holds until the lift attempt is resolved (§18.3).
   if (ph.require === 'lift') return world.m37?.ivo?.lift !== LiftPhase.Done;
+  // M39d: Silas's *Last Redaction* holds until the purge sequence is resolved (§11).
+  if (ph.require === 'purge') return world.m39?.d?.silas.purge !== PurgeMode.Done;
   return !dismounted(t);
 }

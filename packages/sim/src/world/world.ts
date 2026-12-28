@@ -51,6 +51,7 @@ import { encodeRbRecord, encodeRbRoute } from '../stage/rbroute';
 import { encodeRunStage6 } from '../objectives/s6ledger';
 import { encodeS6Route } from '../stage/s6route';
 import { stepObjectives } from '../objectives/results';
+import type { HlRecord } from '../objectives/hlledger';
 import { setupSharedScenery } from '../shared/scenery';
 import { sharedHits, stepShared } from '../shared/step';
 import { installEnemyFactory, stepBoss } from '../enemies/boss';
@@ -198,6 +199,11 @@ export interface WorldOptions {
    * from it (exact Stability, a lost bike stays lost). Replays carry it as a world option.
    */
   bikes?: readonly BikeRec[];
+  /**
+   * M39d (Stage 7 §8, §15): the Hidden Ledger record carried into the room (a restart of
+   * Silas's fight from its pre-boss anchor); used only by a room with a `hidden` part.
+   */
+  hlRecord?: HlRecord;
   /** M9: a stage id (STAGES); the world becomes a run through that stage's beats. */
   stage?: string;
   /** M9: practice from this beat (0 = the stage start). */
@@ -518,7 +524,7 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
       placeItems(world, mill);
       setupSharedScenery(world, mill);
     }
-    setupArena(world);
+    setupArena(world, options.hlRecord);
     if (options.carried) ensureM32(world).carried = { ...options.carried };
     if (options.ledger && world.m33) world.m33.ledger = [...options.ledger];
     if (options.holdForm !== undefined && world.m34) world.m34.form = options.holdForm;

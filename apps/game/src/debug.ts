@@ -542,6 +542,13 @@ export function installDebugHook(
       session.revealHold = true;
       session.onReveal?.();
     },
+    silasDamage: (amount, breakShield) => {
+      const b = session.world.encounter?.boss;
+      const f = b ? session.world.bodies.find((x) => x.id === b.id) : undefined;
+      if (!f || !session.world.m39?.d) return;
+      if (breakShield && f.ext?.gear) f.ext.gear[0] = 0;
+      if (amount > 0) dealDamage(session.world, f, amount);
+    },
     brandtDamage: (amount) => {
       const b = session.world.encounter?.boss;
       const f = b ? session.world.bodies.find((x) => x.id === b.id) : undefined;
@@ -659,6 +666,27 @@ export function installDebugHook(
               barriers: s.c.barriers.map((b) => b.up),
               index: s.c.index
                 ? { progress: s.c.index.progress, manual: s.c.index.manual, done: s.c.index.done }
+                : null,
+            }
+          : null,
+        d: s.d
+          ? {
+              nodes: s.d.nodes.map((n) => ({ progress: n.progress, done: n.done })),
+              incidents: r.nodeIncidents,
+              revealAt: s.d.revealAt,
+              phase: session.world.encounter?.boss?.phase ?? -1,
+              purge: s.d.silas.purge,
+              purgeSteps: r.purge,
+              lanes: s.d.silas.lanes.length,
+              suppress: s.d.silas.suppress,
+              captured: s.d.silas.captured,
+              isolated: s.d.silas.isolated,
+              at: (() => {
+                const f = session.world.bodies.find((b) => b.id === s.d!.silas.id);
+                return f ? { x: f.x / 256, z: f.z / 256 } : null;
+              })(),
+              statement: s.d.statement
+                ? { step: s.d.statement.step, line: s.d.statement.line }
                 : null,
             }
           : null,

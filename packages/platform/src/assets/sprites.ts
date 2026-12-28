@@ -1505,6 +1505,27 @@ const ENEMY_POSES: Record<
     'ivo-low-kick': { sheet: 'final', cells: [[0, 3], 3, [3, 0]] },
     'ivo-shoulder': { sheet: 'final', cells: [[0, 4], 4, [4, 0]] },
   },
+  // M39d Silas Kern. SHIELD-A: 0 shield push, 1 low baton flick, 2 baton level, 3 shield edge,
+  // 4 step back behind the shield, 5 long lean; SHIELD-B: 0 open-hand grab, 1 hip-turn throw,
+  // 2 low sweep, 3 pivot behind the shield, 4 jump with the baton raised, 5 landing; EMITTERS 4
+  // the baton flick at the waist (no panel); CLOSEDFILE: 0 baton strike, 1 kick, 2 boxer guard,
+  // 3 straight punch, 4 two-hand grab, 5 tired step. Without the panel (Suppression Geometry on)
+  // the grab and sweep are drawn by `silas()` from CLOSEDFILE.
+  silas: {
+    'silas-shield-push': { sheet: 'shield-a', cells: [[4, 0], 0, [0, 4]] },
+    'silas-baton-flick': { sheet: 'shield-a', cells: [[4, 1], 1, [1, 4]] },
+    'silas-baton-level': { sheet: 'shield-a', cells: [[4, 2], 2, [2, 4]] },
+    'silas-shield-edge': { sheet: 'shield-a', cells: [[4, 3], 3, [3, 4]] },
+    'silas-long-lean': { sheet: 'shield-a', cells: [[4, 5], 5, [5, 4]] },
+    'silas-grab-throw': { sheet: 'shield-b', cells: [[3, 0], 1, [1, 5]] },
+    'silas-low-sweep': { sheet: 'shield-b', cells: [[3, 2], 2, [2, 3]] },
+    'silas-jump-strike': { sheet: 'shield-b', cells: [4, 4, [4, 5]] },
+    'silas-flick': { sheet: 'emitters', cells: [[5, 4], 4, [4, 5]] },
+    'silas-cf-baton': { sheet: 'closedfile', cells: [[2, 0], 0, [0, 2]] },
+    'silas-cf-kick': { sheet: 'closedfile', cells: [[2, 1], 1, [1, 2]] },
+    'silas-cf-punch': { sheet: 'closedfile', cells: [[2, 3], 3, [3, 2]] },
+    'silas-cf-grab': { sheet: 'closedfile', cells: [[2, 4], 4, [4, 2]] },
+  },
   // M38c the pass racket (ATTACK sheets; cell 5 the open palm or the empty hands).
   // Pass Tout: 0 shove, 1 forearm, 2 grab, 3 pulling throw, 4 stamp, 5 open palm demand.
   passtout: {
@@ -1751,6 +1772,8 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   caserigger: { sheet: 'idle', idle: [0, 1], walk: [0] },
   forger: { sheet: 'idle', idle: [0, 1], walk: [0] },
   ivo: { sheet: 'idle', idle: [0, 1, 0, 3], walk: [0] },
+  // M39d: Silas Kern with the panel up (IDLE); the rest is `silas()`.
+  silas: { sheet: 'idle', idle: [0, 1, 0, 3], walk: [0] },
   // M38c: the pass racket and Ren Qiao (separate WALK and FLEE cycles; the Crate Lifter waits
   // crouched, IDLE 0).
   passtout: { sheet: 'idle', idle: [0, 1], walk: [0] },
@@ -1912,6 +1935,13 @@ export interface M38PoseView {
 export interface M39PoseView {
   jobs: ReadonlyMap<number, { kind: number; working: boolean; share: number }>;
   empty: ReadonlySet<number>;
+  /**
+   * M39d: Silas Kern's fight (null outside it): his Last Redaction (PurgeMode 0 none, 1 walking
+   * to the console, 2 working a step, 3 resolved) and its step (0 seal, 1 divert, 2 purge), his
+   * raised hand against Wenshou (1 working), whether a lane is warned, and whether he stopped the
+   * sequence in a stagger (the frame it was stopped, -1 never).
+   */
+  silas?: { purge: number; step: number; suppress: number; warned: boolean; stoppedAt: number };
 }
 
 /** M39c: the Stage 7 cleanup crew (HIT 0 hit, 1 body hit, 2 down, 3 surrender, 4 seated, 5 bound). */
@@ -3395,6 +3425,105 @@ export class SpritePicker {
   }
 
   /**
+   * M39d: Silas Kern where custody, his phase, the panel, Last Redaction or his raised hand decides
+   * the pose. SHIELD-BREAK through the shift out of Controlled Access (0 lit, 1 dark, 2 folded,
+   * 3 arm shaken, 4 baton guard, 5 ready without the panel); EMITTERS 2 the forearm button as a
+   * lane is warned, 3 the flat raised hand; REDACTION 0 the key, 1 the lever, 2 the button, 3 the
+   * stopped stagger, 4 recovering; GUARD 0 behind the panel, 1 panel snapped forward, 2 counter
+   * push, 3 forearm guard, 4 the arms-wide burst, 5 recovery; HIT 0 head, 1 body, 2 down, 3 one
+   * knee, 4 the disarm (kneeling, the baton slid ahead), 5 hands raised; CUSTODY 0 seated,
+   * 1 wrists held out, 2 strapped, 3 standing bound, 4 answering, 5 ready to be led; WALK with the
+   * panel, WALK-CLOSED without, CUSTODY-WALK. Undefined lets ENEMY_POSES decide.
+   */
+  private silas(
+    f: Fighter,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+    boss?: BossView,
+  ): SpriteFrame | null | undefined {
+    const moving = f.state === MoveState.Walk;
+    const c = this.m33?.custody.get(f.id);
+    if (c) {
+      const walk = this.has('enemy.silas.sheet.custody-walk');
+      switch (c.state) {
+        case CustodyState.ResolveBroken:
+        case CustodyState.ControlledIncapacitation:
+          return s('hit', 4);
+        case CustodyState.RestraintProtected:
+          return s('custody', c.age < CUSTODY.restraint / 2 ? 1 : 2);
+        case CustodyState.Assessment:
+          return s('custody', c.age / CUSTODY.assessment < 0.5 ? 2 : 0);
+        case CustodyState.DocumentedCustody:
+          return s('custody', c.age < 60 ? 3 : 4);
+        case CustodyState.HandedOff:
+          return moving && walk ? s('custody-walk', loop(walk, frame, 9)) : s('custody', 5);
+        default:
+          return s('custody', 0);
+      }
+    }
+    const part = boss?.phase ?? 0;
+    const panel = part === 0 && (f.ext?.gear?.[0] ?? 1) > 0;
+    const v = this.m39?.silas;
+    if (boss && boss.shift > 0 && part === 0) {
+      const n = Math.floor(((boss.shiftFrames - boss.shift) * 6) / Math.max(1, boss.shiftFrames));
+      return s('shield-break', Math.max(0, Math.min(5, n)));
+    }
+    const down = f.state === MoveState.Launched || f.state === MoveState.Down;
+    if (v && part === 2 && v.stoppedAt >= 0 && f.state === MoveState.Hitstun)
+      return s('redaction', f.stateFrame < 50 ? 3 : 4);
+    if (boss && boss.stagger > 0 && !down) return s('shield-break', 3);
+    if (v && part === 2 && v.purge === 2 && !down) return s('redaction', Math.min(2, v.step));
+    if (v && v.suppress === 1 && !down && f.state !== MoveState.Hitstun) return s('emitters', 3);
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.GuardCrush:
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return s('hit', 3);
+      case MoveState.Surrender:
+        return s('hit', 5);
+      case MoveState.Guard:
+        return s('guard', panel ? 0 : 3);
+      case MoveState.Blockstun:
+        return s('guard', panel ? 1 : 3);
+      case MoveState.Breaker:
+        return s('guard', 4);
+      case MoveState.Counter:
+      case MoveState.CounterMiss:
+        return s('guard', panel ? 2 : 5);
+      case MoveState.Attack: {
+        if (panel) return undefined;
+        const a = f.action >= 0 ? kitOf(f)?.actions[f.action] : undefined;
+        if (a?.id !== 'silas-grab-throw' && a?.id !== 'silas-low-sweep') return undefined;
+        const p = phase(f, a);
+        const hit = a.id === 'silas-grab-throw' ? 4 : 1;
+        return s('closedfile', p === 1 ? hit : 2);
+      }
+      case MoveState.Walk:
+      case MoveState.Flee: {
+        const key = panel ? 'walk' : 'walk-closed';
+        const walk = this.has(`enemy.silas.sheet.${key}`);
+        return walk ? s(key, loop(walk, frame, 9)) : undefined;
+      }
+      case MoveState.Idle:
+      case MoveState.Pickup:
+      case MoveState.PhaseShift:
+        if (panel) return undefined;
+        if (v?.warned && part === 1) return s('emitters', 2);
+        return part >= 3 ? s('closedfile', 2) : s('shield-break', 5);
+      default:
+        return undefined;
+    }
+  }
+
+  /**
    * M36d: Hollis Brandt where his record, custody or the phase decides the pose (the shield
    * sheets in Control the Perimeter, the baton after it); undefined lets ENEMY_POSES decide.
    */
@@ -3776,6 +3905,9 @@ export class SpritePicker {
     if (rr !== undefined) return rr;
     const iv = art === 'ivo' ? this.ivo(f, s, frame, isBoss ? boss : undefined) : undefined;
     if (iv !== undefined) return iv;
+    // M39d: Silas Kern (custody, the panel, the emitters, Last Redaction, Closed File).
+    const sk = art === 'silas' ? this.silas(f, s, frame, isBoss ? boss : undefined) : undefined;
+    if (sk !== undefined) return sk;
     // M36c Stage 6: the crew and the retrieval team (custody, jobs, channels, the shield).
     const s6 = this.stage6(f, art, s, frame);
     if (s6 !== undefined) return s6;

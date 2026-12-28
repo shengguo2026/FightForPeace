@@ -78384,6 +78384,889 @@ export const ENEMY_DATA: readonly HeroDef[] = [
     ],
     "recipes": [],
     "art": "escort"
+  },
+  {
+    "id": "silas",
+    "name": "Silas Kern",
+    "bodyWidth": 70,
+    "tags": [],
+    "actions": [
+      {
+        "id": "silas-shield-push",
+        "name": "Projection Shield Push",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 13,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 25600,
+          "h": 46080,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2816,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 18,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-shield-push"
+      },
+      {
+        "id": "silas-baton-flick",
+        "name": "Low Baton Flick",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 3840,
+          "w": 30720,
+          "y": 0,
+          "h": 20480,
+          "depth": 8704
+        },
+        "hurtbox": "low",
+        "damage": 32,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 22,
+          "push": 768,
+          "lift": 768,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.low.silas-baton-flick"
+      },
+      {
+        "id": "silas-baton-level",
+        "name": "Level Baton Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 11,
+        "active": [
+          4
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 32000,
+          "y": 43520,
+          "h": 25600,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 1280,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-baton-level"
+      },
+      {
+        "id": "silas-shield-edge",
+        "name": "Shield-Edge Press",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 15,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 26880,
+          "y": 48640,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 16,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-shield-edge"
+      },
+      {
+        "id": "silas-long-lean",
+        "name": "Long Baton Lean",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          4
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 7680,
+          "w": 38400,
+          "y": 30720,
+          "h": 28160,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 14,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 16,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-long-lean"
+      },
+      {
+        "id": "silas-grab-throw",
+        "name": "Collar Grab and Hip Turn",
+        "category": "grab",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          3
+        ],
+        "recovery": 28,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 24320,
+          "y": 28160,
+          "h": 40960,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 46,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 2048,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": {
+          "hold": 38,
+          "escapeFrom": 14,
+          "escapeWindow": 12,
+          "restraint": 0
+        },
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 23,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "rescueInterruptible"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.grab.silas-grab-throw"
+      },
+      {
+        "id": "silas-low-sweep",
+        "name": "Low Baton Sweep",
+        "category": "low",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          5
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 2560,
+          "w": 35840,
+          "y": 0,
+          "h": 17920,
+          "depth": 9216
+        },
+        "hurtbox": "low",
+        "damage": 34,
+        "reaction": {
+          "kind": "trip",
+          "hitstun": 24,
+          "push": 768,
+          "lift": 768,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 10,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.low.silas-low-sweep"
+      },
+      {
+        "id": "silas-jump-strike",
+        "name": "Jumping Baton Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 26,
+        "active": [
+          5
+        ],
+        "recovery": 32,
+        "landing": false,
+        "blockstun": 18,
+        "hitbox": {
+          "x": 2560,
+          "w": 33280,
+          "y": 0,
+          "h": 66560,
+          "depth": 9728
+        },
+        "hurtbox": "standing",
+        "damage": 52,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 28,
+          "push": 1792,
+          "lift": 1280,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 16,
+        "damageScaleCost": 14,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 24,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 26,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [
+          {
+            "from": 1,
+            "to": 24,
+            "forward": 768,
+            "depth": 0,
+            "depthFromInput": false,
+            "vy": null
+          }
+        ],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-jump-strike"
+      },
+      {
+        "id": "silas-flick",
+        "name": "Waist Baton Flick",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 10,
+        "active": [
+          3
+        ],
+        "recovery": 16,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 30720,
+          "h": 28160,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 1280,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-flick"
+      },
+      {
+        "id": "silas-cf-baton",
+        "name": "Shoulder Baton Strike",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          4
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 40960,
+          "h": 28160,
+          "depth": 8192
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 1280,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-cf-baton"
+      },
+      {
+        "id": "silas-cf-kick",
+        "name": "Hip Kick",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 12,
+        "hitbox": {
+          "x": 5120,
+          "w": 30720,
+          "y": 17920,
+          "h": 28160,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 10,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-cf-kick"
+      },
+      {
+        "id": "silas-cf-punch",
+        "name": "Straight Punch",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 9,
+        "active": [
+          3
+        ],
+        "recovery": 14,
+        "landing": false,
+        "blockstun": 10,
+        "hitbox": {
+          "x": 5120,
+          "w": 25600,
+          "y": 48640,
+          "h": 23040,
+          "depth": 7680
+        },
+        "hurtbox": "standing",
+        "damage": 28,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 1024,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 8,
+        "damageScaleCost": 12,
+        "starterProration": 0,
+        "juggleCost": 0,
+        "guardCost": 8,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 14,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.standing.silas-cf-punch"
+      },
+      {
+        "id": "silas-cf-grab",
+        "name": "Two-Hand Grab",
+        "category": "grab",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          3
+        ],
+        "recovery": 28,
+        "landing": false,
+        "blockstun": 22,
+        "hitbox": {
+          "x": 5120,
+          "w": 24320,
+          "y": 28160,
+          "h": 40960,
+          "depth": 10240
+        },
+        "hurtbox": "standing",
+        "damage": 44,
+        "reaction": {
+          "kind": "knockdown",
+          "hitstun": 26,
+          "push": 1792,
+          "lift": 1024,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 14,
+        "damageScaleCost": 12,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 10,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": {
+          "hold": 38,
+          "escapeFrom": 14,
+          "escapeWindow": 12,
+          "restraint": 0
+        },
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 22,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "rescueInterruptible"
+        ],
+        "links": [],
+        "pose": "enemy.silas.pose.grab.silas-cf-grab"
+      }
+    ],
+    "recipes": [],
+    "art": "silas"
   }
 ];
 
@@ -95017,6 +95900,380 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "noncombatant": false,
     "custody": "group",
     "boss": null
+  },
+  {
+    "role": "boss",
+    "health": 2600,
+    "walkX": 768,
+    "walkZ": 563,
+    "perception": 0,
+    "ring": 76800,
+    "defense": {
+      "tier": "boss",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": true,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 170,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 0,
+    "weapons": 0,
+    "group": null,
+    "attacks": [],
+    "firearms": false,
+    "shaken": 0,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [
+      {
+        "id": "silas-projection-shield",
+        "name": "Projection Shield",
+        "guard": 300,
+        "benefit": 0,
+        "stagger": 50,
+        "exact": 60
+      }
+    ],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "key",
+    "boss": {
+      "flinchCap": 3,
+      "budgets": {
+        "stun": 70,
+        "juggle": 70
+      },
+      "stagger": {
+        "telegraph": 30,
+        "duration": 300,
+        "reentry": 40
+      },
+      "transition": {
+        "grace": 180,
+        "carryCap": 120,
+        "shift": 100
+      },
+      "share": 40,
+      "surrender": 20,
+      "capture": true,
+      "phases": [
+        {
+          "name": "Controlled Access",
+          "from": 100,
+          "resolve": 280,
+          "look": 1,
+          "weapon": "",
+          "counter": false,
+          "breaker": false,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "silas-baton-level",
+              "threat": 14,
+              "cooldown": 90,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-shield-push",
+              "threat": 16,
+              "cooldown": 110,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-baton-flick",
+              "threat": 16,
+              "cooldown": 140,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-shield-edge",
+              "threat": 16,
+              "cooldown": 150,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-long-lean",
+              "threat": 18,
+              "cooldown": 200,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-grab-throw",
+              "threat": 26,
+              "cooldown": 300,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-jump-strike",
+              "threat": 22,
+              "cooldown": 320,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-baton-level",
+              "threat": 14,
+              "cooldown": 180,
+              "minDifficulty": 2,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 6,
+              "feintDelay": 24
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "gear"
+        },
+        {
+          "name": "Suppression Geometry",
+          "from": 66,
+          "resolve": 300,
+          "look": 2,
+          "weapon": "",
+          "counter": false,
+          "breaker": true,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "silas-flick",
+              "threat": 14,
+              "cooldown": 90,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-cf-baton",
+              "threat": 16,
+              "cooldown": 120,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-low-sweep",
+              "threat": 18,
+              "cooldown": 170,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-cf-kick",
+              "threat": 16,
+              "cooldown": 150,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-grab-throw",
+              "threat": 26,
+              "cooldown": 320,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "none",
+          "breakers": 1
+        },
+        {
+          "name": "Last Redaction",
+          "from": 33,
+          "resolve": 320,
+          "look": 3,
+          "weapon": "",
+          "counter": false,
+          "breaker": false,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "silas-flick",
+              "threat": 14,
+              "cooldown": 120,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "purge"
+        },
+        {
+          "name": "Closed File",
+          "from": 30,
+          "resolve": 340,
+          "look": 4,
+          "weapon": "",
+          "counter": true,
+          "breaker": true,
+          "supports": [],
+          "eliteSupports": [],
+          "coopSupports": null,
+          "device": "",
+          "attacks": [
+            {
+              "action": "silas-cf-baton",
+              "threat": 16,
+              "cooldown": 100,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-cf-punch",
+              "threat": 14,
+              "cooldown": 80,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-cf-kick",
+              "threat": 16,
+              "cooldown": 130,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-low-sweep",
+              "threat": 18,
+              "cooldown": 170,
+              "minDifficulty": 0,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-cf-grab",
+              "threat": 26,
+              "cooldown": 300,
+              "minDifficulty": 1,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 0,
+              "feintDelay": 0
+            },
+            {
+              "action": "silas-cf-punch",
+              "threat": 14,
+              "cooldown": 160,
+              "minDifficulty": 2,
+              "range": 0,
+              "minRange": 0,
+              "when": 0,
+              "feint": 6,
+              "feintDelay": 24
+            }
+          ],
+          "armed": "",
+          "untilDisarmed": false,
+          "summon": "",
+          "scorch": null,
+          "require": "none",
+          "breakers": 2
+        }
+      ]
+    }
   }
 ];
 
@@ -95426,7 +96683,8 @@ export const ENEMY_VARIANTS: Readonly<Record<string, readonly (readonly [string,
   "suppressor": [],
   "cntrcpt": [],
   "credcourier": [],
-  "escort": []
+  "escort": [],
+  "silas": []
 };
 
 export const WEAPON_DATA: readonly WeaponDef[] = [
@@ -161170,7 +162428,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "hidden": {
       "preset": {
         "ledgers": [],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [
         {
@@ -161205,7 +162464,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -161262,7 +162523,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "integrity": 1
           }
         ],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [
         {
@@ -161308,7 +162570,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -161353,7 +162617,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "integrity": 2
           }
         ],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [
         {
@@ -161381,7 +162646,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -161433,7 +162700,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "integrity": 0
           }
         ],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [
         {
@@ -161461,7 +162729,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -161507,7 +162777,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "hidden": {
       "preset": {
         "ledgers": [],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [],
       "erasures": [],
@@ -161566,7 +162837,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -161614,7 +162887,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "group": 2,
             "actions": 2
           }
-        ]
+        ],
+        "authenticated": false
       },
       "records": [],
       "erasures": [],
@@ -161735,7 +163009,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -161813,7 +163089,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "integrity": 0
           }
         ],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [
         {
@@ -161858,7 +163135,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -162062,7 +163341,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "hidden": {
       "preset": {
         "ledgers": [],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [],
       "erasures": [],
@@ -162092,7 +163372,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -162131,7 +163413,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "hidden": {
       "preset": {
         "ledgers": [],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [],
       "erasures": [],
@@ -162151,7 +163434,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -162229,7 +163514,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "integrity": 0
           }
         ],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [
         {
@@ -162267,7 +163553,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "up": true
         }
       ],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -162355,7 +163643,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "hidden": {
       "preset": {
         "ledgers": [],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [],
       "erasures": [],
@@ -162368,7 +163657,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -162414,7 +163705,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "hidden": {
       "preset": {
         "ledgers": [],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [],
       "erasures": [],
@@ -162474,7 +163766,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "lifts": [],
       "carts": [],
       "barriers": [],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -162527,7 +163821,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "hidden": {
       "preset": {
         "ledgers": [],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [],
       "erasures": [],
@@ -162605,7 +163900,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "up": false
         }
       ],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -162651,7 +163948,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "hidden": {
       "preset": {
         "ledgers": [],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [],
       "erasures": [],
@@ -162678,7 +163976,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         },
         "tell": 360,
         "start": 240
-      }
+      },
+      "nodes": null,
+      "silas": null
     }
   },
   {
@@ -162744,7 +164044,8 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             "integrity": 0
           }
         ],
-        "groups": []
+        "groups": [],
+        "authenticated": false
       },
       "records": [
         {
@@ -162782,7 +164083,778 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "up": true
         }
       ],
-      "index": null
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "lab-m39-keys",
+    "name": "M39 Lab: Hold the Three Keys and Silas Kern",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 3300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "silas",
+            "x": 2800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "hidden": {
+      "preset": {
+        "ledgers": [
+          {
+            "ledger": 0,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 1,
+            "state": 4,
+            "integrity": 1
+          },
+          {
+            "ledger": 2,
+            "state": 4,
+            "integrity": 0
+          }
+        ],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": {
+        "robot": 4,
+        "dock": {
+          "x": 600,
+          "z": 960
+        },
+        "station": {
+          "x": 1500,
+          "z": 920
+        },
+        "cover": {
+          "x": 1700,
+          "z": 840,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": {
+        "stands": [
+          {
+            "x": 1200,
+            "z": 720
+          },
+          {
+            "x": 1900,
+            "z": 720
+          },
+          {
+            "x": 2600,
+            "z": 720
+          }
+        ],
+        "need": 300,
+        "tell": 360,
+        "start": 240,
+        "retry": 420
+      },
+      "silas": {
+        "emitters": [
+          {
+            "x": 3500,
+            "z": 700
+          },
+          {
+            "x": 3500,
+            "z": 820
+          },
+          {
+            "x": 3500,
+            "z": 940
+          }
+        ],
+        "console": {
+          "x": 3150,
+          "z": 700
+        },
+        "shutter": {
+          "x": 2900,
+          "z": 640
+        },
+        "statement": {
+          "x": 1500,
+          "z": 760,
+          "from": {
+            "x": 80,
+            "z": 760
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "lab-m39-silas-1",
+    "name": "M39 Lab: Silas, Controlled Access",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "silas",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "hidden": {
+      "preset": {
+        "ledgers": [
+          {
+            "ledger": 0,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 1,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 2,
+            "state": 4,
+            "integrity": 0
+          }
+        ],
+        "groups": [],
+        "authenticated": true
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": {
+        "emitters": [
+          {
+            "x": 3500,
+            "z": 700
+          },
+          {
+            "x": 3500,
+            "z": 820
+          },
+          {
+            "x": 3500,
+            "z": 940
+          }
+        ],
+        "console": {
+          "x": 3150,
+          "z": 700
+        },
+        "shutter": {
+          "x": 2900,
+          "z": 640
+        },
+        "statement": null
+      }
+    }
+  },
+  {
+    "id": "lab-m39-silas-2",
+    "name": "M39 Lab: Silas, Suppression Geometry",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "silas",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 1
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "hidden": {
+      "preset": {
+        "ledgers": [
+          {
+            "ledger": 0,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 1,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 2,
+            "state": 4,
+            "integrity": 0
+          }
+        ],
+        "groups": [],
+        "authenticated": true
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": {
+        "robot": 4,
+        "dock": {
+          "x": 500,
+          "z": 960
+        },
+        "station": {
+          "x": 1300,
+          "z": 920
+        },
+        "cover": {
+          "x": 1500,
+          "z": 840,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": {
+        "emitters": [
+          {
+            "x": 3500,
+            "z": 700
+          },
+          {
+            "x": 3500,
+            "z": 820
+          },
+          {
+            "x": 3500,
+            "z": 940
+          }
+        ],
+        "console": {
+          "x": 3150,
+          "z": 700
+        },
+        "shutter": {
+          "x": 2900,
+          "z": 640
+        },
+        "statement": null
+      }
+    }
+  },
+  {
+    "id": "lab-m39-silas-3",
+    "name": "M39 Lab: Silas, Last Redaction",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "silas",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 2
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "hidden": {
+      "preset": {
+        "ledgers": [
+          {
+            "ledger": 0,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 1,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 2,
+            "state": 4,
+            "integrity": 0
+          }
+        ],
+        "groups": [],
+        "authenticated": true
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": {
+        "robot": 4,
+        "dock": {
+          "x": 500,
+          "z": 960
+        },
+        "station": {
+          "x": 1300,
+          "z": 920
+        },
+        "cover": {
+          "x": 1500,
+          "z": 840,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": {
+        "emitters": [
+          {
+            "x": 3500,
+            "z": 700
+          },
+          {
+            "x": 3500,
+            "z": 820
+          },
+          {
+            "x": 3500,
+            "z": 940
+          }
+        ],
+        "console": {
+          "x": 3150,
+          "z": 700
+        },
+        "shutter": {
+          "x": 2900,
+          "z": 640
+        },
+        "statement": null
+      }
+    }
+  },
+  {
+    "id": "lab-m39-silas-4",
+    "name": "M39 Lab: Silas, Closed File and Custody",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "silas",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false,
+            "phase": 3
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "hidden": {
+      "preset": {
+        "ledgers": [
+          {
+            "ledger": 0,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 1,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 2,
+            "state": 4,
+            "integrity": 0
+          }
+        ],
+        "groups": [],
+        "authenticated": true
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": {
+        "emitters": [
+          {
+            "x": 3500,
+            "z": 700
+          },
+          {
+            "x": 3500,
+            "z": 820
+          },
+          {
+            "x": 3500,
+            "z": 940
+          }
+        ],
+        "console": {
+          "x": 3150,
+          "z": 700
+        },
+        "shutter": {
+          "x": 2900,
+          "z": 640
+        },
+        "statement": {
+          "x": 1500,
+          "z": 760,
+          "from": {
+            "x": 80,
+            "z": 760
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "lab-m39-silas",
+    "name": "M39 Lab: Silas, the Whole Fight",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "silas",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "control-baton",
+          "x": 900,
+          "z": 900
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "hidden": {
+      "preset": {
+        "ledgers": [
+          {
+            "ledger": 0,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 1,
+            "state": 4,
+            "integrity": 0
+          },
+          {
+            "ledger": 2,
+            "state": 4,
+            "integrity": 0
+          }
+        ],
+        "groups": [],
+        "authenticated": true
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": {
+        "robot": 4,
+        "dock": {
+          "x": 500,
+          "z": 960
+        },
+        "station": {
+          "x": 1300,
+          "z": 920
+        },
+        "cover": {
+          "x": 1500,
+          "z": 840,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": {
+        "emitters": [
+          {
+            "x": 3500,
+            "z": 700
+          },
+          {
+            "x": 3500,
+            "z": 820
+          },
+          {
+            "x": 3500,
+            "z": 940
+          }
+        ],
+        "console": {
+          "x": 3150,
+          "z": 700
+        },
+        "shutter": {
+          "x": 2900,
+          "z": 640
+        },
+        "statement": {
+          "x": 1500,
+          "z": 760,
+          "from": {
+            "x": 80,
+            "z": 760
+          }
+        }
+      }
     }
   }
 ];

@@ -44,6 +44,8 @@ export const HlHold = {
   Reset: 9,
   /** M39c: a cart's tagged redirect at its dispatch control. */
   Redirect: 10,
+  /** M39d: aligning an authentication node with the records in custody (progress on the node). */
+  Node: 11,
 } as const;
 
 /** A cleanup-crew job. Numbers are encoded; never renumber. */
@@ -64,6 +66,8 @@ export const HlJob = {
   Command: 7,
   /** M39c Archive Suppressor: the warned corruption of the Strategy Index handshake. */
   Corrupt: 8,
+  /** M39d any crew role: the warned reset of an authentication node's progress (`node-incident`). */
+  Node: 9,
 } as const;
 
 /** M39c: Forum security on the floor. Numbers are encoded; never renumber. */
@@ -157,7 +161,47 @@ export const M39Event = {
   Redirected: 16,
   /** M39c: a hero reset a paused freight control (a: 0 lift, 1 cart; b: its index). */
   Reset: 17,
+  /** M39d: an authentication node aligned (a: the node). */
+  NodeDone: 18,
+  /** M39d: a crew member reset a node's progress (a: the node, b: the actor). */
+  NodeReset: 19,
+  /** M39d: the three keys aligned: the reveal begins (the Compact, the three names). */
+  Reveal: 20,
+  /** M39d: an emitter lane's warning, its firing and a hero it struck (a: the emitter, b: hero). */
+  LaneWarn: 21,
+  LaneFire: 22,
+  LaneHit: 23,
+  /** M39d: Silas began, finished or was stopped in suppressing Wenshou's effect (a: 0, 1, 2). */
+  SilasSuppress: 24,
+  /** M39d: a Last Redaction step warned, completed, or the sequence was stopped (a: the step). */
+  PurgeWarn: 25,
+  PurgeStep: 26,
+  PurgeStopped: 27,
+  /** M39d: all three steps: the supplemental archive's emergency isolation. */
+  Isolation: 28,
+  /** M39d: Silas in live custody; his confirmation of Rhea's authority. */
+  SilasCaptured: 29,
+  /** M39d: a line of Tomas's statement (a: the line). */
+  Statement: 30,
 } as const;
+
+/** M39d: Silas's Last Redaction at the purge console. Numbers are encoded; never renumber. */
+export const PurgeMode = {
+  /** Not begun (before *Last Redaction*). */
+  None: 0,
+  /** Walking to the console. */
+  Walk: 1,
+  /** Working a step at the console (the warned channel). */
+  Step: 2,
+  /** Resolved: stopped by a hit, or all three steps completed. Never retried. */
+  Done: 3,
+} as const;
+
+/** M39d: an emitter lane. Numbers are encoded; never renumber. */
+export const LaneMode = { Off: 0, Warn: 1, Active: 2 } as const;
+
+/** M39d: Tomas's statement after the proof. Numbers are encoded; never renumber. */
+export const StatementStep = { None: 0, Walking: 1, Speaking: 2, Done: 3 } as const;
 
 /** The record's change kinds in a fixed order (the log names them by index). */
 export const HL_KINDS: readonly HlEvent['kind'][] = [
@@ -368,6 +412,71 @@ export interface M39State {
   log: M39Log;
   /** M39c: the formation, Forum, freight and Strategy Index state (absent in an M39b room). */
   c?: M39cState;
+  /** M39d: the nodes, the reveal, Silas's fight and Tomas's statement (absent before M39d rooms). */
+  d?: M39dState;
+}
+
+/** M39d: an authentication node. */
+export interface NodeRec {
+  /** Frames of alignment done (kept between holds; a completed crew reset sets it to 0). */
+  progress: number;
+  done: boolean;
+  /** No crew reset of this node before this frame (its start, then its retry). */
+  resetAt: number;
+}
+
+/** M39d: one of Suppression Geometry's lanes. */
+export interface LaneRec {
+  /** The emitter (index into the room's three) whose lane this is. */
+  emitter: number;
+  mode: number;
+  since: number;
+  /** Heroes this firing struck already (once each per firing). */
+  hit: number[];
+}
+
+/** M39d: what only Silas's fight keeps. */
+export interface SilasRec {
+  /** The fighter id (0 before he enters). */
+  id: number;
+  /** The emitters are set down (from Suppression Geometry on; never picked up again). */
+  planted: boolean;
+  lanes: LaneRec[];
+  /** No new lane warning before this frame. */
+  laneAt: number;
+  /** Wenshou's active effect: 0 nothing, 1 his raised hand working, 2 done or stopped. */
+  suppress: number;
+  suppressSince: number;
+  purge: number;
+  /** The step he works (0 to 2) and its frames; Objective Interference pauses it. */
+  step: number;
+  progress: number;
+  paused: boolean;
+  /** All three steps completed: the supplemental archive's emergency isolation. */
+  isolated: boolean;
+  /** `capture` was written. */
+  captured: boolean;
+}
+
+/** M39d: Tomas's statement after the proof (spec §12), in the room once Silas is handed off. */
+export interface StatementRec {
+  x: number;
+  z: number;
+  step: number;
+  /** The line he speaks (0 to the last). */
+  line: number;
+  since: number;
+}
+
+/** M39d: the Three Keys, the reveal and Silas. */
+export interface M39dState {
+  nodes: NodeRec[];
+  /** The frame the reveal began (-1: not yet); the three keys aligned. */
+  revealAt: number;
+  /** The record as Silas entered: what a restart of his fight restores (spec §8, §15). */
+  preBoss: HlRecord | null;
+  silas: SilasRec;
+  statement: StatementRec | null;
 }
 
 export function idleHlHold(): HlHoldRec {
@@ -492,6 +601,35 @@ export function encodeM39(w: ByteWriter, world: World): void {
   w.i32(s.restores);
   for (const v of [s.log.kind, s.log.frame, s.log.a, s.log.b]) w.i32(v);
   if (s.c) encodeM39c(w, s.c);
+  if (s.d) encodeM39d(w, s.d);
+}
+
+/** M39d: appended only when present (an M39b or M39c room encodes exactly as before). */
+function encodeM39d(w: ByteWriter, d: M39dState): void {
+  w.u8(0xbb);
+  w.u32(d.nodes.length);
+  for (const n of d.nodes) {
+    for (const v of [n.progress, n.resetAt]) w.i32(v);
+    w.u8(n.done ? 1 : 0);
+  }
+  w.i32(d.revealAt);
+  w.u8(d.preBoss ? 1 : 0);
+  if (d.preBoss) encodeRecord(w, d.preBoss);
+  const r = d.silas;
+  for (const v of [r.id, r.laneAt, r.suppress, r.suppressSince, r.purge, r.step, r.progress])
+    w.i32(v);
+  w.u8((r.planted ? 1 : 0) | (r.paused ? 2 : 0) | (r.isolated ? 4 : 0) | (r.captured ? 8 : 0));
+  w.u32(r.lanes.length);
+  for (const l of r.lanes) {
+    for (const v of [l.emitter, l.mode, l.since]) w.i32(v);
+    w.u32(l.hit.length);
+    for (const v of l.hit) w.i32(v);
+  }
+  w.u8(d.statement ? 1 : 0);
+  if (d.statement) {
+    const t = d.statement;
+    for (const v of [t.x, t.z, t.step, t.line, t.since]) w.i32(v);
+  }
 }
 
 /** M39c: appended only when present (an M39b room encodes exactly as before). */

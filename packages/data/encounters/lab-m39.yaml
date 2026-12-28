@@ -473,3 +473,144 @@ arenas:
           - { kit: suppressor, x: 3200, z: 760 }
           - { kit: eraser, x: 3400, z: 900 }
           - { kit: disabler, x: 3600, z: 960 }
+
+  # ===========================================================================================
+  # M39d (plan docs/superpowers/plans/2026-12-27-m39d-stage7-silas-and-the-reveal.md): Hold the
+  # Three Keys and the reveal, Silas Kern's four parts one by one and his whole fight, the boss
+  # allocation of Wenshou, live custody and Tomas's statement, in the authentication hall.
+
+  # --- Hold the Three Keys (§7.9): the nodes, the crew's resets, the reveal, then Silas --------
+  - id: lab-m39-keys
+    name: 'M39 Lab: Hold the Three Keys and Silas Kern'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    food: stage
+    hidden:
+      preset:
+        ledgers:
+          - { ledger: ledger.acquisition, state: secured }
+          - { ledger: ledger.operations, state: secured, integrity: 1 }
+          - { ledger: ledger.strategy, state: secured }
+      nodes:
+        stands: [{ x: 1200, z: 720 }, { x: 1900, z: 720 }, { x: 2600, z: 720 }]
+        need: 300
+        tell: 360
+        start: 240
+        retry: 420
+      wenshou:
+        robot: robot.stage7.silas
+        dock: { x: 600, z: 960 }
+        station: { x: 1500, z: 920 }
+        cover: { x: 1700, z: 840, hw: 70, hd: 14, h: 160 }
+      silas:
+        emitters: [{ x: 3500, z: 700 }, { x: 3500, z: 820 }, { x: 3500, z: 940 }]
+        console: { x: 3150, z: 700 }
+        shutter: { x: 2900, z: 640 }
+        statement: { x: 1500, z: 760, from: { x: 80, z: 760 } }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 3000, z: 820 }
+          - { kit: grabber, x: 3300, z: 900 }
+          - { kit: escort, x: 3500, z: 760, coop: true }
+      - enemies:
+          - { kit: silas, x: 2800, z: 820 }
+
+  # --- Silas, each part on its own, from the pre-boss anchor (the three keys aligned) ----------
+  - id: lab-m39-silas-1
+    name: 'M39 Lab: Silas, Controlled Access'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    hidden:
+      preset: &silas-preset
+        authenticated: true
+        ledgers:
+          - { ledger: ledger.acquisition, state: secured }
+          - { ledger: ledger.operations, state: secured }
+          - { ledger: ledger.strategy, state: secured }
+      silas: &silas-points
+        emitters: [{ x: 3500, z: 700 }, { x: 3500, z: 820 }, { x: 3500, z: 940 }]
+        console: { x: 3150, z: 700 }
+        shutter: { x: 2900, z: 640 }
+    custody: &silas-custody { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: silas, x: 2200, z: 820 }
+
+  - id: lab-m39-silas-2
+    name: 'M39 Lab: Silas, Suppression Geometry'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    hidden:
+      preset: *silas-preset
+      wenshou: &silas-robot
+        robot: robot.stage7.silas
+        dock: { x: 500, z: 960 }
+        station: { x: 1300, z: 920 }
+        cover: { x: 1500, z: 840, hw: 70, hd: 14, h: 160 }
+      silas: *silas-points
+    custody: *silas-custody
+    waves:
+      - enemies:
+          - { kit: silas, x: 2200, z: 820, phase: 1 }
+
+  - id: lab-m39-silas-3
+    name: 'M39 Lab: Silas, Last Redaction'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    hidden:
+      preset: *silas-preset
+      wenshou: *silas-robot
+      silas: *silas-points
+    custody: *silas-custody
+    waves:
+      - enemies:
+          - { kit: silas, x: 2200, z: 820, phase: 2 }
+
+  - id: lab-m39-silas-4
+    name: 'M39 Lab: Silas, Closed File and Custody'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    hidden:
+      preset: *silas-preset
+      silas:
+        emitters: [{ x: 3500, z: 700 }, { x: 3500, z: 820 }, { x: 3500, z: 940 }]
+        console: { x: 3150, z: 700 }
+        shutter: { x: 2900, z: 640 }
+        statement: { x: 1500, z: 760, from: { x: 80, z: 760 } }
+    custody: *silas-custody
+    waves:
+      - enemies:
+          - { kit: silas, x: 2200, z: 820, phase: 3 }
+
+  # --- Silas, the whole fight with Wenshou's one allocation and Tomas's statement ---------------
+  - id: lab-m39-silas
+    name: 'M39 Lab: Silas, the Whole Fight'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    hidden:
+      preset: *silas-preset
+      wenshou: *silas-robot
+      silas:
+        emitters: [{ x: 3500, z: 700 }, { x: 3500, z: 820 }, { x: 3500, z: 940 }]
+        console: { x: 3150, z: 700 }
+        shutter: { x: 2900, z: 640 }
+        statement: { x: 1500, z: 760, from: { x: 80, z: 760 } }
+    scenery:
+      items:
+        - { weapon: control-baton, x: 900, z: 900 }
+    custody: *silas-custody
+    waves:
+      - enemies:
+          - { kit: silas, x: 2200, z: 820 }

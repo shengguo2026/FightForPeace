@@ -91,7 +91,7 @@ import { M34View } from './m34View';
 import { M36View } from './m36View';
 import { M37View } from './m37View';
 import { M38View } from './m38View';
-import { M39View } from './m39View';
+import { M39View, m39PoseView } from './m39View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { YARD_AREA, artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
@@ -659,6 +659,8 @@ export class StageScene extends Phaser.Scene {
     );
     // M38c: the racket's jobs and Ren Qiao's warned disarm window pick their poses.
     this.picker.setM38(snap.m38 ? { jobs: snap.m38.jobs, jarred: snap.m38.jarred } : null);
+    // M39c/M39d: the crew's jobs, the empty magazines and Silas's fight pick their poses.
+    this.picker.setM39(snap.m39 ? m39PoseView(snap.m39, current, snap.items) : null);
     // M36c: the crew's jobs, carried loads and the heavy gun's holder pick their poses.
     const crewDef = snap.encounter ? ARENAS[snap.encounter.arena]?.district?.crew : undefined;
     this.picker.setM36(

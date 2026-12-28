@@ -12,6 +12,8 @@ import { m36WaveHeld, m36WaveNext, setupM36 } from '../shared/m36';
 import { setupM37 } from '../shared/m37';
 import { setupM38 } from '../shared/m38';
 import { m39WaveHeld, setupM39 } from '../shared/m39';
+import { m39dHoldsResult } from '../shared/m39d';
+import type { HlRecord } from '../objectives/hlledger';
 import { escortCame } from '../shared/m36crew';
 import { custodyPending, m33Hooks } from '../shared/m33state';
 import { custodyOwed } from '../combat/custody';
@@ -66,7 +68,7 @@ export function newEncounter(arena: number, difficulty: number, start = 0): Enco
 }
 
 /** Arena setup on a fresh world: bounds, devices and the triggered surge hazard. */
-export function setupArena(world: World): void {
+export function setupArena(world: World, hl?: HlRecord): void {
   const enc = world.encounter!;
   const arena = ARENAS[enc.arena]!;
   world.bounds = { ...world.bounds, minX: 0, maxX: fx(arena.width) };
@@ -81,7 +83,8 @@ export function setupArena(world: World): void {
   setupM36(world);
   setupM37(world);
   setupM38(world);
-  setupM39(world);
+  // M39d: a carried record (a restart of Silas's fight from its pre-boss anchor).
+  setupM39(world, hl);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */
@@ -262,6 +265,8 @@ export function stepEncounter(world: World): void {
       spawnWave(world, enc.wave + 1);
     return;
   }
+  // M39d: Tomas's statement after Silas's custody comes before the result.
+  if (m39dHoldsResult(world)) return;
   if (left === 0 && enc.entryKit < 0) enc.result = Result.Cleared;
 }
 

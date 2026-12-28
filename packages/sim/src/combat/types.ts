@@ -541,7 +541,7 @@ export interface BossPhaseDef {
    * M24: what else the phase needs before it ends. 'gear': its Health threshold holds until
    * every gear piece is broken; 'dismount': it ends when the boss is dismounted.
    */
-  require: 'none' | 'gear' | 'dismount' | 'ride' | 'lift';
+  require: 'none' | 'gear' | 'dismount' | 'ride' | 'lift' | 'purge';
   /** M37c: the phase keeps this weapon if the boss still holds it (no new one, no reset). */
   keep?: string;
   /** M32: the phase ends with a withdrawal (carried-boss record) instead of a transition. */
@@ -854,6 +854,8 @@ export interface HiddenRoomDef {
   preset: {
     ledgers: readonly { ledger: number; state: number; integrity: number }[];
     groups: readonly { group: number; actions: number }[];
+    /** M39d: the three records were authenticated already (a Silas room's pre-boss start). */
+    authenticated: boolean;
   };
   /** The ledger records lying in the room (their device on the floor). */
   records: readonly { ledger: number; x: number; z: number }[];
@@ -906,6 +908,31 @@ export interface HiddenRoomDef {
     corrupt: FloorPointDef;
     tell: number;
     start: number;
+  } | null;
+  /**
+   * M39d (spec §7.9): the three authentication nodes, `node.stage7.key-1` to `-3` in order (or
+   * null). A hero aligns a node at its stand (`need` frames, kept between holds) once the three
+   * records are Secured; a crew member's warned reset (`tell`) puts one node's progress back to 0
+   * and writes one node incident. The three aligned authenticate the records: the reveal.
+   */
+  nodes: {
+    stands: readonly FloorPointDef[];
+    need: number;
+    tell: number;
+    start: number;
+    retry: number;
+  } | null;
+  /**
+   * M39d (spec §11, §12): Silas Kern's fixed points (or null): the three emitters of Suppression
+   * Geometry (each projects its lane along the room at its depth), the purge console of Last
+   * Redaction, the supplemental archive's shutter (the emergency isolation) and where Tomas makes
+   * his statement once Silas is handed off (he walks in from `from`; null: no statement here).
+   */
+  silas: {
+    emitters: readonly FloorPointDef[];
+    console: FloorPointDef;
+    shutter: FloorPointDef;
+    statement: (FloorPointDef & { from: FloorPointDef }) | null;
   } | null;
 }
 

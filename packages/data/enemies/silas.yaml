@@ -1,0 +1,287 @@
+# Silas Kern, the Erasure Chief (Stage 7 spec §11, §25.3; M39d plan
+# docs/superpowers/plans/2026-12-27-m39d-stage7-silas-and-the-reveal.md; review 32 check 10): Rhea's
+# direct cleanup commander, 44, tall and spare in the charcoal technical jacket with slate-violet
+# panels, the harness of three emitter pucks and the crew's one-ear headset. Four parts on a visible
+# Resolve and Defense bar; live custody only (`custody: key`): Resolve 0, a Stagger final blow or
+# Health 0 puts him in ResolveBroken; the non-QTE disarm (he slides the baton away and kneels),
+# restraint, Deng Hao's assessment and the Council officer's hand-off follow. No hidden armour, no
+# silent refill, no adds in any part (spec §10: no boss adds).
+#
+# Controlled Access (100 %, `require: gear`): the complete baton kit behind the finite projection
+# shield (`silas-projection-shield`, a black forearm unit on the LEFT arm with a smoked panel and
+# pale cyan edges). Its Guard is finite and never comes back; flanks, throws, Exact Blocks (a
+# visible bite), thrown objects and pressure all wear it. Broken, the part ends at once
+# (packages/sim/src/shared/m39d.ts), whatever his Health (lesson from Ivo, Guo 2026-12-24).
+# Suppression Geometry (66 %): the shield folded, he plants the three emitters at their fixed
+# points; one warned lane solo, two staggered lanes in co-op, always with a safe path; he may
+# visibly suppress Wenshou's active effect (`silas-suppress`, a flat raised hand).
+# Last Redaction (33 %, `require: purge`): the one sequence Seal Supplemental Archive, Divert
+# Emergency Power, Trigger Purge at the purge console, each a warned channel; any hit stops the
+# sequence in a short stagger; each completed step is one Archive Preservation Incident; all three
+# trigger the emergency isolation. Either way Closed File follows; he never retries.
+# Closed File (30 %): headset off and collar open, baton and bare hands; no shield, no emitters,
+# no retry, no adds, nothing replenished.
+#
+# Sheets: see packages/platform/src/assets/sprites.ts (silas). M39d candidates.
+id: silas
+name: Silas Kern
+bodyWidth: 70
+actions:
+  # --- Controlled Access (SHIELD-A, SHIELD-B) ---
+  - id: silas-shield-push
+    name: Projection Shield Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 100, h: 180, depth: 38 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 11 }
+    costs: { stun: 12, scale: 12, starter: 10, guard: 18 }
+    meter: 0
+    tags: [counterable]
+
+  - id: silas-baton-flick
+    name: Low Baton Flick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 15, w: 120, y: 0, h: 80, depth: 34 }
+    damage: 32
+    reaction: { kind: trip, hitstun: 22, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: silas-baton-level
+    name: Level Baton Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 4, recovery: 16, blockstun: 12 }
+    hitbox: { x: 20, w: 125, y: 170, h: 100, depth: 32 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 5 }
+    costs: { stun: 10, scale: 12, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: silas-shield-edge
+    name: Shield-Edge Press
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 105, y: 190, h: 120, depth: 34 }
+    damage: 40
+    reaction: { kind: stagger, hitstun: 20, push: 4 }
+    costs: { stun: 12, scale: 12, guard: 16 }
+    meter: 0
+    tags: [counterable]
+
+  - id: silas-long-lean
+    name: Long Baton Lean
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 30, w: 150, y: 120, h: 110, depth: 32 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 1, to: 16, forward: 3 }
+
+  - id: silas-grab-throw
+    name: Collar Grab and Hip Turn
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 3, recovery: 28 }
+    hitbox: { x: 20, w: 95, y: 110, h: 160, depth: 40 }
+    damage: 46
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 38, escapeFrom: 14, escapeWindow: 12 }
+
+  - id: silas-low-sweep
+    name: Low Baton Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 5, recovery: 22, blockstun: 12 }
+    hitbox: { x: 10, w: 140, y: 0, h: 70, depth: 36 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: silas-jump-strike
+    name: Jumping Baton Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 26, active: 5, recovery: 32, blockstun: 18 }
+    hitbox: { x: 10, w: 130, y: 0, h: 260, depth: 38 }
+    damage: 52
+    reaction: { kind: knockdown, hitstun: 28, push: 7, lift: 5 }
+    costs: { stun: 16, scale: 14, starter: 10, guard: 24 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 1, to: 24, forward: 3 }
+
+  # --- Suppression Geometry (EMITTERS) ---
+  - id: silas-flick
+    name: Waist Baton Flick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 16, blockstun: 12 }
+    hitbox: { x: 20, w: 115, y: 120, h: 110, depth: 32 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 18, push: 5 }
+    costs: { stun: 10, scale: 12, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  # --- Closed File (CLOSEDFILE) ---
+  - id: silas-cf-baton
+    name: Shoulder Baton Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 4, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 120, y: 160, h: 110, depth: 32 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 20, push: 5 }
+    costs: { stun: 12, scale: 12, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: silas-cf-kick
+    name: Hip Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 120, y: 70, h: 110, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 10, scale: 12, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: silas-cf-punch
+    name: Straight Punch
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 14, blockstun: 10 }
+    hitbox: { x: 20, w: 100, y: 190, h: 90, depth: 30 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 16, push: 4 }
+    costs: { stun: 8, scale: 12, guard: 8 }
+    meter: 0
+    tags: [counterable]
+
+  - id: silas-cf-grab
+    name: Two-Hand Grab
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 3, recovery: 28 }
+    hitbox: { x: 20, w: 95, y: 110, h: 160, depth: 40 }
+    damage: 44
+    reaction: { kind: knockdown, hitstun: 26, push: 7, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 38, escapeFrom: 14, escapeWindow: 12 }
+
+profile:
+  role: boss
+  health: 2600
+  walk: { x: 3, z: 2.2 }
+  perception: 0
+  ring: 300
+  defense:
+    tier: boss
+    guard: { every: 3, of: 1 }
+    exact: true
+    guardHold: 24
+    cooldown: 170
+  weapons: never
+  firearms: false
+  custody: key
+  gear:
+    - {
+        id: silas-projection-shield,
+        name: Projection Shield,
+        guard: 300,
+        benefit: front,
+        stagger: 50,
+        exact: 60,
+      }
+  attacks: []
+  boss:
+    flinchCap: 3
+    budgets: { stun: 70, juggle: 70 }
+    stagger: { telegraph: 30, duration: 300, reentry: 40 }
+    transition: { grace: 180, carryCap: 120, shift: 100 }
+    share: 40
+    surrender: 20
+    capture: true
+    phases:
+      - name: Controlled Access
+        from: 100
+        resolve: 280
+        look: 1
+        require: gear
+        attacks:
+          - { action: silas-baton-level, threat: 14, cooldown: 90 }
+          - { action: silas-shield-push, threat: 16, cooldown: 110 }
+          - { action: silas-baton-flick, threat: 16, cooldown: 140 }
+          - { action: silas-shield-edge, threat: 16, cooldown: 150 }
+          - { action: silas-long-lean, threat: 18, cooldown: 200 }
+          - { action: silas-grab-throw, threat: 26, cooldown: 300, minDifficulty: medium }
+          - { action: silas-jump-strike, threat: 22, cooldown: 320, minDifficulty: medium }
+          - {
+              action: silas-baton-level,
+              threat: 14,
+              cooldown: 180,
+              minDifficulty: hard,
+              feint: { at: 6, delay: 24 },
+            }
+      - name: Suppression Geometry
+        from: 66
+        resolve: 300
+        look: 2
+        breaker: true
+        breakers: 1
+        attacks:
+          - { action: silas-flick, threat: 14, cooldown: 90 }
+          - { action: silas-cf-baton, threat: 16, cooldown: 120 }
+          - { action: silas-low-sweep, threat: 18, cooldown: 170 }
+          - { action: silas-cf-kick, threat: 16, cooldown: 150 }
+          - { action: silas-grab-throw, threat: 26, cooldown: 320, minDifficulty: medium }
+      - name: Last Redaction
+        from: 33
+        resolve: 320
+        look: 3
+        require: purge
+        attacks:
+          - { action: silas-flick, threat: 14, cooldown: 120 }
+      - name: Closed File
+        from: 30
+        resolve: 340
+        look: 4
+        counter: true
+        breaker: true
+        breakers: 2
+        attacks:
+          - { action: silas-cf-baton, threat: 16, cooldown: 100 }
+          - { action: silas-cf-punch, threat: 14, cooldown: 80 }
+          - { action: silas-cf-kick, threat: 16, cooldown: 130 }
+          - { action: silas-low-sweep, threat: 18, cooldown: 170 }
+          - { action: silas-cf-grab, threat: 26, cooldown: 300, minDifficulty: medium }
+          - {
+              action: silas-cf-punch,
+              threat: 14,
+              cooldown: 160,
+              minDifficulty: hard,
+              feint: { at: 6, delay: 24 },
+            }

@@ -1,5 +1,6 @@
 import { BrandtHit, brandtFrame, brandtHit, newBrandt, recoverPunish } from './brandt';
 import { ivoHit } from './ivo';
+import { silasHit } from '../shared/m39d';
 import { initShared, phaseHeld } from '../shared/fighters';
 import { dismount, dismounted, mounted } from '../shared/riders';
 import { M32Event, ensureM32, m32Log } from '../shared/m32state';
@@ -143,6 +144,11 @@ export function bossHit(world: World, a: ActionDef, t: Fighter, dmg: number, dir
   // M36d: a hit stops Brandt's recovery crouch or extraction channel at once.
   // M37c: a hit during Ivo's lift attempt before the cage closes is a short stagger.
   if (world.m37?.ivo && ivoHit(world, t)) {
+    b.resolve = Math.max(0, b.resolve - resolveDamage(a, dmg));
+    return true;
+  }
+  // M39d: a hit during Silas's Last Redaction stops the sequence in a short stagger.
+  if (world.m39?.d && silasHit(world, t)) {
     b.resolve = Math.max(0, b.resolve - resolveDamage(a, dmg));
     return true;
   }
