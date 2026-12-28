@@ -61,6 +61,7 @@ import {
   type HlRecord,
   HlRobotState,
   copyHlRecord,
+  exchangeSetup,
   newHlRecord,
 } from '../objectives/hlledger';
 import { CustodyState, custodyRecord, restraining } from './m33state';
@@ -198,6 +199,15 @@ export function hiddenOf(world: World): HiddenRoomDef | undefined {
 /** Does the room keep the Hidden Ledger record (then the world gets its `m39` state)? */
 export function usesM39(world: World): boolean {
   return !!hiddenOf(world);
+}
+
+/**
+ * M39e (Stage 7 §7.3): is the room's Exchange opening (from the record the corridor wrote,
+ * `exchangeSetup`) one of `setups`? A room without the record has no corridor result.
+ */
+export function hlSetupHas(world: World, setups: readonly string[]): boolean {
+  const s = world.m39;
+  return !!s && setups.includes(exchangeSetup(s.record));
 }
 
 /** The Stage 7 role of a fighter by its kit (variants share it), '' for anyone else. */

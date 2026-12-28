@@ -531,7 +531,8 @@ export function writeHl(world: World, e: HlEvent, source: string): HlRefusal | n
   return null;
 }
 
-function encodeRecord(w: ByteWriter, r: HlRecord): void {
+/** The Hidden Ledger record's bytes (the room state and, M39e, the run record). */
+export function encodeHlRecord(w: ByteWriter, r: HlRecord): void {
   w.u32(r.ledgers.length);
   for (const l of r.ledgers) {
     w.u8(l.state);
@@ -571,8 +572,8 @@ export function encodeM39(w: ByteWriter, world: World): void {
   const s = world.m39;
   if (!s) return;
   w.u8(0xb9);
-  encodeRecord(w, s.record);
-  encodeRecord(w, s.anchor);
+  encodeHlRecord(w, s.record);
+  encodeHlRecord(w, s.anchor);
   w.u32(s.hold.length);
   for (const h of s.hold) for (const v of [h.kind, h.target, h.progress, h.since]) w.i32(v);
   w.u32(s.jobs.length);
@@ -614,7 +615,7 @@ function encodeM39d(w: ByteWriter, d: M39dState): void {
   }
   w.i32(d.revealAt);
   w.u8(d.preBoss ? 1 : 0);
-  if (d.preBoss) encodeRecord(w, d.preBoss);
+  if (d.preBoss) encodeHlRecord(w, d.preBoss);
   const r = d.silas;
   for (const v of [r.id, r.laneAt, r.suppress, r.suppressSince, r.purge, r.step, r.progress])
     w.i32(v);

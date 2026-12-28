@@ -1587,6 +1587,11 @@ const Waves = T.Array(
              * extra wave.
              */
             escort: T.Optional(T.Integer({ minimum: 0, maximum: 2 })),
+            /**
+             * M39e (Stage 7 §7.3): an opening slot of the Exchange that comes only with this
+             * corridor result (`reinforced`: zero or one Pressure Gate won).
+             */
+            setup: T.Optional(T.Union([T.Literal('barrier'), T.Literal('reinforced')])),
           },
           { additionalProperties: false },
         ),
@@ -3451,6 +3456,13 @@ const HiddenRoom = T.Object(
             h: T.Integer({ minimum: 40, maximum: 300 }),
             owner: T.Union([T.Literal('cleanup'), T.Literal('council')]),
             up: T.Optional(T.Boolean()),
+            /**
+             * M39e (§7.3): the Exchange openings this barrier stands in (absent: always);
+             * `exchangeSetup` of the record carried from the corridor picks one.
+             */
+            setup: T.Optional(
+              T.Array(T.Union([T.Literal('barrier'), T.Literal('reinforced')]), { maxItems: 2 }),
+            ),
           },
           { additionalProperties: false },
         ),
@@ -5158,6 +5170,7 @@ function convertArenas(
         ...(e.resume ? { resume: true } : {}),
         ...(e.withdraw ? { withdraw: [...e.withdraw] } : {}),
         ...(e.escort !== undefined ? { escort: e.escort } : {}),
+        ...(e.setup ? { setup: e.setup } : {}),
       })),
       ...(w.consequence ? { consequence: ASSET_IDS.indexOf(w.consequence) } : {}),
     })),
@@ -5363,6 +5376,7 @@ function convertHidden(a: ArenaYaml): unknown {
       h: b.h,
       council: b.owner === 'council',
       up: b.up ?? true,
+      ...(b.setup ? { setup: [...b.setup] } : {}),
     })),
     index: v.index
       ? {
@@ -5451,7 +5465,8 @@ function hiddenProblems(a: ArenaYaml): string[] {
   const secured = (v.preset?.ledgers ?? []).filter((l) => l.state === 'secured').length;
   if (v.preset?.authenticated && secured < 3)
     out.push(`${a.id}: an authenticated start needs the three records secured`);
-  if (v.nodes && secured < 3)
+  // M39e: a stage room (`s7-`) takes its record from the run (the earlier links secured them).
+  if (v.nodes && secured < 3 && !a.id.startsWith('s7-'))
     out.push(`${a.id}: the authentication nodes need the three records secured`);
   if (v.silas) {
     const zs = new Set(v.silas.emitters.map((e) => e.z));
@@ -8706,6 +8721,11 @@ export const STAGES_AFTER_M35 = ['stage6.yaml'] as const;
  * in M37d), so every arena of 0.36.4 keeps its index.
  */
 export const STAGES_AFTER_M36 = ['vanishingsurvey.yaml'] as const;
+/**
+ * M39e (review 32 check 14): stage files loaded after the M39 Lab rooms (Stage 7), so every
+ * arena of 0.39.3 keeps its index.
+ */
+export const STAGES_AFTER_M39 = ['stage7.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -9370,7 +9390,9 @@ export function generate(
         weaponYaml.map((w) => w.id),
       ),
     );
-  for (const f of newest38) loadLate(f);
+  // M39e: Stage 7 loads after the M39 Lab rooms (below).
+  for (const f of newest38.filter((f) => !STAGES_AFTER_M39.includes(basename(f) as never)))
+    loadLate(f);
   // M39b: the M39 Lab rooms follow every arena of 0.39.0 (The Road Between's included), so
   // each earlier arena keeps its index (review 32 check 14, lesson G1).
   const lab39 = encounters ? join(encounters, 'lab-m39.yaml') : null;
@@ -9383,6 +9405,8 @@ export function generate(
         weaponYaml.map((w) => w.id),
       ),
     );
+  for (const f of newest38.filter((f) => STAGES_AFTER_M39.includes(basename(f) as never)))
+    loadLate(f);
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])
     if (a.injury && !(heroIds.includes(a.injury.injured) && heroIds.includes(a.injury.successor)))

@@ -108,6 +108,7 @@ export * from './stage/medicineroad';
 export * from './stage/stage6';
 export * from './stage/vanishingsurvey';
 export * from './stage/roadbetween';
+export * from './stage/stage7';
 export * from './objectives/state';
 export * from './objectives/channels';
 export * from './objectives/units';

@@ -8,6 +8,7 @@ import type { M37State } from '../shared/m37state';
 import type { M38State } from '../shared/m38state';
 import type { M39State } from '../shared/m39state';
 import type { RbRecord } from '../objectives/rbledger';
+import type { HlRecord } from '../objectives/hlledger';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -1376,6 +1377,39 @@ export interface RunJourney {
   rb?: RbRecord;
   /** M38d: The Road Between's route facts beside the record (absent elsewhere; lesson P2). */
   rbr?: RunRbRoute;
+  /** M39e: Stage 7's Hidden Ledger record (the M39a HlRecord; absent elsewhere; lesson P2). */
+  hl?: HlRecord;
+  /** M39e: Stage 7's route facts beside the record (absent elsewhere; lesson P2). */
+  hlr?: RunHlRoute;
+}
+
+/**
+ * M39e (Stage 7 plan): what the run keeps beside the Hidden Ledger record for the grade's active
+ * time and combat share, the continue rules (a property cluster and a crew member count once),
+ * the branches, the Silas anchor and the integrity paths. Encoded only on Stage 7.
+ */
+export interface RunHlRoute {
+  /** Frames in the branch beats (not active time, §16). */
+  branchFrames: number;
+  /** The Strategy Index's time debit (frames; §7.7: a longer route, never a loss). */
+  debit: number;
+  /** Per beat: the property clusters already written (bits; one cluster counts once, §9). */
+  counted: number[];
+  /** Per beat: the most crew any attempt put in custody, and the most who fled. */
+  custody: number[];
+  fled: number[];
+  /** The record's custody and fled totals when the current room began. */
+  entry: [number, number];
+  /** The best combo of the run (hero-normalized hits) and the heroes' downs (combat share). */
+  combo: number;
+  /** The Hidden Ledger record as Silas's room began (the Three Keys anchor; null before). */
+  preBoss: HlRecord | null;
+  /** The beat solo continuation was confirmed (-1 never) and the rejoin (Party Changed). */
+  party: number;
+  rejoin: number;
+  /** Frames played solo and in co-op (the Archive). */
+  solo: number;
+  coop: number;
 }
 
 /**

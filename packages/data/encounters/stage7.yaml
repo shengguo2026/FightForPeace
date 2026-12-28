@@ -1,0 +1,535 @@
+# Stage 7 · The Hidden Ledger: the route's rooms (plan
+# docs/superpowers/plans/2026-12-27-m39e-stage7-stage-and-acceptance.md; spec §3, §5–§10, §13,
+# §18, §25). Loaded right before stages/stage7.yaml and after every M39 Lab room (lesson G1,
+# review 32 check 14): ids start with `s7-` (the Stage 7 art family). Each room is an M39 Lab
+# room with the real roles on its own place; its part of the Hidden Ledger record comes from
+# the run (the record carried between rooms), never from a preset.
+#
+# Provisions (§18): Medium solo two of each common and the Cooperative Meal Box; co-op one more
+# of each (`coop`); Easy one more of each (`maxDifficulty: easy`); Hard, Extreme and Ultimate
+# remove one, two and three commons (`maxDifficulty`); the box stays. Branches give none.
+# Pickups (§9, H7-3): one of each stage pickup on the floor, taken only with Grab.
+# Every number is a Combat Lab candidate; pixels and frames at 60 Hz.
+arenas:
+  # --- Link 1 · Yunzhou Council Forward Office: Tomas's handover (§4, §12) -----------------
+  - id: s7-forward-office
+    name: 'Yunzhou Council Forward Office'
+    area: courtyard
+    width: 3360
+    heroX: 400
+    food: stage
+    hidden:
+      tomas: { x: 1500, z: 720, exit: { x: 3260, z: 700 } }
+    waves: []
+
+  # --- Link 2 · E1 Open the Safe Route (§7.1): the consultancy staff, three roles --------------
+  - id: s7-safe-route
+    name: 'Open the Safe Route'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden:
+      groups:
+        - group: group.consultancy
+          x: 900
+          z: 700
+          control: { x: 1300, z: 680 }
+          routes:
+            - [{ x: 1600, z: 700 }, { x: 4100, z: 700 }]
+            - [{ x: 1600, z: 860 }, { x: 3000, z: 960 }, { x: 4100, z: 960 }]
+            - [{ x: 1100, z: 980 }, { x: 120, z: 980 }]
+      property:
+        - { cluster: 1, ledger: property.consultancy }
+      cleanup: [10]
+    scenery:
+      items:
+        - { weapon: control-baton, x: 1000, z: 920 }
+        - { weapon: yunzhou-rice-bowl, x: 2000, z: 960, maxDifficulty: extreme }
+        - { weapon: cocoa-nut-bar, x: 2150, z: 960, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 2300,
+            z: 690,
+            hw: 50,
+            hd: 20,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s7-consult-4],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 3200,
+            z: 900,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s7-breaka-1],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 10,
+          }
+    waves:
+      - enemies:
+          - { kit: grabber, x: 2400, z: 800 }
+          - { kit: escort, x: 2700, z: 900 }
+          - { kit: grabber, x: 2900, z: 760, coop: true }
+      - enemies:
+          - { kit: suppressor, x: 3600, z: 820 }
+          - { kit: escort, x: 3800, z: 940, coop: true }
+
+  # --- Branch · Voices Behind the Door (§13): the supplemental witnesses in maintenance --------
+  - id: s7-voices-behind-the-door
+    name: 'Voices Behind the Door'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    hidden:
+      groups:
+        - group: group.supplemental
+          x: 2600
+          z: 700
+          control: { x: 2300, z: 680 }
+          routes:
+            - [{ x: 2900, z: 700 }, { x: 3500, z: 700 }]
+            - [{ x: 2900, z: 880 }, { x: 3500, z: 880 }]
+            - [{ x: 2900, z: 980 }, { x: 3500, z: 980 }]
+    waves:
+      - enemies:
+          - { kit: grabber, x: 1700, z: 820 }
+          - { kit: escort, x: 1900, z: 920 }
+          - { kit: grabber, x: 2000, z: 760, coop: true }
+
+  # --- Link 2 · E2 The Acquisition Ledger (§7.2): the record, warned erasure, Wenshou --------
+  - id: s7-acquisition-ledger
+    name: 'The Acquisition Ledger'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden:
+      records:
+        - { ledger: ledger.acquisition, x: 2300, z: 760 }
+      erasures:
+        - { record: 0, x: 2420, z: 780, tell: 420, start: 600, cooldown: 540 }
+      wenshou:
+        robot: robot.stage7.acquisition
+        dock: { x: 600, z: 960 }
+        station: { x: 1500, z: 920 }
+        cover: { x: 1800, z: 840, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 1, ledger: property.consultancy }
+      cleanup: [10]
+    scenery:
+      items:
+        - { weapon: mineral-hydration, x: 1100, z: 960 }
+        - { weapon: yunzhou-rice-bowl, x: 1250, z: 960, coop: true }
+      breakables:
+        - {
+            x: 3000,
+            z: 690,
+            hw: 50,
+            hd: 20,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s7-consult-2],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 3400,
+            z: 920,
+            hw: 60,
+            hd: 20,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s7-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 10,
+          }
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 2900, z: 800 }
+          - { kit: escort, x: 3100, z: 920 }
+          - { kit: suppressor, x: 3300, z: 760, coop: true }
+      - enemies:
+          - { kit: disabler, x: 3700, z: 860 }
+          - { kit: suppressor, x: 3900, z: 940 }
+          - { kit: eraser, x: 3800, z: 780, minDifficulty: extreme }
+
+  # --- Link 4 · E4 Hold the Dispatch Floor (§7.4): the workers, three lanes, the Disabler ------
+  # The corridor's Pressure Gates choose the opening (§7.3): three successes deny the setup, two
+  # leave one cleanup barrier, zero or one leave the reinforced shutter too and one ordinary slot.
+  - id: s7-dispatch-floor
+    name: 'Hold the Dispatch Floor'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    hidden:
+      groups:
+        - group: group.freight
+          x: 1000
+          z: 700
+          control: { x: 1400, z: 680 }
+          routes:
+            - [{ x: 1700, z: 700 }, { x: 4700, z: 700 }]
+            - [{ x: 1700, z: 860 }, { x: 3600, z: 960 }, { x: 4700, z: 960 }]
+            - [{ x: 1200, z: 980 }, { x: 120, z: 980 }]
+      carts:
+        - track: [{ x: 2000, z: 940 }, { x: 3400, z: 940 }]
+          redirect: [{ x: 2000, z: 940 }, { x: 2000, z: 680 }, { x: 3400, z: 680 }]
+          control: { x: 1850, z: 720 }
+          speed: 2
+      barriers:
+        - { x: 2900, z: 860, hw: 90, hd: 16, h: 130, owner: cleanup, setup: [barrier, reinforced] }
+        - { x: 3900, z: 760, hw: 90, hd: 16, h: 140, owner: cleanup, setup: [reinforced] }
+      wenshou:
+        robot: robot.stage7.dispatch
+        dock: { x: 600, z: 960 }
+        station: { x: 1550, z: 920 }
+        cover: { x: 1900, z: 820, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 2, ledger: property.freight }
+      cleanup: [11]
+    scenery:
+      items:
+        - { weapon: compact-auto, x: 1200, z: 920 }
+        - { weapon: cocoa-nut-bar, x: 2400, z: 960, maxDifficulty: hard }
+        - { weapon: yunzhou-rice-bowl, x: 2550, z: 960 }
+      breakables:
+        - {
+            x: 2600,
+            z: 690,
+            hw: 60,
+            hd: 20,
+            h: 140,
+            thresholds: [60, 120, 180],
+            tags: [s7-freight-0],
+            property: protected,
+            cluster: 2,
+          }
+        - {
+            x: 4300,
+            z: 940,
+            hw: 60,
+            hd: 20,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s7-breakb-1],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 11,
+          }
+    waves:
+      - enemies:
+          - { kit: grabber, x: 2700, z: 800 }
+          - { kit: disabler, x: 3000, z: 920 }
+          - { kit: escort, x: 3200, z: 760, coop: true }
+          - { kit: suppressor, x: 3400, z: 880, setup: reinforced }
+      - enemies:
+          - { kit: grabber, x: 4200, z: 820 }
+          - { kit: disabler, x: 4400, z: 940 }
+
+  # --- Link 4 · E5 Orders in Transit (§7.5): the command terminal, lifts and carts -----------
+  - id: s7-orders-in-transit
+    name: 'Orders in Transit'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden:
+      records:
+        - { ledger: ledger.operations, x: 2600, z: 760 }
+      erasures:
+        - { record: 0, x: 2720, z: 780, tell: 420, start: 600, cooldown: 540 }
+      lifts:
+        - {
+            x: 1500,
+            z: 820,
+            hw: 90,
+            hd: 40,
+            h: 120,
+            control: { x: 1300, z: 700 },
+            down: 240,
+            up: 300,
+          }
+      carts:
+        - track: [{ x: 3100, z: 940 }, { x: 3900, z: 940 }]
+          redirect: [{ x: 3100, z: 940 }, { x: 3100, z: 680 }, { x: 3900, z: 680 }]
+          control: { x: 2950, z: 720 }
+          speed: 2
+      property:
+        - { cluster: 2, ledger: property.freight }
+      cleanup: [11]
+    scenery:
+      items:
+        - { weapon: m24-concussion, x: 1000, z: 940 }
+        - { weapon: mineral-hydration, x: 2000, z: 960, coop: true }
+        - { weapon: yunzhou-rice-bowl, x: 2150, z: 960, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 2100,
+            z: 690,
+            hw: 60,
+            hd: 20,
+            h: 140,
+            thresholds: [60, 120, 180],
+            tags: [s7-freight-2],
+            property: protected,
+            cluster: 2,
+          }
+        - {
+            x: 3600,
+            z: 700,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s7-breakb-0],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 11,
+          }
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 3200, z: 800 }
+          - { kit: escort, x: 3400, z: 920 }
+          - { kit: disabler, x: 3600, z: 760, coop: true }
+      - enemies:
+          - { kit: suppressor, x: 3900, z: 860 }
+          - { kit: grabber, x: 4000, z: 940 }
+          - { kit: eraser, x: 3800, z: 780, minDifficulty: extreme }
+
+  # --- Branch · Routes of the Forgotten (§13): three victim-route folios in the dispatch bay ---
+  # The folios are indestructible: a hero stabilizes each at its marked rack (a hold), the bay
+  # cleared first; the single Council custody transfer follows the third.
+  - id: s7-routes-of-the-forgotten
+    name: 'Routes of the Forgotten'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    food: stage
+    hidden: {}
+    holds:
+      - { kind: beacon, id: s7-folio-1, x: 2200, z: 700, need: 150 }
+      - { kind: beacon, id: s7-folio-2, x: 2600, z: 700, need: 150 }
+      - { kind: beacon, id: s7-folio-3, x: 3000, z: 700, need: 150 }
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 1800, z: 820 }
+          - { kit: disabler, x: 2000, z: 920 }
+          - { kit: suppressor, x: 2100, z: 760, coop: true }
+
+  # --- Link 5 · E6 Separate the Public Wing (§7.6): Forum staff, Forum security, Kong Rui ------
+  - id: s7-public-wing
+    name: 'Separate the Public Wing'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    hidden:
+      groups:
+        - group: group.forum
+          x: 900
+          z: 700
+          control: { x: 1300, z: 680 }
+          routes:
+            - [{ x: 1600, z: 700 }, { x: 4700, z: 700 }]
+            - [{ x: 1600, z: 860 }, { x: 3600, z: 960 }, { x: 4700, z: 960 }]
+            - [{ x: 1100, z: 980 }, { x: 120, z: 980 }]
+      forum:
+        kong: { x: 2000, z: 720, to: { x: 1700, z: 640 } }
+        guards:
+          - { x: 2300, z: 700, answer: withdraw, to: { x: 4700, z: 640 } }
+          - { x: 2500, z: 860, answer: surrender, to: { x: 2600, z: 980 } }
+          - { x: 2700, z: 740, answer: assist, to: { x: 3200, z: 640 } }
+      property:
+        - { cluster: 3, ledger: property.forum }
+      cleanup: [12]
+    scenery:
+      items:
+        - { weapon: mineral-hydration, x: 1100, z: 960, maxDifficulty: medium }
+      breakables:
+        - {
+            x: 3300,
+            z: 690,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            tags: [s7-forum-3],
+            property: protected,
+            cluster: 3,
+          }
+        - {
+            x: 4000,
+            z: 920,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s7-breaka-1],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 12,
+          }
+    waves:
+      - enemies:
+          - { kit: grabber, x: 3400, z: 820 }
+          - { kit: suppressor, x: 3600, z: 900 }
+          - { kit: grabber, x: 3800, z: 760, coop: true }
+      - enemies:
+          - { kit: escort, x: 4200, z: 860 }
+          - { kit: disabler, x: 4400, z: 940, coop: true }
+
+  # --- Link 5 · E7 The Strategy Index (§7.7): the handshake, Wenshou, the manual route -------
+  - id: s7-strategy-index
+    name: 'The Strategy Index'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden:
+      index:
+        panel: { x: 1600, z: 720 }
+        need: 240
+        manual: 600
+        debit: 1800
+        corrupt: { x: 2500, z: 760 }
+        tell: 360
+        start: 300
+      wenshou:
+        robot: robot.stage7.index
+        dock: { x: 600, z: 960 }
+        station: { x: 1200, z: 920 }
+        cover: { x: 1900, z: 840, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 3, ledger: property.forum }
+      cleanup: [12]
+    scenery:
+      items:
+        - { weapon: cocoa-nut-bar, x: 1000, z: 960 }
+        - { weapon: cocoa-nut-bar, x: 1100, z: 980, coop: true }
+        - { weapon: mineral-hydration, x: 1200, z: 980, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 3000,
+            z: 690,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            tags: [s7-forum-1],
+            property: protected,
+            cluster: 3,
+          }
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 2800, z: 820 }
+          - { kit: escort, x: 3000, z: 920 }
+          - { kit: disabler, x: 3200, z: 760, coop: true }
+      - enemies:
+          - { kit: suppressor, x: 3700, z: 860 }
+          - { kit: cntrcpt, x: 3900, z: 940, minDifficulty: ultimate }
+
+  # --- Link 6 · E8 The Hidden Ledger (§7.8): the policy folio, key and mirror in the stacks ---
+  - id: s7-hidden-ledger
+    name: 'The Hidden Ledger'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    hidden:
+      records:
+        - { ledger: ledger.strategy, x: 2400, z: 760 }
+      erasures:
+        - { record: 0, x: 2520, z: 780, tell: 480, start: 600, cooldown: 540 }
+      wenshou:
+        robot: robot.stage7.hidden-ledger
+        dock: { x: 600, z: 960 }
+        station: { x: 1500, z: 920 }
+        cover: { x: 1900, z: 840, hw: 70, hd: 14, h: 160 }
+      barriers:
+        - { x: 3300, z: 900, hw: 80, hd: 16, h: 130, owner: cleanup }
+      property:
+        - { cluster: 3, ledger: property.forum }
+      cleanup: [12]
+    scenery:
+      items:
+        - { weapon: six-round-sidearm, x: 1000, z: 940 }
+      breakables:
+        - {
+            x: 3000,
+            z: 690,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            tags: [s7-archive-2],
+            property: protected,
+            cluster: 3,
+          }
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 3000, z: 800 }
+          - { kit: escort, x: 3200, z: 920 }
+          - { kit: suppressor, x: 3400, z: 760, coop: true }
+          - { kit: eraser, x: 3600, z: 860, minDifficulty: extreme }
+      - enemies:
+          - { kit: disabler, x: 3800, z: 860 }
+          - { kit: grabber, x: 3900, z: 940 }
+          - { kit: cntrcpt, x: 4000, z: 760, minDifficulty: ultimate }
+
+  # --- Link 6 · E9 Hold the Three Keys (§7.9): the nodes with the records in custody ---------
+  - id: s7-three-keys
+    name: 'Hold the Three Keys'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    food: stage
+    hidden:
+      nodes:
+        stands: [{ x: 1200, z: 720 }, { x: 1900, z: 720 }, { x: 2600, z: 720 }]
+        need: 300
+        tell: 360
+        start: 240
+        retry: 420
+    scenery:
+      items:
+        - { weapon: coop-meal-box, x: 900, z: 960 }
+    waves:
+      - enemies:
+          - { kit: suppressor, x: 3000, z: 820 }
+          - { kit: grabber, x: 3300, z: 900 }
+          - { kit: escort, x: 3500, z: 760, coop: true }
+
+  # --- Link 6 · Silas Kern (§11): the whole fight from the Three Keys anchor, then custody ----
+  - id: s7-silas-kern
+    name: 'Silas Kern'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    food: stage
+    hidden:
+      wenshou:
+        robot: robot.stage7.silas
+        dock: { x: 500, z: 960 }
+        station: { x: 1300, z: 920 }
+        cover: { x: 1500, z: 840, hw: 70, hd: 14, h: 160 }
+      silas:
+        emitters: [{ x: 3500, z: 700 }, { x: 3500, z: 820 }, { x: 3500, z: 940 }]
+        console: { x: 3150, z: 700 }
+        shutter: { x: 2900, z: 640 }
+        statement: { x: 1500, z: 760, from: { x: 80, z: 760 } }
+    scenery:
+      items:
+        - { weapon: control-baton, x: 900, z: 900 }
+    custody: { anchor: { x: 900, z: 860 }, officer: rw-officer, medic: mr-denghao }
+    waves:
+      - enemies:
+          - { kit: silas, x: 2200, z: 820 }

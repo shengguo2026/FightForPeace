@@ -164856,6 +164856,2244 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         }
       }
     }
+  },
+  {
+    "id": "s7-forward-office",
+    "name": "Yunzhou Council Forward Office",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 400,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": {
+        "x": 1500,
+        "z": 720,
+        "exit": {
+          "x": 3260,
+          "z": 700
+        }
+      },
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-safe-route",
+    "name": "Open the Safe Route",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "grabber",
+            "x": 2400,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 2700,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 2900,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 3600,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3800,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "control-baton",
+          "x": 1000,
+          "z": 920
+        },
+        {
+          "weapon": "yunzhou-rice-bowl",
+          "x": 2000,
+          "z": 960,
+          "max": 3
+        },
+        {
+          "weapon": "cocoa-nut-bar",
+          "x": 2150,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2300,
+          "z": 690,
+          "hw": 50,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s7-consult-4"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 3200,
+          "z": 900,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s7-breaka-1"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [
+        {
+          "group": 0,
+          "x": 900,
+          "z": 700,
+          "control": {
+            "x": 1300,
+            "z": 680
+          },
+          "routes": [
+            [
+              {
+                "x": 1600,
+                "z": 700
+              },
+              {
+                "x": 4100,
+                "z": 700
+              }
+            ],
+            [
+              {
+                "x": 1600,
+                "z": 860
+              },
+              {
+                "x": 3000,
+                "z": 960
+              },
+              {
+                "x": 4100,
+                "z": 960
+              }
+            ],
+            [
+              {
+                "x": 1100,
+                "z": 980
+              },
+              {
+                "x": 120,
+                "z": 980
+              }
+            ]
+          ]
+        }
+      ],
+      "wenshou": null,
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 0
+        }
+      ],
+      "cleanup": [
+        10
+      ],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-voices-behind-the-door",
+    "name": "Voices Behind the Door",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "grabber",
+            "x": 1700,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 1900,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 2000,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [
+        {
+          "group": 3,
+          "x": 2600,
+          "z": 700,
+          "control": {
+            "x": 2300,
+            "z": 680
+          },
+          "routes": [
+            [
+              {
+                "x": 2900,
+                "z": 700
+              },
+              {
+                "x": 3500,
+                "z": 700
+              }
+            ],
+            [
+              {
+                "x": 2900,
+                "z": 880
+              },
+              {
+                "x": 3500,
+                "z": 880
+              }
+            ],
+            [
+              {
+                "x": 2900,
+                "z": 980
+              },
+              {
+                "x": 3500,
+                "z": 980
+              }
+            ]
+          ]
+        }
+      ],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-acquisition-ledger",
+    "name": "The Acquisition Ledger",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 2900,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3100,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 3300,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "disabler",
+            "x": 3700,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 3900,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eraser",
+            "x": 3800,
+            "z": 780,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mineral-hydration",
+          "x": 1100,
+          "z": 960
+        },
+        {
+          "weapon": "yunzhou-rice-bowl",
+          "x": 1250,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3000,
+          "z": 690,
+          "hw": 50,
+          "hd": 20,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s7-consult-2"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 3400,
+          "z": 920,
+          "hw": 60,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s7-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [
+        {
+          "ledger": 0,
+          "x": 2300,
+          "z": 760
+        }
+      ],
+      "erasures": [
+        {
+          "record": 0,
+          "x": 2420,
+          "z": 780,
+          "tell": 420,
+          "start": 600,
+          "cooldown": 540
+        }
+      ],
+      "groups": [],
+      "wenshou": {
+        "robot": 0,
+        "dock": {
+          "x": 600,
+          "z": 960
+        },
+        "station": {
+          "x": 1500,
+          "z": 920
+        },
+        "cover": {
+          "x": 1800,
+          "z": 840,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 0
+        }
+      ],
+      "cleanup": [
+        10
+      ],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-dispatch-floor",
+    "name": "Hold the Dispatch Floor",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "grabber",
+            "x": 2700,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 3000,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "suppressor",
+            "x": 3400,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": false,
+            "setup": "reinforced"
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "grabber",
+            "x": 4200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 4400,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "compact-auto",
+          "x": 1200,
+          "z": 920
+        },
+        {
+          "weapon": "cocoa-nut-bar",
+          "x": 2400,
+          "z": 960,
+          "max": 2
+        },
+        {
+          "weapon": "yunzhou-rice-bowl",
+          "x": 2550,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2600,
+          "z": 690,
+          "hw": 60,
+          "hd": 20,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s7-freight-0"
+          ],
+          "property": 1,
+          "cluster": 2
+        },
+        {
+          "x": 4300,
+          "z": 940,
+          "hw": 60,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s7-breakb-1"
+          ],
+          "property": 0,
+          "cluster": 11
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [
+        {
+          "group": 1,
+          "x": 1000,
+          "z": 700,
+          "control": {
+            "x": 1400,
+            "z": 680
+          },
+          "routes": [
+            [
+              {
+                "x": 1700,
+                "z": 700
+              },
+              {
+                "x": 4700,
+                "z": 700
+              }
+            ],
+            [
+              {
+                "x": 1700,
+                "z": 860
+              },
+              {
+                "x": 3600,
+                "z": 960
+              },
+              {
+                "x": 4700,
+                "z": 960
+              }
+            ],
+            [
+              {
+                "x": 1200,
+                "z": 980
+              },
+              {
+                "x": 120,
+                "z": 980
+              }
+            ]
+          ]
+        }
+      ],
+      "wenshou": {
+        "robot": 1,
+        "dock": {
+          "x": 600,
+          "z": 960
+        },
+        "station": {
+          "x": 1550,
+          "z": 920
+        },
+        "cover": {
+          "x": 1900,
+          "z": 820,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 2,
+          "ledger": 1
+        }
+      ],
+      "cleanup": [
+        11
+      ],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [
+        {
+          "track": [
+            {
+              "x": 2000,
+              "z": 940
+            },
+            {
+              "x": 3400,
+              "z": 940
+            }
+          ],
+          "redirect": [
+            {
+              "x": 2000,
+              "z": 940
+            },
+            {
+              "x": 2000,
+              "z": 680
+            },
+            {
+              "x": 3400,
+              "z": 680
+            }
+          ],
+          "control": {
+            "x": 1850,
+            "z": 720
+          },
+          "speed": 2
+        }
+      ],
+      "barriers": [
+        {
+          "x": 2900,
+          "z": 860,
+          "hw": 90,
+          "hd": 16,
+          "h": 130,
+          "council": false,
+          "up": true,
+          "setup": [
+            "barrier",
+            "reinforced"
+          ]
+        },
+        {
+          "x": 3900,
+          "z": 760,
+          "hw": 90,
+          "hd": 16,
+          "h": 140,
+          "council": false,
+          "up": true,
+          "setup": [
+            "reinforced"
+          ]
+        }
+      ],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-orders-in-transit",
+    "name": "Orders in Transit",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 3200,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3400,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 3600,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 3900,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 4000,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eraser",
+            "x": 3800,
+            "z": 780,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "m24-concussion",
+          "x": 1000,
+          "z": 940
+        },
+        {
+          "weapon": "mineral-hydration",
+          "x": 2000,
+          "z": 960,
+          "coop": true
+        },
+        {
+          "weapon": "yunzhou-rice-bowl",
+          "x": 2150,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2100,
+          "z": 690,
+          "hw": 60,
+          "hd": 20,
+          "h": 140,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s7-freight-2"
+          ],
+          "property": 1,
+          "cluster": 2
+        },
+        {
+          "x": 3600,
+          "z": 700,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s7-breakb-0"
+          ],
+          "property": 0,
+          "cluster": 11
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [
+        {
+          "ledger": 1,
+          "x": 2600,
+          "z": 760
+        }
+      ],
+      "erasures": [
+        {
+          "record": 0,
+          "x": 2720,
+          "z": 780,
+          "tell": 420,
+          "start": 600,
+          "cooldown": 540
+        }
+      ],
+      "groups": [],
+      "wenshou": null,
+      "property": [
+        {
+          "cluster": 2,
+          "ledger": 1
+        }
+      ],
+      "cleanup": [
+        11
+      ],
+      "tomas": null,
+      "forum": null,
+      "lifts": [
+        {
+          "x": 1500,
+          "z": 820,
+          "hw": 90,
+          "hd": 40,
+          "h": 120,
+          "control": {
+            "x": 1300,
+            "z": 700
+          },
+          "down": 240,
+          "up": 300
+        }
+      ],
+      "carts": [
+        {
+          "track": [
+            {
+              "x": 3100,
+              "z": 940
+            },
+            {
+              "x": 3900,
+              "z": 940
+            }
+          ],
+          "redirect": [
+            {
+              "x": 3100,
+              "z": 940
+            },
+            {
+              "x": 3100,
+              "z": 680
+            },
+            {
+              "x": 3900,
+              "z": 680
+            }
+          ],
+          "control": {
+            "x": 2950,
+            "z": 720
+          },
+          "speed": 2
+        }
+      ],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-routes-of-the-forgotten",
+    "name": "Routes of the Forgotten",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 1800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 2000,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 2100,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "holds": [
+      {
+        "kind": "beacon",
+        "id": "s7-folio-1",
+        "x": 2200,
+        "z": 700,
+        "need": 150,
+        "segments": 1,
+        "fallback": null
+      },
+      {
+        "kind": "beacon",
+        "id": "s7-folio-2",
+        "x": 2600,
+        "z": 700,
+        "need": 150,
+        "segments": 1,
+        "fallback": null
+      },
+      {
+        "kind": "beacon",
+        "id": "s7-folio-3",
+        "x": 3000,
+        "z": 700,
+        "need": 150,
+        "segments": 1,
+        "fallback": null
+      }
+    ],
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-public-wing",
+    "name": "Separate the Public Wing",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "grabber",
+            "x": 3400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 3600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 3800,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "escort",
+            "x": 4200,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 4400,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mineral-hydration",
+          "x": 1100,
+          "z": 960,
+          "max": 1
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3300,
+          "z": 690,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s7-forum-3"
+          ],
+          "property": 1,
+          "cluster": 3
+        },
+        {
+          "x": 4000,
+          "z": 920,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s7-breaka-1"
+          ],
+          "property": 0,
+          "cluster": 12
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [
+        {
+          "group": 2,
+          "x": 900,
+          "z": 700,
+          "control": {
+            "x": 1300,
+            "z": 680
+          },
+          "routes": [
+            [
+              {
+                "x": 1600,
+                "z": 700
+              },
+              {
+                "x": 4700,
+                "z": 700
+              }
+            ],
+            [
+              {
+                "x": 1600,
+                "z": 860
+              },
+              {
+                "x": 3600,
+                "z": 960
+              },
+              {
+                "x": 4700,
+                "z": 960
+              }
+            ],
+            [
+              {
+                "x": 1100,
+                "z": 980
+              },
+              {
+                "x": 120,
+                "z": 980
+              }
+            ]
+          ]
+        }
+      ],
+      "wenshou": null,
+      "property": [
+        {
+          "cluster": 3,
+          "ledger": 2
+        }
+      ],
+      "cleanup": [
+        12
+      ],
+      "tomas": null,
+      "forum": {
+        "kong": {
+          "x": 2000,
+          "z": 720,
+          "to": {
+            "x": 1700,
+            "z": 640
+          }
+        },
+        "guards": [
+          {
+            "x": 2300,
+            "z": 700,
+            "answer": 0,
+            "to": {
+              "x": 4700,
+              "z": 640
+            }
+          },
+          {
+            "x": 2500,
+            "z": 860,
+            "answer": 1,
+            "to": {
+              "x": 2600,
+              "z": 980
+            }
+          },
+          {
+            "x": 2700,
+            "z": 740,
+            "answer": 2,
+            "to": {
+              "x": 3200,
+              "z": 640
+            }
+          }
+        ]
+      },
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-strategy-index",
+    "name": "The Strategy Index",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 2800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3000,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 3700,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cntrcpt",
+            "x": 3900,
+            "z": 940,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "cocoa-nut-bar",
+          "x": 1000,
+          "z": 960
+        },
+        {
+          "weapon": "cocoa-nut-bar",
+          "x": 1100,
+          "z": 980,
+          "coop": true
+        },
+        {
+          "weapon": "mineral-hydration",
+          "x": 1200,
+          "z": 980,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3000,
+          "z": 690,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s7-forum-1"
+          ],
+          "property": 1,
+          "cluster": 3
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": {
+        "robot": 2,
+        "dock": {
+          "x": 600,
+          "z": 960
+        },
+        "station": {
+          "x": 1200,
+          "z": 920
+        },
+        "cover": {
+          "x": 1900,
+          "z": 840,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 3,
+          "ledger": 2
+        }
+      ],
+      "cleanup": [
+        12
+      ],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": {
+        "panel": {
+          "x": 1600,
+          "z": 720
+        },
+        "need": 240,
+        "manual": 600,
+        "debit": 1800,
+        "corrupt": {
+          "x": 2500,
+          "z": 760
+        },
+        "tell": 360,
+        "start": 300
+      },
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-hidden-ledger",
+    "name": "The Hidden Ledger",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 3000,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3200,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 3400,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "eraser",
+            "x": 3600,
+            "z": 860,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "disabler",
+            "x": 3800,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 3900,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cntrcpt",
+            "x": 4000,
+            "z": 760,
+            "minDifficulty": 4,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "six-round-sidearm",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3000,
+          "z": 690,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s7-archive-2"
+          ],
+          "property": 1,
+          "cluster": 3
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [
+        {
+          "ledger": 2,
+          "x": 2400,
+          "z": 760
+        }
+      ],
+      "erasures": [
+        {
+          "record": 0,
+          "x": 2520,
+          "z": 780,
+          "tell": 480,
+          "start": 600,
+          "cooldown": 540
+        }
+      ],
+      "groups": [],
+      "wenshou": {
+        "robot": 3,
+        "dock": {
+          "x": 600,
+          "z": 960
+        },
+        "station": {
+          "x": 1500,
+          "z": 920
+        },
+        "cover": {
+          "x": 1900,
+          "z": 840,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 3,
+          "ledger": 2
+        }
+      ],
+      "cleanup": [
+        12
+      ],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [
+        {
+          "x": 3300,
+          "z": 900,
+          "hw": 80,
+          "hd": 16,
+          "h": 130,
+          "council": false,
+          "up": true
+        }
+      ],
+      "index": null,
+      "nodes": null,
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-three-keys",
+    "name": "Hold the Three Keys",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 3300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3500,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "coop-meal-box",
+          "x": 900,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": {
+        "stands": [
+          {
+            "x": 1200,
+            "z": 720
+          },
+          {
+            "x": 1900,
+            "z": 720
+          },
+          {
+            "x": 2600,
+            "z": 720
+          }
+        ],
+        "need": 300,
+        "tell": 360,
+        "start": 240,
+        "retry": 420
+      },
+      "silas": null
+    }
+  },
+  {
+    "id": "s7-silas-kern",
+    "name": "Silas Kern",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "silas",
+            "x": 2200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "control-baton",
+          "x": 900,
+          "z": 900
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "custody": {
+      "anchor": {
+        "x": 900,
+        "z": 860
+      },
+      "officer": "rw-officer",
+      "medic": "mr-denghao"
+    },
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": [],
+        "authenticated": false
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": {
+        "robot": 4,
+        "dock": {
+          "x": 500,
+          "z": 960
+        },
+        "station": {
+          "x": 1300,
+          "z": 920
+        },
+        "cover": {
+          "x": 1500,
+          "z": 840,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null,
+      "nodes": null,
+      "silas": {
+        "emitters": [
+          {
+            "x": 3500,
+            "z": 700
+          },
+          {
+            "x": 3500,
+            "z": 820
+          },
+          {
+            "x": 3500,
+            "z": 940
+          }
+        ],
+        "console": {
+          "x": 3150,
+          "z": 700
+        },
+        "shutter": {
+          "x": 2900,
+          "z": 640
+        },
+        "statement": {
+          "x": 1500,
+          "z": 760,
+          "from": {
+            "x": 80,
+            "z": 760
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "stage7.forward-office",
+    "name": "Yunzhou Council Forward Office",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.safe-route",
+    "name": "Open the Safe Route",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.voices-behind-the-door",
+    "name": "Voices Behind the Door",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.acquisition-ledger",
+    "name": "The Acquisition Ledger",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.cleanup-convoy",
+    "name": "Intercept the Cleanup Convoy",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 1920,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.dispatch-floor",
+    "name": "Hold the Dispatch Floor",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.orders-in-transit",
+    "name": "Orders in Transit",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.routes-of-the-forgotten",
+    "name": "Routes of the Forgotten",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.public-wing",
+    "name": "Separate the Public Wing",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.strategy-index",
+    "name": "The Strategy Index",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.hidden-ledger",
+    "name": "The Hidden Ledger",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.three-keys",
+    "name": "Hold the Three Keys",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage7.silas-kern",
+    "name": "Silas Kern",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3840,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -171248,9 +173486,426 @@ export const STAGE_DATA: readonly StageDef[] = [
       ],
       "preservation": 0
     },
-    "beats": [],
+    "beats": [
+      {
+        "id": "forward-office",
+        "name": "Yunzhou Council Forward Office",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3360,
+        "heroX": 400,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Receive Tomas's annex and see him into documented custody",
+        "base": 482,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 470,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "safe-route",
+        "name": "Open the Safe Route",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Open the safe route and see the consultancy staff to the Council",
+        "base": 483,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 471,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "voices-behind-the-door",
+        "name": "Voices Behind the Door",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3600,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the maintenance access and bring the supplemental witnesses out",
+        "base": 484,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 472,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": {
+          "id": "voices-behind-the-door",
+          "name": "Voices Behind the Door",
+          "artifact": "public-history",
+          "artifactName": "Forum Public History Exhibit",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          3
+        ]
+      },
+      {
+        "id": "acquisition-ledger",
+        "name": "The Acquisition Ledger",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Find, review, stabilize and secure the Acquisition Ledger",
+        "base": 485,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 473,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          4
+        ]
+      },
+      {
+        "id": "cleanup-convoy",
+        "name": "Intercept the Cleanup Convoy",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 1920,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Break the screen, clear the barrier and stop the credential transfer",
+        "base": 486,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "pursuit-s7",
+        "room": "",
+        "arena": -1,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          5
+        ]
+      },
+      {
+        "id": "dispatch-floor",
+        "name": "Hold the Dispatch Floor",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the freight lanes and see the dispatch workers to the Council",
+        "base": 487,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 474,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          6
+        ]
+      },
+      {
+        "id": "orders-in-transit",
+        "name": "Orders in Transit",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Secure the Operations Register at the command terminal",
+        "base": 488,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 475,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": "routes-of-the-forgotten",
+        "name": "Routes of the Forgotten",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3600,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the dispatch bay and stabilize the three route folios",
+        "base": 489,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 476,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": {
+          "id": "routes-of-the-forgotten",
+          "name": "Routes of the Forgotten",
+          "artifact": "public-history",
+          "artifactName": "Forum Public History Exhibit",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          8
+        ]
+      },
+      {
+        "id": "public-wing",
+        "name": "Separate the Public Wing",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Present the order to Forum security and see the Forum staff out",
+        "base": 490,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 477,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          9
+        ]
+      },
+      {
+        "id": "strategy-index",
+        "name": "The Strategy Index",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Complete the archive lift handshake",
+        "base": 491,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 478,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          10
+        ]
+      },
+      {
+        "id": "hidden-ledger",
+        "name": "The Hidden Ledger",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Find, review, stabilize and secure the Strategy Memorandum",
+        "base": 492,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 479,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 6,
+        "branch": null,
+        "next": [
+          11
+        ]
+      },
+      {
+        "id": "three-keys",
+        "name": "Hold the Three Keys",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Align the three authentication nodes",
+        "base": 493,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 480,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 6,
+        "branch": null,
+        "next": [
+          12
+        ]
+      },
+      {
+        "id": "silas-kern",
+        "name": "Silas Kern",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3840,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Capture Silas Kern alive",
+        "base": 494,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 2300,
+          "z": 760,
+          "text": "The authenticated records: Ruan Qiu seals them in Council custody."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 481,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 6,
+        "branch": null,
+        "next": []
+      }
+    ],
     "epilogue": [],
-    "status": "planned"
+    "notApplicable": [
+      "SAFEPASSAGE"
+    ]
   }
 ];
 
@@ -178502,7 +181157,6 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "content": "story.stage7.hidden-ledger",
       "opens": "stage6",
       "whatsNew": [],
-      "status": "planned",
       "titleScreen": {
         "clip": "cine.stage7.title-loop",
         "still": "story.stage7.title-loop",

@@ -1,17 +1,16 @@
-# Stage 7 · The Hidden Ledger (Stage 7 spec 1.1 with the §25 production decisions; plan
-# docs/superpowers/plans/2026-12-27-m39a-stage7-frame.md, decision 1). M39a starts the file with the
-# frame only: the roster and the grade's categories. It has no beats and is `planned`, so the stage
-# select shows it and cannot launch it; M39e adds the six links and nine encounters
-# (`encounters/stage7.yaml`) and makes it available.
+# Stage 7 · The Hidden Ledger (Stage 7 spec 1.1 with the §25 production decisions; plans
+# docs/superpowers/plans/2026-12-27-m39a-stage7-frame.md, decision 1, and
+# docs/superpowers/plans/2026-12-27-m39e-stage7-stage-and-acceptance.md). M39a started the file
+# with the frame (the roster and the grade's categories); M39e adds the six links, nine
+# encounters, two branches and five checkpoints (`encounters/stage7.yaml`) and launches it.
 #
 # The stage's record and the grade's numbers are packages/data/missions/hiddenledger.yaml (the
 # Hidden Ledger record, M39a); M39e measures these categories on it. A stage with no arenas
 # changes no arena index (review 32 check 14). Every number is a Combat Lab candidate.
 id: stage7
 name: 'The Hidden Ledger'
-status: planned
-# §4, §25.1: the four village heroes and Kael Rell (5 solo heroes, 10 pairs). Kael's story offer
-# rule comes with M39e; while the stage is planned no picker reads this list.
+# §4, §25.1: the four village heroes and Kael Rell (5 solo heroes, 10 pairs). Kael is offered in
+# Story and the Chapter Challenge of a stage that lists him (M39e offer rule).
 roster: [mountain, river, wind, fire, kael]
 continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
 rules:
@@ -46,6 +45,8 @@ grade:
     - { id: efficiency, measure: efficiency, weight: 10 }
   ranks: { S: 90, A: 75, B: 60 }
   cheat: none
+# §19: no Stage 7 safe-passage rule exists.
+notApplicable: [SAFEPASSAGE]
 # The shown run score's parts (candidates; M39e settles them with the route).
 score:
   surrendered: 150
@@ -61,4 +62,148 @@ score:
   resolve: 1500
   forced: 800
   difficulty: [80, 100, 125, 150, 175]
-beats: []
+beats:
+  # --- Link 1 · Yunzhou Council Forward Office (§4, §12): the handover, then departure -------
+  - id: forward-office
+    name: 'Yunzhou Council Forward Office'
+    area: courtyard
+    width: 3360
+    heroX: 400
+    segment: 1
+    arena: s7-forward-office
+    objective: "Receive Tomas's annex and see him into documented custody"
+
+  # --- Link 2 · Shell Consultancy Office ---------------------------------------------------
+  - id: safe-route
+    name: 'Open the Safe Route'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 2
+    checkpoint: true
+    arena: s7-safe-route
+    objective: 'Open the safe route and see the consultancy staff to the Council'
+    next: [voices-behind-the-door, acquisition-ledger]
+
+  - id: voices-behind-the-door
+    name: 'Voices Behind the Door'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    segment: 2
+    arena: s7-voices-behind-the-door
+    objective: 'Clear the maintenance access and bring the supplemental witnesses out'
+    branch:
+      id: voices-behind-the-door
+      name: 'Voices Behind the Door'
+      artifact: public-history
+      artifactName: 'Forum Public History Exhibit'
+    next: [acquisition-ledger]
+
+  - id: acquisition-ledger
+    name: 'The Acquisition Ledger'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 2
+    arena: s7-acquisition-ledger
+    objective: 'Find, review, stabilize and secure the Acquisition Ledger'
+
+  # --- Link 3 · Freight Service Corridor (§7.3) --------------------------------------------
+  - id: cleanup-convoy
+    name: 'Intercept the Cleanup Convoy'
+    area: fields
+    width: 1920
+    segment: 3
+    checkpoint: true
+    corridor: pursuit-s7
+    objective: 'Break the screen, clear the barrier and stop the credential transfer'
+
+  # --- Link 4 · Regional Freight Exchange --------------------------------------------------
+  - id: dispatch-floor
+    name: 'Hold the Dispatch Floor'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 4
+    arena: s7-dispatch-floor
+    objective: 'Clear the freight lanes and see the dispatch workers to the Council'
+
+  - id: orders-in-transit
+    name: 'Orders in Transit'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 4
+    arena: s7-orders-in-transit
+    objective: 'Secure the Operations Register at the command terminal'
+    next: [routes-of-the-forgotten, public-wing]
+
+  - id: routes-of-the-forgotten
+    name: 'Routes of the Forgotten'
+    area: courtyard
+    width: 3600
+    heroX: 500
+    segment: 4
+    arena: s7-routes-of-the-forgotten
+    objective: 'Clear the dispatch bay and stabilize the three route folios'
+    branch:
+      id: routes-of-the-forgotten
+      name: 'Routes of the Forgotten'
+      artifact: public-history
+      artifactName: 'Forum Public History Exhibit'
+    next: [public-wing]
+
+  # --- Link 5 · Meridian Forum Public Wing -------------------------------------------------
+  - id: public-wing
+    name: 'Separate the Public Wing'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 5
+    checkpoint: true
+    arena: s7-public-wing
+    objective: 'Present the order to Forum security and see the Forum staff out'
+
+  - id: strategy-index
+    name: 'The Strategy Index'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 5
+    arena: s7-strategy-index
+    objective: 'Complete the archive lift handshake'
+
+  # --- Link 6 · Forum Branch Archive -------------------------------------------------------
+  - id: hidden-ledger
+    name: 'The Hidden Ledger'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 6
+    checkpoint: true
+    arena: s7-hidden-ledger
+    objective: 'Find, review, stabilize and secure the Strategy Memorandum'
+
+  - id: three-keys
+    name: 'Hold the Three Keys'
+    area: courtyard
+    width: 3840
+    heroX: 500
+    segment: 6
+    arena: s7-three-keys
+    objective: 'Align the three authentication nodes'
+
+  - id: silas-kern
+    name: 'Silas Kern'
+    area: courtyard
+    width: 3840
+    heroX: 600
+    segment: 6
+    checkpoint: true
+    arena: s7-silas-kern
+    objective: 'Capture Silas Kern alive'
+    evidence:
+      x: 2300
+      z: 760
+      text: 'The authenticated records: Ruan Qiu seals them in Council custody.'
