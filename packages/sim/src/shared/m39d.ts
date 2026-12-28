@@ -99,7 +99,8 @@ export const HL_D = {
  * that m39Collide pushes standing bodies out of. A node stand's stays inside Interact's reach
  * (HL.reachX 100 less a body's half width 36), so a hero against it still aligns it.
  */
-export const NODE_HALF = { w: 56, d: 16 } as const;
+// M39e playtest: 64, the drawn stand's base (71 px left of its point, 60 right).
+export const NODE_HALF = { w: 64, d: 16 } as const;
 export const CONSOLE_HALF = { w: 100, d: 20 } as const;
 export const SHUTTER_HALF = { w: 100, d: 20 } as const;
 

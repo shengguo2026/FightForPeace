@@ -16064,7 +16064,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-ATTACK.png",
@@ -16117,7 +16117,7 @@
             "foot": 328
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-FLEE.png",
@@ -16170,7 +16170,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-GUARD.png",
@@ -16223,7 +16223,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974,
+        "scale": 1.1,
         "cellScale": [1.0, 1.0, 1.0, 0.858, 0.852, 1.0]
       },
       "provenance": {
@@ -16277,7 +16277,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-IDLE.png",
@@ -16330,7 +16330,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-SCREEN.png",
@@ -16383,7 +16383,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-WALK.png",

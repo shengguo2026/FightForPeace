@@ -539,6 +539,25 @@ const S4_FOOD_HELD: Record<string, HeldProp> = {
   'convoy-lunchbox': { sheet: 'prop.s4-food', cell: 3, ...FOOD_GRIP },
 };
 
+/**
+ * M39e playtest (Guo 2026-12-28: "after the hero picked it up, it became a wheel, but throw it
+ * away it became back to granade"): the hand grenades are small one-hand throwables, not the
+ * two-hand handwheel carry. A hero holds the picture in the lead fist on the plain poses, like
+ * food (the Stage 2 breaching grenade, prop.s2-firearms 4; the Stage 6 and 7 concussion device,
+ * prop.s7-weapons 4), at the size it has on the floor.
+ */
+const THROWN_HELD: Record<string, HeldProp> = {
+  'breaching-grenade': {
+    sheet: 'prop.s2-firearms',
+    cell: 4,
+    scale: 0.22,
+    angle: 0,
+    dx: 40,
+    dy: 200,
+  },
+  'm24-concussion': { sheet: 'prop.s7-weapons', cell: 4, scale: 0.5, angle: 0, dx: 40, dy: 200 },
+};
+
 const S2_HELD: Record<string, HeldProp> = {
   // M36b: the flat Stage 6 throwables (prop.s6-throwables: 1 polymer panel, 4 cart door).
   'cart-door': {
@@ -2436,7 +2455,12 @@ export class SpritePicker {
     // M28: carried food keeps the plain stance and walk (the parcel is drawn in hand by
     // heldProp); only the Stage 1 handwheel and other two-handed loads use the wheel carry.
     const wheel =
-      weapon !== undefined && !staff && !stance && !propOnly && weapon.class !== 'provision';
+      weapon !== undefined &&
+      !staff &&
+      !stance &&
+      !propOnly &&
+      weapon.class !== 'provision' &&
+      !THROWN_HELD[weapon.id];
     // M32a Field Protector Support: the supporter sits out the fight (SUPPORT 0, seated on a
     // crate, watching); a hero without the sheet stands in its idle.
     if (f.ext?.support) return s('support', 0) ?? s('idle', 0);
@@ -4331,7 +4355,8 @@ export class SpritePicker {
       S4_FOOD_HELD[weapon.id] ??
       S5_FOOD_HELD[weapon.id] ??
       RW_FOOD_HELD[weapon.id] ??
-      MR_FOOD_HELD[weapon.id];
+      MR_FOOD_HELD[weapon.id] ??
+      THROWN_HELD[weapon.id];
     if (food && this.has(food.sheet)) {
       // Guo 2026-12-01: held in the lead fist (not floating at the chest), and swung in the
       // back hand while walking.

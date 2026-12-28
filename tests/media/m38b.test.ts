@@ -112,6 +112,14 @@ describe('M38b the founders are drawn from their own sheets', () => {
       expect(HELD.length).toBeGreaterThan(30);
       for (const { w, i } of HELD) {
         const f = founder(id, i);
+        // M39e playtest (Guo 2026-12-28): a hand grenade is held in the fist on the plain
+        // poses, never in the handwheel carry (it turned into a wheel in hand).
+        if (w.id === 'breaching-grenade' || w.id === 'm24-concussion') {
+          f.state = MoveState.Idle;
+          expect(sheetOf(f), `${w.id} idle`).toMatch(new RegExp(`^hero\\.${id}\\.sheet\\.idle$`));
+          expect(pick.heldProp(f)?.cell, `${w.id} in the fist`).toBe(4);
+          continue;
+        }
         f.state = MoveState.Idle;
         const idle = sheetOf(f);
         expect(idle, `${w.id} idle`).toMatch(new RegExp(`^hero\\.${id}\\.sheet\\.`));

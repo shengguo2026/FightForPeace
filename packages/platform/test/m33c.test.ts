@@ -73,11 +73,21 @@ describe('M33c Lin Lan everywhere (decision 5: the coverage check)', () => {
     ({ w }) => w.class !== 'provision' && !FLAT.has(w.id),
   );
 
+  const THROWN_IN_HAND = new Set(['breaching-grenade', 'm24-concussion']);
+
   test('every weapon id in packages/data/weapons has Lin’s own stance and walk, no picture over her idle', () => {
     pick.setOutfit('base');
     expect(HELD.length).toBeGreaterThan(30);
     for (const { w, i } of HELD) {
       const f = lin(i);
+      // M39e playtest (Guo 2026-12-28): a hand grenade is held in the fist on the plain poses,
+      // never in the handwheel carry (it turned into a wheel in hand).
+      if (THROWN_IN_HAND.has(w.id)) {
+        f.state = MoveState.Idle;
+        expect(sheetOf(f), `${w.id} idle`).toBe('hero.lin-lan.sheet.idle');
+        expect(pick.heldProp(f)?.cell, `${w.id} in her fist`).toBe(4);
+        continue;
+      }
       f.state = MoveState.Idle;
       const idle = sheetOf(f);
       expect(idle, `${w.id} idle`).toMatch(/^hero\.lin-lan\.sheet\./);

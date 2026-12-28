@@ -17,6 +17,18 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M39e playtest (Guo, 2026-12-28: "the guard with the shield seems too small compared to
+    # River. All his poses seem too small"): the Shield Escort was fitted to 296 px like the slim
+    # crew, but he is the heavy one, hunched behind a panel taller than his shoulder, so he read
+    # about 12 % shorter than River beside him. Drawn at 1.13 x his fit (326 px, a head above the
+    # Suppressors, about Silas's height) on every sheet, so he keeps one size across poses.
+    "enemy.escort.sheet.attack": 1.1,
+    "enemy.escort.sheet.flee": 1.1,
+    "enemy.escort.sheet.guard": 1.1,
+    "enemy.escort.sheet.hit": 1.1,
+    "enemy.escort.sheet.idle": 1.1,
+    "enemy.escort.sheet.screen": 1.1,
+    "enemy.escort.sheet.walk": 1.1,
     # M37d (Guo, 2026-12-24: "once River's hit lands she becomes bigger"): her third chain hit,
     # Open Channel Kick, reached only after a hit lands, was drawn at scale 1.0 while her other
     # attack sheets sit near 0.85: head 1.10 x idle, standing height 1.15 x. A sweep of every

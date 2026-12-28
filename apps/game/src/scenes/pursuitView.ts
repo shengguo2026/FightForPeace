@@ -309,7 +309,13 @@ export class PursuitView {
         this.back.fillStyle(0x000000, 0.35);
         this.back.fillEllipse(x, z, 220, 34);
       } else this.bike(x, z, y, color, 0xffffff, down);
-      this.words.put(x, z + 30, MOUNTED.bike.plates[r.slot] ?? '', 16, '#e8e8e8');
+      this.words.put(
+        x,
+        z + 30,
+        mountOf(CORRIDORS[p.corridor]!).plates[r.slot] ?? '',
+        16,
+        '#e8e8e8',
+      );
       if (r.protectUntil > frame && blink) {
         this.back.lineStyle(3, 0xffffff, 0.6);
         this.back.strokeEllipse(x, z, 260, 70);
@@ -338,7 +344,7 @@ export class PursuitView {
           140,
           12,
           r.stability,
-          MOUNTED.bike.stability,
+          mountOf(CORRIDORS[p.corridor]!).stability,
           r.critical ? 0xff5050 : 0x7df9ff,
         );
         if (r.critical) this.words.put(x, top - 80, t('ride.critical' as TextId), 28, '#ff5050');
@@ -347,7 +353,12 @@ export class PursuitView {
       if (r.state === RiderState.Downed) {
         const left = Math.max(0, r.rescueUntil - frame);
         this.back.lineStyle(6, 0xffd166, blink ? 1 : 0.5);
-        this.back.strokeEllipse(x, z, px(MOUNTED.bike.rescue.x) * 2, px(MOUNTED.bike.rescue.z) * 2);
+        this.back.strokeEllipse(
+          x,
+          z,
+          px(mountOf(CORRIDORS[p.corridor]!).rescue.x) * 2,
+          px(mountOf(CORRIDORS[p.corridor]!).rescue.z) * 2,
+        );
         this.bar(
           this.front,
           x - 90,
@@ -355,7 +366,7 @@ export class PursuitView {
           180,
           10,
           left,
-          MOUNTED.bike.rescue.window,
+          mountOf(CORRIDORS[p.corridor]!).rescue.window,
           0xffd166,
         );
         this.words.put(x, top - 134, t('ride.rescueHint' as TextId), 22, '#ffd166');
@@ -789,14 +800,16 @@ export class PursuitView {
     p.riders.forEach((r) => {
       const f = heroes.find((x) => x.slot === r.slot);
       if (!f) return;
-      const x0 = r.slot === 0 ? 24 : VIEW_W - 444;
-      const y0 = 130;
+      // M39e playtest (Guo 2026-12-28): in Stage 7 the hero panel and the Hidden Ledger strip
+      // sit at the top left, so the first rider's panel goes beside them, under the progress line.
+      const x0 = r.slot === 0 ? (c.s7 ? 530 : 24) : VIEW_W - 444;
+      const y0 = c.s7 ? 160 : 130;
       h.fillStyle(0x000000, 0.55);
       h.fillRect(x0, y0, 420, 150);
       w.put(
         x0 + 12,
         y0 + 18,
-        `P${r.slot + 1} ${heroName(HEROES[f.hero]?.id ?? '')} · ${MOUNTED.bike.plates[r.slot] ?? ''}`,
+        `P${r.slot + 1} ${heroName(HEROES[f.hero]?.id ?? '')} · ${mountOf(CORRIDORS[p.corridor]!).plates[r.slot] ?? ''}`,
         20,
         '#ffffff',
         0,
@@ -819,7 +832,7 @@ export class PursuitView {
         y0 + 72,
         t('ride.stability' as TextId),
         r.stability,
-        MOUNTED.bike.stability,
+        mountOf(CORRIDORS[p.corridor]!).stability,
         r.critical ? 0xff5050 : 0x7df9ff,
         critical ? '!!' : '',
       );

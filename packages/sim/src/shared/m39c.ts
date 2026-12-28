@@ -83,12 +83,27 @@ const BARRIER_ID = 0x3920;
 /** The surface id of the Strategy Index's archive lift door. */
 const DOOR_ID = 0x3930;
 /**
- * The archive lift door's footprint (half width and half depth, px): solid (Guo 2026-12-28),
- * and kept inside Interact's reach less a body's half width, so a hero against it still holds
- * the handshake (as a record, M39a).
+ * The archive lift door's footprint (centre offset from the panel point, half width and half
+ * depth, px): solid (Guo 2026-12-28). M39e playtest (Guo 2026-12-28: "if the hero goes
+ * diagonally from the left border of the lift door, he could go through the solid door"): the
+ * footprint was 100 px wide at the panel point, but the drawn frame (PROP-S7-FORUM 4 at 1.35)
+ * runs from 196 px left of it to 92 px right, so a hero walked into its left half. It now covers
+ * the whole frame and is deep enough that a diagonal step is stopped at the side, not slipped
+ * past in depth. The handshake is held from either side of the door (doorReach).
  */
-const DOOR_HALF_W = 50;
-const DOOR_HALF_D = 16;
+export const DOOR = { dx: -52, hw: 144, hd: 30 } as const;
+/** Is a body at (x, z) (fixed point) close enough to the door to hold the handshake? */
+export function doorReach(
+  panel: { x: number; z: number },
+  x: number,
+  z: number,
+  reachZ: number,
+): boolean {
+  return (
+    Math.abs(x - fx(panel.x + DOOR.dx)) <= fx(DOOR.hw + 36 + 24) &&
+    Math.abs(z - fx(panel.z)) <= fx(reachZ)
+  );
+}
 /**
  * Is this surface one of the M39c machines (a pallet lift, a barrier, the archive lift door)?
  * The game draws those with their own pictures, never as the Lab's stone impact pillar
@@ -156,7 +171,7 @@ export function placeM39c(world: World, s: M39State, v: HiddenRoomDef): void {
   dropSurface(world, DOOR_ID);
   if (v.index) {
     const p = v.index.panel;
-    addSurface(world, DOOR_ID, { x: p.x, z: p.z, hw: DOOR_HALF_W, hd: DOOR_HALF_D, h: 300 });
+    addSurface(world, DOOR_ID, { x: p.x + DOOR.dx, z: p.z, hw: DOOR.hw, hd: DOOR.hd, h: 300 });
   }
   c.barriers.forEach((b, i) => {
     if (b.surface) dropSurface(world, b.surface);
