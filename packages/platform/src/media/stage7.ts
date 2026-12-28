@@ -412,6 +412,16 @@ export const S7_ROOM_AREA: Readonly<Record<string, string>> = {
   'lab-m39-wenshou': 'bay',
   'lab-m39-property': 'forum',
   'lab-m39-handover': 'forward',
+  // M39c: the crew in the cleanup suite, Forum security on the Forum floor, the lifts and
+  // carts in the dispatch hall, the Index in the archive, the Captain in the library; the
+  // cargo bike corridor on its own place.
+  'lab-m39-crew': 'suite',
+  'lab-m39-formation': 'gallery',
+  'lab-m39-forum': 'forum',
+  'lab-m39-freight': 'dispatch',
+  'lab-m39-index': 'archive',
+  'lab-m39-captain': 'library',
+  'pursuit-s7': 'corridor',
 };
 
 /** The twelve Stage 7 places (spec §2), in route order. */

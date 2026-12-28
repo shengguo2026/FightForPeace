@@ -1,4 +1,5 @@
 import { type S6Ride, encodeS6Ride, setupS6Ride, stepS6Ride } from './s6ride';
+import { type S7Ride, encodeS7Ride, s7Holding, setupS7Ride, stepS7Ride } from './s7ride';
 import { fx } from '../math/fixed';
 import { rankFor } from '../objectives/grade';
 import { ByteWriter } from '../state/encode';
@@ -227,6 +228,8 @@ export interface Pursuit {
   marek: number;
   /** M36c (Stage 6 §9): the courier pursuit and its Pressure Gates (only an `s6` corridor). */
   s6?: S6Ride;
+  /** M39c (Stage 7 §7.3): the cleanup convoy corridor and its Pressure Gates (only `s7`). */
+  s7?: S7Ride;
 }
 
 /** M19 intercept outcomes. Numbers are encoded; never renumber. */
@@ -395,6 +398,7 @@ export function setupPursuit(
     marek: 0,
   };
   setupS6Ride(world.pursuit, world.frame);
+  setupS7Ride(world.pursuit, world.frame);
   for (const f of world.bodies) if (f.team === 'hero') mount(world, f);
 }
 
@@ -510,6 +514,8 @@ export function stepPursuit(world: World, inputs: readonly FrameInput[]): void {
   progress(world, p);
   // M36c: the courier, the escorts, the gates and the fallback controls.
   if (p.s6) stepS6Ride(world, p, inputs, heroes);
+  // M39c: the cleanup convoy's gates, the courier, the on-foot controls and the step-off.
+  if (p.s7) stepS7Ride(world, p, inputs, heroes);
   camera(p);
   // Riders who left the scene (dismounted and passed, or broken away) are dropped.
   const left = p.camX - fx(320);
@@ -572,7 +578,9 @@ function stepRider(
   if (r.state === RiderState.OnFoot) {
     // M24 on-foot fallback: no attacks or hops, out of the pursuers' reach, at the
     // fallback pace (stopping at the finish), regrouping at the corridor's end.
-    const goal = p.phase === PursuitPhase.Finish ? 0 : B.fallback;
+    // M39c: an on-foot hero holding Interact at a Stage 7 gate's control stops to work it.
+    const goal =
+      p.phase === PursuitPhase.Finish || (p.s7 && s7Holding(p, r, input)) ? 0 : B.fallback;
     r.speed = toward(r.speed, goal, B.brake);
     r.action = -1;
     r.y = 0;
@@ -1676,4 +1684,5 @@ export function encodePursuit(w: ByteWriter, p: Pursuit | null): void {
   ])
     w.u32(v);
   if (p.s6) encodeS6Ride(w, p.s6);
+  if (p.s7) encodeS7Ride(w, p.s7);
 }

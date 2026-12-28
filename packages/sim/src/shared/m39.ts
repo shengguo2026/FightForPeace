@@ -80,6 +80,26 @@ import {
   newM39,
   writeHl,
 } from './m39state';
+import {
+  HL_C,
+  cartCollide,
+  changeBarrier,
+  corruptIndex,
+  freightAt,
+  freightControl,
+  freightPaused,
+  handshakeNeed,
+  m39Reserve,
+  newM39c,
+  orderForum,
+  pauseFreight,
+  placeM39c,
+  resetFreight,
+  stepCarts,
+  stepForum,
+  stepLifts,
+  updateReserves,
+} from './m39c';
 
 /** M39b candidates (frames at 60 Hz, px). Combat Lab numbers; M39e may move them to data. */
 export const HL = {
@@ -226,7 +246,10 @@ export function setupM39(world: World, record?: HlRecord): void {
   const s = newM39(record ? copyHlRecord(record) : hlPreset(v));
   s.anchor = copyHlRecord(s.record);
   world.m39 = s;
+  // M39c: the formation, Forum security, the freight floor and the Strategy Index.
+  s.c = newM39c(world, v);
   placeFloor(world, s, v);
+  placeM39c(world, s, v);
 }
 
 /** Places the people, Wenshou and the erasure timers; `start` is when the room's clock begins. */
@@ -269,7 +292,13 @@ export function stepM39(world: World): void {
     if (f.team === 'hero' && s.hold[f.slot]?.kind && f.state !== MoveState.Channel)
       s.hold[f.slot] = idleHlHold();
   countHostiles(world, s);
+  updateReserves(world, s, (b) => standing(world, b));
   stepProperty(world, s, v);
+  if (s.c) {
+    stepForum(world, s, v);
+    stepLifts(world, s, v);
+    stepCarts(world, s, v);
+  }
   stepWitnesses(world, s, v);
   stepJobs(world, s, v);
   offerJobs(world, s, v);
@@ -315,6 +344,7 @@ export function m39Collide(world: World): void {
     for (const r of v.records) pushFrom(f, fx(r.x), fx(r.z), RECORD_HALF_W, RECORD_HALF_D);
     if (w) pushFrom(f, w.x, w.z, WENSHOU_HALF_W, WENSHOU_HALF_D);
   }
+  cartCollide(world, s);
 }
 
 /** A hostile still in the fight (standing, not surrendered, fleeing, seated or a story body). */
@@ -373,6 +403,12 @@ function restoreAnchor(world: World, s: M39State, ledger: number): void {
   s.pressureAt = world.frame + HL.firstJob;
   // The room's clock starts again: every erasure waits its authored start once more.
   placeFloor(world, s, v, world.frame);
+  if (s.c) {
+    const commanded = s.c.commanded;
+    s.c = newM39c(world, v);
+    s.c.commanded = commanded;
+    placeM39c(world, s, v);
+  }
   const start = fx(arenaOf(world)!.heroX);
   for (const f of world.bodies) {
     if (f.team !== 'hero') continue;
@@ -409,11 +445,13 @@ export function recordInReach(world: World, f: Fighter): number {
 
 /** Someone else holds this target already (the first valid interaction wins, §14). */
 function taken(s: M39State, f: Fighter, kind: number, target: number): boolean {
+  // Record holds (Search to Secure) share their record; every other hold its own kind.
+  const cls = (k: number) => (k >= HlHold.Search && k <= HlHold.Secure ? HlHold.Search : k);
   return s.hold.some(
     (h, slot) =>
       slot !== f.slot &&
       h.kind !== HlHold.None &&
-      (kind === HlHold.Authorize) === (h.kind === HlHold.Authorize) &&
+      cls(kind) === cls(h.kind) &&
       h.kind !== HlHold.Choose &&
       h.target === target,
   );
@@ -472,7 +510,39 @@ export function m39Interact(world: World, f: Fighter): boolean {
     }
     return begin(HlHold.Choose, 0, fx(w.station.x));
   }
+  const c = cHint(world, s, v, f);
+  if (c) return begin(c.kind, c.target, c.x);
   return false;
+}
+
+/**
+ * M39c: the Forum, freight and Index hold a hero would start where it stands (or null): the
+ * order to Kong Rui, the Strategy Index handshake, a paused control's manual reset, a cart's
+ * tagged redirect.
+ */
+function cHint(
+  world: World,
+  s: M39State,
+  v: HiddenRoomDef,
+  f: Fighter,
+): { kind: number; target: number; x: number } | null {
+  const c = s.c;
+  if (!c) return null;
+  if (v.forum && !c.ordered) {
+    const k = c.guards.at(-1)!;
+    if (Math.abs(k.x - f.x) <= fx(HL.reachX) && Math.abs(k.z - f.z) <= fx(HL.reachZ))
+      return { kind: HlHold.Order, target: 0, x: k.x };
+  }
+  if (v.index && c.index && !c.index.done && near(f, v.index.panel.x, v.index.panel.z))
+    return { kind: HlHold.Handshake, target: 0, x: fx(v.index.panel.x) };
+  const n = v.lifts.length + v.carts.length;
+  for (let t = 0; t < n; t += 1) {
+    const ctl = freightControl(v, t);
+    if (!near(f, ctl.x, ctl.z)) continue;
+    if (freightPaused(s, t)) return { kind: HlHold.Reset, target: t, x: fx(ctl.x) };
+    if (t >= v.lifts.length) return { kind: HlHold.Redirect, target: t, x: fx(ctl.x) };
+  }
+  return null;
 }
 
 /**
@@ -498,7 +568,7 @@ export function m39Hint(world: World, f: Fighter): number {
       ? HlHold.Choose
       : HlHold.None;
   }
-  return HlHold.None;
+  return cHint(world, s, v, f)?.kind ?? HlHold.None;
 }
 
 /** The hero's Channel belongs to a Stage 7 hold. */
@@ -562,6 +632,7 @@ export function stepM39Hold(world: World, f: Fighter, input: FrameInput): void {
   // on the review used to end it at once and reopen the review); Guard or a move still stops it.
   if (h.kind === HlHold.Stabilize ? cancel : !held) return stopHold(world, f);
   h.progress += 1;
+  if (h.kind >= HlHold.Handshake) return stepCHold(world, s, v, f, h);
   if (h.kind === HlHold.Authorize) {
     const g = v.groups[h.target]!;
     if (s.record.groups[g.group]!.state !== HlGroupState.Sheltered) return stopHold(world, f);
@@ -586,6 +657,46 @@ export function stepM39Hold(world: World, f: Fighter, input: FrameInput): void {
     h.kind === HlHold.Search ? 'identify' : h.kind === HlHold.Stabilize ? 'stabilize' : 'secure';
   writeHl(world, { kind, ledger: rec.ledger }, 'hero');
   return stopHold(world, f);
+}
+
+/** M39c: one frame of the order, the handshake, a manual reset or a cart redirect. */
+function stepCHold(
+  world: World,
+  s: M39State,
+  v: HiddenRoomDef,
+  f: Fighter,
+  h: M39State['hold'][number],
+): void {
+  const c = s.c!;
+  switch (h.kind) {
+    case HlHold.Order:
+      if (c.ordered) return stopHold(world, f);
+      if (h.progress < HL_C.order) return;
+      orderForum(world, s);
+      return stopHold(world, f);
+    case HlHold.Handshake: {
+      const i = c.index!;
+      if (i.done) return stopHold(world, f);
+      // The progress is the Index's, kept between holds (a corruption resets it).
+      i.progress += 1;
+      if (i.progress < handshakeNeed(s, v)) return;
+      i.done = true;
+      m39Log(world, M39Event.Handshake, 1);
+      return stopHold(world, f);
+    }
+    case HlHold.Reset:
+      if (!freightPaused(s, h.target)) return stopHold(world, f);
+      if (h.progress < HL_C.reset) return;
+      resetFreight(world, s, h.target);
+      return stopHold(world, f);
+    default: {
+      const k = c.carts[h.target - v.lifts.length]!;
+      if (k.paused) return stopHold(world, f);
+      if (h.progress < HL_C.redirect) return;
+      k.want = 1 - k.want;
+      return stopHold(world, f);
+    }
+  }
 }
 
 // --- witness groups ----------------------------------------------------------------------------
@@ -684,8 +795,14 @@ export function hlProtected(world: World): boolean {
   return s.hold.some((h) => h.kind === HlHold.Review);
 }
 
-const PRESSURE: readonly number[] = [HlJob.Erasure, HlJob.Route];
-const SPECIAL: readonly number[] = [HlJob.Accelerate, HlJob.Suppress];
+const PRESSURE: readonly number[] = [HlJob.Erasure, HlJob.Route, HlJob.Corrupt];
+const SPECIAL: readonly number[] = [
+  HlJob.Accelerate,
+  HlJob.Suppress,
+  HlJob.Freight,
+  HlJob.Barrier,
+  HlJob.Command,
+];
 const WORKING: readonly number[] = [MoveState.Idle, MoveState.Walk];
 
 /** The erasure tell of entry `i` (frames). */
@@ -701,13 +818,27 @@ export function hlJobProgress(world: World, j: HlJobRec): number {
     const e = world.m39!.jobs.find((x) => x.kind === HlJob.Erasure && x.target === j.target);
     return e ? hlJobProgress(world, e) : 0;
   }
-  const tell =
-    j.kind === HlJob.Erasure
-      ? erasureTell(v, j.target)
-      : j.kind === HlJob.Route
-        ? HL.routeTell
-        : HL.suppressTell;
-  return Math.min(1000, Math.trunc((j.progress * 1000) / tell));
+  return Math.min(1000, Math.trunc((j.progress * 1000) / jobTell(v, j)));
+}
+
+/** The frames a job's marked tell takes. */
+export function jobTell(v: HiddenRoomDef, j: HlJobRec): number {
+  switch (j.kind) {
+    case HlJob.Erasure:
+      return erasureTell(v, j.target);
+    case HlJob.Route:
+      return HL.routeTell;
+    case HlJob.Freight:
+      return HL_C.freightTell;
+    case HlJob.Barrier:
+      return HL_C.barrierTell;
+    case HlJob.Command:
+      return HL_C.commandTell;
+    case HlJob.Corrupt:
+      return v.index?.tell ?? 1;
+    default:
+      return HL.suppressTell;
+  }
 }
 
 function stopJob(world: World, s: M39State, v: HiddenRoomDef, j: HlJobRec): void {
@@ -719,6 +850,11 @@ function stopJob(world: World, s: M39State, v: HiddenRoomDef, j: HlJobRec): void
     }
   } else if (j.kind === HlJob.Route)
     s.erasureAt[v.erasures.length + j.target] = world.frame + HL.retry;
+  // M39c: the Captain's one command is spent even when it is interrupted (finite, §10).
+  else if (j.kind === HlJob.Command && s.c && !s.c.commanded.includes(j.actor))
+    s.c.commanded.push(j.actor);
+  else if (j.kind === HlJob.Corrupt && s.c?.index)
+    s.c.index.corruptAt = world.frame + HL_C.corruptRetry;
   m39Log(world, M39Event.JobStopped, j.kind, j.actor);
 }
 
@@ -733,6 +869,15 @@ function stepJobs(world: World, s: M39State, v: HiddenRoomDef): void {
       return false;
     }
     if (j.kind === HlJob.Suppress && s.wenshou?.mode !== WenshouMode.Active) {
+      m39Log(world, M39Event.JobStopped, j.kind, j.actor);
+      return false;
+    }
+    // M39c: a target that is no longer eligible ends the job (it never channels past it).
+    if (
+      (j.kind === HlJob.Freight && freightPaused(s, j.target)) ||
+      (j.kind === HlJob.Barrier && s.c!.barriers[j.target]!.changed) ||
+      (j.kind === HlJob.Corrupt && (s.c!.index!.done || s.c!.index!.manual))
+    ) {
       m39Log(world, M39Event.JobStopped, j.kind, j.actor);
       return false;
     }
@@ -773,7 +918,31 @@ function stepJobs(world: World, s: M39State, v: HiddenRoomDef): void {
       s.jobs = s.jobs.filter((x) => x !== j);
       if (writeHl(world, { kind: 'robot-suppress', robot: v.wenshou!.robot }, hlRole(f)) === null)
         endEffect(world, s);
+    } else if (j.kind >= HlJob.Freight && j.progress >= jobTell(v, j)) {
+      s.jobs = s.jobs.filter((x) => x !== j);
+      completeCJob(world, s, v, j);
     }
+  }
+}
+
+/** M39c: a completed signal box, coordination command or handshake corruption. */
+function completeCJob(world: World, s: M39State, v: HiddenRoomDef, j: HlJobRec): void {
+  const c = s.c!;
+  switch (j.kind) {
+    case HlJob.Freight:
+      return pauseFreight(world, s, j.target);
+    case HlJob.Barrier:
+      return changeBarrier(world, s, v, j.target);
+    case HlJob.Command:
+      // Coordination: every waiting crew job may start now (the caps and budgets still hold).
+      c.commanded.push(j.actor);
+      s.erasureAt = s.erasureAt.map((t) => Math.min(t, world.frame));
+      s.pressureAt = Math.min(s.pressureAt, world.frame);
+      if (c.index) c.index.corruptAt = Math.min(c.index.corruptAt, world.frame);
+      m39Log(world, M39Event.Command, j.actor);
+      return;
+    default:
+      return corruptIndex(world, s, v);
   }
 }
 
@@ -781,6 +950,8 @@ function stepJobs(world: World, s: M39State, v: HiddenRoomDef): void {
 function free(world: World, f: Fighter): boolean {
   if (!standing(world, f) || !WORKING.includes(f.state) || f.threat !== 0) return false;
   if (world.encounter?.boss?.id === f.id || hlJobOf(world, f)) return false;
+  // M39c: a reserve beyond the formation cap never takes a job (§10).
+  if (m39Reserve(world, f)) return false;
   return onScreen(world, f);
 }
 
@@ -847,6 +1018,14 @@ function offerJobs(world: World, s: M39State, v: HiddenRoomDef): void {
       addJob(world, s, f, HlJob.Route, i);
       offered = true;
     });
+    // M39c: the warned corruption of the Strategy Index handshake (§7.7).
+    const ix = s.c?.index;
+    if (!offered && v.index && ix && !ix.done && !ix.manual && world.frame >= ix.corruptAt) {
+      if (!s.jobs.some((j) => j.kind === HlJob.Corrupt)) {
+        const f = nearest(world, 'suppressor', v.index.corrupt.x, v.index.corrupt.z);
+        if (f) addJob(world, s, f, HlJob.Corrupt, 0);
+      }
+    }
   }
   // One specialist action at a time (§10).
   if (s.jobs.some((j) => SPECIAL.includes(j.kind))) return;
@@ -867,7 +1046,43 @@ function offerJobs(world: World, s: M39State, v: HiddenRoomDef): void {
   // A Technology Disabler against Wenshou's active effect only (§8, §10).
   if (s.wenshou?.mode === WenshouMode.Active) {
     const f = nearest(world, 'disabler', s.wenshou.x / 256, s.wenshou.z / 256);
-    if (f) addJob(world, s, f, HlJob.Suppress, -1);
+    if (f) return addJob(world, s, f, HlJob.Suppress, -1);
+  }
+  offerCJobs(world, s, v);
+}
+
+/** The view's x-range holds this fixed-point x (nothing off screen, §10). */
+function inView(world: World, x: number): boolean {
+  const enc = world.encounter;
+  return !enc || (x >= enc.viewMin && x <= enc.viewMax);
+}
+
+/**
+ * M39c: the Disabler's closed list after Wenshou (an eligible freight control, then a temporary
+ * barrier) and the Captain's one command on Ultimate. One specialist action at a time.
+ */
+function offerCJobs(world: World, s: M39State, v: HiddenRoomDef): void {
+  const c = s.c;
+  if (!c) return;
+  const n = v.lifts.length + v.carts.length;
+  for (let t = 0; t < n; t += 1) {
+    if (freightPaused(s, t)) continue;
+    const at = freightAt(s, v, t);
+    if (!inView(world, at.x)) continue;
+    const f = nearest(world, 'disabler', at.x / 256, at.z / 256);
+    if (f) return addJob(world, s, f, HlJob.Freight, t);
+  }
+  for (let i = 0; i < v.barriers.length; i += 1) {
+    const b = v.barriers[i]!;
+    if (c.barriers[i]!.changed || !inView(world, fx(b.x))) continue;
+    const f = nearest(world, 'disabler', b.x, b.z);
+    if (f) return addJob(world, s, f, HlJob.Barrier, i);
+  }
+  if ((world.encounter?.difficulty ?? 0) >= 4) {
+    for (const f of world.bodies) {
+      if (hlRole(f) !== 'cntrcpt' || c.commanded.includes(f.id) || !free(world, f)) continue;
+      return addJob(world, s, f, HlJob.Command, 0);
+    }
   }
 }
 
@@ -888,6 +1103,22 @@ function spotOf(world: World, s: M39State, v: HiddenRoomDef, j: HlJobRec, f: Fig
     case HlJob.Route: {
       const c = v.groups[j.target]!.control;
       return { x: fx(c.x) + fx(40), z: fx(c.z), face: fx(c.x) };
+    }
+    case HlJob.Freight: {
+      const at = freightAt(s, v, j.target);
+      const side = f.x >= at.x ? 1 : -1;
+      return { x: at.x + side * fx(HL_C.boxReach), z: at.z, face: at.x };
+    }
+    case HlJob.Barrier: {
+      const b = v.barriers[j.target]!;
+      const side = f.x >= fx(b.x) ? 1 : -1;
+      return { x: fx(b.x) + side * fx(HL_C.boxReach), z: fx(b.z), face: fx(b.x) };
+    }
+    case HlJob.Command:
+      return { x: f.x, z: f.z, face: f.x + f.facing };
+    case HlJob.Corrupt: {
+      const p = v.index!.corrupt;
+      return { x: fx(p.x), z: fx(p.z), face: fx(v.index!.panel.x) };
     }
     default: {
       const w = s.wenshou!;

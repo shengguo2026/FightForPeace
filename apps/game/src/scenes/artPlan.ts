@@ -105,6 +105,7 @@ export function artPlan(input: PlanInput): ArtPlan {
     if (s3) families.add(`hero.${h}.s3`);
     if (families.has('mr')) families.add(`hero.${h}.mr`);
     if (families.has('s6')) families.add(`hero.${h}.s6`);
+    if (families.has('s7')) families.add(`hero.${h}.s7`);
   }
   return { families: [...families].sort(), areas: [...areas].sort() };
 }
@@ -112,6 +113,8 @@ export function artPlan(input: PlanInput): ArtPlan {
 const MR_HERO_SHEETS = new Set(['cargo', 'cargo-walk', 'work']);
 /** M36b: the compact automatic's two sheets per look load with the Stage 6 rooms. */
 const S6_HERO_SHEETS = new Set(['auto', 'auto-walk']);
+/** M39c: the Council cargo bike's four sheets per look load with the Stage 7 rooms (B2). */
+const S7_HERO_SHEETS = new Set(['cbike-ride', 'cbike-action', 'cbike-defense', 'cbike-stability']);
 
 /** The art family of a sprite sheet id (artLoader.ts loads a family at once). */
 export function familyOf(id: string): string {
@@ -120,6 +123,7 @@ export function familyOf(id: string): string {
   // Medicine Road room or the first carry, not with the hero (lesson M1).
   if (p[0] === 'hero' && MR_HERO_SHEETS.has(p[p.length - 1] ?? '')) return `hero.${p[1]}.mr`;
   if (p[0] === 'hero' && S6_HERO_SHEETS.has(p[p.length - 1] ?? '')) return `hero.${p[1]}.s6`;
+  if (p[0] === 'hero' && S7_HERO_SHEETS.has(p[p.length - 1] ?? '')) return `hero.${p[1]}.s7`;
   if (p[0] === 'hero') return p[2] === 's3' ? `hero.${p[1]}.s3` : `hero.${p[1]}`;
   if (p[0] === 'enemy') return `enemy.${p[1]}`;
   // M33a: the Reedwater people and props (28 sheets, a quarter more core pixels) load with
@@ -195,6 +199,9 @@ export function corridorFamilies(corridor: number): string[] {
   if (c.boss) out.push('enemy.marek');
   // M36c: the courier pursuit's courier and his Striker escorts on their bikes.
   if (c.s6) out.push('enemy.courier', 'enemy.striker');
+  // M39c: the cleanup convoy corridor: the courier, the Shield Escort's screen, the barrier
+  // and the Stage 7 vehicles (and with them the heroes' cargo bike sheets).
+  if (c.s7) out.push('enemy.credcourier', 'enemy.escort', 's7');
   return out;
 }
 
@@ -263,7 +270,13 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
     // Guo 2026-12-27: and the Stage 5 village horse (the modern heroes play the Stage 5
     // Remix in the Stage 3 outfit; the relay ride put them back in their base clothes).
     const id = c === undefined ? '' : mountOf(c).id;
-    return id === 'mountain-horse' || id === 'council-bike' || id === 'village-horse';
+    // M39c: and the Council cargo bike (Stage 7 is played in the Stage 3 outfit).
+    return (
+      id === 'mountain-horse' ||
+      id === 'council-bike' ||
+      id === 'village-horse' ||
+      id === 'cargo-bike'
+    );
   }
   // M28: and every Stage 3 arena (the s3- encounters of the stage).
   const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';

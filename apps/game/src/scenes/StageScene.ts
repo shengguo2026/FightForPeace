@@ -7,6 +7,7 @@ import {
   BODY_HALF_W,
   BreakState,
   WENSHOU_COVER_ID,
+  m39cSurface,
   DefEvent,
   EnvEvent,
   type Environment,
@@ -44,6 +45,8 @@ import {
   ARENAS,
   crewJobNeed,
   EscortState,
+  S7Gate,
+  s7Target,
   CORRIDORS,
   mountOf,
   ROOMS,
@@ -57,6 +60,8 @@ import {
   RENDER_SCALE,
   enemyMountCell,
   heroMountCell,
+  cargoBikeCell,
+  s7CourierCell,
   raiderHorseCell,
   type MountPick,
   type QualityLevel,
@@ -801,10 +806,22 @@ export class StageScene extends Phaser.Scene {
     // M18: a warned line ahead of a firearm shot while it winds up (spec §9.2).
     for (const { f, p } of drawn) {
       const a = runningAction(f);
-      if (!a || !a.tags.includes('warnedLine') || f.stateFrame >= a.startup) continue;
-      const blink = Math.floor(snap.frame / 6) % 2 === 0;
-      this.overlay.lineStyle(4, 0xff4040, blink ? 0.95 : 0.45);
-      this.overlay.lineBetween(p.x, p.z - 120, p.x + f.facing * 860, p.z - 120);
+      if (!a || !a.tags.includes('warnedLine')) continue;
+      if (f.stateFrame < a.startup) {
+        const blink = Math.floor(snap.frame / 6) % 2 === 0;
+        this.overlay.lineStyle(4, 0xff4040, blink ? 0.95 : 0.45);
+        this.overlay.lineBetween(p.x, p.z - 120, p.x + f.facing * 860, p.z - 120);
+        continue;
+      }
+      // Guo 2026-12-28 (M39c): each round shows as a muzzle flash and a tracer along the
+      // warned line, so a hit from a shot reads as coming from its shooter.
+      if (!activeSegment(a, f.stateFrame - a.startup)) continue;
+      const reach = a.hitbox.x + a.hitbox.w;
+      const muzzle = p.x + f.facing * 70;
+      this.overlay.fillStyle(0xfff1a8, 0.95);
+      this.overlay.fillCircle(muzzle, p.z - 120, 12);
+      this.overlay.lineStyle(3, 0xffe066, 0.9);
+      this.overlay.lineBetween(muzzle, p.z - 120, p.x + f.facing * reach, p.z - 120);
     }
     // M37b *The Vanishing Survey* (cases, holds, the Mark choice, carriers, the Evidence Tray),
     // after the bodies: a carried case is drawn in the carrier's hands of this frame.
@@ -927,6 +944,8 @@ export class StageScene extends Phaser.Scene {
     const raider = mountId === 'village-horse' ? 'raidrider' : 'rider3';
     // M31a: the Council bike is the Stage 2 hero bike ridden in the Stage 3 outfit.
     const s3bike = mountOf(CORRIDORS[p.corridor]!).id === 'council-bike';
+    // M39c: the Council cargo bike (B2), in the Stage 3 outfit where the look has one.
+    const cargo = mountId === 'cargo-bike';
     for (const f of snap.current) {
       if (f.team !== 'hero') continue;
       const r = p.riders.find((x) => x.slot === f.slot);
@@ -934,24 +953,23 @@ export class StageScene extends Phaser.Scene {
       // M22: the hero on the Stage 2 mounted sheets when the hero has them.
       const kit = mountedKit(f.hero);
       const a = r.action >= 0 ? kit[r.action] : undefined;
-      const pick = heroMountCell(
-        HEROES[f.hero]?.id ?? '',
-        {
-          state: r.state,
-          critical: r.critical,
-          slot: a?.slot ?? -1,
-          actionAge: snap.frame - r.actionAt,
-          actionLength: a ? riderActionLength(r, a) : 0,
-          steer: fxToPixels(r.targetZ - r.z),
-          braking: r.speed < MOUNTED.bike.base * 0.85,
-          stateAge: snap.frame - r.since,
-          frame: snap.frame,
-          gallop:
-            this.assets.sheet(`hero.${HEROES[f.hero]?.id ?? ''}.sheet.horse-gallop`) !== undefined,
-        },
-        horse,
-      );
-      if (pick && s3bike) {
+      const view = {
+        state: r.state,
+        critical: r.critical,
+        slot: a?.slot ?? -1,
+        actionAge: snap.frame - r.actionAt,
+        actionLength: a ? riderActionLength(r, a) : 0,
+        steer: fxToPixels(r.targetZ - r.z),
+        braking: r.speed < MOUNTED.bike.base * 0.85,
+        stateAge: snap.frame - r.since,
+        frame: snap.frame,
+        gallop:
+          this.assets.sheet(`hero.${HEROES[f.hero]?.id ?? ''}.sheet.horse-gallop`) !== undefined,
+      };
+      const pick = cargo
+        ? cargoBikeCell(HEROES[f.hero]?.id ?? '', view)
+        : heroMountCell(HEROES[f.hero]?.id ?? '', view, horse);
+      if (pick && (s3bike || cargo)) {
         const twin = pick.sheet.replace('.sheet.', '.s3.sheet.');
         if (this.assets.sheet(twin)) pick.sheet = twin;
       }
@@ -1005,7 +1023,9 @@ export class StageScene extends Phaser.Scene {
       const down = r.state === RiderState.Crash || r.state === RiderState.Downed;
       const pos = {
         x: fxToPixels(r.x) - (r.state === RiderState.Done || down ? 110 : 0),
-        z: fxToPixels(r.z) - (r.state === RiderState.Done || down ? 0 : 46),
+        z:
+          fxToPixels(r.z) -
+          (r.state === RiderState.Done || r.state === RiderState.OnFoot || down ? 0 : 46),
         y: fxToPixels(r.y),
       };
       if (this.drawSprite(f, pos, snap.frame) !== null) {
@@ -1043,6 +1063,35 @@ export class StageScene extends Phaser.Scene {
         art.add('courier');
       }
     }
+    // M39c: the cleanup convoy corridor: the courier on his bike, the Shield Escort's screen
+    // at the first gate and the cleanup barrier at the second (each drawn broken once won).
+    const s7 = p.s7;
+    if (s7) {
+      const pick = s7CourierCell(
+        s7.state,
+        snap.frame - s7.since,
+        snap.frame,
+        s7.gates[2] === S7Gate.Won,
+      );
+      if (this.mountSprite(-100001, pick, fxToPixels(s7.x), fxToPixels(s7.z), scale)) {
+        mountKeep.add(-100001);
+        art.add('courier');
+      }
+      const targets: readonly [string, number, string, number][] = [
+        ['enemy.escort.sheet.screen', 0, 'enemy.escort.sheet.screen', 3],
+        ['prop.s7-breaka', 3, 'prop.s7-breaka-broken', 3],
+      ];
+      targets.forEach(([sheet, cell, broken, done], i) => {
+        const at = s7Target(p, i);
+        const won = s7.gates[i] === S7Gate.Won;
+        const key = -100010 - i;
+        const pick = { sheet: won ? broken : sheet, cell: won ? done : cell };
+        if (this.figureSprite(key, pick, fxToPixels(at.x), fxToPixels(at.z), scale)) {
+          mountKeep.add(key);
+          art.add(`gate${i}`);
+        }
+      });
+    }
     this.dropStale(this.mountSprites, mountKeep);
     this.pursuit.mountArt = art;
     this.dropStale(this.sprites, keep);
@@ -1051,6 +1100,25 @@ export class StageScene extends Phaser.Scene {
 
   /** M22: mounted sprites (riders on their bikes), keyed apart from the fighters'. */
   private mountSprites = new Map<number, Phaser.GameObjects.Sprite>();
+
+  /**
+   * M39c: one standing figure or prop cell on the corridor (a pose sheet's foot line, at its
+   * sheet scale against the mounted scale); false when the sheet is missing.
+   */
+  private figureSprite(key: number, pick: MountPick, x: number, z: number, scale: number): boolean {
+    const meta = this.assets.sheet(pick.sheet)?.sheet;
+    const cell = meta?.cells[pick.cell];
+    if (!meta || !cell || !this.art.has(pick.sheet)) return false;
+    const sp = this.sprite(this.mountSprites, key, pick.sheet);
+    sp.setVisible(true);
+    sp.setTexture(pick.sheet, pick.cell);
+    sp.setOrigin(0.5, cell.foot / meta.cell);
+    sp.setScale((pick.sheet.startsWith('prop.') ? 296 / 300 : (meta.scale ?? 1)) * scale);
+    sp.setFlipX(pick.sheet.startsWith('enemy.'));
+    sp.setPosition(x, z);
+    sp.setDepth(2);
+    return true;
+  }
 
   /** Draws one mounted cell at a rider's road position; false when the sheet is missing. */
   private mountSprite(key: number, pick: MountPick, x: number, z: number, scale: number): boolean {
@@ -1686,6 +1754,8 @@ export class StageScene extends Phaser.Scene {
       if (s.id === this.shutterId) continue;
       // M39b: Wenshou's Mobile Cover is drawn by the robot's action sheet (its panel).
       if (s.id === WENSHOU_COVER_ID && !collision) continue;
+      // M39c: the lifts, barriers and the archive lift door are drawn by the M39 view.
+      if (m39cSurface(s.id) && !collision) continue;
       if (this.districtSurfaces.has(s.id) && !collision) continue;
       const [x, z, hw, hd, h] = [s.x, s.z, s.hw, s.hd, s.h].map(fxToPixels) as number[];
       if (!place(s.id, 'prop.impact-hazard', s.cracked ? 1 : 0, x!, z! + hd!, h!) || collision) {
@@ -2367,3 +2437,14 @@ function stage5Arena(encounter: Encounter | null): boolean {
 
 /** Kept here for older imports; the function lives in artPlan.ts. */
 export { stage3Outfit };
+
+/** Is `t` frames after the startup inside one of the action's active segments (a round)? */
+function activeSegment(a: { active: readonly number[] }, t: number): boolean {
+  let at = 0;
+  for (let i = 0; i < a.active.length; i += 1) {
+    const n = a.active[i]!;
+    if (t < at + n) return i % 2 === 0;
+    at += n;
+  }
+  return false;
+}

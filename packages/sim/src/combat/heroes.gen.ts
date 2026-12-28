@@ -76816,20 +76816,20 @@ export const ENEMY_DATA: readonly HeroDef[] = [
   {
     "id": "disabler",
     "name": "Technology Disabler",
-    "bodyWidth": 70,
+    "bodyWidth": 66,
     "tags": [],
     "actions": [
       {
-        "id": "disabler-swing",
-        "name": "Club Swing",
+        "id": "disabler-shove",
+        "name": "Palm Shove",
         "category": "standing",
         "context": "script",
         "dir": 0,
-        "startup": 18,
+        "startup": 12,
         "active": [
-          4
+          3
         ],
-        "recovery": 22,
+        "recovery": 18,
         "landing": false,
         "blockstun": 14,
         "hitbox": {
@@ -76840,11 +76840,11 @@ export const ENEMY_DATA: readonly HeroDef[] = [
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 50,
+        "damage": 30,
         "reaction": {
-          "kind": "stagger",
+          "kind": "knockback",
           "hitstun": 18,
-          "push": 768,
+          "push": 2304,
           "lift": 0,
           "airPop": 0,
           "counterTrip": false
@@ -76872,7 +76872,7 @@ export const ENEMY_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 25,
+        "breakPower": 15,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -76882,35 +76882,98 @@ export const ENEMY_DATA: readonly HeroDef[] = [
           "counterable"
         ],
         "links": [],
-        "pose": "enemy.disabler.pose.standing.disabler-swing"
+        "pose": "enemy.disabler.pose.standing.disabler-shove"
       },
       {
-        "id": "disabler-rush",
-        "name": "Wild Rush",
+        "id": "disabler-bump",
+        "name": "Shoulder Bump",
         "category": "standing",
         "context": "script",
         "dir": 0,
-        "startup": 16,
+        "startup": 14,
         "active": [
-          3,
-          6,
-          3
+          4
         ],
-        "recovery": 26,
+        "recovery": 20,
         "landing": false,
         "blockstun": 14,
         "hitbox": {
           "x": 5120,
           "w": 29440,
-          "y": 35840,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.disabler.pose.standing.disabler-bump"
+      },
+      {
+        "id": "disabler-kick",
+        "name": "Low Kick",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 15360,
           "h": 30720,
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 70,
+        "damage": 30,
         "reaction": {
           "kind": "stagger",
-          "hitstun": 20,
+          "hitstun": 16,
           "push": 768,
           "lift": 0,
           "airPop": 0,
@@ -76939,49 +77002,39 @@ export const ENEMY_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 35,
+        "breakPower": 15,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
-        "moves": [
-          {
-            "from": 8,
-            "to": 28,
-            "forward": 768,
-            "depth": 0,
-            "depthFromInput": false,
-            "vy": null
-          }
-        ],
+        "moves": [],
         "convert": null,
         "tags": [
-          "counterable",
-          "deflectBreak"
+          "counterable"
         ],
         "links": [],
-        "pose": "enemy.disabler.pose.standing.disabler-rush"
+        "pose": "enemy.disabler.pose.standing.disabler-kick"
       }
     ],
     "recipes": [],
-    "art": "recruit"
+    "art": "disabler"
   },
   {
     "id": "eraser",
     "name": "Erasure Specialist",
-    "bodyWidth": 70,
+    "bodyWidth": 66,
     "tags": [],
     "actions": [
       {
-        "id": "eraser-swing",
-        "name": "Club Swing",
+        "id": "eraser-palm",
+        "name": "Palm Push",
         "category": "standing",
         "context": "script",
         "dir": 0,
-        "startup": 18,
+        "startup": 12,
         "active": [
-          4
+          3
         ],
-        "recovery": 22,
+        "recovery": 18,
         "landing": false,
         "blockstun": 14,
         "hitbox": {
@@ -76992,11 +77045,11 @@ export const ENEMY_DATA: readonly HeroDef[] = [
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 50,
+        "damage": 30,
         "reaction": {
-          "kind": "stagger",
+          "kind": "knockback",
           "hitstun": 18,
-          "push": 768,
+          "push": 2304,
           "lift": 0,
           "airPop": 0,
           "counterTrip": false
@@ -77024,7 +77077,7 @@ export const ENEMY_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 25,
+        "breakPower": 15,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -77034,32 +77087,30 @@ export const ENEMY_DATA: readonly HeroDef[] = [
           "counterable"
         ],
         "links": [],
-        "pose": "enemy.eraser.pose.standing.eraser-swing"
+        "pose": "enemy.eraser.pose.standing.eraser-palm"
       },
       {
-        "id": "eraser-rush",
-        "name": "Wild Rush",
+        "id": "eraser-hold",
+        "name": "Two-Hand Hold",
         "category": "standing",
         "context": "script",
         "dir": 0,
         "startup": 16,
         "active": [
-          3,
-          6,
-          3
+          4
         ],
-        "recovery": 26,
+        "recovery": 22,
         "landing": false,
         "blockstun": 14,
         "hitbox": {
           "x": 5120,
           "w": 29440,
-          "y": 35840,
-          "h": 30720,
+          "y": 33280,
+          "h": 35840,
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 70,
+        "damage": 36,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -77091,49 +77142,169 @@ export const ENEMY_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 35,
+        "breakPower": 18,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
-        "moves": [
-          {
-            "from": 8,
-            "to": 28,
-            "forward": 768,
-            "depth": 0,
-            "depthFromInput": false,
-            "vy": null
-          }
-        ],
+        "moves": [],
         "convert": null,
         "tags": [
-          "counterable",
-          "deflectBreak"
+          "counterable"
         ],
         "links": [],
-        "pose": "enemy.eraser.pose.standing.eraser-rush"
+        "pose": "enemy.eraser.pose.standing.eraser-hold"
+      },
+      {
+        "id": "eraser-kick",
+        "name": "Low Kick",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 15360,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.eraser.pose.standing.eraser-kick"
+      },
+      {
+        "id": "eraser-shoulder",
+        "name": "Shoulder Push",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 38,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2816,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.eraser.pose.standing.eraser-shoulder"
       }
     ],
     "recipes": [],
-    "art": "recruit"
+    "art": "eraser"
   },
   {
     "id": "grabber",
     "name": "Witness Grabber",
-    "bodyWidth": 70,
+    "bodyWidth": 66,
     "tags": [],
     "actions": [
       {
-        "id": "grabber-swing",
-        "name": "Club Swing",
+        "id": "grabber-palm",
+        "name": "Palm Push",
         "category": "standing",
         "context": "script",
         "dir": 0,
-        "startup": 18,
+        "startup": 12,
         "active": [
-          4
+          3
         ],
-        "recovery": 22,
+        "recovery": 18,
         "landing": false,
         "blockstun": 14,
         "hitbox": {
@@ -77144,7 +77315,137 @@ export const ENEMY_DATA: readonly HeroDef[] = [
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 50,
+        "damage": 30,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.grabber.pose.standing.grabber-palm"
+      },
+      {
+        "id": "grabber-throw",
+        "name": "Pulling Throw",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          4
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 40,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 20,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.grabber.pose.standing.grabber-throw"
+      },
+      {
+        "id": "grabber-sweep",
+        "name": "Low Sweep",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 10240,
+          "h": 28160,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
         "reaction": {
           "kind": "stagger",
           "hitstun": 18,
@@ -77176,7 +77477,7 @@ export const ENEMY_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 25,
+        "breakPower": 17,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -77186,102 +77487,155 @@ export const ENEMY_DATA: readonly HeroDef[] = [
           "counterable"
         ],
         "links": [],
-        "pose": "enemy.grabber.pose.standing.grabber-swing"
-      },
-      {
-        "id": "grabber-rush",
-        "name": "Wild Rush",
-        "category": "standing",
-        "context": "script",
-        "dir": 0,
-        "startup": 16,
-        "active": [
-          3,
-          6,
-          3
-        ],
-        "recovery": 26,
-        "landing": false,
-        "blockstun": 14,
-        "hitbox": {
-          "x": 5120,
-          "w": 29440,
-          "y": 35840,
-          "h": 30720,
-          "depth": 8704
-        },
-        "hurtbox": "standing",
-        "damage": 70,
-        "reaction": {
-          "kind": "stagger",
-          "hitstun": 20,
-          "push": 768,
-          "lift": 0,
-          "airPop": 0,
-          "counterTrip": false
-        },
-        "stunDecayCost": 12,
-        "damageScaleCost": 10,
-        "starterProration": 10,
-        "juggleCost": 0,
-        "guardCost": 12,
-        "meterGain": 0,
-        "meterDecay": 10,
-        "slots": [],
-        "catalogue": false,
-        "armor": [
-          0,
-          -1
-        ],
-        "invulnerable": [
-          0,
-          -1
-        ],
-        "hurtShift": null,
-        "projectile": null,
-        "grab": null,
-        "bodyDamage": 0,
-        "clash": 0,
-        "disarmPower": 0,
-        "breakPower": 35,
-        "pull": 0,
-        "ammo": 0,
-        "armed": "default",
-        "moves": [
-          {
-            "from": 8,
-            "to": 28,
-            "forward": 768,
-            "depth": 0,
-            "depthFromInput": false,
-            "vy": null
-          }
-        ],
-        "convert": null,
-        "tags": [
-          "counterable",
-          "deflectBreak"
-        ],
-        "links": [],
-        "pose": "enemy.grabber.pose.standing.grabber-rush"
+        "pose": "enemy.grabber.pose.standing.grabber-sweep"
       }
     ],
     "recipes": [],
-    "art": "recruit"
+    "art": "grabber"
   },
   {
     "id": "suppressor",
     "name": "Archive Suppressor",
-    "bodyWidth": 70,
+    "bodyWidth": 66,
     "tags": [],
     "actions": [
       {
-        "id": "suppressor-swing",
-        "name": "Club Swing",
+        "id": "suppressor-shove",
+        "name": "Two-Handed Shove",
         "category": "standing",
         "context": "script",
         "dir": 0,
-        "startup": 18,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.suppressor.pose.standing.suppressor-shove"
+      },
+      {
+        "id": "suppressor-push",
+        "name": "Block and Push",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.suppressor.pose.standing.suppressor-push"
+      },
+      {
+        "id": "suppressor-turn",
+        "name": "Pulling Turn",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
         "active": [
           4
         ],
@@ -77296,7 +77650,72 @@ export const ENEMY_DATA: readonly HeroDef[] = [
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 50,
+        "damage": 38,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 19,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.suppressor.pose.standing.suppressor-turn"
+      },
+      {
+        "id": "suppressor-kick",
+        "name": "Low Kick",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 15360,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 32,
         "reaction": {
           "kind": "stagger",
           "hitstun": 18,
@@ -77328,7 +77747,7 @@ export const ENEMY_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 25,
+        "breakPower": 16,
         "pull": 0,
         "ammo": 0,
         "armed": "default",
@@ -77338,32 +77757,34 @@ export const ENEMY_DATA: readonly HeroDef[] = [
           "counterable"
         ],
         "links": [],
-        "pose": "enemy.suppressor.pose.standing.suppressor-swing"
+        "pose": "enemy.suppressor.pose.standing.suppressor-kick"
       },
       {
-        "id": "suppressor-rush",
-        "name": "Wild Rush",
+        "id": "suppressor-aim",
+        "name": "Warned Aim",
         "category": "standing",
         "context": "script",
         "dir": 0,
-        "startup": 16,
+        "startup": 34,
         "active": [
-          3,
-          6,
-          3
+          2,
+          4,
+          2,
+          4,
+          2
         ],
-        "recovery": 26,
+        "recovery": 30,
         "landing": false,
         "blockstun": 14,
         "hitbox": {
           "x": 5120,
-          "w": 29440,
-          "y": 35840,
-          "h": 30720,
+          "w": 179200,
+          "y": 38400,
+          "h": 9216,
           "depth": 8704
         },
         "hurtbox": "standing",
-        "damage": 70,
+        "damage": 50,
         "reaction": {
           "kind": "stagger",
           "hitstun": 20,
@@ -77395,31 +77816,574 @@ export const ENEMY_DATA: readonly HeroDef[] = [
         "bodyDamage": 0,
         "clash": 0,
         "disarmPower": 0,
-        "breakPower": 35,
+        "breakPower": 25,
         "pull": 0,
-        "ammo": 0,
+        "ammo": 3,
         "armed": "default",
-        "moves": [
-          {
-            "from": 8,
-            "to": 28,
-            "forward": 768,
-            "depth": 0,
-            "depthFromInput": false,
-            "vy": null
-          }
-        ],
+        "moves": [],
         "convert": null,
         "tags": [
-          "counterable",
-          "deflectBreak"
+          "committed",
+          "uncounterable",
+          "warnedLine"
         ],
         "links": [],
-        "pose": "enemy.suppressor.pose.standing.suppressor-rush"
+        "pose": "enemy.suppressor.pose.standing.suppressor-aim"
       }
     ],
     "recipes": [],
-    "art": "recruit"
+    "art": "suppressor"
+  },
+  {
+    "id": "cntrcpt",
+    "name": "Counter-Intelligence Captain",
+    "bodyWidth": 66,
+    "tags": [],
+    "actions": [
+      {
+        "id": "cntrcpt-palm",
+        "name": "Palm Push",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 12,
+        "active": [
+          3
+        ],
+        "recovery": 18,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 32,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 2304,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 16,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cntrcpt.pose.standing.cntrcpt-palm"
+      },
+      {
+        "id": "cntrcpt-throw",
+        "name": "Hip Throw",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          4
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 22,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cntrcpt.pose.standing.cntrcpt-throw"
+      },
+      {
+        "id": "cntrcpt-step",
+        "name": "Low Step",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          4
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 15360,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.cntrcpt.pose.standing.cntrcpt-step"
+      }
+    ],
+    "recipes": [],
+    "art": "cntrcpt"
+  },
+  {
+    "id": "credcourier",
+    "name": "Credential Courier",
+    "bodyWidth": 62,
+    "tags": [],
+    "actions": [
+      {
+        "id": "credcourier-shove",
+        "name": "Startled Shove",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 24,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 16,
+          "push": 2048,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 12,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.credcourier.pose.standing.credcourier-shove"
+      }
+    ],
+    "recipes": [],
+    "art": "credcourier"
+  },
+  {
+    "id": "escort",
+    "name": "Shield Escort",
+    "bodyWidth": 80,
+    "tags": [],
+    "actions": [
+      {
+        "id": "escort-panel",
+        "name": "Panel Push",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 16,
+        "active": [
+          4
+        ],
+        "recovery": 22,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 25600,
+          "h": 46080,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 34,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 18,
+          "push": 2560,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 17,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.escort.pose.standing.escort-panel"
+      },
+      {
+        "id": "escort-flick",
+        "name": "Low Rod Flick",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 12800,
+          "h": 30720,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 30,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 16,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 15,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.escort.pose.standing.escort-flick"
+      },
+      {
+        "id": "escort-edge",
+        "name": "Panel Edge",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 14,
+        "active": [
+          3
+        ],
+        "recovery": 20,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 43520,
+          "h": 28160,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 36,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 18,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 18,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable"
+        ],
+        "links": [],
+        "pose": "enemy.escort.pose.standing.escort-edge"
+      },
+      {
+        "id": "escort-step",
+        "name": "Heavy Step",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 18,
+        "active": [
+          4
+        ],
+        "recovery": 24,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 29440,
+          "y": 33280,
+          "h": 35840,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 42,
+        "reaction": {
+          "kind": "knockback",
+          "hitstun": 20,
+          "push": 3072,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 21,
+        "pull": 0,
+        "ammo": 0,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "counterable",
+          "guardPressure"
+        ],
+        "links": [],
+        "pose": "enemy.escort.pose.standing.escort-step"
+      }
+    ],
+    "recipes": [],
+    "art": "escort"
   }
 ];
 
@@ -93485,10 +94449,10 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
   },
   {
     "role": "pressure",
-    "health": 300,
+    "health": 280,
     "walkX": 768,
-    "walkZ": 512,
-    "perception": 6,
+    "walkZ": 563,
+    "perception": 7,
     "ring": 76800,
     "defense": {
       "tier": "basic",
@@ -93505,14 +94469,14 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
       "evadeOf": 0,
       "evade": ""
     },
-    "breakAt": 35,
+    "breakAt": 30,
     "weapons": 0,
     "group": null,
     "attacks": [
       {
-        "action": "disabler-swing",
-        "threat": 12,
-        "cooldown": 70,
+        "action": "disabler-shove",
+        "threat": 10,
+        "cooldown": 90,
         "minDifficulty": 0,
         "range": 0,
         "minRange": 0,
@@ -93521,10 +94485,21 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
         "feintDelay": 0
       },
       {
-        "action": "disabler-rush",
-        "threat": 20,
+        "action": "disabler-bump",
+        "threat": 12,
         "cooldown": 120,
         "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "disabler-kick",
+        "threat": 12,
+        "cooldown": 140,
+        "minDifficulty": 2,
         "range": 0,
         "minRange": 0,
         "when": 0,
@@ -93533,7 +94508,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
       }
     ],
     "firearms": false,
-    "shaken": 0,
+    "shaken": 50,
     "armed": null,
     "objective": null,
     "escort": null,
@@ -93552,8 +94527,8 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "role": "pressure",
     "health": 300,
     "walkX": 768,
-    "walkZ": 512,
-    "perception": 6,
+    "walkZ": 563,
+    "perception": 7,
     "ring": 76800,
     "defense": {
       "tier": "basic",
@@ -93570,14 +94545,14 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
       "evadeOf": 0,
       "evade": ""
     },
-    "breakAt": 35,
+    "breakAt": 30,
     "weapons": 0,
     "group": null,
     "attacks": [
       {
-        "action": "eraser-swing",
-        "threat": 12,
-        "cooldown": 70,
+        "action": "eraser-palm",
+        "threat": 10,
+        "cooldown": 90,
         "minDifficulty": 0,
         "range": 0,
         "minRange": 0,
@@ -93586,10 +94561,32 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
         "feintDelay": 0
       },
       {
-        "action": "eraser-rush",
-        "threat": 20,
-        "cooldown": 120,
-        "minDifficulty": 1,
+        "action": "eraser-kick",
+        "threat": 12,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "eraser-hold",
+        "threat": 12,
+        "cooldown": 130,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "eraser-shoulder",
+        "threat": 16,
+        "cooldown": 180,
+        "minDifficulty": 0,
         "range": 0,
         "minRange": 0,
         "when": 0,
@@ -93598,7 +94595,83 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
       }
     ],
     "firearms": false,
-    "shaken": 0,
+    "shaken": 50,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "flanker",
+    "health": 280,
+    "walkX": 870,
+    "walkZ": 614,
+    "perception": 7,
+    "ring": 76800,
+    "defense": {
+      "tier": "basic",
+      "guardEvery": 3,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 30,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "grabber-palm",
+        "threat": 10,
+        "cooldown": 80,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "grabber-sweep",
+        "threat": 12,
+        "cooldown": 120,
+        "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "grabber-throw",
+        "threat": 16,
+        "cooldown": 170,
+        "minDifficulty": 2,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 50,
     "armed": null,
     "objective": null,
     "escort": null,
@@ -93617,8 +94690,8 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "role": "pressure",
     "health": 300,
     "walkX": 768,
-    "walkZ": 512,
-    "perception": 6,
+    "walkZ": 563,
+    "perception": 7,
     "ring": 76800,
     "defense": {
       "tier": "basic",
@@ -93635,14 +94708,14 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
       "evadeOf": 0,
       "evade": ""
     },
-    "breakAt": 35,
+    "breakAt": 30,
     "weapons": 0,
     "group": null,
     "attacks": [
       {
-        "action": "grabber-swing",
+        "action": "suppressor-shove",
         "threat": 12,
-        "cooldown": 70,
+        "cooldown": 90,
         "minDifficulty": 0,
         "range": 0,
         "minRange": 0,
@@ -93651,10 +94724,128 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
         "feintDelay": 0
       },
       {
-        "action": "grabber-rush",
-        "threat": 20,
-        "cooldown": 120,
+        "action": "suppressor-push",
+        "threat": 10,
+        "cooldown": 80,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "suppressor-kick",
+        "threat": 12,
+        "cooldown": 110,
         "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "suppressor-turn",
+        "threat": 16,
+        "cooldown": 160,
+        "minDifficulty": 2,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "suppressor-aim",
+        "threat": 28,
+        "cooldown": 300,
+        "minDifficulty": 0,
+        "range": 179200,
+        "minRange": 66560,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 50,
+    "armed": {
+      "weapon": "compact-auto",
+      "ammo": [
+        3,
+        3,
+        6,
+        6,
+        6
+      ]
+    },
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 340,
+    "walkX": 717,
+    "walkZ": 512,
+    "perception": 7,
+    "ring": 76800,
+    "defense": {
+      "tier": "specialist",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 20,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "cntrcpt-palm",
+        "threat": 10,
+        "cooldown": 90,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "cntrcpt-step",
+        "threat": 12,
+        "cooldown": 120,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "cntrcpt-throw",
+        "threat": 16,
+        "cooldown": 180,
+        "minDifficulty": 0,
         "range": 0,
         "minRange": 0,
         "when": 0,
@@ -93663,7 +94854,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
       }
     ],
     "firearms": false,
-    "shaken": 0,
+    "shaken": 50,
     "armed": null,
     "objective": null,
     "escort": null,
@@ -93680,10 +94871,10 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
   },
   {
     "role": "pressure",
-    "health": 300,
-    "walkX": 768,
-    "walkZ": 512,
-    "perception": 6,
+    "health": 200,
+    "walkX": 819,
+    "walkZ": 563,
+    "perception": 7,
     "ring": 76800,
     "defense": {
       "tier": "basic",
@@ -93700,26 +94891,15 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
       "evadeOf": 0,
       "evade": ""
     },
-    "breakAt": 35,
+    "breakAt": 60,
     "weapons": 0,
     "group": null,
     "attacks": [
       {
-        "action": "suppressor-swing",
-        "threat": 12,
-        "cooldown": 70,
-        "minDifficulty": 0,
-        "range": 0,
-        "minRange": 0,
-        "when": 0,
-        "feint": 0,
-        "feintDelay": 0
-      },
-      {
-        "action": "suppressor-rush",
-        "threat": 20,
+        "action": "credcourier-shove",
+        "threat": 10,
         "cooldown": 120,
-        "minDifficulty": 1,
+        "minDifficulty": 0,
         "range": 0,
         "minRange": 0,
         "when": 0,
@@ -93728,7 +94908,7 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
       }
     ],
     "firearms": false,
-    "shaken": 0,
+    "shaken": 50,
     "armed": null,
     "objective": null,
     "escort": null,
@@ -93737,6 +94917,101 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
     "reveal": 0,
     "revealRange": 0,
     "gear": [],
+    "mount": null,
+    "rival": null,
+    "noncombatant": false,
+    "custody": "group",
+    "boss": null
+  },
+  {
+    "role": "pressure",
+    "health": 340,
+    "walkX": 614,
+    "walkZ": 461,
+    "perception": 7,
+    "ring": 76800,
+    "defense": {
+      "tier": "specialist",
+      "guardEvery": 2,
+      "guardOf": 1,
+      "exact": false,
+      "counter": false,
+      "breaker": false,
+      "stance": false,
+      "guardHold": 24,
+      "guardCost": 100,
+      "cooldown": 150,
+      "evadeEvery": 1,
+      "evadeOf": 0,
+      "evade": ""
+    },
+    "breakAt": 15,
+    "weapons": 0,
+    "group": null,
+    "attacks": [
+      {
+        "action": "escort-panel",
+        "threat": 10,
+        "cooldown": 100,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "escort-flick",
+        "threat": 10,
+        "cooldown": 110,
+        "minDifficulty": 0,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "escort-edge",
+        "threat": 12,
+        "cooldown": 130,
+        "minDifficulty": 1,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      },
+      {
+        "action": "escort-step",
+        "threat": 16,
+        "cooldown": 220,
+        "minDifficulty": 2,
+        "range": 0,
+        "minRange": 0,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
+      }
+    ],
+    "firearms": false,
+    "shaken": 50,
+    "armed": null,
+    "objective": null,
+    "escort": null,
+    "commands": [],
+    "entry": "walk",
+    "reveal": 0,
+    "revealRange": 0,
+    "gear": [
+      {
+        "id": "safety-panel",
+        "name": "Safety Panel",
+        "guard": 200,
+        "benefit": 0,
+        "stagger": 50
+      }
+    ],
     "mount": null,
     "rival": null,
     "noncombatant": false,
@@ -94148,7 +95423,10 @@ export const ENEMY_VARIANTS: Readonly<Record<string, readonly (readonly [string,
   "disabler": [],
   "eraser": [],
   "grabber": [],
-  "suppressor": []
+  "suppressor": [],
+  "cntrcpt": [],
+  "credcourier": [],
+  "escort": []
 };
 
 export const WEAPON_DATA: readonly WeaponDef[] = [
@@ -159922,7 +161200,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "cleanup": [
         10
       ],
-      "tomas": null
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
     }
   },
   {
@@ -160020,7 +161303,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "wenshou": null,
       "property": [],
       "cleanup": [],
-      "tomas": null
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
     }
   },
   {
@@ -160088,7 +161376,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "wenshou": null,
       "property": [],
       "cleanup": [],
-      "tomas": null
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
     }
   },
   {
@@ -160163,7 +161456,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "wenshou": null,
       "property": [],
       "cleanup": [],
-      "tomas": null
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
     }
   },
   {
@@ -160263,7 +161561,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "wenshou": null,
       "property": [],
       "cleanup": [],
-      "tomas": null
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
     }
   },
   {
@@ -160427,7 +161730,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "wenshou": null,
       "property": [],
       "cleanup": [],
-      "tomas": null
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
     }
   },
   {
@@ -160545,7 +161853,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       },
       "property": [],
       "cleanup": [],
-      "tomas": null
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
     }
   },
   {
@@ -160774,7 +162087,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         11,
         12
       ],
-      "tomas": null
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
     }
   },
   {
@@ -160828,7 +162146,643 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "x": 3500,
           "z": 700
         }
+      },
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
+    }
+  },
+  {
+    "id": "lab-m39-crew",
+    "name": "M39 Lab: The Cleanup Crew",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 2600,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 2400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "grabber",
+            "x": 3300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 3500,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "credcourier",
+            "x": 3700,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
       }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [
+          {
+            "ledger": 1,
+            "state": 1,
+            "integrity": 0
+          }
+        ],
+        "groups": []
+      },
+      "records": [
+        {
+          "ledger": 1,
+          "x": 1900,
+          "z": 760
+        }
+      ],
+      "erasures": [
+        {
+          "record": 0,
+          "x": 2020,
+          "z": 780,
+          "tell": 420,
+          "start": 480,
+          "cooldown": 600
+        }
+      ],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [
+        {
+          "x": 2900,
+          "z": 860,
+          "hw": 90,
+          "hd": 16,
+          "h": 130,
+          "council": false,
+          "up": true
+        }
+      ],
+      "index": null
+    }
+  },
+  {
+    "id": "lab-m39-formation",
+    "name": "M39 Lab: Formation Caps and Reserves",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 2200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 2400,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "grabber",
+            "x": 2800,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 3000,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3200,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 3400,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 3600,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": []
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
+    }
+  },
+  {
+    "id": "lab-m39-forum",
+    "name": "M39 Lab: Forum Security and the Council Order",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "grabber",
+            "x": 3400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 3700,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": []
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": {
+        "kong": {
+          "x": 1800,
+          "z": 720,
+          "to": {
+            "x": 1500,
+            "z": 640
+          }
+        },
+        "guards": [
+          {
+            "x": 2100,
+            "z": 700,
+            "answer": 0,
+            "to": {
+              "x": 4100,
+              "z": 640
+            }
+          },
+          {
+            "x": 2300,
+            "z": 860,
+            "answer": 1,
+            "to": {
+              "x": 2400,
+              "z": 980
+            }
+          },
+          {
+            "x": 2500,
+            "z": 740,
+            "answer": 2,
+            "to": {
+              "x": 3000,
+              "z": 640
+            }
+          },
+          {
+            "x": 2700,
+            "z": 920,
+            "answer": 0,
+            "to": {
+              "x": 4100,
+              "z": 980
+            }
+          }
+        ]
+      },
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": null
+    }
+  },
+  {
+    "id": "lab-m39-freight",
+    "name": "M39 Lab: Lifts, Carts and Barriers",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "disabler",
+            "x": 2900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "grabber",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 3500,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": []
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [
+        {
+          "x": 1500,
+          "z": 820,
+          "hw": 90,
+          "hd": 40,
+          "h": 120,
+          "control": {
+            "x": 1300,
+            "z": 700
+          },
+          "down": 240,
+          "up": 300
+        }
+      ],
+      "carts": [
+        {
+          "track": [
+            {
+              "x": 1900,
+              "z": 940
+            },
+            {
+              "x": 3300,
+              "z": 940
+            }
+          ],
+          "redirect": [
+            {
+              "x": 1900,
+              "z": 940
+            },
+            {
+              "x": 1900,
+              "z": 680
+            },
+            {
+              "x": 3300,
+              "z": 680
+            }
+          ],
+          "control": {
+            "x": 1750,
+            "z": 720
+          },
+          "speed": 2
+        }
+      ],
+      "barriers": [
+        {
+          "x": 2600,
+          "z": 780,
+          "hw": 80,
+          "hd": 16,
+          "h": 140,
+          "council": true,
+          "up": true
+        },
+        {
+          "x": 3600,
+          "z": 860,
+          "hw": 90,
+          "hd": 16,
+          "h": 130,
+          "council": false,
+          "up": false
+        }
+      ],
+      "index": null
+    }
+  },
+  {
+    "id": "lab-m39-index",
+    "name": "M39 Lab: The Strategy Index Handshake",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "suppressor",
+            "x": 2500,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "escort",
+            "x": 2700,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [],
+        "groups": []
+      },
+      "records": [],
+      "erasures": [],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [],
+      "index": {
+        "panel": {
+          "x": 1200,
+          "z": 720
+        },
+        "need": 240,
+        "manual": 600,
+        "debit": 1800,
+        "corrupt": {
+          "x": 2100,
+          "z": 760
+        },
+        "tell": 360,
+        "start": 240
+      }
+    }
+  },
+  {
+    "id": "lab-m39-captain",
+    "name": "M39 Lab: The Counter-Intelligence Captain (Ultimate)",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 4,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "cntrcpt",
+            "x": 3000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "suppressor",
+            "x": 3200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "eraser",
+            "x": 3400,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "disabler",
+            "x": 3600,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "hidden": {
+      "preset": {
+        "ledgers": [
+          {
+            "ledger": 2,
+            "state": 1,
+            "integrity": 0
+          }
+        ],
+        "groups": []
+      },
+      "records": [
+        {
+          "ledger": 2,
+          "x": 1900,
+          "z": 760
+        }
+      ],
+      "erasures": [
+        {
+          "record": 0,
+          "x": 2020,
+          "z": 780,
+          "tell": 480,
+          "start": 900,
+          "cooldown": 600
+        }
+      ],
+      "groups": [],
+      "wenshou": null,
+      "property": [],
+      "cleanup": [],
+      "tomas": null,
+      "forum": null,
+      "lifts": [],
+      "carts": [],
+      "barriers": [
+        {
+          "x": 2800,
+          "z": 900,
+          "hw": 80,
+          "hd": 16,
+          "h": 130,
+          "council": false,
+          "up": true
+        }
+      ],
+      "index": null
     }
   }
 ];
@@ -177752,6 +179706,59 @@ export const MOUNTED_DATA: MountedDef | null = {
         "shift": 28160,
         "shiftFrames": 14
       }
+    },
+    {
+      "id": "cargo-bike",
+      "name": "Council Cargo Bike",
+      "plates": [
+        "YC-07",
+        "YC-12"
+      ],
+      "kind": 1,
+      "atZero": "dismount",
+      "fallback": 1024,
+      "base": 1792,
+      "min": 1024,
+      "max": 2304,
+      "accel": 41,
+      "brake": 102,
+      "steer": 1280,
+      "laneDrift": 256,
+      "assistDrift": 768,
+      "stability": 160,
+      "recover": {
+        "delay": 180,
+        "every": 8,
+        "amount": 1
+      },
+      "wobble": 18,
+      "impact": {
+        "barrier": 24,
+        "gate": 30,
+        "push": 15360
+      },
+      "crash": 60,
+      "protect": 120,
+      "rescue": {
+        "window": 180,
+        "x": 56320,
+        "z": 35840,
+        "restore": 40
+      },
+      "tether": {
+        "soft": 153600,
+        "hard": 256000,
+        "slow": 768,
+        "assist": 512
+      },
+      "hop": {
+        "frames": 28,
+        "height": 15360,
+        "rampFrames": 44,
+        "rampHeight": 25600,
+        "shift": 28160,
+        "shiftFrames": 14
+      }
     }
   ],
   "rider": {
@@ -181444,6 +183451,130 @@ export const MOUNTED_DATA: MountedDef | null = {
           ]
         }
       ]
+    },
+    {
+      "id": "pursuit-s7",
+      "name": "Intercept the Cleanup Convoy",
+      "goal": "Break the screen, clear the barrier and stop the credential transfer before the Exchange",
+      "mount": 11,
+      "start": 76800,
+      "finish": 7168000,
+      "length": 7372800,
+      "road": [
+        {
+          "at": 0,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 1536000,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 1740800,
+          "top": 174080,
+          "bottom": 245760
+        },
+        {
+          "at": 3072000,
+          "top": 174080,
+          "bottom": 245760
+        },
+        {
+          "at": 3276800,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 4864000,
+          "top": 163840,
+          "bottom": 250880
+        },
+        {
+          "at": 5068800,
+          "top": 168960,
+          "bottom": 245760
+        },
+        {
+          "at": 7372800,
+          "top": 168960,
+          "bottom": 245760
+        }
+      ],
+      "obstacles": [
+        {
+          "at": 614400,
+          "z": 230400,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 2457600,
+          "z": 184320,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 4454400,
+          "z": 225280,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        },
+        {
+          "at": 6553600,
+          "z": 194560,
+          "kind": 0,
+          "hw": 7680,
+          "hd": 10240
+        }
+      ],
+      "equipment": [],
+      "checkpoints": [
+        2560000,
+        4864000
+      ],
+      "boss": null,
+      "s7": {
+        "courier": {
+          "lead": 143360,
+          "lane": 1
+        },
+        "dismount": 40,
+        "gates": [
+          {
+            "gate": 0,
+            "from": 1024000,
+            "to": 1843200,
+            "lane": 0,
+            "target": 1587200,
+            "control": 1433600,
+            "need": 120
+          },
+          {
+            "gate": 1,
+            "from": 3174400,
+            "to": 3993600,
+            "lane": 2,
+            "target": 3737600,
+            "control": 3584000,
+            "need": 120
+          },
+          {
+            "gate": 2,
+            "from": 5273600,
+            "to": 6092800,
+            "lane": 1,
+            "target": 5836800,
+            "control": 5683200,
+            "need": 120
+          }
+        ]
+      },
+      "waves": []
     }
   ]
 };

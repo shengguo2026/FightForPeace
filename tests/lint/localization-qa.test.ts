@@ -63,6 +63,7 @@ const SAME_EVERYWHERE = [
   // M39a: the Stage 7 people in pinyin (spec §25.3).
   /^speaker\.xulian$/,
   /^s7\.(person\.[a-z]+|boss\.silas)$/,
+  /^m39c\.forum\.kong$/, // M39c: Kong Rui's name over him
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

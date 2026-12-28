@@ -248,7 +248,8 @@ describe('M38b the founders are drawn from their own sheets', () => {
     for (const id of RB_HEROES) {
       const idle = assets[`hero.${id}.sheet.idle`]!.sheet!.scale!;
       for (const [k, e] of Object.entries(assets)) {
-        if (!k.startsWith(`hero.${id}.`) || !e.sheet || /\.(horse|mount)-/.test(k)) continue;
+        // M39c: the cargo bike sheets are mounted sheets too (drawn at the mounted scale).
+        if (!k.startsWith(`hero.${id}.`) || !e.sheet || /\.(horse|mount|cbike)-/.test(k)) continue;
         const s = e.sheet.scale ?? 1;
         // Lesson AL3: the idle's scale; a sheet drawn larger is refitted by at most 10 %.
         expect(s / idle, k).toBeGreaterThan(0.89);

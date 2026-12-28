@@ -1,51 +1,93 @@
-# Archive Suppressor (Stage 7 spec §10, §25.3, §25.4; M39b plan decision 8): the M39b Combat Lab stand-in.
-# The kit id is the record's source for the warned erasure of an Identified or Stabilized record (`erasure-start`, `erasure-complete`). Until M39c gives the role its
-# own sheets, attacks and formation rules, it fights and is drawn as the Pressed Recruit (`art`)
-# and is named on screen as a stand-in. Health 0: surrender and group custody (seated, spec
-# §25.3), counted once (`custody`); a flee to the room's edge is `fled` (lesson AT6).
+# Archive Suppressor (Stage 7 spec §10, §25.3, §25.4; M39c plan "the cleanup crew"): charcoal and
+# slate-violet facility workwear, the one-ear headset and the flat black hip case (§25.3); the
+# game draws the Council's hollow-diamond marker over it. The kit id is the record's source for
+# the warned erasure of an Identified or Stabilized record (`erasure-start`, `erasure-complete`) and the warned corruption of the Strategy Index handshake (M39c).
+# Sheets: ATTACK (0 two-handed shove, 1 forearm block into a push, 2 two-hand grab, 3 pulling turn, 4 kick, 5 guard), AIM (0 low ready, 1 level aim, 2 recoil, 3 lowering, 4 empty magazine out, 5 back on the strap), CHANNEL (the wand at a records console), HIT (0 head, 1 body, 2 down, 3 kneeling surrender, 4 seated in custody, 5 standing bound), WALK, FLEE.
+# Resolve 0: surrender and group custody (seated, spec §25.3), counted once (`custody`); a flee to
+# the room's edge is `fled` (lesson AT6). M39c Combat Lab candidates.
 id: suppressor
 name: Archive Suppressor
-art: recruit
-bodyWidth: 70
+bodyWidth: 66
 actions:
-  - id: suppressor-swing
-    name: Club Swing
+  - id: suppressor-shove
+    name: Two-Handed Shove
     category: standing
     input: { context: script, dir: neutral }
-    frames: { startup: 18, active: 4, recovery: 22, blockstun: 14 }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
     hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
-    damage: 50
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: suppressor-push
+    name: Block and Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: suppressor-turn
+    name: Pulling Turn
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 20, push: 10 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: suppressor-kick
+    name: Low Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 60, h: 120, depth: 34 }
+    damage: 32
     reaction: { kind: stagger, hitstun: 18, push: 3 }
     costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
     meter: 0
     tags: [counterable]
-    note: 'pose enemy.recruit.sheet.attack cells 0/1/2'
 
-  - id: suppressor-rush
-    name: Wild Rush
+  - id: suppressor-aim
+    name: Warned Aim
     category: standing
     input: { context: script, dir: neutral }
-    frames: { startup: 16, active: [3, 6, 3], recovery: 26, blockstun: 14 }
-    hitbox: { x: 20, w: 115, y: 140, h: 120, depth: 34 }
-    damage: 70
+    frames: { startup: 34, active: [2, 4, 2, 4, 2], recovery: 30, blockstun: 14 }
+    hitbox: { x: 20, w: 700, y: 150, h: 36, depth: 34 }
+    damage: 50
     reaction: { kind: stagger, hitstun: 20, push: 3 }
     costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
     meter: 0
-    tags: [counterable, deflectBreak]
-    moves:
-      - { from: 8, to: 28, forward: 3 }
+    tags: [warnedLine, committed, uncounterable]
+    ammo: 3
+    note: 'The aim line is drawn for the whole startup; three rounds in three hits, then empty.'
 
 profile:
   role: pressure
   health: 300
-  walk: { x: 3, z: 2 }
-  perception: 6
+  walk: { x: 3, z: 2.2 }
+  perception: 7
   ring: 300
   defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
-  morale: { breakAt: 35 }
+  morale: { breakAt: 30, shaken: 50 }
   weapons: never
   firearms: false
   custody: group
+  # One magazine (no reserve, no reload): enemy fire is finite, warned and punishably empty
+  # (§9). Solo one ranged aim at a time, co-op two on separate heroes (§10).
+  armed: { weapon: compact-auto, ammo: [3, 3, 6, 6, 6] }
   attacks:
-    - { action: suppressor-swing, threat: 12, cooldown: 70 }
-    - { action: suppressor-rush, threat: 20, cooldown: 120, minDifficulty: medium }
+    - { action: suppressor-shove, threat: 12, cooldown: 90 }
+    - { action: suppressor-push, threat: 10, cooldown: 80 }
+    - { action: suppressor-kick, threat: 12, cooldown: 110, minDifficulty: medium }
+    - { action: suppressor-turn, threat: 16, cooldown: 160, minDifficulty: hard }
+    - { action: suppressor-aim, threat: 28, cooldown: 300, range: 700, minRange: 260 }

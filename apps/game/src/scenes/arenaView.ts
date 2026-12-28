@@ -328,7 +328,7 @@ export class ArenaView {
       const target = covered ? FG_SEE_THROUGH : 1;
       const a = l.obj.alpha;
       l.obj.setAlpha(Math.abs(target - a) < 0.02 ? target : a + (target - a) * 0.25);
-      fgShown.alpha = l.obj.alpha;
+      fgShown.alpha = Math.min(fgShown.alpha, l.obj.alpha);
     }
   }
 
@@ -350,6 +350,8 @@ export class ArenaView {
         const left = l.obj.x - scrollX * l.obj.scrollFactorX;
         tx = (x - left) / l.obj.scaleX;
         ty = (y - l.obj.y) / l.obj.scaleY;
+        // M39c: a mirrored copy of a repeated Stage 7 layer.
+        if (l.obj.flipX) tx = l.obj.width - tx;
       }
       if (tx < 0 || ty < 0) continue;
       const alpha = tex.getPixelAlpha(Math.floor(tx), Math.floor(ty), key);
@@ -600,6 +602,32 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       }
       const s = Math.max(scale, VIEW_W / meta.w);
       const spare = meta.w * s - VIEW_W;
+      // Guo 2026-12-28 (M39c): a Stage 7 room wider than its picture held the floor and the
+      // middle layer still (one picture, nothing left to scroll), so a hero walking right looked
+      // stuck in the middle of the screen. There the picture repeats, every other copy mirrored
+      // so the joins meet, and each layer scrolls at its parallax rate. Never the foreground:
+      // repeated, its pillars and walls landed in front of the room's machines (Guo, second
+      // round: a wall over the archive lift door).
+      if (
+        s2?.startsWith('stage7.') &&
+        name !== 'fg' &&
+        range > 0 &&
+        spare < range * PARALLAX[name]
+      ) {
+        const w = meta.w * s;
+        const need = VIEW_W + range * PARALLAX[name];
+        for (let i = 0; i * w < need; i += 1) {
+          const img = this.scene.add
+            .image(i * w, y, id(name))
+            .setOrigin(0, 0)
+            .setScale(s);
+          img.setFlipX(i % 2 === 1);
+          img.setScrollFactor(PARALLAX[name], 1).setDepth(depth);
+          if (name === 'floor') img.setCrop(0, 0, meta.w, h / s);
+          this.layers.push({ obj: img, factor: PARALLAX[name], name });
+        }
+        return;
+      }
       const factor = range > 0 ? Math.min(PARALLAX[name], spare / range) : 0;
       const img = this.scene.add.image(0, y, id(name)).setOrigin(0, 0).setScale(s);
       img.setScrollFactor(factor, 1).setDepth(depth);

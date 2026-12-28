@@ -70,8 +70,16 @@ RB = [
     "prop-rb-branch", "prop-rb-break", "prop-rb-camp", "prop-rb-crate", "prop-rb-food",
     "prop-rb-pass", "rb-truck-states",
 ]
+# M39c (Guo 2026-12-28, Stage 7): the crew, Forum security, witnesses, Tomas, Silas, Wenshou, the
+# props, vehicles, backdrop mid and foreground layers, the heroes' cargo bike sheets and the
+# courier's bike sheets, all cut from Google Flow white backgrounds. Written by
+# tools/art/stage7_targets.txt (one name per line), made from the M39 imports.
+S7 = [n for n in (REPO / "tools/art/stage7_targets.txt").read_text(encoding="utf-8").split() if n]
+# The bikes' white racks and mudguards are one to two pixels thin: only their outermost pixel is
+# treated (a three-pixel rim turned the rack's top rail dark).
+EDGE_BY_NAME = {n: 1 for n in S7 if "cbike" in n or n.startswith(("vehicle-", "credcourier-ride", "credcourier-transfer"))}
 # The VFX sheets (sparks, dust, flashes) are left alone: their light edges are the effect.
-TARGETS = M37 + S6 + MR + RB
+TARGETS = M37 + S6 + MR + RB + S7
 NOTE = "light cut-out rim recoloured by Claude (defringe_env)"
 
 
@@ -105,7 +113,7 @@ def _small_blobs(cand: np.ndarray, seed: np.ndarray, limit: int) -> np.ndarray:
     return cand & keep[np.minimum(lab, h * w)]
 
 
-def clean(a: np.ndarray) -> tuple[np.ndarray, int]:
+def clean(a: np.ndarray, edge: int | None = None) -> tuple[np.ndarray, int]:
     """`a` (RGBA uint8) with its light rim recoloured, and the number of pixels changed."""
     op = a[..., 3] > 0
     if op.all():
@@ -113,7 +121,7 @@ def clean(a: np.ndarray) -> tuple[np.ndarray, int]:
     rgb = a[..., :3].astype(np.int32)
     lo, hi = rgb.min(axis=2), rgb.max(axis=2)
     inner = op.copy()
-    for _ in range(EDGE):
+    for _ in range(EDGE if edge is None else edge):
         inner = _erode(inner)
     rim = op & ~inner
     light = op & (lo >= LIGHT) & ((hi - lo) < GREY)
@@ -150,7 +158,7 @@ def main() -> None:
     for name in names:
         path = ART / f"{name}.webp"
         a = np.asarray(Image.open(path).convert("RGBA"))
-        out, n = clean(a)
+        out, n = clean(a, EDGE_BY_NAME.get(name))
         print(f"{name}: {n} rim px recoloured")
         if check or n == 0:
             continue

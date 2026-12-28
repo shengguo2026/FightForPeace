@@ -89,7 +89,7 @@ function clean(w: World) {
 
 describe('M38d the Chronicle as data', () => {
   test('rules m38d; the stage file loads after The Vanishing Survey and keeps the record', () => {
-    expect(RULES_VERSION).toBe('m39b');
+    expect(RULES_VERSION).toBe('m39c');
     // M39a: the planned Stage 7 file (no arenas) loads after it.
     expect(STAGES.map((s) => s.id).slice(-3, -1)).toEqual(['vanishingsurvey', 'roadbetween']);
     expect(keepsRoad(RB)).toBe(true);

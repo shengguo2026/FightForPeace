@@ -388,6 +388,18 @@ CELL_FIX: dict[str, list[float]] = {
     # and seated cells were drawn with a larger body (head 1.22-1.30 x idle by fit_head_scale's
     # head_ratio, weak matches); scaled by eye beside idle and Cassian's seated custody cells.
     "enemy.rovan.sheet.capture": [0.78, 0.97, 0.97, 0.79, 0.77, 0.8],
+    # M39c (Guo 2026-12-28): the Stage 7 crew's sat, kneeling and seated custody cells (HIT 2, 3,
+    # 4) were drawn with a larger body than their standing cells; fitted to 0.56, 0.72 and 0.58 of
+    # Mountain's idle height (checked by eye in a strip beside Mountain). Zhou Yiran crouched
+    # (NPC-S7-WITNESS-STATES 0) to 0.6.
+    "enemy.suppressor.sheet.hit": [1.0, 1.0, 1.0, 0.88, 0.738, 1.0],
+    "enemy.grabber.sheet.hit": [1.0, 1.0, 0.875, 0.774, 0.761, 1.0],
+    "enemy.escort.sheet.hit": [1.0, 1.0, 1.0, 0.858, 0.852, 1.0],
+    "enemy.disabler.sheet.hit": [1.0, 1.0, 0.937, 0.815, 0.832, 1.0],
+    "enemy.eraser.sheet.hit": [1.0, 1.0, 1.0, 0.854, 0.844, 1.0],
+    "enemy.cntrcpt.sheet.hit": [1.0, 1.0, 0.975, 0.834, 0.824, 1.0],
+    "enemy.credcourier.sheet.hit": [1.0, 1.0, 0.83, 0.857, 0.852, 1.0],
+    "npc.s7-witness.states": [0.719, 1, 1, 1, 1, 1],
 }
 
 

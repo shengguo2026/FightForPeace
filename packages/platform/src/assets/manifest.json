@@ -3921,7 +3921,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-ARCHIVE-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.archive.floor": {
@@ -3977,7 +3978,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-BAY-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.bay.floor": {
@@ -4005,7 +4007,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-BAY-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.consult.far": {
@@ -4033,7 +4036,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-CONSULT-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.consult.floor": {
@@ -4061,7 +4065,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-CONSULT-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.corridor.far": {
@@ -4089,7 +4094,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-CORRIDOR-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.corridor.floor": {
@@ -4117,7 +4123,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-CORRIDOR-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.dispatch.far": {
@@ -4145,7 +4152,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-DISPATCH-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.dispatch.floor": {
@@ -4173,7 +4181,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-DISPATCH-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.forum.far": {
@@ -4201,7 +4210,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-FORUM-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.forum.floor": {
@@ -4229,7 +4239,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-FORUM-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.forward.far": {
@@ -4257,7 +4268,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-FORWARD-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.forward.floor": {
@@ -4285,7 +4297,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-FORWARD-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.gallery.far": {
@@ -4313,7 +4326,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-GALLERY-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.gallery.floor": {
@@ -4341,7 +4355,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-GALLERY-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.keyhall.far": {
@@ -4369,7 +4384,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-KEYHALL-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.keyhall.floor": {
@@ -4397,7 +4413,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-KEYHALL-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.library.far": {
@@ -4425,7 +4442,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-LIBRARY-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.library.floor": {
@@ -4453,7 +4471,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-LIBRARY-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.maint.far": {
@@ -4481,7 +4500,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-MAINT-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.maint.floor": {
@@ -4509,7 +4529,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-MAINT-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.suite.far": {
@@ -4537,7 +4558,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-SUITE-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage7.suite.floor": {
@@ -4565,7 +4587,8 @@
       },
       "provenance": {
         "source": "environments/stage7/ENV-S7-SUITE-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.storm.runoff.far": {
@@ -12426,6 +12449,219 @@
         ]
       }
     },
+    "enemy.cntrcpt.sheet.attack": {
+      "url": "art/cntrcpt-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 54,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 56,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 56,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 63,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 62,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 54,
+            "x1": 249,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/cntrcpt/ENM-CNTRCPT-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cntrcpt.sheet.command": {
+      "url": "art/cntrcpt-command.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 106,
+            "y0": 54,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 54,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 54,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 61,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 62,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 54,
+            "x1": 249,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/cntrcpt/ENM-CNTRCPT-COMMAND.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cntrcpt.sheet.flee": {
+      "url": "art/cntrcpt-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 83,
+            "y0": 66,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 72,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 51,
+            "x1": 282,
+            "foot": 328
+          },
+          {
+            "x0": 83,
+            "y0": 75,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 69,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 34,
+            "x1": 298,
+            "foot": 328
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/cntrcpt/ENM-CNTRCPT-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cntrcpt.sheet.hit": {
+      "url": "art/cntrcpt-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 60,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 52,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 20,
+            "y0": 181,
+            "x1": 364,
+            "foot": 354
+          },
+          {
+            "x0": 52,
+            "y0": 94,
+            "x1": 332,
+            "foot": 354
+          },
+          {
+            "x0": 67,
+            "y0": 142,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 140,
+            "y0": 45,
+            "x1": 244,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983,
+        "cellScale": [1.0, 1.0, 0.975, 0.834, 0.824, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/cntrcpt/ENM-CNTRCPT-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.cntrcpt.sheet.idle": {
       "url": "art/cntrcpt-idle.webp",
       "sheet": {
@@ -12475,7 +12711,61 @@
       },
       "provenance": {
         "source": "enemies/cntrcpt/ENM-CNTRCPT-IDLE.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cntrcpt.sheet.walk": {
+      "url": "art/cntrcpt-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 59,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 57,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 57,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 52,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 54,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 51,
+            "x1": 253,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/cntrcpt/ENM-CNTRCPT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.commander.sheet.attack-a": {
@@ -13556,6 +13846,60 @@
         "edits": "light outer ring dropped by Claude"
       }
     },
+    "enemy.credcourier.sheet.hit": {
+      "url": "art/credcourier-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 89,
+            "y0": 49,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 81,
+            "x1": 298,
+            "foot": 354
+          },
+          {
+            "x0": 32,
+            "y0": 155,
+            "x1": 352,
+            "foot": 354
+          },
+          {
+            "x0": 36,
+            "y0": 106,
+            "x1": 348,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 153,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 242,
+            "foot": 354
+          }
+        ],
+        "scale": 1.003,
+        "cellScale": [1.0, 1.0, 0.83, 0.857, 0.852, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/credcourier/ENM-CREDCOUR-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.credcourier.sheet.ride": {
       "url": "art/credcourier-ride.webp",
       "sheet": {
@@ -13594,7 +13938,101 @@
       "provenance": {
         "source": "enemies/credcourier/ENM-CREDCOUR-RIDE.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.credcourier.sheet.transfer": {
+      "url": "art/credcourier-transfer.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 74,
+            "y0": 0,
+            "x1": 501,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 0,
+            "x1": 500,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 6,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 3,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "enemies/credcourier/ENM-CREDCOUR-TRANSFER.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.credcourier.sheet.walk": {
+      "url": "art/credcourier-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 59,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 63,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 55,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 57,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 57,
+            "x1": 267,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 57,
+            "x1": 261,
+            "foot": 354
+          }
+        ],
+        "scale": 1.003
+      },
+      "provenance": {
+        "source": "enemies/credcourier/ENM-CREDCOUR-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.decoycarrier.sheet.carry": {
@@ -13961,6 +14399,219 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.disabler.sheet.attack": {
+      "url": "art/disabler-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 52,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 85,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 56,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 46,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 55,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 59,
+            "x1": 277,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/disabler/ENM-DISABLER-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.disabler.sheet.channel": {
+      "url": "art/disabler-channel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 83,
+            "y0": 52,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 58,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 57,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 54,
+            "x1": 268,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 56,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 54,
+            "x1": 271,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/disabler/ENM-DISABLER-CHANNEL.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.disabler.sheet.flee": {
+      "url": "art/disabler-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 69,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 75,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 54,
+            "x1": 281,
+            "foot": 328
+          },
+          {
+            "x0": 83,
+            "y0": 78,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 75,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 37,
+            "x1": 297,
+            "foot": 328
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/disabler/ENM-DISABLER-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.disabler.sheet.hit": {
+      "url": "art/disabler-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 46,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 78,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 36,
+            "y0": 174,
+            "x1": 348,
+            "foot": 354
+          },
+          {
+            "x0": 61,
+            "y0": 88,
+            "x1": 322,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 144,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 33,
+            "x1": 245,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983,
+        "cellScale": [1.0, 1.0, 0.937, 0.815, 0.832, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/disabler/ENM-DISABLER-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.disabler.sheet.idle": {
       "url": "art/disabler-idle.webp",
       "sheet": {
@@ -14010,7 +14661,61 @@
       },
       "provenance": {
         "source": "enemies/disabler/ENM-DISABLER-IDLE.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.disabler.sheet.walk": {
+      "url": "art/disabler-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 73,
+            "y0": 56,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 60,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 56,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 54,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 56,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 56,
+            "x1": 260,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/disabler/ENM-DISABLER-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.enforcer.sheet.armor": {
@@ -14995,6 +15700,219 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.eraser.sheet.attack": {
+      "url": "art/eraser-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 57,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 55,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 60,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 54,
+            "x1": 308,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 72,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 53,
+            "x1": 258,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/eraser/ENM-ERASER-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.eraser.sheet.channel": {
+      "url": "art/eraser-channel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 55,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 56,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 63,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 101,
+            "y0": 59,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 68,
+            "y0": 72,
+            "x1": 316,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 53,
+            "x1": 256,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/eraser/ENM-ERASER-CHANNEL.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.eraser.sheet.flee": {
+      "url": "art/eraser-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 65,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 71,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 51,
+            "x1": 280,
+            "foot": 328
+          },
+          {
+            "x0": 85,
+            "y0": 73,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 68,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 33,
+            "x1": 297,
+            "foot": 328
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/eraser/ENM-ERASER-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.eraser.sheet.hit": {
+      "url": "art/eraser-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 57,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 64,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 51,
+            "y0": 191,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 59,
+            "y0": 100,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 147,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 41,
+            "x1": 239,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983,
+        "cellScale": [1.0, 1.0, 1.0, 0.854, 0.844, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/eraser/ENM-ERASER-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.eraser.sheet.idle": {
       "url": "art/eraser-idle.webp",
       "sheet": {
@@ -15044,7 +15962,274 @@
       },
       "provenance": {
         "source": "enemies/eraser/ENM-ERASER-IDLE.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.eraser.sheet.walk": {
+      "url": "art/eraser-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 57,
+            "x1": 308,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 57,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 57,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 53,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 53,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 53,
+            "x1": 255,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/eraser/ENM-ERASER-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.escort.sheet.attack": {
+      "url": "art/escort-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 51,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 81,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 52,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 57,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 69,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 56,
+            "x1": 273,
+            "foot": 354
+          }
+        ],
+        "scale": 0.974
+      },
+      "provenance": {
+        "source": "enemies/escort/ENM-ESCORT-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.escort.sheet.flee": {
+      "url": "art/escort-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 82,
+            "y0": 64,
+            "x1": 302,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 71,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 50,
+            "x1": 281,
+            "foot": 328
+          },
+          {
+            "x0": 83,
+            "y0": 75,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 69,
+            "x1": 291,
+            "foot": 353
+          },
+          {
+            "x0": 87,
+            "y0": 32,
+            "x1": 297,
+            "foot": 328
+          }
+        ],
+        "scale": 0.974
+      },
+      "provenance": {
+        "source": "enemies/escort/ENM-ESCORT-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.escort.sheet.guard": {
+      "url": "art/escort-guard.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 51,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 75,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 65,
+            "y0": 54,
+            "x1": 319,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 57,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 69,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 56,
+            "x1": 269,
+            "foot": 354
+          }
+        ],
+        "scale": 0.974
+      },
+      "provenance": {
+        "source": "enemies/escort/ENM-ESCORT-GUARD.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.escort.sheet.hit": {
+      "url": "art/escort-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 87,
+            "y0": 54,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 89,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 50,
+            "y0": 184,
+            "x1": 334,
+            "foot": 354
+          },
+          {
+            "x0": 24,
+            "y0": 99,
+            "x1": 360,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 147,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 45,
+            "x1": 243,
+            "foot": 354
+          }
+        ],
+        "scale": 0.974,
+        "cellScale": [1.0, 1.0, 1.0, 0.858, 0.852, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/escort/ENM-ESCORT-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.escort.sheet.idle": {
@@ -15096,7 +16281,114 @@
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-IDLE.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.escort.sheet.screen": {
+      "url": "art/escort-screen.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 51,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 84,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 55,
+            "y0": 54,
+            "x1": 328,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 56,
+            "x1": 304,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 54,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 56,
+            "x1": 273,
+            "foot": 354
+          }
+        ],
+        "scale": 0.974
+      },
+      "provenance": {
+        "source": "enemies/escort/ENM-ESCORT-SCREEN.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.escort.sheet.walk": {
+      "url": "art/escort-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 70,
+            "y0": 51,
+            "x1": 314,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 67,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 59,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 56,
+            "x1": 293,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 56,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 57,
+            "x1": 262,
+            "foot": 354
+          }
+        ],
+        "scale": 0.974
+      },
+      "provenance": {
+        "source": "enemies/escort/ENM-ESCORT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.ferryfeint.sheet.attack": {
@@ -17148,6 +18440,219 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.grabber.sheet.attack": {
+      "url": "art/grabber-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 59,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 111,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 63,
+            "x1": 296,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 57,
+            "x1": 283,
+            "foot": 354
+          },
+          {
+            "x0": 19,
+            "y0": 144,
+            "x1": 365,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 53,
+            "x1": 278,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/grabber/ENM-GRABBER-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.grabber.sheet.channel": {
+      "url": "art/grabber-channel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 54,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 64,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 85,
+            "y0": 58,
+            "x1": 299,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 53,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 71,
+            "y0": 57,
+            "x1": 312,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 52,
+            "x1": 279,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/grabber/ENM-GRABBER-CHANNEL.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.grabber.sheet.flee": {
+      "url": "art/grabber-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 83,
+            "y0": 64,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 69,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 49,
+            "x1": 280,
+            "foot": 328
+          },
+          {
+            "x0": 84,
+            "y0": 72,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 69,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 32,
+            "x1": 297,
+            "foot": 328
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/grabber/ENM-GRABBER-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.grabber.sheet.hit": {
+      "url": "art/grabber-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 55,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 69,
+            "y0": 88,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 47,
+            "y0": 160,
+            "x1": 337,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 72,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 123,
+            "x1": 305,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 42,
+            "x1": 243,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977,
+        "cellScale": [1.0, 1.0, 0.875, 0.774, 0.761, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/grabber/ENM-GRABBER-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.grabber.sheet.idle": {
       "url": "art/grabber-idle.webp",
       "sheet": {
@@ -17197,7 +18702,61 @@
       },
       "provenance": {
         "source": "enemies/grabber/ENM-GRABBER-IDLE.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.grabber.sheet.walk": {
+      "url": "art/grabber-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 71,
+            "y0": 52,
+            "x1": 313,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 65,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 57,
+            "x1": 245,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 52,
+            "x1": 290,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 51,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 54,
+            "x1": 248,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/grabber/ENM-GRABBER-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.grappler.sheet.counter": {
@@ -32138,7 +33697,8 @@
       },
       "provenance": {
         "source": "enemies/silas/ENM-SILAS-IDLE.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.snatcher.sheet.carry": {
@@ -33887,6 +35447,272 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.suppressor.sheet.aim": {
+      "url": "art/suppressor-aim.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 57,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 57,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 60,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 56,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 56,
+            "x1": 273,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-AIM.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.suppressor.sheet.attack": {
+      "url": "art/suppressor-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 59,
+            "x1": 308,
+            "foot": 354
+          },
+          {
+            "x0": 83,
+            "y0": 55,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 54,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 54,
+            "x1": 275,
+            "foot": 354
+          },
+          {
+            "x0": 54,
+            "y0": 54,
+            "x1": 330,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 56,
+            "x1": 276,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.suppressor.sheet.channel": {
+      "url": "art/suppressor-channel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 95,
+            "y0": 56,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 94,
+            "y0": 58,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 54,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 54,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 59,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 56,
+            "x1": 273,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-CHANNEL.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.suppressor.sheet.flee": {
+      "url": "art/suppressor-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 81,
+            "y0": 63,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 68,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 48,
+            "x1": 281,
+            "foot": 328
+          },
+          {
+            "x0": 82,
+            "y0": 71,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 68,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 30,
+            "x1": 298,
+            "foot": 328
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.suppressor.sheet.hit": {
+      "url": "art/suppressor-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 89,
+            "y0": 46,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 85,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 45,
+            "y0": 193,
+            "x1": 339,
+            "foot": 354
+          },
+          {
+            "x0": 102,
+            "y0": 106,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 89,
+            "y0": 116,
+            "x1": 294,
+            "foot": 354
+          },
+          {
+            "x0": 111,
+            "y0": 54,
+            "x1": 273,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977,
+        "cellScale": [1.0, 1.0, 1.0, 0.88, 0.738, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.suppressor.sheet.idle": {
       "url": "art/suppressor-idle.webp",
       "sheet": {
@@ -33936,7 +35762,61 @@
       },
       "provenance": {
         "source": "enemies/suppressor/ENM-SUPPR-IDLE.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.suppressor.sheet.walk": {
+      "url": "art/suppressor-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 68,
+            "y0": 48,
+            "x1": 315,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 65,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 57,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 91,
+            "y0": 51,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 50,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 50,
+            "x1": 249,
+            "foot": 354
+          }
+        ],
+        "scale": 0.977
+      },
+      "provenance": {
+        "source": "enemies/suppressor/ENM-SUPPR-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.tollenforcer.sheet.attack": {
@@ -38084,6 +39964,170 @@
       "provenance": {
         "source": "heroes/chenyue/HERO-CHEN-CARGO-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.chen-yue.sheet.cbike-action": {
+      "url": "art/wayfarer-chen-yue-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 2,
+            "x1": 501,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 12,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 5,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 11,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/chenyue/HERO-CHEN-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.chen-yue.sheet.cbike-defense": {
+      "url": "art/wayfarer-chen-yue-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 49,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 16,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 21,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 24,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/chenyue/HERO-CHEN-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.chen-yue.sheet.cbike-ride": {
+      "url": "art/wayfarer-chen-yue-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 9,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/chenyue/HERO-CHEN-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.chen-yue.sheet.cbike-stability": {
+      "url": "art/wayfarer-chen-yue-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 10,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 14,
+            "x1": 496,
+            "foot": 356
+          },
+          {
+            "x0": 76,
+            "y0": 21,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 17,
+            "x1": 499,
+            "foot": 367
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/chenyue/HERO-CHEN-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.chen-yue.sheet.cudgel": {
@@ -44474,6 +46518,170 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.fire.s3.sheet.cbike-action": {
+      "url": "art/fire-s3-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 3,
+            "x1": 500,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 18,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 11,
+            "x1": 496,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.fire.s3.sheet.cbike-defense": {
+      "url": "art/fire-s3-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 69,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 14,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 22,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.fire.s3.sheet.cbike-ride": {
+      "url": "art/fire-s3-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 3,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 3,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.fire.s3.sheet.cbike-stability": {
+      "url": "art/fire-s3-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 11,
+            "x1": 496,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 23,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 18,
+            "x1": 499,
+            "foot": 368
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "hero.fire.s3.sheet.dash": {
       "url": "art/fire-s3-dash.webp",
       "sheet": {
@@ -46717,6 +48925,170 @@
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BASE-CARGO-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.fire.sheet.cbike-action": {
+      "url": "art/fire-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 2,
+            "x1": 501,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 17,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.fire.sheet.cbike-defense": {
+      "url": "art/fire-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 69,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 14,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 22,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.fire.sheet.cbike-ride": {
+      "url": "art/fire-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 5,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 5,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.fire.sheet.cbike-stability": {
+      "url": "art/fire-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 9,
+            "x1": 496,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 23,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 18,
+            "x1": 499,
+            "foot": 370
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/fire/HERO-FIR-BASE-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.sheet.cudgel": {
@@ -51120,6 +53492,170 @@
       "provenance": {
         "source": "heroes/kael/HERO-KAEL-CARGO-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.kael.sheet.cbike-action": {
+      "url": "art/wayfarer-kael-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 1,
+            "x1": 501,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 19,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 5,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/kael/HERO-KAEL-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.kael.sheet.cbike-defense": {
+      "url": "art/wayfarer-kael-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 72,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 14,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 22,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 24,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/kael/HERO-KAEL-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.kael.sheet.cbike-ride": {
+      "url": "art/wayfarer-kael-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 3,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/kael/HERO-KAEL-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.kael.sheet.cbike-stability": {
+      "url": "art/wayfarer-kael-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 17,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 11,
+            "x1": 496,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 22,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 18,
+            "x1": 499,
+            "foot": 369
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/kael/HERO-KAEL-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.kael.sheet.cudgel": {
@@ -56070,6 +58606,170 @@
       "provenance": {
         "source": "heroes/liang/HERO-LZ-CARGO-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.liang-zhen.sheet.cbike-action": {
+      "url": "art/liang-zhen-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 1,
+            "x1": 501,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 19,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 11,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.liang-zhen.sheet.cbike-defense": {
+      "url": "art/liang-zhen-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 72,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 15,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 24,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.liang-zhen.sheet.cbike-ride": {
+      "url": "art/liang-zhen-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 4,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.liang-zhen.sheet.cbike-stability": {
+      "url": "art/liang-zhen-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 12,
+            "x1": 496,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 22,
+            "x1": 499,
+            "foot": 356
+          },
+          {
+            "x0": 76,
+            "y0": 18,
+            "x1": 499,
+            "foot": 365
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/liang/HERO-LZ-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.liang-zhen.sheet.cudgel": {
@@ -61131,6 +63831,170 @@
       "provenance": {
         "source": "heroes/linlan/HERO-LIN-CARGO-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.lin-lan.sheet.cbike-action": {
+      "url": "art/lin-lan-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 0,
+            "x1": 500,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 18,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 13,
+            "x1": 496,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/linlan/HERO-LIN-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.lin-lan.sheet.cbike-defense": {
+      "url": "art/lin-lan-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 44,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 16,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 22,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/linlan/HERO-LIN-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.lin-lan.sheet.cbike-ride": {
+      "url": "art/lin-lan-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 4,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/linlan/HERO-LIN-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.lin-lan.sheet.cbike-stability": {
+      "url": "art/lin-lan-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 12,
+            "x1": 496,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 20,
+            "x1": 499,
+            "foot": 356
+          },
+          {
+            "x0": 76,
+            "y0": 19,
+            "x1": 499,
+            "foot": 367
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/linlan/HERO-LIN-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.lin-lan.sheet.cudgel": {
@@ -67418,6 +70282,88 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.mountain.s3.sheet.cbike-action": {
+      "url": "art/mountain-s3-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 1,
+            "x1": 501,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 19,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 5,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.mountain.s3.sheet.cbike-defense": {
+      "url": "art/mountain-s3-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 72,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 13,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 21,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "hero.mountain.s3.sheet.cbike-ride": {
       "url": "art/mountain-s3-cbike-ride.webp",
       "sheet": {
@@ -67456,7 +70402,48 @@
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-CBIKE-RIDE.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.mountain.s3.sheet.cbike-stability": {
+      "url": "art/mountain-s3-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 356,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 10,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 12,
+            "x1": 496,
+            "foot": 356
+          },
+          {
+            "x0": 76,
+            "y0": 22,
+            "x1": 499,
+            "foot": 356
+          },
+          {
+            "x0": 76,
+            "y0": 19,
+            "x1": 499,
+            "foot": 366
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.s3.sheet.dash": {
@@ -69646,6 +72633,170 @@
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BASE-CARGO-WALK_v2.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.mountain.sheet.cbike-action": {
+      "url": "art/mountain-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 0,
+            "x1": 501,
+            "foot": 355
+          },
+          {
+            "x0": 76,
+            "y0": 15,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 2,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.mountain.sheet.cbike-defense": {
+      "url": "art/mountain-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 72,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 13,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 22,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.mountain.sheet.cbike-ride": {
+      "url": "art/mountain-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 4,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.mountain.sheet.cbike-stability": {
+      "url": "art/mountain-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 360,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 10,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 13,
+            "x1": 496,
+            "foot": 360
+          },
+          {
+            "x0": 76,
+            "y0": 22,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 19,
+            "x1": 499,
+            "foot": 367
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/mountain/HERO-MTN-BASE-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.sheet.cudgel": {
@@ -75440,6 +78591,170 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.river.s3.sheet.cbike-action": {
+      "url": "art/river-s3-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 0,
+            "x1": 501,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 18,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 3,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 11,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.river.s3.sheet.cbike-defense": {
+      "url": "art/river-s3-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 54,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 19,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 20,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.river.s3.sheet.cbike-ride": {
+      "url": "art/river-s3-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 3,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 3,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.river.s3.sheet.cbike-stability": {
+      "url": "art/river-s3-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 9,
+            "x1": 496,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 10,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 8,
+            "x1": 499,
+            "foot": 369
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "hero.river.s3.sheet.dash": {
       "url": "art/river-s3-dash.webp",
       "sheet": {
@@ -77680,6 +80995,170 @@
       "provenance": {
         "source": "heroes/river/HERO-RIV-BASE-CARGO-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.river.sheet.cbike-action": {
+      "url": "art/river-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 0,
+            "x1": 500,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 18,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 11,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.river.sheet.cbike-defense": {
+      "url": "art/river-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 54,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 20,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 21,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.river.sheet.cbike-ride": {
+      "url": "art/river-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 4,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.river.sheet.cbike-stability": {
+      "url": "art/river-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 9,
+            "x1": 496,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 10,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 8,
+            "x1": 499,
+            "foot": 370
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/river/HERO-RIV-BASE-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.river.sheet.cudgel": {
@@ -82032,6 +85511,170 @@
       "provenance": {
         "source": "heroes/soren/HERO-SOREN-CARGO-WALK_v2.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.soren.sheet.cbike-action": {
+      "url": "art/wayfarer-soren-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 2,
+            "x1": 500,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 18,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 13,
+            "x1": 496,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/soren/HERO-SOREN-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.soren.sheet.cbike-defense": {
+      "url": "art/wayfarer-soren-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 72,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 14,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 24,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/soren/HERO-SOREN-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.soren.sheet.cbike-ride": {
+      "url": "art/wayfarer-soren-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/soren/HERO-SOREN-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.soren.sheet.cbike-stability": {
+      "url": "art/wayfarer-soren-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 12,
+            "x1": 496,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 21,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 19,
+            "x1": 499,
+            "foot": 369
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/soren/HERO-SOREN-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.soren.sheet.cudgel": {
@@ -88500,6 +92143,170 @@
         "tool": "Codex image generation"
       }
     },
+    "hero.wind.s3.sheet.cbike-action": {
+      "url": "art/wind-s3-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 0,
+            "x1": 500,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 18,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 3,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 11,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.wind.s3.sheet.cbike-defense": {
+      "url": "art/wind-s3-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 64,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 15,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 22,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.wind.s3.sheet.cbike-ride": {
+      "url": "art/wind-s3-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 8,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 8,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.wind.s3.sheet.cbike-stability": {
+      "url": "art/wind-s3-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 10,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 15,
+            "x1": 496,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 22,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 18,
+            "x1": 499,
+            "foot": 371
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "hero.wind.s3.sheet.dash": {
       "url": "art/wind-s3-dash.webp",
       "sheet": {
@@ -90790,6 +94597,170 @@
       "provenance": {
         "source": "heroes/wind/HERO-WND-BASE-CARGO-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.wind.sheet.cbike-action": {
+      "url": "art/wind-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 0,
+            "x1": 501,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 17,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 3,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 11,
+            "x1": 497,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.wind.sheet.cbike-defense": {
+      "url": "art/wind-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 64,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 15,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 22,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 22,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.wind.sheet.cbike-ride": {
+      "url": "art/wind-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 9,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 9,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.wind.sheet.cbike-stability": {
+      "url": "art/wind-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 10,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 15,
+            "x1": 496,
+            "foot": 354
+          },
+          {
+            "x0": 76,
+            "y0": 22,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 17,
+            "x1": 499,
+            "foot": 372
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/wind/HERO-WND-BASE-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.wind.sheet.cudgel": {
@@ -95188,6 +99159,170 @@
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-CARGO-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "hero.young-sheng-guo.sheet.cbike-action": {
+      "url": "art/young-sheng-guo-cbike-action.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 75,
+            "y0": 0,
+            "x1": 500,
+            "foot": 354
+          },
+          {
+            "x0": 77,
+            "y0": 18,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 79,
+            "y0": 11,
+            "x1": 496,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-CBIKE-ACTION.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.young-sheng-guo.sheet.cbike-defense": {
+      "url": "art/young-sheng-guo-cbike-defense.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 66,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 14,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 49,
+            "y0": 21,
+            "x1": 527,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 21,
+            "x1": 492,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-CBIKE-DEFENSE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.young-sheng-guo.sheet.cbike-ride": {
+      "url": "art/young-sheng-guo-cbike-ride.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 3,
+            "x1": 499,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 4,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 7,
+            "x1": 498,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 6,
+            "x1": 498,
+            "foot": 354
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-CBIKE-RIDE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "hero.young-sheng-guo.sheet.cbike-stability": {
+      "url": "art/young-sheng-guo-cbike-stability.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 357,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 12,
+            "x1": 497,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 12,
+            "x1": 496,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 19,
+            "x1": 499,
+            "foot": 357
+          },
+          {
+            "x0": 76,
+            "y0": 14,
+            "x1": 499,
+            "foot": 369
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "heroes/sheng/HERO-SHG-CBIKE-STABILITY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.young-sheng-guo.sheet.cudgel": {
@@ -106208,7 +110343,7 @@
       "provenance": {
         "source": "npcs/NPC-S7-ANALYST-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-archivist.walk": {
@@ -106261,7 +110396,7 @@
       "provenance": {
         "source": "npcs/NPC-S7-ARCHIVIST-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-auditor.walk": {
@@ -106314,7 +110449,7 @@
       "provenance": {
         "source": "npcs/NPC-S7-AUDITOR-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-clerk.walk": {
@@ -106367,7 +110502,113 @@
       "provenance": {
         "source": "npcs/NPC-S7-CLERK-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s7-custody": {
+      "url": "art/npc-rw-council.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 366,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 18,
+            "x1": 310,
+            "foot": 371
+          },
+          {
+            "x0": 57,
+            "y0": 18,
+            "x1": 325,
+            "foot": 370
+          },
+          {
+            "x0": 66,
+            "y0": 99,
+            "x1": 325,
+            "foot": 361
+          },
+          {
+            "x0": 86,
+            "y0": 110,
+            "x1": 308,
+            "foot": 360
+          },
+          {
+            "x0": 98,
+            "y0": 9,
+            "x1": 282,
+            "foot": 366
+          },
+          {
+            "x0": 111,
+            "y0": 10,
+            "x1": 270,
+            "foot": 366
+          }
+        ],
+        "scale": 0.839
+      },
+      "provenance": {
+        "source": "npcs/NPC-RW-COUNCIL.png",
+        "tool": "Codex image generation",
+        "edits": "the Stage 5 Council sheet (npc.rw-council) reused for Stage 7: cell 5, the custody officer with the tablet"
+      }
+    },
+    "npc.s7-custody.walk": {
+      "url": "art/npc-rw-officer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 377,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 12,
+            "x1": 322,
+            "foot": 377
+          },
+          {
+            "x0": 118,
+            "y0": 14,
+            "x1": 276,
+            "foot": 377
+          },
+          {
+            "x0": 127,
+            "y0": 9,
+            "x1": 267,
+            "foot": 376
+          },
+          {
+            "x0": 88,
+            "y0": 12,
+            "x1": 321,
+            "foot": 378
+          },
+          {
+            "x0": 111,
+            "y0": 14,
+            "x1": 273,
+            "foot": 378
+          },
+          {
+            "x0": 120,
+            "y0": 9,
+            "x1": 297,
+            "foot": 376
+          }
+        ],
+        "scale": 0.811
+      },
+      "provenance": {
+        "source": "npcs/NPC-RW-OFFICER-WALK.png",
+        "tool": "Codex image generation",
+        "edits": "the Stage 5 custody officer's walk (npc.rw-officer.walk) reused for Stage 7"
       }
     },
     "npc.s7-dispatch.walk": {
@@ -106420,7 +110661,7 @@
       "provenance": {
         "source": "npcs/NPC-S7-DISPATCH-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-forumsec.sheet": {
@@ -106473,7 +110714,7 @@
       "provenance": {
         "source": "npcs/NPC-S7-FORUMSEC.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-forumsec.walk": {
@@ -106526,7 +110767,7 @@
       "provenance": {
         "source": "npcs/NPC-S7-FORUMSEC-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-staff.walk": {
@@ -106579,7 +110820,7 @@
       "provenance": {
         "source": "npcs/NPC-S7-STAFF-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-witness.states": {
@@ -106627,12 +110868,13 @@
             "foot": 353
           }
         ],
-        "scale": 1.021
+        "scale": 1.021,
+        "cellScale": [0.719, 1, 1, 1, 1, 1]
       },
       "provenance": {
         "source": "npcs/NPC-S7-WITNESS-STATES.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-worker.walk": {
@@ -106685,7 +110927,7 @@
       "provenance": {
         "source": "npcs/NPC-S7-WORKER-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.tomas-exposed.sheet": {
@@ -106832,7 +111074,7 @@
       "provenance": {
         "source": "npcs/NPC-TOMAS-S7-ESCORT-WALK.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.tomas-s7.handover": {
@@ -106885,7 +111127,7 @@
       "provenance": {
         "source": "npcs/NPC-TOMAS-S7-HANDOVER.png",
         "tool": "Google Flow",
-        "edits": "light outer ring dropped by Claude"
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.vs-market.alarm": {
@@ -114505,7 +118747,7 @@
       "provenance": {
         "source": "vehicles/VEH-S7-ROBOT-DRIVE.png",
         "tool": "Google Flow",
-        "edits": "75 %"
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "robot.wenshou.states": {
@@ -118577,112 +122819,6 @@
         "source": "vfx/VFX-VS-SHEET.png",
         "tool": "Google Flow",
         "edits": "keyed by Claude; 75 %"
-      }
-    },
-    "npc.s7-custody": {
-      "url": "art/npc-rw-council.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 366,
-        "cells": [
-          {
-            "x0": 114,
-            "y0": 18,
-            "x1": 310,
-            "foot": 371
-          },
-          {
-            "x0": 57,
-            "y0": 18,
-            "x1": 325,
-            "foot": 370
-          },
-          {
-            "x0": 66,
-            "y0": 99,
-            "x1": 325,
-            "foot": 361
-          },
-          {
-            "x0": 86,
-            "y0": 110,
-            "x1": 308,
-            "foot": 360
-          },
-          {
-            "x0": 98,
-            "y0": 9,
-            "x1": 282,
-            "foot": 366
-          },
-          {
-            "x0": 111,
-            "y0": 10,
-            "x1": 270,
-            "foot": 366
-          }
-        ],
-        "scale": 0.839
-      },
-      "provenance": {
-        "source": "npcs/NPC-RW-COUNCIL.png",
-        "tool": "Codex image generation",
-        "edits": "the Stage 5 Council sheet (npc.rw-council) reused for Stage 7: cell 5, the custody officer with the tablet"
-      }
-    },
-    "npc.s7-custody.walk": {
-      "url": "art/npc-rw-officer-walk.webp",
-      "sheet": {
-        "cols": 3,
-        "rows": 2,
-        "cell": 384,
-        "ground": 377,
-        "cells": [
-          {
-            "x0": 90,
-            "y0": 12,
-            "x1": 322,
-            "foot": 377
-          },
-          {
-            "x0": 118,
-            "y0": 14,
-            "x1": 276,
-            "foot": 377
-          },
-          {
-            "x0": 127,
-            "y0": 9,
-            "x1": 267,
-            "foot": 376
-          },
-          {
-            "x0": 88,
-            "y0": 12,
-            "x1": 321,
-            "foot": 378
-          },
-          {
-            "x0": 111,
-            "y0": 14,
-            "x1": 273,
-            "foot": 378
-          },
-          {
-            "x0": 120,
-            "y0": 9,
-            "x1": 297,
-            "foot": 376
-          }
-        ],
-        "scale": 0.811
-      },
-      "provenance": {
-        "source": "npcs/NPC-RW-OFFICER-WALK.png",
-        "tool": "Codex image generation",
-        "edits": "the Stage 5 custody officer's walk (npc.rw-officer.walk) reused for Stage 7"
       }
     }
   }

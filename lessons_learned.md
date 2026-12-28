@@ -1468,3 +1468,61 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M39b):** the first witness and review tests moved every crew member out of the room once; over the next thousand frames they walked back, hit the reviewing hero (closing the review) and tampered with routes, so the tests failed for reasons that were the AI's, not the rule's.
 - **Fix:** `park()` in `m39b.test.ts` keeps the parked roles out before every frame, and `pin()` holds one body where a test needs it.
 - **Rule:** a Lab test that removes hostiles removes them for its whole length.
+
+## AW · Stage 7 corridor, crew and Forum (M39c)
+
+### AW1 · A kit that gets new actions loses its old action strings too
+
+- **What happened (M39c):** the four M39b stand-in kits kept their ids but got their own attacks; their old `-swing` and `-rush` names stayed in `strings.m39b.ts`, naming actions no kit has.
+- **Fix:** the old keys were removed with the old actions; the new names live in `strings.m39c.ts`.
+- **Rule:** when a kit's action ids change, its action strings change in the same commit, in every language.
+
+### AW2 · Per-stage mounted sheets load with the stage, never with the hero
+
+- **What happened (M39c):** the 56 cargo bike sheets were named `hero.<id>.sheet.cbike-*`, which puts them in the hero's core family: every run would have loaded them (lesson M1).
+- **Fix:** `familyOf` sends `cbike-*` to `hero.<id>.s7`, planned only when a Stage 7 room or the corridor is.
+- **Rule:** a hero sheet used by one stage gets that stage's family the day it is imported.
+
+### AW3 · The founders' new sheets keep their wayfarer- file names
+
+- **What happened (M39c):** the first import wrote `kael-cbike-*.webp`; the M38b test (lesson AQ1) caught it.
+- **Fix:** the importer prefixes `wayfarer-` for Kael, Soren and Chen Yue.
+- **Rule:** an importer that writes hero files reuses the naming of the hero's earlier imports.
+
+### AW4 · A teleport in a browser test leaves followers behind
+
+- **What happened (M39c):** after `rideTo`, the courier (who closes on the lead at a capped pace) was off screen for hundreds of frames, so the screenshot showed no courier.
+- **Rule:** pictures of people who follow the riders are taken after real riding, not right after a jump.
+
+### AW5 · Every imported cutout is defringed before it ships (checklist 28), checked by a test
+
+- **What happened:** the light border round cut-out pictures has come back in every milestone since M38 (M38b founders, M37 and Stage 6 props, then the 155 Stage 7 pictures in M39c), each time found only by Guo in play. The defringe pass (lessons AR4, AS1) was a manual step that each new importer forgot.
+- **Fix (M39c):** `tools/art/defringe_env.py` reads `tools/art/stage7_targets.txt` and cleaned them all; the bikes use a 1 px edge so their white rack keeps its colour. `tests/art/fringe.test.ts` now fails for any cut-out picture (a sheet, a middle or a foreground layer) whose manifest provenance does not say its rim was recoloured. Pictures shipped before the check are frozen in `tests/art/fringe-baseline.json`, which may only shrink.
+- **Rule:** an importer's last step is the defringe pass on everything it wrote, with its provenance note, checked over a dark background. A picture with no cut-out edge goes in the test's `NO_RIM` with a reason; never into the baseline.
+
+### AW6 · Lying, kneeling and seated cells are sized against a standing hero
+
+- **What happened (M39c playtest):** the crew's kneeling and seated cells and the crouching witness were drawn at the sheet's standing scale, so they looked larger than Mountain next to them.
+- **Rule:** every pose sheet gets a `cellScale` for its low poses (kneel about 0.72, seated about 0.58 of the hero's standing height), checked on a strip beside Mountain.
+
+### AW7 · A wide room needs a backdrop that can scroll
+
+- **What happened (M39c playtest):** Stage 7 layers are single 1536 px pictures; in a 4200 px room the floor had nothing left to scroll, so it stood still and the hero looked stuck in the middle of the screen.
+- **Fix:** a Stage 7 layer that cannot cover its parallax range repeats, every other copy mirrored.
+- **Rule:** check a new area by walking across its widest room, not by a still screenshot.
+
+### AW8 · A shot shows where it comes from
+
+- **What happened (M39c playtest):** the warned line showed only during the wind-up; the rounds themselves drew nothing, so a hit seemed to come from nowhere.
+- **Fix:** a muzzle flash and a tracer along the line for each active segment of a `warnedLine` action.
+
+### AW9 · Machines a hero can see are solid
+
+- **What happened (M39c playtest):** the pallet lift was a surface only while up and the archive lift door never was; heroes walked through both.
+- **Rule:** scenery drawn as a solid object is a surface in every state, sized inside Interact's reach when it is worked by hand.
+
+### AW10 · A new solid surface needs its own picture, or the game draws a stone pillar
+
+- **What happened (M39c, Guo's second and third rounds):** StageScene draws every environment surface as the Lab's stone impact pillar unless it is told otherwise. Once the archive lift door became a surface, a stone pillar stood in front of the door; the cleanup and Council barriers (surfaces since M39c) had the same pillar drawn over their own picture. The first fix moved the door, and the sim test that walked up to it passed, but nothing looked at the picture, so the pillar moved with the door.
+- **Fix:** `m39cSurface(id)` marks the lift, barrier and door surfaces; StageScene leaves them to the M39 view (they still show as boxes with F3).
+- **Rule:** a module that adds a surface also adds its id to StageScene's skip list in the same change, and a fix to something Guo saw is confirmed with a browser screenshot at his view, not only with a sim test.

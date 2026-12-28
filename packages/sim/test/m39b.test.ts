@@ -43,7 +43,10 @@ const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 
 const PRESS: FrameInput = { ...IDLE, pressed: ActionBit.Interact, held: ActionBit.Interact };
 const HOLD: FrameInput = { ...IDLE, held: ActionBit.Interact };
 const SAFE = Cheat.SAFEHEART | Cheat.SOFTERBLOWS;
-const ROOMS = ARENAS.filter((a) => a.id.startsWith('lab-m39-')).map((a) => a.id);
+// The nine M39b rooms (M39c appends six after them).
+const ROOMS = ARENAS.filter((a) => a.id.startsWith('lab-m39-'))
+  .map((a) => a.id)
+  .slice(0, 9);
 const L = (id: string) => HL_LEDGERS.indexOf(id);
 const G = (id: string) => HL_GROUPS.indexOf(id);
 
@@ -121,7 +124,7 @@ const group = (w: World, id: string) => w.m39!.record.groups[G(id)]!;
 
 describe('M39b data and setup', () => {
   test('the rules version and the M39b rooms, loaded after every earlier arena', () => {
-    expect(RULES_VERSION).toBe('m39b');
+    expect(RULES_VERSION).toBe('m39c');
     expect(ROOMS).toEqual([
       'lab-m39-ledger',
       'lab-m39-records',

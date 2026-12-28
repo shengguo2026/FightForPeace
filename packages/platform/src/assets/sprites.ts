@@ -1545,6 +1545,60 @@ const ENEMY_POSES: Record<
     'renq-collar': { sheet: 'empty', cells: [[5, 1], 2, [2, 5]] },
     'renq-trip': { sheet: 'empty', cells: [[5, 3], 3, [3, 5]] },
   },
+  // M39c Stage 7 cleanup crew (codex_prompts_stage7.md #132-#166). Guo 2026-12-28: the strike
+  // picture shows from the second half of the tell to the first half of the recovery (it showed for
+  // the three or four active frames only, so the attacks did not read); the guard cell (5) opens
+  // and closes the move. Archive Suppressor ATTACK: 0 two-handed shove, 1 block into a push,
+  // 2 two-hand grab, 3 pulling turn, 4 kick, 5 guard; AIM: 0 low ready, 1 level aim (the warned
+  // line), 2 recoil, 3 lowering, 4 empty magazine out, 5 back on the strap.
+  suppressor: {
+    'suppressor-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'suppressor-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'suppressor-turn': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'suppressor-kick': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
+    'suppressor-aim': { sheet: 'aim', cells: [[0, 1], 2, 3] },
+  },
+  // Witness Grabber ATTACK: 0 palm push, 1 duck under, 2 grab, 3 pulling throw, 4 low sweep,
+  // 5 hop back to guard.
+  grabber: {
+    'grabber-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'grabber-throw': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'grabber-sweep': { sheet: 'attack', cells: [1, 4, [4, 5]] },
+  },
+  // Shield Escort ATTACK: 0 panel push, 1 low rod flick, 2 panel edge raised, 3 heavy step,
+  // 4 turned behind the panel, 5 guard with the rod up.
+  escort: {
+    'escort-panel': { sheet: 'attack', cells: [4, 0, [0, 5]] },
+    'escort-flick': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'escort-edge': { sheet: 'attack', cells: [4, 2, [2, 5]] },
+    'escort-step': { sheet: 'attack', cells: [4, 3, [3, 5]] },
+  },
+  // Technology Disabler ATTACK: 0 palm shove, 1 shoulder bump, 2 grab, 3 hop back, 4 low kick,
+  // 5 guard with the box.
+  disabler: {
+    'disabler-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'disabler-bump': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'disabler-kick': { sheet: 'attack', cells: [3, 4, [4, 5]] },
+  },
+  // Erasure Specialist ATTACK: 0 palm push, 1 two-hand hold, 2 step aside, 3 low kick,
+  // 4 shoulder push, 5 guard.
+  eraser: {
+    'eraser-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'eraser-hold': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'eraser-kick': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'eraser-shoulder': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
+  },
+  // Counter-Intelligence Captain ATTACK: 0 palm push, 1 forearm block, 2 grab, 3 hip throw,
+  // 4 low step, 5 guard.
+  cntrcpt: {
+    'cntrcpt-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'cntrcpt-throw': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'cntrcpt-step': { sheet: 'attack', cells: [1, 4, [4, 5]] },
+  },
+  // The credential courier on foot (no attack sheet): HIT 0, stepping off startled.
+  credcourier: {
+    'credcourier-shove': { sheet: 'hit', cells: [0, 0, 0] },
+  },
 };
 
 /**
@@ -1552,6 +1606,14 @@ const ENEMY_POSES: Record<
  * exact block of LASTSTAND-B.
  */
 const S5_GUARD: Record<string, [string, number]> = {
+  // M39c Stage 7 cleanup crew: each ATTACK sheet's guard (the Shield Escort behind his panel).
+  suppressor: ['attack', 5],
+  grabber: ['attack', 5],
+  escort: ['guard', 0],
+  disabler: ['attack', 5],
+  eraser: ['attack', 5],
+  cntrcpt: ['attack', 5],
+  credcourier: ['hit', 0],
   merchant: ['attack', 5],
   torch: ['idle', 1],
   guard: ['protect', 1],
@@ -1696,6 +1758,14 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   cratelifter: { sheet: 'idle', idle: [0, 1, 0, 2], walk: [0] },
   whistle: { sheet: 'idle', idle: [0, 1], walk: [0] },
   renqiao: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  // M39c: the Stage 7 cleanup crew (separate WALK and FLEE cycles; the courier stands on WALK 0).
+  suppressor: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  grabber: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  escort: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  disabler: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  eraser: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  cntrcpt: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  credcourier: { sheet: 'walk', idle: [0], walk: [0, 1, 2, 3, 4, 5] },
 };
 
 /**
@@ -1832,6 +1902,39 @@ export interface M38PoseView {
   jobs: ReadonlyMap<number, { kind: number; working: boolean; share: number }>;
   jarred: number;
 }
+
+/**
+ * M39c: what the picker reads of a Stage 7 room each frame (rendering only): each crew member's
+ * job (HlJob 1 erasure, 2 acceleration, 3 route tamper, 4 robot suppression, 5 freight control,
+ * 6 barrier, 7 coordination command, 8 handshake corruption), whether it is being worked and the
+ * share of its tell done; the Suppressors whose magazine is empty.
+ */
+export interface M39PoseView {
+  jobs: ReadonlyMap<number, { kind: number; working: boolean; share: number }>;
+  empty: ReadonlySet<number>;
+}
+
+/** M39c: the Stage 7 cleanup crew (HIT 0 hit, 1 body hit, 2 down, 3 surrender, 4 seated, 5 bound). */
+const S7_ROLES = new Set([
+  'suppressor',
+  'grabber',
+  'escort',
+  'disabler',
+  'eraser',
+  'cntrcpt',
+  'credcourier',
+]);
+/** M39c HlJob numbers the picker reads (shared/m39state.ts). */
+const HLJOB = {
+  Erasure: 1,
+  Accelerate: 2,
+  Route: 3,
+  Suppress: 4,
+  Freight: 5,
+  Barrier: 6,
+  Command: 7,
+  Corrupt: 8,
+} as const;
 
 /** M38c: the racket roles (HIT 0 hit, 1 body hit, 2 down, 3 surrender, 4 seated, 5 restrained). */
 const RB_ROLES = new Set(['passtout', 'staffguide', 'cratelifter', 'whistle']);
@@ -2225,8 +2328,13 @@ export class SpritePicker {
   }
 
   private m38: M38PoseView | null = null;
+  private m39: M39PoseView | null = null;
 
   /** M38c: the racket's jobs and Ren Qiao's disarm window (null outside Road Between rooms). */
+  setM39(view: M39PoseView | null): void {
+    this.m39 = view;
+  }
+
   setM38(view: M38PoseView | null): void {
     this.m38 = view;
   }
@@ -2714,6 +2822,97 @@ export class SpritePicker {
     }
     if (this.m36?.holding === f.id && art === 'breacher' && f.state === MoveState.Idle)
       return s('channel', 3);
+    return undefined;
+  }
+
+  /**
+   * M39c: the Stage 7 cleanup crew where custody, a marked job, the Shield Escort's panel or
+   * the Suppressor's empty magazine decides the pose; undefined lets the shared enemy poses
+   * decide (attacks, idle, walk).
+   */
+  private stage7(
+    f: Fighter,
+    art: string,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+  ): SpriteFrame | null | undefined {
+    const c = this.m33?.custody.get(f.id);
+    if (c?.state === CustodyState.GroupSurrender) return s('hit', 3);
+    if (c?.state === CustodyState.GroupSeated) return s('hit', 4);
+    if (c) return s('hit', 5);
+    const broken = art === 'escort' && (f.ext?.gear?.[0] ?? 1) <= 0;
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.Restrained:
+        if (broken) return s('guard', 5);
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.GetUp:
+      case MoveState.Recover:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.Surrender:
+        return s('hit', 3);
+      case MoveState.Flee: {
+        const run = this.has(`enemy.${art}.sheet.flee`) ?? this.has(`enemy.${art}.sheet.walk`);
+        return s(this.has(`enemy.${art}.sheet.flee`) ? 'flee' : 'walk', loop(run, frame, 12));
+      }
+      default:
+        break;
+    }
+    // The Shield Escort: braced behind the panel, jolted, the guard break; without the panel
+    // he fights with the rod (GUARD 3, 4) and walks on his flee cycle (the panel never returns).
+    if (art === 'escort') {
+      if (f.state === MoveState.GuardCrush) return s('guard', 2);
+      if (!broken && f.state === MoveState.Guard) return s('guard', 0);
+      if (!broken && f.state === MoveState.Blockstun) return s('guard', 1);
+      if (broken) {
+        if (f.state === MoveState.Attack) return s('guard', 4);
+        if (f.state === MoveState.Walk) {
+          const run = this.has('enemy.escort.sheet.flee');
+          if (run) return s('flee', loop(run, frame, 14));
+        }
+        if (f.state === MoveState.Guard || f.state === MoveState.Blockstun) return s('guard', 3);
+        return s('guard', 5);
+      }
+    }
+    // The Suppressor's magazine is empty: the empty automatic held level, magazine out (AIM 4),
+    // then back on the strap (AIM 5) whenever he stands.
+    if (art === 'suppressor' && this.m39?.empty.has(f.id) && f.state === MoveState.Idle)
+      return s('aim', f.stateFrame < 60 ? 4 : 5);
+    const j = this.m39?.jobs.get(f.id);
+    if (j && j.working && (f.state === MoveState.Idle || f.state === MoveState.Walk)) {
+      const t = j.share;
+      // Work cells: step up, the steady loop of the two middle cells, standing back at the end.
+      const work = (a: number, b: number) =>
+        t < 0.08 ? 0 : t > 0.94 ? 5 : Math.floor(frame / 20) % 2 === 0 ? a : b;
+      switch (j.kind) {
+        case HLJOB.Erasure:
+        case HLJOB.Corrupt:
+          if (art === 'suppressor') return s('channel', work(1, 2));
+          break;
+        case HLJOB.Accelerate:
+          if (art === 'eraser') return s('channel', work(1, 2));
+          break;
+        case HLJOB.Route:
+          if (art === 'grabber') return s('channel', work(1, 2));
+          break;
+        case HLJOB.Suppress:
+        case HLJOB.Freight:
+        case HLJOB.Barrier:
+          if (art === 'disabler') return s('channel', work(1, 2));
+          break;
+        case HLJOB.Command:
+          if (art === 'cntrcpt') return s('command', t < 0.3 ? 0 : t < 0.7 ? 1 : 2);
+          break;
+        default:
+          break;
+      }
+    }
+    if (art === 'credcourier' && f.state === MoveState.Idle) return s('walk', 0);
     return undefined;
   }
 
@@ -3580,6 +3779,9 @@ export class SpritePicker {
     // M36c Stage 6: the crew and the retrieval team (custody, jobs, channels, the shield).
     const s6 = this.stage6(f, art, s, frame);
     if (s6 !== undefined) return s6;
+    // M39c Stage 7: the cleanup crew (custody, the marked jobs, the panel, the empty magazine).
+    const s7 = S7_ROLES.has(art) ? this.stage7(f, art, s, frame) : undefined;
+    if (s7 !== undefined) return s7;
     // M27: the Mounted Raider on its bandit horse (2 x 2 mounted sheets: ride = gallop,
     // steer into depth, hard halt, circling; attack = wind-up, strike, riding past low,
     // pointing) until its Stability runs out and it dismounts.

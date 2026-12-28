@@ -130,7 +130,7 @@ describe('M39b art', () => {
 
   test('every M39 Lab room stands on a Stage 7 place with its four layers (AT4)', () => {
     const rooms = ARENAS.map((a) => a.id).filter((id) => id.startsWith('lab-m39-'));
-    expect(rooms).toHaveLength(9);
+    expect(rooms).toHaveLength(15); // M39c added six
     for (const id of rooms) expect(S7_ROOM_AREA[id], id).toBeDefined();
     const ids = stage7LayerIds();
     expect(ids).toHaveLength(48);

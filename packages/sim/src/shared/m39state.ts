@@ -35,6 +35,15 @@ export const HlHold = {
   Authorize: 5,
   /** Choosing Wenshou's effect at its marked point (Left and Right, Interact confirms). */
   Choose: 6,
+  /** M39c: the Strategy Index's archive-lift handshake at its panel (the manual route once
+   *  corrupted); progress is kept between holds. */
+  Handshake: 7,
+  /** M39c: presenting the Council's authenticated order to Kong Rui (Forum security). */
+  Order: 8,
+  /** M39c: the manual reset of a freight control a Disabler paused (a lift or a cart). */
+  Reset: 9,
+  /** M39c: a cart's tagged redirect at its dispatch control. */
+  Redirect: 10,
 } as const;
 
 /** A cleanup-crew job. Numbers are encoded; never renumber. */
@@ -47,7 +56,34 @@ export const HlJob = {
   Route: 3,
   /** Technology Disabler: the signal box against Wenshou's active effect (`robot-suppress`). */
   Suppress: 4,
+  /** M39c Technology Disabler: pausing an eligible freight control (a lift or a cart). */
+  Freight: 5,
+  /** M39c Technology Disabler: changing a temporary barrier's state (once). */
+  Barrier: 6,
+  /** M39c Counter-Intelligence Captain (Ultimate): the one coordination command. */
+  Command: 7,
+  /** M39c Archive Suppressor: the warned corruption of the Strategy Index handshake. */
+  Corrupt: 8,
 } as const;
+
+/** M39c: Forum security on the floor. Numbers are encoded; never renumber. */
+export const GuardMode = {
+  /** At the post (neutral by default). */
+  Post: 0,
+  /** Walking to its spot after the order. */
+  Going: 1,
+  /** Withdrawn out of the wing. */
+  Withdrawn: 2,
+  /** Standing aside with open hands (surrendered, never in custody). */
+  Surrendered: 3,
+  /** Holding an evacuation door for the Council. */
+  Assisting: 4,
+} as const;
+/** M39c: Forum security's answers (the data's order). */
+export const ForumAnswer = { Withdraw: 0, Surrender: 1, Assist: 2 } as const;
+
+/** M39c: a pallet lift's cycle. Numbers are encoded; never renumber. */
+export const LiftMode = { Down: 0, Rising: 1, Up: 2, Lowering: 3 } as const;
 
 /** A witness group on the floor. Numbers are encoded; never renumber. */
 export const WitnessMode = {
@@ -107,6 +143,20 @@ export const M39Event = {
   /** A hero is told the partner already works this (a: the record or group). */
   Busy: 9,
   TomasStep: 10,
+  /** M39c: Forum security got the Council's order (a: guards). */
+  Ordered: 11,
+  /** M39c: the Strategy Index handshake (a: 1 done, 2 corrupted to the manual route). */
+  Handshake: 12,
+  /** M39c: the Captain's coordination command completed (a: actor). */
+  Command: 13,
+  /** M39c: a freight control was paused (a: 0 lift, 1 cart; b: its index). */
+  FreightPaused: 14,
+  /** M39c: a temporary barrier changed (a: its index, b: 1 up, 0 down). */
+  BarrierChanged: 15,
+  /** M39c: a cart took its tagged redirect (a: its index, b: 1 redirect, 0 track). */
+  Redirected: 16,
+  /** M39c: a hero reset a paused freight control (a: 0 lift, 1 cart; b: its index). */
+  Reset: 17,
 } as const;
 
 /** The record's change kinds in a fixed order (the log names them by index). */
@@ -215,6 +265,76 @@ export interface TomasRec {
   since: number;
 }
 
+/** M39c: a Forum guard (or Kong Rui, the last one): never a body. */
+export interface GuardRec {
+  x: number;
+  z: number;
+  mode: number;
+  since: number;
+  facing: number;
+}
+
+/** M39c: a pallet lift. */
+export interface LiftRec {
+  mode: number;
+  since: number;
+  paused: boolean;
+  /** The cover surface it raised (0: none). */
+  cover: number;
+}
+
+/** M39c: an automatic freight cart. */
+export interface FreightCartRec {
+  x: number;
+  z: number;
+  /** 0 its track, 1 its tagged redirect; the point it drives to and the direction (1, -1). */
+  route: number;
+  point: number;
+  dir: number;
+  /** The redirect to take at its next return to the start (a hero's call). */
+  want: number;
+  paused: boolean;
+  /** Stopped this frame because someone stood in its path (never harmed). */
+  held: boolean;
+  facing: number;
+}
+
+/** M39c: a temporary barrier. */
+export interface BarrierRec {
+  up: boolean;
+  /** A Disabler changed it already (once only, spec §10). */
+  changed: boolean;
+  /** Its surface id while up (0: none). */
+  surface: number;
+}
+
+/** M39c: the Strategy Index handshake. */
+export interface IndexRec {
+  progress: number;
+  /** Completed corruption forced the longer manual route (and its time debit). */
+  manual: boolean;
+  done: boolean;
+  /** No corruption before this frame (its start, then its retry). */
+  corruptAt: number;
+  /** Active-time debit (frames) for the run's efficiency (never a loss). */
+  debit: number;
+}
+
+/** M39c: the corridor, crew, Forum and freight parts (absent from an M39b room). */
+export interface M39cState {
+  /** Standing hostiles beyond the formation cap (§10): they reposition but never act. */
+  reserves: number[];
+  /** Counter-Intelligence Captains that used their one command (completed or interrupted). */
+  commanded: number[];
+  /** Forum security (the guards, then Kong Rui) and whether the order came. */
+  guards: GuardRec[];
+  ordered: boolean;
+  lifts: LiftRec[];
+  carts: FreightCartRec[];
+  barriers: BarrierRec[];
+  index: IndexRec | null;
+}
+
 export interface M39Log {
   kind: number;
   frame: number;
@@ -246,6 +366,8 @@ export interface M39State {
   /** How many times a `core` refusal restored the anchor (the Lab shows it). */
   restores: number;
   log: M39Log;
+  /** M39c: the formation, Forum, freight and Strategy Index state (absent in an M39b room). */
+  c?: M39cState;
 }
 
 export function idleHlHold(): HlHoldRec {
@@ -369,4 +491,38 @@ export function encodeM39(w: ByteWriter, world: World): void {
   if (s.tomas) for (const v of [s.tomas.x, s.tomas.z, s.tomas.step, s.tomas.since]) w.i32(v);
   w.i32(s.restores);
   for (const v of [s.log.kind, s.log.frame, s.log.a, s.log.b]) w.i32(v);
+  if (s.c) encodeM39c(w, s.c);
+}
+
+/** M39c: appended only when present (an M39b room encodes exactly as before). */
+function encodeM39c(w: ByteWriter, c: M39cState): void {
+  w.u8(0xba);
+  for (const list of [c.reserves, c.commanded]) {
+    w.u32(list.length);
+    for (const v of list) w.i32(v);
+  }
+  w.u8(c.ordered ? 1 : 0);
+  w.u32(c.guards.length);
+  for (const g of c.guards) for (const v of [g.x, g.z, g.mode, g.since, g.facing]) w.i32(v);
+  w.u32(c.lifts.length);
+  for (const l of c.lifts) {
+    for (const v of [l.mode, l.since, l.cover]) w.i32(v);
+    w.u8(l.paused ? 1 : 0);
+  }
+  w.u32(c.carts.length);
+  for (const k of c.carts) {
+    for (const v of [k.x, k.z, k.route, k.point, k.dir, k.want, k.facing]) w.i32(v);
+    w.u8((k.paused ? 1 : 0) | (k.held ? 2 : 0));
+  }
+  w.u32(c.barriers.length);
+  for (const b of c.barriers) {
+    w.u8((b.up ? 1 : 0) | (b.changed ? 2 : 0));
+    w.i32(b.surface);
+  }
+  w.u8(c.index ? 1 : 0);
+  if (c.index) {
+    const i = c.index;
+    for (const v of [i.progress, i.corruptAt, i.debit]) w.i32(v);
+    w.u8((i.manual ? 1 : 0) | (i.done ? 2 : 0));
+  }
 }

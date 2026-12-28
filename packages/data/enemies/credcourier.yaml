@@ -1,0 +1,36 @@
+# Credential courier (Stage 7 spec §7.3, §10, §25.4; M39c plan "the cleanup crew"): the crew's
+# rider with the chest credential case. In the Freight Service Corridor he rides the courier bike
+# ahead of the heroes to the Exchange (his arrival is fixed) and works the credential transfer at
+# the third Pressure Gate. On foot (a Lab room) he is a reluctant fighter who gives up early.
+# Sheets: RIDE and TRANSFER (2 x 2 mounted), HIT (0 stepping off startled, 1 body hit, 2 sat
+# down, 3 kneeling surrender with the case on the floor, 4 seated in custody, 5 standing bound),
+# WALK. No standing idle and no flee: WALK 0 stands. Resolve 0: surrender and group custody.
+id: credcourier
+name: Credential Courier
+bodyWidth: 62
+actions:
+  - id: credcourier-shove
+    name: Startled Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 24
+    reaction: { kind: knockback, hitstun: 16, push: 8 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 200
+  walk: { x: 3.2, z: 2.2 }
+  perception: 7
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 60, shaken: 50 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: credcourier-shove, threat: 10, cooldown: 120 }
