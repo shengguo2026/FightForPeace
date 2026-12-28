@@ -100,7 +100,15 @@ describe('M39c data and setup', () => {
   });
 
   test('the crew kits draw their own sheets (no Pressed Recruit stand-in)', () => {
-    for (const k of ['suppressor', 'grabber', 'escort', 'disabler', 'eraser', 'cntrcpt', 'credcourier']) {
+    for (const k of [
+      'suppressor',
+      'grabber',
+      'escort',
+      'disabler',
+      'eraser',
+      'cntrcpt',
+      'credcourier',
+    ]) {
       const kit = ENEMIES.find((x) => x.id === k);
       expect(kit, k).toBeDefined();
       expect(kit!.art ?? k, k).toBe(k);
@@ -208,7 +216,11 @@ describe('Formation caps (§10)', () => {
     const w = lab('lab-m39-formation', [...heroes], diff);
     put(w, 0, 1600, 820);
     const cap = m39Cap(w);
-    expect(cap).toBe(HL_C.caps[heroes.length - 1]![['easy', 'medium', 'hard', 'extreme', 'ultimate'].indexOf(diff)]!);
+    expect(cap).toBe(
+      HL_C.caps[heroes.length - 1]![
+        ['easy', 'medium', 'hard', 'extreme', 'ultimate'].indexOf(diff)
+      ]!,
+    );
     for (let f = 0; f < 900; f += 1) {
       frame(w, IDLE);
       const n = hostiles(w).length;
@@ -237,7 +249,8 @@ describe('Forum security and Kong Rui (§7.6)', () => {
     h.z = g.z;
     h.facing = 1;
     const before = JSON.stringify(c(w).guards);
-    for (let i = 0; i < 120; i += 1) frame(w, i % 15 === 0 ? { ...IDLE, pressed: ActionBit.Attack } : IDLE);
+    for (let i = 0; i < 120; i += 1)
+      frame(w, i % 15 === 0 ? { ...IDLE, pressed: ActionBit.Attack } : IDLE);
     expect(JSON.stringify(c(w).guards)).toBe(before);
   });
 
@@ -373,7 +386,11 @@ describe('Determinism and the snapshot', () => {
   test('the corridor: two runs match and the snapshot round-trips', () => {
     const run = () => {
       const w = ride(['mountain', 'river']);
-      for (let i = 0; i < 900; i += 1) step(w, [{ ...IDLE, moveX: 1 }, { ...IDLE, moveX: 1 }]);
+      for (let i = 0; i < 900; i += 1)
+        step(w, [
+          { ...IDLE, moveX: 1 },
+          { ...IDLE, moveX: 1 },
+        ]);
       return w;
     };
     const a = run();

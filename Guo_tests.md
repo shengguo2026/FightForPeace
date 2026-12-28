@@ -4562,3 +4562,54 @@ Keys (keyboard player 1): move **W A S D**, Interact is the Grab key **J** (tap 
 
 20. **Solid records:** in *The Acquisition Ledger* and *The Three Records* walk into each record (cabinet, terminal, folio stand) from left, right and front: your hero stops against it and "Interact: search / review / secure" still shows, so **J** still works from there.
 21. **Who takes the annex:** in *Tomas's Handover* a *Council custody officer* with a tablet stands facing Tomas at the counter. Walk toward them: Tomas holds the annex out to the officer, signs, and the officer walks him out to the right at his side (documented custody, no restraints).
+
+## M39c · Stage 7 corridor, crew and Forum (0.39.2)
+
+What's new: the Stage 7 cargo bike corridor *Intercept the Cleanup Convoy* and the cleanup crew on their own pictures, in the Lab. All fourteen looks ride the Council cargo bike; three Pressure Gates (Break the Screen, Clear the Barrier, Stop the Credential Transfer) can each be won from the saddle or on foot at a marked control, and the number won decides how prepared the Exchange is. The crew (Archive Suppressor, Witness Grabber, Shield Escort, Technology Disabler, Erasure Specialist, Counter-Intelligence Captain, Credential Courier) have their own sheets and attacks; at most 4/5/6/6/6 of them act at once solo (6/7/8/8/8 in co-op) and the rest wait. Forum security and Kong Rui are never targets; they follow the Council's order. Pallet lifts, freight carts and barriers move on fixed cycles and never hurt anyone. Six new Lab rooms.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-dyxvyu
+git pull origin claude/project-thread-dyxvyu
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab and pick each room or the corridor under **Stage and arenas → Arena**. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+Keys (keyboard player 1): move **W A S D**, Interact is the Grab key **J** (tap or hold), Guard **G**. On the bike: **W**/**S** steer, **D** faster, **A** slower, **T** the mounted attack.
+
+### Test steps
+
+1. **Version:** the corner shows 0.39.2.
+2. **The corridor:** pick *Intercept the Cleanup Convoy*. Your hero rides the Council cargo bike (white rack, front basket) in the Stage 3 outfit and pedals; the Credential courier rides his violet bike a little ahead. Steering shows the swerve picture, **A** the hard brake.
+3. **Break the Screen:** at the first gate a Shield Escort stands behind his raised panel on one lane. Steer into his lane and press **T** as you reach him: the panel is pushed aside, "Pressure Gates won: 1 of 3" shows at the top.
+4. **Clear the Barrier:** at the second gate a cleanup barricade stands on a lane; hit it with **T** from the saddle: it falls apart and the count goes to 2. The line under it changes to "The Exchange gets one barrier".
+5. **Stop the Credential Transfer:** at the third gate the courier slows and holds his case out ("Handing the case over: stop it"); reach him with **T**: he startles, the count reads 3 and "The Exchange is denied its opening". He still rides on to the finish, marked *The Exchange*.
+6. **Missed gates:** restart and ride past every gate without attacking: the count stays 0 and the line reads "The Exchange is reinforced". The ride still ends normally.
+7. **Step off and the on-foot path:** restart, hold **A** and **J** together: after a moment your hero steps off safely (the step-off picture) and goes on foot. Walk to the blue-topped post at the road's edge in the first gate and hold **J**: a bar fills and the gate is won without the bike. In co-op, two heroes at one post fill one bar, not two.
+8. **The crew** (*M39 Lab: The Cleanup Crew*): each enemy has its own look: the Archive Suppressor, the Shield Escort with his clear panel (block him: his panel takes your hits until it breaks), the Witness Grabber, the Technology Disabler and the Credential Courier on foot; they walk, attack, take hits, surrender and are taken into custody with their own pictures, never the Pressed Recruit's.
+9. **Formation caps** (*Formation Caps and Reserves*): eight hostiles; on Medium solo at most five come for you at once, the others hang back with a small hollow diamond over their heads. On Ultimate solo six; in co-op on Easy six. Only one Suppressor aims at a time solo (a warned line first).
+10. **Forum security** (*Forum Security and the Council Order*): four guards and Kong Rui stand in grey suits, "At the post". Your attacks pass through them and they never count as enemies. Stand next to Kong Rui and hold **J** ("Interact: present the Council order"): he raises his palm, then the guards walk off: two withdraw, one stands aside with his hands raised, one holds the exit open; Kong Rui steps back last.
+11. **Lifts, carts and barriers** (*Lifts, Carts and Barriers*): the pallet lift rises (*Up: cover*), stays, lowers; stand on it while it is down and it waits for you. The yellow freight cart drives its track and stops in front of you ("Stopped for safety") without pushing or hurting you. At the cart's pedestal hold **J** ("call the tagged redirect"): a blue dotted path shows, and the cart takes it the next time it is back at its start. The Technology Disabler walks to a pedestal ("Pausing the freight NN%"): if he finishes, the lift or cart reads *Paused*; hold **J** at its pedestal to reset it. He may also switch a barrier once.
+12. **The Strategy Index** (*The Strategy Index Handshake*): at the archive lift door hold **J** ("Interact: hold the handshake"): the bar fills; let go and it keeps its place; finish it: "The archive lift opens". Restart and stand back: the Suppressor works the panel ("Corrupting the handshake NN%"); if he finishes, "Handshake corrupted: take the manual route" shows, the bar is longer and a time debit is added. You can still open it.
+13. **The Captain** (*The Counter-Intelligence Captain (Ultimate)*, set Difficulty Ultimate): the Captain stops and gives one command ("Coordinating the crew NN%"); hit him to interrupt it. If he finishes, the waiting crew jobs start together, once.
+14. **Line-up picture:** open `docs/art/m39c-lineup.png`: the fourteen looks on the cargo bike are one size, the crew stand at Mountain's height, and every sheet keeps its scale. Tell me if anything should be resized.
+15. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 10 and 12: the gate names, the corridor lines, the Forum labels and the hold texts are translated and nothing is cut off.
+16. **Earlier content unchanged:** the M39b rooms, the Stage 6 Courier Pursuit and the M38 Lab rooms play as before.

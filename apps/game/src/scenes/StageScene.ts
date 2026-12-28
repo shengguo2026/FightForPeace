@@ -941,15 +941,15 @@ export class StageScene extends Phaser.Scene {
       const kit = mountedKit(f.hero);
       const a = r.action >= 0 ? kit[r.action] : undefined;
       const view = {
-          state: r.state,
-          critical: r.critical,
-          slot: a?.slot ?? -1,
-          actionAge: snap.frame - r.actionAt,
-          actionLength: a ? riderActionLength(r, a) : 0,
-          steer: fxToPixels(r.targetZ - r.z),
-          braking: r.speed < MOUNTED.bike.base * 0.85,
-          stateAge: snap.frame - r.since,
-          frame: snap.frame,
+        state: r.state,
+        critical: r.critical,
+        slot: a?.slot ?? -1,
+        actionAge: snap.frame - r.actionAt,
+        actionLength: a ? riderActionLength(r, a) : 0,
+        steer: fxToPixels(r.targetZ - r.z),
+        braking: r.speed < MOUNTED.bike.base * 0.85,
+        stateAge: snap.frame - r.since,
+        frame: snap.frame,
         gallop:
           this.assets.sheet(`hero.${HEROES[f.hero]?.id ?? ''}.sheet.horse-gallop`) !== undefined,
       };

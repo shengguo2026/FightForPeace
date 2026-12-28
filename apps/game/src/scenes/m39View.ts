@@ -351,7 +351,8 @@ export class M39View {
               : ({ 1: 60, 3: 72, 4: 60, 5: 60, 8: HL_C.order, 9: HL_C.reset, 10: HL_C.redirect }[
                   hold.kind
                 ] ?? 60);
-          const progress = hold.kind === HlHold.Handshake ? (s.c?.index?.progress ?? 0) : hold.progress;
+          const progress =
+            hold.kind === HlHold.Handshake ? (s.c?.index?.progress ?? 0) : hold.progress;
           const share = Math.min(1, progress / need);
           this.g.fillStyle(0x0b0d12, 0.7);
           this.g.fillRect(x - 60, z - 360, 120, 12);
@@ -474,14 +475,19 @@ export class M39View {
         this.g.fillRect(x - 24, z - 260, 48, 260);
       }
       const name = kong ? t('m39c.forum.kong') : t('m39c.forum.guard');
-      this.words.put(x, z - 320, `${name} · ${t(`m39c.forum.${gd.mode}` as TextId)}`, 14, '#cfe0ff');
+      this.words.put(
+        x,
+        z - 320,
+        `${name} · ${t(`m39c.forum.${gd.mode}` as TextId)}`,
+        14,
+        '#cfe0ff',
+      );
     });
     // The pallet lifts.
     v.lifts.forEach((l, i) => {
       const r = c.lifts[i]!;
       const id = 220 + i;
-      const cell =
-        r.mode === LiftMode.Down ? 0 : r.mode === LiftMode.Up ? 2 : 1;
+      const cell = r.mode === LiftMode.Down ? 0 : r.mode === LiftMode.Up ? 2 : 1;
       const ok = this.place(id, 'vehicle.s7-lift.states', cell, l.x, l.z + l.hd, false, 1, true);
       put(id, ok);
       if (!ok) {
@@ -512,7 +518,16 @@ export class M39View {
       }
       const stopped = r.paused || r.held;
       const cell = stopped ? 3 : Math.floor(frame / 8) % 3;
-      const ok = this.place(id, 'vehicle.s7-cart.loop', cell, x, z + HL_C.cartHalfD, r.facing < 0, 1, true);
+      const ok = this.place(
+        id,
+        'vehicle.s7-cart.loop',
+        cell,
+        x,
+        z + HL_C.cartHalfD,
+        r.facing < 0,
+        1,
+        true,
+      );
       put(id, ok);
       if (!ok) {
         this.g.fillStyle(0xd0a040, 1);
@@ -520,7 +535,13 @@ export class M39View {
       }
       this.freightControl(260 + i, k.control, r.paused, put);
       const state = r.paused ? 'm39c.paused' : r.held ? 'm39c.cart.held' : 'm39c.cart.moving';
-      this.words.put(x, z - 140, `${t('m39c.cart')} · ${t(state as TextId)}`, 14, r.paused ? '#ffb3a3' : '#cfe0ff');
+      this.words.put(
+        x,
+        z - 140,
+        `${t('m39c.cart')} · ${t(state as TextId)}`,
+        14,
+        r.paused ? '#ffb3a3' : '#cfe0ff',
+      );
     });
     // Temporary barriers (a surface while up).
     v.barriers.forEach((b, i) => {
@@ -561,8 +582,18 @@ export class M39View {
       this.g.fillRect(p.x - 80, p.z - 300, 160, 12);
       this.g.fillStyle(ix.manual ? 0xffd27a : 0xa8f0b0, 1);
       this.g.fillRect(p.x - 80, p.z - 300, 160 * share, 12);
-      const state = ix.done ? 'm39c.index.done' : ix.manual ? 'm39c.index.manual' : 'm39c.index.ready';
-      this.words.put(p.x, p.z - 324, `${t('m39c.index')} · ${t(state)}`, 15, ix.done ? '#a8f0b0' : '#ffe7a3');
+      const state = ix.done
+        ? 'm39c.index.done'
+        : ix.manual
+          ? 'm39c.index.manual'
+          : 'm39c.index.ready';
+      this.words.put(
+        p.x,
+        p.z - 324,
+        `${t('m39c.index')} · ${t(state)}`,
+        15,
+        ix.done ? '#a8f0b0' : '#ffe7a3',
+      );
       if (ix.debit > 0)
         this.words.put(
           p.x,

@@ -1763,7 +1763,7 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   disabler: { sheet: 'idle', idle: [0, 1], walk: [0] },
   eraser: { sheet: 'idle', idle: [0, 1], walk: [0] },
   cntrcpt: { sheet: 'idle', idle: [0, 1], walk: [0] },
-  credcourier: { sheet: 'walk', idle: [0], walk: [0] },
+  credcourier: { sheet: 'walk', idle: [0], walk: [0, 1, 2, 3, 4, 5] },
 };
 
 /**

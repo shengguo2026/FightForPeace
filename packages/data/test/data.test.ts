@@ -581,6 +581,8 @@ describe('mounted system (M17)', () => {
       'mr-harrier-run',
       // M36c: the Stage 6 Courier Pursuit.
       'pursuit-s6',
+      // M39c: the Stage 7 cleanup convoy on the cargo bike.
+      'pursuit-s7',
     ]);
   });
 

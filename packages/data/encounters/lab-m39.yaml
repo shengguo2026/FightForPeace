@@ -404,7 +404,16 @@ arenas:
     food: stage
     hidden:
       lifts:
-        - { x: 1500, z: 820, hw: 90, hd: 40, h: 120, control: { x: 1300, z: 700 }, down: 240, up: 300 }
+        - {
+            x: 1500,
+            z: 820,
+            hw: 90,
+            hd: 40,
+            h: 120,
+            control: { x: 1300, z: 700 },
+            down: 240,
+            up: 300,
+          }
       carts:
         - track: [{ x: 1900, z: 940 }, { x: 3300, z: 940 }]
           redirect: [{ x: 1900, z: 940 }, { x: 1900, z: 680 }, { x: 3300, z: 680 }]

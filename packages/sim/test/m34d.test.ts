@@ -105,7 +105,9 @@ describe('the route as data', () => {
     expect(first).toBeGreaterThan(ids.indexOf('lab-m34-road-gang'));
     for (const b of MR.beats) if (b.arena >= 0) expect(b.arena).toBeGreaterThanOrEqual(first);
     // M36c appends the Stage 6 Courier Pursuit after it.
-    expect(CORRIDORS.filter((c) => c.id !== 'pursuit-s6').at(-1)!.id).toBe('mr-harrier-run');
+    expect(CORRIDORS.filter((c) => c.id !== 'pursuit-s6' && c.id !== 'pursuit-s7').at(-1)!.id).toBe(
+      'mr-harrier-run',
+    );
   });
 
   test('only the Medicine Road keeps its record; obstructions are indexed in beat order', () => {

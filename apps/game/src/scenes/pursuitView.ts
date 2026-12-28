@@ -434,7 +434,9 @@ export class PursuitView {
         g.fillRect(x, px(r.top) - 60, 40, px(r.bottom) - px(r.top) + 70);
         g.lineStyle(8, 0x7ddc7d, 1);
         g.strokeRect(x, px(r.top) - 60, 40, px(r.bottom) - px(r.top) + 70);
-        this.words.put(x + 20, px(r.top) - 90, t('ride.finishLine' as TextId), 26, '#7ddc7d');
+        // M39c: the cleanup convoy ends at the Exchange, not the Stage 2 greenhouse gate.
+        const finish = c.s7 ? 'm39c.ride.finish' : 'ride.finishLine';
+        this.words.put(x + 20, px(r.top) - 90, t(finish as TextId), 26, '#7ddc7d');
       }
     }
     // Obstacles.
@@ -627,13 +629,7 @@ export class PursuitView {
       this.words.put(x, z - 214, t('m39c.ride.transfer'), 15, '#ffb347');
     // HUD: the gates won and what the Exchange will be; the step-off and the hold prompts.
     const won = s.gates.filter((v) => v === S7Gate.Won).length;
-    this.hudWords.put(
-      VIEW_W / 2,
-      98,
-      t('m39c.ride.gates', { n: String(won) }),
-      20,
-      '#ffe7a3',
-    );
+    this.hudWords.put(VIEW_W / 2, 98, t('m39c.ride.gates', { n: String(won) }), 20, '#ffe7a3');
     this.hudWords.put(VIEW_W / 2, 124, t(`m39c.ride.setup.${s7Setup(p)}` as TextId), 17, '#cfe0ff');
     for (const r of p.riders) {
       if (s7AtControl(p, r.slot) >= 0)

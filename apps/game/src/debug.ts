@@ -38,6 +38,7 @@ import {
   lockCount,
   Result,
   dropHeld,
+  s7Setup,
 } from '@ffp/sim';
 import {
   authenticateStoryChronicle,
@@ -643,6 +644,36 @@ export function installDebugHook(
         restores: s.restores,
         log: { kind: s.log.kind, frame: s.log.frame },
         frame: session.world.frame,
+        c: s.c
+          ? {
+              reserves: [...s.c.reserves],
+              ordered: s.c.ordered,
+              guards: s.c.guards.map((g) => g.mode),
+              lifts: s.c.lifts.map((l) => ({ mode: l.mode, paused: l.paused })),
+              carts: s.c.carts.map((k) => ({
+                x: k.x / 256,
+                route: k.route,
+                held: k.held,
+                paused: k.paused,
+              })),
+              barriers: s.c.barriers.map((b) => b.up),
+              index: s.c.index
+                ? { progress: s.c.index.progress, manual: s.c.index.manual, done: s.c.index.done }
+                : null,
+            }
+          : null,
+      };
+    },
+    s7ride: () => {
+      const p = session.world.pursuit;
+      const r = p?.s7;
+      if (!p || !r) return null;
+      return {
+        courier: r.state,
+        x: r.x / 256,
+        gates: [...r.gates],
+        control: [...r.control],
+        setup: s7Setup(p),
       };
     },
     setYardDenied: (denied) => void (session.labYardDenied = denied),

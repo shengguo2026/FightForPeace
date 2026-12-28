@@ -183540,7 +183540,7 @@ export const MOUNTED_DATA: MountedDef | null = {
       "boss": null,
       "s7": {
         "courier": {
-          "lead": 281600,
+          "lead": 143360,
           "lane": 1
         },
         "dismount": 40,

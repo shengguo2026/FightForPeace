@@ -1656,7 +1656,7 @@ corridors:
     equipment: []
     checkpoints: [10000, 19000]
     s7:
-      courier: { lead: 1100, lane: 1 }
+      courier: { lead: 560, lane: 1 }
       dismount: 40
       gates:
         - {

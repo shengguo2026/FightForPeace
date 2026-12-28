@@ -3379,10 +3379,7 @@ const HiddenRoom = T.Object(
     forum: T.Optional(
       T.Object(
         {
-          kong: T.Object(
-            { x: HlCoord, z: HlDepth, to: HlPoint },
-            { additionalProperties: false },
-          ),
+          kong: T.Object({ x: HlCoord, z: HlDepth, to: HlPoint }, { additionalProperties: false }),
           guards: T.Array(
             T.Object(
               {
@@ -7701,7 +7698,10 @@ export const MountedSchema = T.Object(
             T.Object(
               {
                 courier: T.Object(
-                  { lead: T.Integer({ minimum: 200, maximum: 2000 }), lane: T.Integer({ minimum: 0, maximum: 2 }) },
+                  {
+                    lead: T.Integer({ minimum: 200, maximum: 2000 }),
+                    lane: T.Integer({ minimum: 0, maximum: 2 }),
+                  },
                   { additionalProperties: false },
                 ),
                 dismount: T.Integer({ minimum: 10, maximum: 180 }),

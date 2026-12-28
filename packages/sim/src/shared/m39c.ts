@@ -177,11 +177,7 @@ export function m39Cap(world: World): number {
 }
 
 /** Standing hostiles in id order beyond the cap are reserves (the boss never is). */
-export function updateReserves(
-  world: World,
-  s: M39State,
-  standing: (f: Fighter) => boolean,
-): void {
+export function updateReserves(world: World, s: M39State, standing: (f: Fighter) => boolean): void {
   const c = s.c;
   if (!c) return;
   const boss = world.encounter?.boss?.id;
@@ -210,7 +206,8 @@ export function m39Verdict(
   if (c.reserves.includes(e.id)) return 'reserve';
   if (!aim) return null;
   const aims = world.bodies.filter(
-    (b) => b.team === 'enemy' && b.id !== e.id && b.threat > 0 && (b.threatFlags & Threat.Aim) !== 0,
+    (b) =>
+      b.team === 'enemy' && b.id !== e.id && b.threat > 0 && (b.threatFlags & Threat.Aim) !== 0,
   );
   const coop = livingHeroes(world).length >= 2;
   if (aims.length >= (coop ? 2 : 1)) return 'aim';

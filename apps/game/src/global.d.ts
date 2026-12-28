@@ -308,6 +308,16 @@ export interface FfpDebugHook {
     restores: number;
     log: { kind: number; frame: number };
     frame: number;
+    /** M39c: reserves, Forum security, lifts, carts, barriers and the Strategy Index. */
+    c: {
+      reserves: number[];
+      ordered: boolean;
+      guards: number[];
+      lifts: { mode: number; paused: boolean }[];
+      carts: { x: number; route: number; held: boolean; paused: boolean }[];
+      barriers: boolean[];
+      index: { progress: number; manual: boolean; done: boolean } | null;
+    } | null;
   } | null;
   /**
    * M36d: Brandt's fight (null outside his rooms): his record, the reveal hold, the CP7
@@ -338,6 +348,14 @@ export interface FfpDebugHook {
   /** M36b Lab: the solar yard's pressure toggle (true: no jammer; on the next room start). */
   setYardDenied(denied: boolean): void;
   /** M36c: the courier pursuit's state (null outside it): courier, gates earned, escorts. */
+  /** M39c: the cleanup convoy corridor (null on any other ride). */
+  s7ride(): {
+    courier: number;
+    x: number;
+    gates: number[];
+    control: number[];
+    setup: string;
+  } | null;
   s6ride(): {
     courier: number;
     pressure: number;

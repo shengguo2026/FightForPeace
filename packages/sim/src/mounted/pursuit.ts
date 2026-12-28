@@ -579,7 +579,8 @@ function stepRider(
     // M24 on-foot fallback: no attacks or hops, out of the pursuers' reach, at the
     // fallback pace (stopping at the finish), regrouping at the corridor's end.
     // M39c: an on-foot hero holding Interact at a Stage 7 gate's control stops to work it.
-    const goal = p.phase === PursuitPhase.Finish || (p.s7 && s7Holding(p, r, input)) ? 0 : B.fallback;
+    const goal =
+      p.phase === PursuitPhase.Finish || (p.s7 && s7Holding(p, r, input)) ? 0 : B.fallback;
     r.speed = toward(r.speed, goal, B.brake);
     r.action = -1;
     r.y = 0;

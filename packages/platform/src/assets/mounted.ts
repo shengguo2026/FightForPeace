@@ -314,7 +314,12 @@ export function cargoBikeCell(hero: string, r: HeroRideView): MountPick | null {
  * Exchange: his bike parked (VEH-S7-CREDBIKE 0), the case gone once the transfer was stopped
  * (1). `state` is the simulation's S7Courier.
  */
-export function s7CourierCell(state: number, age: number, frame: number, stopped: boolean): MountPick {
+export function s7CourierCell(
+  state: number,
+  age: number,
+  frame: number,
+  stopped: boolean,
+): MountPick {
   if (state === 1) return { sheet: 'enemy.credcourier.sheet.transfer', cell: age < 20 ? 0 : 1 };
   if (state === 2) return { sheet: 'enemy.credcourier.sheet.transfer', cell: age < 30 ? 2 : 3 };
   if (state === 3) return { sheet: 'vehicle.s7-credbike.states', cell: stopped ? 1 : 0 };

@@ -169,7 +169,8 @@ export function stepS7Ride(
       s.gates[i] = S7Gate.Passed;
       return;
     }
-    if (s.gates[i] === S7Gate.Pending && p.riders.some((r) => r.x >= g.from)) s.gates[i] = S7Gate.Open;
+    if (s.gates[i] === S7Gate.Pending && p.riders.some((r) => r.x >= g.from))
+      s.gates[i] = S7Gate.Open;
   });
   stepCourier(p, d, lead, frame);
   mountedHits(p, d, frame, heroes);

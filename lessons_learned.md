@@ -1468,3 +1468,28 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M39b):** the first witness and review tests moved every crew member out of the room once; over the next thousand frames they walked back, hit the reviewing hero (closing the review) and tampered with routes, so the tests failed for reasons that were the AI's, not the rule's.
 - **Fix:** `park()` in `m39b.test.ts` keeps the parked roles out before every frame, and `pin()` holds one body where a test needs it.
 - **Rule:** a Lab test that removes hostiles removes them for its whole length.
+
+## AW · Stage 7 corridor, crew and Forum (M39c)
+
+### AW1 · A kit that gets new actions loses its old action strings too
+
+- **What happened (M39c):** the four M39b stand-in kits kept their ids but got their own attacks; their old `-swing` and `-rush` names stayed in `strings.m39b.ts`, naming actions no kit has.
+- **Fix:** the old keys were removed with the old actions; the new names live in `strings.m39c.ts`.
+- **Rule:** when a kit's action ids change, its action strings change in the same commit, in every language.
+
+### AW2 · Per-stage mounted sheets load with the stage, never with the hero
+
+- **What happened (M39c):** the 56 cargo bike sheets were named `hero.<id>.sheet.cbike-*`, which puts them in the hero's core family: every run would have loaded them (lesson M1).
+- **Fix:** `familyOf` sends `cbike-*` to `hero.<id>.s7`, planned only when a Stage 7 room or the corridor is.
+- **Rule:** a hero sheet used by one stage gets that stage's family the day it is imported.
+
+### AW3 · The founders' new sheets keep their wayfarer- file names
+
+- **What happened (M39c):** the first import wrote `kael-cbike-*.webp`; the M38b test (lesson AQ1) caught it.
+- **Fix:** the importer prefixes `wayfarer-` for Kael, Soren and Chen Yue.
+- **Rule:** an importer that writes hero files reuses the naming of the hero's earlier imports.
+
+### AW4 · A teleport in a browser test leaves followers behind
+
+- **What happened (M39c):** after `rideTo`, the courier (who closes on the lead at a capped pace) was off screen for hundreds of frames, so the screenshot showed no courier.
+- **Rule:** pictures of people who follow the riders are taken after real riding, not right after a jump.
