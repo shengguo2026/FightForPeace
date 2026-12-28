@@ -4629,7 +4629,7 @@ Pull the branch again (`git pull`, then `pnpm install` and `pnpm dev`) and check
 
 ### Playtest fixes, second round (Guo, 2026-12-28)
 
-25. **Archive lift door:** in *The Strategy Index Handshake* the door now stands left of the stone pillar, nothing in front of it. Walk up to it from the left and hold **J**: the handshake fills.
+25. **Archive lift door:** in *The Strategy Index Handshake* no stone pillar stands in front of the door any more (it was the door's own solid box drawn with the wrong picture). Walk up to it from the left and hold **J**: the handshake fills. The cleanup barriers in *The Cleanup Crew*, *Lifts, Carts and Barriers* and the Captain's room show only their own picture, no pillar.
 26. **Difficulties in the Lab:** every M39 room now offers all five difficulties. *The Erasure Specialist (Extreme)* offers Extreme and Ultimate, *The Counter-Intelligence Captain (Ultimate)* only Ultimate (the Stage 7 spec: the Erasure Specialist joins on Extreme and stays on Ultimate; the Captain is Ultimate only).
 27. **Wide rooms:** walk across *Formation Caps and Reserves* again: the foreground pillars and crates appear only once each, never in front of a machine.
 

@@ -88,6 +88,14 @@ const DOOR_ID = 0x3930;
  */
 const DOOR_HALF_W = 50;
 const DOOR_HALF_D = 16;
+/**
+ * Is this surface one of the M39c machines (a pallet lift, a barrier, the archive lift door)?
+ * The game draws those with their own pictures, never as the Lab's stone impact pillar
+ * (Guo 2026-12-28: a pillar stood in front of the solid door).
+ */
+export function m39cSurface(id: number): boolean {
+  return id >= LIFT_ID && id <= DOOR_ID;
+}
 /** A pallet lift's height while down (px): its frame still stands in the way. */
 const LIFT_DOWN_H = 60;
 

@@ -7,6 +7,7 @@ import {
   BODY_HALF_W,
   BreakState,
   WENSHOU_COVER_ID,
+  m39cSurface,
   DefEvent,
   EnvEvent,
   type Environment,
@@ -1753,6 +1754,8 @@ export class StageScene extends Phaser.Scene {
       if (s.id === this.shutterId) continue;
       // M39b: Wenshou's Mobile Cover is drawn by the robot's action sheet (its panel).
       if (s.id === WENSHOU_COVER_ID && !collision) continue;
+      // M39c: the lifts, barriers and the archive lift door are drawn by the M39 view.
+      if (m39cSurface(s.id) && !collision) continue;
       if (this.districtSurfaces.has(s.id) && !collision) continue;
       const [x, z, hw, hd, h] = [s.x, s.z, s.hw, s.hd, s.h].map(fxToPixels) as number[];
       if (!place(s.id, 'prop.impact-hazard', s.cracked ? 1 : 0, x!, z! + hd!, h!) || collision) {

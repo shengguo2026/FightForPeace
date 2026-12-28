@@ -1521,8 +1521,8 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 - **What happened (M39c playtest):** the pallet lift was a surface only while up and the archive lift door never was; heroes walked through both.
 - **Rule:** scenery drawn as a solid object is a surface in every state, sized inside Interact's reach when it is worked by hand.
 
-### AW10 · New room objects are placed clear of the Lab's own scenery
+### AW10 · A new solid surface needs its own picture, or the game draws a stone pillar
 
-- **What happened (M39c, Guo's second round):** the Strategy Index door stood at x 1700, right behind the Combat Lab's stone pillar (`LAB_LAYOUT`, x 1720, z 760). Once the door was solid, the hero was held between the two and could not reach the panel.
-- **Fix:** the panel moved to x 1200; a test walks a hero up to the door and holds the handshake.
-- **Rule:** a Lab room's machines, panels and posts keep clear of `LAB_LAYOUT`'s pillar, boards and hazard, and each worked object has a test that walks up to it instead of teleporting onto it.
+- **What happened (M39c, Guo's second and third rounds):** StageScene draws every environment surface as the Lab's stone impact pillar unless it is told otherwise. Once the archive lift door became a surface, a stone pillar stood in front of the door; the cleanup and Council barriers (surfaces since M39c) had the same pillar drawn over their own picture. The first fix moved the door, and the sim test that walked up to it passed, but nothing looked at the picture, so the pillar moved with the door.
+- **Fix:** `m39cSurface(id)` marks the lift, barrier and door surfaces; StageScene leaves them to the M39 view (they still show as boxes with F3).
+- **Rule:** a module that adds a surface also adds its id to StageScene's skip list in the same change, and a fix to something Guo saw is confirmed with a browser screenshot at his view, not only with a sim test.
