@@ -60,3 +60,9 @@ robot effect used, disrupted and suppressed, the property ledger), `apps/game/e2
 - Stage 8 places repeat across wide rooms like Stage 7's (the scene seemed stuck). AZ6.
 - The Atrium floor's water channel is taken out of the floor picture; the sheltering visitor sits
   on the Atrium bench; doors drawn 1.15 to 1.2 times larger, partitions at full size.
+
+### Playtest, second and third rounds (Guo 2026-12-29)
+
+- Stage 7 and Stage 8 draw no foreground layer (`arenaView.ts`). Lesson AZ7.
+- The Stage 8 next-step guide in every Stage 7 room too (`m39Next` in `m39View.ts`, strings
+  `m39e.next.*`), in the order the Stage 7 exit waits for its goals.

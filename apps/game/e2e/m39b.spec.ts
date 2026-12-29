@@ -45,23 +45,19 @@ test('every M39b room starts, runs and draws', async ({ page }, testInfo) => {
   expect(errors).toEqual([]);
 });
 
-test('the foreground turns see-through over a hero (playtest M39b)', async ({ page }, testInfo) => {
+test('Stage 7 and Stage 8 rooms draw no foreground (playtest M40b)', async ({ page }) => {
+  // Guo 2026-12-29: every foreground occluder out of Stage 7 and Stage 8 (lesson AZ7); before,
+  // the layer turned see-through over a hero (M39b).
   await ready(page);
-  // The decorative foreground is drawn at High quality only (Auto may drop it headless).
   await page.evaluate(() => window.__ffp!.setQuality('high'));
-  await page.evaluate(() => window.__ffp!.startArena('lab-m39-ledger', 'medium'));
-  await page.waitForFunction(() => window.__ffp!.m39() !== null);
-  const seen: [number, number][] = [];
-  for (const x of [200, 300, 400, 960]) {
-    await page.evaluate((v) => window.__ffp!.moveHeroes(v, 900), x);
+  for (const arena of ['lab-m39-ledger', 'lab-m39-core', 'lab-m40-atrium', 'lab-m40-corridor']) {
+    await page.evaluate((a) => window.__ffp!.startArena(a, 'medium'), arena);
+    await page.waitForFunction((a) => window.__ffp!.encounter()?.arena === a, arena);
+    await page.evaluate(() => window.__ffp!.moveHeroes(300, 900));
     await waitFrames(page, 40);
-    seen.push([x, await page.evaluate(() => window.__ffp!.fgAlpha())]);
-    if (x === 300)
-      await page.screenshot({ path: `test-results/m39b-fg-${testInfo.project.name}.png` });
+    expect(await page.evaluate(() => window.__ffp!.fgLayers()), arena).toBe(0);
+    expect(await page.evaluate(() => window.__ffp!.fgAlpha()), arena).toBe(1);
   }
-  console.log('fg alpha by hero x', JSON.stringify(seen));
-  expect(Math.min(...seen.slice(0, 3).map((s) => s[1]))).toBeLessThan(0.5);
-  expect(seen[3]![1]).toBeGreaterThan(0.9);
 });
 
 test('search, the untimed review and stabilize the Acquisition Ledger', async ({

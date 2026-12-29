@@ -291,6 +291,8 @@ export interface FfpDebugHook {
   } | null;
   /** Playtest M39b: the foreground layer's alpha last drawn (below 1 while it covers a hero). */
   fgAlpha(): number;
+  /** Playtest M40b: how many foreground layers were drawn last frame (none in Stage 7 and 8). */
+  fgLayers(): number;
   /** M39b: the Hidden Ledger record, holds, crew jobs, people and Wenshou, or null. */
   m39(): {
     ledgers: { state: number; integrity: number }[];

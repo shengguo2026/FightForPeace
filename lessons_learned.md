@@ -1612,3 +1612,8 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M40b playtest):** in the 4200 to 4800 px M40 Lab rooms the Stage 8 floor and middle layers stood still once the hero passed the middle of the picture, so the scene looked stuck, the same problem fixed for Stage 7 in M39c, because the repeat was keyed to `stage7.` places only.
 - **Rule:** the backdrop repeat applies to every stage place (`stage7.` and `stage8.`, and each later stage when it is added); the first wide room of a new stage is walked end to end before the PR.
+
+### AZ7 · Stage 7 and Stage 8 have no foreground layer
+
+- **What happened (M40b playtest, second and third rounds):** the Stage 8 foregrounds put a wooden pillar with a balcony, a stone pillar and a paper lantern in front of the fight, and the Stage 7 ones a pillar, a hanging lamp and side furniture in nearly every place. Even see-through over a hero (M39b), they covered too much of the room. Taking out only the tall pieces still left shelves, lockers and plants, and Guo asked for those to go too.
+- **Rule:** Stage 7 and Stage 8 draw no foreground layer (`arenaView.ts`, the `bare` places; `__ffp.fgLayers()` is 0 there). A later stage starts the same way: a foreground layer comes back only if Guo asks for one, with only low pieces and checked in a screenshot before the PR.
