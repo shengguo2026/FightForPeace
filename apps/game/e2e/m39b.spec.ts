@@ -70,9 +70,7 @@ test('search, the untimed review and stabilize the Acquisition Ledger', async ({
   page,
 }, testInfo) => {
   await ready(page);
-  // Playtest M40b: the pillars and lamps left the Stage 7 foregrounds (lesson AZ7); the Archive
-  // Core keeps its tall shelf on the left.
-  await page.evaluate(() => window.__ffp!.startArena('lab-m39-core', 'medium'));
+  await page.evaluate(() => window.__ffp!.startArena('lab-m39-ledger', 'medium'));
   await page.waitForFunction(() => window.__ffp!.m39() !== null);
   await page.evaluate(() => window.__ffp!.moveHeroes(1680, 760));
   await waitFrames(page, 10);
