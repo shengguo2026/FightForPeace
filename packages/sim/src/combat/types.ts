@@ -854,8 +854,13 @@ export interface ArenaDef {
  * `ledger` of a property cluster into `property`.
  */
 export interface PeaceRoomDef {
-  /** The record a Lab room starts from: each cohort's completed hostile actions. */
-  preset: { cohorts: readonly { cohort: number; actions: readonly number[] }[] };
+  /** The record a Lab room starts from: each cohort's completed hostile actions; M40c: the
+   *  archive tokens spent and the Custody Incident Ledger entries made before the room. */
+  preset: {
+    cohorts: readonly { cohort: number; actions: readonly number[] }[];
+    tokens: readonly number[];
+    custody: readonly number[];
+  };
   /** Open the Forum Doors: the authentication stand of the intervention order (or null). */
   order: FloorPointDef | null;
   /** Open the Forum Doors: the exits released once the order is authenticated. */
@@ -885,6 +890,68 @@ export interface PeaceRoomDef {
     route: readonly FloorPointDef[];
     exit: FloorPointDef;
   } | null;
+  /** M40c: Preserve the Physical Record (or null). */
+  archive: PeaceArchiveDef | null;
+  /** M40c: Hold the Data Spine (or null). */
+  spine: PeaceSpineDef | null;
+  /** M40c: *Accounts for Every Victim* (or null). */
+  accounts: PeaceAccountsDef | null;
+  /** M40c: Damon's Last Transaction (or null). */
+  damon: PeaceDamonDef | null;
+  /** M40c: the review the Lab plays at the room's boundary once it clears ('' none). */
+  review: '' | 'archive' | 'leader';
+}
+
+/** M40c: Preserve the Physical Record (spec §7, Encounter 4). */
+export interface PeaceArchiveDef {
+  /** The three physical archive groups (records cages on the back wall). */
+  groups: readonly FloorPointDef[];
+  /** Where a hero hands the secured records to Council custody. */
+  custody: FloorPointDef;
+  /** Warned hostile actions on a group: `kind` 0 a relocation (Formation Guard), 1 a Jammer's
+   *  inventory corruption; each completes once and spends the Physical Record (or a repeat). */
+  actions: readonly { group: number; kind: number; tell: number; start: number }[];
+}
+
+/** M40c: Hold the Data Spine (spec §7, Encounter 5). */
+export interface PeaceSpineDef {
+  /** The three authenticated backup nodes, each with its slower manual key switch. */
+  nodes: readonly (FloorPointDef & { fallback: FloorPointDef })[];
+  /** The manual transmission path's patch panel. */
+  path: FloorPointDef;
+  /** The victim and asset index terminal. */
+  index: FloorPointDef;
+  /** Warned deletions: `kind` 0 a node's backups (`node`), 1 the index (`node` -1). */
+  deletions: readonly { kind: number; node: number; tell: number; start: number }[];
+  /** A Jammer's cut of the manual path (tactical pressure, never the record), or null. */
+  cut: { tell: number; start: number } | null;
+}
+
+/** M40c: *Accounts for Every Victim* (spec §15). */
+export interface PeaceAccountsDef {
+  /** The vault's two authorization keys (dual authorization). */
+  keys: readonly FloorPointDef[];
+  skip: FloorPointDef;
+  index: FloorPointDef;
+  /** The three indestructible asset-record folios. */
+  folios: readonly FloorPointDef[];
+  custody: FloorPointDef;
+  exit: FloorPointDef;
+}
+
+/** M40c: Damon's Last Transaction (spec §7, Encounter 6). */
+export interface PeaceDamonDef {
+  /** Where Damon stands at his console inside the suite. */
+  x: number;
+  z: number;
+  /** The suite door a hero opens lawfully. */
+  door: FloorPointDef;
+  /** The suite's three controls, in action order: the index, the asset keys, the seal. */
+  controls: readonly FloorPointDef[];
+  /** His three warned actions in the same order (index deletion, asset-key transfer, sealing). */
+  actions: readonly { tell: number; start: number }[];
+  /** Where the Council leads him out in custody. */
+  exit: FloorPointDef;
 }
 
 /** M40b: a cohort in a room (spec §5, §6). */

@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals';
+import type { PkRecord } from '@ffp/sim';
 import { useEffect, useRef } from 'preact/hooks';
 import {
   STAGE8_AMBIENCE,
@@ -17,6 +18,7 @@ import {
   peaceAccountability,
   peaceHomecoming,
   stage8LabState,
+  stage8State,
   type CinematicDef,
   type Stage8Answer,
   type StoryState,
@@ -46,6 +48,15 @@ const blurred = (run: () => void) => (e: Event) => {
 };
 const PREFIX = 'mus.stage8.'.length;
 const AMB = 'amb.stage8.'.length;
+
+/**
+ * M40c: a Lab room's review at its boundary (the room cleared): the Archive Review or the Leader
+ * Custody Review, with the story state of the room's own record.
+ */
+export function playStage8Review(kind: 'archive' | 'leader', r: PkRecord): void {
+  const def = kind === 'archive' ? S8_ARCHIVE_REVIEW : S8_LEADER_CUSTODY_REVIEW;
+  queue.value = [{ def, state: stage8State(r) }];
+}
 
 /** *Peace Is Built* in its three chapters, Kael's choice between chapter 2's two halves. */
 function peaceSteps(heroes: string[]): Step[] {

@@ -620,10 +620,26 @@ export const S8_ROOM_AREA: Readonly<Record<string, string>> = {
   'lab-m40-property': 'services',
   'lab-m40-care': 'carewing',
   'lab-m40-conditions': 'atrium',
+  // M40c (tools/art/import_stage8_m40c.py): the archive, the Data Spine, the vault and the suite.
+  'lab-m40-archive': 'records',
+  'lab-m40-spine': 'spine',
+  'lab-m40-recovery': 'records',
+  'lab-m40-accounts': 'vault',
+  'lab-m40-damon': 'suite',
+  'lab-m40-damon-quick': 'suite',
 };
 
-/** M40b: the Stage 8 places whose layers are imported so far. */
-export const S8_PLACES = ['entry', 'atrium', 'services', 'carewing'] as const;
+/** M40b: the Stage 8 places whose layers are imported so far (M40c: and its four). */
+export const S8_PLACES = [
+  'entry',
+  'atrium',
+  'services',
+  'carewing',
+  'records',
+  'spine',
+  'vault',
+  'suite',
+] as const;
 
 /** Every backdrop layer id of the imported Stage 8 places (the manifest test). */
 export function stage8LayerIds(): string[] {

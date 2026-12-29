@@ -28,6 +28,16 @@ import { t, type TextId } from '../text/i18n';
 import { audio } from '../media/audio';
 import { m40Sounds } from './m40Sounds';
 import { TextPool } from './pursuitView';
+import {
+  type M40cPen,
+  drawM40c,
+  m40cEventKey,
+  m40cHoldKey,
+  m40cLedgerName,
+  m40cNext,
+  m40cPanel,
+  m40cWarnKey,
+} from './m40cView';
 
 const px = fxToPixels;
 /** Playtest M40b (Guo 2026-12-29: "the door is too small"): doors stand a head above the
@@ -65,6 +75,8 @@ export interface M40Snapshot {
   heroes: readonly { slot: number; x: number; z: number; hint: number }[];
   /** The Council's hollow-diamond marker shows over marked hostiles (the order came). */
   marked: boolean;
+  /** M40c: Damon's warned action now (its index, share done 0 to 1), or null. */
+  damon: { act: number; share: number } | null;
 }
 
 /**
@@ -103,7 +115,8 @@ const GUARD_CELL: Record<number, number> = {
 };
 
 /** The label of a hold or its hint (PkHold 1 to 9). */
-const holdKey = (kind: 'hold' | 'hint', hold: number) => `m40b.${kind}.${hold}` as TextId;
+const holdKey = (kind: 'hold' | 'hint', hold: number) =>
+  m40cHoldKey(kind, hold) ?? (`m40b.${kind}.${hold}` as TextId);
 
 /**
  * M40b: *Fight for Peace* on screen. The order stand and the exits (PROP-S8-ATRIUM doors), Forum
@@ -406,6 +419,8 @@ export class M40View {
     });
     // --- Care Must Continue -----------------------------------------------------------------
     if (v.care && s.care) this.care(m, frame, put);
+    // --- M40c: the records, the Data Spine, the vault, Damon's suite ---------------------------
+    if (s.c) drawM40c(this.pen(put), m, frame);
     // --- what still holds the room, and where (lesson AP5) -----------------------------------
     this.todo(m, bodies, frame);
     // --- Wenshou ---------------------------------------------------------------------------
@@ -432,7 +447,9 @@ export class M40View {
       const x = px(f.x);
       const z = px(f.z);
       const pct = j.working ? ` ${Math.round(j.share * 100)}%` : '';
-      const key = j.kind === PkJob.Action ? `m40b.warn.${j.site}` : `m40b.warn.${j.kind}`;
+      const key =
+        m40cWarnKey(j.kind, j.site) ??
+        (j.kind === PkJob.Action ? `m40b.warn.${j.site}` : `m40b.warn.${j.kind}`);
       const text = j.paused ? t('m40b.warn.paused') : `${t(key as TextId)}${pct}`;
       this.words.put(x, z - 380, text, 16, j.paused ? '#cfe0ff' : blink ? '#ff9a7a' : '#ffd27a');
       if (j.working && !j.paused) {
@@ -453,7 +470,10 @@ export class M40View {
       if (hold && hold.kind !== PkHold.None) {
         if (hold.kind === PkHold.Choose) this.choose(m, hold.target, width);
         else {
-          const share = Math.min(1, hold.progress / Math.max(1, pkHoldNeed(hold.kind) - hold.cut));
+          const share = Math.min(
+            1,
+            hold.progress / Math.max(1, pkHoldNeed(hold.kind, s) - hold.cut),
+          );
           this.g.fillStyle(0x0b0d12, 0.7);
           this.g.fillRect(x - 60, z - 360, 120, 12);
           this.g.fillStyle(hold.cut > 0 ? 0x9fc6ff : 0xa8f0b0, 1);
@@ -475,6 +495,18 @@ export class M40View {
     for (const [id, sp] of this.sprites) if (!used.has(id)) sp.setVisible(false);
     this.words.end();
     this.hud.end();
+  }
+
+  /** The brushes M40c draws with (m40cView.ts). */
+  private pen(put: (id: number, ok: boolean) => void): M40cPen {
+    return {
+      g: this.g,
+      words: this.words,
+      place: (id, sheet, cell, x, z, flip, size, prop) =>
+        this.place(id, sheet, cell, x, z, flip, size, prop),
+      half: (id, sheet, cell, half, x, z) => this.placeHalf(id, sheet, cell, half, x, z),
+      put,
+    };
   }
 
   private care(m: M40Snapshot, frame: number, put: (id: number, ok: boolean) => void): void {
@@ -709,7 +741,7 @@ export class M40View {
         const name =
           PK_DATA.property[l] === 'property.public-services'
             ? t('m40b.hud.services')
-            : PK_DATA.property[l]!;
+            : (m40cLedgerName(PK_DATA.property[l]!) ?? PK_DATA.property[l]!);
         line(
           `${name}: ${t(`m40b.band.${band}` as TextId)} (${n})`,
           band > 0 ? '#ffd27a' : '#d8d8d8',
@@ -717,6 +749,7 @@ export class M40View {
         );
       }
     }
+    m40cPanel(m, line);
     line(t('m40b.hud.conduct'), '#cfe0ff');
     line(
       `${t('m40b.hud.custody')}: ${r.custody} · ${t('m40b.hud.fled')}: ${r.fled}`,
@@ -759,7 +792,7 @@ function eventKey(s: M40State): TextId | null {
     case M40Event.Care:
       return l.a < 0 ? 'm40b.event.declined' : 'm40b.event.care';
     default:
-      return null;
+      return m40cEventKey(s);
   }
 }
 
@@ -826,6 +859,8 @@ export function m40Next(m: M40Snapshot, bodies: readonly Fighter[]): M40Step | n
       return { text: t('m40b.next.care.5'), x: care.exit.x, z: care.exit.z };
     }
   }
+  const c = m40cNext(m, bodies);
+  if (c) return c;
   const f = fighting[0];
   if (f) return { text: t('m40b.next.fight'), x: px(f.x), z: px(f.z) };
   return null;

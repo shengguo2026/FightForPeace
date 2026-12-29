@@ -3785,6 +3785,12 @@ const PeaceRoom = T.Object(
               { maxItems: 2 },
             ),
           ),
+          /** M40c: archive tokens spent before the room (token ids of intervention.yaml). */
+          tokens: T.Optional(
+            T.Array(T.String({ pattern: '^archive\\.[a-z-]+$' }), { maxItems: 2 }),
+          ),
+          /** M40c: Custody Incident Ledger entries made before the room. */
+          custody: T.Optional(T.Array(T.String({ pattern: '^[a-z0-9-]+$' }), { maxItems: 3 })),
         },
         { additionalProperties: false },
       ),
@@ -3915,6 +3921,129 @@ const PeaceRoom = T.Object(
         { additionalProperties: false },
       ),
     ),
+    /** M40c Preserve the Physical Record: three archive groups, the Council custody point and
+     *  the warned relocation and inventory-corruption actions (each once). */
+    archive: T.Optional(
+      T.Object(
+        {
+          groups: T.Tuple([PkPoint, PkPoint, PkPoint]),
+          custody: PkPoint,
+          actions: T.Array(
+            T.Object(
+              {
+                group: T.Integer({ minimum: 0, maximum: 2 }),
+                kind: T.Union([T.Literal('relocate'), T.Literal('corrupt')]),
+                tell: T.Integer({ minimum: 60, maximum: 1800 }),
+                start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+              },
+              { additionalProperties: false },
+            ),
+            { minItems: 1, maxItems: 4 },
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M40c Hold the Data Spine: three backup nodes with their manual key switches, the manual
+     *  transmission path, the victim and asset index, the warned deletions and the path cut. */
+    spine: T.Optional(
+      T.Object(
+        {
+          nodes: T.Tuple([
+            T.Object(
+              { x: HlCoord, z: HlDepth, fallback: PkPoint },
+              { additionalProperties: false },
+            ),
+            T.Object(
+              { x: HlCoord, z: HlDepth, fallback: PkPoint },
+              { additionalProperties: false },
+            ),
+            T.Object(
+              { x: HlCoord, z: HlDepth, fallback: PkPoint },
+              { additionalProperties: false },
+            ),
+          ]),
+          path: PkPoint,
+          index: PkPoint,
+          deletions: T.Array(
+            T.Object(
+              {
+                kind: T.Union([T.Literal('backup'), T.Literal('index')]),
+                node: T.Optional(T.Integer({ minimum: 0, maximum: 2 })),
+                tell: T.Integer({ minimum: 60, maximum: 1800 }),
+                start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+              },
+              { additionalProperties: false },
+            ),
+            { minItems: 1, maxItems: 4 },
+          ),
+          cut: T.Optional(
+            T.Object(
+              {
+                tell: T.Integer({ minimum: 60, maximum: 1800 }),
+                start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M40c *Accounts for Every Victim*: the two vault keys, the decline point, the victim index,
+     *  the three folios, the Council custody point and where the heroes rejoin. */
+    accounts: T.Optional(
+      T.Object(
+        {
+          keys: T.Tuple([PkPoint, PkPoint]),
+          skip: PkPoint,
+          index: PkPoint,
+          folios: T.Tuple([PkPoint, PkPoint, PkPoint]),
+          custody: PkPoint,
+          exit: PkPoint,
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M40c Damon's Last Transaction: his place in the suite, its door, the three controls and
+     *  his three warned actions (index deletion, asset-key transfer, sealing), and the way out. */
+    damon: T.Optional(
+      T.Object(
+        {
+          x: HlCoord,
+          z: HlDepth,
+          door: PkPoint,
+          controls: T.Tuple([PkPoint, PkPoint, PkPoint]),
+          actions: T.Tuple([
+            T.Object(
+              {
+                tell: T.Integer({ minimum: 60, maximum: 1800 }),
+                start: T.Integer({ minimum: 0, maximum: 7200 }),
+              },
+              { additionalProperties: false },
+            ),
+            T.Object(
+              {
+                tell: T.Integer({ minimum: 60, maximum: 1800 }),
+                start: T.Integer({ minimum: 0, maximum: 7200 }),
+              },
+              { additionalProperties: false },
+            ),
+            T.Object(
+              {
+                tell: T.Integer({ minimum: 60, maximum: 1800 }),
+                start: T.Integer({ minimum: 0, maximum: 7200 }),
+              },
+              { additionalProperties: false },
+            ),
+          ]),
+          exit: PkPoint,
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M40c: the review the Lab plays at the room's boundary once it clears. */
+    review: T.Optional(T.Union([T.Literal('archive'), T.Literal('leader')])),
   },
   { additionalProperties: false },
 );
@@ -5924,6 +6053,8 @@ let PEACE_IDS: {
   cohorts: { id: string; actions: string[] }[];
   property: string[];
   robot: string[];
+  tokens: string[];
+  custody: string[];
 } | null = null;
 function peaceIds(): NonNullable<typeof PEACE_IDS> {
   if (!PEACE_IDS) {
@@ -5931,11 +6062,15 @@ function peaceIds(): NonNullable<typeof PEACE_IDS> {
       cohorts: { id: string; actions: string[] }[];
       property: string[];
       robot: { id: string }[];
+      tokens: { id: string }[];
+      custody: { id: string }[];
     };
     PEACE_IDS = {
       cohorts: d.cohorts.map((c) => ({ id: c.id, actions: [...c.actions] })),
       property: [...d.property],
       robot: d.robot.map((r) => r.id),
+      tokens: d.tokens.map((t) => t.id),
+      custody: d.custody.map((c) => c.id),
     };
   }
   return PEACE_IDS;
@@ -5956,6 +6091,8 @@ function convertPeace(a: ArenaYaml): unknown {
         cohort: cohort(c.cohort),
         actions: [...c.actions],
       })),
+      tokens: (v.preset?.tokens ?? []).map((t) => ids.tokens.indexOf(t)),
+      custody: (v.preset?.custody ?? []).map((c) => ids.custody.indexOf(c)),
     },
     order: v.order ? point(v.order) : null,
     exits: (v.exits ?? []).map(point),
@@ -6006,6 +6143,53 @@ function convertPeace(a: ArenaYaml): unknown {
           exit: point(v.care.exit),
         }
       : null,
+    archive: v.archive
+      ? {
+          groups: v.archive.groups.map(point),
+          custody: point(v.archive.custody),
+          actions: v.archive.actions.map((x) => ({
+            group: x.group,
+            kind: x.kind === 'relocate' ? 0 : 1,
+            tell: x.tell,
+            start: x.start ?? 300,
+          })),
+        }
+      : null,
+    spine: v.spine
+      ? {
+          nodes: v.spine.nodes.map((n) => ({ x: n.x, z: n.z, fallback: point(n.fallback) })),
+          path: point(v.spine.path),
+          index: point(v.spine.index),
+          deletions: v.spine.deletions.map((d) => ({
+            kind: d.kind === 'backup' ? 0 : 1,
+            node: d.kind === 'backup' ? (d.node ?? 0) : -1,
+            tell: d.tell,
+            start: d.start ?? 300,
+          })),
+          cut: v.spine.cut ? { tell: v.spine.cut.tell, start: v.spine.cut.start ?? 300 } : null,
+        }
+      : null,
+    accounts: v.accounts
+      ? {
+          keys: v.accounts.keys.map(point),
+          skip: point(v.accounts.skip),
+          index: point(v.accounts.index),
+          folios: v.accounts.folios.map(point),
+          custody: point(v.accounts.custody),
+          exit: point(v.accounts.exit),
+        }
+      : null,
+    damon: v.damon
+      ? {
+          x: v.damon.x,
+          z: v.damon.z,
+          door: point(v.damon.door),
+          controls: v.damon.controls.map(point),
+          actions: v.damon.actions.map((x) => ({ tell: x.tell, start: x.start })),
+          exit: point(v.damon.exit),
+        }
+      : null,
+    review: v.review ?? '',
   };
 }
 
@@ -6094,6 +6278,37 @@ function peaceProblems(a: ArenaYaml): string[] {
     for (const s of v.assets ?? [])
       if (Math.abs(it.x - s.x) < 120 && Math.abs(it.z - s.z) < 60)
         out.push(`${a.id}: an item lies on a protected ${s.kind} asset`);
+  // M40c (review 34 checks 4, 5, 9): preset tokens and entries name intervention.yaml, at most two
+  // tokens (a third is the special recovery's refusal, never a starting state); the Data Spine
+  // deletes a node's backups or the index; one archive or Damon part per room; the records,
+  // folios and index are never breakables or items.
+  for (const t of v.preset?.tokens ?? [])
+    if (!ids.tokens.includes(t)) out.push(`${a.id}: unknown archive token "${t}"`);
+  if (new Set(v.preset?.tokens ?? []).size !== (v.preset?.tokens ?? []).length)
+    out.push(`${a.id}: a preset token is listed twice`);
+  for (const c of v.preset?.custody ?? [])
+    if (!ids.custody.includes(c)) out.push(`${a.id}: unknown custody entry "${c}"`);
+  for (const d of v.spine?.deletions ?? [])
+    if (d.kind === 'backup' && d.node === undefined)
+      out.push(`${a.id}: a backup deletion names its node`);
+  if ([v.archive, v.spine, v.accounts, v.damon, v.care].filter(Boolean).length > 1)
+    out.push(`${a.id}: one archive, spine, branch or Damon part per room`);
+  if (v.review === 'leader' && !v.damon)
+    out.push(`${a.id}: the Leader Custody Review follows Damon's custody`);
+  const records = [
+    ...(v.archive?.groups ?? []),
+    ...(v.accounts?.folios ?? []),
+    ...(v.accounts ? [v.accounts.index] : []),
+    ...(v.spine ? [v.spine.index] : []),
+  ];
+  for (const r of records) {
+    for (const b of a.scenery?.breakables ?? [])
+      if (Math.abs(b.x - r.x) < 120 && Math.abs(b.z - r.z) < 60)
+        out.push(`${a.id}: a breakable stands on a record (records never become environment)`);
+    for (const it of a.scenery?.items ?? [])
+      if (Math.abs(it.x - r.x) < 120 && Math.abs(it.z - r.z) < 60)
+        out.push(`${a.id}: an item lies on a record (records never become weapons)`);
+  }
   return out;
 }
 

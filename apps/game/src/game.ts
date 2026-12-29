@@ -85,6 +85,9 @@ import {
   pkJobProgress,
   pkMarked,
   pkWenshouEffects,
+  pkDamonAction,
+  Result,
+  type PkRecord,
   wenshouEffects,
   renJarred,
   roadExitShut,
@@ -117,6 +120,7 @@ import type { M37Snapshot } from './scenes/m37View';
 import type { M38Snapshot } from './scenes/m38View';
 import type { M39Snapshot } from './scenes/m39View';
 import type { M40JobView, M40Snapshot } from './scenes/m40View';
+import { m40cSite } from './scenes/m40cView';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 /** M19: Marek's mounted intercept and the greenhouse room it leads into. */
@@ -492,6 +496,7 @@ export class GameSession {
     this.chainYard();
     this.chainBikes();
     this.chainRoadmaster();
+    this.noteReview();
     this.noteBeat();
     return {
       frame: this.world.frame,
@@ -649,6 +654,21 @@ export class GameSession {
     this.generation += 1;
   }
 
+  /**
+   * M40c: the Archive Review and the Leader Custody Review at their boundaries (plan): the Lab's
+   * Stage 8 panel plays the room's review with the room's record once the room is cleared.
+   */
+  onPeaceReview: ((kind: 'archive' | 'leader', record: PkRecord) => void) | null = null;
+  private reviewed: object | null = null;
+  private noteReview(): void {
+    const w = this.world;
+    const e = w.encounter;
+    const room = peaceOf(w);
+    if (!e || !w.m40 || !room?.review || e.result !== Result.Cleared || this.reviewed === e) return;
+    this.reviewed = e;
+    this.onPeaceReview?.(room.review, w.m40.record);
+  }
+
   /** M36d: *The Line Is Cut* is playing; the fight waits on its calm frame. */
   revealHold = false;
   /** M36d: set by the Lab's Stage 6 panel (plays the stills, then calls endReveal). */
@@ -787,7 +807,10 @@ export class GameSession {
         working: j.working,
         share: pkJobProgress(w, j) / 1000,
         paused: j.paused,
-        site: j.kind === 1 && def ? (PK_DATA.cohorts[def.cohort]?.actions[j.target & 3] ?? '') : '',
+        site:
+          j.kind === 1 && def
+            ? (PK_DATA.cohorts[def.cohort]?.actions[j.target & 3] ?? '')
+            : m40cSite({ room }, j.kind, j.target),
         art: (f && ENEMIES[f.hero]?.art) ?? '',
       });
     }
@@ -800,6 +823,10 @@ export class GameSession {
         .filter((f) => f.team === 'hero' && !f.ko)
         .map((f) => ({ slot: f.slot, x: f.x, z: f.z, hint: m40Hint(w, f) })),
       marked: pkMarked(w),
+      damon: (() => {
+        const d = pkDamonAction(w);
+        return d ? { act: d.act, share: d.share / 1000 } : null;
+      })(),
     };
   }
 

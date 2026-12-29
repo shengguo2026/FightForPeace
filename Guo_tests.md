@@ -4891,3 +4891,48 @@ Commands: before the merge, the M40b commands with branch `claude/project-thread
 
 1. In the Lab, *M40 Lab: Property, Pickups and Provisions*: the meal pack, the hydration pouch, the energy chew and the coordination meal lie about a hand's size, smaller than the weapons beside them.
 2. Walk over one while hurt: it is still eaten and heals.
+
+## M40c · Stage 8 archive, Damon and the custody ledger in the Lab (0.40.2)
+
+What's new: six more Combat Lab rooms, still in the Lab only. *Preserve the Physical Record* (three records cages to secure, warned relocation and inventory corruption, then hand the records to Council custody), *Hold the Data Spine* (three backup nodes, slower manual key switches in front of them, the manual path a Jammer can cut, the victim and asset index to send to the Council, Wenshou's Spine allocation), *Special Recovery* (two archive tokens already spent: a third one starts the encounter again, the record kept), *Accounts for Every Victim* (two vault keys, the vault clear, the victim index, three folios, Council custody, rejoin), and *Damon's Last Transaction* plus a short-warning version (Damon Kess at his three suite controls: index deletion, asset-key transfer, suite sealing; you stop his protection, open the suite lawfully and take him into custody, with no timing test). The Lab plays the Archive Review when the spine room clears and the Leader Custody Review when a Damon room clears.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-vboccn
+git pull origin claude/project-thread-vboccn
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list (the new rooms are the last six *M40 Lab:* entries). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. The interact button is the Grab button: **J** for player 1 (A on a gamepad). Every room shows the next step under its title ("Next: …").
+
+### Test steps
+
+1. **Version:** the corner shows 0.40.2.
+2. ***Preserve the Physical Record*:** hold **J** in front of each of the three records cages: the cage gets a sealed band and *Records secured*. A Formation Guard walks to an open cage with a red arc and *Moving the records out*: hit him before it fills ("Stopped in time"). Let one finish: the cage tips over and the panel's *Archive condition* becomes *Reconstructed* (*Physical Record: spent*). A second finish counts only as a *Repeat incident*. With all three secured, hold **J** at *Council custody*: *Records in Council custody*, and the room can clear.
+3. **Records are not weapons:** the cages, the custody console and the folios cannot be broken, picked up or thrown, and you cannot walk behind them.
+4. ***Hold the Data Spine*:** hold **J** at each backup node (*Backup node isolated*). A Jammer tries *Deleting the backups* at a node and *Deleting the index*; stop him or watch *Backup Set* and then *Transmission Index* show *spent* (condition *Essential Set*). When he cuts the manual path (*Manual path: cut*), the nodes need the slower *Manual key switch* in front of them, or restore the path at the patch panel. Finally hold **J** at the victim and asset index: *Index with the Council*. The room clears and the Archive Review plays with the right line (Complete, Reconstructed or Essential Set).
+5. **Wenshou in the spine room:** call it as in M40b; *Objective Interference* pauses a deletion (*Held by Wenshou*).
+6. ***Special Recovery*:** the panel starts with two tokens spent. Let the Guard finish a relocation: the call-out *Special recovery: back to the start of the encounter, the archive record kept* shows, the heroes stand at the start again, the cages are as at the start, Health and defeated crews stay, and the panel shows *Special recoveries: 1* with the same token list. Doing it again gives 2, never anything better.
+7. ***Accounts for Every Victim*:** hold **J** at a vault key to accept (or at *Decline here* to skip, the panel then says *Declined*). Turn the second key, stop every crew member in the vault, hold **J** at the victim index, at each of the three folios, and at *Council custody*, then walk to *Rejoin here*. The panel goes Offered → Accepted → Dual authorization → The vault is clear → Victim index secured → Asset records secured → In Council custody → Rejoined.
+8. ***Damon's Last Transaction*:** Damon stands behind the suite door; he cannot be hit, grabbed or used as a shield. When he works a control a red arc and *Damon: …* show over him; hold **J** at that control to stop him (*Stopped: that control is secured*). Secure all three controls, stop his protection, then hold **J** at the suite door (*Opening the suite lawfully*): Damon raises his hands. Hold **J** beside him: assessment, rights, restraint, and the Council leads him out. The Leader Custody Review plays.
+9. ***Damon's Three Actions (short tells)*:** let all three actions finish: the panel shows *Transmission Index: spent*, *Custody Incident Ledger: 1* and *Suite sealed*, and opening the door takes longer.
+10. **Art:** the records hall, the data spine, the vault and Damon's suite show behind the rooms; the cages, nodes, consoles, folios and Damon stand at hero scale; no foreground layer.
+11. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 7 and 8: every hold, hint, warning, panel line and room name is translated and nothing is cut off.
+12. **Earlier content unchanged:** the eight M40b rooms and Stage 7 play as before.

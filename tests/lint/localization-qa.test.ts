@@ -70,6 +70,7 @@ const SAME_EVERYWHERE = [
   /^m39d\.dossier\.[a-z]+\.named$/,
   // M40a: the Stage 8 people in pinyin and Rhea Calder (spec §27.3).
   /^speaker\.(baishulan|rhea)$/,
+  /^m40c\.damon\.name$/, // M40c: Damon Kess over him
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

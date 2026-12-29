@@ -5,8 +5,16 @@ bg-s8-carewing-fg
 bg-s8-carewing-mid
 bg-s8-entry-fg
 bg-s8-entry-mid
+bg-s8-records-fg
+bg-s8-records-mid
 bg-s8-services-fg
 bg-s8-services-mid
+bg-s8-spine-fg
+bg-s8-spine-mid
+bg-s8-suite-fg
+bg-s8-suite-mid
+bg-s8-vault-fg
+bg-s8-vault-mid
 cmdanchor-idle
 cmdstriker-idle
 formguard-idle

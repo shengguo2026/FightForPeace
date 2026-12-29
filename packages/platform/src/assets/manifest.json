@@ -4766,6 +4766,64 @@
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "bg.stage8.records.far": {
+      "url": "art/bg-s8-records-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-RECORDS-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.records.fg": {
+      "url": "art/bg-s8-records-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-RECORDS-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.records.floor": {
+      "url": "art/bg-s8-records-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-RECORDS-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.records.mid": {
+      "url": "art/bg-s8-records-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 323,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-RECORDS-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "bg.stage8.services.far": {
       "url": "art/bg-s8-services-far.webp",
       "layer": {
@@ -4820,6 +4878,180 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-SERVICES-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.spine.far": {
+      "url": "art/bg-s8-spine-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SPINE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.spine.fg": {
+      "url": "art/bg-s8-spine-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SPINE-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.spine.floor": {
+      "url": "art/bg-s8-spine-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SPINE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.spine.mid": {
+      "url": "art/bg-s8-spine-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 228,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SPINE-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.suite.far": {
+      "url": "art/bg-s8-suite-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SUITE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.suite.fg": {
+      "url": "art/bg-s8-suite-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SUITE-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.suite.floor": {
+      "url": "art/bg-s8-suite-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SUITE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.suite.mid": {
+      "url": "art/bg-s8-suite-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 137,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SUITE-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.vault.far": {
+      "url": "art/bg-s8-vault-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-VAULT-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.vault.fg": {
+      "url": "art/bg-s8-vault-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-VAULT-FG.png",
+        "tool": "Google Flow",
+        "edits": "defringe pass (tools/art/defringe_env.py)"
+      }
+    },
+    "bg.stage8.vault.floor": {
+      "url": "art/bg-s8-vault-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-VAULT-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.vault.mid": {
+      "url": "art/bg-s8-vault-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 214,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-VAULT-MID.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }

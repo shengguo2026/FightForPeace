@@ -362,6 +362,33 @@ export interface FfpDebugHook {
     care: { open: boolean; zones: boolean[]; mode: number } | null;
     log: { kind: number; frame: number };
     frame: number;
+    /** M40c: the archive tokens, the floor's records, spine, vault and Damon (null in M40b rooms). */
+    tokens: boolean[];
+    repeats: number;
+    custodyEntries: boolean[];
+    sealed: boolean;
+    captured: boolean[];
+    accounts: { step: number; skipped: boolean };
+    c: {
+      recoveries: number;
+      archive: { secured: boolean[]; hit: boolean[]; transferred: boolean } | null;
+      spine: {
+        isolated: boolean[];
+        hit: boolean[];
+        path: boolean;
+        preserved: boolean;
+        indexHit: boolean;
+      } | null;
+      vault: { keys: boolean[]; index: boolean; folios: boolean[] } | null;
+      damon: {
+        x: number;
+        z: number;
+        mode: number;
+        act: number;
+        done: boolean[];
+        secured: boolean[];
+      } | null;
+    } | null;
   } | null;
   /** M39d: deals Health damage to Silas, breaking his projection shield first if asked. */
   silasDamage(amount: number, breakShield?: boolean): void;
