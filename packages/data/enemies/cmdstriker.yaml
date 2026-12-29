@@ -1,0 +1,90 @@
+# Command Striker (Stage 8 spec §8, §9, §13, §27.3, §27.4; M40d plan "The seven roles"): the Compact force in
+# plain dark navy and bone-white security workwear, faces uncovered, the stiff stand-up collar and the
+# short padded plate on the LEFT shoulder; the game draws the Council's hollow-diamond marker over it.
+# Ultimate only (spec §13): the striking half of the command pair, empty-handed in bone-white
+# gloves with the link beacon on his chest strap. Only while the visible link to his Command Anchor
+# holds may he use the linked rush (a long warned run, never during an objective channel: advanced
+# coordination never overlaps a critical channel); unlinked he fights with his jab, spin and kick.
+# The kit id is the record's source for the route seals and disrupting Wenshou. Sheets (B3 #138 to
+# #141): ATTACK (0 lead jab, 1 spin step, 2 push kick, 3 the linked rush, 4 the skid, 5 the link
+# broken), HIT, WALK, FLEE.
+# Resolve 0: surrender and group custody (HIT 3 kneeling, 4 seated, 5 led away), counted once
+# (`custody`); a flee to the room's edge is `fled` (lesson AT6). M40d Combat Lab candidates.
+id: cmdstriker
+name: Command Striker
+bodyWidth: 64
+actions:
+  - id: cmdstriker-jab
+    name: Lead Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 16, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 190, h: 90, depth: 34 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cmdstriker-spin
+    name: Spin Step
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 130, h: 140, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cmdstriker-kick
+    name: Push Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 125, y: 80, h: 130, depth: 34 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 11 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cmdstriker-rush
+    name: Linked Rush
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 12, recovery: 30, blockstun: 16 }
+    hitbox: { x: 10, w: 130, y: 100, h: 170, depth: 40 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 30, to: 42, forward: 12 }
+    note: 'Only while the link holds: the warned lean (startup 30), the run, the skid (ATTACK 4).'
+
+profile:
+  role: flanker
+  health: 320
+  walk: { x: 3.4, z: 2.4 }
+  perception: 7
+  ring: 320
+  defense: { tier: specialist, guard: { every: 3, of: 1 }, guardHold: 20 }
+  morale: { breakAt: 20, shaken: 45 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: cmdstriker-jab, threat: 10, cooldown: 70 }
+    - { action: cmdstriker-spin, threat: 12, cooldown: 120 }
+    - { action: cmdstriker-kick, threat: 12, cooldown: 140 }
+    - {
+        action: cmdstriker-rush,
+        threat: 18,
+        cooldown: 260,
+        range: 700,
+        minRange: 200,
+        when: linked,
+      }

@@ -110,7 +110,11 @@ describe('M32b Stage 5 route', () => {
     expect(first).toBeGreaterThan(lastLab);
     // M34d appends the Medicine Road's Harrier Run after it, M36c the Courier Pursuit.
     const c = CORRIDORS.map((x) => x.id).filter(
-      (x) => !x.startsWith('mr-') && x !== 'pursuit-s6' && x !== 'pursuit-s7',
+      (x) =>
+        !x.startsWith('mr-') &&
+        x !== 'pursuit-s6' &&
+        x !== 'pursuit-s7' &&
+        !x.startsWith('pursuit-s8'),
     );
     expect(c.indexOf('s5-relay-ride')).toBe(c.length - 1);
     expect(c.indexOf('s5-relay-ride')).toBeGreaterThan(c.indexOf('relay-test-ride'));

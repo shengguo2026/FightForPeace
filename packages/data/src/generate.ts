@@ -320,8 +320,9 @@ const AiAttack = T.Object(
     range: T.Optional(T.Integer({ minimum: 1, maximum: 4000 })),
     /** M19: never from closer than this (px): point-blank shots are refused. */
     minRange: T.Optional(T.Integer({ minimum: 1, maximum: 4000 })),
-    /** M19: only while holding a weapon (armed) or only with empty hands (unarmed). */
-    when: T.Optional(T.Union([T.Literal('armed'), T.Literal('unarmed')])),
+    /** M19: only while holding a weapon (armed) or only with empty hands (unarmed). M40d: only
+     *  while the Command pair's link holds (linked). */
+    when: T.Optional(T.Union([T.Literal('armed'), T.Literal('unarmed'), T.Literal('linked')])),
     /**
      * M24 feint: every second use stops at this action frame (after its tell has shown);
      * the same attack follows `feintDelay` frames later. Must stop before the first active frame.
@@ -1313,7 +1314,7 @@ function compileAttack(a: Static<typeof AiAttack>): unknown {
     minDifficulty: DIFFICULTY_ORDER.indexOf(a.minDifficulty ?? 'easy'),
     range: fx(a.range ?? 0),
     minRange: fx(a.minRange ?? 0),
-    when: a.when === 'armed' ? 1 : a.when === 'unarmed' ? 2 : 0,
+    when: a.when === 'armed' ? 1 : a.when === 'unarmed' ? 2 : a.when === 'linked' ? 3 : 0,
     feint: a.feint?.at ?? 0,
     feintDelay: a.feint?.delay ?? 0,
     ...(a.healBreak ? { healBreak: true } : {}),
@@ -2780,6 +2781,40 @@ export const InterventionSchema = T.Object(
     wearables: T.Array(HlSlug, { minItems: 3, maxItems: 3 }),
     answers: T.Array(HlSlug, { minItems: 3, maxItems: 3 }),
     authority: T.Record(T.String(), T.Array(PkKit, { minItems: 1, maxItems: 10 })),
+    compact: T.Object(
+      {
+        caps: T.Object(
+          {
+            solo: T.Array(T.Integer({ minimum: 1, maximum: 8 }), { minItems: 5, maxItems: 5 }),
+            coop: T.Array(T.Integer({ minimum: 1, maximum: 8 }), { minItems: 5, maxItems: 5 }),
+          },
+          { additionalProperties: false },
+        ),
+        formations: T.Array(
+          T.Object(
+            {
+              id: HlSlug,
+              members: T.Array(
+                T.Object(
+                  {
+                    kit: PkKit,
+                    dx: T.Integer(),
+                    z: T.Integer({ minimum: 0 }),
+                    coop: T.Optional(T.Boolean()),
+                    min: T.Optional(DifficultyId),
+                  },
+                  { additionalProperties: false },
+                ),
+                { minItems: 3, maxItems: 8 },
+              ),
+            },
+            { additionalProperties: false },
+          ),
+          { minItems: 7, maxItems: 7 },
+        ),
+      },
+      { additionalProperties: false },
+    ),
     grade: T.Object(
       {
         ranks: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
@@ -2929,6 +2964,33 @@ export function loadIntervention(source: string, file = 'intervention.yaml'): un
     problems.push('grade.timePar rises');
   if (g.propertyBands.damaged <= g.propertyBands.disturbed)
     problems.push('grade.propertyBands: damaged after disturbed');
+  // M40d (§13): the caps rise with difficulty, co-op above solo; the seven families in order; only
+  // Compact roles; the Lieutenant from Extreme, the Command pair together on Ultimate only.
+  const cp = d.compact;
+  const rises = (x: readonly number[]) => x.every((v, i) => i === 0 || v >= x[i - 1]!);
+  if (!rises(cp.caps.solo) || !rises(cp.caps.coop))
+    problems.push('compact.caps: never fall with difficulty');
+  if (cp.caps.solo.some((v, i) => cp.caps.coop[i]! <= v))
+    problems.push('compact.caps: co-op above solo');
+  const families =
+    'controlled-entry,shielded-intercept,split-lockdown,data-suppression,command-wedge,withdrawal-screen,vector-formation';
+  if (cp.formations.map((f) => f.id).join(',') !== families)
+    problems.push(`compact.formations: ${families.replaceAll(',', ', ')} (spec §13)`);
+  const roles = d.authority['seal'] ?? [];
+  for (const f of cp.formations) {
+    for (const m of f.members) {
+      if (!roles.includes(m.kit)) problems.push(`${f.id}: "${m.kit}" is not a Compact role`);
+      if (m.kit === 'vectorlt' && m.min !== 'extreme' && m.min !== 'ultimate')
+        problems.push(`${f.id}: the Vector Lieutenant joins from Extreme only`);
+      if ((m.kit === 'cmdanchor' || m.kit === 'cmdstriker') && m.min !== 'ultimate')
+        problems.push(`${f.id}: the Command pair joins on Ultimate only`);
+    }
+    const n = (k: string) => f.members.filter((m) => m.kit === k).length;
+    if (n('cmdanchor') !== n('cmdstriker'))
+      problems.push(`${f.id}: the Command pair comes in pairs`);
+    if (f.members.filter((m) => !m.coop && !m.min).length > cp.caps.solo[0]!)
+      problems.push(`${f.id}: more solo members than the Easy cap`);
+  }
   if (problems.length > 0) throw new HeroDataError(problems.map((p) => `${file}: ${p}`).join('\n'));
   return {
     links: [...d.links],
@@ -2944,6 +3006,10 @@ export function loadIntervention(source: string, file = 'intervention.yaml'): un
     wearables: [...d.wearables],
     answers: [...d.answers],
     authority: Object.fromEntries(PK_CHANGES.map((k) => [k, [...d.authority[k]!]])),
+    compact: {
+      caps: [[...cp.caps.solo], [...cp.caps.coop]],
+      formations: cp.formations.map((f) => f.id),
+    },
     grade: structuredClone(g),
   };
 }
@@ -3791,6 +3857,11 @@ const PeaceRoom = T.Object(
           ),
           /** M40c: Custody Incident Ledger entries made before the room. */
           custody: T.Optional(T.Array(T.String({ pattern: '^[a-z0-9-]+$' }), { maxItems: 3 })),
+          /** M40d: route seals completed and Hub Pressure Gates won before the room. */
+          seals: T.Optional(
+            T.Array(T.String({ pattern: '^seal\\.stage8\\.[a-z0-9-]+$' }), { maxItems: 2 }),
+          ),
+          gates: T.Optional(T.Array(T.String({ pattern: '^gate\\.[a-z-]+$' }), { maxItems: 3 })),
         },
         { additionalProperties: false },
       ),
@@ -4044,6 +4115,113 @@ const PeaceRoom = T.Object(
     ),
     /** M40c: the review the Lab plays at the room's boundary once it clears. */
     review: T.Optional(T.Union([T.Literal('archive'), T.Literal('leader')])),
+    /** M40d Break the Command Line (§8): three finite, readable command platforms (one benefit
+     *  each: formation timing, defensive positioning, reserve-route guidance) and the reserve
+     *  point the guidance sends reserves to. */
+    yard: T.Optional(
+      T.Object(
+        {
+          platforms: T.Array(
+            T.Object(
+              {
+                x: HlCoord,
+                z: HlDepth,
+                benefit: T.Union([
+                  T.Literal('timing'),
+                  T.Literal('positioning'),
+                  T.Literal('reserve'),
+                ]),
+                pulses: T.Integer({ minimum: 1, maximum: 6 }),
+                tell: T.Integer({ minimum: 60, maximum: 600 }),
+                window: T.Integer({ minimum: 60, maximum: 900 }),
+                start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+              },
+              { additionalProperties: false },
+            ),
+            { minItems: 3, maxItems: 3 },
+          ),
+          reserve: PkPoint,
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M40d Open the Transport Route (§8): two warned route seals, the manual override, the Hub
+     *  credentials and the fixed convoy's lane. */
+    route: T.Optional(
+      T.Object(
+        {
+          seals: T.Tuple([
+            T.Object(
+              {
+                x: HlCoord,
+                z: HlDepth,
+                tell: T.Integer({ minimum: 60, maximum: 1800 }),
+                start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+              },
+              { additionalProperties: false },
+            ),
+            T.Object(
+              {
+                x: HlCoord,
+                z: HlDepth,
+                tell: T.Integer({ minimum: 60, maximum: 1800 }),
+                start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+              },
+              { additionalProperties: false },
+            ),
+          ]),
+          override: PkPoint,
+          credentials: PkPoint,
+          convoy: T.Object(
+            {
+              from: PkPoint,
+              to: PkPoint,
+              start: T.Integer({ minimum: 0, maximum: 7200 }),
+              speed: T.Number({ minimum: 0.5, maximum: 8 }),
+            },
+            { additionalProperties: false },
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M40d (§9, §10): where the Hub's bounded escort result stands in the room: the vehicle,
+     *  its warned lane, finite Guard and ammunition, and the barrier with its marked approach.
+     *  Which of them is there (none, neutral cover, an active position, the barrier) is the
+     *  record's (`peaceHubOutcome` of the preset's seals and gates). */
+    escort: T.Optional(
+      T.Object(
+        {
+          x: HlCoord,
+          z: HlDepth,
+          lane: T.Object(
+            {
+              from: HlCoord,
+              to: HlCoord,
+              z: HlDepth,
+              hd: T.Integer({ minimum: 20, maximum: 200 }),
+            },
+            { additionalProperties: false },
+          ),
+          guard: T.Integer({ minimum: 1, maximum: 8 }),
+          ammo: T.Integer({ minimum: 1, maximum: 8 }),
+          tell: T.Integer({ minimum: 45, maximum: 240 }),
+          every: T.Integer({ minimum: 120, maximum: 1200 }),
+          damage: T.Integer({ minimum: 1, maximum: 80 }),
+          barrier: T.Object(
+            {
+              x: HlCoord,
+              z: HlDepth,
+              hw: T.Integer({ minimum: 40, maximum: 400 }),
+              hd: T.Integer({ minimum: 20, maximum: 200 }),
+              approach: PkPoint,
+            },
+            { additionalProperties: false },
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
   },
   { additionalProperties: false },
 );
@@ -5542,7 +5720,7 @@ function patternMembers(p: { id: string; x: number; z: number } | undefined) {
 /** M37c: the salvage ring's formations of vanishingsurvey.yaml by id (read once). */
 type VsFormation = {
   id: string;
-  members: { kit: string; dx: number; z: number; coop?: boolean }[];
+  members: { kit: string; dx: number; z: number; coop?: boolean; min?: string }[];
   specialists?: { from: string; to: string; minDifficulty: string }[];
 };
 let VS_FORMATIONS: Map<string, VsFormation> | null = null;
@@ -5556,14 +5734,27 @@ function vsFormations(): Map<string, VsFormation> {
 
 /** M37c: a wave's formation as enemy entries (offsets from its anchor). */
 function formationMembers(p: { id: string; x: number } | undefined) {
-  const def = p ? vsFormations().get(p.id) : undefined;
+  const def = p ? (vsFormations().get(p.id) ?? pkFormations().get(p.id)) : undefined;
   if (!p || !def) return [];
   return def.members.map((m) => ({
     kit: m.kit,
     x: Math.max(0, p.x + m.dx),
     z: m.z,
     ...(m.coop ? { coop: true } : {}),
+    ...(m.min ? { minDifficulty: m.min } : {}),
   }));
+}
+
+/** M40d: the Compact force's formation families of intervention.yaml by id (read once). */
+let PK_FORMATIONS: Map<string, VsFormation> | null = null;
+function pkFormations(): Map<string, VsFormation> {
+  if (!PK_FORMATIONS) {
+    const d = parse(readFileSync(INTERVENTION_FILE, 'utf8')) as {
+      compact?: { formations: VsFormation[] };
+    };
+    PK_FORMATIONS = new Map((d.compact?.formations ?? []).map((f) => [f.id, f]));
+  }
+  return PK_FORMATIONS;
 }
 
 /**
@@ -5649,7 +5840,7 @@ function convertArenas(
     for (const w of a.waves) {
       if (w.pattern && !PATTERNS.has(w.pattern.id))
         problems.push(`${a.id}: unknown pattern "${w.pattern.id}"`);
-      if (w.formation && !vsFormations().has(w.formation.id))
+      if (w.formation && !vsFormations().has(w.formation.id) && !pkFormations().has(w.formation.id))
         problems.push(`${a.id}: unknown formation "${w.formation.id}"`);
       if (w.enemies.length === 0 && !w.pattern && !w.formation)
         problems.push(`${a.id}: a wave has no enemies`);
@@ -6055,6 +6246,8 @@ let PEACE_IDS: {
   robot: string[];
   tokens: string[];
   custody: string[];
+  seals: string[];
+  gates: string[];
 } | null = null;
 function peaceIds(): NonNullable<typeof PEACE_IDS> {
   if (!PEACE_IDS) {
@@ -6064,8 +6257,12 @@ function peaceIds(): NonNullable<typeof PEACE_IDS> {
       robot: { id: string }[];
       tokens: { id: string }[];
       custody: { id: string }[];
+      seals: string[];
+      gates: string[];
     };
     PEACE_IDS = {
+      seals: [...d.seals],
+      gates: [...d.gates],
       cohorts: d.cohorts.map((c) => ({ id: c.id, actions: [...c.actions] })),
       property: [...d.property],
       robot: d.robot.map((r) => r.id),
@@ -6093,6 +6290,8 @@ function convertPeace(a: ArenaYaml): unknown {
       })),
       tokens: (v.preset?.tokens ?? []).map((t) => ids.tokens.indexOf(t)),
       custody: (v.preset?.custody ?? []).map((c) => ids.custody.indexOf(c)),
+      seals: (v.preset?.seals ?? []).map((x) => ids.seals.indexOf(x)),
+      gates: (v.preset?.gates ?? []).map((x) => ids.gates.indexOf(x)),
     },
     order: v.order ? point(v.order) : null,
     exits: (v.exits ?? []).map(point),
@@ -6190,8 +6389,55 @@ function convertPeace(a: ArenaYaml): unknown {
         }
       : null,
     review: v.review ?? '',
+    yard: v.yard
+      ? {
+          platforms: v.yard.platforms.map((x) => ({
+            x: x.x,
+            z: x.z,
+            benefit: PK_BENEFIT[x.benefit],
+            pulses: x.pulses,
+            tell: x.tell,
+            window: x.window,
+            start: x.start ?? 240,
+          })),
+          reserve: point(v.yard.reserve),
+        }
+      : null,
+    route: v.route
+      ? {
+          seals: v.route.seals.map((x) => ({
+            x: x.x,
+            z: x.z,
+            tell: x.tell,
+            start: x.start ?? 300,
+          })),
+          override: point(v.route.override),
+          credentials: point(v.route.credentials),
+          convoy: {
+            from: point(v.route.convoy.from),
+            to: point(v.route.convoy.to),
+            start: v.route.convoy.start,
+            speed: v.route.convoy.speed,
+          },
+        }
+      : null,
+    escort: v.escort
+      ? {
+          x: v.escort.x,
+          z: v.escort.z,
+          lane: { ...v.escort.lane },
+          guard: v.escort.guard,
+          ammo: v.escort.ammo,
+          tell: v.escort.tell,
+          every: v.escort.every,
+          damage: v.escort.damage,
+          barrier: { ...v.escort.barrier, approach: point(v.escort.barrier.approach) },
+        }
+      : null,
   };
 }
+
+const PK_BENEFIT = { timing: 0, positioning: 1, reserve: 2 } as const;
 
 /**
  * M40b (review 34 checks 3, 7, 8, 9): every id names intervention.yaml; a cohort is in the room
@@ -6295,6 +6541,27 @@ function peaceProblems(a: ArenaYaml): string[] {
     out.push(`${a.id}: one archive, spine, branch or Damon part per room`);
   if (v.review === 'leader' && !v.damon)
     out.push(`${a.id}: the Leader Custody Review follows Damon's custody`);
+  // M40d (§8, §9): preset seals and gates name intervention.yaml, each once; the three platforms
+  // give the three benefits once each; the yard has no civilians (no cohort beside a route part);
+  // the barrier's marked approach lies outside it and the escort's lane is in the room.
+  for (const [name, list, known] of [
+    ['seal', v.preset?.seals ?? [], ids.seals],
+    ['gate', v.preset?.gates ?? [], ids.gates],
+  ] as const) {
+    for (const x of list) if (!known.includes(x)) out.push(`${a.id}: unknown ${name} "${x}"`);
+    if (new Set(list).size !== list.length) out.push(`${a.id}: a preset ${name} is listed twice`);
+  }
+  if (v.yard && new Set(v.yard.platforms.map((p) => p.benefit)).size !== 3)
+    out.push(`${a.id}: the three platforms give timing, positioning and reserve guidance once`);
+  if ((v.yard || v.route) && (v.cohorts ?? []).length > 0)
+    out.push(`${a.id}: the Operations Yard has no civilians (spec §8)`);
+  if (v.escort) {
+    const b = v.escort.barrier;
+    if (Math.abs(b.approach.x - b.x) <= b.hw && Math.abs(b.approach.z - b.z) <= b.hd)
+      out.push(`${a.id}: the barrier's marked approach lies outside the barrier`);
+    if (v.escort.lane.from >= v.escort.lane.to || v.escort.lane.to > a.width)
+      out.push(`${a.id}: the escort's warned lane lies in the room`);
+  }
   const records = [
     ...(v.archive?.groups ?? []),
     ...(v.accounts?.folios ?? []),
@@ -6556,6 +6823,12 @@ const S7_GATES = [
   'gate.break-the-screen',
   'gate.clear-the-barrier',
   'gate.stop-the-credential-transfer',
+] as const;
+/** M40d: the Stage 8 Hub's Pressure Gates (intervention.yaml `gates`, in the record's order). */
+const S8_GATES = [
+  'gate.close-the-departure-lane',
+  'gate.disable-the-escort-relay',
+  'gate.secure-the-transfer-bridge',
 ] as const;
 
 /** M36c: a room's crew systems in simulation shape (breakables by index). */
@@ -8612,6 +8885,13 @@ export const MountedSchema = T.Object(
                   { additionalProperties: false },
                 ),
                 dismount: T.Integer({ minimum: 10, maximum: 180 }),
+                /** M40d: the Stage 8 Hub (the Yard's completed route seals it inherits). */
+                stage8: T.Optional(
+                  T.Object(
+                    { seals: T.Integer({ minimum: 0, maximum: 2 }) },
+                    { additionalProperties: false },
+                  ),
+                ),
                 gates: T.Array(
                   T.Object(
                     {
@@ -8735,8 +9015,9 @@ export function loadMounted(
     // M39c: the Stage 7 gates are the M39a record's three, in order, each inside the ride with
     // its target and control inside it, never overlapping.
     if (c.s7) {
-      if (c.s7.gates.map((g) => g.id).join() !== S7_GATES.join())
-        problems.push(`${file}: ${c.id} gates are ${S7_GATES.join(', ')} in order`);
+      const ids: readonly string[] = c.s7.stage8 ? S8_GATES : S7_GATES;
+      if (c.s7.gates.map((g) => g.id).join() !== ids.join())
+        problems.push(`${file}: ${c.id} gates are ${ids.join(', ')} in order`);
       c.s7.gates.forEach((g, i) => {
         if (!(c.start <= g.from && g.from < g.to && g.to <= c.finish))
           problems.push(`${file}: ${c.id} gate ${g.id} must lie inside the ride`);
@@ -8915,8 +9196,9 @@ export function loadMounted(
             s7: {
               courier: { lead: fx(c.s7.courier.lead), lane: c.s7.courier.lane },
               dismount: c.s7.dismount,
+              ...(c.s7.stage8 ? { stage8: { seals: c.s7.stage8.seals } } : {}),
               gates: c.s7.gates.map((g) => ({
-                gate: S7_GATES.indexOf(g.id as never),
+                gate: ((c.s7!.stage8 ? S8_GATES : S7_GATES) as readonly string[]).indexOf(g.id),
                 from: fx(g.from),
                 to: fx(g.to),
                 lane: g.lane,
@@ -9797,6 +10079,10 @@ export const FROZEN_ENEMIES = [
   'escort.yaml',
   // M39d Silas Kern (frozen by M40b: Stage 8's Lab stand-ins append after him).
   'silas.yaml',
+  // M40b Stage 8's three Lab stand-ins (frozen by M40d: the other four roles append after them).
+  'batonint.yaml',
+  'formguard.yaml',
+  'sysjammer.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */

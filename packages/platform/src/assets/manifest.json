@@ -4766,6 +4766,64 @@
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "bg.stage8.hub.far": {
+      "url": "art/bg-s8-hub-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-HUB-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.hub.fg": {
+      "url": "art/bg-s8-hub-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 960,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-HUB-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.hub.floor": {
+      "url": "art/bg-s8-hub-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-HUB-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.hub.mid": {
+      "url": "art/bg-s8-hub-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 163,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-HUB-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "bg.stage8.records.far": {
       "url": "art/bg-s8-records-far.webp",
       "layer": {
@@ -4820,6 +4878,64 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-RECORDS-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.route.far": {
+      "url": "art/bg-s8-route-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ROUTE-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.route.fg": {
+      "url": "art/bg-s8-route-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ROUTE-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.route.floor": {
+      "url": "art/bg-s8-route-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ROUTE-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.route.mid": {
+      "url": "art/bg-s8-route-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 400,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ROUTE-MID.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
@@ -5052,6 +5168,64 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-VAULT-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.yard.far": {
+      "url": "art/bg-s8-yard-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-YARD-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.yard.fg": {
+      "url": "art/bg-s8-yard-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-YARD-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.yard.floor": {
+      "url": "art/bg-s8-yard-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-YARD-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.yard.mid": {
+      "url": "art/bg-s8-yard-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 267,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-YARD-MID.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
@@ -7021,6 +7195,218 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.batonint.sheet.attack": {
+      "url": "art/batonint-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 72,
+            "y0": 54,
+            "x1": 312,
+            "foot": 353
+          },
+          {
+            "x0": 72,
+            "y0": 101,
+            "x1": 312,
+            "foot": 353
+          },
+          {
+            "x0": 80,
+            "y0": 55,
+            "x1": 304,
+            "foot": 353
+          },
+          {
+            "x0": 93,
+            "y0": 62,
+            "x1": 291,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 63,
+            "x1": 269,
+            "foot": 353
+          },
+          {
+            "x0": 48,
+            "y0": 92,
+            "x1": 335,
+            "foot": 353
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/batonint/ENM-BATONINT-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.batonint.sheet.counter": {
+      "url": "art/batonint-counter.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 129,
+            "y0": 63,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 120,
+            "y0": 9,
+            "x1": 264,
+            "foot": 315
+          },
+          {
+            "x0": 121,
+            "y0": 84,
+            "x1": 263,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 62,
+            "x1": 269,
+            "foot": 353
+          },
+          {
+            "x0": 90,
+            "y0": 82,
+            "x1": 294,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 353
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/batonint/ENM-BATONINT-COUNTER.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.batonint.sheet.flee": {
+      "url": "art/batonint-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 54,
+            "x1": 307,
+            "foot": 353
+          },
+          {
+            "x0": 104,
+            "y0": 54,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 107,
+            "y0": 44,
+            "x1": 276,
+            "foot": 323
+          },
+          {
+            "x0": 72,
+            "y0": 54,
+            "x1": 311,
+            "foot": 353
+          },
+          {
+            "x0": 104,
+            "y0": 53,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 99,
+            "y0": 48,
+            "x1": 285,
+            "foot": 323
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/batonint/ENM-BATONINT-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.batonint.sheet.hit": {
+      "url": "art/batonint-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 82,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 198,
+            "x1": 315,
+            "foot": 353
+          },
+          {
+            "x0": 89,
+            "y0": 105,
+            "x1": 295,
+            "foot": 353
+          },
+          {
+            "x0": 112,
+            "y0": 147,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 242,
+            "foot": 353
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/batonint/ENM-BATONINT-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.batonint.sheet.idle": {
       "url": "art/batonint-idle.webp",
       "sheet": {
@@ -7072,6 +7458,59 @@
         "source": "enemies/batonint/ENM-BATONINT-IDLE.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.batonint.sheet.walk": {
+      "url": "art/batonint-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 53,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 57,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 149,
+            "y0": 50,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 88,
+            "y0": 53,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 125,
+            "y0": 57,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 153,
+            "y0": 50,
+            "x1": 294,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/batonint/ENM-BATONINT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.bikecpt.sheet.attack": {
@@ -12982,6 +13421,165 @@
         ]
       }
     },
+    "enemy.cmdanchor.sheet.attack": {
+      "url": "art/cmdanchor-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 67,
+            "y0": 54,
+            "x1": 316,
+            "foot": 353
+          },
+          {
+            "x0": 68,
+            "y0": 54,
+            "x1": 316,
+            "foot": 353
+          },
+          {
+            "x0": 72,
+            "y0": 103,
+            "x1": 312,
+            "foot": 353
+          },
+          {
+            "x0": 104,
+            "y0": 54,
+            "x1": 280,
+            "foot": 353
+          },
+          {
+            "x0": 112,
+            "y0": 54,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 66,
+            "y0": 54,
+            "x1": 317,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdanchor/ENM-CMDANCHOR-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cmdanchor.sheet.flee": {
+      "url": "art/cmdanchor-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 55,
+            "x1": 308,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 55,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 93,
+            "y0": 49,
+            "x1": 291,
+            "foot": 323
+          },
+          {
+            "x0": 74,
+            "y0": 55,
+            "x1": 310,
+            "foot": 353
+          },
+          {
+            "x0": 93,
+            "y0": 56,
+            "x1": 290,
+            "foot": 353
+          },
+          {
+            "x0": 93,
+            "y0": 48,
+            "x1": 291,
+            "foot": 323
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdanchor/ENM-CMDANCHOR-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cmdanchor.sheet.hit": {
+      "url": "art/cmdanchor-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 59,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 76,
+            "x1": 283,
+            "foot": 353
+          },
+          {
+            "x0": 49,
+            "y0": 183,
+            "x1": 335,
+            "foot": 353
+          },
+          {
+            "x0": 92,
+            "y0": 98,
+            "x1": 292,
+            "foot": 353
+          },
+          {
+            "x0": 90,
+            "y0": 135,
+            "x1": 294,
+            "foot": 353
+          },
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 252,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdanchor/ENM-CMDANCHOR-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.cmdanchor.sheet.idle": {
       "url": "art/cmdanchor-idle.webp",
       "sheet": {
@@ -13035,6 +13633,271 @@
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "enemy.cmdanchor.sheet.link": {
+      "url": "art/cmdanchor-link.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 134,
+            "y0": 53,
+            "x1": 249,
+            "foot": 353
+          },
+          {
+            "x0": 84,
+            "y0": 53,
+            "x1": 300,
+            "foot": 353
+          },
+          {
+            "x0": 131,
+            "y0": 52,
+            "x1": 253,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 131,
+            "y0": 53,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 254,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdanchor/ENM-CMDANCHOR-LINK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cmdanchor.sheet.walk": {
+      "url": "art/cmdanchor-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 110,
+            "y0": 54,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 128,
+            "y0": 59,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 145,
+            "y0": 51,
+            "x1": 238,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 54,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 107,
+            "y0": 59,
+            "x1": 277,
+            "foot": 353
+          },
+          {
+            "x0": 144,
+            "y0": 50,
+            "x1": 240,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdanchor/ENM-CMDANCHOR-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cmdstriker.sheet.attack": {
+      "url": "art/cmdstriker-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 91,
+            "y0": 58,
+            "x1": 292,
+            "foot": 353
+          },
+          {
+            "x0": 128,
+            "y0": 66,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 113,
+            "y0": 59,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 85,
+            "y0": 98,
+            "x1": 298,
+            "foot": 353
+          },
+          {
+            "x0": 75,
+            "y0": 127,
+            "x1": 308,
+            "foot": 353
+          },
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 242,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdstriker/ENM-CMDSTRIKER-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cmdstriker.sheet.flee": {
+      "url": "art/cmdstriker-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 76,
+            "y0": 56,
+            "x1": 308,
+            "foot": 353
+          },
+          {
+            "x0": 115,
+            "y0": 55,
+            "x1": 269,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 48,
+            "x1": 276,
+            "foot": 323
+          },
+          {
+            "x0": 72,
+            "y0": 54,
+            "x1": 312,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 55,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 50,
+            "x1": 284,
+            "foot": 323
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdstriker/ENM-CMDSTRIKER-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cmdstriker.sheet.hit": {
+      "url": "art/cmdstriker-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 120,
+            "y0": 56,
+            "x1": 264,
+            "foot": 353
+          },
+          {
+            "x0": 117,
+            "y0": 75,
+            "x1": 267,
+            "foot": 353
+          },
+          {
+            "x0": 67,
+            "y0": 198,
+            "x1": 316,
+            "foot": 353
+          },
+          {
+            "x0": 119,
+            "y0": 113,
+            "x1": 264,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 142,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 143,
+            "y0": 54,
+            "x1": 240,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdstriker/ENM-CMDSTRIKER-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.cmdstriker.sheet.idle": {
       "url": "art/cmdstriker-idle.webp",
       "sheet": {
@@ -13086,6 +13949,59 @@
         "source": "enemies/cmdstriker/ENM-CMDSTRIKER-IDLE.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cmdstriker.sheet.walk": {
+      "url": "art/cmdstriker-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 110,
+            "y0": 54,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 131,
+            "y0": 59,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 147,
+            "y0": 51,
+            "x1": 237,
+            "foot": 353
+          },
+          {
+            "x0": 103,
+            "y0": 55,
+            "x1": 281,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 58,
+            "x1": 259,
+            "foot": 353
+          },
+          {
+            "x0": 144,
+            "y0": 51,
+            "x1": 240,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdstriker/ENM-CMDSTRIKER-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.cntrcpt.sheet.attack": {
@@ -17862,6 +18778,271 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.formguard.sheet.aim": {
+      "url": "art/formguard-aim.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 130,
+            "y0": 54,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 54,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 267,
+            "foot": 353
+          },
+          {
+            "x0": 134,
+            "y0": 53,
+            "x1": 249,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 123,
+            "x1": 283,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/formguard/ENM-FORMGUARD-AIM.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.formguard.sheet.attack": {
+      "url": "art/formguard-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 100,
+            "y0": 54,
+            "x1": 284,
+            "foot": 353
+          },
+          {
+            "x0": 116,
+            "y0": 54,
+            "x1": 268,
+            "foot": 353
+          },
+          {
+            "x0": 122,
+            "y0": 54,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 88,
+            "y0": 54,
+            "x1": 296,
+            "foot": 353
+          },
+          {
+            "x0": 103,
+            "y0": 54,
+            "x1": 281,
+            "foot": 353
+          },
+          {
+            "x0": 75,
+            "y0": 66,
+            "x1": 309,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/formguard/ENM-FORMGUARD-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.formguard.sheet.channel": {
+      "url": "art/formguard-channel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 122,
+            "y0": 54,
+            "x1": 262,
+            "foot": 353
+          },
+          {
+            "x0": 121,
+            "y0": 54,
+            "x1": 263,
+            "foot": 353
+          },
+          {
+            "x0": 89,
+            "y0": 65,
+            "x1": 295,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 56,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 53,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 113,
+            "y0": 52,
+            "x1": 270,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/formguard/ENM-FORMGUARD-CHANNEL.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.formguard.sheet.flee": {
+      "url": "art/formguard-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 72,
+            "y0": 54,
+            "x1": 307,
+            "foot": 354
+          },
+          {
+            "x0": 116,
+            "y0": 54,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 48,
+            "x1": 283,
+            "foot": 324
+          },
+          {
+            "x0": 78,
+            "y0": 54,
+            "x1": 317,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 54,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 100,
+            "y0": 48,
+            "x1": 285,
+            "foot": 324
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/formguard/ENM-FORMGUARD-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.formguard.sheet.hit": {
+      "url": "art/formguard-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 113,
+            "y0": 51,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 120,
+            "y0": 78,
+            "x1": 263,
+            "foot": 353
+          },
+          {
+            "x0": 64,
+            "y0": 196,
+            "x1": 319,
+            "foot": 353
+          },
+          {
+            "x0": 109,
+            "y0": 108,
+            "x1": 275,
+            "foot": 353
+          },
+          {
+            "x0": 107,
+            "y0": 139,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 139,
+            "y0": 54,
+            "x1": 244,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/formguard/ENM-FORMGUARD-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.formguard.sheet.idle": {
       "url": "art/formguard-idle.webp",
       "sheet": {
@@ -17913,6 +19094,59 @@
         "source": "enemies/formguard/ENM-FORMGUARD-IDLE.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.formguard.sheet.walk": {
+      "url": "art/formguard-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 54,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 58,
+            "x1": 245,
+            "foot": 354
+          },
+          {
+            "x0": 145,
+            "y0": 51,
+            "x1": 236,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 54,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 58,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 51,
+            "x1": 240,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/formguard/ENM-FORMGUARD-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.gangdisp.sheet.attack": {
@@ -33740,6 +34974,218 @@
         ]
       }
     },
+    "enemy.shieldctl.sheet.attack": {
+      "url": "art/shieldctl-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 54,
+            "x1": 285,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 57,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 53,
+            "x1": 260,
+            "foot": 353
+          },
+          {
+            "x0": 107,
+            "y0": 72,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 61,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 61,
+            "x1": 284,
+            "foot": 353
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "enemies/shieldctl/ENM-SHIELDCTL-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.shieldctl.sheet.field": {
+      "url": "art/shieldctl-field.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 50,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 101,
+            "y0": 51,
+            "x1": 283,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 57,
+            "x1": 275,
+            "foot": 353
+          },
+          {
+            "x0": 94,
+            "y0": 59,
+            "x1": 289,
+            "foot": 353
+          },
+          {
+            "x0": 123,
+            "y0": 54,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 128,
+            "y0": 54,
+            "x1": 256,
+            "foot": 353
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "enemies/shieldctl/ENM-SHIELDCTL-FIELD.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.shieldctl.sheet.flee": {
+      "url": "art/shieldctl-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 54,
+            "x1": 307,
+            "foot": 353
+          },
+          {
+            "x0": 116,
+            "y0": 54,
+            "x1": 268,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 47,
+            "x1": 275,
+            "foot": 323
+          },
+          {
+            "x0": 74,
+            "y0": 54,
+            "x1": 309,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 55,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 101,
+            "y0": 46,
+            "x1": 282,
+            "foot": 323
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "enemies/shieldctl/ENM-SHIELDCTL-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.shieldctl.sheet.hit": {
+      "url": "art/shieldctl-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 113,
+            "y0": 68,
+            "x1": 271,
+            "foot": 353
+          },
+          {
+            "x0": 53,
+            "y0": 212,
+            "x1": 331,
+            "foot": 353
+          },
+          {
+            "x0": 103,
+            "y0": 116,
+            "x1": 280,
+            "foot": 353
+          },
+          {
+            "x0": 91,
+            "y0": 129,
+            "x1": 292,
+            "foot": 353
+          },
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 252,
+            "foot": 353
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "enemies/shieldctl/ENM-SHIELDCTL-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.shieldctl.sheet.idle": {
       "url": "art/shieldctl-idle.webp",
       "sheet": {
@@ -33791,6 +35237,59 @@
         "source": "enemies/shieldctl/ENM-SHIELDCTL-IDLE.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.shieldctl.sheet.walk": {
+      "url": "art/shieldctl-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 117,
+            "y0": 57,
+            "x1": 267,
+            "foot": 353
+          },
+          {
+            "x0": 118,
+            "y0": 54,
+            "x1": 265,
+            "foot": 353
+          },
+          {
+            "x0": 122,
+            "y0": 57,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 60,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 116,
+            "y0": 58,
+            "x1": 267,
+            "foot": 353
+          },
+          {
+            "x0": 122,
+            "y0": 54,
+            "x1": 262,
+            "foot": 353
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "enemies/shieldctl/ENM-SHIELDCTL-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.signalman.sheet.attack": {
@@ -37414,6 +38913,218 @@
         "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "enemy.sysjammer.sheet.attack": {
+      "url": "art/sysjammer-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 92,
+            "y0": 54,
+            "x1": 292,
+            "foot": 353
+          },
+          {
+            "x0": 96,
+            "y0": 55,
+            "x1": 288,
+            "foot": 353
+          },
+          {
+            "x0": 70,
+            "y0": 53,
+            "x1": 314,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 47,
+            "x1": 259,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 117,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 125,
+            "y0": 51,
+            "x1": 258,
+            "foot": 353
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/sysjammer/ENM-SYSJAM-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.sysjammer.sheet.channel": {
+      "url": "art/sysjammer-channel.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 116,
+            "y0": 57,
+            "x1": 268,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 68,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 120,
+            "y0": 55,
+            "x1": 264,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 56,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 141,
+            "y0": 57,
+            "x1": 243,
+            "foot": 353
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/sysjammer/ENM-SYSJAM-CHANNEL.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.sysjammer.sheet.flee": {
+      "url": "art/sysjammer-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 77,
+            "y0": 56,
+            "x1": 307,
+            "foot": 353
+          },
+          {
+            "x0": 116,
+            "y0": 55,
+            "x1": 267,
+            "foot": 353
+          },
+          {
+            "x0": 106,
+            "y0": 48,
+            "x1": 277,
+            "foot": 323
+          },
+          {
+            "x0": 73,
+            "y0": 54,
+            "x1": 311,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 54,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 47,
+            "x1": 284,
+            "foot": 323
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/sysjammer/ENM-SYSJAM-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.sysjammer.sheet.hit": {
+      "url": "art/sysjammer-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 115,
+            "y0": 53,
+            "x1": 268,
+            "foot": 353
+          },
+          {
+            "x0": 119,
+            "y0": 62,
+            "x1": 264,
+            "foot": 353
+          },
+          {
+            "x0": 66,
+            "y0": 190,
+            "x1": 317,
+            "foot": 353
+          },
+          {
+            "x0": 86,
+            "y0": 96,
+            "x1": 298,
+            "foot": 353
+          },
+          {
+            "x0": 113,
+            "y0": 141,
+            "x1": 271,
+            "foot": 353
+          },
+          {
+            "x0": 136,
+            "y0": 54,
+            "x1": 247,
+            "foot": 353
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/sysjammer/ENM-SYSJAM-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.sysjammer.sheet.idle": {
       "url": "art/sysjammer-idle.webp",
       "sheet": {
@@ -37465,6 +39176,59 @@
         "source": "enemies/sysjammer/ENM-SYSJAM-IDLE.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.sysjammer.sheet.walk": {
+      "url": "art/sysjammer-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 55,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 131,
+            "y0": 60,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 147,
+            "y0": 51,
+            "x1": 237,
+            "foot": 353
+          },
+          {
+            "x0": 103,
+            "y0": 55,
+            "x1": 280,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 59,
+            "x1": 259,
+            "foot": 353
+          },
+          {
+            "x0": 144,
+            "y0": 51,
+            "x1": 239,
+            "foot": 353
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/sysjammer/ENM-SYSJAM-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.tollenforcer.sheet.attack": {
@@ -39116,6 +40880,218 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.vectorlt.sheet.attack": {
+      "url": "art/vectorlt-attack.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 99,
+            "y0": 53,
+            "x1": 285,
+            "foot": 353
+          },
+          {
+            "x0": 89,
+            "y0": 57,
+            "x1": 295,
+            "foot": 353
+          },
+          {
+            "x0": 85,
+            "y0": 58,
+            "x1": 299,
+            "foot": 353
+          },
+          {
+            "x0": 121,
+            "y0": 54,
+            "x1": 262,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 54,
+            "x1": 269,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 52,
+            "x1": 259,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/vectorlt/ENM-VECTORLT-ATTACK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.vectorlt.sheet.counter": {
+      "url": "art/vectorlt-counter.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 70,
+            "x1": 270,
+            "foot": 353
+          },
+          {
+            "x0": 83,
+            "y0": 66,
+            "x1": 300,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 259,
+            "foot": 353
+          },
+          {
+            "x0": 65,
+            "y0": 175,
+            "x1": 319,
+            "foot": 353
+          },
+          {
+            "x0": 104,
+            "y0": 69,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 125,
+            "y0": 54,
+            "x1": 259,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/vectorlt/ENM-VECTORLT-COUNTER.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.vectorlt.sheet.flee": {
+      "url": "art/vectorlt-flee.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 74,
+            "y0": 55,
+            "x1": 310,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 55,
+            "x1": 269,
+            "foot": 353
+          },
+          {
+            "x0": 107,
+            "y0": 49,
+            "x1": 277,
+            "foot": 323
+          },
+          {
+            "x0": 71,
+            "y0": 54,
+            "x1": 312,
+            "foot": 353
+          },
+          {
+            "x0": 102,
+            "y0": 54,
+            "x1": 281,
+            "foot": 353
+          },
+          {
+            "x0": 99,
+            "y0": 47,
+            "x1": 284,
+            "foot": 323
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/vectorlt/ENM-VECTORLT-FLEE.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.vectorlt.sheet.hit": {
+      "url": "art/vectorlt-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 57,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 112,
+            "y0": 88,
+            "x1": 271,
+            "foot": 353
+          },
+          {
+            "x0": 59,
+            "y0": 202,
+            "x1": 324,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 99,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 152,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 119,
+            "y0": 54,
+            "x1": 264,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/vectorlt/ENM-VECTORLT-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.vectorlt.sheet.idle": {
       "url": "art/vectorlt-idle.webp",
       "sheet": {
@@ -39167,6 +41143,59 @@
         "source": "enemies/vectorlt/ENM-VECTORLT-IDLE.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.vectorlt.sheet.walk": {
+      "url": "art/vectorlt-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 54,
+            "x1": 274,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 59,
+            "x1": 253,
+            "foot": 353
+          },
+          {
+            "x0": 147,
+            "y0": 51,
+            "x1": 237,
+            "foot": 353
+          },
+          {
+            "x0": 102,
+            "y0": 54,
+            "x1": 282,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 59,
+            "x1": 260,
+            "foot": 353
+          },
+          {
+            "x0": 144,
+            "y0": 50,
+            "x1": 240,
+            "foot": 353
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/vectorlt/ENM-VECTORLT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.veteran.sheet.feint": {
@@ -126148,6 +128177,129 @@
       },
       "provenance": {
         "source": "vehicles/VEH-S7-VAN.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "vehicle.s8-barrier.states": {
+      "url": "art/vehicle-s8-barrier-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 190,
+            "x1": 475,
+            "foot": 353
+          },
+          {
+            "x0": 165,
+            "y0": 134,
+            "x1": 410,
+            "foot": 353
+          },
+          {
+            "x0": 100,
+            "y0": 190,
+            "x1": 475,
+            "foot": 353
+          },
+          {
+            "x0": 228,
+            "y0": 78,
+            "x1": 348,
+            "foot": 353
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S8-BARRIER.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "vehicle.s8-convoy.loop": {
+      "url": "art/vehicle-s8-convoy-loop.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 39,
+            "y0": 117,
+            "x1": 537,
+            "foot": 353
+          },
+          {
+            "x0": 39,
+            "y0": 117,
+            "x1": 537,
+            "foot": 353
+          },
+          {
+            "x0": 39,
+            "y0": 117,
+            "x1": 537,
+            "foot": 353
+          },
+          {
+            "x0": 40,
+            "y0": 117,
+            "x1": 535,
+            "foot": 353
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S8-CONVOY-LOOP.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "vehicle.s8-escort.states": {
+      "url": "art/vehicle-s8-escort-states.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 120,
+            "y0": 105,
+            "x1": 509,
+            "foot": 353
+          },
+          {
+            "x0": 119,
+            "y0": 105,
+            "x1": 509,
+            "foot": 353
+          },
+          {
+            "x0": 34,
+            "y0": 122,
+            "x1": 510,
+            "foot": 353
+          },
+          {
+            "x0": 77,
+            "y0": 135,
+            "x1": 499,
+            "foot": 353
+          }
+        ],
+        "w": 576
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S8-ESCORT.png",
         "tool": "Google Flow",
         "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }

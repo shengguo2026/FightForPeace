@@ -1610,12 +1610,6 @@ const ENEMY_POSES: Record<
     'suppressor-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
     'suppressor-turn': { sheet: 'attack', cells: [2, 3, [3, 5]] },
     'suppressor-kick': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
-    // M40b: the Formation Guard stand-in (drawn as the Suppressor until M40d's sheets).
-    'formguard-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
-    'formguard-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
-    'formguard-turn': { sheet: 'attack', cells: [2, 3, [3, 5]] },
-    'formguard-kick': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
-    'formguard-aim': { sheet: 'aim', cells: [[0, 1], 2, 3] },
     'suppressor-aim': { sheet: 'aim', cells: [[0, 1], 2, 3] },
   },
   // Witness Grabber ATTACK: 0 palm push, 1 duck under, 2 grab, 3 pulling throw, 4 low sweep,
@@ -1624,10 +1618,6 @@ const ENEMY_POSES: Record<
     'grabber-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
     'grabber-throw': { sheet: 'attack', cells: [2, 3, [3, 5]] },
     'grabber-sweep': { sheet: 'attack', cells: [1, 4, [4, 5]] },
-    // M40b: the Baton Interceptor stand-in (drawn as the Witness Grabber until M40d).
-    'batonint-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
-    'batonint-throw': { sheet: 'attack', cells: [2, 3, [3, 5]] },
-    'batonint-sweep': { sheet: 'attack', cells: [1, 4, [4, 5]] },
   },
   // Shield Escort ATTACK: 0 panel push, 1 low rod flick, 2 panel edge raised, 3 heavy step,
   // 4 turned behind the panel, 5 guard with the rod up.
@@ -1643,10 +1633,6 @@ const ENEMY_POSES: Record<
     'disabler-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
     'disabler-bump': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
     'disabler-kick': { sheet: 'attack', cells: [3, 4, [4, 5]] },
-    // M40b: the Systems Jammer stand-in (drawn as the Technology Disabler until M40d).
-    'sysjammer-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
-    'sysjammer-bump': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
-    'sysjammer-kick': { sheet: 'attack', cells: [3, 4, [4, 5]] },
   },
   // Erasure Specialist ATTACK: 0 palm push, 1 two-hand hold, 2 step aside, 3 low kick,
   // 4 shoulder push, 5 guard.
@@ -1667,6 +1653,69 @@ const ENEMY_POSES: Record<
   credcourier: {
     'credcourier-shove': { sheet: 'hit', cells: [0, 0, 0] },
   },
+  // M40d the Compact force (codex_prompts_stage8.md B3, #105 to #141): each role's own sheets;
+  // the strike picture from the second half of the tell to the first half of the recovery, the
+  // sheet's guard opening and closing the move (as the Stage 7 crew). Formation Guard ATTACK:
+  // 0 palm push, 1 forearm check, 2 knee lift, 3 hip-turn shove, 4 guard, 5 forward lean; AIM:
+  // 0 draw, 1 low ready, 2 level (the warned line), 3 lowering, 4 empty, 5 set down.
+  formguard: {
+    'formguard-shove': { sheet: 'attack', cells: [[4, 0], 0, [0, 4]] },
+    'formguard-push': { sheet: 'attack', cells: [[4, 1], 1, [1, 4]] },
+    'formguard-turn': { sheet: 'attack', cells: [[4, 3], 3, [3, 4]] },
+    'formguard-kick': { sheet: 'attack', cells: [[4, 2], 2, [2, 4]] },
+    'formguard-lean': { sheet: 'attack', cells: [[4, 5], 5, [5, 4]] },
+    'formguard-aim': { sheet: 'aim', cells: [[0, 1], 2, 3] },
+  },
+  // Baton Interceptor ATTACK: 0 rod tap, 1 low flick, 2 step in, 3 palm push, 4 guard, 5 lunge;
+  // COUNTER: 0 ready, 1 airborne, 2 landing (the aerial counter), 3 step low, 4 rod pressed down,
+  // 5 recovery (the ground-route answer).
+  batonint: {
+    'batonint-palm': { sheet: 'attack', cells: [[4, 0], 0, [0, 4]] },
+    'batonint-sweep': { sheet: 'attack', cells: [[4, 1], 1, [1, 4]] },
+    'batonint-throw': { sheet: 'attack', cells: [2, 3, [3, 4]] },
+    'batonint-lunge': { sheet: 'attack', cells: [[4, 5], 5, [5, 4]] },
+    'batonint-rise': { sheet: 'counter', cells: [0, 1, 2] },
+    'batonint-press': { sheet: 'counter', cells: [3, 4, 5] },
+  },
+  // Shield Controller ATTACK: 0 panel push, 1 edge press, 2 low palm push, 3 shoulder lean,
+  // 4 behind the panel, 5 heavy step (FIELD for the guard, see stage8()).
+  shieldctl: {
+    'shieldctl-push': { sheet: 'attack', cells: [[4, 0], 0, [0, 4]] },
+    'shieldctl-edge': { sheet: 'attack', cells: [[4, 1], 1, [1, 4]] },
+    'shieldctl-palm': { sheet: 'attack', cells: [[4, 2], 2, [2, 4]] },
+    'shieldctl-step': { sheet: 'attack', cells: [[4, 5], 5, [5, 4]] },
+  },
+  // Systems Jammer ATTACK: 0 shove, 1 step back, 2 low kick, 3 block, 4 duck, 5 hop back.
+  sysjammer: {
+    'sysjammer-shove': { sheet: 'attack', cells: [[3, 0], 0, [0, 3]] },
+    'sysjammer-bump': { sheet: 'attack', cells: [[3, 1], 1, [1, 3]] },
+    'sysjammer-kick': { sheet: 'attack', cells: [[5, 2], 2, [2, 3]] },
+  },
+  // Vector Lieutenant ATTACK: 0 jab, 1 straight, 2 low kick, 3 clinch, 4 hip turn, 5 guard;
+  // COUNTER: 0 high guard, 1 counter push, 2 signal palm, 3 down, 4 rising, 5 recovery.
+  vectorlt: {
+    'vectorlt-jab': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'vectorlt-straight': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'vectorlt-kick': { sheet: 'attack', cells: [[5, 2], 2, [2, 5]] },
+    'vectorlt-turn': { sheet: 'attack', cells: [3, 4, [4, 5]] },
+    'vectorlt-counter': { sheet: 'counter', cells: [0, 1, 5] },
+  },
+  // Command Anchor ATTACK: 0 rod tap, 1 two-hand push, 2 low crouch, 3 palm push, 4 guard,
+  // 5 heavy step (LINK for the link command, see stage8()).
+  cmdanchor: {
+    'cmdanchor-tap': { sheet: 'attack', cells: [[4, 0], 0, [0, 4]] },
+    'cmdanchor-push': { sheet: 'attack', cells: [[4, 1], 1, [1, 4]] },
+    'cmdanchor-palm': { sheet: 'attack', cells: [[4, 3], 3, [3, 4]] },
+    'cmdanchor-step': { sheet: 'attack', cells: [[4, 5], 5, [5, 4]] },
+  },
+  // Command Striker ATTACK: 0 jab, 1 spin step, 2 push kick, 3 the linked rush, 4 the skid,
+  // 5 the link-broken pause.
+  cmdstriker: {
+    'cmdstriker-jab': { sheet: 'attack', cells: [0, 0, 0] },
+    'cmdstriker-spin': { sheet: 'attack', cells: [[0, 1], 1, 1] },
+    'cmdstriker-kick': { sheet: 'attack', cells: [[1, 2], 2, 2] },
+    'cmdstriker-rush': { sheet: 'attack', cells: [3, 3, 4] },
+  },
 };
 
 /**
@@ -1682,6 +1731,14 @@ const S5_GUARD: Record<string, [string, number]> = {
   eraser: ['attack', 5],
   cntrcpt: ['attack', 5],
   credcourier: ['hit', 0],
+  // M40d the Compact force: each ATTACK sheet's guard (the Shield Controller braced in FIELD).
+  formguard: ['attack', 4],
+  batonint: ['attack', 4],
+  shieldctl: ['field', 1],
+  sysjammer: ['attack', 3],
+  vectorlt: ['attack', 5],
+  cmdanchor: ['attack', 4],
+  cmdstriker: ['attack', 5],
   merchant: ['attack', 5],
   torch: ['idle', 1],
   guard: ['protect', 1],
@@ -1836,6 +1893,14 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   eraser: { sheet: 'idle', idle: [0, 1], walk: [0] },
   cntrcpt: { sheet: 'idle', idle: [0, 1], walk: [0] },
   credcourier: { sheet: 'walk', idle: [0], walk: [0, 1, 2, 3, 4, 5] },
+  // M40d: the Compact force (separate WALK and FLEE cycles).
+  formguard: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  batonint: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  shieldctl: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  sysjammer: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  vectorlt: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  cmdanchor: { sheet: 'idle', idle: [0, 1], walk: [0] },
+  cmdstriker: { sheet: 'idle', idle: [0, 1], walk: [0] },
 };
 
 /**
@@ -1989,6 +2054,8 @@ export interface M39PoseView {
    * sequence in a stagger (the frame it was stopped, -1 never).
    */
   silas?: { purge: number; step: number; suppress: number; warned: boolean; stoppedAt: number };
+  /** M40d: each Command Anchor's link (0 rest, 1 the command, 2 up, 3 spent) by body id. */
+  links?: ReadonlyMap<number, number>;
 }
 
 /** M39c: the Stage 7 cleanup crew (HIT 0 hit, 1 body hit, 2 down, 3 surrender, 4 seated, 5 bound). */
@@ -2000,7 +2067,17 @@ const S7_ROLES = new Set([
   'eraser',
   'cntrcpt',
   'credcourier',
+  // M40d: the Compact force shares the crew's custody, hit and flee pictures (HIT 0 to 5).
+  'formguard',
+  'batonint',
+  'shieldctl',
+  'sysjammer',
+  'vectorlt',
+  'cmdanchor',
+  'cmdstriker',
 ]);
+/** M40d: the M39 pose view's job kind for a Compact member's warned channel (CHANNEL sheet). */
+export const PK_CHANNEL_JOB = 101;
 /** M39c HlJob numbers the picker reads (shared/m39state.ts). */
 const HLJOB = {
   Erasure: 1,
@@ -2969,6 +3046,33 @@ export class SpritePicker {
         if (f.state === MoveState.Guard || f.state === MoveState.Blockstun) return s('guard', 3);
         return s('guard', 5);
       }
+    }
+    // M40d: the Shield Controller braced behind the folding panel (FIELD 1), jolted (2), the
+    // guard break (3); with the panel's Guard spent he guards bare-handed (FIELD 5) and walks
+    // on his flee cycle (the panel never returns).
+    if (art === 'shieldctl') {
+      const spent = (f.ext?.gear?.[0] ?? 1) <= 0;
+      if (f.state === MoveState.GuardCrush) return s('field', 3);
+      if (f.state === MoveState.Guard) return s('field', spent ? 5 : 1);
+      if (f.state === MoveState.Blockstun) return s('field', spent ? 5 : 2);
+      if (spent && f.state === MoveState.Walk) {
+        const run = this.has('enemy.shieldctl.sheet.flee');
+        if (run) return s('flee', loop(run, frame, 14));
+      }
+    }
+    // M40d: the Command Anchor's link: the command (LINK 1), holding it lit (2, now and then
+    // her hand at the beacon, 0), the beacon dark after a break (3) or spent (4).
+    const link = art === 'cmdanchor' ? this.m39?.links?.get(f.id) : undefined;
+    if (link !== undefined && (f.state === MoveState.Idle || f.state === MoveState.Walk)) {
+      if (link === 1) return s('link', 1);
+      if (link === 2) return s('link', Math.floor(frame / 90) % 3 === 0 ? 0 : 2);
+      if (link === 3) return s('link', 4);
+    }
+    // M40d: a Compact member's warned channel at a site (CHANNEL: step up, the work loop, back).
+    const pj = this.m39?.jobs.get(f.id);
+    if (pj && pj.kind === PK_CHANNEL_JOB && pj.working && this.has(`enemy.${art}.sheet.channel`)) {
+      const t = pj.share;
+      return s('channel', t < 0.08 ? 0 : t > 0.94 ? 3 : Math.floor(frame / 20) % 2 === 0 ? 1 : 2);
     }
     // The Suppressor's magazine is empty: the empty automatic held level, magazine out (AIM 4),
     // then back on the strap (AIM 5) whenever he stands.

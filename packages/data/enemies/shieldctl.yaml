@@ -1,0 +1,85 @@
+# Shield Controller (Stage 8 spec §8, §9, §13, §27.3, §27.4; M40d plan "The seven roles"): the Compact force in
+# plain dark navy and bone-white security workwear, faces uncovered, the stiff stand-up collar and the
+# short padded plate on the LEFT shoulder; the game draws the Council's hollow-diamond marker over it.
+# The core defender: a graphite cuff on the LEFT forearm unfolds a directional cover field (the
+# opaque smoky-grey panel in a bone-white frame) with finite, non-regenerating Guard (M24 `gear`,
+# front only, spec §13). Broken, the frame folds shut and he fights on without it. The kit id is the
+# record's source for the route seals and disrupting Wenshou. Sheets (B3 #118 to #122): ATTACK (0
+# panel push, 1 edge press, 2 palm push with the panel low, 3 shoulder lean, 4 behind the panel, 5
+# heavy step), FIELD (0 unfolding, 1 braced, 2 holding while stepping, 3 guard break, 4 shaking out
+# the cuff, 5 fists up without it), HIT, WALK (behind the panel), FLEE (without it).
+# Resolve 0: surrender and group custody (HIT 3 kneeling, 4 seated, 5 led away), counted once
+# (`custody`); a flee to the room's edge is `fled` (lesson AT6). M40d Combat Lab candidates.
+id: shieldctl
+name: Shield Controller
+bodyWidth: 76
+actions:
+  - id: shieldctl-push
+    name: Panel Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 100, h: 180, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shieldctl-edge
+    name: Panel Edge Check
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 120, h: 160, depth: 34 }
+    damage: 36
+    reaction: { kind: stagger, hitstun: 18, push: 4 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shieldctl-palm
+    name: Low-Panel Palm Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 130, h: 140, depth: 34 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: shieldctl-step
+    name: Heavy Step
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 6, recovery: 26, blockstun: 16 }
+    hitbox: { x: 20, w: 130, y: 90, h: 190, depth: 40 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable, guardPressure]
+    moves:
+      - { from: 10, to: 26, forward: 4 }
+
+profile:
+  role: defender
+  health: 340
+  walk: { x: 2.4, z: 1.8 }
+  perception: 7
+  ring: 280
+  defense: { tier: specialist, guard: { every: 2, of: 1 }, guardHold: 30 }
+  morale: { breakAt: 15, shaken: 50 }
+  weapons: never
+  firearms: false
+  custody: group
+  # Spec §13: finite Guard and a directional field (front only); it never regenerates.
+  gear:
+    - { id: cover-field, name: Directional Cover Field, guard: 220, benefit: front, stagger: 60 }
+  attacks:
+    - { action: shieldctl-push, threat: 10, cooldown: 100 }
+    - { action: shieldctl-palm, threat: 10, cooldown: 110 }
+    - { action: shieldctl-edge, threat: 12, cooldown: 130, minDifficulty: medium }
+    - { action: shieldctl-step, threat: 16, cooldown: 220, minDifficulty: hard }

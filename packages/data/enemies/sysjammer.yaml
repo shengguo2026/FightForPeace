@@ -1,18 +1,20 @@
-# Systems Jammer (Stage 8 spec §5, §6, §13, §27.3, §27.4; M40b plan, decision 1): the M40b Combat Lab
-# stand-in. The kit id is the record's source for jamming the exit indicators (tactical
-# pressure only, never a record change, review 34 check 3), the cohorts' warned hostile actions
-# (`cohort-action`) and the warned suppression of Wenshou's active effect (`robot-suppress`). Until M40d gives the role its own
-# sheets (B3), attacks and formation rules, it fights and is drawn as the Stage 7 Technology Disabler (`art`) and is
-# named on screen as a stand-in; the game draws the Council's hollow-diamond marker over it.
-# Resolve 0: surrender and group custody (seated), counted once (`custody`); a flee to the room's
-# edge is `fled` (lesson AT6). M40b Combat Lab candidates.
+# Systems Jammer (Stage 8 spec §8, §9, §13, §27.3, §27.4; M40d plan "The seven roles"): the Compact force in
+# plain dark navy and bone-white security workwear, faces uncovered, the stiff stand-up collar and the
+# short padded plate on the LEFT shoulder; the game draws the Council's hollow-diamond marker over it.
+# The narrow, local core role: the blank graphite box with two stub antennas works one marked
+# device at a time from close by (spec §13): an exit indicator, a deletion, the manual path, a seal
+# box, Wenshou's active effect. The kit id is the record's source for the jams, the deletions,
+# the Physical Record's corruption and the suppression of Wenshou. Sheets (B3 #123 to #127): ATTACK
+# (0 shove, 1 step back, 2 low kick, 3 block, 4 duck, 5 hop back), CHANNEL (0 box raised, 1 button
+# held, 2 box down low, 3 pointed ahead, 4 flinch, 5 giving up), HIT, WALK, FLEE.
+# Resolve 0: surrender and group custody (HIT 3 kneeling, 4 seated, 5 led away), counted once
+# (`custody`); a flee to the room's edge is `fled` (lesson AT6). M40d Combat Lab candidates.
 id: sysjammer
 name: Systems Jammer
-art: disabler
 bodyWidth: 66
 actions:
   - id: sysjammer-shove
-    name: Palm Shove
+    name: Open-Hand Shove
     category: standing
     input: { context: script, dir: neutral }
     frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
@@ -24,10 +26,10 @@ actions:
     tags: [counterable]
 
   - id: sysjammer-bump
-    name: Shoulder Bump
+    name: Step-Back Shove
     category: standing
     input: { context: script, dir: neutral }
-    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    frames: { startup: 16, active: 4, recovery: 20, blockstun: 14 }
     hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
     damage: 34
     reaction: { kind: knockback, hitstun: 18, push: 10 }

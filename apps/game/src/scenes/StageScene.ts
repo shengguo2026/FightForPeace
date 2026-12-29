@@ -1100,7 +1100,41 @@ export class StageScene extends Phaser.Scene {
     // M39c: the cleanup convoy corridor: the courier on his bike, the Shield Escort's screen
     // at the first gate and the cleanup barrier at the second (each drawn broken once won).
     const s7 = p.s7;
-    if (s7) {
+    // M40d: the Stage 8 Hub: the convoy van ahead (VEH-S8-CONVOY-LOOP: driving 0 to 2, stopped
+    // 3), the rolling barrier at the departure lane (VEH-S8-BARRIER 0, closed once won 2) and the
+    // escort relay van (VEH-S8-ESCORT 1, disabled once won 2).
+    if (s7?.pk) {
+      const stopped = s7.state === S7Courier.Arrived || s7.state === S7Courier.Stopped;
+      const van = {
+        sheet: 'vehicle.s8-convoy.loop',
+        cell: stopped ? 3 : Math.floor(snap.frame / 8) % 3,
+      };
+      if (this.figureSprite(-100001, van, fxToPixels(s7.x), fxToPixels(s7.z), scale)) {
+        mountKeep.add(-100001);
+        art.add('courier');
+      }
+      const gates: readonly [string, number, number][] = [
+        ['vehicle.s8-barrier.states', 0, 2],
+        ['vehicle.s8-escort.states', 1, 2],
+      ];
+      gates.forEach(([sheet, cell, done], i) => {
+        const at = s7Target(p, i);
+        const won = s7.gates[i] === S7Gate.Won;
+        const key = -100010 - i;
+        if (
+          this.figureSprite(
+            key,
+            { sheet, cell: won ? done : cell },
+            fxToPixels(at.x),
+            fxToPixels(at.z),
+            scale,
+          )
+        ) {
+          mountKeep.add(key);
+          art.add(`gate${i}`);
+        }
+      });
+    } else if (s7) {
       const pick = s7CourierCell(
         s7.state,
         snap.frame - s7.since,

@@ -25,6 +25,7 @@ import {
   S7Gate,
   s7AtControl,
   s7Setup,
+  s8Outcome,
   s7Target,
 } from '@ffp/sim';
 import { difficultyName, dt, heroName, t, type TextId } from '../text/i18n';
@@ -446,7 +447,12 @@ export class PursuitView {
         g.lineStyle(8, 0x7ddc7d, 1);
         g.strokeRect(x, px(r.top) - 60, 40, px(r.bottom) - px(r.top) + 70);
         // M39c: the cleanup convoy ends at the Exchange, not the Stage 2 greenhouse gate.
-        const finish = c.s7 ? 'm39c.ride.finish' : 'ride.finishLine';
+        // M40d: the Stage 8 Hub ends at the departure bay.
+        const finish = c.s7?.stage8
+          ? 'm40d.ride.finish'
+          : c.s7
+            ? 'm39c.ride.finish'
+            : 'ride.finishLine';
         this.words.put(x + 20, px(r.top) - 90, t(finish as TextId), 26, '#7ddc7d');
       }
     }
@@ -597,7 +603,7 @@ export class PursuitView {
       this.words.put(
         from + 20,
         px(road.top) - 40,
-        t(`m39c.gate.${gate.gate}` as TextId),
+        t((d.stage8 ? `m40d.gate.${gate.gate}` : `m39c.gate.${gate.gate}`) as TextId),
         18,
         won ? '#9be8b0' : '#ffd27a',
       );
@@ -635,13 +641,25 @@ export class PursuitView {
       this.front.fillStyle(0x5c5470, 1);
       this.front.fillRect(x - 18, z - 120, 36, 72);
     }
-    this.words.put(x, z - 190, t('m39c.ride.courier'), 18, '#ffd27a');
+    const s8 = !!d.stage8;
+    this.words.put(x, z - 190, t(s8 ? 'm40d.ride.convoy' : 'm39c.ride.courier'), 18, '#ffd27a');
     if (s.state === S7Courier.Transfer && Math.floor(frame / 8) % 2 === 0)
-      this.words.put(x, z - 214, t('m39c.ride.transfer'), 15, '#ffb347');
+      this.words.put(
+        x,
+        z - 214,
+        t(s8 ? 'm40d.ride.transfer' : 'm39c.ride.transfer'),
+        15,
+        '#ffb347',
+      );
     // HUD: the gates won and what the Exchange will be; the step-off and the hold prompts.
     const won = s.gates.filter((v) => v === S7Gate.Won).length;
     this.hudWords.put(VIEW_W / 2, 98, t('m39c.ride.gates', { n: String(won) }), 20, '#ffe7a3');
-    this.hudWords.put(VIEW_W / 2, 124, t(`m39c.ride.setup.${s7Setup(p)}` as TextId), 17, '#cfe0ff');
+    // M40d: on the Hub, what the command floor will meet (the escort result, the barrier).
+    const out = s8Outcome(p);
+    const setup = out
+      ? `m40d.ride.setup.${out.escort}${out.barrier ? '-barrier' : ''}`
+      : `m39c.ride.setup.${s7Setup(p)}`;
+    this.hudWords.put(VIEW_W / 2, 124, t(setup as TextId), 17, '#cfe0ff');
     for (const r of p.riders) {
       if (s7AtControl(p, r.slot) >= 0)
         this.words.put(px(r.x), px(r.z) - 260, t('m39c.ride.control'), 16, '#ffe7a3');

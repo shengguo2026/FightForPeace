@@ -1,29 +1,44 @@
-# Baton Interceptor (Stage 8 spec §5, §6, §13, §27.3, §27.4; M40b plan, decision 1): the M40b Combat Lab
-# stand-in. The kit id is the record's source for the cohorts' warned hostile actions
-# (`cohort-action`) and for disrupting Wenshou's approach (`robot-disrupt`). Until M40d gives the role its own
-# sheets (B3), attacks and formation rules, it fights and is drawn as the Stage 7 Witness Grabber (`art`) and is
-# named on screen as a stand-in; the game draws the Council's hollow-diamond marker over it.
-# Resolve 0: surrender and group custody (seated), counted once (`custody`); a flee to the room's
-# edge is `fled` (lesson AT6). M40b Combat Lab candidates.
+# Baton Interceptor (Stage 8 spec §8, §9, §13, §27.3, §27.4; M40d plan "The seven roles"): the Compact force in
+# plain dark navy and bone-white security workwear, faces uncovered, the stiff stand-up collar and the
+# short padded plate on the LEFT shoulder; the game draws the Council's hollow-diamond marker over it.
+# The readable core role: a short plain black rod, every move with a long tell and a clear
+# recovery pause (COUNTER 5), and two answers a hero can read: the rising rod against a hero in the
+# air and the pressed-down rod against a ground route. The kit id is the record's source for the
+# cohorts' hostile actions and disrupting Wenshou. Sheets (B3 #113 to #117): ATTACK (0 rod tap, 1
+# low flick, 2 step in, 3 palm push, 4 guard, 5 lunge), COUNTER (0 ready, rod up, 1 airborne, 2
+# landing, 3 step in low, 4 rod pressed down, 5 recovery pause), HIT, WALK, FLEE.
+# Resolve 0: surrender and group custody (HIT 3 kneeling, 4 seated, 5 led away), counted once
+# (`custody`); a flee to the room's edge is `fled` (lesson AT6). M40d Combat Lab candidates.
 id: batonint
 name: Baton Interceptor
-art: grabber
 bodyWidth: 66
 actions:
   - id: batonint-palm
-    name: Palm Push
+    name: Rod Tap
     category: standing
     input: { context: script, dir: neutral }
-    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
-    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 125, y: 150, h: 120, depth: 34 }
     damage: 30
     reaction: { kind: knockback, hitstun: 18, push: 9 }
     costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
     meter: 0
     tags: [counterable]
 
+  - id: batonint-sweep
+    name: Low Rod Flick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 125, y: 30, h: 110, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
   - id: batonint-throw
-    name: Pulling Throw
+    name: Stepping Palm Push
     category: standing
     input: { context: script, dir: neutral }
     frames: { startup: 18, active: 4, recovery: 24, blockstun: 14 }
@@ -33,18 +48,48 @@ actions:
     costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
     meter: 0
     tags: [counterable]
+    moves:
+      - { from: 4, to: 16, forward: 3 }
 
-  - id: batonint-sweep
-    name: Low Sweep
+  - id: batonint-lunge
+    name: Rod Lunge
     category: standing
     input: { context: script, dir: neutral }
-    frames: { startup: 14, active: 4, recovery: 22, blockstun: 14 }
-    hitbox: { x: 20, w: 115, y: 40, h: 110, depth: 34 }
+    frames: { startup: 22, active: 5, recovery: 26, blockstun: 16 }
+    hitbox: { x: 20, w: 165, y: 140, h: 100, depth: 34 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 10, to: 24, forward: 5 }
+
+  - id: batonint-rise
+    name: Rising Rod
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 6, recovery: 28, blockstun: 14 }
+    hitbox: { x: 0, w: 130, y: 220, h: 200, depth: 40 }
     damage: 34
-    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    reaction: { kind: knockback, hitstun: 20, push: 6 }
     costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
     meter: 0
     tags: [counterable]
+    note: 'The aerial counter: a long tell crouched with the rod up (COUNTER 0), then the rise.'
+
+  - id: batonint-press
+    name: Pressed-Down Rod
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 5, recovery: 30, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 0, h: 70, depth: 40 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+    note: 'The ground-route counter: the rod pressed down at a low route, then the recovery pause.'
 
 profile:
   role: flanker
@@ -61,3 +106,6 @@ profile:
     - { action: batonint-palm, threat: 10, cooldown: 80 }
     - { action: batonint-sweep, threat: 12, cooldown: 120, minDifficulty: medium }
     - { action: batonint-throw, threat: 16, cooldown: 170, minDifficulty: hard }
+    - { action: batonint-rise, threat: 12, cooldown: 200, minDifficulty: medium }
+    - { action: batonint-press, threat: 12, cooldown: 220, minDifficulty: hard }
+    - { action: batonint-lunge, threat: 16, cooldown: 240, minDifficulty: extreme }

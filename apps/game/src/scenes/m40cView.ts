@@ -63,7 +63,9 @@ export function m40cWarnKey(kind: number, site: string): TextId | null {
 
 /** The label of an M40c hold or its hint (PkHold 10 to 23), null for M40b holds. */
 export function m40cHoldKey(kind: 'hold' | 'hint', hold: number): TextId | null {
-  return hold >= PkHold.Secure ? (`m40c.${kind}.${hold}` as TextId) : null;
+  return hold >= PkHold.Secure && hold < PkHold.Platform
+    ? (`m40c.${kind}.${hold}` as TextId)
+    : null;
 }
 
 /** A ring on the floor and a label above an object (the M40b look). */

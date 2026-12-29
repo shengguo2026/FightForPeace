@@ -4946,3 +4946,50 @@ Commands: as for M40c above (before the merge, branch `claude/project-thread-vbo
 3. **Hold bar at the doors:** hold **J** at a locked Forum exit (*Open the Forum Doors*) and at the care wing door (*Care Must Continue*): the green bar and its label show over the door while it fills.
 4. **Care group:** in *Care Must Continue* the care group walks out through the wing's exit and leaves the room; this is intended (they are evacuated out of the wing). The groups in the other rooms stay because the Council takes them over inside the room.
 5. **Suite door:** in *Damon's Last Transaction* the suite door now stands about a head taller than Mountain, like the care wing door, and opens when you open the suite lawfully.
+
+## M40d · Stage 8 the Compact force, the Operations Yard and the Transport Hub in the Lab (0.40.3)
+
+What's new: the seven Compact roles with their own art and kits (Formation Guard, Baton Interceptor, Shield Controller, Systems Jammer, Vector Lieutenant from Extreme, the Command Anchor and Command Striker pair from Ultimate), the seven formation families with their difficulty caps (extra members wait at a reserve point and step in later), and eight more Combat Lab rooms, still in the Lab only: *The Compact Force (seven roles)*, *The Command Link*, *Formation Families and Caps*, *Break the Command Line* (three finite command platforms: formation timing, defensive positioning, reserve guidance), *Open the Transport Route* (two warned route seals, the manual override, the Hub credentials, the convoy), *Route Seals (short tells)*, *Active Escort and Barrier (Route Forced)* and *Neutral Cover (two gates won)*. Three Hub rides on the cargo bike, *Cut Off the Withdrawal*, in the Route Secured, Disrupted and Forced versions, with the three Pressure Gates.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-azxp9p
+git pull origin claude/project-thread-azxp9p
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list (the new rooms are the last eight *M40 Lab:* entries; the three *Cut Off the Withdrawal* rides are at the end of the list too). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. The interact button is the Grab button: **J** for player 1 (A on a gamepad). Every room shows the next step under its title ("Next: …").
+
+### Test steps
+
+1. **Version:** the corner shows 0.40.3.
+2. ***The Compact Force (seven roles)*, on Ultimate:** the waves bring the Formation Guard, Baton Interceptor, Shield Controller and Systems Jammer, then the Vector Lieutenant, then the Command Anchor with the Command Striker. Each has its own look (no stand-ins from Stage 7), stands at about Mountain's height and shows its own action names. The Formation Guard can draw a six-round sidearm with a *Warned Aim*. Defeated members surrender and are taken into custody once (the panel's custody count goes up by one per person, never twice).
+3. **Shield Controller:** his cover field blocks hits from the front; get round him or wait until the field is spent (he then walks off with the panel down).
+4. ***The Command Link*:** the Anchor raises his rod (*Link command*) and a line joins him to the Striker (*Link holding*); only then the Striker uses *Linked Rush*. Knock the Anchor back or make him busy and the link breaks (*Link broken*); after three links it is *spent* for good.
+5. ***Formation Families and Caps*:** try Easy and Ultimate. Easy never has more than four fighters on the floor at once, Ultimate six (co-op 6 and 8); the others wait at the reserve point and come in when someone is out. The Vector Lieutenant shows only from Extreme, the Command pair only on Ultimate.
+6. ***Break the Command Line*:** three command platforms with lamps. Each lights up (*lamps lit: pulse coming*) before it pulses, and runs out after a few pulses (*out of pulses*). Hold **J** at each platform to disable it (*disabled*); the panel counts them. Call Wenshou (as in M40b): it can help but never finishes a platform itself. Some breakables here are protected Operations and Transport Infrastructure property: breaking one counts against the record.
+7. ***Open the Transport Route*:** a Formation Guard or Systems Jammer walks to a route seal box with a red arc (*Sealing the route*). Hit him before it fills ("Stopped in time"), or hold **J** at the seal box first (*Seal box secured*). Then hold **J** at the manual override and at the Hub credentials. The convoy van drives to the right and arrives; the panel shows *Route Secured* (no seal), *Route Disrupted* (one) or *Route Forced* (two).
+8. ***Route Seals (short tells)*:** the seals start at once with short warnings; let both finish and check the panel shows *Route Forced*.
+9. ***Active Escort and Barrier (Route Forced)*:** the escort position fires only along its marked lane, after a warning (*Warned lane: guard or step out*); guard or step out of the lane. Hit it to wear its Guard down until it is *inert*. The route-pressure barrier blocks the lane; the *Alternate approach* lets you round it.
+10. ***Neutral Cover (two gates won)*:** the escort van stands disabled as neutral cover: it blocks movement but never fires.
+11. ***Cut Off the Withdrawal* (three versions):** ride the cargo bike behind the convoy van. The three gates are *Close the Departure Lane* (rolling barrier), *Disable the Escort Relay* (escort van) and *Secure the Transfer Bridge*; each can be won from the bike or on foot at its marked control. The second HUD line says what the command floor will meet (no escort, one disabled neutral-cover van, one active escort position, and with Route Forced also its barrier); winning more gates makes it milder. The finish says *Departure bay*.
+12. **Art:** the Operations Yard, the transport route and the Hub show behind the rooms; the platforms, seal boxes, convoy van, escort van and barrier stand at the right scale.
+13. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 6, 7 and 11: every hold, hint, warning, panel line, role, action and room name is translated and nothing is cut off.
+14. **Earlier content unchanged:** the M40b and M40c rooms and Stage 7 (including its cleanup convoy ride) play as before.

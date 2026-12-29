@@ -1687,3 +1687,186 @@ corridors:
             need: 120,
           }
     waves: []
+
+  # M40d (Stage 8 §9, Encounter 9): Cut Off the Withdrawal, the evacuated Transport Hub on the
+  # Council cargo bike (one per hero, finite Stability, safe and voluntary dismount, an equal on-foot
+  # path). The Compact convoy rides ahead to the departure bay (its arrival is fixed); the three
+  # Pressure Gates can only improve the Yard's inherited route state (0 completed seals here).
+  - id: pursuit-s8
+    name: Cut Off the Withdrawal
+    goal: Close the departure lane, disable the escort relay and secure the transfer bridge
+    mount: cargo-bike
+    start: 300
+    finish: 26000
+    length: 26800
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 5600, top: 640, bottom: 980 }
+      - { at: 6400, top: 680, bottom: 960 }
+      - { at: 11600, top: 680, bottom: 960 }
+      - { at: 12400, top: 640, bottom: 980 }
+      - { at: 18000, top: 640, bottom: 980 }
+      - { at: 18800, top: 660, bottom: 960 }
+      - { at: 26800, top: 660, bottom: 960 }
+    obstacles:
+      - { at: 2600, z: 880, kind: barrier }
+      - { at: 9800, z: 740, kind: barrier }
+      - { at: 16800, z: 900, kind: barrier }
+      - { at: 24200, z: 760, kind: barrier }
+    equipment: []
+    checkpoints: [9000, 18000]
+    s7:
+      courier: { lead: 700, lane: 1 }
+      dismount: 40
+      stage8: { seals: 0 }
+      gates:
+        - {
+            id: gate.close-the-departure-lane,
+            from: 3800,
+            to: 7000,
+            lane: 2,
+            target: 6000,
+            control: 5400,
+            need: 120,
+          }
+        - {
+            id: gate.disable-the-escort-relay,
+            from: 11800,
+            to: 15000,
+            lane: 0,
+            target: 14000,
+            control: 13400,
+            need: 120,
+          }
+        - {
+            id: gate.secure-the-transfer-bridge,
+            from: 19400,
+            to: 22600,
+            lane: 1,
+            target: 21600,
+            control: 21000,
+            need: 120,
+          }
+    waves: []
+
+  # M40d (Stage 8 §9, Encounter 9): Cut Off the Withdrawal, the evacuated Transport Hub on the
+  # Council cargo bike (one per hero, finite Stability, safe and voluntary dismount, an equal on-foot
+  # path). The Compact convoy rides ahead to the departure bay (its arrival is fixed); the three
+  # Pressure Gates can only improve the Yard's inherited route state (1 completed seals here).
+  - id: pursuit-s8-disrupted
+    name: Cut Off the Withdrawal (Route Disrupted)
+    goal: Close the departure lane, disable the escort relay and secure the transfer bridge
+    mount: cargo-bike
+    start: 300
+    finish: 26000
+    length: 26800
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 5600, top: 640, bottom: 980 }
+      - { at: 6400, top: 680, bottom: 960 }
+      - { at: 11600, top: 680, bottom: 960 }
+      - { at: 12400, top: 640, bottom: 980 }
+      - { at: 18000, top: 640, bottom: 980 }
+      - { at: 18800, top: 660, bottom: 960 }
+      - { at: 26800, top: 660, bottom: 960 }
+    obstacles:
+      - { at: 2600, z: 880, kind: barrier }
+      - { at: 9800, z: 740, kind: barrier }
+      - { at: 16800, z: 900, kind: barrier }
+      - { at: 24200, z: 760, kind: barrier }
+    equipment: []
+    checkpoints: [9000, 18000]
+    s7:
+      courier: { lead: 700, lane: 1 }
+      dismount: 40
+      stage8: { seals: 1 }
+      gates:
+        - {
+            id: gate.close-the-departure-lane,
+            from: 3800,
+            to: 7000,
+            lane: 2,
+            target: 6000,
+            control: 5400,
+            need: 120,
+          }
+        - {
+            id: gate.disable-the-escort-relay,
+            from: 11800,
+            to: 15000,
+            lane: 0,
+            target: 14000,
+            control: 13400,
+            need: 120,
+          }
+        - {
+            id: gate.secure-the-transfer-bridge,
+            from: 19400,
+            to: 22600,
+            lane: 1,
+            target: 21600,
+            control: 21000,
+            need: 120,
+          }
+    waves: []
+
+  # M40d (Stage 8 §9, Encounter 9): Cut Off the Withdrawal, the evacuated Transport Hub on the
+  # Council cargo bike (one per hero, finite Stability, safe and voluntary dismount, an equal on-foot
+  # path). The Compact convoy rides ahead to the departure bay (its arrival is fixed); the three
+  # Pressure Gates can only improve the Yard's inherited route state (2 completed seals here).
+  - id: pursuit-s8-forced
+    name: Cut Off the Withdrawal (Route Forced)
+    goal: Close the departure lane, disable the escort relay and secure the transfer bridge
+    mount: cargo-bike
+    start: 300
+    finish: 26000
+    length: 26800
+    road:
+      - { at: 0, top: 640, bottom: 980 }
+      - { at: 5600, top: 640, bottom: 980 }
+      - { at: 6400, top: 680, bottom: 960 }
+      - { at: 11600, top: 680, bottom: 960 }
+      - { at: 12400, top: 640, bottom: 980 }
+      - { at: 18000, top: 640, bottom: 980 }
+      - { at: 18800, top: 660, bottom: 960 }
+      - { at: 26800, top: 660, bottom: 960 }
+    obstacles:
+      - { at: 2600, z: 880, kind: barrier }
+      - { at: 9800, z: 740, kind: barrier }
+      - { at: 16800, z: 900, kind: barrier }
+      - { at: 24200, z: 760, kind: barrier }
+    equipment: []
+    checkpoints: [9000, 18000]
+    s7:
+      courier: { lead: 700, lane: 1 }
+      dismount: 40
+      stage8: { seals: 2 }
+      gates:
+        - {
+            id: gate.close-the-departure-lane,
+            from: 3800,
+            to: 7000,
+            lane: 2,
+            target: 6000,
+            control: 5400,
+            need: 120,
+          }
+        - {
+            id: gate.disable-the-escort-relay,
+            from: 11800,
+            to: 15000,
+            lane: 0,
+            target: 14000,
+            control: 13400,
+            need: 120,
+          }
+        - {
+            id: gate.secure-the-transfer-bridge,
+            from: 19400,
+            to: 22600,
+            lane: 1,
+            target: 21600,
+            control: 21000,
+            need: 120,
+          }
+    waves: []

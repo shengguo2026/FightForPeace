@@ -7,6 +7,7 @@ import { difficultyOf, livingHeroes, profileOf } from './data';
 import { isBoss } from './boss';
 import { crewVerdict } from '../shared/m36crew';
 import { vsVerdict } from '../shared/m37c';
+import { pkVerdict } from '../shared/m40d';
 
 /**
  * Shared Threat Budget with Tactical Roles (F&D §8, spec §12.2, Appendix D.4–D.5). Every
@@ -145,6 +146,12 @@ export function judge(
   // M39c (Stage 7 §10): the formation cap's reserves and the ranged aims (solo one, co-op two).
   if (world.m39?.c) {
     const why = m39Verdict(world, e, target, (flags & Threat.Aim) !== 0);
+    if (why === 'reserve') return Verdict.Reserve;
+    if (why === 'aim') return Verdict.Aims;
+  }
+  // M40d (Stage 8 §13): the Compact force's caps (reserves) and the ranged aims.
+  if (world.m40?.d) {
+    const why = pkVerdict(world, e, target, (flags & Threat.Aim) !== 0);
     if (why === 'reserve') return Verdict.Reserve;
     if (why === 'aim') return Verdict.Aims;
   }

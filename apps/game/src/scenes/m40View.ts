@@ -12,6 +12,7 @@ import {
   PkCohortState,
   PkHold,
   PkJob,
+  LinkPhase,
   PkRobotState,
   PkWenshouMode,
   SecurityMode,
@@ -23,7 +24,7 @@ import {
   pkHoldNeed,
   pkPropertyBand,
 } from '@ffp/sim';
-import type { AssetRegistry, M39PoseView } from '@ffp/platform';
+import { type AssetRegistry, type M39PoseView, PK_CHANNEL_JOB } from '@ffp/platform';
 import { t, type TextId } from '../text/i18n';
 import { audio } from '../media/audio';
 import { m40Sounds } from './m40Sounds';
@@ -38,6 +39,7 @@ import {
   m40cPanel,
   m40cWarnKey,
 } from './m40cView';
+import { drawM40d, m40dEventKey, m40dHoldKey, m40dNext, m40dPanel, m40dWarnKey } from './m40dView';
 
 const px = fxToPixels;
 /** Playtest M40b (Guo 2026-12-29: "the door is too small"): doors stand a head above the
@@ -77,6 +79,15 @@ export interface M40Snapshot {
   marked: boolean;
   /** M40c: Damon's warned action now (its index, share done 0 to 1), or null. */
   damon: { act: number; share: number } | null;
+  /** M40d: the Command pairs' links (the two members' feet in pixels, the LinkPhase). */
+  pairs: readonly {
+    anchor: number;
+    ax: number;
+    az: number;
+    bx: number;
+    bz: number;
+    phase: number;
+  }[];
 }
 
 /**
@@ -113,9 +124,16 @@ const COHORT_ART: readonly {
 const ART_JOB: Record<string, number> = { suppressor: 1, grabber: 3, disabler: 4 };
 export function m40PoseView(m: M40Snapshot): M39PoseView {
   const jobs = new Map<number, { kind: number; working: boolean; share: number }>();
+  // M40d: the Compact force works its own CHANNEL sheet (Wenshou's suppression stays a stand).
   for (const [id, j] of m.jobs)
-    jobs.set(id, { kind: ART_JOB[j.art] ?? 0, working: j.working && !j.paused, share: j.share });
-  return { jobs, empty: new Set() };
+    jobs.set(id, {
+      kind: ART_JOB[j.art] ?? (j.kind === PkJob.Suppress ? 0 : PK_CHANNEL_JOB),
+      working: j.working && !j.paused,
+      share: j.share,
+    });
+  const links = new Map<number, number>();
+  for (const l of m.pairs) links.set(l.anchor, l.phase === LinkPhase.Rest ? 3 : l.phase);
+  return { jobs, empty: new Set(), links };
 }
 
 /** VEH-S7-ROBOT-ACTIONS draws Wenshou further left than the drive sheet (M39b). */
@@ -131,7 +149,7 @@ const GUARD_CELL: Record<number, number> = {
 
 /** The label of a hold or its hint (PkHold 1 to 9). */
 const holdKey = (kind: 'hold' | 'hint', hold: number) =>
-  m40cHoldKey(kind, hold) ?? (`m40b.${kind}.${hold}` as TextId);
+  m40dHoldKey(kind, hold) ?? m40cHoldKey(kind, hold) ?? (`m40b.${kind}.${hold}` as TextId);
 
 /**
  * M40b: *Fight for Peace* on screen. The order stand and the exits (PROP-S8-ATRIUM doors), Forum
@@ -446,6 +464,8 @@ export class M40View {
     if (v.care && s.care) this.care(m, frame, put);
     // --- M40c: the records, the Data Spine, the vault, Damon's suite ---------------------------
     if (s.c) drawM40c(this.pen(put), m, frame);
+    // --- M40d: the command platforms, the route, the link, the escort and the barrier ---------
+    if (s.d) drawM40d(this.pen(put), m, frame);
     // --- what still holds the room, and where (lesson AP5) -----------------------------------
     this.todo(m, bodies, frame);
     // --- Wenshou ---------------------------------------------------------------------------
@@ -473,6 +493,7 @@ export class M40View {
       const z = px(f.z);
       const pct = j.working ? ` ${Math.round(j.share * 100)}%` : '';
       const key =
+        m40dWarnKey(j.kind) ??
         m40cWarnKey(j.kind, j.site) ??
         (j.kind === PkJob.Action ? `m40b.warn.${j.site}` : `m40b.warn.${j.kind}`);
       const text = j.paused ? t('m40b.warn.paused') : `${t(key as TextId)}${pct}`;
@@ -774,6 +795,7 @@ export class M40View {
       }
     }
     m40cPanel(m, line);
+    m40dPanel(m, line);
     line(t('m40b.hud.conduct'), '#cfe0ff');
     line(
       `${t('m40b.hud.custody')}: ${r.custody} · ${t('m40b.hud.fled')}: ${r.fled}`,
@@ -816,7 +838,7 @@ function eventKey(s: M40State): TextId | null {
     case M40Event.Care:
       return l.a < 0 ? 'm40b.event.declined' : 'm40b.event.care';
     default:
-      return m40cEventKey(s);
+      return m40cEventKey(s) ?? m40dEventKey(s);
   }
 }
 
@@ -885,6 +907,8 @@ export function m40Next(m: M40Snapshot, bodies: readonly Fighter[]): M40Step | n
   }
   const c = m40cNext(m, bodies);
   if (c) return c;
+  const d = m40dNext(m);
+  if (d) return d;
   const f = fighting[0];
   if (f) return { text: t('m40b.next.fight'), x: px(f.x), z: px(f.z) };
   return null;
