@@ -290,3 +290,8 @@ export function m40dNext(m: M40Snapshot): M40Step | null {
   }
   return null;
 }
+
+/** M40d: the Operations and Transport Infrastructure ledger's panel name (or null). */
+export function m40dLedgerName(id: string): string | null {
+  return id === 'property.operations-transport' ? t('m40d.hud.operations-transport') : null;
+}

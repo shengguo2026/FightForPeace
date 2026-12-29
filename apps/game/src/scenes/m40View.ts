@@ -39,7 +39,15 @@ import {
   m40cPanel,
   m40cWarnKey,
 } from './m40cView';
-import { drawM40d, m40dEventKey, m40dHoldKey, m40dNext, m40dPanel, m40dWarnKey } from './m40dView';
+import {
+  drawM40d,
+  m40dEventKey,
+  m40dHoldKey,
+  m40dLedgerName,
+  m40dNext,
+  m40dPanel,
+  m40dWarnKey,
+} from './m40dView';
 
 const px = fxToPixels;
 /** Playtest M40b (Guo 2026-12-29: "the door is too small"): doors stand a head above the
@@ -786,7 +794,9 @@ export class M40View {
         const name =
           PK_DATA.property[l] === 'property.public-services'
             ? t('m40b.hud.services')
-            : (m40cLedgerName(PK_DATA.property[l]!) ?? PK_DATA.property[l]!);
+            : (m40cLedgerName(PK_DATA.property[l]!) ??
+              m40dLedgerName(PK_DATA.property[l]!) ??
+              PK_DATA.property[l]!);
         line(
           `${name}: ${t(`m40b.band.${band}` as TextId)} (${n})`,
           band > 0 ? '#ffd27a' : '#d8d8d8',
