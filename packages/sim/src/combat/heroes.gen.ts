@@ -4,8 +4,8 @@
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
 // packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml,
-// packages/data/missions/vanishingsurvey.yaml, packages/data/missions/roadbetween.yaml and
-// packages/data/missions/hiddenledger.yaml.
+// packages/data/missions/vanishingsurvey.yaml, packages/data/missions/roadbetween.yaml,
+// packages/data/missions/hiddenledger.yaml and packages/data/missions/intervention.yaml.
 // Do not edit by hand:
 // change the YAML and run `pnpm gen:heroes`.
 import type {
@@ -16,6 +16,7 @@ import type {
   GreenhouseDef,
   HeroDef,
   HiddenLedgerDef,
+  InterventionDef,
   MedicineRoadDef,
   MissionsDef,
   MountedDef,
@@ -173383,6 +173384,120 @@ export const STAGE_DATA: readonly StageDef[] = [
     ]
   },
   {
+    "id": "stage8",
+    "name": "Fight for Peace",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "mountain",
+      "river",
+      "wind",
+      "fire",
+      "kael"
+    ],
+    "guests": [],
+    "timePar": [
+      3000,
+      3480,
+      4080
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "civilian",
+          "measure": "civilian",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "archive",
+          "measure": "archive",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "apprehension",
+          "measure": "apprehension",
+          "weight": 20,
+          "allowance": 3
+        },
+        {
+          "id": "combat",
+          "measure": "combat",
+          "weight": 15,
+          "allowance": 3
+        },
+        {
+          "id": "property",
+          "measure": "property",
+          "weight": 10,
+          "allowance": 3
+        },
+        {
+          "id": "efficiency",
+          "measure": "efficiency",
+          "weight": 5,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": []
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 2500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [],
+    "epilogue": [],
+    "status": "planned"
+  },
+  {
     "id": "stage7",
     "name": "The Hidden Ledger",
     "continues": [
@@ -181902,6 +182017,22 @@ export const PROGRESSION_DATA: ProgressionDef = {
         "menuBg": "menu-bg-s7",
         "music": {
           "cue": "mus.stage7.converging-testimony",
+          "state": "title"
+        }
+      }
+    },
+    {
+      "id": "stage8",
+      "content": "story.stage8.fight-for-peace",
+      "opens": "stage7",
+      "whatsNew": [],
+      "status": "planned",
+      "titleScreen": {
+        "clip": "cine.stage8.title-loop",
+        "still": "story.stage8.title-loop",
+        "menuBg": "menu-bg-s8",
+        "music": {
+          "cue": "mus.stage8.mandate",
           "state": "title"
         }
       }
@@ -193163,6 +193294,394 @@ export const HIDDEN_LEDGER_DATA: HiddenLedgerDef | null = {
         "id": "purge",
         "fact": "purge",
         "min": 2,
+        "rank": "A"
+      }
+    ],
+    "branchPoints": 5
+  }
+};
+
+export const INTERVENTION_DATA: InterventionDef | null = {
+  "links": [
+    "staging",
+    "atrium",
+    "services",
+    "spine",
+    "yard",
+    "hub",
+    "command"
+  ],
+  "cohorts": [
+    {
+      "id": "cohort.public",
+      "actions": [
+        "pylon-1",
+        "pylon-2",
+        "pylon-3"
+      ]
+    },
+    {
+      "id": "cohort.employee",
+      "actions": [
+        "isolation-lock",
+        "emergency-re-seal"
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "id": "archive.physical-record",
+      "sources": [
+        "formguard",
+        "sysjammer"
+      ]
+    },
+    {
+      "id": "archive.backup-set",
+      "sources": [
+        "sysjammer"
+      ]
+    },
+    {
+      "id": "archive.transmission-index",
+      "sources": [
+        "sysjammer",
+        "damon"
+      ]
+    }
+  ],
+  "custody": [
+    {
+      "id": "damon-key-transfer",
+      "source": "damon"
+    },
+    {
+      "id": "han-record-1",
+      "source": "han"
+    },
+    {
+      "id": "han-record-2",
+      "source": "han"
+    }
+  ],
+  "seals": [
+    "seal.stage8.route-1",
+    "seal.stage8.route-2"
+  ],
+  "gates": [
+    "gate.close-the-departure-lane",
+    "gate.disable-the-escort-relay",
+    "gate.secure-the-transfer-bridge"
+  ],
+  "property": [
+    "property.public-services",
+    "property.archive-data",
+    "property.operations-transport",
+    "property.command-custody"
+  ],
+  "robot": [
+    {
+      "id": "robot.stage8.atrium",
+      "encounter": "hold-the-public-atrium",
+      "effects": [
+        "cover",
+        "interference",
+        "guidance",
+        "relay"
+      ]
+    },
+    {
+      "id": "robot.stage8.corridor",
+      "encounter": "protect-the-support-corridor",
+      "effects": [
+        "cover",
+        "interference",
+        "guidance",
+        "relay"
+      ]
+    },
+    {
+      "id": "robot.stage8.spine",
+      "encounter": "hold-the-data-spine",
+      "effects": [
+        "cover",
+        "interference",
+        "guidance",
+        "relay"
+      ]
+    },
+    {
+      "id": "robot.stage8.yard",
+      "encounter": "break-the-command-line",
+      "effects": [
+        "cover",
+        "interference",
+        "guidance",
+        "relay"
+      ]
+    },
+    {
+      "id": "robot.stage8.command",
+      "encounter": "secure-the-command-floor",
+      "effects": [
+        "cover",
+        "interference",
+        "guidance",
+        "relay"
+      ]
+    },
+    {
+      "id": "robot.stage8.rhea",
+      "encounter": "rhea-calder",
+      "effects": [
+        "cover",
+        "relay"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "branch.stage8.care-must-continue",
+      "steps": [
+        "access",
+        "cleared",
+        "care-zones",
+        "evacuation",
+        "rejoined"
+      ]
+    },
+    {
+      "id": "branch.stage8.accounts-for-every-victim",
+      "steps": [
+        "dual-authorization",
+        "cleared",
+        "victim-index",
+        "asset-records",
+        "custody",
+        "rejoined"
+      ]
+    }
+  ],
+  "leaders": [
+    "damon",
+    "rhea",
+    "han"
+  ],
+  "wearables": [
+    "command-bracer",
+    "shoulder-deflector",
+    "leg-stabilizer"
+  ],
+  "answers": [
+    "cross-axis-palm",
+    "directive-arc",
+    "final-vector-strike"
+  ],
+  "authority": {
+    "routes-open": [
+      "hero"
+    ],
+    "evacuate": [
+      "hero",
+      "canon"
+    ],
+    "council-safe": [
+      "canon"
+    ],
+    "cohort-action": [
+      "formguard",
+      "batonint",
+      "sysjammer"
+    ],
+    "token-spend": [
+      "formguard",
+      "sysjammer",
+      "damon"
+    ],
+    "custody-entry": [
+      "damon",
+      "han"
+    ],
+    "suite-seal": [
+      "damon"
+    ],
+    "seal": [
+      "formguard",
+      "batonint",
+      "shieldctl",
+      "sysjammer",
+      "vectorlt",
+      "cmdanchor",
+      "cmdstriker"
+    ],
+    "gate": [
+      "hero"
+    ],
+    "property": [
+      "hero"
+    ],
+    "robot-request": [
+      "hero"
+    ],
+    "robot-disrupt": [
+      "formguard",
+      "batonint",
+      "shieldctl",
+      "sysjammer",
+      "vectorlt",
+      "cmdanchor",
+      "cmdstriker",
+      "rhea"
+    ],
+    "robot-activate": [
+      "canon"
+    ],
+    "robot-end": [
+      "canon"
+    ],
+    "robot-suppress": [
+      "sysjammer",
+      "rhea"
+    ],
+    "branch-step": [
+      "hero",
+      "canon"
+    ],
+    "branch-skip": [
+      "hero"
+    ],
+    "capture": [
+      "hero",
+      "canon"
+    ],
+    "wearable-break": [
+      "hero"
+    ],
+    "baton-removed": [
+      "canon"
+    ],
+    "answer": [
+      "hero"
+    ],
+    "disarm": [
+      "rhea"
+    ],
+    "custody": [
+      "hero"
+    ],
+    "fled": [
+      "canon"
+    ]
+  },
+  "grade": {
+    "ranks": [
+      90,
+      75,
+      60
+    ],
+    "categories": [
+      {
+        "id": "civilian",
+        "weight": 25
+      },
+      {
+        "id": "archive",
+        "weight": 25
+      },
+      {
+        "id": "apprehension",
+        "weight": 20
+      },
+      {
+        "id": "combat",
+        "weight": 15
+      },
+      {
+        "id": "property",
+        "weight": 10
+      },
+      {
+        "id": "efficiency",
+        "weight": 5
+      }
+    ],
+    "cohort": [
+      12,
+      8,
+      4
+    ],
+    "allSecure": 1,
+    "archive": [
+      25,
+      17,
+      9
+    ],
+    "custody": {
+      "base": 20,
+      "entry": 2,
+      "floor": 14
+    },
+    "combat": {
+      "custody": 8,
+      "fled": 2,
+      "mastery": 7
+    },
+    "property": [
+      100,
+      50,
+      0
+    ],
+    "propertyBands": {
+      "disturbed": 1,
+      "damaged": 3
+    },
+    "timePar": [
+      3000,
+      3480,
+      4080
+    ],
+    "incident": 1,
+    "caps": [
+      {
+        "id": "delayed",
+        "fact": "delayed",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "assisted",
+        "fact": "assisted",
+        "min": 1,
+        "rank": "B"
+      },
+      {
+        "id": "reconstructed",
+        "fact": "tokens",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "essential",
+        "fact": "tokens",
+        "min": 2,
+        "rank": "B"
+      },
+      {
+        "id": "damaged",
+        "fact": "damaged",
+        "min": 1,
+        "rank": "A"
+      },
+      {
+        "id": "damaged-two",
+        "fact": "damaged",
+        "min": 2,
+        "rank": "B"
+      },
+      {
+        "id": "custody",
+        "fact": "custody",
+        "min": 1,
         "rank": "A"
       }
     ],

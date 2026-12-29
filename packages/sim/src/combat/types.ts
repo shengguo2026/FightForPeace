@@ -1648,7 +1648,9 @@ export interface GradeCategoryDef {
     // M39a (Stage 7 §16): Evidence, Witnesses, Property (M39e measures them on the record).
     | 'evidence'
     | 'witnesses'
-    | 'property';
+    | 'property'
+    // M40a (Stage 8 §18): Archive (M40f measures it on the Intervention record).
+    | 'archive';
   weight: number;
   /** continues: points reach zero at this many continues used. */
   allowance: number;
@@ -2680,6 +2682,50 @@ export interface HiddenLedgerDef {
     propertyBands: { disturbed: number; damaged: number };
     timePar: readonly number[];
     nodeIncident: number;
+    caps: readonly { id: string; fact: string; min: number; rank: string }[];
+    branchPoints: number;
+  };
+}
+
+/** M40a (Stage 8 spec §3–§19, §27): the Intervention record's ids, authority and grade numbers. */
+export interface InterventionDef {
+  links: readonly string[];
+  /** The two mandatory cohorts with their once-only hostile actions. */
+  cohorts: readonly { id: string; actions: readonly string[] }[];
+  /** The three archive tokens with the kits that may spend each (the Transmission Index last). */
+  tokens: readonly { id: string; sources: readonly string[] }[];
+  /** The Custody Incident Ledger's three entries, each with its leader. */
+  custody: readonly { id: string; source: string }[];
+  seals: readonly string[];
+  gates: readonly string[];
+  property: readonly string[];
+  robot: readonly {
+    id: string;
+    encounter: string;
+    effects: readonly ('cover' | 'interference' | 'guidance' | 'relay')[];
+  }[];
+  /** Each branch's authored steps after Accepted; the last is `rejoined`. */
+  branches: readonly { id: string; steps: readonly string[] }[];
+  /** The leaders in custody order (Damon, Rhea, Han). */
+  leaders: readonly string[];
+  wearables: readonly string[];
+  answers: readonly string[];
+  authority: Readonly<Record<string, readonly string[]>>;
+  grade: {
+    ranks: readonly number[];
+    categories: readonly { id: string; weight: number }[];
+    /** Points per cohort by condition (Secure, Delayed, Emergency Assisted). */
+    cohort: readonly number[];
+    allSecure: number;
+    /** Points by Archive condition (Complete, Reconstructed, Essential Set). */
+    archive: readonly number[];
+    custody: { base: number; entry: number; floor: number };
+    combat: { custody: number; fled: number; mastery: number };
+    /** A property ledger's share (Protected, Disturbed, Damaged). */
+    property: readonly number[];
+    propertyBands: { disturbed: number; damaged: number };
+    timePar: readonly number[];
+    incident: number;
     caps: readonly { id: string; fact: string; min: number; rank: string }[];
     branchPoints: number;
   };

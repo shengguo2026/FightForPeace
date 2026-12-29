@@ -1763,6 +1763,9 @@ function measure(
     case 'witnesses':
     case 'property':
       return stage7Measure(c.measure, run) ?? { pct: 0, value: '-' };
+    // --- M40a (Stage 8 §18): the stage is planned; M40f measures the Intervention record ---
+    case 'archive':
+      return { pct: 0, value: '-' };
   }
 }
 
