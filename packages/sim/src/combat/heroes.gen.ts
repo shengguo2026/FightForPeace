@@ -174382,11 +174382,11 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "convoy": {
           "from": {
             "x": 300,
-            "z": 600
+            "z": 640
           },
           "to": {
             "x": 5000,
-            "z": 600
+            "z": 640
           },
           "start": 600,
           "speed": 2
@@ -174484,11 +174484,11 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         "convoy": {
           "from": {
             "x": 300,
-            "z": 600
+            "z": 640
           },
           "to": {
             "x": 4600,
-            "z": 600
+            "z": 640
           },
           "start": 0,
           "speed": 4

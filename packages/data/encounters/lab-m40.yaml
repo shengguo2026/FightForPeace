@@ -668,7 +668,7 @@ arenas:
           - { x: 3000, z: 660, tell: 600, start: 600 }
         override: { x: 3900, z: 660 }
         credentials: { x: 4500, z: 660 }
-        convoy: { from: { x: 300, z: 600 }, to: { x: 5000, z: 600 }, start: 600, speed: 2 }
+        convoy: { from: { x: 300, z: 640 }, to: { x: 5000, z: 640 }, start: 600, speed: 2 }
       property:
         - { cluster: 1, ledger: property.operations-transport }
       exempt: [10]
@@ -719,7 +719,7 @@ arenas:
           - { x: 2600, z: 660, tell: 120, start: 0 }
         override: { x: 3600, z: 660 }
         credentials: { x: 4200, z: 660 }
-        convoy: { from: { x: 300, z: 600 }, to: { x: 4600, z: 600 }, start: 0, speed: 4 }
+        convoy: { from: { x: 300, z: 640 }, to: { x: 4600, z: 640 }, start: 0, speed: 4 }
     waves:
       - enemies:
           - { kit: formguard, x: 2000, z: 800 }

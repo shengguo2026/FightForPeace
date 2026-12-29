@@ -413,6 +413,9 @@ export function m40Collide(world: World): void {
   const solidsC = [...m40cSolids(v), ...m40dSolids(v)];
   for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
     if (f.id === PK_WENSHOU_COVER_ID || f.y > 0) continue;
+    // Guo 2026-12-29 (M40d playtest: "the flee of the enemies are blocked by the devices"): a
+    // fleeing member slips past the room's devices, doors, vehicles and Wenshou on his way out.
+    if (f.state === MoveState.Flee) continue;
     for (const [x, front, hw] of walls) wallFrom(world, f, fx(x), front, hw);
     for (const a of v.assets)
       if (a.z > back) pushFrom(f, fx(a.x), fx(a.z), ASSET_HALF_W, ASSET_HALF_D);

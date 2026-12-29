@@ -120,6 +120,48 @@ def import_backdrops(base: Path, assets: dict) -> list[str]:
     return missing
 
 
+def ground_objects(assets: dict) -> None:
+    """Guo 2026-12-29 ("the building, the bus are located in the sky"): every free-standing object
+    of the new mid layers stands on the layer's ground line. Objects are runs of columns with
+    alpha, split by gaps of at least 6 clear columns; each is moved down so its lowest opaque row
+    meets the lowest row of the layer. Idempotent (a grounded layer stays as it is)."""
+    import numpy as np
+
+    for place in PLACES:
+        key = f"bg.stage8.{place}.mid"
+        path = ROOT / "apps/game/public" / assets[key]["url"]
+        img = Image.open(path).convert("RGBA")
+        a = np.array(img)
+        alpha = a[:, :, 3] > 40
+        cols = alpha.any(0)
+        ground = int(np.where(alpha.any(1))[0].max())
+        out = np.zeros_like(a)
+        x = 0
+        w = a.shape[1]
+        while x < w:
+            if not cols[x]:
+                x += 1
+                continue
+            end = x
+            gap = 0
+            while end < w and gap < 6:
+                gap = 0 if cols[end] else gap + 1
+                end += 1
+            end -= gap
+            rows = np.where(alpha[:, x:end].any(1))[0]
+            dy = ground - int(rows.max())
+            out[dy:, x:end] = a[: a.shape[0] - dy, x:end] if dy > 0 else a[:, x:end]
+            x = end
+        Image.fromarray(out).save(path, "WEBP", quality=90, alpha_quality=85, method=6, exact=True)
+        rows = np.where(out[:, :, 3].max(1) > 20)[0]
+        assets[key]["layer"]["top"] = int(rows.min())
+        prov_ = assets[key].setdefault("provenance", {})
+        note = "objects moved down onto the ground line by Claude (ground_objects)"
+        if note not in prov_.get("edits", ""):
+            prov_["edits"] = f"{prov_['edits']}; {note}" if prov_.get("edits") else note
+        print(f"{key}: objects grounded at row {ground}")
+
+
 def sheet_names() -> list[str]:
     roles = [name_of(f"enemy.{k}.sheet.{s.lower()}") for k, (_, _, ss) in ROLES.items() for s in ss]
     return (
@@ -209,6 +251,9 @@ def main() -> None:
     roles = [f"enemy.{k}.sheet.{s.lower()}" for k, (_, _, ss) in ROLES.items() for s in ss]
     layers = [f"bg.stage8.{p}.{l}" for p in PLACES for l in ("mid", "fg")]
     defringe_all(roles + [k for k, _ in VEHICLES] + layers)
+    grounded = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    ground_objects(grounded["assets"])
+    MANIFEST.write_text(json.dumps(grounded, indent=1) + "\n", encoding="utf-8")
     subprocess.run(["npx", "prettier", "--write", str(MANIFEST)], cwd=ROOT, check=False, shell=sys.platform == "win32")
     final = json.loads(MANIFEST.read_text(encoding="utf-8"))["assets"]
     heads(final)

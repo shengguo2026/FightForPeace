@@ -4993,3 +4993,13 @@ Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list 
 12. **Art:** the Operations Yard, the transport route and the Hub show behind the rooms; the platforms, seal boxes, convoy van, escort van and barrier stand at the right scale.
 13. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 6, 7 and 11: every hold, hint, warning, panel line, role, action and room name is translated and nothing is cut off.
 14. **Earlier content unchanged:** the M40b and M40c rooms and Stage 7 (including its cleanup convoy ride) play as before.
+
+### M40d re-test after Guo's playtest (2026-12-29)
+
+Commands: as for M40d above (before the merge, branch `claude/project-thread-azxp9p`; after it, `main`).
+
+1. **Command Anchor walk:** in *The Compact Force (seven roles)* on Ultimate, the Command Anchor walks with alternating legs, also after her link is broken or spent; the link poses show only while she stands.
+2. **Convoy on the ground:** in *Open the Transport Route* the convoy van drives along the back of the floor with its wheels on the ground, not in the air.
+3. **Fleeing past devices:** in every new M40 room (and the M40b and M40c rooms), a fleeing member runs past seal boxes, platforms, consoles, doors and the escort van instead of getting stuck at them.
+4. **The escort's shot:** in *Active Escort and Barrier*, stand in the red lane: after the warning you hear a shot and see a flash at the escort van and a yellow tracer along the whole lane; only then the hero is knocked down. Guard or step out of the lane to avoid it.
+5. **Backdrop on the ground:** in the Hub rooms the bus, the platform, the booth and the tower stand on the ground line; in the Yard and on the route the containers, lamps, gate and van do too.

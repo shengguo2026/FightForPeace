@@ -3063,7 +3063,8 @@ export class SpritePicker {
     // M40d: the Command Anchor's link: the command (LINK 1), holding it lit (2, now and then
     // her hand at the beacon, 0), the beacon dark after a break (3) or spent (4).
     const link = art === 'cmdanchor' ? this.m39?.links?.get(f.id) : undefined;
-    if (link !== undefined && (f.state === MoveState.Idle || f.state === MoveState.Walk)) {
+    // Guo 2026-12-29: she walks with her legs (WALK), the link shown only when she stands.
+    if (link !== undefined && f.state === MoveState.Idle) {
       if (link === 1) return s('link', 1);
       if (link === 2) return s('link', Math.floor(frame / 90) % 3 === 0 ? 0 : 2);
       if (link === 3) return s('link', 4);

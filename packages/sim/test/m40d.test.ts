@@ -418,6 +418,20 @@ function autopilot(w: World, strike: (g: number) => boolean, foot = false): void
   }
 }
 
+describe('Fleeing past the devices (Guo 2026-12-29)', () => {
+  test('a fleeing member slips past a route seal box on his way out', () => {
+    const w = lab('lab-m40-route');
+    until(w, () => w.bodies.some((b) => b.team === 'enemy'), 600);
+    const f = w.bodies.find((b) => b.team === 'enemy')!;
+    // Right of the first seal box (x 1800, z 660), the left edge the nearer one.
+    put(w, 0, 4800, 900);
+    f.x = fx(1900);
+    f.z = fx(660);
+    enter(f, MoveState.Flee, 0);
+    until(w, () => f.x < fx(1600) || !w.bodies.includes(f), 600);
+  });
+});
+
 describe('Cut Off the Withdrawal (§9): the Hub on the cargo bike', () => {
   test('three corridors, one per Yard state, the Stage 8 gates in order', () => {
     for (const [id, seals] of [

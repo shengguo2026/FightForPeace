@@ -4814,14 +4814,14 @@
       "layer": {
         "w": 1536,
         "h": 1024,
-        "top": 163,
+        "top": 243,
         "bottom": 667,
         "tiled": false
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-HUB-MID.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); objects moved down onto the ground line by Claude (ground_objects)"
       }
     },
     "bg.stage8.records.far": {
@@ -4930,14 +4930,14 @@
       "layer": {
         "w": 1536,
         "h": 1024,
-        "top": 400,
+        "top": 409,
         "bottom": 667,
         "tiled": false
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-ROUTE-MID.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); objects moved down onto the ground line by Claude (ground_objects)"
       }
     },
     "bg.stage8.services.far": {
@@ -5227,7 +5227,7 @@
       "provenance": {
         "source": "environments/stage8/ENV-S8-YARD-MID.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); objects moved down onto the ground line by Claude (ground_objects)"
       }
     },
     "bg.storm.runoff.far": {

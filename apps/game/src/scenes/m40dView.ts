@@ -200,6 +200,22 @@ export function drawM40d(p: M40cPen, m: M40Snapshot, frame: number): void {
         if (warn)
           p.words.put((l.from + l.to) / 2, l.z - l.hd - 20, t('m40d.warn.shot'), 15, '#ff9a7a');
       }
+      // Guo 2026-12-29 ("I saw the warning, but no attack came"): the shot itself shows for a
+      // moment: a flash at the van's window and a tracer down the whole lane at chest height.
+      const shotAt = e.ammo < def.ammo && e.phase === 0 ? e.at - def.every : -1;
+      const since = frame - shotAt;
+      if (shotAt >= 0 && since >= 0 && since < 18) {
+        const l = def.lane;
+        const a = 1 - since / 18;
+        const mx = def.x - 150;
+        const my = def.z - 150;
+        p.g.fillStyle(0xfff2b0, a);
+        p.g.fillCircle(mx, my, Math.max(8, 34 - since * 2));
+        p.g.lineStyle(6, 0xffe08a, a);
+        p.g.lineBetween(mx, my, l.from, l.z - 110);
+        p.g.lineStyle(2, 0xffffff, a);
+        p.g.lineBetween(mx, my, l.from, l.z - 110);
+      }
     } else p.put(641, false);
   }
 }
