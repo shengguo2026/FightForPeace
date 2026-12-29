@@ -114,6 +114,8 @@ import {
   RunPhase,
   surveyExitShut,
   custodyRecord,
+  type GuideNext,
+  stageGuide,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
 import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
@@ -190,6 +192,8 @@ export interface RenderSnapshot {
   /** M37d: the sim's own exit test (every stage gate, the survey's included), so the GO arrow
    * never points at a closed exit (Guo, M37d test). */
   exitOpen: boolean;
+  /** Playtest M40d: the Stages 1 to 6 next-step guide (or null; Stage 7 and 8 have their own). */
+  guide: GuideNext | null;
   /** M17 mounted pursuit (or null). */
   pursuit: Pursuit | null;
   /** M18 greenhouse room (or null) and each standing hero's Interact prompt there. */
@@ -772,6 +776,7 @@ export class GameSession {
       coop: this.world.coop,
       run: this.world.run,
       exitOpen: this.world.run ? exitOpen(this.world) : false,
+      guide: stageGuide(this.world),
       pursuit: this.world.pursuit,
       greenhouse: this.world.greenhouse,
       greenhouseHints: this.world.greenhouse

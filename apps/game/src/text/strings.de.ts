@@ -46,6 +46,7 @@ import { M38D_DE, M38D_STAGE_DE } from './strings.m38d';
 import { M39_DE } from './strings.m39';
 import { M39B_DE } from './strings.m39b';
 import { M40B_DE } from './strings.m40b';
+import { GUIDE_DE } from './strings.guide';
 import { M40C_DE } from './strings.m40c';
 import { M40D_DE } from './strings.m40d';
 import { M40E_DE } from './strings.m40e';
@@ -730,6 +731,7 @@ export const DE: Catalog = {
   ...M39_DE,
   ...M39B_DE,
   ...M40B_DE,
+  ...GUIDE_DE,
   ...M40C_DE,
   ...M40D_DE,
   ...M40E_DE,

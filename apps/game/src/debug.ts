@@ -41,6 +41,7 @@ import {
   s7Setup,
   s8Outcome,
   PK_ACCOUNTS,
+  stageGuide,
 } from '@ffp/sim';
 import {
   authenticateStoryChronicle,
@@ -57,6 +58,7 @@ import { audio } from './media/audio';
 import { narrationLog } from './media/narration';
 import { EFFECT_STATS } from './scenes/effects';
 import { fgShown } from './scenes/arenaView';
+import { GuideView } from './scenes/guideView';
 import { capabilities, perf } from './system/probe';
 import { textDiagnostics } from './text/i18n';
 
@@ -634,6 +636,10 @@ export function installDebugHook(
     },
     fgAlpha: () => fgShown.alpha,
     fgLayers: () => fgShown.layers,
+    guide: () => {
+      const g = stageGuide(session.world);
+      return g ? { step: g.step, left: g.left, x: g.x, text: GuideView.shown } : null;
+    },
     m39: () => {
       const s = session.world.m39;
       if (!s) return null;
