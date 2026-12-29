@@ -125,6 +125,66 @@ authority:
   custody: [hero]
   fled: [canon]
 
+# M40d (spec §13): the Compact force's formation caps (standing hostiles that may commit at once; the
+# rest wait in reserve, never acting) by difficulty Easy to Ultimate, solo then co-op, and the seven
+# formation families. A family member with `min` only joins from that difficulty (the Vector
+# Lieutenant from Extreme, the Command pair on Ultimate); `coop` members only in co-op. Offsets are
+# from a wave's `formation.x`; z is absolute. Ids are stable: append only.
+compact:
+  caps:
+    solo: [4, 5, 6, 6, 6]
+    coop: [6, 7, 8, 8, 8]
+  formations:
+    - id: controlled-entry
+      members:
+        - { kit: formguard, dx: 0, z: 800 }
+        - { kit: formguard, dx: 220, z: 920 }
+        - { kit: batonint, dx: 420, z: 760 }
+        - { kit: shieldctl, dx: 600, z: 860, coop: true }
+        - { kit: vectorlt, dx: 760, z: 820, min: extreme }
+    - id: shielded-intercept
+      members:
+        - { kit: shieldctl, dx: 0, z: 840 }
+        - { kit: batonint, dx: 200, z: 940 }
+        - { kit: batonint, dx: 380, z: 760 }
+        - { kit: formguard, dx: 560, z: 880, coop: true }
+    - id: split-lockdown
+      members:
+        - { kit: formguard, dx: 0, z: 720 }
+        - { kit: formguard, dx: 120, z: 960 }
+        - { kit: sysjammer, dx: 380, z: 840 }
+        - { kit: batonint, dx: 560, z: 720, coop: true }
+        - { kit: shieldctl, dx: 640, z: 960, coop: true }
+    - id: data-suppression
+      members:
+        - { kit: sysjammer, dx: 0, z: 800 }
+        - { kit: shieldctl, dx: 180, z: 900 }
+        - { kit: formguard, dx: 380, z: 760 }
+        - { kit: sysjammer, dx: 560, z: 920, coop: true }
+    - id: command-wedge
+      members:
+        - { kit: shieldctl, dx: 0, z: 840 }
+        - { kit: formguard, dx: 200, z: 740 }
+        - { kit: batonint, dx: 220, z: 940 }
+        - { kit: cmdanchor, dx: 480, z: 820, min: ultimate }
+        - { kit: cmdstriker, dx: 300, z: 860, min: ultimate }
+        - { kit: formguard, dx: 640, z: 900, coop: true }
+    - id: withdrawal-screen
+      members:
+        - { kit: shieldctl, dx: 0, z: 760 }
+        - { kit: shieldctl, dx: 60, z: 940 }
+        - { kit: batonint, dx: 300, z: 850 }
+        - { kit: sysjammer, dx: 520, z: 800, coop: true }
+    - id: vector-formation
+      members:
+        - { kit: vectorlt, dx: 0, z: 840, min: extreme }
+        - { kit: formguard, dx: -160, z: 740 }
+        - { kit: batonint, dx: 200, z: 940 }
+        - { kit: shieldctl, dx: 380, z: 800 }
+        - { kit: cmdanchor, dx: 600, z: 880, min: ultimate }
+        - { kit: cmdstriker, dx: 440, z: 900, min: ultimate }
+        - { kit: formguard, dx: 560, z: 720, coop: true }
+
 grade:
   # Rank thresholds on the 100-point total: S, A, B (below B is C).
   ranks: [90, 75, 60]

@@ -72,6 +72,11 @@ export function m40Sounds(m: M40SoundView, seen: Set<number>, lastLog: number): 
       }
       break;
     }
+    // M40d (Guo 2026-12-29): the escort's warned shot is heard, its warning too.
+    case M40Event.Escort:
+      if (log.a === 0) out.push(['sfx.peace.pylon-warn', 'critical']);
+      if (log.a === 1) out.push(['sfx.weapon.shot', 'critical']);
+      break;
     default:
       break;
   }

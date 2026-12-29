@@ -1,0 +1,83 @@
+# Command Anchor (Stage 8 spec §8, §9, §13, §27.3, §27.4; M40d plan "The seven roles"): the Compact force in
+# plain dark navy and bone-white security workwear, faces uncovered, the stiff stand-up collar and the
+# short padded plate on the LEFT shoulder; the game draws the Council's hollow-diamond marker over it.
+# Ultimate only (spec §13): the separable, counterable half of the command pair. The graphite link
+# beacon on the chest strap shows the visible, finite coordination link to her Command Striker (lit
+# amber while it holds): it breaks for a while when the two are pushed apart, when she is hit while
+# she gives the link command, or after its frames run out, and it never revives anyone, shares
+# Health or hides a warning. The kit id is the record's source for the route seals and disrupting
+# Wenshou. Sheets (B3 #133 to #137): ATTACK (0 rod tap, 1 two-hand rod push, 2 low crouch, 3 palm
+# push, 4 guard, 5 heavy step), LINK (0 hand at the lit beacon, 1 the command, 2 holding, 3 the dark
+# beacon, 4 uncertain, 5 guard), HIT, WALK, FLEE.
+# Resolve 0: surrender and group custody (HIT 3 kneeling, 4 seated, 5 led away), counted once
+# (`custody`); a flee to the room's edge is `fled` (lesson AT6). M40d Combat Lab candidates.
+id: cmdanchor
+name: Command Anchor
+bodyWidth: 70
+actions:
+  - id: cmdanchor-tap
+    name: Rod Tap
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 130, y: 150, h: 120, depth: 34 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cmdanchor-push
+    name: Two-Hand Rod Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 135, y: 130, h: 140, depth: 34 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 11 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cmdanchor-palm
+    name: Palm Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 110, y: 130, h: 140, depth: 34 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: cmdanchor-step
+    name: Heavy Rod Step
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 5, recovery: 24, blockstun: 16 }
+    hitbox: { x: 20, w: 140, y: 150, h: 110, depth: 34 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 8, to: 22, forward: 4 }
+
+profile:
+  role: commander
+  health: 360
+  walk: { x: 2.8, z: 2 }
+  perception: 7
+  ring: 320
+  defense: { tier: specialist, guard: { every: 2, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 20, shaken: 45 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: cmdanchor-tap, threat: 10, cooldown: 90 }
+    - { action: cmdanchor-palm, threat: 10, cooldown: 110 }
+    - { action: cmdanchor-push, threat: 12, cooldown: 140 }
+    - { action: cmdanchor-step, threat: 16, cooldown: 220 }

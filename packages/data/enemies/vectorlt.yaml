@@ -1,0 +1,100 @@
+# Vector Lieutenant (Stage 8 spec §8, §9, §13, §27.3, §27.4; M40d plan "The seven roles"): the Compact force in
+# plain dark navy and bone-white security workwear, faces uncovered, the stiff stand-up collar and the
+# short padded plate on the LEFT shoulder; the game draws the Council's hollow-diamond marker over it.
+# Extreme and Ultimate only (spec §13, the formation data's `min: extreme`): a limited Vector kit
+# after Rhea's (jab, straight, low kick, clinch guard, hip turn) with a guarded counter and the
+# exact block, never her designated moves, wearables or baton. The kit id is the record's source
+# for the route seals and disrupting Wenshou. Sheets (B3 #128 to #132): ATTACK (0 lead jab, 1 rear
+# straight, 2 low kick, 3 high clinch guard, 4 hip turn, 5 guard), COUNTER (0 high guard, 1 the
+# counter push, 2 the raised-palm signal, 3 down on one knee, 4 rising, 5 recovery guard), HIT,
+# WALK, FLEE.
+# Resolve 0: surrender and group custody (HIT 3 kneeling, 4 seated, 5 led away), counted once
+# (`custody`); a flee to the room's edge is `fled` (lesson AT6). M40d Combat Lab candidates.
+id: vectorlt
+name: Vector Lieutenant
+bodyWidth: 66
+actions:
+  - id: vectorlt-jab
+    name: Lead Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 16, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 190, h: 90, depth: 34 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: vectorlt-straight
+    name: Rear Straight
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 125, y: 150, h: 110, depth: 34 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: vectorlt-kick
+    name: Low Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 40, h: 110, depth: 34 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: vectorlt-turn
+    name: Clinch and Hip Turn
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 105, y: 130, h: 150, depth: 34 }
+    damage: 42
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: vectorlt-counter
+    name: Bracer Counter Push
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 5, active: 4, recovery: 22 }
+    hitbox: { x: 15, w: 120, y: 120, h: 150, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: []
+
+profile:
+  role: elite
+  health: 380
+  walk: { x: 3.2, z: 2.3 }
+  perception: 6
+  ring: 300
+  defense:
+    {
+      tier: elite,
+      guard: { every: 2, of: 1 },
+      exact: true,
+      counter: true,
+      guardHold: 24,
+      cooldown: 300,
+    }
+  morale: { breakAt: 20, shaken: 45 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: vectorlt-jab, threat: 10, cooldown: 70 }
+    - { action: vectorlt-straight, threat: 12, cooldown: 110 }
+    - { action: vectorlt-kick, threat: 12, cooldown: 130 }
+    - { action: vectorlt-turn, threat: 16, cooldown: 200 }

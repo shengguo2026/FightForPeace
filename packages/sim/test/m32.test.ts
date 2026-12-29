@@ -486,12 +486,13 @@ describe('M32a determinism and registry order', () => {
             x !== 's5-relay-ride' &&
             !x.startsWith('mr-') &&
             x !== 'pursuit-s6' &&
-            x !== 'pursuit-s7',
+            !x.startsWith('pursuit-s7') &&
+            !x.startsWith('pursuit-s8'),
         )
         .at(-1),
     ).toBe('relay-test-ride');
     // M32c: the Remix rule flag.
-    expect(RULES_VERSION).toBe('m40c');
+    expect(RULES_VERSION).toBe('m40d');
   });
 
   test('two runs of a room hash the same; a snapshot round trip continues identically', () => {

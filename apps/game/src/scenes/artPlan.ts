@@ -214,7 +214,9 @@ export function corridorFamilies(corridor: number): string[] {
   if (c.s6) out.push('enemy.courier', 'enemy.striker');
   // M39c: the cleanup convoy corridor: the courier, the Shield Escort's screen, the barrier
   // and the Stage 7 vehicles (and with them the heroes' cargo bike sheets).
-  if (c.s7) out.push('enemy.credcourier', 'enemy.escort', 's7');
+  // M40d: the Stage 8 Hub draws the convoy, the barrier and the escort van (s8) instead.
+  if (c.s7?.stage8) out.push('s7', 's8');
+  else if (c.s7) out.push('enemy.credcourier', 'enemy.escort', 's7');
   return out;
 }
 

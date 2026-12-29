@@ -1100,7 +1100,43 @@ export class StageScene extends Phaser.Scene {
     // M39c: the cleanup convoy corridor: the courier on his bike, the Shield Escort's screen
     // at the first gate and the cleanup barrier at the second (each drawn broken once won).
     const s7 = p.s7;
-    if (s7) {
+    // M40d: the Stage 8 Hub: the convoy van ahead (VEH-S8-CONVOY-LOOP: driving 0 to 2, stopped
+    // 3), the rolling barrier at the departure lane (VEH-S8-BARRIER 0, closed once won 2) and the
+    // escort relay van (VEH-S8-ESCORT 1, disabled once won 2).
+    if (s7?.pk) {
+      const stopped = s7.state === S7Courier.Arrived || s7.state === S7Courier.Stopped;
+      const van = {
+        sheet: 'vehicle.s8-convoy.loop',
+        cell: stopped ? 3 : Math.floor(snap.frame / 8) % 3,
+      };
+      // Guo 2026-12-29: the vans at twice the cell size (a van a head above the riders).
+      if (this.figureSprite(-100001, van, fxToPixels(s7.x), fxToPixels(s7.z), scale, 2)) {
+        mountKeep.add(-100001);
+        art.add('courier');
+      }
+      const gates: readonly [string, number, number][] = [
+        ['vehicle.s8-barrier.states', 0, 2],
+        ['vehicle.s8-escort.states', 1, 2],
+      ];
+      gates.forEach(([sheet, cell, done], i) => {
+        const at = s7Target(p, i);
+        const won = s7.gates[i] === S7Gate.Won;
+        const key = -100010 - i;
+        if (
+          this.figureSprite(
+            key,
+            { sheet, cell: won ? done : cell },
+            fxToPixels(at.x),
+            fxToPixels(at.z),
+            scale,
+            sheet.includes('escort') ? 2 : 1,
+          )
+        ) {
+          mountKeep.add(key);
+          art.add(`gate${i}`);
+        }
+      });
+    } else if (s7) {
       const pick = s7CourierCell(
         s7.state,
         snap.frame - s7.since,
@@ -1150,7 +1186,14 @@ export class StageScene extends Phaser.Scene {
    * M39c: one standing figure or prop cell on the corridor (a pose sheet's foot line, at its
    * sheet scale against the mounted scale); false when the sheet is missing.
    */
-  private figureSprite(key: number, pick: MountPick, x: number, z: number, scale: number): boolean {
+  private figureSprite(
+    key: number,
+    pick: MountPick,
+    x: number,
+    z: number,
+    scale: number,
+    size = 1,
+  ): boolean {
     const meta = this.assets.sheet(pick.sheet)?.sheet;
     const cell = meta?.cells[pick.cell];
     if (!meta || !cell || !this.art.has(pick.sheet)) return false;
@@ -1158,7 +1201,7 @@ export class StageScene extends Phaser.Scene {
     sp.setVisible(true);
     sp.setTexture(pick.sheet, pick.cell);
     sp.setOrigin(0.5, cell.foot / meta.cell);
-    sp.setScale((pick.sheet.startsWith('prop.') ? 296 / 300 : (meta.scale ?? 1)) * scale);
+    sp.setScale((pick.sheet.startsWith('prop.') ? 296 / 300 : (meta.scale ?? 1)) * scale * size);
     sp.setFlipX(pick.sheet.startsWith('enemy.'));
     sp.setPosition(x, z);
     sp.setDepth(2);

@@ -92,6 +92,7 @@ export * from './shared/m39d';
 export * from './shared/m40state';
 export * from './shared/m40';
 export * from './shared/m40c';
+export * from './shared/m40d';
 export * from './shared/m37state';
 export * from './shared/m37c';
 export * from './shared/m36state';

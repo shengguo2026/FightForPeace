@@ -827,6 +827,22 @@ export class GameSession {
         const d = pkDamonAction(w);
         return d ? { act: d.act, share: d.share / 1000 } : null;
       })(),
+      pairs: (w.m40.d?.links ?? []).flatMap((l) => {
+        const a = w.bodies.find((b) => b.id === l.anchor);
+        const b = w.bodies.find((x) => x.id === l.striker);
+        return a && b
+          ? [
+              {
+                anchor: l.anchor,
+                ax: fxToPixels(a.x),
+                az: fxToPixels(a.z),
+                bx: fxToPixels(b.x),
+                bz: fxToPixels(b.z),
+                phase: l.phase,
+              },
+            ]
+          : [];
+      }),
     };
   }
 

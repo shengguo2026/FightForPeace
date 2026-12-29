@@ -3,6 +3,7 @@ import { fx } from '../math/fixed';
 import { dealDamage } from './damage';
 import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
 import { logOpened, opensAtOnce, propertyIncident, strikeMovers } from '../shared/scenery';
+import { strikePkEscort } from '../shared/m40d';
 import { capPower, douse, recordChange, spared, structureHolds } from '../shared/m32';
 import { m32Hooks } from '../shared/m32state';
 import {
@@ -224,6 +225,8 @@ export function strikeScenery(
 ): void {
   // M24: a hero's strike in a moving hazard's warning may redirect it.
   if (world.shared) strikeMovers(world, att, box);
+  // M40d: a hero's strike spends an active escort position's finite Guard.
+  if (world.m40?.d?.escort) strikePkEscort(world, att, box);
   for (const b of world.environment.breakables) {
     if (b.state === BreakState.Broken || att.propHits.includes(b.id)) continue;
     if (box.x0 >= b.x + b.hw || box.x1 <= b.x - b.hw || box.y0 >= b.h) continue;

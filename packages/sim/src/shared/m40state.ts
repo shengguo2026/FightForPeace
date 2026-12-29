@@ -69,6 +69,14 @@ export const PkHold = {
   Suite: 22,
   /** M40c: Damon's assessment, rights notification and live custody (non-QTE). */
   Custody: 23,
+  /** M40d Break the Command Line: disabling a command platform (target: the platform). */
+  Platform: 24,
+  /** M40d Open the Transport Route: securing a route seal box (target: the seal). */
+  SealBox: 25,
+  /** M40d: securing the manual override. */
+  Override: 26,
+  /** M40d: protecting the Hub credentials (after the override). */
+  Credentials: 27,
 } as const;
 
 /** A Compact force job. Numbers are encoded; never renumber. */
@@ -85,6 +93,8 @@ export const PkJob = {
   Delete: 5,
   /** M40c: a Jammer's cut of the manual transmission path (tactical pressure only). */
   Cut: 6,
+  /** M40d: a warned route seal at its box (target: the seal; writes `seal`). */
+  Seal: 7,
 } as const;
 
 /** M40c: Damon on the floor (never a body, the Tomas rule). Numbers are encoded. */
@@ -182,6 +192,16 @@ export const M40Event = {
   Suite: 23,
   /** M40c: *Accounts for Every Victim* moved on (a: the branch step reached, -1 declined). */
   Accounts: 24,
+  /** M40d: a command platform (a: it; b: 0 tell, 1 benefit, 2 dark, 3 disabled). */
+  Platform: 25,
+  /** M40d: the Command pair's link (a: the pair; b: 0 command, 1 up, 2 broken, 3 spent). */
+  Link: 26,
+  /** M40d: a route seal (a: it; b: 0 box secured, 1 completed, 2 refused route-locked). */
+  Seal: 27,
+  /** M40d: the transport route (a: 0 override, 1 credentials, 2 convoy at the Hub). */
+  Route: 28,
+  /** M40d: the escort position (a: 0 tell, 1 shot, 2 Guard hit, 3 inert). */
+  Escort: 29,
 } as const;
 
 /** M40c: what a `Secured` event names. */
@@ -394,6 +414,58 @@ export interface M40cState {
   recoveries: number;
 }
 
+/** M40d: a command platform's pulse. Numbers are encoded; never renumber. */
+export const PlatformPhase = { Idle: 0, Tell: 1, Benefit: 2, Dark: 3, Disabled: 4 } as const;
+export interface PlatformRec {
+  phase: number;
+  /** Pulses left (finite), and the frame the phase ends (or the next pulse starts). */
+  pulses: number;
+  at: number;
+}
+
+/** M40d: the Command pair's link. Numbers are encoded; never renumber. */
+export const LinkPhase = { Rest: 0, Command: 1, Up: 2, Spent: 3 } as const;
+export interface LinkRec {
+  anchor: number;
+  striker: number;
+  phase: number;
+  at: number;
+  /** Links left (finite). */
+  left: number;
+}
+
+export interface RouteRec {
+  /** Seal boxes a hero secured (no further attempts). */
+  boxes: boolean[];
+  sealAt: number[];
+  override: boolean;
+  credentials: boolean;
+  convoyX: number;
+  convoyZ: number;
+  arrived: boolean;
+}
+
+/** M40d: the escort position on the floor. Numbers are encoded; never renumber. */
+export const EscortMode = { None: 0, Neutral: 1, Active: 2, Inert: 3 } as const;
+export interface EscortRec {
+  mode: number;
+  guard: number;
+  ammo: number;
+  /** 0 waiting, 1 the warned tell; the frame it ends. */
+  phase: number;
+  at: number;
+  barrier: boolean;
+}
+
+/** M40d: the formation caps' reserves, the yard, the link, the route and the escort. */
+export interface M40dState {
+  reserves: number[];
+  platforms: PlatformRec[] | null;
+  links: LinkRec[];
+  route: RouteRec | null;
+  escort: EscortRec | null;
+}
+
 export interface M40Log {
   kind: number;
   frame: number;
@@ -423,6 +495,8 @@ export interface M40State {
   log: M40Log;
   /** M40c: the room's archive, spine, vault and Damon parts (null in M40b rooms). */
   c: M40cState | null;
+  /** M40d: the caps' reserves and the room's yard, link, route and escort parts. */
+  d: M40dState | null;
 }
 
 export function idlePkHold(): PkHoldRec {
@@ -445,6 +519,7 @@ export function newM40(record: PkRecord = newPkRecord()): M40State {
     hostiles: [],
     log: { kind: 0, frame: 0, a: 0, b: 0 },
     c: null,
+    d: null,
   };
 }
 
@@ -565,6 +640,34 @@ export function encodeM40(w: ByteWriter, world: World): void {
   for (const v of [s.log.kind, s.log.frame, s.log.a, s.log.b]) w.i32(v);
   // M40c: only when present, so every M40b room encodes as before.
   if (s.c) encodeM40c(w, s.c);
+  if (s.d) encodeM40d(w, s.d);
+}
+
+function encodeM40d(w: ByteWriter, d: M40dState): void {
+  w.u8(0xc2);
+  ints(w, d.reserves);
+  w.u8(d.platforms ? 1 : 0);
+  if (d.platforms) {
+    w.u32(d.platforms.length);
+    for (const p of d.platforms) for (const v of [p.phase, p.pulses, p.at]) w.i32(v);
+  }
+  w.u32(d.links.length);
+  for (const l of d.links) for (const v of [l.anchor, l.striker, l.phase, l.at, l.left]) w.i32(v);
+  const r = d.route;
+  w.u8(r ? 1 : 0);
+  if (r) {
+    flags(w, r.boxes);
+    ints(w, r.sealAt);
+    w.u8((r.override ? 1 : 0) | (r.credentials ? 2 : 0) | (r.arrived ? 4 : 0));
+    w.i32(r.convoyX);
+    w.i32(r.convoyZ);
+  }
+  const e = d.escort;
+  w.u8(e ? 1 : 0);
+  if (e) {
+    for (const v of [e.mode, e.guard, e.ammo, e.phase, e.at]) w.i32(v);
+    w.u8(e.barrier ? 1 : 0);
+  }
 }
 
 function flags(w: ByteWriter, list: readonly boolean[]): void {

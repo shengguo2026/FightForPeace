@@ -1,6 +1,7 @@
 import { brandtSkips, brandtSpecialDone, brandtSpecialStopped, grenadeCommitted } from './brandt';
 import { fx } from '../math/fixed';
 import { ivoSkips } from './ivo';
+import { pkLinked } from '../shared/m40d';
 import {
   AiMode,
   type Axis,
@@ -173,6 +174,8 @@ export function attackSkipped(world: World, f: Fighter, at: AiAttackDef, a: Acti
   const armed = gun ?? phaseWeapon(world, f);
   if (at.when === 1 && !armed) return true;
   if (at.when === 2 && armed) return true;
+  // M40d: the Command Striker's linked rush only while the pair's link holds.
+  if (at.when === 3 && !pkLinked(world, f)) return true;
   if (a.ammo > 0 && !(gun && gun.ammo >= a.ammo)) return true;
   if (a.category === 'weaponThrow' && gun && gun.ammo > 0 && profileOf(f)?.armed) return true;
   // M34c: the Ridge Lookout's bag is finite, and the sling is held in the solo repair window.
