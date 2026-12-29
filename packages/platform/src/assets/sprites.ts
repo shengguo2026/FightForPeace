@@ -144,6 +144,18 @@ const WEAPON_POSES: Record<
   'hike-ground': { sheet: 'hike', cells: [4, 3, 3] },
   'hike-dash': { sheet: 'hike', cells: [1, 2, 2] },
   'hike-throw': { sheet: 'hike', cells: [5, 5, 5] },
+  // M40b: the Telescoping Response Staff is drawn with the hiking staff's sheet (spec §20: a copy
+  // of the hero staff with two steel collars; its own HIKE-like sheet is not planned).
+  'response-staff-thrust': { sheet: 'hike', cells: [1, 2, 2] },
+  'response-staff-sweep': { sheet: 'hike', cells: [1, 3, 3] },
+  'response-staff-hook': { sheet: 'hike', cells: [2, 3, 1] },
+  'response-staff-lunge': { sheet: 'hike', cells: [1, 2, 2] },
+  'response-staff-rise': { sheet: 'hike', cells: [3, 4, 4] },
+  'response-staff-low': { sheet: 'hike', cells: [1, 3, 3] },
+  'response-staff-air': { sheet: 'hike', cells: [4, 2, 2] },
+  'response-staff-ground': { sheet: 'hike', cells: [4, 3, 3] },
+  'response-staff-dash': { sheet: 'hike', cells: [1, 2, 2] },
+  'response-staff-throw': { sheet: 'hike', cells: [5, 5, 5] },
   // Garran's Quarry Hookstaff in a hero's hands (hookstaff, 2026-11-25: 0 ready, 1 low
   // sweep, 2 thrust, 3 hook pull, 4 overhead guard, 5 release). The throw shows only its
   // wind-up (the staff then flies as its own item), so it raises the staff overhead.
@@ -382,6 +394,8 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
   'm24-heavy-gun': { sheet: 'heavy', cell: 0, walk: 'heavy-walk' },
   // M27 Stage 3 weapons.
   'hiking-staff': { sheet: 'hike', cell: 1, walk: 'hike-walk' },
+  // M40b: the Response Staff held like the hiking staff.
+  'response-staff': { sheet: 'hike', cell: 1, walk: 'hike-walk' },
   'quarry-hookstaff': { sheet: 'hookstaff', cell: 0, walk: 'hookstaff-walk' },
   'wood-axe': { sheet: 'axe', cell: 1, walk: 'axe-walk' },
   'quarry-hammer': { sheet: 'hammer', cell: 1, walk: 'hammer-walk' },
@@ -1596,6 +1610,11 @@ const ENEMY_POSES: Record<
     'suppressor-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
     'suppressor-turn': { sheet: 'attack', cells: [2, 3, [3, 5]] },
     'suppressor-kick': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
+    // M40b: the Formation Guard stand-in (drawn as the Suppressor until M40d's sheets).
+    'formguard-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'formguard-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'formguard-turn': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'formguard-kick': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
     'suppressor-aim': { sheet: 'aim', cells: [[0, 1], 2, 3] },
   },
   // Witness Grabber ATTACK: 0 palm push, 1 duck under, 2 grab, 3 pulling throw, 4 low sweep,
@@ -1604,6 +1623,10 @@ const ENEMY_POSES: Record<
     'grabber-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
     'grabber-throw': { sheet: 'attack', cells: [2, 3, [3, 5]] },
     'grabber-sweep': { sheet: 'attack', cells: [1, 4, [4, 5]] },
+    // M40b: the Baton Interceptor stand-in (drawn as the Witness Grabber until M40d).
+    'batonint-palm': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'batonint-throw': { sheet: 'attack', cells: [2, 3, [3, 5]] },
+    'batonint-sweep': { sheet: 'attack', cells: [1, 4, [4, 5]] },
   },
   // Shield Escort ATTACK: 0 panel push, 1 low rod flick, 2 panel edge raised, 3 heavy step,
   // 4 turned behind the panel, 5 guard with the rod up.
@@ -1619,6 +1642,10 @@ const ENEMY_POSES: Record<
     'disabler-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
     'disabler-bump': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
     'disabler-kick': { sheet: 'attack', cells: [3, 4, [4, 5]] },
+    // M40b: the Systems Jammer stand-in (drawn as the Technology Disabler until M40d).
+    'sysjammer-shove': { sheet: 'attack', cells: [[5, 0], 0, [0, 5]] },
+    'sysjammer-bump': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
+    'sysjammer-kick': { sheet: 'attack', cells: [3, 4, [4, 5]] },
   },
   // Erasure Specialist ATTACK: 0 palm push, 1 two-hand hold, 2 step aside, 3 low kick,
   // 4 shoulder push, 5 guard.
@@ -4553,6 +4580,18 @@ export class SpritePicker {
     };
     const s7 = S7_ITEM[def.id];
     if (s7 && this.has(s7.sheet)) return s7;
+    // M40b *Fight for Peace*: the Response Staff on the floor (prop.s8-equipment 0, keyed from
+    // PROP-S8-EQUIPMENT) and the provisions (PROP-S8-FOOD: 0 meal pack, 1 hydration pouch,
+    // 2 energy chew, 3 coordination meal).
+    const S8_ITEM: Partial<Record<string, SpriteFrame>> = {
+      'response-staff': { sheet: 'prop.s8-equipment', cell: 0 },
+      'employee-meal-pack': { sheet: 'prop.s8-food', cell: 0 },
+      'hydration-pouch': { sheet: 'prop.s8-food', cell: 1 },
+      'energy-chew': { sheet: 'prop.s8-food', cell: 2 },
+      'coordination-meal': { sheet: 'prop.s8-food', cell: 3 },
+    };
+    const s8 = S8_ITEM[def.id];
+    if (s8 && this.has(s8.sheet)) return s8;
     if (def.id === 'control-baton' && this.has('prop.s4-weapons'))
       return { sheet: 'prop.s4-weapons', cell: cond >= 2 ? 1 : 0 };
     return null;

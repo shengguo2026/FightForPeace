@@ -4815,3 +4815,51 @@ Open `http://localhost:5173/?lab` for the Lab. For the stage select with Stage 7
 11. **Line-up picture:** open `docs/art/m40a-lineup.png`. Rhea and the seven Compact force roles stand at Mountain's height (the red line); Damon and Han a little lower (the blue line); Han seated is drawn too. The rows below show every pose of each sheet at the same scale: no pose should look bigger or smaller than its neighbours. Tell me if any figure should be resized before M40b imports their other sheets.
 12. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 3, 5 and 8: the stage reads 为和平而战 / *Kampf für den Frieden*, and the subtitles, briefing labels, choice cards and panel are translated and nothing is cut off.
 13. **Earlier content unchanged:** Stage 7 and *The Road Between* still launch from their menus as before.
+
+## M40b · Stage 8 civilians, Employee Services and the support network in the Lab (0.40.1)
+
+What's new: eight Combat Lab rooms for the first Stage 8 encounters, all in the Lab only (the stage itself still says "Coming in a later update"). *Open the Forum Doors* (authenticate the Council's order, Forum security answers, release two exits), *Hold the Public Atrium* and *Route-Control Pylons* (the visitors walk out while Compact crews try to force them onto a slower route; a Systems Jammer darkens exit signs), *Protect the Support Corridor* (restore three safe partitions; the warned Isolation Lock and Emergency Re-seal), *Wenshou* (Mobile Cover, Objective Interference, Evacuation Guidance and Recovery Relay), *Property, Pickups and Provisions* (the Public and Employee Services ledger, the Telescoping Response Staff, the security sidearm, the compact automatic, the concussion capsule and four meals), *Care Must Continue* (accept or decline, five steps and rejoin) and *Delayed and Emergency Assisted*. Three stand-in Compact crews (Formation Guard, Baton Interceptor, Systems Jammer) use the Stage 7 crew pictures until M40d.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-wsid9x
+git pull origin claude/project-thread-wsid9x
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list (the eight rooms start with *M40 Lab:*). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. The interact button is **J** for player 1 on the keyboard (A on a gamepad).
+
+### Test steps
+
+1. **Version:** the corner shows 0.40.1.
+2. ***Open the Forum Doors*:** walk to the Council officer (Ye Qing) at the order stand and hold **J**: a bar fills, "The order is authenticated" appears and every hostile gets the Council's hollow diamond above the head. The Forum security guards (grey suits) answer: one withdraws, one stands aside with open hands, one holds an exit open. Walk to each locked exit and hold **J** to release it; the panel at the top right shows *Exits open: 2 / 2*.
+3. **Top-right panel:** in every M40 room only the *Intervention record* panel shows there; the older Reedwater panel (relay, winch, motorbike) no longer lies over it.
+4. ***Hold the Public Atrium*:** the visitors (a student and an older man, then more) shelter until you hold **J** at *Open the routes here*. They walk out to the exit and the panel says *Public visitors: Council Safe · Secure*. Nothing is ever shown hurting them.
+5. ***Route-Control Pylons*:** a Formation Guard goes to a pylon, a red arc warns above it and the label *Working a route pylon* shows. Hit him before the arc fills: "Stopped in time". Let one finish: the people change route and the panel shows *Delayed*. Let a second finish: *Emergency Assisted*, and one person is walked out with help. Each pylon works only once.
+6. **Exit signs (Systems Jammer):** the Jammer darkens an exit sign (*Darkening an exit sign*). With both signs dark the visitors wait (*Waiting: both exit signs are dark*). Hold **J** at a dark sign to relight it and they go on. The panel's condition does not change because of the signs.
+7. **Co-op:** join a second player (**Num 4** on the split keyboard). In the pylon room two crews now work, one after the other, never both at once.
+8. ***Protect the Support Corridor*:** three closed safe partitions; hold **J** at each to open it. The Baton Interceptor tries the *Isolation Lock* and later the *Emergency Re-seal* (each once, with a warning arc): stop them, or watch one partition close again and reopen it by hand. A partition never closes on a hero or a person.
+9. ***Wenshou*:** walk to the call point in the middle of the room (the hint says *Interact: call Wenshou*) and hold **J**: the card *Wenshou: one effect for this room* opens. Left/right picks, **J** sends, Guard steps back. Try each effect over several runs (Restart): *Mobile Cover* (a shield wall), *Objective Interference* (a crew's warning bar pauses, *Held by Wenshou*), *Evacuation Guidance* (more time to stop the action), *Recovery Relay* (your next hold is shorter). If a crew member hits Wenshou on its way, it pulls back and tries once more (*Pulled back, one more try*). The Jammer can jam it (*Jamming Wenshou*): stop him in time.
+10. ***Property, Pickups and Provisions*:** break the atrium benches and service carts: the panel's *Public and Employee Services* moves from Intact to Disturbed to Damaged. Medical supplies, the access point and emergency equipment are protected: they cannot be broken or picked up. Grab (**J**) picks up the Response Staff, the sidearm, the compact automatic and the concussion capsule; walking over a meal (pack, pouch, chew, bento) uses it.
+11. ***Care Must Continue*:** hold **J** at the care wing door to accept (or at *Decline here* to skip). Then clear the wing, hold **J** in each of the three care zones, walk with the care group (one in a wheelchair) to *Rejoin here*. The panel goes Offered → Accepted → The wing is open → The wing is clear → Care zones safe → The care group is out → Rejoined.
+12. ***Delayed and Emergency Assisted*:** both groups start; the panel lists both with their conditions.
+13. **Art:** the new Stage 8 places (entry, atrium, services, care wing) show behind the rooms; people, crews and Wenshou stand at the same size as the heroes. Open `docs/art/m40b-lineup.png` to see every imported sheet at scale.
+14. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 4 and 11: every hold, hint, warning, panel line and room name is translated and nothing is cut off.
+15. **Earlier content unchanged:** the M39 Lab rooms and Stage 7 still play as before.

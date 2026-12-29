@@ -1,0 +1,77 @@
+# Formation Guard (Stage 8 spec §5, §6, §13, §27.3, §27.4; M40b plan, decision 1): the M40b Combat Lab
+# stand-in. The kit id is the record's source for the cohorts' warned hostile actions
+# (`cohort-action`: a route-control pylon, the Isolation Lock, the Emergency Re-seal) and for
+# disrupting Wenshou's approach (`robot-disrupt`). Until M40d gives the role its own
+# sheets (B3), attacks and formation rules, it fights and is drawn as the Stage 7 Archive Suppressor (`art`) and is
+# named on screen as a stand-in; the game draws the Council's hollow-diamond marker over it.
+# Resolve 0: surrender and group custody (seated), counted once (`custody`); a flee to the room's
+# edge is `fled` (lesson AT6). M40b Combat Lab candidates.
+id: formguard
+name: Formation Guard
+art: suppressor
+bodyWidth: 66
+actions:
+  - id: formguard-shove
+    name: Two-Handed Shove
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: formguard-push
+    name: Block and Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: formguard-turn
+    name: Pulling Turn
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 20, push: 10 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: formguard-kick
+    name: Low Kick
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 60, h: 120, depth: 34 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: pressure
+  health: 300
+  walk: { x: 3, z: 2.2 }
+  perception: 7
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 30, shaken: 50 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: formguard-shove, threat: 12, cooldown: 90 }
+    - { action: formguard-push, threat: 10, cooldown: 80 }
+    - { action: formguard-kick, threat: 12, cooldown: 110, minDifficulty: medium }
+    - { action: formguard-turn, threat: 16, cooldown: 160, minDifficulty: hard }

@@ -1,0 +1,316 @@
+# M40 Stage 8 *Fight for Peace* in the Combat Lab (plans docs/superpowers/plans/2026-12-29-m40*.md).
+# M40b adds the doors, the two cohorts, the pylons, the partitions, the exit indicators, Wenshou,
+# property, the pickups and provisions, and *Care Must Continue*. Loaded after Stage 7's arenas
+# (every arena of 0.40.0 keeps its index); Stage 8's own arenas (M40f) load after these. Rooms only
+# ever append here (lesson G1, review 34 check 14).
+#
+# Each system is proved with Lab stand-ins of the Compact force (the `formguard`, `batonint` and
+# `sysjammer` kits, drawn with the Stage 7 crew sheets until M40d gives them their own). Every
+# breakable names one property ledger or `exempt` by its cluster (`peace`). Scenery tags
+# `s8-<sheet>-<cell>` draw the B7 props (PROP-S8-ATRIUM, -SERVICES; -BREAK-A as `breaka`,
+# -BREAK-B as `breakb`). Pixels and frames at 60 Hz; Combat Lab candidates.
+arenas:
+  # --- Open the Forum Doors (§5): the order, the marker, Forum security, two exits ------------
+  - id: lab-m40-doors
+    name: 'M40 Lab: Open the Forum Doors'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      order: { x: 1100, z: 760 }
+      exits:
+        - { x: 2700, z: 700 }
+        - { x: 3500, z: 700 }
+      security:
+        - { x: 1600, z: 720, answer: withdraw, to: { x: 1400, z: 640 } }
+        - { x: 2000, z: 900, answer: surrender, to: { x: 2000, z: 960 } }
+        - { x: 3000, z: 760, answer: assist, to: { x: 3400, z: 720 }, exit: 1 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2400, z: 820 }
+          - { kit: batonint, x: 2700, z: 920, coop: true }
+
+  # --- Hold the Public Atrium (§5, §6): the public cohort, three warned pylons, two indicators --
+  - id: lab-m40-atrium
+    name: 'M40 Lab: Hold the Public Atrium'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      cohorts:
+        - cohort: cohort.public
+          x: 900
+          z: 720
+          control: { x: 1250, z: 700 }
+          routes:
+            - [{ x: 1600, z: 700 }, { x: 4500, z: 700 }]
+            - [{ x: 1600, z: 880 }, { x: 3200, z: 960 }, { x: 4550, z: 960 }]
+            - [{ x: 1500, z: 820 }, { x: 2600, z: 820 }, { x: 4450, z: 840 }]
+          actions:
+            - { x: 2000, z: 640, tell: 480, start: 300 }
+            - { x: 2900, z: 640, tell: 480, start: 600 }
+            - { x: 3800, z: 640, tell: 480, start: 900 }
+          indicators:
+            - { x: 2400, z: 620 }
+            - { x: 3400, z: 620 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2500, z: 800 }
+          - { kit: sysjammer, x: 3000, z: 900 }
+          - { kit: formguard, x: 3300, z: 760, coop: true }
+      - enemies:
+          - { kit: batonint, x: 3800, z: 820 }
+          - { kit: formguard, x: 4100, z: 920 }
+
+  # --- The pylons quickly (§5): short tells, so the Delayed and Emergency changes are seen -----
+  - id: lab-m40-pylons
+    name: 'M40 Lab: Route-Control Pylons (short tells)'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      cohorts:
+        - cohort: cohort.public
+          x: 900
+          z: 720
+          control: { x: 1250, z: 700 }
+          routes:
+            - [{ x: 1600, z: 700 }, { x: 3900, z: 700 }]
+            - [{ x: 1600, z: 880 }, { x: 2800, z: 960 }, { x: 3950, z: 960 }]
+            - [{ x: 1500, z: 820 }, { x: 2400, z: 820 }, { x: 3850, z: 840 }]
+          actions:
+            - { x: 1500, z: 640, tell: 120, start: 0 }
+            - { x: 1700, z: 640, tell: 120, start: 0 }
+            - { x: 1900, z: 640, tell: 120, start: 0 }
+          indicators:
+            - { x: 2100, z: 620 }
+            - { x: 2300, z: 620 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 1700, z: 760 }
+          - { kit: sysjammer, x: 2000, z: 820 }
+          - { kit: batonint, x: 2200, z: 900, coop: true }
+
+  # --- Protect the Support Corridor (§5, §6): partitions by hand, Isolation Lock, Re-seal ------
+  - id: lab-m40-corridor
+    name: 'M40 Lab: Protect the Support Corridor'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      cohorts:
+        - cohort: cohort.employee
+          x: 900
+          z: 760
+          control: { x: 2500, z: 700 }
+          routes:
+            - [{ x: 2800, z: 760 }, { x: 4500, z: 760 }]
+            - [{ x: 2800, z: 900 }, { x: 3600, z: 960 }, { x: 4550, z: 960 }]
+            - [{ x: 2700, z: 840 }, { x: 3400, z: 840 }, { x: 4450, z: 860 }]
+          actions:
+            - { x: 3000, z: 640, tell: 480, start: 300 }
+            - { x: 1700, z: 640, tell: 420, start: 600, partition: 1 }
+          partitions:
+            - { x: 1300, z: 700 }
+            - { x: 1700, z: 700 }
+            - { x: 2100, z: 700 }
+          indicators:
+            - { x: 3300, z: 620 }
+            - { x: 3900, z: 620 }
+      assets:
+        - { kind: medical, x: 1100, z: 640, tag: s8-services-4 }
+        - { kind: emergency, x: 3600, z: 640, tag: s8-services-5 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2600, z: 820 }
+          - { kit: sysjammer, x: 3100, z: 900 }
+          - { kit: batonint, x: 3400, z: 760, coop: true }
+      - enemies:
+          - { kit: formguard, x: 4000, z: 820 }
+
+  # --- Wenshou (§11): the four effects, disruption on the approach, the Jammer's suppression ----
+  - id: lab-m40-wenshou
+    name: 'M40 Lab: Wenshou'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      cohorts:
+        - cohort: cohort.public
+          x: 900
+          z: 720
+          control: { x: 1250, z: 700 }
+          routes:
+            - [{ x: 1600, z: 700 }, { x: 4500, z: 700 }]
+            - [{ x: 1600, z: 880 }, { x: 3200, z: 960 }, { x: 4550, z: 960 }]
+            - [{ x: 1500, z: 820 }, { x: 2600, z: 820 }, { x: 4450, z: 840 }]
+          actions:
+            - { x: 2600, z: 640, tell: 600, start: 600 }
+            - { x: 3200, z: 640, tell: 600, start: 900 }
+            - { x: 3800, z: 640, tell: 600, start: 1200 }
+          indicators:
+            - { x: 2900, z: 620 }
+            - { x: 3500, z: 620 }
+      wenshou:
+        robot: robot.stage8.atrium
+        dock: { x: 700, z: 960 }
+        station: { x: 1700, z: 900 }
+        cover: { x: 1900, z: 820, hw: 70, hd: 14, h: 160 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 3300, z: 800 }
+          - { kit: sysjammer, x: 3600, z: 900 }
+          - { kit: batonint, x: 3800, z: 960, coop: true }
+      - enemies:
+          - { kit: formguard, x: 3900, z: 820 }
+          - { kit: sysjammer, x: 4100, z: 940 }
+
+  # --- Property (§12): one ledger, Compact equipment exempt, the assets, pickups and provisions --
+  - id: lab-m40-property
+    name: 'M40 Lab: Property, Pickups and Provisions'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      property:
+        - { cluster: 1, ledger: property.public-services }
+        - { cluster: 2, ledger: property.public-services }
+      exempt: [10, 11]
+      assets:
+        - { kind: medical, x: 3500, z: 640, tag: s8-services-4 }
+        - { kind: access, x: 3800, z: 640, tag: s8-atrium-0 }
+        - { kind: emergency, x: 3500, z: 960, tag: s8-services-5 }
+    scenery:
+      items:
+        - { weapon: response-staff, x: 700, z: 800 }
+        - { weapon: six-round-sidearm, x: 850, z: 920 }
+        - { weapon: compact-auto, x: 1000, z: 800 }
+        - { weapon: m24-concussion, x: 1150, z: 920 }
+        - { weapon: employee-meal-pack, x: 1400, z: 760 }
+        - { weapon: hydration-pouch, x: 1500, z: 960 }
+        - { weapon: energy-chew, x: 1650, z: 760 }
+        - { weapon: coordination-meal, x: 1750, z: 960 }
+      breakables:
+        - {
+            x: 2100,
+            z: 700,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            tags: [s8-atrium-5],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 2450,
+            z: 700,
+            hw: 50,
+            hd: 20,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-services-4],
+            property: protected,
+            cluster: 2,
+          }
+        - {
+            x: 2300,
+            z: 920,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s8-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 10,
+          }
+        - {
+            x: 2700,
+            z: 940,
+            hw: 60,
+            hd: 18,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s8-breakb-0],
+            property: expendable,
+            cluster: 11,
+          }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 3000, z: 800 }
+          - { kit: batonint, x: 3300, z: 920, coop: true }
+
+  # --- Care Must Continue (§15): access, the clear, three care zones, evacuation, rejoin --------
+  - id: lab-m40-care
+    name: 'M40 Lab: Care Must Continue'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      care:
+        door: { x: 1200, z: 700 }
+        skip: { x: 900, z: 960 }
+        zones:
+          - { x: 2000, z: 700 }
+          - { x: 2500, z: 860 }
+          - { x: 3000, z: 700 }
+        group: { x: 2500, z: 760 }
+        route: [{ x: 3400, z: 760 }, { x: 4400, z: 760 }]
+        exit: { x: 4400, z: 760 }
+      assets:
+        - { kind: medical, x: 2200, z: 620, tag: s8-services-4 }
+        - { kind: access, x: 1500, z: 620, tag: s8-services-2 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2400, z: 820 }
+          - { kit: batonint, x: 2800, z: 920, coop: true }
+      - enemies:
+          - { kit: sysjammer, x: 3200, z: 820 }
+
+  # --- Every condition at once (§5, §6): Delayed public, Emergency Assisted employees ----------
+  - id: lab-m40-conditions
+    name: 'M40 Lab: Delayed and Emergency Assisted'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        cohorts:
+          - { cohort: cohort.public, actions: [0] }
+          - { cohort: cohort.employee, actions: [0, 1] }
+      cohorts:
+        - cohort: cohort.public
+          x: 900
+          z: 700
+          control: { x: 1250, z: 680 }
+          routes:
+            - [{ x: 1600, z: 680 }, { x: 4500, z: 680 }]
+            - [{ x: 1600, z: 860 }, { x: 3200, z: 940 }, { x: 4550, z: 940 }]
+            - [{ x: 1500, z: 800 }, { x: 2600, z: 800 }, { x: 4450, z: 820 }]
+          actions:
+            - { x: 2000, z: 640, tell: 480 }
+            - { x: 2900, z: 640, tell: 480 }
+            - { x: 3800, z: 640, tell: 480 }
+        - cohort: cohort.employee
+          x: 900
+          z: 900
+          control: { x: 1250, z: 940 }
+          routes:
+            - [{ x: 1600, z: 940 }, { x: 4300, z: 980 }]
+            - [{ x: 1600, z: 980 }, { x: 4350, z: 1000 }]
+            - [{ x: 1500, z: 960 }, { x: 2600, z: 960 }, { x: 4250, z: 960 }]
+          actions:
+            - { x: 2200, z: 980, tell: 480 }
+            - { x: 2600, z: 980, tell: 420 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 3000, z: 800 }

@@ -40,6 +40,8 @@ import { encodeM38 } from '../shared/m38state';
 import { stepM38 } from '../shared/m38';
 import { encodeM39 } from '../shared/m39state';
 import { m39Collide, stepM39 } from '../shared/m39';
+import { encodeM40 } from '../shared/m40state';
+import { m40Collide, stepM40 } from '../shared/m40';
 import { denyYard, m36Join, stepM36 } from '../shared/m36';
 import { stepM33, zoneActor } from '../shared/m33';
 import { custodyActor } from '../combat/custody';
@@ -711,6 +713,8 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   if (world.m38) stepM38(world);
   // M39b: Stage 7's ledgers, witness groups, crew jobs, Wenshou and Tomas's handover.
   if (world.m39) stepM39(world);
+  // M40b: Stage 8's doors, cohorts, Compact jobs, Wenshou, property and the care wing.
+  if (world.m40) stepM40(world);
   stepBoss(world);
   // Team Attack: invitations, confirmations and the atomic commit, before anyone moves.
   stepTeam(world, inputs);
@@ -752,6 +756,7 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
   collide(world, before);
   sceneryCollide(world);
   if (world.m39) m39Collide(world);
+  if (world.m40) m40Collide(world);
   holdPositions(world);
   hazardHits(world);
   if (world.shared) sharedHits(world);
@@ -1071,6 +1076,8 @@ export function encodeWorld(world: World): Uint8Array {
   encodeM38(w, world);
   // M39b: the Stage 7 state, only when present.
   encodeM39(w, world);
+  // M40b: the Stage 8 state, only when present.
+  encodeM40(w, world);
   return w.bytes();
 }
 

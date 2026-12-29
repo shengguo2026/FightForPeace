@@ -1580,3 +1580,15 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M40a):** Kael's choice sits inside *Peace Is Built*. A cinematic cannot wait for input, so the ending is split into chapters (`peace-accountability`, `peace-invitation`, the choice card, `peace-answer`, `peace-homecoming`) and the answer's still is chosen by the story state (`story.stage8.kael-reunion`) given to `peace-answer` after the pick.
 - **Rule:** a player choice inside a story sequence ends one cinematic and starts the next with the answer in its state; the Lab keeps the answer in the panel and never writes the profile (review 34 check 13).
+
+## AZ · Stage 8 civilians and services (M40b)
+
+### AZ1 · A new room family joins every "own panel" list
+
+- **What happened (M40b):** the first M40 Lab screenshots showed the Reedwater escape-network panel (relay, winch, motorbike) drawn over the new Intervention record panel, because the M33 view hides its panel only for an explicit list of room prefixes, the same overlap fixed for Stage 7 in M39e.
+- **Rule:** a milestone that adds rooms with their own record panel adds their prefixes (here `lab-m40-` and `s8-`) to the M33 view's list, and its e2e screenshots are looked at for the top-right corner before the PR.
+
+### AZ2 · Pressure that must not touch the record is tested by comparing the record
+
+- **What happened (M40b):** review 34 check 3 says the Jammer's dark exit signs only make the people wait. The test pins a hero next to the signs, lets both go dark and compares the encoded Intervention record before and after: identical.
+- **Rule:** a mechanic that is "tactical pressure only" has a test that runs it to its strongest effect and compares the encoded record byte for byte.

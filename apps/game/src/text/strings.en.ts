@@ -45,6 +45,7 @@ import { M40_EN } from './strings.m40';
 import { M38D_EN } from './strings.m38d';
 import { M39_EN } from './strings.m39';
 import { M39B_EN } from './strings.m39b';
+import { M40B_EN } from './strings.m40b';
 import { M39C_EN } from './strings.m39c';
 import { M39D_EN } from './strings.m39d';
 import { M35_EN } from './strings.m35';
@@ -403,6 +404,7 @@ export const EN = {
   ...M40_EN,
   ...M39_EN,
   ...M39B_EN,
+  ...M40B_EN,
   ...M39C_EN,
   ...M39D_EN,
   ...LOADING_EN,

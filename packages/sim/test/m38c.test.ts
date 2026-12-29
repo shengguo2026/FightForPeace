@@ -84,7 +84,7 @@ const groupOf = (id: string) => RB_TRAVELLERS.indexOf(id);
 
 describe('M38c data and setup', () => {
   test('the rules version and the M38c rooms', () => {
-    expect(RULES_VERSION).toBe('m39e');
+    expect(RULES_VERSION).toBe('m40b');
     expect(ROOMS.length).toBeGreaterThanOrEqual(12);
     // Loaded after The Vanishing Survey: every earlier arena keeps its index.
     const vs = ARENAS.findIndex((a) => a.id === 'vanishingsurvey');

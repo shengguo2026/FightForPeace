@@ -29,3 +29,24 @@ merged and Guo has started M40b.
 `packages/sim/test/m40b.test.ts` (every cohort Secure, Delayed and Emergency Assisted from real hostile actions, each
 robot effect used, disrupted and suppressed, the property ledger), `apps/game/e2e/m40b.spec.ts`, line-up
 `docs/art/m40b-lineup.png`, `Guo_tests.md` section.
+
+## Results (2026-12-29, 0.40.1)
+
+- **Simulation:** `packages/sim/src/shared/m40.ts` and `m40state.ts` run the Lab rooms on the M40a record (`applyPk`): the
+  order and its marker, Forum security (withdraw, stand aside, hold an exit), the exits, both cohorts' walk with
+  reroutes, three once-only pylons (first Delayed, second Emergency Assisted), the Jammer's exit signs (people wait,
+  the record is unchanged: tested), the three partitions with the Isolation Lock and Emergency Re-seal (never closing
+  on a body), Wenshou's four effects with disruption, one retry and suppression, the Services ledger with exempt and
+  protected assets, and *Care Must Continue* (accept or decline, five steps, rejoin). Solo runs one Compact job at a
+  time, co-op two staggered by 90 frames. Rules id `m40b`; golden replays and the release manifest re-recorded.
+- **Data:** `encounters/lab-m40.yaml` (8 rooms) loads after every arena of 0.40.0. Stand-in crews `formguard`,
+  `batonint`, `sysjammer`; the Telescoping Response Staff and four provisions (walk-over).
+- **Tests:** `packages/sim/test/m40b.test.ts` (33), `tests/media/m40b.test.ts`, `tests/lint/m40b-text.test.ts`,
+  `apps/game/e2e/m40b.spec.ts`.
+- **Art:** `tools/art/import_stage8_m40b.py`; line-up `docs/art/m40b-lineup.png`. People at 296 px from their walk
+  cells (scales 0.96 to 1.003), Wenshou's Stage 8 actions at 1.057 of the drive loop, the B5 props and four B7 places
+  (entry, atrium, services, care wing), all defringed. Head-width flags left as drawn: Han's custody cell 1 (glasses
+  off), the cohort states sheet (different people per cell), Ye Qing's cell 4 (raised arm).
+- **Decisions:** the stand-in crews draw with Stage 7 crew art until M40d; the Response Staff uses the hike staff
+  poses; Forum security reuses the Stage 7 Forum security sheets; only four of the B7 places are imported (the rest
+  come with their encounters). The Reedwater record panel is hidden in the M40 and Stage 8 rooms, as in Stage 7.
