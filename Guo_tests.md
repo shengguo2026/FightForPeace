@@ -5049,3 +5049,10 @@ Open a stage directly with `http://localhost:5173/?stage=1&beat=3` (change the n
 10. **Follow only the line:** in any room of Stages 1 to 6, doing only what the line says always opens the exit; it never says *walk to the exit* while the exit is still shut.
 11. **Languages:** in 简体中文 and Deutsch the line is translated, names the Grab action as the controls bar does (擒拿, Packen) and fits on screen.
 12. **Stage 7 and Stage 8** keep their own guide as before (no second line).
+
+### Stage 7 and Stage 8 guide wording (follow-up, 2026-12-29)
+
+Commands: as above, before the merge with branch `claude/project-thread-ij3owl`; after it, `main`.
+
+1. **简体中文:** in any Stage 7 room (for example `?stage=7`) or M39/M40 Lab room, the guide line under the title says 擒拿键 (as on the controls bar), never 抓取键.
+2. **Deutsch:** the same line says *Packen* (as on the controls bar), never *Greifen*.
