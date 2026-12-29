@@ -4946,3 +4946,48 @@ Commands: as for M40c above (before the merge, branch `claude/project-thread-vbo
 3. **Hold bar at the doors:** hold **J** at a locked Forum exit (*Open the Forum Doors*) and at the care wing door (*Care Must Continue*): the green bar and its label show over the door while it fills.
 4. **Care group:** in *Care Must Continue* the care group walks out through the wing's exit and leaves the room; this is intended (they are evacuated out of the wing). The groups in the other rooms stay because the Council takes them over inside the room.
 5. **Suite door:** in *Damon's Last Transaction* the suite door now stands about a head taller than Mountain, like the care wing door, and opens when you open the suite lawfully.
+
+## Player guide in Stages 1 to 6 (Guo's M40d finding 4, 2026-12-29)
+
+The next-step guide of Stage 7 and Stage 8 now also shows in every room of Stages 1 to 6: the line under the objective says what to do next, with ◀ or ▶ when the place is off screen and a ▼ over it when it is on screen. Lesson AZ5b says every further stage and game mode gets it too.
+
+### Commands (PowerShell)
+
+Before the merge:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-ij3owl
+git pull origin claude/project-thread-ij3owl
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open a stage directly with `http://localhost:5173/?stage=1&beat=3` (change the numbers for other stages and beats), or play from the village as usual. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. Grab is **J** for player 1.
+
+### Test steps
+
+1. **Stage 1, *Dry Fields*** (`?stage=1&beat=1`): the line under the objective says *Next: move on* with a ▼ where the first fight starts. Walk there: during the fight it says *Next: stop the attackers (n left)* with a ▼ over the nearest attacker (◀ or ▶ when he is off screen). After the last fight it says *Next: walk to the exit*.
+2. **Stage 1, *Worker Rescue*** (`?stage=1&beat=3`): it says *Next: hold Grab beside the bound worker to free them (2 left) ▶*. Free both workers (hold **J**): the count goes to 1, then the line moves on to the fight or the exit.
+3. **Stage 1, *Investigation*** (`?stage=1&beat=5`): it points to the clue and says it is optional; after you inspect it, *Next: walk to the exit*.
+4. **Stage 2** (`?stage=2&beat=2` and any greenhouse room): *stop the attackers* during the fight, then *walk to the exit*. The mounted pursuits show no guide line.
+5. **Stage 3, a room with a captive** (for example the signal hut, `?stage=3&beat=5`, or *Two Voices*, `?stage=3&beat=8`): *Next: hold Grab beside the captive to free them* with the ▼ over the person, then the fight, then the exit.
+6. **Stage 5, *The Ledger Annex*** (`?stage=5&beat=1`): *Next: hold Grab at the evidence case to collect it*, then *hold Grab at the evidence again to seal it*, then the fight and the exit.
+7. **Stage 6, *Open the Crossing*** (`?stage=6&beat=2`): *stop the attackers*, then *keep the corridors clear while the people cross (n left)*, then *walk to the exit*. In a side task (*Keep the Current* or *Every Helping Hand*) left unfinished, the line says *walk to the exit and stay there to leave the side task behind*.
+8. **Stage 6 courier and custody** (the false maintenance room, `?stage=6&beat=5`): first *stop the courier until he gives up* with the ▼ over him; when the courier or another key target kneels, *use Grab beside the kneeling target to restrain them*, then *protect the restrained target until the Council officer takes over*.
+9. **Last beats:** in each stage's last room, after the fight it says *hold Grab at the marked spot to secure the evidence* with the ▼ over it.
+10. **Follow only the line:** in any room of Stages 1 to 6, doing only what the line says always opens the exit; it never says *walk to the exit* while the exit is still shut.
+11. **Languages:** in 简体中文 and Deutsch the line is translated, names the Grab action as the controls bar does (擒拿, Packen) and fits on screen.
+12. **Stage 7 and Stage 8** keep their own guide as before (no second line).

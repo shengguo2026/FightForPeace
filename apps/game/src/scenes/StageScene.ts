@@ -95,6 +95,7 @@ import { M37View } from './m37View';
 import { M38View } from './m38View';
 import { M39View, m39PoseView } from './m39View';
 import { M40View, m40PoseView } from './m40View';
+import { GuideView } from './guideView';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { YARD_AREA, artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
@@ -484,6 +485,8 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  /** Playtest M40d: the next-step guide of Stages 1 to 6. */
+  private readonly guideView = new GuideView(this);
   private readonly m34GangView = new M34GangView(
     this,
     this.assets,
@@ -584,6 +587,7 @@ export class StageScene extends Phaser.Scene {
     this.m38View.create();
     this.m39View.create();
     this.m40View.create();
+    this.guideView.create();
     this.m34GangView.create();
     this.brandtView.create();
     this.effects.create();
@@ -730,6 +734,7 @@ export class StageScene extends Phaser.Scene {
       this.m38View.hide();
       this.m39View.hide();
       this.m40View.hide();
+      this.guideView.hide();
       this.m34GangView.hide();
       this.brandtView.hide();
       // The last room's props and movers are not on the road.
@@ -865,6 +870,7 @@ export class StageScene extends Phaser.Scene {
     else this.m39View.hide();
     if (snap.m40) this.m40View.draw(snap.m40, current, snap.frame, VIEW_WIDTH);
     else this.m40View.hide();
+    this.guideView.draw(snap.m39 || snap.m40 ? null : snap.guide, snap.frame);
     this.drawTethers(drawn);
     this.coopCues(snap.coop, drawn, snap.frame, time);
     for (const pr of snap.projectiles) this.drawProjectile(pr);
