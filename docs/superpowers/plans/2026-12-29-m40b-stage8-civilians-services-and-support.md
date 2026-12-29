@@ -50,3 +50,13 @@ robot effect used, disrupted and suppressed, the property ledger), `apps/game/e2
 - **Decisions:** the stand-in crews draw with Stage 7 crew art until M40d; the Response Staff uses the hike staff
   poses; Forum security reuses the Stage 7 Forum security sheets; only four of the B7 places are imported (the rest
   come with their encounters). The Reedwater record panel is hidden in the M40 and Stage 8 rooms, as in Stage 7.
+
+### Playtest, first round (Guo 2026-12-29)
+
+- Doors, partitions, cabinets and the care wing door are solid from the back wall to their front
+  (`wallSolids`); the Re-seal's work site moved in front of its partition. Lesson AZ3.
+- The Formation Guard carries the Suppressor's compact automatic and drops it on giving up. AZ4.
+- Every room shows its next step under the title with an arrow or marker (`m40Next`). AZ5.
+- Stage 8 places repeat across wide rooms like Stage 7's (the scene seemed stuck). AZ6.
+- The Atrium floor's water channel is taken out of the floor picture; the sheltering visitor sits
+  on the Atrium bench; doors drawn 1.15 to 1.2 times larger, partitions at full size.

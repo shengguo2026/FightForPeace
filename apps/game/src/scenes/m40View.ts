@@ -17,6 +17,7 @@ import {
   SecurityMode,
   fxToPixels,
   indicatorsDark,
+  nonCombatant,
   pkBranchDone,
   pkCohortCondition,
   pkHoldNeed,
@@ -29,6 +30,12 @@ import { m40Sounds } from './m40Sounds';
 import { TextPool } from './pursuitView';
 
 const px = fxToPixels;
+/** Playtest M40b (Guo 2026-12-29: "the door is too small"): doors stand a head above the
+ *  heroes (296 px), as a real door does (about 1.2 times a person). */
+const DOOR_SIZE = 1.2;
+/** The Atrium bench's middle sits this far left of its cell's middle (pixels). */
+const BENCH_SHIFT = 62;
+const EXIT_SIZE = 1.15;
 /** How long an event call-out stays (frames). */
 const CALLOUT = 120;
 /** Simulation frames walking people may keep their place before they are drawn standing. */
@@ -192,6 +199,36 @@ export class M40View {
     return true;
   }
 
+  /**
+   * Playtest M40b (Guo 2026-12-29: "should the old man sit on a wheel chair?"): the sheltering
+   * visitor (NPC-S8-COHORT-STATES cell 0) sits on the Atrium bench (PROP-S8-ATRIUM cell 5),
+   * drawn just behind him. True when nothing is needed or the bench is drawn.
+   */
+  private seated(
+    used: Set<number>,
+    id: number,
+    on: boolean,
+    x: number,
+    z: number,
+    flip: boolean,
+  ): boolean {
+    const bench = id + 1000;
+    if (!on) return true;
+    // The bench is left of the planter in its cell; its middle goes under the visitor.
+    const ok = this.place(
+      bench,
+      'prop.s8-atrium',
+      5,
+      x + (flip ? -BENCH_SHIFT : BENCH_SHIFT),
+      z - 2,
+      flip,
+      1,
+      true,
+    );
+    if (ok) used.add(bench);
+    return true;
+  }
+
   /** Walking people stand when they have not moved for STILL simulation frames (Guo, M38d). */
   private standing(i: number, w: { x: number; z: number }, frame: number): boolean {
     const prev = this.last.get(i);
@@ -230,7 +267,7 @@ export class M40View {
       const open = s.exits[i] === true;
       put(
         10 + i,
-        this.place(10 + i, 'prop.s8-atrium', open ? 1 : 0, e.x, e.z - 40, false, 1, true),
+        this.place(10 + i, 'prop.s8-atrium', open ? 1 : 0, e.x, e.z - 40, false, EXIT_SIZE, true),
       );
       this.words.put(
         e.x,
@@ -286,7 +323,7 @@ export class M40View {
       def.partitions.forEach((p, k) => {
         const id = 100 + i * 10 + k;
         const open = c.partitions[k] === true;
-        put(id, this.place(id, 'prop.s8-services', open ? 0 : 1, p.x, p.z - 30, false, 0.7, true));
+        put(id, this.place(id, 'prop.s8-services', open ? 0 : 1, p.x, p.z - 30, false, 1, true));
         this.words.put(
           p.x,
           p.z - 330,
@@ -347,7 +384,8 @@ export class M40View {
         const ok = walking
           ? this.place(id, walk, (Math.floor(frame / 7) + k * 2) % 6, x + dx, z - k * 10, flip)
           : k === 0
-            ? this.place(id, 'npc.s8-cohort.states', safe ? art.safe : art.shelter, x, z, flip)
+            ? this.seated(used, id, art.shelter === 0 && !safe, x, z, flip) &&
+              this.place(id, 'npc.s8-cohort.states', safe ? art.safe : art.shelter, x, z, flip)
             : this.place(id, walk, 0, x + dx, z - k * 10, flip);
         if (ok) used.add(id);
         else if (k === 0) {
@@ -454,7 +492,7 @@ export class M40View {
         def.door.x,
         def.door.z - 40,
         false,
-        0.85,
+        DOOR_SIZE,
         true,
       ),
     );
@@ -511,35 +549,28 @@ export class M40View {
     }
   }
 
-  /** Once the fight is over, what still holds the room and where it is (lesson AP5). */
+  /**
+   * Playtest M40b (Guo 2026-12-29: "it is not clear how to finish this encounter"): the next step
+   * that still holds the room, always on the objective line under the title, with an arrow to
+   * its place when it is off screen and a marker over it when it is on screen (lesson AZ2).
+   */
   private todo(m: M40Snapshot, bodies: readonly Fighter[], frame: number): void {
-    const s = m.state;
-    const v = m.room;
-    if (bodies.some((b) => b.team === 'enemy' && !b.ko && b.health > 0)) return;
+    const next = m40Next(m, bodies);
+    if (!next) return;
     const blink = Math.floor(frame / 20) % 2 === 0;
-    const targets: { x: number; text: string }[] = [];
-    v.cohorts.forEach((def, i) => {
-      if (s.cohorts[i]?.mode !== CohortMode.Sheltered) return;
-      this.words.put(
-        def.control.x,
-        def.control.z - 400,
-        t('m40b.todo.routes'),
-        17,
-        blink ? '#ffe7a3' : '#ffd27a',
-      );
-      targets.push({ x: def.control.x, text: t('m40b.todo.arrow') });
-    });
-    if (s.ordered)
-      v.exits.forEach((e, i) => {
-        if (!s.exits[i]) targets.push({ x: e.x, text: t('m40b.todo.exit') });
-      });
+    const color = blink ? '#ffe7a3' : '#ffd27a';
     const view = this.scene.cameras.main.worldView;
-    const left = [...new Set(targets.filter((x) => x.x < view.x + 60).map((x) => x.text))];
-    const right = [...new Set(targets.filter((x) => x.x > view.right - 60).map((x) => x.text))];
     const cx = Math.round(view.width / 2);
-    [...left.map((x) => `◀ ${x}`), ...right.map((x) => `${x} ▶`)].forEach((text, k) =>
-      this.hud.put(cx, 108 + k * 36, text, 26, blink ? '#ffe7a3' : '#ffd27a'),
-    );
+    let text = next.text;
+    if (next.x !== null) {
+      if (next.x < view.x + 60) text = `◀ ${text}`;
+      else if (next.x > view.right - 60) text = `${text} ▶`;
+      else {
+        const bob = Math.round(Math.sin(frame / 8) * 8);
+        this.words.put(next.x, (next.z ?? 700) - 380 + bob, '▼', 34, color);
+      }
+    }
+    this.hud.put(cx, 92, text, 24, color);
   }
 
   private wenshou(m: M40Snapshot, frame: number, put: (id: number, ok: boolean) => void): void {
@@ -730,4 +761,72 @@ function eventKey(s: M40State): TextId | null {
     default:
       return null;
   }
+}
+
+/** A step's text and, when it has one, its place on the floor (pixels). */
+export interface M40Step {
+  text: string;
+  x: number | null;
+  z?: number;
+}
+
+/**
+ * The next thing a player must do in an Intervention room (playtest M40b), in the order the room
+ * holds its result: the order and the exits, each cohort (partitions, the routes, a dark exit
+ * sign, the walk out), then *Care Must Continue*; while hostiles still fight and nothing else is
+ * open, stopping them. Null once nothing holds the room.
+ */
+export function m40Next(m: M40Snapshot, bodies: readonly Fighter[]): M40Step | null {
+  const s = m.state;
+  const v = m.room;
+  const r = s.record;
+  const fighting = bodies.filter((b) => b.team === 'enemy' && !b.ko && !nonCombatant(b));
+  const n = (key: TextId, k: number) => t(key).replace('{n}', String(k));
+  if (v.order && !s.ordered) return { text: t('m40b.next.order'), x: v.order.x, z: v.order.z };
+  if (v.order) {
+    const left = v.exits.filter((_, i) => !s.exits[i]);
+    if (left.length > 0)
+      return { text: n('m40b.next.exits', left.length), x: left[0]!.x, z: left[0]!.z };
+  }
+  for (let i = 0; i < v.cohorts.length; i += 1) {
+    const def = v.cohorts[i]!;
+    const c = s.cohorts[i];
+    if (!c || r.cohorts[def.cohort]!.state === PkCohortState.CouncilSafe) continue;
+    const closed = def.partitions.filter((_, k) => !c.partitions[k]);
+    if (c.mode === CohortMode.Sheltered) {
+      if (closed.length > 0)
+        return { text: n('m40b.next.partitions', closed.length), x: closed[0]!.x, z: closed[0]!.z };
+      return { text: t('m40b.next.routes'), x: def.control.x, z: def.control.z };
+    }
+    if (c.mode === CohortMode.Safe) continue;
+    if (indicatorsDark(c)) {
+      const dark = def.indicators.find((_, k) => !c.indicators[k])!;
+      return { text: t('m40b.next.sign'), x: dark.x, z: dark.z };
+    }
+    if (closed.length > 0) return { text: t('m40b.next.reopen'), x: closed[0]!.x, z: closed[0]!.z };
+    return { text: t('m40b.next.walk'), x: px(c.x), z: px(c.z) };
+  }
+  const care = v.care;
+  if (care && s.care) {
+    const b = r.branches[0]!;
+    if (!b.skipped && !pkBranchDone(r, 0)) {
+      if (b.step === 0) return { text: t('m40b.next.care.0'), x: care.door.x, z: care.door.z };
+      if (b.step <= 2) {
+        const f = fighting[0];
+        return f
+          ? { text: t('m40b.next.care.2'), x: px(f.x), z: px(f.z) }
+          : { text: t('m40b.next.care.2'), x: null };
+      }
+      if (b.step === 3) {
+        const left = care.zones.filter((_, i) => !s.care!.zones[i]);
+        const z = left[0] ?? care.zones[0]!;
+        return { text: n('m40b.next.care.3', left.length), x: z.x, z: z.z };
+      }
+      if (b.step === 4) return { text: t('m40b.next.care.4'), x: px(s.care.x), z: px(s.care.z) };
+      return { text: t('m40b.next.care.5'), x: care.exit.x, z: care.exit.z };
+    }
+  }
+  const f = fighting[0];
+  if (f) return { text: t('m40b.next.fight'), x: px(f.x), z: px(f.z) };
+  return null;
 }

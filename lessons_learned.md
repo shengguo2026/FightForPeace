@@ -1592,3 +1592,23 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M40b):** review 34 check 3 says the Jammer's dark exit signs only make the people wait. The test pins a hero next to the signs, lets both go dark and compares the encoded Intervention record before and after: identical.
 - **Rule:** a mechanic that is "tactical pressure only" has a test that runs it to its strongest effect and compares the encoded record byte for byte.
+
+### AZ3 · Doors, partitions and cabinets are solid, in general
+
+- **What happened (M40b playtest, Guo 2026-12-29):** heroes walked behind the Forum exit doors, through the safe partitions (straight and diagonally), behind the medical cabinet and the access door, and through the care wing door. They were drawn on the back wall but only a thin box (or nothing) stopped bodies, so the floor between the wall and the object's front stayed open.
+- **Rule:** every door, partition, cabinet or other object that stands on the back wall is solid from the walkable band's back edge to its front face, across its whole drawn width (`wallSolids` in `m40.ts`); a body inside is pushed out left, right or forward, never further back. A work site of a hostile action stands in front of the object, not inside it. Every new room gets a test that walks a hero into each such object straight and diagonally. This holds for every stage, not only Stage 8.
+
+### AZ4 · An enemy drawn with a gun carries it, and drops it when he gives up
+
+- **What happened (M40b playtest):** the Formation Guard stand-in is drawn with the Archive Suppressor's sheets, which hold a compact automatic, but his kit carried no weapon. Beaten, he dropped nothing, and his flee picture (unarmed since M39d) suddenly had no gun.
+- **Rule:** the correct behaviour (Suppressor since M39d, Formation Guard since M40b) is: he carries the compact automatic (one magazine, warned aim); when his morale breaks he drops it on the floor, where it lies visibly and a hero can pick it up with Grab and drop it again; from then on his hit, surrender, custody and flee pictures show no gun or strap (`ENM-SUPPR-HIT-UNARMED`, the unarmed flee sheet). A stand-in kit drawn with another kit's art copies that kit's `armed` line, and its sheets are checked for a weapon before the kit is added.
+
+### AZ5 · Every objective room says what to do next
+
+- **What happened (M40b playtest):** in five of the eight M40 Lab rooms the fight ended ("0 left") but the room did not clear, and nothing said why: the people still sheltered, an exit was still locked, a partition was closed or *Care Must Continue* waited at its door. The old "to do" call-out only showed with no enemy standing, and surrendered enemies still counted as standing.
+- **Rule:** a room that holds its result shows the next step on the objective line under the title at all times ("Next: hold Grab at …", with the count left), an arrow when the place is off screen and a marker over it when it is on screen (`m40Next`). Surrendered, seated and fleeing enemies never count as the fight going on.
+
+### AZ6 · A new stage's places repeat across wide rooms too
+
+- **What happened (M40b playtest):** in the 4200 to 4800 px M40 Lab rooms the Stage 8 floor and middle layers stood still once the hero passed the middle of the picture, so the scene looked stuck, the same problem fixed for Stage 7 in M39c, because the repeat was keyed to `stage7.` places only.
+- **Rule:** the backdrop repeat applies to every stage place (`stage7.` and `stage8.`, and each later stage when it is added); the first wide room of a new stage is walked end to end before the PR.

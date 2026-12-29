@@ -79739,6 +79739,77 @@ export const ENEMY_DATA: readonly HeroDef[] = [
         ],
         "links": [],
         "pose": "enemy.formguard.pose.standing.formguard-kick"
+      },
+      {
+        "id": "formguard-aim",
+        "name": "Warned Aim",
+        "category": "standing",
+        "context": "script",
+        "dir": 0,
+        "startup": 34,
+        "active": [
+          2,
+          4,
+          2,
+          4,
+          2
+        ],
+        "recovery": 30,
+        "landing": false,
+        "blockstun": 14,
+        "hitbox": {
+          "x": 5120,
+          "w": 179200,
+          "y": 38400,
+          "h": 9216,
+          "depth": 8704
+        },
+        "hurtbox": "standing",
+        "damage": 50,
+        "reaction": {
+          "kind": "stagger",
+          "hitstun": 20,
+          "push": 768,
+          "lift": 0,
+          "airPop": 0,
+          "counterTrip": false
+        },
+        "stunDecayCost": 12,
+        "damageScaleCost": 10,
+        "starterProration": 10,
+        "juggleCost": 0,
+        "guardCost": 12,
+        "meterGain": 0,
+        "meterDecay": 10,
+        "slots": [],
+        "catalogue": false,
+        "armor": [
+          0,
+          -1
+        ],
+        "invulnerable": [
+          0,
+          -1
+        ],
+        "hurtShift": null,
+        "projectile": null,
+        "grab": null,
+        "bodyDamage": 0,
+        "clash": 0,
+        "disarmPower": 0,
+        "breakPower": 25,
+        "pull": 0,
+        "ammo": 3,
+        "armed": "default",
+        "moves": [],
+        "convert": null,
+        "tags": [
+          "committed",
+          "uncounterable",
+          "warnedLine"
+        ],
+        "links": [],
+        "pose": "enemy.formguard.pose.standing.formguard-aim"
       }
     ],
     "recipes": [],
@@ -97101,11 +97172,31 @@ export const ENEMY_PROFILES: readonly (EnemyProfile | null)[] = [
         "when": 0,
         "feint": 0,
         "feintDelay": 0
+      },
+      {
+        "action": "formguard-aim",
+        "threat": 28,
+        "cooldown": 300,
+        "minDifficulty": 0,
+        "range": 179200,
+        "minRange": 66560,
+        "when": 0,
+        "feint": 0,
+        "feintDelay": 0
       }
     ],
     "firearms": false,
     "shaken": 50,
-    "armed": null,
+    "armed": {
+      "weapon": "compact-auto",
+      "ammo": [
+        3,
+        3,
+        6,
+        6,
+        6
+      ]
+    },
     "objective": null,
     "escort": null,
     "commands": [],
@@ -169782,7 +169873,7 @@ export const ARENA_DATA: readonly ArenaDef[] = [
             },
             {
               "x": 1700,
-              "z": 640,
+              "z": 760,
               "tell": 420,
               "start": 600,
               "partition": 1

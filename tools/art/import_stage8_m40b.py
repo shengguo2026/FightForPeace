@@ -174,6 +174,18 @@ def import_props(base: Path, assets: dict, tmp: Path) -> list[str]:
     return missing
 
 
+def dry_channel(path: Path) -> None:
+    """Playtest M40b (Guo 2026-12-29: "should the people walk on water?"): the Atrium floor's
+    water channel crossed the walkable band, so people and heroes walked over it. The floor keeps
+    the marble below the channel (rows from 330 of 1024), stretched back to its height."""
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    top = round(h * 330 / 1024)
+    im.crop((0, top, w, h)).resize((w, h), Image.LANCZOS).save(
+        path, "WEBP", quality=import_art.BG_QUALITY, method=6
+    )
+
+
 def import_backdrops(base: Path, assets: dict) -> list[str]:
     missing: list[str] = []
     folder = "environments/stage8"
@@ -184,7 +196,13 @@ def import_backdrops(base: Path, assets: dict) -> list[str]:
                 missing.append(p.name)
                 continue
             entry = import_art.convert_layer(p, f"bg-s8-{place}-{layer.lower()}", False)
-            assets[f"bg.stage8.{place}.{layer.lower()}"] = prov(entry, f"{folder}/{p.name}", tool="Google Flow")
+            edits = None
+            if place == "atrium" and layer == "FLOOR":
+                dry_channel(PUBLIC / entry["url"])
+                edits = "the water channel taken out of the walkable floor by Claude (playtest M40b)"
+            assets[f"bg.stage8.{place}.{layer.lower()}"] = prov(
+                entry, f"{folder}/{p.name}", tool="Google Flow", edits=edits
+            )
         print(f"bg.stage8.{place}")
     return missing
 

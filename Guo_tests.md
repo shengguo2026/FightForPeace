@@ -4844,7 +4844,7 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list (the eight rooms start with *M40 Lab:*). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. The interact button is **J** for player 1 on the keyboard (A on a gamepad).
+Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list (the eight rooms start with *M40 Lab:*). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. The interact button is the Grab button: **J** for player 1 on the keyboard (A on a gamepad). Every M40 room shows the next step under its title ("Next: hold Grab at …"), with an arrow when the place is off screen and a ▼ marker over it when it is on screen.
 
 ### Test steps
 
@@ -4863,3 +4863,15 @@ Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list 
 13. **Art:** the new Stage 8 places (entry, atrium, services, care wing) show behind the rooms; people, crews and Wenshou stand at the same size as the heroes. Open `docs/art/m40b-lineup.png` to see every imported sheet at scale.
 14. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 4 and 11: every hold, hint, warning, panel line and room name is translated and nothing is cut off.
 15. **Earlier content unchanged:** the M39 Lab rooms and Stage 7 still play as before.
+
+### M40b re-test after Guo's first round (2026-12-29)
+
+Commands: as for M40b above (before the merge, branch `claude/project-thread-wsid9x`; after it, `main`).
+
+1. **Next step:** in every M40 room the line under the title always says what is left (for example *Next: hold Grab at Route control to call the people out*). Follow only that line in each of the eight rooms: each ends with *Arena cleared*.
+2. **Solid doors:** *Open the Forum Doors*: walk up into each exit door, straight and diagonally: you stop in front of it and never go behind it. The same at the care wing door and the access door (*Care Must Continue*), the cabinet and the access shutter (*Property*), and the three safe partitions (*Protect the Support Corridor*), which now stand as one solid row.
+3. **Door size:** the care wing door and the Forum exit doors stand about a head taller than the heroes.
+4. **Scrolling:** in the pylon room (and every M40 room) the floor and the back wall move with the hero while he runs right, also past the middle of the picture.
+5. **The older visitor** sits on an Atrium bench while the people shelter.
+6. **Formation Guard:** he aims a compact automatic (a warned aim line). Beat him until he gives up: the gun falls to the floor, he kneels or runs off without it, and you can pick it up with Grab.
+7. **Atrium floor:** the water channel is gone; the people and the heroes walk on the stone floor.

@@ -113,7 +113,7 @@ arenas:
             - [{ x: 2700, z: 840 }, { x: 3400, z: 840 }, { x: 4450, z: 860 }]
           actions:
             - { x: 3000, z: 640, tell: 480, start: 300 }
-            - { x: 1700, z: 640, tell: 420, start: 600, partition: 1 }
+            - { x: 1700, z: 760, tell: 420, start: 600, partition: 1 }
           partitions:
             - { x: 1300, z: 700 }
             - { x: 1700, z: 700 }

@@ -14,7 +14,8 @@ import { ActionBit, DirBit } from '../src/input/bits';
 import { Cheat } from '../src/cheats/cheats';
 import { type FrameInput, MoveState, type World } from '../src/world/types';
 import { createWorld, hashWorld, heroOf, step } from '../src/world/world';
-import { ARENAS } from '../src/enemies/data';
+import { ARENAS, profileOf } from '../src/enemies/data';
+import { ENEMIES } from '../src/combat/roster';
 import { WEAPONS, weaponIndex } from '../src/combat/armory';
 import { addBreakPower } from '../src/combat/environment';
 import { enter } from '../src/combat/reactions';
@@ -380,10 +381,12 @@ describe('Protect the Support Corridor', () => {
     until(w, () => cohort(w, EMPLOYEE).done !== 0, 4000);
     until(w, () => pkCohortCondition(cohort(w, EMPLOYEE)) === PkCondition.EmergencyAssisted, 5000);
     expect(w.m40!.cohorts[0]!.partitions[1]).toBe(false);
-    // Partitions never crush or trap: a hero walks through the closed one's spot.
-    put(w, 0, 1600, 700);
-    for (let i = 0; i < 150; i += 1) frame(w, { ...IDLE, moveX: 1 });
-    expect(heroOf(w, 0)!.x).toBeGreaterThan(fx(1800));
+    // Partitions never crush or trap: a hero put on the closed one is pushed out in front and walks on.
+    put(w, 0, 1700, 700);
+    frame(w, IDLE);
+    expect(heroOf(w, 0)!.z).toBeGreaterThan(fx(720));
+    for (let i = 0; i < 150; i += 1) frame(w, { ...IDLE, moveX: -1 });
+    expect(heroOf(w, 0)!.x).toBeLessThan(fx(1500));
   });
 });
 
@@ -570,4 +573,48 @@ describe('Determinism and the snapshot', () => {
     idle(c, 120);
     expect(hashWorld(c)).toBe(hashWorld(a));
   });
+});
+
+describe('back-wall pieces are solid (playtest M40b)', () => {
+  // Guo 2026-12-29: heroes walked behind the Forum doors, through the safe partitions, behind the
+  // cabinet and the care wing door. Each now blocks from the back wall to its front face.
+  const cases: [string, number, number][] = [
+    ['lab-m40-doors', 2700, 700],
+    ['lab-m40-doors', 3500, 700],
+    ['lab-m40-corridor', 1300, 700],
+    ['lab-m40-corridor', 1700, 700],
+    ['lab-m40-corridor', 2100, 700],
+    ['lab-m40-care', 1200, 700],
+    ['lab-m40-property', 2450, 700],
+    ['lab-m40-property', 3800, 640],
+  ];
+  for (const [arena, x, z] of cases)
+    test(`${arena} at ${x}: nobody stands behind or inside it, straight or diagonally`, () => {
+      for (const [mx, sx] of [
+        [0, x],
+        [1, x - 260],
+        [-1, x + 260],
+      ] as const) {
+        const w = lab(arena);
+        for (const b of w.bodies) if (b.team === 'enemy') b.x = fx(4100);
+        put(w, 0, sx, 960);
+        for (let i = 0; i < 240; i += 1) frame(w, { ...IDLE, moveX: mx, moveZ: -1 });
+        const h = heroOf(w, 0)!;
+        const inside = Math.abs(h.x - fx(x)) < fx(60);
+        if (inside) expect(h.z, `${mx}`).toBeGreaterThan(fx(z + 14));
+        expect(h.z > fx(z) || Math.abs(h.x - fx(x)) > fx(60), `${mx}`).toBe(true);
+      }
+    });
+});
+
+test("the Formation Guard carries the Suppressor kit's automatic, so he drops it on giving up", () => {
+  // Guo 2026-12-29: drawn as the Archive Suppressor he showed a gun he never dropped. He now
+  // carries the same compact automatic (one magazine, warned aim) and drops it when his morale
+  // breaks, as the Suppressor does since M39d (lesson AZ4).
+  const w = lab('lab-m40-property');
+  const kit = ENEMIES.findIndex((e) => e.id === 'formguard');
+  const g = w.bodies.find((b) => b.team === 'enemy' && b.hero === kit)!;
+  expect(g.item).not.toBe(0);
+  expect((ENEMIES[kit] as { art?: string }).art).toBe('suppressor');
+  expect(profileOf(g)!.armed?.weapon).toBe('compact-auto');
 });

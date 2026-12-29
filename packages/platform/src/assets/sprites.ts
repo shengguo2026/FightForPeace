@@ -1615,6 +1615,7 @@ const ENEMY_POSES: Record<
     'formguard-push': { sheet: 'attack', cells: [[5, 1], 1, [1, 5]] },
     'formguard-turn': { sheet: 'attack', cells: [2, 3, [3, 5]] },
     'formguard-kick': { sheet: 'attack', cells: [[5, 4], 4, [4, 5]] },
+    'formguard-aim': { sheet: 'aim', cells: [[0, 1], 2, 3] },
     'suppressor-aim': { sheet: 'aim', cells: [[0, 1], 2, 3] },
   },
   // Witness Grabber ATTACK: 0 palm push, 1 duck under, 2 grab, 3 pulling throw, 4 low sweep,

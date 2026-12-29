@@ -301,15 +301,59 @@ function pushFrom(f: Fighter, x: number, z: number, halfW: number, halfD: number
   else f.z += dz >= 0 ? pz : -pz;
 }
 
-/** Wenshou and the protected assets are solid (lesson AW9): bodies walk round them. */
+/**
+ * Playtest M40b (Guo 2026-12-29): a door, safe partition, cabinet or other object that stands on
+ * the back wall is solid from the wall to its front face, so nobody walks behind it or into it,
+ * straight or diagonally. A body inside is pushed out the shortest way: left, right or forward,
+ * never further back (lesson AZ1).
+ */
+function wallFrom(world: World, f: Fighter, x: number, front: number, halfW: number): void {
+  const hw = BODY_HALF_W + fx(halfW);
+  const edge = fx(front) + BODY_HALF_D;
+  const dx = f.x - x;
+  const px = hw - Math.abs(dx);
+  const pz = edge - f.z;
+  if (px <= 0 || pz <= 0 || f.z < world.bounds.minZ - fx(40)) return;
+  if (px < pz) f.x += dx >= 0 ? px : -px;
+  else f.z += pz;
+}
+
+/** Back-wall objects stand within this depth of the walkable band's back edge. */
+const WALL_REACH = 110;
+/** Half widths of the drawn back-wall pieces: a Forum exit door, a safe partition, the care door. */
+const EXIT_HALF_W = 195;
+const PARTITION_HALF_W = 185;
+const DOOR_HALF_W = 120;
+/** How far in front of its floor point a back-wall piece's face stands. */
+const WALL_FACE = 20;
+
+/** The room's back-wall solids (x, front face z, half width), in pixels. */
+function wallSolids(world: World, v: PeaceRoomDef): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  const back = world.bounds.minZ / 256 + WALL_REACH;
+  for (const e of v.exits) out.push([e.x, e.z + WALL_FACE, EXIT_HALF_W]);
+  for (const c of v.cohorts)
+    for (const p of c.partitions) out.push([p.x, p.z + WALL_FACE, PARTITION_HALF_W]);
+  if (v.care) out.push([v.care.door.x, v.care.door.z + WALL_FACE, DOOR_HALF_W]);
+  for (const a of v.assets) if (a.z <= back) out.push([a.x, a.z + ASSET_HALF_D, ASSET_HALF_W]);
+  for (const b of ARENAS[world.encounter?.arena ?? -1]?.scenery?.breakables ?? [])
+    if (b.z - b.hd <= back) out.push([b.x, b.z + b.hd, b.hw]);
+  return out;
+}
+
+/** Wenshou, the protected assets and the back-wall pieces are solid (lesson AW9). */
 export function m40Collide(world: World): void {
   const s = world.m40;
   const v = peaceOf(world);
   if (!s || !v) return;
   const w = s.wenshou;
+  const walls = wallSolids(world, v);
+  const back = world.bounds.minZ / 256 + WALL_REACH;
   for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
     if (f.id === PK_WENSHOU_COVER_ID || f.y > 0) continue;
-    for (const a of v.assets) pushFrom(f, fx(a.x), fx(a.z), ASSET_HALF_W, ASSET_HALF_D);
+    for (const [x, front, hw] of walls) wallFrom(world, f, fx(x), front, hw);
+    for (const a of v.assets)
+      if (a.z > back) pushFrom(f, fx(a.x), fx(a.z), ASSET_HALF_W, ASSET_HALF_D);
     if (w) pushFrom(f, w.x, w.z, WENSHOU_HALF_W, WENSHOU_HALF_D);
   }
 }

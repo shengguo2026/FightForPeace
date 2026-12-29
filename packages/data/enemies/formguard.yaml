@@ -59,6 +59,20 @@ actions:
     meter: 0
     tags: [counterable]
 
+  - id: formguard-aim
+    name: Warned Aim
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 34, active: [2, 4, 2, 4, 2], recovery: 30, blockstun: 14 }
+    hitbox: { x: 20, w: 700, y: 150, h: 36, depth: 34 }
+    damage: 50
+    reaction: { kind: stagger, hitstun: 20, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [warnedLine, committed, uncounterable]
+    ammo: 3
+    note: 'The aim line is drawn for the whole startup; three rounds in three hits, then empty.'
+
 profile:
   role: pressure
   health: 300
@@ -70,8 +84,12 @@ profile:
   weapons: never
   firearms: false
   custody: group
+  # Drawn as the Archive Suppressor, so he carries the same compact automatic (playtest M40b,
+  # lesson AZ3): one magazine, warned aim, and he drops it when his morale breaks (M39d).
+  armed: { weapon: compact-auto, ammo: [3, 3, 6, 6, 6] }
   attacks:
     - { action: formguard-shove, threat: 12, cooldown: 90 }
     - { action: formguard-push, threat: 10, cooldown: 80 }
     - { action: formguard-kick, threat: 12, cooldown: 110, minDifficulty: medium }
     - { action: formguard-turn, threat: 16, cooldown: 160, minDifficulty: hard }
+    - { action: formguard-aim, threat: 28, cooldown: 300, range: 700, minRange: 260 }

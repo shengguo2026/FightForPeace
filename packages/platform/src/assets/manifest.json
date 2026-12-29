@@ -4631,7 +4631,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-ATRIUM-FLOOR.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "the water channel taken out of the walkable floor by Claude (playtest M40b)"
       }
     },
     "bg.stage8.atrium.mid": {
