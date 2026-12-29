@@ -605,3 +605,27 @@ export function stage8MediaIds(): string[] {
     ]),
   ];
 }
+
+/**
+ * M40b (lesson AT4): the Stage 8 place (backdrop area) of each M40 Lab room,
+ * `bg.stage8.<place>.<layer>` (tools/art/import_stage8_m40b.py, B9 layers of the four M40b places;
+ * the other places come with the milestones that use them).
+ */
+export const S8_ROOM_AREA: Readonly<Record<string, string>> = {
+  'lab-m40-doors': 'entry',
+  'lab-m40-atrium': 'atrium',
+  'lab-m40-pylons': 'atrium',
+  'lab-m40-corridor': 'services',
+  'lab-m40-wenshou': 'atrium',
+  'lab-m40-property': 'services',
+  'lab-m40-care': 'carewing',
+  'lab-m40-conditions': 'atrium',
+};
+
+/** M40b: the Stage 8 places whose layers are imported so far. */
+export const S8_PLACES = ['entry', 'atrium', 'services', 'carewing'] as const;
+
+/** Every backdrop layer id of the imported Stage 8 places (the manifest test). */
+export function stage8LayerIds(): string[] {
+  return S8_PLACES.flatMap((a) => ['far', 'mid', 'floor', 'fg'].map((x) => `bg.stage8.${a}.${x}`));
+}

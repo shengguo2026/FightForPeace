@@ -4591,6 +4591,239 @@
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "bg.stage8.atrium.far": {
+      "url": "art/bg-s8-atrium-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ATRIUM-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.atrium.fg": {
+      "url": "art/bg-s8-atrium-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ATRIUM-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.atrium.floor": {
+      "url": "art/bg-s8-atrium-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ATRIUM-FLOOR.png",
+        "tool": "Google Flow",
+        "edits": "the water channel taken out of the walkable floor by Claude (playtest M40b)"
+      }
+    },
+    "bg.stage8.atrium.mid": {
+      "url": "art/bg-s8-atrium-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 372,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ATRIUM-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.carewing.far": {
+      "url": "art/bg-s8-carewing-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CAREWING-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.carewing.fg": {
+      "url": "art/bg-s8-carewing-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CAREWING-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.carewing.floor": {
+      "url": "art/bg-s8-carewing-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CAREWING-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.carewing.mid": {
+      "url": "art/bg-s8-carewing-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 609,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CAREWING-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.entry.far": {
+      "url": "art/bg-s8-entry-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ENTRY-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.entry.fg": {
+      "url": "art/bg-s8-entry-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ENTRY-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.entry.floor": {
+      "url": "art/bg-s8-entry-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ENTRY-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.entry.mid": {
+      "url": "art/bg-s8-entry-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 210,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-ENTRY-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.services.far": {
+      "url": "art/bg-s8-services-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SERVICES-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.services.fg": {
+      "url": "art/bg-s8-services-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SERVICES-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.services.floor": {
+      "url": "art/bg-s8-services-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SERVICES-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.services.mid": {
+      "url": "art/bg-s8-services-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 256,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-SERVICES-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "bg.storm.runoff.far": {
       "url": "art/bg-sq-runoff-far.webp",
       "layer": {
@@ -112788,6 +113021,377 @@
         "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "npc.s8-analyst.walk": {
+      "url": "art/npc-s8-analyst-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 58,
+            "x1": 277,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 59,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 143,
+            "y0": 60,
+            "x1": 240,
+            "foot": 353
+          },
+          {
+            "x0": 109,
+            "y0": 56,
+            "x1": 275,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 57,
+            "x1": 260,
+            "foot": 353
+          },
+          {
+            "x0": 143,
+            "y0": 55,
+            "x1": 240,
+            "foot": 353
+          }
+        ],
+        "scale": 1.0
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-ANALYST-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-assisted.loop": {
+      "url": "art/npc-s8-assisted-loop.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 48,
+            "y0": 57,
+            "x1": 342,
+            "foot": 353
+          },
+          {
+            "x0": 51,
+            "y0": 59,
+            "x1": 342,
+            "foot": 353
+          },
+          {
+            "x0": 51,
+            "y0": 58,
+            "x1": 342,
+            "foot": 353
+          },
+          {
+            "x0": 22,
+            "y0": 57,
+            "x1": 342,
+            "foot": 353
+          },
+          {
+            "x0": 66,
+            "y0": 59,
+            "x1": 342,
+            "foot": 353
+          },
+          {
+            "x0": 34,
+            "y0": 58,
+            "x1": 342,
+            "foot": 353
+          }
+        ],
+        "scale": 1.003
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-ASSISTED-LOOP.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-care.walk": {
+      "url": "art/npc-s8-care-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 55,
+            "x1": 274,
+            "foot": 353
+          },
+          {
+            "x0": 126,
+            "y0": 59,
+            "x1": 258,
+            "foot": 353
+          },
+          {
+            "x0": 146,
+            "y0": 54,
+            "x1": 238,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 55,
+            "x1": 271,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 59,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 147,
+            "y0": 54,
+            "x1": 235,
+            "foot": 353
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-CARE-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-clerk.walk": {
+      "url": "art/npc-s8-clerk-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 58,
+            "x1": 275,
+            "foot": 353
+          },
+          {
+            "x0": 117,
+            "y0": 59,
+            "x1": 267,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 57,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 106,
+            "y0": 54,
+            "x1": 278,
+            "foot": 353
+          },
+          {
+            "x0": 111,
+            "y0": 55,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 353
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-CLERK-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-cohort.states": {
+      "url": "art/npc-s8-cohort-states.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 63,
+            "x1": 275,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 150,
+            "y0": 54,
+            "x1": 233,
+            "foot": 353
+          },
+          {
+            "x0": 122,
+            "y0": 53,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 135,
+            "y0": 54,
+            "x1": 249,
+            "foot": 353
+          },
+          {
+            "x0": 129,
+            "y0": 59,
+            "x1": 255,
+            "foot": 353
+          }
+        ],
+        "scale": 0.99
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-COHORT-STATES.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-damon.custody": {
+      "url": "art/npc-s8-damon-custody.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 255,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 58,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 54,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 149,
+            "y0": 54,
+            "x1": 235,
+            "foot": 353
+          },
+          {
+            "x0": 118,
+            "y0": 54,
+            "x1": 265,
+            "foot": 353
+          },
+          {
+            "x0": 149,
+            "y0": 54,
+            "x1": 235,
+            "foot": 353
+          }
+        ],
+        "scale": 0.96
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-DAMON-CUSTODY.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-damon.escort-walk": {
+      "url": "art/npc-s8-damon-escort-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 54,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 135,
+            "y0": 59,
+            "x1": 249,
+            "foot": 353
+          },
+          {
+            "x0": 149,
+            "y0": 51,
+            "x1": 235,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 54,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 126,
+            "y0": 59,
+            "x1": 258,
+            "foot": 353
+          },
+          {
+            "x0": 145,
+            "y0": 51,
+            "x1": 239,
+            "foot": 353
+          }
+        ],
+        "scale": 0.96
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-DAMON-ESCORT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "npc.s8-damon.sheet.suite": {
       "url": "art/s8-damon-suite.webp",
       "sheet": {
@@ -112841,6 +113445,165 @@
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "npc.s8-employee.walk": {
+      "url": "art/npc-s8-employee-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 110,
+            "y0": 51,
+            "x1": 274,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 59,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 148,
+            "y0": 51,
+            "x1": 235,
+            "foot": 353
+          },
+          {
+            "x0": 107,
+            "y0": 50,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 259,
+            "foot": 353
+          },
+          {
+            "x0": 147,
+            "y0": 50,
+            "x1": 237,
+            "foot": 353
+          }
+        ],
+        "scale": 0.98
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-EMPLOYEE-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-han.custody": {
+      "url": "art/npc-s8-han-custody.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 150,
+            "y0": 52,
+            "x1": 234,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 53,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 139,
+            "y0": 51,
+            "x1": 245,
+            "foot": 353
+          },
+          {
+            "x0": 151,
+            "y0": 54,
+            "x1": 233,
+            "foot": 353
+          },
+          {
+            "x0": 151,
+            "y0": 53,
+            "x1": 233,
+            "foot": 353
+          },
+          {
+            "x0": 151,
+            "y0": 54,
+            "x1": 232,
+            "foot": 353
+          }
+        ],
+        "scale": 0.96
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-HAN-CUSTODY.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-han.escort-walk": {
+      "url": "art/npc-s8-han-escort-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 111,
+            "y0": 54,
+            "x1": 273,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 59,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 150,
+            "y0": 51,
+            "x1": 234,
+            "foot": 353
+          },
+          {
+            "x0": 103,
+            "y0": 54,
+            "x1": 280,
+            "foot": 353
+          },
+          {
+            "x0": 125,
+            "y0": 58,
+            "x1": 258,
+            "foot": 353
+          },
+          {
+            "x0": 148,
+            "y0": 51,
+            "x1": 236,
+            "foot": 353
+          }
+        ],
+        "scale": 0.96
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-HAN-ESCORT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "npc.s8-han.sheet.poses": {
       "url": "art/s8-han-poses.webp",
       "sheet": {
@@ -112892,6 +113655,218 @@
         "source": "npcs/NPC-S8-HAN-POSES.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-han.walk": {
+      "url": "art/npc-s8-han-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 54,
+            "x1": 272,
+            "foot": 353
+          },
+          {
+            "x0": 131,
+            "y0": 59,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 147,
+            "y0": 51,
+            "x1": 236,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 54,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 125,
+            "y0": 58,
+            "x1": 258,
+            "foot": 353
+          },
+          {
+            "x0": 146,
+            "y0": 50,
+            "x1": 238,
+            "foot": 353
+          }
+        ],
+        "scale": 0.96
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-HAN-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-student.walk": {
+      "url": "art/npc-s8-student-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 109,
+            "y0": 54,
+            "x1": 275,
+            "foot": 353
+          },
+          {
+            "x0": 131,
+            "y0": 59,
+            "x1": 252,
+            "foot": 353
+          },
+          {
+            "x0": 142,
+            "y0": 52,
+            "x1": 241,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 55,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 126,
+            "y0": 60,
+            "x1": 258,
+            "foot": 353
+          },
+          {
+            "x0": 141,
+            "y0": 51,
+            "x1": 243,
+            "foot": 353
+          }
+        ],
+        "scale": 0.99
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-STUDENT-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-visitor.walk": {
+      "url": "art/npc-s8-visitor-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 55,
+            "x1": 276,
+            "foot": 353
+          },
+          {
+            "x0": 130,
+            "y0": 59,
+            "x1": 254,
+            "foot": 353
+          },
+          {
+            "x0": 140,
+            "y0": 54,
+            "x1": 243,
+            "foot": 353
+          },
+          {
+            "x0": 102,
+            "y0": 55,
+            "x1": 282,
+            "foot": 353
+          },
+          {
+            "x0": 108,
+            "y0": 59,
+            "x1": 274,
+            "foot": 353
+          },
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 242,
+            "foot": 353
+          }
+        ],
+        "scale": 0.993
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-VISITOR-WALK.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-yeqing.sheet": {
+      "url": "art/npc-s8-yeqing.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 143,
+            "y0": 48,
+            "x1": 240,
+            "foot": 353
+          },
+          {
+            "x0": 105,
+            "y0": 48,
+            "x1": 279,
+            "foot": 353
+          },
+          {
+            "x0": 113,
+            "y0": 48,
+            "x1": 271,
+            "foot": 353
+          },
+          {
+            "x0": 116,
+            "y0": 54,
+            "x1": 267,
+            "foot": 353
+          },
+          {
+            "x0": 138,
+            "y0": 53,
+            "x1": 246,
+            "foot": 353
+          },
+          {
+            "x0": 144,
+            "y0": 54,
+            "x1": 240,
+            "foot": 353
+          }
+        ],
+        "scale": 0.99
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-YEQING.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.tomas-exposed.sheet": {
@@ -119164,6 +120139,521 @@
         "edits": "the open and closed baton laid flat, the automatic (loaded, empty) and the concussion device keyed out by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "prop.s8-archive": {
+      "url": "art/prop-s8-archive.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 90,
+            "y0": 161,
+            "x1": 294,
+            "foot": 353
+          },
+          {
+            "x0": 38,
+            "y0": 148,
+            "x1": 346,
+            "foot": 353
+          },
+          {
+            "x0": 89,
+            "y0": 160,
+            "x1": 294,
+            "foot": 353
+          },
+          {
+            "x0": 33,
+            "y0": 50,
+            "x1": 350,
+            "foot": 353
+          },
+          {
+            "x0": 6,
+            "y0": 37,
+            "x1": 378,
+            "foot": 353
+          },
+          {
+            "x0": 135,
+            "y0": 189,
+            "x1": 249,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-ARCHIVE.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-atrium": {
+      "url": "art/prop-s8-atrium.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 17,
+            "y0": 18,
+            "x1": 366,
+            "foot": 353
+          },
+          {
+            "x0": 15,
+            "y0": 18,
+            "x1": 369,
+            "foot": 353
+          },
+          {
+            "x0": 147,
+            "y0": 65,
+            "x1": 237,
+            "foot": 353
+          },
+          {
+            "x0": 143,
+            "y0": 76,
+            "x1": 240,
+            "foot": 353
+          },
+          {
+            "x0": 43,
+            "y0": 150,
+            "x1": 340,
+            "foot": 234
+          },
+          {
+            "x0": 5,
+            "y0": 189,
+            "x1": 379,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-ATRIUM.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-breaka": {
+      "url": "art/prop-s8-breaka.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 67,
+            "y0": 176,
+            "x1": 317,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 176,
+            "x1": 315,
+            "foot": 353
+          },
+          {
+            "x0": 59,
+            "y0": 272,
+            "x1": 324,
+            "foot": 353
+          },
+          {
+            "x0": 92,
+            "y0": 103,
+            "x1": 292,
+            "foot": 353
+          },
+          {
+            "x0": 99,
+            "y0": 108,
+            "x1": 285,
+            "foot": 353
+          },
+          {
+            "x0": 75,
+            "y0": 162,
+            "x1": 309,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-BREAK-A.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-breakb": {
+      "url": "art/prop-s8-breakb.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 39,
+            "y0": 159,
+            "x1": 345,
+            "foot": 353
+          },
+          {
+            "x0": 48,
+            "y0": 158,
+            "x1": 336,
+            "foot": 353
+          },
+          {
+            "x0": 32,
+            "y0": 180,
+            "x1": 351,
+            "foot": 353
+          },
+          {
+            "x0": 148,
+            "y0": 119,
+            "x1": 236,
+            "foot": 353
+          },
+          {
+            "x0": 144,
+            "y0": 121,
+            "x1": 240,
+            "foot": 353
+          },
+          {
+            "x0": 81,
+            "y0": 258,
+            "x1": 303,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-BREAK-B.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-command": {
+      "url": "art/prop-s8-command.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 51,
+            "y0": 155,
+            "x1": 333,
+            "foot": 353
+          },
+          {
+            "x0": 51,
+            "y0": 155,
+            "x1": 333,
+            "foot": 353
+          },
+          {
+            "x0": 82,
+            "y0": 123,
+            "x1": 301,
+            "foot": 353
+          },
+          {
+            "x0": 91,
+            "y0": 105,
+            "x1": 293,
+            "foot": 353
+          },
+          {
+            "x0": 145,
+            "y0": 116,
+            "x1": 239,
+            "foot": 353
+          },
+          {
+            "x0": 8,
+            "y0": 95,
+            "x1": 376,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-COMMAND.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-data": {
+      "url": "art/prop-s8-data.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 96,
+            "y0": 240,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 98,
+            "y0": 234,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 255,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 290,
+            "x1": 260,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 262,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 284,
+            "x1": 248,
+            "foot": 354
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-DATA.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-equipment": {
+      "url": "art/prop-s8-equipment.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 12,
+            "y0": 293,
+            "x1": 372,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 258,
+            "x1": 267,
+            "foot": 353
+          },
+          {
+            "x0": 42,
+            "y0": 187,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 42,
+            "y0": 237,
+            "x1": 342,
+            "foot": 353
+          },
+          {
+            "x0": 165,
+            "y0": 274,
+            "x1": 219,
+            "foot": 353
+          },
+          null
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-EQUIPMENT.png",
+        "tool": "Google Flow",
+        "edits": "the Response Staff, the sidearm, the automatic (loaded, empty) and the concussion capsule keyed out by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-food": {
+      "url": "art/prop-s8-food.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 346,
+        "cells": [
+          {
+            "x0": 48,
+            "y0": 38,
+            "x1": 336,
+            "foot": 346
+          },
+          {
+            "x0": 110,
+            "y0": 38,
+            "x1": 273,
+            "foot": 346
+          },
+          {
+            "x0": 37,
+            "y0": 55,
+            "x1": 348,
+            "foot": 346
+          },
+          {
+            "x0": 36,
+            "y0": 108,
+            "x1": 348,
+            "foot": 346
+          },
+          {
+            "x0": 36,
+            "y0": 220,
+            "x1": 348,
+            "foot": 346
+          },
+          {
+            "x0": 56,
+            "y0": 38,
+            "x1": 327,
+            "foot": 346
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-FOOD.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-services": {
+      "url": "art/prop-s8-services.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 3,
+            "y0": 65,
+            "x1": 381,
+            "foot": 353
+          },
+          {
+            "x0": 3,
+            "y0": 65,
+            "x1": 381,
+            "foot": 353
+          },
+          {
+            "x0": 93,
+            "y0": 16,
+            "x1": 291,
+            "foot": 353
+          },
+          {
+            "x0": 78,
+            "y0": 26,
+            "x1": 306,
+            "foot": 353
+          },
+          {
+            "x0": 35,
+            "y0": 78,
+            "x1": 348,
+            "foot": 353
+          },
+          {
+            "x0": 122,
+            "y0": 184,
+            "x1": 262,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-SERVICES.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-yard": {
+      "url": "art/prop-s8-yard.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 33,
+            "y0": 171,
+            "x1": 351,
+            "foot": 353
+          },
+          {
+            "x0": 34,
+            "y0": 171,
+            "x1": 349,
+            "foot": 353
+          },
+          {
+            "x0": 135,
+            "y0": 99,
+            "x1": 249,
+            "foot": 353
+          },
+          {
+            "x0": 88,
+            "y0": 84,
+            "x1": 295,
+            "foot": 353
+          },
+          {
+            "x0": 78,
+            "y0": 146,
+            "x1": 306,
+            "foot": 353
+          },
+          {
+            "x0": 40,
+            "y0": 148,
+            "x1": 343,
+            "foot": 353
+          }
+        ]
+      },
+      "provenance": {
+        "source": "props/PROP-S8-YARD.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "prop.sluiceboards": {
       "url": "art/prop-sluiceboards.webp",
       "sheet": {
@@ -120831,6 +122321,48 @@
         "source": "vehicles/VEH-S7-ROBOT-DRIVE.png",
         "tool": "Google Flow",
         "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "robot.wenshou.s8-actions": {
+      "url": "art/robot-wenshou-s8-actions.webp",
+      "sheet": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 384,
+        "ground": 353,
+        "cells": [
+          {
+            "x0": 69,
+            "y0": 34,
+            "x1": 345,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 185,
+            "x1": 439,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 62,
+            "x1": 340,
+            "foot": 353
+          },
+          {
+            "x0": 69,
+            "y0": 181,
+            "x1": 336,
+            "foot": 353
+          }
+        ],
+        "w": 576,
+        "scale": 1.057
+      },
+      "provenance": {
+        "source": "vehicles/VEH-S8-ROBOT-ACTIONS.png",
+        "tool": "Google Flow",
+        "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "robot.wenshou.states": {

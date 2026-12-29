@@ -13,6 +13,7 @@ import { setupM37 } from '../shared/m37';
 import { setupM38 } from '../shared/m38';
 import { hlSetupHas, m39WaveHeld, setupM39 } from '../shared/m39';
 import { m39dHoldsResult } from '../shared/m39d';
+import { m40HoldsResult, setupM40 } from '../shared/m40';
 import type { HlRecord } from '../objectives/hlledger';
 import { escortCame } from '../shared/m36crew';
 import { custodyPending, m33Hooks } from '../shared/m33state';
@@ -85,6 +86,8 @@ export function setupArena(world: World, hl?: HlRecord): void {
   setupM38(world);
   // M39d: a carried record (a restart of Silas's fight from its pre-boss anchor).
   setupM39(world, hl);
+  // M40b: Stage 8's Intervention record and room parts.
+  setupM40(world);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */
@@ -269,6 +272,8 @@ export function stepEncounter(world: World): void {
   }
   // M39d: Tomas's statement after Silas's custody comes before the result.
   if (m39dHoldsResult(world)) return;
+  // M40b: the people Council Safe, the exits released and the care wing rejoined or declined.
+  if (m40HoldsResult(world)) return;
   if (left === 0 && enc.entryKit < 0) enc.result = Result.Cleared;
 }
 

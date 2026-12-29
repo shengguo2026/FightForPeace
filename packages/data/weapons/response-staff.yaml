@@ -1,0 +1,171 @@
+# Telescoping Response Staff (Stage 8 spec §12, §27.2, §27.4; M40b plan "Pickups and provisions"): a
+# stage-only pickup, never pre-stage equipment, stored, bought or exported; no reload or refill.
+# Drawn as the hero staff (`art`: every look draws it with the HERO-*-STAFF sheets, always
+# extended; spec §27.2, no new hero weapon sheet); its floor sprite is PROP-S8-EQUIPMENT 0. The
+# Hiking Staff's actions and integrity with complete routes (a stage pickup reads the same in every
+# stage). Taken only with Grab (lesson T3). TRUSTYTOOLS covers it (spec §22). Sheet cells
+# (HERO-*-STAFF): 0 pick-up, 1 ready, 2 thrust, 3 low sweep, 4 high block, 5 throw. M40b Combat Lab
+# candidates.
+id: response-staff
+name: Telescoping Response Staff
+class: temporaryMelee
+hands: 2
+integrity: { max: 100, worn: 60, critical: 25, hit: 6, guard: 3, clash: 10, throw: 20, deflect: 4 }
+gripResistance: 35
+pickup: 8
+hazardDestructible: true
+throw:
+  speed: 15
+  lift: 1
+  responses: [blockable, exactDeflectable, strikeDeflectable]
+art:
+  {
+    mountain: hiking-staff,
+    river: hiking-staff,
+    wind: hiking-staff,
+    fire: hiking-staff,
+    lin-lan: hiking-staff,
+    young-sheng-guo: hiking-staff,
+    liang-zhen: hiking-staff,
+    kael: hiking-staff,
+    soren: hiking-staff,
+    chen-yue: hiking-staff,
+  }
+actions:
+  - id: response-staff-thrust
+    name: Trailhead Thrust
+    category: standing
+    input: { context: neutral, dir: neutral }
+    frames: { startup: 7, active: 3, recovery: 12 }
+    hitbox: { x: 20, w: 150, y: 150, h: 80, depth: 34 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 15 }
+    meter: 3
+    clash: light
+    breakPower: 20
+    links:
+      - { to: response-staff-sweep, category: chain, on: [hit, guard] }
+
+  - id: response-staff-sweep
+    name: Switchback Sweep
+    category: standing
+    input: { context: chain, dir: neutral }
+    frames: { startup: 9, active: 4, recovery: 16 }
+    hitbox: { x: 10, w: 165, y: 0, h: 120, depth: 38 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 28, push: 4, lift: 4 }
+    costs: { stun: 14, scale: 12 }
+    meter: 4
+    clash: light
+    breakPower: 30
+    tags: [opensGroundWindow]
+
+  - id: response-staff-hook
+    name: Crook Pull
+    category: standing
+    input: { context: neutral, dir: backward }
+    frames: { startup: 10, active: 4, recovery: 16 }
+    hitbox: { x: 40, w: 160, y: 60, h: 120, depth: 34 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 24 }
+    costs: { stun: 12, scale: 10 }
+    meter: 4
+    clash: light
+    disarmPower: 45
+    pull: 7
+    note: The crook end draws the target in and can pull a weapon out of its hands.
+
+  - id: response-staff-lunge
+    name: Ridge Lunge
+    category: standing
+    input: { context: neutral, dir: forward }
+    frames: { startup: 11, active: 4, recovery: 18 }
+    hitbox: { x: 20, w: 185, y: 140, h: 80, depth: 30 }
+    damage: 52
+    reaction: { kind: knockback, hitstun: 24, push: 9 }
+    costs: { stun: 15, scale: 12 }
+    meter: 5
+    clash: light
+    tags: [impact]
+    moves:
+      - { from: 1, to: 11, forward: 4 }
+
+  - id: response-staff-rise
+    name: Rising Crook
+    category: standing
+    input: { context: neutral, dir: up }
+    frames: { startup: 10, active: 5, recovery: 20 }
+    hitbox: { x: 15, w: 140, y: 120, h: 200, depth: 40 }
+    damage: 48
+    reaction: { kind: launch, hitstun: 30, push: 1.5, lift: 15 }
+    costs: { stun: 15, scale: 12, juggle: 30 }
+    meter: 5
+    clash: light
+    links:
+      - { to: jump, input: neutral, category: jumpChase, on: [hit] }
+
+  - id: response-staff-low
+    name: Shin Sweep
+    category: low
+    input: { context: neutral, dir: down }
+    frames: { startup: 9, active: 4, recovery: 18 }
+    hitbox: { x: 15, w: 165, y: 0, h: 80, depth: 40 }
+    damage: 42
+    reaction: { kind: knockdown, hitstun: 30, push: 3, lift: 5 }
+    costs: { stun: 20, scale: 12 }
+    meter: 5
+    breakPower: 25
+    tags: [opensGroundWindow]
+
+  - id: response-staff-air
+    name: Falling Crook
+    category: aerial
+    input: { context: air, dir: neutral }
+    frames: { startup: 6, active: 4, recovery: 9, landing: true }
+    hitbox: { x: 10, w: 160, y: -10, h: 150, depth: 36 }
+    damage: 38
+    reaction: { kind: stagger, hitstun: 18, push: 3, airPop: 7 }
+    costs: { stun: 10, scale: 10, juggle: 10 }
+    meter: 3
+    clash: light
+
+  - id: response-staff-ground
+    name: Trail Marker
+    category: ground
+    input: { context: groundFocus, dir: neutral }
+    frames: { startup: 9, active: 3, recovery: 16 }
+    hitbox: { x: 10, w: 170, y: 0, h: 70, depth: 36 }
+    damage: 42
+    reaction: { kind: knockdown, hitstun: 28 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    tags: [terminalKnockdown, groundFinisher]
+
+  - id: response-staff-dash
+    name: Running Staff
+    category: dash
+    input: { context: dash, dir: neutral }
+    frames: { startup: 8, active: 4, recovery: 16 }
+    hitbox: { x: 15, w: 175, y: 120, h: 100, depth: 36 }
+    damage: 48
+    reaction: { kind: knockback, hitstun: 24, push: 9 }
+    costs: { stun: 15, scale: 12 }
+    meter: 5
+    clash: light
+    tags: [impact]
+    moves:
+      - { from: 1, to: 8, forward: 6 }
+
+  - id: response-staff-throw
+    name: Response Staff Throw
+    category: weaponThrow
+    input: { context: weaponThrow, dir: neutral }
+    frames: { startup: 10, active: 1, recovery: 14 }
+    hitbox: { x: 0, w: 120, y: 120, h: 40, depth: 30 }
+    damage: 55
+    reaction: { kind: knockdown, hitstun: 30, push: 6, lift: 5 }
+    costs: { stun: 15, scale: 12 }
+    meter: 4
+    breakPower: 35
+    tags: [impact]

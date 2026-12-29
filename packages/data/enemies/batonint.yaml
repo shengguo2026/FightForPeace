@@ -1,0 +1,63 @@
+# Baton Interceptor (Stage 8 spec §5, §6, §13, §27.3, §27.4; M40b plan, decision 1): the M40b Combat Lab
+# stand-in. The kit id is the record's source for the cohorts' warned hostile actions
+# (`cohort-action`) and for disrupting Wenshou's approach (`robot-disrupt`). Until M40d gives the role its own
+# sheets (B3), attacks and formation rules, it fights and is drawn as the Stage 7 Witness Grabber (`art`) and is
+# named on screen as a stand-in; the game draws the Council's hollow-diamond marker over it.
+# Resolve 0: surrender and group custody (seated), counted once (`custody`); a flee to the room's
+# edge is `fled` (lesson AT6). M40b Combat Lab candidates.
+id: batonint
+name: Baton Interceptor
+art: grabber
+bodyWidth: 66
+actions:
+  - id: batonint-palm
+    name: Palm Push
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 9 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: batonint-throw
+    name: Pulling Throw
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 130, h: 140, depth: 34 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: batonint-sweep
+    name: Low Sweep
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 22, blockstun: 14 }
+    hitbox: { x: 20, w: 115, y: 40, h: 110, depth: 34 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 3 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+profile:
+  role: flanker
+  health: 280
+  walk: { x: 3.4, z: 2.4 }
+  perception: 7
+  ring: 300
+  defense: { tier: basic, guard: { every: 3, of: 1 }, guardHold: 24 }
+  morale: { breakAt: 30, shaken: 50 }
+  weapons: never
+  firearms: false
+  custody: group
+  attacks:
+    - { action: batonint-palm, threat: 10, cooldown: 80 }
+    - { action: batonint-sweep, threat: 12, cooldown: 120, minDifficulty: medium }
+    - { action: batonint-throw, threat: 16, cooldown: 170, minDifficulty: hard }

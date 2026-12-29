@@ -7,6 +7,7 @@ import type { M36State } from '../shared/m36state';
 import type { M37State } from '../shared/m37state';
 import type { M38State } from '../shared/m38state';
 import type { M39State } from '../shared/m39state';
+import type { M40State } from '../shared/m40state';
 import type { RbRecord } from '../objectives/rbledger';
 import type { HlRecord } from '../objectives/hlledger';
 import type { Pursuit } from '../mounted/pursuit';
@@ -1233,6 +1234,8 @@ export interface World {
   m38?: M38State;
   /** M39b: Stage 7's record, holds, witness groups, crew jobs, Wenshou and Tomas (absent elsewhere). */
   m39?: M39State;
+  /** M40b: Stage 8's Intervention record, holds, cohorts, Compact jobs, Wenshou and the care wing. */
+  m40?: M40State;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

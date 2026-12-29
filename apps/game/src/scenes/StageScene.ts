@@ -7,6 +7,7 @@ import {
   BODY_HALF_W,
   BreakState,
   WENSHOU_COVER_ID,
+  PK_WENSHOU_COVER_ID,
   m39cSurface,
   DefEvent,
   EnvEvent,
@@ -93,6 +94,7 @@ import { M36View } from './m36View';
 import { M37View } from './m37View';
 import { M38View } from './m38View';
 import { M39View, m39PoseView } from './m39View';
+import { M40View, m40PoseView } from './m40View';
 import { EffectsLayer } from './effects';
 import { ArtLoader } from './artLoader';
 import { YARD_AREA, artPlan, heroIds, rosterFamilies, stage2AreaOf, stage3Outfit } from './artPlan';
@@ -469,6 +471,13 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  /** M40b: the doors, cohorts, pylons, partitions, exit signs, Compact warnings and Wenshou. */
+  private readonly m40View = new M40View(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   private readonly m34GangView = new M34GangView(
     this,
     this.assets,
@@ -568,6 +577,7 @@ export class StageScene extends Phaser.Scene {
     this.m37View.create();
     this.m38View.create();
     this.m39View.create();
+    this.m40View.create();
     this.m34GangView.create();
     this.brandtView.create();
     this.effects.create();
@@ -664,7 +674,14 @@ export class StageScene extends Phaser.Scene {
     // M38c: the racket's jobs and Ren Qiao's warned disarm window pick their poses.
     this.picker.setM38(snap.m38 ? { jobs: snap.m38.jobs, jarred: snap.m38.jarred } : null);
     // M39c/M39d: the crew's jobs, the empty magazines and Silas's fight pick their poses.
-    this.picker.setM39(snap.m39 ? m39PoseView(snap.m39, current, snap.items) : null);
+    // M40b: the stand-in kits' channel poses (as the Stage 7 crew they are drawn as).
+    this.picker.setM39(
+      snap.m39
+        ? m39PoseView(snap.m39, current, snap.items)
+        : snap.m40
+          ? m40PoseView(snap.m40)
+          : null,
+    );
     // M36c: the crew's jobs, carried loads and the heavy gun's holder pick their poses.
     const crewDef = snap.encounter ? ARENAS[snap.encounter.arena]?.district?.crew : undefined;
     this.picker.setM36(
@@ -706,6 +723,7 @@ export class StageScene extends Phaser.Scene {
       this.m37View.hide();
       this.m38View.hide();
       this.m39View.hide();
+      this.m40View.hide();
       this.m34GangView.hide();
       this.brandtView.hide();
       // The last room's props and movers are not on the road.
@@ -839,6 +857,8 @@ export class StageScene extends Phaser.Scene {
     else this.m38View.hide();
     if (snap.m39) this.m39View.draw(snap.m39, current, snap.frame, VIEW_WIDTH);
     else this.m39View.hide();
+    if (snap.m40) this.m40View.draw(snap.m40, current, snap.frame, VIEW_WIDTH);
+    else this.m40View.hide();
     this.drawTethers(drawn);
     this.coopCues(snap.coop, drawn, snap.frame, time);
     for (const pr of snap.projectiles) this.drawProjectile(pr);
@@ -1773,6 +1793,8 @@ export class StageScene extends Phaser.Scene {
       if (s.id === this.shutterId) continue;
       // M39b: Wenshou's Mobile Cover is drawn by the robot's action sheet (its panel).
       if (s.id === WENSHOU_COVER_ID && !collision) continue;
+      // M40b: and its Stage 8 panel.
+      if (s.id === PK_WENSHOU_COVER_ID && !collision) continue;
       // M39c: the lifts, barriers and the archive lift door are drawn by the M39 view.
       if (m39cSurface(s.id) && !collision) continue;
       if (this.districtSurfaces.has(s.id) && !collision) continue;
@@ -1834,6 +1856,31 @@ export class StageScene extends Phaser.Scene {
               : '-damaged';
         const sheetId = `prop.s7-${s7[1]}${suffix}`;
         const cell = Number(s7[2]);
+        const meta = this.assets.sheet(sheetId)?.sheet;
+        const c = meta?.cells[cell];
+        const tall = c ? (c.foot - c.y0) * (296 / 300) : height;
+        if (!place(b.id, sheetId, cell, x!, z! + hd!, tall) || collision) {
+          g.fillStyle(0x8b8f94, collision ? 0.35 : 1);
+          g.fillRect(x! - hw!, z! - height, hw! * 2, height);
+        }
+        continue;
+      }
+      // M40b Stage 8 props: an `s8-<sheet>-<cell>` tag names the PROP-S8 sheet and cell, drawn
+      // at prop scale. The breakable sheets hold each object Intact, Damaged and Broken in three
+      // cells side by side (BREAK-A 0 to 2 the stanchion, 3 to 5 the frame; BREAK-B the tubing
+      // barrier and the emitter): the tag names the intact cell.
+      const s8 = b.tags?.map((t) => /^s8-([a-z]+)-([0-5])$/.exec(t)).find((m) => m);
+      if (s8) {
+        const breaks = s8[1] === 'breaka' || s8[1] === 'breakb';
+        const step = !breaks
+          ? 0
+          : b.state === BreakState.Broken
+            ? 2
+            : b.state === BreakState.Intact
+              ? 0
+              : 1;
+        const sheetId = `prop.s8-${s8[1]}`;
+        const cell = Math.min(5, Number(s8[2]) + step);
         const meta = this.assets.sheet(sheetId)?.sheet;
         const c = meta?.cells[cell];
         const tall = c ? (c.foot - c.y0) * (296 / 300) : height;

@@ -78,6 +78,13 @@ import {
   hiddenOf,
   hlJobProgress,
   m39Hint,
+  ENEMIES,
+  PK_DATA,
+  m40Hint,
+  peaceOf,
+  pkJobProgress,
+  pkMarked,
+  pkWenshouEffects,
   wenshouEffects,
   renJarred,
   roadExitShut,
@@ -109,6 +116,7 @@ import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
 import type { M37Snapshot } from './scenes/m37View';
 import type { M38Snapshot } from './scenes/m38View';
 import type { M39Snapshot } from './scenes/m39View';
+import type { M40JobView, M40Snapshot } from './scenes/m40View';
 
 const IDLE: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 0 };
 /** M19: Marek's mounted intercept and the greenhouse room it leads into. */
@@ -201,6 +209,8 @@ export interface RenderSnapshot {
   m38: M38Snapshot | null;
   /** M39b *The Hidden Ledger* record, holds, people, crew jobs and Wenshou, or null. */
   m39: M39Snapshot | null;
+  /** M40b *Fight for Peace* record, holds, cohorts, Compact jobs and Wenshou, or null. */
+  m40: M40Snapshot | null;
   /** M35a: the practice place (the Academy's training yard or the Lab's mill corner), or null. */
   place: PracticePlace | null;
 }
@@ -758,7 +768,38 @@ export class GameSession {
       m37: this.m37Snapshot(),
       m38: this.m38Snapshot(),
       m39: this.m39Snapshot(),
+      m40: this.m40Snapshot(),
       place: this.place,
+    };
+  }
+
+  /** M40b: the Intervention record, the Compact force's jobs, Wenshou's effects and the hints. */
+  private m40Snapshot(): M40Snapshot | null {
+    const w = this.world;
+    const room = peaceOf(w);
+    if (!w.m40 || !room) return null;
+    const jobs = new Map<number, M40JobView>();
+    for (const j of w.m40.jobs) {
+      const f = w.bodies.find((b) => b.id === j.actor);
+      const def = room.cohorts[j.target >> 2];
+      jobs.set(j.actor, {
+        kind: j.kind,
+        working: j.working,
+        share: pkJobProgress(w, j) / 1000,
+        paused: j.paused,
+        site: j.kind === 1 && def ? (PK_DATA.cohorts[def.cohort]?.actions[j.target & 3] ?? '') : '',
+        art: (f && ENEMIES[f.hero]?.art) ?? '',
+      });
+    }
+    return {
+      state: w.m40,
+      room,
+      jobs,
+      effects: pkWenshouEffects(room),
+      heroes: w.bodies
+        .filter((f) => f.team === 'hero' && !f.ko)
+        .map((f) => ({ slot: f.slot, x: f.x, z: f.z, hint: m40Hint(w, f) })),
+      marked: pkMarked(w),
     };
   }
 

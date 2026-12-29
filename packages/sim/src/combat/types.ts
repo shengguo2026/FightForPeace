@@ -843,6 +843,67 @@ export interface ArenaDef {
   survey?: SurveyRoomDef;
   /** M39b: Stage 7 *The Hidden Ledger* records, witness groups, Wenshou and property (or absent). */
   hidden?: HiddenRoomDef;
+  /** M40b: Stage 8 *Fight for Peace* cohorts, Forum doors, Wenshou, property and care (or absent). */
+  peace?: PeaceRoomDef;
+}
+
+/**
+ * M40b (Stage 8 plan docs/superpowers/plans/2026-12-29-m40b-stage8-civilians-services-and-support.md):
+ * a room's part of the Intervention record. Indices name the M40a data (intervention.yaml):
+ * `cohort` into `cohorts` (its `actions` sites in the data's action order), `robot` into `robot`,
+ * `ledger` of a property cluster into `property`.
+ */
+export interface PeaceRoomDef {
+  /** The record a Lab room starts from: each cohort's completed hostile actions. */
+  preset: { cohorts: readonly { cohort: number; actions: readonly number[] }[] };
+  /** Open the Forum Doors: the authentication stand of the intervention order (or null). */
+  order: FloorPointDef | null;
+  /** Open the Forum Doors: the exits released once the order is authenticated. */
+  exits: readonly FloorPointDef[];
+  /** Ordinary Forum security (never bodies): each answers the order (PkAnswer) and walks `to`;
+   *  an assisting guard holds exit `exit` open (-1 none). */
+  security: readonly (FloorPointDef & { answer: number; to: FloorPointDef; exit: number })[];
+  cohorts: readonly PeaceCohortDef[];
+  /** Wenshou's allocation in the room (or null): its dock, marked point and cover panel. */
+  wenshou: {
+    robot: number;
+    dock: FloorPointDef;
+    station: FloorPointDef;
+    cover: { x: number; z: number; hw: number; hd: number; h: number };
+  } | null;
+  /** Protected property clusters by property ledger; the exempt clusters (Compact equipment). */
+  property: readonly { cluster: number; ledger: number }[];
+  exempt: readonly number[];
+  /** Medical, access and emergency assets (PkAsset): drawn and solid, never objects or items. */
+  assets: readonly (FloorPointDef & { kind: number; tag: string })[];
+  /** *Care Must Continue* (or null). */
+  care: {
+    door: FloorPointDef;
+    skip: FloorPointDef;
+    zones: readonly FloorPointDef[];
+    group: FloorPointDef;
+    route: readonly FloorPointDef[];
+    exit: FloorPointDef;
+  } | null;
+}
+
+/** M40b: a cohort in a room (spec §5, §6). */
+export interface PeaceCohortDef {
+  cohort: number;
+  /** Where the people shelter until their routes open. */
+  x: number;
+  z: number;
+  /** Where a hero opens the routes (`routes-open`). */
+  control: FloorPointDef;
+  /** Secure (primary), Delayed (alternate) and Emergency Assisted (slower extraction) routes. */
+  routes: readonly (readonly FloorPointDef[])[];
+  /** The warned hostile action sites, one per listed action; `partition` >= 0: an Emergency
+   *  Re-seal of that restored partition. */
+  actions: readonly { x: number; z: number; tell: number; start: number; partition: number }[];
+  /** Exit indicators a Systems Jammer may disable (tactical pressure only, never the record). */
+  indicators: readonly FloorPointDef[];
+  /** Safe partitions restored by hand before the routes open. */
+  partitions: readonly FloorPointDef[];
 }
 
 /**

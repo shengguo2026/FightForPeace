@@ -16,6 +16,7 @@ import {
   VS_ROOM_AREA,
   RB_ROOM_AREA,
   S7_ROOM_AREA,
+  S8_ROOM_AREA,
   STAGE2_ROOM_AREA,
   STAGE3_ROOM_AREA,
   STAGE4_ROOM_AREA,
@@ -140,6 +141,9 @@ export function familyOf(id: string): string {
   if (id === 'prop.s7-weapons') return 'core';
   // M39b: the Stage 7 people, Wenshou, the vehicles and props load with the Stage 7 rooms.
   if (p[1]?.startsWith('s7-') || p[1] === 'wenshou' || p[1] === 'tomas-s7') return 's7';
+  // M40b: the Stage 8 people and props load with the Stage 8 rooms (Wenshou's Stage 8 actions
+  // with the machine's other sheets, above).
+  if (p[1]?.startsWith('s8-')) return 's8';
   // M35a: Master Liang's yard sheets load with the training yard.
   if (p[1]?.startsWith('ac-')) return 'ac';
   return 'core';
@@ -188,6 +192,11 @@ export function rosterFamilies(arena: number): string[] {
   // M39b: a Stage 7 room brings its people, Wenshou and props.
   if (def.id.startsWith('lab-m39') || def.id.startsWith('s7-') || def.id.startsWith('stage7.'))
     families.add('s7');
+  // M40b: a Stage 8 room brings its people and props, and Wenshou and Forum security (s7).
+  if (def.id.startsWith('lab-m40') || def.id.startsWith('s8-') || def.id.startsWith('stage8.')) {
+    families.add('s7');
+    families.add('s8');
+  }
   return [...families];
 }
 
@@ -254,6 +263,8 @@ export function stage2AreaOf(
   if (RB_ROOM_AREA[id]) return `road-between.${RB_ROOM_AREA[id]}`;
   // M39b: an M39 Lab room on its Stage 7 place (lesson AT4).
   if (S7_ROOM_AREA[id]) return `stage7.${S7_ROOM_AREA[id]}`;
+  // M40b: an M40 Lab room on its Stage 8 place.
+  if (S8_ROOM_AREA[id]) return `stage8.${S8_ROOM_AREA[id]}`;
   return STAGE3_ROOM_AREA[id] ? `stage3.${STAGE3_ROOM_AREA[id]}` : null;
 }
 
@@ -305,6 +316,8 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
       id.startsWith('lab-m39') ||
       // M39e: and every arena of the stage.
       id.startsWith('s7-') ||
+      // M40b: Stage 8 is played in the Stage 3 outfit too (spec §27, campaign decision 6).
+      id.startsWith('lab-m40') ||
       // M32c (S5-5): the modern heroes play the Stage 5 Remix in the Stage 3 outfit (young
       // Sheng and Liang have one outfit, so it changes nothing for them).
       id.startsWith('s5-'))

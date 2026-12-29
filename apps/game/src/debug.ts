@@ -692,6 +692,43 @@ export function installDebugHook(
           : null,
       };
     },
+    m40: () => {
+      const s = session.world.m40;
+      if (!s) return null;
+      const r = s.record;
+      return {
+        cohorts: r.cohorts.map((c) => ({ state: c.state, done: c.done })),
+        robot: r.robot.map((a) => ({ state: a.state, effect: a.effect, suppressed: a.suppressed })),
+        branch: { step: r.branches[0]!.step, skipped: r.branches[0]!.skipped },
+        property: [...r.property],
+        custody: r.custody,
+        fled: r.fled,
+        ordered: s.ordered,
+        exits: [...s.exits],
+        security: s.security.map((g) => g.mode),
+        hold: s.hold.map((h) => ({ kind: h.kind, target: h.target, progress: h.progress })),
+        jobs: s.jobs.map((j) => ({
+          kind: j.kind,
+          target: j.target,
+          working: j.working,
+          paused: j.paused,
+        })),
+        people: s.cohorts.map((c) => ({
+          x: c.x / 256,
+          z: c.z / 256,
+          mode: c.mode,
+          route: c.route,
+          partitions: [...c.partitions],
+          indicators: [...c.indicators],
+        })),
+        wenshou: s.wenshou
+          ? { x: s.wenshou.x / 256, z: s.wenshou.z / 256, mode: s.wenshou.mode }
+          : null,
+        care: s.care ? { open: s.care.open, zones: [...s.care.zones], mode: s.care.mode } : null,
+        log: { kind: s.log.kind, frame: s.log.frame },
+        frame: session.world.frame,
+      };
+    },
     s7ride: () => {
       const p = session.world.pursuit;
       const r = p?.s7;

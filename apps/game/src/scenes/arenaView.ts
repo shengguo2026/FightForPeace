@@ -611,7 +611,7 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       // repeated, its pillars and walls landed in front of the room's machines (Guo, second
       // round: a wall over the archive lift door).
       if (
-        s2?.startsWith('stage7.') &&
+        (s2?.startsWith('stage7.') || s2?.startsWith('stage8.')) &&
         name !== 'fg' &&
         range > 0 &&
         spare < range * PARALLAX[name]

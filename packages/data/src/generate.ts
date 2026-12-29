@@ -3758,6 +3758,166 @@ const HiddenRoom = T.Object(
   },
   { additionalProperties: false },
 );
+/**
+ * M40b (Stage 8 M40b plan; spec §5, §6, §11, §12, §15; review 34 checks 3, 7, 8, 9): a room's part
+ * of the Intervention record: the order and the exits of Open the Forum Doors with ordinary Forum
+ * security, the cohorts with their authored routes and the warned hostile action sites, the exit
+ * indicators and the safe partitions, Wenshou's allocation, the property clusters by ledger and the
+ * exempt clusters (tagged Compact equipment), the protected medical, access and emergency assets,
+ * and *Care Must Continue*. Ids name intervention.yaml.
+ */
+const PkPoint = HlPoint;
+const PeaceRoom = T.Object(
+  {
+    preset: T.Optional(
+      T.Object(
+        {
+          cohorts: T.Optional(
+            T.Array(
+              T.Object(
+                {
+                  cohort: T.String({ pattern: '^cohort\\.[a-z]+$' }),
+                  /** Indices of the cohort's listed hostile actions completed before the room. */
+                  actions: T.Array(T.Integer({ minimum: 0, maximum: 2 }), { maxItems: 2 }),
+                },
+                { additionalProperties: false },
+              ),
+              { maxItems: 2 },
+            ),
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** Open the Forum Doors: where a hero authenticates the intervention order. */
+    order: T.Optional(PkPoint),
+    /** Open the Forum Doors: the two exits a hero releases once the order is authenticated. */
+    exits: T.Optional(T.Array(PkPoint, { maxItems: 4 })),
+    /** Ordinary Forum security: never bodies; each gives its authored answer on the order. */
+    security: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            x: HlCoord,
+            z: HlDepth,
+            answer: T.Union([T.Literal('withdraw'), T.Literal('surrender'), T.Literal('assist')]),
+            to: PkPoint,
+            /** An assisting guard holds this exit (index into `exits`) open for the Council. */
+            exit: T.Optional(T.Integer({ minimum: 0, maximum: 3 })),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 6 },
+      ),
+    ),
+    cohorts: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            cohort: T.String({ pattern: '^cohort\\.[a-z]+$' }),
+            x: HlCoord,
+            z: HlDepth,
+            control: PkPoint,
+            /** Secure (primary), Delayed (alternate) and Emergency Assisted (slower extraction). */
+            routes: T.Tuple([
+              T.Array(PkPoint, { minItems: 1, maxItems: 6 }),
+              T.Array(PkPoint, { minItems: 1, maxItems: 6 }),
+              T.Array(PkPoint, { minItems: 1, maxItems: 6 }),
+            ]),
+            /** One site per listed hostile action of the cohort, in the data's order. */
+            actions: T.Array(
+              T.Object(
+                {
+                  x: HlCoord,
+                  z: HlDepth,
+                  tell: T.Integer({ minimum: 120, maximum: 1800 }),
+                  start: T.Optional(T.Integer({ minimum: 0, maximum: 7200 })),
+                  /** Emergency Re-seal: the restored safe partition it closes again. */
+                  partition: T.Optional(T.Integer({ minimum: 0, maximum: 2 })),
+                },
+                { additionalProperties: false },
+              ),
+              { minItems: 1, maxItems: 3 },
+            ),
+            /** The exit indicators a Systems Jammer may disable (tactical pressure only). */
+            indicators: T.Optional(T.Array(PkPoint, { maxItems: 2 })),
+            /** The safe partitions restored by hand before the routes open. */
+            partitions: T.Optional(T.Array(PkPoint, { maxItems: 3 })),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 2 },
+      ),
+    ),
+    wenshou: T.Optional(
+      T.Object(
+        {
+          robot: T.String({ pattern: '^robot\\.stage8\\.[a-z-]+$' }),
+          dock: PkPoint,
+          station: PkPoint,
+          cover: T.Object(
+            {
+              x: HlCoord,
+              z: HlDepth,
+              hw: T.Integer({ minimum: 10, maximum: 300 }),
+              hd: T.Integer({ minimum: 5, maximum: 100 }),
+              h: T.Integer({ minimum: 40, maximum: 400 }),
+            },
+            { additionalProperties: false },
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** Every protected cluster names exactly one property ledger (spec §12 attribution). */
+    property: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            cluster: T.Integer({ minimum: 0, maximum: 1000 }),
+            ledger: T.String({ pattern: '^property\\.[a-z-]+$' }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 12 },
+      ),
+    ),
+    /** Exempt clusters: tagged Compact equipment (never on a ledger). */
+    exempt: T.Optional(T.Array(T.Integer({ minimum: 0, maximum: 1000 }), { maxItems: 12 })),
+    /** Medical, access and emergency assets: protected, drawn, never objects or items (§6, §12). */
+    assets: T.Optional(
+      T.Array(
+        T.Object(
+          {
+            kind: T.Union([T.Literal('medical'), T.Literal('access'), T.Literal('emergency')]),
+            x: HlCoord,
+            z: HlDepth,
+            /** The PROP-S8 picture (`s8-<sheet>-<cell>`). */
+            tag: T.String({ pattern: '^s8-[a-z]+-[0-5]$' }),
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 8 },
+      ),
+    ),
+    /** *Care Must Continue*: the wing's door, the decline point, the three care zones, the care
+     *  group and its evacuation route, and where the heroes rejoin. */
+    care: T.Optional(
+      T.Object(
+        {
+          door: PkPoint,
+          skip: PkPoint,
+          zones: T.Tuple([PkPoint, PkPoint, PkPoint]),
+          group: PkPoint,
+          route: T.Array(PkPoint, { minItems: 1, maxItems: 6 }),
+          exit: PkPoint,
+        },
+        { additionalProperties: false },
+      ),
+    ),
+  },
+  { additionalProperties: false },
+);
 /** M37c: the six market people (§34.5), in the order of NPC-VS-MARKET-STALLS. */
 export const VS_PEOPLE = ['vendor', 'tinker', 'customer', 'stall', 'porter', 'traveller'] as const;
 /**
@@ -4738,6 +4898,8 @@ export const ArenaSchema = T.Object(
           survey: T.Optional(SurveyRoom),
           /** M39b (Stage 7 M39b plan): the room's part of the Hidden Ledger record. */
           hidden: T.Optional(HiddenRoom),
+          /** M40b (Stage 8 M40b plan): the room's part of the Intervention record. */
+          peace: T.Optional(PeaceRoom),
         },
         { additionalProperties: false },
       ),
@@ -5354,6 +5516,7 @@ function convertArenas(
     problems.push(...crewProblems(a));
     problems.push(...surveyProblems(a));
     problems.push(...hiddenProblems(a));
+    problems.push(...peaceProblems(a));
     for (const w of a.waves) {
       if (w.pattern && !PATTERNS.has(w.pattern.id))
         problems.push(`${a.id}: unknown pattern "${w.pattern.id}"`);
@@ -5517,6 +5680,7 @@ function convertArenas(
     ...(a.district ? { district: convertDistrict(a) } : {}),
     ...(a.survey ? { survey: convertSurvey(a) } : {}),
     ...(a.hidden ? { hidden: convertHidden(a) } : {}),
+    ...(a.peace ? { peace: convertPeace(a) } : {}),
   }));
 }
 
@@ -5752,6 +5916,184 @@ function hiddenProblems(a: ArenaYaml): string[] {
     else if (by !== 'cleanup' && b.property !== 'protected')
       out.push(`${a.id}: a ledger object (cluster ${c}) must be protected`);
   }
+  return out;
+}
+
+/** M40b: the Intervention ids (intervention.yaml), read once. */
+let PEACE_IDS: {
+  cohorts: { id: string; actions: string[] }[];
+  property: string[];
+  robot: string[];
+} | null = null;
+function peaceIds(): NonNullable<typeof PEACE_IDS> {
+  if (!PEACE_IDS) {
+    const d = parse(readFileSync(INTERVENTION_FILE, 'utf8')) as {
+      cohorts: { id: string; actions: string[] }[];
+      property: string[];
+      robot: { id: string }[];
+    };
+    PEACE_IDS = {
+      cohorts: d.cohorts.map((c) => ({ id: c.id, actions: [...c.actions] })),
+      property: [...d.property],
+      robot: d.robot.map((r) => r.id),
+    };
+  }
+  return PEACE_IDS;
+}
+
+const PK_ANSWER = { withdraw: 0, surrender: 1, assist: 2 } as const;
+const PK_ASSET = { medical: 0, access: 1, emergency: 2 } as const;
+
+/** M40b: a room's Intervention part in simulation shape (record indices). */
+function convertPeace(a: ArenaYaml): unknown {
+  const v = a.peace!;
+  const ids = peaceIds();
+  const point = (p: { x: number; z: number }) => ({ x: p.x, z: p.z });
+  const cohort = (id: string) => ids.cohorts.findIndex((c) => c.id === id);
+  return {
+    preset: {
+      cohorts: (v.preset?.cohorts ?? []).map((c) => ({
+        cohort: cohort(c.cohort),
+        actions: [...c.actions],
+      })),
+    },
+    order: v.order ? point(v.order) : null,
+    exits: (v.exits ?? []).map(point),
+    security: (v.security ?? []).map((s) => ({
+      x: s.x,
+      z: s.z,
+      answer: PK_ANSWER[s.answer],
+      to: point(s.to),
+      exit: s.exit ?? -1,
+    })),
+    cohorts: (v.cohorts ?? []).map((c) => ({
+      cohort: cohort(c.cohort),
+      x: c.x,
+      z: c.z,
+      control: point(c.control),
+      routes: c.routes.map((r) => r.map(point)),
+      actions: c.actions.map((s) => ({
+        x: s.x,
+        z: s.z,
+        tell: s.tell,
+        start: s.start ?? 300,
+        partition: s.partition ?? -1,
+      })),
+      indicators: (c.indicators ?? []).map(point),
+      partitions: (c.partitions ?? []).map(point),
+    })),
+    wenshou: v.wenshou
+      ? {
+          robot: ids.robot.indexOf(v.wenshou.robot),
+          dock: point(v.wenshou.dock),
+          station: point(v.wenshou.station),
+          cover: { ...v.wenshou.cover },
+        }
+      : null,
+    property: (v.property ?? []).map((p) => ({
+      cluster: p.cluster,
+      ledger: ids.property.indexOf(p.ledger),
+    })),
+    exempt: [...(v.exempt ?? [])],
+    assets: (v.assets ?? []).map((s) => ({ kind: PK_ASSET[s.kind], x: s.x, z: s.z, tag: s.tag })),
+    care: v.care
+      ? {
+          door: point(v.care.door),
+          skip: point(v.care.skip),
+          zones: v.care.zones.map(point),
+          group: point(v.care.group),
+          route: v.care.route.map(point),
+          exit: point(v.care.exit),
+        }
+      : null,
+  };
+}
+
+/**
+ * M40b (review 34 checks 3, 7, 8, 9): every id names intervention.yaml; a cohort is in the room
+ * once, has one site per listed hostile action and three routes that end apart; a Re-seal names
+ * one of its cohort's partitions; the public cohort's sites are pylons (no partition); exits come
+ * with the order and an assisting guard names an exit; Wenshou's allocation is not Rhea's (M40e);
+ * every authored breakable names exactly one property ledger or `exempt` by its cluster, an exempt
+ * object is tagged Compact equipment (`s8-breaka`, `s8-breakb`) and never protected, a ledger object
+ * is protected; and no breakable or item stands on a medical, access or emergency asset.
+ */
+function peaceProblems(a: ArenaYaml): string[] {
+  const v = a.peace;
+  if (!v) return [];
+  const out: string[] = [];
+  const ids = peaceIds();
+  const find = (id: string) => ids.cohorts.find((c) => c.id === id);
+  for (const c of v.preset?.cohorts ?? []) {
+    const d = find(c.cohort);
+    if (!d) out.push(`${a.id}: unknown cohort "${c.cohort}"`);
+    else if (c.actions.some((i) => i >= d.actions.length))
+      out.push(`${a.id}: ${c.cohort}: a preset names an unlisted action`);
+    if (new Set(c.actions).size !== c.actions.length)
+      out.push(`${a.id}: ${c.cohort}: a preset action is listed twice`);
+  }
+  const seen = new Set<string>();
+  for (const c of v.cohorts ?? []) {
+    const d = find(c.cohort);
+    if (!d) {
+      out.push(`${a.id}: unknown cohort "${c.cohort}"`);
+      continue;
+    }
+    if (seen.has(c.cohort)) out.push(`${a.id}: cohort "${c.cohort}" is in the room twice`);
+    seen.add(c.cohort);
+    if (c.actions.length !== d.actions.length)
+      out.push(`${a.id}: ${c.cohort}: one site per listed hostile action (${d.actions.length})`);
+    const ends = c.routes.map((r) => `${r.at(-1)!.x},${r.at(-1)!.z}`);
+    if (new Set(ends).size !== 3)
+      out.push(`${a.id}: ${c.cohort}: the Secure, Delayed and Emergency routes must end apart`);
+    for (const s of c.actions)
+      if (s.partition !== undefined && s.partition >= (c.partitions ?? []).length)
+        out.push(`${a.id}: ${c.cohort}: a Re-seal names a missing partition`);
+    if (c.cohort === 'cohort.public' && c.actions.some((s) => s.partition !== undefined))
+      out.push(`${a.id}: the public cohort's actions are pylons (no partition)`);
+  }
+  if ((v.exits ?? []).length > 0 && !v.order)
+    out.push(`${a.id}: exits are released after the order (no order in the room)`);
+  for (const s of v.security ?? [])
+    if (s.answer === 'assist' && (s.exit === undefined || s.exit >= (v.exits ?? []).length))
+      out.push(`${a.id}: an assisting guard names an exit of the room`);
+  if (v.wenshou) {
+    const i = ids.robot.indexOf(v.wenshou.robot);
+    if (i < 0) out.push(`${a.id}: unknown allocation "${v.wenshou.robot}"`);
+    if (v.wenshou.robot === 'robot.stage8.rhea')
+      out.push(`${a.id}: the Rhea allocation comes with M40e`);
+  }
+  const owner = new Map<number, string>();
+  const claim = (c: number, by: string) => {
+    const was = owner.get(c);
+    if (was !== undefined) out.push(`${a.id}: cluster ${c} is on ${was} and on ${by}`);
+    owner.set(c, by);
+  };
+  for (const p of v.property ?? []) {
+    if (!ids.property.includes(p.ledger))
+      out.push(`${a.id}: unknown property ledger "${p.ledger}"`);
+    claim(p.cluster, p.ledger);
+  }
+  for (const c of v.exempt ?? []) claim(c, 'exempt');
+  for (const b of a.scenery?.breakables ?? []) {
+    const c = b.cluster ?? 0;
+    const by = owner.get(c);
+    if (by === undefined) out.push(`${a.id}: a breakable (cluster ${c}) names no ledger or exempt`);
+    else if (by === 'exempt') {
+      if (b.property === 'protected')
+        out.push(`${a.id}: an exempt object (cluster ${c}) must not be protected`);
+      if (!(b.tags ?? []).some((t) => /^s8-break[ab]-[0-5]$/.test(t)))
+        out.push(`${a.id}: an exempt object (cluster ${c}) must be tagged Compact equipment`);
+    } else if (b.property !== 'protected')
+      out.push(`${a.id}: a ledger object (cluster ${c}) must be protected`);
+    for (const s of v.assets ?? [])
+      if (Math.abs(b.x - s.x) < 120 && Math.abs(b.z - s.z) < 60)
+        out.push(`${a.id}: a breakable stands on a protected ${s.kind} asset`);
+  }
+  for (const it of a.scenery?.items ?? [])
+    for (const s of v.assets ?? [])
+      if (Math.abs(it.x - s.x) < 120 && Math.abs(it.z - s.z) < 60)
+        out.push(`${a.id}: an item lies on a protected ${s.kind} asset`);
   return out;
 }
 
@@ -9100,6 +9442,12 @@ export const FROZEN_WEAPONS = [
   'pass-keeper-staff.yaml',
   'seed-crate.yaml',
   'walnut-brittle.yaml',
+  // M39b Stage 7 (frozen by M40b: Stage 8's pickup and provisions append after them).
+  'cocoa-nut-bar.yaml',
+  'control-baton.yaml',
+  'coop-meal-box.yaml',
+  'mineral-hydration.yaml',
+  'yunzhou-rice-bowl.yaml',
 ] as const;
 export const FROZEN_ENEMIES = [
   'trainer.yaml',
@@ -9232,6 +9580,8 @@ export const FROZEN_ENEMIES = [
   'cntrcpt.yaml',
   'credcourier.yaml',
   'escort.yaml',
+  // M39d Silas Kern (frozen by M40b: Stage 8's Lab stand-ins append after him).
+  'silas.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */
@@ -9679,7 +10029,19 @@ export function generate(
     );
   for (const f of newest38.filter((f) => STAGES_AFTER_M39.includes(basename(f) as never)))
     loadLate(f);
-  // M40a: Stage 8 loads after Stage 7 (the M40 Lab rooms will go between them, lesson G1).
+  // M40b: the M40 Lab rooms follow Stage 7, so every arena of 0.40.0 keeps its index (review 34
+  // check 14, lesson G1); Stage 8's arenas (M40f) load after them.
+  const lab40 = encounters ? join(encounters, 'lab-m40.yaml') : null;
+  if (lab40 && existsSync(lab40) && !/^arenas:\s*\[\]\s*$/m.test(readFileSync(lab40, 'utf8')))
+    arenas.push(
+      ...loadArenas(
+        readFileSync(lab40, 'utf8'),
+        kitIds,
+        'lab-m40.yaml',
+        weaponYaml.map((w) => w.id),
+      ),
+    );
+  // M40a: Stage 8 loads after Stage 7 and (M40b) the M40 Lab rooms (lesson G1).
   for (const f of newest38.filter((f) => STAGES_AFTER_M40.includes(basename(f) as never)))
     loadLate(f);
   // M32: an injury names two roster heroes.

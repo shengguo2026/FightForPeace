@@ -7,6 +7,7 @@ import { stepCaseCarrier } from '../shared/m34';
 import { stepSurveyCarrier } from '../shared/m37';
 import { stepRacketJob } from '../shared/m38';
 import { stepHlJob } from '../shared/m39';
+import { stepPkJob } from '../shared/m40';
 import { stepRingActor } from '../shared/m37c';
 import { stepIvo } from './ivo';
 import { stepSilas } from '../shared/m39d';
@@ -303,6 +304,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   if (world.m38 && stepRacketJob(world, f, prof)) return;
   // M39b: a cleanup-crew job (an erasure, a route tamper, the signal box, the acceleration).
   if (world.m39 && stepHlJob(world, f, prof)) return;
+  // M40b: a Compact member's warned job (a pylon, a lock, a re-seal, a jam, the suppression).
+  if (world.m40 && stepPkJob(world, f, prof)) return;
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
   if (world.objectives && stepHostileChannel(world, f, prof)) return;
   // M33a: a lieutenant's warned escape run toward its asset.

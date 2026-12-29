@@ -335,6 +335,32 @@ export interface FfpDebugHook {
       statement: { step: number; line: number } | null;
     } | null;
   } | null;
+  /** M40b: the Intervention record, the doors, holds, Compact jobs, people, Wenshou and the care wing. */
+  m40(): {
+    cohorts: { state: number; done: number }[];
+    robot: { state: number; effect: number; suppressed: boolean }[];
+    branch: { step: number; skipped: boolean };
+    property: number[];
+    custody: number;
+    fled: number;
+    ordered: boolean;
+    exits: boolean[];
+    security: number[];
+    hold: { kind: number; target: number; progress: number }[];
+    jobs: { kind: number; target: number; working: boolean; paused: boolean }[];
+    people: {
+      x: number;
+      z: number;
+      mode: number;
+      route: number;
+      partitions: boolean[];
+      indicators: boolean[];
+    }[];
+    wenshou: { x: number; z: number; mode: number } | null;
+    care: { open: boolean; zones: boolean[]; mode: number } | null;
+    log: { kind: number; frame: number };
+    frame: number;
+  } | null;
   /** M39d: deals Health damage to Silas, breaking his projection shield first if asked. */
   silasDamage(amount: number, breakShield?: boolean): void;
   /**
