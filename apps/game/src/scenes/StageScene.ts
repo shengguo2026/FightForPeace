@@ -1109,7 +1109,8 @@ export class StageScene extends Phaser.Scene {
         sheet: 'vehicle.s8-convoy.loop',
         cell: stopped ? 3 : Math.floor(snap.frame / 8) % 3,
       };
-      if (this.figureSprite(-100001, van, fxToPixels(s7.x), fxToPixels(s7.z), scale)) {
+      // Guo 2026-12-29: the vans at twice the cell size (a van a head above the riders).
+      if (this.figureSprite(-100001, van, fxToPixels(s7.x), fxToPixels(s7.z), scale, 2)) {
         mountKeep.add(-100001);
         art.add('courier');
       }
@@ -1128,6 +1129,7 @@ export class StageScene extends Phaser.Scene {
             fxToPixels(at.x),
             fxToPixels(at.z),
             scale,
+            sheet.includes('escort') ? 2 : 1,
           )
         ) {
           mountKeep.add(key);
@@ -1184,7 +1186,14 @@ export class StageScene extends Phaser.Scene {
    * M39c: one standing figure or prop cell on the corridor (a pose sheet's foot line, at its
    * sheet scale against the mounted scale); false when the sheet is missing.
    */
-  private figureSprite(key: number, pick: MountPick, x: number, z: number, scale: number): boolean {
+  private figureSprite(
+    key: number,
+    pick: MountPick,
+    x: number,
+    z: number,
+    scale: number,
+    size = 1,
+  ): boolean {
     const meta = this.assets.sheet(pick.sheet)?.sheet;
     const cell = meta?.cells[pick.cell];
     if (!meta || !cell || !this.art.has(pick.sheet)) return false;
@@ -1192,7 +1201,7 @@ export class StageScene extends Phaser.Scene {
     sp.setVisible(true);
     sp.setTexture(pick.sheet, pick.cell);
     sp.setOrigin(0.5, cell.foot / meta.cell);
-    sp.setScale((pick.sheet.startsWith('prop.') ? 296 / 300 : (meta.scale ?? 1)) * scale);
+    sp.setScale((pick.sheet.startsWith('prop.') ? 296 / 300 : (meta.scale ?? 1)) * scale * size);
     sp.setFlipX(pick.sheet.startsWith('enemy.'));
     sp.setPosition(x, z);
     sp.setDepth(2);

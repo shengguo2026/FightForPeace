@@ -5003,3 +5003,4 @@ Commands: as for M40d above (before the merge, branch `claude/project-thread-azx
 3. **Fleeing past devices:** in every new M40 room (and the M40b and M40c rooms), a fleeing member runs past seal boxes, platforms, consoles, doors and the escort van instead of getting stuck at them.
 4. **The escort's shot:** in *Active Escort and Barrier*, stand in the red lane: after the warning you hear a shot and see a flash at the escort van and a yellow tracer along the whole lane; only then the hero is knocked down. Guard or step out of the lane to avoid it.
 5. **Backdrop on the ground:** in the Hub rooms the bus, the platform, the booth and the tower stand on the ground line; in the Yard and on the route the containers, lamps, gate and van do too.
+6. **Van size:** the escort van stands about a head taller than Mountain, the convoy van a little more (high roof); on the Hub ride the convoy and escort vans are in proportion to the rider.

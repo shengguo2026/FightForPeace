@@ -42,6 +42,11 @@ const BENEFIT = ['timing', 'positioning', 'reserve'] as const;
  * position (VEH-S8-ESCORT 1) with its warned lane and finite Guard and ammunition, disabled
  * neutral cover (2), and the barrier (VEH-S8-BARRIER 0) with its marked alternate approach.
  */
+/** Guo 2026-12-29: the vans at adult-to-van proportion (a van stands a head above the heroes). */
+const VAN = 1.7;
+/** The convoy is a high-roof van: a little smaller in its cell, so it draws at 1.5. */
+const CONVOY = 1.5;
+
 export function drawM40d(p: M40cPen, m: M40Snapshot, frame: number): void {
   const d = m.state.d;
   const v = m.room;
@@ -115,7 +120,16 @@ export function drawM40d(p: M40cPen, m: M40Snapshot, frame: number): void {
     p.put(
       630,
       moving || r.arrived
-        ? p.place(630, 'vehicle.s8-convoy.loop', cell, px(r.convoyX), px(r.convoyZ), false, 1, true)
+        ? p.place(
+            630,
+            'vehicle.s8-convoy.loop',
+            cell,
+            px(r.convoyX),
+            px(r.convoyZ),
+            false,
+            CONVOY,
+            true,
+          )
         : false,
     );
   }
@@ -168,7 +182,10 @@ export function drawM40d(p: M40cPen, m: M40Snapshot, frame: number): void {
     } else p.put(640, false);
     if (e.mode !== EscortMode.None) {
       const cell = e.mode === EscortMode.Active ? 1 : 2;
-      p.put(641, p.place(641, 'vehicle.s8-escort.states', cell, def.x, def.z + 30, true, 1, true));
+      p.put(
+        641,
+        p.place(641, 'vehicle.s8-escort.states', cell, def.x, def.z + 30, true, VAN, true),
+      );
       const key =
         e.mode === EscortMode.Active
           ? 'm40d.escort.active'
@@ -177,7 +194,7 @@ export function drawM40d(p: M40cPen, m: M40Snapshot, frame: number): void {
             : 'm40d.escort.inert';
       p.words.put(
         def.x,
-        def.z - 300,
+        def.z - 450,
         t(key),
         14,
         e.mode === EscortMode.Active ? '#ff9a7a' : '#d8d8d8',
@@ -185,7 +202,7 @@ export function drawM40d(p: M40cPen, m: M40Snapshot, frame: number): void {
       if (e.mode === EscortMode.Active) {
         p.words.put(
           def.x,
-          def.z - 276,
+          def.z - 426,
           `${t('m40d.escort.guard')}: ${e.guard} · ${t('m40d.escort.ammo')}: ${e.ammo}`,
           13,
           '#ffd27a',
@@ -207,8 +224,8 @@ export function drawM40d(p: M40cPen, m: M40Snapshot, frame: number): void {
       if (shotAt >= 0 && since >= 0 && since < 18) {
         const l = def.lane;
         const a = 1 - since / 18;
-        const mx = def.x - 150;
-        const my = def.z - 150;
+        const mx = def.x - 260;
+        const my = def.z - 240;
         p.g.fillStyle(0xfff2b0, a);
         p.g.fillCircle(mx, my, Math.max(8, 34 - since * 2));
         p.g.lineStyle(6, 0xffe08a, a);

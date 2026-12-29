@@ -108,8 +108,9 @@ const PLATFORM_HALF_W = 100;
 const BOX_HALF_W = 60;
 const CABINET_HALF_W = 70;
 const CASE_HALF_W = 60;
-export const PK_ESCORT_HALF_W = 150;
-export const PK_ESCORT_HALF_D = 34;
+// Guo 2026-12-29 ("the van is too small compared to the hero"): drawn at 1.7 times the cell.
+export const PK_ESCORT_HALF_W = 240;
+export const PK_ESCORT_HALF_D = 50;
 
 function roleOf(f: Fighter): string {
   if (f.team !== 'enemy') return '';
@@ -449,7 +450,7 @@ export function strikePkEscort(
   if (att.propHits.includes(PK_ESCORT_ID)) return;
   const x = fx(def.x);
   if (box.x0 >= x + fx(PK_ESCORT_HALF_W) || box.x1 <= x - fx(PK_ESCORT_HALF_W)) return;
-  if (box.y0 >= fx(200) || Math.abs(box.z - fx(def.z)) > box.depth + fx(PK_ESCORT_HALF_D)) return;
+  if (box.y0 >= fx(400) || Math.abs(box.z - fx(def.z)) > box.depth + fx(PK_ESCORT_HALF_D)) return;
   att.propHits.push(PK_ESCORT_ID);
   e.guard -= 1;
   m40Log(world, M40Event.Escort, 2, e.guard);
