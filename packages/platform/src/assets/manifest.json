@@ -6236,6 +6236,21 @@
         "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
       }
     },
+    "cine.stage8.title-loop": {
+      "url": "media/cine/s8-title-loop.mp4",
+      "video": {
+        "mp4": "media/cine/s8-title-loop.mp4",
+        "ms": 7978,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/stage8/S8-F01-atrium-first-light-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+      }
+    },
     "cine.storm.w01": {
       "url": "media/cine/sq-w01.mp4",
       "video": {
@@ -122990,6 +123005,399 @@
         "tool": "Google Flow"
       }
     },
+    "story.stage8.brief": {
+      "url": "art/shell/s8-brief.webp",
+      "provenance": {
+        "source": "story/stage8/S8-BRIEF-staging-canopy-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.credits": {
+      "url": "art/shell/s8-credits.webp",
+      "provenance": {
+        "source": "story/stage8/S8-CREDITS-river-lanterns-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i01": {
+      "url": "art/shell/s8-i01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I01-everyone-safe-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i02": {
+      "url": "art/shell/s8-i02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I02-slower-route-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i03": {
+      "url": "art/shell/s8-i03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I03-full-account-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i04": {
+      "url": "art/shell/s8-i04.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I04-reconstructed-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i05": {
+      "url": "art/shell/s8-i05.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I05-care-continues-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i06": {
+      "url": "art/shell/s8-i06.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I06-every-victim-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i07": {
+      "url": "art/shell/s8-i07.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I07-without-ruin-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo01": {
+      "url": "art/shell/s8-lo01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO01-rhea-stand-down-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo01-end": {
+      "url": "art/shell/s8-lo01-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO01-rhea-stand-down-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo02": {
+      "url": "art/shell/s8-lo02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO02-han-custody-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo02-end": {
+      "url": "art/shell/s8-lo02-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO02-han-custody-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo03": {
+      "url": "art/shell/s8-lo03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO03-archives-secured-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo03-end": {
+      "url": "art/shell/s8-lo03-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO03-archives-secured-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo04": {
+      "url": "art/shell/s8-lo04.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO04-independent-administration-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo04-end": {
+      "url": "art/shell/s8-lo04-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO04-independent-administration-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.menu-bg": {
+      "url": "art/shell/menu-bg-s8.webp",
+      "provenance": {
+        "source": "story/stage8/S8-F01-atrium-first-light-title-loop-start-v1.png",
+        "tool": "Google Flow",
+        "edits": "the S8-F01 start still as the Stage 8 menu picture until the KEYART-S8 key art (M40f)"
+      }
+    },
+    "story.stage8.mp01": {
+      "url": "art/shell/s8-mp01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP01-evidence-safe-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp01-end": {
+      "url": "art/shell/s8-mp01-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP01-evidence-safe-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp02": {
+      "url": "art/shell/s8-mp02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP02-lawful-order-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp02-end": {
+      "url": "art/shell/s8-mp02-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP02-lawful-order-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp03": {
+      "url": "art/shell/s8-mp03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP03-ordinary-morning-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp03-end": {
+      "url": "art/shell/s8-mp03-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP03-ordinary-morning-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp04": {
+      "url": "art/shell/s8-mp04.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP04-council-approach-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp04-end": {
+      "url": "art/shell/s8-mp04-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP04-council-approach-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp05": {
+      "url": "art/shell/s8-mp05.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP05-lockdown-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp05-end": {
+      "url": "art/shell/s8-mp05-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP05-lockdown-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb01": {
+      "url": "art/shell/s8-pb01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB01-proceedings-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb01-end": {
+      "url": "art/shell/s8-pb01-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB01-proceedings-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb02": {
+      "url": "art/shell/s8-pb02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB02-restitution-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb02-end": {
+      "url": "art/shell/s8-pb02-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB02-restitution-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb03": {
+      "url": "art/shell/s8-pb03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB03-forum-works-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb03-end": {
+      "url": "art/shell/s8-pb03-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB03-forum-works-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb04": {
+      "url": "art/shell/s8-pb04.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB04-invitation-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb04-end": {
+      "url": "art/shell/s8-pb04-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB04-invitation-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb05a": {
+      "url": "art/shell/s8-pb05a.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB05A-meet-now-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb05b": {
+      "url": "art/shell/s8-pb05b.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB05B-meet-later-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb05c": {
+      "url": "art/shell/s8-pb05c.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB05C-not-yet-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb06": {
+      "url": "art/shell/s8-pb06.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB06-no-collective-punishment-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb06-end": {
+      "url": "art/shell/s8-pb06-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB06-no-collective-punishment-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb07": {
+      "url": "art/shell/s8-pb07.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB07-wayfarer-road-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb07-end": {
+      "url": "art/shell/s8-pb07-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB07-wayfarer-road-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb08": {
+      "url": "art/shell/s8-pb08.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB08-festival-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb08-end": {
+      "url": "art/shell/s8-pb08-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB08-festival-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb09": {
+      "url": "art/shell/s8-pb09.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB09-training-yard-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb09-end": {
+      "url": "art/shell/s8-pb09-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB09-training-yard-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb10": {
+      "url": "art/shell/s8-pb10.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB10-bridge-sunrise-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb10-end": {
+      "url": "art/shell/s8-pb10-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB10-bridge-sunrise-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv01": {
+      "url": "art/shell/s8-rv01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV01-evacuation-review-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv01-end": {
+      "url": "art/shell/s8-rv01-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV01-evacuation-review-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv02": {
+      "url": "art/shell/s8-rv02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV02-archive-review-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv02-end": {
+      "url": "art/shell/s8-rv02-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV02-archive-review-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv03": {
+      "url": "art/shell/s8-rv03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV03-damon-custody-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv03-end": {
+      "url": "art/shell/s8-rv03-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV03-damon-custody-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.title-loop": {
+      "url": "art/shell/s8-title-loop.webp",
+      "provenance": {
+        "source": "story/stage8/S8-F01-atrium-first-light-title-loop-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
     "story.storm.a-secure": {
       "url": "art/shell/sq-a-secure.webp",
       "provenance": {
@@ -123268,6 +123676,38 @@
       "provenance": {
         "source": "story/vanishingsurvey/VS-LP03-route-trace-end-v1.png",
         "tool": "Google Flow"
+      }
+    },
+    "ui.s8.choice.invitation": {
+      "url": "art/shell/s8-choice-invitation.webp",
+      "provenance": {
+        "source": "ui/UI-S8-CHOICE.png",
+        "tool": "Google Flow",
+        "edits": "card 1 of the 2 x 2 sheet cut to its alpha box, defringe pass (0 light rim px recoloured), 384 px wide"
+      }
+    },
+    "ui.s8.choice.meet-later": {
+      "url": "art/shell/s8-choice-meet-later.webp",
+      "provenance": {
+        "source": "ui/UI-S8-CHOICE.png",
+        "tool": "Google Flow",
+        "edits": "card 3 of the 2 x 2 sheet cut to its alpha box, defringe pass (0 light rim px recoloured), 384 px wide"
+      }
+    },
+    "ui.s8.choice.meet-now": {
+      "url": "art/shell/s8-choice-meet-now.webp",
+      "provenance": {
+        "source": "ui/UI-S8-CHOICE.png",
+        "tool": "Google Flow",
+        "edits": "card 2 of the 2 x 2 sheet cut to its alpha box, defringe pass (0 light rim px recoloured), 384 px wide"
+      }
+    },
+    "ui.s8.choice.not-yet": {
+      "url": "art/shell/s8-choice-not-yet.webp",
+      "provenance": {
+        "source": "ui/UI-S8-CHOICE.png",
+        "tool": "Google Flow",
+        "edits": "card 4 of the 2 x 2 sheet cut to its alpha box, defringe pass (0 light rim px recoloured), 384 px wide"
       }
     },
     "vehicle.mr-bikes": {
