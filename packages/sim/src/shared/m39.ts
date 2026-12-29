@@ -95,6 +95,7 @@ import {
   orderForum,
   pauseFreight,
   placeM39c,
+  doorReach,
   resetFreight,
   stepCarts,
   stepForum,
@@ -344,11 +345,16 @@ export function stepM39(world: World): void {
 const WENSHOU_HALF_W = 90;
 const WENSHOU_HALF_D = 22;
 /**
- * A record's footprint (half width and half depth, px). Kept inside Interact's reach (HL.reachX
- * less a body's half width), so a hero standing against a record can still work it.
+ * A record's footprint (half width by ledger, half depth, px). M39e playtest (Guo 2026-12-28:
+ * the solid lift door could be walked through at its edge): wider, toward the drawn desk or
+ * terminal (the acquisition desk 77 px each side, the freight terminal 123, the catalogue desk
+ * about 90), but short of the crew's erasure spot (120 px right of the record). A hero against a record still works it (recordInReach measures from
+ * the footprint's edge, not its centre).
  */
-const RECORD_HALF_W = 50;
+const RECORD_HALF_W: readonly number[] = [70, 80, 80];
 const RECORD_HALF_D = 16;
+/** How far beyond a record's footprint (px, past a body's half width) Interact reaches it. */
+const RECORD_REACH = 24;
 
 /** Pushes a standing body out of a footprint centred on (x, z), along the shorter way. */
 function pushFrom(f: Fighter, x: number, z: number, halfW: number, halfD: number): void {
@@ -376,7 +382,8 @@ export function m39Collide(world: World): void {
   const props = m39dFootprints(v);
   for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
     if (f.id === WENSHOU_COVER_ID || f.y > 0) continue;
-    for (const r of v.records) pushFrom(f, fx(r.x), fx(r.z), RECORD_HALF_W, RECORD_HALF_D);
+    for (const r of v.records)
+      pushFrom(f, fx(r.x), fx(r.z), RECORD_HALF_W[r.ledger] ?? 50, RECORD_HALF_D);
     for (const p of props) pushFrom(f, fx(p.x), fx(p.z), p.w, p.d);
     if (w) pushFrom(f, w.x, w.z, WENSHOU_HALF_W, WENSHOU_HALF_D);
   }
@@ -482,7 +489,14 @@ function enterChannel(f: Fighter, x: number): void {
 /** The record (index into `records`) a hero stands beside, or -1. */
 export function recordInReach(world: World, f: Fighter): number {
   const v = hiddenOf(world);
-  return v ? v.records.findIndex((r) => near(f, r.x, r.z)) : -1;
+  return v
+    ? v.records.findIndex(
+        (r) =>
+          Math.abs(fx(r.x) - f.x) <=
+            Math.max(fx(HL.reachX), fx((RECORD_HALF_W[r.ledger] ?? 50) + 36 + RECORD_REACH)) &&
+          Math.abs(fx(r.z) - f.z) <= fx(HL.reachZ),
+      )
+    : -1;
 }
 
 /** Someone else holds this target already (the first valid interaction wins, §14). */
@@ -578,7 +592,7 @@ function cHint(
     if (Math.abs(k.x - f.x) <= fx(HL.reachX) && Math.abs(k.z - f.z) <= fx(HL.reachZ))
       return { kind: HlHold.Order, target: 0, x: k.x };
   }
-  if (v.index && c.index && !c.index.done && near(f, v.index.panel.x, v.index.panel.z))
+  if (v.index && c.index && !c.index.done && doorReach(v.index.panel, f.x, f.z, HL.reachZ))
     return { kind: HlHold.Handshake, target: 0, x: fx(v.index.panel.x) };
   const n = v.lifts.length + v.carts.length;
   for (let t = 0; t < n; t += 1) {

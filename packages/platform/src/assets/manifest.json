@@ -16064,7 +16064,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-ATTACK.png",
@@ -16117,7 +16117,7 @@
             "foot": 328
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-FLEE.png",
@@ -16170,7 +16170,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-GUARD.png",
@@ -16223,7 +16223,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974,
+        "scale": 1.1,
         "cellScale": [1.0, 1.0, 1.0, 0.858, 0.852, 1.0]
       },
       "provenance": {
@@ -16277,7 +16277,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-IDLE.png",
@@ -16330,7 +16330,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-SCREEN.png",
@@ -16383,7 +16383,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.974
+        "scale": 1.1
       },
       "provenance": {
         "source": "enemies/escort/ENM-ESCORT-WALK.png",
@@ -40188,7 +40188,8 @@
       },
       "provenance": {
         "source": "heroes/chenyue/HERO-CHEN-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); enclosed white background patches keyed out by Claude (dehole_sheets)"
       }
     },
     "hero.chen-yue.sheet.auto-walk": {
@@ -40240,7 +40241,8 @@
       },
       "provenance": {
         "source": "heroes/chenyue/HERO-CHEN-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.chen-yue.sheet.axe": {
@@ -47104,7 +47106,8 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.s3.sheet.auto-walk": {
@@ -47156,7 +47159,8 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.s3.sheet.breaker-pickup": {
@@ -49206,7 +49210,8 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BASE-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.sheet.auto-walk": {
@@ -49258,7 +49263,8 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BASE-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.sheet.axe": {
@@ -53716,7 +53722,8 @@
       },
       "provenance": {
         "source": "heroes/kael/HERO-KAEL-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); enclosed white background patches keyed out by Claude (dehole_sheets)"
       }
     },
     "hero.kael.sheet.auto-walk": {
@@ -53768,7 +53775,8 @@
       },
       "provenance": {
         "source": "heroes/kael/HERO-KAEL-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.kael.sheet.axe": {
@@ -58828,7 +58836,8 @@
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.liang-zhen.sheet.auto-walk": {
@@ -58880,7 +58889,8 @@
       },
       "provenance": {
         "source": "heroes/liang/HERO-LZ-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.liang-zhen.sheet.axe": {
@@ -64055,7 +64065,8 @@
       },
       "provenance": {
         "source": "heroes/linlan/HERO-LIN-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.lin-lan.sheet.auto-walk": {
@@ -64107,7 +64118,8 @@
       },
       "provenance": {
         "source": "heroes/linlan/HERO-LIN-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.lin-lan.sheet.axe": {
@@ -70873,7 +70885,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.s3.sheet.auto-walk": {
@@ -70925,7 +70938,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.s3.sheet.breaker-pickup": {
@@ -72917,7 +72931,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BASE-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.sheet.auto-walk": {
@@ -72969,7 +72984,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BASE-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.sheet.axe": {
@@ -79182,7 +79198,8 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); enclosed white background patches keyed out by Claude (dehole_sheets)"
       }
     },
     "hero.river.s3.sheet.auto-walk": {
@@ -79234,7 +79251,8 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); enclosed white background patches keyed out by Claude (dehole_sheets)"
       }
     },
     "hero.river.s3.sheet.breaker-pickup": {
@@ -81279,7 +81297,8 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-BASE-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.river.sheet.auto-walk": {
@@ -81331,7 +81350,8 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-BASE-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.river.sheet.axe": {
@@ -85735,7 +85755,8 @@
       },
       "provenance": {
         "source": "heroes/soren/HERO-SOREN-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); enclosed white background patches keyed out by Claude (dehole_sheets)"
       }
     },
     "hero.soren.sheet.auto-walk": {
@@ -85787,7 +85808,8 @@
       },
       "provenance": {
         "source": "heroes/soren/HERO-SOREN-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.soren.sheet.axe": {
@@ -99382,7 +99404,8 @@
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-AUTO.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.young-sheng-guo.sheet.auto-walk": {
@@ -99434,7 +99457,8 @@
       },
       "provenance": {
         "source": "heroes/sheng/HERO-SHG-AUTO-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.young-sheng-guo.sheet.axe": {
@@ -111674,6 +111698,59 @@
         "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "npc.s7-kong.walk": {
+      "url": "art/npc-s7-kong-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 107,
+            "y0": 64,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 68,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 62,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 64,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 68,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 148,
+            "y0": 62,
+            "x1": 246,
+            "foot": 354
+          }
+        ],
+        "scale": 1.021
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-KONG-WALK.png",
+        "tool": "Codex",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "npc.s7-staff.walk": {
       "url": "art/npc-s7-staff-walk.webp",
       "sheet": {
@@ -111725,6 +111802,59 @@
         "source": "npcs/NPC-S7-STAFF-WALK.png",
         "tool": "Google Flow",
         "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s7-tianhao.states": {
+      "url": "art/npc-s7-tianhao-states.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 136,
+            "y0": 193,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 72,
+            "x1": 243,
+            "foot": 354
+          },
+          {
+            "x0": 151,
+            "y0": 63,
+            "x1": 233,
+            "foot": 354
+          },
+          {
+            "x0": 103,
+            "y0": 65,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 63,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 63,
+            "x1": 253,
+            "foot": 354
+          }
+        ],
+        "scale": 1.017
+      },
+      "provenance": {
+        "source": "npcs/NPC-S7-TIANHAO-STATES.png",
+        "tool": "Codex",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.s7-witness.states": {

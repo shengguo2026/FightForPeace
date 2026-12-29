@@ -4748,3 +4748,24 @@ Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop 
 18. **Languages:** in Deutsch and 简体中文 the briefing, the exit lines, the Ledger Report, the Guide chapter, achievements and Museum texts are translated.
 
 Write down any room where you got stuck, any exit line that stayed after the reason was gone, any picture with a white edge, and any report line that looks wrong.
+
+### M39e re-test: the witness route and the gun pictures (Guo 2026-12-28)
+
+Commands: as for M39e above (before the merge, branch `claude/project-thread-to3jn4`; after it, `main`).
+
+1. Start Stage 7 and play *Open the Safe Route*. Defeat the crew but walk past the consultancy staff without touching their route control. Near the exit the line now reads *Witnesses here are still waiting: open their route at the route control*. There is no GO arrow and no lane signs, and *◀ Witnesses waiting at the route control* blinks under the objective.
+2. Walk back left. The route control (a wall switch next to the staff) is now drawn larger and says *Witnesses waiting: hold Interact here to open their route*. Hold **J** there: the staff walk out along the dotted line, the strip shows 1 of 3 Council Safe, and GO and the two lane signs appear.
+3. The same holds in *Hold the Dispatch Floor* (the freight workers), *Separate the Public Wing* (the Forum staff) and the optional *Voices Behind the Door*. A record that is not secured yet shows *◀ Record not secured yet* (or ▶ when it is ahead).
+4. The top-right corner shows only the *Hidden Ledger record* panel. The Reedwater escape network (relay, winch, motorcycles) no longer lies over it.
+5. Pick up a Short Automatic with River and look at her against a dark floor: no white border round her, and no white patch between her arm and the gun or behind her neck. Check Mountain, Fire, Kael, Soren, Chen Yue and Lin Lan too.
+
+### M39e re-test, second round (Guo 2026-12-28)
+
+Commands: as for M39e above (before the merge, branch `claude/project-thread-to3jn4`; after it, `main`).
+
+1. *Voices Behind the Door*: Tian Hao (dark blazer over a grey hoodie) keeps his blazer while he waits, while he walks and once he is safe. He crouches in his own blazer and hoodie, and stands safe with a blanket (NPC-S7-TIANHAO-STATES).
+2. *The Acquisition Ledger*: the Shield Escort stands a little taller than River and Mountain, in every pose.
+3. Pick up a concussion device: the hero holds a small grenade in the fist (no wheel). **J** throws it.
+4. *Intercept the Cleanup Convoy*: the ride panel sits right of the Hidden Ledger strip, under the progress line, and shows the cargo bike *YC-07*. Stability reads 100 (the cargo bike's 160 is its full bar). At the end the courier stands beside his parked bike. In the next room no bike or courier is left over.
+5. *Separate the Public Wing*: after holding **J** on Kong Rui, Kong and his guards walk away as men with alternating legs (NPC-S7-KONG-WALK).
+6. *The Strategy Index*: the handshake bar and its label sit above the lift door. Walk into the door from the left, straight and diagonally: you stop at its left frame. Walk round in front of it to the keypad side and hold **J**.

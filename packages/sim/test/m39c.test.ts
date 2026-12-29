@@ -348,11 +348,31 @@ describe('The Strategy Index (§7.7)', () => {
     park(w);
     put(w, 0, 900, 720);
     for (let i = 0; i < 120; i += 1) frame(w, { ...IDLE, moveX: 1 });
-    // Stopped by the solid door, not by other scenery in front of it.
-    expect(heroOf(w, 0)!.x).toBeLessThan(fx(1200));
-    expect(heroOf(w, 0)!.x).toBeGreaterThan(fx(1100));
+    // Stopped by the solid door at its drawn frame's left edge (M39e playtest: the frame runs
+    // 196 px left of the panel point), not by other scenery in front of it.
+    expect(heroOf(w, 0)!.x).toBeLessThan(fx(1000));
+    expect(heroOf(w, 0)!.x).toBeGreaterThan(fx(940));
     hold(w, 60);
     expect(c(w).index!.progress).toBeGreaterThan(40);
+  });
+
+  test('a diagonal step at the left edge of the door is stopped, not slipped past (M39e playtest)', () => {
+    const w = lab('lab-m39-index');
+    park(w);
+    for (const [z, dz] of [
+      [700, 1],
+      [740, -1],
+    ] as const) {
+      put(w, 0, 900, z);
+      for (let i = 0; i < 160; i += 1) frame(w, { ...IDLE, moveX: 1, moveZ: dz });
+      // Either still left of the frame, or walked round it in depth; never inside it.
+      const h = heroOf(w, 0)!;
+      const inside =
+        h.x > fx(1200 - 52 - 144 - 36) &&
+        h.x < fx(1200 - 52 + 144 + 36) &&
+        Math.abs(h.z - fx(720)) < fx(30 + 14);
+      expect(inside).toBe(false);
+    }
   });
 
   test('the handshake keeps its progress between holds', () => {

@@ -9,6 +9,7 @@ import {
   HlHold,
   HlJob,
   HlLedgerState,
+  HlGroupState,
   HlRobotState,
   M39Event,
   type M39State,
@@ -70,11 +71,21 @@ const RECORD_ART: readonly { sheet: string; cell: number; secured: number }[] = 
  * cells on NPC-S7-WITNESS-STATES while they shelter or are safe (0 Zhou crouched, 1 Qin waiting,
  * 2 Xie relieved, 3 the staffer walking carefully, 4 Zhou safe in a blanket, 5 Qin speaking).
  */
-const GROUP_ART: readonly { walks: readonly string[]; shelter: number; safe: number }[] = [
+const GROUP_ART: readonly {
+  walks: readonly string[];
+  shelter: number;
+  safe: number;
+  /** Their own states sheet, when not NPC-S7-WITNESS-STATES. */
+  states?: string;
+}[] = [
   { walks: ['npc.s7-auditor.walk', 'npc.s7-staff.walk'], shelter: 0, safe: 4 },
   { walks: ['npc.s7-dispatch.walk', 'npc.s7-worker.walk'], shelter: 1, safe: 5 },
   { walks: ['npc.s7-archivist.walk', 'npc.s7-clerk.walk'], shelter: 2, safe: 2 },
-  { walks: ['npc.s7-analyst.walk'], shelter: 3, safe: 3 },
+  // M39e playtest (Guo 2026-12-28: "the consultancy staff started without a coat, ... as he
+  // reached the end, his coat disappeared"): Tian Hao, the supplemental witness, was drawn with
+  // the contract staffer's states cell while waiting and safe. His own sheet (NPC-S7-TIANHAO-
+  // STATES: 0 crouched, 1 waiting, 2 relieved, 3 careful step, 4 blanket, 5 speaking).
+  { walks: ['npc.s7-analyst.walk'], shelter: 0, safe: 4, states: 'npc.s7-tianhao.states' },
 ];
 
 /**
@@ -292,6 +303,43 @@ export class M39View {
     return true;
   }
 
+  /**
+   * M39e playtest (Guo 2026-12-28: "I defeated all enemies but cannot enter the next
+   * encounter"): once the room's fight is over, a waiting witness group's route control says
+   * what to do there, and a control or an unsecured record off screen gets an arrow at the
+   * screen edge pointing back to it (lesson AP5).
+   */
+  private todo(m: M39Snapshot, bodies: readonly Fighter[], frame: number): void {
+    const s = m.state;
+    const v = m.room;
+    if (bodies.some((b) => b.team === 'enemy' && !b.ko && b.health > 0)) return;
+    const blink = Math.floor(frame / 20) % 2 === 0;
+    const targets: { x: number; text: string }[] = [];
+    v.groups.forEach((g) => {
+      if (s.record.groups[g.group]!.state !== HlGroupState.Sheltered) return;
+      this.words.put(
+        g.control.x,
+        g.control.z - 400,
+        t('m39e.todo.route' as TextId),
+        17,
+        blink ? '#ffe7a3' : '#ffd27a',
+      );
+      targets.push({ x: g.control.x, text: t('m39e.todo.routeArrow' as TextId) });
+    });
+    v.records.forEach((r) => {
+      if (s.record.ledgers[r.ledger]!.state >= HlLedgerState.Secured) return;
+      targets.push({ x: r.x, text: t('m39e.todo.recordArrow' as TextId) });
+    });
+    const view = this.scene.cameras.main.worldView;
+    const left = [...new Set(targets.filter((x) => x.x < view.x + 60).map((x) => x.text))];
+    const right = [...new Set(targets.filter((x) => x.x > view.right - 60).map((x) => x.text))];
+    // Centred under the objective line, clear of the hero panels and the record strip.
+    const cx = Math.round(view.width / 2);
+    [...left.map((x) => `◀ ${x}`), ...right.map((x) => `${x} ▶`)].forEach((text, k) =>
+      this.hud.put(cx, 108 + k * 36, text, 26, blink ? '#ffe7a3' : '#ffd27a'),
+    );
+  }
+
   draw(m: M39Snapshot, bodies: readonly Fighter[], frame: number, width: number): void {
     this.g.clear();
     this.card.clear();
@@ -325,10 +373,7 @@ export class M39View {
     v.groups.forEach((g, i) => {
       const id = 40 + i;
       const rec = s.record.groups[g.group]!;
-      put(
-        id,
-        this.place(id, 'prop.s7-consult', 5, g.control.x, g.control.z - 60, false, 0.6, true),
-      );
+      put(id, this.place(id, 'prop.s7-consult', 5, g.control.x, g.control.z - 60, false, 1, true));
       // The route the group will take, dotted on the floor.
       const w = s.witnesses[i];
       if (w && w.mode !== WitnessMode.Safe) {
@@ -358,7 +403,7 @@ export class M39View {
           : k === 0
             ? this.place(
                 fid,
-                'npc.s7-witness.states',
+                art.states ?? 'npc.s7-witness.states',
                 w.mode === WitnessMode.Safe ? art.safe : art.shelter,
                 x,
                 z,
@@ -381,6 +426,8 @@ export class M39View {
         w.mode === WitnessMode.Safe ? '#a8f0b0' : rec.actions > 0 ? '#ffd27a' : '#e8dcc0',
       );
     });
+    // --- M39e playtest (Guo 2026-12-28): what still holds the exit, and where it is ---------
+    this.todo(m, bodies, frame);
     // --- Wenshou ---------------------------------------------------------------------------
     if (v.wenshou && s.wenshou) this.wenshou(m, frame, put);
     // --- Tomas -------------------------------------------------------------------------------
@@ -570,6 +617,20 @@ export class M39View {
   }
 
   /**
+   * A Forum guard walking away. M39e playtest (Guo 2026-12-28: "all the men became woman and
+   * went away with no leg alternating, and at the end they became back to men"): the guards
+   * are drawn from Kong Rui's sheet (a man) but walked with NPC-S7-FORUMSEC-WALK, a woman guard.
+   * They walk with Kong's own walk (NPC-S7-KONG-WALK, Codex 2026-12-28); without it they step
+   * away in his stepping-aside cell (FORUMSEC 2) with a small bob, so they stay men.
+   */
+  private forumWalk(id: number, frame: number, x: number, z: number, flip: boolean): boolean {
+    if (this.assets.sheet('npc.s7-kong.walk'))
+      return this.place(id, 'npc.s7-kong.walk', Math.floor(frame / 7) % 6, x, z, flip);
+    const bob = Math.floor(frame / 7) % 2 === 0 ? 0 : -4;
+    return this.place(id, 'npc.s7-forumsec.sheet', 2, x, z + bob, flip);
+  }
+
+  /**
    * M39c: Forum security and Kong Rui (never bodies: drawn here), the pallet lifts and their
    * control pedestals, the automatic carts with their tagged redirect dotted, the temporary
    * barriers, the Strategy Index's archive lift and handshake, the reserves' hollow marker
@@ -594,7 +655,7 @@ export class M39View {
         gd.mode === GuardMode.Going
           ? kong && frame - gd.since < 40
             ? this.place(id, 'npc.s7-forumsec.sheet', 1, x, z, flip)
-            : this.place(id, 'npc.s7-forumsec.walk', Math.floor(frame / 7) % 6, x, z, flip)
+            : this.forumWalk(id, frame, x, z, flip)
           : this.place(id, 'npc.s7-forumsec.sheet', GUARD_CELL[gd.mode] ?? 0, x, z, flip);
       put(id, ok);
       if (!ok) {
@@ -706,10 +767,12 @@ export class M39View {
       }
       const need = handshakeNeed(m.state, v);
       const share = Math.min(1, ix.progress / need);
+      // M39e playtest (Guo 2026-12-28: the bar was hidden behind the larger door): above the
+      // door's top (about 395 px tall at 1.35).
       this.g.fillStyle(0x0b0d12, 0.7);
-      this.g.fillRect(p.x - 80, p.z - 300, 160, 12);
+      this.g.fillRect(p.x - 80, p.z - 420, 160, 12);
       this.g.fillStyle(ix.manual ? 0xffd27a : 0xa8f0b0, 1);
-      this.g.fillRect(p.x - 80, p.z - 300, 160 * share, 12);
+      this.g.fillRect(p.x - 80, p.z - 420, 160 * share, 12);
       const state = ix.done
         ? 'm39c.index.done'
         : ix.manual
@@ -717,7 +780,7 @@ export class M39View {
           : 'm39c.index.ready';
       this.words.put(
         p.x,
-        p.z - 324,
+        p.z - 444,
         `${t('m39c.index')} · ${t(state)}`,
         15,
         ix.done ? '#a8f0b0' : '#ffe7a3',
@@ -725,7 +788,7 @@ export class M39View {
       if (ix.debit > 0)
         this.words.put(
           p.x,
-          p.z - 346,
+          p.z - 466,
           t('m39c.index.debit', { n: String(Math.round(ix.debit / 60)) }),
           14,
           '#ffd27a',

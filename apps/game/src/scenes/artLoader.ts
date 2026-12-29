@@ -6,7 +6,6 @@ export { familyOf };
 
 type Sheet = ReturnType<AssetRegistry['sheets']>[number];
 
-
 /**
  * Loads the sprite sheets a mode needs when it needs them (2026-11-22).
  *

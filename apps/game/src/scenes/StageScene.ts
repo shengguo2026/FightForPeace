@@ -46,6 +46,7 @@ import {
   crewJobNeed,
   EscortState,
   S7Gate,
+  S7Courier,
   s7Target,
   CORRIDORS,
   mountOf,
@@ -714,6 +715,8 @@ export class StageScene extends Phaser.Scene {
       return;
     }
     this.pursuit.hide();
+    // M39e playtest: the road's riders and parked bikes are not in the next room.
+    this.dropStale(this.mountSprites, new Set());
     this.boss = this.arena.bossView(snap.encounter, current, snap.frame);
     this.inArena = snap.encounter !== null;
     // M36b: the cargo groups' solid surfaces and the utility carts are drawn by the district view.
@@ -1081,6 +1084,17 @@ export class StageScene extends Phaser.Scene {
       if (this.mountSprite(-100001, pick, fxToPixels(s7.x), fxToPixels(s7.z), scale)) {
         mountKeep.add(-100001);
         art.add('courier');
+      }
+      // M39e playtest (Guo 2026-12-28: "the enemy disappeared, only the bike was there"): at the
+      // Exchange the courier stands beside his parked bike (CREDCOUR-WALK 0, or startled with
+      // his case gone, HIT 0, once the transfer was stopped).
+      if (s7.state === S7Courier.Arrived) {
+        const stopped = s7.gates[2] === S7Gate.Won;
+        const pick = stopped
+          ? { sheet: 'enemy.credcourier.sheet.hit', cell: 0 }
+          : { sheet: 'enemy.credcourier.sheet.walk', cell: 0 };
+        if (this.figureSprite(-100009, pick, fxToPixels(s7.x) + 150, fxToPixels(s7.z) + 10, scale))
+          mountKeep.add(-100009);
       }
       const targets: readonly [string, number, string, number][] = [
         ['enemy.escort.sheet.screen', 0, 'enemy.escort.sheet.screen', 3],

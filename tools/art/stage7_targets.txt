@@ -169,3 +169,5 @@ young-sheng-guo-cbike-action
 young-sheng-guo-cbike-defense
 young-sheng-guo-cbike-ride
 young-sheng-guo-cbike-stability
+npc-s7-kong-walk
+npc-s7-tianhao-states

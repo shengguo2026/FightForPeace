@@ -531,7 +531,9 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       (run.locksDone < lockCount(beat) || exitOpenRun(run)) &&
       // M37d (Guo): in the Survey the arrow waits for the sim's whole exit test (every case
       // verified in the Depot, nothing carried, every item tagged).
-      (!run.journey?.vsr || run.locksDone < lockCount(beat) || simExitOpen);
+      (!run.journey?.vsr || run.locksDone < lockCount(beat) || simExitOpen) &&
+      // M39e playtest (Guo 2026-12-28): in Stage 7 too (GO showed while the witnesses waited).
+      (!run.journey?.hlr || run.locksDone < lockCount(beat) || simExitOpen);
     const blink = Math.floor(frame / 20) % 2 === 0;
     this.go.setText(ahead && blink && banner === '' ? `${S('go')} →` : '');
     // M20: a two-way exit names both lanes (the optional branch above, the spine below).
