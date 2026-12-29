@@ -85,9 +85,24 @@ export interface M40Snapshot {
  * phone, 2 the employee standing, 3 the analyst walking carefully, 4 relieved in a blanket, 5 the
  * care worker waving). The slower extraction adds the assisted worker's wheelchair loop.
  */
-const COHORT_ART: readonly { walks: readonly string[]; shelter: number; safe: number }[] = [
-  { walks: ['npc.s8-visitor.walk', 'npc.s8-student.walk'], shelter: 0, safe: 4 },
-  { walks: ['npc.s8-employee.walk', 'npc.s8-care.walk'], shelter: 2, safe: 5 },
+const COHORT_ART: readonly {
+  walks: readonly string[];
+  shelter: number;
+  safe: { sheet: string; cell: number };
+}[] = [
+  // Playtest M40b round 5 (Guo 2026-12-29: "the old man changed to a young man"): cells 4 and 5
+  // of the states sheet are other people, so the people who arrive safe stand as themselves: the
+  // older visitor on his walk's standing frame, the employee in her grey blazer (cell 2).
+  {
+    walks: ['npc.s8-visitor.walk', 'npc.s8-student.walk'],
+    shelter: 0,
+    safe: { sheet: 'npc.s8-visitor.walk', cell: 0 },
+  },
+  {
+    walks: ['npc.s8-employee.walk', 'npc.s8-care.walk'],
+    shelter: 2,
+    safe: { sheet: 'npc.s8-cohort.states', cell: 2 },
+  },
 ];
 
 /**
@@ -128,6 +143,8 @@ const holdKey = (kind: 'hold' | 'hint', hold: number) =>
  */
 export class M40View {
   private g!: Phaser.GameObjects.Graphics;
+  /** The hold bars, above every sprite (doors included) and below the words. */
+  private bars!: Phaser.GameObjects.Graphics;
   private card!: Phaser.GameObjects.Graphics;
   private words!: TextPool;
   private hud!: TextPool;
@@ -145,6 +162,9 @@ export class M40View {
 
   create(): void {
     this.g = this.scene.add.graphics().setDepth(1.25);
+    // Playtest M40b round 5 (Guo 2026-12-29: the green bar at the exit door and the care wing
+    // door was not visible): drawn at the words' depth, so no door or person covers it.
+    this.bars = this.scene.add.graphics().setDepth(7);
     this.card = this.scene.add.graphics().setDepth(29.5).setScrollFactor(0);
     this.words = new TextPool(this.scene, false, 7);
     this.hud = new TextPool(this.scene, true, 30);
@@ -152,6 +172,7 @@ export class M40View {
 
   hide(): void {
     this.g.clear();
+    this.bars.clear();
     this.card.clear();
     for (const p of [this.words, this.hud]) {
       p.begin();
@@ -254,6 +275,7 @@ export class M40View {
 
   draw(m: M40Snapshot, bodies: readonly Fighter[], frame: number, width: number): void {
     this.g.clear();
+    this.bars.clear();
     this.card.clear();
     this.words.begin();
     this.hud.begin();
@@ -390,15 +412,18 @@ export class M40View {
       const walking =
         (c.mode === CohortMode.Walking && !this.standing(i, c, frame)) ||
         c.mode === CohortMode.Rerouting;
-      const people = [...art.walks, ...(c.route === 2 && !safe ? ['npc.s8-assisted.loop'] : [])];
+      // The assisted worker stays with the group once safe (the same three people throughout).
+      const people = [...art.walks, ...(c.route === 2 ? ['npc.s8-assisted.loop'] : [])];
       people.forEach((walk, k) => {
         const id = 200 + i * 8 + k;
         const dx = k * -80 * (flip ? -1 : 1);
         const ok = walking
           ? this.place(id, walk, (Math.floor(frame / 7) + k * 2) % 6, x + dx, z - k * 10, flip)
           : k === 0
-            ? this.seated(used, id, art.shelter === 0 && !safe, x, z, flip) &&
-              this.place(id, 'npc.s8-cohort.states', safe ? art.safe : art.shelter, x, z, flip)
+            ? safe
+              ? this.place(id, art.safe.sheet, art.safe.cell, x, z, flip)
+              : this.seated(used, id, art.shelter === 0, x, z, flip) &&
+                this.place(id, 'npc.s8-cohort.states', art.shelter, x, z, flip)
             : this.place(id, walk, 0, x + dx, z - k * 10, flip);
         if (ok) used.add(id);
         else if (k === 0) {
@@ -474,10 +499,10 @@ export class M40View {
             1,
             hold.progress / Math.max(1, pkHoldNeed(hold.kind, s) - hold.cut),
           );
-          this.g.fillStyle(0x0b0d12, 0.7);
-          this.g.fillRect(x - 60, z - 360, 120, 12);
-          this.g.fillStyle(hold.cut > 0 ? 0x9fc6ff : 0xa8f0b0, 1);
-          this.g.fillRect(x - 60, z - 360, 120 * share, 12);
+          this.bars.fillStyle(0x0b0d12, 0.7);
+          this.bars.fillRect(x - 60, z - 360, 120, 12);
+          this.bars.fillStyle(hold.cut > 0 ? 0x9fc6ff : 0xa8f0b0, 1);
+          this.bars.fillRect(x - 60, z - 360, 120 * share, 12);
           this.words.put(x, z - 384, t(holdKey('hold', hold.kind)), 16, '#a8f0b0');
         }
       } else if (h.hint !== PkHold.None)
@@ -504,7 +529,6 @@ export class M40View {
       words: this.words,
       place: (id, sheet, cell, x, z, flip, size, prop) =>
         this.place(id, sheet, cell, x, z, flip, size, prop),
-      half: (id, sheet, cell, half, x, z) => this.placeHalf(id, sheet, cell, half, x, z),
       put,
     };
   }
