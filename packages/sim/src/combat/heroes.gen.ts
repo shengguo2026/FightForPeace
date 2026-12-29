@@ -123927,7 +123927,7 @@ export const WEAPON_DATA: readonly WeaponDef[] = [
       },
       {
         "id": "response-staff-throw",
-        "name": "Hiking Staff Throw",
+        "name": "Response Staff Throw",
         "category": "weaponThrow",
         "context": "weaponThrow",
         "dir": 0,

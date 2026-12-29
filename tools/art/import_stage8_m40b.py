@@ -211,6 +211,7 @@ def sheet_names() -> list[str]:
         + [name_of(k) for k, *_ in MACHINES]
         + [name_of(k) for k, _ in PROPS]
         + ["prop-s8-equipment"]
+        + [f"bg-s8-{p}-{l}" for p in ("entry", "atrium", "services", "carewing") for l in ("mid", "fg")]
     )
 
 
@@ -303,7 +304,10 @@ def main() -> None:
     manifest["assets"] = dict(sorted(assets.items()))
     size_fixes.apply(manifest["assets"])
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
-    defringe_all([k for k, *_ in PEOPLE] + [k for k, *_ in MACHINES] + [k for k, _ in PROPS] + ["prop.s8-equipment"])
+    layers = [f"bg.stage8.{p}.{l}" for p in ("entry", "atrium", "services", "carewing") for l in ("mid", "fg")]
+    defringe_all(
+        [k for k, *_ in PEOPLE] + [k for k, *_ in MACHINES] + [k for k, _ in PROPS] + ["prop.s8-equipment"] + layers
+    )
     subprocess.run(["npx", "prettier", "--write", str(MANIFEST)], cwd=ROOT, check=False, shell=sys.platform == "win32")
     final = json.loads(MANIFEST.read_text(encoding="utf-8"))["assets"]
     heads(final)

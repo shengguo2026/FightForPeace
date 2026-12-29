@@ -4616,7 +4616,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-ATRIUM-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage8.atrium.floor": {
@@ -4644,7 +4645,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-ATRIUM-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage8.carewing.far": {
@@ -4672,7 +4674,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-CAREWING-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage8.carewing.floor": {
@@ -4700,7 +4703,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-CAREWING-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage8.entry.far": {
@@ -4728,7 +4732,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-ENTRY-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage8.entry.floor": {
@@ -4756,7 +4761,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-ENTRY-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage8.services.far": {
@@ -4784,7 +4790,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-SERVICES-FG.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.stage8.services.floor": {
@@ -4812,7 +4819,8 @@
       },
       "provenance": {
         "source": "environments/stage8/ENV-S8-SERVICES-MID.png",
-        "tool": "Google Flow"
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "bg.storm.runoff.far": {
