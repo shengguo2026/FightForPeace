@@ -126,3 +126,5 @@ About 23 weeks, one week under the roadmap's 24. The roadmap now lists M40a to M
 ## 8 · Decision
 
 **Approved** by Guo on 2026-12-20: all recommendations H8-1 to H8-28 and the six sub-milestones in §6. Guo makes all the media first (every picture in `codex_prompts_stage8.md`, the S8-F01 clip and the seven music generations, each reviewed and approved by Claude); implementation does not start until every M40 media file is delivered and approved, after M39e, and Guo then starts M40. At the start of M40 the decisions are folded into the specification as version 1.1 (a new §27 *Production decisions*), the builder review (H8-26, review 34) is written, and the M40a plan follows.
+
+**Done (2026-12-29, M40a):** spec 1.1 §27, `docs/review/34-stage8-builder-review.md` and the plans `docs/superpowers/plans/2026-12-29-m40a-stage8-frame.md` to `…-m40f-stage8-stage-ending-and-campaign-completed.md`.
