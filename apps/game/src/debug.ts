@@ -39,6 +39,7 @@ import {
   Result,
   dropHeld,
   s7Setup,
+  PK_ACCOUNTS,
 } from '@ffp/sim';
 import {
   authenticateStoryChronicle,
@@ -728,6 +729,53 @@ export function installDebugHook(
         care: s.care ? { open: s.care.open, zones: [...s.care.zones], mode: s.care.mode } : null,
         log: { kind: s.log.kind, frame: s.log.frame },
         frame: session.world.frame,
+        tokens: [...r.tokens],
+        repeats: r.repeats,
+        custodyEntries: [...r.custodyEntries],
+        sealed: r.sealed,
+        captured: [...r.captured],
+        accounts: {
+          step: r.branches[PK_ACCOUNTS]!.step,
+          skipped: r.branches[PK_ACCOUNTS]!.skipped,
+        },
+        c: s.c
+          ? {
+              recoveries: s.c.recoveries,
+              archive: s.c.archive
+                ? {
+                    secured: [...s.c.archive.secured],
+                    hit: [...s.c.archive.hit],
+                    transferred: s.c.archive.transferred,
+                  }
+                : null,
+              spine: s.c.spine
+                ? {
+                    isolated: [...s.c.spine.isolated],
+                    hit: [...s.c.spine.hit],
+                    path: s.c.spine.path,
+                    preserved: s.c.spine.preserved,
+                    indexHit: s.c.spine.indexHit,
+                  }
+                : null,
+              vault: s.c.accounts
+                ? {
+                    keys: [...s.c.accounts.keys],
+                    index: s.c.accounts.index,
+                    folios: [...s.c.accounts.folios],
+                  }
+                : null,
+              damon: s.c.damon
+                ? {
+                    x: s.c.damon.x / 256,
+                    z: s.c.damon.z / 256,
+                    mode: s.c.damon.mode,
+                    act: s.c.damon.act,
+                    done: [...s.c.damon.done],
+                    secured: [...s.c.damon.secured],
+                  }
+                : null,
+            }
+          : null,
       };
     },
     s7ride: () => {

@@ -24,3 +24,15 @@ has started M40c.
 `packages/sim/test/m40c.test.ts` (every archive condition and the special recovery from real hostile actions, Damon's
 three actions interrupted and completed, the custody ledger rising above zero, lesson AX7), `apps/game/e2e/m40c.spec.ts`,
 `Guo_tests.md` section.
+
+## Results
+
+- Six Lab rooms in `packages/data/encounters/lab-m40.yaml` (`lab-m40-archive`, `-spine`, `-recovery`, `-accounts`,
+  `-damon`, `-damon-quick`), played by `packages/sim/src/shared/m40c.ts` (a leaf module: m40.ts hands it its rules) on
+  the M40a record. Rules version `m40c`; golden replays and `docs/release-manifest.json` re-recorded.
+- `packages/sim/test/m40c.test.ts` 48 tests (every archive condition from real hostile actions, the special recovery
+  keeping the record byte for byte, Damon's three actions stopped and completed, the custody ledger above zero, the
+  vault's six steps and the decline, determinism and snapshots of all six rooms, the back-wall solids).
+- Drawing in `apps/game/src/scenes/m40cView.ts` (props, Damon's suite, custody and escort sheets, the "Next:" line, the
+  record panel); text in `strings.m40c.ts`; the Lab plays the Archive Review (spine room) and the Leader Custody Review
+  (Damon rooms) when the room clears. Art B4 and B7 places by `tools/art/import_stage8_m40c.py`.

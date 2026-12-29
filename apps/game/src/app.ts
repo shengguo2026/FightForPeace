@@ -19,6 +19,7 @@ import { StageScene, VIEW_HEIGHT, VIEW_WIDTH } from './scenes/StageScene';
 import { LabOverlay, type LabActions } from './ui/LabOverlay';
 import { mrLabHooks } from './ui/MedicineRoadLab';
 import { playReveal, s6LabHooks } from './ui/Stage6Lab';
+import { playStage8Review } from './ui/Stage8Lab';
 import { voiceOf } from './shell/screens/PlayFlow';
 import { PauseOverlay } from './ui/PauseOverlay';
 import { ResultsOverlay, StageHud, VersionTag } from './ui/StageOverlay';
@@ -75,6 +76,8 @@ export function startGame(): void {
       : null;
   };
   session.onReveal = playReveal;
+  // M40c: the Archive and Leader Custody Reviews at their rooms' boundaries (Lab Stage 8 panel).
+  session.onPeaceReview = playStage8Review;
   s6LabHooks.voice = () => (useShell && shell.live ? voiceOf(shell) : undefined);
   mrLabHooks.startBikes = () => {
     session.startBikeSections(lab.arenaPick.value.difficulty);

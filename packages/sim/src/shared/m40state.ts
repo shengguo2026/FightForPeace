@@ -41,6 +41,34 @@ export const PkHold = {
   Decline: 8,
   /** *Care Must Continue*: settling one care zone for the move. */
   Care: 9,
+  /** M40c Preserve the Physical Record: securing one archive group (target: the group). */
+  Secure: 10,
+  /** M40c: handing the secured records to Council custody. */
+  Transfer: 11,
+  /** M40c Hold the Data Spine: isolating a backup node at its panel (the manual path up). */
+  Isolate: 12,
+  /** M40c: isolating a backup node at its slower manual key switch. */
+  Fallback: 13,
+  /** M40c: restoring the manual transmission path at its patch panel. */
+  Path: 14,
+  /** M40c: sending the victim and asset index to the Council over the manual path. */
+  Preserve: 15,
+  /** M40c *Accounts for Every Victim*: turning a vault key (the first accepts the branch). */
+  Key: 16,
+  /** M40c: declining the vault at its decline point (`branch-skip`). */
+  VaultDecline: 17,
+  /** M40c: securing the victim index in the vault. */
+  VaultIndex: 18,
+  /** M40c: securing one asset-record folio (target: the folio). */
+  Folio: 19,
+  /** M40c: handing the vault's records to Council custody. */
+  VaultCustody: 20,
+  /** M40c Damon's Last Transaction: securing a suite control (target: the control). */
+  Control: 21,
+  /** M40c: opening the suite lawfully. */
+  Suite: 22,
+  /** M40c: Damon's assessment, rights notification and live custody (non-QTE). */
+  Custody: 23,
 } as const;
 
 /** A Compact force job. Numbers are encoded; never renumber. */
@@ -51,6 +79,24 @@ export const PkJob = {
   Jam: 2,
   /** Systems Jammer: the warned suppression of Wenshou's active effect (`robot-suppress`). */
   Suppress: 3,
+  /** M40c: a relocation or an inventory corruption of an archive group (target: the action). */
+  Archive: 4,
+  /** M40c: a deletion of a node's backups or of the index (target: the deletion). */
+  Delete: 5,
+  /** M40c: a Jammer's cut of the manual transmission path (tactical pressure only). */
+  Cut: 6,
+} as const;
+
+/** M40c: Damon on the floor (never a body, the Tomas rule). Numbers are encoded. */
+export const DamonMode = {
+  /** At his console in the suite, working his warned actions. */
+  Suite: 0,
+  /** The suite is open: hands raised, the case set down. */
+  Raised: 1,
+  /** Led out in live custody. */
+  Escorted: 2,
+  /** Out of the room with the Council. */
+  Out: 3,
 } as const;
 
 /** A cohort on the floor. Numbers are encoded; never renumber. */
@@ -119,6 +165,34 @@ export const M40Event = {
   Busy: 15,
   /** *Care Must Continue* moved on (a: the branch step reached, -1 declined). */
   Care: 16,
+  /** M40c: the special recovery (a third distinct token refused): the encounter boundary is
+   *  restored with the record unchanged (a: the refused token). */
+  Recovered: 17,
+  /** M40c: an archive token spent (a: the token). */
+  Spent: 18,
+  /** M40c: a completed action against a spent token: efficiency only (a: the token). */
+  Repeat: 19,
+  /** M40c: something secured (a: what, PkSecured; b: its index). */
+  Secured: 20,
+  /** M40c: the manual transmission path (b: 1 restored, 0 cut). */
+  Path: 21,
+  /** M40c: one of Damon's actions (a: the action; b: 0 started, 1 completed, 2 stopped). */
+  Damon: 22,
+  /** M40c: the suite (a: 0 opened; 1 assessment, 2 rights, 3 custody; 4 led out). */
+  Suite: 23,
+  /** M40c: *Accounts for Every Victim* moved on (a: the branch step reached, -1 declined). */
+  Accounts: 24,
+} as const;
+
+/** M40c: what a `Secured` event names. */
+export const PkSecured = {
+  Group: 0,
+  Transfer: 1,
+  Node: 2,
+  Index: 3,
+  Folio: 4,
+  Control: 5,
+  Key: 6,
 } as const;
 
 /** The record's change kinds in a fixed order (the log names them by index). */
@@ -256,6 +330,70 @@ export interface CareRec {
   facing: number;
 }
 
+/** M40c: Preserve the Physical Record on the floor. */
+export interface ArchiveRec {
+  secured: boolean[];
+  /** A completed hostile action tipped this group's cage (the records reconstructed). */
+  hit: boolean[];
+  /** Each authored action completed (once). */
+  done: boolean[];
+  /** No new attempt of action i before this frame (its start, then its retry). */
+  actionAt: number[];
+  transferred: boolean;
+}
+
+/** M40c: Hold the Data Spine on the floor. */
+export interface SpineRec {
+  isolated: boolean[];
+  /** A completed deletion took this node's backups. */
+  hit: boolean[];
+  done: boolean[];
+  deleteAt: number[];
+  /** The manual transmission path is up. */
+  path: boolean;
+  cutAt: number;
+  preserved: boolean;
+  /** A completed deletion hit the index. */
+  indexHit: boolean;
+}
+
+/** M40c: *Accounts for Every Victim* on the floor. */
+export interface AccountsRec {
+  keys: boolean[];
+  index: boolean;
+  folios: boolean[];
+}
+
+/** M40c: Damon on the floor (no body: never attacked, never a shield, never an escape). */
+export interface DamonRec {
+  x: number;
+  z: number;
+  mode: number;
+  facing: number;
+  since: number;
+  /** The action he works now (-1: none) and its frames. */
+  act: number;
+  progress: number;
+  /** No new attempt of action i before this frame. */
+  actAt: number[];
+  /** Each action completed (once) or its control secured (he cannot work it again). */
+  done: boolean[];
+  secured: boolean[];
+  /** The custody steps done (0 to 3: assessment, rights notification, restraint). */
+  custody: number;
+  point: number;
+}
+
+/** M40c: the archive, the Data Spine, the vault branch and Damon (absent in M40b rooms). */
+export interface M40cState {
+  archive: ArchiveRec | null;
+  spine: SpineRec | null;
+  accounts: AccountsRec | null;
+  damon: DamonRec | null;
+  /** Special recoveries so far (each restores the encounter boundary, never the record). */
+  recoveries: number;
+}
+
 export interface M40Log {
   kind: number;
   frame: number;
@@ -283,6 +421,8 @@ export interface M40State {
   counted: number[];
   hostiles: number[];
   log: M40Log;
+  /** M40c: the room's archive, spine, vault and Damon parts (null in M40b rooms). */
+  c: M40cState | null;
 }
 
 export function idlePkHold(): PkHoldRec {
@@ -304,6 +444,7 @@ export function newM40(record: PkRecord = newPkRecord()): M40State {
     counted: [],
     hostiles: [],
     log: { kind: 0, frame: 0, a: 0, b: 0 },
+    c: null,
   };
 }
 
@@ -422,6 +563,53 @@ export function encodeM40(w: ByteWriter, world: World): void {
     for (const v of list) w.i32(v);
   }
   for (const v of [s.log.kind, s.log.frame, s.log.a, s.log.b]) w.i32(v);
+  // M40c: only when present, so every M40b room encodes as before.
+  if (s.c) encodeM40c(w, s.c);
+}
+
+function flags(w: ByteWriter, list: readonly boolean[]): void {
+  w.u32(list.length);
+  for (const v of list) w.u8(v ? 1 : 0);
+}
+function ints(w: ByteWriter, list: readonly number[]): void {
+  w.u32(list.length);
+  for (const v of list) w.i32(v);
+}
+
+function encodeM40c(w: ByteWriter, c: M40cState): void {
+  w.u8(0xc1);
+  w.i32(c.recoveries);
+  const a = c.archive;
+  w.u8(a ? 1 : 0);
+  if (a) {
+    for (const list of [a.secured, a.hit, a.done]) flags(w, list);
+    ints(w, a.actionAt);
+    w.u8(a.transferred ? 1 : 0);
+  }
+  const p = c.spine;
+  w.u8(p ? 1 : 0);
+  if (p) {
+    for (const list of [p.isolated, p.hit, p.done]) flags(w, list);
+    ints(w, p.deleteAt);
+    w.u8((p.path ? 1 : 0) | (p.preserved ? 2 : 0) | (p.indexHit ? 4 : 0));
+    w.i32(p.cutAt);
+  }
+  const v = c.accounts;
+  w.u8(v ? 1 : 0);
+  if (v) {
+    flags(w, v.keys);
+    flags(w, v.folios);
+    w.u8(v.index ? 1 : 0);
+  }
+  const d = c.damon;
+  w.u8(d ? 1 : 0);
+  if (d) {
+    for (const x of [d.x, d.z, d.mode, d.facing, d.since, d.act, d.progress, d.custody, d.point])
+      w.i32(x);
+    ints(w, d.actAt);
+    flags(w, d.done);
+    flags(w, d.secured);
+  }
 }
 
 /** A copy of the room's record (tests and the Lab panel). */

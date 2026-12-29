@@ -81,6 +81,28 @@ import {
   newM40,
   writePk,
 } from './m40state';
+import {
+  PK_DAMON_HALF_D,
+  PK_DAMON_HALF_W,
+  PK8C,
+  PK_PRESSURE_C,
+  PK_RELAYED_C,
+  m40cComplete,
+  m40cHoldHere,
+  m40cHoldValid,
+  m40cHoldsResult,
+  m40cJobDone,
+  m40cJobStopped,
+  m40cJobValid,
+  m40cNeed,
+  m40cOffer,
+  m40cSolids,
+  m40cSpot,
+  m40cTell,
+  newM40c,
+  setM40cStanding,
+  stepM40c,
+} from './m40c';
 
 /** M40b candidates (frames at 60 Hz, px). Combat Lab numbers; M40f may move them to data. */
 export const PK8 = {
@@ -191,6 +213,11 @@ export function pkPreset(v: PeaceRoomDef): PkRecord {
   for (const c of v.preset.cohorts)
     for (const action of c.actions)
       writePk(w, { kind: 'cohort-action', cohort: c.cohort, action }, 'formguard');
+  // M40c: tokens spent and Custody Incident Ledger entries made before the room.
+  for (const token of v.preset.tokens)
+    writePk(w, { kind: 'token-spend', token }, PK_DATA.tokens[token]!.sources.at(-1)!);
+  for (const entry of v.preset.custody)
+    writePk(w, { kind: 'custody-entry', entry }, PK_DATA.custody[entry]!.source);
   return w.m40!.record;
 }
 
@@ -261,6 +288,8 @@ export function setupM40(world: World, record?: PkRecord): void {
         facing: 1,
       }
     : null;
+  // M40c: the archive, the Data Spine, the vault and Damon.
+  s.c = newM40c(v, start, world.frame);
 }
 
 // --- the frame ---------------------------------------------------------------------------------
@@ -281,6 +310,7 @@ export function stepM40(world: World): void {
   offerJobs(world, s, v);
   stepWenshou(world, s, v);
   stepCare(world, s, v);
+  stepM40c(world, s, v, pkProtected(world));
 }
 
 /** Wenshou's footprint (half width, half depth, px), and a protected asset's. */
@@ -338,6 +368,8 @@ function wallSolids(world: World, v: PeaceRoomDef): [number, number, number][] {
   for (const a of v.assets) if (a.z <= back) out.push([a.x, a.z + ASSET_HALF_D, ASSET_HALF_W]);
   for (const b of ARENAS[world.encounter?.arena ?? -1]?.scenery?.breakables ?? [])
     if (b.z - b.hd <= back) out.push([b.x, b.z + b.hd, b.hw]);
+  // M40c: the archive groups, nodes, panels, terminals, keys, folios, controls and the suite door.
+  for (const [x, z, hw] of m40cSolids(v)) if (z <= back) out.push([x, z + WALL_FACE, hw]);
   return out;
 }
 
@@ -349,12 +381,17 @@ export function m40Collide(world: World): void {
   const w = s.wenshou;
   const walls = wallSolids(world, v);
   const back = world.bounds.minZ / 256 + WALL_REACH;
+  const solidsC = m40cSolids(v);
   for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
     if (f.id === PK_WENSHOU_COVER_ID || f.y > 0) continue;
     for (const [x, front, hw] of walls) wallFrom(world, f, fx(x), front, hw);
     for (const a of v.assets)
       if (a.z > back) pushFrom(f, fx(a.x), fx(a.z), ASSET_HALF_W, ASSET_HALF_D);
+    for (const [x, z, hw] of solidsC) if (z > back) pushFrom(f, fx(x), fx(z), hw, ASSET_HALF_D);
     if (w) pushFrom(f, w.x, w.z, WENSHOU_HALF_W, WENSHOU_HALF_D);
+    // M40c: Damon at his console is never a body, but nobody walks through him.
+    const d = s.c?.damon;
+    if (d) pushFrom(f, d.x, d.z, PK_DAMON_HALF_W, PK_DAMON_HALF_D);
   }
 }
 
@@ -365,6 +402,7 @@ function standing(world: World, f: Fighter): boolean {
   const c = custodyRecord(world, f.id);
   return !c || c.state === CustodyState.Combatant;
 }
+setM40cStanding(standing);
 
 const atEdge = (world: World, f: Fighter) =>
   f.x <= world.bounds.minX + fx(PK8.fledEdge) || f.x >= world.bounds.maxX - fx(PK8.fledEdge);
@@ -582,6 +620,9 @@ function holdHere(
       return { kind: PkHold.Routes, target: i, x: fx(def.control.x) };
     }
   }
+  // M40c: the archive, the spine, the vault and the suite.
+  const c = m40cHoldHere(world, s, v, f, near);
+  if (c) return c;
   const w = v.wenshou;
   if (w && s.wenshou && near(f, w.station))
     return { kind: PkHold.Choose, target: 0, x: fx(w.station.x) };
@@ -666,8 +707,8 @@ export function pkWenshouEffects(v: PeaceRoomDef): readonly string[] {
   return v.wenshou ? PK_DATA.robot[v.wenshou.robot]!.effects : [];
 }
 
-/** The frames a hold needs before Recovery Relay. */
-export function pkHoldNeed(kind: number): number {
+/** The frames a hold needs before Recovery Relay (M40c: the room's state for the sealed suite). */
+export function pkHoldNeed(kind: number, s?: M40State): number {
   switch (kind) {
     case PkHold.Order:
       return PK8.order;
@@ -686,7 +727,7 @@ export function pkHoldNeed(kind: number): number {
     case PkHold.Care:
       return PK8.care;
     default:
-      return 1;
+      return m40cNeed(s, kind) || 1;
   }
 }
 
@@ -698,6 +739,7 @@ const RELAYED: readonly number[] = [
   PkHold.Partition,
   PkHold.Indicator,
   PkHold.Care,
+  ...PK_RELAYED_C,
 ];
 
 /** One frame of a Stage 8 hold for the holding hero. */
@@ -725,7 +767,7 @@ export function stepM40Hold(world: World, f: Fighter, input: FrameInput): void {
   if (!held) return stopHold(world, f);
   if (!holdValid(world, s, v, h.kind, h.target)) return stopHold(world, f);
   h.progress += 1;
-  if (h.progress < pkHoldNeed(h.kind) - h.cut) return;
+  if (h.progress < pkHoldNeed(h.kind, s) - h.cut) return;
   completeHold(world, s, v, h.kind, h.target);
   return stopHold(world, f);
 }
@@ -752,7 +794,7 @@ function holdValid(world: World, s: M40State, v: PeaceRoomDef, kind: number, t: 
     case PkHold.Care:
       return !!s.care && !s.care.zones[t] && s.record.branches[0]!.step === 3;
     default:
-      return !!v;
+      return m40cHoldValid(world, s, v, kind, t);
   }
 }
 
@@ -805,7 +847,7 @@ function completeHold(world: World, s: M40State, v: PeaceRoomDef, kind: number, 
       return;
     }
     default:
-      return;
+      return m40cComplete(world, s, v, kind, t);
   }
 }
 
@@ -871,7 +913,7 @@ export function m40HoldsResult(world: World): boolean {
     const b = s.record.branches[0]!;
     if (!b.skipped && !pkBranchDone(s.record, 0)) return true;
   }
-  return false;
+  return m40cHoldsResult(s, v);
 }
 
 // --- the Compact force's jobs ------------------------------------------------------------------
@@ -886,7 +928,7 @@ export function pkProtected(world: World): boolean {
   return !!world.m40 && !!world.m33 && restraining(world);
 }
 
-const PRESSURE: readonly number[] = [PkJob.Action, PkJob.Jam];
+const PRESSURE: readonly number[] = [PkJob.Action, PkJob.Jam, ...PK_PRESSURE_C];
 const WORKING: readonly number[] = [MoveState.Idle, MoveState.Walk];
 
 /** The frames a job's marked tell takes (Evacuation Guidance's extension included). */
@@ -896,7 +938,9 @@ export function pkJobTell(v: PeaceRoomDef, j: PkJobRec): number {
       ? (v.cohorts[j.target >> 2]?.actions[j.target & 3]?.tell ?? 1)
       : j.kind === PkJob.Jam
         ? PK8.jamTell
-        : PK8.suppressTell;
+        : j.kind === PkJob.Suppress
+          ? PK8.suppressTell
+          : m40cTell(v, j);
   return base + j.extra;
 }
 
@@ -911,12 +955,14 @@ function stopJob(world: World, s: M40State, j: PkJobRec): void {
   const c = s.cohorts[j.target >> 2];
   if (j.kind === PkJob.Action && c) c.actionAt[j.target & 3] = world.frame + PK8.retry;
   else if (j.kind === PkJob.Jam && c) c.jamAt[j.target & 3] = world.frame + PK8.jamRetry;
+  else m40cJobStopped(world, s, j);
   m40Log(world, M40Event.JobStopped, j.kind, j.actor);
 }
 
 /** Is the job's target still open (an action not done, a partition still restored, ...)? */
 function jobValid(s: M40State, v: PeaceRoomDef, j: PkJobRec): boolean {
   if (j.kind === PkJob.Suppress) return s.wenshou?.mode === PkWenshouMode.Active;
+  if (PK_PRESSURE_C.includes(j.kind)) return m40cJobValid(s, v, j);
   const def = v.cohorts[j.target >> 2];
   const c = s.cohorts[j.target >> 2];
   if (!def || !c) return false;
@@ -956,6 +1002,11 @@ function stepJobs(world: World, s: M40State, v: PeaceRoomDef): void {
     if (j.kind === PkJob.Suppress) {
       if (writePk(world, { kind: 'robot-suppress', robot: v.wenshou!.robot }, pkRole(f)) === null)
         endEffect(world, s);
+      continue;
+    }
+    // M40c: an archive action, a deletion or the path cut (a special recovery stops every job).
+    if (PK_PRESSURE_C.includes(j.kind)) {
+      m40cJobDone(world, s, v, j, pkRole(f));
       continue;
     }
     const c = s.cohorts[j.target >> 2]!;
@@ -1053,6 +1104,16 @@ function offerJobs(world: World, s: M40State, v: PeaceRoomDef): void {
         offered = true;
       });
     });
+    // M40c: the archive actions, the deletions and the path cut.
+    if (!offered)
+      m40cOffer(
+        world,
+        s,
+        v,
+        (roles, x, z) => nearestOf(world, roles, x, z),
+        (f, kind, target) => addJob(world, s, f, kind, target),
+        (x) => inView(world, x),
+      );
   }
   // One specialist action at a time: the suppression of Wenshou's active effect.
   if (s.jobs.some((j) => j.kind === PkJob.Suppress)) return;
@@ -1069,6 +1130,8 @@ function spotOf(s: M40State, v: PeaceRoomDef, j: PkJobRec, f: Fighter) {
     const side = f.x >= w.x ? 1 : -1;
     return { x: w.x + side * fx(PK8.suppressReach), z: w.z, face: w.x };
   }
+  const c = m40cSpot(v, j);
+  if (c) return { x: fx(c.x) + fx(40), z: fx(c.z) + fx(PK8C.front), face: fx(c.x) };
   const def = v.cohorts[j.target >> 2]!;
   const p = j.kind === PkJob.Action ? def.actions[j.target & 3]! : def.indicators[j.target & 3]!;
   return { x: fx(p.x) + fx(40), z: fx(p.z) + fx(10), face: fx(p.x) };
@@ -1268,7 +1331,7 @@ function relayHold(world: World, s: M40State): void {
   for (let slot = 0; slot < s.hold.length; slot += 1) {
     const h = s.hold[slot]!;
     if (!RELAYED.includes(h.kind)) continue;
-    const need = pkHoldNeed(h.kind);
+    const need = pkHoldNeed(h.kind, s);
     const cut = Math.min(Math.trunc((need * PK8.relayThirds) / 3), need - h.progress - 1);
     if (cut <= 0) continue;
     h.cut = cut;

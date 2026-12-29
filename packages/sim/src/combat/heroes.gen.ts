@@ -169381,7 +169381,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "grade": null,
     "peace": {
       "preset": {
-        "cohorts": []
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
       },
       "order": {
         "x": 1100,
@@ -169434,7 +169436,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "property": [],
       "exempt": [],
       "assets": [],
-      "care": null
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
     }
   },
   {
@@ -169505,7 +169512,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "grade": null,
     "peace": {
       "preset": {
-        "cohorts": []
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
       },
       "order": null,
       "exits": [],
@@ -169599,7 +169608,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "property": [],
       "exempt": [],
       "assets": [],
-      "care": null
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
     }
   },
   {
@@ -169651,7 +169665,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "grade": null,
     "peace": {
       "preset": {
-        "cohorts": []
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
       },
       "order": null,
       "exits": [],
@@ -169745,7 +169761,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "property": [],
       "exempt": [],
       "assets": [],
-      "care": null
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
     }
   },
   {
@@ -169809,7 +169830,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "grade": null,
     "peace": {
       "preset": {
-        "cohorts": []
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
       },
       "order": null,
       "exits": [],
@@ -169922,7 +169945,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "tag": "s8-services-5"
         }
       ],
-      "care": null
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
     }
   },
   {
@@ -169993,7 +170021,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "grade": null,
     "peace": {
       "preset": {
-        "cohorts": []
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
       },
       "order": null,
       "exits": [],
@@ -170104,7 +170134,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "property": [],
       "exempt": [],
       "assets": [],
-      "care": null
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
     }
   },
   {
@@ -170271,7 +170306,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "grade": null,
     "peace": {
       "preset": {
-        "cohorts": []
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
       },
       "order": null,
       "exits": [],
@@ -170312,7 +170349,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "tag": "s8-services-5"
         }
       ],
-      "care": null
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
     }
   },
   {
@@ -170369,7 +170411,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "grade": null,
     "peace": {
       "preset": {
-        "cohorts": []
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
       },
       "order": null,
       "exits": [],
@@ -170433,7 +170477,12 @@ export const ARENA_DATA: readonly ArenaDef[] = [
           "x": 4400,
           "z": 760
         }
-      }
+      },
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
     }
   },
   {
@@ -170485,7 +170534,9 @@ export const ARENA_DATA: readonly ArenaDef[] = [
               1
             ]
           }
-        ]
+        ],
+        "tokens": [],
+        "custody": []
       },
       "order": null,
       "exits": [],
@@ -170633,7 +170684,815 @@ export const ARENA_DATA: readonly ArenaDef[] = [
       "property": [],
       "exempt": [],
       "assets": [],
-      "care": null
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
+    }
+  },
+  {
+    "id": "lab-m40-archive",
+    "name": "M40 Lab: Preserve the Physical Record",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 3000,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "batonint",
+            "x": 3400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2700,
+          "z": 940,
+          "hw": 60,
+          "hd": 18,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breaka-3"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 1900,
+          "z": 960,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s8-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 1
+        }
+      ],
+      "exempt": [
+        10
+      ],
+      "assets": [],
+      "care": null,
+      "archive": {
+        "groups": [
+          {
+            "x": 1500,
+            "z": 660
+          },
+          {
+            "x": 2300,
+            "z": 660
+          },
+          {
+            "x": 3100,
+            "z": 660
+          }
+        ],
+        "custody": {
+          "x": 3750,
+          "z": 660
+        },
+        "actions": [
+          {
+            "group": 0,
+            "kind": 0,
+            "tell": 480,
+            "start": 300
+          },
+          {
+            "group": 1,
+            "kind": 1,
+            "tell": 480,
+            "start": 600
+          },
+          {
+            "group": 2,
+            "kind": 0,
+            "tell": 480,
+            "start": 900
+          }
+        ]
+      },
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
+    }
+  },
+  {
+    "id": "lab-m40-spine",
+    "name": "M40 Lab: Hold the Data Spine",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "sysjammer",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 2800,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 3300,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 3800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 4200,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3050,
+          "z": 940,
+          "hw": 60,
+          "hd": 18,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breaka-3"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 2250,
+          "z": 900,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s8-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": {
+        "robot": 2,
+        "dock": {
+          "x": 700,
+          "z": 960
+        },
+        "station": {
+          "x": 1250,
+          "z": 880
+        },
+        "cover": {
+          "x": 1450,
+          "z": 820,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 1
+        }
+      ],
+      "exempt": [
+        10
+      ],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": {
+        "nodes": [
+          {
+            "x": 1700,
+            "z": 660,
+            "fallback": {
+              "x": 1700,
+              "z": 980
+            }
+          },
+          {
+            "x": 2700,
+            "z": 660,
+            "fallback": {
+              "x": 2700,
+              "z": 980
+            }
+          },
+          {
+            "x": 3500,
+            "z": 660,
+            "fallback": {
+              "x": 3500,
+              "z": 980
+            }
+          }
+        ],
+        "path": {
+          "x": 2200,
+          "z": 660
+        },
+        "index": {
+          "x": 4200,
+          "z": 660
+        },
+        "deletions": [
+          {
+            "kind": 0,
+            "node": 0,
+            "tell": 480,
+            "start": 300
+          },
+          {
+            "kind": 0,
+            "node": 2,
+            "tell": 480,
+            "start": 700
+          },
+          {
+            "kind": 1,
+            "node": -1,
+            "tell": 540,
+            "start": 1000
+          }
+        ],
+        "cut": {
+          "tell": 300,
+          "start": 500
+        }
+      },
+      "accounts": null,
+      "damon": null,
+      "review": "archive"
+    }
+  },
+  {
+    "id": "lab-m40-recovery",
+    "name": "M40 Lab: Special Recovery (two tokens spent)",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 1700,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 2500,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [
+          1,
+          2
+        ],
+        "custody": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": {
+        "groups": [
+          {
+            "x": 1500,
+            "z": 660
+          },
+          {
+            "x": 2300,
+            "z": 660
+          },
+          {
+            "x": 3100,
+            "z": 660
+          }
+        ],
+        "custody": {
+          "x": 3750,
+          "z": 660
+        },
+        "actions": [
+          {
+            "group": 0,
+            "kind": 0,
+            "tell": 120,
+            "start": 0
+          },
+          {
+            "group": 1,
+            "kind": 1,
+            "tell": 240,
+            "start": 0
+          }
+        ]
+      },
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": ""
+    }
+  },
+  {
+    "id": "lab-m40-accounts",
+    "name": "M40 Lab: Accounts for Every Victim",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 2800,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "sysjammer",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": {
+        "keys": [
+          {
+            "x": 1200,
+            "z": 660
+          },
+          {
+            "x": 1600,
+            "z": 660
+          }
+        ],
+        "skip": {
+          "x": 900,
+          "z": 960
+        },
+        "index": {
+          "x": 2300,
+          "z": 660
+        },
+        "folios": [
+          {
+            "x": 2900,
+            "z": 660
+          },
+          {
+            "x": 3200,
+            "z": 660
+          },
+          {
+            "x": 3500,
+            "z": 660
+          }
+        ],
+        "custody": {
+          "x": 3950,
+          "z": 660
+        },
+        "exit": {
+          "x": 4450,
+          "z": 800
+        }
+      },
+      "damon": null,
+      "review": ""
+    }
+  },
+  {
+    "id": "lab-m40-damon",
+    "name": "M40 Lab: Damon's Last Transaction",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 1900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 1700,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": {
+        "x": 3000,
+        "z": 670,
+        "door": {
+          "x": 2550,
+          "z": 660
+        },
+        "controls": [
+          {
+            "x": 1300,
+            "z": 660
+          },
+          {
+            "x": 1700,
+            "z": 660
+          },
+          {
+            "x": 2100,
+            "z": 660
+          }
+        ],
+        "actions": [
+          {
+            "tell": 600,
+            "start": 400
+          },
+          {
+            "tell": 600,
+            "start": 400
+          },
+          {
+            "tell": 480,
+            "start": 400
+          }
+        ],
+        "exit": {
+          "x": 4000,
+          "z": 800
+        }
+      },
+      "review": "leader"
+    }
+  },
+  {
+    "id": "lab-m40-damon-quick",
+    "name": "M40 Lab: Damon's Three Actions (short tells)",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 3600,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": {
+        "x": 3000,
+        "z": 670,
+        "door": {
+          "x": 2550,
+          "z": 660
+        },
+        "controls": [
+          {
+            "x": 1300,
+            "z": 660
+          },
+          {
+            "x": 1700,
+            "z": 660
+          },
+          {
+            "x": 2100,
+            "z": 660
+          }
+        ],
+        "actions": [
+          {
+            "tell": 120,
+            "start": 0
+          },
+          {
+            "tell": 120,
+            "start": 0
+          },
+          {
+            "tell": 120,
+            "start": 0
+          }
+        ],
+        "exit": {
+          "x": 4000,
+          "z": 800
+        }
+      },
+      "review": "leader"
     }
   }
 ];
