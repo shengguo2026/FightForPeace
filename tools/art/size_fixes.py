@@ -17,6 +17,13 @@ lance-a got on 2026-11-19 and Mountain's and River's on 2026-11-22).
 from __future__ import annotations
 
 SIZE_FIX: dict[str, float] = {
+    # M40a Phase A (Stage 8 anchors, docs/art/m40a-lineup.png): Rhea and the seven Compact Force
+    # roles fit 296 px from cell 0, Damon and Han 287 px (0.97); no fix needed. Head widths agree
+    # pose by pose within 6 % (lesson AX5) except two read on purpose: Han's cell 1 (his hand at
+    # his glasses widens the head row) and the Command Striker's cell 3 (head turned). The Shield
+    # Controller's helmet is in his 296 px, so his shoulders stand level with the others (unlike
+    # the Stage 7 Shield Escort, M39e); Han's seated cell 4 stands 244 px (0.82 of his standing
+    # height, a chair pose with the knees forward).
     # M39e playtest (Guo, 2026-12-28: "the guard with the shield seems too small compared to
     # River. All his poses seem too small"): the Shield Escort was fitted to 296 px like the slim
     # crew, but he is the heavy one, hunched behind a panel taller than his shoulder, so he read
