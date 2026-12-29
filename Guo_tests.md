@@ -4875,3 +4875,12 @@ Commands: as for M40b above (before the merge, branch `claude/project-thread-wsi
 5. **The older visitor** sits on an Atrium bench while the people shelter.
 6. **Formation Guard:** he aims a compact automatic (a warned aim line). Beat him until he gives up: the gun falls to the floor, he kneels or runs off without it, and you can pick it up with Grab.
 7. **Atrium floor:** the water channel is gone; the people and the heroes walk on the stone floor.
+
+### M40b foreground clean-up (Guo 2026-12-29, second round)
+
+Commands: before the merge, the M40b commands with branch `claude/project-thread-wsid9x`; after it, `main`.
+
+1. *Hold the Public Atrium* (and every Atrium room: pylons, Wenshou, conditions): no wooden pillar or balcony in front any more; the leaves at the top right and the planter at the bottom right stay.
+2. *Protect the Support Corridor* and *Property*: no stone pillar, beam or paper lantern in front; the potted plant at the bottom right stays.
+3. *Open the Forum Doors* and *Care Must Continue*: their foreground frames, the exit sign pillar and the curtain are gone.
+4. Stage 7 (any M39 Lab room or the stage): the pillars and hanging lamps in front are gone; low furniture at the sides (shelves, lockers, desks, crates) stays and still turns see-through when a hero walks behind it.

@@ -174,6 +174,25 @@ def import_props(base: Path, assets: dict, tmp: Path) -> list[str]:
     return missing
 
 
+# Playtest M40b, second round (Guo 2026-12-29: "too many foreground occluders"): foreground
+# pieces taken out, as (place, [(x0, y0, x1, y1), ...]) boxes on the 1536 x 1024 layer.
+FG_CUTS = {
+    # The wooden pillar and the balcony (the leaves and the planter stay).
+    "atrium": [(0, 0, 640, 1024)],
+    # The stone pillar, the beam with its brackets, and the paper lantern with its cord (the
+    # potted plant stays).
+    "services": [(0, 0, 1536, 90), (0, 0, 380, 1024), (0, 70, 570, 200), (1270, 76, 1536, 515)],
+}
+
+
+def cut_fg(path: Path, boxes: list[tuple[int, int, int, int]]) -> None:
+    im = Image.open(path).convert("RGBA")
+    clear = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    for box in boxes:
+        im.paste(clear.crop(box), box[:2])
+    im.save(path, "WEBP", quality=import_art.BG_QUALITY, alpha_quality=85, method=6, exact=False)
+
+
 def dry_channel(path: Path) -> None:
     """Playtest M40b (Guo 2026-12-29: "should the people walk on water?"): the Atrium floor's
     water channel crossed the walkable band, so people and heroes walked over it. The floor keeps
@@ -200,6 +219,9 @@ def import_backdrops(base: Path, assets: dict) -> list[str]:
             if place == "atrium" and layer == "FLOOR":
                 dry_channel(PUBLIC / entry["url"])
                 edits = "the water channel taken out of the walkable floor by Claude (playtest M40b)"
+            if layer == "FG" and place in FG_CUTS:
+                cut_fg(PUBLIC / entry["url"], FG_CUTS[place])
+                edits = "foreground pillar, balcony and lantern taken out by Claude (playtest M40b)"
             assets[f"bg.stage8.{place}.{layer.lower()}"] = prov(
                 entry, f"{folder}/{p.name}", tool="Google Flow", edits=edits
             )

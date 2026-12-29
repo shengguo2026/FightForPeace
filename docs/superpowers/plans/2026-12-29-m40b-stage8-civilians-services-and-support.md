@@ -60,3 +60,9 @@ robot effect used, disrupted and suppressed, the property ledger), `apps/game/e2
 - Stage 8 places repeat across wide rooms like Stage 7's (the scene seemed stuck). AZ6.
 - The Atrium floor's water channel is taken out of the floor picture; the sheltering visitor sits
   on the Atrium bench; doors drawn 1.15 to 1.2 times larger, partitions at full size.
+
+### Playtest, second round (Guo 2026-12-29)
+
+- Foreground occluders out of every Stage 7 and Stage 8 place: pillars, beams, balconies, lamps,
+  lanterns and curtains (`tools/art/cut_fg_occluders.py`; box cuts for the Atrium and the
+  Support Corridor, which keep their leaves, planter and plant). Lesson AZ7.

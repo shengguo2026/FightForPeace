@@ -1612,3 +1612,8 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M40b playtest):** in the 4200 to 4800 px M40 Lab rooms the Stage 8 floor and middle layers stood still once the hero passed the middle of the picture, so the scene looked stuck, the same problem fixed for Stage 7 in M39c, because the repeat was keyed to `stage7.` places only.
 - **Rule:** the backdrop repeat applies to every stage place (`stage7.` and `stage8.`, and each later stage when it is added); the first wide room of a new stage is walked end to end before the PR.
+
+### AZ7 · Foreground pieces stay low and few
+
+- **What happened (M40b playtest, second round):** the Stage 8 foregrounds put a wooden pillar with a balcony, a stone pillar and a paper lantern in front of the fight, and the Stage 7 ones a pillar and a hanging lamp in nearly every place. Even see-through over a hero (M39b), they covered too much of the room.
+- **Rule:** a foreground layer keeps only low pieces that stand on the bottom edge (a plant, a desk, a crate, a shelf at the side). Pillars, columns, beams, balconies, lamps, lanterns and curtains are taken out (`tools/art/cut_fg_occluders.py` for Stage 7 and Stage 8, box cuts in `import_stage8_m40b.py`); rerun it after any re-import, and check each new stage's foregrounds the same way before its first PR.

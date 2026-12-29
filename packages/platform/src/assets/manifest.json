@@ -3922,7 +3922,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-ARCHIVE-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.archive.floor": {
@@ -3979,7 +3979,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-BAY-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.bay.floor": {
@@ -4037,7 +4037,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-CONSULT-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.consult.floor": {
@@ -4095,7 +4095,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-CORRIDOR-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.corridor.floor": {
@@ -4153,7 +4153,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-DISPATCH-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.dispatch.floor": {
@@ -4211,7 +4211,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-FORUM-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.forum.floor": {
@@ -4269,7 +4269,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-FORWARD-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.forward.floor": {
@@ -4327,7 +4327,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-GALLERY-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.gallery.floor": {
@@ -4385,7 +4385,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-KEYHALL-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.keyhall.floor": {
@@ -4443,7 +4443,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-LIBRARY-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.library.floor": {
@@ -4501,7 +4501,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-MAINT-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.maint.floor": {
@@ -4559,7 +4559,7 @@
       "provenance": {
         "source": "environments/stage7/ENV-S7-SUITE-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage7.suite.floor": {
@@ -4617,7 +4617,7 @@
       "provenance": {
         "source": "environments/stage8/ENV-S8-ATRIUM-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); foreground pillar, balcony and lantern taken out by Claude (playtest M40b)"
       }
     },
     "bg.stage8.atrium.floor": {
@@ -4676,7 +4676,7 @@
       "provenance": {
         "source": "environments/stage8/ENV-S8-CAREWING-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage8.carewing.floor": {
@@ -4734,7 +4734,7 @@
       "provenance": {
         "source": "environments/stage8/ENV-S8-ENTRY-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); pillars, beams, lamps and lanterns taken out of the foreground by Claude (playtest M40b)"
       }
     },
     "bg.stage8.entry.floor": {
@@ -4792,7 +4792,7 @@
       "provenance": {
         "source": "environments/stage8/ENV-S8-SERVICES-FG.png",
         "tool": "Google Flow",
-        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); foreground pillar, balcony and lantern taken out by Claude (playtest M40b)"
       }
     },
     "bg.stage8.services.floor": {

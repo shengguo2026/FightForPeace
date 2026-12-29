@@ -49,7 +49,9 @@ test('the foreground turns see-through over a hero (playtest M39b)', async ({ pa
   await ready(page);
   // The decorative foreground is drawn at High quality only (Auto may drop it headless).
   await page.evaluate(() => window.__ffp!.setQuality('high'));
-  await page.evaluate(() => window.__ffp!.startArena('lab-m39-ledger', 'medium'));
+  // Playtest M40b: the pillars and lamps left the Stage 7 foregrounds (lesson AZ7); the Archive
+  // Core keeps its tall shelf on the left.
+  await page.evaluate(() => window.__ffp!.startArena('lab-m39-core', 'medium'));
   await page.waitForFunction(() => window.__ffp!.m39() !== null);
   const seen: [number, number][] = [];
   for (const x of [200, 300, 400, 960]) {
@@ -68,7 +70,9 @@ test('search, the untimed review and stabilize the Acquisition Ledger', async ({
   page,
 }, testInfo) => {
   await ready(page);
-  await page.evaluate(() => window.__ffp!.startArena('lab-m39-ledger', 'medium'));
+  // Playtest M40b: the pillars and lamps left the Stage 7 foregrounds (lesson AZ7); the Archive
+  // Core keeps its tall shelf on the left.
+  await page.evaluate(() => window.__ffp!.startArena('lab-m39-core', 'medium'));
   await page.waitForFunction(() => window.__ffp!.m39() !== null);
   await page.evaluate(() => window.__ffp!.moveHeroes(1680, 760));
   await waitFrames(page, 10);
