@@ -267,6 +267,12 @@ const PROP_SCALE: Partial<Record<string, number>> = {
   'mineral-hydration': 0.22,
   'cocoa-nut-bar': 0.2,
   'coop-meal-box': 0.26,
+  // M40b playtest (Guo 2026-12-29): the Stage 8 provisions had no entry and lay at the 0.6
+  // default, bigger than the weapons beside them; about a hand's size like every stage's (AZ8).
+  'employee-meal-pack': 0.22,
+  'hydration-pouch': 0.22,
+  'energy-chew': 0.2,
+  'coordination-meal': 0.26,
 };
 
 /** M34b: the broken cell of a Medicine Road prop (PROP-MR-YARD 0 crate -> 1 broken crate). */

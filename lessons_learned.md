@@ -1617,3 +1617,8 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M40b playtest, second and third rounds):** the Stage 8 foregrounds put a wooden pillar with a balcony, a stone pillar and a paper lantern in front of the fight, and the Stage 7 ones a pillar, a hanging lamp and side furniture in nearly every place. Even see-through over a hero (M39b), they covered too much of the room. Taking out only the tall pieces still left shelves, lockers and plants, and Guo asked for those to go too.
 - **Rule:** Stage 7 and Stage 8 draw no foreground layer (`arenaView.ts`, the `bare` places; `__ffp.fgLayers()` is 0 there). A later stage starts the same way: a foreground layer comes back only if Guo asks for one, with only low pieces and checked in a screenshot before the PR.
+
+### AZ8 · Every new provision gets its own size
+
+- **What happened (M40b playtest, fourth round):** the four Stage 8 provisions (meal pack, hydration pouch, energy chew, coordination meal) had no entry in `PROP_SCALE` (`StageScene.ts`) and lay at the 0.6 default, bigger than Mountain's head and the weapons beside them.
+- **Rule:** each new provision gets a hand-size scale (about 0.2 to 0.26) in `PROP_SCALE` in the same PR as its art; `tests/art/provision-size.test.ts` fails when one is missing.
