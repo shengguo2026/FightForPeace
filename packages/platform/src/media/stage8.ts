@@ -636,6 +636,14 @@ export const S8_ROOM_AREA: Readonly<Record<string, string>> = {
   'lab-m40-seals': 'route',
   'lab-m40-escort': 'hub',
   'lab-m40-neutral': 'hub',
+  // M40e (tools/art/import_stage8_m40e.py): the command floor and the leadership chamber.
+  'lab-m40-command-floor': 'cmdfloor',
+  'lab-m40-withdrawal': 'cmdfloor',
+  'lab-m40-han-quick': 'cmdfloor',
+  'lab-m40-rhea': 'chamber',
+  'lab-m40-rhea-baton': 'chamber',
+  'lab-m40-rhea-last-order': 'chamber',
+  'lab-m40-final': 'chamber',
   'pursuit-s8': 'hub',
   'pursuit-s8-disrupted': 'hub',
   'pursuit-s8-forced': 'hub',
@@ -654,6 +662,8 @@ export const S8_PLACES = [
   'yard',
   'route',
   'hub',
+  'cmdfloor',
+  'chamber',
 ] as const;
 
 /** Every backdrop layer id of the imported Stage 8 places (the manifest test). */

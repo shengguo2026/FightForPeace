@@ -13,7 +13,8 @@ import { setupM37 } from '../shared/m37';
 import { setupM38 } from '../shared/m38';
 import { hlSetupHas, m39WaveHeld, setupM39 } from '../shared/m39';
 import { m39dHoldsResult } from '../shared/m39d';
-import { m40HoldsResult, setupM40 } from '../shared/m40';
+import { m40HoldsResult, m40WaveHeld, setupM40 } from '../shared/m40';
+import type { PkRecord } from '../objectives/intervention';
 import type { HlRecord } from '../objectives/hlledger';
 import { escortCame } from '../shared/m36crew';
 import { custodyPending, m33Hooks } from '../shared/m33state';
@@ -69,7 +70,7 @@ export function newEncounter(arena: number, difficulty: number, start = 0): Enco
 }
 
 /** Arena setup on a fresh world: bounds, devices and the triggered surge hazard. */
-export function setupArena(world: World, hl?: HlRecord): void {
+export function setupArena(world: World, hl?: HlRecord, pk?: PkRecord): void {
   const enc = world.encounter!;
   const arena = ARENAS[enc.arena]!;
   world.bounds = { ...world.bounds, minX: 0, maxX: fx(arena.width) };
@@ -86,8 +87,9 @@ export function setupArena(world: World, hl?: HlRecord): void {
   setupM38(world);
   // M39d: a carried record (a restart of Silas's fight from its pre-boss anchor).
   setupM39(world, hl);
-  // M40b: Stage 8's Intervention record and room parts.
-  setupM40(world);
+  // M40b: Stage 8's Intervention record and room parts (M40e: a carried record, a restart of
+  // Rhea's fight from her pre-attempt anchor).
+  setupM40(world, pk);
 }
 
 /** The encounter arena's devices and its triggered surge hazard (arenas and stage locks). */
@@ -265,7 +267,9 @@ export function stepEncounter(world: World): void {
       !waveHeld(world) &&
       !(world.m36 && m36WaveHeld(world, enc.wave + 1)) &&
       // M39b: Wenshou's Reserve Delay holds the next wave back (never deletes it).
-      !m39WaveHeld(world)
+      !m39WaveHeld(world) &&
+      // M40e: Rhea's wave waits for the withdrawal to be complete.
+      !m40WaveHeld(world, enc.wave + 1)
     )
       spawnWave(world, enc.wave + 1);
     return;

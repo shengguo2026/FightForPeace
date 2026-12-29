@@ -775,3 +775,227 @@ arenas:
       - enemies:
           - { kit: batonint, x: 2400, z: 800 }
           - { kit: formguard, x: 2800, z: 900, coop: true }
+
+  # --- M40e Secure the Command Floor (§10, Encounter 10): the command formation, three command
+  # controls, two noncombatant exits and the Hub's escort result at its worst (Route Forced, no
+  # gate: the active position, finite Guard and ammunition, inert once the controls are secured).
+  - id: lab-m40-command-floor
+    name: 'M40 Lab: Secure the Command Floor'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        seals: [seal.stage8.route-1, seal.stage8.route-2]
+      command:
+        controls:
+          - { x: 1500, z: 660 }
+          - { x: 2300, z: 660 }
+          - { x: 3100, z: 660 }
+        exits:
+          - { x: 3900, z: 660 }
+          - { x: 4600, z: 660 }
+      escort:
+        x: 4300
+        z: 700
+        lane: { from: 2600, to: 4000, z: 780, hd: 70 }
+        guard: 4
+        ammo: 4
+        tell: 90
+        every: 300
+        damage: 30
+        barrier: { x: 3500, z: 880, hw: 200, hd: 40, approach: { x: 3500, z: 980 } }
+      wenshou:
+        robot: robot.stage8.command
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 820, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 1, ledger: property.command-custody }
+      exempt: [10]
+    scenery:
+      breakables:
+        - {
+            x: 2700,
+            z: 960,
+            hw: 60,
+            hd: 18,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-breaka-3],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 1900,
+            z: 950,
+            hw: 60,
+            hd: 18,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s8-breakb-0],
+            property: expendable,
+            cluster: 10,
+          }
+    waves:
+      - enemies: []
+        formation: { id: controlled-entry, x: 2000 }
+      - enemies: []
+        formation: { id: split-lockdown, x: 3000 }
+
+  # --- M40e End the Withdrawal (§10, Encounter 11): Han's two warned custody-record destruction
+  # attempts, two transport controls, Rhea's last ordinary formation and Han's fixed transition.
+  - id: lab-m40-withdrawal
+    name: 'M40 Lab: End the Withdrawal'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        leaders: [damon]
+      withdrawal:
+        han: { x: 3300, z: 700 }
+        records:
+          - { x: 2700, z: 660 }
+          - { x: 3900, z: 660 }
+        attempts:
+          - { tell: 720, start: 600 }
+          - { tell: 720, start: 900 }
+        transport:
+          - { x: 1500, z: 660 }
+          - { x: 2100, z: 660 }
+        chamber: { x: 4800, z: 680 }
+    waves:
+      - enemies: []
+        formation: { id: withdrawal-screen, x: 2200 }
+      - enemies: []
+        formation: { id: vector-formation, x: 3000 }
+
+  # --- Han's two attempts quickly: short tells, so both ledger entries are seen being written ---
+  - id: lab-m40-han-quick
+    name: "M40 Lab: Han's Attempts (short tells)"
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        leaders: [damon]
+      withdrawal:
+        han: { x: 3000, z: 700 }
+        records:
+          - { x: 2500, z: 660 }
+          - { x: 3500, z: 660 }
+        attempts:
+          - { tell: 150, start: 0 }
+          - { tell: 150, start: 0 }
+        transport:
+          - { x: 1500, z: 660 }
+        chamber: { x: 4400, z: 680 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 3800, z: 820 }
+
+  # --- M40e Rhea Calder (§14): the whole fight from Vector Authority to live custody, her one
+  # boss allocation (cover and relay only), Han waiting in his chamber; then Han's custody.
+  - id: lab-m40-rhea
+    name: 'M40 Lab: Rhea Calder'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        leaders: [damon]
+      rhea:
+        chamber: { x: 3900, z: 680 }
+        exit: { x: 4150, z: 820 }
+      wenshou:
+        robot: robot.stage8.rhea
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 820, hw: 70, hd: 14, h: 160 }
+    waves:
+      - enemies:
+          - { kit: rhea, x: 2400, z: 820 }
+
+  # --- Rhea from Baton Directive (the baton, its strings, the warned disarm; pick up a weapon) --
+  - id: lab-m40-rhea-baton
+    name: 'M40 Lab: Rhea, Baton Directive'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        leaders: [damon]
+      rhea:
+        chamber: { x: 3900, z: 680 }
+        exit: { x: 4150, z: 820 }
+      wenshou:
+        robot: robot.stage8.rhea
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 820, hw: 70, hd: 14, h: 160 }
+    scenery:
+      items:
+        - { weapon: response-staff, x: 900, z: 820 }
+    waves:
+      - enemies:
+          - { kit: rhea, x: 2400, z: 820, phase: 1 }
+
+  # --- Rhea from Last Order (the baton removed, the wearables disconnected, the warned grab) ----
+  - id: lab-m40-rhea-last-order
+    name: 'M40 Lab: Rhea, Last Order'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        leaders: [damon]
+      rhea:
+        chamber: { x: 3900, z: 680 }
+        exit: { x: 4150, z: 820 }
+      wenshou:
+        robot: robot.stage8.rhea
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 820, hw: 70, hd: 14, h: 160 }
+    waves:
+      - enemies:
+          - { kit: rhea, x: 2400, z: 820, phase: 2 }
+
+  # --- Encounter 11 to the end: the withdrawal, Rhea's wave once it is complete, her custody and
+  # then Han's (custody order: Damon before the room, Rhea, Han).
+  - id: lab-m40-final
+    name: 'M40 Lab: The Withdrawal, Rhea and Han'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        leaders: [damon]
+      withdrawal:
+        han: { x: 3300, z: 700 }
+        records:
+          - { x: 2700, z: 660 }
+          - { x: 3900, z: 660 }
+        attempts:
+          - { tell: 720, start: 600 }
+          - { tell: 720, start: 900 }
+        transport:
+          - { x: 1500, z: 660 }
+          - { x: 2100, z: 660 }
+        chamber: { x: 4800, z: 680 }
+      rhea:
+        chamber: { x: 4800, z: 680 }
+        exit: { x: 5100, z: 820 }
+    waves:
+      - enemies: []
+        formation: { id: withdrawal-screen, x: 2200 }
+      - enemies:
+          - { kit: rhea, x: 3400, z: 820 }

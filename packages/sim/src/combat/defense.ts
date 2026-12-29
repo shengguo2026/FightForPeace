@@ -1,5 +1,6 @@
 import { brandtDefended } from '../enemies/brandt';
 import { exactWearsGear } from '../shared/fighters';
+import { defenseHooks } from '../shared/defenseHooks';
 import { fx } from '../math/fixed';
 import { dealDamage } from './damage';
 import { Cheat, heroCheat, outgoingDamage } from '../cheats/cheats';
@@ -205,6 +206,8 @@ function exactBlock(
     addDefense(world, t, DEFENSE.exactReward);
     // M37c: an Exact Block takes its bite out of gear that names one (§15.1, §18.1).
     exactWearsGear(world, att);
+    // M40e: an Exact Block of Rhea's designated action answers it (Every Vector Answered).
+    defenseHooks.answered?.(world, att, t);
   }
   t.exactFrame = NO_FRAME;
   const n = segmentCount(a);
@@ -262,6 +265,8 @@ function counterSuccess(world: World, att: Fighter, t: Fighter, offset: number):
   brandtDefended(world, att, t);
   addDefense(world, t, DEFENSE.counterReward);
   logDefense(world, t, DefEvent.Counter, offset, att);
+  // M40e: a Counter of Rhea's designated action answers it (Every Vector Answered).
+  defenseHooks.answered?.(world, att, t);
   recoil(att, DEFENSE.counterRecoil);
   t.counterFrame = NO_FRAME;
   if (att.x !== t.x) t.facing = att.x > t.x ? 1 : -1;

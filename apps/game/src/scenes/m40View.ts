@@ -48,6 +48,7 @@ import {
   m40dPanel,
   m40dWarnKey,
 } from './m40dView';
+import { drawM40e, m40eEventKey, m40eHoldKey, m40eNext, m40ePanel } from './m40eView';
 
 const px = fxToPixels;
 /** Playtest M40b (Guo 2026-12-29: "the door is too small"): doors stand a head above the
@@ -87,6 +88,8 @@ export interface M40Snapshot {
   marked: boolean;
   /** M40c: Damon's warned action now (its index, share done 0 to 1), or null. */
   damon: { act: number; share: number } | null;
+  /** M40e: Han's warned records attempt now (its index, share done 0 to 1), or null. */
+  han: { act: number; share: number } | null;
   /** M40d: the Command pairs' links (the two members' feet in pixels, the LinkPhase). */
   pairs: readonly {
     anchor: number;
@@ -157,7 +160,10 @@ const GUARD_CELL: Record<number, number> = {
 
 /** The label of a hold or its hint (PkHold 1 to 9). */
 const holdKey = (kind: 'hold' | 'hint', hold: number) =>
-  m40dHoldKey(kind, hold) ?? m40cHoldKey(kind, hold) ?? (`m40b.${kind}.${hold}` as TextId);
+  m40eHoldKey(kind, hold) ??
+  m40dHoldKey(kind, hold) ??
+  m40cHoldKey(kind, hold) ??
+  (`m40b.${kind}.${hold}` as TextId);
 
 /**
  * M40b: *Fight for Peace* on screen. The order stand and the exits (PROP-S8-ATRIUM doors), Forum
@@ -474,6 +480,8 @@ export class M40View {
     if (s.c) drawM40c(this.pen(put), m, frame);
     // --- M40d: the command platforms, the route, the link, the escort and the barrier ---------
     if (s.d) drawM40d(this.pen(put), m, frame);
+    // --- M40e: the command floor, the records consoles, the transport, Han and the chamber ----
+    if (s.e) drawM40e(this.pen(put), m, frame);
     // --- what still holds the room, and where (lesson AP5) -----------------------------------
     this.todo(m, bodies, frame);
     // --- Wenshou ---------------------------------------------------------------------------
@@ -806,6 +814,7 @@ export class M40View {
     }
     m40cPanel(m, line);
     m40dPanel(m, line);
+    m40ePanel(m, line);
     line(t('m40b.hud.conduct'), '#cfe0ff');
     line(
       `${t('m40b.hud.custody')}: ${r.custody} · ${t('m40b.hud.fled')}: ${r.fled}`,
@@ -848,7 +857,7 @@ function eventKey(s: M40State): TextId | null {
     case M40Event.Care:
       return l.a < 0 ? 'm40b.event.declined' : 'm40b.event.care';
     default:
-      return m40cEventKey(s) ?? m40dEventKey(s);
+      return m40cEventKey(s) ?? m40dEventKey(s) ?? m40eEventKey(s);
   }
 }
 
@@ -919,6 +928,8 @@ export function m40Next(m: M40Snapshot, bodies: readonly Fighter[]): M40Step | n
   if (c) return c;
   const d = m40dNext(m);
   if (d) return d;
+  const e = m40eNext(m);
+  if (e) return e;
   const f = fighting[0];
   if (f) return { text: t('m40b.next.fight'), x: px(f.x), z: px(f.z) };
   return null;

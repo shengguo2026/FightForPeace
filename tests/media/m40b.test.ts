@@ -93,11 +93,12 @@ describe('M40b art', () => {
   test('every M40 Lab room stands on a Stage 8 place with its four layers (AT4)', () => {
     const rooms = ARENAS.map((a) => a.id).filter((id) => id.startsWith('lab-m40-'));
     // M40c adds six rooms on four more places (the records, the spine, the vault, the suite);
-    // M40d eight on three more (the Operations Yard, the transport route, the Hub).
-    expect(rooms).toHaveLength(22);
+    // M40d eight on three more (the Operations Yard, the transport route, the Hub); M40e seven
+    // on two more (the command floor, the leadership chamber).
+    expect(rooms).toHaveLength(29);
     for (const id of rooms) expect(S8_ROOM_AREA[id], id).toBeDefined();
     const ids = stage8LayerIds();
-    expect(ids).toHaveLength(44);
+    expect(ids).toHaveLength(52);
     for (const id of ids) {
       const e = assets[id];
       expect(e, id).toBeDefined();

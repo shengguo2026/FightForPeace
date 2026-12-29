@@ -12,6 +12,7 @@ import { pkGuardScale, pkPace, stepPkReserve } from '../shared/m40d';
 import { stepRingActor } from '../shared/m37c';
 import { stepIvo } from './ivo';
 import { stepSilas } from '../shared/m39d';
+import { stepRheaAi } from '../shared/m40e';
 import { m33Hooks } from '../shared/m33state';
 import { directed } from '../movement/controller';
 import { BODY_HALF_D, BODY_HALF_W, ON_FOOT } from '../movement/profile';
@@ -292,6 +293,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   if (world.m37?.ivo && stepIvo(world, f, prof, target ?? undefined)) return;
   // M39d: Silas's Last Redaction at the console and his raised hand against Wenshou.
   if (world.m39?.d && stepSilas(world, f, prof)) return;
+  // M40e: Rhea's one warned suppression of Wenshou's active effect.
+  if (world.m40?.e && stepRheaAi(world, f)) return;
   // M34b: a hostile carrying a snatched case runs for the room edge.
   if (world.m34 && stepCaseCarrier(world, f, prof)) return;
   // M36c: a crew job (a load, an area, a robot's route, the jammer, a specialist action) and

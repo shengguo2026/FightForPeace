@@ -864,6 +864,8 @@ export interface PeaceRoomDef {
     /** M40d: route seals completed and Hub Pressure Gates won before the room (indices). */
     seals: readonly number[];
     gates: readonly number[];
+    /** M40e: leaders already in live custody before the room (indices, in custody order). */
+    leaders: readonly number[];
   };
   /** Open the Forum Doors: the authentication stand of the intervention order (or null). */
   order: FloorPointDef | null;
@@ -910,6 +912,41 @@ export interface PeaceRoomDef {
   route: PeaceRouteDef | null;
   /** M40d: the Hub's bounded escort result as the room meets it (from the preset's record). */
   escort: PeaceEscortDef | null;
+  /** M40e Secure the Command Floor (or null). */
+  command: PeaceCommandDef | null;
+  /** M40e End the Withdrawal: Han's station, the two cabinets, the transport controls (or null). */
+  withdrawal: PeaceWithdrawalDef | null;
+  /** M40e Rhea Calder's fight: Han's chamber and the Council's way in and out (or null). */
+  rhea: PeaceRheaDef | null;
+}
+
+/** M40e Secure the Command Floor (spec §10, Encounter 10). */
+export interface PeaceCommandDef {
+  /** The three command controls on the back wall. */
+  controls: readonly FloorPointDef[];
+  /** The noncombatant exits a hero opens. */
+  exits: readonly FloorPointDef[];
+}
+
+/** M40e End the Withdrawal (spec §10, Encounter 11). */
+export interface PeaceWithdrawalDef {
+  /** Han at the records station. */
+  han: FloorPointDef;
+  /** The two custody-record cabinets, each with Han's warned destruction attempt (once). */
+  records: readonly FloorPointDef[];
+  attempts: readonly { tell: number; start: number }[];
+  /** The transport controls a hero secures. */
+  transport: readonly FloorPointDef[];
+  /** The protected chamber's door: the end of Han's fixed transition. */
+  chamber: FloorPointDef;
+}
+
+/** M40e Rhea's fight (spec §10, §14). */
+export interface PeaceRheaDef {
+  /** The protected chamber's door, where Han waits and the Council takes him into custody. */
+  chamber: FloorPointDef;
+  /** Where the Council leads Han out. */
+  exit: FloorPointDef;
 }
 
 /** M40d: a command platform's benefit (0 timing, 1 positioning, 2 reserve guidance). */

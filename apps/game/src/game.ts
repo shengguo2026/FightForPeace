@@ -86,6 +86,7 @@ import {
   pkMarked,
   pkWenshouEffects,
   pkDamonAction,
+  pkHanAttempt,
   Result,
   type PkRecord,
   wenshouEffects,
@@ -826,6 +827,10 @@ export class GameSession {
       damon: (() => {
         const d = pkDamonAction(w);
         return d ? { act: d.act, share: d.share / 1000 } : null;
+      })(),
+      han: (() => {
+        const h = pkHanAttempt(w);
+        return h ? { act: h.act, share: h.share / 1000 } : null;
       })(),
       pairs: (w.m40.d?.links ?? []).flatMap((l) => {
         const a = w.bodies.find((b) => b.id === l.anchor);

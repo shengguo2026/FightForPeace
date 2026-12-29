@@ -5004,3 +5004,47 @@ Commands: as for M40d above (before the merge, branch `claude/project-thread-azx
 4. **The escort's shot:** in *Active Escort and Barrier*, stand in the red lane: after the warning you hear a shot and see a flash at the escort van and a yellow tracer along the whole lane; only then the hero is knocked down. Guard or step out of the lane to avoid it.
 5. **Backdrop on the ground:** in the Hub rooms the bus, the platform, the booth and the tower stand on the ground line; in the Yard and on the route the containers, lamps, gate and van do too.
 6. **Van size:** the escort van stands about a head taller than Mountain, the convoy van a little more (high roof); on the Hub ride the convoy and escort vans are in proportion to the rider.
+
+## M40e · Stage 8 Rhea Calder and Han in the Lab (0.40.4)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-f422y3
+git pull origin claude/project-thread-f422y3
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list (the new rooms are the last seven *M40 Lab:* entries). If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched. The interact button is the Grab button: **J** for player 1 (A on a gamepad). Every room shows the next step under its title ("Next: …").
+
+### Test steps
+
+1. **Version:** the corner shows 0.40.4.
+2. ***Secure the Command Floor*:** the room starts with the active escort van and its barrier from Route Forced. Hold **J** at each of the three facility controls (*Control secured*); after the third, the escort van turns *inert* and stops firing. Then hold **J** at both command floor exits (*Exit open*). The room only clears once the controls, the exits and the fighters are all done; the panel counts *Facility controls* and *Exits*.
+3. ***Han's Record Attempts (short tells)*:** Han Weiming stands at the records station (he is never a fighter and cannot be hit). A red arc *Destroying the custody records* fills; let both attempts finish. Each finished one shows *Records destroyed* at its console and adds one entry to the Custody Incident Ledger (the panel's *Custody records: destroyed* rises to 2). Then Han walks to the leadership chamber door and sits there.
+4. **Same room again, stopping him:** while the arc fills, hold **J** at the console it points to (*Console locked by the Council*); no ledger entry is written for it. Lock the other console too: *destroyed 0*.
+5. ***End the Withdrawal*:** lock the consoles, hold **J** at both transport controls and clear the Compact members; the call-out *The withdrawal has ended* comes and the room clears.
+6. ***Rhea Calder*:** she fights in *Vector Authority* (bare hands, three lit protective pieces). Breaking a piece (enough hits on her guard) shows a stagger and one *Wearables broken* count; breaking none is fine too. Exact Block or Counter her *Cross-Axis Palm*: the panel's *Designated answers* rises to 1/3.
+7. **Baton Directive:** at about two thirds of her Health she draws the baton (*Vector Command* changes with a short sting). Her *Warned Disarm* comes only if you hold a weapon (pick up the response staff in *Rhea Calder (Baton Directive)*), and only once. Exact Block or Counter her *Directive Arc* for the second answer.
+8. **Last Order:** at about one third her baton is removed and the remaining pieces go dark (*Her baton is removed*); the change into it is shorter for every piece you broke. Her *Desperation Grab* is warned (*Warned: Rhea lunges for a hold*); in co-op the partner can break the hold. Answer her *Final Vector Strike* for the third answer.
+9. **Wenshou in her room:** call Wenshou; only Cover and Relay are offered. Once it acts, Rhea warns once (*Rhea signals Wenshou to stand down*) and then suppresses the effect; hitting her during the warning stops it.
+10. **Custody:** break her Resolve, then press **J** next to her: she is restrained, assessed and gives the stand-down order (no timing test). Afterwards the Council takes Han into custody at the chamber door and leads him out (*Han is led out by the Council, unhurt*); the room then clears. Try once solo and once in co-op.
+11. **Restart:** fail her fight once (or restart the room): the answers and Wenshou's allocation are back as they were before her fight.
+12. ***The Withdrawal and Rhea Calder*:** Rhea comes only after the withdrawal has ended, and no other fighter joins her.
+13. **Art:** the command floor and the leadership chamber show behind the rooms; Rhea's walks, baton walk, attacks, breaks, hit and custody poses stand at Mountain's scale with her feet on the ground; Han sits in the chamber and walks out in custody.
+14. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 3 and 6: every hold, hint, warning, panel line, action and room name is translated and nothing is cut off.
+15. **Earlier content unchanged:** the M40b, M40c and M40d rooms and Stage 7 play as before.

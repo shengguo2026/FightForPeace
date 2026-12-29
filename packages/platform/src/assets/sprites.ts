@@ -1559,6 +1559,36 @@ const ENEMY_POSES: Record<
     'silas-cf-punch': { sheet: 'closedfile', cells: [[2, 3], 3, [3, 2]] },
     'silas-cf-grab': { sheet: 'closedfile', cells: [[2, 4], 4, [4, 2]] },
   },
+  // M40e Rhea Calder (Batch B2). VECTOR-A: 0 jab, 1 straight, 2 Cross-Axis Palm, 3 elbow, 4 calf
+  // kick, 5 knee; VECTOR-B: 0 clinch, 1 hip-turn throw, 2 foot sweep; VECTOR-AIR: 0 crouch,
+  // 1 vaulting knee, 3 landing; COUNTER: 1 Exact Block, 2 the counter palm, 5 recovering;
+  // BATON-A: 0 tap, 1 level, 2 and 3 Directive Arc, 4 the lean, 5 guard; BATON-B: 0 and 1 the
+  // sweep, 2 guard pressure, 3 and 4 the warned disarm; LASTORDER: 0 wide guard, 1 two-hand
+  // string, 2 calf kick, 3 and 4 Final Vector, 5 breathing; GRAB: 0 the warning crouch, 1 the
+  // lunge, 2 the hold, 3 turning with it. Custody, the breaks and the walks are `rhea()`.
+  rhea: {
+    'rhea-jab': { sheet: 'vector-a', cells: [0, 0, 0] },
+    'rhea-straight': { sheet: 'vector-a', cells: [1, 1, 1] },
+    'rhea-cross-axis-palm': { sheet: 'vector-a', cells: [2, 2, 2] },
+    'rhea-elbow': { sheet: 'vector-a', cells: [3, 3, 3] },
+    'rhea-low-kick': { sheet: 'vector-a', cells: [4, 4, 4] },
+    'rhea-knee': { sheet: 'vector-a', cells: [5, 5, 5] },
+    'rhea-clinch-throw': { sheet: 'vector-b', cells: [0, 1, 1] },
+    'rhea-low-sweep': { sheet: 'vector-b', cells: [2, 2, 2] },
+    'rhea-vault-knee': { sheet: 'vector-air', cells: [0, 1, 3] },
+    'rhea-counter': { sheet: 'counter', cells: [1, 2, 5] },
+    'rhea-baton-tap': { sheet: 'baton-a', cells: [5, 0, 0] },
+    'rhea-baton-level': { sheet: 'baton-a', cells: [5, 1, 1] },
+    'rhea-directive-arc': { sheet: 'baton-a', cells: [2, 3, 3] },
+    'rhea-baton-lunge': { sheet: 'baton-a', cells: [5, 4, 4] },
+    'rhea-baton-sweep': { sheet: 'baton-b', cells: [0, 0, 1] },
+    'rhea-guard-pressure': { sheet: 'baton-b', cells: [2, 2, 2] },
+    'rhea-disarm': { sheet: 'baton-b', cells: [3, 4, 4] },
+    'rhea-lo-combo': { sheet: 'lastorder', cells: [0, 1, 5] },
+    'rhea-lo-kick': { sheet: 'lastorder', cells: [0, 2, 2] },
+    'rhea-final-vector': { sheet: 'lastorder', cells: [3, 4, 5] },
+    'rhea-desperation-grab': { sheet: 'grab', cells: [[0, 0, 1], 2, [3]] },
+  },
   // M38c the pass racket (ATTACK sheets; cell 5 the open palm or the empty hands).
   // Pass Tout: 0 shove, 1 forearm, 2 grab, 3 pulling throw, 4 stamp, 5 open palm demand.
   passtout: {
@@ -1878,6 +1908,8 @@ const IDLE_SHEETS: Record<string, { sheet: string; idle: number[]; walk: number[
   ivo: { sheet: 'idle', idle: [0, 1, 0, 3], walk: [0] },
   // M39d: Silas Kern with the panel up (IDLE); the rest is `silas()`.
   silas: { sheet: 'idle', idle: [0, 1, 0, 3], walk: [0] },
+  // M40e: Rhea Calder in Vector Authority (IDLE); her walks and the rest are `rhea()`.
+  rhea: { sheet: 'idle', idle: [0, 1, 0, 3], walk: [0] },
   // M38c: the pass racket and Ren Qiao (separate WALK and FLEE cycles; the Crate Lifter waits
   // crouched, IDLE 0).
   passtout: { sheet: 'idle', idle: [0, 1], walk: [0] },
@@ -3690,6 +3722,95 @@ export class SpritePicker {
   }
 
   /**
+   * M40e: Rhea Calder where custody, a break or the phase decides the pose (Batch B2). CUSTODY:
+   * 0 seated being checked, 1 wrists out, 2 strapped, 3 standing bound, 4 the stand-down order,
+   * 5 ready to be led; HIT: 0 head, 1 body, 2 down on one elbow, 3 Resolve broken on both knees,
+   * 5 sitting back; GEAR-BREAK: 0 the bracer, 2 the deflector, 4 the stabilizer (the stagger),
+   * 5 standing with the dark pieces; BATON-DRAW through the shift into Baton Directive; COUNTER:
+   * 0 high guard, 1 Exact Block, 2 the counter palm, 3 low guard (Last Order), 4 the Combo Breaker;
+   * the walks: WALK,
+   * BATON-WALK in Baton Directive, CUSTODY-WALK. Undefined lets ENEMY_POSES decide.
+   */
+  private rhea(
+    f: Fighter,
+    s: (key: string, cell: number) => SpriteFrame | null,
+    frame: number,
+    boss?: BossView,
+  ): SpriteFrame | null | undefined {
+    const moving = f.state === MoveState.Walk;
+    const c = this.m33?.custody.get(f.id);
+    if (c) {
+      const walk = this.has('enemy.rhea.sheet.custody-walk');
+      switch (c.state) {
+        case CustodyState.ResolveBroken:
+        case CustodyState.ControlledIncapacitation:
+          return s('hit', 3);
+        case CustodyState.RestraintProtected:
+          return s('custody', c.age < CUSTODY.restraint / 2 ? 1 : 2);
+        case CustodyState.Assessment:
+          return s('custody', c.age / CUSTODY.assessment < 0.5 ? 0 : 2);
+        case CustodyState.DocumentedCustody:
+          return s('custody', c.age < 60 ? 3 : 4);
+        case CustodyState.HandedOff:
+          return moving && walk ? s('custody-walk', loop(walk, frame, 9)) : s('custody', 5);
+        default:
+          return s('custody', 0);
+      }
+    }
+    const part = boss?.phase ?? 0;
+    const down = f.state === MoveState.Launched || f.state === MoveState.Down;
+    // Drawing the baton through the shift into Baton Directive.
+    if (boss && boss.shift > 0 && part === 0) {
+      const n = Math.floor(((boss.shiftFrames - boss.shift) * 6) / Math.max(1, boss.shiftFrames));
+      return s('baton-draw', Math.max(0, Math.min(5, n)));
+    }
+    if (boss && boss.stagger > 0 && !down) {
+      const gear = f.ext?.gear ?? [];
+      const broken = gear.filter((g) => g <= 0).length;
+      return s('gear-break', broken >= 3 ? 4 : broken === 2 ? 2 : 0);
+    }
+    switch (f.state) {
+      case MoveState.Hitstun:
+      case MoveState.Recoil:
+      case MoveState.Grabbed:
+      case MoveState.GuardCrush:
+        return s('hit', f.stateFrame < 6 ? 0 : 1);
+      case MoveState.Launched:
+      case MoveState.Down:
+      case MoveState.Defeated:
+        return s('hit', 2);
+      case MoveState.GetUp:
+      case MoveState.Recover:
+        return part === 0 ? s('vector-b', 4) : s('hit', 2);
+      case MoveState.Surrender:
+        return s('hit', 5);
+      case MoveState.Guard:
+        return s('counter', part === 2 ? 3 : 0);
+      case MoveState.Blockstun:
+        return s('counter', 1);
+      case MoveState.Breaker:
+        return s('counter', 4);
+      case MoveState.Counter:
+      case MoveState.CounterMiss:
+        return s('counter', f.state === MoveState.Counter ? 2 : 5);
+      case MoveState.Walk:
+      case MoveState.Flee: {
+        const key = part === 1 ? 'baton-walk' : 'walk';
+        const walk = this.has(`enemy.rhea.sheet.${key}`);
+        return walk ? s(key, loop(walk, frame, 9)) : undefined;
+      }
+      case MoveState.Idle:
+      case MoveState.Pickup:
+      case MoveState.PhaseShift:
+        if (part === 1) return s('baton-draw', 5);
+        if (part === 2) return s('lastorder', 0);
+        return undefined;
+      default:
+        return undefined;
+    }
+  }
+
+  /**
    * M36d: Hollis Brandt where his record, custody or the phase decides the pose (the shield
    * sheets in Control the Perimeter, the baton after it); undefined lets ENEMY_POSES decide.
    */
@@ -4074,6 +4195,9 @@ export class SpritePicker {
     // M39d: Silas Kern (custody, the panel, the emitters, Last Redaction, Closed File).
     const sk = art === 'silas' ? this.silas(f, s, frame, isBoss ? boss : undefined) : undefined;
     if (sk !== undefined) return sk;
+    // M40e: Rhea Calder (custody, the breaks, the baton drawn, Last Order, her walks).
+    const rh = art === 'rhea' ? this.rhea(f, s, frame, isBoss ? boss : undefined) : undefined;
+    if (rh !== undefined) return rh;
     // M36c Stage 6: the crew and the retrieval team (custody, jobs, channels, the shield).
     const s6 = this.stage6(f, art, s, frame);
     if (s6 !== undefined) return s6;

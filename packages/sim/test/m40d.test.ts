@@ -123,9 +123,10 @@ const hostiles = (w: World) =>
 
 describe('M40d data and setup', () => {
   test('the rules version and the M40d rooms, loaded after the M40c rooms', () => {
-    expect(RULES_VERSION).toBe('m40d');
+    expect(RULES_VERSION).toBe('m40e');
     const ids = ARENAS.map((a) => a.id);
-    expect(ids.filter((id) => id.startsWith('lab-m40-')).slice(-8)).toEqual(M40D);
+    const from = ids.indexOf('lab-m40-roles');
+    expect(ids.slice(from, from + 8)).toEqual(M40D);
     expect(ids.indexOf('lab-m40-roles')).toBe(ids.indexOf('lab-m40-damon-quick') + 1);
   });
 

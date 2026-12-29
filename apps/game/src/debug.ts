@@ -551,6 +551,13 @@ export function installDebugHook(
       if (breakShield && f.ext?.gear) f.ext.gear[0] = 0;
       if (amount > 0) dealDamage(session.world, f, amount);
     },
+    rheaDamage: (amount, breakGear) => {
+      const b = session.world.encounter?.boss;
+      const f = b ? session.world.bodies.find((x) => x.id === b.id) : undefined;
+      if (!f || !session.world.m40?.e) return;
+      if (breakGear && f.ext?.gear) f.ext.gear.fill(0);
+      if (amount > 0) dealDamage(session.world, f, amount);
+    },
     brandtDamage: (amount) => {
       const b = session.world.encounter?.boss;
       const f = b ? session.world.bodies.find((x) => x.id === b.id) : undefined;
@@ -794,6 +801,40 @@ export function installDebugHook(
               escort: s.d.escort
                 ? { mode: s.d.escort.mode, guard: s.d.escort.guard, ammo: s.d.escort.ammo }
                 : null,
+            }
+          : null,
+        // M40e: Rhea's record facts, the command floor, the withdrawal, Han and her fight.
+        answers: [...r.answers],
+        wearables: [...r.wearables],
+        batonRemoved: r.batonRemoved,
+        disarmed: r.disarmed,
+        e: s.e
+          ? {
+              command: s.e.command
+                ? {
+                    controls: [...s.e.command.controls],
+                    exits: [...s.e.command.exits],
+                    secured: s.e.command.secured,
+                  }
+                : null,
+              transport: s.e.transport ? [...s.e.transport] : null,
+              cleared: s.e.cleared,
+              han: s.e.han
+                ? {
+                    x: s.e.han.x / 256,
+                    z: s.e.han.z / 256,
+                    mode: s.e.han.mode,
+                    act: s.e.han.act,
+                    done: [...s.e.han.done],
+                    secured: [...s.e.han.secured],
+                  }
+                : null,
+              rhea: {
+                pieces: [...s.e.rhea.pieces],
+                disconnected: s.e.rhea.disconnected,
+                suppress: s.e.rhea.suppress,
+                captured: s.e.rhea.captured,
+              },
             }
           : null,
       };
