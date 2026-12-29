@@ -115,6 +115,7 @@ describe('M25: Stage 1 and Stage 2 grades on the shared module', () => {
       'vanishingsurvey',
       'roadbetween',
       'stage7',
+      'stage8',
     ];
     for (const s of STAGES.filter((x) => !ungraded.includes(x.id)))
       expect(s.grade.cheat).toBe('grade');

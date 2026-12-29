@@ -68,6 +68,8 @@ const SAME_EVERYWHERE = [
   /^enemy\.silas\.name$/,
   /^(arena\.s7-silas-kern|stage\.stage7\.beat\.silas-kern)\.name$/, // M39e: his room
   /^m39d\.dossier\.[a-z]+\.named$/,
+  // M40a: the Stage 8 people in pinyin and Rhea Calder (spec §27.3).
+  /^speaker\.(baishulan|rhea)$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

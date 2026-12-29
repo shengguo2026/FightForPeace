@@ -19,9 +19,10 @@ import {
  *   stage2  Stages 1 and 2 completed, sample runs in the Run Archive (the default)
  *   stage3  … and Stage 3 (a timeline stage beyond the built ones)
  *   stage6  … and Stages 4 to 6
+ *   stage7  … and Stage 7 (M40a: the planned Stage 8 shows on the stage select)
  *   all     the campaign completed, both planned Chronicles authenticated, a personal choice
  */
-export const HUB_LAB_PRESETS = ['fresh', 'stage2', 'stage3', 'stage6', 'all'] as const;
+export const HUB_LAB_PRESETS = ['fresh', 'stage2', 'stage3', 'stage6', 'stage7', 'all'] as const;
 export type HubLabPreset = (typeof HUB_LAB_PRESETS)[number];
 
 export function hubLabPreset(raw: string | null): HubLabPreset {
@@ -30,7 +31,14 @@ export function hubLabPreset(raw: string | null): HubLabPreset {
     : 'stage2';
 }
 
-const LAST: Record<HubLabPreset, number> = { fresh: 0, stage2: 2, stage3: 3, stage6: 6, all: 8 };
+const LAST: Record<HubLabPreset, number> = {
+  fresh: 0,
+  stage2: 2,
+  stage3: 3,
+  stage6: 6,
+  stage7: 7,
+  all: 8,
+};
 const ORDER = ['easy', 'medium', 'hard', 'extreme', 'ultimate'];
 
 export function applyHubLab(

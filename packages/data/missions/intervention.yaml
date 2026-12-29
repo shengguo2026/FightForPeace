@@ -40,19 +40,45 @@ custody:
 seals: [seal.stage8.route-1, seal.stage8.route-2]
 
 # The three Pressure Gates of Cut Off the Withdrawal (spec §9), in route order.
-gates: [gate.close-the-departure-lane, gate.disable-the-escort-relay, gate.secure-the-transfer-bridge]
+gates:
+  [gate.close-the-departure-lane, gate.disable-the-escort-relay, gate.secure-the-transfer-bridge]
 
 # The four exclusive property ledgers (spec §12).
 property:
-  [property.public-services, property.archive-data, property.operations-transport, property.command-custody]
+  [
+    property.public-services,
+    property.archive-data,
+    property.operations-transport,
+    property.command-custody,
+  ]
 
 # Wenshou's six allocations (spec §11), each with its encounter and the effects it may run.
 robot:
-  - { id: robot.stage8.atrium, encounter: hold-the-public-atrium, effects: [cover, interference, guidance, relay] }
-  - { id: robot.stage8.corridor, encounter: protect-the-support-corridor, effects: [cover, interference, guidance, relay] }
-  - { id: robot.stage8.spine, encounter: hold-the-data-spine, effects: [cover, interference, guidance, relay] }
-  - { id: robot.stage8.yard, encounter: break-the-command-line, effects: [cover, interference, guidance, relay] }
-  - { id: robot.stage8.command, encounter: secure-the-command-floor, effects: [cover, interference, guidance, relay] }
+  - {
+      id: robot.stage8.atrium,
+      encounter: hold-the-public-atrium,
+      effects: [cover, interference, guidance, relay],
+    }
+  - {
+      id: robot.stage8.corridor,
+      encounter: protect-the-support-corridor,
+      effects: [cover, interference, guidance, relay],
+    }
+  - {
+      id: robot.stage8.spine,
+      encounter: hold-the-data-spine,
+      effects: [cover, interference, guidance, relay],
+    }
+  - {
+      id: robot.stage8.yard,
+      encounter: break-the-command-line,
+      effects: [cover, interference, guidance, relay],
+    }
+  - {
+      id: robot.stage8.command,
+      encounter: secure-the-command-floor,
+      effects: [cover, interference, guidance, relay],
+    }
   # Spec §11: Rhea permits Cover and Relay only; one allocation spans all three phases.
   - { id: robot.stage8.rhea, encounter: rhea-calder, effects: [cover, relay] }
 

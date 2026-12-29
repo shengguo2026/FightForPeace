@@ -193,3 +193,13 @@ needs from the one before. M40a takes everything that needs no new system in the
 - **M40e:** Rhea, Han, the boss allocation, custody.
 - **M40f:** the stage, the record in the run, the profile's choice and Campaign Completed, the credits and medley,
   results, Museum, Academy, acceptance.
+
+## Results (2026-12-29, 0.40.0)
+
+- **Record and grade:** `intervention.yaml` loads beside `hiddenledger.yaml`; `packages/sim/test/m40a.test.ts` (15 tests) covers every ladder, the authority lists, the special-recovery refusal, Damon's one token, the custody order, the Hub table, the robot's Not Applicable effects, the branches, Rhea's facts and the enumeration (9 × 3 × 4 × 81 fact sets) with points, ranks, caps and the S rule. The rules id stays `m39e`: nothing in a run changes.
+- **Music:** 20 cue states and 15 stingers. Tempi as tracked: M01 53 BPM (two thirds of its pulse, lesson AY2), M02 120, M03 124, 04A to 04D 140, M05 72 (its quiet opening 70.3), M06 68, M07 84. Every loop is within 2 % of its bars.
+- **Pictures:** 21 start/end pairs, 7 inserts, 3 answer stills, the briefing, the credits backdrop, 4 choice cards (cut from UI-S8-CHOICE, no light rim found), the S8-F01 clip (7.98 s) and its still, and `menu-bg-s8`.
+- **Scale check:** Rhea and the seven roles fit 296 px from cell 0 (scales 0.983 to 0.997), Damon 0.96 and Han 0.953 for 287 px. Head widths agree pose by pose within 6 % except Han's cell 1 (hand at his glasses) and the Command Striker's cell 3 (head turned). Han's seated cell stands 244 px, 0.82 of his standing height, higher than the 0.62 estimated, because the chair pose keeps the back upright. The Shield Controller's helmet is inside his 296 px, so his shoulders stand level with the others (unlike the Stage 7 Shield Escort). No size fix needed; noted in `size_fixes.py`. Every anchor went through the defringe pass.
+- **Sounds:** 30 coded `sfx.peace.*` recipes (380 in the Lab), seven ambience beds.
+- **Lab:** the *Stage 8* panel plays every sequence; Kael's choice takes a click, the arrows and Enter, or a gamepad (d-pad or stick and A), and is never written to a profile.
+- **Older tests:** M36a's stage list adds `stage8`; M37d and M38d now check their neighbours by name (lesson AY1).

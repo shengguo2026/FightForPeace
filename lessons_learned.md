@@ -1563,3 +1563,20 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M39e):** the Stage 7 crew's custody and flight counters skipped every fighter for which `nonCombatant(f)` was true. That helper is true exactly for Flee, Surrender and Defeated, the states the counter was written to count, so the Ledger Report always read "In custody: 0 · fled: 0". The M39b and M39c Lab tests only checked the rooms' own objectives, and the first whole-stage bot run showed the zero.
 - **Rule:** a counter tests its own condition directly (here the custody record, a live surrender and a flight at the edge) and has a test that sees it rise above zero in a real run.
+
+## AY · Stage 8 frame (M40a)
+
+### AY1 · A stage-order test names its neighbours, not its place from the end
+
+- **What happened (M40a):** adding the planned Stage 8 file broke three older tests (M36a, M37d, M38d) that read the stage list with `slice(-4, -2)` or listed it whole. Each new stage file moved their window by one, as M39a's Stage 7 file had done before (lesson AQ2).
+- **Rule:** a test that checks where a stage file loads compares it with the file it must follow (`indexOf(x) === indexOf(y) + 1`); only one test (M36a check 16) keeps the whole list, and each new stage adds itself there.
+
+### AY2 · A beat tracker can lock onto two thirds of the pulse
+
+- **What happened (M40a):** *Mandate to Protect* tracks at 53 BPM from a start of 80 and at 161 from a start of 106 or 160; its pulse is about 80. The loops still close on tracked beats, so they are seamless, but a tracked bar is a bar and a half.
+- **Rule:** the score script prints each cue's tracked tempo; when it is a simple ratio (2/3, 3/2, 2) of the review's estimate, keep the tracked value in `MusicCueDef.bpm` (the loop-length test uses it) and say so in the cue's comment and the music direction document.
+
+### AY3 · A choice between two halves of a sequence is its own step
+
+- **What happened (M40a):** Kael's choice sits inside *Peace Is Built*. A cinematic cannot wait for input, so the ending is split into chapters (`peace-accountability`, `peace-invitation`, the choice card, `peace-answer`, `peace-homecoming`) and the answer's still is chosen by the story state (`story.stage8.kael-reunion`) given to `peace-answer` after the pick.
+- **Rule:** a player choice inside a story sequence ends one cinematic and starts the next with the answer in its state; the Lab keeps the answer in the panel and never writes the profile (review 34 check 13).

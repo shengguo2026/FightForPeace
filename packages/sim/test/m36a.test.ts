@@ -144,8 +144,10 @@ describe('M36a the Stage 6 frame data', () => {
       // M37d: The Vanishing Survey's stage file appends after Stage 6.
       'vanishingsurvey',
       'roadbetween',
-      // M39a: the planned Stage 7 file (no arenas yet).
+      // M39a: the Stage 7 file.
       'stage7',
+      // M40a: the planned Stage 8 file (no arenas yet).
+      'stage8',
     ]);
     // 0.35.2 had 323 arenas, the last The Medicine Road's Clinic Gate; M36 rooms and the
     // Stage 6 arenas only ever append after it.

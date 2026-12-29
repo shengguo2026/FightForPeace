@@ -47,7 +47,8 @@ type Entry = { url: string; audio?: { ms: number }; video?: { ms: number } };
 const assets = (manifest as { assets: Record<string, Entry> }).assets;
 const pub = (url: string) => join(__dirname, '../../apps/game/public', url);
 const en = M40_EN as Record<string, string>;
-const shotIds = (shots: readonly { id: string }[]) => shots.map((s) => s.id.split('.').pop());
+const shotIds = (shots: readonly unknown[]) =>
+  shots.map((s) => (s as { id: string }).id.split('.').pop());
 const total = (c: { shots: readonly unknown[] }) =>
   c.shots.reduce<number>((n, s) => n + ((s as { ms?: number }).ms ?? 0), 0);
 const portraits = (s: unknown) => (s as { portraits?: string[] }).portraits;
@@ -91,7 +92,11 @@ describe('M40a still sequences (decision 6)', () => {
       delayed: { ins: ['i02', 'i04', 'i07'], rv01: 'rv01-slower', rv02: 'rv02-reconstructed' },
       assisted: { ins: ['i02', 'i04', 'i07'], rv01: 'rv01-slower', rv02: 'rv02-essential' },
       branches: { ins: ['i01', 'i03', 'i05', 'i06', 'i07'], rv01: 'rv01', rv02: 'rv02' },
-      everything: { ins: ['i02', 'i04', 'i05', 'i06'], rv01: 'rv01-slower', rv02: 'rv02-essential' },
+      everything: {
+        ins: ['i02', 'i04', 'i05', 'i06'],
+        rv01: 'rv01-slower',
+        rv02: 'rv02-essential',
+      },
     };
     expect(S8_LAB_RECORDS.map((r) => r.id)).toEqual(Object.keys(want));
     for (const r of S8_LAB_RECORDS) {
@@ -102,7 +107,7 @@ describe('M40a still sequences (decision 6)', () => {
       expect(shotIds(resolveCinematic(S8_ARCHIVE_REVIEW, {}, state))).toEqual([w.rv02]);
       expect(shotIds(resolveCinematic(S8_LEADER_CUSTODY_REVIEW, {}, state))).toEqual(['rv03']);
       const a = w.ins.filter((i) => i === 'i01' || i === 'i02');
-      const b = w.ins.filter((i) => !a.includes(i));
+      const b = w.ins.filter((i) => !(a as string[]).includes(i));
       expect(shotIds(resolveCinematic(lastOrderEnds(['wind']), {}, state)), r.id).toEqual([
         'lo01',
         'lo02',
@@ -113,7 +118,10 @@ describe('M40a still sequences (decision 6)', () => {
       ]);
     }
     const lo = lastOrderEnds(['fire', 'mountain']).shots;
-    expect(portraits(lo.find((s) => s.id === 'shot.stage8.lo03'))).toEqual(['fire', 'mountain']);
+    expect(portraits(lo.find((s) => (s as { id: string }).id === 'shot.stage8.lo03'))).toEqual([
+      'fire',
+      'mountain',
+    ]);
     expect(portraits(lo.at(-1))).toEqual(['fire', 'mountain']);
   });
 
@@ -135,7 +143,7 @@ describe('M40a still sequences (decision 6)', () => {
       expect(assets[S8_CHOICE_CARDS[o]], o).toBeDefined();
     }
     // The last picture is the bridge at sunrise with Sheng Guo's line.
-    const pb10 = home[4] as { cues: { text: string; speaker?: string }[] };
+    const pb10 = home[4] as unknown as { cues: { text: string; speaker?: string }[] };
     expect(pb10.cues.at(-1)).toMatchObject({ text: 's8.line.pb10b', speaker: 'speaker.elder' });
     expect(en['s8.line.pb10b']).toBe(
       'Strength does not create peace. It protects the chance to build it.',

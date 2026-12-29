@@ -217,13 +217,19 @@ The seven names are the specification's (Stage 7 spec 1.1 §20; review 31 H7-12 
 
 **Palette:** The village, Wayfarer, historical, and sponsor motifs converge. Warm organic instruments gradually overcome the Compact's rigid mechanical rhythm without turning the ending into uncomplicated triumphalism.
 
-1. **Lawful Entry** — intervention opening and public Forum boundary.
-2. **People before Proof** — employee evacuation and civilian protection.
-3. **Hold the Archive** — evidence preservation and Damon pursuit.
-4. **The Command Yard** — disciplined squad pressure and transport-hub escalation.
-5. **Rhea — Vector of Control** — compatible squad-command, empty-hand, baton, damaged-wearable, and final-Resolve states.
-6. **The Circle Falls** — live capture and secured leadership.
-7. **Peace Is Work** — restitution, institutional repair, village return, and final Museum presentation.
+The names are the specification's (Stage 8 spec 1.1 §24 and §27.5; review 33 H8-7 replaced this section's older draft names at M40a). Six generations and the Stage 1 *River Returned* carry them; M40a builds the in-game files (`tools/audio/build_stage8_score.py`, keys kept as delivered, each cue at its tracked tempo; M01 tracks at two thirds of its pulse, so its tracked bar is a bar and a half).
+
+1. **Mandate to Protect** — the opening still sequence, the stage select, the briefing and the staging area (M01).
+2. **Open the Forum Doors** — the Public Atrium, Employee Services and the care wing (M02, part 1).
+3. **Hold What Must Remain** — the archive, the Data-Control Spine, the vault and Damon's suite (M02, part 2).
+4. **Break the Command Line** — the Operations Yard and the command floor (M03, part 1).
+5. **Cut Off the Withdrawal** — the withdrawal route and the Transport Hub (M03, part 2).
+6. **Rhea Calder · Vector Command** — *Vector Authority*, *Baton Directive*, *Last Order* and custody (04A to 04D; the short M04 gives the phase and Resolve stingers).
+7. **The Last Order Ends** — the review transitions, the Final Accountability Review and the results (M05).
+8. **Peace Is Built** — the ending's three chapters around Kael's choice, the Museum and Campaign Completed (M06).
+9. **Those Who Built Peace** — the credits medley (M40f), opened by Stage 1's **River Returned** (M07, built in M40a as `mus.stage8.river-returned`).
+
+Fifteen stingers are cut from these files (checkpoint, briefing confirmed, encounter cleared, cohort Secure, archive token secured, branch complete, gate secured, withdrawal stopped, phase change, Resolve broken, leader in custody, rank awarded, achievement, Museum entry, campaign completed).
 
 ## Random Operations — Defeat
 

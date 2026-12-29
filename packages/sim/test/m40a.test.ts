@@ -296,9 +296,18 @@ describe('M40a the Intervention record (decision 2)', () => {
     expect(refusal(r, gate(0)[0], 'hero')).toBe('gate');
     // Every inherited Yard state with 0 to 3 gate successes.
     const want: Record<string, string> = {
-      '0:0': 'none-', '0:1': 'none-', '0:2': 'none-', '0:3': 'none-',
-      '1:0': 'active-', '1:1': 'active-', '1:2': 'neutral-', '1:3': 'none-',
-      '2:0': 'active-barrier', '2:1': 'active-barrier', '2:2': 'neutral-', '2:3': 'none-',
+      '0:0': 'none-',
+      '0:1': 'none-',
+      '0:2': 'none-',
+      '0:3': 'none-',
+      '1:0': 'active-',
+      '1:1': 'active-',
+      '1:2': 'neutral-',
+      '1:3': 'none-',
+      '2:0': 'active-barrier',
+      '2:1': 'active-barrier',
+      '2:2': 'neutral-',
+      '2:3': 'none-',
     };
     for (let route = 0; route <= 2; route += 1)
       for (let won = 0; won <= 3; won += 1) {
@@ -512,13 +521,7 @@ describe('M40a the Stage 8 grade (decision 3)', () => {
       before,
     );
     expect(failed.answers.filter(Boolean)).toHaveLength(2);
-    const retry = play(
-      [
-        [{ kind: 'answer', answer: 2 }, 'hero'],
-        ...captureAll.slice(1),
-      ],
-      before,
-    );
+    const retry = play([[{ kind: 'answer', answer: 2 }, 'hero'], ...captureAll.slice(1)], before);
     expect(peaceAchievements(retry)).not.toContain('every-vector-answered');
     // An invalid record earns none.
     expect(peaceAchievements(before)).toEqual([]);

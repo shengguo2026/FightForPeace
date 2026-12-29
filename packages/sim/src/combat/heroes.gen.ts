@@ -173384,120 +173384,6 @@ export const STAGE_DATA: readonly StageDef[] = [
     ]
   },
   {
-    "id": "stage8",
-    "name": "Fight for Peace",
-    "continues": [
-      5,
-      3,
-      2,
-      1,
-      0
-    ],
-    "rules": {
-      "reviveFrames": 120,
-      "revivePercent": 40,
-      "rejoinPercent": 30,
-      "continuePercent": 100,
-      "reachX": 150,
-      "reachZ": 70,
-      "workerFrames": 45,
-      "clueFrames": 40,
-      "evidenceFrames": 60,
-      "pickupReachX": 70,
-      "pickupReachZ": 45,
-      "defeatHold": 120,
-      "transition": 40,
-      "exitMargin": 200
-    },
-    "roster": [
-      "mountain",
-      "river",
-      "wind",
-      "fire",
-      "kael"
-    ],
-    "guests": [],
-    "timePar": [
-      3000,
-      3480,
-      4080
-    ],
-    "grade": {
-      "categories": [
-        {
-          "id": "civilian",
-          "measure": "civilian",
-          "weight": 25,
-          "allowance": 3
-        },
-        {
-          "id": "archive",
-          "measure": "archive",
-          "weight": 25,
-          "allowance": 3
-        },
-        {
-          "id": "apprehension",
-          "measure": "apprehension",
-          "weight": 20,
-          "allowance": 3
-        },
-        {
-          "id": "combat",
-          "measure": "combat",
-          "weight": 15,
-          "allowance": 3
-        },
-        {
-          "id": "property",
-          "measure": "property",
-          "weight": 10,
-          "allowance": 3
-        },
-        {
-          "id": "efficiency",
-          "measure": "efficiency",
-          "weight": 5,
-          "allowance": 3
-        }
-      ],
-      "ranks": [
-        90,
-        75,
-        60
-      ],
-      "caps": [],
-      "cheat": "none",
-      "conditionCaps": [],
-      "custodyCaps": []
-    },
-    "score": {
-      "surrendered": 150,
-      "defeated": 100,
-      "fled": 50,
-      "worker": 600,
-      "clue": 300,
-      "evidence": 1500,
-      "comboHit": 40,
-      "timeBonus": 3,
-      "continuePenalty": 1000,
-      "branch": 2500,
-      "resolve": 1500,
-      "forced": 800,
-      "difficulty": [
-        80,
-        100,
-        125,
-        150,
-        175
-      ],
-      "preservation": 0
-    },
-    "beats": [],
-    "epilogue": [],
-    "status": "planned"
-  },
-  {
     "id": "stage7",
     "name": "The Hidden Ledger",
     "continues": [
@@ -174021,6 +173907,120 @@ export const STAGE_DATA: readonly StageDef[] = [
     "notApplicable": [
       "SAFEPASSAGE"
     ]
+  },
+  {
+    "id": "stage8",
+    "name": "Fight for Peace",
+    "continues": [
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "rules": {
+      "reviveFrames": 120,
+      "revivePercent": 40,
+      "rejoinPercent": 30,
+      "continuePercent": 100,
+      "reachX": 150,
+      "reachZ": 70,
+      "workerFrames": 45,
+      "clueFrames": 40,
+      "evidenceFrames": 60,
+      "pickupReachX": 70,
+      "pickupReachZ": 45,
+      "defeatHold": 120,
+      "transition": 40,
+      "exitMargin": 200
+    },
+    "roster": [
+      "mountain",
+      "river",
+      "wind",
+      "fire",
+      "kael"
+    ],
+    "guests": [],
+    "timePar": [
+      3000,
+      3480,
+      4080
+    ],
+    "grade": {
+      "categories": [
+        {
+          "id": "civilian",
+          "measure": "civilian",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "archive",
+          "measure": "archive",
+          "weight": 25,
+          "allowance": 3
+        },
+        {
+          "id": "apprehension",
+          "measure": "apprehension",
+          "weight": 20,
+          "allowance": 3
+        },
+        {
+          "id": "combat",
+          "measure": "combat",
+          "weight": 15,
+          "allowance": 3
+        },
+        {
+          "id": "property",
+          "measure": "property",
+          "weight": 10,
+          "allowance": 3
+        },
+        {
+          "id": "efficiency",
+          "measure": "efficiency",
+          "weight": 5,
+          "allowance": 3
+        }
+      ],
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "caps": [],
+      "cheat": "none",
+      "conditionCaps": [],
+      "custodyCaps": []
+    },
+    "score": {
+      "surrendered": 150,
+      "defeated": 100,
+      "fled": 50,
+      "worker": 600,
+      "clue": 300,
+      "evidence": 1500,
+      "comboHit": 40,
+      "timeBonus": 3,
+      "continuePenalty": 1000,
+      "branch": 2500,
+      "resolve": 1500,
+      "forced": 800,
+      "difficulty": [
+        80,
+        100,
+        125,
+        150,
+        175
+      ],
+      "preservation": 0
+    },
+    "beats": [],
+    "epilogue": [],
+    "status": "planned"
   }
 ];
 

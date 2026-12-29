@@ -450,7 +450,8 @@ export interface PkFacts {
 export function pkFacts(r: PkRecord): PkFacts {
   const cond = r.cohorts.map(pkCohortCondition);
   return {
-    valid: r.cohorts.every((c) => c.state === PkCohortState.CouncilSafe) && r.captured.every(Boolean),
+    valid:
+      r.cohorts.every((c) => c.state === PkCohortState.CouncilSafe) && r.captured.every(Boolean),
     delayed: cond.filter((c) => c > 0).length,
     assisted: cond.filter((c) => c >= PkCondition.EmergencyAssisted).length,
     tokens: pkArchiveCondition(r),

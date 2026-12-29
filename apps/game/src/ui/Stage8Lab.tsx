@@ -234,7 +234,7 @@ export function Stage8Choice({ onPick }: { onPick: (a: Stage8Answer) => void }) 
         position: 'absolute',
         inset: 0,
         zIndex: 41,
-        background: 'rgba(12, 16, 22, 0.94)',
+        background: '#0c1016',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',

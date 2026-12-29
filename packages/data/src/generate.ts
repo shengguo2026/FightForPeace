@@ -2916,7 +2916,8 @@ export function loadIntervention(source: string, file = 'intervention.yaml'): un
     problems.push('grade.property: 100 > Disturbed > Damaged');
   if (g.cohort[0] * d.cohorts.length + g.allSecure !== w('civilian'))
     problems.push('grade: both cohorts Secure make the civilian weight');
-  if (g.archive[0] !== w('archive')) problems.push('grade: a Complete archive makes the archive weight');
+  if (g.archive[0] !== w('archive'))
+    problems.push('grade: a Complete archive makes the archive weight');
   if (g.custody.base !== w('apprehension'))
     problems.push('grade.custody: clean custody makes the apprehension weight');
   if (g.custody.floor >= g.custody.base) problems.push('grade.custody: floor below base');
@@ -8989,6 +8990,11 @@ export const STAGES_AFTER_M36 = ['vanishingsurvey.yaml'] as const;
  * arena of 0.39.3 keeps its index.
  */
 export const STAGES_AFTER_M39 = ['stage7.yaml'] as const;
+/**
+ * M40a (review 34 check 14): stage files loaded after Stage 7 (and, from M40b, after the M40 Lab
+ * rooms), so every arena of 0.39.4 keeps its index. The planned Stage 8 file has no arenas yet.
+ */
+export const STAGES_AFTER_M40 = ['stage8.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -9655,8 +9661,10 @@ export function generate(
       ),
     );
   // M39e: Stage 7 loads after the M39 Lab rooms (below).
-  for (const f of newest38.filter((f) => !STAGES_AFTER_M39.includes(basename(f) as never)))
-    loadLate(f);
+  const late40 = (f: string) =>
+    STAGES_AFTER_M39.includes(basename(f) as never) ||
+    STAGES_AFTER_M40.includes(basename(f) as never);
+  for (const f of newest38.filter((f) => !late40(f))) loadLate(f);
   // M39b: the M39 Lab rooms follow every arena of 0.39.0 (The Road Between's included), so
   // each earlier arena keeps its index (review 32 check 14, lesson G1).
   const lab39 = encounters ? join(encounters, 'lab-m39.yaml') : null;
@@ -9670,6 +9678,9 @@ export function generate(
       ),
     );
   for (const f of newest38.filter((f) => STAGES_AFTER_M39.includes(basename(f) as never)))
+    loadLate(f);
+  // M40a: Stage 8 loads after Stage 7 (the M40 Lab rooms will go between them, lesson G1).
+  for (const f of newest38.filter((f) => STAGES_AFTER_M40.includes(basename(f) as never)))
     loadLate(f);
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])

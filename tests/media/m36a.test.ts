@@ -54,9 +54,9 @@ describe('M36a entry (decisions 5 and 11)', () => {
   test('Stage 6 follows Stage 5, launches (M36e), and offers the four village heroes', () => {
     const c = CAMPAIGN.find((x) => x.id === 'stage6')!;
     expect(c.opens).toBe('stage5');
-    // M36e: the stage is available; M39e: Stage 7 launches too, nothing is planned.
+    // M36e: the stage is available; M39e: Stage 7 launches too; M40a: Stage 8 is planned.
     expect(c.status).toBeUndefined();
-    expect(CAMPAIGN.filter((x) => x.status === 'planned').map((x) => x.id)).toEqual([]);
+    expect(CAMPAIGN.filter((x) => x.status === 'planned').map((x) => x.id)).toEqual(['stage8']);
     expect(STAGES.find((s) => s.id === 'stage6')!.roster).toEqual([
       'mountain',
       'river',
