@@ -4769,3 +4769,49 @@ Commands: as for M39e above (before the merge, branch `claude/project-thread-to3
 4. *Intercept the Cleanup Convoy*: the ride panel sits right of the Hidden Ledger strip, under the progress line, and shows the cargo bike *YC-07*. Stability reads 100 (the cargo bike's 160 is its full bar). At the end the courier stands beside his parked bike. In the next room no bike or courier is left over.
 5. *Separate the Public Wing*: after holding **J** on Kong Rui, Kong and his guards walk away as men with alternating legs (NPC-S7-KONG-WALK).
 6. *The Strategy Index*: the handshake bar and its label sit above the lift door. Walk into the door from the left, straight and diagonally: you stop at its left frame. Walk round in front of it to the keypad side and hold **J**.
+
+## M40a · Stage 8 frame (0.40.0)
+
+What's new: the frame of Stage 8 *Fight for Peace*. After a Stage 7 clear the stage select offers Stage 8 with the Meridian Forum's empty Public Atrium at first light looping behind it under *Mandate to Protect*; it says "Coming in a later update", cannot be launched yet (M40f) and previews its briefing at the staging canopy. The Lab's new *Stage 8 stills* panel plays every still sequence: *Mandate to Protect*, the three reviews, *The Last Order Ends* with the record's inserts, and *Peace Is Built* in three chapters with Kael's choice on picture cards in between. It also plays the *Strength in Service of Peace* music (20 cue states, 15 stingers, and Stage 1's *River Returned* for the credits later) and seven ambience beds; 30 new coded sounds form the *Stage 8* sound group. The stage's record and its 100-point grade exist as tested data. The ten Part A anchor sheets are imported for the scale check.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-axcxpx
+git pull origin claude/project-thread-axcxpx
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?lab` for the Lab. For the stage select with Stage 7 cleared without touching your saves, open `http://localhost:5173/?hublab=stage7`, go back to the main menu, then **Play → Solo**. If Vite prints another port than 5173, use that one. Stop the server with `Ctrl+C`. Your saves are not touched.
+
+### Test steps
+
+1. **Version:** the corner shows 0.40.0.
+2. **Stage select:** with Stage 7 cleared (`?hublab=stage7`), pick *Fight for Peace* in the stage list. The empty Atrium at first light loops behind the panel and *Mandate to Protect* plays quietly. The panel says "Coming in a later update" and **Next** is greyed out. With Settings → reduced motion on, the still shows instead of the clip. Before a Stage 7 clear it shows as locked, with a hint naming *The Hidden Ledger*.
+3. **Briefing preview:** press **Preview the briefing**. The staging canopy on the riverside (vans and Wenshou parked, the Forum across the river) shows the card *The seven links* (from the Regional Council Intervention Staging to the Steering Command Complex), two place labels (*Council staging* on the table, *Meridian Forum* on the building) and the card *Sheng Guo's priorities* (four lines and the note that Kael and the Wayfarer Watch help by their own choice). Click to close.
+4. **Lab panel:** open the Lab; the *Stage 8 stills* panel is in the left column under *Stage 7 stills*.
+5. ***Mandate to Protect*:** press it. Five pictures in about 35 seconds (the Stage 7 records safe off-site, the order signed under review, an ordinary morning at the Forum, the Council approaching, the lockdown). On the fifth your Lab hero's portrait lights with their line (Mountain, River, Wind, Fire or Kael; with another hero, Kael speaks). Click or **T** steps, **Skip** ends it.
+6. **The three reviews:** pick each record in turn and press *The three reviews*. Bai Shulan says both groups are safe (on *Delayed*, *Assisted* and *Everything* she says some took the slower route); Ruan Qiu names the archive (*Clean* and *Both branches*: complete; *Delayed*: rebuilt from backups; *Assisted* and *Everything*: the essential set); the third shows Damon Kess led out in custody.
+7. ***The Last Order Ends*:** pick each record and play it. After Rhea's stand-down and Han leaving the chamber: *Clean run* shows I01 (everyone safe), then I03 (the full account) and I07 (the Forum unharmed); *Delayed* and *Assisted* show I02 (the slower route), I04 (reconstructed) and I07; *Both branches* shows I01, I03, I05 (care continues), I06 (every victim recorded) and I07; *Everything at once* shows I02, I04, I05 and I06. It ends with the Forum under independent administration, with your hero's portrait on the archives and the last picture.
+8. ***Peace Is Built* and Kael's choice:** press it. Three pictures (proceedings, restitution, the Forum working again), then Ruan Qiu bringing Xu Lian's letter. Then the choice screen: the envelope card above three picture cards *Meet Now*, *Reply and Meet Later*, *Not Yet*. Pick each in turn (mouse, arrow keys and Enter, or a gamepad's d-pad and A): the next picture is the matching one (the bench under the tree, the letter being written, the folder kept on the window sill), then the last five (the rule against collective punishment, the Wayfarer road, the festival, the training yard, the bridge at sunrise with Sheng Guo's line "Strength does not create peace. It protects the chance to build it."). Your profile is not changed by the choice.
+9. **Music, stingers, ambience:** play each cue state (*Mandate to Protect* title, intro, staging; *Open the Forum Doors* forum-doors, hold-what-remains; *Break the Command Line* command-line, withdrawal; *Rhea Calder · Vector Command* authority, baton, last-order, custody; *The Last Order Ends* review, coda, results; *Peace Is Built* repair, choice, homecoming, ending; *River Returned* theme, whole). Loops repeat without a jump. Each of the fifteen stinger buttons is a short accent under 3 s, none like a warning beep. The seven beds (riverside, atrium, care wing, data spine, operations yard, transport hub, command floor) loop quietly.
+10. **Coded sounds:** Lab → *Sound effects (380)* → group *Stage 8*: the 30 sounds play; the seven warnings (route-control pylon, Isolation Lock, Emergency Re-seal, archive token, route seal, baton sweep, grab) each sound different.
+11. **Line-up picture:** open `docs/art/m40a-lineup.png`. Rhea and the seven Compact force roles stand at Mountain's height (the red line); Damon and Han a little lower (the blue line); Han seated is drawn too. The rows below show every pose of each sheet at the same scale: no pose should look bigger or smaller than its neighbours. Tell me if any figure should be resized before M40b imports their other sheets.
+12. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 3, 5 and 8: the stage reads 为和平而战 / *Kampf für den Frieden*, and the subtitles, briefing labels, choice cards and panel are translated and nothing is cut off.
+13. **Earlier content unchanged:** Stage 7 and *The Road Between* still launch from their menus as before.

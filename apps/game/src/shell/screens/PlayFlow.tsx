@@ -47,6 +47,7 @@ import {
   campaignList,
   campaignStage,
   S7_F01,
+  S8_F01,
   convergingTestimony,
   nameBehindTheLedger,
   S6_LEVERAGE_RETAINED,
@@ -56,6 +57,7 @@ import { plannedPreview } from '../../media/director';
 import { MissionTitleLoop } from './MissionLoop';
 import { Stage6Briefing } from './Stage6Briefing';
 import { Stage7Briefing } from './Stage7Briefing';
+import { Stage8Briefing } from './Stage8Briefing';
 import { VanishingSurveyBriefing } from './VanishingSurveyBriefing';
 import { RoadBetweenBriefing } from './RoadBetweenBriefing';
 import { readyStill } from '../stageScreens';
@@ -278,7 +280,9 @@ const PLANNED_STAGES: Readonly<
     }
   >
 > = {
-  // M39e: Stage 7 launches (its stage select shows KEYART-S7-TITLE); Stage 8 joins in M40.
+  // M39e: Stage 7 launches (its stage select shows KEYART-S7-TITLE).
+  // M40a: Stage 8 is planned until M40f; its S8-F01 Atrium loop and the staging briefing.
+  stage8: { code: 's8', loop: S8_F01, bg: 's8-title-loop', Briefing: Stage8Briefing },
 };
 
 function StoryStageScreen({ shell }: { shell: Shell }) {

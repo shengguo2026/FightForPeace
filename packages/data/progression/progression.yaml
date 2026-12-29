@@ -2063,6 +2063,18 @@ campaign:
       still: story.stage7.title-loop
       menuBg: menu-bg-s7
       music: { cue: mus.stage7.converging-testimony, state: title }
+  # M40a: Stage 8 opens after Stage 7 and shows on the stage select with the S8-F01 Atrium loop
+  # and *Mandate to Protect*; it is planned (cannot launch) until M40f. Its title screen is the
+  # S8-F01 loop, the S8-F01 start still and *Mandate to Protect*.
+  - id: stage8
+    content: story.stage8.fight-for-peace
+    opens: { complete: stage7 }
+    status: planned
+    titleScreen:
+      clip: cine.stage8.title-loop
+      still: story.stage8.title-loop
+      menuBg: menu-bg-s8
+      music: { cue: mus.stage8.mandate, state: title }
 
 # --- M21 Village Museum and Archive (Stage 2 spec §14.2, F&D §9.1) ------------------------
 # Every entry has a stable ID, a section, the stage whose pages it belongs to (pages of a

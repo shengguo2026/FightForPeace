@@ -6236,6 +6236,21 @@
         "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
       }
     },
+    "cine.stage8.title-loop": {
+      "url": "media/cine/s8-title-loop.mp4",
+      "video": {
+        "mp4": "media/cine/s8-title-loop.mp4",
+        "ms": 7978,
+        "w": 960,
+        "h": 540,
+        "audio": true
+      },
+      "provenance": {
+        "source": "story/stage8/S8-F01-atrium-first-light-title-loop-v1.mp4",
+        "tool": "Google Flow (Veo)",
+        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+      }
+    },
     "cine.storm.w01": {
       "url": "media/cine/sq-w01.mp4",
       "video": {
@@ -6539,6 +6554,59 @@
       "provenance": {
         "source": "enemies/ambusher/ENM-AMBUSHER-RUN.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.batonint.sheet.idle": {
+      "url": "art/batonint-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 138,
+            "y0": 53,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 67,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 54,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 51,
+            "x1": 266,
+            "foot": 342
+          },
+          {
+            "x0": 126,
+            "y0": 70,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 54,
+            "x1": 247,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/batonint/ENM-BATONINT-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.bikecpt.sheet.attack": {
@@ -12449,6 +12517,112 @@
         ]
       }
     },
+    "enemy.cmdanchor.sheet.idle": {
+      "url": "art/cmdanchor-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 134,
+            "y0": 54,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 55,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 53,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 54,
+            "x1": 250,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdanchor/ENM-CMDANCHOR-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.cmdstriker.sheet.idle": {
+      "url": "art/cmdstriker-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 243,
+            "foot": 354
+          },
+          {
+            "x0": 122,
+            "y0": 67,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 131,
+            "y0": 57,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 53,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 127,
+            "y0": 53,
+            "x1": 257,
+            "foot": 342
+          },
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 243,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/cmdstriker/ENM-CMDSTRIKER-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.cntrcpt.sheet.attack": {
       "url": "art/cntrcpt-attack.webp",
       "sheet": {
@@ -17221,6 +17395,59 @@
       "provenance": {
         "source": "enemies/forger/ENM-FORGER-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.formguard.sheet.idle": {
+      "url": "art/formguard-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 146,
+            "y0": 54,
+            "x1": 238,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 241,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 54,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 53,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 53,
+            "x1": 249,
+            "foot": 354
+          },
+          {
+            "x0": 146,
+            "y0": 53,
+            "x1": 238,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/formguard/ENM-FORMGUARD-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.gangdisp.sheet.attack": {
@@ -29821,6 +30048,59 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.rhea.sheet.idle": {
+      "url": "art/rhea-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 136,
+            "y0": 54,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 142,
+            "y0": 54,
+            "x1": 242,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 63,
+            "x1": 257,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 57,
+            "x1": 245,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 53,
+            "x1": 248,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 54,
+            "x1": 247,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.rider.sheet.exit": {
       "url": "art/rider-exit.webp",
       "sheet": {
@@ -32993,6 +33273,59 @@
             "foot": 354
           }
         ]
+      }
+    },
+    "enemy.shieldctl.sheet.idle": {
+      "url": "art/shieldctl-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 128,
+            "y0": 57,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 53,
+            "x1": 261,
+            "foot": 353
+          },
+          {
+            "x0": 114,
+            "y0": 57,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 68,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 64,
+            "x1": 269,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 57,
+            "x1": 255,
+            "foot": 354
+          }
+        ],
+        "scale": 0.997
+      },
+      "provenance": {
+        "source": "enemies/shieldctl/ENM-SHIELDCTL-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.signalman.sheet.attack": {
@@ -36616,6 +36949,59 @@
         "edits": "refit by Claude; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "enemy.sysjammer.sheet.idle": {
+      "url": "art/sysjammer-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 143,
+            "y0": 53,
+            "x1": 241,
+            "foot": 354
+          },
+          {
+            "x0": 130,
+            "y0": 54,
+            "x1": 253,
+            "foot": 354
+          },
+          {
+            "x0": 139,
+            "y0": 54,
+            "x1": 244,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 55,
+            "x1": 243,
+            "foot": 354
+          },
+          {
+            "x0": 143,
+            "y0": 53,
+            "x1": 241,
+            "foot": 354
+          }
+        ],
+        "scale": 0.983
+      },
+      "provenance": {
+        "source": "enemies/sysjammer/ENM-SYSJAM-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.tollenforcer.sheet.attack": {
       "url": "art/tollenforcer-attack.webp",
       "sheet": {
@@ -38263,6 +38649,59 @@
       "provenance": {
         "source": "enemies/trapper/ENM-TRAPPER-WALK.png",
         "tool": "Codex image generation"
+      }
+    },
+    "enemy.vectorlt.sheet.idle": {
+      "url": "art/vectorlt-idle.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 54,
+            "x1": 258,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 54,
+            "x1": 239,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 53,
+            "x1": 261,
+            "foot": 354
+          },
+          {
+            "x0": 132,
+            "y0": 53,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 54,
+            "x1": 260,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/vectorlt/ENM-VECTORLT-IDLE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.veteran.sheet.feint": {
@@ -105854,6 +106293,391 @@
         "edits": "whole bars at 76 BPM from the onset at 101.866 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.stage8.command.command-line": {
+      "url": "media/music/s8-command-command-line.mp3",
+      "audio": {
+        "ms": 61928
+      },
+      "provenance": {
+        "source": "music/stage8/03_Break the Command Line_Cut Off the Withdrawal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 20.004 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.command.withdrawal": {
+      "url": "media/music/s8-command-withdrawal.mp3",
+      "audio": {
+        "ms": 61928
+      },
+      "provenance": {
+        "source": "music/stage8/03_Break the Command Line_Cut Off the Withdrawal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 150.163 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.last-order.coda": {
+      "url": "media/music/s8-last-order-coda.mp3",
+      "audio": {
+        "ms": 150101
+      },
+      "provenance": {
+        "source": "music/stage8/05_The Last Order Ends.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, whole; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.last-order.results": {
+      "url": "media/music/s8-last-order-results.mp3",
+      "audio": {
+        "ms": 26668
+      },
+      "provenance": {
+        "source": "music/stage8/05_The Last Order Ends.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 100.101 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.last-order.review": {
+      "url": "media/music/s8-last-order-review.mp3",
+      "audio": {
+        "ms": 27307
+      },
+      "provenance": {
+        "source": "music/stage8/05_The Last Order Ends.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 30.221 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.mandate.intro": {
+      "url": "media/music/s8-mandate-intro.mp3",
+      "audio": {
+        "ms": 36000
+      },
+      "provenance": {
+        "source": "music/stage8/01_Mandate to Protect.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 36 s, faded out over 3 s; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.mandate.staging": {
+      "url": "media/music/s8-mandate-staging.mp3",
+      "audio": {
+        "ms": 72075
+      },
+      "provenance": {
+        "source": "music/stage8/01_Mandate to Protect.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 60.372 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.mandate.title": {
+      "url": "media/music/s8-mandate-title.mp3",
+      "audio": {
+        "ms": 35991
+      },
+      "provenance": {
+        "source": "music/stage8/01_Mandate to Protect.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 8.649 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.peace.choice": {
+      "url": "media/music/s8-peace-choice.mp3",
+      "audio": {
+        "ms": 28235
+      },
+      "provenance": {
+        "source": "music/stage8/06_Peace Is Built.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 100.647 s, the bar before blended into the last bar; -2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.peace.ending": {
+      "url": "media/music/s8-peace-ending.mp3",
+      "audio": {
+        "ms": 28235
+      },
+      "provenance": {
+        "source": "music/stage8/06_Peace Is Built.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "8 bars from 200.365 s, the bar before blended into the last bar; -2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.peace.homecoming": {
+      "url": "media/music/s8-peace-homecoming.mp3",
+      "audio": {
+        "ms": 108162
+      },
+      "provenance": {
+        "source": "music/stage8/06_Peace Is Built.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 160.659 s, whole; -2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.peace.repair": {
+      "url": "media/music/s8-peace-repair.mp3",
+      "audio": {
+        "ms": 100000
+      },
+      "provenance": {
+        "source": "music/stage8/06_Peace Is Built.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "the first 100 s, faded out over 3 s; -2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.river-returned.theme": {
+      "url": "media/music/s8-river-returned-theme.mp3",
+      "audio": {
+        "ms": 45720
+      },
+      "provenance": {
+        "source": "music/stage1/07_River Returned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 10.019 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.river-returned.whole": {
+      "url": "media/music/s8-river-returned-whole.mp3",
+      "audio": {
+        "ms": 120171
+      },
+      "provenance": {
+        "source": "music/stage1/07_River Returned.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, whole; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.service.forum-doors": {
+      "url": "media/music/s8-service-forum-doors.mp3",
+      "audio": {
+        "ms": 64006
+      },
+      "provenance": {
+        "source": "music/stage8/02_Open the Forum Doors_Hold What Must Remain.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 72.075 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.service.hold-what-remains": {
+      "url": "media/music/s8-service-hold-what-remains.mp3",
+      "audio": {
+        "ms": 63994
+      },
+      "provenance": {
+        "source": "music/stage8/02_Open the Forum Doors_Hold What Must Remain.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 148.085 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.achievement": {
+      "url": "media/music/s8-sting-achievement.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage8/06_Peace Is Built.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 68 BPM from the onset at 120.059 s, under 3 s, faded; -2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.branch": {
+      "url": "media/music/s8-sting-branch.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage8/02_Open the Forum Doors_Hold What Must Remain.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 205.079 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.briefing": {
+      "url": "media/music/s8-sting-briefing.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage8/01_Mandate to Protect.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 53 BPM from the onset at 26.262 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.campaign": {
+      "url": "media/music/s8-sting-campaign.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage8/06_Peace Is Built.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 68 BPM from the onset at 225.942 s, under 3 s, faded; -2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.checkpoint": {
+      "url": "media/music/s8-sting-checkpoint.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage8/01_Mandate to Protect.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 53 BPM from the onset at 65.26 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.cleared": {
+      "url": "media/music/s8-sting-cleared.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage8/02_Open the Forum Doors_Hold What Must Remain.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 80.074 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.cohort": {
+      "url": "media/music/s8-sting-cohort.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage8/02_Open the Forum Doors_Hold What Must Remain.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 123.077 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.custody": {
+      "url": "media/music/s8-sting-custody.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage8/05_The Last Order Ends.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 72 BPM from the onset at 45.349 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.gate": {
+      "url": "media/music/s8-sting-gate.mp3",
+      "audio": {
+        "ms": 1951
+      },
+      "provenance": {
+        "source": "music/stage8/03_Break the Command Line_Cut Off the Withdrawal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 123 BPM from the onset at 70.078 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.museum": {
+      "url": "media/music/s8-sting-museum.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage8/06_Peace Is Built.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 68 BPM from the onset at 183.589 s, under 3 s, faded; -2.2 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.phase": {
+      "url": "media/music/s8-sting-phase.mp3",
+      "audio": {
+        "ms": 1714
+      },
+      "provenance": {
+        "source": "music/stage8/04_Rhea Calder_Vector Command.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 140 BPM from the onset at 20.654 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.rank": {
+      "url": "media/music/s8-sting-rank.mp3",
+      "audio": {
+        "ms": 2900
+      },
+      "provenance": {
+        "source": "music/stage8/05_The Last Order Ends.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 72 BPM from the onset at 119.699 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.resolve": {
+      "url": "media/music/s8-sting-resolve.mp3",
+      "audio": {
+        "ms": 1714
+      },
+      "provenance": {
+        "source": "music/stage8/04_Rhea Calder_Vector Command.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 140 BPM from the onset at 53.87 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.token": {
+      "url": "media/music/s8-sting-token.mp3",
+      "audio": {
+        "ms": 2000
+      },
+      "provenance": {
+        "source": "music/stage8/02_Open the Forum Doors_Hold What Must Remain.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 120 BPM from the onset at 183.577 s, under 3 s, faded; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.sting.withdrawal": {
+      "url": "media/music/s8-sting-withdrawal.mp3",
+      "audio": {
+        "ms": 1951
+      },
+      "provenance": {
+        "source": "music/stage8/03_Break the Command Line_Cut Off the Withdrawal.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "whole bars at 123 BPM from the onset at 171.932 s, under 3 s, faded; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.vector.authority": {
+      "url": "media/music/s8-vector-authority.mp3",
+      "audio": {
+        "ms": 54857
+      },
+      "provenance": {
+        "source": "music/stage8/04A_Vector Authority.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 10.333 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.vector.baton": {
+      "url": "media/music/s8-vector-baton.mp3",
+      "audio": {
+        "ms": 54857
+      },
+      "provenance": {
+        "source": "music/stage8/04B_Baton Directive.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "32 bars from 10.043 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.vector.custody": {
+      "url": "media/music/s8-vector-custody.mp3",
+      "audio": {
+        "ms": 29952
+      },
+      "provenance": {
+        "source": "music/stage8/04D_Custody.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "section from 0.0 s, whole; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
+    "mus.stage8.vector.last-order": {
+      "url": "media/music/s8-vector-last-order.mp3",
+      "audio": {
+        "ms": 27434
+      },
+      "provenance": {
+        "source": "music/stage8/04C_Last Order.mp3",
+        "tool": "Google Flow Music (Lyria)",
+        "edits": "16 bars from 52.338 s, the bar before blended into the last bar; -1.5 dB to -16 LUFS; MP3 160 kbps"
+      }
+    },
     "mus.storm.guide-them-home.danger": {
       "url": "media/music/sq-guide-them-home-danger.mp3",
       "audio": {
@@ -111962,6 +112786,112 @@
         "source": "npcs/NPC-S7-WORKER-WALK.png",
         "tool": "Google Flow",
         "edits": "light outer ring dropped by Claude; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-damon.sheet.suite": {
+      "url": "art/s8-damon-suite.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 132,
+            "y0": 55,
+            "x1": 252,
+            "foot": 354
+          },
+          {
+            "x0": 136,
+            "y0": 54,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 53,
+            "x1": 262,
+            "foot": 354
+          },
+          {
+            "x0": 118,
+            "y0": 56,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 54,
+            "x1": 271,
+            "foot": 354
+          },
+          {
+            "x0": 141,
+            "y0": 54,
+            "x1": 243,
+            "foot": 354
+          }
+        ],
+        "scale": 0.96
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-DAMON-SUITE.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "npc.s8-han.sheet.poses": {
+      "url": "art/s8-han-poses.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 150,
+            "y0": 53,
+            "x1": 234,
+            "foot": 354
+          },
+          {
+            "x0": 138,
+            "y0": 53,
+            "x1": 246,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 53,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 54,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 120,
+            "y0": 98,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 55,
+            "x1": 234,
+            "foot": 354
+          }
+        ],
+        "scale": 0.953
+      },
+      "provenance": {
+        "source": "npcs/NPC-S8-HAN-POSES.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "npc.tomas-exposed.sheet": {
@@ -122075,6 +123005,399 @@
         "tool": "Google Flow"
       }
     },
+    "story.stage8.brief": {
+      "url": "art/shell/s8-brief.webp",
+      "provenance": {
+        "source": "story/stage8/S8-BRIEF-staging-canopy-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.credits": {
+      "url": "art/shell/s8-credits.webp",
+      "provenance": {
+        "source": "story/stage8/S8-CREDITS-river-lanterns-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i01": {
+      "url": "art/shell/s8-i01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I01-everyone-safe-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i02": {
+      "url": "art/shell/s8-i02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I02-slower-route-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i03": {
+      "url": "art/shell/s8-i03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I03-full-account-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i04": {
+      "url": "art/shell/s8-i04.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I04-reconstructed-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i05": {
+      "url": "art/shell/s8-i05.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I05-care-continues-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i06": {
+      "url": "art/shell/s8-i06.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I06-every-victim-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.i07": {
+      "url": "art/shell/s8-i07.webp",
+      "provenance": {
+        "source": "story/stage8/S8-I07-without-ruin-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo01": {
+      "url": "art/shell/s8-lo01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO01-rhea-stand-down-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo01-end": {
+      "url": "art/shell/s8-lo01-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO01-rhea-stand-down-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo02": {
+      "url": "art/shell/s8-lo02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO02-han-custody-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo02-end": {
+      "url": "art/shell/s8-lo02-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO02-han-custody-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo03": {
+      "url": "art/shell/s8-lo03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO03-archives-secured-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo03-end": {
+      "url": "art/shell/s8-lo03-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO03-archives-secured-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo04": {
+      "url": "art/shell/s8-lo04.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO04-independent-administration-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.lo04-end": {
+      "url": "art/shell/s8-lo04-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-LO04-independent-administration-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.menu-bg": {
+      "url": "art/shell/menu-bg-s8.webp",
+      "provenance": {
+        "source": "story/stage8/S8-F01-atrium-first-light-title-loop-start-v1.png",
+        "tool": "Google Flow",
+        "edits": "the S8-F01 start still as the Stage 8 menu picture until the KEYART-S8 key art (M40f)"
+      }
+    },
+    "story.stage8.mp01": {
+      "url": "art/shell/s8-mp01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP01-evidence-safe-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp01-end": {
+      "url": "art/shell/s8-mp01-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP01-evidence-safe-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp02": {
+      "url": "art/shell/s8-mp02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP02-lawful-order-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp02-end": {
+      "url": "art/shell/s8-mp02-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP02-lawful-order-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp03": {
+      "url": "art/shell/s8-mp03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP03-ordinary-morning-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp03-end": {
+      "url": "art/shell/s8-mp03-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP03-ordinary-morning-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp04": {
+      "url": "art/shell/s8-mp04.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP04-council-approach-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp04-end": {
+      "url": "art/shell/s8-mp04-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP04-council-approach-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp05": {
+      "url": "art/shell/s8-mp05.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP05-lockdown-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.mp05-end": {
+      "url": "art/shell/s8-mp05-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-MP05-lockdown-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb01": {
+      "url": "art/shell/s8-pb01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB01-proceedings-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb01-end": {
+      "url": "art/shell/s8-pb01-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB01-proceedings-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb02": {
+      "url": "art/shell/s8-pb02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB02-restitution-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb02-end": {
+      "url": "art/shell/s8-pb02-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB02-restitution-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb03": {
+      "url": "art/shell/s8-pb03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB03-forum-works-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb03-end": {
+      "url": "art/shell/s8-pb03-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB03-forum-works-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb04": {
+      "url": "art/shell/s8-pb04.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB04-invitation-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb04-end": {
+      "url": "art/shell/s8-pb04-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB04-invitation-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb05a": {
+      "url": "art/shell/s8-pb05a.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB05A-meet-now-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb05b": {
+      "url": "art/shell/s8-pb05b.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB05B-meet-later-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb05c": {
+      "url": "art/shell/s8-pb05c.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB05C-not-yet-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb06": {
+      "url": "art/shell/s8-pb06.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB06-no-collective-punishment-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb06-end": {
+      "url": "art/shell/s8-pb06-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB06-no-collective-punishment-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb07": {
+      "url": "art/shell/s8-pb07.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB07-wayfarer-road-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb07-end": {
+      "url": "art/shell/s8-pb07-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB07-wayfarer-road-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb08": {
+      "url": "art/shell/s8-pb08.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB08-festival-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb08-end": {
+      "url": "art/shell/s8-pb08-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB08-festival-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb09": {
+      "url": "art/shell/s8-pb09.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB09-training-yard-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb09-end": {
+      "url": "art/shell/s8-pb09-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB09-training-yard-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb10": {
+      "url": "art/shell/s8-pb10.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB10-bridge-sunrise-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.pb10-end": {
+      "url": "art/shell/s8-pb10-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-PB10-bridge-sunrise-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv01": {
+      "url": "art/shell/s8-rv01.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV01-evacuation-review-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv01-end": {
+      "url": "art/shell/s8-rv01-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV01-evacuation-review-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv02": {
+      "url": "art/shell/s8-rv02.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV02-archive-review-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv02-end": {
+      "url": "art/shell/s8-rv02-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV02-archive-review-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv03": {
+      "url": "art/shell/s8-rv03.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV03-damon-custody-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.rv03-end": {
+      "url": "art/shell/s8-rv03-end.webp",
+      "provenance": {
+        "source": "story/stage8/S8-RV03-damon-custody-end-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.title-loop": {
+      "url": "art/shell/s8-title-loop.webp",
+      "provenance": {
+        "source": "story/stage8/S8-F01-atrium-first-light-title-loop-start-v1.png",
+        "tool": "Google Flow"
+      }
+    },
     "story.storm.a-secure": {
       "url": "art/shell/sq-a-secure.webp",
       "provenance": {
@@ -122353,6 +123676,38 @@
       "provenance": {
         "source": "story/vanishingsurvey/VS-LP03-route-trace-end-v1.png",
         "tool": "Google Flow"
+      }
+    },
+    "ui.s8.choice.invitation": {
+      "url": "art/shell/s8-choice-invitation.webp",
+      "provenance": {
+        "source": "ui/UI-S8-CHOICE.png",
+        "tool": "Google Flow",
+        "edits": "card 1 of the 2 x 2 sheet cut to its alpha box, defringe pass (0 light rim px recoloured), 384 px wide"
+      }
+    },
+    "ui.s8.choice.meet-later": {
+      "url": "art/shell/s8-choice-meet-later.webp",
+      "provenance": {
+        "source": "ui/UI-S8-CHOICE.png",
+        "tool": "Google Flow",
+        "edits": "card 3 of the 2 x 2 sheet cut to its alpha box, defringe pass (0 light rim px recoloured), 384 px wide"
+      }
+    },
+    "ui.s8.choice.meet-now": {
+      "url": "art/shell/s8-choice-meet-now.webp",
+      "provenance": {
+        "source": "ui/UI-S8-CHOICE.png",
+        "tool": "Google Flow",
+        "edits": "card 2 of the 2 x 2 sheet cut to its alpha box, defringe pass (0 light rim px recoloured), 384 px wide"
+      }
+    },
+    "ui.s8.choice.not-yet": {
+      "url": "art/shell/s8-choice-not-yet.webp",
+      "provenance": {
+        "source": "ui/UI-S8-CHOICE.png",
+        "tool": "Google Flow",
+        "edits": "card 4 of the 2 x 2 sheet cut to its alpha box, defringe pass (0 light rim px recoloured), 384 px wide"
       }
     },
     "vehicle.mr-bikes": {

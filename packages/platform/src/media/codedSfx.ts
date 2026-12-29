@@ -17,6 +17,7 @@ import { STAGE6_RECIPES } from './stage6sfx.ts';
 import { VANISHING_SURVEY_RECIPES } from './vanishingsurveysfx.ts';
 import { ROAD_BETWEEN_RECIPES } from './roadbetweensfx.ts';
 import { STAGE7_RECIPES } from './stage7sfx.ts';
+import { STAGE8_RECIPES } from './stage8sfx.ts';
 
 export { SFX_RATE, SFX3_RATE, type SfxDef, type SfxGroup } from './sfxKit.ts';
 
@@ -46,6 +47,8 @@ export const SFX_GROUPS: readonly { group: SfxGroup; stage: 0 | 1 | 2 | 3 | 5; l
     { group: 'roadbetween', stage: 0, label: 'Road Between' },
     // M39a: labelled like a package group until the stage is playable (M39e).
     { group: 'stage7', stage: 0, label: 'Stage 7' },
+    // M40a: labelled like a package group until the stage is playable (M40f).
+    { group: 'stage8', stage: 0, label: 'Stage 8' },
   ];
 
 const def = ({ id, group, category, ms, use }: Recipe): SfxDef => ({
@@ -68,6 +71,7 @@ export const CODED_SFX: readonly SfxDef[] = [
   ...VANISHING_SURVEY_RECIPES,
   ...ROAD_BETWEEN_RECIPES,
   ...STAGE7_RECIPES,
+  ...STAGE8_RECIPES,
 ].map(def);
 /** The Stage 3 sounds. */
 export const STAGE3_SFX: readonly SfxDef[] = STAGE3_RECIPES.map(def);
@@ -89,6 +93,8 @@ export const VANISHING_SURVEY_SFX: readonly SfxDef[] = VANISHING_SURVEY_RECIPES.
 export const ROAD_BETWEEN_SFX: readonly SfxDef[] = ROAD_BETWEEN_RECIPES.map(def);
 /** M39a: the Stage 7 sounds. */
 export const STAGE7_SFX: readonly SfxDef[] = STAGE7_RECIPES.map(def);
+/** M40a: the Stage 8 sounds. */
+export const STAGE8_SFX: readonly SfxDef[] = STAGE8_RECIPES.map(def);
 
 const BY_ID = new Map(
   [
@@ -102,6 +108,7 @@ const BY_ID = new Map(
     ...VANISHING_SURVEY_RECIPES,
     ...ROAD_BETWEEN_RECIPES,
     ...STAGE7_RECIPES,
+    ...STAGE8_RECIPES,
   ].map((r) => [r.id, r]),
 );
 

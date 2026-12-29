@@ -317,6 +317,48 @@ export function synthAmbience(ctx: BaseAudioContext, id: string): AudioBuffer {
     } else if (kind === 'archive') {
       // M39a: the branch archive at night: a hushed room tone and a far ventilation sigh.
       v = 0.1 * lp2 * (0.85 + 0.15 * cyc(1)) + 0.008 * Math.sin(2 * Math.PI * 55 * t);
+    } else if (kind === 'riverside') {
+      // M40a: the staging promenade on a bright spring morning: the river's wash, a light wind
+      // and a far bird now and then.
+      v = 0.16 * lp * (0.85 + 0.15 * cyc(2)) + 0.05 * (n - lp) * (0.6 + 0.4 * cyc(5));
+      const bird = (t * 0.6) % 1;
+      v += 0.01 * (bird < 0.06 ? 1 : 0) * Math.sin(2 * Math.PI * (3200 + 600 * cyc(9)) * t);
+    } else if (kind === 'atrium-light') {
+      // M40a: the Public Atrium: a tall bright room tone, soft air and a quiet wordless murmur.
+      v = 0.12 * lp2 * (0.9 + 0.1 * cyc(1)) + 0.1 * lp * (0.75 + 0.25 * cyc(4));
+      v += 0.006 * Math.sin(2 * Math.PI * 320 * t) * (0.5 + 0.5 * cyc(3));
+    } else if (kind === 'care-hush') {
+      // M40a: the care wing: a hushed room, a slow monitor tone and soft steps on vinyl.
+      v = 0.08 * lp2 * (0.85 + 0.15 * cyc(1));
+      const beep = (t * 0.5) % 1;
+      v += 0.008 * (beep < 0.05 ? 1 : 0) * Math.sin(2 * Math.PI * 1320 * t);
+      const step = (t * 1.2) % 1;
+      v += 0.01 * Math.exp(-step * 60) * Math.sin(2 * Math.PI * 500 * t);
+    } else if (kind === 'data-spine') {
+      // M40a: the Logistics and Data-Control Spine: server fans, a steady hum and relay ticks.
+      v =
+        0.12 * (n - lp) * 0.3 * (0.9 + 0.1 * cyc(2)) +
+        0.018 * Math.sin(2 * Math.PI * 120 * t) +
+        0.008 * Math.sin(2 * Math.PI * 240 * t);
+      const tick = (t * 3.3) % 1;
+      v += 0.012 * Math.exp(-tick * 120) * Math.sin(2 * Math.PI * 2800 * t);
+    } else if (kind === 'ops-yard') {
+      // M40a: the Operations Yard in the afternoon: idling engines, wind and a far reversing tone.
+      v = 0.2 * lp2 * (0.8 + 0.2 * cyc(3)) + 0.03 * Math.sin(2 * Math.PI * 55 * t);
+      v += 0.06 * (n - lp) * (0.5 + 0.5 * cyc(6));
+      const rev = (t * 0.9) % 1;
+      v += 0.006 * (rev < 0.3 ? 1 : 0) * Math.sin(2 * Math.PI * 980 * t);
+    } else if (kind === 'hub-hall') {
+      // M40a: the Transport Hub at dusk: a wide hall, distant rolling wheels and a soft chime.
+      v = 0.16 * lp * (0.8 + 0.2 * cyc(2)) + 0.1 * lp2 * (0.85 + 0.15 * cyc(4));
+      const chime = (t * 0.25) % 1;
+      v += 0.01 * Math.exp(-chime * 8) * Math.sin(2 * Math.PI * 784 * t);
+    } else if (kind === 'command-floor') {
+      // M40a: the Steering Command Complex in the evening: a low ventilation drone and screens' hum.
+      v =
+        0.12 * lp2 * (0.9 + 0.1 * cyc(1)) +
+        0.016 * Math.sin(2 * Math.PI * 82 * t) +
+        0.006 * Math.sin(2 * Math.PI * 7400 * t) * (0.5 + 0.5 * cyc(2));
     } else if (kind === 'night-yard') {
       const chirp = (t * 3) % 1;
       v += 0.015 * (chirp < 0.08 ? 1 : 0) * Math.sin(2 * Math.PI * 4200 * t);

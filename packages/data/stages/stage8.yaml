@@ -1,0 +1,66 @@
+# Stage 8 · Fight for Peace (Stage 8 spec 1.1 with the §27 production decisions; plan
+# docs/superpowers/plans/2026-12-29-m40a-stage8-frame.md, decision 1). M40a starts the file with the
+# frame only: the roster and the grade's categories. It has no beats and is `planned`, so the stage
+# select shows it and cannot launch it; M40f adds the seven links and eleven encounters
+# (`encounters/stage8.yaml`) and makes it available.
+#
+# The stage's record and the grade's numbers are packages/data/missions/intervention.yaml (the
+# Intervention record, M40a); M40f measures these categories on it. A stage with no arenas changes
+# no arena index (review 34 check 14). Every number is a Combat Lab candidate.
+id: stage8
+name: 'Fight for Peace'
+status: planned
+# §4, §27.1: the four village heroes and Kael Rell (5 solo heroes, 10 pairs). While the stage is
+# planned no picker reads this list.
+roster: [mountain, river, wind, fire, kael]
+continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
+rules:
+  reviveFrames: 120
+  revivePercent: 40
+  rejoinPercent: 30
+  continuePercent: 100
+  reachX: 150
+  reachZ: 70
+  workerFrames: 45
+  clueFrames: 40
+  evidenceFrames: 60
+  pickupReachX: 70
+  pickupReachZ: 45
+  defeatHold: 120
+  transition: 40
+  exitMargin: 200
+# Active time in seconds (§3: first clear 58–68 minutes, replay 40–50); the grade reads
+# INTERVENTION.grade.timePar, the same values.
+timePar: [3000, 3480, 4080]
+# §18, §27.7 on the shared M25 grade: Civilian Protection and Evacuation 25, Archive Preservation and
+# Restitution 25, Leadership Apprehension and Custody 20, Combat and Nonlethal Mastery 15, Property
+# and Operational Discipline 10, Resource and Active-Time Efficiency 5; S 90, A 75, B 60. The caps
+# are the record's. Cheat-Assisted and Party Changed runs and an invalid clear get no grade; a
+# Continued run is ranked (§27.7).
+grade:
+  categories:
+    - { id: civilian, measure: civilian, weight: 25 }
+    - { id: archive, measure: archive, weight: 25 }
+    - { id: apprehension, measure: apprehension, weight: 20 }
+    - { id: combat, measure: combat, weight: 15 }
+    - { id: property, measure: property, weight: 10 }
+    - { id: efficiency, measure: efficiency, weight: 5 }
+  ranks: { S: 90, A: 75, B: 60 }
+  cheat: none
+# The shown run score's parts (candidates; M40f settles them with the route and adds Rhea's
+# wearable breaks, spec §14: rewarded, never required).
+score:
+  surrendered: 150
+  defeated: 100
+  fled: 50
+  worker: 600
+  clue: 300
+  evidence: 1500
+  comboHit: 40
+  timeBonus: 3
+  continuePenalty: 1000
+  branch: 2500
+  resolve: 1500
+  forced: 800
+  difficulty: [80, 100, 125, 150, 175]
+beats: []

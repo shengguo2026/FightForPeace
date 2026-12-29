@@ -1,0 +1,10 @@
+batonint-idle
+cmdanchor-idle
+cmdstriker-idle
+formguard-idle
+rhea-idle
+s8-damon-suite
+s8-han-poses
+shieldctl-idle
+sysjammer-idle
+vectorlt-idle

@@ -1,0 +1,169 @@
+# M40a · Stage 8 Fight for Peace: the stage's Intervention record (the two cohorts, the three archive
+# tokens, the Custody Incident Ledger, the Yard seals and the Hub gates, the four property ledgers,
+# Wenshou's six allocations, the branches, the leaders' custody and Rhea's attempt facts) and the
+# 100-point grade as data (spec docs/superpowers/specs/2026-11-03-fight-for-peace-stage-8-
+# specification.md §3–§19 and §27; builder review 34 checks 3–11, readings a to c; plan
+# docs/superpowers/plans/2026-12-29-m40a-stage8-frame.md decisions 2 and 3).
+#
+# The ladders are code (packages/sim/src/objectives/intervention.ts); this file names what the code
+# may not decide on its own: the ids, who may write each change, and every number of the grade.
+# Every number is a Combat Lab candidate. Kit ids of the Compact force are the review 33 H8-7 ids;
+# M40b to M40e may narrow a list when the kits exist, never widen it to another stage's kit.
+#
+# Ids are stable (spec §27.4) and their order is encoded in the run record (M40f): append only.
+
+# The seven links in route order (spec §3).
+links: [staging, atrium, services, spine, yard, hub, command]
+
+# The two mandatory cohorts (spec §5, §6), each with its once-only hostile actions: the three
+# route-control pylons of Hold the Public Atrium; Isolation Lock and Emergency Re-seal of Protect the
+# Support Corridor. The first completed action gives Delayed, the second Emergency Assisted.
+cohorts:
+  - { id: cohort.public, actions: [pylon-1, pylon-2, pylon-3] }
+  - { id: cohort.employee, actions: [isolation-lock, emergency-re-seal] }
+
+# The three archive degradation tokens (spec §7), each with the kits that may spend it. Damon can
+# affect only the Transmission Index.
+tokens:
+  - { id: archive.physical-record, sources: [formguard, sysjammer] }
+  - { id: archive.backup-set, sources: [sysjammer] }
+  - { id: archive.transmission-index, sources: [sysjammer, damon] }
+
+# The Custody Incident Ledger (spec §18): three once-only entries, each by its own leader.
+custody:
+  - { id: damon-key-transfer, source: damon }
+  - { id: han-record-1, source: han }
+  - { id: han-record-2, source: han }
+
+# The two route seals of Open the Transport Route (spec §8): 0 completed Route Secured, 1 Route
+# Disrupted, 2 Route Forced.
+seals: [seal.stage8.route-1, seal.stage8.route-2]
+
+# The three Pressure Gates of Cut Off the Withdrawal (spec §9), in route order.
+gates:
+  [gate.close-the-departure-lane, gate.disable-the-escort-relay, gate.secure-the-transfer-bridge]
+
+# The four exclusive property ledgers (spec §12).
+property:
+  [
+    property.public-services,
+    property.archive-data,
+    property.operations-transport,
+    property.command-custody,
+  ]
+
+# Wenshou's six allocations (spec §11), each with its encounter and the effects it may run.
+robot:
+  - {
+      id: robot.stage8.atrium,
+      encounter: hold-the-public-atrium,
+      effects: [cover, interference, guidance, relay],
+    }
+  - {
+      id: robot.stage8.corridor,
+      encounter: protect-the-support-corridor,
+      effects: [cover, interference, guidance, relay],
+    }
+  - {
+      id: robot.stage8.spine,
+      encounter: hold-the-data-spine,
+      effects: [cover, interference, guidance, relay],
+    }
+  - {
+      id: robot.stage8.yard,
+      encounter: break-the-command-line,
+      effects: [cover, interference, guidance, relay],
+    }
+  - {
+      id: robot.stage8.command,
+      encounter: secure-the-command-floor,
+      effects: [cover, interference, guidance, relay],
+    }
+  # Spec §11: Rhea permits Cover and Relay only; one allocation spans all three phases.
+  - { id: robot.stage8.rhea, encounter: rhea-calder, effects: [cover, relay] }
+
+# The two optional branches (spec §15), each with its authored steps after Accepted; the last step is
+# Rejoined.
+branches:
+  - id: branch.stage8.care-must-continue
+    steps: [access, cleared, care-zones, evacuation, rejoined]
+  - id: branch.stage8.accounts-for-every-victim
+    steps: [dual-authorization, cleared, victim-index, asset-records, custody, rejoined]
+
+# The three leaders in custody order (spec §7, §10): Damon, then Rhea, then Han.
+leaders: [damon, rhea, han]
+
+# Rhea's three wearables (spec §14) and the three designated answers of Every Vector Answered (§19).
+wearables: [command-bracer, shoulder-deflector, leg-stabilizer]
+answers: [cross-axis-palm, directive-arc, final-vector-strike]
+
+# Who may write each change (review 34 reading a). `hero` is a player action, `canon` the stage itself
+# (a handoff, a phase change, a link ending), the Compact force, Rhea, Damon and Han by their kit ids.
+authority:
+  routes-open: [hero]
+  evacuate: [hero, canon]
+  council-safe: [canon]
+  cohort-action: [formguard, batonint, sysjammer]
+  token-spend: [formguard, sysjammer, damon]
+  custody-entry: [damon, han]
+  suite-seal: [damon]
+  seal: [formguard, batonint, shieldctl, sysjammer, vectorlt, cmdanchor, cmdstriker]
+  gate: [hero]
+  property: [hero]
+  robot-request: [hero]
+  robot-disrupt: [formguard, batonint, shieldctl, sysjammer, vectorlt, cmdanchor, cmdstriker, rhea]
+  robot-activate: [canon]
+  robot-end: [canon]
+  robot-suppress: [sysjammer, rhea]
+  branch-step: [hero, canon]
+  branch-skip: [hero]
+  capture: [hero, canon]
+  wearable-break: [hero]
+  baton-removed: [canon]
+  answer: [hero]
+  disarm: [rhea]
+  custody: [hero]
+  fled: [canon]
+
+grade:
+  # Rank thresholds on the 100-point total: S, A, B (below B is C).
+  ranks: [90, 75, 60]
+  # Spec §18: six categories and their weights.
+  categories:
+    - { id: civilian, weight: 25 }
+    - { id: archive, weight: 25 }
+    - { id: apprehension, weight: 20 }
+    - { id: combat, weight: 15 }
+    - { id: property, weight: 10 }
+    - { id: efficiency, weight: 5 }
+  # Civilians 25: each mandatory cohort by condition (Secure, Delayed, Emergency Assisted); 1 when
+  # both are Secure. 2 x 12 + 1 = 25.
+  cohort: [12, 8, 4]
+  allSecure: 1
+  # Archive 25: by condition (Complete, Reconstructed, Essential Set).
+  archive: [25, 17, 9]
+  # Leadership 20: minus `entry` per Custody Incident Ledger entry, never below `floor` (spec §18).
+  custody: { base: 20, entry: 2, floor: 14 }
+  # Combat 15: ordinary hostiles in custody 8 minus `fled` per member who fled (never below 0);
+  # mastery 7 from the run's combat share (M40f measures it on the route).
+  combat: { custody: 8, fled: 2, mastery: 7 }
+  # Property 10: each ledger's share (Protected, Disturbed, Damaged), averaged.
+  property: [100, 50, 0]
+  propertyBands: { disturbed: 1, damaged: 3 }
+  # Efficiency 5: active-time par in seconds (spec §3: 58-68 min first clear, 40-50 min replay);
+  # shares 100, 75, 50, else 25; minus `incident` points per repeated token incident and per
+  # completed suite sealing (spec §7, §18: efficiency only).
+  timePar: [3000, 3480, 4080]
+  incident: 1
+  # Caps (spec §18): order-independent, each with its own cause. `custody` is the S rule's clean
+  # custody as a cap at A; the others are both §18's caps and the rest of the S rule.
+  caps:
+    - { id: delayed, fact: delayed, min: 1, rank: A }
+    - { id: assisted, fact: assisted, min: 1, rank: B }
+    - { id: reconstructed, fact: tokens, min: 1, rank: A }
+    - { id: essential, fact: tokens, min: 2, rank: B }
+    - { id: damaged, fact: damaged, min: 1, rank: A }
+    - { id: damaged-two, fact: damaged, min: 2, rank: B }
+    - { id: custody, fact: custody, min: 1, rank: A }
+  # Each completed branch adds leaderboard points after the rank (it never gates S).
+  branchPoints: 5

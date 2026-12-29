@@ -2703,6 +2703,251 @@ export function loadHiddenLedger(source: string, file = 'hiddenledger.yaml'): un
   };
 }
 
+/** M40a (Stage 8 spec §3–§19, §27; review 34 reading a): the Intervention record changes. */
+export const PK_CHANGES = [
+  'routes-open',
+  'evacuate',
+  'council-safe',
+  'cohort-action',
+  'token-spend',
+  'custody-entry',
+  'suite-seal',
+  'seal',
+  'gate',
+  'property',
+  'robot-request',
+  'robot-disrupt',
+  'robot-activate',
+  'robot-end',
+  'robot-suppress',
+  'branch-step',
+  'branch-skip',
+  'capture',
+  'wearable-break',
+  'baton-removed',
+  'answer',
+  'disarm',
+  'custody',
+  'fled',
+] as const;
+const PkKit = T.String({ pattern: '^[a-z]+$' });
+export const InterventionSchema = T.Object(
+  {
+    links: T.Array(HlSlug, { minItems: 7, maxItems: 7 }),
+    cohorts: T.Array(
+      T.Object(
+        { id: HlId, actions: T.Array(HlSlug, { minItems: 2, maxItems: 4 }) },
+        { additionalProperties: false },
+      ),
+      { minItems: 2, maxItems: 2 },
+    ),
+    tokens: T.Array(
+      T.Object(
+        { id: HlId, sources: T.Array(PkKit, { minItems: 1, maxItems: 4 }) },
+        { additionalProperties: false },
+      ),
+      { minItems: 3, maxItems: 3 },
+    ),
+    custody: T.Array(T.Object({ id: HlSlug, source: PkKit }, { additionalProperties: false }), {
+      minItems: 3,
+      maxItems: 3,
+    }),
+    seals: T.Array(HlId, { minItems: 2, maxItems: 2 }),
+    gates: T.Array(HlId, { minItems: 3, maxItems: 3 }),
+    property: T.Array(HlId, { minItems: 4, maxItems: 4 }),
+    robot: T.Array(
+      T.Object(
+        {
+          id: HlId,
+          encounter: HlSlug,
+          effects: T.Array(
+            T.Union(['cover', 'interference', 'guidance', 'relay'].map((x) => T.Literal(x))),
+            { minItems: 1, maxItems: 4 },
+          ),
+        },
+        { additionalProperties: false },
+      ),
+      { minItems: 6, maxItems: 6 },
+    ),
+    branches: T.Array(
+      T.Object(
+        { id: HlId, steps: T.Array(HlSlug, { minItems: 2, maxItems: 8 }) },
+        { additionalProperties: false },
+      ),
+      { minItems: 2, maxItems: 2 },
+    ),
+    leaders: T.Array(PkKit, { minItems: 3, maxItems: 3 }),
+    wearables: T.Array(HlSlug, { minItems: 3, maxItems: 3 }),
+    answers: T.Array(HlSlug, { minItems: 3, maxItems: 3 }),
+    authority: T.Record(T.String(), T.Array(PkKit, { minItems: 1, maxItems: 10 })),
+    grade: T.Object(
+      {
+        ranks: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        categories: T.Array(
+          T.Object(
+            {
+              id: T.Union(
+                ['civilian', 'archive', 'apprehension', 'combat', 'property', 'efficiency'].map(
+                  (x) => T.Literal(x),
+                ),
+              ),
+              weight: T.Integer({ minimum: 1, maximum: 100 }),
+            },
+            { additionalProperties: false },
+          ),
+          { minItems: 6, maxItems: 6 },
+        ),
+        cohort: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        allSecure: T.Integer({ minimum: 0 }),
+        archive: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        custody: T.Object(
+          {
+            base: T.Integer({ minimum: 1 }),
+            entry: T.Integer({ minimum: 0 }),
+            floor: T.Integer({ minimum: 0 }),
+          },
+          { additionalProperties: false },
+        ),
+        combat: T.Object(
+          {
+            custody: T.Integer({ minimum: 0 }),
+            fled: T.Integer({ minimum: 0 }),
+            mastery: T.Integer({ minimum: 0 }),
+          },
+          { additionalProperties: false },
+        ),
+        property: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        propertyBands: T.Object(
+          { disturbed: T.Integer({ minimum: 1 }), damaged: T.Integer({ minimum: 2 }) },
+          { additionalProperties: false },
+        ),
+        timePar: T.Tuple([T.Integer(), T.Integer(), T.Integer()]),
+        incident: T.Integer({ minimum: 0 }),
+        caps: T.Array(
+          T.Object(
+            {
+              id: T.String({ pattern: '^[a-z]+(-[a-z]+)*$' }),
+              fact: T.Union(
+                ['delayed', 'assisted', 'tokens', 'damaged', 'custody'].map((x) => T.Literal(x)),
+              ),
+              min: T.Integer({ minimum: 1 }),
+              rank: MedRank,
+            },
+            { additionalProperties: false },
+          ),
+        ),
+        branchPoints: T.Integer({ minimum: 0 }),
+      },
+      { additionalProperties: false },
+    ),
+  },
+  { additionalProperties: false },
+);
+
+/**
+ * M40a: validates intervention.yaml: the seven links in route order; unique cohorts, actions,
+ * tokens, custody entries, seals, gates, property ledgers, robot allocations, branches, leaders,
+ * wearables and answers; Damon may spend only the Transmission Index (the last token) and each
+ * custody entry names Damon or Han; the leaders come in custody order (Damon, Rhea, Han); the Rhea
+ * allocation (the last) runs Cover and Relay only; every branch ends on `rejoined`; every record
+ * change has an authority list, only known changes are listed and each token or entry source is on
+ * its change's list; the weights make 100; every point ladder falls with condition and the full
+ * points make each category's weight; the custody floor lies below its base; the thresholds fall
+ * S > A > B and the time par rises.
+ */
+export function loadIntervention(source: string, file = 'intervention.yaml'): unknown {
+  const d = validate(InterventionSchema, source, file) as Static<typeof InterventionSchema>;
+  const problems: string[] = [];
+  const route = 'staging,atrium,services,spine,yard,hub,command';
+  if (d.links.join(',') !== route) problems.push(`links: ${route.replaceAll(',', ', ')}`);
+  if (d.cohorts.map((c) => c.id).join(',') !== 'cohort.public,cohort.employee')
+    problems.push('cohorts: cohort.public, cohort.employee (spec §27.4)');
+  for (const [name, list] of [
+    ['cohorts', d.cohorts.map((c) => c.id)],
+    ['actions', d.cohorts.flatMap((c) => c.actions)],
+    ['tokens', d.tokens.map((t) => t.id)],
+    ['custody', d.custody.map((c) => c.id)],
+    ['seals', d.seals],
+    ['gates', d.gates],
+    ['property', d.property],
+    ['robot', d.robot.map((r) => r.id)],
+    ['branches', d.branches.map((b) => b.id)],
+    ['leaders', d.leaders],
+    ['wearables', d.wearables],
+    ['answers', d.answers],
+  ] as const)
+    if (new Set(list).size !== list.length) problems.push(`${name}: ids repeat`);
+  if (d.leaders.join(',') !== 'damon,rhea,han')
+    problems.push('leaders: damon, rhea, han (custody order, spec §7, §10)');
+  d.tokens.forEach((t, i) => {
+    if (i < d.tokens.length - 1 && t.sources.includes('damon'))
+      problems.push(`${t.id}: Damon can affect only the Transmission Index (spec §7)`);
+  });
+  if (d.tokens.at(-1)!.id !== 'archive.transmission-index')
+    problems.push('tokens: the Transmission Index is the last token');
+  for (const c of d.custody)
+    if (c.source !== 'damon' && c.source !== 'han')
+      problems.push(`${c.id}: a custody entry is Damon's or Han's (spec §18)`);
+  const rhea = d.robot.at(-1)!;
+  if (rhea.encounter !== 'rhea-calder' || rhea.effects.join(',') !== 'cover,relay')
+    problems.push('robot: the last allocation is Rhea Calder with Cover and Relay only (spec §11)');
+  for (const b of d.branches)
+    if (b.steps.at(-1) !== 'rejoined') problems.push(`${b.id}: the last step is rejoined`);
+  for (const k of Object.keys(d.authority))
+    if (!(PK_CHANGES as readonly string[]).includes(k))
+      problems.push(`authority: unknown record change "${k}"`);
+  for (const k of PK_CHANGES) if (!d.authority[k]) problems.push(`authority: "${k}" has no list`);
+  for (const t of d.tokens)
+    for (const s of t.sources)
+      if (!(d.authority['token-spend'] ?? []).includes(s))
+        problems.push(`${t.id}: "${s}" is not on the token-spend list`);
+  for (const c of d.custody)
+    if (!(d.authority['custody-entry'] ?? []).includes(c.source))
+      problems.push(`${c.id}: "${c.source}" is not on the custody-entry list`);
+  const g = d.grade;
+  const w = (id: string) => g.categories.find((c) => c.id === id)?.weight ?? 0;
+  const falls = (x: readonly number[]) => x[0]! > x[1]! && x[1]! > x[2]! && x[2]! >= 0;
+  if (g.categories.reduce((n, c) => n + c.weight, 0) !== 100)
+    problems.push('grade: weights make 100');
+  if (new Set(g.categories.map((c) => c.id)).size !== 6) problems.push('grade: categories repeat');
+  if (!falls(g.cohort)) problems.push('grade.cohort: Secure > Delayed > Emergency Assisted');
+  if (!falls(g.archive)) problems.push('grade.archive: Complete > Reconstructed > Essential Set');
+  if (!falls(g.property) || g.property[0] !== 100)
+    problems.push('grade.property: 100 > Disturbed > Damaged');
+  if (g.cohort[0] * d.cohorts.length + g.allSecure !== w('civilian'))
+    problems.push('grade: both cohorts Secure make the civilian weight');
+  if (g.archive[0] !== w('archive'))
+    problems.push('grade: a Complete archive makes the archive weight');
+  if (g.custody.base !== w('apprehension'))
+    problems.push('grade.custody: clean custody makes the apprehension weight');
+  if (g.custody.floor >= g.custody.base) problems.push('grade.custody: floor below base');
+  if (g.combat.custody + g.combat.mastery !== w('combat'))
+    problems.push('grade.combat: custody and mastery make the combat weight');
+  if (!(g.ranks[0] > g.ranks[1] && g.ranks[1] > g.ranks[2]))
+    problems.push('grade.ranks: S > A > B');
+  if (!(g.timePar[0] < g.timePar[1] && g.timePar[1] < g.timePar[2]))
+    problems.push('grade.timePar rises');
+  if (g.propertyBands.damaged <= g.propertyBands.disturbed)
+    problems.push('grade.propertyBands: damaged after disturbed');
+  if (problems.length > 0) throw new HeroDataError(problems.map((p) => `${file}: ${p}`).join('\n'));
+  return {
+    links: [...d.links],
+    cohorts: d.cohorts.map((c) => ({ id: c.id, actions: [...c.actions] })),
+    tokens: d.tokens.map((t) => ({ id: t.id, sources: [...t.sources] })),
+    custody: d.custody.map((c) => ({ id: c.id, source: c.source })),
+    seals: [...d.seals],
+    gates: [...d.gates],
+    property: [...d.property],
+    robot: d.robot.map((r) => ({ id: r.id, encounter: r.encounter, effects: [...r.effects] })),
+    branches: d.branches.map((b) => ({ id: b.id, steps: [...b.steps] })),
+    leaders: [...d.leaders],
+    wearables: [...d.wearables],
+    answers: [...d.answers],
+    authority: Object.fromEntries(PK_CHANGES.map((k) => [k, [...d.authority[k]!]])),
+    grade: structuredClone(g),
+  };
+}
+
 /**
  * M37a: validates vanishingsurvey.yaml (review 28 check 3, the manifest proof): five links in
  * route order with exits only between links (never from the Depot or the Station) and the Bay
@@ -4683,6 +4928,10 @@ export const StageSchema = T.Object(
                 T.Literal('evidence'),
                 T.Literal('witnesses'),
                 T.Literal('property'),
+                // M40a (Stage 8 §18, §27.7): Archive Preservation and Restitution (Civilian,
+                // Apprehension, Combat, Property and Efficiency as above). M40f measures them on
+                // the Intervention record.
+                T.Literal('archive'),
               ]),
               weight: T.Integer({ minimum: 1, maximum: 100 }),
               allowance: T.Optional(T.Integer({ minimum: 1, maximum: 9 })),
@@ -8683,6 +8932,7 @@ const MEDICINE_FILE = fileURLToPath(new URL('../missions/medicineroad.yaml', imp
 const SURVEY_FILE = fileURLToPath(new URL('../missions/vanishingsurvey.yaml', import.meta.url));
 const ROAD_FILE = fileURLToPath(new URL('../missions/roadbetween.yaml', import.meta.url));
 const LEDGER_FILE = fileURLToPath(new URL('../missions/hiddenledger.yaml', import.meta.url));
+const INTERVENTION_FILE = fileURLToPath(new URL('../missions/intervention.yaml', import.meta.url));
 const STAGES_DIR = fileURLToPath(new URL('../stages/', import.meta.url));
 
 /** Stage files (M9), in file-name order (stage1.yaml first). */
@@ -8740,6 +8990,11 @@ export const STAGES_AFTER_M36 = ['vanishingsurvey.yaml'] as const;
  * arena of 0.39.3 keeps its index.
  */
 export const STAGES_AFTER_M39 = ['stage7.yaml'] as const;
+/**
+ * M40a (review 34 check 14): stage files loaded after Stage 7 (and, from M40b, after the M40 Lab
+ * rooms), so every arena of 0.39.4 keeps its index. The planned Stage 8 file has no arenas yet.
+ */
+export const STAGES_AFTER_M40 = ['stage8.yaml'] as const;
 
 export const FROZEN_WEAPONS = [
   'workstaff.yaml',
@@ -9090,6 +9345,7 @@ export function generate(
   surveyFile: string | null = encounters === ENCOUNTERS_DIR ? SURVEY_FILE : null,
   roadFile: string | null = encounters === ENCOUNTERS_DIR ? ROAD_FILE : null,
   ledgerFile: string | null = encounters === ENCOUNTERS_DIR ? LEDGER_FILE : null,
+  interventionFile: string | null = encounters === ENCOUNTERS_DIR ? INTERVENTION_FILE : null,
 ): string {
   const load = (f: string, kind: 'hero' | 'enemy') =>
     loadHero(readFileSync(f, 'utf8'), basename(f), kind);
@@ -9405,8 +9661,10 @@ export function generate(
       ),
     );
   // M39e: Stage 7 loads after the M39 Lab rooms (below).
-  for (const f of newest38.filter((f) => !STAGES_AFTER_M39.includes(basename(f) as never)))
-    loadLate(f);
+  const late40 = (f: string) =>
+    STAGES_AFTER_M39.includes(basename(f) as never) ||
+    STAGES_AFTER_M40.includes(basename(f) as never);
+  for (const f of newest38.filter((f) => !late40(f))) loadLate(f);
   // M39b: the M39 Lab rooms follow every arena of 0.39.0 (The Road Between's included), so
   // each earlier arena keeps its index (review 32 check 14, lesson G1).
   const lab39 = encounters ? join(encounters, 'lab-m39.yaml') : null;
@@ -9420,6 +9678,9 @@ export function generate(
       ),
     );
   for (const f of newest38.filter((f) => STAGES_AFTER_M39.includes(basename(f) as never)))
+    loadLate(f);
+  // M40a: Stage 8 loads after Stage 7 (the M40 Lab rooms will go between them, lesson G1).
+  for (const f of newest38.filter((f) => STAGES_AFTER_M40.includes(basename(f) as never)))
     loadLate(f);
   // M32: an injury names two roster heroes.
   for (const a of arenas as { id: string; injury?: { injured: string; successor: string } }[])
@@ -9564,14 +9825,18 @@ export function generate(
   const ledger = ledgerFile
     ? loadHiddenLedger(readFileSync(ledgerFile, 'utf8'), basename(ledgerFile))
     : null;
+  // M40a: Stage 8's Intervention record and grade.
+  const intervention = interventionFile
+    ? loadIntervention(readFileSync(interventionFile, 'utf8'), basename(interventionFile))
+    : null;
   return `// GENERATED by packages/data/src/generate.ts from packages/data/heroes/*.yaml,
 // packages/data/enemies/*.yaml, packages/data/weapons/*.yaml,
 // packages/data/encounters/*.yaml, packages/data/stages/*.yaml, packages/data/coop/coop.yaml,
 // packages/data/progression/progression.yaml, packages/data/mounted/mounted.yaml,
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
 // packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml,
-// packages/data/missions/vanishingsurvey.yaml, packages/data/missions/roadbetween.yaml and
-// packages/data/missions/hiddenledger.yaml.
+// packages/data/missions/vanishingsurvey.yaml, packages/data/missions/roadbetween.yaml,
+// packages/data/missions/hiddenledger.yaml and packages/data/missions/intervention.yaml.
 // Do not edit by hand:
 // change the YAML and run \`pnpm gen:heroes\`.
 import type {
@@ -9582,6 +9847,7 @@ import type {
   GreenhouseDef,
   HeroDef,
   HiddenLedgerDef,
+  InterventionDef,
   MedicineRoadDef,
   MissionsDef,
   MountedDef,
@@ -9631,6 +9897,8 @@ export const VANISHING_SURVEY_DATA: VanishingSurveyDef | null = ${JSON.stringify
 export const ROAD_BETWEEN_DATA: RoadBetweenDef | null = ${JSON.stringify(road, null, 2)};
 
 export const HIDDEN_LEDGER_DATA: HiddenLedgerDef | null = ${JSON.stringify(ledger, null, 2)};
+
+export const INTERVENTION_DATA: InterventionDef | null = ${JSON.stringify(intervention, null, 2)};
 `;
 }
 

@@ -91,7 +91,9 @@ describe('M38d the Chronicle as data', () => {
   test('rules m38d; the stage file loads after The Vanishing Survey and keeps the record', () => {
     expect(RULES_VERSION).toBe('m39e');
     // M39a: the planned Stage 7 file (no arenas) loads after it.
-    expect(STAGES.map((s) => s.id).slice(-3, -1)).toEqual(['vanishingsurvey', 'roadbetween']);
+    // M40a (lesson AQ2): by name, so the planned Stage 8 file after it never breaks it.
+    const ids = STAGES.map((s) => s.id);
+    expect(ids.indexOf('roadbetween')).toBe(ids.indexOf('vanishingsurvey') + 1);
     expect(keepsRoad(RB)).toBe(true);
     // The caravan keeps its own record, not the Medicine Road's (builder review 30 check 1).
     expect(keepsMedicine(RB)).toBe(false);

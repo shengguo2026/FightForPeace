@@ -20,6 +20,9 @@ export const S6_BRIEF = { cue: 'mus.stage6.renewal-in-motion', state: 'brief' };
 /** M39a: *Converging Testimony* behind the Stage 7 entry, and its quiet opening under the briefing. */
 export const S7_TITLE = { cue: 'mus.stage7.converging-testimony', state: 'title' };
 export const S7_BRIEF = { cue: 'mus.stage7.converging-testimony', state: 'title' };
+/** M40a: *Mandate to Protect* behind the Stage 8 entry, and its even middle under the briefing. */
+export const S8_TITLE = { cue: 'mus.stage8.mandate', state: 'title' };
+export const S8_BRIEF = { cue: 'mus.stage8.mandate', state: 'staging' };
 /** M37a: *The Missing Measure* under the Vanishing Survey case page and briefing. */
 export const VS_BRIEF = { cue: 'mus.vanishing-survey.missing-measure', state: 'brief' };
 /** M38a: *The First Contract* under the Road Between Chronicle page and briefing. */
@@ -48,6 +51,7 @@ export const STAGE_BRIEF_MUSIC: Readonly<Record<string, { cue: string; state: st
   'chronicle.road-between': RB_BRIEF,
   roadbetween: RB_BRIEF,
   stage7: S7_BRIEF,
+  stage8: S8_BRIEF,
 };
 
 /**
@@ -56,6 +60,7 @@ export const STAGE_BRIEF_MUSIC: Readonly<Record<string, { cue: string; state: st
  */
 export const STAGE_TITLE_MUSIC: Readonly<Record<string, { cue: string; state: string }>> = {
   stage7: S7_TITLE,
+  stage8: S8_TITLE,
 };
 
 /**
@@ -94,6 +99,9 @@ export function readyStill(stage: string | null, lin: boolean): string {
     // M39a: the Forward Office table at grey dawn (S7-BRIEF).
     case 'stage7':
       return 's7-brief';
+    // M40a: the staging canopy on the riverside promenade (S8-BRIEF).
+    case 'stage8':
+      return 's8-brief';
     case 'stage1':
       return 's1-intro-06';
     default:

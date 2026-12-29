@@ -1,10 +1,11 @@
 # Fight for Peace — Stage 8: Fight for Peace Specification
 
-**Version:** 1.0 approved  
-**Date:** 2026-11-03  
+**Version:** 1.1 approved (production decisions of 2026-12-20 added in §27)  
+**Date:** 2026-11-03, updated 2026-12-29  
 **Stage ID:** `story.stage8.fight_for_peace`  
 **Status:** Approved by the user on 2026-11-03 after fresh builder review and seven approved consistency clarifications  
-**Implementation planning:** Not started  
+**Production decisions:** H8-1 to H8-28 approved on 2026-12-20 (review 33) and added in §27; builder review 34 and the M40a plan written on 2026-12-29  
+**Implementation planning:** Done for M40a (§27.10); implementation starts with M40a  
 
 ## 1. Authority and title
 
@@ -261,3 +262,86 @@ Peak validation combines maximum co-op cap, two warnings, robot, fragments, gunf
 ## 26. Completion criteria
 
 Feature design is complete when this specification passes fresh builder review, every material gap is approved/logged, and the user approves the reviewed document. Implementation planning begins only after a separate explicit request.
+
+## 27. Production decisions of 2026-12-20
+
+Review 33 (`docs/review/33-stage8-production-readiness.md`) proposed twenty-eight production decisions (H8-1 to H8-28). Guo accepted all of them unchanged on 2026-12-20, together with the six sub-milestones. They are added here at the start of M40, and where they are more specific than §1–§26 they control. None of them changes the story, the canonical outcome, the seven links, the eleven encounters, the cohorts, the archive tokens, the custody ledger, the robot, Rhea or the score categories.
+
+### 27.1 Who can play and what they wear (H8-1, H8-2, H8-11)
+
+- §4 stands: the four village heroes and Kael Rell, 5 solo heroes and 10 pairs. Remix and Free Practice offer every look as before; Stage 8 adds no weapon or mount sheet, so lesson U1 asks for nothing new.
+- **§20 is read as follows (campaign decision 6).** Stage 8 is played in the Stage 3 outfit (Kael, Soren and Chen Yue in their *Traveler Protector* outfit). The "free canonical mature protective defaults" are that outfit. The *Regional Peacekeeping Coordination Outfit* and the *Peace and Reconciliation Festival Attire* are **Coming soon** Wardrobe previews for the four heroes, Kael, Soren, Chen Yue and Lin Lan (16 pictures). **Sheng Guo** gets one modern model sheet (dark grey padded stand-collar jacket, linen shirt, wooden walking stick) for the stills only.
+- **The finale.** The four village heroes appear in the stills only at the festival and in the training yard, canonically and in the Stage 3 outfit; every other still shows Kael, Xu Lian, the Council or the places. The game lays the selected heroes' portraits and lines over the shots.
+
+### 27.2 Pickups, bike and robot (H8-3, H8-4, H8-5, H8-17)
+
+- **No new hero weapon sheet.** The Telescoping Response Staff (`response-staff`) is drawn as the hero staff (`STAFF`, `STAFF-WALK`), always extended; the Security Sidearm is the six-round sidearm (`REVOLVER`); the Compact Security Automatic is the Stage 6 model (`AUTO`); the Concussion Capsule is the concussion device (`HEAVY` poses 5 and 6). Floor sprites: `PROP-S8-EQUIPMENT`.
+- **The response bike is the Stage 7 Council cargo bike** (`CBIKE-RIDE`, `-ACTION`, `-DEFENSE`, `-STABILITY` for all fourteen looks; `CBIKE-ACTION` holds the three gate actions). No new hero sheet.
+- **Wenshou** returns with one new action sheet (`VEH-S8-ROBOT-ACTIONS`): Evacuation Guidance (a soft floor light strip along the manual route, the mast lamp pointing) and Recovery Relay (the padded arm steadying a hero's hand at a revive or protected interaction). Never damaged on screen; its suppressed state is Stage 7's.
+- **Pickup rule (lesson T3).** The four provisions are eaten by walking over them; the four pickups, archive tokens and objective items are taken only with Grab.
+
+### 27.3 Factions, people and names (H8-6, H8-8, H8-9, H8-15, H8-19)
+
+- **The Compact force** wears plain dark navy and bone-white security workwear with faces uncovered and two shape signs on every member: a stiff stand-up collar and one short padded plate on the LEFT shoulder. **Ordinary Forum security** keeps its Stage 7 look (light-grey suit, pale teal lanyard, no plate, hands open). The game draws the Council's hollow-diamond marker over every marked hostile; sprites never carry it.
+- **Rhea Calder** keeps her Stage 7 face and navy command jacket and wears three slim graphite pieces with bone-white edges and small amber lamps: the **Command Bracer** on the LEFT forearm, the **Shoulder Deflector** on the RIGHT shoulder and the **Leg Stabilizer** over the RIGHT knee; a black telescoping **command baton** with a bone-white grip band. Her designated moves (*Cross-Axis Palm*, *Directive Arc*, *Final Vector Strike*) are drawn as checks, sweeps and pushes.
+- **Damon Kess and Han Weiming** have noncombatant sprites only: Damon's suite sheet (delete attempt, key transfer, sealing, raised empty hands), Han's poses (records attempt, fixed transition, raised hands), their custody walks and portraits; no hit, guard or fight sheet.
+- **New names.** Commissioner **Ye Qing** (叶青), about 50, heads the Regional Council intervention; care coordinator **Bai Shulan** (白淑兰), about 47, runs the care wing. Kong Rui, Xie Huiyin, Ruan Qiu (who carries Xu Lian's invitation to Kael), Deng Hao and the Council officer return. German keeps Chinese names in pinyin.
+- **Ordinary enemies after defeat.** Every role's hit sheet ends in surrender, group custody and standing to be led away. Rhea, Damon and Han use the M33 custody pipeline.
+
+### 27.4 Ids (H8-7, H8-20)
+
+- **Kits and folders (lesson T4).** `rhea`, `formguard`, `batonint`, `shieldctl`, `sysjammer`, `vectorlt`, `cmdanchor`, `cmdstriker`; `environments/stage8/`, `story/stage8/`, `music/stage8/`, the `-OUTFIT-S8-` hero suffix and the `-S8-` prefix. Provisions `employee-meal-pack`, `hydration-pouch`, `energy-chew`, `coordination-meal`; weapon `response-staff`.
+- **Record ids.** Cohorts `cohort.public`, `cohort.employee`; tokens `archive.physical-record`, `archive.backup-set`, `archive.transmission-index`; ledger `ledger.custody-incident`; property `property.public-services`, `property.archive-data`, `property.operations-transport`, `property.command-custody`; branches `branch.stage8.care-must-continue`, `branch.stage8.accounts-for-every-victim`; robot allocations `robot.stage8.atrium`, `.corridor`, `.spine`, `.yard`, `.command`, `.rhea`; Museum `museum.stage8.*`; cinematics `cine.stage8.mandate-to-protect`, `.last-order-ends`, `.peace-is-built` (three chapters), `.title-loop`, `.credits`, each with a unique last segment (lessons I1, S1).
+- **Kael's choice** is the existing story choice `story.stage8.kael-reunion` (options `meet_now`, `meet_later`, `not_yet`; texts `choice.stage8.meet_now`, `.meet_later`, `.not_yet`).
+- **Spec names win** over the music direction document, which M40a corrects.
+
+### 27.5 Media (H8-10, H8-12, H8-13, H8-14, H8-16, H8-24, H8-25, H8-27)
+
+- **Pictures.** `codex_prompts_stage8.md` on Pictures `main` lists 259 pictures (Part A anchors #001–#035, Batches B1–B11). The approved "Use" file of each entry is the one imported.
+- **§24 is read as follows (campaign decision 5).** *Mandate to Protect* is five pairs (the Stage 7 records safe off-site, the lawful order, an ordinary morning at the Forum, the Council approaching, the lockdown), about 35 s. The briefing uses a backdrop with no people. The Evacuation, Archive and Leader Custody Reviews are one pair each; the Final Accountability Review is *The Last Order Ends* (four pairs: Rhea orders the stand-down, Han leaves the chamber, the archives secured, the Forum under independent administration). Seven inserts: every cohort Secure, the slower protected route, The Full Account, a reconstructed archive, each branch, Peace without Ruin. *Peace Is Built* is ten pairs in three chapters with Kael's choice and three answer stills; the last is the bridge at sunrise. The credits have their own backdrop. Nobody is hurt in any picture.
+- **Kael's choice** is drawn in the engine on text-free cards (`UI-S8-CHOICE`); the game draws the words. No answer changes the stage outcome or rewards; the profile and the Museum keep the latest answer.
+- **Title loop.** **S8-F01**, the empty Public Atrium at first light, is the only clip. The sunrise over the bridge is a still sequence.
+- **Music.** Family *Strength in Service of Peace*, from the approved files: M01 *Mandate to Protect*; M02 *Open the Forum Doors* and *Hold What Must Remain* (one piece in two parts); M03 *Break the Command Line* and *Cut Off the Withdrawal* (one piece in two parts); *Vector Command* from the approved phase files 04A to 04D, with the short M04 as the entrance and phase-change source; M05 *The Last Order Ends*; M06 *Peace Is Built*. M07 *River Returned* (Stage 1, *Water Held Back*) opens the credits medley *Those Who Built Peace*, which is edited from approved cues of all eight families in M40f. Stingers are cut from these files. Keys are kept as delivered (lesson C4).
+- **Spoilers.** None: the Compact and the three leaders are known after Stage 7. The ending stills are shown only after the clear.
+- **Sound (lesson J1).** Sound effects and the ambience beds are coded recipes. Partition, token, gate, robot, wearable and convoy sounds are distinct and captioned. Narration is a placeholder until M43.
+- **Season and place.** Bright, cold early spring a few weeks after Stage 7 at the **Meridian Forum Regional Coordination Campus** on the Yunzhou riverside: day at the staging area and the Forum, afternoon in the archive and the Yard, dusk at the Hub, evening at the command complex. The ending moves to late spring and early summer in the village and ends at sunrise on the bridge.
+
+### 27.6 Academy, Guide, Campaign Completed and credits (H8-21, H8-22, H8-23)
+
+- `academy.stage8`, the *Peacekeeping Mastery Course*, on the M35 course tags: seven synthetic lessons with the stage and the *Fight for Peace Trial* (full Rhea) after the clear, run in the M40 Lab rooms. The Guide card *Final Intervention and Peacekeeping* comes with the stage; its detail after the clear.
+- **Campaign Completed** is a profile fact committed with the Final Accountability Review, with its own screen and `KEYART-S8-FINALE`. The Stage 8 Chapter Challenge shows "coming in a later update" until M42 exists.
+- The credits are data-driven from a credits file and `APPROVED_VARIANTS.md` (provenance, creation date, commercial-use status for every generated picture, clip and cue).
+
+### 27.7 Score and rank on the shared grade
+
+§18 is built on the shared 100-point grade (M25 `grade100`). Thresholds are S 90, A 75 and B 60; below B is C. The sub-measures are data candidates in `packages/data/missions/intervention.yaml`:
+
+- **Civilian Protection and Evacuation 25:** each mandatory cohort 12, 8 or 4 by condition (Secure, Delayed, Emergency Assisted); 1 when both are Secure.
+- **Archive Preservation and Restitution 25:** 25, 17 or 9 by Archive condition (Complete, Reconstructed, Essential Set).
+- **Leadership Apprehension and Custody 20:** 20, minus 2 per Custody Incident Ledger entry, never below 14 (§18).
+- **Combat and Nonlethal Mastery 15:** ordinary hostiles in custody 8 minus 2 per member who fled (never below 0); mastery 7 from the run's combat share (measured on the route in M40f).
+- **Property and Operational Discipline 10:** each property ledger's share (Protected 100, Disturbed 50, Damaged 0), averaged.
+- **Resource and Active-Time Efficiency 5:** active seconds against the par 3000, 3480, 4080 (shares 100, 75, 50, else 25), minus 1 point per repeated incident against a spent archive token and 1 for a completed suite sealing (§7, §18: efficiency only).
+
+Caps: a Delayed cohort or a Reconstructed archive caps A; an Emergency Assisted cohort or an Essential Set archive caps B; one Damaged property ledger caps A and two cap B. **The S rule** (all Secure, Archive Complete, no ledger Damaged, clean custody) is the same caps plus one more: any Custody Incident Ledger entry caps A. Each branch adds 5 leaderboard points after the rank. Cheat-Assisted and Party Changed runs and an invalid clear have no grade; a Continued run is ranked, as in Stages 6 and 7.
+
+### 27.8 Builder review (H8-26)
+
+`docs/review/34-stage8-builder-review.md`.
+
+### 27.9 Milestones (H8-28)
+
+M40 is built in six parts. Guo made every Stage 8 picture, the clip and the music before M40a started (all approved by 2026-12-25).
+
+| Part | Version | Contents | Media it imports |
+|---|---|---|---|
+| **M40a** Stage 8 frame | 0.40.0 | the cohorts, archive tokens, Custody Incident Ledger, Yard and Hub route states, property ledgers, robot allocations and the score as tested data; stage select entry with S8-F01; the briefing, *Mandate to Protect*, the three review transitions, *The Last Order Ends* and *Peace Is Built* with every insert and Kael's choice; the music files, cue map and stingers; coded sounds and ambience; strings; the Phase A scale check on the A3 anchors | Part A, B1, `UI-S8-CHOICE`, S8-F01, M01–M07 |
+| **M40b** Civilians, Employee Services and the support network | 0.40.1 | Encounters 1 to 3, Forum security, Wenshou's four effects, pickups, provisions, *Care Must Continue*, the Evacuation Review | B4, B5, B7 |
+| **M40c** Archive, Damon and the custody ledger | 0.40.2 | Encounters 4 to 6, the three tokens and the special recovery, *Accounts for Every Victim*, Damon, the Archive and Leader Custody Reviews | B4, B7 |
+| **M40d** The Compact force, the Yard and the Hub | 0.40.3 | the seven roles, the command platforms, route seals, the Hub on the cargo bike with the three gates and the on-foot path, the escort and barrier | B3, B6 |
+| **M40e** Rhea Calder and Han | 0.40.4 | Encounters 10 and 11, Han, Rhea's three phases, wearable breaks, baton, warned grab, boss allocation, live custody | B2 |
+| **M40f** The stage, the ending, credits and Campaign Completed | 0.40.5 | seven links, eleven encounters, checkpoints, results, achievements, rewards, previews, environments, key art, Museum, Chronicle, Guide, Academy, cheats, credits and medley, Campaign Completed; acceptance against §25 and §26 | B8–B11 |
+
+### 27.10 Implementation plans
+
+`docs/superpowers/plans/2026-12-29-m40a-stage8-frame.md` and the five M40b–M40f plans beside it.

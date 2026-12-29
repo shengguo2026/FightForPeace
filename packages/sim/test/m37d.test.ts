@@ -89,7 +89,9 @@ function clean(w: World) {
 describe('M37d the mission as data', () => {
   test('rules m37d; the stage file loads after Stage 6 and keeps the Survey record', () => {
     expect(RULES_VERSION).toBe('m39e');
-    expect(STAGES.map((s) => s.id).slice(-4, -2)).toEqual(['stage6', 'vanishingsurvey']);
+    // M40a (lesson AQ2): by name, not by place from the end, so later stage files never break it.
+    const ids = STAGES.map((s) => s.id);
+    expect(ids.indexOf('vanishingsurvey')).toBe(ids.indexOf('stage6') + 1);
     expect(keepsSurvey(VS)).toBe(true);
     for (const s of STAGES) if (s.id !== 'vanishingsurvey') expect(keepsSurvey(s)).toBe(false);
     // Twelve beats: the Depot, the five links' rooms, the two branches and Ivo.

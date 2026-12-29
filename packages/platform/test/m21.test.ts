@@ -119,6 +119,8 @@ describe('the campaign layer', () => {
       'stage6',
       // M39a: Stage 7 (planned until M39e).
       'stage7',
+      // M40a: Stage 8 (planned until M40f).
+      'stage8',
     ]);
     expect(contentIdOf('stage1')).toBe(STORY_STAGE1);
     expect(contentIdOf('stage2')).toBe(STAGE2);
@@ -128,6 +130,7 @@ describe('the campaign layer', () => {
     const p = createProfile('Guo', 'en');
     expect(campaignList(p).map((c) => c.open)).toEqual([
       true,
+      false,
       false,
       false,
       false,
