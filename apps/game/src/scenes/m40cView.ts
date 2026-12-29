@@ -19,6 +19,8 @@ import type { TextPool } from './pursuitView';
 import type { M40Snapshot, M40Step } from './m40View';
 
 const px = fxToPixels;
+/** The suite door's size: as the Forum doors, about 1.2 times a person (playtest M40b). */
+const DOOR_SIZE = 1.2;
 /** Damon looks startled this long after a control is secured under his hand (frames). */
 const STARTLED = 45;
 
@@ -37,8 +39,6 @@ export interface M40cPen {
     size?: number,
     prop?: boolean,
   ): boolean;
-  /** One half of a prop cell (two views side by side). */
-  half(id: number, sheet: string, cell: number, half: 0 | 1, x: number, z: number): boolean;
   put(id: number, ok: boolean): void;
 }
 
@@ -216,7 +216,12 @@ function suite(p: M40cPen, m: M40Snapshot, frame: number, blink: boolean): void 
   });
   const door = def.door;
   const opened = d.mode !== DamonMode.Suite;
-  p.put(545, p.half(545, 'prop.s8-command', 5, opened ? 1 : 0, door.x, door.z - 40));
+  // Playtest M40c (Guo 2026-12-29: "the door is too small"): the Forum's full-height door
+  // (PROP-S8-SERVICES cells 2 and 3) a head above the heroes, as the care wing door.
+  p.put(
+    545,
+    p.place(545, 'prop.s8-services', opened ? 3 : 2, door.x, door.z - 40, false, DOOR_SIZE, true),
+  );
   const doorKey = opened ? 'm40c.door.open' : s.record.sealed ? 'm40c.door.sealed' : 'm40c.door';
   p.words.put(door.x, door.z - 470, t(doorKey), 14, opened ? '#a8f0b0' : '#ffe7a3');
   if (d.mode === DamonMode.Out) return;

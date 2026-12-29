@@ -4936,3 +4936,13 @@ Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list 
 10. **Art:** the records hall, the data spine, the vault and Damon's suite show behind the rooms; the cages, nodes, consoles, folios and Damon stand at hero scale; no foreground layer.
 11. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 7 and 8: every hold, hint, warning, panel line and room name is translated and nothing is cut off.
 12. **Earlier content unchanged:** the eight M40b rooms and Stage 7 play as before.
+
+### M40b and M40c re-test after Guo's playtest (2026-12-29)
+
+Commands: as for M40c above (before the merge, branch `claude/project-thread-vboccn`; after it, `main`).
+
+1. **Same people from start to end:** in *Hold the Public Atrium* and *Delayed and Emergency Assisted*, the older man in the green jacket and cap who sits on the bench is the same man who stands at the end of the room (he no longer turns into a young man in a blanket).
+2. **Same staff:** in *Protect the Support Corridor* and *Delayed and Emergency Assisted*, the woman in the grey blazer stays the same woman at the end (no woman in a teal cardigan), and in the Emergency Assisted group the woman in the wheelchair stays with the group once it is safe.
+3. **Hold bar at the doors:** hold **J** at a locked Forum exit (*Open the Forum Doors*) and at the care wing door (*Care Must Continue*): the green bar and its label show over the door while it fills.
+4. **Care group:** in *Care Must Continue* the care group walks out through the wing's exit and leaves the room; this is intended (they are evacuated out of the wing). The groups in the other rooms stay because the Council takes them over inside the room.
+5. **Suite door:** in *Damon's Last Transaction* the suite door now stands about a head taller than Mountain, like the care wing door, and opens when you open the suite lawfully.
