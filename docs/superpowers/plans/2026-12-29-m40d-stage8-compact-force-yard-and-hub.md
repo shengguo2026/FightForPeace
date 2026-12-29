@@ -20,3 +20,14 @@ started M40d.
 
 `packages/sim/test/m40d.test.ts` (each role in arena scenarios; the Yard to the Hub with 0 to 3 gates from every Yard
 state, mounted and on foot), `apps/game/e2e/m40d.spec.ts`, line-up `docs/art/m40d-lineup.png`, `Guo_tests.md` section.
+
+## Results
+
+- Sim: `packages/sim/src/shared/m40d.ts` (reserves and caps, the link, the platforms, the route, the convoy, the escort
+  and the barrier) hooked through `m40.ts` as a leaf module; Director verdict, AI pace and Guard scale hooks; the
+  `linked` attack condition; the Hub ride writes its gates into the Intervention record (`S7Ride.pk`, `s8Outcome`).
+- Data: seven enemy kits (`formguard`, `batonint`, `sysjammer` now with their own art and kits), the `compact` block of
+  `intervention.yaml`, eight Lab rooms in `lab-m40.yaml`, three Hub corridors in `mounted.yaml`.
+- Tests: `packages/sim/test/m40d.test.ts` (46), `tests/lint/m40d-text.test.ts`, `apps/game/e2e/m40d.spec.ts`; rules
+  version `m40d`; golden replays and `docs/release-manifest.json` re-recorded.
+- Art: B3 and B6 imported by `tools/art/import_stage8_m40d.py`; line-up `docs/art/m40d-lineup.png`.

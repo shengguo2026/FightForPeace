@@ -460,7 +460,8 @@ export interface AiAttackDef {
   range: number;
   /** M19: never from closer than this (fixed point; point-blank shots), 0 = no limit. */
   minRange: number;
-  /** M19: 0 always, 1 only while holding a weapon, 2 only with empty hands. */
+  /** M19: 0 always, 1 only while holding a weapon, 2 only with empty hands; M40d 3 only while
+   *  the Command pair's link holds. */
   when: number;
   /**
    * M24 feint: every second use stops at this action frame (after the tell has shown) and
@@ -860,6 +861,9 @@ export interface PeaceRoomDef {
     cohorts: readonly { cohort: number; actions: readonly number[] }[];
     tokens: readonly number[];
     custody: readonly number[];
+    /** M40d: route seals completed and Hub Pressure Gates won before the room (indices). */
+    seals: readonly number[];
+    gates: readonly number[];
   };
   /** Open the Forum Doors: the authentication stand of the intervention order (or null). */
   order: FloorPointDef | null;
@@ -900,6 +904,55 @@ export interface PeaceRoomDef {
   damon: PeaceDamonDef | null;
   /** M40c: the review the Lab plays at the room's boundary once it clears ('' none). */
   review: '' | 'archive' | 'leader';
+  /** M40d Break the Command Line: the three command platforms (or null). */
+  yard: PeaceYardDef | null;
+  /** M40d Open the Transport Route: the seals, the override, the credentials, the convoy. */
+  route: PeaceRouteDef | null;
+  /** M40d: the Hub's bounded escort result as the room meets it (from the preset's record). */
+  escort: PeaceEscortDef | null;
+}
+
+/** M40d: a command platform's benefit (0 timing, 1 positioning, 2 reserve guidance). */
+export const PkBenefit = { Timing: 0, Positioning: 1, Reserve: 2 } as const;
+
+/** M40d Break the Command Line (spec §8): three finite, readable command platforms. */
+export interface PeaceYardDef {
+  /** Each on the back wall with its benefit, finite pulses, readable tell and benefit window. */
+  platforms: readonly (FloorPointDef & {
+    benefit: number;
+    pulses: number;
+    tell: number;
+    window: number;
+    start: number;
+  })[];
+  /** Where reserve-route guidance sends the reserves (they never act from there). */
+  reserve: FloorPointDef;
+}
+
+/** M40d Open the Transport Route (spec §8). */
+export interface PeaceRouteDef {
+  /** The two route seal boxes, each with its warned seal action (once). */
+  seals: readonly (FloorPointDef & { tell: number; start: number })[];
+  override: FloorPointDef;
+  credentials: FloorPointDef;
+  /** The fixed convoy's lane on the back of the yard (it always reaches the Hub). */
+  convoy: { from: FloorPointDef; to: FloorPointDef; start: number; speed: number };
+}
+
+/** M40d: the escort position and the route-pressure barrier as the Hub left them (spec §9, §10). */
+export interface PeaceEscortDef {
+  /** The vehicle's place; its lane is the warned strip its shots cross (x range, z band). */
+  x: number;
+  z: number;
+  lane: { from: number; to: number; z: number; hd: number };
+  /** Finite Guard (hero strikes) and finite ammunition (warned shots). */
+  guard: number;
+  ammo: number;
+  tell: number;
+  every: number;
+  damage: number;
+  /** The barrier across the main approach and the marked alternate approach around it. */
+  barrier: { x: number; z: number; hw: number; hd: number; approach: FloorPointDef };
 }
 
 /** M40c: Preserve the Physical Record (spec §7, Encounter 4). */
@@ -2434,6 +2487,12 @@ export interface S6RideDef {
 /** M39c: the Freight Service Corridor's data (positions fixed point, times frames). */
 export interface S7RideDef {
   courier: { lead: number; lane: number };
+  /**
+   * M40d (Stage 8 §9 *Cut Off the Withdrawal*): the same ride on the Transport Hub, its gates the
+   * Intervention record's (PK_GATES) and the convoy ahead in the courier's place; `seals` is the
+   * Yard's inherited route state (completed route seals, 0 to 2). Absent on Stage 7.
+   */
+  stage8?: { seals: number };
   /** Frames of Interact held at the slowest pace for the voluntary safe step-off. */
   dismount: number;
   /** In gate order; `gate` indexes the M39a record's gates (HL_GATES). */
@@ -2839,6 +2898,8 @@ export interface InterventionDef {
   wearables: readonly string[];
   answers: readonly string[];
   authority: Readonly<Record<string, readonly string[]>>;
+  /** M40d (§13): the formation caps by difficulty (solo, co-op) and the formation family ids. */
+  compact: { caps: readonly (readonly number[])[]; formations: readonly string[] };
   grade: {
     ranks: readonly number[];
     categories: readonly { id: string; weight: number }[];

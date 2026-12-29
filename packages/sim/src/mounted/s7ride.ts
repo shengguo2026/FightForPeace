@@ -24,6 +24,14 @@ import { ActionBit } from '../input/bits';
 import type { Fighter, FrameInput, World } from '../world/types';
 import { MountedSlot, type S7RideDef } from '../combat/types';
 import { type HlRecord, applyHl, exchangeSetup, newHlRecord } from '../objectives/hlledger';
+import {
+  type PkHubOutcome,
+  type PkRecord,
+  applyPk,
+  newPkRecord,
+  peaceHubOutcome,
+} from '../objectives/intervention';
+import { encodePkRecord } from '../shared/m40state';
 import type { ByteWriter } from '../state/encode';
 import {
   CORRIDORS,
@@ -74,6 +82,8 @@ export interface S7Ride {
   control: number[];
   /** Voluntary step-off progress per player slot (frames). */
   stepOff: number[];
+  /** M40d: the Stage 8 Hub's Intervention record (the Yard's seals, the gates won here). */
+  pk?: PkRecord;
 }
 
 /** The corridor's Stage 7 data (or undefined). */
@@ -97,6 +107,15 @@ export function setupS7Ride(p: Pursuit, frame: number): void {
     control: d.gates.map(() => 0),
     stepOff: [0, 0],
   };
+  // M40d: the Hub inherits the Yard's route state; its gates write the Intervention record.
+  if (d.stage8) {
+    let r = newPkRecord();
+    for (let i = 0; i < d.stage8.seals; i += 1) {
+      const w = applyPk(r, { kind: 'seal', seal: i }, 'formguard');
+      if (w.ok) r = w.record;
+    }
+    p.s7.pk = r;
+  }
 }
 
 /** The gate whose x-range holds `x` (index, -1: none). */
@@ -115,6 +134,14 @@ function win(p: Pursuit, i: number): boolean {
   const s = p.s7!;
   const d = s7Def(p)!;
   if (s.gates[i] === S7Gate.Won) return false;
+  if (s.pk) {
+    // M40d: the Hub's gate writes the Intervention record (it can only improve the Yard's state).
+    const w = applyPk(s.pk, { kind: 'gate', gate: d.gates[i]!.gate }, 'hero');
+    if (!w.ok) return false;
+    s.pk = w.record;
+    s.gates[i] = S7Gate.Won;
+    return true;
+  }
   const r = applyHl(s.record, { kind: 'gate', gate: d.gates[i]!.gate }, 'hero');
   if (!r.ok) return false;
   s.record = r.record;
@@ -286,6 +313,11 @@ export function s7Setup(p: Pursuit): ReturnType<typeof exchangeSetup> {
   return exchangeSetup(p.s7?.record ?? newHlRecord());
 }
 
+/** M40d: what the Hub leaves for the command floor (only a Stage 8 corridor; else null). */
+export function s8Outcome(p: Pursuit): PkHubOutcome | null {
+  return p.s7?.pk ? peaceHubOutcome(p.s7.pk) : null;
+}
+
 /** Appends the corridor state (only for an `s7` corridor). */
 export function encodeS7Ride(w: ByteWriter, s: S7Ride): void {
   w.u8(0xc8);
@@ -298,4 +330,9 @@ export function encodeS7Ride(w: ByteWriter, s: S7Ride): void {
   }
   for (const g of s.record.gates) w.u8(g ? 1 : 0);
   for (const v of s.stepOff) w.i32(v);
+  // M40d: only on the Stage 8 Hub, so every Stage 7 corridor encodes as before.
+  if (s.pk) {
+    w.u8(0xc9);
+    encodePkRecord(w, s.pk);
+  }
 }

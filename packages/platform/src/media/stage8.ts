@@ -627,6 +627,18 @@ export const S8_ROOM_AREA: Readonly<Record<string, string>> = {
   'lab-m40-accounts': 'vault',
   'lab-m40-damon': 'suite',
   'lab-m40-damon-quick': 'suite',
+  // M40d (tools/art/import_stage8_m40d.py): the Operations Yard, the transport route, the Hub.
+  'lab-m40-roles': 'yard',
+  'lab-m40-link': 'yard',
+  'lab-m40-formations': 'yard',
+  'lab-m40-command-line': 'yard',
+  'lab-m40-route': 'route',
+  'lab-m40-seals': 'route',
+  'lab-m40-escort': 'hub',
+  'lab-m40-neutral': 'hub',
+  'pursuit-s8': 'hub',
+  'pursuit-s8-disrupted': 'hub',
+  'pursuit-s8-forced': 'hub',
 };
 
 /** M40b: the Stage 8 places whose layers are imported so far (M40c: and its four). */
@@ -639,6 +651,9 @@ export const S8_PLACES = [
   'spine',
   'vault',
   'suite',
+  'yard',
+  'route',
+  'hub',
 ] as const;
 
 /** Every backdrop layer id of the imported Stage 8 places (the manifest test). */

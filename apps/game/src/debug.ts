@@ -39,6 +39,7 @@ import {
   Result,
   dropHeld,
   s7Setup,
+  s8Outcome,
   PK_ACCOUNTS,
   stageGuide,
 } from '@ffp/sim';
@@ -782,6 +783,25 @@ export function installDebugHook(
                 : null,
             }
           : null,
+        // M40d: the reserves, the command platforms, the link, the route and the Hub escort.
+        d: s.d
+          ? {
+              reserves: s.d.reserves.length,
+              platforms: s.d.platforms ? s.d.platforms.map((p) => p.phase) : null,
+              links: s.d.links.map((l) => l.phase),
+              route: s.d.route
+                ? {
+                    boxes: [...s.d.route.boxes],
+                    override: s.d.route.override,
+                    credentials: s.d.route.credentials,
+                    arrived: s.d.route.arrived,
+                  }
+                : null,
+              escort: s.d.escort
+                ? { mode: s.d.escort.mode, guard: s.d.escort.guard, ammo: s.d.escort.ammo }
+                : null,
+            }
+          : null,
       };
     },
     s7ride: () => {
@@ -794,6 +814,8 @@ export function installDebugHook(
         gates: [...r.gates],
         control: [...r.control],
         setup: s7Setup(p),
+        // M40d: the Hub ride's route state and the escort it leaves.
+        hub: r.pk ? s8Outcome(p) : null,
       };
     },
     setYardDenied: (denied) => void (session.labYardDenied = denied),

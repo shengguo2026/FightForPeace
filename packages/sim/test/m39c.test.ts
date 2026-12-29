@@ -92,7 +92,7 @@ const c = (w: World) => w.m39!.c!;
 
 describe('M39c data and setup', () => {
   test('the rules version and the M39c rooms, appended after the M39b rooms', () => {
-    expect(RULES_VERSION).toBe('m40c');
+    expect(RULES_VERSION).toBe('m40d');
     const ids = ARENAS.map((a) => a.id);
     const at = M39C.map((id) => ids.indexOf(id));
     expect(at.every((i) => i > ids.indexOf('lab-m39-handover'))).toBe(true);

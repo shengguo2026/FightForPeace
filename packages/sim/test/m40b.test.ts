@@ -139,7 +139,7 @@ function keepOne(w: World, role: string): World['bodies'][number] {
 
 describe('M40b data and setup', () => {
   test('the rules version and the M40b rooms, loaded after every arena of 0.40.0', () => {
-    expect(RULES_VERSION).toBe('m40c');
+    expect(RULES_VERSION).toBe('m40d');
     expect(ROOMS.slice(0, 8)).toEqual([
       'lab-m40-doors',
       'lab-m40-atrium',
@@ -607,14 +607,14 @@ describe('back-wall pieces are solid (playtest M40b)', () => {
     });
 });
 
-test("the Formation Guard carries the Suppressor kit's automatic, so he drops it on giving up", () => {
-  // Guo 2026-12-29: drawn as the Archive Suppressor he showed a gun he never dropped. He now
-  // carries the same compact automatic (one magazine, warned aim) and drops it when his morale
-  // breaks, as the Suppressor does since M39d (lesson AZ4).
+test('the Formation Guard carries his finite sidearm, so he drops it on giving up', () => {
+  // Guo 2026-12-29: drawn as the Archive Suppressor he showed a gun he never dropped; he drops his
+  // firearm when his morale breaks (lesson AZ4). M40d: his own sheets and the stage's finite
+  // Security Sidearm (spec §12), with one warned aim.
   const w = lab('lab-m40-property');
   const kit = ENEMIES.findIndex((e) => e.id === 'formguard');
   const g = w.bodies.find((b) => b.team === 'enemy' && b.hero === kit)!;
   expect(g.item).not.toBe(0);
-  expect((ENEMIES[kit] as { art?: string }).art).toBe('suppressor');
-  expect(profileOf(g)!.armed?.weapon).toBe('compact-auto');
+  expect((ENEMIES[kit] as { art?: string }).art ?? 'formguard').toBe('formguard');
+  expect(profileOf(g)!.armed?.weapon).toBe('six-round-sidearm');
 });

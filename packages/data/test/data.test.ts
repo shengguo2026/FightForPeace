@@ -583,6 +583,10 @@ describe('mounted system (M17)', () => {
       'pursuit-s6',
       // M39c: the Stage 7 cleanup convoy on the cargo bike.
       'pursuit-s7',
+      // M40d: the Stage 8 Hub ride in its three route states.
+      'pursuit-s8',
+      'pursuit-s8-disrupted',
+      'pursuit-s8-forced',
     ]);
   });
 

@@ -8,6 +8,7 @@ import { stepSurveyCarrier } from '../shared/m37';
 import { stepRacketJob } from '../shared/m38';
 import { stepHlJob } from '../shared/m39';
 import { stepPkJob } from '../shared/m40';
+import { pkGuardScale, pkPace, stepPkReserve } from '../shared/m40d';
 import { stepRingActor } from '../shared/m37c';
 import { stepIvo } from './ivo';
 import { stepSilas } from '../shared/m39d';
@@ -306,6 +307,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   if (world.m39 && stepHlJob(world, f, prof)) return;
   // M40b: a Compact member's warned job (a pylon, a lock, a re-seal, a jam, the suppression).
   if (world.m40 && stepPkJob(world, f, prof)) return;
+  // M40d: reserve-route guidance sends reserves to the reserve point (they never act).
+  if (world.m40?.d && stepPkReserve(world, f, prof)) return;
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
   if (world.objectives && stepHostileChannel(world, f, prof)) return;
   // M33a: a lieutenant's warned escape run toward its asset.
@@ -473,7 +476,8 @@ function planDefense(world: World, f: Fighter, prof: EnemyProfile): boolean {
   }
   if (f.defPlan !== DefPlan.None) return f.state === MoveState.Guard;
   // Decision quality (Hard and above): a guard that is about to be crushed is not taken.
-  const scale = d.riposte && f.defense < AI.guardFloor ? 0 : d.guardScale;
+  // M40d: defensive positioning (a command platform's benefit) raises the guard rate.
+  const scale = d.riposte && f.defense < AI.guardFloor ? 0 : pkGuardScale(world, f, d.guardScale);
   // Decision quality (Hard and above): a guard only covers the front, so an enemy caught
   // between two heroes does not raise it (it would only be hit from behind).
   const noGuard = d.riposte && flanked(world, f);
@@ -697,7 +701,7 @@ function commit(
   f.aiAttack = slot;
   f.aiStep += 1;
   if (at.feint > 0) armFeint(world, f, at.feint);
-  f.readyAt[slot] = world.frame + paced(world, at.cooldown);
+  f.readyAt[slot] = world.frame + pkPace(world, f, paced(world, at.cooldown));
   f.aiMode = AiMode.Approach;
   logDecision(world, f, index, Verdict.Ok);
 }
@@ -779,7 +783,7 @@ function stepWarning(world: World, f: Fighter, target: Fighter): void {
   spendAmmo(world, f, a);
   applyActionMovement(f, a, 1, aiInput(world, f, a), ON_FOOT);
   f.aiStep += 1;
-  f.readyAt[f.aiAttack] = world.frame + paced(world, at.cooldown);
+  f.readyAt[f.aiAttack] = world.frame + pkPace(world, f, paced(world, at.cooldown));
   logDecision(world, f, index, Verdict.Ok);
 }
 

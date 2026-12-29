@@ -391,6 +391,14 @@ export interface FfpDebugHook {
         secured: boolean[];
       } | null;
     } | null;
+    /** M40d: the reserves, the platforms' phases, the links, the route and the Hub escort. */
+    d: {
+      reserves: number;
+      platforms: number[] | null;
+      links: number[];
+      route: { boxes: boolean[]; override: boolean; credentials: boolean; arrived: boolean } | null;
+      escort: { mode: number; guard: number; ammo: number } | null;
+    } | null;
   } | null;
   /** M39d: deals Health damage to Silas, breaking his projection shield first if asked. */
   silasDamage(amount: number, breakShield?: boolean): void;
@@ -430,6 +438,8 @@ export interface FfpDebugHook {
     gates: number[];
     control: number[];
     setup: string;
+    /** M40d: the Hub ride's escort and barrier result (null on the Stage 7 ride). */
+    hub: { escort: string; barrier: boolean } | null;
   } | null;
   s6ride(): {
     courier: number;

@@ -542,3 +542,236 @@ arenas:
     waves:
       - enemies:
           - { kit: formguard, x: 3600, z: 820 }
+
+  # --- M40d: the seven Compact roles (§13), each in the room once, then the Command pair --------
+  - id: lab-m40-roles
+    name: 'M40 Lab: The Compact Force (seven roles)'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace: {}
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2000, z: 800 }
+          - { kit: batonint, x: 2300, z: 920 }
+          - { kit: shieldctl, x: 2600, z: 760 }
+          - { kit: sysjammer, x: 2900, z: 880 }
+      - enemies:
+          - { kit: vectorlt, x: 3500, z: 840 }
+      - enemies:
+          - { kit: cmdanchor, x: 4100, z: 800 }
+          - { kit: cmdstriker, x: 3800, z: 900 }
+
+  # --- M40d: the Command pair's visible, finite link (§13) ------------------------------------
+  - id: lab-m40-link
+    name: 'M40 Lab: The Command Link'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace: {}
+    waves:
+      - enemies:
+          - { kit: cmdanchor, x: 2600, z: 800 }
+          - { kit: cmdstriker, x: 2200, z: 900 }
+
+  # --- M40d: the seven formation families (§13); pick the difficulty in the Lab panel ----------
+  - id: lab-m40-formations
+    name: 'M40 Lab: Formation Families and Caps'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace: {}
+    waves:
+      - enemies: []
+        formation: { id: controlled-entry, x: 2000 }
+      - enemies: []
+        formation: { id: shielded-intercept, x: 2400 }
+      - enemies: []
+        formation: { id: split-lockdown, x: 2600 }
+      - enemies: []
+        formation: { id: data-suppression, x: 3000 }
+      - enemies: []
+        formation: { id: command-wedge, x: 3200 }
+      - enemies: []
+        formation: { id: withdrawal-screen, x: 3600 }
+      - enemies: []
+        formation: { id: vector-formation, x: 3800 }
+
+  # --- Break the Command Line (§8): three formations, three finite command platforms ----------
+  - id: lab-m40-command-line
+    name: 'M40 Lab: Break the Command Line'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      yard:
+        platforms:
+          - { x: 1600, z: 660, benefit: timing, pulses: 3, tell: 120, window: 360, start: 240 }
+          - { x: 2700, z: 660, benefit: positioning, pulses: 3, tell: 120, window: 360, start: 480 }
+          - { x: 3800, z: 660, benefit: reserve, pulses: 3, tell: 120, window: 360, start: 720 }
+        reserve: { x: 4500, z: 700 }
+      wenshou:
+        robot: robot.stage8.yard
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 820, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 1, ledger: property.operations-transport }
+      exempt: [10]
+    scenery:
+      breakables:
+        - {
+            x: 2200,
+            z: 960,
+            hw: 60,
+            hd: 18,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-breaka-3],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 3300,
+            z: 940,
+            hw: 60,
+            hd: 18,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s8-breakb-0],
+            property: expendable,
+            cluster: 10,
+          }
+    waves:
+      - enemies: []
+        formation: { id: controlled-entry, x: 2000 }
+      - enemies: []
+        formation: { id: shielded-intercept, x: 2800 }
+      - enemies: []
+        formation: { id: command-wedge, x: 3600 }
+
+  # --- Open the Transport Route (§8): two warned seals, override, credentials, the convoy -----
+  - id: lab-m40-route
+    name: 'M40 Lab: Open the Transport Route'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      route:
+        seals:
+          - { x: 1800, z: 660, tell: 600, start: 300 }
+          - { x: 3000, z: 660, tell: 600, start: 600 }
+        override: { x: 3900, z: 660 }
+        credentials: { x: 4500, z: 660 }
+        convoy: { from: { x: 300, z: 640 }, to: { x: 5000, z: 640 }, start: 600, speed: 2 }
+      property:
+        - { cluster: 1, ledger: property.operations-transport }
+      exempt: [10]
+    scenery:
+      breakables:
+        - {
+            x: 2400,
+            z: 960,
+            hw: 60,
+            hd: 18,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-breaka-3],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 3400,
+            z: 940,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s8-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 10,
+          }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2200, z: 800 }
+          - { kit: sysjammer, x: 2500, z: 900 }
+          - { kit: shieldctl, x: 2700, z: 760, coop: true }
+      - enemies: []
+        formation: { id: withdrawal-screen, x: 3400 }
+
+  # --- The route seals quickly: short tells, so Route Disrupted and Forced are seen -----------
+  - id: lab-m40-seals
+    name: 'M40 Lab: Route Seals (short tells)'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      route:
+        seals:
+          - { x: 1800, z: 660, tell: 120, start: 0 }
+          - { x: 2600, z: 660, tell: 120, start: 0 }
+        override: { x: 3600, z: 660 }
+        credentials: { x: 4200, z: 660 }
+        convoy: { from: { x: 300, z: 640 }, to: { x: 4600, z: 640 }, start: 0, speed: 4 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2000, z: 800 }
+          - { kit: sysjammer, x: 2400, z: 900 }
+
+  # --- The Hub's result at its worst (§9, §10): Route Forced, no gate: escort and barrier ------
+  - id: lab-m40-escort
+    name: 'M40 Lab: Active Escort and Barrier (Route Forced)'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        seals: [seal.stage8.route-1, seal.stage8.route-2]
+      escort:
+        x: 3400
+        z: 700
+        lane: { from: 1800, to: 3200, z: 760, hd: 70 }
+        guard: 4
+        ammo: 4
+        tell: 90
+        every: 300
+        damage: 30
+        barrier: { x: 2600, z: 860, hw: 220, hd: 40, approach: { x: 2600, z: 960 } }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2400, z: 800 }
+          - { kit: shieldctl, x: 2800, z: 900, coop: true }
+
+  # --- The Hub's result with two gates won (§9): one disabled neutral-cover vehicle -----------
+  - id: lab-m40-neutral
+    name: 'M40 Lab: Neutral Cover (two gates won)'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      preset:
+        seals: [seal.stage8.route-1, seal.stage8.route-2]
+        gates: [gate.close-the-departure-lane, gate.disable-the-escort-relay]
+      escort:
+        x: 3000
+        z: 700
+        lane: { from: 1600, to: 2800, z: 760, hd: 70 }
+        guard: 4
+        ammo: 4
+        tell: 90
+        every: 300
+        damage: 30
+        barrier: { x: 2200, z: 860, hw: 220, hd: 40, approach: { x: 2200, z: 960 } }
+    waves:
+      - enemies:
+          - { kit: batonint, x: 2400, z: 800 }
+          - { kit: formguard, x: 2800, z: 900, coop: true }

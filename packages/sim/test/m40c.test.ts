@@ -128,9 +128,10 @@ const accounts = () => PK_ACCOUNTS;
 
 describe('M40c data and setup', () => {
   test('the rules version and the M40c rooms, loaded after the M40b rooms', () => {
-    expect(RULES_VERSION).toBe('m40c');
+    expect(RULES_VERSION).toBe('m40d');
     const ids = ARENAS.map((a) => a.id);
-    expect(ids.filter((id) => id.startsWith('lab-m40-')).slice(-6)).toEqual(M40C);
+    const at = ids.indexOf('lab-m40-archive');
+    expect(ids.slice(at, at + 6)).toEqual(M40C);
     expect(ids.indexOf('lab-m40-archive')).toBe(ids.indexOf('lab-m40-conditions') + 1);
   });
 
