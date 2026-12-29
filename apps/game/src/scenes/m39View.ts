@@ -27,6 +27,7 @@ import {
   PurgeMode,
   StatementStep,
   type Item,
+  nonCombatant,
 } from '@ffp/sim';
 import { type AssetRegistry, type M39PoseView, ledgerName } from '@ffp/platform';
 import { t, type TextId } from '../text/i18n';
@@ -304,40 +305,27 @@ export class M39View {
   }
 
   /**
-   * M39e playtest (Guo 2026-12-28: "I defeated all enemies but cannot enter the next
-   * encounter"): once the room's fight is over, a waiting witness group's route control says
-   * what to do there, and a control or an unsecured record off screen gets an arrow at the
-   * screen edge pointing back to it (lesson AP5).
+   * Playtest M40b (Guo 2026-12-29): the Stage 8 guide in Stage 7 too. The next step that still
+   * holds the room, always on the objective line under the title, with an arrow to its place
+   * when it is off screen and a marker over it when it is on screen (lesson AZ5).
    */
   private todo(m: M39Snapshot, bodies: readonly Fighter[], frame: number): void {
-    const s = m.state;
-    const v = m.room;
-    if (bodies.some((b) => b.team === 'enemy' && !b.ko && b.health > 0)) return;
+    const next = m39Next(m, bodies);
+    if (!next) return;
     const blink = Math.floor(frame / 20) % 2 === 0;
-    const targets: { x: number; text: string }[] = [];
-    v.groups.forEach((g) => {
-      if (s.record.groups[g.group]!.state !== HlGroupState.Sheltered) return;
-      this.words.put(
-        g.control.x,
-        g.control.z - 400,
-        t('m39e.todo.route' as TextId),
-        17,
-        blink ? '#ffe7a3' : '#ffd27a',
-      );
-      targets.push({ x: g.control.x, text: t('m39e.todo.routeArrow' as TextId) });
-    });
-    v.records.forEach((r) => {
-      if (s.record.ledgers[r.ledger]!.state >= HlLedgerState.Secured) return;
-      targets.push({ x: r.x, text: t('m39e.todo.recordArrow' as TextId) });
-    });
+    const color = blink ? '#ffe7a3' : '#ffd27a';
     const view = this.scene.cameras.main.worldView;
-    const left = [...new Set(targets.filter((x) => x.x < view.x + 60).map((x) => x.text))];
-    const right = [...new Set(targets.filter((x) => x.x > view.right - 60).map((x) => x.text))];
-    // Centred under the objective line, clear of the hero panels and the record strip.
     const cx = Math.round(view.width / 2);
-    [...left.map((x) => `◀ ${x}`), ...right.map((x) => `${x} ▶`)].forEach((text, k) =>
-      this.hud.put(cx, 108 + k * 36, text, 26, blink ? '#ffe7a3' : '#ffd27a'),
-    );
+    let text = next.text;
+    if (next.x !== null) {
+      if (next.x < view.x + 60) text = `◀ ${text}`;
+      else if (next.x > view.right - 60) text = `${text} ▶`;
+      else {
+        const bob = Math.round(Math.sin(frame / 8) * 8);
+        this.words.put(next.x, (next.z ?? 700) - 380 + bob, '▼', 34, color);
+      }
+    }
+    this.hud.put(cx, 92, text, 24, color);
   }
 
   draw(m: M39Snapshot, bodies: readonly Fighter[], frame: number, width: number): void {
@@ -1209,4 +1197,66 @@ export class M39View {
     this.card.fillStyle(0x0b0d12, 0.6);
     this.card.fillRoundedRect(x - wide - 16, top - 18, wide + 28, y - top + 14, 8);
   }
+}
+
+/** A step's text and, when it has one, its place on the floor (pixels). */
+export interface M39Step {
+  text: string;
+  x: number | null;
+  z?: number;
+}
+
+/**
+ * The next thing a player must do in a Hidden Ledger room (Stage 7 and its Lab rooms; playtest
+ * M40b), in the order the exit waits for it (`stage7ExitShut`): each record found, reviewed,
+ * stabilized and secured, each witness group's route opened and walked, Tomas's handover, the
+ * Council order for Forum security, the archive-lift handshake, the three keys, Tomas's
+ * statement; while hostiles still fight and nothing else is open, stopping them.
+ */
+export function m39Next(m: M39Snapshot, bodies: readonly Fighter[]): M39Step | null {
+  const s = m.state;
+  const v = m.room;
+  const r = s.record;
+  const fighting = bodies.filter((b) => b.team === 'enemy' && !b.ko && !nonCombatant(b));
+  const at = (key: string, p: { x: number; z: number }): M39Step => ({
+    text: t(key as TextId),
+    x: p.x,
+    z: p.z,
+  });
+  for (const rec of v.records) {
+    const st = r.ledgers[rec.ledger]!.state;
+    if (st === HlLedgerState.Unlocated) return at('m39e.next.search', rec);
+    if (st === HlLedgerState.Identified) return at('m39e.next.review', rec);
+    if (st === HlLedgerState.UnderErasure) return at('m39e.next.erasure', rec);
+    if (st === HlLedgerState.Stabilized) return at('m39e.next.secure', rec);
+  }
+  for (let i = 0; i < v.groups.length; i += 1) {
+    const g = v.groups[i]!;
+    if (r.groups[g.group]!.state === HlGroupState.CouncilSafe) continue;
+    const w = s.witnesses[i];
+    if (!w || w.mode === WitnessMode.Sheltered) return at('m39e.next.route', g.control);
+    if (w.mode !== WitnessMode.Safe)
+      return { text: t('m39e.next.walk' as TextId), x: px(w.x), z: px(w.z) };
+  }
+  if (v.tomas && s.tomas && s.tomas.step < TomasStep.Escort) {
+    if (s.tomas.step === TomasStep.Waiting)
+      return { text: t('m39e.next.tomas' as TextId), x: px(s.tomas.x), z: v.tomas.z };
+    return { text: t('m39e.next.handover' as TextId), x: null };
+  }
+  if (v.forum && !s.c?.ordered) return at('m39e.next.order', v.forum.kong);
+  if (v.index && s.c?.index && !s.c.index.done) return at('m39e.next.index', v.index.panel);
+  if (v.nodes && s.d) {
+    const left = v.nodes.stands.filter((_, k) => !s.d!.nodes[k]?.done);
+    if (left.length > 0 && v.records.every((x) => r.ledgers[x.ledger]!.state >= 4))
+      return {
+        text: t('m39e.next.keys' as TextId).replace('{n}', String(left.length)),
+        x: left[0]!.x,
+        z: left[0]!.z,
+      };
+  }
+  if (s.d?.statement && s.d.statement.step !== StatementStep.Done)
+    return { text: t('m39e.next.statement' as TextId), x: null };
+  const f = fighting[0];
+  if (f) return { text: t('m39e.next.fight' as TextId), x: px(f.x), z: px(f.z) };
+  return null;
 }

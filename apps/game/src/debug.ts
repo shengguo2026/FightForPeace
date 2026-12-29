@@ -624,6 +624,7 @@ export function installDebugHook(
       };
     },
     fgAlpha: () => fgShown.alpha,
+    fgLayers: () => fgShown.layers,
     m39: () => {
       const s = session.world.m39;
       if (!s) return null;

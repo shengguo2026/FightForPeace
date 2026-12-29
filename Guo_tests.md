@@ -4876,11 +4876,11 @@ Commands: as for M40b above (before the merge, branch `claude/project-thread-wsi
 6. **Formation Guard:** he aims a compact automatic (a warned aim line). Beat him until he gives up: the gun falls to the floor, he kneels or runs off without it, and you can pick it up with Grab.
 7. **Atrium floor:** the water channel is gone; the people and the heroes walk on the stone floor.
 
-### M40b foreground clean-up (Guo 2026-12-29, second round)
+### M40b foreground clean-up and the Stage 7 guide (Guo 2026-12-29, second and third rounds)
 
 Commands: before the merge, the M40b commands with branch `claude/project-thread-wsid9x`; after it, `main`.
 
-1. *Hold the Public Atrium* (and every Atrium room: pylons, Wenshou, conditions): no wooden pillar or balcony in front any more; the leaves at the top right and the planter at the bottom right stay.
-2. *Protect the Support Corridor* and *Property*: no stone pillar, beam or paper lantern in front; the potted plant at the bottom right stays.
-3. *Open the Forum Doors* and *Care Must Continue*: their foreground frames, the exit sign pillar and the curtain are gone.
-4. Stage 7 (any M39 Lab room or the stage): the pillars and hanging lamps in front are gone; low furniture at the sides (shelves, lockers, desks, crates) stays and still turns see-through when a hero walks behind it.
+1. **No foreground in Stage 8:** in every M40 room nothing stands in front of the fight any more: no pillar, balcony, lantern, plant, leaves or planter.
+2. **No foreground in Stage 7:** the same in every M39 Lab room and in Stage 7 itself (*The Hidden Ledger*): no pillar, lamp, shelf, locker, desk or crate in front.
+3. **Stage 7 guide:** in every Stage 7 room (Lab and stage) the line under the title says what is left, with an arrow when the place is off screen and a ▼ over it when it is on screen: search for the record, review and stabilize it, secure it, open the witnesses' route at the route control, keep the witnesses safe, walk to Tomas, present the Council order to Kong Rui, finish the archive lift handshake, align the keys (with the count left), listen to Tomas's statement, or stop the cleanup crew. Follow only that line in *The Acquisition Ledger*, *Hold the Dispatch Floor*, *Separate the Public Wing*, *The Strategy Index* and *The Three Keys*: each room opens its exit.
+4. **Languages:** in 简体中文 and Deutsch the Stage 7 guide line is translated and fits on screen.

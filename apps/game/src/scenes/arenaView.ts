@@ -98,7 +98,7 @@ const MID_BASE = FLOOR_TOP + 40;
 /** The foreground's alpha while it covers a hero (playtest M39b). */
 const FG_SEE_THROUGH = 0.3;
 /** The foreground layer's alpha last drawn (1 without one), for the e2e test (`__ffp.fgAlpha`). */
-export const fgShown = { alpha: 1 };
+export const fgShown = { alpha: 1, layers: 0 };
 /** Points sampled on a hero (x offset, height above the feet, px). */
 const FG_PROBES: readonly (readonly [number, number])[] = [
   [0, 30],
@@ -319,8 +319,10 @@ export class ArenaView {
    */
   private fadeForeground(bodies: readonly Fighter[], scrollX: number): void {
     fgShown.alpha = 1;
+    fgShown.layers = 0;
     for (const l of this.layers) {
       if (l.name !== 'fg' || !l.obj.visible) continue;
+      fgShown.layers += 1;
       const covered = bodies.some(
         (f) =>
           f.team === 'hero' && !f.ko && this.fgCovers(l, fxToPixels(f.x) - scrollX, f, scrollX),
@@ -644,7 +646,10 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       layer('mid', MID_BASE - mid.bottom * s, VIEW_H, s, 0.02);
     }
     if (this.assets.layer(id('floor'))) layer('floor', FLOOR_TOP, VIEW_H - FLOOR_TOP, 0.55, 0.03);
-    const fg = this.assets.layer(id('fg'))?.layer;
+    // Playtest M40b (Guo 2026-12-29): Stage 7 and Stage 8 draw no foreground layer at all; its
+    // pillars, balconies, lamps, lanterns and side furniture covered the fight (lesson AZ7).
+    const bare = s2?.startsWith('stage7.') || s2?.startsWith('stage8.');
+    const fg = bare ? undefined : this.assets.layer(id('fg'))?.layer;
     if (fg) layer('fg', VIEW_H - fg.h, fg.h, 1, 15);
   }
 
