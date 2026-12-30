@@ -1,0 +1,497 @@
+import { signal } from '@preact/signals';
+import {
+  OPERATIONS_STINGERS,
+  OPS_BOARD_BG,
+  OPS_CARD_STILL,
+  OPS_F01,
+  opsGeneratedMusic,
+  opsIcon,
+  operationPool,
+  type OperationPool,
+} from '@ffp/platform';
+import {
+  OPS_DIFFICULTIES,
+  OPS_SEED_LIMIT,
+  opsGenerate,
+  type OpsManifest,
+  type OpsObjective,
+} from '@ffp/sim';
+import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
+import { audio } from '../../media/audio';
+import { opsBoardMusic } from '../../media/director';
+import type { Shell } from '../shell';
+import { useNav } from '../hooks';
+import { ART, Button, Choice, Panel, Screen, hoverFocus } from '../ui';
+import { MissionTitleLoop, loopMoves } from './MissionLoop';
+
+/**
+ * M41a Random Operations board (plan
+ * docs/superpowers/plans/2026-12-30-m41a-random-operations-frame-and-generator.md, decision 4;
+ * spec §5.5.2): the duty-room board over UI-RO-BOARD-BG, RO-F01 in its window (its start still
+ * under reduced motion or with video off), the steps on one screen in the spec's order
+ * (objective, players, difficulty, heroes, loadout, seed rule), Generate, and the briefing as
+ * label and value lines with Regenerate and Back to the board. Start stays disabled until M41b
+ * (Defeat) and M41c (Safeguard). The next-step guide line says what the board still needs
+ * (lesson AZ5b). The root seed comes from `crypto.getRandomValues`, never the clock; the
+ * generator itself never reads a clock, a profile or a world.
+ */
+
+export type OpsLoadout = 'standard' | 'open';
+
+export interface OpsForm {
+  objective: OpsObjective | null;
+  players: 1 | 2;
+  difficulty: string;
+  heroes: (string | null)[];
+  loadout: OpsLoadout;
+  /** Keep the last root seed on the next Generate (offered once a seed exists). */
+  keep: boolean;
+  seed: number | null;
+}
+
+const FRESH: OpsForm = {
+  objective: null,
+  players: 1,
+  difficulty: 'medium',
+  heroes: [null],
+  loadout: 'standard',
+  keep: false,
+  seed: null,
+};
+
+/** The board's choices (kept for the session; saving an operation is M41d). */
+export const opsForm = signal<OpsForm>(FRESH);
+/** The generated operation the briefing shows, or null on the board. */
+export const opsBriefing = signal<OpsManifest | null>(null);
+/** The last Generate found no arena that can hold the request. */
+export const opsNone = signal(false);
+
+/** A fresh 40-bit root seed from the platform's random source (never the clock). */
+export function opsRootSeed(): number {
+  const a = new Uint32Array(2);
+  crypto.getRandomValues(a);
+  return ((a[0]! & 0xff) * 2 ** 32 + a[1]!) % OPS_SEED_LIMIT;
+}
+
+/** A seed as ten hex digits in two groups (`3F2A9-1C07B`). */
+export function opsSeedText(seed: number): string {
+  const h = seed.toString(16).toUpperCase().padStart(10, '0');
+  return `${h.slice(0, 5)}-${h.slice(5)}`;
+}
+
+/** The localized name of an operation arena (`ops-arena.stage1.canal`). */
+export const opsArenaName = (id: string) => dt(`ops.arena.${id.replace(/^ops-arena\./, '')}`, id);
+/** The localized name of a target (`ops-target.engineer`). */
+export const opsTargetName = (id: string) =>
+  dt(`ops.target.${id.replace(/^ops-target\./, '')}`, id);
+const enemyName = (kit: string) => dt(`enemy.${kit}.name`, kit);
+
+/** The next-step guide line (lesson AZ5b): what the board still needs. */
+export function opsGuide(
+  form: OpsForm,
+  briefing: OpsManifest | null,
+  pool: Pick<OperationPool, 'packages'>,
+): { key: TextId; n?: number } {
+  if (pool.packages.length === 0) return { key: 'ops.guide.locked' };
+  if (briefing)
+    return {
+      key:
+        briefing.objective === 'defeat'
+          ? 'ops.guide.briefing.defeat'
+          : 'ops.guide.briefing.safeguard',
+    };
+  if (!form.objective) return { key: 'ops.guide.objective' };
+  const seat = form.heroes.findIndex((h) => !h);
+  if (seat >= 0) return { key: 'ops.guide.hero', n: seat + 1 };
+  return { key: 'ops.guide.generate' };
+}
+
+/** Seats resized to the player count; a hero no longer in the pool (or taken) is cleared. */
+export function opsSeats(
+  heroes: readonly (string | null)[],
+  players: number,
+  pool: readonly string[],
+): (string | null)[] {
+  const out: (string | null)[] = [];
+  for (let i = 0; i < players; i += 1) {
+    const h = heroes[i] ?? null;
+    out.push(h && pool.includes(h) && !out.includes(h) ? h : null);
+  }
+  return out;
+}
+
+function generate(shell: Shell, pool: OperationPool, fresh: boolean): void {
+  const form = opsForm.value;
+  if (!form.objective || form.heroes.some((h) => !h)) return;
+  const seed = !fresh && form.keep && form.seed !== null ? form.seed : opsRootSeed();
+  const m = opsGenerate({
+    seed,
+    objective: form.objective,
+    difficulty: form.difficulty,
+    players: form.players,
+    pool: pool.signature,
+  });
+  opsForm.value = { ...form, seed };
+  opsNone.value = !m;
+  opsBriefing.value = m;
+  if (!m) return;
+  opsBoardMusic.value = opsGeneratedMusic(m.objective);
+  audio.sfx(fresh ? 'sfx.ops.regenerate' : 'sfx.ops.generate', 'ui');
+  audio.sting(OPERATIONS_STINGERS.generated);
+  void shell;
+}
+
+function backToBoard(): void {
+  opsBriefing.value = null;
+  opsBoardMusic.value = null;
+  // Back to the board keeps the seed: the next Generate reuses it unless New seed is picked.
+  opsForm.value = { ...opsForm.value, keep: opsForm.value.seed !== null };
+}
+
+/** The Random Operations board and its briefing. */
+export function OperationsScreen({ shell }: { shell: Shell }) {
+  void locale.value;
+  const briefing = opsBriefing.value;
+  useNav(() => (opsBriefing.value ? backToBoard() : leave(shell)));
+  const p = shell.active.value;
+  if (!p) return null;
+  const pool = operationPool(p, shell.partner.value);
+  const form = opsForm.value;
+  const seats = opsSeats(
+    form.heroes.length === form.players ? form.heroes : [...form.heroes, null],
+    form.players,
+    pool.heroes,
+  );
+  if (seats.join() !== form.heroes.join()) opsForm.value = { ...form, heroes: seats };
+  const guide = opsGuide({ ...form, heroes: seats }, briefing, pool);
+  const moves = loopMoves(shell);
+  return (
+    <Screen bg={ART(OPS_BOARD_BG)} align="start" testId="operations">
+      <Panel
+        style={{
+          border: '2px solid #ff9f4a',
+          background: 'rgba(36,24,12,0.9)',
+          width: '1040px',
+          maxHeight: '90vh',
+          overflow: 'auto',
+          display: 'flex',
+          gap: '20px',
+        }}
+      >
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div class="ffp-hint">{t('m26.family.operation')}</div>
+          <h1 class="ffp-title">{t('ops.board.title')}</h1>
+          <p class="ffp-hint" data-testid="ops-guide" style={{ color: '#ffd28a', marginTop: 0 }}>
+            {t(guide.key, guide.n !== undefined ? { n: guide.n } : undefined)}
+          </p>
+          {briefing ? (
+            <Briefing shell={shell} m={briefing} pool={pool} form={form} />
+          ) : (
+            <Board shell={shell} pool={pool} form={{ ...form, heroes: seats }} />
+          )}
+        </div>
+        <div style={{ width: '384px', flex: 'none' }}>
+          <div
+            data-testid="ops-window"
+            style={{
+              position: 'relative',
+              width: '384px',
+              height: '216px',
+              overflow: 'hidden',
+              border: '6px solid #6b4a2a',
+              borderRadius: '4px',
+              background: `center / cover url(${ART(OPS_CARD_STILL)})`,
+              zIndex: 0,
+            }}
+          >
+            {moves ? (
+              <MissionTitleLoop
+                shell={shell}
+                loop={OPS_F01}
+                testId="ro-f01-loop"
+                style={{ zIndex: 0 }}
+              />
+            ) : null}
+          </div>
+          <p class="ffp-hint">{t('ops.board.intro')}</p>
+          <Pool pool={pool} />
+        </div>
+      </Panel>
+    </Screen>
+  );
+}
+
+function leave(shell: Shell): void {
+  opsBoardMusic.value = null;
+  shell.go('missions');
+}
+
+function ObjectiveCard({
+  objective,
+  picked,
+  onPick,
+  index,
+}: {
+  objective: OpsObjective;
+  picked: boolean;
+  onPick: () => void;
+  index: number;
+}) {
+  return (
+    <button
+      type="button"
+      class="ffp-btn"
+      data-nav
+      data-testid={`ops-objective-${objective}`}
+      data-picked={picked ? 'true' : 'false'}
+      aria-pressed={picked}
+      onClick={onPick}
+      onMouseMove={hoverFocus}
+      style={{
+        flex: 1,
+        display: 'flex',
+        gap: '10px',
+        alignItems: 'center',
+        color: '#2a1d10',
+        background: `center / 100% 100% no-repeat url(${ART(`ro-card-${index}`)})`,
+        outline: picked ? '3px solid #ff9f4a' : undefined,
+        minHeight: '150px',
+        padding: '40px 22px 22px',
+        fontSize: '0.85em',
+      }}
+    >
+      <img src={ART(opsIcon(objective))} alt="" width={56} height={56} />
+      <span class="ffp-col" style={{ textAlign: 'left' }}>
+        <b>
+          {picked ? '● ' : ''}
+          {t(`ops.objective.${objective}` as TextId)}
+        </b>
+        <span style={{ fontSize: '0.8em' }}>{t(`ops.objective.${objective}.desc` as TextId)}</span>
+      </span>
+    </button>
+  );
+}
+
+function Board({ shell, pool, form }: { shell: Shell; pool: OperationPool; form: OpsForm }) {
+  const set = (patch: Partial<OpsForm>) => {
+    opsForm.value = { ...opsForm.value, ...patch };
+    opsNone.value = false;
+  };
+  const open = pool.packages.length > 0;
+  const ready = open && !!form.objective && form.heroes.every((h) => !!h);
+  const profiles = shell.profiles.value.filter((x) => x.id !== shell.active.value?.id);
+  const partnerId = shell.partner.value?.guest ? 'guest' : (shell.partner.value?.id ?? 'guest');
+  const heroOptions = (seat: number) => {
+    const taken = form.heroes.filter((h, i) => i !== seat && h);
+    const list = pool.heroes
+      .filter((h) => !taken.includes(h))
+      .map((h) => ({ value: h as string, label: heroName(h) }));
+    return form.heroes[seat] ? list : [{ value: '', label: t('ops.hero.none') }, ...list];
+  };
+  return (
+    <div data-testid="ops-board">
+      <h2>{t('ops.step.objective')}</h2>
+      <div style={{ display: 'flex', gap: '10px' }}>
+        {(['defeat', 'safeguard'] as const).map((o, i) => (
+          <ObjectiveCard
+            objective={o}
+            index={i}
+            picked={form.objective === o}
+            onPick={() => {
+              set({ objective: o });
+              audio.sfx('sfx.ops.card-pin', 'ui');
+            }}
+          />
+        ))}
+      </div>
+      <Choice
+        label={t('ops.step.players')}
+        value={form.players}
+        options={[
+          { value: 1 as const, label: t('ops.players.solo') },
+          { value: 2 as const, label: t('ops.players.coop') },
+        ]}
+        onChange={(v) => {
+          set({ players: v, heroes: opsSeats(form.heroes, v, pool.heroes) });
+          if (v === 2 && !shell.partner.value) void shell.setPartnerProfile('guest');
+          if (v === 1) shell.partner.value = null;
+        }}
+        testId="ops-players"
+      />
+      {form.players === 2 ? (
+        <Choice
+          label={t('ops.step.partner')}
+          value={partnerId}
+          options={[
+            { value: 'guest', label: t('ops.partner.guest') },
+            ...profiles.map((x) => ({ value: x.id, label: x.name })),
+          ]}
+          onChange={(v) => void shell.setPartnerProfile(v)}
+          testId="ops-partner"
+        />
+      ) : null}
+      <Choice
+        label={t('play.difficulty')}
+        value={form.difficulty}
+        options={OPS_DIFFICULTIES.map((d) => ({ value: d as string, label: difficultyName(d) }))}
+        onChange={(v) => set({ difficulty: v })}
+        testId="ops-difficulty"
+      />
+      {form.heroes.map((h, seat) => (
+        <Choice
+          label={t('ops.step.hero', { n: seat + 1 })}
+          value={h ?? ''}
+          options={heroOptions(seat)}
+          onChange={(v) => set({ heroes: form.heroes.map((x, i) => (i === seat ? v || null : x)) })}
+          testId={`ops-hero-${seat + 1}`}
+        />
+      ))}
+      <Choice
+        label={t('ops.step.loadout')}
+        value={form.loadout}
+        options={[
+          { value: 'standard' as const, label: t('ops.loadout.standard') },
+          { value: 'open' as const, label: t('ops.loadout.open') },
+        ]}
+        onChange={(v) => set({ loadout: v })}
+        testId="ops-loadout"
+      />
+      {form.seed !== null ? (
+        <Choice
+          label={t('ops.step.seed')}
+          value={form.keep}
+          options={[
+            { value: false, label: t('ops.seed.new') },
+            { value: true, label: `${t('ops.seed.keep')} · ${opsSeedText(form.seed)}` },
+          ]}
+          onChange={(v) => set({ keep: v })}
+          testId="ops-seed"
+        />
+      ) : null}
+      {opsNone.value ? (
+        <p class="ffp-hint" data-testid="ops-none" style={{ color: '#ffb36b' }}>
+          {t('ops.none')}
+        </p>
+      ) : null}
+      <Button
+        label={t('ops.generate')}
+        disabled={!ready}
+        onPress={() => generate(shell, pool, false)}
+        testId="ops-generate"
+        autofocus={open}
+      />
+      <Button
+        label={t('common.back')}
+        onPress={() => leave(shell)}
+        testId="ops-back"
+        autofocus={!open}
+      />
+    </div>
+  );
+}
+
+function Line({ label, value, testId }: { label: string; value: string; testId: string }) {
+  return (
+    <div style={{ display: 'flex', gap: '12px' }} data-testid={testId}>
+      <span class="ffp-hint" style={{ width: '9em', flex: 'none' }}>
+        {label}
+      </span>
+      <b>{value}</b>
+    </div>
+  );
+}
+
+function Briefing({
+  shell,
+  m,
+  pool,
+  form,
+}: {
+  shell: Shell;
+  m: OpsManifest;
+  pool: OperationPool;
+  form: OpsForm;
+}) {
+  const count = m.acts.reduce((n, a) => n + a.units.reduce((k, u) => k + u.count, 0), 0);
+  const captain = m.acts[m.acts.length - 1]?.captain ?? null;
+  return (
+    <div data-testid="ops-briefing" data-seed={m.seed} data-arena={m.arena}>
+      <h2>{t('ops.brief.title')}</h2>
+      <Line
+        label={t('ops.brief.objective')}
+        value={t(`ops.objective.${m.objective}` as TextId)}
+        testId="ops-brief-objective"
+      />
+      <Line label={t('ops.brief.arena')} value={opsArenaName(m.arena)} testId="ops-brief-arena" />
+      {m.target ? (
+        <Line
+          label={t('ops.brief.protect')}
+          value={opsTargetName(m.target)}
+          testId="ops-brief-protect"
+        />
+      ) : null}
+      {m.objective === 'defeat' ? (
+        <Line
+          label={t('ops.brief.waves')}
+          value={t('ops.brief.wavesValue', {
+            n: m.acts.length,
+            count,
+            captain: captain ? enemyName(captain) : '—',
+          })}
+          testId="ops-brief-waves"
+        />
+      ) : (
+        <Line
+          label={t('ops.brief.phases')}
+          value={t('ops.brief.phasesValue', { n: m.acts.length, count })}
+          testId="ops-brief-phases"
+        />
+      )}
+      <Line
+        label={t('ops.brief.difficulty')}
+        value={difficultyName(m.difficulty)}
+        testId="ops-brief-difficulty"
+      />
+      <Line
+        label={t('ops.brief.heroes')}
+        value={form.heroes.map((h) => (h ? heroName(h) : '—')).join(' + ')}
+        testId="ops-brief-heroes"
+      />
+      <Line
+        label={t('ops.brief.loadout')}
+        value={t(`ops.loadout.${form.loadout}` as TextId)}
+        testId="ops-brief-loadout"
+      />
+      <Line label={t('ops.brief.seed')} value={opsSeedText(m.seed)} testId="ops-brief-seed" />
+      <Button
+        label={t('ops.start')}
+        detail={t(m.objective === 'defeat' ? 'ops.start.defeat' : 'ops.start.safeguard')}
+        disabled
+        onPress={() => {}}
+        testId="ops-start"
+      />
+      <Button
+        label={t('ops.regenerate')}
+        onPress={() => generate(shell, pool, true)}
+        testId="ops-regenerate"
+        autofocus
+      />
+      <Button label={t('ops.backBoard')} onPress={backToBoard} testId="ops-back-board" />
+    </div>
+  );
+}
+
+/** The content pool the board draws from (the M26 counts, read from pool v2). */
+function Pool({ pool }: { pool: OperationPool }) {
+  return (
+    <div class="ffp-hint" data-testid="ops-pool">
+      <div data-testid="ops-stages">
+        {t('m26.ops.stages', {
+          list: pool.stages.length ? pool.stages.map(stageName).join(', ') : t('m26.ops.none'),
+        })}
+      </div>
+      <div data-testid="ops-arenas">{t('m26.ops.arenas', { n: pool.arenas })}</div>
+      <div data-testid="ops-enemies">{t('m26.ops.enemies', { n: pool.enemies.length })}</div>
+    </div>
+  );
+}

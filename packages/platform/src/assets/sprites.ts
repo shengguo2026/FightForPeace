@@ -427,7 +427,7 @@ const WEAPON_STANCE: Record<string, { sheet: string; cell: number; walk: string 
  * M32a: the stance of the weapon a hero holds: the weapon's own, or (a modern hero with a
  * Stage 5 weapon) the stance of the weapon its `as` maps that hero to.
  */
-function stanceOf(
+export function stanceOf(
   weapon: {
     id: string;
     as?: Readonly<Record<string, string>>;

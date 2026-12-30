@@ -78,7 +78,9 @@ test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', ()
       continue;
     }
     // M36b: the derived Batch B8 breakable pairs (four props, whole and broken) are 4 x 2.
-    if (s.id === 'prop.s6-breakb-pairs') {
+    // M41a: the two Safeguard object sheets are 4 x 2 (one object a row, its four states Stable,
+    // Damaged, Critical and Lost).
+    if (s.id === 'prop.s6-breakb-pairs' || /^prop\.ro-targets-[ab]$/.test(s.id)) {
       expect([s.sheet.cols, s.sheet.rows]).toEqual([4, 2]);
       continue;
     }

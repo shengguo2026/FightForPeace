@@ -1632,3 +1632,13 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M40f):** Stage 8's grade categories `civilian`, `apprehension` and `property` already existed as Reedwater and Stage 7 cases in the shared `measure` switch (`run.ts`), so a new `case` for them was either a duplicate label (lint) or never reached.
 - **Rule:** when a stage's record measures its own categories, check its journey record at the top of `measure` and return its measure first; add a `case` only for ids no other stage uses.
+
+### BA1 · A bell envelope must not start between two samples
+
+- **What happened (M41a):** the first Random Operations sounds placed short `bell` noise bursts at fractional start times (0.07 s, 0.21 s). The first sample of such a burst sits a hair before its start, so its time is negative, `Math.pow(negative, 0.5)` gives NaN, and the loudness levelling spread the NaN over the whole sound: it rendered silent. Earlier recipes only used `bell` at 0 s and never met it.
+- **Rule:** `envAt` clamps the bell position at 0 (`sfxKit.ts`); every milestone's media test renders each new coded sound and checks it is deterministic and audible (peak above 0.05).
+
+### BA2 · Delivered music is limited at the build, not only levelled
+
+- **What happened (M41a):** the four operations files were approved at −14.5 LUFS with true peaks up to +0.8 dBTP. Lowering them to −16 LUFS alone still left peaks near −0.7 dBTP, and MP3 encoding adds overshoot.
+- **Rule:** a score build limits every output (look-ahead limiter at −1.5 dBFS before the encoder), then measures each written file and fails above −1 dBTP (`tools/audio/build_operations_score.py`).

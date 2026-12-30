@@ -2,7 +2,7 @@
  * The game's sound effects made in code (decided 2026-11-16: every sound effect is coded;
  * pictures, music cues and title loops are delivered files). One list for all stages:
  * the shared fight sounds, Stage 1, Stage 2, Stage 3, Stage 5 (M32a), Reedwater (M33a) and
- * The Medicine Road (M34a), the Academy (M35a), Stage 6 (M36a), The Vanishing Survey (M37a) and The Road Between (M38a).
+ * The Medicine Road (M34a), the Academy (M35a), Stage 6 (M36a), The Vanishing Survey (M37a), The Road Between (M38a), Stages 7 and 8 and Random Operations (M41a).
  * See sfxKit.ts for
  * the rules.
  */
@@ -18,6 +18,7 @@ import { VANISHING_SURVEY_RECIPES } from './vanishingsurveysfx.ts';
 import { ROAD_BETWEEN_RECIPES } from './roadbetweensfx.ts';
 import { STAGE7_RECIPES } from './stage7sfx.ts';
 import { STAGE8_RECIPES } from './stage8sfx.ts';
+import { OPERATIONS_RECIPES } from './operationssfx.ts';
 
 export { SFX_RATE, SFX3_RATE, type SfxDef, type SfxGroup } from './sfxKit.ts';
 
@@ -49,6 +50,8 @@ export const SFX_GROUPS: readonly { group: SfxGroup; stage: 0 | 1 | 2 | 3 | 5; l
     { group: 'stage7', stage: 0, label: 'Stage 7' },
     // M40a: labelled like a package group until the stage is playable (M40f).
     { group: 'stage8', stage: 0, label: 'Stage 8' },
+    // M41a: the Random Operations board and objectives.
+    { group: 'operations', stage: 0, label: 'Operations' },
   ];
 
 const def = ({ id, group, category, ms, use }: Recipe): SfxDef => ({
@@ -72,6 +75,7 @@ export const CODED_SFX: readonly SfxDef[] = [
   ...ROAD_BETWEEN_RECIPES,
   ...STAGE7_RECIPES,
   ...STAGE8_RECIPES,
+  ...OPERATIONS_RECIPES,
 ].map(def);
 /** The Stage 3 sounds. */
 export const STAGE3_SFX: readonly SfxDef[] = STAGE3_RECIPES.map(def);
@@ -95,6 +99,8 @@ export const ROAD_BETWEEN_SFX: readonly SfxDef[] = ROAD_BETWEEN_RECIPES.map(def)
 export const STAGE7_SFX: readonly SfxDef[] = STAGE7_RECIPES.map(def);
 /** M40a: the Stage 8 sounds. */
 export const STAGE8_SFX: readonly SfxDef[] = STAGE8_RECIPES.map(def);
+/** M41a: the Random Operations sounds. */
+export const OPERATIONS_SFX: readonly SfxDef[] = OPERATIONS_RECIPES.map(def);
 
 const BY_ID = new Map(
   [
@@ -109,6 +115,7 @@ const BY_ID = new Map(
     ...ROAD_BETWEEN_RECIPES,
     ...STAGE7_RECIPES,
     ...STAGE8_RECIPES,
+    ...OPERATIONS_RECIPES,
   ].map((r) => [r.id, r]),
 );
 

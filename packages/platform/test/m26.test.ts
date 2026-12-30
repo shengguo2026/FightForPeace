@@ -1,4 +1,4 @@
-import { MISSIONS } from '@ffp/sim';
+import { HEROES, MISSIONS } from '@ffp/sim';
 import {
   ARCHIVE_KEEP,
   MIGRATIONS,
@@ -280,7 +280,11 @@ test('Random Operations pool: only cleared story content, no Story bosses', () =
   expect(two.enemies).not.toContain('marek');
   expect(one.enemies).not.toContain('commander');
   expect(two.enemies.length).toBeGreaterThan(one.enemies.length);
-  expect(one.heroes).toEqual(['mountain', 'river', 'wind', 'fire']);
+  // M41a follow-up (Guo, 2026-12-30): every playable hero, without the unlock rules.
+  expect(one.heroes).toEqual(HEROES.filter((h) => !h.planned).map((h) => h.id));
+  expect(one.heroes).toEqual(
+    expect.arrayContaining(['mountain', 'kael', 'lin-lan', 'young-sheng-guo']),
+  );
 });
 
 test('story choice record: stable ids and options only; Personal Paths in story order', () => {

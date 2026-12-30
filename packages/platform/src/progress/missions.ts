@@ -1,12 +1,11 @@
 import {
-  ARENAS,
-  ENEMIES,
   HEROES,
   PICKABLE_HEROES,
   MISSIONS,
-  PROFILES,
-  STAGES,
+  OPS_DATA,
+  OPS_PACKAGES,
   heroOffered,
+  opsSignature,
   type GuestFacts,
   type MissionPackageDef,
   type OfferMode,
@@ -212,55 +211,53 @@ export function isLegacy(r: RunArchiveEntry): boolean {
 export interface OperationPool {
   /** Story stages whose content entered the pool (cleared ones, in story order). */
   stages: string[];
-  /** Bounded authored combat spaces of those stages (stage camera locks with waves). */
+  /** M41a (RO-1): every package in the pool (stages, Curated Missions, the Chronicle), in bit order. */
+  packages: string[];
+  /** M41a (RO-14): the pool signature, one bit per package (`opsSignature`). */
+  signature: number;
+  /** Operation arena profiles of those packages (RO-2). */
   arenas: number;
-  /** Enemy families of those arenas (Story bosses excluded). */
+  /** Enemy kits the pool may draw, by id (no boss, named person, mount or civilian; RO-3). */
   enemies: string[];
   /** Heroes eligible for generated operations. */
   heroes: string[];
 }
 
 /**
- * The content a generated operation may draw from: only cleared Story content enters;
- * Story bosses stay out (spec §5.5.1). The generator itself arrives with M41.
+ * M41a (RO-1, review 36 check 2): is a pool package cleared on this profile? A Story stage by
+ * its own completion; a Curated Mission or the Chronicle by a clear of its Hub package.
  */
-export function operationPool(p: Profile): OperationPool {
+export function opsPackageCleared(p: Profile, id: string): boolean {
+  const def = OPS_DATA.packages.find((x) => x.id === id);
+  if (!def) return false;
+  if (def.clear === 'stage') return storyCompleted(p, id);
+  return (p.missions[def.clear]?.clears ?? 0) > 0;
+}
+
+/**
+ * The content a generated operation may draw from (spec §5.5.1, §19.1): only cleared content
+ * enters (Story stages, Curated Missions and Chronicles since M41a); bosses, named people,
+ * mounts and civilians never do. The Lab packages never enter.
+ */
+export function operationPool(p: Profile, partner?: Profile | null): OperationPool {
   const stages = STORY_TIMELINE.filter((s) => storyCompleted(p, s));
-  const isBoss = (kit: string) => {
-    const i = ENEMIES.findIndex((k) => k.id === kit);
-    return i >= 0 && !!PROFILES[i]?.boss;
-  };
-  // A stage's combat spaces: its camera locks and the wave arenas of its rooms; a Story
-  // boss's space stays out.
-  const ofStage = (s: string) => {
-    const rooms = new Set(
-      (STAGES.find((x) => x.id === s)?.beats ?? []).flatMap((b) =>
-        b.room ? [`${b.room}-waves`] : [],
-      ),
-    );
-    return ARENAS.filter(
-      (a) =>
-        a.stage &&
-        a.waves.length > 0 &&
-        (a.id.startsWith(`${s}.`) || rooms.has(a.id)) &&
-        !a.waves.some((w) => w.enemies.some((e) => isBoss(e.kit))),
-    );
-  };
-  const arenas = stages.flatMap(ofStage);
-  const kits = new Set<string>();
-  for (const a of arenas)
-    for (const w of a.waves) for (const e of w.enemies) if (!isBoss(e.kit)) kits.add(e.kit);
-  // M33c (§6.2): an unlocked guest whose package is installed joins the pool (data only; the
-  // generator is M41).
-  const f = guestFacts(p);
-  const guests = HEROES.filter(
-    (h) => (h.access === 'guest' || h.access === 'wayfarer') && heroOffered(h, 'random', f),
-  );
+  const packages = OPS_PACKAGES.filter((id) => opsPackageCleared(p, id));
+  const arenas = OPS_DATA.arenas.filter((a) => packages.includes(a.origin));
+  const enemies = OPS_DATA.enemies
+    .filter((e) => e.exclude === null && e.origin !== null && packages.includes(e.origin))
+    .map((e) => e.kit)
+    .sort();
+  // M41a follow-up (Guo, 2026-12-30): every playable hero can go on an operation, without the
+  // guest, founder or historical unlock rules of the other modes (spec §19.1 as amended).
+  void partner;
+  const heroes = HEROES.filter((h) => !h.planned).map((h) => h.id);
   return {
     stages,
+    packages,
+    signature: opsSignature(packages),
     arenas: arenas.length,
-    enemies: [...kits].sort(),
-    heroes: [...PICKABLE_HEROES, ...guests.map((h) => h.id)],
+    enemies,
+    heroes,
   };
 }
 

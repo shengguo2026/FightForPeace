@@ -29,6 +29,7 @@ import { SettingsScreen } from './screens/Settings';
 import { SetupScreen } from './screens/Setup';
 import { VillageScreen } from './screens/Village';
 import { MuseumScreen } from './screens/Museum';
+import { OperationsScreen } from './screens/Operations';
 import { MoveListScreen, PreviewHud, WhatsNewScreen } from './screens/Preview';
 import { NetLobbyScreen, NetOverlay, WifiScreen } from './screens/Wifi';
 import {
@@ -36,7 +37,6 @@ import {
   MissionHubScreen,
   MissionResultsScreen,
   MissionScreen,
-  OperationsScreen,
 } from './screens/MissionHub';
 
 /** Whether the pause the player asked for is showing (not a focus or controller pause). */

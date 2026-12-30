@@ -44,10 +44,13 @@ export function MissionTitleLoop({
   shell,
   loop: def,
   testId,
+  style,
 }: {
   shell: Shell;
   loop: TitleLoopDef;
   testId: string;
+  /** M41a: a framed loop (the duty-room window on the operations board) instead of the backdrop. */
+  style?: Record<string, string | number>;
 }) {
   const clip = registry.video(def.clip);
   const moves = loopMoves(shell);
@@ -75,6 +78,7 @@ export function MissionTitleLoop({
         objectFit: 'cover',
         zIndex: -2,
         pointerEvents: 'none',
+        ...style,
       }}
     >
       <source src={clip.video.mp4} type="video/mp4" />
