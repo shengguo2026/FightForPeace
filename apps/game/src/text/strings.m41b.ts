@@ -6,6 +6,21 @@
  * names them (Attack, ◀ ▶), never a key (lesson AC3); nobody is hurt in any line.
  */
 export const M41B_EN = {
+  'ops.step.cover': 'Cover and props',
+  'ops.step.arms': 'Weapons at the start',
+  'ops.step.mounted': 'Mounted troublemakers',
+  'ops.extra.place': "This place's own",
+  'ops.extra.cover': 'Extra cover from cleared places',
+  'ops.extra.arms': 'Extra weapons on the floor',
+  'ops.extra.noRiders': 'None',
+  'ops.extra.riders': 'From wave 3, in wide places',
+  'ops.brief.extras': 'Extras',
+  'ops.brief.mountedTag': 'mounted',
+  'ops.brief.extra.cover': '{n} extra props',
+  'ops.brief.extra.noCover': 'no extra props yet (the cleared places lend none)',
+  'ops.brief.extra.arms': 'on the floor: {list}',
+  'ops.brief.extra.riders': '{n} mounted',
+  'ops.brief.extra.noRoom': 'no mounted ones (the place is too narrow)',
   'ops.step.enemies': 'Enemies',
   'ops.enemies.mixed': 'From every cleared stage',
   'ops.enemies.local': "From this place's own stage",
@@ -69,6 +84,21 @@ export const M41B_EN = {
 } as const;
 
 export const M41B_ZH: Record<keyof typeof M41B_EN, string> = {
+  'ops.step.cover': '掩体与道具',
+  'ops.step.arms': '开场武器',
+  'ops.step.mounted': '骑乘捣乱者',
+  'ops.extra.place': '该场地原有',
+  'ops.extra.cover': '加入其他已通关场地的掩体',
+  'ops.extra.arms': '地上额外放置武器',
+  'ops.extra.noRiders': '无',
+  'ops.extra.riders': '从第 3 波起，仅限宽阔场地',
+  'ops.brief.extras': '附加',
+  'ops.brief.mountedTag': '骑乘',
+  'ops.brief.extra.cover': '额外道具 {n} 件',
+  'ops.brief.extra.noCover': '暂无额外道具（已通关场地还没有可借用的）',
+  'ops.brief.extra.arms': '地上：{list}',
+  'ops.brief.extra.riders': '骑乘 {n} 名',
+  'ops.brief.extra.noRoom': '没有骑乘者（场地太窄）',
   'ops.step.enemies': '敌人',
   'ops.enemies.mixed': '来自所有已通关的关卡',
   'ops.enemies.local': '只来自该场地所属的关卡',
@@ -132,6 +162,22 @@ export const M41B_ZH: Record<keyof typeof M41B_EN, string> = {
 };
 
 export const M41B_DE: Record<keyof typeof M41B_EN, string> = {
+  'ops.step.cover': 'Deckung und Requisiten',
+  'ops.step.arms': 'Waffen zu Beginn',
+  'ops.step.mounted': 'Berittene Störer',
+  'ops.extra.place': 'Nur die des Ortes',
+  'ops.extra.cover': 'Zusätzliche Deckung aus abgeschlossenen Orten',
+  'ops.extra.arms': 'Zusätzliche Waffen am Boden',
+  'ops.extra.noRiders': 'Keine',
+  'ops.extra.riders': 'Ab Welle 3, an weiten Orten',
+  'ops.brief.extras': 'Extras',
+  'ops.brief.mountedTag': 'beritten',
+  'ops.brief.extra.cover': '{n} zusätzliche Requisiten',
+  'ops.brief.extra.noCover':
+    'noch keine zusätzlichen Requisiten (die abgeschlossenen Orte haben keine)',
+  'ops.brief.extra.arms': 'am Boden: {list}',
+  'ops.brief.extra.riders': '{n} beritten',
+  'ops.brief.extra.noRoom': 'keine Berittenen (der Ort ist zu schmal)',
   'ops.step.enemies': 'Gegner',
   'ops.enemies.mixed': 'Aus allen abgeschlossenen Stufen',
   'ops.enemies.local': 'Nur aus der Stufe dieses Ortes',

@@ -33,7 +33,8 @@ test('the place pictures follow the backdrop each operation arena draws', () => 
 
 test('every kit an operation may draw has its still', () => {
   for (const e of OPS_DATA.enemies) {
-    if (e.exclude !== null || e.origin === null || e.opsRole === null) continue;
+    if ((e.exclude !== null && e.exclude !== 'mounted') || e.origin === null || e.opsRole === null)
+      continue;
     const art = enemyArt(e.kit, ENEMIES.find((k) => k.id === e.kit)?.art);
     expect(existsSync(`${SHELL}/ro-unit-${art}.webp`), e.kit).toBe(true);
   }

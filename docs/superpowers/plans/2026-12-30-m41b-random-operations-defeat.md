@@ -56,6 +56,15 @@ Roadmap row M41b (expanded game modes spec §5.5 and §19.6: M41a frame and gene
     this place's own stage*. The manifest records the choice (`enemies`); generator version 2 and manifest schema 2
     (nothing is saved before M41d). A disguised troublemaker now counts toward the floor cap.
 
+14. **Board extras (Guo 2026-12-30, 0.41.2).** Three more board rows, recorded in the manifest's `extras`
+    (generator version 3, schema 3): *Cover and props* lends up to 3 breakable props (crates, timber, barriers,
+    guardrails and the tagged Medicine Road and Stage 6 to 8 props) from cleared places, never protected property;
+    *Weapons at the start* lays up to 3 of the operation weapons on the floor; *Mounted troublemakers* lets one lane
+    rider (the Reedwater and Medicine Road bikes, the Stage 3 and Stage 5 horses, the Stage 4 bike) replace one unit of
+    its role in each of waves 3 to 5, only in places at least 2,880 px wide. Extras stand on free spots away from the
+    entries (520 px), the target (300 px) and the place's own scenery. Troublemakers walking into solid scenery now
+    step round it in depth, and a still-disguised escort withdraws with the others when the captain is down.
+
 ## Tests
 
 - `packages/sim/test/m41b.test.ts`: registry arenas, act sizes and floor caps, co-op, captain and withdrawal, caches and

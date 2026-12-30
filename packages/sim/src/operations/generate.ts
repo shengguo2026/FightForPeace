@@ -21,9 +21,9 @@ import { opsHash, opsInt, opsPick, opsRng, type OpsRng } from './rng';
 
 export const OPS_DATA: OperationsDef = OPERATIONS_DATA!;
 /** Bumped whenever the output for a seed changes (RO-13). */
-export const OPS_GENERATOR_VERSION = 2;
+export const OPS_GENERATOR_VERSION = 3;
 /** The manifest's own format (M41d's `.ffp-operation` file wraps it). */
-export const OPS_MANIFEST_SCHEMA = 2;
+export const OPS_MANIFEST_SCHEMA = 3;
 export const OPS_OBJECTIVES: readonly OpsObjective[] = ['defeat', 'safeguard'];
 export const OPS_DIFFICULTIES = ['easy', 'medium', 'hard', 'extreme', 'ultimate'] as const;
 export const OPS_PLAYERS = [1, 2] as const;
@@ -59,6 +59,28 @@ export interface OpsRequest {
    * mission whatever the place, both eras; `local`, only the place's own stage or mission.
    */
   enemies?: OpsEnemySource;
+  /** Guo 2026-12-30: extra cover props from cleared places, set out at the start. */
+  cover?: boolean;
+  /** Guo 2026-12-30: extra pickable weapons on the floor at the start. */
+  arms?: boolean;
+  /** Guo 2026-12-30: mounted troublemakers (lane riders) in waves 3 to 5 of wide places. */
+  mounted?: boolean;
+}
+
+/** A prop of a cleared place (its source arena and index there), set at `x`, `z`. */
+export interface OpsProp {
+  from: string;
+  index: number;
+  x: number;
+  z: number;
+}
+/** What the start of an operation adds to its place (the board's extras). */
+export interface OpsExtras {
+  cover: boolean;
+  arms: boolean;
+  mounted: boolean;
+  props: OpsProp[];
+  items: { weapon: string; x: number; z: number }[];
 }
 
 export type OpsEnemySource = 'mixed' | 'local';
@@ -88,6 +110,7 @@ export interface OpsManifest {
   players: number;
   pool: number;
   enemies: OpsEnemySource;
+  extras: OpsExtras;
   arena: string;
   outfit: 'base' | 's3';
   weapons: string[];
@@ -144,14 +167,17 @@ export function opsKitEligible(
   difficulty: number,
   arena: OpsArenaDef,
   source: OpsEnemySource = 'mixed',
+  mounted = false,
 ): boolean {
+  // A lane rider needs room for its passes: only wide places, and only when asked for.
+  const rider = e.exclude === 'mounted' && mounted && arena.width >= OPS_RIDER_WIDTH;
   return (
-    e.exclude === null &&
+    (e.exclude === null || rider) &&
     e.opsRole !== null &&
     e.origin !== null &&
     packages.includes(e.origin) &&
     e.floor <= difficulty &&
-    e.bodyWidth <= arena.sizeLimit &&
+    (rider || e.bodyWidth <= arena.sizeLimit) &&
     (source === 'mixed' || e.origin === arena.origin)
   );
 }
@@ -161,8 +187,11 @@ export function opsKitsFor(
   packages: readonly string[],
   difficulty: number,
   source: OpsEnemySource = 'mixed',
+  mounted = false,
 ): OpsEnemyDef[] {
-  return OPS_DATA.enemies.filter((e) => opsKitEligible(e, packages, difficulty, arena, source));
+  return OPS_DATA.enemies.filter((e) =>
+    opsKitEligible(e, packages, difficulty, arena, source, mounted),
+  );
 }
 
 /** The budget of each act for a request (co-op multiplies, §5.5.5). */
@@ -222,6 +251,7 @@ export function opsSubSeed(req: OpsRequest, label: string): number {
     OPS_GENERATOR_VERSION,
     req.pool,
     req.enemies ?? 'mixed',
+    (req.cover ? 1 : 0) + (req.arms ? 2 : 0) + (req.mounted ? 4 : 0),
     label,
   );
 }
@@ -233,6 +263,7 @@ function fillAct(
   budget: number,
   maxUnits: number,
   players: number,
+  riders = 0,
 ): OpsAct {
   const byRole = (r: OpsRole) => kits.filter((k) => k.opsRole === r);
   const units: OpsUnit[] = [];
@@ -279,9 +310,14 @@ function fillAct(
   const maxSpecial = OPS_MAX_SPECIALISTS + (players > 1 ? 1 : 0);
   const specials = () =>
     units.reduce((s, u) => s + (opsEnemy(u.kit)!.opsRole === 'specialist' ? u.count : 0), 0);
+  const mountedUnits = () =>
+    units.reduce((s, u) => s + (opsEnemy(u.kit)!.exclude === 'mounted' ? u.count : 0), 0);
   for (let guard = 0; guard < 64 && count < maxUnits; guard += 1) {
     const room = fillers.filter(
-      (k) => cost + costOf(k) <= budget && (k.opsRole !== 'specialist' || specials() < maxSpecial),
+      (k) =>
+        cost + costOf(k) <= budget &&
+        (k.opsRole !== 'specialist' || specials() < maxSpecial) &&
+        (k.exclude !== 'mounted' || mountedUnits() < riders),
     );
     if (room.length === 0) break;
     add(room[opsInt(rng, room.length)]!);
@@ -301,18 +337,18 @@ export function opsGenerate(req: OpsRequest): OpsManifest | null {
   const arena = opsPick(opsRng(opsSubSeed(req, 'arena')), arenas);
   const pkg = OPS_DATA.packages.find((p) => p.id === arena.origin)!;
   const source = req.enemies ?? 'mixed';
-  const kits = opsKitsFor(arena, packages, d, source);
+  const mounted = req.mounted ?? false;
+  const kits = opsKitsFor(arena, packages, d, source, mounted);
+  const onFoot = kits.filter((k) => k.exclude !== 'mounted');
   const budgets = opsBudgets(req.objective, req.difficulty, req.players);
-  const acts = OPS_RULES[req.objective].map((rule, i) =>
-    fillAct(
-      opsRng(opsSubSeed(req, `act${i + 1}`)),
-      rule,
-      kits,
-      budgets[i]!,
-      opsMaxUnits(arena),
-      req.players,
-    ),
-  );
+  const acts = OPS_RULES[req.objective].map((rule, i) => {
+    // Riders come from the third wave on (one per wave, the pressure rising), never as captain.
+    const late = mounted && i >= OPS_RIDER_FROM;
+    const rng = opsRng(opsSubSeed(req, `act${i + 1}`));
+    const act = fillAct(rng, rule, onFoot, budgets[i]!, opsMaxUnits(arena), req.players);
+    if (late) addRider(opsRng(opsSubSeed(req, `rider${i + 1}`)), act, kits, rule);
+    return act;
+  });
   let target: string | null = null;
   if (req.objective === 'safeguard') {
     const fits = OPS_DATA.targets.filter((t) => t.tags.some((g) => arena.tags.includes(g)));
@@ -327,6 +363,12 @@ export function opsGenerate(req: OpsRequest): OpsManifest | null {
     players: req.players,
     pool: req.pool,
     enemies: source,
+    extras: {
+      cover: req.cover ?? false,
+      arms: req.arms ?? false,
+      mounted,
+      ...opsExtrasFor(req, arena, packages),
+    },
     arena: arena.id,
     outfit: pkg.outfit,
     weapons: opsWeapons(arena),
@@ -343,3 +385,112 @@ export function opsWeapons(arena: OpsArenaDef): string[] {
     if (OPS_DATA.weapons.includes(it.weapon) && !out.includes(it.weapon)) out.push(it.weapon);
   return out;
 }
+
+/** Riders need at least this wide a place (lane passes from edge to edge). */
+export const OPS_RIDER_WIDTH = 2880;
+/** Riders enter from this act index on (wave 3). */
+export const OPS_RIDER_FROM = 2;
+
+/**
+ * One rider joins a late wave in place of one of its on-foot units of the same role, so the
+ * act keeps its rule, its cost and its size (RO-4 still holds).
+ */
+function addRider(rng: OpsRng, act: OpsAct, kits: readonly OpsEnemyDef[], rule: ActRule): void {
+  const riders = kits.filter((k) => k.exclude === 'mounted');
+  if (riders.length === 0) return;
+  const swaps = act.units.filter((u) => {
+    const e = opsEnemy(u.kit)!;
+    const must = rule.must.includes(e.opsRole!) && u.count === 1;
+    return u.kit !== act.captain && !must && riders.some((r) => r.opsRole === e.opsRole);
+  });
+  if (swaps.length === 0) return;
+  const out = opsPick(rng, swaps);
+  const role = opsEnemy(out.kit)!.opsRole;
+  const rider = opsPick(
+    rng,
+    riders.filter((r) => r.opsRole === role),
+  );
+  out.count -= 1;
+  if (out.count === 0) act.units.splice(act.units.indexOf(out), 1);
+  const have = act.units.find((u) => u.kit === rider.kit);
+  if (have) have.count += 1;
+  else act.units.push({ kit: rider.kit, count: 1 });
+}
+
+/** Breakable cover a place may lend another (drawn by its own tagged art, never protected). */
+const COVER_TAGS = /^(crate|timber|stone|barrier|guardrail|mr-|s6-|s7-|s8-)/;
+
+/** The cover props of the cleared places, in profile order: source arena and index. */
+export function opsCoverCatalogue(packages: readonly string[]): { from: string; index: number }[] {
+  const out: { from: string; index: number }[] = [];
+  for (const a of OPS_DATA.arenas) {
+    if (!packages.includes(a.origin)) continue;
+    const src = ARENA_DATA.find((x) => x.id === a.source);
+    (src?.scenery?.breakables ?? []).forEach((b, index) => {
+      const tags = b.tags ?? [];
+      if (
+        tags.some((t) => COVER_TAGS.test(t)) &&
+        !out.some((o) => o.from === a.source && o.index === index)
+      )
+        out.push({ from: a.source, index });
+    });
+  }
+  return out;
+}
+
+/** The weapons extra floor arms are drawn from (the approved operation weapons, RO-12). */
+export function opsArmsCatalogue(): readonly string[] {
+  return OPS_DATA.weapons;
+}
+
+/** Free floor spots for extras: away from the entries, the heroes' start, the target and scenery. */
+function freeSpots(arena: OpsArenaDef): { x: number; z: number }[] {
+  const src = ARENA_DATA.find((a) => a.id === arena.source);
+  const taken = [
+    ...(src?.scenery?.breakables ?? []),
+    ...(src?.scenery?.surfaces ?? []),
+    ...(src?.scenery?.items ?? []),
+  ].filter((t) => t.x > 0 && t.x < arena.width);
+  const out: { x: number; z: number }[] = [];
+  for (let x = 520; x <= arena.width - 520; x += 240)
+    for (const z of [720, 900]) {
+      if (Math.abs(x - arena.target.x) < 300) continue;
+      if (taken.some((t) => Math.abs(t.x - x) < 220 && Math.abs(t.z - z) < 140)) continue;
+      out.push({ x, z });
+    }
+  return out;
+}
+
+function opsExtrasFor(
+  req: OpsRequest,
+  arena: OpsArenaDef,
+  packages: readonly string[],
+): { props: OpsProp[]; items: { weapon: string; x: number; z: number }[] } {
+  const spots = freeSpots(arena);
+  const take = (rng: OpsRng) => spots.splice(opsInt(rng, spots.length), 1)[0]!;
+  const props: OpsProp[] = [];
+  const items: { weapon: string; x: number; z: number }[] = [];
+  if (req.cover) {
+    const rng = opsRng(opsSubSeed(req, 'cover'));
+    const list = opsCoverCatalogue(packages);
+    for (let i = 0; i < OPS_EXTRA_PROPS && spots.length > 0 && list.length > 0; i += 1) {
+      const at = take(rng);
+      // Neighbours on one depth row leave the other row free to walk past.
+      for (let k = spots.length - 1; k >= 0; k -= 1)
+        if (Math.abs(spots[k]!.x - at.x) < 240) spots.splice(k, 1);
+      props.push({ ...opsPick(rng, list), x: at.x, z: at.z });
+    }
+  }
+  if (req.arms) {
+    const rng = opsRng(opsSubSeed(req, 'arms'));
+    const list = [...opsArmsCatalogue()];
+    for (let i = 0; i < OPS_EXTRA_ARMS && spots.length > 0 && list.length > 0; i += 1) {
+      const at = take(rng);
+      items.push({ weapon: list.splice(opsInt(rng, list.length), 1)[0]!, x: at.x, z: at.z });
+    }
+  }
+  return { props, items };
+}
+/** How many cover props and floor weapons the extras add. */
+export const OPS_EXTRA_PROPS = 3;
+export const OPS_EXTRA_ARMS = 3;
