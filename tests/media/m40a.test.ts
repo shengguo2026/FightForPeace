@@ -34,6 +34,7 @@ import { STAGE8_SFX, SFX_GROUPS, codedSfx } from '../../packages/platform/src/me
 import { campaignStage } from '../../packages/platform/src/index';
 import { PK_LINKS } from '../../packages/sim/src/objectives/intervention';
 import { M40_EN } from '../../apps/game/src/text/strings.m40';
+import { M40F_EN } from '../../apps/game/src/text/strings.m40f';
 import manifest from '../../packages/platform/src/assets/manifest.json';
 
 /**
@@ -46,7 +47,8 @@ import manifest from '../../packages/platform/src/assets/manifest.json';
 type Entry = { url: string; audio?: { ms: number }; video?: { ms: number } };
 const assets = (manifest as { assets: Record<string, Entry> }).assets;
 const pub = (url: string) => join(__dirname, '../../apps/game/public', url);
-const en = M40_EN as Record<string, string>;
+// M40f adds the credits medley's title.
+const en = { ...M40_EN, ...M40F_EN } as Record<string, string>;
 const shotIds = (shots: readonly unknown[]) =>
   shots.map((s) => (s as { id: string }).id.split('.').pop());
 const total = (c: { shots: readonly unknown[] }) =>
@@ -54,9 +56,9 @@ const total = (c: { shots: readonly unknown[] }) =>
 const portraits = (s: unknown) => (s as { portraits?: string[] }).portraits;
 
 describe('M40a the stage entry (decision 5)', () => {
-  test('Stage 8 is planned, opens after Stage 7 and loops S8-F01', () => {
+  test('Stage 8 launches (M40f), opens after Stage 7 and loops S8-F01', () => {
     const s = campaignStage('stage8')!;
-    expect(s.status).toBe('planned');
+    expect(s.status).toBeUndefined();
     expect(s.opens).toBe('stage7');
     expect(assets[S8_F01.clip]!.video!.ms).toBeGreaterThan(7000);
     expect(existsSync(pub(assets[S8_F01.clip]!.url))).toBe(true);

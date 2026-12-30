@@ -6601,11 +6601,12 @@ function peaceProblems(a: ArenaYaml): string[] {
   if ([v.archive, v.spine, v.accounts, v.damon, v.care].filter(Boolean).length > 1)
     out.push(`${a.id}: one archive, spine, branch or Damon part per room`);
   // M40e (§10): leaders listed in custody order (Damon, then Rhea); Rhea's room needs Damon in
-  // custody; Rhea's chamber is the withdrawal's when a room has both.
+  // custody; Rhea's chamber is the withdrawal's when a room has both. M40f: a Stage 8 room
+  // (`s8-`) starts from the run's record, where Damon's live custody is the route's own.
   const leaders = v.preset?.leaders ?? [];
   if (leaders.some((x, i) => x !== PK_LEADER_IDS[i]))
     out.push(`${a.id}: preset leaders are listed in custody order (damon, rhea)`);
-  if (v.rhea && !leaders.includes('damon'))
+  if (v.rhea && !leaders.includes('damon') && !a.id.startsWith('s8-'))
     out.push(`${a.id}: Rhea's room starts with Damon in custody (custody order)`);
   if (v.rhea && leaders.includes('rhea'))
     out.push(`${a.id}: Rhea is not yet in custody in her room`);
@@ -8157,6 +8158,13 @@ const ProgressionYaml = T.Object(
                   'everyVoiceSafe',
                   'publicTrust',
                   'lastRedaction',
+                  // M40f Stage 8 rules (spec §19): every mandatory cohort Secure, Archive
+                  // Complete, all four property ledgers Protected, and the three designated
+                  // answers with Rhea's live capture in one attempt.
+                  'everyoneReturns',
+                  'fullAccount',
+                  'peaceWithoutRuin',
+                  'everyVector',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),

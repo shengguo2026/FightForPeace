@@ -53,6 +53,19 @@ export const CHRONICLE_STAGE7: readonly ChronicleEntry[] = [
 ];
 
 /**
+ * M40f (Stage 8 spec §19, §21, §23): what the campaign clear adds: the three leaders in
+ * custody, the Forum's archive and its independent administration (all confirmed), and Kael's
+ * answer to Xu Lian, which is the one Chronicle note the personal choice changes
+ * (`s8-kael-<answer>`; none until he has answered).
+ */
+export const CHRONICLE_STAGE8: readonly ChronicleEntry[] = [
+  { id: 's8-custody', timeline: 'present', label: 'confirmed' },
+  { id: 's8-archive', timeline: 'present', label: 'confirmed' },
+  { id: 's8-forum', timeline: 'present', label: 'confirmed' },
+];
+export const S8_KAEL_ANSWERS = ['meet_now', 'meet_later', 'not_yet'] as const;
+
+/**
  * The Chronicle entries the profile can read: all of them once Stage 5 was completed; the
  * Stage 6 entries once Stage 6 was, the Stage 7 entries once Stage 7 was (any canonical clear:
  * mandatory records, Stage 6 §24.2, Stage 7 §17).
@@ -61,5 +74,11 @@ export function chronicleView(p: Profile): readonly ChronicleEntry[] {
   if (!stageCompleted(p, 'stage5')) return [];
   const out = stageCompleted(p, 'stage6') ? [...CHRONICLE, ...CHRONICLE_STAGE6] : [...CHRONICLE];
   if (stageCompleted(p, 'stage7')) out.push(...CHRONICLE_STAGE7);
+  if (stageCompleted(p, 'stage8')) {
+    out.push(...CHRONICLE_STAGE8);
+    const a = p.storyChoices['story.stage8.kael-reunion'];
+    if (a && (S8_KAEL_ANSWERS as readonly string[]).includes(a))
+      out.push({ id: `s8-kael-${a.replace('_', '-')}`, timeline: 'present', label: 'confirmed' });
+  }
   return out;
 }

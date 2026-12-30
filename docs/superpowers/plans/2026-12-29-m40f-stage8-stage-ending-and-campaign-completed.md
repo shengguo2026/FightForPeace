@@ -23,3 +23,10 @@ Guo has started M40f.
 
 `packages/sim/test/m40f.test.ts`, the stage bot on every difficulty, `apps/game/e2e/m40f.spec.ts`, browser sweeps in
 three languages, `Guo_tests.md` section.
+
+## Results
+
+Built as scoped. Stage 8 launches after Stage 7 (rules `m40f`, 0.40.5); the Peace bot clears it for five heroes and ten
+pairs on every difficulty; the ending, Kael's choice, Campaign Completed and the credits with the eight-family medley
+play from the stage; the browser test runs from stage select to the Intervention Report and was repeated in Chinese and
+German. Acceptance record `docs/review/46-stage8-acceptance.md`; manual steps in `Guo_tests.md` (M40f).

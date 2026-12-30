@@ -38,6 +38,9 @@ import {
   ROAD_BETWEEN_AMBIENCE,
   STAGE7_AMBIENCE,
   STAGE7_BEAT_LINK,
+  STAGE8_AMBIENCE,
+  STAGE8_BEAT_LINK,
+  stage8BeatMusic,
   stage7BeatMusic,
   ROAD_BETWEEN_BEAT_LINK,
   roadBetweenBeatMusic,
@@ -272,12 +275,17 @@ function stage4Music(c: MusicContext, beatId: string): { cue: string; state: str
  * phases and surrender are the four states of Keeper of the Gate, and the results open
  * River Returned with the delivered victory stinger. M22: Stage 2 runs play its score.
  */
+/** M40f: a full-screen page's own cue (Campaign Completed, the credits), over everything else. */
+export const screenMusic = signal<{ cue: string; state: string } | null>(null);
+
 /** M32c: true while the village title loop plays with its own sound (F01). */
 export const titleLoopSound = signal(false);
 
 export function musicFor(c: MusicContext): { cue: string; state: string } | null {
   const cine = activeCinematic.value;
   if (cine) return cine.video ? null : (cine.music ?? null);
+  // M40f: the Campaign Completed screen and the credits play their own cue.
+  if (screenMusic.value) return screenMusic.value;
   const screen = c.screen === 'settings' ? c.settingsFrom : c.screen;
   if (screen === 'lab' && labListen.value) return labListen.value;
   if (QUIET.has(screen)) return null;
@@ -342,6 +350,14 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (STAGES[run.stage]?.id === 'roadbetween') return beat ? roadBetweenMusic(c, beat.id) : null;
   // M39e: Stage 7 by link; Silas's room follows his phase and his custody.
   if (STAGES[run.stage]?.id === 'stage7') return beat ? stage7Music(c, beat.id) : null;
+  // M40f: Stage 8 by link; Rhea's room follows her phase and her custody.
+  if (STAGES[run.stage]?.id === 'stage8')
+    return beat
+      ? stage8BeatMusic(beat.id, {
+          ...(c.results ? { results: true } : {}),
+          rhea: rheaMusic(c.world),
+        })
+      : null;
   if (c.results) return { cue: 'mus.stage1.river-returned', state: 'victory' };
   const m = beat ? STAGE1_BEAT_MUSIC[beat.id] : undefined;
   if (!m) return null;
@@ -512,6 +528,13 @@ export function stage7Link(world: World): string | null {
   return STAGE7_BEAT_LINK[STAGES[run.stage]!.beats[run.beat]?.id ?? ''] ?? null;
 }
 
+/** M40f: the Stage 8 link of the beat the world is in (null: not a Stage 8 run). */
+export function stage8Link(world: World): string | null {
+  const run = world.run;
+  if (!run || STAGES[run.stage]?.id !== 'stage8') return null;
+  return STAGE8_BEAT_LINK[STAGES[run.stage]!.beats[run.beat]?.id ?? ''] ?? null;
+}
+
 /** M38d: the Chronicle link of the beat the world is in (null: not a Chronicle run). */
 export function roadBetweenLink(world: World): string | null {
   const run = world.run;
@@ -605,6 +628,9 @@ export function ambienceFor(c: MusicContext): string | null {
   // M39e: Stage 7's beds by link.
   const s7 = stage7Link(c.world);
   if (s7) return STAGE7_AMBIENCE[s7] ?? null;
+  // M40f: Stage 8's beds by link.
+  const s8 = stage8Link(c.world);
+  if (s8) return STAGE8_AMBIENCE[s8] ?? null;
   const s3 = stage3Area(c.world);
   return s3 ? (STAGE3_AMBIENCE[s3] ?? null) : null;
 }

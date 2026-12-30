@@ -2,8 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 /**
  * M40a Stage 8 frame in the browser: after a Stage 7 clear the stage select offers Stage 8 with
- * the S8-F01 loop behind it, says it is coming in a later update and cannot launch, and previews
- * the briefing with its drawn labels; the Lab's *Stage 8* panel plays *Mandate to Protect*, the
+ * the S8-F01 loop behind it (it launches since M40f) and the briefing draws its labels after
+ * *Mandate to Protect*; the Lab's *Stage 8* panel plays *Mandate to Protect*, the
  * reviews and *Peace Is Built* with Kael's choice to the end. The headless parts are
  * packages/sim/test/m40a.test.ts, tests/media/m40a.test.ts and tests/lint/m40-text.test.ts.
  */
@@ -21,7 +21,9 @@ async function open(page: Page) {
   await expect(page.getByTestId('village')).toBeVisible();
 }
 
-test('the stage select shows Stage 8 once Stage 7 is complete, planned', async ({ page }) => {
+test('the stage select shows Stage 8 once Stage 7 is complete, and its briefing', async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await open(page);
@@ -40,11 +42,15 @@ test('the stage select shows Stage 8 once Stage 7 is complete, planned', async (
   for (let i = 0; i < 10 && (await pick.getAttribute('data-value')) !== 'stage8'; i += 1)
     await pick.click();
   await expect(pick).toHaveAttribute('data-value', 'stage8');
-  await expect(page.getByTestId('stage-planned')).toContainText('Coming in a later update');
+  // M40f: the stage launches; the briefing follows *Mandate to Protect*.
+  await expect(page.getByTestId('stage-planned')).toHaveCount(0);
   await expect(page.getByTestId('s8-f01-loop')).toHaveCount(1);
-  await expect(page.getByTestId('stage-next')).toBeDisabled();
+  await expect(page.getByTestId('stage-next')).toBeEnabled();
   await page.screenshot({ path: 'test-results/m40a-stage-select.png' });
-  await page.getByTestId('s8-preview').click();
+  await page.getByTestId('stage-next').click();
+  await page.keyboard.press('KeyT');
+  await expect(page.getByTestId('intro')).toBeVisible();
+  await page.getByTestId('intro-skip-all').click();
   await expect(page.getByTestId('s8-briefing')).toBeVisible();
   await expect(page.locator('[data-testid^="s8-brief-link-"]')).toHaveCount(7);
   await expect(page.getByTestId('s8-brief-marker-forum')).toContainText('Meridian Forum');
@@ -53,6 +59,7 @@ test('the stage select shows Stage 8 once Stage 7 is complete, planned', async (
   await page.screenshot({ path: 'test-results/m40a-briefing.png' });
   await page.getByTestId('s8-briefing').click();
   await expect(page.getByTestId('s8-briefing')).toHaveCount(0);
+  await expect(page.getByTestId('briefing')).toBeVisible();
   expect(errors).toEqual([]);
 });
 

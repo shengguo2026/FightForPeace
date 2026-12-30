@@ -139,7 +139,7 @@ function keepOne(w: World, role: string): World['bodies'][number] {
 
 describe('M40b data and setup', () => {
   test('the rules version and the M40b rooms, loaded after every arena of 0.40.0', () => {
-    expect(RULES_VERSION).toBe('m40e');
+    expect(RULES_VERSION).toBe('m40f');
     expect(ROOMS.slice(0, 8)).toEqual([
       'lab-m40-doors',
       'lab-m40-atrium',

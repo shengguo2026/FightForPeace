@@ -48,6 +48,7 @@ import {
   campaignStage,
   S7_F01,
   S8_F01,
+  mandateToProtect,
   convergingTestimony,
   nameBehindTheLedger,
   S6_LEVERAGE_RETAINED,
@@ -58,6 +59,7 @@ import { MissionTitleLoop } from './MissionLoop';
 import { Stage6Briefing } from './Stage6Briefing';
 import { Stage7Briefing } from './Stage7Briefing';
 import { Stage8Briefing } from './Stage8Briefing';
+import { Stage8Ending } from './Stage8Ending';
 import { VanishingSurveyBriefing } from './VanishingSurveyBriefing';
 import { RoadBetweenBriefing } from './RoadBetweenBriefing';
 import { readyStill } from '../stageScreens';
@@ -281,8 +283,7 @@ const PLANNED_STAGES: Readonly<
   >
 > = {
   // M39e: Stage 7 launches (its stage select shows KEYART-S7-TITLE).
-  // M40a: Stage 8 is planned until M40f; its S8-F01 Atrium loop and the staging briefing.
-  stage8: { code: 's8', loop: S8_F01, bg: 's8-title-loop', Briefing: Stage8Briefing },
+  // M40f: Stage 8 launches (its stage select shows KEYART-S8-TITLE). No stage is planned now.
 };
 
 function StoryStageScreen({ shell }: { shell: Shell }) {
@@ -310,6 +311,7 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
   const planned = campaignStage(pick.stage)?.status === 'planned';
   const s6 = pick.stage === 'stage6';
   const s7 = pick.stage === 'stage7';
+  const s8 = pick.stage === 'stage8';
   const preview = planned && plannedPreview.value;
   useLayoutEffect(() => {
     if (!planned) plannedPreview.value = false;
@@ -320,7 +322,17 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
   const Briefing = plannedDef?.Briefing;
   return (
     <Screen
-      bg={ART(s7 ? 'keyart-s7' : s6 ? 'keyart-s6' : plannedDef ? plannedDef.bg : 's1-intro-01')}
+      bg={ART(
+        s8
+          ? 'keyart-s8'
+          : s7
+            ? 'keyart-s7'
+            : s6
+              ? 'keyart-s6'
+              : plannedDef
+                ? plannedDef.bg
+                : 's1-intro-01',
+      )}
       dim
       align="start"
       testId="stage-select"
@@ -328,6 +340,10 @@ function StoryStageScreen({ shell }: { shell: Shell }) {
       {s7 ? (
         // M39e: the S7-F01 Forum loop stays behind the stage select (video off: the key art).
         <MissionTitleLoop shell={shell} loop={S7_F01} testId="s7-f01-loop" />
+      ) : null}
+      {s8 ? (
+        // M40f: the S8-F01 Atrium loop stays behind the stage select (video off: the key art).
+        <MissionTitleLoop shell={shell} loop={S8_F01} testId="s8-f01-loop" />
       ) : null}
       {plannedDef ? (
         <MissionTitleLoop
@@ -599,40 +615,44 @@ export function IntroScreen({ shell }: { shell: Shell }) {
     intro === 'stage6' ||
     intro === 'vanishingsurvey' ||
     intro === 'roadbetween' ||
-    intro === 'stage7'
+    intro === 'stage7' ||
+    intro === 'stage8'
   )
     return (
       <Chapters
         shell={shell}
         defs={
-          intro === 'stage7'
-            ? // M39e: Converging Testimony with the selected heroes' portraits and lines.
-              [convergingTestimony(shell.chosenHeroes())]
-            : intro === 'roadbetween'
-              ? // M38d: The First Contract with the selected founders' portraits and lines.
-                [firstContract(shell.chosenHeroes())]
-              : intro === 'vanishingsurvey'
-                ? // M37d: Lines That Protect, the route traced with the selected heroes' lines.
-                  [linesThatProtect(shell.chosenHeroes())]
-                : intro === 'stage6'
-                  ? // M36e: Morning of Renewal, the silent montage before the briefing.
-                    [S6_MORNING_OF_RENEWAL]
-                  : intro === 'stage5'
-                    ? remix
-                      ? [S5_REMIX_OPENING]
-                      : STAGE5_INTRO
-                    : intro === 'stage4'
-                      ? STAGE4_INTRO
-                      : intro === 'storm'
-                        ? STORM_INTRO
-                        : intro === 'reedwater'
-                          ? REEDWATER_INTRO
-                          : intro === 'medicineroad'
-                            ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
-                              [beforeTheLongRoad(shell.chosenHeroes())]
-                            : intro === 'stage3'
-                              ? STAGE3_INTRO
-                              : STAGE2_INTRO
+          intro === 'stage8'
+            ? // M40f: Mandate to Protect with the selected heroes' portraits and lines.
+              [mandateToProtect(shell.chosenHeroes())]
+            : intro === 'stage7'
+              ? // M39e: Converging Testimony with the selected heroes' portraits and lines.
+                [convergingTestimony(shell.chosenHeroes())]
+              : intro === 'roadbetween'
+                ? // M38d: The First Contract with the selected founders' portraits and lines.
+                  [firstContract(shell.chosenHeroes())]
+                : intro === 'vanishingsurvey'
+                  ? // M37d: Lines That Protect, the route traced with the selected heroes' lines.
+                    [linesThatProtect(shell.chosenHeroes())]
+                  : intro === 'stage6'
+                    ? // M36e: Morning of Renewal, the silent montage before the briefing.
+                      [S6_MORNING_OF_RENEWAL]
+                    : intro === 'stage5'
+                      ? remix
+                        ? [S5_REMIX_OPENING]
+                        : STAGE5_INTRO
+                      : intro === 'stage4'
+                        ? STAGE4_INTRO
+                        : intro === 'storm'
+                          ? STORM_INTRO
+                          : intro === 'reedwater'
+                            ? REEDWATER_INTRO
+                            : intro === 'medicineroad'
+                              ? // M34d: Before the Long Road (BL03 with the selected heroes' portraits).
+                                [beforeTheLongRoad(shell.chosenHeroes())]
+                              : intro === 'stage3'
+                                ? STAGE3_INTRO
+                                : STAGE2_INTRO
         }
         testId="intro"
         onDone={() => {
@@ -640,6 +660,7 @@ export function IntroScreen({ shell }: { shell: Shell }) {
           vsMapDone.value = false;
           rbMapDone.value = false;
           s7MapDone.value = false;
+          s8MapDone.value = false;
           shell.go('briefing');
         }}
       />
@@ -682,6 +703,19 @@ export function EndingScreen({ shell }: { shell: Shell }) {
   const s = shell.active.value?.settings;
   const state = shell.ending.value;
   if (!state) return null;
+  // M40f: Stage 8's ending, Kael's choice, Campaign Completed and the credits.
+  if (state.stage === 'stage8')
+    return (
+      <div class="ffp-shell" style={{ pointerEvents: 'auto', zIndex: 40 }}>
+        <Stage8Ending
+          shell={shell}
+          state={state}
+          ctx={ctxOf(shell, 0)}
+          {...(voiceOf(shell) ? { voice: voiceOf(shell)! } : {})}
+          onDone={() => (shell.ending.value = null)}
+        />
+      </div>
+    );
   return (
     <div class="ffp-shell" style={{ pointerEvents: 'auto', zIndex: 40 }}>
       {state.stage === 'stage2' ||
@@ -749,6 +783,7 @@ export function EndingScreen({ shell }: { shell: Shell }) {
 const BRIEF = [1, 2, 3, 4, 5] as const;
 /** The briefing lines of a stage (M21: Stage 2 has its own). */
 function briefKey(stage: string, n: (typeof BRIEF)[number]): TextId {
+  if (stage === 'stage8') return `m40f.brief.${n}` as TextId;
   if (stage === 'stage7') return `m39e.brief.${n}` as TextId;
   if (stage === 'roadbetween') return `m38d.brief.${n}` as TextId;
   if (stage === 'vanishingsurvey') return `m37d.brief.${n}` as TextId;
@@ -824,7 +859,26 @@ export function BriefingScreen({ shell }: { shell: Shell }) {
   // records by their neutral names and Sheng Guo's four priorities) first.
   if (shell.stagePick.value.stage === 'stage7' && !s7MapDone.value)
     return <Stage7BriefingScreen onDone={() => (s7MapDone.value = true)} />;
+  // M40f (Stage 8 §4): the staging-canopy briefing (S8-BRIEF with the seven links, the two
+  // places and Sheng Guo's four priorities) first.
+  if (shell.stagePick.value.stage === 'stage8' && !s8MapDone.value)
+    return <Stage8BriefingScreen onDone={() => (s8MapDone.value = true)} />;
   return <StageBriefing shell={shell} />;
+}
+
+/** M40f: the Stage 8 briefing map was shown for this launch. */
+const s8MapDone = signal(false);
+
+function Stage8BriefingScreen({ onDone }: { onDone: () => void }) {
+  useNav(onDone, (e) => {
+    if (e.confirm || e.back) onDone();
+    return true;
+  });
+  return (
+    <Screen testId="s8-briefing-map">
+      <Stage8Briefing onClose={onDone} />
+    </Screen>
+  );
 }
 
 /** M39e: the Stage 7 briefing map was shown for this launch. */
@@ -945,7 +999,9 @@ function StageBriefing({ shell }: { shell: Shell }) {
               ? ART('rb-brief')
               : stage === 'stage7'
                 ? ART('s7-brief')
-                : ART(bg);
+                : stage === 'stage8'
+                  ? ART('s8-brief')
+                  : ART(bg);
   return (
     <Screen bg={bgUrl} testId="briefing">
       <div
@@ -983,7 +1039,7 @@ function StageBriefing({ shell }: { shell: Shell }) {
                       ? 'speaker.suwanqing'
                       : rb
                         ? 'speaker.malihua'
-                        : stage === 'stage7'
+                        : stage === 'stage7' || stage === 'stage8'
                           ? 'speaker.shengguo'
                           : 'speaker.elder') as TextId,
                 )}
@@ -1015,27 +1071,29 @@ function StageBriefing({ shell }: { shell: Shell }) {
             <h3>{t('play.objective')}</h3>
             <p data-testid="briefing-objective">
               {t(
-                stage === 'stage7'
-                  ? ('m39e.brief.objective' as TextId)
-                  : rb
-                    ? ('m38d.brief.objective' as TextId)
-                    : vs
-                      ? ('m37d.brief.objective' as TextId)
-                      : storm
-                        ? 'm30.brief.objective'
-                        : rw
-                          ? 'm33b.brief.objective'
-                          : mr
-                            ? 'm34d.brief.objective'
-                            : s5
-                              ? 'm32b.brief.objective'
-                              : stage === 'stage4'
-                                ? 'm31b.brief.objective'
-                                : stage === 'stage3'
-                                  ? 'm28.brief.objective'
-                                  : stage === 'stage2'
-                                    ? 'm21.brief.stage2.objective'
-                                    : 'brief.objective',
+                stage === 'stage8'
+                  ? ('m40f.brief.objective' as TextId)
+                  : stage === 'stage7'
+                    ? ('m39e.brief.objective' as TextId)
+                    : rb
+                      ? ('m38d.brief.objective' as TextId)
+                      : vs
+                        ? ('m37d.brief.objective' as TextId)
+                        : storm
+                          ? 'm30.brief.objective'
+                          : rw
+                            ? 'm33b.brief.objective'
+                            : mr
+                              ? 'm34d.brief.objective'
+                              : s5
+                                ? 'm32b.brief.objective'
+                                : stage === 'stage4'
+                                  ? 'm31b.brief.objective'
+                                  : stage === 'stage3'
+                                    ? 'm28.brief.objective'
+                                    : stage === 'stage2'
+                                      ? 'm21.brief.stage2.objective'
+                                      : 'brief.objective',
               )}
             </p>
             {s5 ? (
@@ -1066,7 +1124,7 @@ function StageBriefing({ shell }: { shell: Shell }) {
                     {t(
                       (rb
                         ? 'speaker.malihua'
-                        : stage === 'stage7'
+                        : stage === 'stage7' || stage === 'stage8'
                           ? 'speaker.shengguo'
                           : 'speaker.elder') as TextId,
                     )}

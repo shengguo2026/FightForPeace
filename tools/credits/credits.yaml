@@ -1,0 +1,17 @@
+# M40f: the authored part of *Those Who Built Peace* (Stage 8 spec §24, §27.6). The credits screen
+# reads packages/platform/src/media/credits.gen.json, which tools/credits/build_credits.py writes
+# from this file, APPROVED_VARIANTS.md (pictures repository) and the asset manifest's provenance.
+# Role and chapter names are text keys (EN, ZH, DE in strings.m40f.ts); people's names stay as
+# written. Characters are listed by their text keys (hero names and speakers).
+heroes: [mountain, river, wind, fire, kael, soren, chen-yue, lin-lan]
+people:
+  - speaker.shengguo
+  - speaker.yeqing
+  - speaker.baishulan
+  - speaker.elder
+roles:
+  - { role: m40f.credits.role.creator, names: [Guo Sheng] }
+  - { role: m40f.credits.role.direction, names: [Guo Sheng] }
+  - { role: m40f.credits.role.media, names: [Guo Sheng] }
+  - { role: m40f.credits.role.code, names: [Claude (Anthropic), Guo Sheng] }
+  - { role: m40f.credits.role.testing, names: [Guo Sheng] }

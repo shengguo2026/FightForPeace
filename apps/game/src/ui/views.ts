@@ -76,6 +76,8 @@ import {
   stage6Confirming,
   Stage7ExitShut,
   stage7ExitShut,
+  Stage8ExitShut,
+  stage8ExitShut,
   fx,
   HlLedgerState,
   HlGroupState,
@@ -851,6 +853,15 @@ export function refreshStage(session: GameSession, lab: LabState): void {
     !prompts.some((p) => p.slot === 0)
   )
     prompts.push({ slot: 0, text: t(`m39e.exit.${shut}` as TextId), progress: -1 });
+  // M40f: and at a Stage 8 room's (a custody still being handed off).
+  const shut8 = stage8ExitShut(world);
+  if (
+    shut8 !== Stage8ExitShut.Open &&
+    run.phase === RunPhase.Walk &&
+    nearExit &&
+    !prompts.some((p) => p.slot === 0)
+  )
+    prompts.push({ slot: 0, text: t(`m40f.exit.${shut8}` as TextId), progress: -1 });
   const leaving = stage6Confirming(world);
   if (leaving > 0 && !prompts.some((p) => p.slot === 0))
     prompts.push({ slot: 0, text: t('m36e.leaveBranch' as TextId), progress: leaving / 100 });
@@ -903,29 +914,31 @@ export function refreshStage(session: GameSession, lab: LabState): void {
   const stage2 = r.stage !== 'stage1';
   const view: ResultsView = {
     title:
-      r.stage === 'stage7'
-        ? t('m39e.resultsTitle' as TextId)
-        : r.stage === 'roadbetween'
-          ? t('m38d.resultsTitle' as TextId)
-          : r.stage === 'vanishingsurvey'
-            ? t('m37d.resultsTitle' as TextId)
-            : r.stage === 'stage6'
-              ? t('m36e.resultsTitle' as TextId)
-              : r.stage === 'medicineroad'
-                ? t('m34d.resultsTitle')
-                : r.stage === 'reedwater'
-                  ? t('m33b.resultsTitle')
-                  : r.stage === 'stage5'
-                    ? t('m32b.resultsTitle')
-                    : r.stage === 'stage4'
-                      ? t('m31b.resultsTitle')
-                      : r.stage === 'storm'
-                        ? t('m30.resultsTitle')
-                        : r.stage === 'stage3'
-                          ? t('m28.resultsTitle')
-                          : stage2
-                            ? t('m20.resultsTitle')
-                            : t('run.resultsTitle'),
+      r.stage === 'stage8'
+        ? t('m40f.resultsTitle' as TextId)
+        : r.stage === 'stage7'
+          ? t('m39e.resultsTitle' as TextId)
+          : r.stage === 'roadbetween'
+            ? t('m38d.resultsTitle' as TextId)
+            : r.stage === 'vanishingsurvey'
+              ? t('m37d.resultsTitle' as TextId)
+              : r.stage === 'stage6'
+                ? t('m36e.resultsTitle' as TextId)
+                : r.stage === 'medicineroad'
+                  ? t('m34d.resultsTitle')
+                  : r.stage === 'reedwater'
+                    ? t('m33b.resultsTitle')
+                    : r.stage === 'stage5'
+                      ? t('m32b.resultsTitle')
+                      : r.stage === 'stage4'
+                        ? t('m31b.resultsTitle')
+                        : r.stage === 'storm'
+                          ? t('m30.resultsTitle')
+                          : r.stage === 'stage3'
+                            ? t('m28.resultsTitle')
+                            : stage2
+                              ? t('m20.resultsTitle')
+                              : t('run.resultsTitle'),
     difficulty:
       difficultyName(DIFFICULTIES[r.difficulty]?.id ?? '') +
       (r.startBeat > 0 ? ` · ${t('run.practice', { n: r.startBeat + 1 })}` : ''),
@@ -934,27 +947,29 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       // M28: Stage 3 grades its own categories (the rescue counts captives, not workers).
       // M30: Storm over Qinglan's four (rescue, route, combat, efficiency).
       label:
-        r.stage === 'stage7'
-          ? dt(`s7.grade.${g.id}`, g.id)
-          : r.stage === 'roadbetween'
-            ? dt(`rb.grade.${g.id}`, g.id)
-            : r.stage === 'vanishingsurvey'
-              ? dt(`m37d.grade.${g.id}`, g.id)
-              : r.stage === 'stage6'
-                ? dt(`m36e.grade.${g.id}`, g.id)
-                : r.stage === 'medicineroad'
-                  ? dt(`m34d.grade.${g.id}`, g.id)
-                  : r.stage === 'reedwater'
-                    ? dt(`m33b.grade.${g.id}`, g.id)
-                    : r.stage === 'stage5'
-                      ? dt(`m32b.grade.${g.id}`, g.id)
-                      : r.stage === 'stage4'
-                        ? dt(`m31b.grade.${g.id}`, g.id)
-                        : r.stage === 'storm'
-                          ? dt(`m30.grade.${g.id}`, g.id)
-                          : r.stage === 'stage3'
-                            ? dt(`m28.grade.${g.id}`, g.id)
-                            : dt(`grade.${g.id}`, g.id),
+        r.stage === 'stage8'
+          ? dt(`m40f.grade.${g.id}`, g.id)
+          : r.stage === 'stage7'
+            ? dt(`s7.grade.${g.id}`, g.id)
+            : r.stage === 'roadbetween'
+              ? dt(`rb.grade.${g.id}`, g.id)
+              : r.stage === 'vanishingsurvey'
+                ? dt(`m37d.grade.${g.id}`, g.id)
+                : r.stage === 'stage6'
+                  ? dt(`m36e.grade.${g.id}`, g.id)
+                  : r.stage === 'medicineroad'
+                    ? dt(`m34d.grade.${g.id}`, g.id)
+                    : r.stage === 'reedwater'
+                      ? dt(`m33b.grade.${g.id}`, g.id)
+                      : r.stage === 'stage5'
+                        ? dt(`m32b.grade.${g.id}`, g.id)
+                        : r.stage === 'stage4'
+                          ? dt(`m31b.grade.${g.id}`, g.id)
+                          : r.stage === 'storm'
+                            ? dt(`m30.grade.${g.id}`, g.id)
+                            : r.stage === 'stage3'
+                              ? dt(`m28.grade.${g.id}`, g.id)
+                              : dt(`grade.${g.id}`, g.id),
       value:
         r.stage === 'stage3' && g.id === 'record'
           ? dt(`objective.case.${g.value}`, String(g.value))
@@ -982,6 +997,13 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       : r.journey?.stage7 && !r.journey.stage7.valid
         ? { rankNote: t('m39e.invalid' as TextId) }
         : {}),
+    // M40f (Stage 8 §17, §18): the Intervention record's integrity, or why a clear is not valid.
+    ...(r.journey?.stage8 &&
+    (r.journey.stage8.integrity === 'cheat' || r.journey.stage8.integrity === 'party')
+      ? { rankNote: t(`m40f.integrity.${r.journey.stage8.integrity}` as TextId) }
+      : r.journey?.stage8 && !r.journey.stage8.valid
+        ? { rankNote: t('m40f.invalid' as TextId) }
+        : {}),
     // M38d (Road Between §10): the Chronicle's integrity, or why a clear is not valid.
     ...(r.journey?.road &&
     (r.journey.road.integrity === 'cheat' || r.journey.road.integrity === 'party')
@@ -1002,50 +1024,56 @@ export function refreshStage(session: GameSession, lab: LabState): void {
       t('results.line3', { damage: st.damageTaken, food: st.food }),
       t('results.line4', { downs: st.downs, revives: st.revives }),
       ...stage2Lines(r),
-      r.stage === 'stage7'
-        ? r.journey?.stage7?.valid
-          ? t('m39e.closingLine' as TextId)
+      r.stage === 'stage8'
+        ? r.journey?.stage8?.valid
+          ? t('m40f.closingLine' as TextId)
           : ''
-        : r.stage === 'roadbetween'
-          ? t('m38d.closingLine' as TextId)
-          : r.stage === 'vanishingsurvey'
-            ? t('m37d.closingLine' as TextId)
-            : r.stage === 'stage6'
-              ? t('m36e.closingLine' as TextId)
-              : r.stage === 'medicineroad'
-                ? t('m34d.closingLine')
-                : r.stage === 'reedwater'
-                  ? t('m33b.closingLine')
-                  : r.stage === 'stage5'
-                    ? t('m32b.closingLine')
-                    : r.stage === 'stage4'
-                      ? t('m31b.closingLine')
-                      : r.stage === 'storm'
-                        ? t('m30.sponsorHook')
-                        : r.stage === 'stage3'
-                          ? t('m28.sponsorHook')
-                          : stage2
-                            ? t('m20.sponsorHook')
-                            : t('run.sponsorHook'),
+        : r.stage === 'stage7'
+          ? r.journey?.stage7?.valid
+            ? t('m39e.closingLine' as TextId)
+            : ''
+          : r.stage === 'roadbetween'
+            ? t('m38d.closingLine' as TextId)
+            : r.stage === 'vanishingsurvey'
+              ? t('m37d.closingLine' as TextId)
+              : r.stage === 'stage6'
+                ? t('m36e.closingLine' as TextId)
+                : r.stage === 'medicineroad'
+                  ? t('m34d.closingLine')
+                  : r.stage === 'reedwater'
+                    ? t('m33b.closingLine')
+                    : r.stage === 'stage5'
+                      ? t('m32b.closingLine')
+                      : r.stage === 'stage4'
+                        ? t('m31b.closingLine')
+                        : r.stage === 'storm'
+                          ? t('m30.sponsorHook')
+                          : r.stage === 'stage3'
+                            ? t('m28.sponsorHook')
+                            : stage2
+                              ? t('m20.sponsorHook')
+                              : t('run.sponsorHook'),
     ].filter((l) => l !== ''),
     sections:
-      r.stage === 'stage7'
-        ? stage7Sections(r)
-        : r.stage === 'roadbetween'
-          ? roadSections(r)
-          : r.stage === 'vanishingsurvey'
-            ? surveySections(r)
-            : r.stage === 'stage6'
-              ? stage6Sections(r)
-              : r.stage === 'medicineroad'
-                ? medicineSections(r)
-                : r.stage === 'reedwater'
-                  ? reedwaterSections(r)
-                  : r.stage === 'stage5'
-                    ? stage5Sections(r)
-                    : r.stage === 'stage4'
-                      ? stage4Sections(r)
-                      : stage2Sections(r),
+      r.stage === 'stage8'
+        ? stage8Sections(r)
+        : r.stage === 'stage7'
+          ? stage7Sections(r)
+          : r.stage === 'roadbetween'
+            ? roadSections(r)
+            : r.stage === 'vanishingsurvey'
+              ? surveySections(r)
+              : r.stage === 'stage6'
+                ? stage6Sections(r)
+                : r.stage === 'medicineroad'
+                  ? medicineSections(r)
+                  : r.stage === 'reedwater'
+                    ? reedwaterSections(r)
+                    : r.stage === 'stage5'
+                      ? stage5Sections(r)
+                      : r.stage === 'stage4'
+                        ? stage4Sections(r)
+                        : stage2Sections(r),
     epilogue: r.epilogue.map((k) => dt(`epilogue.${r.stage}.${k}`, k)),
     epilogueIds: [...r.epilogue],
   };
@@ -1659,7 +1687,8 @@ function stage2Lines(r: StageResults): string[] {
     r.stage === 'stage6' ||
     r.stage === 'vanishingsurvey' ||
     r.stage === 'roadbetween' ||
-    r.stage === 'stage7'
+    r.stage === 'stage7' ||
+    r.stage === 'stage8'
   )
     return [];
   if (r.journey && r.stage === 'storm') return stormLines(r);
@@ -2056,6 +2085,79 @@ function stage7Sections(r: StageResults): { title: string; lines: string[] }[] {
   ];
   if (m.players > 1)
     out.push({ title: t('m39e.section.team' as TextId), lines: [t('m39e.teamLine' as TextId)] });
+  return out;
+}
+
+/**
+ * M40f (Stage 8 §18, §19): the Intervention Report. The cohorts, the archive and its tokens, the
+ * three leaders and the custody ledger, the property ledgers, Wenshou's allocations, the Yard's
+ * route and the Hub's gates, Rhea's wearables and answers, ordinary custody, the branches, active
+ * time, the caps and the integrity. No Story Highlights.
+ */
+function stage8Sections(r: StageResults): { title: string; lines: string[] }[] {
+  const m = r.journey?.stage8;
+  if (!m) return [];
+  const short = (id: string) => id.replace(/^[a-z]+\./, '');
+  const people = m.cohorts.map((c) =>
+    t('m40f.cohortLine' as TextId, {
+      name: t(`m40f.cohort.${short(c.id)}` as TextId),
+      state: t(`m40f.cohortState.${c.state}` as TextId),
+      condition: t(`m40f.condition.${c.condition}` as TextId),
+    }),
+  );
+  const archive = [
+    t('m40f.archiveLine' as TextId, { state: t(`m40f.archive.${m.archive}` as TextId) }),
+    ...m.tokens.map((k) =>
+      t(k.spent ? 'm40f.tokenSpent' : 'm40f.tokenKept', {
+        name: t(`m40f.token.${short(k.id)}` as TextId),
+      }),
+    ),
+  ];
+  if (m.repeats > 0) archive.push(t('m40f.repeatLine' as TextId, { n: m.repeats }));
+  if (m.sealed) archive.push(t('m40f.sealedLine' as TextId));
+  const leaders = [
+    ...m.leaders.map((l) =>
+      t(l.captured ? 'm40f.leader.custody' : 'm40f.leader.open', {
+        name: t(`m40f.leader.${l.id}` as TextId),
+      }),
+    ),
+    t('m40f.custodyLedger' as TextId, { n: m.custodyEntries }),
+    t('m40f.custodyLine' as TextId, { n: m.custody, fled: m.fled }),
+  ];
+  const conduct: string[] = [
+    ...m.property.map((p) =>
+      t('m40f.propertyLine' as TextId, {
+        name: t(`m40f.property.${short(p.id)}` as TextId),
+        state: t(`m40f.propertyState.${p.state}` as TextId),
+      }),
+    ),
+    t('m40f.robotLine' as TextId, {
+      n: m.robot.filter((a) => a.state === 'consumed').length,
+      of: m.robot.length,
+    }),
+    t('m40f.routeLine' as TextId, { state: t(`m40f.route.${m.route}` as TextId), n: m.gates }),
+    t('m40f.rheaLine' as TextId, { wearables: m.wearables, answers: m.answers }),
+    ...m.branches.map((b) =>
+      t(b.done ? 'm40f.branch.done' : b.skipped ? 'm40f.branch.skipped' : 'm40f.branch.open', {
+        name: t(`m40f.branch.${b.id.replace(/^branch\.stage8\./, '')}` as TextId),
+      }),
+    ),
+    t('m40f.timeLine' as TextId, {
+      time: clock(m.seconds * 60),
+      branch: clock(m.branchSeconds * 60),
+    }),
+    ...m.causes.map((c) => t('m40f.capLine' as TextId, { cause: dt(`m40f.cap.${c}`, c) })),
+  ];
+  if (m.branchPoints > 0) conduct.push(t('m40f.bonusLine' as TextId, { n: m.branchPoints }));
+  conduct.push(t(`m40f.integrity.${m.integrity}` as TextId));
+  const out = [
+    { title: t('m40f.section.people' as TextId), lines: people },
+    { title: t('m40f.section.archive' as TextId), lines: archive },
+    { title: t('m40f.section.leaders' as TextId), lines: leaders },
+    { title: t('m40f.section.conduct' as TextId), lines: conduct },
+  ];
+  if (m.players > 1)
+    out.push({ title: t('m40f.section.team' as TextId), lines: [t('m40f.teamLine' as TextId)] });
   return out;
 }
 

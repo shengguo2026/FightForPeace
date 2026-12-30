@@ -5100,3 +5100,58 @@ Open `http://localhost:5173/?lab`, then pick the room in the Lab's *Arena* list 
 13. **Art:** the command floor and the leadership chamber show behind the rooms; Rhea's walks, baton walk, attacks, breaks, hit and custody poses stand at Mountain's scale with her feet on the ground; Han sits in the chamber and walks out in custody.
 14. **Languages:** switch to 简体中文 and Deutsch and repeat steps 2, 3 and 6: every hold, hint, warning, panel line, action and room name is translated and nothing is cut off.
 15. **Earlier content unchanged:** the M40b, M40c and M40d rooms and Stage 7 play as before.
+
+## M40f · Stage 8 *Fight for Peace*, the ending, the credits and Campaign Completed (0.40.5)
+
+What's new: Stage 8 is playable and the campaign can be finished. After a Stage 7 clear the stage select launches *Fight for Peace* with Mountain, River, Wind, Fire or Kael (in co-op two different heroes). *Mandate to Protect* opens it, then the staging briefing. You go from the Council's staging area through the Forum doors, the atrium, the employee corridor, the archive, the data spine, Damon's suite, the operations yard, the Transport Hub ride and the command complex to Rhea Calder, with the two optional branches (*Care Must Continue*, *Accounts for Every Victim*). Three short reviews play over the held game. *The Last Order Ends*, Kael's choice, *Peace Is Built*, the **Campaign Completed** page and the credits *Those Who Built Peace* (with a new medley of the eight music families) close it, then the **Intervention Report**.
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-e7ewfm
+git pull origin claude/project-thread-e7ewfm
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop the server with `Ctrl+C`. Your saves are not touched. To reach Stage 8 without replaying the story, open `http://localhost:5173/?hublab=stage7` (a test profile with Stage 7 complete), go back to the village and choose **Play → Solo → Story**. The interact button is the Grab button: **J** for player 1 (A on a gamepad).
+
+### Test steps
+
+1. **Version:** the corner shows 0.40.5.
+2. **Stage select:** Stage 8 *Fight for Peace* shows its key art with the Forum loop behind it, and **Next** is enabled (no "coming in a later update"). Before Stage 7 is complete it is locked.
+3. **Who plays:** solo, the picker offers Mountain, River, Wind, Fire and Kael. In co-op each player picks a different hero.
+4. **Opening:** *Mandate to Protect* plays (the records safe, the order, an ordinary morning at the Forum, the Council arriving, the lockdown). Then the staging briefing map; click it: Sheng Guo's five briefing lines, then the panel with the objective, the **Final Intervention and Peacekeeping** Guide button and **Next**. Get Ready shows the staging canopy, not Stage 1.
+5. **Staging and the doors:** walk with the Council to the Forum. At the doors present the order (hold **J**), release the exits and stop the Compact members. The record strip shows the two groups (*Sheltered*), the archive and the leaders.
+6. **Atrium and corridor:** open the routes and walk each group to the Council until it shows *Council Safe*. A cut route makes a group *Delayed*, an emergency exit *Emergency Assisted*: both safe, but they cap the grade. The first branch, *Care Must Continue*, can be taken or skipped here.
+7. **Evacuation Review:** after the corridor a short review plays over the held game (Skip works; the recap line shows after a skip), then the game goes on where it stopped.
+8. **Archive and data spine:** keep the records groups together and hand them to the Council; hold the backup nodes. The second branch, *Accounts for Every Victim*, can be taken or skipped before Damon. The **Archive Review** plays after the physical record room.
+9. **Damon:** stop his transfer and take him into custody alive. The **Leader Custody Review** plays afterwards.
+10. **Yard, Hub, command floor, Rhea:** break the three formations, ride the Hub on the cargo bike, secure the command floor, end the withdrawal, then capture Rhea (her three phases as in M40e) and watch Han being led out. A room exit with a custody still running says *Finish the custody handover first*.
+11. **Ending:** *The Last Order Ends* with the pictures your run earned, then *Peace Is Built: Accountability* and *The Invitation*. **Kael's choice** shows three cards (Meet now / Reply and meet later / Not yet); pick one with the mouse, the arrow keys or the gamepad. *Kael's Answer* shows the still for your pick, then *Homecoming* ends at the bridge at sunrise. **Skip All** jumps to the Campaign Completed page.
+12. **Campaign Completed:** the finale key art with the line about all stages staying open, and the campaign sting. **Continue** opens the credits.
+13. **Credits:** five chapters (The heroes, The people who kept the peace, Made by, Pictures, clips and music, Your road) with **Next**, **Back** and **Skip credits**; each chapter moves on by itself after about 30 seconds. The music is the new medley (River Returned at the start, the peace ending at the end). The media chapter lists the approved batches with their dates.
+14. **Intervention Report:** the six grade categories, each group with its condition, the archive and its three tokens, the leaders, the custody ledger, the four property ledgers, Wenshou, the Hub route, Rhea's wearables and answers, the branches, time, caps and the integrity line. The closing line: *The Forum is open, its records whole, and its last order has ended.*
+15. **Continue and integrity:** after a run with a continue the report says *Continued: graded and recorded, but no achievements*. With a cheat it says *Cheat-Assisted* and gives no grade, but the ending, Campaign Completed and the credits still play.
+16. **Rewards and records:** the first A grants the Open Hands and Shield emblem, the first S the title *Guardian of Peace*. Records shows the eight Stage 8 achievements with their icons.
+17. **Museum and Chronicle:** the Stage 8 page has the key art, the opening, review, ending and credits pictures, every film including the credits, the score entries and the medley, *The Final Exhibit* after a clear, *The Compact Accountability Archive* after either branch and *Peace and Restitution Collection* after both. The Chronicle adds three Stage 8 entries and a note with Kael's answer; play the ending again with another answer and the note changes.
+18. **Academy and Store:** Academy shows *Peacekeeping Mastery* with seven lessons, its trial after the clear. The Wardrobe shows two Stage 8 outfits per hero as *Coming soon* with their pictures.
+19. **Second clear:** clear Stage 8 again: Campaign Completed is not shown as new again, everything stays open.
+20. **Languages:** switch to 简体中文 and Deutsch and repeat steps 4, 11 to 14: briefing, choice, Campaign Completed, credits and report are translated and nothing is cut off.
+21. **Co-op:** one run in co-op (same PC or two PCs): both heroes share the report; *Continue alone* after a disconnect marks *Party changed*.
+22. **Earlier content unchanged:** Stages 1 to 7 and the M40 Lab rooms play as before.

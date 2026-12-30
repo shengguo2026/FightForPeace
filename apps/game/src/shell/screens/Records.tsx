@@ -28,6 +28,8 @@ const EMBLEM_ART: Record<string, string> = {
   // M38d: the text-free Three Paths emblem (UI-BADGE-THREE-PATHS).
   'emblem.three-paths': 'badge-three-paths',
   'emblem.three-keys': 'badge-three-keys',
+  // M40f: the text-free Open Hands and Shield emblem (UI-BADGE-OPEN-HANDS).
+  'emblem.open-hands': 'badge-open-hands',
 };
 
 /**
@@ -76,6 +78,15 @@ const ACH_ICON: Record<string, readonly [string, number, number, number?, number
   'ach.stage7.every-voice-safe': ['icons-ach-s7-b', 1, 0, 2, 2],
   'ach.stage7.public-trust': ['icons-ach-s7-b', 0, 1, 2, 2],
   'ach.stage7.last-redaction': ['icons-ach-s7-b', 1, 1, 2, 2],
+  // M40f: the eight Stage 8 achievements on two 2 x 2 sheets (UI-S8-ACH-A and -B).
+  'ach.stage8.fight-for-peace': ['icons-ach-s8-a', 0, 0, 2, 2],
+  'ach.stage8.care-must-continue': ['icons-ach-s8-a', 1, 0, 2, 2],
+  'ach.stage8.accounts-for-every-victim': ['icons-ach-s8-a', 0, 1, 2, 2],
+  'ach.stage8.no-one-left-unrecorded': ['icons-ach-s8-a', 1, 1, 2, 2],
+  'ach.stage8.everyone-returns-safely': ['icons-ach-s8-b', 0, 0, 2, 2],
+  'ach.stage8.the-full-account': ['icons-ach-s8-b', 1, 0, 2, 2],
+  'ach.stage8.peace-without-ruin': ['icons-ach-s8-b', 0, 1, 2, 2],
+  'ach.stage8.every-vector-answered': ['icons-ach-s8-b', 1, 1, 2, 2],
   // M38d: The Road Between's four medallions (UI-RB-ACH, 2 x 2).
   'ach.road-between.clear': ['icons-ach-rb', 0, 0, 2, 2],
   'ach.road-between.returned-fees': ['icons-ach-rb', 1, 0, 2, 2],

@@ -124,7 +124,7 @@ const group = (w: World, id: string) => w.m39!.record.groups[G(id)]!;
 
 describe('M39b data and setup', () => {
   test('the rules version and the M39b rooms, loaded after every earlier arena', () => {
-    expect(RULES_VERSION).toBe('m40e');
+    expect(RULES_VERSION).toBe('m40f');
     expect(ROOMS).toEqual([
       'lab-m39-ledger',
       'lab-m39-records',

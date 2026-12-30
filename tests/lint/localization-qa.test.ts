@@ -72,6 +72,9 @@ const SAME_EVERYWHERE = [
   /^speaker\.(baishulan|rhea)$/,
   /^m40c\.damon\.name$/, // M40c: Damon Kess over him
   /^(m40e\.han\.name|enemy\.rhea\.name)$/, // M40e: Han Weiming over him, Rhea's kit
+  // M40f: the three leaders on the Intervention Report and Rhea's room.
+  /^m40f\.leader\.(damon|rhea|han)$/,
+  /^(arena\.s8-rhea-calder|stage\.stage8\.beat\.rhea-calder)\.name$/,
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

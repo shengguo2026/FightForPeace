@@ -37,6 +37,7 @@ import {
   confirmSurveySolo,
   confirmRoadSolo,
   confirmStage7Solo,
+  confirmStage8Solo,
 } from '@ffp/sim';
 import type { NetDriver } from '../game';
 import type { Shell } from '../shell/shell';
@@ -882,7 +883,9 @@ export class NetPlay {
     // M38d (Road Between §10): and on the Chronicle's.
     if (STAGES[r.stage]?.id === 'roadbetween') return (r.journey?.rbr?.party ?? 0) < 0;
     // M39e (Stage 7 §15): and on the Hidden Ledger's.
-    return STAGES[r.stage]?.id === 'stage7' && (r.journey?.hlr?.party ?? 0) < 0;
+    if (STAGES[r.stage]?.id === 'stage7') return (r.journey?.hlr?.party ?? 0) < 0;
+    // M40f (Stage 8 §17): and on the Intervention record.
+    return STAGES[r.stage]?.id === 'stage8' && (r.journey?.pkr?.party ?? 0) < 0;
   }
 
   continueSolo(): void {
@@ -891,6 +894,7 @@ export class NetPlay {
     confirmSurveySolo(this.shell.session.world);
     confirmRoadSolo(this.shell.session.world);
     confirmStage7Solo(this.shell.session.world);
+    confirmStage8Solo(this.shell.session.world);
     this.refreshView();
   }
 

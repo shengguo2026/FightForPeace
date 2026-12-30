@@ -2079,7 +2079,12 @@ export interface AchievementDef {
       | 'nothingErased'
       | 'everyVoiceSafe'
       | 'publicTrust'
-      | 'lastRedaction';
+      | 'lastRedaction'
+      // M40f Stage 8 (spec §19).
+      | 'everyoneReturns'
+      | 'fullAccount'
+      | 'peaceWithoutRuin'
+      | 'everyVector';
     content: string | null;
     rank: string | null;
     difficulty: string | null;

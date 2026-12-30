@@ -634,6 +634,155 @@ store:
     reveal: { clear: story.stage7.hidden-ledger }
     soon: true
 
+  # --- M40f · Stage 8 Wardrobe previews (Stage 8 spec §20, §27.1) ----------------------------
+  # The Regional Peacekeeping Coordination Outfit and the Peace and Reconciliation Festival Attire
+  # of the four village heroes, Kael, Soren, Chen Yue and Lin Lan: Coming-soon previews (B11)
+  # shown after the first eligible Stage 8 clear. Visual only; never a requirement.
+  - id: store.wardrobe.mountain.peacekeeping-coordination
+    group: wardrobe
+    hero: mountain
+    kind: outfit
+    name: Regional Peacekeeping Coordination Outfit
+    tint: '#3a5566'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.mountain.reconciliation-festival
+    group: wardrobe
+    hero: mountain
+    kind: outfit
+    name: Peace and Reconciliation Festival Attire
+    tint: '#6a4a3a'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.river.peacekeeping-coordination
+    group: wardrobe
+    hero: river
+    kind: outfit
+    name: Regional Peacekeeping Coordination Outfit
+    tint: '#2f6670'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.river.reconciliation-festival
+    group: wardrobe
+    hero: river
+    kind: outfit
+    name: Peace and Reconciliation Festival Attire
+    tint: '#3f7f86'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.wind.peacekeeping-coordination
+    group: wardrobe
+    hero: wind
+    kind: outfit
+    name: Regional Peacekeeping Coordination Outfit
+    tint: '#475f7a'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.wind.reconciliation-festival
+    group: wardrobe
+    hero: wind
+    kind: outfit
+    name: Peace and Reconciliation Festival Attire
+    tint: '#6a6f99'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.fire.peacekeeping-coordination
+    group: wardrobe
+    hero: fire
+    kind: outfit
+    name: Regional Peacekeeping Coordination Outfit
+    tint: '#7a3d30'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.fire.reconciliation-festival
+    group: wardrobe
+    hero: fire
+    kind: outfit
+    name: Peace and Reconciliation Festival Attire
+    tint: '#a85a3a'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.kael.peacekeeping-coordination
+    group: wardrobe
+    hero: kael
+    kind: outfit
+    name: Regional Peacekeeping Coordination Outfit
+    tint: '#33405a'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.kael.reconciliation-festival
+    group: wardrobe
+    hero: kael
+    kind: outfit
+    name: Peace and Reconciliation Festival Attire
+    tint: '#5a4a6a'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.soren.peacekeeping-coordination
+    group: wardrobe
+    hero: soren
+    kind: outfit
+    name: Regional Peacekeeping Coordination Outfit
+    tint: '#56697f'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.soren.reconciliation-festival
+    group: wardrobe
+    hero: soren
+    kind: outfit
+    name: Peace and Reconciliation Festival Attire
+    tint: '#7a86a0'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.chen-yue.peacekeeping-coordination
+    group: wardrobe
+    hero: chen-yue
+    kind: outfit
+    name: Regional Peacekeeping Coordination Outfit
+    tint: '#5a5866'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.chen-yue.reconciliation-festival
+    group: wardrobe
+    hero: chen-yue
+    kind: outfit
+    name: Peace and Reconciliation Festival Attire
+    tint: '#7a6a7f'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.lin-lan.peacekeeping-coordination
+    group: wardrobe
+    hero: lin-lan
+    kind: outfit
+    name: Regional Peacekeeping Coordination Outfit
+    tint: '#4e6648'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+  - id: store.wardrobe.lin-lan.reconciliation-festival
+    group: wardrobe
+    hero: lin-lan
+    kind: outfit
+    name: Peace and Reconciliation Festival Attire
+    tint: '#8a7a52'
+    band: medium
+    reveal: { clear: story.stage8.fight-for-peace }
+    soon: true
+
   # --- M38d · The Road Between (Road Between spec §9) --------------------------------------
   # Kael's two Store alternatives, shown as Coming-soon previews after the first eligible
   # Chronicle clear (their renders HERO-KAEL-OUTFIT-S4-ROADGUARD and -CHOSENROAD).
@@ -1109,6 +1258,59 @@ achievements:
     credits: 250
     unbroken: true
     rule: { kind: lastRedaction, content: story.stage7.hidden-ledger }
+
+  # --- M40f · the eight Stage 8 achievements (Stage 8 spec §19) ------------------------------
+  # None needs co-op, a hero, a costume, a wearable break or a purchase. Each is earned only by an
+  # eligible run (never Continued, Cheat-Assisted, Party Changed or invalid: `unbroken`, the
+  # settlement suppresses the rest, and the sim's verdicts say so).
+  - id: ach.stage8.fight-for-peace
+    group: story
+    name: Fight for Peace
+    credits: 200
+    unbroken: true
+    rule: { kind: clear, content: story.stage8.fight-for-peace }
+  - id: ach.stage8.care-must-continue
+    group: discovery
+    name: Care Must Continue
+    credits: 150
+    unbroken: true
+    rule: { kind: branch, content: story.stage8.fight-for-peace, branch: care-must-continue }
+  - id: ach.stage8.accounts-for-every-victim
+    group: discovery
+    name: Accounts for Every Victim
+    credits: 150
+    unbroken: true
+    rule: { kind: branch, content: story.stage8.fight-for-peace, branch: accounts-for-every-victim }
+  - id: ach.stage8.no-one-left-unrecorded
+    group: discovery
+    name: No One Left Unrecorded
+    credits: 250
+    unbroken: true
+    rule: { kind: branches, content: story.stage8.fight-for-peace, count: 2 }
+  - id: ach.stage8.everyone-returns-safely
+    group: stageMastery
+    name: Everyone Returns Safely
+    credits: 250
+    unbroken: true
+    rule: { kind: everyoneReturns, content: story.stage8.fight-for-peace }
+  - id: ach.stage8.the-full-account
+    group: stageMastery
+    name: The Full Account
+    credits: 300
+    unbroken: true
+    rule: { kind: fullAccount, content: story.stage8.fight-for-peace }
+  - id: ach.stage8.peace-without-ruin
+    group: stageMastery
+    name: Peace without Ruin
+    credits: 250
+    unbroken: true
+    rule: { kind: peaceWithoutRuin, content: story.stage8.fight-for-peace }
+  - id: ach.stage8.every-vector-answered
+    group: combatTechnique
+    name: Every Vector Answered
+    credits: 300
+    unbroken: true
+    rule: { kind: everyVector, content: story.stage8.fight-for-peace }
 
   # --- M33b · the eight No Escape at Reedwater achievements (Reedwater spec §21) ------------
   # Credit rewards are candidates. Never Cheat-Assisted (no narrative one, §21). The co-op
@@ -1895,6 +2097,77 @@ academy:
         trial: { goals: [exact], count: 1, frames: 0 }
         mastery: { goals: [exact], count: 2, frames: 2400 }
 
+  # --- M40f · Stage 8 (Stage 8 spec §22, §27.6) --------------------------------------------
+  # Peacekeeping Mastery Course: seven synthetic lessons open with the stage in the M40 Lab
+  # rooms (the doors, the warned pylons, the support corridor, Wenshou's cover, the equipment
+  # rack, the Compact formations, the command line); the Fight for Peace Trial (the full Rhea)
+  # is its own package that opens on the clear. Training grants and transfers nothing and never
+  # gates the ending.
+  - id: academy.stage8
+    name: Peacekeeping Mastery Course
+    opens: { stage: stage8 }
+    lessons:
+      - id: academy.stage8.doors
+        course: defense
+        name: Open the Doors Safely
+        drill: { arena: lab-m40-doors }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+      - id: academy.stage8.pylons
+        course: defense
+        name: Answer the Warned Pylon
+        drill: { arena: lab-m40-pylons }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+      - id: academy.stage8.corridor
+        course: defense
+        name: Keep the Corridor Clear
+        drill: { arena: lab-m40-corridor }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+      - id: academy.stage8.wenshou-cover
+        course: defense
+        name: Cover for Wenshou
+        drill: { arena: lab-m40-wenshou }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 3000 }
+      - id: academy.stage8.response-staff
+        course: resources
+        name: Take the Response Staff
+        drill: { arena: lab-m40-property }
+        guided: [pickup]
+        trial: { goals: [pickup], count: 1, frames: 0 }
+        mastery: { goals: [pickup], count: 2, frames: 1800 }
+      - id: academy.stage8.formations
+        course: conversion
+        name: Break the Formation
+        drill: { arena: lab-m40-formations }
+        guided: [throw]
+        trial: { goals: [throw], count: 1, frames: 0 }
+        mastery: { goals: [throw], count: 2, frames: 2400 }
+      - id: academy.stage8.command-line
+        course: defense
+        name: Hold the Command Line
+        drill: { arena: lab-m40-command-line }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+  - id: academy.stage8-after
+    name: 'Peacekeeping Mastery Course: after the clear'
+    opens: { complete: stage8 }
+    lessons:
+      - id: academy.stage8.trial
+        course: mastery
+        name: Fight for Peace Trial
+        drill: { arena: lab-m40-rhea }
+        guided: [guard, exact]
+        trial: { goals: [exact], count: 1, frames: 0 }
+        mastery: { goals: [exact], count: 2, frames: 2400 }
+
   # --- M37d · The Vanishing Survey (Vanishing Survey spec §26) ----------------------------
   # Survey Recovery Drill: five spoiler-safe lessons in the M37 Lab rooms (their synthetic cases
   # differ from the mission's), Break the Broker's Escape after the clear. No Credits; training
@@ -2064,12 +2337,11 @@ campaign:
       menuBg: menu-bg-s7
       music: { cue: mus.stage7.converging-testimony, state: title }
   # M40a: Stage 8 opens after Stage 7 and shows on the stage select with the S8-F01 Atrium loop
-  # and *Mandate to Protect*; it is planned (cannot launch) until M40f. Its title screen is the
+  # and *Mandate to Protect*; M40f launches it. Its title screen is the
   # S8-F01 loop, the S8-F01 start still and *Mandate to Protect*.
   - id: stage8
     content: story.stage8.fight-for-peace
     opens: { complete: stage7 }
-    status: planned
     titleScreen:
       clip: cine.stage8.title-loop
       still: story.stage8.title-loop
@@ -3433,6 +3705,212 @@ museum:
       section: collection,
       stage: stage7,
       asset: 'stage7-three-ledgers',
+      unlock: complete,
+    }
+  # --- M40f · Stage 8 (Stage 8 spec §15, §19, §23; §27.5) -----------------------------------
+  # *Mandate to Protect* and the briefing open with the stage; the reviews, *The Last Order Ends*,
+  # *Peace Is Built*, the credits picture, the music and the final exhibit open on the clear (no
+  # ending picture before it). The Accountability Archive comes with either branch, the
+  # Peacekeeping Collection with both, the Final Exhibit with the clear.
+  - { id: picture.keyart-s8, section: picture, stage: stage8, asset: 'keyart-s8', unlock: always }
+  - { id: picture.s8-brief, section: picture, stage: stage8, asset: 's8-brief', unlock: start }
+  - { id: picture.s8-mp01, section: picture, stage: stage8, asset: 's8-mp01', unlock: start }
+  - { id: picture.s8-mp02, section: picture, stage: stage8, asset: 's8-mp02', unlock: start }
+  - { id: picture.s8-mp03, section: picture, stage: stage8, asset: 's8-mp03', unlock: start }
+  - { id: picture.s8-mp04, section: picture, stage: stage8, asset: 's8-mp04', unlock: start }
+  - { id: picture.s8-mp05, section: picture, stage: stage8, asset: 's8-mp05', unlock: start }
+  - { id: picture.s8-rv01, section: picture, stage: stage8, asset: 's8-rv01', unlock: complete }
+  - { id: picture.s8-rv02, section: picture, stage: stage8, asset: 's8-rv02', unlock: complete }
+  - { id: picture.s8-rv03, section: picture, stage: stage8, asset: 's8-rv03', unlock: complete }
+  - { id: picture.s8-lo01, section: picture, stage: stage8, asset: 's8-lo01', unlock: complete }
+  - { id: picture.s8-lo02, section: picture, stage: stage8, asset: 's8-lo02', unlock: complete }
+  - { id: picture.s8-lo03, section: picture, stage: stage8, asset: 's8-lo03', unlock: complete }
+  - { id: picture.s8-lo04, section: picture, stage: stage8, asset: 's8-lo04', unlock: complete }
+  - { id: picture.s8-i01, section: picture, stage: stage8, asset: 's8-i01', unlock: complete }
+  - { id: picture.s8-i02, section: picture, stage: stage8, asset: 's8-i02', unlock: complete }
+  - { id: picture.s8-i03, section: picture, stage: stage8, asset: 's8-i03', unlock: complete }
+  - { id: picture.s8-i04, section: picture, stage: stage8, asset: 's8-i04', unlock: complete }
+  - { id: picture.s8-i05, section: picture, stage: stage8, asset: 's8-i05', unlock: complete }
+  - { id: picture.s8-i06, section: picture, stage: stage8, asset: 's8-i06', unlock: complete }
+  - { id: picture.s8-i07, section: picture, stage: stage8, asset: 's8-i07', unlock: complete }
+  - { id: picture.s8-pb01, section: picture, stage: stage8, asset: 's8-pb01', unlock: complete }
+  - { id: picture.s8-pb02, section: picture, stage: stage8, asset: 's8-pb02', unlock: complete }
+  - { id: picture.s8-pb03, section: picture, stage: stage8, asset: 's8-pb03', unlock: complete }
+  - { id: picture.s8-pb04, section: picture, stage: stage8, asset: 's8-pb04', unlock: complete }
+  - { id: picture.s8-pb05a, section: picture, stage: stage8, asset: 's8-pb05a', unlock: complete }
+  - { id: picture.s8-pb05b, section: picture, stage: stage8, asset: 's8-pb05b', unlock: complete }
+  - { id: picture.s8-pb05c, section: picture, stage: stage8, asset: 's8-pb05c', unlock: complete }
+  - { id: picture.s8-pb06, section: picture, stage: stage8, asset: 's8-pb06', unlock: complete }
+  - { id: picture.s8-pb07, section: picture, stage: stage8, asset: 's8-pb07', unlock: complete }
+  - { id: picture.s8-pb08, section: picture, stage: stage8, asset: 's8-pb08', unlock: complete }
+  - { id: picture.s8-pb09, section: picture, stage: stage8, asset: 's8-pb09', unlock: complete }
+  - { id: picture.s8-pb10, section: picture, stage: stage8, asset: 's8-pb10', unlock: complete }
+  - {
+      id: picture.s8-credits,
+      section: picture,
+      stage: stage8,
+      asset: 's8-credits',
+      unlock: complete,
+    }
+  - {
+      id: picture.keyart-s8-finale,
+      section: picture,
+      stage: stage8,
+      asset: 'keyart-s8-finale',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.mandate-to-protect,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.mandate-to-protect',
+      unlock: start,
+    }
+  - {
+      id: cinema.stage8.evacuation-review,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.evacuation-review',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.archive-review,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.archive-review',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.leader-custody-review,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.leader-custody-review',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.last-order-ends,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.last-order-ends',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.peace-accountability,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.peace-accountability',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.peace-invitation,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.peace-invitation',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.peace-answer,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.peace-answer',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.peace-homecoming,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.peace-homecoming',
+      unlock: complete,
+    }
+  - {
+      id: cinema.stage8.credits,
+      section: cinema,
+      stage: stage8,
+      asset: 'cine.stage8.credits',
+      unlock: complete,
+    }
+  - {
+      id: music.stage8.mandate,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.mandate:title',
+      unlock: always,
+    }
+  - {
+      id: music.stage8.forum-doors,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.service:forum-doors',
+      unlock: start,
+    }
+  - {
+      id: music.stage8.hold-what-remains,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.service:hold-what-remains',
+      unlock: complete,
+    }
+  - {
+      id: music.stage8.command-line,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.command:command-line',
+      unlock: complete,
+    }
+  - {
+      id: music.stage8.withdrawal,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.command:withdrawal',
+      unlock: complete,
+    }
+  - {
+      id: music.stage8.vector-command,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.vector:authority',
+      unlock: complete,
+    }
+  - {
+      id: music.stage8.last-order-ends,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.last-order:coda',
+      unlock: complete,
+    }
+  - {
+      id: music.stage8.peace-is-built,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.peace:ending',
+      unlock: complete,
+    }
+  - {
+      id: music.stage8.those-who-built-peace,
+      section: music,
+      stage: stage8,
+      asset: 'mus.stage8.credits:medley',
+      unlock: complete,
+    }
+  - {
+      id: collection.stage8-accountability-archive,
+      section: collection,
+      stage: stage8,
+      asset: 'stage8-accountability-archive',
+      unlock: { anyBranch: [care-must-continue, accounts-for-every-victim] },
+    }
+  - {
+      id: collection.stage8-peacekeeping-collection,
+      section: collection,
+      stage: stage8,
+      asset: 'stage8-peacekeeping-collection',
+      unlock: { allBranches: [care-must-continue, accounts-for-every-victim] },
+    }
+  - {
+      id: collection.stage8-final-exhibit,
+      section: collection,
+      stage: stage8,
+      asset: 'stage8-final-exhibit',
       unlock: complete,
     }
 
