@@ -5291,3 +5291,4 @@ Before it is merged, check out `claude/project-thread-n22af6` (same commands as 
 8. In wave 5, when the captain goes down, a disguised escort (a "merchant" who has not shown himself yet) leaves with the others.
 9. Switch everything back to *This place's own* / *None*: no Extras line, and the operation is as before.
 10. Switch to 简体中文 and Deutsch: the three rows, their choices and the Extras line are translated.
+11. **Rider size (Guo's finding, 2026-12-30):** generate with *Mounted troublemakers* on until the strip shows a bike rider (*Bike Pursuer*, *Bike Interceptor* or *Harrier · mounted*) and play to that wave. The rider on the motorbike is now about the size of the same rider on foot and of the heroes, like the horse riders. The bikes in their own stages (Reedwater, Stage 4, Medicine Road) keep the size they had there.

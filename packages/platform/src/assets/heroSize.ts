@@ -27,3 +27,23 @@ export function heroDrawScale(sheet: string): number {
   if (factor === undefined) return 1;
   return SAME_AS_OTHERS.some((r) => r.test(sheet)) ? 1 : factor;
 }
+
+/**
+ * Playtest M41b follow-up 2 (Guo, 2026-12-30): in a Random Operation the motorbike riders
+ * looked too big. Their mounted sheets were drawn larger than their own on-foot figures
+ * (the helmet measured about 1.3 times as wide on the bike as on foot), while the horse
+ * riders' mounted sheets match their on-foot size. In an operation room the bikes are
+ * brought to the rider's on-foot size; the home stages keep the look that was tested there.
+ */
+export const OPS_MOUNT_DRAW_SCALE: Readonly<Record<string, number>> = {
+  bikeint: 0.78,
+  harrier: 0.88,
+  pursuer: 0.75,
+};
+
+/** The extra draw factor for a mounted sheet (`enemy.<art>.sheet.mount-*`) in an operation. */
+export function opsMountDrawScale(sheet: string): number {
+  const p = sheet.split('.');
+  if (p[0] !== 'enemy' || !p[3]?.startsWith('mount-')) return 1;
+  return OPS_MOUNT_DRAW_SCALE[p[1] ?? ''] ?? 1;
+}
