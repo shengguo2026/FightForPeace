@@ -5293,6 +5293,25 @@ Before it is merged, check out `claude/project-thread-n22af6` (same commands as 
 10. Switch to 简体中文 and Deutsch: the three rows, their choices and the Extras line are translated.
 11. **Rider size (Guo's finding, 2026-12-30):** generate with *Mounted troublemakers* on until the strip shows a bike rider (*Bike Pursuer*, *Bike Interceptor* or *Harrier · mounted*) and play to that wave. The rider on the motorbike is now about the size of the same rider on foot and of the heroes, like the horse riders. The bikes in their own stages (Reedwater, Stage 4, Medicine Road) keep the size they had there.
 
+### Two-player camera no longer jumps when a hero goes down (Guo, 2026-12-30)
+
+Before it is merged, check out `claude/project-thread-ebczqs`; after, `main`.
+
+1. Open `http://localhost:5173/?hublab=stage7` (or your own profile), Mission Hub → **Random Operations** → Defeat, with **two players** on one PC (keyboard and a controller, or two controllers). Generate and Start.
+2. Walk the two heroes apart, one to each side of the screen.
+3. Let one hero be beaten (stop defending him). The camera now **pans smoothly** to the other hero over about a second; the standing hero no longer seems to be thrown to the middle of the screen.
+4. Finish the wave: at the intermission the beaten hero stands up, and the camera pans back to the middle of the two just as calmly.
+5. **Ordinary following unchanged:** in a wide Stage 7 or Stage 8 room (campaign or Lab), run and dash right with one hero: the room keeps moving with him past the middle of the picture, as fixed in M39c/M40b.
+6. While the camera pans, the orange off-screen warning arrows still sit at the screen edges.
+
+#### Follow-up: the same calm camera in the whole game (Guo, 2026-12-30)
+
+Same branch. Every fight in the game (story stages, Curated Missions, the side modes and Random Operations) uses the camera fixed above; the bike and horse rides had their own camera and now pan the same way.
+
+7. **Story stage, two players:** play a wide room of any stage (for example a Stage 7 or Stage 8 room) with two players, walk apart and let one hero be beaten: the camera glides to the other hero, as in Defeat.
+8. **Ride, two players:** play a bike or horse ride with two players (Reedwater, Stage 3's gallop, Stage 4 or Medicine Road). When one rider crashes out of the ride, the road glides forward to the other rider instead of jumping. Normal riding looks exactly as before.
+9. **New room:** go through an exit into the next room or a new ride. The new room appears at once where it starts; it does not slide across from where the last one ended.
+
 ## M41c: Random Operations, Safeguard (0.41.3)
 
 Before it is merged:

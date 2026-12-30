@@ -31,6 +31,7 @@ import {
 import { difficultyName, dt, heroName, t, type TextId } from '../text/i18n';
 import { type SfxCategory } from '@ffp/platform';
 import { audio } from '../media/audio';
+import { followRide } from './cameraFollow';
 
 const VIEW_W = 1920;
 const VIEW_H = 1080;
@@ -169,6 +170,7 @@ export class PursuitView {
 
   /** Nothing of the pursuit is drawn (Lab, arenas, stages). */
   hide(): void {
+    this.fresh = true;
     for (const g of [this.ground, this.back, this.front, this.hud]) g.clear();
     this.words.begin();
     this.words.end();
@@ -178,8 +180,15 @@ export class PursuitView {
 
   /** Camera scroll in pixels for this pursuit. */
   camX(p: Pursuit): number {
-    return Math.round(px(p.camX));
+    this.cam = this.fresh ? px(p.camX) : followRide(this.cam, px(p.camX), VIEW_W);
+    this.fresh = false;
+    return Math.round(this.cam);
   }
+
+  /** The camera as drawn (it may still be panning toward the pursuit's view). */
+  private cam = 0;
+  /** No ride was drawn last frame: the next one starts where its view is. */
+  private fresh = true;
 
   draw(
     p: Pursuit,
@@ -206,7 +215,7 @@ export class PursuitView {
     this.words.begin();
     this.hudWords.begin();
     const c = CORRIDORS[p.corridor]!;
-    const cam = px(p.camX);
+    const cam = Math.round(this.cam);
     this.drawRoad(p, cam, frame);
     const blink = Math.floor(frame / 8) % 2 === 0;
     // Road Riders.
