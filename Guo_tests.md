@@ -5338,3 +5338,11 @@ Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop 
 15. **Lab:** the *Operations* panel has **Start a Safeguard operation · 1P / 2P**, **Finish the extraction** and **One step worse for the target**, plus *End this wave* to skip a phase.
 16. **Languages:** switch to 简体中文 and Deutsch: the panel, warnings, call-outs, guide lines, briefing and result are translated and nothing is cut off.
 17. **Defeat unchanged:** a Defeat operation plays as before.
+
+### M41c follow-up: prop sizes and the white walk border (Guo, 2026-12-30)
+
+Same commands as M41c (branch `claude/project-thread-882slm` until it is merged).
+
+1. **Safeguard props:** play Safeguard until the target is one or two steps down and the stabilization kit appears. The bag, bottle and blanket are now about knee high beside the person (the bottle about the size of a hand). The perimeter barriers are about waist high, and the transport case the responders close an object into is about as big as a suitcase.
+2. **Borrowed cover:** generate Defeat or Safeguard with *Cover and props* on until the Extras line names props in a place that lends the Stage 3 timber barrier (the heavy wooden stand). In an operation it is now a quarter smaller, about the size of a sawhorse. In Stage 3 itself it keeps its old size. The other borrowed props (crates, road barriers, guardrails, kiosks, benches, shelves, crowd barriers) were measured and keep their size.
+3. **White border:** pick up the **Short Control Baton** with River and walk: there is no light rim round her any more. Do the same with Mountain, Fire and Wind, in both outfits, and also with the **Tire Iron**. Mountain's cudgel, hook rescue and utility hook pictures were cleaned the same way.

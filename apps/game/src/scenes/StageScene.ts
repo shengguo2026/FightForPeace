@@ -95,6 +95,9 @@ import { M36View } from './m36View';
 import { M37View } from './m37View';
 import { M38View } from './m38View';
 import { OpsGuardView } from './opsGuardView';
+
+/** Guo 2026-12-30: the timber barrier's draw factor in an operation room. */
+const OPS_TIMBER_SCALE = 0.75;
 import { M39View, m39PoseView } from './m39View';
 import { M40View, m40PoseView } from './m40View';
 import { GuideView } from './guideView';
@@ -2014,7 +2017,11 @@ export class StageScene extends Phaser.Scene {
                 : b.tags?.includes('guardrail')
                   ? ['prop.s4-roadside', 4]
                   : ['prop.sluiceboards', b.state];
-      if (!place(b.id, sheet, cell, x!, z! + hd!, height) || collision) {
+      // Guo 2026-12-30 (M41c playtest): in an operation room the Stage 3 timber barrier stood
+      // taller than the people beside it (200 px, about 1.2 m beside a 296 px adult); it is
+      // drawn at three quarters there, the size of a sawhorse. Stage 3 keeps its tested look.
+      const drawn = this.inOps && b.tags?.includes('timber') ? height * OPS_TIMBER_SCALE : height;
+      if (!place(b.id, sheet, cell, x!, z! + hd!, drawn) || collision) {
         g.fillStyle(0x8b5a2b, collision ? 0.35 : 1);
         g.fillRect(x! - hw!, z! - height, hw! * 2, height);
       }

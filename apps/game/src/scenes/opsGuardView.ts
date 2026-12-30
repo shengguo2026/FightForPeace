@@ -57,6 +57,13 @@ export const guardShown = { on: false };
 const personKey = (target: string) => `npc.ro-${target.replace(/^ops-target\./, '')}.sheet`;
 /** PROP-RO-FIELD cells: 0 post unlit, 1 lit, 2 case closed, 3 case open, 4 perimeter, 5 kit. */
 const FIELD = 'prop.ro-field';
+/**
+ * Guo 2026-12-30 (M41c playtest): the field sheet was drawn at the people's scale, so the kit's
+ * bag, bottle and blanket stood half as tall as the resident. Each cell's draw factor brings it
+ * to its real size beside a 296 px adult (a bottle about 40 px, the transport case about 100 px
+ * wide, the barrier about waist high); the post keeps its size.
+ */
+export const FIELD_SCALE: Readonly<Record<number, number>> = { 2: 0.5, 3: 0.5, 4: 0.85, 5: 0.55 };
 const RESPONDERS = 'npc.ro-responders.sheet.actions';
 const RELIEVED = 120;
 const HERO_COLORS = [0x4fa3ff, 0xff9a3c];
@@ -106,7 +113,7 @@ export class OpsGuardView {
     sp.setVisible(true);
     sp.setTexture(sheet, cell);
     sp.setOrigin(0.5, c.foot / meta.cell);
-    sp.setScale(meta.scale ?? 1);
+    sp.setScale((meta.scale ?? 1) * (sheet === FIELD ? (FIELD_SCALE[cell] ?? 1) : 1));
     sp.setFlipX(flip);
     sp.setPosition(x, z);
     sp.setDepth(this.depthAt(z));

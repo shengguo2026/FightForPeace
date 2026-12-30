@@ -48463,7 +48463,8 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BASE-BATON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.base.sheet.bucket": {
@@ -49427,7 +49428,8 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BASE-TIREIRON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.pose.aerial.ember-knee": {
@@ -53465,7 +53467,8 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-BATON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.sheet.breaker-pickup": {
@@ -56419,7 +56422,8 @@
       },
       "provenance": {
         "source": "heroes/fire/HERO-FIR-TIREIRON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.fire.sheet.tripod": {
@@ -72340,7 +72344,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BASE-BATON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.base.sheet.bucket": {
@@ -73304,7 +73309,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BASE-TIREIRON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.pose.aerial.cornerstone-sweep": {
@@ -77187,7 +77193,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-BATON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.sheet.breaker-pickup": {
@@ -77654,7 +77661,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-CUDGEL.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.sheet.dash": {
@@ -78298,7 +78306,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-HOOK-RESCUE.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.sheet.hookpole": {
@@ -80089,7 +80098,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-TIREIRON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.sheet.tripod": {
@@ -80245,7 +80255,8 @@
       },
       "provenance": {
         "source": "heroes/mountain/HERO-MTN-UTILHOOK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.mountain.sheet.walk": {
@@ -80553,7 +80564,8 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-BASE-BATON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.river.base.sheet.bucket": {
@@ -81517,7 +81529,8 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-BASE-TIREIRON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.river.pose.aerial.bank-switch-arc": {
@@ -85553,7 +85566,8 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-BATON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.river.sheet.breaker-pickup": {
@@ -88452,7 +88466,8 @@
       },
       "provenance": {
         "source": "heroes/river/HERO-RIV-TIREIRON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.river.sheet.tripod": {
@@ -94030,7 +94045,8 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-BASE-BATON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.wind.base.sheet.bucket": {
@@ -94994,7 +95010,8 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-BASE-TIREIRON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.wind.pose.aerial.crosswind-heel": {
@@ -99153,7 +99170,8 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-BATON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.wind.sheet.breaker-pickup": {
@@ -102102,7 +102120,8 @@
       },
       "provenance": {
         "source": "heroes/wind/HERO-WND-TIREIRON-WALK.png",
-        "tool": "Codex image generation"
+        "tool": "Codex image generation",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "hero.wind.sheet.tripod": {
