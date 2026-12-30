@@ -57,6 +57,9 @@ import {
   type MissionPackageDef,
   Result,
   objectiveGrade,
+  opsDefeatResult,
+  type OpsDefeatResult,
+  type OpsManifest,
   restoreWorld,
   snapshotWorld,
   RunPhase,
@@ -139,7 +142,9 @@ export type Screen =
   | 'mission'
   | 'operations'
   | 'archive'
-  | 'missionResults';
+  | 'missionResults'
+  // M41b: a Random Operations result (the Defeat ledger).
+  | 'opsResults';
 
 /** Screens during which the simulation runs. */
 const LIVE: ReadonlySet<Screen> = new Set(['game', 'lab', 'lesson', 'practice', 'preview']);
@@ -194,6 +199,13 @@ export interface MissionResultView {
   heroes: string[];
   authenticated: boolean;
   opened: string[];
+}
+
+/** M41b: what the Random Operations result screen shows. */
+export interface OpsResultView extends OpsDefeatResult {
+  manifest: OpsManifest;
+  heroes: string[];
+  loadout: 'standard' | 'open';
 }
 
 /** Frames between a mission's end and its results screen. */
@@ -285,6 +297,15 @@ export class Shell {
   readonly missionResult = signal<MissionResultView | null>(null);
   /** The mission run in progress, and the frame it ended (-1: running). */
   private missionRun: { id: string; endedAt: number } | null = null;
+  /** M41b: the last finished Random Operations run's result (null: none yet). */
+  readonly opsResult = signal<OpsResultView | null>(null);
+  /** M41b: the Random Operations run in progress, and the frame it ended (-1: running). */
+  private opsRun: {
+    manifest: OpsManifest;
+    heroes: string[];
+    loadout: 'standard' | 'open';
+    endedAt: number;
+  } | null = null;
   /** Where the Run Archive returns to. */
   readonly archiveFrom = signal<Screen>('records');
   store: ProfileStore | null = null;
@@ -1009,6 +1030,97 @@ export class Shell {
     this.go('game');
   }
 
+  /**
+   * M41b: starts a Random Operations run from its resolved manifest (the board's briefing) with
+   * the board's heroes and loadout (Standard: the default moves; Open: each profile's equipped
+   * techniques). Co-op on one device gives Player 2 the split keyboard unless they already hold a
+   * device. The simulation reads only the manifest (§19.4).
+   */
+  startOperation(
+    manifest: OpsManifest,
+    heroes: readonly string[],
+    loadout: 'standard' | 'open',
+  ): void {
+    const list = heroes.slice(0, manifest.players);
+    this.missionRun = null;
+    this.missionPick.value = null;
+    this.continued.value = null;
+    this.fromCheckpoint = false;
+    this.resultsRecorded = false;
+    this.ending.value = null;
+    this.chapters.value = null;
+    this.settlement.value = [];
+    this.completion.value = null;
+    this.opsResult.value = null;
+    this.lab.visible.value = false;
+    this.fromShell.value = true;
+    const devices = this.session.devices;
+    const p1 = devices.slots[0]?.device ?? 'kb:p1';
+    const held = devices.slots[1]?.device ?? null;
+    const p2 =
+      manifest.players > 1
+        ? held && held !== p1
+          ? held
+          : p1 === 'kb:p1'
+            ? 'kb:p2'
+            : 'kb:p1'
+        : null;
+    devices.assignPlayers([p1, p2]);
+    this.mode.value = manifest.players > 1 ? 'coop' : 'solo';
+    this.applyOutfits(list);
+    this.session.startStage(manifest.arena, manifest.difficulty, 0, list, {
+      ...(loadout === 'open' ? { loadouts: this.loadoutsFor(list) } : {}),
+      cheats: this.draftCheats(),
+      operation: manifest,
+    });
+    this.opsRun = { manifest, heroes: [...list], loadout, endedAt: -1 };
+    this.go('game');
+  }
+
+  /** Is a Random Operations run on? */
+  get opsActive(): boolean {
+    return this.opsRun !== null;
+  }
+
+  /** Every render frame of an operation: at its end the result is made, then its screen opens. */
+  watchOperation(): void {
+    const run = this.opsRun;
+    if (!run) return;
+    const w = this.session.world;
+    if (run.endedAt < 0) {
+      const r = opsDefeatResult(w);
+      if (!r) return;
+      run.endedAt = w.frame;
+      this.opsResult.value = {
+        ...r,
+        manifest: run.manifest,
+        heroes: run.heroes,
+        loadout: run.loadout,
+      };
+      return;
+    }
+    if (w.frame - run.endedAt >= MISSION_RESULTS_DELAY && this.screen.value === 'game')
+      this.go('opsResults');
+  }
+
+  /** The operation's result or pause menu: the same manifest, heroes and loadout again. */
+  operationAgain(): void {
+    const run = this.opsRun ?? (this.opsResult.value ? { ...this.opsResult.value } : null);
+    if (!run) return;
+    this.pauseConfirm.value = null;
+    this.session.devices.userPaused = false;
+    this.startOperation(run.manifest, run.heroes, run.loadout);
+  }
+
+  /** Back to the operations board, keeping the board's choices and Player 2's profile. */
+  leaveOperation(): void {
+    const partner = this.partner.value;
+    this.returnToVillage();
+    this.opsRun = null;
+    this.partner.value = partner;
+    this.go('operations');
+  }
+
   /** Is a mission run on (the game screen shows an arena of a Mission Mode package)? */
   get missionActive(): boolean {
     return this.missionRun !== null;
@@ -1152,6 +1264,7 @@ export class Shell {
     this.continued.value = null;
     this.fromCheckpoint = false;
     this.missionRun = null;
+    this.opsRun = null;
     this.session.pilot = null;
     this.session.afterStep.length = 0;
     // Session-scoped cheats are chosen again for every run.
@@ -1241,6 +1354,11 @@ export class Shell {
 
   /** Restart from Checkpoint (pause menu, after every player agreed). */
   restartFromCheckpoint(): void {
+    // M41b: an operation restarts from its manifest (no checkpoints; §5.5.3).
+    if (this.opsRun) {
+      this.operationAgain();
+      return;
+    }
     const run = this.session.world.run;
     if (!run) return;
     const beat = run.checkpoint?.beat ?? run.startBeat;

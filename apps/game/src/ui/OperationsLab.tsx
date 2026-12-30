@@ -2,6 +2,7 @@ import { OPERATIONS_MUSIC, OPERATIONS_STINGERS, OPS_DUTY_ROOM } from '@ffp/platf
 import { audio } from '../media/audio';
 import { labAmbience, labListen } from '../media/director';
 import { t, type TextId } from '../text/i18n';
+import type { LabActions } from './LabOverlay';
 
 const PREFIX = 'mus.ops.'.length;
 
@@ -11,7 +12,7 @@ const PREFIX = 'mus.ops.'.length;
  * Transfer*), its stingers and the duty-room bed. The coded sounds are the "Operations" group of
  * the sound panel.
  */
-export function OperationsPanel() {
+export function OperationsPanel({ actions }: { actions?: LabActions }) {
   const listen = labListen.value;
   const button = (label: string, testId: string, run: () => void, on = false) => (
     <button
@@ -44,6 +45,13 @@ export function OperationsPanel() {
         {t('ops.lab.group')}
         {listen?.cue.startsWith('mus.ops.') ? ` · ${listen.cue.slice(PREFIX)}/${listen.state}` : ''}
       </div>
+      {actions?.opsDefeat ? (
+        <div>
+          {button(`${t('ops.lab.defeat')} · 1P`, 'ops-lab-defeat-1', () => actions.opsDefeat!(1))}
+          {button(`${t('ops.lab.defeat')} · 2P`, 'ops-lab-defeat-2', () => actions.opsDefeat!(2))}
+          {button(t('ops.lab.skipAct'), 'ops-lab-end-act', () => actions.opsEndAct?.())}
+        </div>
+      ) : null}
       <div>
         {OPERATIONS_MUSIC.flatMap((c) =>
           Object.keys(c.states).map((st) => {

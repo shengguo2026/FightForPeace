@@ -65,6 +65,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
     const agreed = c.agreed.map((a, i) => a || i === slot);
     if (agreed.every(Boolean)) {
       if (c.kind === 'restart') shell.restartFromCheckpoint();
+      // M41b: an operation goes back to its board.
+      else if (shell.opsActive) shell.leaveOperation();
       else shell.returnToVillage();
     } else shell.pauseConfirm.value = { ...c, agreed };
   };
@@ -353,7 +355,9 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
               })}
             </>
           ) : null}
-          {run ? item('restart', t('pause.restart'), () => ask('restart')) : null}
+          {run || shell.opsActive
+            ? item('restart', t('pause.restart'), () => ask('restart'))
+            : null}
           {shell.net.reassignOffered()
             ? item('takePlace', t('m32c.takePlace'), () => {
                 shell.net.takePlace();

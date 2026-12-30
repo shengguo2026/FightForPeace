@@ -56,7 +56,7 @@ export const M41_EN = {
   'ops.guide.hero': 'Next: choose a hero for Player {n}.',
   'ops.guide.generate': 'Next: generate the operation.',
   'ops.guide.briefing.defeat':
-    'Next: Defeat opens in the next update. Regenerate for another draw, or go back to the board.',
+    'Next: check the place and the troublemakers, then Start; Regenerate for another draw.',
   'ops.guide.briefing.safeguard':
     'Next: Safeguard opens in a later update. Regenerate for another draw, or go back to the board.',
   // The 21 arenas (ops-arena.<package>.<area>).
@@ -189,7 +189,7 @@ export const M41_ZH: Record<keyof typeof M41_EN, string> = {
   'ops.guide.objective': '下一步：选择目标，击退或守护。',
   'ops.guide.hero': '下一步：为玩家 {n} 选择英雄。',
   'ops.guide.generate': '下一步：生成行动。',
-  'ops.guide.briefing.defeat': '下一步：击退将在下一次更新中开放。可以重新生成，也可以返回行动板。',
+  'ops.guide.briefing.defeat': '下一步：看看场地和捣乱者，然后开始；想换一个就重新生成。',
   'ops.guide.briefing.safeguard':
     '下一步：守护将在之后的更新中开放。可以重新生成，也可以返回行动板。',
   'ops.arena.stage1.canal': '运河小径',
@@ -322,7 +322,7 @@ export const M41_DE: Record<keyof typeof M41_EN, string> = {
   'ops.guide.hero': 'Als Nächstes: Wählt einen Helden für Spieler {n}.',
   'ops.guide.generate': 'Als Nächstes: Erzeugt den Einsatz.',
   'ops.guide.briefing.defeat':
-    'Als Nächstes: Abwehren öffnet mit dem nächsten Update. Erzeugt neu oder geht zurück zur Tafel.',
+    'Als Nächstes: Ort und Störer ansehen, dann Starten; Neu erzeugen für eine andere Auswahl.',
   'ops.guide.briefing.safeguard':
     'Als Nächstes: Schützen öffnet mit einem späteren Update. Erzeugt neu oder geht zurück zur Tafel.',
   'ops.arena.stage1.canal': 'Kanalweg',

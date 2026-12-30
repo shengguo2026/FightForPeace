@@ -49,6 +49,9 @@ import type {
 } from './labState';
 
 export interface LabActions {
+  /** M41b: start a Defeat operation (a fresh seed each time) and end its current wave. */
+  opsDefeat?(players: number): void;
+  opsEndAct?(): void;
   setFacing(slot: number, mode: FacingMode): void;
   setPromptStyle(style: PromptStyle): void;
   setLayout(layout: LayoutName): void;
@@ -1093,7 +1096,7 @@ export function LabOverlay({ state, actions }: { state: LabState; actions: LabAc
           <RoadBetweenPanel players={players} />
           <Stage7Panel players={players} />
           <Stage8Panel players={players} />
-          <OperationsPanel />
+          <OperationsPanel actions={actions} />
           <CoopPanel state={state} actions={actions} />
           {state.settingsOpen.value ? <Settings state={state} actions={actions} /> : null}
           {state.moveListOpen.value ? <MoveList players={players} /> : null}

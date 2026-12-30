@@ -673,8 +673,12 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
     const diff = DIFFICULTIES[enc.difficulty]!;
     const waves = arena.waves.length;
     const left = bodies.filter((b) => b.team === 'enemy' && !b.ko && !nonCombatant(b)).length;
+    // M41b: an operation names its objective and place; its waves are on the act banner.
+    const ops = arena.id.startsWith('ops-arena.');
     this.title.setText(
-      `${arenaName(arena)} · ${difficultyName(diff.id)} · ${A('wave')} ${Math.max(1, enc.wave + 1)}/${waves} · ${left} ${A('left')}`,
+      ops
+        ? `${t('ops.objective.defeat')} · ${dt(`ops.arena.${arena.id.slice('ops-arena.'.length)}`, arena.name)} · ${difficultyName(diff.id)}`
+        : `${arenaName(arena)} · ${difficultyName(diff.id)} · ${A('wave')} ${Math.max(1, enc.wave + 1)}/${waves} · ${left} ${A('left')}`,
     );
     // A stage lock's boss bar goes once the lock is cleared (the Commander has surrendered).
     if (arena.stage && enc.result !== 0) this.bossName.setText('');

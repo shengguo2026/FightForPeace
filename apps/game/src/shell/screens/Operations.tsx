@@ -4,15 +4,19 @@ import {
   OPS_BOARD_BG,
   OPS_CARD_STILL,
   OPS_F01,
+  enemyArt,
   opsGeneratedMusic,
   opsIcon,
   operationPool,
   type OperationPool,
 } from '@ffp/platform';
 import {
+  ENEMIES,
   OPS_DIFFICULTIES,
   OPS_SEED_LIMIT,
+  opsArena,
   opsGenerate,
+  type OpsEnemySource,
   type OpsManifest,
   type OpsObjective,
 } from '@ffp/sim';
@@ -44,6 +48,8 @@ export interface OpsForm {
   difficulty: string;
   heroes: (string | null)[];
   loadout: OpsLoadout;
+  /** Guo 2026-12-30: enemies from every cleared stage (mixed) or the place's own stage. */
+  enemies: OpsEnemySource;
   /** Keep the last root seed on the next Generate (offered once a seed exists). */
   keep: boolean;
   seed: number | null;
@@ -55,6 +61,7 @@ const FRESH: OpsForm = {
   difficulty: 'medium',
   heroes: [null],
   loadout: 'standard',
+  enemies: 'mixed',
   keep: false,
   seed: null,
 };
@@ -130,6 +137,7 @@ function generate(shell: Shell, pool: OperationPool, fresh: boolean): void {
     difficulty: form.difficulty,
     players: form.players,
     pool: pool.signature,
+    enemies: form.enemies,
   });
   opsForm.value = { ...form, seed };
   opsNone.value = !m;
@@ -191,33 +199,110 @@ export function OperationsScreen({ shell }: { shell: Shell }) {
           )}
         </div>
         <div style={{ width: '384px', flex: 'none' }}>
-          <div
-            data-testid="ops-window"
-            style={{
-              position: 'relative',
-              width: '384px',
-              height: '216px',
-              overflow: 'hidden',
-              border: '6px solid #6b4a2a',
-              borderRadius: '4px',
-              background: `center / cover url(${ART(OPS_CARD_STILL)})`,
-              zIndex: 0,
-            }}
-          >
-            {moves ? (
-              <MissionTitleLoop
-                shell={shell}
-                loop={OPS_F01}
-                testId="ro-f01-loop"
-                style={{ zIndex: 0 }}
-              />
-            ) : null}
-          </div>
-          <p class="ffp-hint">{t('ops.board.intro')}</p>
-          <Pool pool={pool} />
+          {briefing ? (
+            <BriefingPreview m={briefing} />
+          ) : (
+            <>
+              <div
+                data-testid="ops-window"
+                style={{
+                  position: 'relative',
+                  width: '384px',
+                  height: '216px',
+                  overflow: 'hidden',
+                  border: '6px solid #6b4a2a',
+                  borderRadius: '4px',
+                  background: `center / cover url(${ART(OPS_CARD_STILL)})`,
+                  zIndex: 0,
+                }}
+              >
+                {moves ? (
+                  <MissionTitleLoop
+                    shell={shell}
+                    loop={OPS_F01}
+                    testId="ro-f01-loop"
+                    style={{ zIndex: 0 }}
+                  />
+                ) : null}
+              </div>
+              <p class="ffp-hint">{t('ops.board.intro')}</p>
+              <Pool pool={pool} />
+            </>
+          )}
         </div>
       </Panel>
     </Screen>
+  );
+}
+
+/** The picture of a profile's place, made from its backdrop layers (tools/art/ops_previews.py). */
+export const opsPlaceArt = (arena: string) =>
+  ART(`ro-place-${(opsArena(arena)?.place ?? '').replace(/\./g, '-')}`);
+/** A kit's standing still (tools/art/ops_previews.py). */
+export const opsUnitArt = (kit: string) =>
+  ART(`ro-unit-${enemyArt(kit, ENEMIES.find((e) => e.id === kit)?.art)}`);
+
+/**
+ * Guo 2026-12-30 (M41b playtest): the briefing shows the generated place instead of the duty
+ * room, and under it each troublemaker of the operation once (the captain marked), so the
+ * players recognise where they fight and whom before Start or Generate again.
+ */
+function BriefingPreview({ m }: { m: OpsManifest }) {
+  const captain = m.acts[m.acts.length - 1]?.captain ?? null;
+  const kits: string[] = [];
+  for (const a of m.acts) for (const u of a.units) if (!kits.includes(u.kit)) kits.push(u.kit);
+  if (captain) {
+    kits.splice(kits.indexOf(captain), 1);
+    kits.unshift(captain);
+  }
+  return (
+    <div data-testid="ops-preview">
+      <div
+        data-testid="ops-place"
+        data-place={opsArena(m.arena)?.place ?? ''}
+        role="img"
+        aria-label={opsArenaName(m.arena)}
+        style={{
+          width: '384px',
+          height: '216px',
+          border: '6px solid #6b4a2a',
+          borderRadius: '4px',
+          background: `center / cover url(${opsPlaceArt(m.arena)})`,
+          boxSizing: 'border-box',
+        }}
+      />
+      <p class="ffp-hint" style={{ margin: '6px 0 4px' }}>
+        {opsArenaName(m.arena)} · {t('ops.brief.units')}
+      </p>
+      <div data-testid="ops-units" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+        {kits.map((kit) => (
+          <div
+            data-testid={`ops-unit-${kit}`}
+            data-captain={kit === captain ? 'true' : 'false'}
+            style={{
+              width: '88px',
+              textAlign: 'center',
+              fontSize: '11px',
+              lineHeight: 1.2,
+              color: kit === captain ? '#ffb36b' : '#f6ead6',
+            }}
+          >
+            <div
+              role="img"
+              aria-label={enemyName(kit)}
+              style={{
+                height: '92px',
+                background: `center bottom / contain no-repeat url(${opsUnitArt(kit)}), rgba(0,0,0,0.25)`,
+                border: `2px solid ${kit === captain ? '#ffb36b' : 'rgba(255,255,255,0.15)'}`,
+                borderRadius: '4px',
+              }}
+            />
+            {kit === captain ? '★ ' : ''}
+            {enemyName(kit)}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -356,6 +441,16 @@ function Board({ shell, pool, form }: { shell: Shell; pool: OperationPool; form:
         onChange={(v) => set({ loadout: v })}
         testId="ops-loadout"
       />
+      <Choice
+        label={t('ops.step.enemies')}
+        value={form.enemies}
+        options={[
+          { value: 'mixed' as const, label: t('ops.enemies.mixed') },
+          { value: 'local' as const, label: t('ops.enemies.local') },
+        ]}
+        onChange={(v) => set({ enemies: v })}
+        testId="ops-enemies"
+      />
       {form.seed !== null ? (
         <Choice
           label={t('ops.step.seed')}
@@ -462,19 +557,42 @@ function Briefing({
         value={t(`ops.loadout.${form.loadout}` as TextId)}
         testId="ops-brief-loadout"
       />
-      <Line label={t('ops.brief.seed')} value={opsSeedText(m.seed)} testId="ops-brief-seed" />
-      <Button
-        label={t('ops.start')}
-        detail={t(m.objective === 'defeat' ? 'ops.start.defeat' : 'ops.start.safeguard')}
-        disabled
-        onPress={() => {}}
-        testId="ops-start"
+      <Line
+        label={t('ops.brief.enemies')}
+        value={t(`ops.enemies.${m.enemies}` as TextId)}
+        testId="ops-brief-enemies"
       />
+      <Line label={t('ops.brief.seed')} value={opsSeedText(m.seed)} testId="ops-brief-seed" />
+      {m.objective === 'defeat' ? (
+        // M41b: Defeat starts from the briefing with the board's heroes and loadout.
+        <Button
+          label={t('ops.start')}
+          onPress={() => {
+            audio.sfx('sfx.ops.briefing', 'ui');
+            opsBoardMusic.value = null;
+            shell.startOperation(
+              m,
+              form.heroes.filter((h): h is string => !!h),
+              form.loadout,
+            );
+          }}
+          testId="ops-start"
+          autofocus
+        />
+      ) : (
+        <Button
+          label={t('ops.start')}
+          detail={t('ops.start.safeguard')}
+          disabled
+          onPress={() => {}}
+          testId="ops-start"
+        />
+      )}
       <Button
         label={t('ops.regenerate')}
         onPress={() => generate(shell, pool, true)}
         testId="ops-regenerate"
-        autofocus
+        autofocus={m.objective !== 'defeat'}
       />
       <Button label={t('ops.backBoard')} onPress={backToBoard} testId="ops-back-board" />
     </div>
@@ -493,5 +611,105 @@ function Pool({ pool }: { pool: OperationPool }) {
       <div data-testid="ops-arenas">{t('m26.ops.arenas', { n: pool.arenas })}</div>
       <div data-testid="ops-enemies">{t('m26.ops.enemies', { n: pool.enemies.length })}</div>
     </div>
+  );
+}
+
+/**
+ * M41b: the result of a *Defeat* operation (spec §5.5.6, RO-16): *Field Secured* or *Regroup and
+ * Retry*, the Operations Ledger's four lines and rank (none on a failure or a Cheat-Assisted
+ * run), the record's facts, and Play again or Back to the board. Saving, codes, the archive and
+ * rewards come in M41d.
+ */
+export function OpsResultsScreen({ shell }: { shell: Shell }) {
+  void locale.value;
+  const r = shell.opsResult.value;
+  useNav(() => shell.leaveOperation());
+  if (!r) return null;
+  const ok = r.outcome === 'cleared';
+  const cats = Object.fromEntries(r.ledger.lines.map((l) => [l.id, l]));
+  const value = (id: string): string => {
+    switch (id) {
+      case 'objective':
+        return t('ops.result.value.objective', { n: r.clean });
+      case 'combat':
+        return t('ops.result.value.combat', { n: Math.max(0, 100 - r.lostPercent) });
+      case 'efficiency':
+        return t('ops.result.value.efficiency', { n: r.activeSeconds });
+      default:
+        return difficultyName(r.manifest.difficulty);
+    }
+  };
+  return (
+    <Screen bg={ART(OPS_BOARD_BG)} align="start" testId="ops-results">
+      <Panel
+        style={{
+          border: '2px solid #ff9f4a',
+          background: 'rgba(36,24,12,0.92)',
+          width: '760px',
+          maxHeight: '90vh',
+          overflow: 'auto',
+        }}
+      >
+        <div class="ffp-hint">
+          {t('ops.objective.defeat')} · {opsArenaName(r.manifest.arena)}
+        </div>
+        <h1 class="ffp-title" data-testid="ops-result-title" data-outcome={r.outcome}>
+          {t(ok ? 'ops.result.title.cleared' : 'ops.result.title.failed')}
+        </h1>
+        <p>{t(ok ? 'ops.result.cleared' : 'ops.result.failed')}</p>
+        <h2>
+          {t('ops.result.ledger')} ·{' '}
+          <span data-testid="ops-result-rank" data-rank={r.ledger.overall}>
+            {r.ledger.overall === '-'
+              ? t('ops.result.noRank')
+              : t('ops.result.rank', { rank: r.ledger.overall })}
+          </span>
+          {ok && r.ledger.overall !== '-' ? (
+            <span data-testid="ops-result-points">
+              {' '}
+              · {t('ops.result.points', { n: r.ledger.points })}
+            </span>
+          ) : null}
+        </h2>
+        {r.cheat ? <p class="ffp-hint">{t('ops.result.cheat')}</p> : null}
+        {(['objective', 'combat', 'efficiency', 'difficulty'] as const).map((id) => (
+          <div style={{ display: 'flex', gap: '12px' }} data-testid={`ops-result-${id}`}>
+            <span class="ffp-hint" style={{ width: '9em', flex: 'none' }}>
+              {t(`ops.result.line.${id}` as TextId)}
+            </span>
+            <span style={{ flex: 1 }}>{value(id)}</span>
+            <b>{ok ? `${cats[id]?.points ?? 0} / ${cats[id]?.weight ?? 0}` : '—'}</b>
+          </div>
+        ))}
+        <p class="ffp-hint" data-testid="ops-result-facts">
+          {t('ops.result.facts', { a: r.defeated, b: r.surrendered, c: r.withdrawn })}
+          {r.scenery.of > 0
+            ? ` · ${t('ops.result.scenery', { a: r.scenery.intact, b: r.scenery.of })}`
+            : ''}
+          {` · ${t('ops.result.caches', { n: r.caches.length })}`}
+        </p>
+        <Line
+          label={t('ops.brief.heroes')}
+          value={r.heroes.map(heroName).join(' + ')}
+          testId="ops-result-heroes"
+        />
+        <Line
+          label={t('ops.brief.seed')}
+          value={opsSeedText(r.manifest.seed)}
+          testId="ops-result-seed"
+        />
+        <Button
+          label={t('ops.result.again')}
+          onPress={() => shell.operationAgain()}
+          testId="ops-result-again"
+          autofocus
+        />
+        <Button
+          label={t('ops.result.board')}
+          onPress={() => shell.leaveOperation()}
+          testId="ops-result-board"
+        />
+      </Panel>
+    </Screen>
   );
 }

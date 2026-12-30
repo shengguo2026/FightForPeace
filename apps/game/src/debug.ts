@@ -1,4 +1,7 @@
 import {
+  opsGuide,
+  opsLabEndAct,
+  opsView,
   caseEvidence,
   dealDamage,
   surveyTray,
@@ -636,8 +639,24 @@ export function installDebugHook(
     },
     fgAlpha: () => fgShown.alpha,
     fgLayers: () => fgShown.layers,
+    ops: () => {
+      const v = opsView(session.world);
+      const g = opsGuide(session.world);
+      return v
+        ? {
+            act: v.act,
+            phase: v.phase,
+            remaining: v.remaining,
+            captain: v.captain,
+            captainDown: v.captainDown,
+            result: session.world.encounter?.result ?? 0,
+            guide: g ? g.step : null,
+          }
+        : null;
+    },
+    opsEndAct: () => opsLabEndAct(session.world),
     guide: () => {
-      const g = stageGuide(session.world);
+      const g = stageGuide(session.world) ?? opsGuide(session.world);
       return g ? { step: g.step, left: g.left, x: g.x, text: GuideView.shown } : null;
     },
     m39: () => {

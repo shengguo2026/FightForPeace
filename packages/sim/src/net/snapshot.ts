@@ -7,6 +7,7 @@ import {
   ENEMY_PROFILES,
   HERO_DATA,
   MOUNTED_DATA,
+  OPERATIONS_DATA,
   STAGE_DATA,
   WEAPON_DATA,
 } from '../combat/heroes.gen';
@@ -65,7 +66,7 @@ let rules: number | null = null;
 /**
  * The deterministic-rules hash peers compare before readiness: the rules version, the
  * state format and every generated gameplay table (heroes, enemies, weapons, difficulty,
- * arenas, co-op and stages). Any data change that could alter a result changes it.
+ * arenas, co-op, stages and, from M41b, Random Operations). Any data change that could alter a result changes it.
  */
 export function rulesHash(): number {
   rules ??= hashOf([
@@ -80,6 +81,8 @@ export function rulesHash(): number {
     COOP_DATA,
     STAGE_DATA,
     MOUNTED_DATA,
+    // M41b: an operation's acts, intermissions and ledger run from the operations data.
+    OPERATIONS_DATA,
   ]);
   return rules;
 }

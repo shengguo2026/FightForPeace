@@ -1,0 +1,86 @@
+{
+  "stage1.canal": {
+    "area": "stage1.canal",
+    "plate": false
+  },
+  "stage1.courtyard": {
+    "area": "stage1.courtyard",
+    "plate": false
+  },
+  "stage2.yard": {
+    "area": "stage1.mill",
+    "plate": false
+  },
+  "stage2.crops": {
+    "area": "stage1.mill",
+    "plate": false
+  },
+  "stage3.qinglan": {
+    "area": "stage3.qinglan",
+    "plate": false
+  },
+  "stage3.quarry": {
+    "area": "stage3.quarry",
+    "plate": false
+  },
+  "storm.runoff": {
+    "area": "storm.runoff",
+    "plate": false
+  },
+  "reedwater.market": {
+    "area": "reedwater.market",
+    "plate": false
+  },
+  "stage4.traderoad": {
+    "area": "stage4.traderoad",
+    "plate": false
+  },
+  "stage4.transferyard": {
+    "area": "stage4.transferyard",
+    "plate": false
+  },
+  "stage5.storehouse": {
+    "area": "stage5.storehouse",
+    "plate": false
+  },
+  "stage5.tradeentrance": {
+    "area": "stage5.tradeentrance",
+    "plate": false
+  },
+  "medicineroad.clinic": {
+    "area": "medicineroad.clinic",
+    "plate": false
+  },
+  "stage6.district": {
+    "area": "stage6.district",
+    "plate": false
+  },
+  "stage6.robotbay": {
+    "area": "stage6.robotbay",
+    "plate": false
+  },
+  "vanishing-survey.depot": {
+    "area": "vanishing-survey.depot",
+    "plate": false
+  },
+  "road-between.camp": {
+    "area": "road-between.camp",
+    "plate": false
+  },
+  "stage7.forward": {
+    "area": "stage7.forward",
+    "plate": false
+  },
+  "stage7.forum": {
+    "area": "stage7.forum",
+    "plate": false
+  },
+  "stage8.atrium": {
+    "area": "stage8.atrium",
+    "plate": false
+  },
+  "stage8.yard": {
+    "area": "stage8.yard",
+    "plate": false
+  }
+}

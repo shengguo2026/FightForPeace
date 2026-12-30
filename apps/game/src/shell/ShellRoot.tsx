@@ -29,7 +29,7 @@ import { SettingsScreen } from './screens/Settings';
 import { SetupScreen } from './screens/Setup';
 import { VillageScreen } from './screens/Village';
 import { MuseumScreen } from './screens/Museum';
-import { OperationsScreen } from './screens/Operations';
+import { OperationsScreen, OpsResultsScreen } from './screens/Operations';
 import { MoveListScreen, PreviewHud, WhatsNewScreen } from './screens/Preview';
 import { NetLobbyScreen, NetOverlay, WifiScreen } from './screens/Wifi';
 import {
@@ -137,6 +137,8 @@ export function ShellRoot({ shell, state }: { shell: Shell; state: LabState }) {
         return <ArchiveScreen shell={shell} />;
       case 'missionResults':
         return <MissionResultsScreen shell={shell} />;
+      case 'opsResults':
+        return <OpsResultsScreen shell={shell} />;
     }
   })();
   return (

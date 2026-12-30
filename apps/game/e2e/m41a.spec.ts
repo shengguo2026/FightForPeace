@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
  * M41a Random Operations, the frame: a Lab profile after Stage 2 opens the duty-room board,
  * the guide line names the next step, Generate draws a Defeat operation from the cleared pool
  * (an arena of Stage 1 or 2, a captain on wave 5), the briefing shows its label lines, Regenerate
- * draws a new seed, Back to the board keeps the seed, and Start stays disabled until M41b.
+ * draws a new seed, Back to the board keeps the seed, and (since M41b) Start is offered.
  */
 test.describe.configure({ timeout: 120_000 });
 
@@ -66,8 +66,8 @@ test('the board generates a Defeat operation and shows its briefing', async ({
   );
   await expect(page.getByTestId('ops-brief-waves')).toContainText('5 waves');
   await expect(page.getByTestId('ops-brief-waves')).toContainText('Operation Captain');
-  await expect(page.getByTestId('ops-start')).toBeDisabled();
-  await expect(page.getByTestId('ops-start')).toContainText('M41b');
+  // M41b: Defeat starts from the briefing (m41b.spec.ts plays it).
+  await expect(page.getByTestId('ops-start')).toBeEnabled();
   await expect(page.getByTestId('ops-guide')).toContainText('Regenerate');
   await page.screenshot({ path: `test-results/m41a-briefing-${testInfo.project.name}.png` });
   if (browserName === 'chromium') problems.push(...(await axeProblems(page, 'briefing')));

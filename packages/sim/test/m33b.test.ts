@@ -102,7 +102,7 @@ describe('the route as data', () => {
         (id) =>
           !id.startsWith('rw-') &&
           !id.startsWith('reedwater.') &&
-          !/^(lab-m34-|mr-|medicineroad\.|lab-m36-|s6-|stage6\.|lab-m37-|vs-|vanishingsurvey\.|lab-m38-|rb-|roadbetween\.|lab-m39-|s7-|stage7\.|lab-m40-|s8-|stage8\.)/.test(
+          !/^(lab-m34-|mr-|medicineroad\.|lab-m36-|s6-|stage6\.|lab-m37-|vs-|vanishingsurvey\.|lab-m38-|rb-|roadbetween\.|lab-m39-|s7-|stage7\.|lab-m40-|s8-|stage8\.|ops-arena\.)/.test(
             id,
           ),
       );

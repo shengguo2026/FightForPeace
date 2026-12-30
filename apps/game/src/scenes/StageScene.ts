@@ -487,6 +487,8 @@ export class StageScene extends Phaser.Scene {
   );
   /** Playtest M40d: the next-step guide of Stages 1 to 6. */
   private readonly guideView = new GuideView(this);
+  /** M41b: the Operation Captain's body id (0: none standing). */
+  private opsCaptain = 0;
   private readonly m34GangView = new M34GangView(
     this,
     this.assets,
@@ -829,6 +831,10 @@ export class StageScene extends Phaser.Scene {
         g.lineStyle(4, 0xb0ff6a, 0.9);
         g.strokeEllipse(p.x, p.z - 6, 300, 52);
       }
+      if (f.id === this.opsCaptain) {
+        g.lineStyle(4, 0xffb36b, 0.9);
+        g.strokeEllipse(p.x, p.z - 6, 260, 46);
+      }
       this.drawShadow(p);
       if (f.state === MoveState.Guard || f.state === MoveState.Blockstun) this.drawGuard(f, p);
       const top = this.drawSprite(f, p, snap.frame) ?? this.drawBody(f, p);
@@ -871,6 +877,7 @@ export class StageScene extends Phaser.Scene {
     if (snap.m40) this.m40View.draw(snap.m40, current, snap.frame, VIEW_WIDTH);
     else this.m40View.hide();
     this.guideView.draw(snap.m39 || snap.m40 ? null : snap.guide, snap.frame);
+    this.opsCaptain = snap.opsCaptain;
     this.drawTethers(drawn);
     this.coopCues(snap.coop, drawn, snap.frame, time);
     for (const pr of snap.projectiles) this.drawProjectile(pr);
@@ -2270,7 +2277,11 @@ export class StageScene extends Phaser.Scene {
       t.setDepth(10);
       this.labels.set(f.id, t);
     }
-    t.setText(this.nameOf(f));
+    // M41b: the Operation Captain's drawn marker (plan decision 4; an ordinary kit).
+    const captain = f.id === this.opsCaptain;
+    t.setText(captain ? `★ ${tr('ops.hud.captain')}\n${this.nameOf(f)}` : this.nameOf(f));
+    t.setColor(captain ? '#ffb36b' : '#ffffff');
+    t.setAlign('center');
     t.setPosition(p.x, top - 8);
     // An enemy out of the fight (fleeing, kneeling, defeated) no longer carries its name.
     t.setVisible(

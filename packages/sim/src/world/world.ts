@@ -41,6 +41,8 @@ import { stepM38 } from '../shared/m38';
 import { encodeM39 } from '../shared/m39state';
 import { m39Collide, stepM39 } from '../shared/m39';
 import { encodeM40 } from '../shared/m40state';
+import { encodeOps, opsHeroInput, setupOps } from '../operations/defeat';
+import type { OpsManifest } from '../operations/generate';
 import { m40Collide, stepM40 } from '../shared/m40';
 import { denyYard, m36Join, stepM36 } from '../shared/m36';
 import { stepM33, zoneActor } from '../shared/m33';
@@ -236,6 +238,11 @@ export interface WorldOptions {
   remix?: boolean;
   /** M18: a greenhouse room id (ROOMS); the world becomes that greenhouse test room. */
   greenhouse?: string;
+  /**
+   * M41b: a Random Operations run from its resolved manifest (ids only); the world becomes the
+   * manifest's registry arena with the manifest's acts. Replays carry it as a world option.
+   */
+  operation?: OpsManifest;
 }
 
 export interface LoadoutChange {
@@ -524,6 +531,9 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
     }
     return world;
   }
+  // M41b: an operation is its registry arena with the manifest's acts (no authored waves).
+  if (options.operation !== undefined && options.arena === undefined)
+    options = { ...options, arena: options.operation.arena };
   if (options.arena !== undefined) {
     const arena = arenaIndex(options.arena);
     const diff = options.difficulty === undefined ? MEDIUM : difficultyIndex(options.difficulty);
@@ -543,6 +553,11 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
       world.m36.crew.escorts = options.escorts & 7;
     // M25: the arena's protected units, evidence cases and hostile channels.
     setupObjectives(world, arena);
+    // M41b: a Random Operations run (cheats as in any arena run).
+    if (options.operation) {
+      setupOps(world, options.operation);
+      if (options.cheats) setCheats(world, options.cheats.hero, options.cheats.session);
+    }
     return world;
   }
   if (options.cheats) setCheats(world, options.cheats.hero, options.cheats.session);
@@ -733,7 +748,9 @@ export function step(world: World, inputs: readonly (FrameInput | undefined)[]):
       applyHeroChoice(world, f);
       // M24: a co-op supporter stays put and uses its one-shot actions.
       if (f.ext && stepSupporter(world, f, normalize(inputs[f.slot]))) continue;
-      stepHero(world, f, normalize(inputs[f.slot]), ON_FOOT);
+      // M41b: an operation's intermission holds the heroes; their input drives the cache menu.
+      const input = normalize(inputs[f.slot]);
+      stepHero(world, f, world.ops ? opsHeroInput(world, f, input) : input, ON_FOOT);
       if (world.infiniteMeter) f.meter = 100;
       if (heroCheat(world, f, Cheat.BRIGHTSPIRIT)) f.meter = METER.max;
     } else if (f.id === GRENADIER_ID && world.greenhouse) {
@@ -1085,6 +1102,7 @@ export function encodeWorld(world: World): Uint8Array {
   encodeM39(w, world);
   // M40b: the Stage 8 state, only when present.
   encodeM40(w, world);
+  encodeOps(w, world);
   return w.bytes();
 }
 

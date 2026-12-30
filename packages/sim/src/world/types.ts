@@ -1,4 +1,5 @@
 import type { FighterExt, SharedState } from '../shared/state';
+import type { OpsState } from '../operations/defeat';
 import type { ObjectiveState } from '../objectives/state';
 import type { M32State } from '../shared/m32state';
 import type { M33State } from '../shared/m33state';
@@ -1237,6 +1238,8 @@ export interface World {
   m39?: M39State;
   /** M40b: Stage 8's Intervention record, holds, cohorts, Compact jobs, Wenshou and the care wing. */
   m40?: M40State;
+  /** M41b: a Random Operations run (its manifest, acts, intermissions and record), absent elsewhere. */
+  ops?: OpsState;
 }
 
 // --- M9 stage journey --------------------------------------------------------------------

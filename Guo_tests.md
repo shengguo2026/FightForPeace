@@ -5219,3 +5219,60 @@ Same commands as M41a (before it is merged, check out `claude/project-thread-70m
 2. Choose **Mission Hub**: only the music plays, no water sound. Go back to the village and to **Play → Solo → Story**, pick Stage 8: its loop is silent too.
 3. In the Hub choose **Random Operations**: only *Operations Board* plays; the RO-F01 window and the board have no rain or water sound (the duty-room bed is in the Lab's *Operations* panel only).
 4. **Hero, Player 1** cycles through all ten heroes: Mountain, River, Wind, Fire, Lin Lan, Kael, Soren, Chen Yue, Young Sheng Guo and Liang Zhen, also with a fresh profile (`?hublab=stage2`). In co-op both seats offer all ten, never the same hero twice.
+
+## M41b: Random Operations, Defeat (0.41.1)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-n22af6
+git pull origin claude/project-thread-n22af6
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop the server with `Ctrl+C`. Your saves are not touched. For a test profile with Stages 1 and 2 cleared, open `http://localhost:5173/?hublab=stage2`.
+
+### Test steps
+
+1. **Version:** the corner shows 0.41.1.
+2. **Start:** Mission Hub → **Random Operations** → Defeat. Pick **Defeat**, a hero, **Generate**. On the briefing **Start** is now enabled; press it.
+3. **Wave 1:** the place of the briefing (e.g. Loading Yard) loads; the top line reads *Defeat · <place> · <difficulty>*, the box on the right *Wave 1 of 5 · N left*, and the guide line *Next: hold your ground, the first wave is coming*, then *Next: stop the wave (N left)*. *Waves of Resolve* (first contact) plays. Troublemakers come in from just outside the screen, never more than a few at once.
+4. **Wave cleared:** when the last one is down, surrendered or gone, *Wave 1 held* shows with its sting, and the **Intermission** panel opens: your hero stands still, the time counts down from 20 s, the music moves to the intermission bed.
+5. **Ready:** after waves 1 and 3 there is no cache: press **Attack** to say ready. *Wave 2 begins* shows briefly, then the next wave comes.
+6. **Caches:** after waves 2 and 4 the panel offers **Life**, **Defense** and **Momentum** caches. Move with ◀ ▶ and take one with **Attack**. A cache that would restore nothing (e.g. Health already full) is greyed out with its reason and cannot be taken. If you wait the full 20 s a helpful cache is taken for you.
+7. **Music by wave:** wave 3 *pressure rising*, wave 4 *breakpoint*, wave 5 *final wave*.
+8. **Operation Captain:** in wave 5 the captain enters first, with **★ Operation Captain** over his name and an orange ring; the box on the right names him and the guide line says to bring him down. When he is down *The Operation Captain is down: the escorts withdraw* shows and his escorts run off the field.
+9. **Result:** after wave 5, *Field Secured* plays and the result screen shows the rank (S/A/B/C), points out of 100 and four lines (Objective, Combat, Efficiency, Difficulty), then defeated/surrendered/withdrew, caches taken, heroes and seed. **Play this operation again** starts the same operation (same place and waves); **Back to the board** returns to the duty room.
+10. **Losing:** let your hero go down: *Regroup and Retry*, no rank, no points.
+11. **Co-op:** on the board choose *Co-op on this device*, two different heroes, Generate and Start. Player 2 uses the right half of the keyboard. Both seats have their own column in the intermission; the next wave waits until both are ready. If one hero went down in a wave, they stand up at the intermission with about a third of their Health.
+12. **Pause menu:** during an operation, **Restart** plays the same operation from wave 1; **Return to the village** goes back to the operations board.
+13. **Cheats:** with a cheat on, the result says *Cheat-Assisted* and shows no rank.
+14. **Lab:** in the Lab's *Operations* panel, **Start a Defeat operation · 1P / 2P** starts one with a fresh seed; **End this wave** ends the current wave at once (to see intermissions and the captain quickly).
+15. **Languages:** switch to 简体中文 and Deutsch: the wave box, intermission, caches, call-outs, guide lines and result are translated and nothing is cut off.
+16. **Earlier content unchanged:** Story stages, Curated Missions and the M41a board play as before; Safeguard's Start still says it opens in M41c.
+
+### M41b follow-up: the briefing shows the place and the troublemakers; enemies from every stage (Guo, 2026-12-30)
+
+Same commands as M41b (before it is merged, check out `claude/project-thread-n22af6`; after, `main`).
+
+1. Open `http://localhost:5173/?hublab=stage7` (or your own profile), Mission Hub → **Random Operations** → Defeat. The board has a new row **Enemies**: *From every cleared stage* (default) or *From this place's own stage*.
+2. Keep *From every cleared stage*, pick a hero, **Generate**. On the right the duty-room window is replaced by the **picture of the generated place** (the same backdrop you fight on), with its name and *Troublemakers in this operation* underneath: one still per enemy type, the **★ Operation Captain** first with an orange frame.
+3. The briefing's guide line now reads *Next: check the place and the troublemakers, then Start; Regenerate for another draw*, and a new line **Enemies** says which source was used.
+4. **Regenerate** a few times: the picture and the troublemakers change with each draw. Enemies from different stages appear together, including Stage 5's people in other places and other stages' troublemakers in Stage 5's storehouse and trade entrance.
+5. Back to the board, choose **From this place's own stage**, Generate: every troublemaker shown comes from the place's own stage (e.g. only Stage 6 enemies in the Stage 6 district). Some places may not be offered at low difficulties if their stage has too few kinds of enemies.
+6. **Start**: the place you fight on matches the picture, and the enemies are the ones shown.
+7. Switch to 简体中文 and Deutsch: the Enemies row, its two choices, the briefing line and the troublemakers heading are translated.

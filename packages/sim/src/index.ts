@@ -125,3 +125,5 @@ export * from './operations/rng';
 export * from './operations/generate';
 export * from './operations/manifest';
 export * from './operations/validate';
+export * from './operations/defeat';
+export * from './operations/ledger';

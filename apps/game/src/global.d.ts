@@ -293,6 +293,18 @@ export interface FfpDebugHook {
   fgAlpha(): number;
   /** Playtest M40b: how many foreground layers were drawn last frame (none in Stage 7 and 8). */
   fgLayers(): number;
+  /** M41b: the running Defeat operation (act, phase, units left, captain, result), or null. */
+  ops(): {
+    act: number;
+    phase: number;
+    remaining: number;
+    captain: number;
+    captainDown: boolean;
+    result: number;
+    guide: number | null;
+  } | null;
+  /** M41b: ends the operation's current wave (the Lab's "End this wave"). */
+  opsEndAct(): void;
   /** Playtest M40d: the Stages 1 to 6 next-step guide (its step, count, place and line), or null. */
   guide(): { step: number; left: number; x: number | null; text: string } | null;
   /** M39b: the Hidden Ledger record, holds, crew jobs, people and Wenshou, or null. */
