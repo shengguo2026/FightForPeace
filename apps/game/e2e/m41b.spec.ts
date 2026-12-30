@@ -18,8 +18,13 @@ test('a Defeat operation plays its five waves to the result', async ({ page }, t
   await page.getByTestId('ops-objective-defeat').click();
   const hero = page.getByTestId('ops-hero-1');
   if ((await hero.getAttribute('data-value')) === '') await hero.click();
+  // Guo 2026-12-30: the start's extras (cover props, floor weapons, mounted troublemakers).
+  for (const id of ['ops-cover', 'ops-arms', 'ops-mounted']) await page.getByTestId(id).click();
+  await page.screenshot({ path: `test-results/m41b-board-${testInfo.project.name}.png` });
   await page.getByTestId('ops-generate').click();
   await expect(page.getByTestId('ops-briefing')).toBeVisible();
+  await expect(page.getByTestId('ops-brief-extras')).toContainText(/extra props/);
+  await expect(page.getByTestId('ops-brief-extras')).toContainText('on the floor');
   // Guo 2026-12-30: the briefing shows the generated place and its troublemakers, the captain
   // first; enemies come from every cleared stage unless the board says this place's own.
   await expect(page.getByTestId('ops-place')).toBeVisible();

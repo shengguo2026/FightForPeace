@@ -15,6 +15,7 @@ import {
   OPS_DIFFICULTIES,
   OPS_SEED_LIMIT,
   opsArena,
+  opsEnemy,
   opsGenerate,
   type OpsEnemySource,
   type OpsManifest,
@@ -50,6 +51,10 @@ export interface OpsForm {
   loadout: OpsLoadout;
   /** Guo 2026-12-30: enemies from every cleared stage (mixed) or the place's own stage. */
   enemies: OpsEnemySource;
+  /** Guo 2026-12-30: the start's extras (cover props, floor weapons, mounted troublemakers). */
+  cover: boolean;
+  arms: boolean;
+  mounted: boolean;
   /** Keep the last root seed on the next Generate (offered once a seed exists). */
   keep: boolean;
   seed: number | null;
@@ -62,6 +67,9 @@ const FRESH: OpsForm = {
   heroes: [null],
   loadout: 'standard',
   enemies: 'mixed',
+  cover: false,
+  arms: false,
+  mounted: false,
   keep: false,
   seed: null,
 };
@@ -138,6 +146,9 @@ function generate(shell: Shell, pool: OperationPool, fresh: boolean): void {
     players: form.players,
     pool: pool.signature,
     enemies: form.enemies,
+    cover: form.cover,
+    arms: form.arms,
+    mounted: form.mounted,
   });
   opsForm.value = { ...form, seed };
   opsNone.value = !m;
@@ -235,6 +246,14 @@ export function OperationsScreen({ shell }: { shell: Shell }) {
   );
 }
 
+/** Mounted troublemakers in an operation. */
+const riders = (m: OpsManifest) =>
+  m.acts.reduce(
+    (n, a) =>
+      n + a.units.reduce((k, u) => k + (opsEnemy(u.kit)?.exclude === 'mounted' ? u.count : 0), 0),
+    0,
+  );
+
 /** The picture of a profile's place, made from its backdrop layers (tools/art/ops_previews.py). */
 export const opsPlaceArt = (arena: string) =>
   ART(`ro-place-${(opsArena(arena)?.place ?? '').replace(/\./g, '-')}`);
@@ -299,6 +318,7 @@ function BriefingPreview({ m }: { m: OpsManifest }) {
             />
             {kit === captain ? '★ ' : ''}
             {enemyName(kit)}
+            {opsEnemy(kit)?.exclude === 'mounted' ? ` · ${t('ops.brief.mountedTag')}` : ''}
           </div>
         ))}
       </div>
@@ -451,6 +471,36 @@ function Board({ shell, pool, form }: { shell: Shell; pool: OperationPool; form:
         onChange={(v) => set({ enemies: v })}
         testId="ops-enemies"
       />
+      <Choice
+        label={t('ops.step.cover')}
+        value={form.cover}
+        options={[
+          { value: false, label: t('ops.extra.place') },
+          { value: true, label: t('ops.extra.cover') },
+        ]}
+        onChange={(v) => set({ cover: v })}
+        testId="ops-cover"
+      />
+      <Choice
+        label={t('ops.step.arms')}
+        value={form.arms}
+        options={[
+          { value: false, label: t('ops.extra.place') },
+          { value: true, label: t('ops.extra.arms') },
+        ]}
+        onChange={(v) => set({ arms: v })}
+        testId="ops-arms"
+      />
+      <Choice
+        label={t('ops.step.mounted')}
+        value={form.mounted}
+        options={[
+          { value: false, label: t('ops.extra.noRiders') },
+          { value: true, label: t('ops.extra.riders') },
+        ]}
+        onChange={(v) => set({ mounted: v })}
+        testId="ops-mounted"
+      />
       {form.seed !== null ? (
         <Choice
           label={t('ops.step.seed')}
@@ -562,6 +612,33 @@ function Briefing({
         value={t(`ops.enemies.${m.enemies}` as TextId)}
         testId="ops-brief-enemies"
       />
+      {m.extras.cover || m.extras.arms || m.extras.mounted ? (
+        <Line
+          label={t('ops.brief.extras')}
+          value={[
+            m.extras.cover
+              ? m.extras.props.length > 0
+                ? t('ops.brief.extra.cover', { n: m.extras.props.length })
+                : t('ops.brief.extra.noCover')
+              : '',
+            m.extras.arms
+              ? t('ops.brief.extra.arms', {
+                  list: m.extras.items
+                    .map((i) => dt(`weapon.${i.weapon}.name`, i.weapon))
+                    .join(', '),
+                })
+              : '',
+            m.extras.mounted
+              ? riders(m) > 0
+                ? t('ops.brief.extra.riders', { n: riders(m) })
+                : t('ops.brief.extra.noRoom')
+              : '',
+          ]
+            .filter((x) => x !== '')
+            .join(' · ')}
+          testId="ops-brief-extras"
+        />
+      ) : null}
       <Line label={t('ops.brief.seed')} value={opsSeedText(m.seed)} testId="ops-brief-seed" />
       {m.objective === 'defeat' ? (
         // M41b: Defeat starts from the briefing with the board's heroes and loadout.

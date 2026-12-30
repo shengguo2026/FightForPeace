@@ -18,6 +18,8 @@ import { METER } from '../combat/meter';
 import { DEFENSE } from '../combat/defense';
 import { enter, REACTION } from '../combat/reactions';
 import { nonCombatant } from '../combat/damage';
+import { solidAt } from '../combat/environment';
+import { BODY_HALF_D, BODY_HALF_W } from '../movement/profile';
 import { emptyContext } from '../combat/context';
 import { ENEMIES } from '../combat/roster';
 import { ARENAS, livingHeroes } from '../enemies/data';
@@ -25,6 +27,7 @@ import { spawnEnemy } from '../enemies/boss';
 import { arrive, variantKit } from '../enemies/stage2';
 import { BreakState, type Fighter, type FrameInput, MoveState, type World } from '../world/types';
 import type { ByteWriter } from '../state/encode';
+import type { StageLayout } from '../world/stage';
 import { OPS_DATA, opsArena, opsDifficultyIndex, type OpsManifest } from './generate';
 
 /** Where a Defeat operation is. */
@@ -299,7 +302,17 @@ function stepWithdrawal(world: World): void {
     if (!c || c.ko || nonCombatant(c) || c.state === MoveState.Defeated) {
       s.captainDown = true;
       s.queue = [];
-      for (const b of standing(world)) if (b.id !== s.captain) s.withdrawing.push(b.id);
+      // Every escort on the floor withdraws, a still-disguised one too (it would reveal later).
+      for (const b of world.bodies)
+        if (
+          b.team === 'enemy' &&
+          b.id !== s.captain &&
+          !b.ko &&
+          b.state !== MoveState.Flee &&
+          b.state !== MoveState.Surrender &&
+          b.state !== MoveState.Defeated
+        )
+          s.withdrawing.push(b.id);
       log(world, OpsEvent.CaptainDown, s.captain, s.withdrawing.length);
     }
   }
@@ -544,6 +557,7 @@ export function stepOps(world: World): void {
       return;
     case OpsPhase.Act:
       settleDowned(world);
+      stepAround(world);
       stepEntries(world);
       stepWithdrawal(world);
       if (actOver(world)) endAct(world);
@@ -558,6 +572,25 @@ export function stepOps(world: World): void {
       return;
   }
 }
+
+/**
+ * A troublemaker walking into solid scenery (a guardrail, a crate) steps round it in depth, as
+ * runners do (M33b): the registry arenas keep their sources' props and lent ones, and a body
+ * pushing into one forever stalled a wave (the M41b extras' bot runs).
+ */
+function stepAround(world: World): void {
+  for (const b of standing(world)) {
+    if (b.state !== MoveState.Walk || b.vx === 0 || b.y > 0) continue;
+    const ahead = { x: b.x + b.vx * 6, z: b.z, hw: BODY_HALF_W, hd: BODY_HALF_D };
+    const s = solidAt(world, ahead, b.y);
+    if (!s) continue;
+    const sz = b.z >= s.z ? 1 : -1;
+    const room = sz === 1 ? world.bounds.maxZ - (s.z + s.hd) : s.z - s.hd - world.bounds.minZ;
+    const dz = room > BODY_HALF_D * 2 ? sz : -sz;
+    b.z = Math.max(world.bounds.minZ, Math.min(world.bounds.maxZ, b.z + dz * STEP_AROUND));
+  }
+}
+const STEP_AROUND = fx(4);
 
 /** What the HUD and the guide line need (presentation reads this, never the queue itself). */
 export interface OpsView {
@@ -749,4 +782,27 @@ export function opsLabEndAct(world: World): void {
     b.ko = true;
     enter(b, MoveState.Defeated, 0);
   }
+}
+
+/**
+ * Guo 2026-12-30: the place's own scenery plus the manifest's extras: cover props lent by other
+ * cleared places (never protected property, so the ledger's scenery line counts the place's own
+ * only) and floor weapons. Applied when the world is made, before anything moves.
+ */
+export function opsStageLayout(base: StageLayout | null, m: OpsManifest): StageLayout | null {
+  const x = m.extras;
+  if (!x || (x.props.length === 0 && x.items.length === 0)) return base;
+  const props = x.props.flatMap((p) => {
+    const b = ARENAS.find((a) => a.id === p.from)?.scenery?.breakables[p.index];
+    if (!b) return [];
+    // A lent prop keeps its look and toughness, not its home's name or protection.
+    return [{ ...b, x: p.x, z: p.z, property: 0, cluster: 0, name: undefined }];
+  });
+  return {
+    ...base,
+    items: [...(base?.items ?? []), ...x.items.map((i) => ({ ...i }))],
+    surfaces: base?.surfaces ?? [],
+    breakables: [...(base?.breakables ?? []), ...props],
+    hazards: base?.hazards ?? [],
+  };
 }

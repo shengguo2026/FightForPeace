@@ -41,7 +41,7 @@ import { stepM38 } from '../shared/m38';
 import { encodeM39 } from '../shared/m39state';
 import { m39Collide, stepM39 } from '../shared/m39';
 import { encodeM40 } from '../shared/m40state';
-import { encodeOps, opsHeroInput, setupOps } from '../operations/defeat';
+import { encodeOps, opsHeroInput, opsStageLayout, setupOps } from '../operations/defeat';
 import type { OpsManifest } from '../operations/generate';
 import { m40Collide, stepM40 } from '../shared/m40';
 import { denyYard, m36Join, stepM36 } from '../shared/m36';
@@ -538,7 +538,10 @@ export function createWorld(seed: number, options: WorldOptions = {}): World {
     const arena = arenaIndex(options.arena);
     const diff = options.difficulty === undefined ? MEDIUM : difficultyIndex(options.difficulty);
     world.encounter = newEncounter(arena, diff);
-    const mill = arenaLayout(arena);
+    // Guo 2026-12-30: an operation's extras (cover props, floor weapons) join its place.
+    const mill = options.operation
+      ? opsStageLayout(arenaLayout(arena), options.operation)
+      : arenaLayout(arena);
     if (mill) {
       world.environment = createEnvironment(mill);
       placeItems(world, mill);

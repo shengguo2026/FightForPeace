@@ -199,6 +199,8 @@ export interface RenderSnapshot {
   guide: GuideNext | null;
   /** M41b: the Operation Captain's body id while he stands (0: none). */
   opsCaptain: number;
+  /** M41b follow-up 2: a Random Operations run (the bikes are drawn at on-foot size). */
+  ops: boolean;
   /** M17 mounted pursuit (or null). */
   pursuit: Pursuit | null;
   /** M18 greenhouse room (or null) and each standing hero's Interact prompt there. */
@@ -819,6 +821,7 @@ export class GameSession {
       // M41b: a Random Operations run has its own guide line (lesson AZ5b).
       guide: stageGuide(this.world) ?? opsGuide(this.world),
       opsCaptain: this.world.ops && !this.world.ops.captainDown ? this.world.ops.captain : 0,
+      ops: this.world.ops !== undefined && this.world.ops !== null,
       pursuit: this.world.pursuit,
       greenhouse: this.world.greenhouse,
       greenhouseHints: this.world.greenhouse

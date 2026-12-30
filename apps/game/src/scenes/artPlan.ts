@@ -187,8 +187,13 @@ export function rosterFamilies(arena: number): string[] {
   // Variants share their base kit's art, so the base ids cover every difficulty.
   const ids = new Set<string>(def.substitutions.map((s) => s.to));
   for (const w of def.waves) for (const e of w.enemies) ids.add(e.kit);
-  if (opsManifest && opsManifest.arena === def.id)
+  const lent: string[] = [];
+  if (opsManifest && opsManifest.arena === def.id) {
     for (const a of opsManifest.acts) for (const u of a.units) ids.add(u.kit);
+    // Guo 2026-12-30: cover lent by another place brings that place's prop sheets.
+    for (const p of opsManifest.extras?.props ?? [])
+      lent.push(...(ARENAS.find((a) => a.id === p.from)?.scenery?.breakables[p.index]?.tags ?? []));
+  }
   const families = new Set<string>();
   for (const id of ids) {
     const kit = ENEMIES.find((k) => k.id === id);
@@ -208,6 +213,13 @@ export function rosterFamilies(arena: number): string[] {
   if (id.startsWith('lab-m39') || id.startsWith('s7-') || id.startsWith('stage7.'))
     families.add('s7');
   // M40b: a Stage 8 room brings its people and props, and Wenshou and Forum security (s7).
+  if (lent.some((t) => t.startsWith('mr-'))) families.add('mr');
+  if (lent.some((t) => t.startsWith('s6-'))) families.add('s6');
+  if (lent.some((t) => t.startsWith('s7-'))) families.add('s7');
+  if (lent.some((t) => t.startsWith('s8-'))) {
+    families.add('s7');
+    families.add('s8');
+  }
   if (id.startsWith('lab-m40') || id.startsWith('s8-') || id.startsWith('stage8.')) {
     families.add('s7');
     families.add('s8');

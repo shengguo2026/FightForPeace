@@ -75,6 +75,7 @@ import {
   s6EscortCell,
   gangRiders,
   heroDrawScale,
+  opsMountDrawScale,
   workerFlip,
   LIANG_SPOT_X,
   liangPose,
@@ -489,6 +490,8 @@ export class StageScene extends Phaser.Scene {
   private readonly guideView = new GuideView(this);
   /** M41b: the Operation Captain's body id (0: none standing). */
   private opsCaptain = 0;
+  /** M41b follow-up 2: drawing a Random Operations run. */
+  private inOps = false;
   private readonly m34GangView = new M34GangView(
     this,
     this.assets,
@@ -769,6 +772,7 @@ export class StageScene extends Phaser.Scene {
           .map((sf) => sf.id),
       ),
     );
+    this.inOps = snap.ops;
     this.drawScenery(snap.environment, snap.frame, collision);
     this.wagonPlatforms = stage5Arena(snap.encounter);
     this.sharedView.platformArt = this.wagonPlatforms && this.art.has('prop.s5-wagon');
@@ -1433,7 +1437,10 @@ export class StageScene extends Phaser.Scene {
     // Sheets drawn at another figure size are corrected so the hero keeps one size, and a
     // hero drawn larger than the others is brought to their size (Wind, 2026-11-29).
     const scale =
-      (meta.scale ?? 1) * (meta.cellScale?.[pick.cell] ?? 1) * heroDrawScale(pick.sheet);
+      (meta.scale ?? 1) *
+      (meta.cellScale?.[pick.cell] ?? 1) *
+      heroDrawScale(pick.sheet) *
+      (this.inOps ? opsMountDrawScale(pick.sheet) : 1);
     sp.setScale(scale);
     sp.setPosition(p.x, p.z - p.y);
     sp.setDepth(this.depthAt(p.z));

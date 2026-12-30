@@ -5276,3 +5276,19 @@ Same commands as M41b (before it is merged, check out `claude/project-thread-n22
 5. Back to the board, choose **From this place's own stage**, Generate: every troublemaker shown comes from the place's own stage (e.g. only Stage 6 enemies in the Stage 6 district). Some places may not be offered at low difficulties if their stage has too few kinds of enemies.
 6. **Start**: the place you fight on matches the picture, and the enemies are the ones shown.
 7. Switch to 简体中文 and Deutsch: the Enemies row, its two choices, the briefing line and the troublemakers heading are translated.
+
+### M41b follow-up 2: cover, weapons and mounted troublemakers on the board (0.41.2, Guo, 2026-12-30)
+
+Before it is merged, check out `claude/project-thread-n22af6` (same commands as M41b); after, `main`.
+
+1. **Version:** the corner shows 0.41.2.
+2. Open `http://localhost:5173/?hublab=stage7` (or your own profile with many stages cleared), Mission Hub → **Random Operations** → Defeat. Under *Enemies* there are three new rows: **Cover and props** (*This place's own* / *Extra cover from cleared places*), **Weapons at the start** (*This place's own* / *Extra weapons on the floor*) and **Mounted troublemakers** (*None* / *From wave 3, in wide places*).
+3. Switch all three on and **Generate**. The briefing has a new **Extras** line, for example *3 extra props · on the floor: Tire Iron, Short Automatic, Folding Road Baton · 2 mounted*. In a narrow place it says there are no mounted ones (the place is too narrow). With only Stages 1 and 2 cleared it says no extra props yet.
+4. Mounted troublemakers show in the troublemakers strip with *· mounted* after their name.
+5. **Start.** Props from other places (crates, barriers, guardrails, Stage 6 to 8 furniture) stand on the floor away from the edges and the middle, and can be broken. The listed weapons lie on the floor and can be picked up. Breaking a lent prop does not cost Objective points (only the place's own protected scenery counts).
+6. From wave 3 a rider waits at an edge, marks its lane with a warning, rides through, and after enough hits dismounts safely and fights on foot. At most one rider per wave.
+7. Troublemakers no longer get stuck walking into a crate or guardrail: they step round it.
+8. In wave 5, when the captain goes down, a disguised escort (a "merchant" who has not shown himself yet) leaves with the others.
+9. Switch everything back to *This place's own* / *None*: no Extras line, and the operation is as before.
+10. Switch to 简体中文 and Deutsch: the three rows, their choices and the Extras line are translated.
+11. **Rider size (Guo's finding, 2026-12-30):** generate with *Mounted troublemakers* on until the strip shows a bike rider (*Bike Pursuer*, *Bike Interceptor* or *Harrier · mounted*) and play to that wave. The rider on the motorbike is now about the size of the same rider on foot and of the heroes, like the horse riders. The bikes in their own stages (Reedwater, Stage 4, Medicine Road) keep the size they had there.

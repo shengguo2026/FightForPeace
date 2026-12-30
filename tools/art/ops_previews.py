@@ -112,7 +112,7 @@ def unit(art):
 def main():
     for a in OPS['arenas']:
         place(a['place'])
-    arts = sorted({art_of(e['kit']) for e in OPS['enemies'] if e.get('exclude') is None and e.get('origin')})
+    arts = sorted({art_of(e['kit']) for e in OPS['enemies'] if e.get('exclude') in (None, 'mounted') and e.get('origin')})
     missing = [a for a in arts if not unit(a)]
     print(f"{len(OPS['arenas'])} places, {len(arts) - len(missing)} units; no sheet: {missing}")
 

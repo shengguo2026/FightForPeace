@@ -25,6 +25,7 @@ import {
   opsView,
 } from '../src/operations/defeat';
 import { opsDefeatResult } from '../src/operations/ledger';
+import { opsValidate } from '../src/operations/validate';
 import { MoveState, type FrameInput, type World } from '../src/world/types';
 import { createWorld, hashWorld, heroOf, step } from '../src/world/world';
 import { opsBotInput } from './opsBot';
@@ -190,7 +191,8 @@ describe('M41b the Operation Captain and the withdrawal (RO-4)', () => {
     expect(w.ops!.queue).toEqual([]);
     expect(opsIsCaptain(w, cap)).toBe(false);
     for (let i = 0; i < 600; i += 1) step(w, [IDLE]);
-    expect(w.bodies.filter((b) => b.team === 'enemy' && !b.ko && !nonCombatant(b)).length).toBe(0);
+    const left = w.bodies.filter((b) => b.team === 'enemy' && !b.ko && !nonCombatant(b));
+    expect(left.map((b) => `${ENEMIES[b.hero]!.id} ${b.state} ${b.x >> 8} ${b.z >> 8} w${w.ops!.withdrawing.join()}`)).toEqual([]);
     expect(w.ops!.withdrawn).toBeGreaterThanOrEqual(escorts);
     for (let i = 0; i < 1200 && w.encounter!.result === Result.Running; i += 1) step(w, [IDLE]);
     expect(w.encounter!.result).toBe(Result.Cleared);
@@ -370,4 +372,97 @@ describe('M41b one bot run per Defeat category (RO-23 played layer, lesson O1)',
         expect(w.ops!.caches.length).toBeLessThanOrEqual(players * 2 * 3);
         expect(w.ops!.caches.length).toBeGreaterThan(0);
       }, 600_000);
+});
+
+describe('M41b board extras (Guo 2026-12-30): cover, floor weapons, mounted troublemakers', () => {
+  const extras = (
+    seed: number,
+    o: { cover?: boolean; arms?: boolean; mounted?: boolean },
+    d = 'hard',
+    players = 1,
+  ) => opsGenerate({ seed, objective: 'defeat', difficulty: d, players, pool: ALL, ...o })!;
+
+  test('extras are part of the draw, recorded in the manifest and validated', () => {
+    const plain = extras(5150, {});
+    expect(plain.extras).toEqual({
+      cover: false,
+      arms: false,
+      mounted: false,
+      props: [],
+      items: [],
+    });
+    for (let seed = 0; seed < 200; seed += 1) {
+      const m = extras(seed, { cover: true, arms: true, mounted: true });
+      expect(m.extras.cover && m.extras.arms && m.extras.mounted).toBe(true);
+      expect(opsValidate(m), `${seed}`).toEqual([]);
+      const a = OPS_DATA.arenas.find((x) => x.id === m.arena)!;
+      expect(m.extras.props.length).toBeLessThanOrEqual(3);
+      expect(m.extras.items.length).toBeLessThanOrEqual(3);
+      for (const p of [...m.extras.props, ...m.extras.items]) {
+        expect(p.x).toBeGreaterThanOrEqual(520);
+        expect(p.x).toBeLessThanOrEqual(a.width - 520);
+        expect(Math.abs(p.x - a.target.x)).toBeGreaterThanOrEqual(300);
+      }
+      for (const i of m.extras.items) expect(OPS_DATA.weapons).toContain(i.weapon);
+      // Riders only in wide places, from wave 3, at most one per wave.
+      m.acts.forEach((act, i) => {
+        const n = act.units.reduce(
+          (k, u) =>
+            k +
+            (OPS_DATA.enemies.find((e) => e.kit === u.kit)!.exclude === 'mounted' ? u.count : 0),
+          0,
+        );
+        if (i < 2 || a.width < 2880) expect(n).toBe(0);
+        expect(n).toBeLessThanOrEqual(1);
+      });
+    }
+  });
+
+  test('riders appear across the draws, and never without the option', () => {
+    let seen = 0;
+    for (let seed = 0; seed < 100; seed += 1) {
+      const kits = (m: OpsManifest) => m.acts.flatMap((a) => a.units.map((u) => u.kit));
+      const rider = (k: string) => OPS_DATA.enemies.find((e) => e.kit === k)!.exclude === 'mounted';
+      if (kits(extras(seed, { mounted: true })).some(rider)) seen += 1;
+      expect(kits(extras(seed, {})).some(rider)).toBe(false);
+    }
+    expect(seen).toBeGreaterThan(30);
+  });
+
+  test('the world sets out the lent props and the floor weapons; lent props are never protected', () => {
+    const m = extras(77, { cover: true, arms: true });
+    const w = world(m);
+    const base = ARENAS.find((a) => a.id === m.arena)!.scenery!;
+    expect(w.environment.breakables.length).toBe(base.breakables.length + m.extras.props.length);
+    const lent = w.environment.breakables.slice(base.breakables.length);
+    for (const b of lent) expect(b.property ?? 0).toBe(0);
+    expect(w.items.length).toBeGreaterThanOrEqual(m.extras.items.length);
+  });
+
+  for (const players of [1, 2])
+    test(`a bot clears an operation with every extra (${players === 1 ? 'solo' : 'co-op'})`, () => {
+      let m: OpsManifest | null = null;
+      for (let seed = 300; !m; seed += 1) {
+        const c = extras(seed, { cover: true, arms: true, mounted: true }, 'medium', players);
+        if (
+          c.acts.some((a) =>
+            a.units.some(
+              (u) => OPS_DATA.enemies.find((e) => e.kit === u.kit)!.exclude === 'mounted',
+            ),
+          )
+        )
+          m = c;
+      }
+      const w = world(m);
+      let stall = 0;
+      let last = '';
+      run(w, 60 * 60 * 30, (x) => {
+        const v = opsView(x)!;
+        const key = `${v.act}/${v.phase}/${v.remaining}`;
+        stall = key === last ? stall + 1 : 0;
+        last = key;
+        if (stall > 60 * 120) throw new Error(`stalled at ${key} in ${m.arena}`);
+      });
+      expect(w.encounter!.result).toBe(Result.Cleared);
+    }, 600_000);
 });
