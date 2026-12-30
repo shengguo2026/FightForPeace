@@ -610,11 +610,11 @@ budgets:
     extreme: [14, 18, 23, 28, 32]
     ultimate: [16, 21, 26, 32, 36]
   safeguard:
-    easy: [8, 12, 12]
-    medium: [10, 14, 14]
-    hard: [12, 17, 16]
-    extreme: [14, 20, 18]
-    ultimate: [16, 23, 20]
+    easy: [8, 20, 12]
+    medium: [10, 24, 14]
+    hard: [12, 28, 16]
+    extreme: [14, 32, 18]
+    ultimate: [16, 36, 20]
 
 # M41b · how a Defeat operation runs on the floor (review 35 RO-4, RO-5, RO-16; review 36 checks 6,
 # 7 and 11; M41b plan decisions 3 to 8). Frames at 60 per second.
@@ -645,4 +645,51 @@ defeat:
     scenery: 15
     ranks: [90, 75, 60]
     efficiency: [100, 125, 150]
+    combatLoss: 250
+
+# M41c · how a Safeguard operation runs on the floor (spec §5.5.4, §5.5.5, §19.3; review 35 RO-6
+# to RO-10 and RO-16; review 36 checks 8, 9 and 11; M41c plan decisions 2 to 9). Frames at 60 per
+# second, distances in px.
+#   firstAct      frames from the start before phase 1 (Establish the Perimeter) enters
+#   extraction    frames the extraction takes in phase 2 (Protection Pressure); the HUD shows it
+#   spread        percent of the extraction over which phase 2's units enter (they trickle in)
+#   tell          frames of a warned objective channel (RO-9); a completed one drops one band
+#   firstOffer    frames into a phase before its first objective channel is offered
+#   cooldown      frames an interrupted attacker waits before it may be offered again
+#   grace         frames after a completed channel before any other is offered (one event, one
+#                 band, and the next threat starts with a fresh warning; the M30 grace)
+#   stagger       co-op: the second attacker starts at least this long after the first (§5.5.5)
+#   reach         how far beside the target an attacker stands to work its channel
+#   approach      frames an attacker may take to reach its spot before it is released
+#   stabilizeAt   extraction percent from which the one stabilization is offered (the midpoint)
+#   stabilize     frames a hero holds Interact at the target to restore one band (RO-10)
+#   holdReach     how close (x, z) a hero stands to the target to start the stabilization
+#   responders    their walking speed (px per frame) and the frames of their care at the target
+#   brakeGap      a rider on the target's line brakes and turns this far before the target
+#   targetHalf    the target's half width and half depth (riders keep their lanes off it)
+#   ledger        the Safeguard half of the Operations Ledger (RO-16): the weights, the
+#                 objective points by final band (top, second, Critical), the ranks, the Health
+#                 lost at which Combat reaches 0; Efficiency is the share of warned channels
+#                 interrupted (no channel at all: full)
+safeguard:
+  firstAct: 90
+  extraction: 14400
+  spread: 75
+  tell: 300
+  firstOffer: 360
+  cooldown: 900
+  grace: 1500
+  stagger: 120
+  reach: 96
+  approach: 600
+  stabilizeAt: 50
+  stabilize: 150
+  holdReach: { x: 170, z: 90 }
+  responders: { speed: 4, care: 150 }
+  brakeGap: 220
+  targetHalf: { x: 60, z: 50 }
+  ledger:
+    weights: { objective: 45, combat: 25, efficiency: 20, difficulty: 10 }
+    bands: [45, 30, 15]
+    ranks: [90, 75, 60]
     combatLoss: 250

@@ -21,7 +21,9 @@ import {
   equip,
   heroOf,
   opsGenerate,
+  opsLabBand,
   opsLabEndAct,
+  opsLabExtraction,
   opsSignature,
   stageResults,
 } from '@ffp/sim';
@@ -136,6 +138,26 @@ export function startGame(): void {
     scene: stage,
   });
 
+  // M41b/M41c: the Lab's operations (a fresh seed each time, every package, the Lab's heroes).
+  const labOperation = (objective: 'defeat' | 'safeguard', players: number) => {
+    const difficulty = lab.arenaPick.value.difficulty;
+    const m = opsGenerate({
+      seed: Math.floor(Math.random() * 2 ** 32),
+      objective,
+      difficulty,
+      players,
+      pool: opsSignature(OPS_PACKAGES),
+    });
+    if (!m) return;
+    const own = [0, 1].map((slot) => HEROES[heroOf(session.world, slot)?.hero ?? -1]?.id);
+    const heroes = [own[0] ?? 'mountain', own[1] ?? 'river'].slice(0, players);
+    if (heroes[1] === heroes[0]) heroes[1] = heroes[0] === 'river' ? 'mountain' : 'river';
+    session.startArena(m.arena, difficulty, 0, {
+      heroes: heroes.slice(0, players),
+      operation: m,
+    });
+    lab.defenseOpen.value = false;
+  };
   const actions: LabActions = {
     setFacing: (slot, mode) => session.setFacingMode(slot, mode),
     setPromptStyle: (style) => (lab.promptStyle.value = style),
@@ -209,26 +231,12 @@ export function startGame(): void {
       // Arena play needs the screen: the Defense panel closes (F8 opens it again).
       if (arena) lab.defenseOpen.value = false;
     },
-    // M41b: the Operations panel's Defeat operation (a fresh seed each time, every package).
-    opsDefeat: (players) => {
-      const difficulty = lab.arenaPick.value.difficulty;
-      const m = opsGenerate({
-        seed: Math.floor(Math.random() * 2 ** 32),
-        objective: 'defeat',
-        difficulty,
-        players,
-        pool: opsSignature(OPS_PACKAGES),
-      });
-      if (!m) return;
-      const own = [0, 1].map((slot) => HEROES[heroOf(session.world, slot)?.hero ?? -1]?.id);
-      const heroes = [own[0] ?? 'mountain', own[1] ?? 'river'].slice(0, players);
-      if (heroes[1] === heroes[0]) heroes[1] = heroes[0] === 'river' ? 'mountain' : 'river';
-      session.startArena(m.arena, difficulty, 0, {
-        heroes: heroes.slice(0, players),
-        operation: m,
-      });
-      lab.defenseOpen.value = false;
-    },
+    // M41b: the Operations panel's Defeat operation (a fresh seed each time, every package; M41c:
+    // Safeguard too).
+    opsDefeat: (players) => labOperation('defeat', players),
+    opsSafeguard: (players) => labOperation('safeguard', players),
+    opsExtraction: () => opsLabExtraction(session.world),
+    opsBand: () => opsLabBand(session.world),
     opsEndAct: () => opsLabEndAct(session.world),
     pickArena: (pick) => (lab.arenaPick.value = { ...lab.arenaPick.value, ...pick }),
     pickPursuit: (pick) => (lab.pursuitPick.value = { ...lab.pursuitPick.value, ...pick }),

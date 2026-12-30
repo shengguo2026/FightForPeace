@@ -175,6 +175,53 @@ export const OperationsSchema = T.Object(
       },
       { additionalProperties: false },
     ),
+    safeguard: T.Object(
+      {
+        firstAct: T.Integer({ minimum: 0, maximum: 600 }),
+        extraction: T.Integer({ minimum: 600, maximum: 36000 }),
+        spread: T.Integer({ minimum: 10, maximum: 100 }),
+        tell: T.Integer({ minimum: 60, maximum: 900 }),
+        firstOffer: T.Integer({ minimum: 0, maximum: 1800 }),
+        cooldown: T.Integer({ minimum: 0, maximum: 3600 }),
+        grace: T.Integer({ minimum: 0, maximum: 3600 }),
+        stagger: T.Integer({ minimum: 0, maximum: 900 }),
+        reach: T.Integer({ minimum: 40, maximum: 300 }),
+        approach: T.Integer({ minimum: 60, maximum: 3600 }),
+        stabilizeAt: T.Integer({ minimum: 0, maximum: 100 }),
+        stabilize: T.Integer({ minimum: 30, maximum: 900 }),
+        holdReach: T.Object(
+          { x: T.Integer({ minimum: 40 }), z: T.Integer({ minimum: 20 }) },
+          { additionalProperties: false },
+        ),
+        responders: T.Object(
+          { speed: T.Integer({ minimum: 1, maximum: 20 }), care: T.Integer({ minimum: 30 }) },
+          { additionalProperties: false },
+        ),
+        brakeGap: T.Integer({ minimum: 80, maximum: 800 }),
+        targetHalf: T.Object(
+          { x: T.Integer({ minimum: 10 }), z: T.Integer({ minimum: 10 }) },
+          { additionalProperties: false },
+        ),
+        ledger: T.Object(
+          {
+            weights: T.Object(
+              {
+                objective: T.Integer(),
+                combat: T.Integer(),
+                efficiency: T.Integer(),
+                difficulty: T.Integer(),
+              },
+              { additionalProperties: false },
+            ),
+            bands: T.Array(T.Integer({ minimum: 0, maximum: 100 }), { minItems: 3, maxItems: 3 }),
+            ranks: T.Array(T.Integer({ minimum: 1, maximum: 100 }), { minItems: 3, maxItems: 3 }),
+            combatLoss: T.Integer({ minimum: 50, maximum: 1000 }),
+          },
+          { additionalProperties: false },
+        ),
+      },
+      { additionalProperties: false },
+    ),
   },
   { additionalProperties: false },
 );
@@ -337,6 +384,13 @@ export function loadOperations(
     problems.push(`${file}: defeat.ledger: five acts and the scenery make the objective weight`);
   if (d.defeat.cacheAfter.join(',') !== '2,4')
     problems.push(`${file}: defeat.cacheAfter: the caches come after acts 2 and 4 (RO-5)`);
+  // M41c: the Safeguard ledger adds up to 100; its top band is the whole objective (RO-16).
+  const G = d.safeguard.ledger;
+  const gw = G.weights;
+  if (gw.objective + gw.combat + gw.efficiency + gw.difficulty !== 100)
+    problems.push(`${file}: safeguard.ledger: the weights add up to 100`);
+  if (G.bands[0] !== gw.objective || !(G.bands[0]! > G.bands[1]! && G.bands[1]! > G.bands[2]!))
+    problems.push(`${file}: safeguard.ledger: bands fall from the objective weight (RO-16)`);
   if (problems.length > 0) throw new Error(problems.join('\n'));
   return {
     packages: d.packages.map((p) => ({ ...p, era: p.era ?? 'modern' })),
@@ -347,6 +401,7 @@ export function loadOperations(
     caches: d.caches,
     budgets: d.budgets,
     defeat: d.defeat,
+    safeguard: d.safeguard,
   };
 }
 

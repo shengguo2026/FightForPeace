@@ -305,6 +305,25 @@ export interface FfpDebugHook {
   } | null;
   /** M41b: ends the operation's current wave (the Lab's "End this wave"). */
   opsEndAct(): void;
+  /** M41c: the running Safeguard operation (target, band, extraction share, phase), or null. */
+  guard(): {
+    target: string;
+    person: boolean;
+    band: number;
+    worst: number;
+    progress: number;
+    phase: number;
+    act: number;
+    channels: number;
+    stabilized: boolean;
+    offered: boolean;
+    transfer: boolean;
+    failed: boolean;
+    result: number;
+  } | null;
+  /** M41c: finishes the extraction (phase 2) and moves the target one band down. */
+  opsExtraction(): void;
+  opsBand(): void;
   /** Playtest M40d: the Stages 1 to 6 next-step guide (its step, count, place and line), or null. */
   guide(): { step: number; left: number; x: number | null; text: string } | null;
   /** M39b: the Hidden Ledger record, holds, crew jobs, people and Wenshou, or null. */

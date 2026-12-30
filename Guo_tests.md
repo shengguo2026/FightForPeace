@@ -5311,3 +5311,58 @@ Same branch. Every fight in the game (story stages, Curated Missions, the side m
 7. **Story stage, two players:** play a wide room of any stage (for example a Stage 7 or Stage 8 room) with two players, walk apart and let one hero be beaten: the camera glides to the other hero, as in Defeat.
 8. **Ride, two players:** play a bike or horse ride with two players (Reedwater, Stage 3's gallop, Stage 4 or Medicine Road). When one rider crashes out of the ride, the road glides forward to the other rider instead of jumping. Normal riding looks exactly as before.
 9. **New room:** go through an exit into the next room or a new ride. The new room appears at once where it starts; it does not slide across from where the last one ended.
+
+## M41c: Random Operations, Safeguard (0.41.3)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-882slm
+git pull origin claude/project-thread-882slm
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop the server with `Ctrl+C`. Your saves are not touched. For a test profile with many stages cleared, open `http://localhost:5173/?hublab=stage7`.
+
+### Test steps
+
+1. **Version:** the corner shows 0.41.3.
+2. Mission Hub → **Random Operations** → choose **Safeguard**. The same rows as Defeat are there: *Enemies*, *Cover and props*, *Weapons at the start*, *Mounted troublemakers* (now *In the later waves of wide places*). Pick a hero and **Generate**.
+3. **Briefing:** the place's picture, under it **You protect** with a picture of the person or object and its name (one of four people: water engineer, elderly resident, clinic courier, field researcher; or four objects: radio relay, cold box, water kit, seed box), then the troublemakers. The **Start** button is enabled and says *Protect the target until the responders take over*.
+4. **Start.** The heroes stand on both sides of the target. The Safeguard panel (top) shows *Phase 1 of 3 · Establish the Perimeter*, the target with its condition (e.g. *Secure*), and the guide line says what to do next. Music: *Until Help Arrives, Perimeter*.
+5. **Warned attack:** a troublemaker walks to the target and starts working on it: a blinking red ring under him, a red line to the target, a round progress mark over his head and *Threatening ... · n %* / *Breaking ... · n %* with *Stop the attacker!*; a warning sound plays. Hit him before the mark is full: *Attack stopped in time* shows. If it completes, the target drops one step (person: Secure → Strained → Critical; object: Stable → Damaged → Critical) and the picture of the target changes. Solo only one attacker works at a time; in co-op at most two, never starting together.
+6. **Phase 2 · Protection Pressure:** the panel shows **Extraction n %** filling over about four minutes, with a tick sound at each quarter. Music changes to *Threats*, then *Hold the Line* past half. The perimeter posts appear on both sides of the target. When it is full: *Extraction ready* and the lamp on the extraction post lights.
+7. **Stabilization:** once the target is one or two steps down (from half of phase 2 on), a kit appears beside it and the panel says *Stabilization ready*. Stand next to the target and **hold Grab / Interact**: a ring fills over your hero; when full, the target is one step better (*... steadied*), a person shows the relieved pose. It works once per operation. Getting hit stops the hold.
+8. **Mounted troublemakers (with that row on, in a wide place, from phase 2):** a rider still aims at the line you stand on, with the same lane warning. If you stand on the target's line between the rider and the target, the rider comes, but brakes and turns before the target (you can be hit, the target never). If you stand right next to the target, the rider takes the nearest free line beside it instead; you are safe from the ride there, but troublemakers on foot still come for you and the target.
+9. **Cover and props:** with that row on, the extra props never stand between the target and the extraction post (the way out stays clear).
+10. **Phase 3 · Secure the Transfer:** after the last group, the two responders (team lead and medic) walk in from the extraction side. For a person the medic kneels and helps them up and they walk off together; for an object the lead closes it into the transport case and carries it away. Music: *Extraction*, then *Safe Transfer*.
+11. **Result:** *Safe Transfer* with the target's picture, rank and points, four lines (Objective = final condition, Combat, Efficiency = warned attacks stopped, Difficulty), the lowest condition and whether stabilization was used. **Play this operation again** and **Back to the board** work.
+12. **Losing the target:** let three attacks complete (without the SAFEPASSAGE cheat): a person ends in *Emergency evacuation*, an object in *Lost* (its picture greyed); no rank, no points. Letting every hero go down gives *Regroup and Retry*.
+13. **SAFEPASSAGE cheat:** with it on, the target never goes past *Critical*; the result says *Cheat-Assisted* without a rank.
+14. **Co-op:** choose *Co-op on this device*, two heroes: two attackers can work at once (one after the other), a downed partner stands up between phases.
+15. **Lab:** the *Operations* panel has **Start a Safeguard operation · 1P / 2P**, **Finish the extraction** and **One step worse for the target**, plus *End this wave* to skip a phase.
+16. **Languages:** switch to 简体中文 and Deutsch: the panel, warnings, call-outs, guide lines, briefing and result are translated and nothing is cut off.
+17. **Defeat unchanged:** a Defeat operation plays as before.
+
+### M41c follow-up: prop sizes and the white walk border (Guo, 2026-12-30)
+
+Same commands as M41c (branch `claude/project-thread-882slm` until it is merged).
+
+1. **Safeguard props:** play Safeguard until the target is one or two steps down and the stabilization kit appears. The bag, bottle and blanket are now about knee high beside the person (the bottle about the size of a hand). The perimeter barriers are about waist high, and the transport case the responders close an object into is about as big as a suitcase.
+2. **Borrowed cover:** generate Defeat or Safeguard with *Cover and props* on until the Extras line names props in a place that lends the Stage 3 timber barrier (the heavy wooden stand). In an operation it is now a quarter smaller, about the size of a sawhorse. In Stage 3 itself it keeps its old size. The other borrowed props (crates, road barriers, guardrails, kiosks, benches, shelves, crowd barriers) were measured and keep their size.
+3. **White border:** pick up the **Short Control Baton** with River and walk: there is no light rim round her any more. Do the same with Mountain, Fire and Wind, in both outfits, and also with the **Tire Iron**. Mountain's cudgel, hook rescue and utility hook pictures were cleaned the same way.
+4. **Crouching people (Guo, 2026-12-30):** in Safeguard with a person to protect, let the condition drop (Strained: crouching; Critical: sitting on the ground) and use the stabilization (being steadied). The person's head stays the size it has standing; they no longer grow when they crouch or sit. The same holds for the team lead and the medic when they kneel during the transfer. Check all four people (water engineer, elderly resident, clinic courier, field researcher); the Lab's *One step worse for the target* button gets there quickly.

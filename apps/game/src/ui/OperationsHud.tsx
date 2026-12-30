@@ -7,6 +7,8 @@ import {
   OpsPhase,
   HEROES,
   opsCacheBlock,
+  opsGuardHint,
+  opsGuardView,
   opsView,
   type World,
 } from '@ffp/sim';
@@ -42,7 +44,30 @@ export interface OpsHudView {
   cacheOffered: boolean;
   seats: OpsHudSeat[];
   call: string;
+  /** M41c: the Safeguard panel (null in Defeat). */
+  guard: OpsGuardHud | null;
 }
+
+/** M41c: what the Safeguard panel shows. */
+export interface OpsGuardHud {
+  /** The phase (0 to 2; -1 before the first). */
+  phase: number;
+  target: string;
+  person: boolean;
+  band: number;
+  /** Extraction percent (phase 2 on), -1 before it starts. */
+  extraction: number;
+  transfer: boolean;
+  /** The stabilization: 'here' (a hero beside the target can start it), 'out', 'used' or ''. */
+  stabilize: '' | 'here' | 'out' | 'used';
+}
+
+/** The localized name of a target id (`ops-target.engineer`). */
+export const opsTargetText = (id: string) =>
+  t(`ops.target.${id.replace(/^ops-target\./, '')}` as TextId);
+/** The localized condition of a band for a person or an object. */
+export const opsBandText = (person: boolean, band: number) =>
+  t(`ops.band.${person ? 'person' : 'object'}.${band}` as TextId);
 
 export const opsHud = signal<OpsHudView | null>(null);
 
@@ -71,16 +96,42 @@ function view(world: World): OpsHudView | null {
   }
   const e = s.event;
   const age = world.frame - e.frame;
+  const g = opsGuardView(world);
+  const name = g ? opsTargetText(g.target) : '';
+  const guardCall = (): string => {
+    if (!g) return '';
+    switch (e.kind) {
+      case OpsEvent.Perimeter:
+        return t('ops.call.perimeter');
+      case OpsEvent.Inbound:
+        return t('ops.call.inbound');
+      case OpsEvent.ChannelStopped:
+        return t('ops.call.stopped');
+      case OpsEvent.BandDown:
+      case OpsEvent.TargetLost:
+        return t('ops.call.band', { target: name, band: opsBandText(g.person, e.a) });
+      case OpsEvent.Stabilized:
+        return t('ops.call.stabilized', { target: name, band: opsBandText(g.person, e.a) });
+      case OpsEvent.Responders:
+        return t('ops.call.responders');
+      case OpsEvent.Cleared:
+        return t('ops.call.transferred');
+      default:
+        return '';
+    }
+  };
   const call =
-    age < CALL_FRAMES
-      ? e.kind === OpsEvent.CaptainDown
-        ? t('ops.call.captainDown')
-        : e.kind === OpsEvent.ActCleared
-          ? t('ops.call.waveCleared', { n: e.a + 1 })
-          : e.kind === OpsEvent.Cleared
-            ? t('ops.call.cleared')
-            : ''
-      : '';
+    age < CALL_FRAMES && g
+      ? guardCall()
+      : age < CALL_FRAMES
+        ? e.kind === OpsEvent.CaptainDown
+          ? t('ops.call.captainDown')
+          : e.kind === OpsEvent.ActCleared
+            ? t('ops.call.waveCleared', { n: e.a + 1 })
+            : e.kind === OpsEvent.Cleared
+              ? t('ops.call.cleared')
+              : ''
+        : '';
   return {
     act: v.act,
     acts: v.acts,
@@ -91,6 +142,23 @@ function view(world: World): OpsHudView | null {
     cacheOffered: v.cacheOffered,
     seats,
     call,
+    guard: g
+      ? {
+          phase: v.phase === OpsPhase.Before ? -1 : v.act,
+          target: g.target,
+          person: g.person,
+          band: g.band,
+          extraction: v.act >= 1 || g.transfer ? Math.trunc(g.progress / 10) : -1,
+          transfer: g.transfer,
+          stabilize: g.stabilized
+            ? 'used'
+            : team.some((f) => opsGuardHint(world, f))
+              ? 'here'
+              : g.kit && g.band > 0
+                ? 'out'
+                : '',
+        }
+      : null,
   };
 }
 
@@ -115,9 +183,40 @@ function sounds(world: World): void {
     case OpsEvent.CaptainDown:
       audio.sting(OPERATIONS_STINGERS.captain);
       return;
+    // M41c Safeguard.
+    case OpsEvent.Perimeter:
+      audio.sting(OPERATIONS_STINGERS.perimeter);
+      return;
+    case OpsEvent.ChannelStart:
+      audio.sfx('sfx.ops.objective-warning', 'critical');
+      return;
+    case OpsEvent.ChannelStopped:
+      audio.sting(OPERATIONS_STINGERS.interrupted);
+      return;
+    case OpsEvent.Stabilized:
+      audio.sfx('sfx.ops.stabilized', 'confirm');
+      audio.sting(OPERATIONS_STINGERS.stabilized);
+      return;
+    case OpsEvent.Responders:
+      audio.sfx('sfx.ops.responders', 'confirm');
+      audio.sting(OPERATIONS_STINGERS.responders);
+      return;
     default:
       return;
   }
+}
+
+let quarter = 0;
+/** M41c: a short tick at each quarter of the extraction. */
+function extractionTicks(world: World): void {
+  const g = world.ops?.guard;
+  if (!g) {
+    quarter = 0;
+    return;
+  }
+  const q = Math.trunc((g.progress * 4) / Math.max(1, g.need));
+  if (q > quarter) audio.sfx('sfx.ops.extraction-tick', 'confirm');
+  quarter = q;
 }
 
 let failedAt = -1;
@@ -131,10 +230,11 @@ export function refreshOps(session: GameSession): void {
     return;
   }
   sounds(w);
-  // *Regroup and Retry* once when every hero is down.
+  extractionTicks(w);
+  // *Regroup and Retry* once when every hero is down (or the Safeguard target is lost).
   if (w.encounter?.result === 2 && failedAt < 0) {
     failedAt = w.frame;
-    audio.sting(OPERATIONS_STINGERS.retryDefeat);
+    audio.sting(w.ops.guard ? OPERATIONS_STINGERS.retrySafeguard : OPERATIONS_STINGERS.retryDefeat);
   }
   const next = view(w);
   if (JSON.stringify(next) !== JSON.stringify(opsHud.value)) opsHud.value = next;
@@ -199,7 +299,8 @@ export function OpsHud() {
         font: '20px/1.4 system-ui, sans-serif',
       }}
     >
-      {v.phase === OpsPhase.Act ? (
+      {v.guard ? <GuardPanel g={v.guard} /> : null}
+      {v.phase === OpsPhase.Act && !v.guard ? (
         <div
           data-testid="ops-act"
           style={{ ...box, position: 'absolute', right: '16px', top: '110px', fontSize: '17px' }}
@@ -293,6 +394,83 @@ export function OpsHud() {
           }}
         >
           {v.call}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+const BAND_COLORS = ['#9fe07a', '#ffd27a', '#ff9a6a', '#ff7a7a'];
+
+/**
+ * M41c: the Safeguard panel: the phase, the protected target and its condition, the extraction
+ * bar (phase 2 on), and the stabilization (where it can be started, or that it is used).
+ */
+function GuardPanel({ g }: { g: OpsGuardHud }) {
+  const name = opsTargetText(g.target);
+  return (
+    <div
+      data-testid="ops-guard"
+      data-phase={g.phase}
+      data-band={g.band}
+      style={{
+        ...box,
+        position: 'absolute',
+        right: '16px',
+        top: '110px',
+        fontSize: '17px',
+        minWidth: '300px',
+      }}
+    >
+      {g.phase >= 0 ? (
+        <b data-testid="ops-guard-phase">
+          {g.transfer
+            ? t('ops.hud.transfer')
+            : t('ops.hud.phase', { n: g.phase + 1, name: t(`ops.phase.${g.phase}` as TextId) })}
+        </b>
+      ) : null}
+      <div data-testid="ops-guard-target">
+        {t('ops.hud.protect')}: {name} ·{' '}
+        <b data-testid="ops-guard-band" style={{ color: BAND_COLORS[g.band] }}>
+          {opsBandText(g.person, g.band)}
+        </b>
+      </div>
+      {g.extraction >= 0 ? (
+        <div data-testid="ops-guard-extraction" data-percent={g.extraction}>
+          <div style={{ fontSize: '0.85em' }}>
+            {g.extraction >= 100
+              ? t('ops.hud.extractionReady')
+              : t('ops.hud.extraction', { n: g.extraction })}
+          </div>
+          <div
+            style={{
+              height: '8px',
+              background: 'rgba(255,255,255,0.15)',
+              borderRadius: '4px',
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                width: `${Math.min(100, g.extraction)}%`,
+                height: '100%',
+                background: '#ffcf5a',
+              }}
+            />
+          </div>
+        </div>
+      ) : null}
+      {g.stabilize ? (
+        <div
+          data-testid="ops-guard-stabilize"
+          data-state={g.stabilize}
+          style={{ fontSize: '0.85em', color: g.stabilize === 'used' ? '#bbb' : '#9fe07a' }}
+        >
+          {g.stabilize === 'here'
+            ? t('ops.hud.stabilize', { target: name })
+            : g.stabilize === 'out'
+              ? t('ops.hud.stabilizeOut', { target: name })
+              : t('ops.hud.stabilizeUsed')}
         </div>
       ) : null}
     </div>

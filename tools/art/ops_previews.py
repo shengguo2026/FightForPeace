@@ -12,6 +12,9 @@ Usage (from the repository root):  python3 tools/art/ops_previews.py
   * units: every kit the generator may draw gets a still from the first cell of its standing sheet
     (idle-run, idle-walk, idle, walk, run, else its first sheet), cropped to the figure ->
     apps/game/public/art/shell/ro-unit-<art>.webp (at most 160 px tall).
+  * targets (M41c): each Safeguard target gets a still of its first condition (Secure or Stable)
+    from its own sheet, cropped to the figure -> apps/game/public/art/shell/ro-target-<id>.webp
+    (at most 200 px tall). `python3 tools/art/ops_previews.py targets` makes only these.
 
 Only approved art already in the manifest is used. Requires Pillow and PyYAML.
 """
@@ -109,12 +112,40 @@ def unit(art):
     return True
 
 
+def target(t):
+    meta = M[t['art']]
+    sh = meta['sheet']
+    cell = t.get('cell', 0)
+    side = sh['cell']
+    cw = sh.get('cellW', side)
+    ch = sh.get('cellH', side)
+    c = sh['cells'][cell]
+    col, row = cell % sh['cols'], cell // sh['cols']
+    img = Image.open(PUB / meta['url']).convert('RGBA')
+    ox, oy = col * cw, row * ch
+    fig = img.crop((ox + c['x0'], oy + c.get('y0', 0), ox + c['x1'], oy + min(ch, c['foot'] + 4)))
+    bbox = fig.getbbox()
+    if bbox:
+        fig = fig.crop(bbox)
+    if fig.height > 200:
+        fig = fig.resize((max(1, round(fig.width * 200 / fig.height)), 200), Image.LANCZOS)
+    fig.save(OUT / f"ro-target-{t['id'].split('.', 1)[1]}.webp", quality=85, method=6)
+
+
 def main():
+    import sys
+    if sys.argv[1:] == ['targets']:
+        for t in OPS['targets']:
+            target(t)
+        print(f"{len(OPS['targets'])} targets")
+        return
     for a in OPS['arenas']:
         place(a['place'])
     arts = sorted({art_of(e['kit']) for e in OPS['enemies'] if e.get('exclude') in (None, 'mounted') and e.get('origin')})
     missing = [a for a in arts if not unit(a)]
-    print(f"{len(OPS['arenas'])} places, {len(arts) - len(missing)} units; no sheet: {missing}")
+    for t in OPS['targets']:
+        target(t)
+    print(f"{len(OPS['arenas'])} places, {len(arts) - len(missing)} units, {len(OPS['targets'])} targets; no sheet: {missing}")
 
 
 if __name__ == '__main__':

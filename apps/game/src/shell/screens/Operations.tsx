@@ -12,6 +12,7 @@ import {
 } from '@ffp/platform';
 import {
   ENEMIES,
+  OPS_DATA,
   OPS_DIFFICULTIES,
   OPS_SEED_LIMIT,
   opsArena,
@@ -24,6 +25,7 @@ import {
 import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from '../../text/i18n';
 import { audio } from '../../media/audio';
 import { opsBoardMusic } from '../../media/director';
+import { opsBandText } from '../../ui/OperationsHud';
 import type { Shell } from '../shell';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen, hoverFocus } from '../ui';
@@ -261,6 +263,13 @@ export const opsPlaceArt = (arena: string) =>
 export const opsUnitArt = (kit: string) =>
   ART(`ro-unit-${enemyArt(kit, ENEMIES.find((e) => e.id === kit)?.art)}`);
 
+/** M41c: person or object by target id. */
+const OPS_TARGET_KIND: Record<string, string> = Object.fromEntries(
+  OPS_DATA.targets.map((x) => [x.id, x.kind]),
+);
+/** M41c: a Safeguard target's still (tools/art/ops_previews.py targets). */
+export const opsTargetArt = (id: string) => ART(`ro-target-${id.replace(/^ops-target\./, '')}`);
+
 /**
  * Guo 2026-12-30 (M41b playtest): the briefing shows the generated place instead of the duty
  * room, and under it each troublemaker of the operation once (the captain marked), so the
@@ -290,6 +299,40 @@ function BriefingPreview({ m }: { m: OpsManifest }) {
           boxSizing: 'border-box',
         }}
       />
+      {m.target ? (
+        // M41c: whom or what the players protect, beside the place.
+        <div
+          data-testid="ops-protect"
+          data-target={m.target}
+          style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '6px 0 0' }}
+        >
+          <div
+            role="img"
+            aria-label={opsTargetName(m.target)}
+            style={{
+              width: '96px',
+              height: '110px',
+              flex: 'none',
+              background: `center bottom / contain no-repeat url(${opsTargetArt(m.target)}), rgba(0,0,0,0.25)`,
+              border: '2px solid #7ddc7d',
+              borderRadius: '4px',
+            }}
+          />
+          <span style={{ fontSize: '13px', lineHeight: 1.3 }}>
+            <span class="ffp-hint">{t('ops.brief.protectPicture')}</span>
+            <br />
+            <b>{opsTargetName(m.target)}</b>
+            <br />
+            <span class="ffp-hint">
+              {t(
+                OPS_TARGET_KIND[m.target] === 'object'
+                  ? 'ops.brief.kind.object'
+                  : 'ops.brief.kind.person',
+              )}
+            </span>
+          </span>
+        </div>
+      ) : null}
       <p class="ffp-hint" style={{ margin: '6px 0 4px' }}>
         {opsArenaName(m.arena)} · {t('ops.brief.units')}
       </p>
@@ -640,36 +683,27 @@ function Briefing({
         />
       ) : null}
       <Line label={t('ops.brief.seed')} value={opsSeedText(m.seed)} testId="ops-brief-seed" />
-      {m.objective === 'defeat' ? (
-        // M41b: Defeat starts from the briefing with the board's heroes and loadout.
-        <Button
-          label={t('ops.start')}
-          onPress={() => {
-            audio.sfx('sfx.ops.briefing', 'ui');
-            opsBoardMusic.value = null;
-            shell.startOperation(
-              m,
-              form.heroes.filter((h): h is string => !!h),
-              form.loadout,
-            );
-          }}
-          testId="ops-start"
-          autofocus
-        />
-      ) : (
-        <Button
-          label={t('ops.start')}
-          detail={t('ops.start.safeguard')}
-          disabled
-          onPress={() => {}}
-          testId="ops-start"
-        />
-      )}
+      {/* M41b: an operation starts from the briefing with the board's heroes and loadout (M41c:
+          Safeguard too, its line saying until when the target is protected). */}
+      <Button
+        label={t('ops.start')}
+        detail={m.objective === 'safeguard' ? t('ops.start.safeguard') : undefined}
+        onPress={() => {
+          audio.sfx('sfx.ops.briefing', 'ui');
+          opsBoardMusic.value = null;
+          shell.startOperation(
+            m,
+            form.heroes.filter((h): h is string => !!h),
+            form.loadout,
+          );
+        }}
+        testId="ops-start"
+        autofocus
+      />
       <Button
         label={t('ops.regenerate')}
         onPress={() => generate(shell, pool, true)}
         testId="ops-regenerate"
-        autofocus={m.objective !== 'defeat'}
       />
       <Button label={t('ops.backBoard')} onPress={backToBoard} testId="ops-back-board" />
     </div>
@@ -704,14 +738,44 @@ export function OpsResultsScreen({ shell }: { shell: Shell }) {
   if (!r) return null;
   const ok = r.outcome === 'cleared';
   const cats = Object.fromEntries(r.ledger.lines.map((l) => [l.id, l]));
+  // M41c: a Safeguard result names the target and its condition (spec §5.5.6, RO-16).
+  const g = r.guard ?? null;
+  const target = g ? opsTargetName(g.target) : '';
+  const band = (n: number) => (g ? opsBandText(g.person, Math.min(3, n)) : '');
+  const title: TextId = g
+    ? ok
+      ? 'ops.result.title.transfer'
+      : g.lost
+        ? g.person
+          ? 'ops.result.title.evacuated'
+          : 'ops.result.title.lost'
+        : 'ops.result.title.failed'
+    : ok
+      ? 'ops.result.title.cleared'
+      : 'ops.result.title.failed';
+  const line: TextId = g
+    ? ok
+      ? 'ops.result.transfer'
+      : g.lost
+        ? g.person
+          ? 'ops.result.evacuated'
+          : 'ops.result.lost'
+        : 'ops.result.guardDown'
+    : ok
+      ? 'ops.result.cleared'
+      : 'ops.result.failed';
   const value = (id: string): string => {
     switch (id) {
       case 'objective':
-        return t('ops.result.value.objective', { n: r.clean });
+        return g
+          ? t('ops.result.value.band', { band: band(g.band) })
+          : t('ops.result.value.objective', { n: r.clean });
       case 'combat':
         return t('ops.result.value.combat', { n: Math.max(0, 100 - r.lostPercent) });
       case 'efficiency':
-        return t('ops.result.value.efficiency', { n: r.activeSeconds });
+        return g
+          ? t('ops.result.value.stopped', { a: g.interrupted, b: g.started })
+          : t('ops.result.value.efficiency', { n: r.activeSeconds });
       default:
         return difficultyName(r.manifest.difficulty);
     }
@@ -728,12 +792,27 @@ export function OpsResultsScreen({ shell }: { shell: Shell }) {
         }}
       >
         <div class="ffp-hint">
-          {t('ops.objective.defeat')} · {opsArenaName(r.manifest.arena)}
+          {t(g ? 'ops.objective.safeguard' : 'ops.objective.defeat')} ·{' '}
+          {opsArenaName(r.manifest.arena)}
         </div>
+        {g ? (
+          <div
+            role="img"
+            aria-label={target}
+            data-testid="ops-result-target"
+            style={{
+              float: 'right',
+              width: '96px',
+              height: '110px',
+              background: `center bottom / contain no-repeat url(${opsTargetArt(g.target)})`,
+              filter: g.lost && !g.person ? 'grayscale(1) brightness(0.6)' : undefined,
+            }}
+          />
+        ) : null}
         <h1 class="ffp-title" data-testid="ops-result-title" data-outcome={r.outcome}>
-          {t(ok ? 'ops.result.title.cleared' : 'ops.result.title.failed')}
+          {t(title)}
         </h1>
-        <p>{t(ok ? 'ops.result.cleared' : 'ops.result.failed')}</p>
+        <p>{t(line, { target })}</p>
         <h2>
           {t('ops.result.ledger')} ·{' '}
           <span data-testid="ops-result-rank" data-rank={r.ledger.overall}>
@@ -758,12 +837,20 @@ export function OpsResultsScreen({ shell }: { shell: Shell }) {
             <b>{ok ? `${cats[id]?.points ?? 0} / ${cats[id]?.weight ?? 0}` : '—'}</b>
           </div>
         ))}
+        {g ? (
+          <p class="ffp-hint" data-testid="ops-result-guard">
+            {t('ops.result.guardFacts', {
+              band: band(g.worst),
+              s: t(g.stabilized ? 'ops.result.stab.used' : 'ops.result.stab.unused'),
+            })}
+          </p>
+        ) : null}
         <p class="ffp-hint" data-testid="ops-result-facts">
           {t('ops.result.facts', { a: r.defeated, b: r.surrendered, c: r.withdrawn })}
           {r.scenery.of > 0
             ? ` · ${t('ops.result.scenery', { a: r.scenery.intact, b: r.scenery.of })}`
             : ''}
-          {` · ${t('ops.result.caches', { n: r.caches.length })}`}
+          {g ? '' : ` · ${t('ops.result.caches', { n: r.caches.length })}`}
         </p>
         <Line
           label={t('ops.brief.heroes')}

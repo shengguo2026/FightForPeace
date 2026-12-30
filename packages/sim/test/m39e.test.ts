@@ -59,7 +59,7 @@ const done = (w: World) => w.run!.phase === RunPhase.Complete;
 
 describe('M39e the stage file', () => {
   test('thirteen beats: nine encounters, the ride, Silas and two branches; five checkpoints', () => {
-    expect(RULES_VERSION).toBe('m41b');
+    expect(RULES_VERSION).toBe('m41c');
     expect(S7.status).toBeUndefined();
     expect(keepsStage7(S7)).toBe(true);
     expect(S7.roster).toEqual(['mountain', 'river', 'wind', 'fire', 'kael']);

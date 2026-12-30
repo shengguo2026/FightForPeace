@@ -303,6 +303,26 @@ export function opsDefeatMusic(world: World): { cue: string; state: string } {
   return { cue: 'mus.ops.waves', state: OPS_ACT_STATES[Math.min(act, 4)]! };
 }
 
+const OPS_SAFE_MUSIC = { cue: 'mus.ops.secured', state: 'safe-transfer' } as const;
+
+/**
+ * M41c: *Until Help Arrives* by phase (plan decision 9): *Perimeter* before and through phase 1,
+ * *Threats* in the first half of the extraction, *Hold the Line* in its second half, *Extraction*
+ * in phase 3 (the extraction is ready) and while the responders take over; *Safe
+ * Transfer* once they are gone. A lost target returns to the board loop with the result.
+ */
+export function opsGuardMusic(world: World): { cue: string; state: string } {
+  const s = world.ops!;
+  const g = s.guard!;
+  if (s.phase === OpsPhase.Done) return g.failed ? OPS_BOARD_MUSIC : OPS_SAFE_MUSIC;
+  if (s.phase === OpsPhase.Transfer) return { cue: 'mus.ops.help', state: 'extraction' };
+  if (s.phase === OpsPhase.Before || s.act === 0)
+    return { cue: 'mus.ops.help', state: 'perimeter' };
+  if (s.act === 1 && g.progress * 2 < g.need) return { cue: 'mus.ops.help', state: 'threats' };
+  if (s.act === 1 && g.progress < g.need) return { cue: 'mus.ops.help', state: 'hold-the-line' };
+  return { cue: 'mus.ops.help', state: 'extraction' };
+}
+
 export const opsBoardMusic = signal<{ cue: string; state: string } | null>(null);
 
 /** M32c: true while the village title loop plays with its own sound (F01). */
@@ -324,7 +344,13 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (screen === 'operations') return opsBoardMusic.value ?? OPS_BOARD_MUSIC;
   // M41b: the result plays *Field Secured* after a cleared operation, the board loop otherwise.
   if (screen === 'opsResults')
-    return c.world.ops?.phase === OpsPhase.Done ? OPS_SECURED_MUSIC : OPS_BOARD_MUSIC;
+    return c.world.ops?.phase === OpsPhase.Done
+      ? c.world.ops.guard
+        ? c.world.ops.guard.failed
+          ? OPS_BOARD_MUSIC
+          : OPS_SAFE_MUSIC
+        : OPS_SECURED_MUSIC
+      : OPS_BOARD_MUSIC;
   // M21: the Museum's Music page plays the chosen cue and state.
   if (screen === 'museum' && museumListen.value) return museumListen.value;
   // M32c: the F01 title loop carries its own approved sound, so the title music rests while
@@ -360,6 +386,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
     return RB_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   // M41b: a Defeat operation plays *Waves of Resolve* by act, its intermission bed between.
+  // M41c: a Safeguard operation plays *Until Help Arrives* by phase.
+  if (c.world.ops?.guard) return opsGuardMusic(c.world);
   if (c.world.ops) return opsDefeatMusic(c.world);
   const run = c.world.run;
   // M40e: Rhea's fight in the Lab plays *Vector Command* by phase, then her custody.

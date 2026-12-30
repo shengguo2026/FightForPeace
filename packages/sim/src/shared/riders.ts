@@ -27,6 +27,16 @@ const TODO_SHIFT = 2;
 const SHIFT_SPEED = fx(6);
 const SHIFT_AHEAD = fx(1100);
 
+/**
+ * M41c: an operation's hooks (set by `operations/safeguard`, so this module needs no import of
+ * it): `lane` may move the lane a rider marks off a Safeguard target's line, `stop` ends a pass
+ * that would ride over the target (the rider brakes and turns). Unset everywhere else.
+ */
+export const riderHooks: {
+  lane?: (world: World, f: Fighter, lane: number, hero: Fighter | undefined) => number;
+  stop?: (world: World, f: Fighter) => boolean;
+} = {};
+
 /** How far inside the arena edge a rider waits. */
 const EDGE = fx(40);
 
@@ -97,6 +107,7 @@ export function stepRider(world: World, f: Fighter): boolean {
     if (r.frame >= m.rest) {
       const t = laneTarget(world, f);
       r.lane = Math.max(world.bounds.minZ, Math.min(world.bounds.maxZ, t ? t.z : f.z));
+      if (world.ops?.guard && riderHooks.lane) r.lane = riderHooks.lane(world, f, r.lane, t);
       f.z = r.lane;
       r.phase = PassPhase.Warn;
       // M32 Warn the Lane: this warning lasts twice as long.
@@ -126,7 +137,10 @@ export function stepRider(world: World, f: Fighter): boolean {
   // M31b: a pass never outlasts a crossing of the arena (heroes pinned against the edge in
   // its lane pushed the bike back every frame, and it never arrived; lesson O1).
   const crossing = Math.trunc((world.bounds.maxX - world.bounds.minX) / Math.max(1, m.speed));
-  const blocked = solidAt(world, ahead) !== null || r.frame > crossing + 30;
+  const blocked =
+    solidAt(world, ahead) !== null ||
+    r.frame > crossing + 30 ||
+    (!!world.ops?.guard && !!riderHooks.stop?.(world, f));
   if (!blocked) f.x += r.dir * m.speed;
   if (blocked || (r.dir > 0 && f.x >= end) || (r.dir < 0 && f.x <= end)) {
     if (!blocked) f.x = end;

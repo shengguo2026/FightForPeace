@@ -23,6 +23,7 @@ import {
   opsGenerate,
   opsKitEligible,
   opsMaxUnits,
+  opsOnWayOut,
   opsPackagesOf,
   opsWeapons,
   type OpsManifest,
@@ -108,6 +109,10 @@ export function opsValidate(m: OpsManifest): string[] {
     if (total < maxUnits && act.budget - spent >= cheapest * 2)
       p.push(`${at}: under-filled (${spent} of ${act.budget})`);
   });
+  // M41c (Guo 2026-12-30): in Safeguard, cover never stands on the way out.
+  if (m.objective === 'safeguard')
+    for (const prop of m.extras.props)
+      if (opsOnWayOut(arena, prop.x)) p.push(`cover at ${prop.x} stands on the way out`);
   if (!OPS_DIFFICULTIES.includes(m.difficulty as never)) return p;
   const again = opsGenerate({
     seed: m.seed,

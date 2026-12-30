@@ -94,6 +94,10 @@ import { M34View } from './m34View';
 import { M36View } from './m36View';
 import { M37View } from './m37View';
 import { M38View } from './m38View';
+import { OpsGuardView } from './opsGuardView';
+
+/** Guo 2026-12-30: the timber barrier's draw factor in an operation room. */
+const OPS_TIMBER_SCALE = 0.75;
 import { M39View, m39PoseView } from './m39View';
 import { M40View, m40PoseView } from './m40View';
 import { GuideView } from './guideView';
@@ -472,6 +476,13 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  /** M41c: the Safeguard target, extraction post, warned channels and responders. */
+  private readonly guardView = new OpsGuardView(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   /** M39b: the records, holds, witness groups, crew warnings, Wenshou and Tomas. */
   private readonly m39View = new M39View(
     this,
@@ -590,6 +601,7 @@ export class StageScene extends Phaser.Scene {
     this.m36View.create();
     this.m37View.create();
     this.m38View.create();
+    this.guardView.create();
     this.m39View.create();
     this.m40View.create();
     this.guideView.create();
@@ -737,6 +749,7 @@ export class StageScene extends Phaser.Scene {
       this.m36View.hide();
       this.m37View.hide();
       this.m38View.hide();
+      this.guardView.hide();
       this.m39View.hide();
       this.m40View.hide();
       this.guideView.hide();
@@ -876,6 +889,8 @@ export class StageScene extends Phaser.Scene {
     else this.m37View.hide();
     if (snap.m38) this.m38View.draw(snap.m38, current, snap.frame, VIEW_WIDTH);
     else this.m38View.hide();
+    if (snap.guard) this.guardView.draw(snap.guard, current, snap.frame);
+    else this.guardView.hide();
     if (snap.m39) this.m39View.draw(snap.m39, current, snap.frame, VIEW_WIDTH);
     else this.m39View.hide();
     if (snap.m40) this.m40View.draw(snap.m40, current, snap.frame, VIEW_WIDTH);
@@ -2002,7 +2017,11 @@ export class StageScene extends Phaser.Scene {
                 : b.tags?.includes('guardrail')
                   ? ['prop.s4-roadside', 4]
                   : ['prop.sluiceboards', b.state];
-      if (!place(b.id, sheet, cell, x!, z! + hd!, height) || collision) {
+      // Guo 2026-12-30 (M41c playtest): in an operation room the Stage 3 timber barrier stood
+      // taller than the people beside it (200 px, about 1.2 m beside a 296 px adult); it is
+      // drawn at three quarters there, the size of a sawhorse. Stage 3 keeps its tested look.
+      const drawn = this.inOps && b.tags?.includes('timber') ? height * OPS_TIMBER_SCALE : height;
+      if (!place(b.id, sheet, cell, x!, z! + hd!, drawn) || collision) {
         g.fillStyle(0x8b5a2b, collision ? 0.35 : 1);
         g.fillRect(x! - hw!, z! - height, hw! * 2, height);
       }

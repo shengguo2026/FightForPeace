@@ -88,7 +88,7 @@ function clean(w: World) {
 
 describe('M37d the mission as data', () => {
   test('rules m37d; the stage file loads after Stage 6 and keeps the Survey record', () => {
-    expect(RULES_VERSION).toBe('m41b');
+    expect(RULES_VERSION).toBe('m41c');
     // M40a (lesson AQ2): by name, not by place from the end, so later stage files never break it.
     const ids = STAGES.map((s) => s.id);
     expect(ids.indexOf('vanishingsurvey')).toBe(ids.indexOf('stage6') + 1);

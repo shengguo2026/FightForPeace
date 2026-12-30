@@ -127,3 +127,4 @@ export * from './operations/manifest';
 export * from './operations/validate';
 export * from './operations/defeat';
 export * from './operations/ledger';
+export * from './operations/safeguard';

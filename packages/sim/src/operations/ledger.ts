@@ -1,5 +1,5 @@
 /**
- * M41b · the *Defeat* half of the Operations Ledger (`ledger.operations`; expanded game modes
+ * M41b · the *Defeat* half of the Operations Ledger (M41c adds the *Safeguard* half below) (`ledger.operations`; expanded game modes
  * spec §5.5.6, §19.4; review 35 RO-16; review 36 check 11; M41b plan decision 7).
  *
  * A 100-point ledger on the shared M25 `grade100`: Objective 45 (6 points for each act ended with
@@ -34,6 +34,24 @@ export interface OpsDefeatResult {
   caches: [number, number, number][];
   cheat: boolean;
   ledger: GradeOutcome;
+  /** M41c: the Safeguard facts (absent for Defeat). */
+  guard?: OpsGuardFacts;
+}
+
+/** M41c: what a Safeguard result records besides the shared facts (spec §5.5.6, RO-16). */
+export interface OpsGuardFacts {
+  target: string;
+  person: boolean;
+  /** The final band (0 top to 3 Compromised or Lost) and the lowest reached. */
+  band: number;
+  worst: number;
+  /** Warned channels begun, completed and interrupted. */
+  started: number;
+  completed: number;
+  interrupted: number;
+  stabilized: boolean;
+  /** The target reached its last band (Emergency evacuation or Lost). */
+  lost: boolean;
 }
 
 function exact(points: number, weight: number): number {
@@ -76,6 +94,34 @@ export function opsDefeatInputs(world: World) {
   ];
 }
 
+/**
+ * M41c: the Safeguard inputs in ledger order (RO-16): Objective by the final band (top 45,
+ * second 30, Critical 15; the stabilization costs nothing), Combat the Health the team kept,
+ * Efficiency the share of warned channels interrupted (none begun: full), Difficulty.
+ */
+export function opsGuardInputs(world: World) {
+  const s = world.ops!;
+  const g = s.guard!;
+  const L = OPS_DATA.safeguard.ledger;
+  const w = L.weights;
+  const objective = L.bands[Math.min(2, g.band)] ?? 0;
+  const lostPct = s.fullHealth === 0 ? 0 : Math.trunc((s.lost * 100) / s.fullHealth);
+  const combat = Math.max(0, 100 - Math.trunc((lostPct * 100) / L.combatLoss));
+  const efficiency = g.started === 0 ? 100 : Math.trunc((g.interrupted * 100) / g.started);
+  const d = opsDifficultyIndex(s.manifest.difficulty);
+  return [
+    {
+      id: 'objective',
+      weight: w.objective,
+      share: exact(objective, w.objective),
+      value: `${g.band}`,
+    },
+    { id: 'combat', weight: w.combat, share: combat, value: `${Math.max(0, 100 - lostPct)}` },
+    { id: 'efficiency', weight: w.efficiency, share: efficiency, value: `${g.interrupted}` },
+    { id: 'difficulty', weight: w.difficulty, share: (d + 1) * 20, value: s.manifest.difficulty },
+  ];
+}
+
 /** Is the run Cheat-Assisted (any cheat accepted or used)? */
 export function opsCheat(world: World): boolean {
   const c = world.cheats;
@@ -89,8 +135,12 @@ export function opsDefeatResult(world: World): OpsDefeatResult | null {
   if (!s || !enc || (enc.result !== 1 && enc.result !== 2)) return null;
   const cleared = enc.result === 1 && s.phase === OpsPhase.Done;
   const cheat = opsCheat(world);
-  const rules: GradeRules = { ranks: OPS_DATA.defeat.ledger.ranks, caps: [] };
-  const inputs = opsDefeatInputs(world);
+  const g = s.guard;
+  const rules: GradeRules = {
+    ranks: g ? OPS_DATA.safeguard.ledger.ranks : OPS_DATA.defeat.ledger.ranks,
+    caps: [],
+  };
+  const inputs = g ? opsGuardInputs(world) : opsDefeatInputs(world);
   const ledger = grade100(rules, inputs, [], !cleared || cheat);
   const caches: [number, number, number][] = [];
   for (let i = 0; i + 2 < s.caches.length; i += 3)
@@ -110,5 +160,20 @@ export function opsDefeatResult(world: World): OpsDefeatResult | null {
     cheat,
     // A failure has no score and no rank (§5.5.6).
     ledger: cleared ? ledger : { ...ledger, points: 0, overall: NO_RANK },
+    ...(g
+      ? {
+          guard: {
+            target: OPS_DATA.targets[g.target]?.id ?? '',
+            person: g.person,
+            band: g.band,
+            worst: g.worst,
+            started: g.started,
+            completed: g.completed,
+            interrupted: g.interrupted,
+            stabilized: g.stabilized,
+            lost: g.failed,
+          },
+        }
+      : {}),
   };
 }

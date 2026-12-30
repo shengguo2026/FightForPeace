@@ -78,8 +78,33 @@ S7 = [n for n in (REPO / "tools/art/stage7_targets.txt").read_text(encoding="utf
 # The bikes' white racks and mudguards are one to two pixels thin: only their outermost pixel is
 # treated (a three-pixel rim turned the rack's top rail dark).
 EDGE_BY_NAME = {n: 1 for n in S7 if "cbike" in n or n.startswith(("vehicle-", "credcourier-ride", "credcourier-transfer"))}
+# M41c playtest (Guo 2026-12-30): the baton and tire-iron walk sheets of Mountain, Fire, River and
+# Wind (both outfits) and three Mountain sheets kept a light rim (a white border while walking with
+# the Short Control Baton). Found by measuring every hero sheet's light edge pixels: these had 26 to
+# 39 %, every other hero sheet 10 % or less (light clothes).
+HEROES = [
+    "fire-base-baton-walk",
+    "fire-base-tireiron-walk",
+    "fire-baton-walk",
+    "fire-tireiron-walk",
+    "mountain-base-baton-walk",
+    "mountain-base-tireiron-walk",
+    "mountain-baton-walk",
+    "mountain-cudgel",
+    "mountain-hook-rescue",
+    "mountain-tireiron-walk",
+    "mountain-utilhook",
+    "river-base-baton-walk",
+    "river-base-tireiron-walk",
+    "river-baton-walk",
+    "river-tireiron-walk",
+    "wind-base-baton-walk",
+    "wind-base-tireiron-walk",
+    "wind-baton-walk",
+    "wind-tireiron-walk",
+]
 # The VFX sheets (sparks, dust, flashes) are left alone: their light edges are the effect.
-TARGETS = M37 + S6 + MR + RB + S7
+TARGETS = M37 + S6 + MR + RB + S7 + HEROES
 NOTE = "light cut-out rim recoloured by Claude (defringe_env)"
 
 

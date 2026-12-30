@@ -27,6 +27,7 @@ import { ARENA_TEXT, STAGE_TEXT } from '../text/en';
 import { arenaName, dt, difficultyName, t, type TextId } from '../text/i18n';
 import { presentation } from '../shell/presentation';
 import { followCamera } from './cameraFollow';
+import { guardShown } from './opsGuardView';
 
 /** Localized stage and arena words (English from en.ts is the fallback). */
 const S = (k: keyof typeof STAGE_TEXT) => t(`run.${k}` as TextId);
@@ -680,7 +681,7 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
     const ops = arena.id.startsWith('ops-arena.');
     this.title.setText(
       ops
-        ? `${t('ops.objective.defeat')} · ${dt(`ops.arena.${arena.id.slice('ops-arena.'.length)}`, arena.name)} · ${difficultyName(diff.id)}`
+        ? `${t(guardShown.on ? 'ops.objective.safeguard' : 'ops.objective.defeat')} · ${dt(`ops.arena.${arena.id.slice('ops-arena.'.length)}`, arena.name)} · ${difficultyName(diff.id)}`
         : `${arenaName(arena)} · ${difficultyName(diff.id)} · ${A('wave')} ${Math.max(1, enc.wave + 1)}/${waves} · ${left} ${A('left')}`,
     );
     // A stage lock's boss bar goes once the lock is cleared (the Commander has surrendered).

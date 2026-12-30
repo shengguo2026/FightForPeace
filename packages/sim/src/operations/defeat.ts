@@ -29,6 +29,7 @@ import { BreakState, type Fighter, type FrameInput, MoveState, type World } from
 import type { ByteWriter } from '../state/encode';
 import type { StageLayout } from '../world/stage';
 import { OPS_DATA, opsArena, opsDifficultyIndex, type OpsManifest } from './generate';
+import type { GuardState } from './safeguard';
 
 /** Where a Defeat operation is. */
 export const OpsPhase = {
@@ -42,6 +43,8 @@ export const OpsPhase = {
   Countdown: 3,
   /** Act 5 ended: the operation is cleared. */
   Done: 4,
+  /** M41c Safeguard: the last phase is over and the responders take the target into care. */
+  Transfer: 5,
 } as const;
 export type OpsPhase = (typeof OpsPhase)[keyof typeof OpsPhase];
 
@@ -60,6 +63,25 @@ export const OpsEvent = {
   Withdraw: 5,
   Ready: 6,
   Cleared: 7,
+  // M41c Safeguard.
+  /** Phase 1 is over: the perimeter stands. */
+  Perimeter: 8,
+  /** The extraction is ready: the responders are on their way. */
+  Inbound: 9,
+  /** An attacker began its warned objective channel (a: its body). */
+  ChannelStart: 10,
+  /** A working objective channel was interrupted (a: its body). */
+  ChannelStopped: 11,
+  /** A completed channel dropped the target one band (a: the band, b: the attacker). */
+  BandDown: 12,
+  /** The stabilization restored one band (a: the band, b: the hero slot). */
+  Stabilized: 13,
+  /** The responders walk in (the transfer began). */
+  Responders: 14,
+  /** The target reached its last band: Emergency evacuation or Lost. */
+  TargetLost: 15,
+  /** A hero began the stabilization hold (a: the slot). */
+  HoldStart: 16,
 } as const;
 
 export interface OpsSeat {
@@ -122,11 +144,13 @@ export interface OpsState {
   /** The next entry lane (alternates, so a second readable lane opens). */
   lane: number;
   event: { kind: number; frame: number; a: number; b: number };
+  /** M41c: the Safeguard half (the target, its ladder, the extraction, the channels). */
+  guard?: GuardState;
 }
 
 const D = () => OPS_DATA.defeat;
 
-function log(world: World, kind: number, a = 0, b = 0): void {
+export function opsLog(world: World, kind: number, a = 0, b = 0): void {
   world.ops!.event = { kind, frame: world.frame, a, b };
 }
 
@@ -171,7 +195,7 @@ export function setupOps(world: World, manifest: OpsManifest): void {
 }
 
 /** The heroes taking part (on the floor, not a co-op supporter), in slot order. */
-function heroes(world: World): Fighter[] {
+export function opsHeroes(world: World): Fighter[] {
   return world.bodies
     .filter((b) => b.team === 'hero' && !b.ext?.support)
     .sort((a, b) => a.slot - b.slot);
@@ -189,7 +213,7 @@ export function opsFloorCap(world: World): number {
  * shows its rule at once), then the rest, interleaved kit by kit so a wave is never one kit in a
  * row; lanes alternate (solo: act 1 from the right, then both lanes; co-op: both lanes always).
  */
-function queueFor(world: World, act: number): OpsUnitQueue[] {
+export function opsQueueFor(world: World, act: number): OpsUnitQueue[] {
   const s = world.ops!;
   const a = s.manifest.acts[act]!;
   const d = opsDifficultyIndex(s.manifest.difficulty);
@@ -220,7 +244,7 @@ function beginAct(world: World, act: number): void {
   s.act = act;
   s.phase = OpsPhase.Act;
   s.since = world.frame;
-  s.queue = queueFor(world, act);
+  s.queue = opsQueueFor(world, act);
   s.nextEntry = world.frame;
   s.captain = 0;
   s.captainDown = false;
@@ -232,7 +256,7 @@ function beginAct(world: World, act: number): void {
   }
   const enc = world.encounter!;
   enc.wave = act;
-  log(world, OpsEvent.ActStart, act);
+  opsLog(world, OpsEvent.ActStart, act);
 }
 
 /** Where a unit of `lane` enters: just outside the view on that side, on a spawn node's depth. */
@@ -251,7 +275,7 @@ function entryPoint(world: World, lane: number, n: number): { x: number; z: numb
 }
 
 /** Enemies of the act still in the fight (not down, surrendered, fleeing). */
-function standing(world: World): Fighter[] {
+export function opsStanding(world: World): Fighter[] {
   return world.bodies.filter(
     (b) => b.team === 'enemy' && !b.ko && !nonCombatant(b) && b.state !== MoveState.Defeated,
   );
@@ -272,7 +296,7 @@ function onFloor(world: World): number {
   ).length;
 }
 
-function stepEntries(world: World): void {
+export function opsStepEntries(world: World, gap = D().entryGap): void {
   const s = world.ops!;
   if (s.queue.length === 0 || world.frame < s.nextEntry) return;
   if (onFloor(world) >= opsFloorCap(world)) return;
@@ -283,7 +307,7 @@ function stepEntries(world: World): void {
   f.facing = u.lane === 0 ? 1 : -1;
   arrive(world, f);
   if (u.captain) s.captain = f.id;
-  s.nextEntry = world.frame + D().entryGap;
+  s.nextEntry = world.frame + gap;
 }
 
 /** A body that can turn and walk off now (not mid-action, not reacting, not held). */
@@ -313,7 +337,7 @@ function stepWithdrawal(world: World): void {
           b.state !== MoveState.Defeated
         )
           s.withdrawing.push(b.id);
-      log(world, OpsEvent.CaptainDown, s.captain, s.withdrawing.length);
+      opsLog(world, OpsEvent.CaptainDown, s.captain, s.withdrawing.length);
     }
   }
   for (const id of [...s.withdrawing]) {
@@ -333,17 +357,17 @@ function stepWithdrawal(world: World): void {
     f.vz = 0;
     enter(f, MoveState.Flee, 0);
     s.withdrawing.splice(s.withdrawing.indexOf(id), 1);
-    log(world, OpsEvent.Withdraw, f.id);
+    opsLog(world, OpsEvent.Withdraw, f.id);
   }
 }
 
 /** Has the act ended: nothing left to enter, nobody standing, nobody still walking off? */
-function actOver(world: World): boolean {
+export function opsActOver(world: World): boolean {
   const s = world.ops!;
   return (
     s.queue.length === 0 &&
     s.withdrawing.length === 0 &&
-    standing(world).length === 0 &&
+    opsStanding(world).length === 0 &&
     !world.bodies.some(
       (b) =>
         b.team === 'enemy' &&
@@ -361,7 +385,7 @@ const FLEE_HOLDS = 900;
  * A body knocked out while it walked off or knelt stays down for good: it is defeated, so the
  * sweep clears it and it never holds the act (a knocked-out runner cannot run).
  */
-function settleDowned(world: World): void {
+export function opsSettleDowned(world: World): void {
   for (const b of world.bodies)
     if (
       b.team === 'enemy' &&
@@ -373,9 +397,9 @@ function settleDowned(world: World): void {
 }
 
 /** A hero down in co-op stands up at the intermission (§5.5.3: resources otherwise persist). */
-function standUp(f: Fighter): void {
+export function opsStandUp(f: Fighter, at = D().reviveAt): void {
   f.ko = false;
-  f.health = Math.max(1, Math.trunc((f.maxHealth * D().reviveAt) / 100));
+  f.health = Math.max(1, Math.trunc((f.maxHealth * at) / 100));
   f.state = MoveState.GetUp;
   f.stateFrame = 0;
   f.stun = REACTION.getUpFrames;
@@ -398,15 +422,15 @@ function endAct(world: World): void {
     s.phase = OpsPhase.Done;
     s.since = world.frame;
     world.encounter!.result = 1; // Result.Cleared
-    log(world, OpsEvent.Cleared, s.act);
+    opsLog(world, OpsEvent.Cleared, s.act);
     return;
   }
   s.phase = OpsPhase.Intermission;
   s.since = world.frame;
-  for (const f of heroes(world))
+  for (const f of opsHeroes(world))
     if (f.ko || f.state === MoveState.Defeated) {
       // The stand-up's Health is not a cache: it never counts back against the lost Health.
-      standUp(f);
+      opsStandUp(f);
       s.lastHealth[f.slot] = f.health;
     }
   for (const seat of s.seats) {
@@ -415,8 +439,8 @@ function endAct(world: World): void {
   }
   // The cache cursor starts on the first cache the hero can take.
   if (opsCacheOffered(world))
-    for (const f of heroes(world)) s.seats[f.slot]!.cursor = Math.max(0, firstOpen(f, 0));
-  log(world, OpsEvent.ActCleared, s.act);
+    for (const f of opsHeroes(world)) s.seats[f.slot]!.cursor = Math.max(0, firstOpen(f, 0));
+  opsLog(world, OpsEvent.ActCleared, s.act);
 }
 
 /** Does the intermission after the current act offer caches (after acts 2 and 4)? */
@@ -449,7 +473,7 @@ function takeCache(world: World, f: Fighter, i: number): void {
   s.lastHealth[f.slot] = f.health;
   s.seats[f.slot]!.cache = i;
   s.caches.push(s.act, f.slot, i);
-  log(world, OpsEvent.Cache, f.slot, i);
+  opsLog(world, OpsEvent.Cache, f.slot, i);
 }
 
 /** The first cache a hero can take from the cursor on, or -1 when none can be taken. */
@@ -483,7 +507,7 @@ export function opsHeroInput(world: World, f: Fighter, input: FrameInput): Frame
       else if (firstOpen(f, 0) >= 0) return HOLD; // pick one that can be taken
     }
     seat.ready = true;
-    log(world, OpsEvent.Ready, f.slot);
+    opsLog(world, OpsEvent.Ready, f.slot);
   }
   return HOLD;
 }
@@ -491,7 +515,7 @@ const HOLD: FrameInput = { moveX: 0, moveZ: 0, pressed: 0, held: 0, dirPressed: 
 
 function stepIntermission(world: World): void {
   const s = world.ops!;
-  const team = heroes(world);
+  const team = opsHeroes(world);
   const ready = team.length > 0 && team.every((f) => s.seats[f.slot]!.ready);
   const late = world.frame - s.since >= D().intermission;
   if (!ready && !late) return;
@@ -510,9 +534,9 @@ function stepIntermission(world: World): void {
 }
 
 /** The record's facts each frame: incapacitation, Health lost, active time, enemies' ends. */
-function track(world: World): void {
+export function opsTrack(world: World): void {
   const s = world.ops!;
-  for (const f of heroes(world)) {
+  for (const f of opsHeroes(world)) {
     if (s.lastHealth[f.slot]! < 0) {
       s.lastHealth[f.slot] = f.health;
       s.fullHealth += f.maxHealth;
@@ -550,17 +574,17 @@ function track(world: World): void {
  */
 export function stepOps(world: World): void {
   const s = world.ops!;
-  track(world);
+  opsTrack(world);
   switch (s.phase) {
     case OpsPhase.Before:
       if (world.frame - s.since >= D().firstAct) beginAct(world, 0);
       return;
     case OpsPhase.Act:
-      settleDowned(world);
-      stepAround(world);
-      stepEntries(world);
+      opsSettleDowned(world);
+      opsStepAround(world);
+      opsStepEntries(world);
       stepWithdrawal(world);
-      if (actOver(world)) endAct(world);
+      if (opsActOver(world)) endAct(world);
       return;
     case OpsPhase.Intermission:
       stepIntermission(world);
@@ -578,8 +602,8 @@ export function stepOps(world: World): void {
  * runners do (M33b): the registry arenas keep their sources' props and lent ones, and a body
  * pushing into one forever stalled a wave (the M41b extras' bot runs).
  */
-function stepAround(world: World): void {
-  for (const b of standing(world)) {
+export function opsStepAround(world: World): void {
+  for (const b of opsStanding(world)) {
     if (b.state !== MoveState.Walk || b.vx === 0 || b.y > 0) continue;
     const ahead = { x: b.x + b.vx * 6, z: b.z, hw: BODY_HALF_W, hd: BODY_HALF_D };
     const s = solidAt(world, ahead, b.y);
@@ -620,7 +644,7 @@ export function opsView(world: World): OpsView | null {
         : s.phase === OpsPhase.Countdown
           ? Math.max(0, D().countdown - (world.frame - s.since))
           : 0,
-    remaining: s.queue.length + standing(world).length,
+    remaining: s.queue.length + opsStanding(world).length,
     captain: s.captain,
     captainDown: s.captainDown,
     cacheOffered: opsCacheOffered(world),
@@ -744,7 +768,7 @@ export function opsGuide(world: World): {
     case OpsPhase.Intermission: {
       const seconds = Math.ceil(Math.max(0, D().intermission - (world.frame - s.since)) / 60);
       const choosing =
-        opsCacheOffered(world) && heroes(world).some((f) => s.seats[f.slot]!.cache < 0);
+        opsCacheOffered(world) && opsHeroes(world).some((f) => s.seats[f.slot]!.cache < 0);
       return at(choosing ? OpsGuideStep.Cache : OpsGuideStep.Ready, seconds);
     }
     case OpsPhase.Countdown:
@@ -755,10 +779,10 @@ export function opsGuide(world: World): {
           ? world.bodies.find((b) => b.id === s.captain)
           : undefined;
       if (cap) return at(OpsGuideStep.Captain, 0, cap);
-      const up = standing(world);
+      const up = opsStanding(world);
       if (up.length === 0 && s.queue.length === 0) return at(OpsGuideStep.Withdrawing, 0);
       const inView = up.some((b) => b.x >= enc.viewMin && b.x <= enc.viewMax);
-      const team = heroes(world);
+      const team = opsHeroes(world);
       const cx = team.length ? team.reduce((n, h) => n + h.x, 0) / team.length : 0;
       const near = [...up].sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx))[0];
       return at(OpsGuideStep.Fight, s.queue.length + up.length, inView ? undefined : near);
@@ -777,7 +801,7 @@ export function opsLabEndAct(world: World): void {
   const s = world.ops;
   if (!s || s.phase !== OpsPhase.Act) return;
   s.queue.length = 0;
-  for (const b of standing(world)) {
+  for (const b of opsStanding(world)) {
     b.health = 0;
     b.ko = true;
     enter(b, MoveState.Defeated, 0);
