@@ -37,3 +37,12 @@ test('the guide names Grab as the controls bar does, and no key', () => {
       );
     }
 });
+
+test('the Stage 7 and Stage 8 guide lines name Grab as the controls bar does too', () => {
+  for (const [cat, wrong] of [
+    [CATALOGS['zh-CN']!, /抓取/],
+    [CATALOGS.de!, /Greifen/],
+  ] as const)
+    for (const [k, v] of Object.entries(cat))
+      if (/^m(39|40)\w*\.next\./.test(k)) expect(v, k).not.toMatch(wrong);
+});
