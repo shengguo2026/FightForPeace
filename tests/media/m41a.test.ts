@@ -63,6 +63,10 @@ describe('M41a pictures and the RO-F01 loop (decision 5)', () => {
     expect(clip.video!.audio).toBe(true);
   });
 
+  test('the Stage 8 title loop carries no sound (Guo, 2026-12-30: no river sound in Stage 8)', () => {
+    expect(assets['cine.stage8.title-loop']!.video!.audio).toBe(false);
+  });
+
   test('every target names a sheet of the manifest (objects a cell of their sheet)', () => {
     expect(OPS_DATA.targets).toHaveLength(8);
     for (const t of OPS_DATA.targets) {

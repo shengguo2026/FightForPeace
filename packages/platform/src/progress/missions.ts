@@ -247,19 +247,17 @@ export function operationPool(p: Profile, partner?: Profile | null): OperationPo
     .filter((e) => e.exclude === null && e.origin !== null && packages.includes(e.origin))
     .map((e) => e.kit)
     .sort();
-  // M33c (§6.2): an unlocked guest whose package is installed joins the pool; M38d the
-  // founders after their Chronicle. In local co-op either profile's unlock counts.
-  const f = guestFacts(p, partner);
-  const guests = HEROES.filter(
-    (h) => (h.access === 'guest' || h.access === 'wayfarer') && heroOffered(h, 'random', f),
-  );
+  // M41a follow-up (Guo, 2026-12-30): every playable hero can go on an operation, without the
+  // guest, founder or historical unlock rules of the other modes (spec §19.1 as amended).
+  void partner;
+  const heroes = HEROES.filter((h) => !h.planned).map((h) => h.id);
   return {
     stages,
     packages,
     signature: opsSignature(packages),
     arenas: arenas.length,
     enemies,
-    heroes: [...PICKABLE_HEROES, ...guests.map((h) => h.id)],
+    heroes,
   };
 }
 

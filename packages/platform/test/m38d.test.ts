@@ -162,7 +162,8 @@ describe('M38d unlocks (§3, lesson AC2)', () => {
     const f = guestFacts(p);
     for (const h of FOUNDERS) {
       expect(practiceHeroes(p, ['mountain'], f), h).not.toContain(h);
-      expect(operationPool(p).heroes, h).not.toContain(h);
+      // M41a follow-up (Guo, 2026-12-30): Random Operations offers every playable hero.
+      expect(operationPool(p).heroes, h).toContain(h);
     }
   });
 

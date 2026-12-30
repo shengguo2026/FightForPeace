@@ -5210,3 +5210,12 @@ Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop 
 13. **Lab:** open the Lab: the sound panel has an **Operations** group (13 sounds, the objective warning distinct from other warnings); the *Operations* panel plays every cue state of the four pieces, the 14 stingers and the duty-room bed. Listen that the Safeguard sections (perimeter, threats, hold the line, extraction) are from the new *Until Help Arrives* take and nothing clips.
 14. **Line-up picture:** open `docs/art/m41a-lineup.png`: the four Safeguard people, the responders, the objects and the field props stand beside Mountain at the agreed sizes (people about Mountain's height, objects about knee height).
 15. **Earlier content unchanged:** Story stages, Curated Missions and the M26 Hub entries play as before.
+
+### M41a follow-up: all heroes, no Stage 8 river sound (Guo, 2026-12-30)
+
+Same commands as M41a (before it is merged, check out `claude/project-thread-70m3gt`; after, `main`).
+
+1. Open `http://localhost:5173/?hublab=all`, press Escape to reach the village: the Stage 8 title loop (the Forum atrium) plays without any water or river sound; *Mandate to Protect* plays instead.
+2. Choose **Mission Hub**: only the music plays, no water sound. Go back to the village and to **Play → Solo → Story**, pick Stage 8: its loop is silent too.
+3. In the Hub choose **Random Operations**: the duty-room board's rain (RO-F01 and its bed) is the only weather sound.
+4. **Hero, Player 1** cycles through all ten heroes: Mountain, River, Wind, Fire, Lin Lan, Kael, Soren, Chen Yue, Young Sheng Guo and Liang Zhen, also with a fresh profile (`?hublab=stage2`). In co-op both seats offer all ten, never the same hero twice.

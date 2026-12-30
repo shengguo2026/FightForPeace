@@ -111,6 +111,18 @@ def cards(src: Path, assets: dict) -> None:
         print(f"ui.s8.choice.{name}: {card.width}x{card.height}, {n} rim px")
 
 
+def silence(mp4: Path, video: dict) -> dict:
+    """Removes the clip's audio track in place (the picture stream is copied untouched)."""
+    tmp = mp4.with_name(mp4.stem + ".silent.mp4")
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-map", "0:v", "-c:v", "copy", "-an",
+         "-movflags", "+faststart", str(tmp)],
+        check=True,
+    )
+    tmp.replace(mp4)
+    return {**video, "audio": False}
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
@@ -160,11 +172,15 @@ def main() -> None:
         clip = story / "S8-F01-atrium-first-light-title-loop-v1.mp4"
         still = story / "S8-F01-atrium-first-light-title-loop-start-v1.png"
         if clip.exists() and still.exists():
+            video = import_stage5_media.title_clip(clip, "s8-title-loop")
+            # M41a follow-up (Guo, 2026-12-30): the pool's water sound read as a riverside bed
+            # under the title music, so the loop carries no sound (as Stages 2 to 4).
+            video = silence(PUBLIC / video["mp4"], video)
             assets["cine.stage8.title-loop"] = prov(
-                {"url": "media/cine/s8-title-loop.mp4", "video": import_stage5_media.title_clip(clip, "s8-title-loop")},
+                {"url": "media/cine/s8-title-loop.mp4", "video": video},
                 f"story/stage8/{clip.name}",
                 tool="Google Flow (Veo)",
-                edits="960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)",
+                edits="960 px H.264 CRF 30; audio track removed (Guo, 2026-12-30) (seamless at approval)",
             )
             assets["story.stage8.title-loop"] = prov(
                 {"url": import_stage2.still(still, "s8-title-loop")}, f"story/stage8/{still.name}", tool=FLOW

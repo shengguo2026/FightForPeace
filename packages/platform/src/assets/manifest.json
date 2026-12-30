@@ -7071,12 +7071,12 @@
         "ms": 7978,
         "w": 960,
         "h": 540,
-        "audio": true
+        "audio": false
       },
       "provenance": {
         "source": "story/stage8/S8-F01-atrium-first-light-title-loop-v1.mp4",
         "tool": "Google Flow (Veo)",
-        "edits": "960 px H.264 CRF 30, AAC 96 kbit/s (seamless at approval)"
+        "edits": "960 px H.264 CRF 30; audio track removed (Guo, 2026-12-30) (seamless at approval)"
       }
     },
     "cine.storm.w01": {

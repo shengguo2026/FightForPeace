@@ -63,6 +63,25 @@ test('pool v2: nothing before its clear; the signature names the cleared package
   expect(two.enemies).not.toContain('marek');
 });
 
+test('every playable hero can go on an operation (Guo, 2026-12-30)', () => {
+  const heroes = operationPool(withStages('stage1')).heroes;
+  expect(heroes).toHaveLength(10);
+  expect(heroes).toEqual(
+    expect.arrayContaining([
+      'mountain',
+      'river',
+      'wind',
+      'fire',
+      'lin-lan',
+      'kael',
+      'soren',
+      'chen-yue',
+      'young-sheng-guo',
+      'liang-zhen',
+    ]),
+  );
+});
+
 test('a Curated Mission or Chronicle enters by its clear; the Lab packages never', () => {
   const p = withStages('stage1');
   for (const pkg of OPS_DATA.packages.filter((x) => x.clear !== 'stage')) {

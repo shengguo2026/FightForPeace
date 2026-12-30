@@ -239,8 +239,8 @@ describe('M33c the unlock opens the modes (§6.2)', () => {
     expect(practiceHeroes(p, ['mountain'], facts)).not.toContain('lin-lan');
   });
 
-  test('the Random Operations pool gains her (data only)', () => {
-    expect(operationPool(fresh()).heroes).not.toContain('lin-lan');
+  test('the Random Operations pool offers her before and after the unlock (M41a follow-up)', () => {
+    expect(operationPool(fresh()).heroes).toContain('lin-lan');
     expect(operationPool(unlocked()).heroes).toContain('lin-lan');
   });
 
