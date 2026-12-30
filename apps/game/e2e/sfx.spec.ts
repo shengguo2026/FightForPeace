@@ -9,7 +9,7 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await page.waitForFunction(() => (window.__ffp?.frame() ?? 0) > 10);
-  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (380)');
+  await expect(page.getByTestId('lab-sfx')).toContainText('Sound effects (393)');
   await page.getByTestId('sfx-sfx.hit.heavy').click();
   await page.getByTestId('sfx-group').selectOption('stage1');
   await page.getByTestId('sfx-sfx.run.river-restored').click();
@@ -31,6 +31,9 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
   await page.getByTestId('sfx-sfx.ledger.erasure-warn').click();
   await page.getByTestId('sfx-group').selectOption('stage8');
   await page.getByTestId('sfx-sfx.peace.token-warn').click();
+  // M41a: the Random Operations sounds.
+  await page.getByTestId('sfx-group').selectOption('operations');
+  await page.getByTestId('sfx-sfx.ops.objective-warning').click();
   // Headless Firefox and WebKit may keep Web Audio suspended (autoplay policy): the
   // sounds are then checked only where audio runs, as in the M13 audio test.
   const running = await page.evaluate(() => window.__ffp!.media.state().audioRunning);
@@ -49,6 +52,7 @@ test('the Lab plays the coded sound effects of every stage', async ({ page }) =>
           'sfx:sfx.vs.recovery-tag',
           'sfx:sfx.ledger.erasure-warn',
           'sfx:sfx.peace.token-warn',
+          'sfx:sfx.ops.objective-warning',
         ]),
       );
   expect(errors).toEqual([]);
