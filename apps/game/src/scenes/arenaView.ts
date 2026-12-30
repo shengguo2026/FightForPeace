@@ -26,6 +26,7 @@ import { plateFloor, type AssetRegistry, type BossView, type QualityLevel } from
 import { ARENA_TEXT, STAGE_TEXT } from '../text/en';
 import { arenaName, dt, difficultyName, t, type TextId } from '../text/i18n';
 import { presentation } from '../shell/presentation';
+import { followCamera } from './cameraFollow';
 
 /** Localized stage and arena words (English from en.ts is the fallback). */
 const S = (k: keyof typeof STAGE_TEXT) => t(`run.${k}` as TextId);
@@ -426,14 +427,16 @@ export class ArenaView {
       this.s2area = stage2Area;
       if (stage2Area) this.ensureStage2(stage2Area);
       this.rebuild(arena, stageWidth);
+      // A new room starts where its view is; only moves inside one room are eased.
+      if (enc) this.camX = fxToPixels(enc.viewMin);
       this.key = key;
     }
     const cam = this.scene.cameras.main;
     if (enc) {
       const target = fxToPixels(enc.viewMin);
-      // Ease toward the simulation's view so a wave change never snaps the screen.
-      this.camX +=
-        Math.abs(target - this.camX) < 2 ? target - this.camX : (target - this.camX) * 0.2;
+      // Ease toward the simulation's view so a wave change or a hero going down never snaps
+      // the screen (the step is capped, see cameraFollow.ts).
+      this.camX = followCamera(this.camX, target);
       cam.setScroll(Math.round(this.camX), 0);
     } else {
       this.camX = 0;
@@ -916,8 +919,9 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
   private drawWarnings(enc: Encounter, bodies: readonly Fighter[], frame: number): void {
     const g = this.hud;
     let n = 0;
-    const viewMin = fxToPixels(enc.viewMin);
-    const viewMax = fxToPixels(enc.viewMax);
+    // The screen as drawn: the camera may still be panning toward the simulation's view.
+    const viewMin = Math.round(this.camX);
+    const viewMax = viewMin + fxToPixels(enc.viewMax - enc.viewMin);
     for (const e of bodies) {
       if (e.team !== 'enemy' || e.warnUntil <= frame) {
         this.beeped.delete(e.id);
