@@ -19,8 +19,17 @@ function ring(p: M40cPen, x: number, z: number, w: number, color: number, alpha:
 
 /** The Forum's full-height door a head above the heroes (as M40b's exits). */
 const EXIT_SIZE = 1.15;
-/** Han's chamber door (PROP-S8-COMMAND 5) drawn a little larger than a desk. */
-const CHAMBER_SIZE = 1.2;
+/**
+ * Playtest M40e (Guo 2026-12-30: "devices were standing in air"): the consoles and controls stand
+ * on the floor just in front of the wall's foot, below their floor point (the solids stay put).
+ */
+const PROP_DROP = 12;
+/** The chamber's door: the care wing's and Damon's suite door size (m40cView). */
+const DOOR_SIZE = 1.2;
+/** The door stands this far right of where Han waits (pixels). */
+const CHAMBER_DOOR_DX = 260;
+/** The Atrium bench's middle sits this far left of its cell's middle (m40View). */
+const BENCH_SHIFT = 62;
 
 /**
  * M40e on screen: the command floor's three facility controls (PROP-S8-COMMAND 0 working, 1
@@ -41,7 +50,7 @@ export function drawM40e(p: M40cPen, m: M40Snapshot, frame: number): void {
     v.command.controls.forEach((k, i) => {
       const id = 700 + i;
       const done = cmd.controls[i] === true;
-      p.put(id, p.place(id, 'prop.s8-command', done ? 1 : 0, k.x, k.z - 30, false, 1, true));
+      p.put(id, p.place(id, 'prop.s8-command', done ? 1 : 0, k.x, k.z + PROP_DROP, false, 1, true));
       p.words.put(
         k.x,
         k.z - 300,
@@ -70,7 +79,10 @@ export function drawM40e(p: M40cPen, m: M40Snapshot, frame: number): void {
       const id = 710 + i;
       const locked = h.secured[i] === true;
       const lost = h.done[i] === true && !locked;
-      p.put(id, p.place(id, 'prop.s8-command', locked ? 3 : 2, k.x, k.z - 30, false, 1, true));
+      p.put(
+        id,
+        p.place(id, 'prop.s8-command', locked ? 3 : 2, k.x, k.z + PROP_DROP, false, 1, true),
+      );
       if (h.act === i) ring(p, k.x, k.z, 190, 0xff7a5a, blink ? 0.9 : 0.5);
       const key = locked ? 'm40e.records.secured' : lost ? 'm40e.records.lost' : 'm40e.records';
       p.words.put(
@@ -84,7 +96,7 @@ export function drawM40e(p: M40cPen, m: M40Snapshot, frame: number): void {
     (e.transport ?? []).forEach((done, i) => {
       const k = wd.transport[i]!;
       const id = 715 + i;
-      p.put(id, p.place(id, 'prop.s8-command', 4, k.x, k.z - 30, false, 1, true));
+      p.put(id, p.place(id, 'prop.s8-command', 4, k.x, k.z + PROP_DROP, false, 1, true));
       p.words.put(
         k.x,
         k.z - 300,
@@ -95,13 +107,17 @@ export function drawM40e(p: M40cPen, m: M40Snapshot, frame: number): void {
     });
   } else p.put(715, false);
   // The leadership chamber's door: where Han waits, and where the Council takes him.
+  // Playtest M40e (Guo 2026-12-30: "the door are too small"): the Forum's full-height door
+  // (PROP-S8-SERVICES 2 closed, 3 open) a head above the heroes, beside where Han waits.
   const chamber = v.rhea?.chamber ?? wd?.chamber;
   if (chamber) {
+    const open = !!h && h.mode >= HanMode.Custody;
+    const dx = chamber.x + CHAMBER_DOOR_DX;
     p.put(
       720,
-      p.place(720, 'prop.s8-command', 5, chamber.x, chamber.z - 30, false, CHAMBER_SIZE, true),
+      p.place(720, 'prop.s8-services', open ? 3 : 2, dx, chamber.z - 40, false, DOOR_SIZE, true),
     );
-    p.words.put(chamber.x, chamber.z - 420, t('m40e.chamber'), 13, '#cfe0ff');
+    p.words.put(dx, chamber.z - 470, t('m40e.chamber'), 13, '#cfe0ff');
   }
   if (h) han(p, m, h, frame, blink);
   // Rhea's one warned suppression of Wenshou's active effect (the tell over Wenshou).
@@ -134,6 +150,20 @@ function han(
       ok = p.place(725, 'npc.s8-han.walk', Math.floor(frame / 8) % 6, x, z, flip);
       break;
     case HanMode.Chamber:
+      // Playtest M40e ("Han sit on air"): he sits on a bench (PROP-S8-ATRIUM 5) drawn behind him.
+      p.put(
+        726,
+        p.place(
+          726,
+          'prop.s8-atrium',
+          5,
+          x + (flip ? -BENCH_SHIFT : BENCH_SHIFT),
+          z - 2,
+          flip,
+          1,
+          true,
+        ),
+      );
       ok = p.place(725, 'npc.s8-han.sheet.poses', 4, x, z, flip);
       break;
     case HanMode.Custody:
@@ -271,4 +301,9 @@ export function m40eNext(m: M40Snapshot): M40Step | null {
   if (h && (h.mode === HanMode.Custody || h.mode === HanMode.Escorted))
     return { text: t('m40e.next.han'), x: px(h.x), z: px(h.z) };
   return null;
+}
+
+/** M40e: the Command and Custody Infrastructure ledger's panel name (or null). */
+export function m40eLedgerName(id: string): string | null {
+  return id === 'property.command-custody' ? t('m40e.hud.command-custody') : null;
 }

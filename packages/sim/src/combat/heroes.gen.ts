@@ -176778,11 +176778,11 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         ],
         "exits": [
           {
-            "x": 3900,
+            "x": 800,
             "z": 660
           },
           {
-            "x": 4600,
+            "x": 3700,
             "z": 660
           }
         ]

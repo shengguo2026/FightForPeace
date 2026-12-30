@@ -31908,7 +31908,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.914
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-BATON-A.png",
@@ -31961,7 +31961,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.844
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-BATON-B.png",
@@ -32120,7 +32120,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.949
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-COUNTER.png",
@@ -32173,7 +32173,8 @@
             "foot": 353
           }
         ],
-        "scale": 0.987
+        "scale": 0.897,
+        "cellScale": [0.87, 0.87, 0.87, 1.0, 1.0, 1.0]
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-CUSTODY.png",
@@ -32331,7 +32332,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.949
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-GEAR-BREAK.png",
@@ -32384,7 +32385,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.823
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-GRAB.png",
@@ -32437,7 +32438,8 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.881,
+        "cellScale": [1.0, 1.0, 1.0, 0.82, 0.82, 0.82]
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-HIT.png",
@@ -32543,7 +32545,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.823
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-LASTORDER.png",
@@ -32618,7 +32620,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.881
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-VECTOR-A.png",
@@ -32671,7 +32673,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.866
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-VECTOR-AIR.png",
@@ -32724,7 +32726,7 @@
             "foot": 354
           }
         ],
-        "scale": 0.987
+        "scale": 0.873
       },
       "provenance": {
         "source": "enemies/rhea/ENM-RHEA-VECTOR-B.png",

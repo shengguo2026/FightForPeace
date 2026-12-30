@@ -793,9 +793,10 @@ arenas:
           - { x: 1500, z: 660 }
           - { x: 2300, z: 660 }
           - { x: 3100, z: 660 }
+        # M40e playtest (Guo 2026-12-30): the exits stand clear of the escort van.
         exits:
-          - { x: 3900, z: 660 }
-          - { x: 4600, z: 660 }
+          - { x: 800, z: 660 }
+          - { x: 3700, z: 660 }
       escort:
         x: 4300
         z: 700

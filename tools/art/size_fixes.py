@@ -395,6 +395,22 @@ SIZE_FIX: dict[str, float] = {
     "enemy.silas.sheet.hit": 0.876,
     "enemy.silas.sheet.shield-break": 0.943,
     "enemy.silas.sheet.custody": 0.931,
+    # M40e playtest (Guo 2026-12-30: "Rhea was too big after beaten"): her B2 sheets were refit
+    # to the idle's standing height, but the figure was drawn bigger: by head width against idle
+    # cell 0 (fit_head_scale) the strings read 1.08-1.22 x idle, the kneels and seated custody
+    # 1.27-1.36 x. Each takes the scale that puts its head at the idle size (lesson AX5); the
+    # walks, the baton draw and the escorted walk already match.
+    "enemy.rhea.sheet.vector-a": 0.881,
+    "enemy.rhea.sheet.vector-b": 0.873,
+    "enemy.rhea.sheet.vector-air": 0.866,
+    "enemy.rhea.sheet.counter": 0.949,
+    "enemy.rhea.sheet.gear-break": 0.949,
+    "enemy.rhea.sheet.baton-a": 0.914,
+    "enemy.rhea.sheet.baton-b": 0.844,
+    "enemy.rhea.sheet.lastorder": 0.823,
+    "enemy.rhea.sheet.grab": 0.823,
+    "enemy.rhea.sheet.hit": 0.881,
+    "enemy.rhea.sheet.custody": 0.897,
 }
 
 
@@ -440,6 +456,10 @@ CELL_FIX: dict[str, list[float]] = {
     # on the playtest (AX5) so the head keeps the idle's size under the sheet's SIZE_FIX scale.
     "enemy.silas.sheet.hit": [1.0, 1.0, 1.0, 1.0, 0.97, 1.0],
     "enemy.silas.sheet.custody": [0.845, 0.834, 0.834, 1.0, 1.0, 1.0],
+    # M40e playtest: Rhea's kneels (HIT 3 to 5) and seated custody (CUSTODY 0 to 2) read a
+    # further 1.15-1.2 x over their sheet's scale (Guo: "too big after beaten").
+    "enemy.rhea.sheet.hit": [1.0, 1.0, 1.0, 0.82, 0.82, 0.82],
+    "enemy.rhea.sheet.custody": [0.87, 0.87, 0.87, 1.0, 1.0, 1.0],
 }
 
 

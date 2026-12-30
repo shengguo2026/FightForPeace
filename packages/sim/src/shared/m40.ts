@@ -390,7 +390,9 @@ function wallFrom(world: World, f: Fighter, x: number, front: number, halfW: num
   const px = hw - Math.abs(dx);
   const pz = edge - f.z;
   if (px <= 0 || pz <= 0 || f.z < world.bounds.minZ - fx(40)) return;
-  if (px < pz) f.x += dx >= 0 ? px : -px;
+  // M40e playtest (Guo 2026-12-30: "enemy blocked by device"): a hostile walking along the back
+  // wall slides out in front of a back-wall piece instead of stopping at its side.
+  if (px < pz && f.team !== 'enemy') f.x += dx >= 0 ? px : -px;
   else f.z += pz;
 }
 
