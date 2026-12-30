@@ -1,5 +1,6 @@
 import { heldSpeed, jumpRestricted } from '../shared/weapons';
 import { objectiveChanneling, objectiveInteract, stepObjectiveHold } from '../objectives/units';
+import { opsGuardHolding, opsGuardInteract, stepGuardHold } from '../operations/safeguard';
 import { fxMul } from '../math/fixed';
 import { custodyInteract, restrainingHero, stepRestraining } from '../combat/custody';
 import { carryingObjective, m34Holding, m34Interact, stepM34Hold } from '../shared/m34';
@@ -155,6 +156,8 @@ export function stepHero(world: World, f: Fighter, input: FrameInput, p: Movemen
     // M40b: Stage 8's order, exits, routes, partitions, indicators, Wenshou and the care wing.
     else if (world.m40 && m40Holding(world, f)) stepM40Hold(world, f, input);
     else if (objectiveChanneling(world, f)) stepObjectiveHold(world, f, input);
+    // M41c: the Safeguard stabilization at the target.
+    else if (world.ops?.guard && opsGuardHolding(world, f)) stepGuardHold(world, f, input);
     else if (greenhouseChanneling(world, f)) stepGreenhouseChannel(world, f, input);
     else stepChannel(world, f, input);
     tickDefense(world, f);
@@ -800,6 +803,8 @@ function startAttack(
     // M40b: a Stage 8 stand, control, site or Wenshou's point (medical assets never go in a hand).
     if (neutral && world.m40 && m40Interact(world, f)) return;
     if (neutral && startChannel(world, f)) return;
+    // M41c: the one Safeguard stabilization, beside the target.
+    if (neutral && world.ops?.guard && opsGuardInteract(world, f)) return;
     // M25: free a captive, collect, seal or recover an evidence case.
     if (neutral && objectiveInteract(world, f)) return;
     if (f.item !== 0) {

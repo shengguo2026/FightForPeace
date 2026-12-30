@@ -120,7 +120,7 @@ const SILAS_ROBOT = HL_ROBOT.indexOf('robot.stage7.silas');
 
 describe('M39d data', () => {
   test('the rules version, the rooms and Silas kit', () => {
-    expect(RULES_VERSION).toBe('m41b');
+    expect(RULES_VERSION).toBe('m41c');
     for (const id of ROOMS)
       expect(
         ARENAS.some((a) => a.id === id),

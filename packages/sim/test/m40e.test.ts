@@ -147,7 +147,7 @@ function capture(w: World): void {
 
 describe('M40e data', () => {
   test('the rules version, the rooms and Rhea kit', () => {
-    expect(RULES_VERSION).toBe('m41b');
+    expect(RULES_VERSION).toBe('m41c');
     for (const id of ROOMS)
       expect(
         ARENAS.some((a) => a.id === id),

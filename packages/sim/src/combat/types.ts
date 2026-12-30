@@ -3100,6 +3100,32 @@ export interface OperationsDef {
   };
   /** M41b: how a Defeat operation runs on the floor and its ledger (frames, percent). */
   defeat: OpsDefeatDef;
+  /** M41c: how a Safeguard operation runs on the floor and its ledger (frames, px, percent). */
+  safeguard: OpsSafeguardDef;
+}
+export interface OpsSafeguardDef {
+  firstAct: number;
+  extraction: number;
+  spread: number;
+  tell: number;
+  firstOffer: number;
+  cooldown: number;
+  grace: number;
+  stagger: number;
+  reach: number;
+  approach: number;
+  stabilizeAt: number;
+  stabilize: number;
+  holdReach: { x: number; z: number };
+  responders: { speed: number; care: number };
+  brakeGap: number;
+  targetHalf: { x: number; z: number };
+  ledger: {
+    weights: { objective: number; combat: number; efficiency: number; difficulty: number };
+    bands: number[];
+    ranks: number[];
+    combatLoss: number;
+  };
 }
 export interface OpsDefeatDef {
   firstAct: number;

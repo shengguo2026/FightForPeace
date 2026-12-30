@@ -213058,27 +213058,27 @@ export const OPERATIONS_DATA: OperationsDef | null = {
     "safeguard": {
       "easy": [
         8,
-        12,
+        20,
         12
       ],
       "medium": [
         10,
-        14,
+        24,
         14
       ],
       "hard": [
         12,
-        17,
+        28,
         16
       ],
       "extreme": [
         14,
-        20,
+        32,
         18
       ],
       "ultimate": [
         16,
-        23,
+        36,
         20
       ]
     }
@@ -213112,6 +213112,52 @@ export const OPERATIONS_DATA: OperationsDef | null = {
         100,
         125,
         150
+      ],
+      "combatLoss": 250
+    }
+  },
+  "safeguard": {
+    "firstAct": 90,
+    "extraction": 14400,
+    "spread": 75,
+    "tell": 300,
+    "firstOffer": 360,
+    "cooldown": 900,
+    "grace": 1500,
+    "stagger": 120,
+    "reach": 96,
+    "approach": 600,
+    "stabilizeAt": 50,
+    "stabilize": 150,
+    "holdReach": {
+      "x": 170,
+      "z": 90
+    },
+    "responders": {
+      "speed": 4,
+      "care": 150
+    },
+    "brakeGap": 220,
+    "targetHalf": {
+      "x": 60,
+      "z": 50
+    },
+    "ledger": {
+      "weights": {
+        "objective": 45,
+        "combat": 25,
+        "efficiency": 20,
+        "difficulty": 10
+      },
+      "bands": [
+        45,
+        30,
+        15
+      ],
+      "ranks": [
+        90,
+        75,
+        60
       ],
       "combatLoss": 250
     }

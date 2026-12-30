@@ -1,6 +1,10 @@
 import {
+  opsGuardGuide,
+  opsGuardView,
   opsGuide,
+  opsLabBand,
   opsLabEndAct,
+  opsLabExtraction,
   opsView,
   caseEvidence,
   dealDamage,
@@ -655,8 +659,32 @@ export function installDebugHook(
         : null;
     },
     opsEndAct: () => opsLabEndAct(session.world),
+    guard: () => {
+      const v = opsGuardView(session.world);
+      const s = session.world.ops;
+      if (!v || !s) return null;
+      return {
+        target: v.target,
+        person: v.person,
+        band: v.band,
+        worst: v.worst,
+        progress: v.progress,
+        phase: s.phase,
+        act: s.act,
+        channels: v.channels.filter((c) => c.working).length,
+        stabilized: v.stabilized,
+        offered: v.offered,
+        transfer: v.transfer,
+        failed: v.failed,
+        result: session.world.encounter?.result ?? 0,
+      };
+    },
+    opsExtraction: () => opsLabExtraction(session.world),
+    opsBand: () => opsLabBand(session.world),
     guide: () => {
-      const g = stageGuide(session.world) ?? opsGuide(session.world);
+      const g =
+        stageGuide(session.world) ??
+        (session.world.ops?.guard ? opsGuardGuide(session.world) : opsGuide(session.world));
       return g ? { step: g.step, left: g.left, x: g.x, text: GuideView.shown } : null;
     },
     m39: () => {

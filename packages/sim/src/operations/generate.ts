@@ -21,7 +21,7 @@ import { opsHash, opsInt, opsPick, opsRng, type OpsRng } from './rng';
 
 export const OPS_DATA: OperationsDef = OPERATIONS_DATA!;
 /** Bumped whenever the output for a seed changes (RO-13). */
-export const OPS_GENERATOR_VERSION = 3;
+export const OPS_GENERATOR_VERSION = 4;
 /** The manifest's own format (M41d's `.ffp-operation` file wraps it). */
 export const OPS_MANIFEST_SCHEMA = 3;
 export const OPS_OBJECTIVES: readonly OpsObjective[] = ['defeat', 'safeguard'];
@@ -342,8 +342,10 @@ export function opsGenerate(req: OpsRequest): OpsManifest | null {
   const onFoot = kits.filter((k) => k.exclude !== 'mounted');
   const budgets = opsBudgets(req.objective, req.difficulty, req.players);
   const acts = OPS_RULES[req.objective].map((rule, i) => {
-    // Riders come from the third wave on (one per wave, the pressure rising), never as captain.
-    const late = mounted && i >= OPS_RIDER_FROM;
+    // Riders come from the third wave on (one per wave, the pressure rising), never as captain;
+    // in Safeguard from phase 2 on (the long pressure phase and the last group).
+    const late =
+      mounted && i >= (req.objective === 'safeguard' ? OPS_GUARD_RIDER_FROM : OPS_RIDER_FROM);
     const rng = opsRng(opsSubSeed(req, `act${i + 1}`));
     const act = fillAct(rng, rule, onFoot, budgets[i]!, opsMaxUnits(arena), req.players);
     if (late) addRider(opsRng(opsSubSeed(req, `rider${i + 1}`)), act, kits, rule);
@@ -390,6 +392,8 @@ export function opsWeapons(arena: OpsArenaDef): string[] {
 export const OPS_RIDER_WIDTH = 2880;
 /** Riders enter from this act index on (wave 3). */
 export const OPS_RIDER_FROM = 2;
+/** M41c: in Safeguard from this phase index on (phase 2, Protection Pressure). */
+export const OPS_GUARD_RIDER_FROM = 1;
 
 /**
  * One rider joins a late wave in place of one of its on-foot units of the same role, so the
@@ -443,6 +447,19 @@ export function opsArmsCatalogue(): readonly string[] {
   return OPS_DATA.weapons;
 }
 
+/**
+ * M41c (Guo 2026-12-30): in Safeguard, cover never stands on the way out, the stretch between
+ * the target and the extraction post the responders walk (with a margin past the post), so it
+ * never blocks the protected target or the way out.
+ */
+export function opsOnWayOut(arena: OpsArenaDef, x: number): boolean {
+  const lo = Math.min(arena.target.x, arena.extraction.x) - OPS_WAY_MARGIN;
+  const hi = Math.max(arena.target.x, arena.extraction.x) + OPS_WAY_MARGIN;
+  return x >= lo && x <= hi;
+}
+/** Cover keeps this far from the target and the extraction post along the way out. */
+export const OPS_WAY_MARGIN = 300;
+
 /** Free floor spots for extras: away from the entries, the heroes' start, the target and scenery. */
 function freeSpots(arena: OpsArenaDef): { x: number; z: number }[] {
   const src = ARENA_DATA.find((a) => a.id === arena.source);
@@ -473,8 +490,13 @@ function opsExtrasFor(
   if (req.cover) {
     const rng = opsRng(opsSubSeed(req, 'cover'));
     const list = opsCoverCatalogue(packages);
-    for (let i = 0; i < OPS_EXTRA_PROPS && spots.length > 0 && list.length > 0; i += 1) {
-      const at = take(rng);
+    // M41c: in Safeguard the way out stays clear (its spots stay free for the floor weapons).
+    const guard = req.objective === 'safeguard';
+    const open = () => spots.filter((p) => !guard || !opsOnWayOut(arena, p.x));
+    for (let i = 0; i < OPS_EXTRA_PROPS && open().length > 0 && list.length > 0; i += 1) {
+      const pick = open();
+      const at = pick[opsInt(rng, pick.length)]!;
+      spots.splice(spots.indexOf(at), 1);
       // Neighbours on one depth row leave the other row free to walk past.
       for (let k = spots.length - 1; k >= 0; k -= 1)
         if (Math.abs(spots[k]!.x - at.x) < 240) spots.splice(k, 1);

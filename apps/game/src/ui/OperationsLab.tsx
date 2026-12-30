@@ -52,6 +52,18 @@ export function OperationsPanel({ actions }: { actions?: LabActions }) {
           {button(t('ops.lab.skipAct'), 'ops-lab-end-act', () => actions.opsEndAct?.())}
         </div>
       ) : null}
+      {actions?.opsSafeguard ? (
+        <div>
+          {button(`${t('ops.lab.safeguard')} · 1P`, 'ops-lab-safeguard-1', () =>
+            actions.opsSafeguard!(1),
+          )}
+          {button(`${t('ops.lab.safeguard')} · 2P`, 'ops-lab-safeguard-2', () =>
+            actions.opsSafeguard!(2),
+          )}
+          {button(t('ops.lab.extraction'), 'ops-lab-extraction', () => actions.opsExtraction?.())}
+          {button(t('ops.lab.band'), 'ops-lab-band', () => actions.opsBand?.())}
+        </div>
+      ) : null}
       <div>
         {OPERATIONS_MUSIC.flatMap((c) =>
           Object.keys(c.states).map((st) => {

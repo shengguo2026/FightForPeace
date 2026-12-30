@@ -2,6 +2,7 @@ import { brandtActionFrame, stepBrandt } from './brandt';
 import { stepBreacher, stepCrewActor } from '../shared/m36crew';
 import { fx } from '../math/fixed';
 import { stepHostileChannel } from '../objectives/channels';
+import { stepGuardActor } from '../operations/safeguard';
 import { stepEscapeRun } from '../shared/m33';
 import { stepCaseCarrier } from '../shared/m34';
 import { stepSurveyCarrier } from '../shared/m37';
@@ -314,6 +315,8 @@ export function stepEnemy(world: World, f: Fighter): void {
   if (world.m40?.d && stepPkReserve(world, f, prof)) return;
   // M25: an enemy offered a hostile channel walks to it and works it until interrupted.
   if (world.objectives && stepHostileChannel(world, f, prof)) return;
+  // M41c: an operation's warned objective channel against the Safeguard target (RO-9).
+  if (world.ops?.guard && stepGuardActor(world, f, prof)) return;
   // M33a: a lieutenant's warned escape run toward its asset.
   if (world.m33 && stepEscapeRun(world, f, prof)) return;
   if (grenadeTurn(world, f)) return;

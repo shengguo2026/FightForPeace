@@ -94,6 +94,7 @@ import { M34View } from './m34View';
 import { M36View } from './m36View';
 import { M37View } from './m37View';
 import { M38View } from './m38View';
+import { OpsGuardView } from './opsGuardView';
 import { M39View, m39PoseView } from './m39View';
 import { M40View, m40PoseView } from './m40View';
 import { GuideView } from './guideView';
@@ -472,6 +473,13 @@ export class StageScene extends Phaser.Scene {
     (sheet) => this.art.has(sheet),
     (z) => this.depthAt(z),
   );
+  /** M41c: the Safeguard target, extraction post, warned channels and responders. */
+  private readonly guardView = new OpsGuardView(
+    this,
+    this.assets,
+    (sheet) => this.art.has(sheet),
+    (z) => this.depthAt(z),
+  );
   /** M39b: the records, holds, witness groups, crew warnings, Wenshou and Tomas. */
   private readonly m39View = new M39View(
     this,
@@ -590,6 +598,7 @@ export class StageScene extends Phaser.Scene {
     this.m36View.create();
     this.m37View.create();
     this.m38View.create();
+    this.guardView.create();
     this.m39View.create();
     this.m40View.create();
     this.guideView.create();
@@ -737,6 +746,7 @@ export class StageScene extends Phaser.Scene {
       this.m36View.hide();
       this.m37View.hide();
       this.m38View.hide();
+      this.guardView.hide();
       this.m39View.hide();
       this.m40View.hide();
       this.guideView.hide();
@@ -876,6 +886,8 @@ export class StageScene extends Phaser.Scene {
     else this.m37View.hide();
     if (snap.m38) this.m38View.draw(snap.m38, current, snap.frame, VIEW_WIDTH);
     else this.m38View.hide();
+    if (snap.guard) this.guardView.draw(snap.guard, current, snap.frame);
+    else this.guardView.hide();
     if (snap.m39) this.m39View.draw(snap.m39, current, snap.frame, VIEW_WIDTH);
     else this.m39View.hide();
     if (snap.m40) this.m40View.draw(snap.m40, current, snap.frame, VIEW_WIDTH);

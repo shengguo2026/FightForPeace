@@ -1,4 +1,5 @@
 import { setOpsArt } from './scenes/artPlan';
+import { type OpsGuardSnapshot, opsGuardSnapshot } from './scenes/opsGuardView';
 import {
   type FacingMode,
   type SharedState,
@@ -118,6 +119,7 @@ import {
   type GuideNext,
   stageGuide,
   opsGuide,
+  opsGuardGuide,
   S8_REVIEWS,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
@@ -201,6 +203,8 @@ export interface RenderSnapshot {
   opsCaptain: number;
   /** M41b follow-up 2: a Random Operations run (the bikes are drawn at on-foot size). */
   ops: boolean;
+  /** M41c: a Safeguard operation's target, channels, extraction and transfer (or null). */
+  guard: OpsGuardSnapshot | null;
   /** M17 mounted pursuit (or null). */
   pursuit: Pursuit | null;
   /** M18 greenhouse room (or null) and each standing hero's Interact prompt there. */
@@ -819,9 +823,12 @@ export class GameSession {
       run: this.world.run,
       exitOpen: this.world.run ? exitOpen(this.world) : false,
       // M41b: a Random Operations run has its own guide line (lesson AZ5b).
-      guide: stageGuide(this.world) ?? opsGuide(this.world),
+      guide:
+        stageGuide(this.world) ??
+        (this.world.ops?.guard ? opsGuardGuide(this.world) : opsGuide(this.world)),
       opsCaptain: this.world.ops && !this.world.ops.captainDown ? this.world.ops.captain : 0,
       ops: this.world.ops !== undefined && this.world.ops !== null,
+      guard: this.world.ops?.guard ? opsGuardSnapshot(this.world) : null,
       pursuit: this.world.pursuit,
       greenhouse: this.world.greenhouse,
       greenhouseHints: this.world.greenhouse

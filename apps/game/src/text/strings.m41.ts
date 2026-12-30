@@ -36,7 +36,7 @@ export const M41_EN = {
   'ops.backBoard': 'Back to the board',
   'ops.start': 'Start',
   'ops.start.defeat': 'Defeat opens in the next update (M41b).',
-  'ops.start.safeguard': 'Safeguard opens in a later update (M41c).',
+  'ops.start.safeguard': 'Protect the target until the responders take over.',
   'ops.none':
     'No place you have cleared can hold this operation yet. Try another difficulty, or clear more stages.',
   'ops.brief.title': 'Briefing',
@@ -58,7 +58,7 @@ export const M41_EN = {
   'ops.guide.briefing.defeat':
     'Next: check the place and the troublemakers, then Start; Regenerate for another draw.',
   'ops.guide.briefing.safeguard':
-    'Next: Safeguard opens in a later update. Regenerate for another draw, or go back to the board.',
+    'Next: look at the place, the one you protect and the troublemakers, then Start; Regenerate for another draw.',
   // The 21 arenas (ops-arena.<package>.<area>).
   'ops.arena.stage1.canal': 'Canal Path',
   'ops.arena.stage1.courtyard': 'Village Courtyard',
@@ -171,7 +171,7 @@ export const M41_ZH: Record<keyof typeof M41_EN, string> = {
   'ops.backBoard': '返回行动板',
   'ops.start': '开始',
   'ops.start.defeat': '击退将在下一次更新（M41b）中开放。',
-  'ops.start.safeguard': '守护将在之后的更新（M41c）中开放。',
+  'ops.start.safeguard': '守住守护对象，直到救援人员接手。',
   'ops.none': '你已通关的地点暂时还容纳不了这次行动。换一个难度，或者再通关更多关卡。',
   'ops.brief.title': '简报',
   'ops.brief.objective': '目标',
@@ -191,7 +191,7 @@ export const M41_ZH: Record<keyof typeof M41_EN, string> = {
   'ops.guide.generate': '下一步：生成行动。',
   'ops.guide.briefing.defeat': '下一步：看看场地和捣乱者，然后开始；想换一个就重新生成。',
   'ops.guide.briefing.safeguard':
-    '下一步：守护将在之后的更新中开放。可以重新生成，也可以返回行动板。',
+    '下一步：看看场地、守护对象和捣乱者，然后开始；想换一个就重新生成。',
   'ops.arena.stage1.canal': '运河小径',
   'ops.arena.stage1.courtyard': '村中庭院',
   'ops.arena.stage2.yard': '装卸场',
@@ -301,7 +301,7 @@ export const M41_DE: Record<keyof typeof M41_EN, string> = {
   'ops.backBoard': 'Zurück zur Tafel',
   'ops.start': 'Starten',
   'ops.start.defeat': 'Abwehren öffnet mit dem nächsten Update (M41b).',
-  'ops.start.safeguard': 'Schützen öffnet mit einem späteren Update (M41c).',
+  'ops.start.safeguard': 'Schützt das Schutzziel, bis die Einsatzkräfte übernehmen.',
   'ops.none':
     'Noch kann kein geschaffter Ort diesen Einsatz aufnehmen. Wählt eine andere Schwierigkeit oder schafft weitere Stufen.',
   'ops.brief.title': 'Einsatzbesprechung',
@@ -324,7 +324,7 @@ export const M41_DE: Record<keyof typeof M41_EN, string> = {
   'ops.guide.briefing.defeat':
     'Als Nächstes: Ort und Störer ansehen, dann Starten; Neu erzeugen für eine andere Auswahl.',
   'ops.guide.briefing.safeguard':
-    'Als Nächstes: Schützen öffnet mit einem späteren Update. Erzeugt neu oder geht zurück zur Tafel.',
+    'Als Nächstes: seht euch Ort, Schutzziel und Störer an, dann Start; neu erzeugen für einen anderen Einsatz.',
   'ops.arena.stage1.canal': 'Kanalweg',
   'ops.arena.stage1.courtyard': 'Dorfhof',
   'ops.arena.stage2.yard': 'Ladehof',

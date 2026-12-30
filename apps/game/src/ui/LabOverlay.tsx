@@ -52,6 +52,10 @@ export interface LabActions {
   /** M41b: start a Defeat operation (a fresh seed each time) and end its current wave. */
   opsDefeat?(players: number): void;
   opsEndAct?(): void;
+  /** M41c: a Safeguard operation, the extraction finished, the target one band down. */
+  opsSafeguard?(players: number): void;
+  opsExtraction?(): void;
+  opsBand?(): void;
   setFacing(slot: number, mode: FacingMode): void;
   setPromptStyle(style: PromptStyle): void;
   setLayout(layout: LayoutName): void;

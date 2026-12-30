@@ -89,7 +89,7 @@ function clean(w: World) {
 
 describe('M38d the Chronicle as data', () => {
   test('rules m38d; the stage file loads after The Vanishing Survey and keeps the record', () => {
-    expect(RULES_VERSION).toBe('m41b');
+    expect(RULES_VERSION).toBe('m41c');
     // M39a: the planned Stage 7 file (no arenas) loads after it.
     // M40a (lesson AQ2): by name, so the planned Stage 8 file after it never breaks it.
     const ids = STAGES.map((s) => s.id);

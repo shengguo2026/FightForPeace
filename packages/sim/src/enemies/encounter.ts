@@ -22,6 +22,7 @@ import { custodyOwed } from '../combat/custody';
 import { m32Hooks } from '../shared/m32state';
 import { PassPhase } from '../shared/state';
 import { stepOps } from '../operations/defeat';
+import { stepGuard } from '../operations/safeguard';
 
 m32Hooks.spawn = spawnEnemy;
 import { sweepBodies } from './ai';
@@ -249,7 +250,9 @@ export function stepEncounter(world: World): void {
   }
   // M41b: a Random Operations run enters its manifest's acts instead of authored waves.
   if (world.ops) {
-    stepOps(world);
+    // M41c: a Safeguard operation runs its three phases and the target instead.
+    if (world.ops.guard) stepGuard(world);
+    else stepOps(world);
     return;
   }
   const arena = ARENAS[enc.arena]!;
