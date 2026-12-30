@@ -205,6 +205,8 @@ describe('M41b intermissions and caches (RO-5, §5.5.3)', () => {
     until(w, OpsPhase.Intermission, 0);
     expect(opsView(w)!.cacheOffered).toBe(false);
     const h = heroOf(w, 0)!;
+    // A move begun before the act ended (a dash, a recoil) runs out first.
+    for (let i = 0; i < 40; i += 1) step(w, [IDLE]);
     const x = h.x;
     for (let i = 0; i < 30; i += 1) step(w, [{ ...IDLE, moveX: 1 }]);
     expect(h.x).toBe(x);
@@ -313,7 +315,9 @@ describe('M41b the Defeat ledger (RO-16)', () => {
   });
 
   test('without cheats a clear is ranked; a failure has no score and no rank', () => {
-    const m = manifest(12345, 'easy');
+    // M41c: generator version 4 drew new places for every seed; 12345 now gives a Stage 7
+    // forum where the bot (walking straight) cannot reach a lookout behind scenery.
+    const m = manifest(12346, 'easy');
     const w = world(m, false);
     // A clean run without cheats, the heroes kept safe by hand (not a cheat).
     run(w, undefined, (x) => {
