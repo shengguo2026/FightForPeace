@@ -4,15 +4,19 @@ import {
   OPS_BOARD_BG,
   OPS_CARD_STILL,
   OPS_F01,
+  enemyArt,
   opsGeneratedMusic,
   opsIcon,
   operationPool,
   type OperationPool,
 } from '@ffp/platform';
 import {
+  ENEMIES,
   OPS_DIFFICULTIES,
   OPS_SEED_LIMIT,
+  opsArena,
   opsGenerate,
+  type OpsEnemySource,
   type OpsManifest,
   type OpsObjective,
 } from '@ffp/sim';
@@ -44,6 +48,8 @@ export interface OpsForm {
   difficulty: string;
   heroes: (string | null)[];
   loadout: OpsLoadout;
+  /** Guo 2026-12-30: enemies from every cleared stage (mixed) or the place's own stage. */
+  enemies: OpsEnemySource;
   /** Keep the last root seed on the next Generate (offered once a seed exists). */
   keep: boolean;
   seed: number | null;
@@ -55,6 +61,7 @@ const FRESH: OpsForm = {
   difficulty: 'medium',
   heroes: [null],
   loadout: 'standard',
+  enemies: 'mixed',
   keep: false,
   seed: null,
 };
@@ -130,6 +137,7 @@ function generate(shell: Shell, pool: OperationPool, fresh: boolean): void {
     difficulty: form.difficulty,
     players: form.players,
     pool: pool.signature,
+    enemies: form.enemies,
   });
   opsForm.value = { ...form, seed };
   opsNone.value = !m;
@@ -191,33 +199,110 @@ export function OperationsScreen({ shell }: { shell: Shell }) {
           )}
         </div>
         <div style={{ width: '384px', flex: 'none' }}>
-          <div
-            data-testid="ops-window"
-            style={{
-              position: 'relative',
-              width: '384px',
-              height: '216px',
-              overflow: 'hidden',
-              border: '6px solid #6b4a2a',
-              borderRadius: '4px',
-              background: `center / cover url(${ART(OPS_CARD_STILL)})`,
-              zIndex: 0,
-            }}
-          >
-            {moves ? (
-              <MissionTitleLoop
-                shell={shell}
-                loop={OPS_F01}
-                testId="ro-f01-loop"
-                style={{ zIndex: 0 }}
-              />
-            ) : null}
-          </div>
-          <p class="ffp-hint">{t('ops.board.intro')}</p>
-          <Pool pool={pool} />
+          {briefing ? (
+            <BriefingPreview m={briefing} />
+          ) : (
+            <>
+              <div
+                data-testid="ops-window"
+                style={{
+                  position: 'relative',
+                  width: '384px',
+                  height: '216px',
+                  overflow: 'hidden',
+                  border: '6px solid #6b4a2a',
+                  borderRadius: '4px',
+                  background: `center / cover url(${ART(OPS_CARD_STILL)})`,
+                  zIndex: 0,
+                }}
+              >
+                {moves ? (
+                  <MissionTitleLoop
+                    shell={shell}
+                    loop={OPS_F01}
+                    testId="ro-f01-loop"
+                    style={{ zIndex: 0 }}
+                  />
+                ) : null}
+              </div>
+              <p class="ffp-hint">{t('ops.board.intro')}</p>
+              <Pool pool={pool} />
+            </>
+          )}
         </div>
       </Panel>
     </Screen>
+  );
+}
+
+/** The picture of a profile's place, made from its backdrop layers (tools/art/ops_previews.py). */
+export const opsPlaceArt = (arena: string) =>
+  ART(`ro-place-${(opsArena(arena)?.place ?? '').replace(/\./g, '-')}`);
+/** A kit's standing still (tools/art/ops_previews.py). */
+export const opsUnitArt = (kit: string) =>
+  ART(`ro-unit-${enemyArt(kit, ENEMIES.find((e) => e.id === kit)?.art)}`);
+
+/**
+ * Guo 2026-12-30 (M41b playtest): the briefing shows the generated place instead of the duty
+ * room, and under it each troublemaker of the operation once (the captain marked), so the
+ * players recognise where they fight and whom before Start or Generate again.
+ */
+function BriefingPreview({ m }: { m: OpsManifest }) {
+  const captain = m.acts[m.acts.length - 1]?.captain ?? null;
+  const kits: string[] = [];
+  for (const a of m.acts) for (const u of a.units) if (!kits.includes(u.kit)) kits.push(u.kit);
+  if (captain) {
+    kits.splice(kits.indexOf(captain), 1);
+    kits.unshift(captain);
+  }
+  return (
+    <div data-testid="ops-preview">
+      <div
+        data-testid="ops-place"
+        data-place={opsArena(m.arena)?.place ?? ''}
+        role="img"
+        aria-label={opsArenaName(m.arena)}
+        style={{
+          width: '384px',
+          height: '216px',
+          border: '6px solid #6b4a2a',
+          borderRadius: '4px',
+          background: `center / cover url(${opsPlaceArt(m.arena)})`,
+          boxSizing: 'border-box',
+        }}
+      />
+      <p class="ffp-hint" style={{ margin: '6px 0 4px' }}>
+        {opsArenaName(m.arena)} · {t('ops.brief.units')}
+      </p>
+      <div data-testid="ops-units" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+        {kits.map((kit) => (
+          <div
+            data-testid={`ops-unit-${kit}`}
+            data-captain={kit === captain ? 'true' : 'false'}
+            style={{
+              width: '88px',
+              textAlign: 'center',
+              fontSize: '11px',
+              lineHeight: 1.2,
+              color: kit === captain ? '#ffb36b' : '#f6ead6',
+            }}
+          >
+            <div
+              role="img"
+              aria-label={enemyName(kit)}
+              style={{
+                height: '92px',
+                background: `center bottom / contain no-repeat url(${opsUnitArt(kit)}), rgba(0,0,0,0.25)`,
+                border: `2px solid ${kit === captain ? '#ffb36b' : 'rgba(255,255,255,0.15)'}`,
+                borderRadius: '4px',
+              }}
+            />
+            {kit === captain ? '★ ' : ''}
+            {enemyName(kit)}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -356,6 +441,16 @@ function Board({ shell, pool, form }: { shell: Shell; pool: OperationPool; form:
         onChange={(v) => set({ loadout: v })}
         testId="ops-loadout"
       />
+      <Choice
+        label={t('ops.step.enemies')}
+        value={form.enemies}
+        options={[
+          { value: 'mixed' as const, label: t('ops.enemies.mixed') },
+          { value: 'local' as const, label: t('ops.enemies.local') },
+        ]}
+        onChange={(v) => set({ enemies: v })}
+        testId="ops-enemies"
+      />
       {form.seed !== null ? (
         <Choice
           label={t('ops.step.seed')}
@@ -461,6 +556,11 @@ function Briefing({
         label={t('ops.brief.loadout')}
         value={t(`ops.loadout.${form.loadout}` as TextId)}
         testId="ops-brief-loadout"
+      />
+      <Line
+        label={t('ops.brief.enemies')}
+        value={t(`ops.enemies.${m.enemies}` as TextId)}
+        testId="ops-brief-enemies"
       />
       <Line label={t('ops.brief.seed')} value={opsSeedText(m.seed)} testId="ops-brief-seed" />
       {m.objective === 'defeat' ? (

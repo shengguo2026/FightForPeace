@@ -254,10 +254,25 @@ function standing(world: World): Fighter[] {
   );
 }
 
+/**
+ * Bodies that count toward the floor cap: every one still in the fight, a disguised one too (a
+ * false merchant is untargetable until revealed, then fights; it must not let a sixth one in).
+ */
+function onFloor(world: World): number {
+  return world.bodies.filter(
+    (b) =>
+      b.team === 'enemy' &&
+      !b.ko &&
+      b.state !== MoveState.Flee &&
+      b.state !== MoveState.Surrender &&
+      b.state !== MoveState.Defeated,
+  ).length;
+}
+
 function stepEntries(world: World): void {
   const s = world.ops!;
   if (s.queue.length === 0 || world.frame < s.nextEntry) return;
-  if (standing(world).length >= opsFloorCap(world)) return;
+  if (onFloor(world) >= opsFloorCap(world)) return;
   const u = s.queue.shift()!;
   const p = entryPoint(world, u.lane, s.lane);
   s.lane += 1;

@@ -163,22 +163,42 @@ describe('the generator', () => {
     }
   });
 
-  test('a historical arena draws only Stage 5 roles, and only where every act can be filled (reading d)', () => {
+  test('local enemies: a Stage 5 place draws only Stage 5 roles, only where every act can be filled (reading d)', () => {
     const pool = opsSignature(['stage1', 'stage2', 'stage3', 'stage4', 'stage5']);
     const hist = (d: string) =>
-      opsArenas({ objective: 'defeat', difficulty: d, players: 1, pool }).filter((a) =>
-        a.tags.includes('historical'),
+      opsArenas({ objective: 'defeat', difficulty: d, players: 1, pool, enemies: 'local' }).filter(
+        (a) => a.tags.includes('historical'),
       );
     // No Stage 5 elite stands below Extreme, so act 4 cannot be filled there.
     expect(hist('hard')).toEqual([]);
     expect(hist('extreme').length).toBe(2);
     for (const a of hist('ultimate'))
-      for (const e of opsKitsFor(a, opsPackagesOf(pool), 4)) expect(e.origin).toBe('stage5');
+      for (const e of opsKitsFor(a, opsPackagesOf(pool), 4, 'local'))
+        expect(e.origin).toBe('stage5');
     expect(
       opsArenas({ objective: 'safeguard', difficulty: 'ultimate', players: 1, pool }).some((a) =>
         a.tags.includes('historical'),
       ),
     ).toBe(false);
+  });
+
+  test('mixed enemies (Guo 2026-12-30): both eras mix both ways; local keeps each place to its own', () => {
+    const packages = [...OPS_PACKAGES];
+    const s5 = OPS_DATA.arenas.find((a) => a.origin === 'stage5')!;
+    const s2 = OPS_DATA.arenas.find((a) => a.origin === 'stage2')!;
+    const mixed5 = opsKitsFor(s5, packages, 4, 'mixed');
+    expect(mixed5.some((e) => e.origin !== 'stage5')).toBe(true);
+    expect(opsKitsFor(s2, packages, 4, 'mixed').some((e) => e.origin === 'stage5')).toBe(true);
+    for (const a of OPS_DATA.arenas)
+      for (const e of opsKitsFor(a, packages, 4, 'local')) expect(e.origin).toBe(a.origin);
+    const m = opsGenerate(req({ enemies: 'local' }))!;
+    expect(m.enemies).toBe('local');
+    expect(opsGenerate(req())!.enemies).toBe('mixed');
+    expect(opsSubSeed(req({ enemies: 'local' }), 'arena')).not.toBe(opsSubSeed(req(), 'arena'));
+    const a = OPS_DATA.arenas.find((x) => x.id === m.arena)!;
+    for (const act of m.acts)
+      for (const u of act.units)
+        expect(OPS_DATA.enemies.find((e) => e.kit === u.kit)!.origin).toBe(a.origin);
   });
 
   test('nothing enters before its package is cleared (RO-1)', () => {

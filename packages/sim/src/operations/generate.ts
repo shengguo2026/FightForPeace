@@ -21,9 +21,9 @@ import { opsHash, opsInt, opsPick, opsRng, type OpsRng } from './rng';
 
 export const OPS_DATA: OperationsDef = OPERATIONS_DATA!;
 /** Bumped whenever the output for a seed changes (RO-13). */
-export const OPS_GENERATOR_VERSION = 1;
+export const OPS_GENERATOR_VERSION = 2;
 /** The manifest's own format (M41d's `.ffp-operation` file wraps it). */
-export const OPS_MANIFEST_SCHEMA = 1;
+export const OPS_MANIFEST_SCHEMA = 2;
 export const OPS_OBJECTIVES: readonly OpsObjective[] = ['defeat', 'safeguard'];
 export const OPS_DIFFICULTIES = ['easy', 'medium', 'hard', 'extreme', 'ultimate'] as const;
 export const OPS_PLAYERS = [1, 2] as const;
@@ -54,7 +54,15 @@ export interface OpsRequest {
   players: number;
   /** Pool signature (opsSignature). */
   pool: number;
+  /**
+   * Where the enemies come from (Guo 2026-12-30): `mixed` (the default), every cleared stage and
+   * mission whatever the place, both eras; `local`, only the place's own stage or mission.
+   */
+  enemies?: OpsEnemySource;
 }
+
+export type OpsEnemySource = 'mixed' | 'local';
+export const OPS_ENEMY_SOURCES: readonly OpsEnemySource[] = ['mixed', 'local'];
 
 export interface OpsUnit {
   kit: string;
@@ -79,6 +87,7 @@ export interface OpsManifest {
   difficulty: string;
   players: number;
   pool: number;
+  enemies: OpsEnemySource;
   arena: string;
   outfit: 'base' | 's3';
   weapons: string[];
@@ -124,14 +133,18 @@ export function opsEnemy(kit: string): OpsEnemyDef | undefined {
   return OPS_DATA.enemies.find((e) => e.kit === kit);
 }
 
-/** RO-3: may this kit appear in this arena at this difficulty with this pool? */
+/**
+ * RO-3: may this kit appear in this arena at this difficulty with this pool? Guo 2026-12-30:
+ * with `mixed` enemies every cleared package's kits may enter any place (Stage 5's past era
+ * mixes with the others both ways); with `local` only the place's own package's kits.
+ */
 export function opsKitEligible(
   e: OpsEnemyDef,
   packages: readonly string[],
   difficulty: number,
   arena: OpsArenaDef,
+  source: OpsEnemySource = 'mixed',
 ): boolean {
-  const historical = arena.tags.includes('historical');
   return (
     e.exclude === null &&
     e.opsRole !== null &&
@@ -139,7 +152,7 @@ export function opsKitEligible(
     packages.includes(e.origin) &&
     e.floor <= difficulty &&
     e.bodyWidth <= arena.sizeLimit &&
-    (historical ? e.era === 'historical' : e.era === 'modern')
+    (source === 'mixed' || e.origin === arena.origin)
   );
 }
 
@@ -147,8 +160,9 @@ export function opsKitsFor(
   arena: OpsArenaDef,
   packages: readonly string[],
   difficulty: number,
+  source: OpsEnemySource = 'mixed',
 ): OpsEnemyDef[] {
-  return OPS_DATA.enemies.filter((e) => opsKitEligible(e, packages, difficulty, arena));
+  return OPS_DATA.enemies.filter((e) => opsKitEligible(e, packages, difficulty, arena, source));
 }
 
 /** The budget of each act for a request (co-op multiplies, §5.5.5). */
@@ -194,7 +208,7 @@ export function opsArenas(req: Omit<OpsRequest, 'seed'>): OpsArenaDef[] {
       packages.includes(a.origin) &&
       a.objectives.includes(req.objective) &&
       a.players.includes(req.players) &&
-      opsFillable(req.objective, opsKitsFor(a, packages, d), budgets),
+      opsFillable(req.objective, opsKitsFor(a, packages, d, req.enemies ?? 'mixed'), budgets),
   );
 }
 
@@ -207,6 +221,7 @@ export function opsSubSeed(req: OpsRequest, label: string): number {
     req.players,
     OPS_GENERATOR_VERSION,
     req.pool,
+    req.enemies ?? 'mixed',
     label,
   );
 }
@@ -285,7 +300,8 @@ export function opsGenerate(req: OpsRequest): OpsManifest | null {
   const d = opsDifficultyIndex(req.difficulty);
   const arena = opsPick(opsRng(opsSubSeed(req, 'arena')), arenas);
   const pkg = OPS_DATA.packages.find((p) => p.id === arena.origin)!;
-  const kits = opsKitsFor(arena, packages, d);
+  const source = req.enemies ?? 'mixed';
+  const kits = opsKitsFor(arena, packages, d, source);
   const budgets = opsBudgets(req.objective, req.difficulty, req.players);
   const acts = OPS_RULES[req.objective].map((rule, i) =>
     fillAct(
@@ -310,6 +326,7 @@ export function opsGenerate(req: OpsRequest): OpsManifest | null {
     difficulty: req.difficulty,
     players: req.players,
     pool: req.pool,
+    enemies: source,
     arena: arena.id,
     outfit: pkg.outfit,
     weapons: opsWeapons(arena),

@@ -20,6 +20,26 @@ test('a Defeat operation plays its five waves to the result', async ({ page }, t
   if ((await hero.getAttribute('data-value')) === '') await hero.click();
   await page.getByTestId('ops-generate').click();
   await expect(page.getByTestId('ops-briefing')).toBeVisible();
+  // Guo 2026-12-30: the briefing shows the generated place and its troublemakers, the captain
+  // first; enemies come from every cleared stage unless the board says this place's own.
+  await expect(page.getByTestId('ops-place')).toBeVisible();
+  await expect(page.getByTestId('ops-brief-enemies')).toContainText('every cleared stage');
+  const units = page.getByTestId('ops-units').locator('[data-captain]');
+  expect(await units.count()).toBeGreaterThan(2);
+  await expect(units.first()).toHaveAttribute('data-captain', 'true');
+  const loaded = await page.evaluate(async () => {
+    const urls = [
+      ...document.querySelectorAll<HTMLElement>('[data-testid="ops-preview"] [role="img"]'),
+    ].map((e) => /url\("?([^")]+)"?\)/.exec(getComputedStyle(e).backgroundImage)?.[1] ?? '');
+    const ok = await Promise.all(
+      urls.map((u) =>
+        fetch(u).then((r) => r.ok && r.headers.get('content-type')?.includes('image')),
+      ),
+    );
+    return ok.every(Boolean) && urls.length > 3;
+  });
+  expect(loaded).toBe(true);
+  await page.screenshot({ path: `test-results/m41b-briefing-${testInfo.project.name}.png` });
   await page.getByTestId('ops-start').click();
   await page.waitForFunction(() => window.__ffp?.shell.screen() === 'game');
   await page.waitForFunction(() => (window.__ffp?.ops()?.phase ?? 0) === 1, null, {

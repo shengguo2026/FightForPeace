@@ -76,7 +76,8 @@ export function opsValidate(m: OpsManifest): string[] {
         continue;
       }
       if (!Number.isInteger(u.count) || u.count < 1) p.push(`${at}: ${u.kit} count ${u.count}`);
-      if (!opsKitEligible(e, packages, d, arena)) p.push(`${at}: ${u.kit} is not eligible here`);
+      if (!opsKitEligible(e, packages, d, arena, m.enemies))
+        p.push(`${at}: ${u.kit} is not eligible here`);
       defs.push([e, u.count]);
     }
     const n = (r: OpsRole) => defs.reduce((s, [e, c]) => s + (e.opsRole === r ? c : 0), 0);
@@ -114,6 +115,7 @@ export function opsValidate(m: OpsManifest): string[] {
     difficulty: m.difficulty,
     players: m.players,
     pool: m.pool,
+    enemies: m.enemies,
   });
   if (!again || opsCanonical(again) !== opsCanonical(m))
     p.push('not the same when generated again');

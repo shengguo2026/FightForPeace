@@ -5264,3 +5264,15 @@ Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop 
 14. **Lab:** in the Lab's *Operations* panel, **Start a Defeat operation · 1P / 2P** starts one with a fresh seed; **End this wave** ends the current wave at once (to see intermissions and the captain quickly).
 15. **Languages:** switch to 简体中文 and Deutsch: the wave box, intermission, caches, call-outs, guide lines and result are translated and nothing is cut off.
 16. **Earlier content unchanged:** Story stages, Curated Missions and the M41a board play as before; Safeguard's Start still says it opens in M41c.
+
+### M41b follow-up: the briefing shows the place and the troublemakers; enemies from every stage (Guo, 2026-12-30)
+
+Same commands as M41b (before it is merged, check out `claude/project-thread-n22af6`; after, `main`).
+
+1. Open `http://localhost:5173/?hublab=stage7` (or your own profile), Mission Hub → **Random Operations** → Defeat. The board has a new row **Enemies**: *From every cleared stage* (default) or *From this place's own stage*.
+2. Keep *From every cleared stage*, pick a hero, **Generate**. On the right the duty-room window is replaced by the **picture of the generated place** (the same backdrop you fight on), with its name and *Troublemakers in this operation* underneath: one still per enemy type, the **★ Operation Captain** first with an orange frame.
+3. The briefing's guide line now reads *Next: check the place and the troublemakers, then Start; Regenerate for another draw*, and a new line **Enemies** says which source was used.
+4. **Regenerate** a few times: the picture and the troublemakers change with each draw. Enemies from different stages appear together, including Stage 5's people in other places and other stages' troublemakers in Stage 5's storehouse and trade entrance.
+5. Back to the board, choose **From this place's own stage**, Generate: every troublemaker shown comes from the place's own stage (e.g. only Stage 6 enemies in the Stage 6 district). Some places may not be offered at low difficulties if their stage has too few kinds of enemies.
+6. **Start**: the place you fight on matches the picture, and the enemies are the ones shown.
+7. Switch to 简体中文 and Deutsch: the Enemies row, its two choices, the briefing line and the troublemakers heading are translated.

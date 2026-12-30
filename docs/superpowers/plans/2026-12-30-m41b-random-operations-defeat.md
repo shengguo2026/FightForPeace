@@ -49,6 +49,13 @@ Roadmap row M41b (expanded game modes spec §5.5 and §19.6: M41a frame and gene
 12. **Lab.** The *Operations* panel starts a Defeat operation (1P or 2P, every package, a fresh seed) and ends the
     current wave.
 
+13. **Playtest follow-up (Guo 2026-12-30).** The briefing shows the generated place (a picture of the backdrop the
+    arena draws, `tools/art/ops_previews.py` with `tools/art/ops_places.json`) and one still per troublemaker kind (the
+    captain first) instead of the duty-room window. The board's **Enemies** row: *From every cleared stage* (default;
+    Stage 5's past era now mixes with the others both ways, lifting the era half of RO-1 at Guo's request) or *From
+    this place's own stage*. The manifest records the choice (`enemies`); generator version 2 and manifest schema 2
+    (nothing is saved before M41d). A disguised troublemaker now counts toward the floor cap.
+
 ## Tests
 
 - `packages/sim/test/m41b.test.ts`: registry arenas, act sizes and floor caps, co-op, captain and withdrawal, caches and

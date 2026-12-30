@@ -6,6 +6,11 @@
  * names them (Attack, ◀ ▶), never a key (lesson AC3); nobody is hurt in any line.
  */
 export const M41B_EN = {
+  'ops.step.enemies': 'Enemies',
+  'ops.enemies.mixed': 'From every cleared stage',
+  'ops.enemies.local': "From this place's own stage",
+  'ops.brief.enemies': 'Enemies',
+  'ops.brief.units': 'Troublemakers in this operation',
   'ops.hud.act': 'Wave {n} of {of}',
   'ops.hud.left': '{n} left',
   'ops.hud.captain': 'Operation Captain',
@@ -64,6 +69,11 @@ export const M41B_EN = {
 } as const;
 
 export const M41B_ZH: Record<keyof typeof M41B_EN, string> = {
+  'ops.step.enemies': '敌人',
+  'ops.enemies.mixed': '来自所有已通关的关卡',
+  'ops.enemies.local': '只来自该场地所属的关卡',
+  'ops.brief.enemies': '敌人',
+  'ops.brief.units': '本次行动的捣乱者',
   'ops.hud.act': '第 {n} 波，共 {of} 波',
   'ops.hud.left': '还剩 {n}',
   'ops.hud.captain': '行动队长',
@@ -122,6 +132,11 @@ export const M41B_ZH: Record<keyof typeof M41B_EN, string> = {
 };
 
 export const M41B_DE: Record<keyof typeof M41B_EN, string> = {
+  'ops.step.enemies': 'Gegner',
+  'ops.enemies.mixed': 'Aus allen abgeschlossenen Stufen',
+  'ops.enemies.local': 'Nur aus der Stufe dieses Ortes',
+  'ops.brief.enemies': 'Gegner',
+  'ops.brief.units': 'Störer in diesem Einsatz',
   'ops.hud.act': 'Welle {n} von {of}',
   'ops.hud.left': 'noch {n}',
   'ops.hud.captain': 'Einsatzanführer',
