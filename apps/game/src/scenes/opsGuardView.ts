@@ -50,6 +50,9 @@ export function opsGuardSnapshot(world: World): OpsGuardSnapshot | null {
   return { view, transfer: opsTransfer(world), event: { ...world.ops!.event }, holds };
 }
 
+/** True while a Safeguard operation is drawn (the arena title names the objective from it). */
+export const guardShown = { on: false };
+
 /** The person sheets by target id (`ops-target.engineer` → `npc.ro-engineer.sheet.*`). */
 const personKey = (target: string) => `npc.ro-${target.replace(/^ops-target\./, '')}.sheet`;
 /** PROP-RO-FIELD cells: 0 post unlit, 1 lit, 2 case closed, 3 case open, 4 perimeter, 5 kit. */
@@ -76,6 +79,7 @@ export class OpsGuardView {
   }
 
   hide(): void {
+    guardShown.on = false;
     this.g.clear();
     this.words.begin();
     this.words.end();
@@ -110,6 +114,7 @@ export class OpsGuardView {
   }
 
   draw(s: OpsGuardSnapshot, bodies: readonly Fighter[], frame: number): void {
+    guardShown.on = true;
     const g = this.g;
     g.clear();
     this.words.begin();
@@ -160,12 +165,12 @@ export class OpsGuardView {
       const key = v.person ? 'ops.warn.person' : 'ops.warn.object';
       this.words.put(
         x,
-        top - 40,
+        top - 52,
         t(key as TextId, { target: name, n: Math.round(c.share / 10) }),
-        16,
+        26,
         blink ? '#ff9a7a' : '#ffd27a',
       );
-      this.words.put(x, top + 40, t('ops.warn.stop'), 14, '#ffd27a');
+      this.words.put(x, top + 52, t('ops.warn.stop'), 22, '#ffd27a');
     }
     // --- the target -----------------------------------------------------------------------------
     const since = frame - s.event.frame;
@@ -217,7 +222,7 @@ export class OpsGuardView {
         v.x,
         v.z - (def?.kind === 'person' ? 330 : 170),
         `${name} · ${t(`ops.band.${v.person ? 'person' : 'object'}.${Math.min(3, v.band)}` as TextId)}`,
-        15,
+        26,
         threatened ? '#ff9a7a' : '#f6ead6',
       );
     // --- the stabilization hold rings ------------------------------------------------------------

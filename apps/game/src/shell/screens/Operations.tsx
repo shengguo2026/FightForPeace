@@ -850,7 +850,7 @@ export function OpsResultsScreen({ shell }: { shell: Shell }) {
           {r.scenery.of > 0
             ? ` · ${t('ops.result.scenery', { a: r.scenery.intact, b: r.scenery.of })}`
             : ''}
-          {` · ${t('ops.result.caches', { n: r.caches.length })}`}
+          {g ? '' : ` · ${t('ops.result.caches', { n: r.caches.length })}`}
         </p>
         <Line
           label={t('ops.brief.heroes')}
