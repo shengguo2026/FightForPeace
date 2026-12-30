@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { CAMERA_MAX_STEP, followCamera } from '../../apps/game/src/scenes/cameraFollow';
+import {
+  CAMERA_MAX_STEP,
+  RIDE_MAX_STEP,
+  followCamera,
+  followRide,
+} from '../../apps/game/src/scenes/cameraFollow';
 
 describe('arena camera follow', () => {
   it('pans calmly when the view jumps (a co-op hero goes down)', () => {
@@ -37,5 +42,21 @@ describe('arena camera follow', () => {
   it('settles exactly on the target', () => {
     expect(followCamera(100, 101)).toBe(101);
     expect(followCamera(500, 500)).toBe(500);
+  });
+});
+
+describe('ride camera follow', () => {
+  it('follows ordinary riding exactly', () => {
+    let x = 0;
+    for (let f = 1; f <= 100; f++) {
+      x = followRide(x, f * 12, 1920);
+      expect(x).toBe(f * 12);
+    }
+  });
+
+  it('pans when a co-op rider leaves the road, and jumps for a new ride', () => {
+    expect(followRide(1000, 1500, 1920)).toBe(1000 + RIDE_MAX_STEP);
+    expect(followRide(9000, 200, 1920)).toBe(200);
+    expect(followRide(0, 5000, 1920)).toBe(5000);
   });
 });

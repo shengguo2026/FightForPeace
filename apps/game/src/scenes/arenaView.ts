@@ -427,6 +427,8 @@ export class ArenaView {
       this.s2area = stage2Area;
       if (stage2Area) this.ensureStage2(stage2Area);
       this.rebuild(arena, stageWidth);
+      // A new room starts where its view is; only moves inside one room are eased.
+      if (enc) this.camX = fxToPixels(enc.viewMin);
       this.key = key;
     }
     const cam = this.scene.cameras.main;

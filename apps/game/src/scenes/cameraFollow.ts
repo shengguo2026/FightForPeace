@@ -19,3 +19,17 @@ export function followCamera(current: number, target: number): number {
   const step = d * 0.2;
   return current + Math.max(-CAMERA_MAX_STEP, Math.min(CAMERA_MAX_STEP, step));
 }
+
+/**
+ * The ride camera (bike and horse pursuits). The simulation moves it forward with the riders
+ * (at most 12 px per frame), and it jumps ahead when a co-op rider leaves the road. Ordinary
+ * movement is followed exactly; a jump pans at `RIDE_MAX_STEP`. A move backwards or by more
+ * than a screen is a new ride or corridor, so the camera is placed there at once.
+ */
+export const RIDE_MAX_STEP = 24;
+
+export function followRide(current: number, target: number, screen: number): number {
+  const d = target - current;
+  if (d < 0 || d > screen) return target;
+  return current + Math.min(RIDE_MAX_STEP, d);
+}
