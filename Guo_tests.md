@@ -5155,3 +5155,12 @@ Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop 
 20. **Languages:** switch to 简体中文 and Deutsch and repeat steps 4, 11 to 14: briefing, choice, Campaign Completed, credits and report are translated and nothing is cut off.
 21. **Co-op:** one run in co-op (same PC or two PCs): both heroes share the report; *Continue alone* after a disconnect marks *Party changed*.
 22. **Earlier content unchanged:** Stages 1 to 7 and the M40 Lab rooms play as before.
+
+### M40f follow-up: no riverside ambience in Stage 8 (Guo, 2026-12-30)
+
+Same commands as M40f (before it is merged, check out `claude/project-thread-e7ewfm`; after, `main`).
+
+1. Open `http://localhost:5173/?hublab=stage7`, go back to the village and start Stage 8 (**Play → Solo → Story**).
+2. In the staging area at the start only the music plays; the riverside water and birds bed is gone.
+3. From the Forum doors on, the other Stage 8 beds (atrium, services, data spine, yard, Hub, command floor) still play under the music.
+4. Earlier stages keep their ambience.

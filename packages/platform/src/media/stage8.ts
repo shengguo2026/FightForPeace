@@ -560,7 +560,8 @@ export const STAGE8_CUE_NAMES: readonly { title: string; cue: string; state: str
 
 /** The seven coded ambience beds (spec §27.5), by link; M40b to M40e play them on the route. */
 export const STAGE8_AMBIENCE: Readonly<Record<string, string>> = {
-  staging: STAGE8_AMBIENCE_BEDS[0],
+  // Guo 2026-12-30 (M40f playtest): no riverside bed under the staging music; the staging
+  // link plays the score alone. The bed stays delivered (STAGE8_AMBIENCE_BEDS[0]) but unused.
   atrium: STAGE8_AMBIENCE_BEDS[1],
   services: STAGE8_AMBIENCE_BEDS[2],
   spine: STAGE8_AMBIENCE_BEDS[3],

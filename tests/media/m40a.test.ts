@@ -216,7 +216,10 @@ describe('M40a music and sound (decisions 7 and 8)', () => {
       'grab-warn',
     ])
       expect(warns).toContain(`sfx.peace.${w}`);
-    expect(new Set(Object.values(STAGE8_AMBIENCE))).toEqual(new Set(STAGE8_AMBIENCE_BEDS));
+    // Guo 2026-12-30: the riverside bed is no longer played in Stage 8.
+    expect(new Set(Object.values(STAGE8_AMBIENCE))).toEqual(
+      new Set(STAGE8_AMBIENCE_BEDS.filter((b) => b !== 'amb.stage8.riverside')),
+    );
     for (const s of Object.keys(STAGE8_STINGERS)) expect(en[`s8.caption.${s}`], s).toBeTruthy();
   });
 });
