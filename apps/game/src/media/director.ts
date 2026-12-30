@@ -48,7 +48,6 @@ import {
   REEDWATER_BEAT_LINES,
   ACADEMY_MENU_MUSIC,
   OPS_BOARD_MUSIC,
-  OPS_DUTY_ROOM,
   academyLessonMusic,
   type AcademyPhase,
 } from '@ffp/platform';
@@ -614,8 +613,6 @@ export function ambienceFor(c: MusicContext): string | null {
   if (activeCinematic.value || c.results) return null;
   const screen = c.screen === 'settings' ? c.settingsFrom : c.screen;
   if (screen === 'lab' && labAmbience.value) return labAmbience.value;
-  // M41a: the duty-room bed under the Random Operations board.
-  if (screen === 'operations') return OPS_DUTY_ROOM;
   if (screen !== 'game' && screen !== 'lab') return null;
   const area = stage2Area(c.world);
   if (area) return STAGE2_AMBIENCE[area] ?? null;

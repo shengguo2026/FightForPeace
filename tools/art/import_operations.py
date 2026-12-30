@@ -198,13 +198,20 @@ def import_f01(base: Path, assets: dict, missing: list[str]) -> None:
         after = frame_diff(looped)
         print(f"RO-F01 join: mean frame difference {before:.2f} before, {after:.2f} after")
         video = import_stage5_media.title_clip(looped, "ro-f01-loop")
+    # Guo (2026-12-30): its rain read as a river sound on the board, so the loop carries no sound.
+    mp4 = PUBLIC / video["mp4"]
+    silent = mp4.with_name("ro-f01-loop.silent.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-map", "0:v", "-c:v", "copy", "-an",
+                    "-movflags", "+faststart", str(silent)], check=True)
+    silent.replace(mp4)
+    video = {**video, "audio": False}
     assets["cine.operations.title-loop"] = prov(
         {"url": "media/cine/ro-f01-loop.mp4", "video": video},
         f"story/operations/{clip.name}",
         tool="Google Flow (Veo)",
         edits=(
             f"from {JOIN} s to the end with the last {JOIN} s cross-faded into the first {JOIN} s "
-            f"(video and sound; join difference {before:.1f} -> {after:.1f} of 255); 960 px H.264 CRF 30, AAC 96 kbit/s"
+            f"(video and sound; join difference {before:.1f} -> {after:.1f} of 255); 960 px H.264 CRF 30; audio track removed (Guo, 2026-12-30: no rain or water sound on the board)"
         ),
     )
     assets["story.operations.f01-start"] = prov(

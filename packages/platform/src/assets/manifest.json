@@ -6281,12 +6281,12 @@
         "ms": 7583,
         "w": 960,
         "h": 540,
-        "audio": true
+        "audio": false
       },
       "provenance": {
         "source": "story/operations/RO-F01-duty-room-dusk-title-loop-v1.mp4",
         "tool": "Google Flow (Veo)",
-        "edits": "from 0.5 s to the end with the last 0.5 s cross-faded into the first 0.5 s (video and sound; join difference 1.4 -> 1.0 of 255); 960 px H.264 CRF 30, AAC 96 kbit/s"
+        "edits": "from 0.5 s to the end with the last 0.5 s cross-faded into the first 0.5 s (video and sound; join difference 1.4 -> 1.0 of 255); 960 px H.264 CRF 30; audio track removed (Guo, 2026-12-30: no rain or water sound on the board)"
       }
     },
     "cine.reedwater.f01": {

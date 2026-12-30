@@ -55,12 +55,12 @@ describe('M41a pictures and the RO-F01 loop (decision 5)', () => {
       expect(existsSync(pub(assets[key]!.url)), key).toBe(true);
   });
 
-  test('RO-F01 is a seamless loop of about 7.6 s with its own sound', () => {
+  test('RO-F01 is a seamless loop of about 7.6 s, silent (Guo, 2026-12-30)', () => {
     const clip = assets[OPS_F01.clip]!;
     expect(existsSync(pub(clip.url))).toBe(true);
     expect(clip.video!.ms).toBeGreaterThan(7000);
     expect(clip.video!.ms).toBeLessThan(8200);
-    expect(clip.video!.audio).toBe(true);
+    expect(clip.video!.audio).toBe(false);
   });
 
   test('the Stage 8 title loop carries no sound (Guo, 2026-12-30: no river sound in Stage 8)', () => {

@@ -5196,7 +5196,7 @@ Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop 
 ### Test steps
 
 1. **Version:** the corner shows 0.41.0.
-2. **The board:** in the Mission Hub choose **Random Operations**, then the Defeat entry. The **Civil-Protection Duty Room** opens over the cork board, the RO-F01 duty-room loop plays in its window (with reduced motion or video off its still shows instead), *Operations Board* plays with rain on the window under it. The right side lists the cleared stages, combat spaces and enemy families.
+2. **The board:** in the Mission Hub choose **Random Operations**, then the Defeat entry. The **Civil-Protection Duty Room** opens over the cork board, the RO-F01 duty-room loop plays silently in its window (with reduced motion or video off its still shows instead), and only *Operations Board* plays. The right side lists the cleared stages, combat spaces and enemy families.
 3. **Guide line:** under the title it reads *Next: choose an objective, Defeat or Safeguard*. Pick **Defeat** (the card shows ● and a pin sound). If Player 1 has no hero yet the line asks for one.
 4. **Players:** switch to **Co-op on this device**: a **Player 2 profile** row appears (Guest or your other local profiles) and a **Hero, Player 2** row; the guide line asks for Player 2's hero. The two heroes can never be the same. Switch back to **Solo**.
 5. **Difficulty, loadout:** Easy to Ultimate, Standard or Open.
@@ -5217,5 +5217,5 @@ Same commands as M41a (before it is merged, check out `claude/project-thread-70m
 
 1. Open `http://localhost:5173/?hublab=all`, press Escape to reach the village: the Stage 8 title loop (the Forum atrium) plays without any water or river sound; *Mandate to Protect* plays instead.
 2. Choose **Mission Hub**: only the music plays, no water sound. Go back to the village and to **Play → Solo → Story**, pick Stage 8: its loop is silent too.
-3. In the Hub choose **Random Operations**: the duty-room board's rain (RO-F01 and its bed) is the only weather sound.
+3. In the Hub choose **Random Operations**: only *Operations Board* plays; the RO-F01 window and the board have no rain or water sound (the duty-room bed is in the Lab's *Operations* panel only).
 4. **Hero, Player 1** cycles through all ten heroes: Mountain, River, Wind, Fire, Lin Lan, Kael, Soren, Chen Yue, Young Sheng Guo and Liang Zhen, also with a fresh profile (`?hublab=stage2`). In co-op both seats offer all ten, never the same hero twice.

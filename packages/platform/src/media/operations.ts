@@ -28,7 +28,10 @@ export const OPS_ICONS = ['defeat', 'safeguard', 'saved', 'code', 'import', 'reg
 export type OpsIcon = (typeof OPS_ICONS)[number];
 export const opsIcon = (icon: OpsIcon): string => `ro-icon-${icon}`;
 
-/** The coded duty-room bed under the board (rain, radio hiss, the lamp hum). */
+/**
+ * The coded duty-room bed (rain, radio hiss, the lamp hum): in the Lab only since Guo's playtest
+ * (2026-12-30: no rain or water sound on the board, only the music).
+ */
 export const OPS_DUTY_ROOM = OPERATIONS_AMBIENCE_BEDS[0];
 
 // --- the score (RO-20, plan decision 6) ---------------------------------------------------------
