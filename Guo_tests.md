@@ -5292,3 +5292,14 @@ Before it is merged, check out `claude/project-thread-n22af6` (same commands as 
 9. Switch everything back to *This place's own* / *None*: no Extras line, and the operation is as before.
 10. Switch to 简体中文 and Deutsch: the three rows, their choices and the Extras line are translated.
 11. **Rider size (Guo's finding, 2026-12-30):** generate with *Mounted troublemakers* on until the strip shows a bike rider (*Bike Pursuer*, *Bike Interceptor* or *Harrier · mounted*) and play to that wave. The rider on the motorbike is now about the size of the same rider on foot and of the heroes, like the horse riders. The bikes in their own stages (Reedwater, Stage 4, Medicine Road) keep the size they had there.
+
+### Two-player camera no longer jumps when a hero goes down (Guo, 2026-12-30)
+
+Before it is merged, check out `claude/project-thread-ebczqs`; after, `main`.
+
+1. Open `http://localhost:5173/?hublab=stage7` (or your own profile), Mission Hub → **Random Operations** → Defeat, with **two players** on one PC (keyboard and a controller, or two controllers). Generate and Start.
+2. Walk the two heroes apart, one to each side of the screen.
+3. Let one hero be beaten (stop defending him). The camera now **pans smoothly** to the other hero over about a second; the standing hero no longer seems to be thrown to the middle of the screen.
+4. Finish the wave: at the intermission the beaten hero stands up, and the camera pans back to the middle of the two just as calmly.
+5. **Ordinary following unchanged:** in a wide Stage 7 or Stage 8 room (campaign or Lab), run and dash right with one hero: the room keeps moving with him past the middle of the picture, as fixed in M39c/M40b.
+6. While the camera pans, the orange off-screen warning arrows still sit at the screen edges.
