@@ -148,7 +148,10 @@ describe('M41a content tables (decision 1)', () => {
     for (const f of readdirSync(dir)) {
       const src = readFileSync(join(dir, f), 'utf8');
       expect(src, f).not.toMatch(/\bDate\b|performance\.|Math\.random|crypto/);
-      expect(src, f).not.toMatch(/from '\.\.\/(math\/rng|world)/);
+      // M41b: the runtime of an operation (defeat.ts, ledger.ts) runs in the world; the
+      // generator's own modules never read one.
+      if (['rng.ts', 'generate.ts', 'manifest.ts', 'validate.ts'].includes(f))
+        expect(src, f).not.toMatch(/from '\.\.\/(math\/rng|world)|from '\.\/(defeat|ledger)'/);
     }
   });
 });

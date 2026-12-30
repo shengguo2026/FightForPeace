@@ -463,18 +463,36 @@ function Briefing({
         testId="ops-brief-loadout"
       />
       <Line label={t('ops.brief.seed')} value={opsSeedText(m.seed)} testId="ops-brief-seed" />
-      <Button
-        label={t('ops.start')}
-        detail={t(m.objective === 'defeat' ? 'ops.start.defeat' : 'ops.start.safeguard')}
-        disabled
-        onPress={() => {}}
-        testId="ops-start"
-      />
+      {m.objective === 'defeat' ? (
+        // M41b: Defeat starts from the briefing with the board's heroes and loadout.
+        <Button
+          label={t('ops.start')}
+          onPress={() => {
+            audio.sfx('sfx.ops.briefing', 'ui');
+            opsBoardMusic.value = null;
+            shell.startOperation(
+              m,
+              form.heroes.filter((h): h is string => !!h),
+              form.loadout,
+            );
+          }}
+          testId="ops-start"
+          autofocus
+        />
+      ) : (
+        <Button
+          label={t('ops.start')}
+          detail={t('ops.start.safeguard')}
+          disabled
+          onPress={() => {}}
+          testId="ops-start"
+        />
+      )}
       <Button
         label={t('ops.regenerate')}
         onPress={() => generate(shell, pool, true)}
         testId="ops-regenerate"
-        autofocus
+        autofocus={m.objective !== 'defeat'}
       />
       <Button label={t('ops.backBoard')} onPress={backToBoard} testId="ops-back-board" />
     </div>
@@ -493,5 +511,105 @@ function Pool({ pool }: { pool: OperationPool }) {
       <div data-testid="ops-arenas">{t('m26.ops.arenas', { n: pool.arenas })}</div>
       <div data-testid="ops-enemies">{t('m26.ops.enemies', { n: pool.enemies.length })}</div>
     </div>
+  );
+}
+
+/**
+ * M41b: the result of a *Defeat* operation (spec §5.5.6, RO-16): *Field Secured* or *Regroup and
+ * Retry*, the Operations Ledger's four lines and rank (none on a failure or a Cheat-Assisted
+ * run), the record's facts, and Play again or Back to the board. Saving, codes, the archive and
+ * rewards come in M41d.
+ */
+export function OpsResultsScreen({ shell }: { shell: Shell }) {
+  void locale.value;
+  const r = shell.opsResult.value;
+  useNav(() => shell.leaveOperation());
+  if (!r) return null;
+  const ok = r.outcome === 'cleared';
+  const cats = Object.fromEntries(r.ledger.lines.map((l) => [l.id, l]));
+  const value = (id: string): string => {
+    switch (id) {
+      case 'objective':
+        return t('ops.result.value.objective', { n: r.clean });
+      case 'combat':
+        return t('ops.result.value.combat', { n: Math.max(0, 100 - r.lostPercent) });
+      case 'efficiency':
+        return t('ops.result.value.efficiency', { n: r.activeSeconds });
+      default:
+        return difficultyName(r.manifest.difficulty);
+    }
+  };
+  return (
+    <Screen bg={ART(OPS_BOARD_BG)} align="start" testId="ops-results">
+      <Panel
+        style={{
+          border: '2px solid #ff9f4a',
+          background: 'rgba(36,24,12,0.92)',
+          width: '760px',
+          maxHeight: '90vh',
+          overflow: 'auto',
+        }}
+      >
+        <div class="ffp-hint">
+          {t('ops.objective.defeat')} · {opsArenaName(r.manifest.arena)}
+        </div>
+        <h1 class="ffp-title" data-testid="ops-result-title" data-outcome={r.outcome}>
+          {t(ok ? 'ops.result.title.cleared' : 'ops.result.title.failed')}
+        </h1>
+        <p>{t(ok ? 'ops.result.cleared' : 'ops.result.failed')}</p>
+        <h2>
+          {t('ops.result.ledger')} ·{' '}
+          <span data-testid="ops-result-rank" data-rank={r.ledger.overall}>
+            {r.ledger.overall === '-'
+              ? t('ops.result.noRank')
+              : t('ops.result.rank', { rank: r.ledger.overall })}
+          </span>
+          {ok && r.ledger.overall !== '-' ? (
+            <span data-testid="ops-result-points">
+              {' '}
+              · {t('ops.result.points', { n: r.ledger.points })}
+            </span>
+          ) : null}
+        </h2>
+        {r.cheat ? <p class="ffp-hint">{t('ops.result.cheat')}</p> : null}
+        {(['objective', 'combat', 'efficiency', 'difficulty'] as const).map((id) => (
+          <div style={{ display: 'flex', gap: '12px' }} data-testid={`ops-result-${id}`}>
+            <span class="ffp-hint" style={{ width: '9em', flex: 'none' }}>
+              {t(`ops.result.line.${id}` as TextId)}
+            </span>
+            <span style={{ flex: 1 }}>{value(id)}</span>
+            <b>{ok ? `${cats[id]?.points ?? 0} / ${cats[id]?.weight ?? 0}` : '—'}</b>
+          </div>
+        ))}
+        <p class="ffp-hint" data-testid="ops-result-facts">
+          {t('ops.result.facts', { a: r.defeated, b: r.surrendered, c: r.withdrawn })}
+          {r.scenery.of > 0
+            ? ` · ${t('ops.result.scenery', { a: r.scenery.intact, b: r.scenery.of })}`
+            : ''}
+          {` · ${t('ops.result.caches', { n: r.caches.length })}`}
+        </p>
+        <Line
+          label={t('ops.brief.heroes')}
+          value={r.heroes.map(heroName).join(' + ')}
+          testId="ops-result-heroes"
+        />
+        <Line
+          label={t('ops.brief.seed')}
+          value={opsSeedText(r.manifest.seed)}
+          testId="ops-result-seed"
+        />
+        <Button
+          label={t('ops.result.again')}
+          onPress={() => shell.operationAgain()}
+          testId="ops-result-again"
+          autofocus
+        />
+        <Button
+          label={t('ops.result.board')}
+          onPress={() => shell.leaveOperation()}
+          testId="ops-result-board"
+        />
+      </Panel>
+    </Screen>
   );
 }

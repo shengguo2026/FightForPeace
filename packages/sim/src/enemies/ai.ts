@@ -623,7 +623,8 @@ function stepFlee(world: World, f: Fighter, prof: EnemyProfile): void {
   // in depth (away from its centre) instead of pushing into it. Reedwater only (its M33
   // state): the earlier stages' runs and golden replays stay as recorded.
   const ahead = { x: f.x + f.vx * 6, z: f.z, hw: BODY_HALF_W, hd: BODY_HALF_D };
-  const s = world.m33 ? solidAt(world, ahead, f.y) : null;
+  // M41b: and a Random Operations run (its registry arenas keep their sources' crates).
+  const s = world.m33 || world.ops ? solidAt(world, ahead, f.y) : null;
   if (s) {
     const sz: Axis = f.z >= s.z ? 1 : -1;
     const room = sz === 1 ? world.bounds.maxZ - (s.z + s.hd) : s.z - s.hd - world.bounds.minZ;

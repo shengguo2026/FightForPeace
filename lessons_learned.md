@@ -1642,3 +1642,8 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M41a):** the four operations files were approved at −14.5 LUFS with true peaks up to +0.8 dBTP. Lowering them to −16 LUFS alone still left peaks near −0.7 dBTP, and MP3 encoding adds overshoot.
 - **Rule:** a score build limits every output (look-ahead limiter at −1.5 dBFS before the encoder), then measures each written file and fails above −1 dBTP (`tools/audio/build_operations_score.py`).
+
+### BA3 · A wave ends only when every body can still leave or settle
+
+- **What happened (M41b):** the first *Defeat* bot runs stalled in an act: troublemakers knocked down while fleeing or surrendering stayed on the floor as "standing", and fleeing ones ran into crates and never left the field, so the act never ended.
+- **Rule:** an act-based runner settles knocked-down Flee and Surrender bodies as defeated, fleeing bodies step around scenery (`solidAt` in `stepFlee`, as Reedwater), and a body still fleeing after a hold limit counts as gone; every milestone with waves runs a bot through each category with a stall detector.

@@ -57,6 +57,7 @@ import {
   ChannelPhase,
   CORRIDORS,
   MoveState,
+  OpsPhase,
   ROOMS,
   RunPhase,
   STAGES,
@@ -283,6 +284,25 @@ export const screenMusic = signal<{ cue: string; state: string } | null>(null);
  * M41a: the Random Operations board's own state of *Operations Board* after Generate
  * (*Operation Assembled* or *Safeguard Assigned*); the board loop when null.
  */
+const OPS_SECURED_MUSIC = { cue: 'mus.ops.secured', state: 'field-secured' } as const;
+const OPS_ACT_STATES = [
+  'first-contact',
+  'first-contact',
+  'pressure-rising',
+  'breakpoint',
+  'final-wave',
+];
+
+/** M41b: *Waves of Resolve* by act (plan decision 10); *Field Secured* once the last act ends. */
+export function opsDefeatMusic(world: World): { cue: string; state: string } {
+  const s = world.ops!;
+  if (s.phase === OpsPhase.Done) return OPS_SECURED_MUSIC;
+  if (s.phase === OpsPhase.Intermission || s.phase === OpsPhase.Countdown)
+    return { cue: 'mus.ops.waves', state: 'intermission' };
+  const act = s.phase === OpsPhase.Before ? 0 : s.act;
+  return { cue: 'mus.ops.waves', state: OPS_ACT_STATES[Math.min(act, 4)]! };
+}
+
 export const opsBoardMusic = signal<{ cue: string; state: string } | null>(null);
 
 /** M32c: true while the village title loop plays with its own sound (F01). */
@@ -302,6 +322,9 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (screen === 'practice') return academyLessonMusic('practice');
   // M41a: the Random Operations board and its briefing play *Operations Board*.
   if (screen === 'operations') return opsBoardMusic.value ?? OPS_BOARD_MUSIC;
+  // M41b: the result plays *Field Secured* after a cleared operation, the board loop otherwise.
+  if (screen === 'opsResults')
+    return c.world.ops?.phase === OpsPhase.Done ? OPS_SECURED_MUSIC : OPS_BOARD_MUSIC;
   // M21: the Museum's Music page plays the chosen cue and state.
   if (screen === 'museum' && museumListen.value) return museumListen.value;
   // M32c: the F01 title loop carries its own approved sound, so the title music rests while
@@ -336,6 +359,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   )
     return RB_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
+  // M41b: a Defeat operation plays *Waves of Resolve* by act, its intermission bed between.
+  if (c.world.ops) return opsDefeatMusic(c.world);
   const run = c.world.run;
   // M40e: Rhea's fight in the Lab plays *Vector Command* by phase, then her custody.
   if (!run) return rheaMusic(c.world);

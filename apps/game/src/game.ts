@@ -1,3 +1,4 @@
+import { setOpsArt } from './scenes/artPlan';
 import {
   type FacingMode,
   type SharedState,
@@ -116,6 +117,7 @@ import {
   custodyRecord,
   type GuideNext,
   stageGuide,
+  opsGuide,
   S8_REVIEWS,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
@@ -195,6 +197,8 @@ export interface RenderSnapshot {
   exitOpen: boolean;
   /** Playtest M40d: the Stages 1 to 6 next-step guide (or null; Stage 7 and 8 have their own). */
   guide: GuideNext | null;
+  /** M41b: the Operation Captain's body id while he stands (0: none). */
+  opsCaptain: number;
   /** M17 mounted pursuit (or null). */
   pursuit: Pursuit | null;
   /** M18 greenhouse room (or null) and each standing hero's Interact prompt there. */
@@ -417,6 +421,7 @@ export class GameSession {
       | 'bikes'
       | 'escorts'
       | 'yardDenied'
+      | 'operation'
     > = {},
     seed = this.seed,
   ): void {
@@ -460,6 +465,8 @@ export class GameSession {
         const id = h === undefined ? undefined : HEROES[h]?.id;
         if (id && heroOf(this.world, slot)) setHero(this.world, slot, id);
       });
+    // M41b: an operation's art comes from its manifest (artPlan.ts).
+    setOpsArt(this.world.ops?.manifest ?? null);
     this.previous = cloneFighters(this.world.bodies);
     this.generation += 1;
   }
@@ -809,7 +816,9 @@ export class GameSession {
       coop: this.world.coop,
       run: this.world.run,
       exitOpen: this.world.run ? exitOpen(this.world) : false,
-      guide: stageGuide(this.world),
+      // M41b: a Random Operations run has its own guide line (lesson AZ5b).
+      guide: stageGuide(this.world) ?? opsGuide(this.world),
+      opsCaptain: this.world.ops && !this.world.ops.captainDown ? this.world.ops.captain : 0,
       pursuit: this.world.pursuit,
       greenhouse: this.world.greenhouse,
       greenhouseHints: this.world.greenhouse
@@ -1143,7 +1152,7 @@ export class GameSession {
     difficulty: string,
     beat: number,
     heroes: readonly string[],
-    extra: Pick<WorldOptions, 'loadouts' | 'cheats' | 'aids' | 'remix'> = {},
+    extra: Pick<WorldOptions, 'loadouts' | 'cheats' | 'aids' | 'remix' | 'operation'> = {},
     seed = this.seed,
   ): void {
     // One hero per player, never the same one twice: a solo start gives the seat a partner

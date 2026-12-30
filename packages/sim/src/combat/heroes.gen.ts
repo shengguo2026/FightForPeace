@@ -180355,6 +180355,998 @@ export const ARENA_DATA: readonly ArenaDef[] = [
     "scenery": null,
     "objectives": null,
     "grade": null
+  },
+  {
+    "id": "ops-arena.stage1.canal",
+    "name": "Operation · stage1.canal",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 1680,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage1.courtyard",
+    "name": "Operation · stage1.courtyard",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage2.yard",
+    "name": "Operation · stage2.yard",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2400,
+    "heroX": 1200,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage2.crops",
+    "name": "Operation · stage2.crops",
+    "area": "mill",
+    "backdrop": "layers",
+    "width": 2400,
+    "heroX": 1200,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage3.qinglan",
+    "name": "Operation · stage3.qinglan",
+    "area": "qinglan",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1600,
+          "z": 650,
+          "hw": 60,
+          "hd": 30,
+          "h": 200,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "timber"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2200,
+          "z": 975,
+          "hw": 60,
+          "hd": 30,
+          "h": 200,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "timber"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage3.quarry",
+    "name": "Operation · stage3.quarry",
+    "area": "quarry",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 1680,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "quarry-hammer",
+          "x": 800,
+          "z": 780
+        }
+      ],
+      "surfaces": [
+        {
+          "x": 3200,
+          "z": 660,
+          "hw": 30,
+          "hd": 50,
+          "h": 240
+        }
+      ],
+      "breakables": [
+        {
+          "x": 1900,
+          "z": 650,
+          "hw": 70,
+          "hd": 30,
+          "h": 280,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "scaffold"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2600,
+          "z": 975,
+          "hw": 40,
+          "hd": 30,
+          "h": 70,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "stone"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.storm.runoff",
+    "name": "Operation · storm.runoff",
+    "area": "runoff",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.reedwater.market",
+    "name": "Operation · reedwater.market",
+    "area": "canal",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "mooring-hook",
+          "x": 700,
+          "z": 780
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 760,
+          "z": 940
+        },
+        {
+          "weapon": "restraint-baton",
+          "x": 820,
+          "z": 860,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2300,
+          "z": 680,
+          "hw": 50,
+          "hd": 24,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1700,
+          "z": 660,
+          "hw": 90,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1,
+          "name": "tea-stall"
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage4.traderoad",
+    "name": "Operation · stage4.traderoad",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 800,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 1500,
+          "z": 700,
+          "hw": 60,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 1500,
+          "z": 920,
+          "hw": 60,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2300,
+          "z": 660,
+          "hw": 70,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "guardrail"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2500,
+          "z": 960,
+          "hw": 40,
+          "hd": 30,
+          "h": 80,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage4.transferyard",
+    "name": "Operation · stage4.transferyard",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "road-baton",
+          "x": 700,
+          "z": 760
+        },
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 920
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2000,
+          "z": 680,
+          "hw": 60,
+          "hd": 24,
+          "h": 150,
+          "thresholds": [
+            50,
+            100,
+            150
+          ],
+          "fragment": "",
+          "tags": [
+            "barrier"
+          ],
+          "property": 0,
+          "cluster": 0
+        },
+        {
+          "x": 2400,
+          "z": 940,
+          "hw": 40,
+          "hd": 30,
+          "h": 80,
+          "thresholds": [
+            30,
+            60,
+            90
+          ],
+          "fragment": "",
+          "tags": [
+            "crate"
+          ],
+          "property": 0,
+          "cluster": 0
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage5.storehouse",
+    "name": "Operation · stage5.storehouse",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "village-staff",
+          "x": 700,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2500,
+          "z": 680,
+          "hw": 110,
+          "hd": 30,
+          "h": 190,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage5.tradeentrance",
+    "name": "Operation · stage5.tradeentrance",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "work-axe",
+          "x": 700,
+          "z": 760
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2300,
+          "z": 680,
+          "hw": 90,
+          "hd": 30,
+          "h": 220,
+          "thresholds": [
+            80,
+            160,
+            240
+          ],
+          "fragment": "",
+          "tags": [
+            "gate"
+          ],
+          "property": 1,
+          "cluster": 1,
+          "name": "old-gate"
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.medicineroad.clinic",
+    "name": "Operation · medicineroad.clinic",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 2880,
+    "heroX": 1440,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "tire-iron",
+          "x": 760,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2750,
+          "z": 690,
+          "hw": 60,
+          "hd": 30,
+          "h": 150,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "mr-clinic-3"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage6.district",
+    "name": "Operation · stage6.district",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 1680,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2700,
+          "z": 690,
+          "hw": 40,
+          "hd": 20,
+          "h": 110,
+          "thresholds": [
+            400,
+            800,
+            1200
+          ],
+          "fragment": "",
+          "tags": [
+            "s6-district-4"
+          ],
+          "property": 1,
+          "cluster": 0,
+          "unbreakable": true
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage6.robotbay",
+    "name": "Operation · stage6.robotbay",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 1680,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.vanishingsurvey.depot",
+    "name": "Operation · vanishingsurvey.depot",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3200,
+    "heroX": 1600,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.roadbetween.camp",
+    "name": "Operation · roadbetween.camp",
+    "area": "switchback",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 1680,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 400,
+          "z": 700,
+          "hw": 70,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage7.forward",
+    "name": "Operation · stage7.forward",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3360,
+    "heroX": 1680,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage7.forum",
+    "name": "Operation · stage7.forum",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 1800,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3300,
+          "z": 690,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s7-forum-3"
+          ],
+          "property": 1,
+          "cluster": 3
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage8.atrium",
+    "name": "Operation · stage8.atrium",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 1800,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "six-round-sidearm",
+          "x": 2200,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 700,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-atrium-5"
+          ],
+          "property": 1,
+          "cluster": 1
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "ops-arena.stage8.yard",
+    "name": "Operation · stage8.yard",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3600,
+    "heroX": 1800,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "compact-auto",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 960,
+          "hw": 60,
+          "hd": 18,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breaka-3"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 3300,
+          "z": 940,
+          "hw": 60,
+          "hd": 18,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breakb-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": []
+    },
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -212089,6 +213081,39 @@ export const OPERATIONS_DATA: OperationsDef | null = {
         23,
         20
       ]
+    }
+  },
+  "defeat": {
+    "firstAct": 90,
+    "intermission": 1200,
+    "countdown": 90,
+    "cacheAfter": [
+      2,
+      4
+    ],
+    "reviveAt": 35,
+    "entryGap": 40,
+    "coopFloor": 1,
+    "ledger": {
+      "weights": {
+        "objective": 45,
+        "combat": 25,
+        "efficiency": 20,
+        "difficulty": 10
+      },
+      "perAct": 6,
+      "scenery": 15,
+      "ranks": [
+        90,
+        75,
+        60
+      ],
+      "efficiency": [
+        100,
+        125,
+        150
+      ],
+      "combatLoss": 250
     }
   }
 };

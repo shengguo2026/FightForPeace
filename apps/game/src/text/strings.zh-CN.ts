@@ -52,6 +52,7 @@ import { M40D_ZH } from './strings.m40d';
 import { M40E_ZH } from './strings.m40e';
 import { M40F_STAGE_ZH, M40F_ZH } from './strings.m40f';
 import { M41_ZH } from './strings.m41';
+import { M41B_ZH } from './strings.m41b';
 import { M39C_ZH } from './strings.m39c';
 import { M39D_ZH } from './strings.m39d';
 import { M35_ZH } from './strings.m35';
@@ -706,6 +707,7 @@ export const ZH_CN: Catalog = {
   ...M40F_ZH,
   ...M40F_STAGE_ZH,
   ...M41_ZH,
+  ...M41B_ZH,
   ...M39C_ZH,
   ...M39D_ZH,
   ...LOADING_ZH,

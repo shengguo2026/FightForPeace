@@ -141,6 +141,40 @@ export const OperationsSchema = T.Object(
       },
       { additionalProperties: false },
     ),
+    defeat: T.Object(
+      {
+        firstAct: T.Integer({ minimum: 0, maximum: 600 }),
+        intermission: T.Integer({ minimum: 120, maximum: 3600 }),
+        countdown: T.Integer({ minimum: 0, maximum: 300 }),
+        cacheAfter: T.Array(T.Integer({ minimum: 1, maximum: 4 })),
+        reviveAt: T.Integer({ minimum: 1, maximum: 100 }),
+        entryGap: T.Integer({ minimum: 1, maximum: 300 }),
+        coopFloor: T.Integer({ minimum: 0, maximum: 2 }),
+        ledger: T.Object(
+          {
+            weights: T.Object(
+              {
+                objective: T.Integer(),
+                combat: T.Integer(),
+                efficiency: T.Integer(),
+                difficulty: T.Integer(),
+              },
+              { additionalProperties: false },
+            ),
+            perAct: T.Integer({ minimum: 1 }),
+            scenery: T.Integer({ minimum: 0 }),
+            ranks: T.Array(T.Integer({ minimum: 1, maximum: 100 }), { minItems: 3, maxItems: 3 }),
+            efficiency: T.Array(T.Integer({ minimum: 50, maximum: 400 }), {
+              minItems: 3,
+              maxItems: 3,
+            }),
+            combatLoss: T.Integer({ minimum: 50, maximum: 1000 }),
+          },
+          { additionalProperties: false },
+        ),
+      },
+      { additionalProperties: false },
+    ),
   },
   { additionalProperties: false },
 );
@@ -294,6 +328,15 @@ export function loadOperations(
     if (!ctx.weapons.includes(w)) problems.push(`${file}: weapons: unknown weapon "${w}"`);
   if (d.caches.map((c) => c.id).join(',') !== 'ops-cache.life,ops-cache.defense,ops-cache.momentum')
     problems.push(`${file}: caches: life, defense, momentum (RO-5)`);
+  // M41b: the Defeat ledger adds up to 100, its objective part to its weight (RO-16).
+  const L = d.defeat.ledger;
+  const w = L.weights;
+  if (w.objective + w.combat + w.efficiency + w.difficulty !== 100)
+    problems.push(`${file}: defeat.ledger: the weights add up to 100`);
+  if (L.perAct * 5 + L.scenery !== w.objective)
+    problems.push(`${file}: defeat.ledger: five acts and the scenery make the objective weight`);
+  if (d.defeat.cacheAfter.join(',') !== '2,4')
+    problems.push(`${file}: defeat.cacheAfter: the caches come after acts 2 and 4 (RO-5)`);
   if (problems.length > 0) throw new Error(problems.join('\n'));
   return {
     packages: d.packages.map((p) => ({ ...p, era: p.era ?? 'modern' })),
@@ -303,5 +346,64 @@ export function loadOperations(
     weapons: d.weapons,
     caches: d.caches,
     budgets: d.budgets,
+    defeat: d.defeat,
   };
+}
+
+/** The compiled arena fields the registry arenas copy from their source. */
+interface SourceArena {
+  id: string;
+  area: string;
+  backdrop: string;
+  width: number;
+  scenery: {
+    items: readonly { weapon: string; x: number }[];
+    surfaces: readonly { x: number }[];
+    breakables: readonly { x: number }[];
+  } | null;
+}
+
+/**
+ * M41b (review 36 reading c, M41b plan decision 1): one registry arena per operation profile,
+ * `ops-arena.*`, with the profile's width and its source arena's place, floor, breakables and
+ * protected scenery, and no waves, devices, hazards, movers, platforms, stations, objectives or
+ * story parts (RO-1: no scripted hazard, no moving platform). Weapons are the source's that an
+ * operation may drop (RO-12). The hero starts at the target node, the middle of the floor. Marked
+ * `stage` so the Lab's arena list leaves them out (an operation starts from its manifest).
+ */
+export function opsRegistryArenas(operations: unknown, arenas: readonly unknown[]): unknown[] {
+  const ops = operations as {
+    arenas: { id: string; source: string; width: number; target: { x: number } }[];
+    weapons: string[];
+  };
+  return ops.arenas.map((o) => {
+    const src = (arenas as SourceArena[]).find((a) => a.id === o.source)!;
+    const inside = <T extends { x: number }>(list: readonly T[] | undefined): T[] =>
+      (list ?? []).filter((x) => x.x > 0 && x.x < o.width);
+    return {
+      id: o.id,
+      name: `Operation · ${o.id.replace(/^ops-arena\./, '')}`,
+      area: src.area,
+      backdrop: src.backdrop,
+      width: o.width,
+      heroX: o.target.x,
+      minDifficulty: 0,
+      layout: '',
+      weaponSpot: null,
+      devices: [],
+      surge: null,
+      waves: [],
+      substitutions: [],
+      reserve: [],
+      stage: true,
+      scenery: {
+        items: inside(src.scenery?.items).filter((i) => ops.weapons.includes(i.weapon)),
+        surfaces: inside(src.scenery?.surfaces),
+        breakables: inside(src.scenery?.breakables),
+        hazards: [],
+      },
+      objectives: null,
+      grade: null,
+    };
+  });
 }

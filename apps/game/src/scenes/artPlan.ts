@@ -6,7 +6,9 @@ import {
   ROOMS,
   STAGES,
   mountOf,
+  opsArena,
   type Encounter,
+  type OpsManifest,
 } from '@ffp/sim';
 import {
   REEDWATER_ROOM_AREA,
@@ -52,6 +54,21 @@ export interface PlanInput {
   heroes: readonly string[];
   /** M35a: the practice place (the training yard brings its layers, Master Liang, the partner). */
   place?: 'yard' | 'mill' | null;
+}
+
+/**
+ * M41b: the Random Operations manifest being played (set when a world starts): an operation's
+ * registry arena (`ops-arena.<x>`) has no waves of its own, so its enemy art comes from the
+ * manifest's kits, its backdrop and room art from the arena it was drawn from (`source`), and
+ * the heroes' outfit from the package (lesson M1: only what the run draws loads).
+ */
+let opsManifest: OpsManifest | null = null;
+export function setOpsArt(m: OpsManifest | null): void {
+  opsManifest = m;
+}
+/** The arena id whose art an arena draws (an operation's registry arena: its source). */
+function artId(id: string): string {
+  return id.startsWith('ops-arena.') ? (opsArena(id)?.source ?? id) : id;
 }
 
 /** M35a: the training yard's backdrop area (`bg.academy.yard.*`). */
@@ -170,30 +187,28 @@ export function rosterFamilies(arena: number): string[] {
   // Variants share their base kit's art, so the base ids cover every difficulty.
   const ids = new Set<string>(def.substitutions.map((s) => s.to));
   for (const w of def.waves) for (const e of w.enemies) ids.add(e.kit);
+  if (opsManifest && opsManifest.arena === def.id)
+    for (const a of opsManifest.acts) for (const u of a.units) ids.add(u.kit);
   const families = new Set<string>();
   for (const id of ids) {
     const kit = ENEMIES.find((k) => k.id === id);
     const art = enemyArt(id, kit?.art);
     families.add(`enemy.${art}`);
   }
+  const id = artId(def.id);
   // M33a: a Reedwater room brings its people and props (M33b: and the mission's rooms).
-  if (def.id.includes('m33') || def.id.startsWith('rw-') || def.id.startsWith('reedwater.'))
-    families.add('rw');
+  if (id.includes('m33') || id.startsWith('rw-') || id.startsWith('reedwater.')) families.add('rw');
   // M34b: a Medicine Road room brings its truck, people and props.
-  if (
-    def.id.startsWith('lab-m34') ||
-    def.id.startsWith('mr-') ||
-    def.id.startsWith('medicineroad.')
-  )
+  if (id.startsWith('lab-m34') || id.startsWith('mr-') || id.startsWith('medicineroad.'))
     families.add('mr');
   // M36b: a Stage 6 room brings the district's people, vehicles, props and the automatic.
-  if (def.id.startsWith('lab-m36') || def.id.startsWith('s6-') || def.id.startsWith('stage6.'))
+  if (id.startsWith('lab-m36') || id.startsWith('s6-') || id.startsWith('stage6.'))
     families.add('s6');
   // M39b: a Stage 7 room brings its people, Wenshou and props.
-  if (def.id.startsWith('lab-m39') || def.id.startsWith('s7-') || def.id.startsWith('stage7.'))
+  if (id.startsWith('lab-m39') || id.startsWith('s7-') || id.startsWith('stage7.'))
     families.add('s7');
   // M40b: a Stage 8 room brings its people and props, and Wenshou and Forum security (s7).
-  if (def.id.startsWith('lab-m40') || def.id.startsWith('s8-') || def.id.startsWith('stage8.')) {
+  if (id.startsWith('lab-m40') || id.startsWith('s8-') || id.startsWith('stage8.')) {
     families.add('s7');
     families.add('s8');
   }
@@ -243,7 +258,7 @@ export function stage2AreaOf(
       : corridor !== undefined
         ? CORRIDORS[corridor]?.id
         : encounter
-          ? ARENAS[encounter.arena]?.id
+          ? artId(ARENAS[encounter.arena]?.id ?? '')
           : undefined;
   if (!id) return null;
   if (STAGE2_ROOM_AREA[id]) return `stage2.${STAGE2_ROOM_AREA[id]}`;
@@ -297,6 +312,8 @@ export function stage3Outfit(encounter: Encounter | null, corridor?: number): bo
   }
   // M28: and every Stage 3 arena (the s3- encounters of the stage).
   const id = ARENAS[encounter?.arena ?? -1]?.id ?? '';
+  // M41b: an operation's heroes wear its package's outfit (the manifest says which).
+  if (id.startsWith('ops-arena.')) return opsManifest?.outfit === 's3';
   // M30: and every Storm over Qinglan arena (its hero sheets are drawn in that outfit).
   return (
     encounter !== null &&

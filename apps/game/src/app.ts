@@ -11,7 +11,20 @@ import {
   titleScreenFor,
   type AcademyPhase,
 } from '@ffp/platform';
-import { CORRIDORS, Cheat, ROOMS, HEROES, STAGES, equip, heroOf, stageResults } from '@ffp/sim';
+import {
+  CORRIDORS,
+  Cheat,
+  OPS_PACKAGES,
+  ROOMS,
+  HEROES,
+  STAGES,
+  equip,
+  heroOf,
+  opsGenerate,
+  opsLabEndAct,
+  opsSignature,
+  stageResults,
+} from '@ffp/sim';
 import { GameSession, MAX_STEPS_PER_FRAME } from './game';
 import { capabilities, perf } from './system/probe';
 import { EQUIP_TEXT } from './text/en';
@@ -43,6 +56,7 @@ import { installDebugHook } from './debug';
 import { Shell, applyUiScale } from './shell/shell';
 import { ShellRoot, menuPaused } from './shell/ShellRoot';
 import { refreshHud } from './shell/screens/Hud';
+import { OpsHud, refreshOps } from './ui/OperationsHud';
 import { injectShellStyles } from './shell/ui';
 import { PadNav, dispatchNav, keyNav } from './shell/nav';
 import { locale, setLocale } from './text/i18n';
@@ -195,6 +209,27 @@ export function startGame(): void {
       // Arena play needs the screen: the Defense panel closes (F8 opens it again).
       if (arena) lab.defenseOpen.value = false;
     },
+    // M41b: the Operations panel's Defeat operation (a fresh seed each time, every package).
+    opsDefeat: (players) => {
+      const difficulty = lab.arenaPick.value.difficulty;
+      const m = opsGenerate({
+        seed: Math.floor(Math.random() * 2 ** 32),
+        objective: 'defeat',
+        difficulty,
+        players,
+        pool: opsSignature(OPS_PACKAGES),
+      });
+      if (!m) return;
+      const own = [0, 1].map((slot) => HEROES[heroOf(session.world, slot)?.hero ?? -1]?.id);
+      const heroes = [own[0] ?? 'mountain', own[1] ?? 'river'].slice(0, players);
+      if (heroes[1] === heroes[0]) heroes[1] = heroes[0] === 'river' ? 'mountain' : 'river';
+      session.startArena(m.arena, difficulty, 0, {
+        heroes: heroes.slice(0, players),
+        operation: m,
+      });
+      lab.defenseOpen.value = false;
+    },
+    opsEndAct: () => opsLabEndAct(session.world),
     pickArena: (pick) => (lab.arenaPick.value = { ...lab.arenaPick.value, ...pick }),
     pickPursuit: (pick) => (lab.pursuitPick.value = { ...lab.pursuitPick.value, ...pick }),
     setQuality: (setting) => quality.set(setting),
@@ -243,6 +278,7 @@ export function startGame(): void {
       'div',
       null,
       h(StageHud, { state: lab }),
+      h(OpsHud, null),
       h(LabOverlay, { state: lab, actions }),
       h(PauseOverlay, { state: lab, menu: () => useShell }),
       h(ResultsOverlay, {
@@ -442,6 +478,7 @@ export function startGame(): void {
     refreshArena(session, lab);
     refreshCoop(session, lab);
     refreshStage(session, lab);
+    refreshOps(session);
     // M34a: the Lab opened directly runs the score only once its Medicine Road panel has
     // asked for music or a sequence (earlier Lab tests keep a silent mix).
     if (!useShell && (labListen.value || labAmbience.value || activeCinematic.value))
@@ -484,6 +521,7 @@ export function startGame(): void {
       refreshHud(session);
       shell.watchRun(lab.results.value ? stageResults(session.world) : null);
       if (shell.missionActive) shell.watchMission();
+      if (shell.opsActive) shell.watchOperation();
     }
     const held = heldKeys(session);
     if (held.join(' ') !== lab.heldKeys.value.join(' ')) lab.heldKeys.value = held;

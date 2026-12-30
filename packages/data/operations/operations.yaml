@@ -615,3 +615,34 @@ budgets:
     hard: [12, 17, 16]
     extreme: [14, 20, 18]
     ultimate: [16, 23, 20]
+
+# M41b · how a Defeat operation runs on the floor (review 35 RO-4, RO-5, RO-16; review 36 checks 6,
+# 7 and 11; M41b plan decisions 3 to 8). Frames at 60 per second.
+#   firstAct      frames from the start before act 1 enters
+#   intermission  the longest intermission; it ends sooner only when every hero is ready (§5.5.3)
+#   countdown     the short count after readiness, before the next act enters
+#   cacheAfter    the acts after which each active hero chooses one cache (RO-5: waves 2 and 4)
+#   reviveAt      a co-op hero down in an act stands up at the intermission with this share of
+#                 Health (no one is left out of the next act)
+#   entryGap      frames between two units entering the floor
+#   coopFloor     co-op: one more unit on the floor at once (§5.5.5: one more major action)
+#   ledger        the Defeat half of the 100-point Operations Ledger (RO-16): the weights, 6 points
+#                 per act ended with no hero incapacitated, 15 for protected scenery intact, the
+#                 ranks of the Curated Missions, the efficiency steps (percent of the arena's
+#                 target time for 100, 75 and 50 percent; slower is 25) and the Health lost (percent
+#                 of the team's full Health) at which Combat reaches 0
+defeat:
+  firstAct: 90
+  intermission: 1200
+  countdown: 90
+  cacheAfter: [2, 4]
+  reviveAt: 35
+  entryGap: 40
+  coopFloor: 1
+  ledger:
+    weights: { objective: 45, combat: 25, efficiency: 20, difficulty: 10 }
+    perAct: 6
+    scenery: 15
+    ranks: [90, 75, 60]
+    efficiency: [100, 125, 150]
+    combatLoss: 250

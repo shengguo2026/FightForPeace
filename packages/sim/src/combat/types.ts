@@ -3098,4 +3098,23 @@ export interface OperationsDef {
     defeat: Record<string, number[]>;
     safeguard: Record<string, number[]>;
   };
+  /** M41b: how a Defeat operation runs on the floor and its ledger (frames, percent). */
+  defeat: OpsDefeatDef;
+}
+export interface OpsDefeatDef {
+  firstAct: number;
+  intermission: number;
+  countdown: number;
+  cacheAfter: number[];
+  reviveAt: number;
+  entryGap: number;
+  coopFloor: number;
+  ledger: {
+    weights: { objective: number; combat: number; efficiency: number; difficulty: number };
+    perAct: number;
+    scenery: number;
+    ranks: number[];
+    efficiency: number[];
+    combatLoss: number;
+  };
 }

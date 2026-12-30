@@ -21,6 +21,7 @@ import { custodyPending, m33Hooks } from '../shared/m33state';
 import { custodyOwed } from '../combat/custody';
 import { m32Hooks } from '../shared/m32state';
 import { PassPhase } from '../shared/state';
+import { stepOps } from '../operations/defeat';
 
 m32Hooks.spawn = spawnEnemy;
 import { sweepBodies } from './ai';
@@ -244,6 +245,11 @@ export function stepEncounter(world: World): void {
   const heroes = world.bodies.filter((b) => b.team === 'hero');
   if (heroes.length > 0 && heroes.every((h) => h.ko && h.state === MoveState.Defeated)) {
     enc.result = Result.Defeated;
+    return;
+  }
+  // M41b: a Random Operations run enters its manifest's acts instead of authored waves.
+  if (world.ops) {
+    stepOps(world);
     return;
   }
   const arena = ARENAS[enc.arena]!;
