@@ -3017,3 +3017,85 @@ export interface VsRingDef {
     specialists: readonly { from: string; to: string; minDifficulty: string }[];
   }[];
 }
+
+// --- M41a Random Operations data (packages/data/operations/operations.yaml) ----------------
+
+export type OpsObjective = 'defeat' | 'safeguard';
+export type OpsRole = 'core' | 'complement' | 'specialist' | 'elite';
+export type OpsTag =
+  | 'village'
+  | 'river'
+  | 'mountain'
+  | 'road'
+  | 'market'
+  | 'industrial'
+  | 'civic'
+  | 'historical'
+  | 'indoor';
+export interface OpsNode {
+  x: number;
+  z: number;
+}
+export interface OpsPackageDef {
+  id: string;
+  /** `stage`: the Story stage's own completion; otherwise the Hub package whose clear admits it. */
+  clear: string;
+  outfit: 'base' | 's3';
+  era: 'modern' | 'historical';
+}
+export interface OpsArenaDef {
+  id: string;
+  origin: string;
+  source: string;
+  place: string;
+  width: number;
+  objectives: OpsObjective[];
+  players: number[];
+  spawn: { left: OpsNode[]; right: OpsNode[] };
+  extraction: { edge: 'left' | 'right'; x: number; z: number };
+  target: OpsNode;
+  camera: { min: number; max: number };
+  sizeLimit: number;
+  pressureCap: number;
+  tags: OpsTag[];
+  targetTime: number;
+}
+export interface OpsEnemyDef {
+  kit: string;
+  origin: string | null;
+  era: 'modern' | 'historical';
+  exclude: 'story' | 'mounted' | 'civilian' | 'lab' | 'special' | null;
+  /** Difficulty index of the lowest difficulty it may appear at. */
+  floor: number;
+  role: string | null;
+  opsRole: OpsRole | null;
+  objectiveAttacker: boolean;
+  bodyWidth: number;
+}
+export interface OpsTargetDef {
+  id: string;
+  kind: 'person' | 'object';
+  tags: OpsTag[];
+  art: string;
+  cell: number;
+}
+export interface OpsCacheDef {
+  id: string;
+  restores: 'health' | 'guard' | 'meter';
+  percent: number;
+}
+export interface OperationsDef {
+  packages: OpsPackageDef[];
+  arenas: OpsArenaDef[];
+  enemies: OpsEnemyDef[];
+  targets: OpsTargetDef[];
+  weapons: string[];
+  caches: OpsCacheDef[];
+  budgets: {
+    cost: Record<OpsRole, number>;
+    coop: number;
+    maxPerAct: number;
+    defeat: Record<string, number[]>;
+    safeguard: Record<string, number[]>;
+  };
+}

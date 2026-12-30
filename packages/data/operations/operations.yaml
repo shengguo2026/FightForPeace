@@ -1,0 +1,617 @@
+# M41 · Random Operations data (expanded game modes spec §5.5 and §19, review 35 RO-1 to RO-28,
+# review 36, M41a plan decision 1). Read only by the operations generator
+# (packages/sim/src/operations): it is compiled into OPERATIONS_DATA, its own export, so no table
+# of the deterministic-rules hash changes (review 36 reading a). Every number is a candidate that
+# M41b to M41d tune.
+#
+#   packages  the pool packages in their frozen bit order (the pool signature, RO-14). Append
+#             only: a bit never moves (lesson G1). `clear` is the Hub package whose clear admits
+#             it (a Story stage enters by its own completion); `outfit` is what the heroes wear in
+#             its arenas (RO-11); `era` is `historical` for Stage 5 (RO-1).
+#   arenas    the operation profiles `ops-arena.<package>.<place>` (RO-2, RO-26): `source` is the
+#             arena whose floor, breakables and protected scenery the M41b registry arena copies,
+#             `place` the backdrop (`bg.<place>.*`). Nodes are floor coordinates (z 640 to 980).
+#             `sizeLimit` is the widest body in px, `pressureCap` the most enemies on the floor at
+#             once, `targetTime` the Defeat efficiency reference in seconds (RO-16).
+#   enemies   one row per enemy file (review 36 reading a, RO-3): its origin package, its era
+#             (modern unless named), `exclude` with the reason a kit never enters (story: a boss,
+#             a named lieutenant or a named person; mounted; civilian; lab; special: a kit that
+#             only arrives with a story item or a pursuit), `floor` where its lowest authored
+#             difficulty is above Easy, and `opsRole` where the era's line troops are not
+#             `pressure` (the Stage 5 Torch Saboteurs). Otherwise `opsRole` and
+#             `objectiveAttacker` are derived from the kit's role in code.
+#   targets   the four people and four objects of Safeguard (RO-6, RO-7) with their context tags.
+#   caches    the three intermission caches of Defeat (RO-5): the share each restores.
+#   weapons   the weapon families an operation may drop (RO-12): only those every hero the pool
+#             can offer holds and walks with in the outfit of the arenas that carry them
+#             (tests/media/m41a.test.ts checks every hero). The Wooden Cudgel stays out: the
+#             village heroes have no cudgel sheets. Provisions are M41b's.
+#   budgets   threat cost per opsRole, the budget of each Defeat act and Safeguard phase per
+#             difficulty (solo; co-op multiplies by `coop`, §5.5.5: 35 to 45 % more), and the
+#             most units of one act as a multiple of the arena's pressure cap.
+packages:
+  - { id: stage1, clear: stage, outfit: base }
+  - { id: stage2, clear: stage, outfit: base }
+  - { id: stage3, clear: stage, outfit: s3 }
+  - { id: stage4, clear: stage, outfit: s3 }
+  - { id: stage5, clear: stage, outfit: s3, era: historical }
+  - { id: stage6, clear: stage, outfit: s3 }
+  - { id: stage7, clear: stage, outfit: s3 }
+  - { id: stage8, clear: stage, outfit: s3 }
+  - { id: storm, clear: curated.storm-over-qinglan, outfit: s3 }
+  - { id: reedwater, clear: curated.no-escape-at-reedwater, outfit: s3 }
+  - { id: medicineroad, clear: curated.medicine-road, outfit: s3 }
+  - { id: vanishingsurvey, clear: curated.vanishing-survey, outfit: s3 }
+  - { id: roadbetween, clear: chronicle.road-between, outfit: s3 }
+
+arenas:
+  - id: ops-arena.stage1.canal
+    origin: stage1
+    source: beat-canal
+    place: stage1.canal
+    width: 3360
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3240, z: 760 }, { x: 3200, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1680, z: 820 }
+    camera: { min: 0, max: 3360 }
+    sizeLimit: 96
+    pressureCap: 6
+    tags: [village, river]
+    targetTime: 720
+  - id: ops-arena.stage1.courtyard
+    origin: stage1
+    source: beat-courtyard
+    place: stage1.courtyard
+    width: 2880
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [village, civic]
+    targetTime: 720
+  - id: ops-arena.stage2.yard
+    origin: stage2
+    source: beat-loading-yard-waves
+    place: stage2.yard
+    width: 2400
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2280, z: 760 }, { x: 2240, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1200, z: 820 }
+    camera: { min: 0, max: 2400 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [industrial, road]
+    targetTime: 720
+  - id: ops-arena.stage2.crops
+    origin: stage2
+    source: s2-crop-channels-waves
+    place: stage2.crops
+    width: 2400
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2280, z: 760 }, { x: 2240, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1200, z: 820 }
+    camera: { min: 0, max: 2400 }
+    sizeLimit: 86
+    pressureCap: 5
+    tags: [industrial, indoor]
+    targetTime: 720
+  - id: ops-arena.stage3.qinglan
+    origin: stage3
+    source: s3-drying-racks
+    place: stage3.qinglan
+    width: 2880
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [mountain, village]
+    targetTime: 720
+  - id: ops-arena.stage3.quarry
+    origin: stage3
+    source: s3-hammer-line
+    place: stage3.quarry
+    width: 3360
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3240, z: 760 }, { x: 3200, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1680, z: 820 }
+    camera: { min: 0, max: 3360 }
+    sizeLimit: 96
+    pressureCap: 6
+    tags: [mountain, industrial]
+    targetTime: 720
+  - id: ops-arena.storm.runoff
+    origin: storm
+    source: sq-runoff
+    place: storm.runoff
+    width: 2880
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [mountain, river]
+    targetTime: 720
+  - id: ops-arena.reedwater.market
+    origin: reedwater
+    source: rw-market-toll-line
+    place: reedwater.market
+    width: 2880
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [river, market]
+    targetTime: 720
+  - id: ops-arena.stage4.traderoad
+    origin: stage4
+    source: s4-changling-barrier
+    place: stage4.traderoad
+    width: 2880
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [road]
+    targetTime: 720
+  - id: ops-arena.stage4.transferyard
+    origin: stage4
+    source: s4-seals-gate
+    place: stage4.transferyard
+    width: 2880
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [road, industrial]
+    targetTime: 720
+  - id: ops-arena.stage5.storehouse
+    origin: stage5
+    source: s5-storehouse-line
+    place: stage5.storehouse
+    width: 2880
+    objectives: [defeat]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [historical, village]
+    targetTime: 720
+  - id: ops-arena.stage5.tradeentrance
+    origin: stage5
+    source: s5-old-gate
+    place: stage5.tradeentrance
+    width: 2880
+    objectives: [defeat]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [historical, road]
+    targetTime: 720
+  - id: ops-arena.medicineroad.clinic
+    origin: medicineroad
+    source: mr-clinic-gate
+    place: medicineroad.clinic
+    width: 2880
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 2760, z: 760 }, { x: 2720, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1440, z: 820 }
+    camera: { min: 0, max: 2880 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [mountain, civic]
+    targetTime: 720
+  - id: ops-arena.stage6.district
+    origin: stage6
+    source: s6-district-walk
+    place: stage6.district
+    width: 3360
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3240, z: 760 }, { x: 3200, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1680, z: 820 }
+    camera: { min: 0, max: 3360 }
+    sizeLimit: 96
+    pressureCap: 6
+    tags: [civic, industrial]
+    targetTime: 720
+  - id: ops-arena.stage6.robotbay
+    origin: stage6
+    source: s6-service-gate
+    place: stage6.robotbay
+    width: 3360
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3240, z: 760 }, { x: 3200, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1680, z: 820 }
+    camera: { min: 0, max: 3360 }
+    sizeLimit: 86
+    pressureCap: 6
+    tags: [industrial, indoor]
+    targetTime: 720
+  - id: ops-arena.vanishingsurvey.depot
+    origin: vanishingsurvey
+    source: vs-depot
+    place: vanishing-survey.depot
+    width: 3200
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3080, z: 760 }, { x: 3040, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1600, z: 820 }
+    camera: { min: 0, max: 3200 }
+    sizeLimit: 96
+    pressureCap: 5
+    tags: [mountain, industrial]
+    targetTime: 720
+  - id: ops-arena.roadbetween.camp
+    origin: roadbetween
+    source: rb-fee-at-dawn
+    place: road-between.camp
+    width: 3360
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3240, z: 760 }, { x: 3200, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1680, z: 820 }
+    camera: { min: 0, max: 3360 }
+    sizeLimit: 96
+    pressureCap: 6
+    tags: [road, mountain]
+    targetTime: 720
+  - id: ops-arena.stage7.forward
+    origin: stage7
+    source: s7-forward-office
+    place: stage7.forward
+    width: 3360
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3240, z: 760 }, { x: 3200, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1680, z: 820 }
+    camera: { min: 0, max: 3360 }
+    sizeLimit: 86
+    pressureCap: 6
+    tags: [civic, indoor]
+    targetTime: 720
+  - id: ops-arena.stage7.forum
+    origin: stage7
+    source: s7-public-wing
+    place: stage7.forum
+    width: 3600
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3480, z: 760 }, { x: 3440, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1800, z: 820 }
+    camera: { min: 0, max: 3600 }
+    sizeLimit: 86
+    pressureCap: 6
+    tags: [civic, indoor, market]
+    targetTime: 720
+  - id: ops-arena.stage8.atrium
+    origin: stage8
+    source: s8-hold-the-public-atrium
+    place: stage8.atrium
+    width: 3600
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3480, z: 760 }, { x: 3440, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1800, z: 820 }
+    camera: { min: 0, max: 3600 }
+    sizeLimit: 86
+    pressureCap: 6
+    tags: [civic, indoor]
+    targetTime: 720
+  - id: ops-arena.stage8.yard
+    origin: stage8
+    source: s8-break-the-command-line
+    place: stage8.yard
+    width: 3600
+    objectives: [defeat, safeguard]
+    players: [1, 2]
+    spawn:
+      left: [{ x: 120, z: 760 }, { x: 160, z: 920 }]
+      right: [{ x: 3480, z: 760 }, { x: 3440, z: 920 }]
+    extraction: { edge: left, x: 240, z: 840 }
+    target: { x: 1800, z: 820 }
+    camera: { min: 0, max: 3600 }
+    sizeLimit: 96
+    pressureCap: 6
+    tags: [industrial, road]
+    targetTime: 720
+
+enemies:
+  - { kit: ambusher, origin: stage3 }
+  - { kit: batonint, origin: stage8 }
+  - { kit: bikecpt, origin: reedwater, exclude: story }
+  - { kit: bikeint, origin: reedwater, exclude: mounted }
+  - { kit: blocker, origin: stage4 }
+  - { kit: brandt, origin: stage6, exclude: story }
+  - { kit: brawler, origin: storm }
+  - { kit: breacher, origin: stage6, floor: ultimate }
+  - { kit: breaker, origin: storm }
+  - { kit: bruiser, origin: stage3 }
+  - { kit: caller, origin: storm }
+  - { kit: captain, origin: stage3, floor: ultimate }
+  - { kit: cargoctl, origin: reedwater }
+  - { kit: caserigger, origin: vanishingsurvey }
+  - { kit: casesnatch, origin: medicineroad }
+  - { kit: cassian, origin: reedwater, exclude: story }
+  - { kit: cbreaker, origin: stage4, floor: extreme }
+  - { kit: chenyue, origin: stage4, exclude: story }
+  - { kit: claimhand, origin: stage2 }
+  - { kit: cmdanchor, origin: stage8, floor: ultimate }
+  - { kit: cmdstriker, origin: stage8, floor: ultimate }
+  - { kit: cntrcpt, origin: stage7, floor: ultimate }
+  - { kit: commander, origin: stage1, exclude: story }
+  - { kit: courier, origin: stage6, exclude: story }
+  - { kit: cratelifter, origin: roadbetween }
+  - { kit: credcourier, origin: stage7, exclude: special }
+  - { kit: decoycarrier, origin: vanishingsurvey }
+  - { kit: disabler, origin: stage7 }
+  - { kit: enforcer, origin: stage1 }
+  - { kit: enforcer2, origin: stage2 }
+  - { kit: eqguard, origin: vanishingsurvey }
+  - { kit: eraser, origin: stage7, floor: extreme }
+  - { kit: escort, origin: stage7 }
+  - { kit: ferryfeint, origin: reedwater, floor: extreme }
+  - { kit: fieldcaptain, origin: stage5, era: historical, floor: ultimate }
+  - { kit: forger, origin: vanishingsurvey, floor: ultimate }
+  - { kit: formguard, origin: stage8 }
+  - { kit: gangdisp, origin: medicineroad, floor: ultimate }
+  - { kit: garran, origin: stage3, exclude: story }
+  - { kit: glassrunner, origin: stage2 }
+  - { kit: grabber, origin: stage7 }
+  - { kit: grappler, origin: stage4, floor: ultimate }
+  - { kit: guard, origin: stage5, era: historical }
+  - { kit: gunner, origin: stage6 }
+  - { kit: harrier, origin: medicineroad, exclude: mounted }
+  - { kit: hijacktech, origin: stage6 }
+  - { kit: hooklooter, origin: storm }
+  - { kit: hookrunner, origin: vanishingsurvey }
+  - { kit: interceptor, origin: stage4 }
+  - { kit: ivo, origin: vanishingsurvey, exclude: story }
+  - { kit: kael, origin: stage4, exclude: story }
+  - { kit: lockcpt, origin: reedwater, floor: ultimate }
+  - { kit: lookout, origin: stage1 }
+  - { kit: luojian, origin: medicineroad, exclude: story }
+  - { kit: m24-bystander, exclude: lab }
+  - { kit: m24-false-merchant, exclude: lab }
+  - { kit: m24-feinter, exclude: lab }
+  - { kit: m24-marshal, exclude: lab }
+  - { kit: m24-mounted-raider, exclude: lab }
+  - { kit: m24-rival, exclude: lab }
+  - { kit: m24-shield-escort, exclude: lab }
+  - { kit: mara, origin: storm, exclude: story }
+  - { kit: marauder, origin: stage2 }
+  - { kit: marek, origin: stage2, exclude: story }
+  - { kit: merchant, origin: stage5, era: historical }
+  - { kit: mr-denghao, origin: medicineroad, exclude: story }
+  - { kit: overseer, origin: stage1 }
+  - { kit: passtout, origin: roadbetween }
+  - { kit: pursuer, origin: stage4, exclude: mounted }
+  - { kit: qiao, origin: stage5, era: historical, exclude: story }
+  - { kit: raider, origin: stage3, exclude: mounted }
+  - { kit: raidrider, origin: stage5, era: historical, exclude: mounted }
+  - { kit: rainfeinter, origin: storm }
+  - { kit: rb-chen, origin: roadbetween, exclude: story }
+  - { kit: reaver, origin: stage2 }
+  - { kit: recruit, origin: stage1 }
+  - { kit: recspec, origin: stage6, floor: extreme }
+  - { kit: relaylt, origin: reedwater, exclude: story }
+  - { kit: renqiao, origin: roadbetween, exclude: story }
+  - { kit: restrainer, origin: stage4 }
+  - { kit: retshield, origin: stage6 }
+  - { kit: revgunner, origin: stage6 }
+  - { kit: rhea, origin: stage8, exclude: story }
+  - { kit: rider, origin: stage2, exclude: special }
+  - { kit: ridgelook, origin: medicineroad }
+  - { kit: roadbuilder, origin: medicineroad }
+  - { kit: rovan, origin: stage5, era: historical, exclude: story }
+  - { kit: runner, origin: stage1 }
+  - { kit: rw-ada, origin: reedwater, exclude: story }
+  - { kit: rw-gufen, origin: reedwater, exclude: story }
+  - { kit: rw-heping, origin: reedwater, exclude: story }
+  - { kit: rw-luqing, origin: reedwater, exclude: story }
+  - { kit: rw-makun, origin: reedwater, exclude: story }
+  - { kit: rw-medic, origin: reedwater, exclude: civilian }
+  - { kit: rw-officer, origin: reedwater, exclude: civilian }
+  - { kit: rw-peng, origin: reedwater, exclude: story }
+  - { kit: rw-steward, origin: reedwater, exclude: civilian }
+  - { kit: rw-taoyu, origin: reedwater, exclude: story }
+  - { kit: rw-yubo, origin: reedwater, exclude: story }
+  - { kit: saboteur, origin: stage2 }
+  - { kit: salvbrawler, origin: vanishingsurvey }
+  - { kit: shield, origin: stage1 }
+  - { kit: shieldctl, origin: stage8 }
+  - { kit: signalman, origin: stage2 }
+  - { kit: signalrunner, origin: reedwater }
+  - { kit: silas, origin: stage7, exclude: story }
+  - { kit: snatcher, origin: storm }
+  - { kit: soren, origin: stage4, exclude: story }
+  - { kit: staffguide, origin: roadbetween }
+  - { kit: stalker, origin: stage3, floor: extreme }
+  - { kit: striker, origin: stage6 }
+  - { kit: suppressor, origin: stage7 }
+  - { kit: sysjammer, origin: stage8 }
+  - { kit: tollenforcer, origin: reedwater }
+  - { kit: torch, origin: stage5, era: historical, opsRole: core }
+  - { kit: towchain, origin: medicineroad, floor: extreme }
+  - { kit: trainer, exclude: lab }
+  - { kit: trapper, origin: stage3 }
+  - { kit: vectorlt, origin: stage8, floor: extreme }
+  - { kit: veteran, origin: stage5, era: historical, floor: extreme }
+  - { kit: whistle, origin: roadbetween }
+  - { kit: winchlt, origin: reedwater, exclude: story }
+
+targets:
+  - {
+      id: ops-target.engineer,
+      kind: person,
+      tags: [river, industrial],
+      art: npc.ro-engineer.sheet.states,
+    }
+  - {
+      id: ops-target.resident,
+      kind: person,
+      tags: [village, civic, market],
+      art: npc.ro-resident.sheet.states,
+    }
+  - {
+      id: ops-target.courier,
+      kind: person,
+      tags: [road, mountain],
+      art: npc.ro-courier.sheet.states,
+    }
+  - {
+      id: ops-target.researcher,
+      kind: person,
+      tags: [mountain, village, indoor],
+      art: npc.ro-researcher.sheet.states,
+    }
+  - {
+      id: ops-target.radio-relay,
+      kind: object,
+      tags: [mountain, road, industrial],
+      art: prop.ro-targets-a,
+      cell: 0,
+    }
+  - {
+      id: ops-target.cold-box,
+      kind: object,
+      tags: [civic, road, market],
+      art: prop.ro-targets-a,
+      cell: 4,
+    }
+  - {
+      id: ops-target.water-kit,
+      kind: object,
+      tags: [river, industrial, village],
+      art: prop.ro-targets-b,
+      cell: 0,
+    }
+  - {
+      id: ops-target.seed-box,
+      kind: object,
+      tags: [village, market, indoor],
+      art: prop.ro-targets-b,
+      cell: 4,
+    }
+
+weapons:
+  [
+    quarry-hammer,
+    mooring-hook,
+    restraint-baton,
+    tire-iron,
+    road-baton,
+    village-staff,
+    work-axe,
+    six-round-sidearm,
+    compact-auto,
+  ]
+
+caches:
+  - { id: ops-cache.life, restores: health, percent: 35 }
+  - { id: ops-cache.defense, restores: guard, percent: 50 }
+  - { id: ops-cache.momentum, restores: meter, percent: 50 }
+
+budgets:
+  cost: { core: 2, complement: 3, specialist: 4, elite: 6 }
+  coop: 1.4
+  maxPerAct: 2
+  defeat:
+    easy: [8, 12, 14, 18, 20]
+    medium: [10, 14, 17, 21, 24]
+    hard: [12, 16, 20, 24, 28]
+    extreme: [14, 18, 23, 28, 32]
+    ultimate: [16, 21, 26, 32, 36]
+  safeguard:
+    easy: [8, 12, 12]
+    medium: [10, 14, 14]
+    hard: [12, 17, 16]
+    extreme: [14, 20, 18]
+    ultimate: [16, 23, 20]

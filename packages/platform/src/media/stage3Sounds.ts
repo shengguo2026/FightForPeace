@@ -33,6 +33,7 @@ import {
   ROAD_BETWEEN_SFX,
   STAGE7_SFX,
   STAGE8_SFX,
+  OPERATIONS_SFX,
 } from './codedSfx';
 
 export interface Stage3Sound {
@@ -247,6 +248,7 @@ const CATEGORY = new Map(
     ...ROAD_BETWEEN_SFX,
     ...STAGE7_SFX,
     ...STAGE8_SFX,
+    ...OPERATIONS_SFX,
   ].map((d) => [d.id, d.category]),
 );
 

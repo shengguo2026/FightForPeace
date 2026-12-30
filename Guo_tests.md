@@ -5164,3 +5164,49 @@ Same commands as M40f (before it is merged, check out `claude/project-thread-e7e
 2. In the staging area at the start only the music plays; the riverside water and birds bed is gone.
 3. From the Forum doors on, the other Stage 8 beds (atrium, services, data spine, yard, Hub, command floor) still play under the music.
 4. Earlier stages keep their ambience.
+
+## M41a · Random Operations, the frame and the generator (0.41.0)
+
+### Commands (PowerShell)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-70m3gt
+git pull origin claude/project-thread-70m3gt
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/` (if Vite prints another port, use that one). Stop the server with `Ctrl+C`. Your saves are not touched. For a test profile with Stages 1 and 2 cleared, open `http://localhost:5173/?hublab=stage2`; with every stage cleared, `?hublab=stage7` and clear Stage 8, or use your own profile.
+
+### Test steps
+
+1. **Version:** the corner shows 0.41.0.
+2. **The board:** in the Mission Hub choose **Random Operations**, then the Defeat entry. The **Civil-Protection Duty Room** opens over the cork board, the RO-F01 duty-room loop plays in its window (with reduced motion or video off its still shows instead), *Operations Board* plays with rain on the window under it. The right side lists the cleared stages, combat spaces and enemy families.
+3. **Guide line:** under the title it reads *Next: choose an objective, Defeat or Safeguard*. Pick **Defeat** (the card shows ● and a pin sound). If Player 1 has no hero yet the line asks for one.
+4. **Players:** switch to **Co-op on this device**: a **Player 2 profile** row appears (Guest or your other local profiles) and a **Hero, Player 2** row; the guide line asks for Player 2's hero. The two heroes can never be the same. Switch back to **Solo**.
+5. **Difficulty, loadout:** Easy to Ultimate, Standard or Open.
+6. **Generate:** the guide line says *Next: generate the operation*. Press **Generate**: the generated sting plays and the music moves to *Operation Assembled*. The briefing shows Objective, Arena (a place of a stage you cleared, e.g. Loading Yard), Waves (*5 waves, N troublemakers; Operation Captain: …*), Difficulty, Heroes, Loadout and a Seed like `04B77-5CDA9`.
+7. **Start:** disabled, with *Defeat opens in the next update (M41b)*.
+8. **Regenerate:** a new seed and usually another arena or captain.
+9. **Back to the board:** the **Seed** row now offers *Keep seed* with the same code; **Generate** again gives exactly the same briefing. Choose *New seed* and it changes.
+10. **Safeguard:** pick **Safeguard** and Generate: the music moves to *Safeguard Assigned*; the briefing names a person or object to **Protect** (e.g. Water engineer, Medicine cold box) and the phases; Start says Safeguard opens in M41c. With only Stage 1 cleared some difficulties may say no place can hold the operation yet.
+11. **Keyboard and gamepad:** every control is reached with arrows / D-pad and changed with left and right; Escape (B) goes from the briefing to the board, then to the Hub.
+12. **Languages:** switch to 简体中文 and Deutsch: board, briefing, guide line, arena and target names are translated and nothing is cut off.
+13. **Lab:** open the Lab: the sound panel has an **Operations** group (13 sounds, the objective warning distinct from other warnings); the *Operations* panel plays every cue state of the four pieces, the 14 stingers and the duty-room bed. Listen that the Safeguard sections (perimeter, threats, hold the line, extraction) are from the new *Until Help Arrives* take and nothing clips.
+14. **Line-up picture:** open `docs/art/m41a-lineup.png`: the four Safeguard people, the responders, the objects and the field props stand beside Mountain at the agreed sizes (people about Mountain's height, objects about knee height).
+15. **Earlier content unchanged:** Story stages, Curated Missions and the M26 Hub entries play as before.

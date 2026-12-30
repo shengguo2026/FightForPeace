@@ -44,7 +44,8 @@ export type SfxGroup =
   | 'vanishingsurvey'
   | 'roadbetween'
   | 'stage7'
-  | 'stage8';
+  | 'stage8'
+  | 'operations';
 
 export interface SfxDef {
   /** Logical asset id (`sfx.horse.gallop`). */
@@ -126,7 +127,9 @@ export interface Env {
 
 export function envAt(e: Env, t: number): number {
   if (e.bell !== undefined) {
-    const k = t / e.dur;
+    // M41a: a sample rounded to just before the start gives a negative time; clamp it (a negative
+    // base under a fractional power is NaN).
+    const k = Math.max(0, t / e.dur);
     return Math.pow(Math.sin(Math.PI * Math.pow(k, e.bell)), 2);
   }
   const a = e.attack ?? 0.002;

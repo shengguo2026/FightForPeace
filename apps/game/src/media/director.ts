@@ -47,6 +47,8 @@ import {
   CASSIAN_PHASE_STATES,
   REEDWATER_BEAT_LINES,
   ACADEMY_MENU_MUSIC,
+  OPS_BOARD_MUSIC,
+  OPS_DUTY_ROOM,
   academyLessonMusic,
   type AcademyPhase,
 } from '@ffp/platform';
@@ -278,6 +280,12 @@ function stage4Music(c: MusicContext, beatId: string): { cue: string; state: str
 /** M40f: a full-screen page's own cue (Campaign Completed, the credits), over everything else. */
 export const screenMusic = signal<{ cue: string; state: string } | null>(null);
 
+/**
+ * M41a: the Random Operations board's own state of *Operations Board* after Generate
+ * (*Operation Assembled* or *Safeguard Assigned*); the board loop when null.
+ */
+export const opsBoardMusic = signal<{ cue: string; state: string } | null>(null);
+
 /** M32c: true while the village title loop plays with its own sound (F01). */
 export const titleLoopSound = signal(false);
 
@@ -293,6 +301,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
   if (ACADEMY_MENUS.has(screen)) return ACADEMY_MENU_MUSIC;
   if (screen === 'lesson') return academyLessonMusic(c.lessonPhase ?? 'guided');
   if (screen === 'practice') return academyLessonMusic('practice');
+  // M41a: the Random Operations board and its briefing play *Operations Board*.
+  if (screen === 'operations') return opsBoardMusic.value ?? OPS_BOARD_MUSIC;
   // M21: the Museum's Music page plays the chosen cue and state.
   if (screen === 'museum' && museumListen.value) return museumListen.value;
   // M32c: the F01 title loop carries its own approved sound, so the title music rests while
@@ -604,6 +614,8 @@ export function ambienceFor(c: MusicContext): string | null {
   if (activeCinematic.value || c.results) return null;
   const screen = c.screen === 'settings' ? c.settingsFrom : c.screen;
   if (screen === 'lab' && labAmbience.value) return labAmbience.value;
+  // M41a: the duty-room bed under the Random Operations board.
+  if (screen === 'operations') return OPS_DUTY_ROOM;
   if (screen !== 'game' && screen !== 'lab') return null;
   const area = stage2Area(c.world);
   if (area) return STAGE2_AMBIENCE[area] ?? null;

@@ -39,7 +39,7 @@ test('the Hub shows locked entries with clues, Not installed and open entries', 
   await expect(drill).toHaveAttribute('data-state', 'open');
   await expect(drill).toContainText('Legacy record');
   await page.screenshot({ path: `test-results/m26-hub-${testInfo.project.name}.png` });
-  // Random Operations: the board is open after Stage 1, its generator not yet.
+  // Random Operations: the board opens after Stage 1 (M41a: Generate waits for an objective).
   await page.getByTestId('hub-family-operation').click();
   await expect(page.getByTestId('hub-entry-operation.defeat')).toHaveAttribute(
     'data-state',
@@ -48,6 +48,7 @@ test('the Hub shows locked entries with clues, Not installed and open entries', 
   await page.getByTestId('hub-entry-operation.defeat').click();
   await expect(page.getByTestId('operations')).toBeVisible();
   await expect(page.getByTestId('ops-stages')).toContainText('Prosperity');
+  await expect(page.getByTestId('ops-guide')).toContainText('choose an objective');
   await expect(page.getByTestId('ops-generate')).toBeDisabled();
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('missions')).toBeVisible();

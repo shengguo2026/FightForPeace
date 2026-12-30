@@ -47,6 +47,7 @@ export * from './media/vanishingsurvey';
 export * from './media/roadbetween';
 export * from './media/stage7';
 export * from './media/stage8';
+export * from './media/operations';
 export * from './media/credits';
 export * from './media/codedSfx';
 export * from './media/stage3Sounds';

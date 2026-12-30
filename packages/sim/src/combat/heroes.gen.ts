@@ -5,8 +5,8 @@
 // packages/data/greenhouse/greenhouse.yaml, packages/data/objectives/objectives.yaml,
 // packages/data/missions/missions.yaml, packages/data/missions/medicineroad.yaml,
 // packages/data/missions/vanishingsurvey.yaml, packages/data/missions/roadbetween.yaml,
-// packages/data/missions/hiddenledger.yaml and packages/data/missions/intervention.yaml.
-// Do not edit by hand:
+// packages/data/missions/hiddenledger.yaml, packages/data/missions/intervention.yaml and
+// packages/data/operations/operations.yaml. Do not edit by hand:
 // change the YAML and run `pnpm gen:heroes`.
 import type {
   ArenaDef,
@@ -21,6 +21,7 @@ import type {
   MissionsDef,
   MountedDef,
   ObjectivesDef,
+  OperationsDef,
   ProgressionDef,
   RoadBetweenDef,
   StageDef,
@@ -209275,5 +209276,2819 @@ export const INTERVENTION_DATA: InterventionDef | null = {
       }
     ],
     "branchPoints": 5
+  }
+};
+
+export const OPERATIONS_DATA: OperationsDef | null = {
+  "packages": [
+    {
+      "id": "stage1",
+      "clear": "stage",
+      "outfit": "base",
+      "era": "modern"
+    },
+    {
+      "id": "stage2",
+      "clear": "stage",
+      "outfit": "base",
+      "era": "modern"
+    },
+    {
+      "id": "stage3",
+      "clear": "stage",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "stage4",
+      "clear": "stage",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "stage5",
+      "clear": "stage",
+      "outfit": "s3",
+      "era": "historical"
+    },
+    {
+      "id": "stage6",
+      "clear": "stage",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "stage7",
+      "clear": "stage",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "stage8",
+      "clear": "stage",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "storm",
+      "clear": "curated.storm-over-qinglan",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "reedwater",
+      "clear": "curated.no-escape-at-reedwater",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "medicineroad",
+      "clear": "curated.medicine-road",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "vanishingsurvey",
+      "clear": "curated.vanishing-survey",
+      "outfit": "s3",
+      "era": "modern"
+    },
+    {
+      "id": "roadbetween",
+      "clear": "chronicle.road-between",
+      "outfit": "s3",
+      "era": "modern"
+    }
+  ],
+  "arenas": [
+    {
+      "id": "ops-arena.stage1.canal",
+      "origin": "stage1",
+      "source": "beat-canal",
+      "place": "stage1.canal",
+      "width": 3360,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3240,
+            "z": 760
+          },
+          {
+            "x": 3200,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1680,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3360
+      },
+      "sizeLimit": 96,
+      "pressureCap": 6,
+      "tags": [
+        "village",
+        "river"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage1.courtyard",
+      "origin": "stage1",
+      "source": "beat-courtyard",
+      "place": "stage1.courtyard",
+      "width": 2880,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "village",
+        "civic"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage2.yard",
+      "origin": "stage2",
+      "source": "beat-loading-yard-waves",
+      "place": "stage2.yard",
+      "width": 2400,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2280,
+            "z": 760
+          },
+          {
+            "x": 2240,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1200,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2400
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "industrial",
+        "road"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage2.crops",
+      "origin": "stage2",
+      "source": "s2-crop-channels-waves",
+      "place": "stage2.crops",
+      "width": 2400,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2280,
+            "z": 760
+          },
+          {
+            "x": 2240,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1200,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2400
+      },
+      "sizeLimit": 86,
+      "pressureCap": 5,
+      "tags": [
+        "industrial",
+        "indoor"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage3.qinglan",
+      "origin": "stage3",
+      "source": "s3-drying-racks",
+      "place": "stage3.qinglan",
+      "width": 2880,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "mountain",
+        "village"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage3.quarry",
+      "origin": "stage3",
+      "source": "s3-hammer-line",
+      "place": "stage3.quarry",
+      "width": 3360,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3240,
+            "z": 760
+          },
+          {
+            "x": 3200,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1680,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3360
+      },
+      "sizeLimit": 96,
+      "pressureCap": 6,
+      "tags": [
+        "mountain",
+        "industrial"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.storm.runoff",
+      "origin": "storm",
+      "source": "sq-runoff",
+      "place": "storm.runoff",
+      "width": 2880,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "mountain",
+        "river"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.reedwater.market",
+      "origin": "reedwater",
+      "source": "rw-market-toll-line",
+      "place": "reedwater.market",
+      "width": 2880,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "river",
+        "market"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage4.traderoad",
+      "origin": "stage4",
+      "source": "s4-changling-barrier",
+      "place": "stage4.traderoad",
+      "width": 2880,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "road"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage4.transferyard",
+      "origin": "stage4",
+      "source": "s4-seals-gate",
+      "place": "stage4.transferyard",
+      "width": 2880,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "road",
+        "industrial"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage5.storehouse",
+      "origin": "stage5",
+      "source": "s5-storehouse-line",
+      "place": "stage5.storehouse",
+      "width": 2880,
+      "objectives": [
+        "defeat"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "historical",
+        "village"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage5.tradeentrance",
+      "origin": "stage5",
+      "source": "s5-old-gate",
+      "place": "stage5.tradeentrance",
+      "width": 2880,
+      "objectives": [
+        "defeat"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "historical",
+        "road"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.medicineroad.clinic",
+      "origin": "medicineroad",
+      "source": "mr-clinic-gate",
+      "place": "medicineroad.clinic",
+      "width": 2880,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 2760,
+            "z": 760
+          },
+          {
+            "x": 2720,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1440,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 2880
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "mountain",
+        "civic"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage6.district",
+      "origin": "stage6",
+      "source": "s6-district-walk",
+      "place": "stage6.district",
+      "width": 3360,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3240,
+            "z": 760
+          },
+          {
+            "x": 3200,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1680,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3360
+      },
+      "sizeLimit": 96,
+      "pressureCap": 6,
+      "tags": [
+        "civic",
+        "industrial"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage6.robotbay",
+      "origin": "stage6",
+      "source": "s6-service-gate",
+      "place": "stage6.robotbay",
+      "width": 3360,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3240,
+            "z": 760
+          },
+          {
+            "x": 3200,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1680,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3360
+      },
+      "sizeLimit": 86,
+      "pressureCap": 6,
+      "tags": [
+        "industrial",
+        "indoor"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.vanishingsurvey.depot",
+      "origin": "vanishingsurvey",
+      "source": "vs-depot",
+      "place": "vanishing-survey.depot",
+      "width": 3200,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3080,
+            "z": 760
+          },
+          {
+            "x": 3040,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1600,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3200
+      },
+      "sizeLimit": 96,
+      "pressureCap": 5,
+      "tags": [
+        "mountain",
+        "industrial"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.roadbetween.camp",
+      "origin": "roadbetween",
+      "source": "rb-fee-at-dawn",
+      "place": "road-between.camp",
+      "width": 3360,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3240,
+            "z": 760
+          },
+          {
+            "x": 3200,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1680,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3360
+      },
+      "sizeLimit": 96,
+      "pressureCap": 6,
+      "tags": [
+        "road",
+        "mountain"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage7.forward",
+      "origin": "stage7",
+      "source": "s7-forward-office",
+      "place": "stage7.forward",
+      "width": 3360,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3240,
+            "z": 760
+          },
+          {
+            "x": 3200,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1680,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3360
+      },
+      "sizeLimit": 86,
+      "pressureCap": 6,
+      "tags": [
+        "civic",
+        "indoor"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage7.forum",
+      "origin": "stage7",
+      "source": "s7-public-wing",
+      "place": "stage7.forum",
+      "width": 3600,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3480,
+            "z": 760
+          },
+          {
+            "x": 3440,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1800,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3600
+      },
+      "sizeLimit": 86,
+      "pressureCap": 6,
+      "tags": [
+        "civic",
+        "indoor",
+        "market"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage8.atrium",
+      "origin": "stage8",
+      "source": "s8-hold-the-public-atrium",
+      "place": "stage8.atrium",
+      "width": 3600,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3480,
+            "z": 760
+          },
+          {
+            "x": 3440,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1800,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3600
+      },
+      "sizeLimit": 86,
+      "pressureCap": 6,
+      "tags": [
+        "civic",
+        "indoor"
+      ],
+      "targetTime": 720
+    },
+    {
+      "id": "ops-arena.stage8.yard",
+      "origin": "stage8",
+      "source": "s8-break-the-command-line",
+      "place": "stage8.yard",
+      "width": 3600,
+      "objectives": [
+        "defeat",
+        "safeguard"
+      ],
+      "players": [
+        1,
+        2
+      ],
+      "spawn": {
+        "left": [
+          {
+            "x": 120,
+            "z": 760
+          },
+          {
+            "x": 160,
+            "z": 920
+          }
+        ],
+        "right": [
+          {
+            "x": 3480,
+            "z": 760
+          },
+          {
+            "x": 3440,
+            "z": 920
+          }
+        ]
+      },
+      "extraction": {
+        "edge": "left",
+        "x": 240,
+        "z": 840
+      },
+      "target": {
+        "x": 1800,
+        "z": 820
+      },
+      "camera": {
+        "min": 0,
+        "max": 3600
+      },
+      "sizeLimit": 96,
+      "pressureCap": 6,
+      "tags": [
+        "industrial",
+        "road"
+      ],
+      "targetTime": 720
+    }
+  ],
+  "enemies": [
+    {
+      "kit": "ambusher",
+      "origin": "stage3",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "batonint",
+      "origin": "stage8",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "bikecpt",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "bikeint",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "mounted",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "blocker",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 72
+    },
+    {
+      "kit": "brandt",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 74
+    },
+    {
+      "kit": "brawler",
+      "origin": "storm",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "breacher",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "breaker",
+      "origin": "storm",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 76
+    },
+    {
+      "kit": "bruiser",
+      "origin": "stage3",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 84
+    },
+    {
+      "kit": "caller",
+      "origin": "storm",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "commander",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "captain",
+      "origin": "stage3",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "commander",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "cargoctl",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 82
+    },
+    {
+      "kit": "caserigger",
+      "origin": "vanishingsurvey",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 68
+    },
+    {
+      "kit": "casesnatch",
+      "origin": "medicineroad",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 60
+    },
+    {
+      "kit": "cassian",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 78
+    },
+    {
+      "kit": "cbreaker",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": null,
+      "floor": 3,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "chenyue",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "claimhand",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "cmdanchor",
+      "origin": "stage8",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "commander",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "cmdstriker",
+      "origin": "stage8",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "cntrcpt",
+      "origin": "stage7",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "commander",
+      "origin": "stage1",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 84
+    },
+    {
+      "kit": "courier",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "cratelifter",
+      "origin": "roadbetween",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 60
+    },
+    {
+      "kit": "credcourier",
+      "origin": "stage7",
+      "era": "modern",
+      "exclude": "special",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "decoycarrier",
+      "origin": "vanishingsurvey",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "disabler",
+      "origin": "stage7",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "enforcer",
+      "origin": "stage1",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 96
+    },
+    {
+      "kit": "enforcer2",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 96
+    },
+    {
+      "kit": "eqguard",
+      "origin": "vanishingsurvey",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "defender",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 72
+    },
+    {
+      "kit": "eraser",
+      "origin": "stage7",
+      "era": "modern",
+      "exclude": null,
+      "floor": 3,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "escort",
+      "origin": "stage7",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 80
+    },
+    {
+      "kit": "ferryfeint",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": null,
+      "floor": 3,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "fieldcaptain",
+      "origin": "stage5",
+      "era": "historical",
+      "exclude": null,
+      "floor": 4,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "forger",
+      "origin": "vanishingsurvey",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "formguard",
+      "origin": "stage8",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "gangdisp",
+      "origin": "medicineroad",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "commander",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "garran",
+      "origin": "stage3",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 84
+    },
+    {
+      "kit": "glassrunner",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "grabber",
+      "origin": "stage7",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "grappler",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "guard",
+      "origin": "stage5",
+      "era": "historical",
+      "exclude": null,
+      "floor": 0,
+      "role": "defender",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 78
+    },
+    {
+      "kit": "gunner",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "ranged",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "harrier",
+      "origin": "medicineroad",
+      "era": "modern",
+      "exclude": "mounted",
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "hijacktech",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "objective",
+      "opsRole": "specialist",
+      "objectiveAttacker": true,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "hooklooter",
+      "origin": "storm",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "grappler",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "hookrunner",
+      "origin": "vanishingsurvey",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "interceptor",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "ivo",
+      "origin": "vanishingsurvey",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "kael",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 72
+    },
+    {
+      "kit": "lockcpt",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": null,
+      "floor": 4,
+      "role": "commander",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "lookout",
+      "origin": "stage1",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "ranged",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "luojian",
+      "origin": "medicineroad",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 76
+    },
+    {
+      "kit": "m24-bystander",
+      "origin": null,
+      "era": "modern",
+      "exclude": "lab",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "m24-false-merchant",
+      "origin": null,
+      "era": "modern",
+      "exclude": "lab",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "m24-feinter",
+      "origin": null,
+      "era": "modern",
+      "exclude": "lab",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "m24-marshal",
+      "origin": null,
+      "era": "modern",
+      "exclude": "lab",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 80
+    },
+    {
+      "kit": "m24-mounted-raider",
+      "origin": null,
+      "era": "modern",
+      "exclude": "lab",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 68
+    },
+    {
+      "kit": "m24-rival",
+      "origin": null,
+      "era": "modern",
+      "exclude": "lab",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 72
+    },
+    {
+      "kit": "m24-shield-escort",
+      "origin": null,
+      "era": "modern",
+      "exclude": "lab",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 76
+    },
+    {
+      "kit": "mara",
+      "origin": "storm",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "marauder",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "ranged",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "marek",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 80
+    },
+    {
+      "kit": "merchant",
+      "origin": "stage5",
+      "era": "historical",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "mr-denghao",
+      "origin": "medicineroad",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "overseer",
+      "origin": "stage1",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "grappler",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 84
+    },
+    {
+      "kit": "passtout",
+      "origin": "roadbetween",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 72
+    },
+    {
+      "kit": "pursuer",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": "mounted",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "qiao",
+      "origin": "stage5",
+      "era": "historical",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "raider",
+      "origin": "stage3",
+      "era": "modern",
+      "exclude": "mounted",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 68
+    },
+    {
+      "kit": "raidrider",
+      "origin": "stage5",
+      "era": "historical",
+      "exclude": "mounted",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "rainfeinter",
+      "origin": "storm",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "rb-chen",
+      "origin": "roadbetween",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "reaver",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "grappler",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 84
+    },
+    {
+      "kit": "recruit",
+      "origin": "stage1",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "recspec",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": null,
+      "floor": 3,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "relaylt",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "renqiao",
+      "origin": "roadbetween",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "restrainer",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "grappler",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "retshield",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "defender",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 80
+    },
+    {
+      "kit": "revgunner",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "ranged",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "rhea",
+      "origin": "stage8",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "rider",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": "special",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 68
+    },
+    {
+      "kit": "ridgelook",
+      "origin": "medicineroad",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "ranged",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "roadbuilder",
+      "origin": "medicineroad",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 80
+    },
+    {
+      "kit": "rovan",
+      "origin": "stage5",
+      "era": "historical",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 74
+    },
+    {
+      "kit": "runner",
+      "origin": "stage1",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 64
+    },
+    {
+      "kit": "rw-ada",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-gufen",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-heping",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-luqing",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-makun",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-medic",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "civilian",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-officer",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "civilian",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-peng",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-steward",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "civilian",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-taoyu",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "rw-yubo",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 56
+    },
+    {
+      "kit": "saboteur",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "objective",
+      "opsRole": "specialist",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "salvbrawler",
+      "origin": "vanishingsurvey",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "shield",
+      "origin": "stage1",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "defender",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 80
+    },
+    {
+      "kit": "shieldctl",
+      "origin": "stage8",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "defender",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 76
+    },
+    {
+      "kit": "signalman",
+      "origin": "stage2",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "commander",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "signalrunner",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 60
+    },
+    {
+      "kit": "silas",
+      "origin": "stage7",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "boss",
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "snatcher",
+      "origin": "storm",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "soren",
+      "origin": "stage4",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "staffguide",
+      "origin": "roadbetween",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "complement",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "stalker",
+      "origin": "stage3",
+      "era": "modern",
+      "exclude": null,
+      "floor": 3,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "striker",
+      "origin": "stage6",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "suppressor",
+      "origin": "stage7",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "sysjammer",
+      "origin": "stage8",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "tollenforcer",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 80
+    },
+    {
+      "kit": "torch",
+      "origin": "stage5",
+      "era": "historical",
+      "exclude": null,
+      "floor": 0,
+      "role": "flanker",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "towchain",
+      "origin": "medicineroad",
+      "era": "modern",
+      "exclude": null,
+      "floor": 3,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 84
+    },
+    {
+      "kit": "trainer",
+      "origin": null,
+      "era": "modern",
+      "exclude": "lab",
+      "floor": 0,
+      "role": null,
+      "opsRole": null,
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "trapper",
+      "origin": "stage3",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "grappler",
+      "opsRole": "specialist",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "vectorlt",
+      "origin": "stage8",
+      "era": "modern",
+      "exclude": null,
+      "floor": 3,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 66
+    },
+    {
+      "kit": "veteran",
+      "origin": "stage5",
+      "era": "historical",
+      "exclude": null,
+      "floor": 3,
+      "role": "elite",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 70
+    },
+    {
+      "kit": "whistle",
+      "origin": "roadbetween",
+      "era": "modern",
+      "exclude": null,
+      "floor": 0,
+      "role": "commander",
+      "opsRole": "elite",
+      "objectiveAttacker": false,
+      "bodyWidth": 62
+    },
+    {
+      "kit": "winchlt",
+      "origin": "reedwater",
+      "era": "modern",
+      "exclude": "story",
+      "floor": 0,
+      "role": "pressure",
+      "opsRole": "core",
+      "objectiveAttacker": true,
+      "bodyWidth": 86
+    }
+  ],
+  "targets": [
+    {
+      "id": "ops-target.engineer",
+      "kind": "person",
+      "tags": [
+        "river",
+        "industrial"
+      ],
+      "art": "npc.ro-engineer.sheet.states",
+      "cell": 0
+    },
+    {
+      "id": "ops-target.resident",
+      "kind": "person",
+      "tags": [
+        "village",
+        "civic",
+        "market"
+      ],
+      "art": "npc.ro-resident.sheet.states",
+      "cell": 0
+    },
+    {
+      "id": "ops-target.courier",
+      "kind": "person",
+      "tags": [
+        "road",
+        "mountain"
+      ],
+      "art": "npc.ro-courier.sheet.states",
+      "cell": 0
+    },
+    {
+      "id": "ops-target.researcher",
+      "kind": "person",
+      "tags": [
+        "mountain",
+        "village",
+        "indoor"
+      ],
+      "art": "npc.ro-researcher.sheet.states",
+      "cell": 0
+    },
+    {
+      "id": "ops-target.radio-relay",
+      "kind": "object",
+      "tags": [
+        "mountain",
+        "road",
+        "industrial"
+      ],
+      "art": "prop.ro-targets-a",
+      "cell": 0
+    },
+    {
+      "id": "ops-target.cold-box",
+      "kind": "object",
+      "tags": [
+        "civic",
+        "road",
+        "market"
+      ],
+      "art": "prop.ro-targets-a",
+      "cell": 4
+    },
+    {
+      "id": "ops-target.water-kit",
+      "kind": "object",
+      "tags": [
+        "river",
+        "industrial",
+        "village"
+      ],
+      "art": "prop.ro-targets-b",
+      "cell": 0
+    },
+    {
+      "id": "ops-target.seed-box",
+      "kind": "object",
+      "tags": [
+        "village",
+        "market",
+        "indoor"
+      ],
+      "art": "prop.ro-targets-b",
+      "cell": 4
+    }
+  ],
+  "weapons": [
+    "quarry-hammer",
+    "mooring-hook",
+    "restraint-baton",
+    "tire-iron",
+    "road-baton",
+    "village-staff",
+    "work-axe",
+    "six-round-sidearm",
+    "compact-auto"
+  ],
+  "caches": [
+    {
+      "id": "ops-cache.life",
+      "restores": "health",
+      "percent": 35
+    },
+    {
+      "id": "ops-cache.defense",
+      "restores": "guard",
+      "percent": 50
+    },
+    {
+      "id": "ops-cache.momentum",
+      "restores": "meter",
+      "percent": 50
+    }
+  ],
+  "budgets": {
+    "cost": {
+      "core": 2,
+      "complement": 3,
+      "specialist": 4,
+      "elite": 6
+    },
+    "coop": 1.4,
+    "maxPerAct": 2,
+    "defeat": {
+      "easy": [
+        8,
+        12,
+        14,
+        18,
+        20
+      ],
+      "medium": [
+        10,
+        14,
+        17,
+        21,
+        24
+      ],
+      "hard": [
+        12,
+        16,
+        20,
+        24,
+        28
+      ],
+      "extreme": [
+        14,
+        18,
+        23,
+        28,
+        32
+      ],
+      "ultimate": [
+        16,
+        21,
+        26,
+        32,
+        36
+      ]
+    },
+    "safeguard": {
+      "easy": [
+        8,
+        12,
+        12
+      ],
+      "medium": [
+        10,
+        14,
+        14
+      ],
+      "hard": [
+        12,
+        17,
+        16
+      ],
+      "extreme": [
+        14,
+        20,
+        18
+      ],
+      "ultimate": [
+        16,
+        23,
+        20
+      ]
+    }
   }
 };

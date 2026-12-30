@@ -261,6 +261,30 @@ This family emphasizes protection and endurance rather than aggression.
 
 Critical protection music may increase urgency but must not imitate alarms, spoken warnings, gunfire, Exact Block cues, boss tells, or other gameplay SFX.
 
+### Random Operations — built cues (M41a)
+
+Built in M41a by `tools/audio/build_operations_score.py` from the four approved files (review 35 RO-20; no arena overlay, spec §19.5). The fourteen states of the two families map to the in-game cues `mus.ops.<cue>.<state>`:
+
+| State | Family | Cue and state | Source |
+|---|---|---|---|
+| The board, the briefing (with RO-F01) | both | `mus.ops.board` `loop` | M01 *Operations Board*, part 1 |
+| **Operation Assembled** | Defeat | `mus.ops.board` `assembled` (once) | M01 part 2 |
+| **Safeguard Assigned** | Safeguard | `mus.ops.board` `assigned` (once) | M01 part 3 |
+| Intermission and cache choice | Defeat | `mus.ops.waves` `intermission` | M02 *Five Waves, One Stand*, the sparse opening |
+| **First Contact** | Defeat | `mus.ops.waves` `first-contact` | M02 section 1 |
+| **Pressure Rising** | Defeat | `mus.ops.waves` `pressure-rising` | M02 section 2 |
+| **Fourth-Wave Breakpoint** | Defeat | `mus.ops.waves` `breakpoint` | M02 section 3 |
+| **Final Wave** | Defeat | `mus.ops.waves` `final-wave` | M02 section 4 |
+| **Establish the Perimeter** | Safeguard | `mus.ops.help` `perimeter` | M03 *Until Help Arrives* (v2), section 1 |
+| **Threats Approaching** | Safeguard | `mus.ops.help` `threats` | M03 section 2 |
+| **Hold the Line** | Safeguard | `mus.ops.help` `hold-the-line` | M03 section 3 |
+| **Extraction Inbound** | Safeguard | `mus.ops.help` `extraction` | M03 section 4 |
+| **Field Secured** | Defeat | `mus.ops.secured` `field-secured` | M04 *Field Secured / Safe Transfer*, part 1 |
+| **Safe Transfer** | Safeguard | `mus.ops.secured` `safe-transfer` | M04 part 2 |
+| **Regroup and Retry** | each | stingers `mus.ops.sting.retry-defeat`, `.retry-safeguard` (6 dB softer) | M02 and M03 section 1 |
+
+Further stingers (each under 3 s): generated, saved, wave start, wave cleared, cache chosen, captain down, perimeter set, channel interrupted, stabilized, responders arrive, rank and achievement. Every file is levelled to −16 LUFS and limited to −1 dBTP. The game switches the Defeat and Safeguard states in M41b and M41c.
+
 ## Random Operations arena integration
 
 - The objective family selects the score structure; the seed never chooses arbitrary unrelated music.

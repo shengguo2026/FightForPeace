@@ -121,3 +121,7 @@ export * from './objectives/state';
 export * from './objectives/channels';
 export * from './objectives/units';
 export * from './objectives/results';
+export * from './operations/rng';
+export * from './operations/generate';
+export * from './operations/manifest';
+export * from './operations/validate';

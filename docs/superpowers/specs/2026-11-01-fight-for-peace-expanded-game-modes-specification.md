@@ -574,3 +574,50 @@ Review 23 (`docs/review/23-academy-release2-production-readiness.md`) proposed t
 ### 18.5 Milestone split (AC-23, AC-24)
 
 M35 is built as **M35a** Academy frame, **M35b** courses and drills (after M34) and **M35c** Release 2; review 24 is the builder review.
+
+## 19. Production decisions (M41, 2026-12-20)
+
+Review 35 (`docs/review/35-random-operations-production-readiness.md`) proposed twenty-eight production decisions for Random Operations (RO-1 to RO-28). Guo accepted all of them unchanged on 2026-12-20. They are folded in here at the start of M41 and control where they are more specific than §5.5, §7, §10 to §15 and §16. None changes the Combat Constitution, a story outcome, the canon labels of §3.4 or the anti-exploit rules of §5.5.8. Review 36 (`docs/review/36-random-operations-builder-review.md`) maps each part to the engine.
+
+### 19.1 Content pool (RO-1 to RO-3, RO-11, RO-12)
+
+- Cleared **Story stages, Curated Missions and Chronicles** enter the pool with their arenas and their **ordinary roles**. Never a Story or mission boss, a named lieutenant, a named person, a cinematic, a mount, a moving platform or a scripted hazard. Heroes enter on their existing unlock rules. A Stage 5 arena is **historical**: it offers only *Defeat*, with only Stage 5 raider roles.
+- **One operation arena per cleared stage or mission area**, about 22 at M41 time (two per Story stage, one per mission), as data in `packages/data/operations/arenas.yaml`: the source arena and its place, width, spawn edges and nodes, the extraction edge and node, the target node, camera limits, breakables and protected scenery, supported player counts, the enemy-size limit, the pressure cap and the context tags `village`, `river`, `mountain`, `road`, `market`, `industrial`, `civic`, `historical`, `indoor`. No new environment art.
+- Every enemy kit carries its **origin** package, **storyBound**, **opsRole** (`core`, `complement`, `specialist`, `elite`, derived from its role), **objectiveAttacker** (`pressure`, `flanker` and `objective` roles), its difficulty floor and its **era** (`modern`, `historical`). A pool enemy without a walk, an exit or a withdrawal cycle fails a test.
+- A hero wears the outfit of **the arena's stage**: the base outfit in Stage 1 and 2 arenas, the Stage 3 outfit elsewhere; one-outfit heroes wear theirs.
+- A weapon family drops only when **every hero the pool offers** has its stance and walk sheets. Standard and Open Loadout as elsewhere; the category is part of the comparable record. No mount.
+
+### 19.2 Defeat (RO-4, RO-5)
+
+- Waves are built from a **threat budget per difficulty** and each act's role rule: 1 core only; 2 core plus one complementary role; 3 a specialist pivot; 4 a mixed crisis with one `elite`; 5 a **captain-led formation** with one eligible `elite` or non-story `commander` marked **Operation Captain** (a drawn marker, no new sheet) and escorts. Every wave obeys the arena's pressure cap and enemy-size limit and ends on defeat, surrender or an authored withdrawal.
+- The cache at waves 2 and 4 is a **menu choice** in the intermission, one per active hero, ownership-aware (an unusable option is shown disabled with its reason). Life, Defense and Momentum restore fixed shares (data) of Health, Guard and the ultimate meter. No pickup on the floor.
+
+### 19.3 Safeguard (RO-6 to RO-10)
+
+- Four **generic people** with no names and no story: the water engineer, the elderly resident, the clinic courier and the field researcher; each with a condition sheet and a walk. They never fight or flee and stay at the target node. Four **generic objects** about knee height: the emergency radio relay, the medicine cold box, the water-test kit and the seed-archive box, each drawn Stable, Damaged, Critical and Lost (never burning or exploding). Context tags choose the target for the arena.
+- Two **village civil-protection responders** (the response lead and the response medic, ochre jackets, no symbol) walk in from the extraction edge when the extraction completes; for a person the medic helps them up and both walk off; for an object the lead closes it into the grey **transport case** and carries it off. An **extraction post** with a lamp marks the extraction node. No vehicle.
+- Every `objectiveAttacker` has one **warned objective channel** on its existing frames, interruptible by any hit, grab or throw; a completed channel drops the target one band. Never contact on screen with a person. Solo at most one attacker at a time, co-op at most two staggered.
+- The ladders are data on the M25 module, changed only by a completed warned channel or the **midpoint stabilization** (a hero `WORK` channel at the target that restores one band). **Compromised** reads *Emergency evacuation* (the result shows the person's portrait and that the responders took them to care); **Lost** shows the broken object. `SAFEPASSAGE` stops both ladders at Critical.
+
+### 19.4 Generation, sharing and records (RO-13 to RO-17, RO-19, RO-23, RO-24)
+
+- A **generator module with its own PRNG**, never the simulation's; sub-seeds are hashes of the root seed with objective, difficulty, player profile, generator version and pool signature. The **resolved manifest** stores ids, never indices, and is complete before the briefing; the simulation reads only the manifest. `generatorVersion` changes with any change of output for a seed. Nothing in the mode reads the system clock.
+- The **share code** is 20 characters, Crockford Base32 in four groups of five: a 40-bit seed, objective, difficulty, player profile, generator version, a **32-bit pool signature** (one bit per stage or mission package) and a checksum. An importer regenerates with the code's pool; content the profile has not cleared is reported spoiler-safely ("Complete Stage 6 to play this operation"), never by enemy or arena name.
+- The **`.ffp-operation` file** is JSON with schema version, generator version, the full manifest, the optional name and a SHA-256 checksum; at most 64 KB; names sanitized, at most 32 characters; unknown ids listed as missing content, never substituted.
+- The **Operations Ledger** has 100 points: Objective 45, Combat 25, Efficiency 20, Difficulty 10. *Defeat* objective: 6 points per wave ended with no hero incapacitated and 15 for protected scenery intact; *Safeguard* objective by the final band (top 45, second 30, Critical 15). Efficiency: *Defeat* active time against the arena's target time; *Safeguard* the share of warned channels interrupted. Ranks C to S on the Curated Mission thresholds. A failure has no score and no rank.
+- **Rewards:** completion Credits by difficulty at about a Curated Mission replay, a first-clear bonus per objective, difficulty and player count, the rank delta only, bounded Hero Mastery; generating, sharing and importing pay nothing; Cheat-Assisted pays nothing. Values are data.
+- The **briefing** is label and value lines (*Objective*, *Arena*, *Protect*, *Waves*, *Difficulty*, *Heroes*), never a generated sentence; each value is a localized name with a fixed gender.
+- **Validation:** a static check of every manifest (reachability, nodes, budgets, caps, eligibility, ids, determinism by generating twice) runs on 1,000 manifests per category in CI and 10,000 per category in the release script (20 categories); the bot plays 1 seed per category in CI and 20 per category in the acceptance sweep, with a stall detector.
+- **Wi-Fi co-op:** the host generates and sends the resolved manifest; readiness adds `generatorVersion`, the pool signature and the manifest checksum. A disconnect uses the restricted proxy with no despawn or rescaling.
+
+### 19.5 Place, media and names (RO-18, RO-20 to RO-22, RO-25 to RO-27)
+
+- The board stands in the **Civil-Protection Duty Room / 民防值班室 / Bereitschaftsraum des Zivilschutzes**, a modest room in the village hall; nothing in it belongs to a later stage. One clip, **RO-F01** (the empty duty room at dusk, rain on the window), loops behind the board and the briefing; `KEYART-RO-CARD` is the still fallback.
+- **Music:** four generations cover the fourteen cue states: M01 *Operations Board* (the board, the briefing, *Operation Assembled*, *Safeguard Assigned*), M02 *Five Waves, One Stand* (*First Contact*, *Pressure Rising*, *Fourth-Wave Breakpoint*, *Final Wave*, with the intermission bed), M03 *Until Help Arrives* (*Establish the Perimeter*, *Threats Approaching*, *Hold the Line*, *Extraction Inbound*) and M04 *Field Secured / Safe Transfer*; both *Regroup and Retry* stingers and the event stingers are cut from M02 to M04. No arena overlay.
+- Sound effects are coded recipes; the duty-room bed is coded; an operation uses its arena's existing bed. No narration.
+- Four achievements in an *Operations* group: *The Line Held*, *Help Arrived*, *Seasoned Responders*, *Shared Duty*. No Highlights, Museum entry or Academy lesson; one Guide card, *Civil-Protection Operations*.
+- Stable ids: arenas `ops-arena.<package>.<area>`; targets `ops-target.engineer`, `.resident`, `.courier`, `.researcher`, `.radio-relay`, `.cold-box`, `.water-kit`, `.seed-box`; caches `ops-cache.life`, `.defense`, `.momentum`; ledger `ledger.operations`; achievements `ach.ops.line-held`, `.help-arrived`, `.seasoned`, `.shared-duty`; cinematic `cine.operations.title-loop`; music `music.ops.*`; art keys `npc.ro-*`, `prop.ro-*`, `ui.ro-*`.
+
+### 19.6 Milestone split (RO-28)
+
+M41 is built as **M41a** frame and generator, **M41b** *Defeat*, **M41c** *Safeguard* and **M41d** records, sharing and acceptance (about 8 weeks, after M40f); review 36 is the builder review.

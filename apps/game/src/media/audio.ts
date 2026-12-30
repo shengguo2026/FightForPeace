@@ -19,6 +19,7 @@ import {
   ROAD_BETWEEN_MUSIC,
   STAGE7_MUSIC,
   STAGE8_MUSIC,
+  OPERATIONS_MUSIC,
 } from '@ffp/platform';
 import { synthAmbience, synthMusic, synthSfx } from './synth';
 
@@ -59,6 +60,7 @@ export class AudioEngine {
     ...ROAD_BETWEEN_MUSIC,
     ...STAGE7_MUSIC,
     ...STAGE8_MUSIC,
+    ...OPERATIONS_MUSIC,
   ]);
   readonly mixer = new SfxMixer();
   private ctx: AudioContext | null = null;

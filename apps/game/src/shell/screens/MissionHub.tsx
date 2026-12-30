@@ -12,7 +12,6 @@ import {
   missionHeroes,
   missionPackage,
   missionState,
-  operationPool,
   personalPaths,
   pinRun,
   replayTarget,
@@ -398,69 +397,6 @@ export function MissionSetupScreen({ shell }: { shell: Shell }) {
         </p>
         <Button label={t('common.next')} onPress={() => shell.stageDone()} testId="stage-next" />
         <Button label={t('common.back')} onPress={() => shell.go('lobby')} />
-      </Panel>
-    </Screen>
-  );
-}
-
-/** The Random Operations board: its objectives, the eligible content pool, the flow. */
-export function OperationsScreen({ shell }: { shell: Shell }) {
-  void locale.value;
-  useNav(() => shell.go('missions'));
-  const p = shell.active.value;
-  if (!p) return null;
-  const ops = hubEntries('operation', shell.hubLab.value);
-  const pool = operationPool(p);
-  const open = ops.some((m) => missionState(p, m) !== 'locked');
-  return (
-    <Screen bg={ART('menu-bg')} dim align="start" testId="operations">
-      <Panel style={{ ...FRAME.operation, width: '820px', maxHeight: '88vh', overflow: 'auto' }}>
-        <div class="ffp-hint">{familyName('operation')}</div>
-        <h1 class="ffp-title">{t('m26.ops.board')}</h1>
-        <p>
-          <span class="ffp-scope" style={{ marginLeft: 0 }}>
-            {canonName('generated')}
-          </span>
-        </p>
-        {ops.map((m) => {
-          const s = missionState(p, m);
-          return (
-            <div class="ffp-btn" style={{ display: 'block' }} data-testid={`ops-${m.id}`}>
-              <div style={{ display: 'flex', gap: '12px' }}>
-                <b>{missionName(m.id)}</b>
-                <span style={{ marginLeft: 'auto' }}>{stateText(s)}</span>
-              </div>
-              <div class="ffp-hint">
-                {s === 'locked'
-                  ? t('m26.clue', { clue: missionText(m.id, 'clue') })
-                  : missionText(m.id, 'desc')}
-              </div>
-            </div>
-          );
-        })}
-        <h2>{t('m26.ops.pool')}</h2>
-        <p data-testid="ops-stages">
-          {t('m26.ops.stages', {
-            list: pool.stages.length ? pool.stages.map(stageName).join(', ') : t('m26.ops.none'),
-          })}
-        </p>
-        <p data-testid="ops-arenas">{t('m26.ops.arenas', { n: pool.arenas })}</p>
-        <p data-testid="ops-enemies">{t('m26.ops.enemies', { n: pool.enemies.length })}</p>
-        <p>{t('m26.ops.heroes', { list: pool.heroes.map(heroName).join(', ') })}</p>
-        <p class="ffp-hint">{t('m26.ops.flow')}</p>
-        <Button
-          label={t('m26.ops.generate')}
-          detail={open ? t('m26.ops.later') : t('mission.operation.defeat.clue')}
-          disabled
-          onPress={() => {}}
-          testId="ops-generate"
-        />
-        <Button
-          label={t('common.back')}
-          onPress={() => shell.go('missions')}
-          autofocus
-          testId="ops-back"
-        />
       </Panel>
     </Screen>
   );

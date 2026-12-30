@@ -290,6 +290,14 @@ export function synthAmbience(ctx: BaseAudioContext, id: string): AudioBuffer {
         0.3 * (n - lp) * 0.22 * (0.5 + 0.5 * cyc(1)) +
         0.18 * lp * (0.6 + 0.4 * cyc(1)) +
         0.012 * (0.5 + 0.5 * cyc(2)) * Math.sin(2 * Math.PI * 140 * t);
+    } else if (kind === 'duty-room') {
+      // M41a: the operations duty room on a rainy evening: rain on the window, a faint radio
+      // hiss and the desk lamp's hum.
+      v = 0.26 * (n - lp) * 0.14 * (0.85 + 0.15 * cyc(2)) + 0.12 * lp * (0.9 + 0.1 * cyc(1));
+      v += 0.015 * Math.sin(2 * Math.PI * 100 * t) + 0.004 * Math.sin(2 * Math.PI * 200 * t);
+      v += 0.02 * (n - lp) * (0.5 + 0.5 * cyc(3));
+      const drop = (t * 1.9) % 1;
+      v += 0.014 * Math.exp(-drop * 90) * Math.sin(2 * Math.PI * (2300 + 400 * cyc(5)) * t);
     } else if (kind === 'rain-glass') {
       // M39a: rain on tall windows: a soft wash and scattered drops on the glass.
       v = 0.3 * (n - lp) * 0.18 * (0.85 + 0.15 * cyc(3)) + 0.14 * lp * (0.9 + 0.1 * cyc(1));
