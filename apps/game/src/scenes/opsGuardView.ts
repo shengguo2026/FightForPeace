@@ -57,6 +57,7 @@ export const guardShown = { on: false };
 const personKey = (target: string) => `npc.ro-${target.replace(/^ops-target\./, '')}.sheet`;
 /** PROP-RO-FIELD cells: 0 post unlit, 1 lit, 2 case closed, 3 case open, 4 perimeter, 5 kit. */
 const FIELD = 'prop.ro-field';
+const RESPONDERS = 'npc.ro-responders.sheet.actions';
 /**
  * Guo 2026-12-30 (M41c playtest): the field sheet was drawn at the people's scale, so the kit's
  * bag, bottle and blanket stood half as tall as the resident. Each cell's draw factor brings it
@@ -64,7 +65,22 @@ const FIELD = 'prop.ro-field';
  * wide, the barrier about waist high); the post keeps its size.
  */
 export const FIELD_SCALE: Readonly<Record<number, number>> = { 2: 0.5, 3: 0.5, 4: 0.85, 5: 0.55 };
-const RESPONDERS = 'npc.ro-responders.sheet.actions';
+/**
+ * Guo 2026-12-30 (M41c playtest): the people were drawn larger when they crouch or sit (their
+ * heads measured 1.10 to 1.20 times the standing head on the same sheet). The squatting
+ * (Strained), sitting (Critical) and being-steadied cells of every person's condition sheet, and
+ * the two responders' kneeling cells, are drawn smaller so the head stays the standing size.
+ */
+const PERSON_POSE_SCALE: Readonly<Record<number, number>> = { 1: 0.85, 2: 0.87, 3: 0.9 };
+const RESPONDER_POSE_SCALE: Readonly<Record<number, number>> = { 1: 0.87, 4: 0.87 };
+
+/** The extra draw factor of a sheet cell in the Safeguard scene. */
+export function guardCellScale(sheet: string, cell: number): number {
+  if (sheet === FIELD) return FIELD_SCALE[cell] ?? 1;
+  if (sheet === RESPONDERS) return RESPONDER_POSE_SCALE[cell] ?? 1;
+  if (/^npc\.ro-[a-z]+\.sheet\.states$/.test(sheet)) return PERSON_POSE_SCALE[cell] ?? 1;
+  return 1;
+}
 const RELIEVED = 120;
 const HERO_COLORS = [0x4fa3ff, 0xff9a3c];
 
@@ -113,7 +129,7 @@ export class OpsGuardView {
     sp.setVisible(true);
     sp.setTexture(sheet, cell);
     sp.setOrigin(0.5, c.foot / meta.cell);
-    sp.setScale((meta.scale ?? 1) * (sheet === FIELD ? (FIELD_SCALE[cell] ?? 1) : 1));
+    sp.setScale((meta.scale ?? 1) * guardCellScale(sheet, cell));
     sp.setFlipX(flip);
     sp.setPosition(x, z);
     sp.setDepth(this.depthAt(z));
