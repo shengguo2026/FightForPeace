@@ -77,6 +77,18 @@ export function m40Sounds(m: M40SoundView, seen: Set<number>, lastLog: number): 
       if (log.a === 0) out.push(['sfx.peace.pylon-warn', 'critical']);
       if (log.a === 1) out.push(['sfx.weapon.shot', 'critical']);
       break;
+    // M40e: the command floor, Han's warned attempts, the transport and Rhea's warnings.
+    case M40Event.Command:
+    case M40Event.Transport:
+      out.push(['sfx.peace.exit-released', 'confirm']);
+      break;
+    case M40Event.Han:
+      if (log.a === 0) out.push(['sfx.peace.reseal-warn', 'critical']);
+      if (log.a === 2) out.push(['sfx.peace.pylon-stop', 'confirm']);
+      break;
+    case M40Event.Rhea:
+      if (log.a === 5 || log.a === 9) out.push(['sfx.peace.pylon-warn', 'critical']);
+      break;
     default:
       break;
   }

@@ -3833,6 +3833,14 @@ const HiddenRoom = T.Object(
  * and *Care Must Continue*. Ids name intervention.yaml.
  */
 const PkPoint = HlPoint;
+/** M40e: a leader's warned attempt (its tell and the earliest frame of the first try). */
+const PkAttempt = T.Object(
+  {
+    tell: T.Integer({ minimum: 60, maximum: 1800 }),
+    start: T.Integer({ minimum: 0, maximum: 7200 }),
+  },
+  { additionalProperties: false },
+);
 const PeaceRoom = T.Object(
   {
     preset: T.Optional(
@@ -3862,6 +3870,8 @@ const PeaceRoom = T.Object(
             T.Array(T.String({ pattern: '^seal\\.stage8\\.[a-z0-9-]+$' }), { maxItems: 2 }),
           ),
           gates: T.Optional(T.Array(T.String({ pattern: '^gate\\.[a-z-]+$' }), { maxItems: 3 })),
+          /** M40e: leaders in live custody before the room (damon, rhea; in custody order). */
+          leaders: T.Optional(T.Array(T.String({ pattern: '^[a-z]+$' }), { maxItems: 2 })),
         },
         { additionalProperties: false },
       ),
@@ -4221,6 +4231,37 @@ const PeaceRoom = T.Object(
         },
         { additionalProperties: false },
       ),
+    ),
+    /** M40e Secure the Command Floor (§10, Encounter 10): the three command controls and the
+     *  noncombatant exits a hero opens; the room also waits for the escort result to be inert. */
+    command: T.Optional(
+      T.Object(
+        {
+          controls: T.Tuple([PkPoint, PkPoint, PkPoint]),
+          exits: T.Array(PkPoint, { minItems: 1, maxItems: 3 }),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M40e End the Withdrawal (§10, Encounter 11): Han at the records station, the two
+     *  custody-record cabinets with his two warned destruction attempts, the transport controls
+     *  and the protected chamber's door at the end of his fixed transition. */
+    withdrawal: T.Optional(
+      T.Object(
+        {
+          han: PkPoint,
+          records: T.Tuple([PkPoint, PkPoint]),
+          attempts: T.Tuple([PkAttempt, PkAttempt]),
+          transport: T.Array(PkPoint, { minItems: 1, maxItems: 2 }),
+          chamber: PkPoint,
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    /** M40e Rhea Calder (§10, §14): Han's chamber door (the Council's custody after Rhea's) and
+     *  the way out. */
+    rhea: T.Optional(
+      T.Object({ chamber: PkPoint, exit: PkPoint }, { additionalProperties: false }),
     ),
   },
   { additionalProperties: false },
@@ -6292,6 +6333,7 @@ function convertPeace(a: ArenaYaml): unknown {
       custody: (v.preset?.custody ?? []).map((c) => ids.custody.indexOf(c)),
       seals: (v.preset?.seals ?? []).map((x) => ids.seals.indexOf(x)),
       gates: (v.preset?.gates ?? []).map((x) => ids.gates.indexOf(x)),
+      leaders: (v.preset?.leaders ?? []).map((x) => PK_LEADER_IDS.indexOf(x)),
     },
     order: v.order ? point(v.order) : null,
     exits: (v.exits ?? []).map(point),
@@ -6434,8 +6476,24 @@ function convertPeace(a: ArenaYaml): unknown {
           barrier: { ...v.escort.barrier, approach: point(v.escort.barrier.approach) },
         }
       : null,
+    command: v.command
+      ? { controls: v.command.controls.map(point), exits: v.command.exits.map(point) }
+      : null,
+    withdrawal: v.withdrawal
+      ? {
+          han: point(v.withdrawal.han),
+          records: v.withdrawal.records.map(point),
+          attempts: v.withdrawal.attempts.map((x) => ({ tell: x.tell, start: x.start })),
+          transport: v.withdrawal.transport.map(point),
+          chamber: point(v.withdrawal.chamber),
+        }
+      : null,
+    rhea: v.rhea ? { chamber: point(v.rhea.chamber), exit: point(v.rhea.exit) } : null,
   };
 }
+
+/** M40e: the leaders in custody order (intervention.yaml `leaders`). */
+const PK_LEADER_IDS = ['damon', 'rhea', 'han'];
 
 const PK_BENEFIT = { timing: 0, positioning: 1, reserve: 2 } as const;
 
@@ -6490,8 +6548,11 @@ function peaceProblems(a: ArenaYaml): string[] {
   if (v.wenshou) {
     const i = ids.robot.indexOf(v.wenshou.robot);
     if (i < 0) out.push(`${a.id}: unknown allocation "${v.wenshou.robot}"`);
-    if (v.wenshou.robot === 'robot.stage8.rhea')
-      out.push(`${a.id}: the Rhea allocation comes with M40e`);
+    // M40e: Rhea's allocation only in her room, and only there (spec §11).
+    if (v.wenshou.robot === 'robot.stage8.rhea' && !v.rhea)
+      out.push(`${a.id}: the Rhea allocation is in Rhea's room only`);
+    if (v.rhea && v.wenshou.robot !== 'robot.stage8.rhea')
+      out.push(`${a.id}: Rhea's room uses her allocation (cover and relay only)`);
   }
   const owner = new Map<number, string>();
   const claim = (c: number, by: string) => {
@@ -6539,6 +6600,22 @@ function peaceProblems(a: ArenaYaml): string[] {
       out.push(`${a.id}: a backup deletion names its node`);
   if ([v.archive, v.spine, v.accounts, v.damon, v.care].filter(Boolean).length > 1)
     out.push(`${a.id}: one archive, spine, branch or Damon part per room`);
+  // M40e (§10): leaders listed in custody order (Damon, then Rhea); Rhea's room needs Damon in
+  // custody; Rhea's chamber is the withdrawal's when a room has both.
+  const leaders = v.preset?.leaders ?? [];
+  if (leaders.some((x, i) => x !== PK_LEADER_IDS[i]))
+    out.push(`${a.id}: preset leaders are listed in custody order (damon, rhea)`);
+  if (v.rhea && !leaders.includes('damon'))
+    out.push(`${a.id}: Rhea's room starts with Damon in custody (custody order)`);
+  if (v.rhea && leaders.includes('rhea'))
+    out.push(`${a.id}: Rhea is not yet in custody in her room`);
+  if (v.rhea && v.withdrawal) {
+    const c = v.withdrawal.chamber;
+    if (c.x !== v.rhea.chamber.x || c.z !== v.rhea.chamber.z)
+      out.push(`${a.id}: Rhea's chamber door is the withdrawal's`);
+  }
+  if ([v.command, v.withdrawal, v.yard, v.route].filter(Boolean).length > 1)
+    out.push(`${a.id}: one command floor, withdrawal, yard or route part per room`);
   if (v.review === 'leader' && !v.damon)
     out.push(`${a.id}: the Leader Custody Review follows Damon's custody`);
   // M40d (§8, §9): preset seals and gates name intervention.yaml, each once; the three platforms
@@ -10083,6 +10160,11 @@ export const FROZEN_ENEMIES = [
   'batonint.yaml',
   'formguard.yaml',
   'sysjammer.yaml',
+  // M40d Stage 8's other four roles (frozen by M40e: Rhea Calder appends after them).
+  'cmdanchor.yaml',
+  'cmdstriker.yaml',
+  'shieldctl.yaml',
+  'vectorlt.yaml',
 ] as const;
 
 /** Files of a registry directory: the frozen ones in their order, then new ones by name. */

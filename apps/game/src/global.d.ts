@@ -399,9 +399,30 @@ export interface FfpDebugHook {
       route: { boxes: boolean[]; override: boolean; credentials: boolean; arrived: boolean } | null;
       escort: { mode: number; guard: number; ammo: number } | null;
     } | null;
+    /** M40e: Rhea's record facts and the command floor, withdrawal, Han and her fight. */
+    answers: boolean[];
+    wearables: boolean[];
+    batonRemoved: boolean;
+    disarmed: boolean;
+    e: {
+      command: { controls: boolean[]; exits: boolean[]; secured: boolean } | null;
+      transport: boolean[] | null;
+      cleared: boolean;
+      han: {
+        x: number;
+        z: number;
+        mode: number;
+        act: number;
+        done: boolean[];
+        secured: boolean[];
+      } | null;
+      rhea: { pieces: boolean[]; disconnected: boolean; suppress: number; captured: boolean };
+    } | null;
   } | null;
   /** M39d: deals Health damage to Silas, breaking his projection shield first if asked. */
   silasDamage(amount: number, breakShield?: boolean): void;
+  /** M40e: deals Health damage to Rhea, breaking all her wearables first if asked. */
+  rheaDamage(amount: number, breakGear?: boolean): void;
   /**
    * M36d: Brandt's fight (null outside his rooms): his record, the reveal hold, the CP7
    * restarts, and the Lab's chain and restore buttons.

@@ -1,0 +1,377 @@
+# Rhea Calder, the final boss (Stage 8 spec §14, §16, §17, §19, §27.3; M40e plan
+# docs/superpowers/plans/2026-12-29-m40e-stage8-rhea-calder-and-han.md; review 34 checks 7 and 10):
+# about 48, her Stage 7 face and navy command jacket, three slim graphite wearables with bone-white
+# edges and small amber lamps (the Command Bracer on the LEFT forearm, the Shoulder Deflector on the
+# RIGHT shoulder, the Leg Stabilizer over the RIGHT knee) and a black telescoping command baton.
+# Visible Health, Defense and Resolve, Combo Breakers, anti-infinite and live custody only
+# (`custody: key`): Resolve 0, a Stagger final blow or Health 0 puts her in ResolveBroken; the
+# non-QTE disarm, assessment, restraint, live custody and her stand-down order follow. No death,
+# no escape, no secret phase, no adds in any phase, no heal, no reset (spec §14).
+#
+# Vector Authority (100 %): the complete empty-hand kit. The three wearables are finite gear
+# (packages/sim/src/shared/fighters.ts): the bracer strengthens her counters (benefit `counter`),
+# the deflector her aerial defense (`antiAir`), the stabilizer her dash and low resistance
+# (`lowResist`). A legal break is one stagger and removes only that benefit (the record's
+# `wearable-break`, by `hero`); breaking any of them is optional.
+# Baton Directive (66 %): the finite, non-pickable command baton (never an item: drawn in her
+# hand, it never leaves, resets nothing and cannot be retrieved) adds reach, Guard pressure, sweeps
+# and one warned player-weapon disarm (`safeDisarm`: only against a hero holding a weapon, the
+# weapon set down within reach; the record's `disarm`, once). Without a held weapon she fights on
+# with the baton strings (the unarmed fallback is the strings themselves).
+# Last Order (33 %): the baton removed (the record's `baton-removed`, by `canon`) and every
+# surviving wearable disconnected (no benefit, no record entry: an intact piece never punishes).
+# Each earlier break shortens the transition into Last Order. Pure Vector combat with shorter
+# readable strings, finite-cost conversions and one warned desperation grab (`rescueInterruptible`:
+# the partner's hit frees the held hero in co-op).
+#
+# The designated answers of *Every Vector Answered* (spec §14, §19): Phase 1 Cross-Axis Palm,
+# Phase 2 Directive Arc, Phase 3 Final Vector Strike, each an ordinary readable action that takes
+# an Exact Block or a Counter (`counterable`); none is required to win.
+#
+# Sheets (B2 #090 to #104): see packages/platform/src/assets/sprites.ts (rhea). M40e candidates.
+id: rhea
+name: Rhea Calder
+bodyWidth: 66
+actions:
+  # --- Vector Authority (VECTOR-A, VECTOR-B, VECTOR-AIR) ---
+  - id: rhea-jab
+    name: Lead Jab
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 10, active: 3, recovery: 16, blockstun: 12 }
+    hitbox: { x: 20, w: 110, y: 190, h: 90, depth: 32 }
+    damage: 28
+    reaction: { kind: stagger, hitstun: 16, push: 3 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-straight
+    name: Rear Straight
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 19, blockstun: 13 }
+    hitbox: { x: 20, w: 120, y: 150, h: 110, depth: 32 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 18, push: 8 }
+    costs: { stun: 12, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-cross-axis-palm
+    name: Cross-Axis Palm
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 22, blockstun: 16 }
+    hitbox: { x: 20, w: 125, y: 140, h: 130, depth: 36 }
+    damage: 40
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 16 }
+    meter: 0
+    tags: [counterable, vectorAnswer]
+    note: Designated answer 1 (Every Vector Answered); a readable open-palm push across the chest.
+
+  - id: rhea-elbow
+    name: Short Elbow Turn
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 12, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 15, w: 95, y: 200, h: 90, depth: 32 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 18, push: 4 }
+    costs: { stun: 12, scale: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-low-kick
+    name: Low Lead-Leg Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 120, y: 0, h: 90, depth: 34 }
+    damage: 30
+    reaction: { kind: trip, hitstun: 22, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-knee
+    name: Rising Knee
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 14, active: 4, recovery: 20, blockstun: 14 }
+    hitbox: { x: 15, w: 100, y: 90, h: 120, depth: 32 }
+    damage: 36
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 12, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-clinch-throw
+    name: Clinch and Hip Turn
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 3, recovery: 28 }
+    hitbox: { x: 20, w: 95, y: 110, h: 160, depth: 40 }
+    damage: 44
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 36, escapeFrom: 14, escapeWindow: 12 }
+
+  - id: rhea-low-sweep
+    name: Low Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 5, recovery: 22, blockstun: 12 }
+    hitbox: { x: 10, w: 140, y: 0, h: 70, depth: 36 }
+    damage: 32
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-vault-knee
+    name: Vaulting Knee
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 24, active: 5, recovery: 30, blockstun: 16 }
+    hitbox: { x: 10, w: 125, y: 60, h: 220, depth: 36 }
+    damage: 46
+    reaction: { kind: knockdown, hitstun: 26, push: 7, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 20 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 1, to: 22, forward: 3 }
+
+  - id: rhea-counter
+    name: Bracer Counter Push
+    category: counter
+    input: { context: counter, dir: neutral }
+    frames: { startup: 5, active: 4, recovery: 22 }
+    hitbox: { x: 15, w: 120, y: 120, h: 150, depth: 34 }
+    damage: 34
+    reaction: { kind: knockback, hitstun: 22, push: 9 }
+    costs: { stun: 12, scale: 12, starter: 10 }
+    meter: 0
+    tags: []
+
+  # --- Baton Directive (BATON-A, BATON-B) ---
+  - id: rhea-baton-tap
+    name: Baton Tap
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 4, recovery: 17, blockstun: 12 }
+    hitbox: { x: 20, w: 140, y: 190, h: 90, depth: 32 }
+    damage: 30
+    reaction: { kind: stagger, hitstun: 16, push: 4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-baton-level
+    name: Level Baton Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 4, recovery: 18, blockstun: 13 }
+    hitbox: { x: 20, w: 145, y: 150, h: 110, depth: 32 }
+    damage: 34
+    reaction: { kind: stagger, hitstun: 18, push: 5 }
+    costs: { stun: 10, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-directive-arc
+    name: Directive Arc
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 20, active: 5, recovery: 24, blockstun: 16 }
+    hitbox: { x: 10, w: 160, y: 110, h: 160, depth: 38 }
+    damage: 44
+    reaction: { kind: knockback, hitstun: 22, push: 12 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 18 }
+    meter: 0
+    tags: [counterable, vectorAnswer]
+    note: Designated answer 2 (Every Vector Answered); the long wind-up behind her, then the arc.
+
+  - id: rhea-baton-lunge
+    name: Long Baton Lunge
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 18, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 30, w: 170, y: 130, h: 110, depth: 32 }
+    damage: 38
+    reaction: { kind: knockback, hitstun: 20, push: 9 }
+    costs: { stun: 12, scale: 12, guard: 14 }
+    meter: 0
+    tags: [counterable]
+    moves:
+      - { from: 1, to: 16, forward: 3 }
+
+  - id: rhea-baton-sweep
+    name: Low Baton Sweep
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 16, active: 5, recovery: 22, blockstun: 12 }
+    hitbox: { x: 10, w: 160, y: 0, h: 70, depth: 36 }
+    damage: 34
+    reaction: { kind: trip, hitstun: 24, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-guard-pressure
+    name: Guard Pressure
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 15, active: 5, recovery: 20, blockstun: 18 }
+    hitbox: { x: 20, w: 130, y: 120, h: 160, depth: 36 }
+    damage: 30
+    reaction: { kind: knockback, hitstun: 18, push: 10 }
+    costs: { stun: 10, scale: 10, guard: 30 }
+    meter: 0
+    tags: [counterable]
+    note: Wears a guarding hero's Defense hard; a dash or a step aside answers it.
+
+  - id: rhea-disarm
+    name: Warned Disarm
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 24, active: 4, recovery: 24, blockstun: 14 }
+    hitbox: { x: 20, w: 120, y: 110, h: 150, depth: 36 }
+    damage: 22
+    reaction: { kind: stagger, hitstun: 22, push: 4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    disarmPower: 999
+    tags: [counterable, safeDisarm]
+    note: Once, only against a hero holding a weapon; the weapon is set down within reach.
+
+  # --- Last Order (LASTORDER, GRAB) ---
+  - id: rhea-lo-combo
+    name: Two-Hand Combination
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 11, active: 3, recovery: 18, blockstun: 12 }
+    hitbox: { x: 20, w: 115, y: 160, h: 110, depth: 32 }
+    damage: 32
+    reaction: { kind: stagger, hitstun: 16, push: 4 }
+    costs: { stun: 10, scale: 10, starter: 10, guard: 12 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-lo-kick
+    name: Low Calf Kick
+    category: low
+    input: { context: script, dir: neutral }
+    frames: { startup: 13, active: 3, recovery: 20, blockstun: 12 }
+    hitbox: { x: 20, w: 120, y: 0, h: 90, depth: 34 }
+    damage: 30
+    reaction: { kind: trip, hitstun: 22, push: 3, lift: 3 }
+    costs: { stun: 10, scale: 10, guard: 10 }
+    meter: 0
+    tags: [counterable]
+
+  - id: rhea-final-vector
+    name: Final Vector Strike
+    category: standing
+    input: { context: script, dir: neutral }
+    frames: { startup: 22, active: 4, recovery: 26, blockstun: 18 }
+    hitbox: { x: 20, w: 150, y: 140, h: 130, depth: 36 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 26, push: 12, lift: 3 }
+    costs: { stun: 14, scale: 12, starter: 10, guard: 20 }
+    meter: 0
+    tags: [counterable, vectorAnswer]
+    note: Designated answer 3 (Every Vector Answered); the weight drawn far back, then the push.
+
+  - id: rhea-desperation-grab
+    name: Desperation Grab
+    category: grab
+    input: { context: script, dir: neutral }
+    frames: { startup: 30, active: 4, recovery: 32 }
+    hitbox: { x: 20, w: 110, y: 100, h: 170, depth: 40 }
+    damage: 48
+    reaction: { kind: knockdown, hitstun: 26, push: 8, lift: 4 }
+    costs: { stun: 14, scale: 12, starter: 10 }
+    meter: 0
+    tags: [rescueInterruptible]
+    grab: { hold: 44, escapeFrom: 14, escapeWindow: 14 }
+    note: Warned by a long low crouch; in co-op the partner's hit frees the held hero.
+
+profile:
+  role: boss
+  health: 2800
+  walk: { x: 3, z: 2.2 }
+  perception: 0
+  ring: 300
+  defense:
+    tier: boss
+    guard: { every: 3, of: 1 }
+    exact: true
+    guardHold: 24
+    cooldown: 170
+  weapons: never
+  firearms: false
+  custody: key
+  gear:
+    - { id: rhea-command-bracer, name: Command Bracer, guard: 140, benefit: counter, stagger: 50 }
+    - {
+        id: rhea-shoulder-deflector,
+        name: Shoulder Deflector,
+        guard: 140,
+        benefit: antiAir,
+        stagger: 50,
+      }
+    - { id: rhea-leg-stabilizer, name: Leg Stabilizer, guard: 140, benefit: lowResist, stagger: 50 }
+  attacks: []
+  boss:
+    flinchCap: 3
+    budgets: { stun: 70, juggle: 70 }
+    stagger: { telegraph: 30, duration: 300, reentry: 40 }
+    transition: { grace: 180, carryCap: 120, shift: 120 }
+    share: 40
+    surrender: 20
+    capture: true
+    phases:
+      - name: Vector Authority
+        from: 100
+        resolve: 300
+        look: 1
+        attacks:
+          - { action: rhea-jab, threat: 12, cooldown: 80 }
+          - { action: rhea-straight, threat: 14, cooldown: 110 }
+          - { action: rhea-cross-axis-palm, threat: 18, cooldown: 240 }
+          - { action: rhea-elbow, threat: 14, cooldown: 130 }
+          - { action: rhea-low-kick, threat: 16, cooldown: 150 }
+          - { action: rhea-knee, threat: 16, cooldown: 170 }
+          - { action: rhea-clinch-throw, threat: 26, cooldown: 320, minDifficulty: medium }
+          - { action: rhea-vault-knee, threat: 22, cooldown: 340, minDifficulty: medium }
+      - name: Baton Directive
+        from: 66
+        resolve: 320
+        look: 2
+        breaker: true
+        breakers: 1
+        attacks:
+          - { action: rhea-baton-tap, threat: 12, cooldown: 80 }
+          - { action: rhea-baton-level, threat: 14, cooldown: 110 }
+          - { action: rhea-directive-arc, threat: 18, cooldown: 240 }
+          - { action: rhea-baton-lunge, threat: 18, cooldown: 190 }
+          - { action: rhea-baton-sweep, threat: 18, cooldown: 170 }
+          - { action: rhea-guard-pressure, threat: 16, cooldown: 220 }
+          - { action: rhea-disarm, threat: 18, cooldown: 300 }
+      - name: Last Order
+        from: 33
+        resolve: 340
+        look: 3
+        counter: true
+        breaker: true
+        breakers: 2
+        attacks:
+          - { action: rhea-lo-combo, threat: 12, cooldown: 90 }
+          - { action: rhea-lo-kick, threat: 14, cooldown: 130 }
+          - { action: rhea-final-vector, threat: 18, cooldown: 260 }
+          - { action: rhea-desperation-grab, threat: 26, cooldown: 420 }

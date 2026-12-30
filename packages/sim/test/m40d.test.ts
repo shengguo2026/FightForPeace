@@ -123,9 +123,10 @@ const hostiles = (w: World) =>
 
 describe('M40d data and setup', () => {
   test('the rules version and the M40d rooms, loaded after the M40c rooms', () => {
-    expect(RULES_VERSION).toBe('m40d');
+    expect(RULES_VERSION).toBe('m40e');
     const ids = ARENAS.map((a) => a.id);
-    expect(ids.filter((id) => id.startsWith('lab-m40-')).slice(-8)).toEqual(M40D);
+    const from = ids.indexOf('lab-m40-roles');
+    expect(ids.slice(from, from + 8)).toEqual(M40D);
     expect(ids.indexOf('lab-m40-roles')).toBe(ids.indexOf('lab-m40-damon-quick') + 1);
   });
 
@@ -429,6 +430,33 @@ describe('Fleeing past the devices (Guo 2026-12-29)', () => {
     f.z = fx(660);
     enter(f, MoveState.Flee, 0);
     until(w, () => f.x < fx(1600) || !w.bodies.includes(f), 600);
+  });
+});
+
+describe('M40e playtest (Guo 2026-12-30)', () => {
+  test('the convoy van, stopped at the Hub, is solid', () => {
+    const w = lab('lab-m40-route');
+    const r = () => d(w).route!;
+    r().arrived = true;
+    r().convoyX = fx(4200);
+    r().convoyZ = fx(640);
+    put(w, 0, 4200, 650);
+    frame(w, IDLE);
+    const h = heroOf(w, 0)!;
+    expect(Math.abs(h.x - fx(4200)) > fx(200) || h.z > fx(680)).toBe(true);
+  });
+
+  test('a walking member slides out in front of a back-wall device, not stuck at its side', () => {
+    const w = lab('lab-m40-route');
+    until(w, () => w.bodies.some((b) => b.team === 'enemy'), 600);
+    const f = w.bodies.find((b) => b.team === 'enemy')!;
+    // Right beside the first seal box (x 1800, z 660), inside its depth.
+    f.x = fx(1800 + 70);
+    f.z = fx(650);
+    const x0 = f.x;
+    frame(w, IDLE);
+    expect(f.z).toBeGreaterThan(fx(660));
+    expect(Math.abs(f.x - x0)).toBeLessThan(fx(40));
   });
 });
 

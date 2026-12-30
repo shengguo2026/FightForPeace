@@ -111,6 +111,8 @@ const CASE_HALF_W = 60;
 // Guo 2026-12-29 ("the van is too small compared to the hero"): drawn at 1.7 times the cell.
 export const PK_ESCORT_HALF_W = 240;
 export const PK_ESCORT_HALF_D = 50;
+/** The stopped convoy van (drawn at 1.5, a little shorter than the escort van at 1.7). */
+export const PK_CONVOY_HALF_W = 220;
 
 function roleOf(f: Fighter): string {
   if (f.team !== 'enemy') return '';
@@ -643,6 +645,10 @@ function pushOut(f: Fighter, x: number, z: number, halfW: number, halfD: number)
 
 /** The escort vehicle (any mode but None) and the barrier are solid; nobody walks through. */
 export function m40dCollide(world: World, f: Fighter): void {
+  // M40e playtest (Guo 2026-12-30: "hero can go through the van at the end of this room"): the
+  // convoy van, once stopped at the Hub, is solid like the escort van.
+  const r = world.m40?.d?.route;
+  if (r?.arrived && f.y <= 0) pushOut(f, r.convoyX, r.convoyZ, PK_CONVOY_HALF_W, PK_ESCORT_HALF_D);
   const e = world.m40?.d?.escort;
   const def = world.encounter ? ARENAS[world.encounter.arena]?.peace?.escort : undefined;
   if (!e || !def || f.y > 0) return;

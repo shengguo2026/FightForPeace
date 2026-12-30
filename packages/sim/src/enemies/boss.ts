@@ -1,6 +1,7 @@
 import { BrandtHit, brandtFrame, brandtHit, newBrandt, recoverPunish } from './brandt';
 import { ivoHit } from './ivo';
 import { silasHit } from '../shared/m39d';
+import { rheaStruck } from '../shared/m40e';
 import { initShared, phaseHeld } from '../shared/fighters';
 import { dismount, dismounted, mounted } from '../shared/riders';
 import { M32Event, ensureM32, m32Log } from '../shared/m32state';
@@ -152,6 +153,8 @@ export function bossHit(world: World, a: ActionDef, t: Fighter, dmg: number, dir
     b.resolve = Math.max(0, b.resolve - resolveDamage(a, dmg));
     return true;
   }
+  // M40e: a hit during Rhea's raised hand stops her suppression (it is spent).
+  if (world.m40?.e) rheaStruck(world, t);
   const special = b.brandt ? brandtHit(world, t, dmg) : BrandtHit.None;
   b.resolve = Math.max(0, b.resolve - resolveDamage(a, dmg));
   if (b.resolve === 0 || special === BrandtHit.ExtractPunish) {

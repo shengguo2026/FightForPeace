@@ -1,6 +1,7 @@
 import { brandtSkips, brandtSpecialDone, brandtSpecialStopped, grenadeCommitted } from './brandt';
 import { fx } from '../math/fixed';
 import { ivoSkips } from './ivo';
+import { rheaSkips } from '../shared/m40e';
 import { pkLinked } from '../shared/m40d';
 import {
   AiMode,
@@ -191,6 +192,8 @@ export function attackSkipped(world: World, f: Fighter, at: AiAttackDef, a: Acti
   if (brandtSkips(world, f, a)) return true;
   // M37c: Ivo's disarm only against a hero holding a weapon.
   if (ivoSkips(world, f, a)) return true;
+  // M40e: Rhea's one warned disarm only against a hero holding a weapon.
+  if (rheaSkips(world, f, a)) return true;
   return false;
 }
 

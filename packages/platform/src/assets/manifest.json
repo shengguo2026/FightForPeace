@@ -4708,6 +4708,122 @@
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "bg.stage8.chamber.far": {
+      "url": "art/bg-s8-chamber-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CHAMBER-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.chamber.fg": {
+      "url": "art/bg-s8-chamber-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1019,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CHAMBER-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.chamber.floor": {
+      "url": "art/bg-s8-chamber-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CHAMBER-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.chamber.mid": {
+      "url": "art/bg-s8-chamber-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 302,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CHAMBER-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); objects moved down onto the ground line by Claude (ground_objects)"
+      }
+    },
+    "bg.stage8.cmdfloor.far": {
+      "url": "art/bg-s8-cmdfloor-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CMDFLOOR-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.cmdfloor.fg": {
+      "url": "art/bg-s8-cmdfloor-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CMDFLOOR-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.cmdfloor.floor": {
+      "url": "art/bg-s8-cmdfloor-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CMDFLOOR-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.cmdfloor.mid": {
+      "url": "art/bg-s8-cmdfloor-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 38,
+        "bottom": 596,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-CMDFLOOR-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env); objects moved down onto the ground line by Claude (ground_objects)"
+      }
+    },
     "bg.stage8.entry.far": {
       "url": "art/bg-s8-entry-far.webp",
       "layer": {
@@ -31747,6 +31863,590 @@
         "tool": "Codex image generation"
       }
     },
+    "enemy.rhea.sheet.baton-a": {
+      "url": "art/rhea-baton-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 57,
+            "y0": 51,
+            "x1": 327,
+            "foot": 354
+          },
+          {
+            "x0": 52,
+            "y0": 53,
+            "x1": 331,
+            "foot": 354
+          },
+          {
+            "x0": 60,
+            "y0": 52,
+            "x1": 324,
+            "foot": 354
+          },
+          {
+            "x0": 86,
+            "y0": 54,
+            "x1": 298,
+            "foot": 354
+          },
+          {
+            "x0": 6,
+            "y0": 70,
+            "x1": 378,
+            "foot": 353
+          },
+          {
+            "x0": 116,
+            "y0": 53,
+            "x1": 267,
+            "foot": 354
+          }
+        ],
+        "scale": 0.914
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-BATON-A.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.baton-b": {
+      "url": "art/rhea-baton-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 78,
+            "y0": 95,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 64,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 52,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 72,
+            "y0": 59,
+            "x1": 311,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 53,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 106,
+            "y0": 53,
+            "x1": 278,
+            "foot": 354
+          }
+        ],
+        "scale": 0.844
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-BATON-B.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.baton-draw": {
+      "url": "art/rhea-baton-draw.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 120,
+            "y0": 56,
+            "x1": 263,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 53,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 53,
+            "x1": 250,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 56,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 74,
+            "y0": 54,
+            "x1": 310,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 54,
+            "x1": 288,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-BATON-DRAW.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.baton-walk": {
+      "url": "art/rhea-baton-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 123,
+            "y0": 56,
+            "x1": 281,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 51,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 108,
+            "y0": 54,
+            "x1": 289,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 56,
+            "x1": 282,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 51,
+            "x1": 295,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-BATON-WALK.png",
+        "tool": "Codex",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.counter": {
+      "url": "art/rhea-counter.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 136,
+            "y0": 53,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 52,
+            "x1": 255,
+            "foot": 354
+          },
+          {
+            "x0": 95,
+            "y0": 60,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 137,
+            "y0": 56,
+            "x1": 247,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 54,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 135,
+            "y0": 52,
+            "x1": 248,
+            "foot": 354
+          }
+        ],
+        "scale": 0.949
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-COUNTER.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.custody": {
+      "url": "art/rhea-custody.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 112,
+            "y0": 128,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 131,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 112,
+            "y0": 130,
+            "x1": 272,
+            "foot": 354
+          },
+          {
+            "x0": 133,
+            "y0": 63,
+            "x1": 251,
+            "foot": 354
+          },
+          {
+            "x0": 144,
+            "y0": 55,
+            "x1": 240,
+            "foot": 354
+          },
+          {
+            "x0": 147,
+            "y0": 53,
+            "x1": 237,
+            "foot": 353
+          }
+        ],
+        "scale": 0.897,
+        "cellScale": [0.87, 0.87, 0.87, 1.0, 1.0, 1.0]
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-CUSTODY.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.custody-walk": {
+      "url": "art/rhea-custody-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 128,
+            "y0": 54,
+            "x1": 280,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 57,
+            "x1": 228,
+            "foot": 354
+          },
+          {
+            "x0": 151,
+            "y0": 51,
+            "x1": 225,
+            "foot": 354
+          },
+          {
+            "x0": 121,
+            "y0": 54,
+            "x1": 276,
+            "foot": 354
+          },
+          {
+            "x0": 126,
+            "y0": 57,
+            "x1": 226,
+            "foot": 354
+          },
+          {
+            "x0": 147,
+            "y0": 51,
+            "x1": 225,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-CUSTODY-WALK.png",
+        "tool": "Codex",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.expressions": {
+      "url": "art/rhea-expressions.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 384,
+        "cells": [
+          {
+            "x0": 28,
+            "y0": 28,
+            "x1": 356,
+            "foot": 384
+          },
+          {
+            "x0": 27,
+            "y0": 30,
+            "x1": 356,
+            "foot": 384
+          },
+          {
+            "x0": 26,
+            "y0": 35,
+            "x1": 357,
+            "foot": 384
+          },
+          {
+            "x0": 33,
+            "y0": 31,
+            "x1": 351,
+            "foot": 384
+          },
+          {
+            "x0": 36,
+            "y0": 48,
+            "x1": 348,
+            "foot": 384
+          },
+          {
+            "x0": 60,
+            "y0": 59,
+            "x1": 323,
+            "foot": 384
+          }
+        ]
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-EXPRESSIONS.png",
+        "tool": "Google Flow",
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.gear-break": {
+      "url": "art/rhea-gear-break.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 106,
+            "y0": 52,
+            "x1": 277,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 53,
+            "x1": 266,
+            "foot": 354
+          },
+          {
+            "x0": 109,
+            "y0": 61,
+            "x1": 274,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 54,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 75,
+            "y0": 112,
+            "x1": 309,
+            "foot": 354
+          },
+          {
+            "x0": 129,
+            "y0": 54,
+            "x1": 255,
+            "foot": 354
+          }
+        ],
+        "scale": 0.949
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-GEAR-BREAK.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.grab": {
+      "url": "art/rhea-grab.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 98,
+            "y0": 67,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 48,
+            "y0": 59,
+            "x1": 336,
+            "foot": 354
+          },
+          {
+            "x0": 99,
+            "y0": 53,
+            "x1": 285,
+            "foot": 354
+          },
+          {
+            "x0": 96,
+            "y0": 51,
+            "x1": 287,
+            "foot": 354
+          },
+          {
+            "x0": 61,
+            "y0": 51,
+            "x1": 323,
+            "foot": 354
+          },
+          {
+            "x0": 97,
+            "y0": 64,
+            "x1": 286,
+            "foot": 354
+          }
+        ],
+        "scale": 0.823
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-GRAB.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.hit": {
+      "url": "art/rhea-hit.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 114,
+            "y0": 53,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 62,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 41,
+            "y0": 208,
+            "x1": 342,
+            "foot": 354
+          },
+          {
+            "x0": 105,
+            "y0": 95,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 92,
+            "y0": 80,
+            "x1": 292,
+            "foot": 354
+          },
+          {
+            "x0": 107,
+            "y0": 96,
+            "x1": 276,
+            "foot": 354
+          }
+        ],
+        "scale": 0.881,
+        "cellScale": [1.0, 1.0, 1.0, 0.82, 0.82, 0.82]
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-HIT.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "enemy.rhea.sheet.idle": {
       "url": "art/rhea-idle.webp",
       "sheet": {
@@ -31798,6 +32498,293 @@
         "source": "enemies/rhea/ENM-RHEA-IDLE.png",
         "tool": "Google Flow",
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.lastorder": {
+      "url": "art/rhea-lastorder.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 84,
+            "y0": 59,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 84,
+            "y0": 49,
+            "x1": 300,
+            "foot": 354
+          },
+          {
+            "x0": 78,
+            "y0": 53,
+            "x1": 306,
+            "foot": 354
+          },
+          {
+            "x0": 82,
+            "y0": 56,
+            "x1": 301,
+            "foot": 354
+          },
+          {
+            "x0": 51,
+            "y0": 61,
+            "x1": 333,
+            "foot": 354
+          },
+          {
+            "x0": 117,
+            "y0": 54,
+            "x1": 267,
+            "foot": 354
+          }
+        ],
+        "scale": 0.823
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-LASTORDER.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.portrait": {
+      "url": "art/rhea-portrait.webp",
+      "sheet": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 768,
+        "ground": 768,
+        "cells": [
+          {
+            "x0": 42,
+            "y0": 47,
+            "x1": 722,
+            "foot": 768
+          }
+        ]
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-PORTRAIT.png",
+        "tool": "Google Flow",
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.vector-a": {
+      "url": "art/rhea-vector-a.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 97,
+            "y0": 63,
+            "x1": 286,
+            "foot": 354
+          },
+          {
+            "x0": 81,
+            "y0": 63,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 93,
+            "y0": 63,
+            "x1": 291,
+            "foot": 354
+          },
+          {
+            "x0": 119,
+            "y0": 55,
+            "x1": 264,
+            "foot": 354
+          },
+          {
+            "x0": 62,
+            "y0": 61,
+            "x1": 321,
+            "foot": 354
+          },
+          {
+            "x0": 128,
+            "y0": 53,
+            "x1": 255,
+            "foot": 354
+          }
+        ],
+        "scale": 0.881
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-VECTOR-A.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.vector-air": {
+      "url": "art/rhea-vector-air.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 118,
+            "y0": 74,
+            "x1": 265,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 8,
+            "x1": 270,
+            "foot": 324
+          },
+          {
+            "x0": 95,
+            "y0": 32,
+            "x1": 289,
+            "foot": 301
+          },
+          {
+            "x0": 104,
+            "y0": 98,
+            "x1": 280,
+            "foot": 353
+          },
+          {
+            "x0": 124,
+            "y0": 53,
+            "x1": 259,
+            "foot": 354
+          },
+          {
+            "x0": 114,
+            "y0": 53,
+            "x1": 270,
+            "foot": 354
+          }
+        ],
+        "scale": 0.866
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-VECTOR-AIR.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.vector-b": {
+      "url": "art/rhea-vector-b.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 113,
+            "y0": 55,
+            "x1": 270,
+            "foot": 354
+          },
+          {
+            "x0": 104,
+            "y0": 60,
+            "x1": 279,
+            "foot": 354
+          },
+          {
+            "x0": 64,
+            "y0": 80,
+            "x1": 320,
+            "foot": 354
+          },
+          {
+            "x0": 87,
+            "y0": 56,
+            "x1": 297,
+            "foot": 354
+          },
+          {
+            "x0": 80,
+            "y0": 127,
+            "x1": 303,
+            "foot": 354
+          },
+          {
+            "x0": 115,
+            "y0": 53,
+            "x1": 268,
+            "foot": 354
+          }
+        ],
+        "scale": 0.873
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-VECTOR-B.png",
+        "tool": "Google Flow",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "enemy.rhea.sheet.walk": {
+      "url": "art/rhea-walk.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 354,
+        "cells": [
+          {
+            "x0": 110,
+            "y0": 54,
+            "x1": 273,
+            "foot": 354
+          },
+          {
+            "x0": 124,
+            "y0": 57,
+            "x1": 231,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 51,
+            "x1": 233,
+            "foot": 354
+          },
+          {
+            "x0": 110,
+            "y0": 54,
+            "x1": 288,
+            "foot": 354
+          },
+          {
+            "x0": 113,
+            "y0": 57,
+            "x1": 254,
+            "foot": 354
+          },
+          {
+            "x0": 150,
+            "y0": 51,
+            "x1": 246,
+            "foot": 354
+          }
+        ],
+        "scale": 0.987
+      },
+      "provenance": {
+        "source": "enemies/rhea/ENM-RHEA-WALK.png",
+        "tool": "Codex",
+        "edits": "refit by Claude; at the idle's scale; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "enemy.rider.sheet.exit": {

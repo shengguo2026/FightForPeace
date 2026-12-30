@@ -124,6 +124,20 @@ import {
   setM40dStanding,
   stepM40d,
 } from './m40d';
+import {
+  PK_RELAYED_E,
+  m40eComplete,
+  m40eHoldHere,
+  m40eHoldValid,
+  m40eHoldsResult,
+  m40eHooks,
+  m40eNeed,
+  m40eSolids,
+  m40eWaveHeld,
+  newM40e,
+  setM40eStanding,
+  stepM40e,
+} from './m40e';
 
 /** M40b candidates (frames at 60 Hz, px). Combat Lab numbers; M40f may move them to data. */
 export const PK8 = {
@@ -242,6 +256,8 @@ export function pkPreset(v: PeaceRoomDef): PkRecord {
   // M40d: route seals completed in the Yard, then Hub gates won (a gate locks the route).
   for (const seal of v.preset.seals) writePk(w, { kind: 'seal', seal }, 'formguard');
   for (const gate of v.preset.gates) writePk(w, { kind: 'gate', gate }, 'hero');
+  // M40e: leaders already in live custody (in custody order).
+  for (const leader of v.preset.leaders) writePk(w, { kind: 'capture', leader }, 'canon');
   return w.m40!.record;
 }
 
@@ -316,6 +332,8 @@ export function setupM40(world: World, record?: PkRecord): void {
   s.c = newM40c(v, start, world.frame);
   // M40d: the caps' reserves (every Stage 8 room), the yard, the link, the route, the escort.
   s.d = newM40d(s, v, start);
+  // M40e: the command floor, the withdrawal, Han and Rhea (only in rooms that have them).
+  s.e = newM40e(v, start, world.frame);
 }
 
 // --- the frame ---------------------------------------------------------------------------------
@@ -338,6 +356,7 @@ export function stepM40(world: World): void {
   stepCare(world, s, v);
   stepM40c(world, s, v, pkProtected(world));
   stepM40d(world, s, v, pkProtected(world));
+  stepM40e(world, s, v, pkProtected(world));
 }
 
 /** Wenshou's footprint (half width, half depth, px), and a protected asset's. */
@@ -371,7 +390,9 @@ function wallFrom(world: World, f: Fighter, x: number, front: number, halfW: num
   const px = hw - Math.abs(dx);
   const pz = edge - f.z;
   if (px <= 0 || pz <= 0 || f.z < world.bounds.minZ - fx(40)) return;
-  if (px < pz) f.x += dx >= 0 ? px : -px;
+  // M40e playtest (Guo 2026-12-30: "enemy blocked by device"): a hostile walking along the back
+  // wall slides out in front of a back-wall piece instead of stopping at its side.
+  if (px < pz && f.team !== 'enemy') f.x += dx >= 0 ? px : -px;
   else f.z += pz;
 }
 
@@ -399,6 +420,8 @@ function wallSolids(world: World, v: PeaceRoomDef): [number, number, number][] {
   for (const [x, z, hw] of m40cSolids(v)) if (z <= back) out.push([x, z + WALL_FACE, hw]);
   // M40d: the command platforms, the seal boxes, the override cabinet and the credentials case.
   for (const [x, z, hw] of m40dSolids(v)) if (z <= back) out.push([x, z + WALL_FACE, hw]);
+  // M40e: the command controls, the exits, the record cabinets and the transport controls.
+  for (const [x, z, hw] of m40eSolids(v)) if (z <= back) out.push([x, z + WALL_FACE, hw]);
   return out;
 }
 
@@ -410,7 +433,7 @@ export function m40Collide(world: World): void {
   const w = s.wenshou;
   const walls = wallSolids(world, v);
   const back = world.bounds.minZ / 256 + WALL_REACH;
-  const solidsC = [...m40cSolids(v), ...m40dSolids(v)];
+  const solidsC = [...m40cSolids(v), ...m40dSolids(v), ...m40eSolids(v)];
   for (const f of [...world.bodies].sort((a, b) => a.id - b.id)) {
     if (f.id === PK_WENSHOU_COVER_ID || f.y > 0) continue;
     // Guo 2026-12-29 (M40d playtest: "the flee of the enemies are blocked by the devices"): a
@@ -438,6 +461,7 @@ function standing(world: World, f: Fighter): boolean {
 }
 setM40cStanding(standing);
 setM40dStanding(standing);
+setM40eStanding(standing);
 
 const atEdge = (world: World, f: Fighter) =>
   f.x <= world.bounds.minX + fx(PK8.fledEdge) || f.x >= world.bounds.maxX - fx(PK8.fledEdge);
@@ -661,6 +685,9 @@ function holdHere(
   // M40d: the command platforms, the seal boxes, the override and the credentials.
   const d = m40dHoldHere(s, v, f, near);
   if (d) return d;
+  // M40e: the command controls and exits, the record cabinets, the transport controls.
+  const e = m40eHoldHere(s, v, f, near);
+  if (e) return e;
   const w = v.wenshou;
   if (w && s.wenshou && near(f, w.station))
     return { kind: PkHold.Choose, target: 0, x: fx(w.station.x) };
@@ -765,7 +792,7 @@ export function pkHoldNeed(kind: number, s?: M40State): number {
     case PkHold.Care:
       return PK8.care;
     default:
-      return m40cNeed(s, kind) || m40dNeed(kind) || 1;
+      return m40cNeed(s, kind) || m40dNeed(kind) || m40eNeed(kind) || 1;
   }
 }
 
@@ -779,6 +806,7 @@ const RELAYED: readonly number[] = [
   PkHold.Care,
   ...PK_RELAYED_C,
   ...PK_RELAYED_D,
+  ...PK_RELAYED_E,
 ];
 
 /** One frame of a Stage 8 hold for the holding hero. */
@@ -833,6 +861,7 @@ function holdValid(world: World, s: M40State, v: PeaceRoomDef, kind: number, t: 
     case PkHold.Care:
       return !!s.care && !s.care.zones[t] && s.record.branches[0]!.step === 3;
     default:
+      if (m40eNeed(kind) > 0) return m40eHoldValid(s, kind, t);
       return m40dNeed(kind) > 0 ? m40dHoldValid(s, kind, t) : m40cHoldValid(world, s, v, kind, t);
   }
 }
@@ -886,6 +915,7 @@ function completeHold(world: World, s: M40State, v: PeaceRoomDef, kind: number, 
       return;
     }
     default:
+      if (m40eNeed(kind) > 0) return m40eComplete(world, s, kind, t);
       if (m40dNeed(kind) > 0) return m40dComplete(world, s, kind, t);
       return m40cComplete(world, s, v, kind, t);
   }
@@ -953,7 +983,12 @@ export function m40HoldsResult(world: World): boolean {
     const b = s.record.branches[0]!;
     if (!b.skipped && !pkBranchDone(s.record, 0)) return true;
   }
-  return m40cHoldsResult(s, v) || m40dHoldsResult(s);
+  return m40cHoldsResult(s, v) || m40dHoldsResult(s) || m40eHoldsResult(s, v);
+}
+
+/** M40e: the next wave is held (Rhea's wave waits for the withdrawal to be complete). */
+export function m40WaveHeld(world: World, next: number): boolean {
+  return !!world.m40 && m40eWaveHeld(world, next);
 }
 
 // --- the Compact force's jobs ------------------------------------------------------------------
@@ -1399,3 +1434,8 @@ function relayHold(world: World, s: M40State): void {
     return;
   }
 }
+
+m40eHooks.endEffect = (world) => {
+  const s = world.m40;
+  if (s?.wenshou?.mode === PkWenshouMode.Active) endEffect(world, s);
+};

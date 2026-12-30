@@ -71,6 +71,7 @@ const SAME_EVERYWHERE = [
   // M40a: the Stage 8 people in pinyin and Rhea Calder (spec §27.3).
   /^speaker\.(baishulan|rhea)$/,
   /^m40c\.damon\.name$/, // M40c: Damon Kess over him
+  /^(m40e\.han\.name|enemy\.rhea\.name)$/, // M40e: Han Weiming over him, Rhea's kit
 ];
 
 /** Words that may stand alone in Chinese or German text (names of formats and products). */

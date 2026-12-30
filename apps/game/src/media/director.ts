@@ -320,7 +320,8 @@ export function musicFor(c: MusicContext): { cue: string; state: string } | null
     return RB_BRIEF;
   if (screen !== 'game') return screen === 'village' && titleLoopSound.value ? null : c.title;
   const run = c.world.run;
-  if (!run) return null;
+  // M40e: Rhea's fight in the Lab plays *Vector Command* by phase, then her custody.
+  if (!run) return rheaMusic(c.world);
   const beat = STAGES[run.stage]?.beats[run.beat];
   if (STAGES[run.stage]?.id === 'stage2') return beat ? stage2Music(c, beat.id) : null;
   if (STAGES[run.stage]?.id === 'stage3') return beat ? stage3Music(c, beat.id) : null;
@@ -485,6 +486,23 @@ export function stage7Music(
     ...(boss && body && beatId === 'silas-kern' ? { phase: boss.phase } : {}),
     custody: !!w.m39?.record.captured,
   });
+}
+
+const RHEA_STATES = ['authority', 'baton', 'last-order'] as const;
+
+/**
+ * M40e: *Vector Command* (mus.stage8.vector) while Rhea Calder fights: Vector Authority, Baton
+ * Directive and Last Order by her phase (the phase stinger plays into the next two), then
+ * `custody` with the Resolve stinger once she is in live custody. Null outside her rooms and
+ * before she enters (M40f plays the stage's own score around it).
+ */
+export function rheaMusic(world: World): { cue: string; state: string } | null {
+  const e = world.m40?.e;
+  if (!e) return null;
+  if (e.rhea.captured) return { cue: 'mus.stage8.vector', state: 'custody' };
+  const boss = world.encounter?.boss;
+  if (!boss || boss.id !== e.rhea.id) return null;
+  return { cue: 'mus.stage8.vector', state: RHEA_STATES[Math.min(2, boss.phase)]! };
 }
 
 /** M39e: the Stage 7 link of the beat the world is in (null: not a Stage 7 run). */

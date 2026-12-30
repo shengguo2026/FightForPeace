@@ -83,6 +83,11 @@ test('every sheet is a 3x2 grid of 384 px cells (M13 effect sheets: 256 px)', ()
       continue;
     }
     // M36e (Guo 2026-12-23): the technicians' one standing picture, cut from the cast sheet.
+    // M40e: Rhea's boss portrait is one 1024 px bust, imported as a 1 x 1 card at 75 %.
+    if (s.id === 'enemy.rhea.sheet.portrait') {
+      expect([s.sheet.cols, s.sheet.rows, s.sheet.cell]).toEqual([1, 1, 768]);
+      continue;
+    }
     if (/^npc\.s6-tech[ab]\.idle$/.test(s.id)) {
       expect([s.sheet.cols, s.sheet.rows, s.sheet.cell]).toEqual([1, 1, 384]);
       continue;
@@ -105,6 +110,8 @@ test('character sheets share one ground line (aerial sheets are drawn in the air
     if (s.id.endsWith('.s6-portraits')) continue;
     // M39d: the reveal's dossier portraits and Silas's expressions are busts too.
     if (s.id.endsWith('.s7-circle-portraits') || s.id === 'enemy.silas.sheet.expressions') continue;
+    // M40e: Rhea's portrait and expressions are busts.
+    if (s.id === 'enemy.rhea.sheet.portrait' || s.id === 'enemy.rhea.sheet.expressions') continue;
     // The twins' sheets were drawn a few pixels higher (Rising Cast stands on 317).
     // M36a: Tieniu's approved v2 drive sheet (2 x 2) stands its tracks on 302.
     // M36c: Tieniu's other v2 sheets and the robots' (2 x 2) stand on the same line.

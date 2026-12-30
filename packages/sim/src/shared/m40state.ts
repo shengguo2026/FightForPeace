@@ -77,6 +77,14 @@ export const PkHold = {
   Override: 26,
   /** M40d: protecting the Hub credentials (after the override). */
   Credentials: 27,
+  /** M40e Secure the Command Floor: securing a command control (target: the control). */
+  CommandControl: 28,
+  /** M40e: opening a noncombatant exit (target: the exit). */
+  CommandExit: 29,
+  /** M40e End the Withdrawal: securing a custody-record cabinet (target: the cabinet). */
+  Records: 30,
+  /** M40e: securing a transport control (target: the control). */
+  Transport: 31,
 } as const;
 
 /** A Compact force job. Numbers are encoded; never renumber. */
@@ -202,6 +210,17 @@ export const M40Event = {
   Route: 28,
   /** M40d: the escort position (a: 0 tell, 1 shot, 2 Guard hit, 3 inert). */
   Escort: 29,
+  /** M40e: the command floor (a: 0 control secured, 1 exit opened, 2 secured; b: its index). */
+  Command: 30,
+  /** M40e: Han (a: 0 attempt warned, 1 attempt completed, 2 attempt stopped, 3 transition,
+   *  4 in the chamber, 5 custody step, 6 led out; b: the attempt or the custody step). */
+  Han: 31,
+  /** M40e: Rhea (a: 0 wearable broken, 1 disconnected, 2 baton removed, 3 answer, 4 disarm,
+   *  5 suppression warned, 6 suppression done, 7 suppression stopped, 8 captured, 9 grab
+   *  warned, 10 the withdrawal cleared; b: the piece or the answer). */
+  Rhea: 32,
+  /** M40e: a transport control secured (a: it). */
+  Transport: 33,
 } as const;
 
 /** M40c: what a `Secured` event names. */
@@ -466,6 +485,76 @@ export interface M40dState {
   escort: EscortRec | null;
 }
 
+/** M40e: Han Weiming on the floor (never a body, the Tomas rule). Numbers are encoded. */
+export const HanMode = {
+  /** At the records station, working his two warned destruction attempts. */
+  Station: 0,
+  /** The untargetable fixed transition to the protected chamber. */
+  Transition: 1,
+  /** In the protected chamber (he cannot leave, fight, shield or destroy proof). */
+  Chamber: 2,
+  /** The Council's non-QTE live custody at the chamber door (after Rhea's capture). */
+  Custody: 3,
+  /** Led out in live custody. */
+  Escorted: 4,
+  /** Out of the room with the Council. */
+  Out: 5,
+} as const;
+
+export interface HanRec {
+  x: number;
+  z: number;
+  mode: number;
+  facing: number;
+  since: number;
+  /** The attempt he works now (-1: none) and its frames. */
+  act: number;
+  progress: number;
+  /** No new try of attempt i before this frame. */
+  actAt: number[];
+  /** Each attempt completed (once) or its cabinet secured (he cannot work it again). */
+  done: boolean[];
+  secured: boolean[];
+  /** The custody steps done (0 to 3: assessment, rights notification, restraint). */
+  custody: number;
+  point: number;
+}
+
+/** M40e: Secure the Command Floor on the floor. */
+export interface CommandRec {
+  controls: boolean[];
+  exits: boolean[];
+  /** Everything secured (written once, the call-out). */
+  secured: boolean;
+}
+
+/** M40e: Rhea's fight on the floor (her record facts are the record's). */
+export interface RheaRec {
+  id: number;
+  /** Each wearable's break seen (written to the record once, or disconnected at Last Order). */
+  pieces: boolean[];
+  disconnected: boolean;
+  /** The transition into Last Order was shortened by the earlier breaks. */
+  shortened: boolean;
+  /** Her one warned suppression of Wenshou's active effect: 0 none, 1 the tell, 2 used. */
+  suppress: number;
+  suppressSince: number;
+  captured: boolean;
+  /** The record as she entered (what a restart of her fight from Phase 1 restores). */
+  preBoss: PkRecord | null;
+}
+
+/** M40e: the command floor, the withdrawal, Han and Rhea (absent in earlier rooms). */
+export interface M40eState {
+  command: CommandRec | null;
+  /** End the Withdrawal: each transport control secured (null: no withdrawal part). */
+  transport: boolean[] | null;
+  /** The withdrawal is complete: the adds cleared and Rhea's wave released. */
+  cleared: boolean;
+  han: HanRec | null;
+  rhea: RheaRec;
+}
+
 export interface M40Log {
   kind: number;
   frame: number;
@@ -497,6 +586,8 @@ export interface M40State {
   c: M40cState | null;
   /** M40d: the caps' reserves and the room's yard, link, route and escort parts. */
   d: M40dState | null;
+  /** M40e: the command floor, the withdrawal, Han and Rhea (null before M40e rooms). */
+  e: M40eState | null;
 }
 
 export function idlePkHold(): PkHoldRec {
@@ -520,6 +611,7 @@ export function newM40(record: PkRecord = newPkRecord()): M40State {
     log: { kind: 0, frame: 0, a: 0, b: 0 },
     c: null,
     d: null,
+    e: null,
   };
 }
 
@@ -641,6 +733,39 @@ export function encodeM40(w: ByteWriter, world: World): void {
   // M40c: only when present, so every M40b room encodes as before.
   if (s.c) encodeM40c(w, s.c);
   if (s.d) encodeM40d(w, s.d);
+  // M40e: only when the room has an M40e part, so every earlier room encodes as before.
+  if (s.e) encodeM40e(w, s.e);
+}
+
+function encodeM40e(w: ByteWriter, e: M40eState): void {
+  w.u8(0xc3);
+  const c = e.command;
+  w.u8(c ? 1 : 0);
+  if (c) {
+    flags(w, c.controls);
+    flags(w, c.exits);
+    w.u8(c.secured ? 1 : 0);
+  }
+  w.u8(e.transport ? 1 : 0);
+  if (e.transport) flags(w, e.transport);
+  w.u8(e.cleared ? 1 : 0);
+  const h = e.han;
+  w.u8(h ? 1 : 0);
+  if (h) {
+    for (const x of [h.x, h.z, h.mode, h.facing, h.since, h.act, h.progress, h.custody, h.point])
+      w.i32(x);
+    ints(w, h.actAt);
+    flags(w, h.done);
+    flags(w, h.secured);
+  }
+  const r = e.rhea;
+  w.i32(r.id);
+  flags(w, r.pieces);
+  w.u8((r.disconnected ? 1 : 0) | (r.shortened ? 2 : 0) | (r.captured ? 4 : 0));
+  w.i32(r.suppress);
+  w.i32(r.suppressSince);
+  w.u8(r.preBoss ? 1 : 0);
+  if (r.preBoss) encodePkRecord(w, r.preBoss);
 }
 
 function encodeM40d(w: ByteWriter, d: M40dState): void {
