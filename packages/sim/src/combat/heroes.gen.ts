@@ -177510,6 +177510,2850 @@ export const ARENA_DATA: readonly ArenaDef[] = [
         }
       }
     }
+  },
+  {
+    "id": "s8-staging",
+    "name": "Regional Council Intervention Staging",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3000,
+    "heroX": 400,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "response-staff",
+          "x": 1300,
+          "z": 900
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-open-the-forum-doors",
+    "name": "Open the Forum Doors",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 2700,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "employee-meal-pack",
+          "x": 1800,
+          "z": 960,
+          "max": 3
+        },
+        {
+          "weapon": "energy-chew",
+          "x": 1950,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": {
+        "x": 1100,
+        "z": 760
+      },
+      "exits": [
+        {
+          "x": 2700,
+          "z": 700
+        },
+        {
+          "x": 3500,
+          "z": 700
+        }
+      ],
+      "security": [
+        {
+          "x": 1600,
+          "z": 720,
+          "answer": 0,
+          "to": {
+            "x": 1400,
+            "z": 640
+          },
+          "exit": -1
+        },
+        {
+          "x": 2000,
+          "z": 900,
+          "answer": 1,
+          "to": {
+            "x": 2000,
+            "z": 960
+          },
+          "exit": -1
+        },
+        {
+          "x": 3000,
+          "z": 760,
+          "answer": 2,
+          "to": {
+            "x": 3400,
+            "z": 720
+          },
+          "exit": 1
+        }
+      ],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-hold-the-public-atrium",
+    "name": "Hold the Public Atrium",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 3300,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 3600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 3800,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 3900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 4100,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "hydration-pouch",
+          "x": 1100,
+          "z": 960
+        },
+        {
+          "weapon": "employee-meal-pack",
+          "x": 1250,
+          "z": 960,
+          "coop": true
+        },
+        {
+          "weapon": "six-round-sidearm",
+          "x": 2200,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 700,
+          "hw": 60,
+          "hd": 20,
+          "h": 120,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-atrium-5"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 4100,
+          "z": 940,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s8-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [
+        {
+          "cohort": 0,
+          "x": 900,
+          "z": 720,
+          "control": {
+            "x": 1250,
+            "z": 700
+          },
+          "routes": [
+            [
+              {
+                "x": 1600,
+                "z": 700
+              },
+              {
+                "x": 4500,
+                "z": 700
+              }
+            ],
+            [
+              {
+                "x": 1600,
+                "z": 880
+              },
+              {
+                "x": 3200,
+                "z": 960
+              },
+              {
+                "x": 4550,
+                "z": 960
+              }
+            ],
+            [
+              {
+                "x": 1500,
+                "z": 820
+              },
+              {
+                "x": 2600,
+                "z": 820
+              },
+              {
+                "x": 4450,
+                "z": 840
+              }
+            ]
+          ],
+          "actions": [
+            {
+              "x": 2600,
+              "z": 640,
+              "tell": 600,
+              "start": 600,
+              "partition": -1
+            },
+            {
+              "x": 3200,
+              "z": 640,
+              "tell": 600,
+              "start": 900,
+              "partition": -1
+            },
+            {
+              "x": 3800,
+              "z": 640,
+              "tell": 600,
+              "start": 1200,
+              "partition": -1
+            }
+          ],
+          "indicators": [
+            {
+              "x": 2900,
+              "z": 620
+            },
+            {
+              "x": 3500,
+              "z": 620
+            }
+          ],
+          "partitions": []
+        }
+      ],
+      "wenshou": {
+        "robot": 0,
+        "dock": {
+          "x": 700,
+          "z": 960
+        },
+        "station": {
+          "x": 1700,
+          "z": 900
+        },
+        "cover": {
+          "x": 1900,
+          "z": 820,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 0
+        }
+      ],
+      "exempt": [
+        10
+      ],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-protect-the-support-corridor",
+    "name": "Protect the Support Corridor",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2600,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 3100,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 3400,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "shieldctl",
+            "x": 4000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "energy-chew",
+          "x": 1500,
+          "z": 960,
+          "max": 2
+        },
+        {
+          "weapon": "hydration-pouch",
+          "x": 1650,
+          "z": 960,
+          "coop": true
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [
+        {
+          "cohort": 1,
+          "x": 900,
+          "z": 760,
+          "control": {
+            "x": 2500,
+            "z": 700
+          },
+          "routes": [
+            [
+              {
+                "x": 2800,
+                "z": 760
+              },
+              {
+                "x": 4500,
+                "z": 760
+              }
+            ],
+            [
+              {
+                "x": 2800,
+                "z": 900
+              },
+              {
+                "x": 3600,
+                "z": 960
+              },
+              {
+                "x": 4550,
+                "z": 960
+              }
+            ],
+            [
+              {
+                "x": 2700,
+                "z": 840
+              },
+              {
+                "x": 3400,
+                "z": 840
+              },
+              {
+                "x": 4450,
+                "z": 860
+              }
+            ]
+          ],
+          "actions": [
+            {
+              "x": 3000,
+              "z": 640,
+              "tell": 480,
+              "start": 300,
+              "partition": -1
+            },
+            {
+              "x": 1700,
+              "z": 760,
+              "tell": 420,
+              "start": 600,
+              "partition": 1
+            }
+          ],
+          "indicators": [
+            {
+              "x": 3300,
+              "z": 620
+            },
+            {
+              "x": 3900,
+              "z": 620
+            }
+          ],
+          "partitions": [
+            {
+              "x": 1300,
+              "z": 700
+            },
+            {
+              "x": 1700,
+              "z": 700
+            },
+            {
+              "x": 2100,
+              "z": 700
+            }
+          ]
+        }
+      ],
+      "wenshou": {
+        "robot": 1,
+        "dock": {
+          "x": 700,
+          "z": 960
+        },
+        "station": {
+          "x": 1100,
+          "z": 900
+        },
+        "cover": {
+          "x": 1300,
+          "z": 860,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [],
+      "exempt": [],
+      "assets": [
+        {
+          "kind": 0,
+          "x": 1100,
+          "z": 640,
+          "tag": "s8-services-4"
+        },
+        {
+          "kind": 2,
+          "x": 3600,
+          "z": 640,
+          "tag": "s8-services-5"
+        }
+      ],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-care-must-continue",
+    "name": "Care Must Continue",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 2800,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "sysjammer",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [
+        {
+          "kind": 0,
+          "x": 2200,
+          "z": 620,
+          "tag": "s8-services-4"
+        },
+        {
+          "kind": 1,
+          "x": 1500,
+          "z": 620,
+          "tag": "s8-services-2"
+        }
+      ],
+      "care": {
+        "door": {
+          "x": 1200,
+          "z": 700
+        },
+        "skip": {
+          "x": 900,
+          "z": 960
+        },
+        "zones": [
+          {
+            "x": 2000,
+            "z": 700
+          },
+          {
+            "x": 2500,
+            "z": 860
+          },
+          {
+            "x": 3000,
+            "z": 700
+          }
+        ],
+        "group": {
+          "x": 2500,
+          "z": 760
+        },
+        "route": [
+          {
+            "x": 3400,
+            "z": 760
+          },
+          {
+            "x": 4400,
+            "z": 760
+          }
+        ],
+        "exit": {
+          "x": 4400,
+          "z": 760
+        }
+      },
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-preserve-the-physical-record",
+    "name": "Preserve the Physical Record",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2000,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 2600,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 3000,
+            "z": 780,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "batonint",
+            "x": 3400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "hydration-pouch",
+          "x": 1000,
+          "z": 960,
+          "max": 1
+        },
+        {
+          "weapon": "m24-concussion",
+          "x": 1150,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2700,
+          "z": 940,
+          "hw": 60,
+          "hd": 18,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breaka-3"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 1900,
+          "z": 960,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s8-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 1
+        }
+      ],
+      "exempt": [
+        10
+      ],
+      "assets": [],
+      "care": null,
+      "archive": {
+        "groups": [
+          {
+            "x": 1500,
+            "z": 660
+          },
+          {
+            "x": 2300,
+            "z": 660
+          },
+          {
+            "x": 3100,
+            "z": 660
+          }
+        ],
+        "custody": {
+          "x": 3750,
+          "z": 660
+        },
+        "actions": [
+          {
+            "group": 0,
+            "kind": 0,
+            "tell": 480,
+            "start": 300
+          },
+          {
+            "group": 1,
+            "kind": 1,
+            "tell": 480,
+            "start": 600
+          },
+          {
+            "group": 2,
+            "kind": 0,
+            "tell": 480,
+            "start": 900
+          }
+        ]
+      },
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-hold-the-data-spine",
+    "name": "Hold the Data Spine",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "sysjammer",
+            "x": 2300,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 2800,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 3300,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 3800,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "shieldctl",
+            "x": 4200,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "employee-meal-pack",
+          "x": 1000,
+          "z": 960
+        },
+        {
+          "weapon": "energy-chew",
+          "x": 1100,
+          "z": 980,
+          "coop": true
+        },
+        {
+          "weapon": "hydration-pouch",
+          "x": 1200,
+          "z": 980,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 3050,
+          "z": 940,
+          "hw": 60,
+          "hd": 18,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breaka-3"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 2250,
+          "z": 900,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s8-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": {
+        "robot": 2,
+        "dock": {
+          "x": 700,
+          "z": 960
+        },
+        "station": {
+          "x": 1250,
+          "z": 880
+        },
+        "cover": {
+          "x": 1450,
+          "z": 820,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 1
+        }
+      ],
+      "exempt": [
+        10
+      ],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": {
+        "nodes": [
+          {
+            "x": 1700,
+            "z": 660,
+            "fallback": {
+              "x": 1700,
+              "z": 980
+            }
+          },
+          {
+            "x": 2700,
+            "z": 660,
+            "fallback": {
+              "x": 2700,
+              "z": 980
+            }
+          },
+          {
+            "x": 3500,
+            "z": 660,
+            "fallback": {
+              "x": 3500,
+              "z": 980
+            }
+          }
+        ],
+        "path": {
+          "x": 2200,
+          "z": 660
+        },
+        "index": {
+          "x": 4200,
+          "z": 660
+        },
+        "deletions": [
+          {
+            "kind": 0,
+            "node": 0,
+            "tell": 480,
+            "start": 300
+          },
+          {
+            "kind": 0,
+            "node": 2,
+            "tell": 480,
+            "start": 700
+          },
+          {
+            "kind": 1,
+            "node": -1,
+            "tell": 540,
+            "start": 1000
+          }
+        ],
+        "cut": {
+          "tell": 300,
+          "start": 500
+        }
+      },
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-accounts-for-every-victim",
+    "name": "Accounts for Every Victim",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "shieldctl",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 2800,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "sysjammer",
+            "x": 3200,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": {
+        "keys": [
+          {
+            "x": 1200,
+            "z": 660
+          },
+          {
+            "x": 1600,
+            "z": 660
+          }
+        ],
+        "skip": {
+          "x": 900,
+          "z": 960
+        },
+        "index": {
+          "x": 2300,
+          "z": 660
+        },
+        "folios": [
+          {
+            "x": 2900,
+            "z": 660
+          },
+          {
+            "x": 3200,
+            "z": 660
+          },
+          {
+            "x": 3500,
+            "z": 660
+          }
+        ],
+        "custody": {
+          "x": 3950,
+          "z": 660
+        },
+        "exit": {
+          "x": 4450,
+          "z": 800
+        }
+      },
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-damons-last-transaction",
+    "name": "Damon's Last Transaction",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 1900,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 2300,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 1700,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "energy-chew",
+          "x": 900,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": {
+        "x": 3000,
+        "z": 670,
+        "door": {
+          "x": 2550,
+          "z": 660
+        },
+        "controls": [
+          {
+            "x": 1300,
+            "z": 660
+          },
+          {
+            "x": 1700,
+            "z": 660
+          },
+          {
+            "x": 2100,
+            "z": 660
+          }
+        ],
+        "actions": [
+          {
+            "tell": 600,
+            "start": 400
+          },
+          {
+            "tell": 600,
+            "start": 400
+          },
+          {
+            "tell": 480,
+            "start": 400
+          }
+        ],
+        "exit": {
+          "x": 4000,
+          "z": 800
+        }
+      },
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-break-the-command-line",
+    "name": "Break the Command Line",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2000,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 2220,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 2420,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "shieldctl",
+            "x": 2600,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "vectorlt",
+            "x": 2760,
+            "z": 820,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "shieldctl",
+            "x": 2800,
+            "z": 840,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 3000,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 3180,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 3360,
+            "z": 880,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "shieldctl",
+            "x": 3600,
+            "z": 840,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 3800,
+            "z": 740,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 3820,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cmdanchor",
+            "x": 4080,
+            "z": 820,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "cmdstriker",
+            "x": 3900,
+            "z": 860,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 4240,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "compact-auto",
+          "x": 1000,
+          "z": 940
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2200,
+          "z": 960,
+          "hw": 60,
+          "hd": 18,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breaka-3"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 3300,
+          "z": 940,
+          "hw": 60,
+          "hd": 18,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breakb-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": {
+        "robot": 3,
+        "dock": {
+          "x": 700,
+          "z": 960
+        },
+        "station": {
+          "x": 1100,
+          "z": 900
+        },
+        "cover": {
+          "x": 1300,
+          "z": 820,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 2
+        }
+      ],
+      "exempt": [
+        10
+      ],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": {
+        "platforms": [
+          {
+            "x": 1600,
+            "z": 660,
+            "benefit": 0,
+            "pulses": 3,
+            "tell": 120,
+            "window": 360,
+            "start": 240
+          },
+          {
+            "x": 2700,
+            "z": 660,
+            "benefit": 1,
+            "pulses": 3,
+            "tell": 120,
+            "window": 360,
+            "start": 480
+          },
+          {
+            "x": 3800,
+            "z": 660,
+            "benefit": 2,
+            "pulses": 3,
+            "tell": 120,
+            "window": 360,
+            "start": 720
+          }
+        ],
+        "reserve": {
+          "x": 4500,
+          "z": 700
+        }
+      },
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-open-the-transport-route",
+    "name": "Open the Transport Route",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2200,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 2500,
+            "z": 900,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "shieldctl",
+            "x": 2700,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "shieldctl",
+            "x": 3400,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "shieldctl",
+            "x": 3460,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 3700,
+            "z": 850,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 3920,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "employee-meal-pack",
+          "x": 1000,
+          "z": 960,
+          "max": 0
+        }
+      ],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2400,
+          "z": 960,
+          "hw": 60,
+          "hd": 18,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breaka-3"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 3400,
+          "z": 940,
+          "hw": 70,
+          "hd": 18,
+          "h": 120,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "barrier-post",
+          "tags": [
+            "s8-breaka-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 2
+        }
+      ],
+      "exempt": [
+        10
+      ],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": {
+        "seals": [
+          {
+            "x": 1800,
+            "z": 660,
+            "tell": 600,
+            "start": 300
+          },
+          {
+            "x": 3000,
+            "z": 660,
+            "tell": 600,
+            "start": 600
+          }
+        ],
+        "override": {
+          "x": 3900,
+          "z": 660
+        },
+        "credentials": {
+          "x": 4500,
+          "z": 660
+        },
+        "convoy": {
+          "from": {
+            "x": 300,
+            "z": 640
+          },
+          "to": {
+            "x": 5000,
+            "z": 640
+          },
+          "start": 600,
+          "speed": 2
+        }
+      },
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-secure-the-command-floor",
+    "name": "Secure the Command Floor",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 2000,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 2220,
+            "z": 920,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 2420,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "shieldctl",
+            "x": 2600,
+            "z": 860,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "vectorlt",
+            "x": 2760,
+            "z": 820,
+            "minDifficulty": 3,
+            "coop": false
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "formguard",
+            "x": 3000,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 3120,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 3380,
+            "z": 840,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 3560,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          },
+          {
+            "kit": "shieldctl",
+            "x": 3640,
+            "z": 960,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [],
+      "surfaces": [],
+      "breakables": [
+        {
+          "x": 2700,
+          "z": 960,
+          "hw": 60,
+          "hd": 18,
+          "h": 150,
+          "thresholds": [
+            60,
+            120,
+            180
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breaka-3"
+          ],
+          "property": 1,
+          "cluster": 1
+        },
+        {
+          "x": 1900,
+          "z": 950,
+          "hw": 60,
+          "hd": 18,
+          "h": 110,
+          "thresholds": [
+            40,
+            80,
+            120
+          ],
+          "fragment": "",
+          "tags": [
+            "s8-breakb-0"
+          ],
+          "property": 0,
+          "cluster": 10
+        }
+      ],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": {
+        "robot": 4,
+        "dock": {
+          "x": 700,
+          "z": 960
+        },
+        "station": {
+          "x": 1100,
+          "z": 900
+        },
+        "cover": {
+          "x": 1300,
+          "z": 820,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [
+        {
+          "cluster": 1,
+          "ledger": 3
+        }
+      ],
+      "exempt": [
+        10
+      ],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": {
+        "x": 4300,
+        "z": 700,
+        "lane": {
+          "from": 2600,
+          "to": 4000,
+          "z": 780,
+          "hd": 70
+        },
+        "guard": 4,
+        "ammo": 4,
+        "tell": 90,
+        "every": 300,
+        "damage": 30,
+        "barrier": {
+          "x": 3500,
+          "z": 880,
+          "hw": 200,
+          "hd": 40,
+          "approach": {
+            "x": 3500,
+            "z": 980
+          }
+        }
+      },
+      "command": {
+        "controls": [
+          {
+            "x": 1500,
+            "z": 660
+          },
+          {
+            "x": 2300,
+            "z": 660
+          },
+          {
+            "x": 3100,
+            "z": 660
+          }
+        ],
+        "exits": [
+          {
+            "x": 800,
+            "z": 660
+          },
+          {
+            "x": 3700,
+            "z": 660
+          }
+        ]
+      },
+      "withdrawal": null,
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-end-the-withdrawal",
+    "name": "End the Withdrawal",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "shieldctl",
+            "x": 2200,
+            "z": 760,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "shieldctl",
+            "x": 2260,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 2500,
+            "z": 850,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "sysjammer",
+            "x": 2720,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      },
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "vectorlt",
+            "x": 3000,
+            "z": 840,
+            "minDifficulty": 3,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 2840,
+            "z": 740,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "batonint",
+            "x": 3200,
+            "z": 940,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "shieldctl",
+            "x": 3380,
+            "z": 800,
+            "minDifficulty": 0,
+            "coop": false
+          },
+          {
+            "kit": "cmdanchor",
+            "x": 3600,
+            "z": 880,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "cmdstriker",
+            "x": 3440,
+            "z": 900,
+            "minDifficulty": 4,
+            "coop": false
+          },
+          {
+            "kit": "formguard",
+            "x": 3560,
+            "z": 720,
+            "minDifficulty": 0,
+            "coop": true
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": {
+      "items": [
+        {
+          "weapon": "coordination-meal",
+          "x": 1000,
+          "z": 960
+        }
+      ],
+      "surfaces": [],
+      "breakables": [],
+      "hazards": [],
+      "movers": [],
+      "platforms": [],
+      "stations": []
+    },
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": null,
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": {
+        "han": {
+          "x": 3300,
+          "z": 700
+        },
+        "records": [
+          {
+            "x": 2700,
+            "z": 660
+          },
+          {
+            "x": 3900,
+            "z": 660
+          }
+        ],
+        "attempts": [
+          {
+            "tell": 720,
+            "start": 600
+          },
+          {
+            "tell": 720,
+            "start": 900
+          }
+        ],
+        "transport": [
+          {
+            "x": 1500,
+            "z": 660
+          },
+          {
+            "x": 2100,
+            "z": 660
+          }
+        ],
+        "chamber": {
+          "x": 4800,
+          "z": 680
+        }
+      },
+      "rhea": null
+    }
+  },
+  {
+    "id": "s8-rhea-calder",
+    "name": "Rhea Calder",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "food": "stage",
+    "waves": [
+      {
+        "next": 0,
+        "enemies": [
+          {
+            "kit": "rhea",
+            "x": 2400,
+            "z": 820,
+            "minDifficulty": 0,
+            "coop": false
+          }
+        ]
+      }
+    ],
+    "substitutions": [],
+    "reserve": [],
+    "stage": false,
+    "scenery": null,
+    "objectives": null,
+    "grade": null,
+    "peace": {
+      "preset": {
+        "cohorts": [],
+        "tokens": [],
+        "custody": [],
+        "seals": [],
+        "gates": [],
+        "leaders": []
+      },
+      "order": null,
+      "exits": [],
+      "security": [],
+      "cohorts": [],
+      "wenshou": {
+        "robot": 5,
+        "dock": {
+          "x": 700,
+          "z": 960
+        },
+        "station": {
+          "x": 1100,
+          "z": 900
+        },
+        "cover": {
+          "x": 1300,
+          "z": 820,
+          "hw": 70,
+          "hd": 14,
+          "h": 160
+        }
+      },
+      "property": [],
+      "exempt": [],
+      "assets": [],
+      "care": null,
+      "archive": null,
+      "spine": null,
+      "accounts": null,
+      "damon": null,
+      "review": "",
+      "yard": null,
+      "route": null,
+      "escort": null,
+      "command": null,
+      "withdrawal": null,
+      "rhea": {
+        "chamber": {
+          "x": 3900,
+          "z": 680
+        },
+        "exit": {
+          "x": 4150,
+          "z": 820
+        }
+      }
+    }
+  },
+  {
+    "id": "stage8.staging",
+    "name": "Regional Council Intervention Staging",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 3000,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.open-the-forum-doors",
+    "name": "Open the Forum Doors",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.hold-the-public-atrium",
+    "name": "Hold the Public Atrium",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.protect-the-support-corridor",
+    "name": "Protect the Support Corridor",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.care-must-continue",
+    "name": "Care Must Continue",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.preserve-the-physical-record",
+    "name": "Preserve the Physical Record",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.hold-the-data-spine",
+    "name": "Hold the Data Spine",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.accounts-for-every-victim",
+    "name": "Accounts for Every Victim",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4800,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.damons-last-transaction",
+    "name": "Damon's Last Transaction",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.break-the-command-line",
+    "name": "Break the Command Line",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.open-the-transport-route",
+    "name": "Open the Transport Route",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.cut-off-the-withdrawal",
+    "name": "Cut Off the Withdrawal",
+    "area": "fields",
+    "backdrop": "layers",
+    "width": 1920,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.secure-the-command-floor",
+    "name": "Secure the Command Floor",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.end-the-withdrawal",
+    "name": "End the Withdrawal",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 5200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
+  },
+  {
+    "id": "stage8.rhea-calder",
+    "name": "Rhea Calder",
+    "area": "courtyard",
+    "backdrop": "layers",
+    "width": 4200,
+    "heroX": 500,
+    "minDifficulty": 0,
+    "layout": "",
+    "weaponSpot": null,
+    "devices": [],
+    "surge": null,
+    "waves": [],
+    "substitutions": [],
+    "reserve": [],
+    "stage": true,
+    "scenery": null,
+    "objectives": null,
+    "grade": null
   }
 ];
 
@@ -184433,9 +187277,486 @@ export const STAGE_DATA: readonly StageDef[] = [
       ],
       "preservation": 0
     },
-    "beats": [],
+    "beats": [
+      {
+        "id": "staging",
+        "name": "Regional Council Intervention Staging",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 3000,
+        "heroX": 400,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Walk with the Council to the Forum",
+        "base": 538,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 524,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 1,
+        "branch": null,
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": "open-the-forum-doors",
+        "name": "Open the Forum Doors",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Present the order, release the exits and stop the Compact at the doors",
+        "base": 539,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 525,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          2
+        ]
+      },
+      {
+        "id": "hold-the-public-atrium",
+        "name": "Hold the Public Atrium",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Open the routes and see the public to the Council",
+        "base": 540,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 526,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 2,
+        "branch": null,
+        "next": [
+          3
+        ]
+      },
+      {
+        "id": "protect-the-support-corridor",
+        "name": "Protect the Support Corridor",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Restore the partitions and see the employees to the Council",
+        "base": 541,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 527,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": null,
+        "next": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": "care-must-continue",
+        "name": "Care Must Continue",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Clear the care wing and see the care group out",
+        "base": 542,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 528,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 3,
+        "branch": {
+          "id": "care-must-continue",
+          "name": "Care Must Continue",
+          "artifact": "accountability-archive",
+          "artifactName": "Compact Accountability Archive",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          5
+        ]
+      },
+      {
+        "id": "preserve-the-physical-record",
+        "name": "Preserve the Physical Record",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Keep the records groups whole and hand them into Council custody",
+        "base": 543,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 529,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          6
+        ]
+      },
+      {
+        "id": "hold-the-data-spine",
+        "name": "Hold the Data Spine",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Hold the backup nodes and secure the Transmission Index",
+        "base": 544,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 530,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": "accounts-for-every-victim",
+        "name": "Accounts for Every Victim",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4800,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Open the vault and take the victim index and the folios into custody",
+        "base": 545,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 531,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": {
+          "id": "accounts-for-every-victim",
+          "name": "Accounts for Every Victim",
+          "artifact": "accountability-archive",
+          "artifactName": "Compact Accountability Archive",
+          "workers": false,
+          "clue": false,
+          "units": false,
+          "assets": [],
+          "keep": 1
+        },
+        "next": [
+          8
+        ]
+      },
+      {
+        "id": "damons-last-transaction",
+        "name": "Damon's Last Transaction",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Stop the transfer and take Damon Kess into custody alive",
+        "base": 546,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 532,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 4,
+        "branch": null,
+        "next": [
+          9
+        ]
+      },
+      {
+        "id": "break-the-command-line",
+        "name": "Break the Command Line",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 5200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Break the three formations and disable the command platforms",
+        "base": 547,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 533,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          10
+        ]
+      },
+      {
+        "id": "open-the-transport-route",
+        "name": "Open the Transport Route",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 5200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Stop the route seals and open the transport gate",
+        "base": 548,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 534,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 5,
+        "branch": null,
+        "next": [
+          11
+        ]
+      },
+      {
+        "id": "cut-off-the-withdrawal",
+        "name": "Cut Off the Withdrawal",
+        "area": "fields",
+        "backdrop": "layers",
+        "width": 1920,
+        "heroX": 300,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Close the departure lane, disable the escort relay and secure the transfer bridge",
+        "base": 549,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "pursuit-s8",
+        "room": "",
+        "arena": -1,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 6,
+        "branch": null,
+        "next": [
+          12
+        ]
+      },
+      {
+        "id": "secure-the-command-floor",
+        "name": "Secure the Command Floor",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 5200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Secure the three command controls and see the staff out",
+        "base": 550,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 535,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 7,
+        "branch": null,
+        "next": [
+          13
+        ]
+      },
+      {
+        "id": "end-the-withdrawal",
+        "name": "End the Withdrawal",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 5200,
+        "heroX": 500,
+        "layout": "",
+        "checkpoint": false,
+        "objective": "Stop the records attempts and the transport controls",
+        "base": 551,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": null,
+        "corridor": "",
+        "room": "",
+        "arena": 536,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 7,
+        "branch": null,
+        "next": [
+          14
+        ]
+      },
+      {
+        "id": "rhea-calder",
+        "name": "Rhea Calder",
+        "area": "courtyard",
+        "backdrop": "layers",
+        "width": 4200,
+        "heroX": 600,
+        "layout": "",
+        "checkpoint": true,
+        "objective": "Capture Rhea Calder alive, then Han Weiming",
+        "base": 552,
+        "locks": [],
+        "pickups": [],
+        "workers": [],
+        "pen": null,
+        "cache": null,
+        "clue": null,
+        "evidence": {
+          "x": 2300,
+          "z": 760,
+          "text": "The command archive: Commissioner Ye Qing seals it in Council custody."
+        },
+        "corridor": "",
+        "room": "",
+        "arena": 537,
+        "story": "",
+        "storyClear": "",
+        "withdraw": "",
+        "segment": 7,
+        "branch": null,
+        "next": []
+      }
+    ],
     "epilogue": [],
-    "status": "planned"
+    "notApplicable": [
+      "SAFEPASSAGE"
+    ]
   }
 ];
 
@@ -185533,6 +188854,262 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "price": 800,
       "band": "medium",
       "reveal": "story.stage7.hidden-ledger",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.peacekeeping-coordination",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Regional Peacekeeping Coordination Outfit",
+      "tint": "#3a5566",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.mountain.reconciliation-festival",
+      "group": "wardrobe",
+      "hero": "mountain",
+      "kind": "outfit",
+      "action": null,
+      "name": "Peace and Reconciliation Festival Attire",
+      "tint": "#6a4a3a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.peacekeeping-coordination",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Regional Peacekeeping Coordination Outfit",
+      "tint": "#2f6670",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.river.reconciliation-festival",
+      "group": "wardrobe",
+      "hero": "river",
+      "kind": "outfit",
+      "action": null,
+      "name": "Peace and Reconciliation Festival Attire",
+      "tint": "#3f7f86",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.peacekeeping-coordination",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Regional Peacekeeping Coordination Outfit",
+      "tint": "#475f7a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.wind.reconciliation-festival",
+      "group": "wardrobe",
+      "hero": "wind",
+      "kind": "outfit",
+      "action": null,
+      "name": "Peace and Reconciliation Festival Attire",
+      "tint": "#6a6f99",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.peacekeeping-coordination",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Regional Peacekeeping Coordination Outfit",
+      "tint": "#7a3d30",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.fire.reconciliation-festival",
+      "group": "wardrobe",
+      "hero": "fire",
+      "kind": "outfit",
+      "action": null,
+      "name": "Peace and Reconciliation Festival Attire",
+      "tint": "#a85a3a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.kael.peacekeeping-coordination",
+      "group": "wardrobe",
+      "hero": "kael",
+      "kind": "outfit",
+      "action": null,
+      "name": "Regional Peacekeeping Coordination Outfit",
+      "tint": "#33405a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.kael.reconciliation-festival",
+      "group": "wardrobe",
+      "hero": "kael",
+      "kind": "outfit",
+      "action": null,
+      "name": "Peace and Reconciliation Festival Attire",
+      "tint": "#5a4a6a",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.soren.peacekeeping-coordination",
+      "group": "wardrobe",
+      "hero": "soren",
+      "kind": "outfit",
+      "action": null,
+      "name": "Regional Peacekeeping Coordination Outfit",
+      "tint": "#56697f",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.soren.reconciliation-festival",
+      "group": "wardrobe",
+      "hero": "soren",
+      "kind": "outfit",
+      "action": null,
+      "name": "Peace and Reconciliation Festival Attire",
+      "tint": "#7a86a0",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.chen-yue.peacekeeping-coordination",
+      "group": "wardrobe",
+      "hero": "chen-yue",
+      "kind": "outfit",
+      "action": null,
+      "name": "Regional Peacekeeping Coordination Outfit",
+      "tint": "#5a5866",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.chen-yue.reconciliation-festival",
+      "group": "wardrobe",
+      "hero": "chen-yue",
+      "kind": "outfit",
+      "action": null,
+      "name": "Peace and Reconciliation Festival Attire",
+      "tint": "#7a6a7f",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.lin-lan.peacekeeping-coordination",
+      "group": "wardrobe",
+      "hero": "lin-lan",
+      "kind": "outfit",
+      "action": null,
+      "name": "Regional Peacekeeping Coordination Outfit",
+      "tint": "#4e6648",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
+      "revealStage": null,
+      "requires": null,
+      "mastery": 0,
+      "soon": true
+    },
+    {
+      "id": "store.wardrobe.lin-lan.reconciliation-festival",
+      "group": "wardrobe",
+      "hero": "lin-lan",
+      "kind": "outfit",
+      "action": null,
+      "name": "Peace and Reconciliation Festival Attire",
+      "tint": "#8a7a52",
+      "price": 800,
+      "band": "medium",
+      "reveal": "story.stage8.fight-for-peace",
       "revealStage": null,
       "requires": null,
       "mastery": 0,
@@ -187790,6 +191367,254 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "rule": {
         "kind": "lastRedaction",
         "content": "story.stage7.hidden-ledger",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage8.fight-for-peace",
+      "group": "story",
+      "name": "Fight for Peace",
+      "credits": 200,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "clear",
+        "content": "story.stage8.fight-for-peace",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage8.care-must-continue",
+      "group": "discovery",
+      "name": "Care Must Continue",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage8.fight-for-peace",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "care-must-continue",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage8.accounts-for-every-victim",
+      "group": "discovery",
+      "name": "Accounts for Every Victim",
+      "credits": 150,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branch",
+        "content": "story.stage8.fight-for-peace",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": "accounts-for-every-victim",
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage8.no-one-left-unrecorded",
+      "group": "discovery",
+      "name": "No One Left Unrecorded",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "branches",
+        "content": "story.stage8.fight-for-peace",
+        "rank": null,
+        "difficulty": null,
+        "count": 2,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage8.everyone-returns-safely",
+      "group": "stageMastery",
+      "name": "Everyone Returns Safely",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "everyoneReturns",
+        "content": "story.stage8.fight-for-peace",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage8.the-full-account",
+      "group": "stageMastery",
+      "name": "The Full Account",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "fullAccount",
+        "content": "story.stage8.fight-for-peace",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage8.peace-without-ruin",
+      "group": "stageMastery",
+      "name": "Peace without Ruin",
+      "credits": 250,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "peaceWithoutRuin",
+        "content": "story.stage8.fight-for-peace",
+        "rank": null,
+        "difficulty": null,
+        "count": 1,
+        "stat": null,
+        "min": 1,
+        "coop": false,
+        "state": null,
+        "scope": null,
+        "academyRoute": null,
+        "all": [],
+        "grade": null,
+        "rewinds": null,
+        "route": null,
+        "gun": null,
+        "rounds": 0,
+        "scorch": true,
+        "branch": null,
+        "entry": null
+      }
+    },
+    {
+      "id": "ach.stage8.every-vector-answered",
+      "group": "combatTechnique",
+      "name": "Every Vector Answered",
+      "credits": 300,
+      "narrative": false,
+      "aids": [],
+      "unbroken": true,
+      "rule": {
+        "kind": "everyVector",
+        "content": "story.stage8.fight-for-peace",
         "rank": null,
         "difficulty": null,
         "count": 1,
@@ -191600,6 +195425,370 @@ export const PROGRESSION_DATA: ProgressionDef = {
       ]
     },
     {
+      "id": "academy.stage8",
+      "name": "Peacekeeping Mastery Course",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "stage": "stage8"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage8.doors",
+          "course": "defense",
+          "name": "Open the Doors Safely",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m40-doors"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage8.pylons",
+          "course": "defense",
+          "name": "Answer the Warned Pylon",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m40-pylons"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage8.corridor",
+          "course": "defense",
+          "name": "Keep the Corridor Clear",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m40-corridor"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage8.wenshou-cover",
+          "course": "defense",
+          "name": "Cover for Wenshou",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m40-wenshou"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 3000
+          }
+        },
+        {
+          "id": "academy.stage8.response-staff",
+          "course": "resources",
+          "name": "Take the Response Staff",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m40-property"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "pickup"
+          ],
+          "trial": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "pickup"
+            ],
+            "count": 2,
+            "frames": 1800
+          }
+        },
+        {
+          "id": "academy.stage8.formations",
+          "course": "conversion",
+          "name": "Break the Formation",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m40-formations"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "throw"
+          ],
+          "trial": {
+            "goals": [
+              "throw"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "throw"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        },
+        {
+          "id": "academy.stage8.command-line",
+          "course": "defense",
+          "name": "Hold the Command Line",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m40-command-line"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy.stage8-after",
+      "name": "Peacekeeping Mastery Course: after the clear",
+      "credits": true,
+      "guestOnly": false,
+      "opens": {
+        "complete": "stage8"
+      },
+      "lessons": [
+        {
+          "id": "academy.stage8.trial",
+          "course": "mastery",
+          "name": "Fight for Peace Trial",
+          "demo": null,
+          "recipe": null,
+          "trainer": false,
+          "meter": 0,
+          "hero": null,
+          "heroes": [],
+          "technique": null,
+          "place": null,
+          "drill": {
+            "room": null,
+            "corridor": null,
+            "showcase": null,
+            "arena": "lab-m40-rhea"
+          },
+          "partner": false,
+          "attackers": 0,
+          "armory": false,
+          "provisions": false,
+          "loan": null,
+          "grants": null,
+          "guided": [
+            "guard",
+            "exact"
+          ],
+          "trial": {
+            "goals": [
+              "exact"
+            ],
+            "count": 1,
+            "frames": 0
+          },
+          "mastery": {
+            "goals": [
+              "exact"
+            ],
+            "count": 2,
+            "frames": 2400
+          }
+        }
+      ]
+    },
+    {
       "id": "academy.vanishing-survey",
       "name": "Survey Recovery Drill",
       "credits": false,
@@ -192441,7 +196630,6 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "content": "story.stage8.fight-for-peace",
       "opens": "stage7",
       "whatsNew": [],
-      "status": "planned",
       "titleScreen": {
         "clip": "cine.stage8.title-loop",
         "still": "story.stage8.title-loop",
@@ -195170,6 +199358,584 @@ export const PROGRESSION_DATA: ProgressionDef = {
       "section": "collection",
       "stage": "stage7",
       "asset": "stage7-three-ledgers",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.keyart-s8",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "keyart-s8",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-brief",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-brief",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-mp01",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-mp01",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-mp02",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-mp02",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-mp03",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-mp03",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-mp04",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-mp04",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-mp05",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-mp05",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-rv01",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-rv01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-rv02",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-rv02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-rv03",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-rv03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-lo01",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-lo01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-lo02",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-lo02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-lo03",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-lo03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-lo04",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-lo04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-i01",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-i01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-i02",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-i02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-i03",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-i03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-i04",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-i04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-i05",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-i05",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-i06",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-i06",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-i07",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-i07",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb01",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb01",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb02",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb02",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb03",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb03",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb04",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb04",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb05a",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb05a",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb05b",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb05b",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb05c",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb05c",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb06",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb06",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb07",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb07",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb08",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb08",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb09",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb09",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-pb10",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-pb10",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.s8-credits",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "s8-credits",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "picture.keyart-s8-finale",
+      "section": "picture",
+      "stage": "stage8",
+      "asset": "keyart-s8-finale",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.mandate-to-protect",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.mandate-to-protect",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.evacuation-review",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.evacuation-review",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.archive-review",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.archive-review",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.leader-custody-review",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.leader-custody-review",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.last-order-ends",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.last-order-ends",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.peace-accountability",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.peace-accountability",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.peace-invitation",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.peace-invitation",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.peace-answer",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.peace-answer",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.peace-homecoming",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.peace-homecoming",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "cinema.stage8.credits",
+      "section": "cinema",
+      "stage": "stage8",
+      "asset": "cine.stage8.credits",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.mandate",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.mandate:title",
+      "unlock": {
+        "kind": "always",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.forum-doors",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.service:forum-doors",
+      "unlock": {
+        "kind": "start",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.hold-what-remains",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.service:hold-what-remains",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.command-line",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.command:command-line",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.withdrawal",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.command:withdrawal",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.vector-command",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.vector:authority",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.last-order-ends",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.last-order:coda",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.peace-is-built",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.peace:ending",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "music.stage8.those-who-built-peace",
+      "section": "music",
+      "stage": "stage8",
+      "asset": "mus.stage8.credits:medley",
+      "unlock": {
+        "kind": "complete",
+        "branch": null
+      }
+    },
+    {
+      "id": "collection.stage8-accountability-archive",
+      "section": "collection",
+      "stage": "stage8",
+      "asset": "stage8-accountability-archive",
+      "unlock": {
+        "kind": "branch",
+        "branch": "care-must-continue",
+        "anyBranch": [
+          "care-must-continue",
+          "accounts-for-every-victim"
+        ]
+      }
+    },
+    {
+      "id": "collection.stage8-peacekeeping-collection",
+      "section": "collection",
+      "stage": "stage8",
+      "asset": "stage8-peacekeeping-collection",
+      "unlock": {
+        "kind": "branch",
+        "branch": "care-must-continue",
+        "allBranches": [
+          "care-must-continue",
+          "accounts-for-every-victim"
+        ]
+      }
+    },
+    {
+      "id": "collection.stage8-final-exhibit",
+      "section": "collection",
+      "stage": "stage8",
+      "asset": "stage8-final-exhibit",
       "unlock": {
         "kind": "complete",
         "branch": null

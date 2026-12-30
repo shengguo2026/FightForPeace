@@ -1,17 +1,22 @@
-# Stage 8 · Fight for Peace (Stage 8 spec 1.1 with the §27 production decisions; plan
-# docs/superpowers/plans/2026-12-29-m40a-stage8-frame.md, decision 1). M40a starts the file with the
-# frame only: the roster and the grade's categories. It has no beats and is `planned`, so the stage
-# select shows it and cannot launch it; M40f adds the seven links and eleven encounters
-# (`encounters/stage8.yaml`) and makes it available.
+# Stage 8 · Fight for Peace (Stage 8 spec 1.1 with the §27 production decisions; plans
+# docs/superpowers/plans/2026-12-29-m40a-stage8-frame.md, decision 1, and
+# docs/superpowers/plans/2026-12-29-m40f-stage8-stage-ending-and-campaign-completed.md). M40a
+# started the file with the frame (the roster and the grade's categories); M40f adds the seven
+# links, eleven encounters, Rhea, two branches and seven checkpoints (`encounters/stage8.yaml`) and
+# launches it.
 #
 # The stage's record and the grade's numbers are packages/data/missions/intervention.yaml (the
-# Intervention record, M40a); M40f measures these categories on it. A stage with no arenas changes
-# no arena index (review 34 check 14). Every number is a Combat Lab candidate.
+# Intervention record, M40a); M40f measures these categories on it. Every number is a Combat Lab
+# candidate.
+#
+# The four review transitions (§3) play over the held game at the boundary their anchor commits
+# (the checkpoint of the beat they lead into): the Evacuation Review before the Physical Record, the
+# Archive Review before Damon, the Leader Custody Review before the Yard, and the Final
+# Accountability Review (*The Last Order Ends*) after Rhea's and Han's custody, as the ending.
 id: stage8
 name: 'Fight for Peace'
-status: planned
-# §4, §27.1: the four village heroes and Kael Rell (5 solo heroes, 10 pairs). While the stage is
-# planned no picker reads this list.
+# §4, §27.1: the four village heroes and Kael Rell (5 solo heroes, 10 pairs). Kael is offered in
+# Story and the Chapter Challenge of a stage that lists him (M39e offer rule).
 roster: [mountain, river, wind, fire, kael]
 continues: { easy: 5, medium: 3, hard: 2, extreme: 1, ultimate: 0 }
 rules:
@@ -47,8 +52,9 @@ grade:
     - { id: efficiency, measure: efficiency, weight: 5 }
   ranks: { S: 90, A: 75, B: 60 }
   cheat: none
-# The shown run score's parts (candidates; M40f settles them with the route and adds Rhea's
-# wearable breaks, spec §14: rewarded, never required).
+# §22: SAFEPASSAGE is Not Applicable on Stage 8.
+notApplicable: [SAFEPASSAGE]
+# The shown run score's parts (candidates; M40f settles them with the route).
 score:
   surrendered: 150
   defeated: 100
@@ -63,4 +69,171 @@ score:
   resolve: 1500
   forced: 800
   difficulty: [80, 100, 125, 150, 175]
-beats: []
+beats:
+  # --- Link 1 · Regional Council Intervention Staging (§3, §4): Intervention Begins -------------
+  - id: staging
+    name: 'Regional Council Intervention Staging'
+    area: courtyard
+    width: 3000
+    heroX: 400
+    segment: 1
+    checkpoint: true
+    arena: s8-staging
+    objective: 'Walk with the Council to the Forum'
+
+  # --- Link 2 · Forum Public Atrium (§5) ---------------------------------------------------------
+  - id: open-the-forum-doors
+    name: 'Open the Forum Doors'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 2
+    arena: s8-open-the-forum-doors
+    objective: 'Present the order, release the exits and stop the Compact at the doors'
+
+  - id: hold-the-public-atrium
+    name: 'Hold the Public Atrium'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 2
+    arena: s8-hold-the-public-atrium
+    objective: 'Open the routes and see the public to the Council'
+
+  # --- Link 3 · Employee Services Concourse (§6) -------------------------------------------------
+  - id: protect-the-support-corridor
+    name: 'Protect the Support Corridor'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 3
+    arena: s8-protect-the-support-corridor
+    objective: 'Restore the partitions and see the employees to the Council'
+    next: [care-must-continue, preserve-the-physical-record]
+
+  - id: care-must-continue
+    name: 'Care Must Continue'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 3
+    arena: s8-care-must-continue
+    objective: 'Clear the care wing and see the care group out'
+    branch:
+      id: care-must-continue
+      name: 'Care Must Continue'
+      artifact: accountability-archive
+      artifactName: 'Compact Accountability Archive'
+    next: [preserve-the-physical-record]
+
+  # --- Link 4 · Logistics and Data-Control Spine (§7): Employee Services Secured ----------------
+  - id: preserve-the-physical-record
+    name: 'Preserve the Physical Record'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 4
+    checkpoint: true
+    arena: s8-preserve-the-physical-record
+    objective: 'Keep the records groups whole and hand them into Council custody'
+
+  - id: hold-the-data-spine
+    name: 'Hold the Data Spine'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 4
+    arena: s8-hold-the-data-spine
+    objective: 'Hold the backup nodes and secure the Transmission Index'
+    next: [accounts-for-every-victim, damons-last-transaction]
+
+  - id: accounts-for-every-victim
+    name: 'Accounts for Every Victim'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    segment: 4
+    arena: s8-accounts-for-every-victim
+    objective: 'Open the vault and take the victim index and the folios into custody'
+    branch:
+      id: accounts-for-every-victim
+      name: 'Accounts for Every Victim'
+      artifact: accountability-archive
+      artifactName: 'Compact Accountability Archive'
+    next: [damons-last-transaction]
+
+  # --- Link 4 · Damon's suite: Data Spine Secured ------------------------------------------------
+  - id: damons-last-transaction
+    name: "Damon's Last Transaction"
+    area: courtyard
+    width: 4200
+    heroX: 500
+    segment: 4
+    checkpoint: true
+    arena: s8-damons-last-transaction
+    objective: 'Stop the transfer and take Damon Kess into custody alive'
+
+  # --- Link 5 · Compact Operations Yard (§8): Damon in Custody -----------------------------------
+  - id: break-the-command-line
+    name: 'Break the Command Line'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    segment: 5
+    checkpoint: true
+    arena: s8-break-the-command-line
+    objective: 'Break the three formations and disable the command platforms'
+
+  - id: open-the-transport-route
+    name: 'Open the Transport Route'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    segment: 5
+    arena: s8-open-the-transport-route
+    objective: 'Stop the route seals and open the transport gate'
+
+  # --- Link 6 · Transport Hub (§9): Operations Yard Secured --------------------------------------
+  - id: cut-off-the-withdrawal
+    name: 'Cut Off the Withdrawal'
+    area: fields
+    width: 1920
+    segment: 6
+    checkpoint: true
+    corridor: pursuit-s8
+    objective: 'Close the departure lane, disable the escort relay and secure the transfer bridge'
+
+  # --- Link 7 · Steering Command Complex (§10): Transport Hub Secured ----------------------------
+  - id: secure-the-command-floor
+    name: 'Secure the Command Floor'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    segment: 7
+    checkpoint: true
+    arena: s8-secure-the-command-floor
+    objective: 'Secure the three command controls and see the staff out'
+
+  - id: end-the-withdrawal
+    name: 'End the Withdrawal'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    segment: 7
+    arena: s8-end-the-withdrawal
+    objective: 'Stop the records attempts and the transport controls'
+
+  # --- Link 7 · the leadership chamber: Command Complex Contained (no mid-fight checkpoint) -------
+  - id: rhea-calder
+    name: 'Rhea Calder'
+    area: courtyard
+    width: 4200
+    heroX: 600
+    segment: 7
+    checkpoint: true
+    arena: s8-rhea-calder
+    objective: 'Capture Rhea Calder alive, then Han Weiming'
+    evidence:
+      x: 2300
+      z: 760
+      text: 'The command archive: Commissioner Ye Qing seals it in Council custody.'

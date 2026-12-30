@@ -189,6 +189,8 @@ describe('M35c complete path: a new profile to every Release 2 clear', () => {
       'academy.vanishing-survey',
       'academy.vanishing-survey-after',
       'academy.road-between-after',
+      'academy.stage8',
+      'academy.stage8-after',
     ];
     for (const route of PROGRESSION.academy)
       if (route.id.startsWith('academy.') && !later.includes(route.id))

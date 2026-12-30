@@ -58,6 +58,69 @@ export function playStage8Review(kind: 'archive' | 'leader', r: PkRecord): void 
   queue.value = [{ def, state: stage8State(r) }];
 }
 
+/**
+ * M40f: the stage's review transitions (§3). The game holds the simulation while one plays; the
+ * hook lets it go on once the review ended, was skipped (its recap first) or closed. Over Wi-Fi
+ * nothing holds: the recap line is shown instead of the stills.
+ */
+export const s8StageHooks = { endReview: () => {} };
+type ReviewKind = 'evacuation' | 'archive' | 'leader';
+const stageReview = signal<{ kind: ReviewKind; recap: boolean; hold: boolean } | null>(null);
+const REVIEW_DEF: Readonly<Record<ReviewKind, CinematicDef>> = {
+  evacuation: S8_EVACUATION_REVIEW,
+  archive: S8_ARCHIVE_REVIEW,
+  leader: S8_LEADER_CUSTODY_REVIEW,
+};
+export function playStage8StageReview(kind: ReviewKind, r: PkRecord, hold: boolean): void {
+  stageReview.value = { kind, recap: !hold, hold };
+  if (hold) queue.value = [{ def: REVIEW_DEF[kind], state: stage8State(r) }];
+}
+/** Which review is on screen (e2e and the pause menu). */
+export function stage8ReviewOpen(): ReviewKind | null {
+  return stageReview.value?.kind ?? null;
+}
+function endStageReview(): void {
+  const held = !!stageReview.value?.hold;
+  stageReview.value = null;
+  queue.value = [];
+  if (held) s8StageHooks.endReview();
+}
+
+function ReviewRecap({ kind, onDone }: { kind: ReviewKind; onDone: () => void }) {
+  return (
+    <div
+      data-testid="s8-review-recap"
+      class="ffp-shell ffp-subtitle-bg"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: 40,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        pointerEvents: 'auto',
+        background: 'rgba(0,0,0,0.75)',
+      }}
+    >
+      <div style={{ maxWidth: '720px', color: '#fff', textAlign: 'center' }}>
+        <h2 style={{ margin: '0 0 12px' }}>{t(`m40f.review.${kind}.title` as TextId)}</h2>
+        <p style={{ font: '20px/1.5 system-ui, sans-serif' }}>
+          {t(`m40f.review.${kind}.recap` as TextId)}
+        </p>
+        <button
+          type="button"
+          class="ffp-btn"
+          style={{ width: 'auto' }}
+          data-testid="s8-review-continue"
+          onClick={onDone}
+        >
+          {t('m40f.review.continue' as TextId)}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** *Peace Is Built* in its three chapters, Kael's choice between chapter 2's two halves. */
 function peaceSteps(heroes: string[]): Step[] {
   return [
@@ -297,8 +360,14 @@ export function Stage8Choice({ onPick }: { onPick: (a: Stage8Answer) => void }) 
 export function Stage8Screen({ players }: { players: PlayerView[] }) {
   const step = queue.value[0];
   const ctx = players[0]?.ctx;
-  const next = () => void (queue.value = queue.value.slice(1));
+  const review = stageReview.value;
+  const next = () => {
+    queue.value = queue.value.slice(1);
+    if (review && !review.recap && queue.value.length === 0) endStageReview();
+  };
   if (briefing.value) return <Stage8Briefing onClose={() => void (briefing.value = false)} />;
+  // M40f: a stage review skipped (or over Wi-Fi): its recap, then the stage goes on.
+  if (review?.recap) return <ReviewRecap kind={review.kind} onDone={endStageReview} />;
   if (!step || !ctx) return null;
   if ('choice' in step)
     return (
@@ -330,7 +399,13 @@ export function Stage8Screen({ players }: { players: PlayerView[] }) {
         speakerLabels={true}
         ctx={ctx}
         testId="s8-cinema"
-        onDone={next}
+        {...(review
+          ? { onSkipped: () => void (stageReview.value = { ...review, recap: true }) }
+          : {})}
+        onDone={() => {
+          if (stageReview.value?.recap) queue.value = [];
+          else next();
+        }}
       />
     </div>
   );

@@ -98,7 +98,8 @@ describe('M40b art', () => {
     expect(rooms).toHaveLength(29);
     for (const id of rooms) expect(S8_ROOM_AREA[id], id).toBeDefined();
     const ids = stage8LayerIds();
-    expect(ids).toHaveLength(52);
+    // M40f adds the staging area's four layers.
+    expect(ids).toHaveLength(56);
     for (const id of ids) {
       const e = assets[id];
       expect(e, id).toBeDefined();

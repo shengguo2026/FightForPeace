@@ -77,6 +77,8 @@ import {
   surveyInsertState,
   roadInsertState,
   stage7InsertState,
+  stage8InsertState,
+  commitCampaignCompleted,
   settleRun,
   type Settlement,
 } from '@ffp/platform';
@@ -710,7 +712,8 @@ export class Shell {
           stage === 'stage4' ||
           stage === 'stage5' ||
           stage === 'stage6' ||
-          stage === 'stage7'
+          stage === 'stage7' ||
+          stage === 'stage8'
           ? 'intro'
           : 'briefing',
       );
@@ -1410,6 +1413,15 @@ export class Shell {
           ...stage7InsertState(results.journey.stage7.inserts),
           stage: 'stage7',
         } as StoryState;
+      // M40f: Stage 8's The Last Order Ends (the Final Accountability Review) and Peace Is Built
+      // play before the results with the record's inserts (`pkInsert.<id>`, spec §21, §27.5),
+      // then Campaign Completed and the credits. Campaign Completed is committed below, in the
+      // same profile write as the clear, before the review plays.
+      if (!this.net.active && stage.id === 'stage8' && results.journey?.stage8)
+        this.ending.value = {
+          ...stage8InsertState(results.journey.stage8.inserts),
+          stage: 'stage8',
+        } as StoryState;
       // M28: Stage 3's Paths through the Mist follows its epilogue cards (story state: how
       // many rescue groups ended Critical, for the E03 insert).
       if (!this.net.active && stage.id === 'stage3')
@@ -1496,6 +1508,9 @@ export class Shell {
           return;
         }
         const c = completeStage(x, stage.id, results);
+        // M40f (Stage 8 §23, §27.6): Campaign Completed, once, in this same write.
+        if (stage.id === 'stage8' && commitCampaignCompleted(x, this.gameVersion))
+          c.unlocked.push('campaign.completed');
         // M31b: a story stage's emblem and title (Stage 4: Verified Passage, Keeper of the
         // Chain), granted once by the first eligible A and S.
         c.unlocked.push(...grantRankRewards(x, contentIdOf(stage.id), results));
@@ -1574,6 +1589,11 @@ export class Shell {
         out.push(t('m33b.heroUnlocked', { name: heroName(id.slice(5)) }));
         out.push(t('m33c.heroModes', { name: heroName(id.slice(5)) }));
       }
+    // M40f: the first Stage 8 clear completed the campaign; the Stage 8 Chapter Challenge waits.
+    if (c.unlocked.includes('campaign.completed')) {
+      out.push(t('m40f.campaignCompleted' as TextId));
+      out.push(t('m40f.challengeLater' as TextId));
+    }
     // M32c: the Chronicle this clear authenticated, and the Remix it opened.
     for (const id of c.unlocked)
       if (id.startsWith('chronicle:')) out.push(t('m32c.authenticated'));

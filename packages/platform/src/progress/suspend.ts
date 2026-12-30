@@ -14,6 +14,8 @@ export const SUSPEND_STAGES: readonly string[] = [
   'roadbetween',
   // M39e: Stage 7 (48 to 56 minutes on a first clear).
   'stage7',
+  // M40f: Stage 8 (about an hour on a first clear).
+  'stage8',
 ];
 
 /** Whether the pause menu offers Suspend Stage now. */

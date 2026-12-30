@@ -1,0 +1,602 @@
+# Stage 8 · Fight for Peace: the route's rooms (plan
+# docs/superpowers/plans/2026-12-29-m40f-stage8-stage-ending-and-campaign-completed.md; spec §3,
+# §5–§17, §20, §25). Loaded right before stages/stage8.yaml and after every M40 Lab room (lesson
+# G1, review 34 check 14): ids start with `s8-` (the Stage 8 art family). Each room is an M40 Lab
+# room on its own place with the real Compact roles; its part of the Intervention record comes from
+# the run (the record carried between rooms), never from a preset.
+#
+# Provisions (§20): Medium solo two of each common (Employee Meal Pack, Emergency Hydration Pouch,
+# Response Energy Chew) and the Coordination Center Meal; co-op one more of each (`coop`); Easy one
+# more of each (`maxDifficulty: easy`); Hard, Extreme and Ultimate remove one, two and three commons
+# (`maxDifficulty`); the Meal stays. The branches give none, nor do the medical assets.
+# Pickups (§12, H8-3): one of each Stage 8 pickup on the floor, taken only with Grab.
+# Wenshou (§11): one allocation per room it serves (atrium, corridor, spine, yard, command, Rhea).
+# Every number is a Combat Lab candidate; pixels and frames at 60 Hz.
+arenas:
+  # --- Link 1 · Regional Council Intervention Staging (§3, §4): the canopy, then the Forum -------
+  - id: s8-staging
+    name: 'Regional Council Intervention Staging'
+    area: courtyard
+    width: 3000
+    heroX: 400
+    food: stage
+    peace: {}
+    scenery:
+      items:
+        - { weapon: response-staff, x: 1300, z: 900 }
+    waves: []
+
+  # --- Link 2 · E1 Open the Forum Doors (§5): the order, the marker, Forum security, two exits ----
+  - id: s8-open-the-forum-doors
+    name: 'Open the Forum Doors'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      order: { x: 1100, z: 760 }
+      exits:
+        - { x: 2700, z: 700 }
+        - { x: 3500, z: 700 }
+      security:
+        - { x: 1600, z: 720, answer: withdraw, to: { x: 1400, z: 640 } }
+        - { x: 2000, z: 900, answer: surrender, to: { x: 2000, z: 960 } }
+        - { x: 3000, z: 760, answer: assist, to: { x: 3400, z: 720 }, exit: 1 }
+    scenery:
+      items:
+        - { weapon: employee-meal-pack, x: 1800, z: 960, maxDifficulty: extreme }
+        - { weapon: energy-chew, x: 1950, z: 960, maxDifficulty: easy }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2400, z: 820 }
+          - { kit: batonint, x: 2700, z: 920, coop: true }
+
+  # --- Link 2 · E2 Hold the Public Atrium (§5, §11): the public cohort, three pylons, Wenshou -----
+  - id: s8-hold-the-public-atrium
+    name: 'Hold the Public Atrium'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      cohorts:
+        - cohort: cohort.public
+          x: 900
+          z: 720
+          control: { x: 1250, z: 700 }
+          routes:
+            - [{ x: 1600, z: 700 }, { x: 4500, z: 700 }]
+            - [{ x: 1600, z: 880 }, { x: 3200, z: 960 }, { x: 4550, z: 960 }]
+            - [{ x: 1500, z: 820 }, { x: 2600, z: 820 }, { x: 4450, z: 840 }]
+          actions:
+            - { x: 2600, z: 640, tell: 600, start: 600 }
+            - { x: 3200, z: 640, tell: 600, start: 900 }
+            - { x: 3800, z: 640, tell: 600, start: 1200 }
+          indicators:
+            - { x: 2900, z: 620 }
+            - { x: 3500, z: 620 }
+      wenshou:
+        robot: robot.stage8.atrium
+        dock: { x: 700, z: 960 }
+        station: { x: 1700, z: 900 }
+        cover: { x: 1900, z: 820, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 1, ledger: property.public-services }
+      exempt: [10]
+    scenery:
+      items:
+        - { weapon: hydration-pouch, x: 1100, z: 960 }
+        - { weapon: employee-meal-pack, x: 1250, z: 960, coop: true }
+        - { weapon: six-round-sidearm, x: 2200, z: 960 }
+      breakables:
+        - {
+            x: 2200,
+            z: 700,
+            hw: 60,
+            hd: 20,
+            h: 120,
+            thresholds: [60, 120, 180],
+            tags: [s8-atrium-5],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 4100,
+            z: 940,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s8-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 10,
+          }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 3300, z: 800 }
+          - { kit: sysjammer, x: 3600, z: 900 }
+          - { kit: batonint, x: 3800, z: 960, coop: true }
+      - enemies:
+          - { kit: formguard, x: 3900, z: 820 }
+          - { kit: sysjammer, x: 4100, z: 940 }
+
+  # --- Link 3 · E3 Protect the Support Corridor (§6, §11): partitions by hand, the two actions ----
+  - id: s8-protect-the-support-corridor
+    name: 'Protect the Support Corridor'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      cohorts:
+        - cohort: cohort.employee
+          x: 900
+          z: 760
+          control: { x: 2500, z: 700 }
+          routes:
+            - [{ x: 2800, z: 760 }, { x: 4500, z: 760 }]
+            - [{ x: 2800, z: 900 }, { x: 3600, z: 960 }, { x: 4550, z: 960 }]
+            - [{ x: 2700, z: 840 }, { x: 3400, z: 840 }, { x: 4450, z: 860 }]
+          actions:
+            - { x: 3000, z: 640, tell: 480, start: 300 }
+            - { x: 1700, z: 760, tell: 420, start: 600, partition: 1 }
+          partitions:
+            - { x: 1300, z: 700 }
+            - { x: 1700, z: 700 }
+            - { x: 2100, z: 700 }
+          indicators:
+            - { x: 3300, z: 620 }
+            - { x: 3900, z: 620 }
+      assets:
+        - { kind: medical, x: 1100, z: 640, tag: s8-services-4 }
+        - { kind: emergency, x: 3600, z: 640, tag: s8-services-5 }
+      wenshou:
+        robot: robot.stage8.corridor
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 860, hw: 70, hd: 14, h: 160 }
+    scenery:
+      items:
+        - { weapon: energy-chew, x: 1500, z: 960, maxDifficulty: hard }
+        - { weapon: hydration-pouch, x: 1650, z: 960, coop: true }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2600, z: 820 }
+          - { kit: sysjammer, x: 3100, z: 900 }
+          - { kit: batonint, x: 3400, z: 760, coop: true }
+      - enemies:
+          - { kit: shieldctl, x: 4000, z: 820 }
+
+  # --- Branch · Care Must Continue (§15): access, the clear, three care zones, evacuation, rejoin --
+  - id: s8-care-must-continue
+    name: 'Care Must Continue'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      care:
+        door: { x: 1200, z: 700 }
+        skip: { x: 900, z: 960 }
+        zones:
+          - { x: 2000, z: 700 }
+          - { x: 2500, z: 860 }
+          - { x: 3000, z: 700 }
+        group: { x: 2500, z: 760 }
+        route: [{ x: 3400, z: 760 }, { x: 4400, z: 760 }]
+        exit: { x: 4400, z: 760 }
+      assets:
+        - { kind: medical, x: 2200, z: 620, tag: s8-services-4 }
+        - { kind: access, x: 1500, z: 620, tag: s8-services-2 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2400, z: 820 }
+          - { kit: batonint, x: 2800, z: 920, coop: true }
+      - enemies:
+          - { kit: sysjammer, x: 3200, z: 820 }
+
+  # --- Link 4 · E4 Preserve the Physical Record (§7): three groups, relocation and corruption -----
+  - id: s8-preserve-the-physical-record
+    name: 'Preserve the Physical Record'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      archive:
+        groups:
+          - { x: 1500, z: 660 }
+          - { x: 2300, z: 660 }
+          - { x: 3100, z: 660 }
+        custody: { x: 3750, z: 660 }
+        actions:
+          - { group: 0, kind: relocate, tell: 480, start: 300 }
+          - { group: 1, kind: corrupt, tell: 480, start: 600 }
+          - { group: 2, kind: relocate, tell: 480, start: 900 }
+      property:
+        - { cluster: 1, ledger: property.archive-data }
+      exempt: [10]
+    scenery:
+      items:
+        - { weapon: hydration-pouch, x: 1000, z: 960, maxDifficulty: medium }
+        - { weapon: m24-concussion, x: 1150, z: 940 }
+      breakables:
+        - {
+            x: 2700,
+            z: 940,
+            hw: 60,
+            hd: 18,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-breaka-3],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 1900,
+            z: 960,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s8-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 10,
+          }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2000, z: 820 }
+          - { kit: sysjammer, x: 2600, z: 900 }
+          - { kit: formguard, x: 3000, z: 780, coop: true }
+      - enemies:
+          - { kit: batonint, x: 3400, z: 820 }
+
+  # --- Link 4 · E5 Hold the Data Spine (§7, §11): nodes, fallbacks, the manual path, the index ----
+  - id: s8-hold-the-data-spine
+    name: 'Hold the Data Spine'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      spine:
+        nodes:
+          - { x: 1700, z: 660, fallback: { x: 1700, z: 980 } }
+          - { x: 2700, z: 660, fallback: { x: 2700, z: 980 } }
+          - { x: 3500, z: 660, fallback: { x: 3500, z: 980 } }
+        path: { x: 2200, z: 660 }
+        index: { x: 4200, z: 660 }
+        deletions:
+          - { kind: backup, node: 0, tell: 480, start: 300 }
+          - { kind: backup, node: 2, tell: 480, start: 700 }
+          - { kind: index, tell: 540, start: 1000 }
+        cut: { tell: 300, start: 500 }
+      wenshou:
+        robot: robot.stage8.spine
+        dock: { x: 700, z: 960 }
+        station: { x: 1250, z: 880 }
+        cover: { x: 1450, z: 820, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 1, ledger: property.archive-data }
+      exempt: [10]
+    scenery:
+      items:
+        - { weapon: employee-meal-pack, x: 1000, z: 960 }
+        - { weapon: energy-chew, x: 1100, z: 980, coop: true }
+        - { weapon: hydration-pouch, x: 1200, z: 980, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 3050,
+            z: 940,
+            hw: 60,
+            hd: 18,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-breaka-3],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 2250,
+            z: 900,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s8-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 10,
+          }
+    waves:
+      - enemies:
+          - { kit: sysjammer, x: 2300, z: 820 }
+          - { kit: formguard, x: 2800, z: 900 }
+          - { kit: sysjammer, x: 3300, z: 800, coop: true }
+      - enemies:
+          - { kit: formguard, x: 3800, z: 820 }
+          - { kit: shieldctl, x: 4200, z: 920 }
+
+  # --- Branch · Accounts for Every Victim (§15): keys, the clear, index, three folios, custody ----
+  - id: s8-accounts-for-every-victim
+    name: 'Accounts for Every Victim'
+    area: courtyard
+    width: 4800
+    heroX: 500
+    food: stage
+    peace:
+      accounts:
+        keys:
+          - { x: 1200, z: 660 }
+          - { x: 1600, z: 660 }
+        skip: { x: 900, z: 960 }
+        index: { x: 2300, z: 660 }
+        folios:
+          - { x: 2900, z: 660 }
+          - { x: 3200, z: 660 }
+          - { x: 3500, z: 660 }
+        custody: { x: 3950, z: 660 }
+        exit: { x: 4450, z: 800 }
+    waves:
+      - enemies:
+          - { kit: shieldctl, x: 2400, z: 820 }
+          - { kit: sysjammer, x: 2800, z: 920, coop: true }
+      - enemies:
+          - { kit: sysjammer, x: 3200, z: 820 }
+
+  # --- Link 4 · E6 Damon's Last Transaction (§7): three warned actions, the suite, live custody ---
+  - id: s8-damons-last-transaction
+    name: "Damon's Last Transaction"
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      damon:
+        x: 3000
+        z: 670
+        door: { x: 2550, z: 660 }
+        controls:
+          - { x: 1300, z: 660 }
+          - { x: 1700, z: 660 }
+          - { x: 2100, z: 660 }
+        actions:
+          - { tell: 600, start: 400 }
+          - { tell: 600, start: 400 }
+          - { tell: 480, start: 400 }
+        exit: { x: 4000, z: 800 }
+    scenery:
+      items:
+        - { weapon: energy-chew, x: 900, z: 960 }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 1900, z: 820 }
+          - { kit: batonint, x: 2300, z: 900 }
+          - { kit: formguard, x: 1700, z: 960, coop: true }
+
+  # --- Link 5 · E7 Break the Command Line (§8, §13): three formations, three command platforms ---
+  - id: s8-break-the-command-line
+    name: 'Break the Command Line'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      yard:
+        platforms:
+          - { x: 1600, z: 660, benefit: timing, pulses: 3, tell: 120, window: 360, start: 240 }
+          - { x: 2700, z: 660, benefit: positioning, pulses: 3, tell: 120, window: 360, start: 480 }
+          - { x: 3800, z: 660, benefit: reserve, pulses: 3, tell: 120, window: 360, start: 720 }
+        reserve: { x: 4500, z: 700 }
+      wenshou:
+        robot: robot.stage8.yard
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 820, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 1, ledger: property.operations-transport }
+      exempt: [10]
+    scenery:
+      items:
+        - { weapon: compact-auto, x: 1000, z: 940 }
+      breakables:
+        - {
+            x: 2200,
+            z: 960,
+            hw: 60,
+            hd: 18,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-breaka-3],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 3300,
+            z: 940,
+            hw: 60,
+            hd: 18,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s8-breakb-0],
+            property: expendable,
+            cluster: 10,
+          }
+    waves:
+      - enemies: []
+        formation: { id: controlled-entry, x: 2000 }
+      - enemies: []
+        formation: { id: shielded-intercept, x: 2800 }
+      - enemies: []
+        formation: { id: command-wedge, x: 3600 }
+
+  # --- Link 5 · E8 Open the Transport Route (§8): two warned seals, override, credentials, convoy -
+  - id: s8-open-the-transport-route
+    name: 'Open the Transport Route'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      route:
+        seals:
+          - { x: 1800, z: 660, tell: 600, start: 300 }
+          - { x: 3000, z: 660, tell: 600, start: 600 }
+        override: { x: 3900, z: 660 }
+        credentials: { x: 4500, z: 660 }
+        convoy: { from: { x: 300, z: 640 }, to: { x: 5000, z: 640 }, start: 600, speed: 2 }
+      property:
+        - { cluster: 1, ledger: property.operations-transport }
+      exempt: [10]
+    scenery:
+      items:
+        - { weapon: employee-meal-pack, x: 1000, z: 960, maxDifficulty: easy }
+      breakables:
+        - {
+            x: 2400,
+            z: 960,
+            hw: 60,
+            hd: 18,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-breaka-3],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 3400,
+            z: 940,
+            hw: 70,
+            hd: 18,
+            h: 120,
+            thresholds: [40, 80, 120],
+            tags: [s8-breaka-0],
+            property: expendable,
+            fragment: barrier-post,
+            cluster: 10,
+          }
+    waves:
+      - enemies:
+          - { kit: formguard, x: 2200, z: 800 }
+          - { kit: sysjammer, x: 2500, z: 900 }
+          - { kit: shieldctl, x: 2700, z: 760, coop: true }
+      - enemies: []
+        formation: { id: withdrawal-screen, x: 3400 }
+
+  # --- Link 7 · E10 Secure the Command Floor (§10): the formation, three controls, two exits, and
+  # the escort the Hub left (none, neutral cover, or the active position and its barrier) --------
+  - id: s8-secure-the-command-floor
+    name: 'Secure the Command Floor'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      command:
+        controls:
+          - { x: 1500, z: 660 }
+          - { x: 2300, z: 660 }
+          - { x: 3100, z: 660 }
+        exits:
+          - { x: 800, z: 660 }
+          - { x: 3700, z: 660 }
+      escort:
+        x: 4300
+        z: 700
+        lane: { from: 2600, to: 4000, z: 780, hd: 70 }
+        guard: 4
+        ammo: 4
+        tell: 90
+        every: 300
+        damage: 30
+        barrier: { x: 3500, z: 880, hw: 200, hd: 40, approach: { x: 3500, z: 980 } }
+      wenshou:
+        robot: robot.stage8.command
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 820, hw: 70, hd: 14, h: 160 }
+      property:
+        - { cluster: 1, ledger: property.command-custody }
+      exempt: [10]
+    scenery:
+      breakables:
+        - {
+            x: 2700,
+            z: 960,
+            hw: 60,
+            hd: 18,
+            h: 150,
+            thresholds: [60, 120, 180],
+            tags: [s8-breaka-3],
+            property: protected,
+            cluster: 1,
+          }
+        - {
+            x: 1900,
+            z: 950,
+            hw: 60,
+            hd: 18,
+            h: 110,
+            thresholds: [40, 80, 120],
+            tags: [s8-breakb-0],
+            property: expendable,
+            cluster: 10,
+          }
+    waves:
+      - enemies: []
+        formation: { id: controlled-entry, x: 2000 }
+      - enemies: []
+        formation: { id: split-lockdown, x: 3000 }
+
+  # --- Link 7 · E11 End the Withdrawal (§10): Han's two warned attempts, the transport controls,
+  # the last ordinary formation and Han's fixed transition to the chamber ----------------------
+  - id: s8-end-the-withdrawal
+    name: 'End the Withdrawal'
+    area: courtyard
+    width: 5200
+    heroX: 500
+    food: stage
+    peace:
+      withdrawal:
+        han: { x: 3300, z: 700 }
+        records:
+          - { x: 2700, z: 660 }
+          - { x: 3900, z: 660 }
+        attempts:
+          - { tell: 720, start: 600 }
+          - { tell: 720, start: 900 }
+        transport:
+          - { x: 1500, z: 660 }
+          - { x: 2100, z: 660 }
+        chamber: { x: 4800, z: 680 }
+    scenery:
+      items:
+        - { weapon: coordination-meal, x: 1000, z: 960 }
+    waves:
+      - enemies: []
+        formation: { id: withdrawal-screen, x: 2200 }
+      - enemies: []
+        formation: { id: vector-formation, x: 3000 }
+
+  # --- Link 7 · Rhea Calder (§14): Vector Authority to live custody, her one boss allocation (Cover
+  # and Relay only), Han waiting in his chamber; then Han's custody. No mid-fight checkpoint. -----
+  - id: s8-rhea-calder
+    name: 'Rhea Calder'
+    area: courtyard
+    width: 4200
+    heroX: 500
+    food: stage
+    peace:
+      rhea:
+        chamber: { x: 3900, z: 680 }
+        exit: { x: 4150, z: 820 }
+      wenshou:
+        robot: robot.stage8.rhea
+        dock: { x: 700, z: 960 }
+        station: { x: 1100, z: 900 }
+        cover: { x: 1300, z: 820, hw: 70, hd: 14, h: 160 }
+    waves:
+      - enemies:
+          - { kit: rhea, x: 2400, z: 820 }

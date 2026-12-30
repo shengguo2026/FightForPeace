@@ -150,6 +150,8 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
   const road = r.journey?.road?.integrity;
   // M39e (Stage 7 §17): the same for the Hidden Ledger's record.
   const s7 = r.journey?.stage7?.integrity;
+  // M40f (Stage 8 §17, §22): and for the Intervention record.
+  const s8 = r.journey?.stage8?.integrity;
   const suppressed =
     r.cheatAssisted ||
     integrity === 'cheat' ||
@@ -159,7 +161,9 @@ export function settleRun(p: Profile, report: RunReport, now = Date.now()): Sett
     road === 'cheat' ||
     road === 'party' ||
     s7 === 'cheat' ||
-    s7 === 'party';
+    s7 === 'party' ||
+    s8 === 'cheat' ||
+    s8 === 'party';
   const line = (id: string, amount: number, ref?: string) => {
     if (amount > 0) out.lines.push({ id, amount, ref, suppressed });
   };
@@ -526,6 +530,15 @@ export function achievementMet(p: Profile, a: AchievementDef, report: RunReport 
     case 'lastRedaction':
       // The Last Redaction Stopped: no purge step completed and Silas in live custody.
       return !!r.journey?.stage7?.awards.lastRedaction;
+    // --- M40f Stage 8 rules (spec §19), the sim's eligible-run verdicts ---
+    case 'everyoneReturns':
+      return !!r.journey?.stage8?.achievements.includes('everyone-returns-safely');
+    case 'fullAccount':
+      return !!r.journey?.stage8?.achievements.includes('the-full-account');
+    case 'peaceWithoutRuin':
+      return !!r.journey?.stage8?.achievements.includes('peace-without-ruin');
+    case 'everyVector':
+      return !!r.journey?.stage8?.achievements.includes('every-vector-answered');
     default:
       return false;
   }

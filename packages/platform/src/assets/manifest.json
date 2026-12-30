@@ -5172,6 +5172,64 @@
         "edits": "light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "bg.stage8.staging.far": {
+      "url": "art/bg-s8-staging-far.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-STAGING-FAR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.staging.fg": {
+      "url": "art/bg-s8-staging-fg.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-STAGING-FG.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "bg.stage8.staging.floor": {
+      "url": "art/bg-s8-staging-floor.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 0,
+        "bottom": 1024,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-STAGING-FLOOR.png",
+        "tool": "Google Flow"
+      }
+    },
+    "bg.stage8.staging.mid": {
+      "url": "art/bg-s8-staging-mid.webp",
+      "layer": {
+        "w": 1536,
+        "h": 1024,
+        "top": 278,
+        "bottom": 667,
+        "tiled": false
+      },
+      "provenance": {
+        "source": "environments/stage8/ENV-S8-STAGING-MID.png",
+        "tool": "Google Flow",
+        "edits": "light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "bg.stage8.suite.far": {
       "url": "art/bg-s8-suite-far.webp",
       "layer": {
@@ -109796,6 +109854,17 @@
         "edits": "32 bars from 150.163 s, the bar before blended into the last bar; -1.7 dB to -16 LUFS; MP3 160 kbps"
       }
     },
+    "mus.stage8.credits.medley": {
+      "url": "media/music/s8-credits-medley.mp3",
+      "audio": {
+        "ms": 202032
+      },
+      "provenance": {
+        "source": "the approved cues of all eight music families (APPROVED_VARIANTS.md)",
+        "tool": "Google Flow Music (Lyria); edited by Claude with ffmpeg",
+        "edits": "Stage 1, 07 River Returned: media/music/s8-river-returned-theme.mp3 from 0 s for 40 s; Stage 2: media/music/s2-water-became-a-future-interlude.mp3 from 40 s for 28 s; Stage 3: media/music/s3-paths-through-the-mist-ending.mp3 from 0 s for 26 s; Stage 4: media/music/s4-a-road-chosen-freely-ending.mp3 from 0 s for 26 s; Stage 5: media/music/s5-what-judgment-left-behind-ending.mp3 from 0 s for 23 s; Stage 6: media/music/s6-leverage-retained-ending.mp3 from 0 s for 26 s; Stage 7: media/music/s7-name-behind-ending.mp3 from 0 s for 26 s; Stage 8, 06 Peace Is Built (last chapter): media/music/s8-peace-ending.mp3 from 0 s for 28 s; 3 s equal-power crossfades, the last 6 s faded; -16 LUFS, -1 dBTP; MP3 160 kbps"
+      }
+    },
     "mus.stage8.last-order.coda": {
       "url": "media/music/s8-last-order-coda.mp3",
       "audio": {
@@ -123798,6 +123867,58 @@
         "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
+    "prop.s8-robot-vfx": {
+      "url": "art/prop-s8-robot-vfx.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 288,
+        "cells": [
+          {
+            "x0": 31,
+            "y0": 96,
+            "x1": 353,
+            "foot": 288
+          },
+          {
+            "x0": 56,
+            "y0": 119,
+            "x1": 328,
+            "foot": 264
+          },
+          {
+            "x0": 52,
+            "y0": 87,
+            "x1": 331,
+            "foot": 297
+          },
+          {
+            "x0": 113,
+            "y0": 81,
+            "x1": 270,
+            "foot": 303
+          },
+          {
+            "x0": 44,
+            "y0": 178,
+            "x1": 340,
+            "foot": 205
+          },
+          {
+            "x0": 44,
+            "y0": 178,
+            "x1": 340,
+            "foot": 206
+          }
+        ]
+      },
+      "provenance": {
+        "source": "vfx/VFX-S8-ROBOT.png",
+        "tool": "Google Flow",
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
     "prop.s8-services": {
       "url": "art/prop-s8-services.webp",
       "sheet": {
@@ -123848,6 +123969,58 @@
         "source": "props/PROP-S8-SERVICES.png",
         "tool": "Google Flow",
         "edits": "light outer ring dropped by Claude; 75 %; light cut-out rim recoloured by Claude (defringe_env)"
+      }
+    },
+    "prop.s8-vfx": {
+      "url": "art/prop-s8-vfx.webp",
+      "sheet": {
+        "cols": 3,
+        "rows": 2,
+        "cell": 384,
+        "ground": 282,
+        "cells": [
+          {
+            "x0": 101,
+            "y0": 105,
+            "x1": 283,
+            "foot": 279
+          },
+          {
+            "x0": 87,
+            "y0": 87,
+            "x1": 297,
+            "foot": 296
+          },
+          {
+            "x0": 84,
+            "y0": 114,
+            "x1": 300,
+            "foot": 269
+          },
+          {
+            "x0": 114,
+            "y0": 105,
+            "x1": 270,
+            "foot": 278
+          },
+          {
+            "x0": 78,
+            "y0": 93,
+            "x1": 305,
+            "foot": 291
+          },
+          {
+            "x0": 132,
+            "y0": 102,
+            "x1": 251,
+            "foot": 282
+          }
+        ]
+      },
+      "provenance": {
+        "source": "vfx/VFX-S8-SHEET.png",
+        "tool": "Google Flow",
+        "edits": "75 %; light cut-out rim recoloured by Claude (defringe_env)"
       }
     },
     "prop.s8-yard": {
@@ -127799,6 +127972,13 @@
         "tool": "Google Flow"
       }
     },
+    "story.stage8.finale": {
+      "url": "art/shell/keyart-s8-finale.webp",
+      "provenance": {
+        "source": "ui/KEYART-S8-FINALE.png",
+        "tool": "Google Flow"
+      }
+    },
     "story.stage8.i01": {
       "url": "art/shell/s8-i01.webp",
       "provenance": {
@@ -127845,6 +128025,13 @@
       "url": "art/shell/s8-i07.webp",
       "provenance": {
         "source": "story/stage8/S8-I07-without-ruin-v1.png",
+        "tool": "Google Flow"
+      }
+    },
+    "story.stage8.keyart": {
+      "url": "art/shell/keyart-s8.webp",
+      "provenance": {
+        "source": "ui/KEYART-S8-TITLE.png",
         "tool": "Google Flow"
       }
     },

@@ -529,6 +529,18 @@ export const STAGE8_MUSIC: readonly MusicCueDef[] = [
       whole: once('river-returned.whole', 42),
     },
   },
+  {
+    // M40f: *Those Who Built Peace*, the eight-family credits medley (River Returned opens it,
+    // Peace Is Built's last chapter closes it; tools/audio/build_stage8_medley.py). Played once at
+    // a nominal 60 BPM (a bar is 4 s).
+    id: 'mus.stage8.credits',
+    title: 'music.stage8.10',
+    bpm: 60,
+    beatsPerBar: 4,
+    states: {
+      medley: once('credits.medley', 50),
+    },
+  },
 ];
 
 /**
@@ -556,6 +568,51 @@ export const STAGE8_AMBIENCE: Readonly<Record<string, string>> = {
   hub: STAGE8_AMBIENCE_BEDS[5],
   command: STAGE8_AMBIENCE_BEDS[6],
 };
+
+/** M40f: the seven links (spec §3) of the stage's beats (ambience and music by link). */
+export const STAGE8_BEAT_LINK: Readonly<Record<string, string>> = {
+  staging: 'staging',
+  'open-the-forum-doors': 'atrium',
+  'hold-the-public-atrium': 'atrium',
+  'protect-the-support-corridor': 'services',
+  'care-must-continue': 'services',
+  'preserve-the-physical-record': 'spine',
+  'hold-the-data-spine': 'spine',
+  'accounts-for-every-victim': 'spine',
+  'damons-last-transaction': 'spine',
+  'break-the-command-line': 'yard',
+  'open-the-transport-route': 'yard',
+  'cut-off-the-withdrawal': 'hub',
+  'secure-the-command-floor': 'command',
+  'end-the-withdrawal': 'command',
+  'rhea-calder': 'command',
+};
+
+const LINK_MUSIC: Readonly<Record<string, { cue: string; state: string }>> = {
+  staging: { cue: 'mus.stage8.mandate', state: 'staging' },
+  atrium: { cue: 'mus.stage8.service', state: 'forum-doors' },
+  services: { cue: 'mus.stage8.service', state: 'forum-doors' },
+  spine: { cue: 'mus.stage8.service', state: 'hold-what-remains' },
+  yard: { cue: 'mus.stage8.command', state: 'command-line' },
+  hub: { cue: 'mus.stage8.command', state: 'withdrawal' },
+  command: { cue: 'mus.stage8.command', state: 'command-line' },
+};
+
+/**
+ * M40f: *Strength in Service of Peace* in a Stage 8 run (spec §24): each link's cue (M01 at the
+ * staging area, M02's two parts from the doors to Damon's suite, M03's two parts in the Yard and
+ * the Hub, M03 again on the command floor), *Vector Command* while Rhea fights (`rhea`, from the
+ * Lab's rheaMusic), and the results bed of *The Last Order Ends*.
+ */
+export function stage8BeatMusic(
+  beatId: string,
+  o: { results?: boolean; rhea?: { cue: string; state: string } | null } = {},
+): { cue: string; state: string } | null {
+  if (o.results) return { cue: 'mus.stage8.last-order', state: 'results' };
+  if (o.rhea) return o.rhea;
+  const link = STAGE8_BEAT_LINK[beatId];
+  return link ? (LINK_MUSIC[link] ?? null) : null;
+}
 
 /** The fifteen event stingers (spec §24; each under 3 s, faded, none like a warning). */
 export const STAGE8_STINGERS = {
@@ -647,10 +704,27 @@ export const S8_ROOM_AREA: Readonly<Record<string, string>> = {
   'pursuit-s8': 'hub',
   'pursuit-s8-disrupted': 'hub',
   'pursuit-s8-forced': 'hub',
+  // M40f: the stage's own rooms (encounters/stage8.yaml), the staging area's layers imported by
+  // tools/art/import_stage8_m40f.py.
+  's8-staging': 'staging',
+  's8-open-the-forum-doors': 'entry',
+  's8-hold-the-public-atrium': 'atrium',
+  's8-protect-the-support-corridor': 'services',
+  's8-care-must-continue': 'carewing',
+  's8-preserve-the-physical-record': 'records',
+  's8-hold-the-data-spine': 'spine',
+  's8-accounts-for-every-victim': 'vault',
+  's8-damons-last-transaction': 'suite',
+  's8-break-the-command-line': 'yard',
+  's8-open-the-transport-route': 'route',
+  's8-secure-the-command-floor': 'cmdfloor',
+  's8-end-the-withdrawal': 'cmdfloor',
+  's8-rhea-calder': 'chamber',
 };
 
-/** M40b: the Stage 8 places whose layers are imported so far (M40c: and its four). */
+/** M40b: the Stage 8 places whose layers are imported (M40c to M40e their own; M40f the staging area). */
 export const S8_PLACES = [
+  'staging',
   'entry',
   'atrium',
   'services',

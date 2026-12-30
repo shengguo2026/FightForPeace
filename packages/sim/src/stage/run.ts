@@ -139,6 +139,26 @@ import {
   stepStage7,
   withStage7,
 } from './stage7';
+import {
+  type Stage8Result,
+  enterStage8,
+  enterStage8Corridor,
+  keepsStage8,
+  leaveStage8,
+  mergePkRecord,
+  mergePkRoute,
+  newStage8Journey,
+  stage8BranchMet,
+  stage8ExitOpen,
+  stage8Measure,
+  stage8Result,
+  stage8RheaBeat,
+  stage8RunCaps,
+  stage8RunGrade,
+  stage8RunInputs,
+  stepStage8,
+  withStage8,
+} from './stage8';
 import { isObjective } from '../shared/m34';
 import {
   enterMedicine,
@@ -345,6 +365,8 @@ export function newJourney(def?: StageDef, picks: readonly number[] = []): RunJo
   if (def && keepsRoad(def)) Object.assign(j, newRoadJourney());
   // M39e: Stage 7's Hidden Ledger record and route facts (absent elsewhere: hashes unchanged).
   if (def && keepsStage7(def)) Object.assign(j, newStage7Journey());
+  // M40f: Stage 8's Intervention record and route facts (absent elsewhere: hashes unchanged).
+  if (def && keepsStage8(def)) Object.assign(j, newStage8Journey());
   return j;
 }
 
@@ -368,6 +390,7 @@ function copyJourney(j: RunJourney): RunJourney {
     ...withSurvey(j),
     ...withRoad(j),
     ...withStage7(j),
+    ...withStage8(j),
   };
 }
 
@@ -522,6 +545,11 @@ export function enterBeat(world: World, n: number, record = true): void {
       delete world.m39;
       delete world.m33;
     }
+    // M40f: the last arena's floor, Compact force, Wenshou, leaders and custody stay behind.
+    if (run.journey.pkr) {
+      delete world.m40;
+      delete world.m33;
+    }
   }
   const layout: StageLayout | null = beat.layout === 'mill' ? LAB_LAYOUT : null;
   world.environment = layout ? createEnvironment(layout) : emptyEnvironment();
@@ -540,6 +568,8 @@ export function enterBeat(world: World, n: number, record = true): void {
     setupPursuit(world, corridorIndex(beat.corridor), run.difficulty, run.assist);
     // M34d: each hero's bike from the Medicine Road record.
     enterMedicineCorridor(world);
+    // M40f: the Hub ride from the run's Intervention record (the Yard's route state).
+    enterStage8Corridor(world);
   } else if (isRoomBeat(beat)) {
     setupGreenhouse(world, roomIndex(beat.room), run.difficulty);
     for (const h of heroes(world)) placeHero(world, h, beat);
@@ -616,6 +646,8 @@ function enterArena(world: World, beat: BeatDef): void {
   if (run.journey?.rbr) enterRoad(world);
   // M39e: the Hidden Ledger floor, crew, Wenshou, Silas and custody, with Stage 7's run record.
   if (run.journey?.hlr) enterStage7(world);
+  // M40f: the Intervention rooms (M40b–M40e) with Stage 8's run record.
+  if (run.journey?.pkr) enterStage8(world);
   const o = world.objectives;
   const defs = objectiveDefs(world);
   const j = run.journey;
@@ -722,6 +754,8 @@ function leaveBeat(world: World, next = -1): number {
   leaveStage6(world, STAGES[run.stage]!, next);
   // M39e: Stage 7's record (the corridor's gates), a branch rejoined or declined.
   leaveStage7(world, STAGES[run.stage]!, next);
+  // M40f: Stage 8's record (the Hub's gates), a fork declined.
+  leaveStage8(world, STAGES[run.stage]!, next);
   if (isCorridorBeat(beat)) {
     const p = world.pursuit;
     if (p) {
@@ -802,6 +836,8 @@ export function branchMet(world: World, beat: BeatDef): boolean {
   if (!roadBranchMet(world)) return false;
   // M39e: the Stage 7 branch's authored steps up to its transfer.
   if (!stage7BranchMet(world, beat)) return false;
+  // M40f: the Stage 8 branch's authored steps up to Rejoined.
+  if (!stage8BranchMet(world, beat)) return false;
   const assets = world.greenhouse?.assets ?? [];
   return b.assets.every((name) => {
     const a = assets.find((x) => x.name === name);
@@ -956,6 +992,9 @@ export function restoreCheckpoint(world: World): void {
       back.hl = mergeHlRecord(back.hl ?? now.hl, now.hl, !!a?.hidden?.silas);
     }
     if (now.hlr) back.hlr = mergeHlRoute(back.hlr ?? now.hlr, now.hlr);
+    // M40f (§17): nothing of the Intervention record improves; Rhea restarts from her anchor.
+    if (now.pk) back.pk = mergePkRecord(back.pk ?? now.pk, now.pk, stage8RheaBeat(def, cp.beat));
+    if (now.pkr) back.pkr = mergePkRoute(back.pkr ?? now.pkr, now.pkr);
     run.journey = back;
   }
   run.capture = null;
@@ -1139,6 +1178,8 @@ export function exitOpen(world: World): boolean {
   if (!roadExitOpen(world)) return false;
   // M39e (Stage 7): the room's records secured, its groups safe, its own goal done.
   if (!stage7ExitOpen(world)) return false;
+  // M40f (Stage 8): no beat starts across a custody.
+  if (!stage8ExitOpen(world)) return false;
   return true;
 }
 
@@ -1264,6 +1305,7 @@ export function stepRunLate(world: World): void {
   stepSurvey(world, def);
   stepRoad(world, def);
   stepStage7(world, def);
+  stepStage8(world, def);
   countOutcomes(world);
   if (run.phase === RunPhase.Defeat || run.phase === RunPhase.Complete) return;
   for (const h of all)
@@ -1583,6 +1625,8 @@ export interface JourneyResult {
   road?: RoadResult;
   /** M39e (Stage 7 §16, §17): the records, the groups, property, Wenshou, integrity, awards. */
   stage7?: Stage7Result;
+  /** M40f (Stage 8 §18, §19): cohorts, archive, custody, route, property, Wenshou, awards. */
+  stage8?: Stage8Result;
 }
 
 export interface PreservationResult {
@@ -1614,6 +1658,9 @@ function measure(
   run: StageRun,
   def: StageDef,
 ): { pct: number; value: string } {
+  // M40f (Stage 8 §18): the Intervention record measures all six of its categories.
+  const pk = run.journey?.pk ? stage8Measure(c.measure, run) : null;
+  if (pk) return pk;
   const s = run.stats;
   switch (c.measure) {
     case 'workers':
@@ -1763,7 +1810,7 @@ function measure(
     case 'witnesses':
     case 'property':
       return stage7Measure(c.measure, run) ?? { pct: 0, value: '-' };
-    // --- M40a (Stage 8 §18): the stage is planned; M40f measures the Intervention record ---
+    // --- M40f (Stage 8 §18): measured above; outside a Stage 8 run it reads nothing ---
     case 'archive':
       return { pct: 0, value: '-' };
   }
@@ -2063,7 +2110,8 @@ export function stageResults(world: World): StageResults | null {
     stage6RunInputs(run, cheat6) ??
     surveyRunInputs(run, cheat6) ??
     roadRunInputs(run, cheat6) ??
-    stage7RunInputs(run, cheat6);
+    stage7RunInputs(run, cheat6) ??
+    stage8RunInputs(run, cheat6);
   const inputs: GradeInput[] = s6
     ? s6.map((x) => ({ id: x.id, weight: x.weight, share: x.share, value: x.value }))
     : g.categories.map((c) => {
@@ -2106,6 +2154,8 @@ export function stageResults(world: World): StageResults | null {
   if (run.journey?.rbr) conditions.push(...roadRunCaps(run));
   // M39e (Stage 7 §16): the record's caps and the S rule, each with its own cause.
   if (run.journey?.hlr) conditions.push(...stage7RunCaps(run));
+  // M40f (Stage 8 §18): the record's caps and the S rule, each with its own cause.
+  if (run.journey?.pkr) conditions.push(...stage8RunCaps(run));
   // M36e (§22.4, §23): Cheat-Assisted and Party Changed runs get no grade (Guo 2026-12-23: a
   // continued run is ranked, as on every other stage).
   const m6 = stage6Measures(run, cheat6);
@@ -2113,8 +2163,12 @@ export function stageResults(world: World): StageResults | null {
   // clear, get no grade.
   // M38d (The Road Between §10): Cheat-Assisted and Party Changed runs and an invalid clear.
   // M39e (Stage 7 §16, §25.7): Cheat-Assisted and Party Changed runs and an invalid clear.
+  // M40f (Stage 8 §18, §27.7): Cheat-Assisted and Party Changed runs and an invalid clear.
   const gradeV =
-    surveyRunGrade(run, cheat6) ?? roadRunGrade(run, cheat6) ?? stage7RunGrade(run, cheat6);
+    surveyRunGrade(run, cheat6) ??
+    roadRunGrade(run, cheat6) ??
+    stage7RunGrade(run, cheat6) ??
+    stage8RunGrade(run, cheat6);
   const noGrade = m6
     ? m6.cheat || m6.partyChanged
     : gradeV
@@ -2188,6 +2242,7 @@ export function stageResults(world: World): StageResults | null {
           ...(run.journey.vsr ? { survey: surveyResult(run, cheat6, heroes(world).length)! } : {}),
           ...(run.journey.rbr ? { road: roadResult(run, cheat6, heroes(world).length)! } : {}),
           ...(run.journey.hlr ? { stage7: stage7Result(run, cheat6, heroes(world).length)! } : {}),
+          ...(run.journey.pkr ? { stage8: stage8Result(run, cheat6, heroes(world).length)! } : {}),
         }
       : null,
     aids: AID_IDS.filter((_, i) => ((run.aids ?? 0) & (1 << i)) !== 0),

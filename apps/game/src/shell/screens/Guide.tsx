@@ -145,6 +145,16 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['m39e.card.route', '{action:Interact}'],
     ],
   },
+  // M40f (Stage 8 §22): Final Intervention and Peacekeeping, in the Guide and pause once Stage 8
+  // is open (its post-clear detail once it was completed).
+  {
+    id: 'peacekeeping',
+    cards: [
+      ['m40f.card.cohort', '{action:Interact}'],
+      ['m40f.card.archive', '{action:Grab}'],
+      ['m40f.card.custody', '{action:Grab}'],
+    ],
+  },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -188,13 +198,17 @@ export function GuideScreen({ shell }: { shell: Shell }) {
       (c.id !== 'infrastructure' || (!!me && stageOpen(me, 'stage6'))) &&
       (c.id !== 'survey' || (!!me && stageCompleted(me, 'stage6'))) &&
       (c.id !== 'wayfarer' || (!!me && stageCompleted(me, 'stage6'))) &&
-      (c.id !== 'evidence' || (!!me && stageOpen(me, 'stage7'))),
+      (c.id !== 'evidence' || (!!me && stageOpen(me, 'stage7'))) &&
+      (c.id !== 'peacekeeping' || (!!me && stageOpen(me, 'stage8'))),
   );
   // Answer the Bell adds the full context once Stage 5 was completed.
   const text = (id: string) =>
     id === 'bell' && !!me && stageCompleted(me, 'stage5')
       ? `${body(id)}\n${t('m32c.guideAfter')}`
-      : body(id);
+      : // M40f (Stage 8 §22): the post-clear detail of Final Intervention and Peacekeeping.
+        id === 'peacekeeping' && !!me && stageCompleted(me, 'stage8')
+        ? `${body(id)}\n${t('m40f.guideAfter' as TextId)}`
+        : body(id);
   const list = shown.filter(
     (c) => !q || title(c.id).toLowerCase().includes(q) || text(c.id).toLowerCase().includes(q),
   );

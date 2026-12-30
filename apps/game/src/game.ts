@@ -116,6 +116,7 @@ import {
   custodyRecord,
   type GuideNext,
   stageGuide,
+  S8_REVIEWS,
 } from '@ffp/sim';
 import type { M34Snapshot } from './scenes/m34View';
 import type { M36CrewSnapshot, M36Snapshot } from './scenes/m36View';
@@ -502,6 +503,7 @@ export class GameSession {
     this.chainBikes();
     this.chainRoadmaster();
     this.noteReview();
+    this.noteStageReview();
     this.noteBeat();
     return {
       frame: this.world.frame,
@@ -642,6 +644,7 @@ export class GameSession {
       () => this.runStepHooks(),
     );
     this.alpha = alpha;
+    this.noteStageReview();
     this.noteBeat();
     return { frame: this.world.frame, hash: hashWorld(this.world), paused: false, inputs };
   }
@@ -672,6 +675,36 @@ export class GameSession {
     if (!e || !w.m40 || !room?.review || e.result !== Result.Cleared || this.reviewed === e) return;
     this.reviewed = e;
     this.onPeaceReview?.(room.review, w.m40.record);
+  }
+
+  /**
+   * M40f (Stage 8 §3): the Evacuation, Archive and Leader Custody Reviews in the stage. Each plays
+   * as the next link starts, after that link's checkpoint has committed (so a quit during the
+   * review resumes at the checkpoint and plays it again), over the held simulation. Over Wi-Fi
+   * the simulation is never held; the review's recap line is shown instead.
+   */
+  onStageReview:
+    ((kind: 'evacuation' | 'archive' | 'leader', record: PkRecord, hold: boolean) => void) | null =
+    null;
+  private stageReviewKey = '';
+  private noteStageReview(): void {
+    const run = this.world.run;
+    const j = run?.journey;
+    if (!run || !j?.pk || !j.pkr) return;
+    const beat = STAGES[run.stage]?.beats[run.beat];
+    const kind = beat ? S8_REVIEWS[beat.id] : undefined;
+    const key = `${this.generation}/${run.beat}`;
+    if (!kind) {
+      this.stageReviewKey = key;
+      return;
+    }
+    if (this.stageReviewKey.endsWith(`/${run.beat}`)) return;
+    this.stageReviewKey = key;
+    // The review needs its checkpoint to have committed first (the commit before playback).
+    if (run.checkpoint?.beat !== run.beat) return;
+    const hold = !this.net;
+    if (hold) this.revealHold = true;
+    this.onStageReview?.(kind, j.pk, hold);
   }
 
   /** M36d: *The Line Is Cut* is playing; the fight waits on its calm frame. */

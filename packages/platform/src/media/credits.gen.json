@@ -1,0 +1,257 @@
+{
+  "heroes": ["mountain", "river", "wind", "fire", "kael", "soren", "chen-yue", "lin-lan"],
+  "people": ["speaker.shengguo", "speaker.yeqing", "speaker.baishulan", "speaker.elder"],
+  "roles": [
+    {
+      "role": "m40f.credits.role.creator",
+      "names": ["Guo Sheng"]
+    },
+    {
+      "role": "m40f.credits.role.direction",
+      "names": ["Guo Sheng"]
+    },
+    {
+      "role": "m40f.credits.role.media",
+      "names": ["Guo Sheng"]
+    },
+    {
+      "role": "m40f.credits.role.code",
+      "names": ["Claude (Anthropic)", "Guo Sheng"]
+    },
+    {
+      "role": "m40f.credits.role.testing",
+      "names": ["Guo Sheng"]
+    }
+  ],
+  "media": {
+    "source": "APPROVED_VARIANTS.md",
+    "use": "approved",
+    "kinds": {
+      "clips": 57,
+      "music": 297,
+      "pictures": 2948
+    },
+    "tools": [
+      {
+        "tool": "Codex image generation",
+        "assets": 2273
+      },
+      {
+        "tool": "Google Flow",
+        "assets": 666
+      },
+      {
+        "tool": "Google Flow Music (Lyria)",
+        "assets": 296
+      },
+      {
+        "tool": "Google Flow (Veo)",
+        "assets": 56
+      },
+      {
+        "tool": "Codex",
+        "assets": 7
+      },
+      {
+        "tool": "Google Flow (cast sheet)",
+        "assets": 2
+      },
+      {
+        "tool": "Google Flow stills, sound by Guo",
+        "assets": 1
+      },
+      {
+        "tool": "Google Flow Music (Lyria); edited by Claude with ffmpeg",
+        "assets": 1
+      }
+    ],
+    "batches": [
+      {
+        "title": "Pictures",
+        "from": null,
+        "to": null,
+        "entries": 21
+      },
+      {
+        "title": "Parallax layers (repeating versions)",
+        "from": null,
+        "to": null,
+        "entries": 9
+      },
+      {
+        "title": "Video clips",
+        "from": null,
+        "to": null,
+        "entries": 5
+      },
+      {
+        "title": "Extra files beyond the prompt list",
+        "from": null,
+        "to": null,
+        "entries": 2
+      },
+      {
+        "title": "Stage 2",
+        "from": null,
+        "to": null,
+        "entries": 33
+      },
+      {
+        "title": "Stage 3",
+        "from": null,
+        "to": null,
+        "entries": 0
+      },
+      {
+        "title": "Storm over Qinglan",
+        "from": null,
+        "to": null,
+        "entries": 0
+      },
+      {
+        "title": "Stage 4",
+        "from": null,
+        "to": null,
+        "entries": 2
+      },
+      {
+        "title": "Missing walking pictures (codex_prompts_missing_walking.md, 2026-12-06)",
+        "from": null,
+        "to": null,
+        "entries": 0
+      },
+      {
+        "title": "Stage 5 (codex_prompts_stage5.md)",
+        "from": null,
+        "to": null,
+        "entries": 12
+      },
+      {
+        "title": "No Escape at Reedwater (codex_prompts_no_escape_at_reedwater.md, M33)",
+        "from": null,
+        "to": null,
+        "entries": 20
+      },
+      {
+        "title": "The Medicine Road (codex_prompts_medicine_road.md, M34)",
+        "from": null,
+        "to": null,
+        "entries": 8
+      },
+      {
+        "title": "The Academy (codex_prompts_academy.md, M35)",
+        "from": "2026-12-16",
+        "to": "2026-12-16",
+        "entries": 0
+      },
+      {
+        "title": "Stage 6 *The Price of Leverage* (codex_prompts_stage6.md, M36)",
+        "from": "2026-12-16",
+        "to": "2026-12-18",
+        "entries": 230
+      },
+      {
+        "title": "The Vanishing Survey (codex_prompts_vanishing_survey.md, M37)",
+        "from": "2026-12-19",
+        "to": "2026-12-20",
+        "entries": 29
+      },
+      {
+        "title": "The Road Between (codex_prompts_road_between.md, M38)",
+        "from": "2026-12-21",
+        "to": "2026-12-21",
+        "entries": 46
+      },
+      {
+        "title": "The Road Between, continued (codex_prompts_road_between.md, M38)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 19
+      },
+      {
+        "title": "The Road Between, music (music_prompts_road_between.md, M38)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 0
+      },
+      {
+        "title": "Stage 7 *The Hidden Ledger*, music (music_prompts_stage7.md, M39)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 0
+      },
+      {
+        "title": "Stage 8 *Fight for Peace*, music (music_prompts_stage8.md, M40)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 0
+      },
+      {
+        "title": "Random Operations, music (music_prompts_random_operations.md, M41)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 0
+      },
+      {
+        "title": "Chapter Challenge, music (music_prompts_chapter_challenge.md, M42)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 0
+      },
+      {
+        "title": "Stage 1 *Water Held Back*, music (music_prompts_stage1.md, M43)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 0
+      },
+      {
+        "title": "The Road Between, clip (flow_prompts_road_between.md, M38)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 0
+      },
+      {
+        "title": "The Road Between, heroes everywhere (codex_prompts_road_between_heroes_everywhere.md, M38)",
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "entries": 0
+      },
+      {
+        "title": "Stage 7 *The Hidden Ledger* (codex_prompts_stage7.md, M39)",
+        "from": "2026-12-23",
+        "to": "2026-12-23",
+        "entries": 272
+      },
+      {
+        "title": "Stage 8 *Fight for Peace* (codex_prompts_stage8.md, M40)",
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "entries": 10
+      },
+      {
+        "title": "Broken shields (codex_prompts_broken_shields.md, M37c follow-up)",
+        "from": "2026-12-24",
+        "to": "2026-12-25",
+        "entries": 257
+      },
+      {
+        "title": "Random Operations, pictures and clip (codex_prompts_random_operations.md, flow_prompts_random_operations.md, M41)",
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "entries": 0
+      },
+      {
+        "title": "Chapter Challenge, pictures (codex_prompts_chapter_challenge.md, M42)",
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "entries": 0
+      },
+      {
+        "title": "Release 3, pictures (codex_prompts_release3.md, M43)",
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "entries": 0
+      }
+    ]
+  }
+}

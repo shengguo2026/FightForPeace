@@ -40,8 +40,12 @@ import {
   STAGE7_CHAPTERS,
   STAGE7_MUSIC,
   STAGE7_CUE_NAMES,
+  STAGE8_CHAPTERS,
+  STAGE8_MUSIC,
+  STAGE8_CUE_NAMES,
 } from '@ffp/platform';
 import { Cinematic } from '../../media/Cinematic';
+import { Stage8Credits } from './Stage8Ending';
 import { audio } from '../../media/audio';
 import { locale, t, type TextId } from '../../text/i18n';
 import type { Shell } from '../shell';
@@ -65,6 +69,7 @@ const SCORE = [
   ...VANISHING_SURVEY_MUSIC,
   ...ROAD_BETWEEN_MUSIC,
   ...STAGE7_MUSIC,
+  ...STAGE8_MUSIC,
 ];
 
 /** The localized name of a Museum entry. */
@@ -72,7 +77,9 @@ export function entryName(e: MuseumEntryDef): string {
   if (e.section === 'music') {
     // M39e: Stage 7's cues carry two parts each; the §20 list names every part.
     const [id, state] = e.asset.split(':');
-    const part = STAGE7_CUE_NAMES.find((n) => n.cue === id && n.state === state);
+    const part = [...STAGE7_CUE_NAMES, ...STAGE8_CUE_NAMES].find(
+      (n) => n.cue === id && n.state === state,
+    );
     if (part) return t(part.title as TextId);
     const cue = SCORE.find((c) => c.id === e.asset.split(':')[0]);
     if (cue?.title) return t(cue.title as TextId);
@@ -95,6 +102,7 @@ const CINEMA: Record<string, typeof STAGE1_INTRO> = {
   ...Object.fromEntries(VANISHING_SURVEY_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(ROAD_BETWEEN_CHAPTERS.map((c) => [c.id, c])),
   ...Object.fromEntries(STAGE7_CHAPTERS.map((c) => [c.id, c])),
+  ...Object.fromEntries(STAGE8_CHAPTERS.map((c) => [c.id, c])),
   [S5_F01.id]: S5_F01,
 };
 
@@ -139,6 +147,9 @@ export function MuseumScreen({ shell }: { shell: Shell }) {
   useEffect(() => () => void (museumListen.value = null), []);
   if (!p) return null;
   const s = p.settings;
+  // M40f: *Those Who Built Peace* replays from the Museum.
+  if (cinema === 'cine.stage8.credits')
+    return <Stage8Credits shell={shell} onDone={() => setCinema(null)} />;
   if (cinema) {
     const def = CINEMA[cinema];
     if (def)

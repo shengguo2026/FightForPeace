@@ -281,6 +281,8 @@ export function PauseMenu({ shell, state }: { shell: Shell; state: LabState }) {
                 if (stage?.id === 'roadbetween') shell.guideChapter.value = 'wayfarer';
                 // M39e: a Stage 7 run opens it on Evidence Protection Operations.
                 if (stage?.id === 'stage7') shell.guideChapter.value = 'evidence';
+                // M40f: a Stage 8 run opens it on Final Intervention and Peacekeeping.
+                if (stage?.id === 'stage8') shell.guideChapter.value = 'peacekeeping';
                 shell.go('guide');
               })
             : null}

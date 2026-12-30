@@ -126,10 +126,10 @@ const M = (seconds: number, o: Partial<PkMeasures> = {}): PkMeasures => ({
 });
 
 describe('M40a the planned stage (decision 1)', () => {
-  test('stage8 has the four heroes and Kael, no beats, and is planned after Stage 7', () => {
+  test('stage8 has the four heroes and Kael and opens after Stage 7 (available since M40f)', () => {
     const s = STAGES.find((x) => x.id === 'stage8')!;
-    expect(s.status).toBe('planned');
-    expect(s.beats).toEqual([]);
+    expect(s.status).toBeUndefined();
+    expect(s.beats).toHaveLength(15);
     expect(s.roster).toEqual(['mountain', 'river', 'wind', 'fire', 'kael']);
     expect(s.grade!.categories.map((c) => [c.id, c.weight])).toEqual([
       ['civilian', 25],
@@ -140,7 +140,7 @@ describe('M40a the planned stage (decision 1)', () => {
       ['efficiency', 5],
     ]);
     const c = PROGRESSION!.campaign.find((x) => x.id === 'stage8')!;
-    expect(c.status).toBe('planned');
+    expect(c.status).toBeUndefined();
     expect(c.opens).toBe('stage7');
     expect(c.content).toBe('story.stage8.fight-for-peace');
     expect(c.titleScreen.clip).toBe('cine.stage8.title-loop');

@@ -296,6 +296,10 @@ const OUTFIT_ART: ReadonlySet<string> = new Set(
     ...['mountain', 'river', 'wind', 'fire', 'kael', 'soren', 'chen-yue', 'lin-lan'].flatMap(
       (h) => [`${h}.evidence-protection`, `${h}.cooperative-formal`],
     ),
+    // M40f: the Stage 8 Coming-soon families (HERO-*-OUTFIT-S8 renders).
+    ...['mountain', 'river', 'wind', 'fire', 'kael', 'soren', 'chen-yue', 'lin-lan'].flatMap(
+      (h) => [`${h}.peacekeeping-coordination`, `${h}.reconciliation-festival`],
+    ),
   ].map((o) => `store.wardrobe.${o}`),
 );
 

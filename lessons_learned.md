@@ -1627,3 +1627,8 @@ Scale went wrong in every stage so far, each time after a new batch of art was i
 
 - **What happened (M40b playtest, fourth round):** the four Stage 8 provisions (meal pack, hydration pouch, energy chew, coordination meal) had no entry in `PROP_SCALE` (`StageScene.ts`) and lay at the 0.6 default, bigger than Mountain's head and the weapons beside them.
 - **Rule:** each new provision gets a hand-size scale (about 0.2 to 0.26) in `PROP_SCALE` in the same PR as its art; `tests/art/provision-size.test.ts` fails when one is missing.
+
+### AZ9 · A stage whose grade ids repeat another stage's must dispatch before the shared switch
+
+- **What happened (M40f):** Stage 8's grade categories `civilian`, `apprehension` and `property` already existed as Reedwater and Stage 7 cases in the shared `measure` switch (`run.ts`), so a new `case` for them was either a duplicate label (lint) or never reached.
+- **Rule:** when a stage's record measures its own categories, check its journey record at the top of `measure` and return its measure first; add a `case` only for ids no other stage uses.

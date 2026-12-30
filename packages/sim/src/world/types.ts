@@ -10,6 +10,7 @@ import type { M39State } from '../shared/m39state';
 import type { M40State } from '../shared/m40state';
 import type { RbRecord } from '../objectives/rbledger';
 import type { HlRecord } from '../objectives/hlledger';
+import type { PkRecord } from '../objectives/intervention';
 import type { Pursuit } from '../mounted/pursuit';
 import type { Greenhouse } from '../preservation/greenhouse';
 import type { CheatState } from '../cheats/cheats';
@@ -1384,6 +1385,37 @@ export interface RunJourney {
   hl?: HlRecord;
   /** M39e: Stage 7's route facts beside the record (absent elsewhere; lesson P2). */
   hlr?: RunHlRoute;
+  /** M40f: Stage 8's Intervention record (the M40a PkRecord; absent elsewhere; lesson P2). */
+  pk?: PkRecord;
+  /** M40f: Stage 8's route facts beside the record (absent elsewhere; lesson P2). */
+  pkr?: RunPkRoute;
+}
+
+/**
+ * M40f (Stage 8 plan): what the run keeps beside the Intervention record for the grade's active
+ * time and combat share, the continue rules (a property cluster and a Compact member count once),
+ * the branches, Rhea's anchor and the integrity paths. Encoded only on Stage 8.
+ */
+export interface RunPkRoute {
+  /** Frames in the branch beats (not active time, §18). */
+  branchFrames: number;
+  /** Per beat: the property clusters already written (bits; one cluster counts once, §12). */
+  counted: number[];
+  /** Per beat: the most Compact members any attempt put in custody, and the most who fled. */
+  custody: number[];
+  fled: number[];
+  /** The record's custody and fled totals when the current room began. */
+  entry: [number, number];
+  /** The best combo of the run (hero-normalized hits; combat share). */
+  combo: number;
+  /** The Intervention record as Rhea's room began (Command Complex Contained; null before). */
+  preBoss: PkRecord | null;
+  /** The beat solo continuation was confirmed (-1 never) and the rejoin (Party Changed). */
+  party: number;
+  rejoin: number;
+  /** Frames played solo and in co-op (the Archive). */
+  solo: number;
+  coop: number;
 }
 
 /**
