@@ -123,7 +123,7 @@ const hostiles = (w: World) =>
 
 describe('M40d data and setup', () => {
   test('the rules version and the M40d rooms, loaded after the M40c rooms', () => {
-    expect(RULES_VERSION).toBe('m41c');
+    expect(RULES_VERSION).toBe('m41d');
     const ids = ARENAS.map((a) => a.id);
     const from = ids.indexOf('lab-m40-roles');
     expect(ids.slice(from, from + 8)).toEqual(M40D);

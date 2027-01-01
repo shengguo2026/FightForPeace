@@ -4,6 +4,8 @@ import {
   type GuardView,
   OPS_DATA,
   OpsEvent,
+  OPS_PERIMETER,
+  OPS_PERIMETER_ID,
   ResponderPose,
   type World,
   opsGuardView,
@@ -30,6 +32,8 @@ export interface OpsGuardSnapshot {
   event: { kind: number; frame: number; a: number; b: number };
   /** Heroes holding the stabilization: slot, position (px) and share (0 to 1). */
   holds: { slot: number; x: number; z: number; share: number }[];
+  /** The solid perimeter barriers stand (M41d). */
+  perimeter: boolean;
 }
 
 export function opsGuardSnapshot(world: World): OpsGuardSnapshot | null {
@@ -47,7 +51,14 @@ export function opsGuardSnapshot(world: World): OpsGuardSnapshot | null {
         share: h / 1000,
       });
   }
-  return { view, transfer: opsTransfer(world), event: { ...world.ops!.event }, holds };
+  const perimeter = world.environment.surfaces.some((x) => x.id === OPS_PERIMETER_ID);
+  return {
+    view,
+    transfer: opsTransfer(world),
+    event: { ...world.ops!.event },
+    holds,
+    perimeter,
+  };
 }
 
 /** True while a Safeguard operation is drawn (the arena title names the objective from it). */
@@ -159,9 +170,10 @@ export class OpsGuardView {
     // --- the extraction post, the perimeter, the kit ------------------------------------------
     const ready = v.progress >= 1000 || v.transfer;
     put(1, FIELD, ready ? 1 : 0, v.ex, v.ez - 30);
-    if (v.progress > 0 || v.transfer) {
-      put(2, FIELD, 4, v.x - 300, v.z - 60);
-      put(3, FIELD, 4, v.x + 300, v.z - 60, true);
+    // The barriers stand where the simulation's solid perimeter is (M41d playtest).
+    if (s.perimeter) {
+      put(2, FIELD, 4, v.x - OPS_PERIMETER.dx, v.z + OPS_PERIMETER.dz);
+      put(3, FIELD, 4, v.x + OPS_PERIMETER.dx, v.z + OPS_PERIMETER.dz, true);
     }
     if (v.kit) put(4, FIELD, 5, v.x - v.edge * 90, v.z + 40);
     // --- the warned objective channels ---------------------------------------------------------

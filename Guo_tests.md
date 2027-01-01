@@ -5413,3 +5413,11 @@ Open `http://localhost:5173/?hublab=stage7` (if Vite prints another port, use th
 16. **Wi-Fi co-op (two PCs):** on the host, generate a co-op operation and keep the briefing open (or save it), then Wi-Fi → Host: the lobby offers *Random Operation*. The guest joins; the difficulty is the operation's. Both can be ready, the operation starts on both PCs, and each PC records its own player's result. A guest whose profile has not cleared the content sees the spoiler-safe line and cannot be ready.
 17. **Languages:** switch to 简体中文 and Deutsch: the board, saved operations, the code and file lines, the rewards and the Guide chapter are translated and nothing is cut off.
 18. **Earlier modes unchanged:** a Defeat and a Safeguard operation still play as before; Story stages are unchanged.
+
+### M41d follow-up: camera, perimeter barriers and the cache menu (Guo, 2027-01-01)
+
+Same commands as M41d (branch `claude/project-thread-t39zi0` until it is merged). Open `http://localhost:5173/?hublab=stage7`.
+
+1. **Camera and background:** generate a few operations in places borrowed from Stages 1 to 6 and the side modes (for example the transfer yard, the storehouse, the quarry, the district, the clinic) and walk from one end to the other. Past the middle of the screen the floor and the back wall keep moving with you (the picture repeats, every other copy mirrored). The scene no longer looks stuck while the camera waits. Story stages look as before; a wide room there now scrolls the same way.
+2. **Perimeter barriers:** in Safeguard, once phase 2 begins the two yellow barriers stand on both sides of the target. Walk into one from the front, the back and the sides: your hero stops at it and walks round it. Troublemakers step round it too, and nobody gets stuck there.
+3. **Cache menu:** after waves 2 and 4 of Defeat, the caches are chosen with **up / down** (W / S or the stick up and down). Left and right do nothing there. The hint and the guide line show ▲ ▼.

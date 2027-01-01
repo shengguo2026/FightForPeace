@@ -3,7 +3,7 @@
  * docs/superpowers/plans/2026-12-30-m41b-random-operations-defeat.md): the act banner, the
  * Operation Captain's marker, the intermission and its cache menu, the guide lines (lesson AZ5b),
  * the result and the Defeat half of the Operations Ledger. Actions are named as the controls bar
- * names them (Attack, ◀ ▶), never a key (lesson AC3); nobody is hurt in any line.
+ * names them (Attack, ▲ ▼), never a key (lesson AC3); nobody is hurt in any line.
  */
 export const M41B_EN = {
   'ops.step.cover': 'Cover and props',
@@ -35,7 +35,7 @@ export const M41B_EN = {
   'ops.hud.player': 'Player {n}',
   'ops.hud.ready': 'Ready',
   'ops.hud.waiting': 'Choosing…',
-  'ops.hud.cacheHint': '◀ ▶ choose · Attack take',
+  'ops.hud.cacheHint': '▲ ▼ choose · Attack take',
   'ops.hud.readyHint': 'Attack: ready for the next wave',
   'ops.hud.unanimous': 'The next wave comes when every hero is ready.',
   'ops.cache.ops-cache.life': 'Life cache',
@@ -54,7 +54,7 @@ export const M41B_EN = {
   'guide.next.42': 'Next: stop the wave ({n} left)',
   'guide.next.43': 'Next: bring down the Operation Captain (★): his escorts then withdraw',
   'guide.next.44': 'Next: let the withdrawing troublemakers leave the field',
-  'guide.next.45': 'Next: each hero chooses one cache with ◀ ▶ and Attack ({n} s)',
+  'guide.next.45': 'Next: each hero chooses one cache with ▲ ▼ and Attack ({n} s)',
   'guide.next.46': 'Next: Attack when you are ready for the next wave ({n} s)',
   'guide.next.47': 'Next: wave {n} begins',
   'ops.result.title.cleared': 'Field Secured',
@@ -113,7 +113,7 @@ export const M41B_ZH: Record<keyof typeof M41B_EN, string> = {
   'ops.hud.player': '玩家 {n}',
   'ops.hud.ready': '已就绪',
   'ops.hud.waiting': '选择中…',
-  'ops.hud.cacheHint': '◀ ▶ 选择 · 攻击 领取',
+  'ops.hud.cacheHint': '▲ ▼ 选择 · 攻击 领取',
   'ops.hud.readyHint': '攻击：准备迎接下一波',
   'ops.hud.unanimous': '所有英雄都就绪后，下一波才会到来。',
   'ops.cache.ops-cache.life': '生命补给',
@@ -132,7 +132,7 @@ export const M41B_ZH: Record<keyof typeof M41B_EN, string> = {
   'guide.next.42': '下一步：挡住这一波（还剩 {n}）',
   'guide.next.43': '下一步：制服行动队长（★），护卫随即撤退',
   'guide.next.44': '下一步：让撤退的闹事者离开场地',
-  'guide.next.45': '下一步：每位英雄用 ◀ ▶ 和攻击选择一份补给（{n} 秒）',
+  'guide.next.45': '下一步：每位英雄用 ▲ ▼ 和攻击选择一份补给（{n} 秒）',
   'guide.next.46': '下一步：准备好迎接下一波时按攻击（{n} 秒）',
   'guide.next.47': '下一步：第 {n} 波即将开始',
   'ops.result.title.cleared': '场地已守住',
@@ -192,7 +192,7 @@ export const M41B_DE: Record<keyof typeof M41B_EN, string> = {
   'ops.hud.player': 'Spieler {n}',
   'ops.hud.ready': 'Bereit',
   'ops.hud.waiting': 'Wählt…',
-  'ops.hud.cacheHint': '◀ ▶ wählen · Angriff nehmen',
+  'ops.hud.cacheHint': '▲ ▼ wählen · Angriff nehmen',
   'ops.hud.readyHint': 'Angriff: bereit für die nächste Welle',
   'ops.hud.unanimous': 'Die nächste Welle kommt, wenn alle Helden bereit sind.',
   'ops.cache.ops-cache.life': 'Lebensvorrat',
@@ -211,7 +211,7 @@ export const M41B_DE: Record<keyof typeof M41B_EN, string> = {
   'guide.next.42': 'Als Nächstes: die Welle aufhalten (noch {n})',
   'guide.next.43': 'Als Nächstes: den Einsatzanführer (★) stoppen, dann ziehen seine Begleiter ab',
   'guide.next.44': 'Als Nächstes: die abziehenden Störer das Gelände verlassen lassen',
-  'guide.next.45': 'Als Nächstes: jeder Held wählt mit ◀ ▶ und Angriff einen Vorrat ({n} s)',
+  'guide.next.45': 'Als Nächstes: jeder Held wählt mit ▲ ▼ und Angriff einen Vorrat ({n} s)',
   'guide.next.46': 'Als Nächstes: Angriff, sobald ihr für die nächste Welle bereit seid ({n} s)',
   'guide.next.47': 'Als Nächstes: Welle {n} beginnt',
   'ops.result.title.cleared': 'Gelände gesichert',

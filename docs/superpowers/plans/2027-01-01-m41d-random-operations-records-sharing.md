@@ -8,8 +8,8 @@ Roadmap row M41d (expanded game modes spec §5.5 and §19.6: M41a frame and gene
 - **Media:** the four Operations achievement icons `UI-RO-ACH` (#031, approved 2026-12-25), imported by
   `python3 tools/art/import_operations.py ../pictures/FightForPeace --only=ach` as `art/shell/icons-ach-ro.webp`; the
   six board icons (saved, code, import, regenerate) came with M41a. Nothing else new.
-- **Versions:** version 0.41.4; rules id stays `m41c` (nothing in the simulation changed: the golden replays and the
-  rules hash are unchanged); generator version stays 4, manifest schema 3; network protocol 5 (the lobby and the start
+- **Versions:** version 0.41.4; rules id `m41d` after Guo's playtest (solid perimeter barriers,
+  stepping round scenery in depth, the cache cursor on up and down; the golden replays keep their hashes); generator version stays 4, manifest schema 3; network protocol 5 (the lobby and the start
   carry an operation).
 - **Starts after:** PR 167 (M41c) and Guo's go-ahead (2027-01-01: "Please start M41d.").
 

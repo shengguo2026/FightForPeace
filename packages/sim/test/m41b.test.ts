@@ -192,7 +192,12 @@ describe('M41b the Operation Captain and the withdrawal (RO-4)', () => {
     expect(opsIsCaptain(w, cap)).toBe(false);
     for (let i = 0; i < 600; i += 1) step(w, [IDLE]);
     const left = w.bodies.filter((b) => b.team === 'enemy' && !b.ko && !nonCombatant(b));
-    expect(left.map((b) => `${ENEMIES[b.hero]!.id} ${b.state} ${b.x >> 8} ${b.z >> 8} w${w.ops!.withdrawing.join()}`)).toEqual([]);
+    expect(
+      left.map(
+        (b) =>
+          `${ENEMIES[b.hero]!.id} ${b.state} ${b.x >> 8} ${b.z >> 8} w${w.ops!.withdrawing.join()}`,
+      ),
+    ).toEqual([]);
     expect(w.ops!.withdrawn).toBeGreaterThanOrEqual(escorts);
     for (let i = 0; i < 1200 && w.encounter!.result === Result.Running; i += 1) step(w, [IDLE]);
     expect(w.encounter!.result).toBe(Result.Cleared);
@@ -235,7 +240,7 @@ describe('M41b intermissions and caches (RO-5, §5.5.3)', () => {
     step(w, [{ ...IDLE, pressed: ActionBit.Attack }]);
     expect(seat.cache).toBe(-1);
     expect(seat.ready).toBe(false);
-    step(w, [{ ...IDLE, dirPressed: DirBit.right }]);
+    step(w, [{ ...IDLE, dirPressed: DirBit.down }]);
     expect(seat.cursor).toBe(1);
     step(w, [{ ...IDLE, pressed: ActionBit.Attack }]);
     expect(seat.cache).toBe(1);

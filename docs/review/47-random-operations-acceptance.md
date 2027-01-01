@@ -1,8 +1,9 @@
 # 47 · Random Operations: acceptance record (M41d)
 
-**Status:** automated part complete with M41d (version 0.41.4, rules `m41c` unchanged, generator version 4, manifest
-schema 3, network protocol 5). Nothing in the simulation changed: every golden replay and the rules hash keep their
-values. This record maps the expanded game modes specification §5.5 (with §19.4 and §19.5) and the §15 release gate,
+**Status:** automated part complete with M41d (version 0.41.4, rules `m41d`, generator version 4, manifest schema 3,
+network protocol 5). Guo's playtest of 2027-01-01 changed the Safeguard and Defeat floor (solid perimeter barriers,
+troublemakers stepping round scenery they walk into in depth, the cache cursor on up and down), so the rules id moved
+to `m41d`; every golden replay keeps its hash, only its rules label moved. This record maps the expanded game modes specification §5.5 (with §19.4 and §19.5) and the §15 release gate,
 as far as they concern Random Operations, to their evidence. The manual part (two profiles and two PCs, a gamepad,
 the three languages on screen, a run of each objective by hand) is Guo's checklist in `Guo_tests.md`, section M41d.
 The builder calls are recorded in `docs/superpowers/plans/2027-01-01-m41d-random-operations-records-sharing.md`.
@@ -41,7 +42,15 @@ The builder calls are recorded in `docs/superpowers/plans/2027-01-01-m41d-random
 | Import/export, missing content, incompatible versions, sanitized names, checksums, tampering | sim and platform tests; e2e (mistyped code, spoiler-safe report) | a file from another PC |
 | Spoiler gates | the missing-content lines name a stage or a shown mission only (text lint) | — |
 
-## 3. Blocking conditions (§15.2)
+## 3. Playtest findings (Guo, 2027-01-01)
+
+| Finding | Fix and evidence |
+|---|---|
+| In wide operation places from Stages 1 to 6 and the side modes, the floor and back wall stood still once the hero passed the middle (as Stage 7 and 8 did before M39c and M40b) | the backdrop repeat applies to every place (`arenaView.ts`); 19 of the 21 operation places were affected |
+| Heroes walked through the yellow perimeter barriers | two solid surfaces with phase 2 (`OPS_PERIMETER`, `safeguard.ts`), drawn by the operations view at the same place; troublemakers walking into scenery in depth step round it (`opsStepAround`); `packages/sim/test/m41d.test.ts` walks a hero into a barrier straight and across |
+| The cache menu moved with left and right | up and down (`opsHeroInput`), hints ▲ ▼; sim test and `apps/game/e2e/m41b.spec.ts` |
+
+## 4. Blocking conditions (§15.2)
 
 No Critical or High-severity defect is open in Random Operations. The one finding of the sweep was in the test bot,
 not in the game: the enemy and the bot pressed into a solid board stack from either side, which a player walks round.

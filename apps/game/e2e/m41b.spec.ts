@@ -74,11 +74,11 @@ test('a Defeat operation plays its five waves to the result', async ({ page }, t
     );
     if (act === 1)
       await page.screenshot({ path: `test-results/m41b-cache-${testInfo.project.name}.png` });
-    // Attack takes the highlighted cache (a blocked one: ▶ moves on) and says ready; with every
+    // Attack takes the highlighted cache (a blocked one: ▼ moves on) and says ready; with every
     // hero ready the countdown to the next wave begins.
     for (let i = 0; i < 4; i += 1) {
       if ((await page.evaluate(() => window.__ffp?.ops()?.phase)) !== 2) break;
-      if (cache && i > 0) await page.keyboard.press('KeyD');
+      if (cache && i > 0) await page.keyboard.press('KeyS');
       await page.keyboard.press('KeyT');
       await page.waitForTimeout(200);
     }
