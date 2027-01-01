@@ -36,6 +36,7 @@ import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from 
 import type { Shell } from '../shell';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen, hoverFocus } from '../ui';
+import { openOperation, opsForm } from './Operations';
 import {
   MR_F01_STILL,
   MissionTitleLoop,
@@ -423,6 +424,12 @@ function ArchiveRow({ shell, e }: { shell: Shell; e: RunArchiveEntry }) {
     >
       <div style={{ display: 'flex', gap: '10px', alignItems: 'baseline', flexWrap: 'wrap' }}>
         <b>{contentName(e.contentId)}</b>
+        {e.ops ? (
+          <span class="ffp-hint" data-testid="archive-ops">
+            {e.ops.name ? `${e.ops.name} · ` : ''}
+            <span style={{ fontFamily: 'monospace' }}>{e.ops.code}</span>
+          </span>
+        ) : null}
         <span class="ffp-scope">{t(`m26.mode.${e.mode}` as TextId)}</span>
         <span class="ffp-scope">{canonName(e.canon)}</span>
         {e.pinned ? <span class="ffp-scope">📌 {t('m26.archive.pinned')}</span> : null}
@@ -450,7 +457,25 @@ function ArchiveRow({ shell, e }: { shell: Shell; e: RunArchiveEntry }) {
           data-testid="archive-replay"
           disabled={target.kind === 'blocked'}
           onMouseMove={hoverFocus}
-          onClick={() => shell.replayRun(e)}
+          onClick={() => {
+            // M41d (spec §5.5.7): an operation reopens on the briefing with its heroes.
+            if (target.kind === 'operation') {
+              opsForm.value = {
+                ...opsForm.value,
+                heroes: [...target.heroes],
+                loadout: target.loadout,
+              };
+              openOperation(shell, target.manifest, {
+                source: 'saved',
+                shared: target.shared,
+                savedId: null,
+                name: target.name,
+              });
+              shell.go('operations');
+              return;
+            }
+            shell.replayRun(e);
+          }}
           style={{ width: 'auto' }}
         >
           ↻ {t('m26.archive.replay')}

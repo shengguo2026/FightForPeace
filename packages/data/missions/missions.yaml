@@ -162,8 +162,8 @@ packages:
     players: [1, 2]
     heroes: any
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M41
+    # Guo 2027-01-01 (M41d): built with M41; an operation opens the operations board, not a launch.
+    status: available
   - id: operation.safeguard
     version: 1
     family: operation
@@ -175,8 +175,8 @@ packages:
     players: [1, 2]
     heroes: any
     difficulties: [easy, medium, hard, extreme, ultimate]
-    status: planned
-    milestone: M41
+    # Guo 2027-01-01 (M41d): built with M41; an operation opens the operations board, not a launch.
+    status: available
 
   # --- M26 Lab test packages (only in the Lab profiles; they replay the M25 test room) ---
   - id: chronicle.lab-founders-record

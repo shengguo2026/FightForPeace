@@ -145,6 +145,18 @@ export function setupGuard(world: World): void {
     transfer: -1,
     failed: false,
   };
+  // Guo 2027-01-01 (M41d playtest): the extraction post (the flag on its tripod) is solid too.
+  const p = OPS_POST;
+  world.environment.surfaces.push({
+    id: OPS_POST_ID,
+    x: s.guard.ex,
+    z: s.guard.ez + fx(p.dz),
+    hw: fx(p.hw),
+    hd: fx(p.hd),
+    h: fx(p.h),
+    cracked: false,
+    impacts: 0,
+  });
   // Riders keep off the target (set here, at run time: the modules import each other).
   riderHooks.lane = guardLane;
   riderHooks.stop = guardStop;
@@ -168,6 +180,42 @@ function beginPhase(world: World, act: number): void {
   world.encounter!.wave = act;
   g.readyAt = Math.max(g.readyAt, world.frame + G().firstOffer);
   opsLog(world, OpsEvent.ActStart, act);
+}
+
+/**
+ * Guo 2027-01-01 (M41d playtest): the two yellow perimeter barriers that stand once the
+ * perimeter is established are solid, as drawn (about waist high, a bench wide): heroes and
+ * troublemakers walk round them, never through. A body standing there when they go up is pushed
+ * out by the scenery collision; a troublemaker walking into one steps round it
+ * (`opsStepAround`). They stand until the operation ends.
+ */
+export const OPS_PERIMETER_ID = 0x4180;
+export const OPS_PERIMETER = { dx: 300, dz: -60, hw: 70, hd: 20, h: 110 } as const;
+
+/** The extraction post's solid footprint (the tripod's feet), drawn `dz` behind the node. */
+export const OPS_POST_ID = 0x4182;
+export const OPS_POST = { dz: -30, hw: 40, hd: 16, h: 150 } as const;
+
+/** Is this surface one the Safeguard view draws (the perimeter barriers, the extraction post)? */
+export const opsPerimeterSurface = (id: number) =>
+  id === OPS_PERIMETER_ID || id === OPS_PERIMETER_ID + 1 || id === OPS_POST_ID;
+
+function raisePerimeter(world: World, g: GuardState): void {
+  const p = OPS_PERIMETER;
+  for (const side of [-1, 1]) {
+    const id = OPS_PERIMETER_ID + (side > 0 ? 1 : 0);
+    if (world.environment.surfaces.some((x) => x.id === id)) continue;
+    world.environment.surfaces.push({
+      id,
+      x: g.x + side * fx(p.dx),
+      z: g.z + fx(p.dz),
+      hw: fx(p.hw),
+      hd: fx(p.hd),
+      h: fx(p.h),
+      cracked: false,
+      impacts: 0,
+    });
+  }
 }
 
 /** Frames between two entries: phase 2's units trickle in over part of the extraction. */
@@ -198,6 +246,7 @@ function endPhase(world: World): void {
   g.channels = [];
   if (s.act === 0) {
     opsLog(world, OpsEvent.Perimeter, 0);
+    raisePerimeter(world, g);
     beginPhase(world, 1);
     return;
   }

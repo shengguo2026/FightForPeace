@@ -7,6 +7,7 @@ import {
   BODY_HALF_W,
   BreakState,
   WENSHOU_COVER_ID,
+  opsPerimeterSurface,
   PK_WENSHOU_COVER_ID,
   m39cSurface,
   DefEvent,
@@ -1882,6 +1883,8 @@ export class StageScene extends Phaser.Scene {
       // M39c: the lifts, barriers and the archive lift door are drawn by the M39 view.
       if (m39cSurface(s.id) && !collision) continue;
       if (this.districtSurfaces.has(s.id) && !collision) continue;
+      // M41d: the Safeguard perimeter barriers are drawn by the operations view.
+      if (opsPerimeterSurface(s.id) && !collision) continue;
       const [x, z, hw, hd, h] = [s.x, s.z, s.hw, s.hd, s.h].map(fxToPixels) as number[];
       if (!place(s.id, 'prop.impact-hazard', s.cracked ? 1 : 0, x!, z! + hd!, h!) || collision) {
         g.fillStyle(0x6d6a66, collision ? 0.35 : 1);

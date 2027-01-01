@@ -3,6 +3,8 @@ import {
   STORY_STAGE1,
   achievementProgress,
   masteryLevel,
+  opsScoreboard,
+  opsSeasonedProgress,
   profileRewards,
   stageOfContent,
   stageOpen,
@@ -92,6 +94,11 @@ const ACH_ICON: Record<string, readonly [string, number, number, number?, number
   'ach.road-between.returned-fees': ['icons-ach-rb', 1, 0, 2, 2],
   'ach.road-between.clean-hands': ['icons-ach-rb', 0, 1, 2, 2],
   'ach.road-between.three-together': ['icons-ach-rb', 1, 1, 2, 2],
+  // M41d: the four Operations achievements (UI-RO-ACH, 2 x 2).
+  'ach.ops.line-held': ['icons-ach-ro', 0, 0, 2, 2],
+  'ach.ops.help-arrived': ['icons-ach-ro', 1, 0, 2, 2],
+  'ach.ops.seasoned': ['icons-ach-ro', 0, 1, 2, 2],
+  'ach.ops.shared-duty': ['icons-ach-ro', 1, 1, 2, 2],
   'ach.academy.seven-courses': ['icons-ach-ac', 0, 0, 2, 2],
   'ach.academy.two-paths': ['icons-ach-ac', 1, 0, 2, 2],
   'ach.academy.every-drill': ['icons-ach-ac', 0, 1, 2, 2],
@@ -175,6 +182,30 @@ export function RecordsScreen({ shell }: { shell: Shell }) {
                 })}
               </p>
             ) : null}
+            {/* M41d (spec §7, §5.5.8): the Operations Scoreboard by category. */}
+            <h2>{t('opsd.board.title')}</h2>
+            {opsScoreboard(p).length === 0 ? (
+              <p class="ffp-hint" data-testid="record-ops-none">
+                {t('opsd.board.none')}
+              </p>
+            ) : (
+              opsScoreboard(p).map(({ category, record }) => {
+                const [objective, mode, diff, loadout] = category.split('.');
+                return (
+                  <div class="ffp-hint" data-testid="record-ops" data-category={category}>
+                    {t(`ops.objective.${objective}` as TextId)} ·{' '}
+                    {t(mode === 'coop' ? 'records.coop' : 'records.solo')} ·{' '}
+                    {difficultyName(diff ?? '')} ·{' '}
+                    {loadout === 'open' ? t('results.open') : t('results.standard')} ·{' '}
+                    {t('opsd.board.line', {
+                      n: record.clears,
+                      rank: record.bestRank,
+                      points: record.bestPoints,
+                    })}
+                  </div>
+                );
+              })
+            )}
             <h2>{t('records.mastery')}</h2>
             {PICKER_ROSTER.map((h) => (
               <div class="ffp-hint" data-testid={`record-mastery-${h}`}>
@@ -210,7 +241,8 @@ export function RecordsScreen({ shell }: { shell: Shell }) {
               return !st || stageOpen(p, st);
             }).map((a) => {
               const got = p.progress.achievements[a.id] !== undefined;
-              const prog = achievementProgress(p, a);
+              const prog =
+                a.id === 'ach.ops.seasoned' ? opsSeasonedProgress(p) : achievementProgress(p, a);
               return (
                 <div
                   class="ffp-hint"

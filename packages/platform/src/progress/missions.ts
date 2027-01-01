@@ -6,6 +6,12 @@ import {
   OPS_PACKAGES,
   heroOffered,
   opsSignature,
+  OPS_GENERATOR_VERSION,
+  opsChecksum,
+  opsDecode,
+  opsGenerate,
+  opsUsedPackages,
+  type OpsManifest,
   type GuestFacts,
   type MissionPackageDef,
   type OfferMode,
@@ -319,6 +325,16 @@ export function archiveOf(p: Profile, mode: RunMode | 'all'): RunArchiveEntry[] 
 export type ReplayTarget =
   | { kind: 'story'; stage: string; difficulty: string; heroes: string[]; players: number }
   | { kind: 'mission'; id: string; difficulty: string; heroes: string[]; players: number }
+  | {
+      kind: 'operation';
+      manifest: OpsManifest;
+      difficulty: string;
+      heroes: string[];
+      players: number;
+      loadout: 'standard' | 'open';
+      name: string;
+      shared: boolean;
+    }
   | { kind: 'blocked'; reason: 'locked' | 'notInstalled' | 'players' | 'heroes' | 'unknown' };
 
 /**
@@ -332,6 +348,27 @@ export function replayTarget(p: Profile, e: RunArchiveEntry, lab = true): Replay
     if (!c) return { kind: 'blocked', reason: 'notInstalled' };
     const open = c.opens === null || stageCompleted(p, c.opens);
     return open ? { kind: 'story', stage: c.id, ...base } : { kind: 'blocked', reason: 'locked' };
+  }
+  // M41d (spec §5.5.7): an operation replays from its code when this version regenerates the
+  // same manifest (the checksum matches) and the profile has cleared its content.
+  if (e.mode === 'operation') {
+    const o = e.ops;
+    const d = o ? opsDecode(o.code) : null;
+    if (!o || !d?.ok || d.generator !== OPS_GENERATOR_VERSION)
+      return { kind: 'blocked', reason: 'unknown' };
+    const m = opsGenerate(d.request);
+    if (!m || opsChecksum(m) !== o.checksum) return { kind: 'blocked', reason: 'unknown' };
+    const used = opsUsedPackages(m);
+    if (!used.every((x) => opsPackageCleared(p, x))) return { kind: 'blocked', reason: 'locked' };
+    return {
+      kind: 'operation',
+      manifest: m,
+      ...base,
+      difficulty: m.difficulty,
+      loadout: o.loadout,
+      name: o.name,
+      shared: o.shared,
+    };
   }
   const m = missionPackage(e.contentId);
   if (!m || (m.lab && !lab)) return { kind: 'blocked', reason: 'unknown' };

@@ -615,13 +615,10 @@ ${run.continues > 0 ? S('continueLeft').replace('{n}', String(run.continues)) : 
       // stuck in the middle of the screen. There the picture repeats, every other copy mirrored
       // so the joins meet, and each layer scrolls at its parallax rate. Never the foreground:
       // repeated, its pillars and walls landed in front of the room's machines (Guo, second
-      // round: a wall over the archive lift door).
-      if (
-        (s2?.startsWith('stage7.') || s2?.startsWith('stage8.')) &&
-        name !== 'fg' &&
-        range > 0 &&
-        spare < range * PARALLAX[name]
-      ) {
+      // round: a wall over the archive lift door). Guo 2027-01-01 (M41d): Random Operations
+      // borrows places from every stage in rooms up to 3600 px wide, and there the earlier
+      // stages' pictures stood still the same way, so the repeat now holds for every place.
+      if (name !== 'fg' && range > 0 && spare < range * PARALLAX[name]) {
         const w = meta.w * s;
         const need = VIEW_W + range * PARALLAX[name];
         for (let i = 0; i * w < need; i += 1) {

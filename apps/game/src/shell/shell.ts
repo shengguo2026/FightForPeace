@@ -11,6 +11,9 @@ import {
   campaignStage,
   runCompletesStage,
   archiveRun,
+  recordOperationRun,
+  type OpsRunReport,
+  type OpsSettlement,
   missionHeroes,
   guestFacts,
   missionPackage,
@@ -58,6 +61,7 @@ import {
   Result,
   objectiveGrade,
   opsDefeatResult,
+  opsManifestOf,
   type OpsDefeatResult,
   type OpsManifest,
   restoreWorld,
@@ -206,7 +210,29 @@ export interface OpsResultView extends OpsDefeatResult {
   manifest: OpsManifest;
   heroes: string[];
   loadout: 'standard' | 'open';
+  /** M41d: where the run came from, and what this profile's record made of it. */
+  origin: OpsOrigin;
+  settlement: OpsSettlement | null;
+  /** M41d: a Wi-Fi run (Play again goes back through the lobby). */
+  net: boolean;
 }
+
+/**
+ * M41d: where an operation came from (spec §5.5.7): generated on the board, opened from a saved
+ * entry, a share code or a file. `shared` (a code or file, also once saved) earns Shared Duty.
+ */
+export interface OpsOrigin {
+  source: 'generated' | 'saved' | 'code' | 'file';
+  shared: boolean;
+  savedId: string | null;
+  name: string;
+}
+export const OPS_GENERATED: OpsOrigin = {
+  source: 'generated',
+  shared: false,
+  savedId: null,
+  name: '',
+};
 
 /** Frames between a mission's end and its results screen. */
 export const MISSION_RESULTS_DELAY = 90;
@@ -305,6 +331,8 @@ export class Shell {
     heroes: string[];
     loadout: 'standard' | 'open';
     endedAt: number;
+    origin: OpsOrigin;
+    net: boolean;
   } | null = null;
   /** Where the Run Archive returns to. */
   readonly archiveFrom = signal<Screen>('records');
@@ -819,17 +847,37 @@ export class Shell {
       const c = slot === local ? outfitTint(this.active.value, h) : null;
       return c ? Number.parseInt(c.slice(1), 16) : null;
     });
+    // M41d (spec §19.4, RO-24): a Random Operation over Wi-Fi runs the host's resolved manifest.
+    const op = start.operation ? opsManifestOf(start.operation) : null;
+    if (op) this.applyOutfits(start.heroes);
     this.session.startStage(
-      start.stage,
-      start.difficulty,
+      op ? op.arena : start.stage,
+      op ? op.difficulty : start.difficulty,
       0,
       start.heroes,
       {
         loadouts: start.loadouts,
         ...(start.aids ? { aids: start.aids } : {}),
+        ...(op ? { operation: op } : {}),
       },
       start.seed,
     );
+    this.opsResult.value = null;
+    this.opsRun = op
+      ? {
+          manifest: op,
+          heroes: [...start.heroes],
+          loadout: start.loadouts.some((l) => l.length > 0) ? 'open' : 'standard',
+          endedAt: -1,
+          origin: {
+            source: 'generated',
+            shared: !!start.opsShared,
+            savedId: null,
+            name: start.opsName ?? '',
+          },
+          net: true,
+        }
+      : null;
     start.facing.forEach((f, slot) => setFacingMode(this.session.world, slot, f));
     this.completion.value = null;
     this.update((p) => void noteStageStart(p, start.stage));
@@ -993,6 +1041,8 @@ export class Shell {
     if (!p) return false;
     const target = replayTarget(p, e, this.hubLab.value);
     if (target.kind === 'blocked') return false;
+    // M41d: an operation reopens on the board's briefing (MissionHub's archive row does that).
+    if (target.kind === 'operation') return false;
     const mode = target.players > 1 ? 'coop' : 'solo';
     if (target.kind === 'mission') {
       this.playMission(target.id, mode, target.difficulty, target.heroes);
@@ -1040,6 +1090,7 @@ export class Shell {
     manifest: OpsManifest,
     heroes: readonly string[],
     loadout: 'standard' | 'open',
+    origin: OpsOrigin = OPS_GENERATED,
   ): void {
     const list = heroes.slice(0, manifest.players);
     this.missionRun = null;
@@ -1073,7 +1124,7 @@ export class Shell {
       cheats: this.draftCheats(),
       operation: manifest,
     });
-    this.opsRun = { manifest, heroes: [...list], loadout, endedAt: -1 };
+    this.opsRun = { manifest, heroes: [...list], loadout, endedAt: -1, origin, net: false };
     this.go('game');
   }
 
@@ -1096,6 +1147,9 @@ export class Shell {
         manifest: run.manifest,
         heroes: run.heroes,
         loadout: run.loadout,
+        origin: run.origin,
+        settlement: this.recordOperation(run, r),
+        net: run.net,
       };
       return;
     }
@@ -1103,13 +1157,61 @@ export class Shell {
       this.go('opsResults');
   }
 
+  /**
+   * M41d (spec §5.5.6, §5.5.8): the finished operation enters each local profile's Run Archive
+   * and, when eligible, its Scoreboard, Credits, Hero Mastery and achievements. Player 2's own
+   * profile records it too (a guest keeps nothing); over Wi-Fi each computer records its own
+   * player. Returns Player 1's (this computer's) settlement.
+   */
+  private recordOperation(
+    run: NonNullable<Shell['opsRun']>,
+    r: OpsDefeatResult,
+  ): OpsSettlement | null {
+    const w = this.session.world;
+    const cheat = r.cheat || w.cheats.marked;
+    const labels: RunLabel[] = this.runLabels(cheat, false, false, run.heroes).filter(
+      (l) => l !== 'open-loadout',
+    );
+    if (run.loadout === 'open') labels.push('open-loadout');
+    const report = (hero: string): OpsRunReport => ({
+      manifest: run.manifest,
+      result: r,
+      heroes: run.heroes,
+      hero,
+      loadout: run.loadout,
+      labels,
+      gameVersion: this.gameVersion,
+      shared: run.origin.shared,
+      name: run.origin.name,
+    });
+    let mine: OpsSettlement | null = null;
+    const local = run.net ? this.net.localSlot : 0;
+    this.update((x) => {
+      mine = recordOperationRun(x, report(run.heroes[local] ?? run.heroes[0]!));
+    });
+    if (!run.net && this.partner.value && !this.partner.value.guest && run.heroes[1])
+      this.update((x) => void recordOperationRun(x, report(run.heroes[1]!)), 1);
+    return mine;
+  }
+
   /** The operation's result or pause menu: the same manifest, heroes and loadout again. */
   operationAgain(): void {
     const run = this.opsRun ?? (this.opsResult.value ? { ...this.opsResult.value } : null);
     if (!run) return;
+    if (run.net) {
+      this.leaveOperation();
+      return;
+    }
     this.pauseConfirm.value = null;
     this.session.devices.userPaused = false;
-    this.startOperation(run.manifest, run.heroes, run.loadout);
+    this.startOperation(run.manifest, run.heroes, run.loadout, run.origin);
+  }
+
+  /** M41d: the result's operation was saved (or renamed): the next run carries its name. */
+  noteOperationSaved(savedId: string, name: string): void {
+    const r = this.opsResult.value;
+    if (r) this.opsResult.value = { ...r, origin: { ...r.origin, savedId, name } };
+    if (this.opsRun) this.opsRun.origin = { ...this.opsRun.origin, savedId, name };
   }
 
   /** Back to the operations board, keeping the board's choices and Player 2's profile. */

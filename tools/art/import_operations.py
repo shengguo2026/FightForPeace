@@ -4,7 +4,7 @@ review 35 RO-6 to RO-8, RO-21 and RO-22; M41a plan decisions 4 and 5 and "Phase 
 
 Usage (from the repository root, with the pictures repository checked out beside it):
 
-    python3 tools/art/import_operations.py ../pictures/FightForPeace [--only=shell,f01,sheets] [--lineup=docs/art/m41a-lineup.png]
+    python3 tools/art/import_operations.py ../pictures/FightForPeace [--only=shell,f01,sheets,ach] [--lineup=docs/art/m41a-lineup.png]
 
 What it does (APPROVED_VARIANTS.md "Random Operations" "Use" files only):
   * shell: the duty-room board backdrop (UI-RO-BOARD-BG, #008) -> art/shell/ro-board-bg.webp, the
@@ -17,6 +17,7 @@ What it does (APPROVED_VARIANTS.md "Random Operations" "Use" files only):
     to its end, with its last 0.5 s blended into its first 0.5 s (video and the rain sound), so the
     loop has no step. The mean frame difference across the join is printed before and after.
     Its start still -> `story.operations.f01-start`.
+  * ach (M41d): the four Operations achievement icons (UI-RO-ACH, #031) -> art/shell/icons-ach-ro.webp.
   * sheets: the Phase A scale check (lessons W2, AD1, AX1, AX5): the four Safeguard people's
     condition sheets and walks, the responders' walks, actions and case walk (3 x 2 grids of
     512 px cells), the two target sheets (4 x 2 grids of 384 x 512 cells) and the field props
@@ -179,6 +180,20 @@ def import_shell(base: Path, assets: dict, missing: list[str]) -> None:
         print("icons:", ", ".join(cut_icons(icons, 3, 2, ICONS, "ro-icon", 160)))
     else:
         missing.append("ui/UI-RO-ICONS-OBJECTIVES.png")
+
+
+def import_ach(base: Path, missing: list[str]) -> None:
+    """M41d: the four Operations achievement icons UI-RO-ACH (#031, 2 x 2) -> icons-ach-ro.webp."""
+    src = base / "ui/UI-RO-ACH.png"
+    if not src.exists():
+        missing.append("ui/UI-RO-ACH.png")
+        return
+    im = Image.open(src)
+    im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+    im = im.resize((768, round(im.height * 768 / im.width)), Image.LANCZOS)
+    out = PUBLIC / "art/shell/icons-ach-ro.webp"
+    im.save(out, "WEBP", quality=88, method=6)
+    print(f"art/shell/icons-ach-ro.webp {out.stat().st_size // 1024} KB")
 
 
 def import_f01(base: Path, assets: dict, missing: list[str]) -> None:
@@ -347,6 +362,8 @@ def main() -> None:
         import_shell(base, assets, missing)
     if want("f01"):
         import_f01(base, assets, missing)
+    if want("ach"):
+        import_ach(base, missing)
     if want("sheets"):
         names = import_sheets(base, assets, missing)
     manifest["assets"] = dict(sorted(assets.items()))

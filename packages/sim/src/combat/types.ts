@@ -2019,7 +2019,9 @@ export type AchievementGroup =
   | 'discovery'
   | 'coop'
   | 'academy'
-  | 'difficulty';
+  | 'difficulty'
+  // M41d (RO-18).
+  | 'operations';
 
 export interface AchievementDef {
   id: string;
@@ -2084,7 +2086,12 @@ export interface AchievementDef {
       | 'everyoneReturns'
       | 'fullAccount'
       | 'peaceWithoutRuin'
-      | 'everyVector';
+      | 'everyVector'
+      // M41d Random Operations (RO-18).
+      | 'opsLineHeld'
+      | 'opsHelpArrived'
+      | 'opsSeasoned'
+      | 'opsSharedDuty';
     content: string | null;
     rank: string | null;
     difficulty: string | null;

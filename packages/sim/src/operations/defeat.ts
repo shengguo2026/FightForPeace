@@ -487,7 +487,7 @@ function firstOpen(f: Fighter, from: number): number {
 
 /**
  * The input a hero acts on this frame. In an intermission or countdown the heroes stand still
- * and their input drives the menu instead: ◀ ▶ move the cache cursor, Attack takes the cache (or,
+ * and their input drives the menu instead: ▲ ▼ move the cache cursor, Attack takes the cache (or,
  * with no cache to take, says ready). Outside an intermission the input goes through untouched.
  */
 export function opsHeroInput(world: World, f: Fighter, input: FrameInput): FrameInput {
@@ -497,9 +497,10 @@ export function opsHeroInput(world: World, f: Fighter, input: FrameInput): Frame
   if (!seat || s.phase !== OpsPhase.Intermission || seat.ready) return HOLD;
   const offered = opsCacheOffered(world);
   if (offered && seat.cache < 0) {
-    if (input.dirPressed & DirBit.left)
+    // Guo 2027-01-01 (M41d playtest): the caches stand in a column, so ▲ ▼ move the cursor.
+    if (input.dirPressed & DirBit.up)
       seat.cursor = (seat.cursor + OPS_CACHES.length - 1) % OPS_CACHES.length;
-    if (input.dirPressed & DirBit.right) seat.cursor = (seat.cursor + 1) % OPS_CACHES.length;
+    if (input.dirPressed & DirBit.down) seat.cursor = (seat.cursor + 1) % OPS_CACHES.length;
   }
   if (input.pressed & ActionBit.Attack) {
     if (offered && seat.cache < 0) {
@@ -604,7 +605,21 @@ export function stepOps(world: World): void {
  */
 export function opsStepAround(world: World): void {
   for (const b of opsStanding(world)) {
-    if (b.state !== MoveState.Walk || b.vx === 0 || b.y > 0) continue;
+    if (b.state !== MoveState.Walk || b.y > 0) continue;
+    if (b.vx === 0) {
+      // M41d: walking straight in depth into scenery (the acceptance sweep found a troublemaker
+      // pressing into a board stack with a hero behind it, both still forever; the Safeguard
+      // perimeter barriers are another such place): it steps along it to the nearer end.
+      if (b.vz === 0) continue;
+      const deep = { x: b.x, z: b.z + b.vz * 6, hw: BODY_HALF_W, hd: BODY_HALF_D };
+      const s = solidAt(world, deep, b.y);
+      if (!s) continue;
+      const sx = b.x >= s.x ? 1 : -1;
+      const room = sx === 1 ? world.bounds.maxX - (s.x + s.hw) : s.x - s.hw - world.bounds.minX;
+      const dx = room > BODY_HALF_W * 2 ? sx : -sx;
+      b.x = Math.max(world.bounds.minX, Math.min(world.bounds.maxX, b.x + dx * STEP_AROUND));
+      continue;
+    }
     const ahead = { x: b.x + b.vx * 6, z: b.z, hw: BODY_HALF_W, hd: BODY_HALF_D };
     const s = solidAt(world, ahead, b.y);
     if (!s) continue;

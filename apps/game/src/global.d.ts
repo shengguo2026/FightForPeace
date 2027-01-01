@@ -164,6 +164,8 @@ export interface FfpDebugHook {
   /** M10 game shell: the open screen, the active profile and the saves. */
   shell: {
     screen(): string;
+    /** M41d: open a shell screen (tests). */
+    go(screen: string): void;
     profile(): unknown;
     storage(): string;
     flush(): Promise<void>;

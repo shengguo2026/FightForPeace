@@ -26,7 +26,15 @@ import { difficultyName, dt, heroName, locale, stageName, t, type TextId } from 
 import { audio } from '../../media/audio';
 import { opsBoardMusic } from '../../media/director';
 import { opsBandText } from '../../ui/OperationsHud';
-import type { Shell } from '../shell';
+import { OPS_GENERATED, type OpsOrigin, type Shell } from '../shell';
+import {
+  RewardsPanel,
+  SavePanel,
+  SavedList,
+  ShareLine,
+  SharedEntry,
+  VariantPanel,
+} from './OpsShare';
 import { useNav } from '../hooks';
 import { ART, Button, Choice, Panel, Screen, hoverFocus } from '../ui';
 import { MissionTitleLoop, loopMoves } from './MissionLoop';
@@ -82,6 +90,39 @@ export const opsForm = signal<OpsForm>(FRESH);
 export const opsBriefing = signal<OpsManifest | null>(null);
 /** The last Generate found no arena that can hold the request. */
 export const opsNone = signal(false);
+/** M41d: where the briefing's operation came from (generated, saved, a code or a file). */
+export const opsOrigin = signal<OpsOrigin>(OPS_GENERATED);
+
+/**
+ * M41d: opens an operation on the briefing (a saved one, a code, a file or a variant): the board
+ * takes its objective, players, difficulty, options and seed, keeps the heroes that still fit,
+ * and co-op gets a partner seat.
+ */
+export function openOperation(shell: Shell, m: OpsManifest, origin: OpsOrigin): void {
+  const pool = shell.active.value ? operationPool(shell.active.value).heroes : [];
+  const form = opsForm.value;
+  const players = m.players > 1 ? 2 : 1;
+  opsForm.value = {
+    ...form,
+    objective: m.objective,
+    players,
+    difficulty: m.difficulty,
+    enemies: m.enemies,
+    cover: m.extras.cover,
+    arms: m.extras.arms,
+    mounted: m.extras.mounted,
+    seed: m.seed,
+    keep: true,
+    heroes: opsSeats(form.heroes, players, pool),
+  };
+  if (players === 2 && !shell.partner.value) void shell.setPartnerProfile('guest');
+  if (players === 1) shell.partner.value = null;
+  opsOrigin.value = origin;
+  opsNone.value = false;
+  opsBriefing.value = m;
+  opsBoardMusic.value = opsGeneratedMusic(m.objective);
+  audio.sting(OPERATIONS_STINGERS.generated);
+}
 
 /** A fresh 40-bit root seed from the platform's random source (never the clock). */
 export function opsRootSeed(): number {
@@ -155,6 +196,7 @@ function generate(shell: Shell, pool: OperationPool, fresh: boolean): void {
   opsForm.value = { ...form, seed };
   opsNone.value = !m;
   opsBriefing.value = m;
+  opsOrigin.value = OPS_GENERATED;
   if (!m) return;
   opsBoardMusic.value = opsGeneratedMusic(m.objective);
   audio.sfx(fresh ? 'sfx.ops.regenerate' : 'sfx.ops.generate', 'ui');
@@ -574,6 +616,12 @@ function Board({ shell, pool, form }: { shell: Shell; pool: OperationPool; form:
         testId="ops-back"
         autofocus={!open}
       />
+      {open ? (
+        <>
+          <SavedList shell={shell} onOpen={(m, o) => openOperation(shell, m, o)} />
+          <SharedEntry shell={shell} onOpen={(m, o) => openOperation(shell, m, o)} />
+        </>
+      ) : null}
     </div>
   );
 }
@@ -603,8 +651,16 @@ function Briefing({
   const count = m.acts.reduce((n, a) => n + a.units.reduce((k, u) => k + u.count, 0), 0);
   const captain = m.acts[m.acts.length - 1]?.captain ?? null;
   return (
-    <div data-testid="ops-briefing" data-seed={m.seed} data-arena={m.arena}>
+    <div
+      data-testid="ops-briefing"
+      data-seed={m.seed}
+      data-arena={m.arena}
+      data-source={opsOrigin.value.source}
+    >
       <h2>{t('ops.brief.title')}</h2>
+      {opsOrigin.value.name ? (
+        <Line label={t('opsd.name.label')} value={opsOrigin.value.name} testId="ops-brief-name" />
+      ) : null}
       <Line
         label={t('ops.brief.objective')}
         value={t(`ops.objective.${m.objective}` as TextId)}
@@ -695,6 +751,7 @@ function Briefing({
             m,
             form.heroes.filter((h): h is string => !!h),
             form.loadout,
+            opsOrigin.value,
           );
         }}
         testId="ops-start"
@@ -706,6 +763,20 @@ function Briefing({
         testId="ops-regenerate"
       />
       <Button label={t('ops.backBoard')} onPress={backToBoard} testId="ops-back-board" />
+      {/* M41d (spec §5.5.7): save, share and vary the operation from the briefing. */}
+      <ShareLine shell={shell} m={m} name={opsOrigin.value.name} />
+      <SavePanel
+        shell={shell}
+        m={m}
+        source={
+          opsOrigin.value.source === 'code' || opsOrigin.value.source === 'file'
+            ? opsOrigin.value.source
+            : 'generated'
+        }
+        onSaved={(x) => (opsOrigin.value = { ...opsOrigin.value, savedId: x.id, name: x.name })}
+      />
+      <VariantPanel m={m} onOpen={(v, o) => openOperation(shell, v, o)} />
+      {m.players > 1 ? <p class="ffp-hint">{t('opsd.wifi.hint')}</p> : null}
     </div>
   );
 }
@@ -862,8 +933,20 @@ export function OpsResultsScreen({ shell }: { shell: Shell }) {
           value={opsSeedText(r.manifest.seed)}
           testId="ops-result-seed"
         />
+        <RewardsPanel s={r.settlement} />
+        {/* M41d (spec §5.5.7): Save Operation (success or failure), Update Name, Save as Copy. */}
+        <SavePanel
+          shell={shell}
+          m={r.manifest}
+          source={
+            r.origin.source === 'code' || r.origin.source === 'file' ? r.origin.source : 'generated'
+          }
+          onSaved={(x) => shell.noteOperationSaved(x.id, x.name)}
+        />
+        <ShareLine shell={shell} m={r.manifest} name={r.origin.name} />
         <Button
-          label={t('ops.result.again')}
+          label={r.net ? t('opsd.net.back') : t('ops.result.again')}
+          detail={r.net ? undefined : t('opsd.replay.detail')}
           onPress={() => shell.operationAgain()}
           testId="ops-result-again"
           autofocus

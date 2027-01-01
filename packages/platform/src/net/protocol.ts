@@ -15,7 +15,22 @@ import manifest from '../assets/manifest.json';
  * player (`absent`), authority migration (`promoted`), and the way back (`rejoin`,
  * `back`). Bump NET_PROTOCOL whenever a message changes.
  */
-export const NET_PROTOCOL = 4;
+export const NET_PROTOCOL = 5;
+
+/**
+ * M41d (spec §19.4, RO-24): a Random Operation in the lobby. The host generated it and sends the
+ * resolved manifest; the guest checks it (same generator version and pool signature, the same
+ * manifest checksum, every id known, the static check clean, its content cleared on the guest's
+ * profile) before it can be ready.
+ */
+export interface LobbyOperation {
+  manifest: unknown;
+  generator: number;
+  pool: number;
+  checksum: number;
+  name: string;
+  shared: boolean;
+}
 
 /** What two copies of the game compare before readiness (spec §18.2). */
 export interface Compat {
@@ -92,6 +107,8 @@ export interface LobbyState {
    * stage file: Storm over Qinglan, No Escape at Reedwater), absent for a story stage.
    */
   mission?: string;
+  /** M41d: the Random Operation both players play (absent: a stage or mission). */
+  operation?: LobbyOperation;
   players: LobbyPlayer[];
 }
 
@@ -105,6 +122,10 @@ export interface StartInfo {
   aids?: number;
   /** M33c: the Curated Mission both games record the run under (absent: a story stage). */
   mission?: string;
+  /** M41d: the resolved manifest of a Random Operation, its name and whether it was shared. */
+  operation?: unknown;
+  opsName?: string;
+  opsShared?: boolean;
   loadouts: LoadoutChange[][];
   facing: FacingMode[];
   /** Local input delay in frames (0 on a home network; raised up to MAX_DELAY if needed). */

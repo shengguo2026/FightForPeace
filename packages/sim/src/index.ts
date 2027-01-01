@@ -128,3 +128,5 @@ export * from './operations/validate';
 export * from './operations/defeat';
 export * from './operations/ledger';
 export * from './operations/safeguard';
+export * from './operations/sha256';
+export * from './operations/share';

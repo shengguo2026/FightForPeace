@@ -158,6 +158,7 @@ export function installDebugHook(
     },
     shell: {
       screen: () => shell.screen.value,
+      go: (s) => shell.go(s as Parameters<Shell['go']>[0]),
       profile: () => (shell.active.value ? structuredClone(shell.active.value) : null),
       storage: () => shell.storage.value,
       flush: () => shell.flushSave(),
