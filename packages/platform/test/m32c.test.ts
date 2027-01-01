@@ -263,5 +263,5 @@ describe('M32c Suspend Stage', () => {
 });
 
 test('Wi-Fi protocol 4 (Historical Role Reassignment)', () => {
-  expect(NET_PROTOCOL).toBe(4);
+  expect(NET_PROTOCOL).toBeGreaterThanOrEqual(4);
 });

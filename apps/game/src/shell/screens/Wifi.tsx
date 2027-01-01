@@ -1,7 +1,10 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
-import { AID_IDS, DIFFICULTIES } from '@ffp/sim';
+import { AID_IDS, DIFFICULTIES, opsChecksum, opsManifestOf } from '@ffp/sim';
 import {
   MISSION_PACKAGES,
+  opsAccess,
+  opsOf,
+  operationPool,
   campaignList,
   guestFacts,
   missionHeroes,
@@ -16,6 +19,8 @@ import { stagePlan } from '../../scenes/artPlan';
 import { PICKER_ROSTER, type Shell } from '../shell';
 import { useNav } from '../hooks';
 import { missionName } from './MissionHub';
+import { opsBriefing, opsOrigin } from './Operations';
+import { opsHintText, opsSummary } from './OpsShare';
 import { ART, Button, Choice, Panel, Screen } from '../ui';
 
 const INPUT = {
@@ -244,11 +249,45 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
       ).map((m) => m.id)
     : [];
   const lobbyMission = lobby.mission ? missionPackage(lobby.mission) : undefined;
-  // A story stage never offers a guest hero; a mission offers what this profile opens (§6.2).
-  const offered = lobbyMission
-    ? missionHeroes(lobbyMission, 2, guestFacts(own)).eligible
-    : PICKER_ROSTER;
-  const placeName = lobby.mission ? missionName(lobby.mission) : stageName(lobby.stage);
+  // M41d (RO-24): the host's co-op Random Operations (saved ones that play as they are, and the
+  // board's briefing) join the choice; the manifest then fixes the place and the difficulty.
+  const lobbyOp = lobby.operation ? opsManifestOf(lobby.operation.manifest) : null;
+  const opsChoices =
+    net.role.value === 'host' && own
+      ? [
+          ...(opsBriefing.value?.players === 2
+            ? [{ value: 'ops:briefing', label: t('opsd.net.briefing') }]
+            : []),
+          ...opsOf(own)
+            .saved.filter((x) => x.manifest.players === 2 && opsAccess(own, x.manifest).playable)
+            .map((x) => ({
+              value: `ops:${x.id}`,
+              label: `${t('opsd.net.saved')}: ${x.name || t('opsd.unnamed')}`,
+            })),
+        ]
+      : [];
+  const pickOp = (v: string) => {
+    if (!own) return;
+    if (v === 'ops:briefing' && opsBriefing.value)
+      net.setOperation(opsBriefing.value, opsOrigin.value.name, opsOrigin.value.shared);
+    const x = opsOf(own).saved.find((e) => `ops:${e.id}` === v);
+    if (x) net.setOperation(x.manifest, x.name, x.source !== 'generated');
+  };
+  // A story stage never offers a guest hero; a mission offers what this profile opens (§6.2);
+  // an operation every playable hero (§19.1).
+  const offered = lobbyOp
+    ? own
+      ? operationPool(own).heroes
+      : PICKER_ROSTER
+    : lobbyMission
+      ? missionHeroes(lobbyMission, 2, guestFacts(own)).eligible
+      : PICKER_ROSTER;
+  const opsBlock = net.opsBlock;
+  const placeName = lobbyOp
+    ? `${t('m26.family.operation')}: ${lobby.operation!.name || t('opsd.unnamed')} · ${opsSummary(lobbyOp)}`
+    : lobby.mission
+      ? missionName(lobby.mission)
+      : stageName(lobby.stage);
   const me = net.localSlot;
   const host = net.role.value === 'host';
   const card = (slot: number) => {
@@ -288,7 +327,7 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
                 label={
                   p.ready ? `✓ ${t('net.ready')}` : artIn ? t('net.notReady') : t('net.loadingArt')
                 }
-                disabled={!p.ready && !artIn}
+                disabled={!p.ready && (!artIn || !!opsBlock)}
                 onPress={() => net.setReady(!p.ready)}
                 testId="net-ready"
               />
@@ -314,23 +353,52 @@ export function NetLobbyScreen({ shell }: { shell: Shell }) {
         {card(1)}
       </div>
       <Panel style={{ width: '860px', marginTop: '14px' }}>
-        {host && stages.length + missions.length > 1 ? (
+        {host && stages.length + missions.length + opsChoices.length > 1 ? (
           <Choice
             label={t('play.stage')}
-            value={lobby.mission ?? lobby.stage}
+            value={
+              lobbyOp
+                ? (opsChoices.find((c) => {
+                    const x = own
+                      ? opsOf(own).saved.find((e) => `ops:${e.id}` === c.value)
+                      : undefined;
+                    const m =
+                      x?.manifest ?? (c.value === 'ops:briefing' ? opsBriefing.value : null);
+                    return !!m && opsChecksum(m) === lobby.operation!.checksum;
+                  })?.value ?? 'ops:briefing')
+                : (lobby.mission ?? lobby.stage)
+            }
             options={[
               ...stages.map((s) => ({ value: s, label: stageName(s) })),
               ...missions.map((m) => ({ value: m, label: missionName(m) })),
+              ...opsChoices,
             ]}
-            onChange={(v) => net.setStage(v)}
+            onChange={(v) => (v.startsWith('ops:') ? pickOp(v) : net.setStage(v))}
             testId="net-stage"
           />
-        ) : (
+        ) : null}
+        {!host || lobbyOp || stages.length + missions.length + opsChoices.length <= 1 ? (
           <p style={{ margin: '0 0 6px' }} data-testid="net-stage-name">
             {placeName}
           </p>
-        )}
-        {host ? (
+        ) : null}
+        {opsBlock ? (
+          <p
+            class="ffp-hint"
+            style={{ color: '#ffb36b' }}
+            data-testid="net-ops-block"
+            data-reason={opsBlock.reason}
+          >
+            {opsBlock.reason === 'missing'
+              ? opsBlock.missing.map(opsHintText).join(' · ')
+              : t(`opsd.net.block.${opsBlock.reason}` as TextId)}
+          </p>
+        ) : null}
+        {lobbyOp ? (
+          <p data-testid="net-difficulty-ops">
+            {t('play.difficulty')}: <b>{difficultyName(lobbyOp.difficulty)}</b>
+          </p>
+        ) : host ? (
           <Choice
             label={t('play.difficulty')}
             value={lobby.difficulty}

@@ -155,6 +155,9 @@ export const CHAPTERS: readonly { id: string; cards: readonly [TextId, string][]
       ['m40f.card.custody', '{action:Grab}'],
     ],
   },
+  // M41d (RO-25): Civil-Protection Operations, once the board is open (Stage 1 cleared): the
+  // board, the two objectives, codes and files, the ledger and the records.
+  { id: 'operations', cards: [['opsd.card.stabilize', '{action:Interact}']] },
   { id: 'grade', cards: [] },
   { id: 'store', cards: [] },
   { id: 'academy', cards: [] },
@@ -199,7 +202,8 @@ export function GuideScreen({ shell }: { shell: Shell }) {
       (c.id !== 'survey' || (!!me && stageCompleted(me, 'stage6'))) &&
       (c.id !== 'wayfarer' || (!!me && stageCompleted(me, 'stage6'))) &&
       (c.id !== 'evidence' || (!!me && stageOpen(me, 'stage7'))) &&
-      (c.id !== 'peacekeeping' || (!!me && stageOpen(me, 'stage8'))),
+      (c.id !== 'peacekeeping' || (!!me && stageOpen(me, 'stage8'))) &&
+      (c.id !== 'operations' || (!!me && stageCompleted(me, 'stage1'))),
   );
   // Answer the Bell adds the full context once Stage 5 was completed.
   const text = (id: string) =>

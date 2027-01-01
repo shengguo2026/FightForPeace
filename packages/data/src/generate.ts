@@ -8074,6 +8074,8 @@ const ProgressionYaml = T.Object(
               'coop',
               'academy',
               'difficulty',
+              // M41d (RO-18): the Random Operations group.
+              'operations',
             ].map((g) => T.Literal(g)),
           ),
           name: T.String({ minLength: 1 }),
@@ -8166,6 +8168,13 @@ const ProgressionYaml = T.Object(
                   'fullAccount',
                   'peaceWithoutRuin',
                   'everyVector',
+                  // M41d Random Operations (RO-18, settled by recordOperationRun): a Defeat
+                  // clear, a Safeguard clear in the top band, both objectives on Hard or
+                  // higher, a clear of an operation opened from a code or a file.
+                  'opsLineHeld',
+                  'opsHelpArrived',
+                  'opsSeasoned',
+                  'opsSharedDuty',
                 ].map((k) => T.Literal(k)),
               ),
               content: T.Optional(ContentId),

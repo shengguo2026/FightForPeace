@@ -5366,3 +5366,50 @@ Same commands as M41c (branch `claude/project-thread-882slm` until it is merged)
 2. **Borrowed cover:** generate Defeat or Safeguard with *Cover and props* on until the Extras line names props in a place that lends the Stage 3 timber barrier (the heavy wooden stand). In an operation it is now a quarter smaller, about the size of a sawhorse. In Stage 3 itself it keeps its old size. The other borrowed props (crates, road barriers, guardrails, kiosks, benches, shelves, crowd barriers) were measured and keep their size.
 3. **White border:** pick up the **Short Control Baton** with River and walk: there is no light rim round her any more. Do the same with Mountain, Fire and Wind, in both outfits, and also with the **Tire Iron**. Mountain's cudgel, hook rescue and utility hook pictures were cleaned the same way.
 4. **Crouching people (Guo, 2026-12-30):** in Safeguard with a person to protect, let the condition drop (Strained: crouching; Critical: sitting on the ground) and use the stabilization (being steadied). The person's head stays the size it has standing; they no longer grow when they crouch or sit. The same holds for the team lead and the medic when they kneel during the transfer. Check all four people (water engineer, elderly resident, clinic courier, field researcher); the Lab's *One step worse for the target* button gets there quickly.
+
+## M41d: Random Operations, records, sharing and acceptance (0.41.4)
+
+Before it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout claude/project-thread-t39zi0
+git pull origin claude/project-thread-t39zi0
+pnpm install
+pnpm dev
+```
+
+After it is merged:
+
+```powershell
+cd C:\AI\Claude\FightForPeace
+git fetch origin
+git checkout main
+git pull origin main
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173/?hublab=stage7` (if Vite prints another port, use that one). Stop the server with `Ctrl+C`. Your saves are not touched. For a **second profile**, open the same address in a private (InPrivate) window or another browser: it starts with its own empty storage.
+
+### Test steps
+
+1. **Version:** the corner shows 0.41.4.
+2. **Share code:** Mission Hub → **Random Operations** → Safeguard, solo, Normal, pick a hero, **Generate**. The briefing shows a **Share code** of 20 characters in four groups of five (like `28H1A-KVY64-M0000-4FXR4`) with **Copy code** and **Export file**.
+3. **Save Operation:** on the briefing type a name (try `Night <b>shift</b>`: the angle brackets are removed, at most 32 characters are kept) and press **Save Operation**: *Saved as "…"*. **Update Name** and **Save as Copy** now show; try both. Back on the board, **Saved operations** lists them with Open, Export and Delete (Delete asks a second time with *Delete it for good*).
+4. **Export file:** press **Export file**: a `.ffp-operation` file lands in your downloads.
+5. **Regenerate Variant:** on the briefing, pick another difficulty (or objective, or player count) under **Regenerate Variant**: a different operation with a different code opens. The original is unchanged.
+6. **Rewards:** play the operation to *Safe Transfer*. The result shows **Rewards**: *Completion*, *First clear of this objective, difficulty and player count*, the rank line and Hero Mastery, with the total in Credits. **Play this operation again** and win again: only *Completion* (and the difference if the rank is better). Save Operation is on the result too.
+7. **Failure and cheats:** lose an operation (let the target be lost, or every hero go down): *Nothing is paid…*; with a cheat on: *Cheat-Assisted: no Credits, rank, record or achievement.*
+8. **Records:** Records shows the **Operations** achievement group with four icons (*The Line Held*, *Help Arrived*, *Seasoned Responders* with n/2, *Shared Duty*) and a **Random Operations** scoreboard with one line per category (objective, solo or co-op, difficulty).
+9. **Run Archive:** Mission Hub → Run Archive: the operation is listed with its name and code; **Replay** reopens its briefing.
+10. **Second profile, code:** in the private window (step above), Random Operations → **Open a shared operation**, type or paste the code from step 2 and **Open code**: the same place, target and troublemakers. Play it through: the rewards include *Achievement · Shared Duty*.
+11. **Character pad:** press **Type the code with the character pad**, enter the code only with the pad (with a gamepad if you have one), *Remove the last character* works.
+12. **Mistyped code:** change one character: *That code does not check out…*; a code that is too short: *A share code has 20 characters…*.
+13. **Second profile, file:** **Open a file** and choose the file from step 4: the operation opens with its name.
+14. **Spoiler-safe report:** in a fresh private window open `http://localhost:5173/?hublab=stage2` and open a code made from later places (e.g. a Defeat code from the Stage 7 profile): only *Complete Stage N to play this operation* shows, never an enemy, place or target name.
+15. **Guide:** the Guide has the chapter **Civil-Protection Operations**.
+16. **Wi-Fi co-op (two PCs):** on the host, generate a co-op operation and keep the briefing open (or save it), then Wi-Fi → Host: the lobby offers *Random Operation*. The guest joins; the difficulty is the operation's. Both can be ready, the operation starts on both PCs, and each PC records its own player's result. A guest whose profile has not cleared the content sees the spoiler-safe line and cannot be ready.
+17. **Languages:** switch to 简体中文 and Deutsch: the board, saved operations, the code and file lines, the rewards and the Guide chapter are translated and nothing is cut off.
+18. **Earlier modes unchanged:** a Defeat and a Safeguard operation still play as before; Story stages are unchanged.

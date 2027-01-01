@@ -39,6 +39,8 @@ import {
   confirmStage7Solo,
   confirmStage8Solo,
 } from '@ffp/sim';
+import { opsChecksum, opsSanitizeName, type OpsManifest } from '@ffp/sim';
+import { opsLobbyBlock, type OpsLobbyBlock } from '@ffp/platform';
 import type { NetDriver } from '../game';
 import type { Shell } from '../shell/shell';
 
@@ -409,6 +411,8 @@ export class NetPlay {
     const me = this.localSlot;
     const p = l.players[me];
     if (!p?.hero) return;
+    // M41d: a guest that cannot play the host's operation as it is never becomes ready.
+    if (ready && this.opsBlock) return;
     if (this.role.value === 'host')
       this.setLobby(l, (n) => (n.players[0] = { ...n.players[0]!, ready }));
     else {
@@ -434,6 +438,7 @@ export class NetPlay {
     this.shell.stagePick.value = { ...this.shell.stagePick.value, stage: id };
     this.setLobby(l, (n) => {
       n.stage = id;
+      delete n.operation;
       if (m) n.mission = m.id;
       else delete n.mission;
       n.players = n.players.map((p) => ({ ...p, ready: false }));
@@ -449,10 +454,43 @@ export class NetPlay {
     });
   }
 
+  /**
+   * M41d (spec §19.4, RO-24), host only: a Random Operation for both players. The host's resolved
+   * manifest goes to the guest with its generator version, pool signature and checksum; its place
+   * and difficulty are the manifest's. Readiness is cleared.
+   */
+  setOperation(manifest: OpsManifest, name: string, shared: boolean): void {
+    const l = this.lobby.value;
+    if (!l || this.role.value !== 'host' || manifest.players !== 2) return;
+    this.setLobby(l, (n) => {
+      n.stage = manifest.arena;
+      n.difficulty = manifest.difficulty;
+      delete n.mission;
+      delete n.aids;
+      n.operation = {
+        manifest,
+        generator: manifest.generator,
+        pool: manifest.pool,
+        checksum: opsChecksum(manifest),
+        name: opsSanitizeName(name),
+        shared,
+      };
+      n.players = n.players.map((p) => ({ ...p, ready: false }));
+    });
+  }
+
+  /** M41d: why this computer cannot be ready for the lobby's operation (null: it can). */
+  get opsBlock(): OpsLobbyBlock | null {
+    const op = this.lobby.value?.operation;
+    if (!op || this.role.value === 'host') return null;
+    return opsLobbyBlock(this.shell.active.value, op);
+  }
+
   /** Host only: a shared rule; every player's readiness is cleared (Module 16). */
   setDifficulty(difficulty: string): void {
     const l = this.lobby.value;
-    if (!l || this.role.value !== 'host') return;
+    // M41d: an operation's difficulty is part of its manifest.
+    if (!l || this.role.value !== 'host' || l.operation) return;
     this.shell.stagePick.value = { ...this.shell.stagePick.value, difficulty };
     this.setLobby(l, (n) => {
       n.difficulty = difficulty;
@@ -529,7 +567,8 @@ export class NetPlay {
         if (!host || !l || l.players.length < 2) return;
         // M33c: a story stage never offers a guest hero (§6.2); in a Curated Mission the
         // guest's own profile decides (its picker offers what its unlocks open).
-        const allowed = !!m.hero && (!!l.mission || PICKS.includes(m.hero));
+        // M41d: an operation offers every playable hero (spec §19.1).
+        const allowed = !!m.hero && (!!l.mission || !!l.operation || PICKS.includes(m.hero));
         const hero = allowed && m.hero !== l.players[0]?.hero ? m.hero : l.players[1]!.hero;
         this.setLobby(
           l,
@@ -604,6 +643,13 @@ export class NetPlay {
       heroes,
       ...((l.stage === 'stage4' || l.stage === 'stage5') && l.aids ? { aids: l.aids } : {}),
       ...(l.mission ? { mission: l.mission } : {}),
+      ...(l.operation
+        ? {
+            operation: l.operation.manifest,
+            opsName: l.operation.name,
+            opsShared: l.operation.shared,
+          }
+        : {}),
       loadouts: [
         loadoutChanges(this.shell.active.value, heroes[0]!),
         this.guestHello?.loadouts[heroes[1]!] ?? [],

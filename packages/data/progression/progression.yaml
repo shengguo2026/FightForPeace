@@ -1446,6 +1446,29 @@ achievements:
     name: Three Who Walk Together
     credits: 250
     rule: { kind: heroes, content: chronicle.road-between, count: 3 }
+  # M41d Random Operations (review 35 RO-18, spec §19.5): the Operations group. Settled by
+  # recordOperationRun (packages/platform/src/progress/operations.ts), never by a stage run;
+  # a Cheat-Assisted or failed operation earns none.
+  - id: ach.ops.line-held
+    group: operations
+    name: The Line Held
+    credits: 150
+    rule: { kind: opsLineHeld }
+  - id: ach.ops.help-arrived
+    group: operations
+    name: Help Arrived
+    credits: 150
+    rule: { kind: opsHelpArrived }
+  - id: ach.ops.seasoned
+    group: operations
+    name: Seasoned Responders
+    credits: 250
+    rule: { kind: opsSeasoned }
+  - id: ach.ops.shared-duty
+    group: operations
+    name: Shared Duty
+    credits: 150
+    rule: { kind: opsSharedDuty }
 
 # One representative Academy route (spec §14.2): every lesson runs Demonstration, Guided
 # Practice, Independent Trial and an optional Mastery Goal. Goals: walk, jump, dash,

@@ -1,9 +1,9 @@
 {
-  "game": "0.41.3",
+  "game": "0.41.4",
   "release": "Release 2: Stages 1-5, Storm over Qinglan, No Escape at Reedwater and The Medicine Road",
   "rulesVersion": "m41c",
   "stateFormat": 19,
-  "netProtocol": 4,
+  "netProtocol": 5,
   "rulesHash": 685722195,
   "contentHash": 3563467008,
   "cheatRegistryHash": 1593653293,

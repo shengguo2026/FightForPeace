@@ -3,6 +3,7 @@ import { ACTION_NAMES, DIRECTIONS } from '../input/actions';
 import type { LayoutName } from '../input/layout';
 import { isLocale, type Locale } from '../i18n/i18n';
 import { emptyProgress, normalizeProgress, type ProgressRecord } from './progress';
+import { normalizeOps, normalizeRunOps, type OpsRecord, type RunOpsFacts } from './operations';
 
 /**
  * Profile schema (spec §15.1). Version 1 (M10); version 2 (M11) adds `progress` and the
@@ -178,6 +179,8 @@ export interface RunArchiveEntry {
   gameVersion: string;
   /** Pinned entries are never compacted away. */
   pinned: boolean;
+  /** M41d: a Random Operations result's facts (spec §5.5.6): code, seed, versions, name, facts. */
+  ops?: RunOpsFacts;
 }
 
 /** M21 campaign progress: stages completed and started, What's New briefings seen. */
@@ -244,6 +247,8 @@ export interface Profile {
   cheats: { registryVersion: number; enabled: string[]; heroPrefs: Record<string, string[]> };
   /** M11: Credits, store, Hero Mastery, achievements, records, Academy, My Combos. */
   progress: ProgressRecord;
+  /** M41d: saved Random Operations, their best results and the Scoreboard categories. */
+  operations?: OpsRecord;
 }
 
 /** Saved on the device, not in a profile: which profile was last used, first-launch done. */
@@ -514,6 +519,7 @@ export function normalizeProfile(raw: unknown): Profile {
       ),
     },
     progress: normalizeProgress(raw.progress),
+    ...(isObj(raw.operations) ? { operations: normalizeOps(raw.operations) } : {}),
   };
 }
 
@@ -557,6 +563,7 @@ export function normalizeRun(e: Record<string, unknown>, index = 0): RunArchiveE
       : [],
     gameVersion: str(e.gameVersion, ''),
     pinned: bool(e.pinned, false),
+    ...(normalizeRunOps(e.ops) ? { ops: normalizeRunOps(e.ops)! } : {}),
   };
 }
 
