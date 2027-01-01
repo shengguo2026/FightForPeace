@@ -3317,8 +3317,10 @@ export function loadMissions(
     if (new Set(m.players).size !== m.players.length) at('player counts repeat');
     if (new Set(m.difficulties).size !== m.difficulties.length) at('difficulties repeat');
     if (m.status === 'available') {
-      if (!m.launch) at('an available package names the arena it launches');
-      else if ('arena' in m.launch && !arenaIds.includes(m.launch.arena))
+      // An operation opens the operations board (M41), which generates its own arena.
+      if (!m.launch) {
+        if (m.family !== 'operation') at('an available package names the arena it launches');
+      } else if ('arena' in m.launch && !arenaIds.includes(m.launch.arena))
         at(`launches unknown arena "${m.launch.arena}"`);
       else if ('stage' in m.launch && !stageIds.includes(m.launch.stage))
         at(`launches unknown stage "${m.launch.stage}"`);

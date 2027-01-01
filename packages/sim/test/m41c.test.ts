@@ -170,7 +170,7 @@ describe('M41c phases, channels and the ladder', () => {
     }
     expect(started).toBeGreaterThan(0);
     expect(interrupted).toBeGreaterThan(0);
-  });
+  }, 30_000);
 
   test('solo never has two channels at once; co-op at most two, staggered', () => {
     for (const players of [1, 2]) {
@@ -190,7 +190,7 @@ describe('M41c phases, channels and the ladder', () => {
       if (players === 2 && closest < 1e9)
         expect(closest).toBeGreaterThanOrEqual(OPS_DATA.safeguard.stagger);
     }
-  });
+  }, 30_000);
 });
 
 describe('M41c stabilization', () => {

@@ -33,7 +33,19 @@ export function opsBotInput(w: World, slot = 0): FrameInput {
  */
 function aroundCover(w: World, slot: number, input: FrameInput): FrameInput {
   const h = heroOf(w, slot);
-  if (!h || input.moveZ === 0) return input;
+  if (!h) return input;
+  if (input.moveX !== 0) {
+    // Blocked across (the extraction post, a barrier): it steps round in depth.
+    const across = { x: h.x + input.moveX * 256 * 6, z: h.z, hw: BODY_HALF_W, hd: BODY_HALF_D };
+    const s = solidAt(w, across, h.y);
+    if (s) {
+      const side = h.z >= s.z ? 1 : -1;
+      const room = side > 0 ? w.bounds.maxZ - (s.z + s.hd) : s.z - s.hd - w.bounds.minZ;
+      const dir = room > BODY_HALF_D * 3 ? side : -side;
+      return { ...input, moveX: 0, moveZ: dir as -1 | 1, pressed: 0, held: 0, dirPressed: 0 };
+    }
+  }
+  if (input.moveZ === 0) return input;
   const ahead = { x: h.x, z: h.z + input.moveZ * 256 * 6, hw: BODY_HALF_W, hd: BODY_HALF_D };
   const s = solidAt(w, ahead, h.y);
   if (!s) return input;

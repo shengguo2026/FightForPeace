@@ -41,9 +41,10 @@ test('the Hub shows locked entries with clues, Not installed and open entries', 
   await page.screenshot({ path: `test-results/m26-hub-${testInfo.project.name}.png` });
   // Random Operations: the board opens after Stage 1 (M41a: Generate waits for an objective).
   await page.getByTestId('hub-family-operation').click();
+  // M41d (Guo 2027-01-01): Random Operations is built, so the entry is open.
   await expect(page.getByTestId('hub-entry-operation.defeat')).toHaveAttribute(
     'data-state',
-    'notInstalled',
+    'open',
   );
   await page.getByTestId('hub-entry-operation.defeat').click();
   await expect(page.getByTestId('operations')).toBeVisible();

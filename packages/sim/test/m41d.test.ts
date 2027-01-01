@@ -29,7 +29,12 @@ import { Cheat } from '../src/cheats/cheats';
 import { DirBit } from '../src/input/bits';
 import { fx } from '../src/math/fixed';
 import { OPS_CACHES, OpsPhase, opsCacheOffered, opsLabEndAct } from '../src/operations/defeat';
-import { OPS_PERIMETER, opsPerimeterSurface } from '../src/operations/safeguard';
+import {
+  OPS_PERIMETER,
+  OPS_PERIMETER_ID,
+  OPS_POST_ID,
+  opsPerimeterSurface,
+} from '../src/operations/safeguard';
 import type { FrameInput } from '../src/world/types';
 import { createWorld, heroOf, step } from '../src/world/world';
 
@@ -281,33 +286,38 @@ describe('M41d playtest: solid perimeter barriers and the cache column', () => {
 
   test('the perimeter barriers go up with phase 2 and a hero cannot walk through one', () => {
     const w = guardWorld();
-    expect(w.environment.surfaces.some((x) => opsPerimeterSurface(x.id))).toBe(false);
+    const bar = (id: number) => id === OPS_PERIMETER_ID || id === OPS_PERIMETER_ID + 1;
+    expect(w.environment.surfaces.some((x) => bar(x.id))).toBe(false);
+    // The extraction post stands from the start (solid too).
+    const post = w.environment.surfaces.find((x) => x.id === OPS_POST_ID)!;
+    expect(opsPerimeterSurface(post.id)).toBe(true);
+    expect(post.x).toBe(w.ops!.guard!.ex);
     for (let i = 0; i < 60 * 60 && w.ops!.act < 1; i += 1) {
       if (w.ops!.phase === OpsPhase.Act && w.frame % 30 === 0) opsLabEndAct(w);
       step(w, [IDLE]);
     }
     expect(w.ops!.act).toBe(1);
-    const bars = w.environment.surfaces.filter((x) => opsPerimeterSurface(x.id));
+    const bars = w.environment.surfaces.filter((x) => bar(x.id));
     expect(bars).toHaveLength(2);
     const g = w.ops!.guard!;
-    const bar = bars.find((x) => x.x > g.x)!;
-    expect(bar.x - g.x).toBe(fx(OPS_PERIMETER.dx));
+    const right = bars.find((x) => x.x > g.x)!;
+    expect(right.x - g.x).toBe(fx(OPS_PERIMETER.dx));
     // Walk the hero straight down through the right barrier from behind it, then across it.
     const h = heroOf(w, 0)!;
-    h.x = bar.x;
-    h.z = bar.z - bar.hd - fx(40);
+    h.x = right.x;
+    h.z = right.z - right.hd - fx(40);
     for (let i = 0; i < 120; i += 1) {
       step(w, [{ ...IDLE, moveZ: 1 }]);
       opsLabEndAct(w);
     }
-    expect(h.z).toBeLessThanOrEqual(bar.z - bar.hd);
-    h.x = bar.x - bar.hw - fx(80);
-    h.z = bar.z;
+    expect(h.z).toBeLessThanOrEqual(right.z - right.hd);
+    h.x = right.x - right.hw - fx(80);
+    h.z = right.z;
     for (let i = 0; i < 120; i += 1) {
       step(w, [{ ...IDLE, moveX: 1 }]);
       opsLabEndAct(w);
     }
-    expect(h.x).toBeLessThanOrEqual(bar.x - bar.hw);
+    expect(h.x).toBeLessThanOrEqual(right.x - right.hw);
   });
 
   test('▲ ▼ move the cache cursor; ◀ ▶ no longer do', () => {

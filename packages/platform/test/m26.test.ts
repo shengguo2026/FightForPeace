@@ -114,7 +114,8 @@ test('story gates: locked before, Not installed after for planned content, open 
   expect(missionState(fresh, pkg('operation.defeat'))).toBe('locked');
   const s2 = withStages('stage1', 'stage2');
   expect(missionState(s2, drill)).toBe('open');
-  expect(missionState(s2, pkg('operation.defeat'))).toBe('notInstalled');
+  // M41d: Random Operations is built (the operations board).
+  expect(missionState(s2, pkg('operation.defeat'))).toBe('open');
   expect(missionState(s2, storm)).toBe('locked');
   // Stage 3 is beyond the built stages: its completion record opens the gate.
   const s3 = withStages('stage1', 'stage2', 'stage3');

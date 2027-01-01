@@ -208453,8 +208453,8 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M41",
+      "status": "available",
+      "milestone": null,
       "arena": null,
       "stage": null,
       "rules": null,
@@ -208487,8 +208487,8 @@ export const MISSIONS_DATA: MissionsDef = {
         "extreme",
         "ultimate"
       ],
-      "status": "planned",
-      "milestone": "M41",
+      "status": "available",
+      "milestone": null,
       "arena": null,
       "stage": null,
       "rules": null,
